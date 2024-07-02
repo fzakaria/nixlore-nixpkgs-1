@@ -1,27 +1,23 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/gdm: allow logging in via fingerprint
-Date: Tue, 02 Jul 2024 14:48:27 +0000
-Message-ID: <321591.rc1662681673@nixpkgs.nixlore.dev>
-In-Reply-To: <321591.patch.9d41fe6fcc4d@nixpkgs.nixlore.dev>
-References: <321591@nixpkgs.nixlore.dev> <321591.patch.9d41fe6fcc4d@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jul 2024 14:52:07 +0000
+Message-ID: <321591.c2203428411@nixpkgs.nixlore.dev>
+In-Reply-To: <321591@nixpkgs.nixlore.dev>
+References: <321591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321591#discussion_r1662681673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321591#issuecomment-2203428411
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
-> @@ -321,6 +321,22 @@ in
-> [...]
->  
-> +      login.fprintAuth = mkIf config.services.fprintd.enable false;
-> +      gdm-fingerprint.text = mkIf config.services.fprintd.enable ''
-> +        auth       required                    pam_shells.so
-> +        auth       requisite                   pam_nologin.so
-> +        auth       requisite                   pam_faillock.so      preauth
-> +        auth       required                    ${pkgs.fprintd}/lib/security/pam_fprintd.so
-> +        auth       optional                    pam_permit.so
+> Could be related to
+> 
+> https://github.com/NixOS/nixpkgs/blob/09b3443ecb2c6a897a867ab421ba8234b939d6e3/nixos/modules/services/x11/display-managers/gdm.nix#L324
+>
+> , could you mkForce it to true and tell us the result?
 
-I started looking into pam two weeks ago and according to my current understanding, this line does not do anything.
+I do not think that is desirable.
+
+Not exactly sure what would happen but at best, I would expect it to lead to the same behaviour as before (user is not prompted for password until fingerprint auth fails). And at worst, two pam modules would ask for the fingerprint at the same time, which sounds like a fun way to get new bugs.

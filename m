@@ -1,27 +1,33 @@
-From: "jakuberich" <jakuberich@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: SuperChic
-Date: Tue, 02 Jul 2024 14:23:17 +0000
-Message-ID: <324062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.testcontainers: 4.7.0 -> 4.7.1
+Date: Tue, 02 Jul 2024 14:27:40 +0000
+Message-ID: <324061.c2203370462@nixpkgs.nixlore.dev>
+In-Reply-To: <324061@nixpkgs.nixlore.dev>
+References: <324061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324062
-X-GitHub-Login: jakuberich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324061#issuecomment-2203370462
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-MC event generator for central exclusive production
+Result of `nixpkgs-review pr 324061` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-SuperChic is a Fortran based Monte Carlo event generator for central exclusive and semi– exclusive production at parton level, for a range of Standard Model final states. User–defined histograms may be output, as well as unweighted events in LHE and HepMC formats. Since version 5.0 a full test suite has been implemented to check the running and showering of all available processes. By default the program makes use of the LHAPDF library, but otherwise the code is completely stand–alone. 
+  4 packages marked as broken and skipped:
 
-**Metadata**
+- python311Packages.apache-beam
+- python311Packages.apache-beam.dist
+- python312Packages.apache-beam
+- python312Packages.apache-beam.dist
 
-* homepage URL: https://github.com/LucianHL/SuperChic
-* source URL: https://github.com/LucianHL/SuperChic
-* license: GLP 3.0
-* platforms: unix
+  8 packages built:
 
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/324062
+- python311Packages.aio-pika
+- python311Packages.aio-pika.dist
+- python311Packages.testcontainers
+- python311Packages.testcontainers.dist
+- python312Packages.aio-pika
+- python312Packages.aio-pika.dist
+- python312Packages.testcontainers
+- python312Packages.testcontainers.dist

@@ -1,43 +1,49 @@
 From: "Florian Sesser" <florian@leastauthority.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] preCloneScript is now preGetSourcesScript
-Date: Tue, 02 Jul 2024 14:51:44 +0000
-Message-ID: <324066.patch.42a2c268f671@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Gitlab-Runner: Add `--post-get-sources-script`
+Date: Tue, 02 Jul 2024 14:51:45 +0000
+Message-ID: <324066.patch.828eb8c57456@nixpkgs.nixlore.dev>
 In-Reply-To: <324066@nixpkgs.nixlore.dev>
 References: <324066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324066/commits/42a2c268f67186d0e06ff5fd09e98e02e2feb359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324066/commits/828eb8c57456ae7e47c01a63ee21c248b982910d
 X-GitHub-Login: hacklschorsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The --pre-clone-script service configuration has been deprecated (https://docs.gitlab.com/ee/update/deprecations.html#deprecation-and-planned-removal-for-ci_pre_clone_script-variable-on-gitlab-saas) and replaced by --pre-get-sources-script (https://about.gitlab.com/blog/2023/03/27/changes-to-the-preclonescript/).
+`--post-get-sources-script` has been added a while ago.  This
+makes it available via the nix configuration.
+
+See https://about.gitlab.com/blog/2023/03/27/changes-to-the-preclonescript/
 ---
- .../services/continuous-integration/gitlab-runner.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../services/continuous-integration/gitlab-runner.nix    | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/nixos/modules/services/continuous-integration/gitlab-runner.nix b/nixos/modules/services/continuous-integration/gitlab-runner.nix
-index 1771ca0b980b..6a38f955c684 100644
+index 6a38f955c684..c603aff38038 100644
 --- a/nixos/modules/services/continuous-integration/gitlab-runner.nix
 +++ b/nixos/modules/services/continuous-integration/gitlab-runner.nix
-@@ -137,8 +137,8 @@ let
-             "--builds-dir ${service.buildsDir}"
-             ++ optional (service.cloneUrl != null)
+@@ -139,6 +139,8 @@ let
              "--clone-url ${service.cloneUrl}"
--            ++ optional (service.preCloneScript != null)
--            "--pre-clone-script ${service.preCloneScript}"
-+            ++ optional (service.preGetSourcesScript != null)
-+            "--pre-get-sources-script ${service.preGetSourcesScript}"
+             ++ optional (service.preGetSourcesScript != null)
+             "--pre-get-sources-script ${service.preGetSourcesScript}"
++            ++ optional (service.postGetSourcesScript != null)
++            "--post-get-sources-script ${service.postGetSourcesScript}"
              ++ optional (service.preBuildScript != null)
              "--pre-build-script ${service.preBuildScript}"
              ++ optional (service.postBuildScript != null)
-@@ -495,7 +495,7 @@ in {
-               Whitelist allowed services.
+@@ -502,6 +504,13 @@ in {
+               Runner-specific command script executed before code is pulled.
              '';
            };
--          preCloneScript = mkOption {
-+          preGetSourcesScript = mkOption {
++          postGetSourcesScript = mkOption {
++            type = types.nullOr types.path;
++            default = null;
++            description = ''
++              Runner-specific command script executed after code is pulled.
++            '';
++          };
+           preBuildScript = mkOption {
              type = types.nullOr types.path;
              default = null;
-             description = ''

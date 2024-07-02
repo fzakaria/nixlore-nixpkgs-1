@@ -1,31 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] immich: init at 1.115.0; nixos/immich: init module
-Date: Tue, 02 Jul 2024 22:02:58 +0000
-Message-ID: <324127.rc1663216048@nixpkgs.nixlore.dev>
-In-Reply-To: <324127.rc1663089680@nixpkgs.nixlore.dev>
-References: <324127@nixpkgs.nixlore.dev> <324127.rc1663089680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fedifetcher: 7.1.1 -> 7.1.4
+Date: Tue, 02 Jul 2024 22:03:25 +0000
+Message-ID: <324140.merged.1719957805@nixpkgs.nixlore.dev>
+In-Reply-To: <324140@nixpkgs.nixlore.dev>
+References: <324140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#discussion_r1663216048
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324140
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
-> @@ -0,0 +1,241 @@
-> [...]
-> +  # so we have to extract it from the container
-> +  geodata = runCommand "immich-geodata" {
-> +    outputHash = sources.geodata_hash;
-> +    outputHashMode = "recursive";
-> +  } ''
-> +    mkdir $out
-> +    echo "Downloading immich container image"
-> +    ${crane}/bin/crane export ghcr.io/immich-app/base-server-prod:${sources.container_tag} - \
-
-We will have to find a stable mirror for these.
-
-If push comes to shove, the internet archive could be used here as it shouldn't receive many requests for this in total (hydra.nixos.org + maybe a handful of independent builders).
-
-Please also note that these have a different license to Immich (CC-BY-4.0) and that needs to be reflected in the drv.
+Merged into master as d87166f9ea1a714bd2a0fbd88e159bd23769a9d4.

@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] trayscale: 0.12.4 -> 0.12.5
-Date: Tue, 02 Jul 2024 03:04:39 +0000
-Message-ID: <323940.patch.be65c34b8b49@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] trayscale: fix changelog url
+Date: Tue, 02 Jul 2024 03:04:40 +0000
+Message-ID: <323940.patch.8ae38019cfe4@nixpkgs.nixlore.dev>
 In-Reply-To: <323940@nixpkgs.nixlore.dev>
 References: <323940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323940/commits/be65c34b8b49189ce8f36b2ad76b7af4e9d86eec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323940/commits/8ae38019cfe469db2ffd57d801e3ae5acc380e1a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/trayscale/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/trayscale/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/trayscale/default.nix b/pkgs/applications/networking/trayscale/default.nix
-index d6f2f2ef0447..e09a6aa90698 100644
+index e09a6aa90698..e51d11b07bf5 100644
 --- a/pkgs/applications/networking/trayscale/default.nix
 +++ b/pkgs/applications/networking/trayscale/default.nix
-@@ -11,16 +11,16 @@
+@@ -46,7 +46,7 @@ buildGoModule rec {
+   '';
  
- buildGoModule rec {
-   pname = "trayscale";
--  version = "0.12.4";
-+  version = "0.12.5";
- 
-   src = fetchFromGitHub {
-     owner = "DeedleFake";
-     repo = "trayscale";
-     rev = "v${version}";
--    hash = "sha256-quy1maeC1ebVzMvN+JzKf8AmMbipju9vvdTU03SyNnc=";
-+    hash = "sha256-EwfICUKlDnlkD1vxR1jpNybvUG4mOHfRRgk8VB9T+hs=";
-   };
- 
--  vendorHash = "sha256-lGjJLqEGBFd2aYm82xrDfLK90Mcrhb7bMtXSNZpp/bM=";
-+  vendorHash = "sha256-lEGFOBR0d8IfqBYdrC8awRhGcPqt0y4oOWU+xu4ClfE=";
- 
-   subPackages = [ "cmd/trayscale" ];
- 
+   meta = with lib; {
+-    changelog = "https://github.com/DeedleFake/trayscale/releases/tag/${version}";
++    changelog = "https://github.com/DeedleFake/trayscale/releases/tag/${src.rev}";
+     description = "Unofficial GUI wrapper around the Tailscale CLI client";
+     homepage = "https://github.com/DeedleFake/trayscale";
+     license = licenses.mit;

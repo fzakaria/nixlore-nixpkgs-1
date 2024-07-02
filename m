@@ -1,13 +1,13 @@
-From: "apraga" <apraga@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vep: init at 110
-Date: Mon, 01 Jul 2024 19:33:39 +0000
-Message-ID: <283317.rc1661463233@nixpkgs.nixlore.dev>
-In-Reply-To: <283317.rc1660412773@nixpkgs.nixlore.dev>
-References: <283317@nixpkgs.nixlore.dev> <283317.rc1660412773@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jul 2024 00:05:14 +0000
+Message-ID: <283317.rc1661650956@nixpkgs.nixlore.dev>
+In-Reply-To: <283317.rc1660412333@nixpkgs.nixlore.dev>
+References: <283317@nixpkgs.nixlore.dev> <283317.rc1660412333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283317#discussion_r1661463233
-X-GitHub-Login: apraga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283317#discussion_r1661650956
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ve/vep/package.nix b/pkgs/by-name/ve/vep/package.nix
 > @@ -0,0 +1,122 @@
 > [...]
-> +      perl Makefile.PL PREFIX=$out INSTALLDIRS=site
-> +    '';
-> +    # Test do not work -- wrong include path
-> +    doCheck = false;
-> +  };
+> +}:
 > +
-> +  # it contains compiled versions of certain key subroutines used in VEP
-> +  ensembl = ensemblGit "ensembl" "sha256-labyyqp+FRLIN9y4koePkX5fUls8HbCJlgYHUA0JR/0=";
+> +let
+> +  version = "110";
+> +  customInstallPhase = ''
+> +    mkdir -p $out/${perl.libPrefix}/${perl.version}/
+> +    tests=$(find modules/ -mindepth 1 -maxdepth 1 -type d | grep -v t)
+> +    cp -r $tests $out/${perl.libPrefix}/${perl.version}/
 
-That's weird. I've updated it but not sure why it changed (maybe github ?).
+:point_up:

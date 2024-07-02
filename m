@@ -1,56 +1,69 @@
-From: "liketechnik" <liketechnik@users.noreply.github.com>
+From: "Florian Warzecha" <liketechnik@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: remove liketechnik
-Date: Tue, 02 Jul 2024 16:58:00 +0000
-Message-ID: <324096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: remove liketechnik
+Date: Tue, 02 Jul 2024 16:58:01 +0000
+Message-ID: <324096.patch.531f6e9e6352@nixpkgs.nixlore.dev>
+In-Reply-To: <324096@nixpkgs.nixlore.dev>
+References: <324096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324096/commits/531f6e9e635285db9fa77675a629a4784d51ff45
 X-GitHub-Login: liketechnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My contributions were insignificant in the grand scheme of things anyway, but this was the last of many steps too far:
-https://discourse.nixos.org/t/nca-jonringer-joint-announcement/48231 https://web.archive.org/web/20240701165505/https://discourse.nixos.org/t/nca-jonringer-joint-announcement/48231
-
-pennea said it well in #323845.
-
-Closed PR(s): #292105
-
-That said, there are a lot of lovely people working on the broader Nix ecosystem. Let's hope that the technology lives on, and that there will be new places to participate in, *but outside of Nix*.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+My contributions were insignificant in the grand scheme of things anyway,
+but this was the last of many steps too far:
+https://discourse.nixos.org/t/nca-jonringer-joint-announcement/48231
+https://web.archive.org/web/20240701165505/https://discourse.nixos.org/t/nca-jonringer-joint-announcement/48231
 ---
+ maintainers/maintainer-list.nix              | 9 ---------
+ pkgs/by-name/wb/wb32-dfu-updater/package.nix | 2 +-
+ pkgs/tools/networking/vpn-slice/default.nix  | 2 +-
+ 3 files changed, 2 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324096
-base-commit: 8c5b5a7c6d458795858b8149c7205758dd5246e5
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 54eefb8d9bfe..0c5397fe18e9 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11431,15 +11431,6 @@
+     githubId = 3696783;
+     name = "Leroy Hopson";
+   };
+-  liketechnik = {
+-    name = "Florian Warzecha";
+-
+-    email = "liketechnik@disroot.org";
+-    github = "liketechnik";
+-    githubId = 24209689;
+-
+-    keys = [ { fingerprint = "92D8 A09D 03DD B774 AABD 53B9 E136 2F07 D750 DB5C"; } ];
+-  };
+   lilacious = {
+     email = "yuchenhe126@gmail.com";
+     github = "Lilacious";
+diff --git a/pkgs/by-name/wb/wb32-dfu-updater/package.nix b/pkgs/by-name/wb/wb32-dfu-updater/package.nix
+index 02498c4e520a..762a4eb8e891 100644
+--- a/pkgs/by-name/wb/wb32-dfu-updater/package.nix
++++ b/pkgs/by-name/wb/wb32-dfu-updater/package.nix
+@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+     homepage = "https://github.com/WestberryTech/wb32-dfu-updater";
+     license = licenses.asl20;
+-    maintainers = [ maintainers.liketechnik ];
++    maintainers = [ ];
+     mainProgram = "wb32-dfu-updater_cli";
+     platforms = platforms.all;
+   };
+diff --git a/pkgs/tools/networking/vpn-slice/default.nix b/pkgs/tools/networking/vpn-slice/default.nix
+index 0cde0170b78f..ce8b04c35fc7 100644
+--- a/pkgs/tools/networking/vpn-slice/default.nix
++++ b/pkgs/tools/networking/vpn-slice/default.nix
+@@ -43,6 +43,6 @@ buildPythonApplication rec {
+       "vpnc-script replacement for easy and secure split-tunnel VPN setup";
+     mainProgram = "vpn-slice";
+     license = licenses.gpl3;
+-    maintainers = with maintainers; [ liketechnik ];
++    maintainers = [ ];
+   };
+ }

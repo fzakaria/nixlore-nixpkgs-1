@@ -1,51 +1,47 @@
-From: "xeniarose" <xeniarose@users.noreply.github.com>
+From: "xenia" <xenia@awoo.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghidra{,-bin}: desktop file fixes
-Date: Tue, 02 Jul 2024 03:33:57 +0000
-Message-ID: <323943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghidra{,-bin}: desktop file fixes
+Date: Tue, 02 Jul 2024 03:33:58 +0000
+Message-ID: <323943.patch.a8476824ee08@nixpkgs.nixlore.dev>
+In-Reply-To: <323943@nixpkgs.nixlore.dev>
+References: <323943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323943/commits/a8476824ee0861a0fab1cc83f16f536dfab63981
 X-GitHub-Login: xeniarose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- **add StartupWMClass to allow the window manager to associate ghidra windows with the desktop file.** this was an issue i was encountering on KDE with wayland; the lack of StartupWMClass caused the icon theme to not be applied to the application icon, and the app startup animation kept playing for too long. this change resolves these minor issues
-
-- **copy `terminal = false` from `ghidra` to `ghidra-bin`.** i figured it would be a good idea to make sure both desktop files have the same options
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- add StartupWMClass to allow window manager to associate ghidra windows
+  with the desktop file
+- add `terminal = false` from ghidra into ghidra-bin
 ---
+ pkgs/tools/security/ghidra/build.nix   | 1 +
+ pkgs/tools/security/ghidra/default.nix | 2 ++
+ 2 files changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323943
-base-commit: 757480edbe7f737b452c8bd52bbbb3039588a221
+diff --git a/pkgs/tools/security/ghidra/build.nix b/pkgs/tools/security/ghidra/build.nix
+index 2a3bb65f8a79..3c739602514c 100644
+--- a/pkgs/tools/security/ghidra/build.nix
++++ b/pkgs/tools/security/ghidra/build.nix
+@@ -164,6 +164,7 @@ stdenv.mkDerivation (finalAttrs: {
+       genericName = "Ghidra Software Reverse Engineering Suite";
+       categories = [ "Development" ];
+       terminal = false;
++      startupWMClass = "ghidra-Ghidra";
+     })
+   ];
+ 
+diff --git a/pkgs/tools/security/ghidra/default.nix b/pkgs/tools/security/ghidra/default.nix
+index 2788fe15974e..fc9b4d2853dc 100644
+--- a/pkgs/tools/security/ghidra/default.nix
++++ b/pkgs/tools/security/ghidra/default.nix
+@@ -20,6 +20,8 @@ let
+     desktopName = "Ghidra";
+     genericName = "Ghidra Software Reverse Engineering Suite";
+     categories = [ "Development" ];
++    terminal = false;
++    startupWMClass = "ghidra-Ghidra";
+   };
+ 
+ in stdenv.mkDerivation rec {

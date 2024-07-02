@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: grafana broken on `{aarch64, x864_64}-darwin`
-Date: Tue, 02 Jul 2024 17:59:22 +0000
-Message-ID: <316954.closed.1719943162@nixpkgs.nixlore.dev>
-In-Reply-To: <316954@nixpkgs.nixlore.dev>
-References: <316954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] greetd.tuigreet: 0.9.0 -> 0.9.1
+Date: Tue, 02 Jul 2024 22:42:34 +0000
+Message-ID: <316660.c2204592699@nixpkgs.nixlore.dev>
+In-Reply-To: <316660@nixpkgs.nixlore.dev>
+References: <316660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316954
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316660#issuecomment-2204592699
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Done in #316702.

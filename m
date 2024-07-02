@@ -1,27 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] immich: init at 1.115.0; nixos/immich: init module
-Date: Tue, 02 Jul 2024 19:59:09 +0000
-Message-ID: <324127.rc1663090808@nixpkgs.nixlore.dev>
-In-Reply-To: <324127.patch.2900bc2f17e6@nixpkgs.nixlore.dev>
-References: <324127@nixpkgs.nixlore.dev> <324127.patch.2900bc2f17e6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdatachannel: 0.21.1 -> 0.21.2
+Date: Tue, 02 Jul 2024 19:59:16 +0000
+Message-ID: <324084.r2154744079@nixpkgs.nixlore.dev>
+In-Reply-To: <324084@nixpkgs.nixlore.dev>
+References: <324084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#discussion_r1663090808
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324084#pullrequestreview-2154744079
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
-> @@ -0,0 +1,241 @@
-> [...]
-> +, ffmpeg
-> +, imagemagick
-> +, libraw
-> +, vips
-> +, perl
-> +}:
-> +let
-> +  buildNpmPackage' = buildNpmPackage.override { inherit nodejs; };
+Approved.
 
-I didn't understand the motivation for this override
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

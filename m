@@ -1,19 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Error while creating a DigitalOcean image file
-Date: Tue, 02 Jul 2024 21:59:46 +0000
-Message-ID: <322588.c2204524544@nixpkgs.nixlore.dev>
-In-Reply-To: <322588@nixpkgs.nixlore.dev>
-References: <322588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openjdk: remove gnome_vfs & GConf
+Date: Tue, 02 Jul 2024 22:30:11 +0000
+Message-ID: <322599.merged.1719959411@nixpkgs.nixlore.dev>
+In-Reply-To: <322599@nixpkgs.nixlore.dev>
+References: <322599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322588#issuecomment-2204524544
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322599
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-great to hear that everything is working now
-
-presumably there was some commit that broke this but then eventually it got fixed
-
-are we good to close this issue now?
+Merged into staging as 7a329a89de14a28b1b5fc0d40b5c505aa9f31d04.

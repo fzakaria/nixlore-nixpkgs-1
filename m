@@ -1,27 +1,19 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "andrewhamon" <andrewhamon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fish-lsp: init at 1.0.7
-Date: Tue, 02 Jul 2024 01:46:25 +0000
-Message-ID: <320463.rc1661710419@nixpkgs.nixlore.dev>
-In-Reply-To: <320463.rc1643889185@nixpkgs.nixlore.dev>
-References: <320463@nixpkgs.nixlore.dev> <320463.rc1643889185@nixpkgs.nixlore.dev>
+Subject: Re: Nixpkgs eval time is increasing too fast
+Date: Tue, 02 Jul 2024 02:25:03 +0000
+Message-ID: <320528.c2201696637@nixpkgs.nixlore.dev>
+In-Reply-To: <320528@nixpkgs.nixlore.dev>
+References: <320528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320463#discussion_r1661710419
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320528#issuecomment-2201696637
+X-GitHub-Login: andrewhamon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/language-servers/fish-lsp/default.nix b/pkgs/development/tools/language-servers/fish-lsp/default.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +  fetchYarnDeps,
-> +  fixup-yarn-lock,
-> +  fetchFromGitHub,
-> +  yarn,
-> +  fish,
-> +  nodejs,
-> +}: let
-> +  version = "1.0.6";
+> Reduce the size of nixpkgs
 
-It looks like there's a 1.0.6 and a 1.0.7 tag now (https://github.com/ndonfris/fish-lsp/tags). Is there anything I can do to help move this forward?
+I just want to point out that, for darwin at least, there has seen substantial eval regressions even for a single package. I brought this up in matrix and was told that its probably because the bootstrapping chain getting longer.
+
+I'm sure that evaluation performance of all packages is very important for NixOS maintainers, but just want to add that even little people like me are feeling eval performance pain in narrower context, and that won't be fixed by removing unmaintained packages :)

@@ -1,15 +1,22 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove vigress8
-Date: Tue, 02 Jul 2024 08:31:24 +0000
-Message-ID: <323964.merged.1719909084@nixpkgs.nixlore.dev>
-In-Reply-To: <323964@nixpkgs.nixlore.dev>
-References: <323964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] scons: update to 4.7.0, drop all the old versions
+Date: Tue, 02 Jul 2024 08:31:27 +0000
+Message-ID: <323822.rc1662087216@nixpkgs.nixlore.dev>
+In-Reply-To: <323822.rc1661651792@nixpkgs.nixlore.dev>
+References: <323822@nixpkgs.nixlore.dev> <323822.rc1661651792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323964
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323822#discussion_r1662087216
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e689d1116660575bac669cbbe1cc05999bbd2f0f.
+> diff --git a/pkgs/development/tools/build-managers/scons/default.nix b/pkgs/development/tools/build-managers/scons/default.nix
+> @@ -1,28 +1,27 @@
+>  { lib, fetchFromGitHub, python3 }:
+> -
+> -let
+> +python3.pkgs.buildPythonApplication rec {
+
+And done

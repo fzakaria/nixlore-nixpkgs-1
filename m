@@ -1,15 +1,22 @@
-From: "Vasissualiyp" <Vasissualiyp@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmpi: init at 1.0.0
-Date: Tue, 02 Jul 2024 13:04:43 +0000
-Message-ID: <323875.c2203108163@nixpkgs.nixlore.dev>
-In-Reply-To: <323875@nixpkgs.nixlore.dev>
-References: <323875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: update on 2024-07-02
+Date: Tue, 02 Jul 2024 13:10:13 +0000
+Message-ID: <323990.rc1662488183@nixpkgs.nixlore.dev>
+In-Reply-To: <323990.rc1662225374@nixpkgs.nixlore.dev>
+References: <323990@nixpkgs.nixlore.dev> <323990.rc1662225374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323875#issuecomment-2203108163
-X-GitHub-Login: Vasissualiyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323990#discussion_r1662488183
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Force-pushed all requested changes, namely the version name adjustment and makeWrapper addition.
+> diff --git a/pkgs/applications/editors/vim/plugins/deprecated.json b/pkgs/applications/editors/vim/plugins/deprecated.json
+> @@ -12,7 +12,7 @@
+>          "new": "vim-fern"
+>      },
+>      "gina-vim": {
+> -        "date": "2024-06-19",
+
+I find the warning useful but it's strange that the date gets updated ?!

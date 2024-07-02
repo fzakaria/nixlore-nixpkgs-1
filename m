@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] python313: 3.13.0b2 -> 3.13.0b3
-Date: Tue, 02 Jul 2024 10:18:35 +0000
-Message-ID: <323308.merged.1719915515@nixpkgs.nixlore.dev>
-In-Reply-To: <323308@nixpkgs.nixlore.dev>
-References: <323308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cemu: 2.0-86 -> 2.0-88
+Date: Tue, 02 Jul 2024 10:38:23 +0000
+Message-ID: <323519.c2202697634@nixpkgs.nixlore.dev>
+In-Reply-To: <323519@nixpkgs.nixlore.dev>
+References: <323519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323308
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323519#issuecomment-2202697634
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as f5fa0cf49acd2fc87fc40d7143bae43cf728acbd.
+@NixOS/nixpkgs-merge-bot merge

@@ -1,98 +1,47 @@
-From: "euxane" <euxane.trangirard@pacien.net>
+From: "dav-wolff" <dav-wolff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gscan2pdf: 2.13.2 -> 2.13.3
-Date: Tue, 02 Jul 2024 16:49:52 +0000
-Message-ID: <324091.patch.d97992f9a74a@nixpkgs.nixlore.dev>
-In-Reply-To: <324091@nixpkgs.nixlore.dev>
-References: <324091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stylance-cli: 0.5.0 -> 0.5.1
+Date: Tue, 02 Jul 2024 16:50:56 +0000
+Message-ID: <324092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324091/commits/d97992f9a74aaf492627158366280ea3cfd2b52f
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324092
+X-GitHub-Login: dav-wolff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://sourceforge.net/p/gscan2pdf/code/ci/v2.13.3/tree/History
+## Description of changes
 
-GitHub: closes #292991 (gscan2pdf: can not open Edit->Preferences)
-(cherry picked from commit f4e6872fc133792c381f1712636ba73676d71a35)
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../graphics/gscan2pdf/default.nix            | 41 +++++++------------
- 1 file changed, 14 insertions(+), 27 deletions(-)
 
-diff --git a/pkgs/applications/graphics/gscan2pdf/default.nix b/pkgs/applications/graphics/gscan2pdf/default.nix
-index 0989c07d8a6f..85c56e8f8fea 100644
---- a/pkgs/applications/graphics/gscan2pdf/default.nix
-+++ b/pkgs/applications/graphics/gscan2pdf/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchurl, perlPackages, wrapGAppsHook3, fetchpatch,
-+{ lib, fetchurl, perlPackages, wrapGAppsHook3,
-   # libs
-   librsvg, sane-backends, sane-frontends,
-   # runtime dependencies
-@@ -10,20 +10,14 @@ with lib;
- 
- perlPackages.buildPerlPackage rec {
-   pname = "gscan2pdf";
--  version = "2.13.2";
-+  version = "2.13.3";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/gscan2pdf/gscan2pdf-${version}.tar.xz";
--    hash = "sha256-NGz6DUa7TdChpgwmD9pcGdvYr3R+Ft3jPPSJpybCW4Q=";
-+    hash = "sha256-QAs6fsQDe9+nKM/OAVZUHB034K72jHsKoA2LY2JQa8Y=";
-   };
- 
-   patches = [
--    # fixes warnings during tests. See https://sourceforge.net/p/gscan2pdf/bugs/421
--    (fetchpatch {
--      name = "0001-Remove-given-and-when-keywords-and-operator.patch";
--      url = "https://sourceforge.net/p/gscan2pdf/bugs/_discuss/thread/602a7cedfd/1ea4/attachment/0001-Remove-given-and-when-keywords-and-operator.patch";
--      hash = "sha256-JtrHUkfEKnDhWfEVdIdYVlr5b/xChTzsrrPmruLaJ5M=";
--    })
-     # fixes an error with utf8 file names. See https://sourceforge.net/p/gscan2pdf/bugs/400
-     ./image-utf8-fix.patch
-   ];
-@@ -113,18 +107,6 @@ perlPackages.buildPerlPackage rec {
-   ]);
- 
-   checkPhase = ''
--    # Temporarily disable a test failing after a patch imagemagick update.
--    # It might only due to the reporting and matching used in the test.
--    # See https://github.com/NixOS/nixpkgs/issues/223446
--    # See https://sourceforge.net/p/gscan2pdf/bugs/417/
--    #
--    #   Failed test 'valid TIFF created'
--    #   at t/131_save_tiff.t line 44.
--    #                   'test.tif TIFF 70x46 70x46+0+0 8-bit sRGB 10024B 0.000u 0:00.000
--    # '
--    #     doesn't match '(?^:test.tif TIFF 70x46 70x46\+0\+0 8-bit sRGB [7|9][.\d]+K?B)'
--    rm t/131_save_tiff.t
--
-     # Temporarily disable a dubiously failing test:
-     # t/169_import_scan.t ........................... 1/1
-     # #   Failed test 'variable-height scan imported with expected size'
-@@ -135,12 +117,17 @@ perlPackages.buildPerlPackage rec {
-     # t/169_import_scan.t ........................... Dubious, test returned 1 (wstat 256, 0x100)
-     rm t/169_import_scan.t
- 
--    # Disable a test which passes but reports an incorrect status
--    # t/0601_Dialog_Scan.t .......................... All 14 subtests passed
--    # t/0601_Dialog_Scan.t                        (Wstat: 139 Tests: 14 Failed: 0)
--    #   Non-zero wait status: 139
--    rm t/0601_Dialog_Scan.t
--
-+    # Disable a test failing because of a warning interfering with the pinned output
-+    # t/3722_user_defined.t ......................... 1/2
-+    #   Failed test 'user_defined caught error injected in queue'
-+    #   at t/3722_user_defined.t line 41.
-+    #          got: 'error
-+    # WARNING: The convert command is deprecated in IMv7, use "magick" instead of "convert" or "magick convert"'
-+    #     expected: 'error'
-+    # Looks like you failed 1 test of 2.
-+    rm t/3722_user_defined.t
-+
-+    export XDG_CACHE_HOME="$(mktemp -d)"
-     xvfb-run -s '-screen 0 800x600x24' \
-       make test
-   '';
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324092
+base-commit: 07b17c71da0cee39662b95e68921ecad844fa17d

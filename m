@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Isukiipko" <Isukiipko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openpgp-card-tools: 0.11.2 -> 0.11.3
+Subject: Re: Cant upgrade to unstable nixos
 Date: Tue, 02 Jul 2024 19:41:28 +0000
-Message-ID: <324074.merged.1719949288@nixpkgs.nixlore.dev>
-In-Reply-To: <324074@nixpkgs.nixlore.dev>
-References: <324074@nixpkgs.nixlore.dev>
+Message-ID: <324116.c2204222963@nixpkgs.nixlore.dev>
+In-Reply-To: <324116@nixpkgs.nixlore.dev>
+References: <324116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324074
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324116#issuecomment-2204222963
+X-GitHub-Login: Isukiipko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 227b2f3feee3494a33168840581e052d62067e00.
+i did do nixos-rebuild with sudo, i just forgot to add it there, for some reason, anyways, i did update the channels, and i even deleted the mindustry pkg, still, 
+![image](https://github.com/NixOS/nixpkgs/assets/173860581/2c4ddec3-1df3-4455-be40-c96aa7d3fcb8)
+this error keeps happening whenever i rebuild config/try to upgrade

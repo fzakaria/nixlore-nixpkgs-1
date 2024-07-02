@@ -1,39 +1,27 @@
-From: "Marie Ramlow" <me@nycode.dev>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gaugePlugins.dotnet: add missing dependency on libgcc
-Date: Tue, 02 Jul 2024 09:31:56 +0000
-Message-ID: <323988.patch.49626e8c943f@nixpkgs.nixlore.dev>
-In-Reply-To: <323988@nixpkgs.nixlore.dev>
-References: <323988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typstwriter: init at 0.1
+Date: Tue, 02 Jul 2024 09:36:04 +0000
+Message-ID: <323987.rc1662202746@nixpkgs.nixlore.dev>
+In-Reply-To: <323987.patch.ff4904b7a7af@nixpkgs.nixlore.dev>
+References: <323987@nixpkgs.nixlore.dev> <323987.patch.ff4904b7a7af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323988/commits/49626e8c943f4d40063af98a37445e2526ef13dd
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323987#discussion_r1662202746
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/gauge/plugins/dotnet/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/by-name/ty/typstwriter/package.nix b/pkgs/by-name/ty/typstwriter/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    owner = "Bzero";
+> +    repo = "typstwriter";
+> +    rev = "V${version}";
+> +    hash = "sha256-xgBBZTViMzYgxaYb24druUwLqVWdf9utCETC+goLqYk=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    python3.pkgs.flit-core
 
-diff --git a/pkgs/development/tools/gauge/plugins/dotnet/default.nix b/pkgs/development/tools/gauge/plugins/dotnet/default.nix
-index 7cf99f2e7b4f..2b79004073ec 100644
---- a/pkgs/development/tools/gauge/plugins/dotnet/default.nix
-+++ b/pkgs/development/tools/gauge/plugins/dotnet/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , makeGaugePlugin
- , gauge-unwrapped
-+, stdenv
- }:
- 
- makeGaugePlugin {
-@@ -11,6 +12,8 @@ makeGaugePlugin {
-   releasePrefix = "gauge-dotnet-";
-   isCrossArch = true;
- 
-+  buildInputs = [ stdenv.cc.cc.lib ];
-+
-   meta = {
-     description = "Gauge plugin that lets you write tests in C#";
-     homepage = "https://github.com/getgauge/gauge-dotnet/";
+This might belong to `build-system`.

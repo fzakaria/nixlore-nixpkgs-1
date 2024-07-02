@@ -1,15 +1,33 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] application-title-bar: refactor + package improvement
-Date: Tue, 02 Jul 2024 16:34:51 +0000
-Message-ID: <323848.merged.1719938091@nixpkgs.nixlore.dev>
-In-Reply-To: <323848@nixpkgs.nixlore.dev>
-References: <323848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phraze: init at 0.3.11
+Date: Tue, 02 Jul 2024 16:38:52 +0000
+Message-ID: <323762.rc1662850433@nixpkgs.nixlore.dev>
+In-Reply-To: <323762.patch.f2c901e29480@nixpkgs.nixlore.dev>
+References: <323762@nixpkgs.nixlore.dev> <323762.patch.f2c901e29480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323762#discussion_r1662850433
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86b00a3422fc5a58d9d87965b87e8de766bad1d0.
+> diff --git a/pkgs/by-name/ph/phraze/package.nix b/pkgs/by-name/ph/phraze/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "sts10";
+> +    repo = "phraze";
+> +    rev = "v${version}";
+> +    hash = "sha256-Kg3s5iNQajGFT1+YJFdCvq6UoFJS/YDfhdAOp6xV8w4=";
+> +  };
+> +
+
+Consider enabling tests, they seem reasonable.
+
+```suggestion
+
+  doCheck = true;
+
+```

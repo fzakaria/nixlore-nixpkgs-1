@@ -1,19 +1,17 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quarto: 1.4.557 -> 1.5.53
-Date: Tue, 02 Jul 2024 13:02:14 +0000
-Message-ID: <323970.r2153739501@nixpkgs.nixlore.dev>
-In-Reply-To: <323970@nixpkgs.nixlore.dev>
-References: <323970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 24.6.3 -> 24.7.0
+Date: Tue, 02 Jul 2024 13:03:55 +0000
+Message-ID: <323932.r2153743591@nixpkgs.nixlore.dev>
+In-Reply-To: <323932@nixpkgs.nixlore.dev>
+References: <323932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323970#pullrequestreview-2153739501
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323932#pullrequestreview-2153743591
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-tested, working, LGTM!
-
-Reviewed-by: b-rodrigues <b-rodrigues@users.noreply.github.com>
+Reviewed-by: totoroot <totoroot@users.noreply.github.com>

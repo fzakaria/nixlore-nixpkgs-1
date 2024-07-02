@@ -1,27 +1,26 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] got: add withSsh flag and defaultEditor parameter
-Date: Tue, 02 Jul 2024 20:07:50 +0000
-Message-ID: <322600.rc1663101472@nixpkgs.nixlore.dev>
-In-Reply-To: <322600.rc1662791713@nixpkgs.nixlore.dev>
-References: <322600@nixpkgs.nixlore.dev> <322600.rc1662791713@nixpkgs.nixlore.dev>
+Subject: Re: Error while creating a DigitalOcean image file
+Date: Tue, 02 Jul 2024 20:10:07 +0000
+Message-ID: <322588.c2204299565@nixpkgs.nixlore.dev>
+In-Reply-To: <322588@nixpkgs.nixlore.dev>
+References: <322588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322600#discussion_r1663101472
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322588#issuecomment-2204299565
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/got/package.nix b/pkgs/by-name/go/got/package.nix
-> @@ -37,7 +41,15 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +  lib.optionals (defaultEditor != null) [
-> +    ''-DGOT_DEFAULT_EDITOR="${lib.getExe defaultEditor}"''
-> +  ] ++ lib.optionals withSsh [
-> +    ''-DGOT_DIAL_PATH_SSH="${lib.getExe openssh}"''
-> +    ''-DGOT_TAG_PATH_SSH_KEYGEN="${lib.getExe' openssh "ssh-keygen"}"''
-> +  ] ++ lib.optionals stdenv.isLinux [
-> +    ''-DGOT_TAG_PATH_SIGNIFY="${lib.getExe signify}"''
-> +  ] ++ lib.optionals stdenv.isDarwin [
+tried on 4c547b66635455ad061d4beecaf1805810dc0428 and could not reproduce via `nix repl -f ~/nixpkgs`:
+```
+nix-repl> config = { imports = [ ./nixos/modules/virtualisation/digital-ocean-image.nix ]; }
 
-It was considered a "neutral" check (indicated by a grey square), which doesn't fail the CI but is still reflective of a build failure. I don't know what conditions result in a "neutral" check rather than an explicitly "failed" check.
+nix-repl> :b (pkgs.nixos config).digitalOceanImage
+trace: warning: system.stateVersion is not set, defaulting to 24.11. Read why this matters on https://nixos.org/manual/nixos/stable/options.html#opt-system.stateVersion.
+
+This derivation produced the following outputs:
+  out -> /nix/store/m9gi9w2ss7g5k3jl3bwcgzcfmvwf7saf-digital-ocean-image
+```
+
+@bratfizyk what commit of `nixpkgs` are you trying this on?

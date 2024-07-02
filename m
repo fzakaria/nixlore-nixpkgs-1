@@ -1,15 +1,17 @@
-From: "florian-sanders-cc" <florian-sanders-cc@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clever-tools: 3.7.0 -> 3.8.0
-Date: Tue, 02 Jul 2024 07:22:30 +0000
-Message-ID: <323905.c2202153855@nixpkgs.nixlore.dev>
-In-Reply-To: <323905@nixpkgs.nixlore.dev>
-References: <323905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-ci-local: 4.51.0 -> 4.52.0
+Date: Tue, 02 Jul 2024 07:27:36 +0000
+Message-ID: <323959.r2152927804@nixpkgs.nixlore.dev>
+In-Reply-To: <323959@nixpkgs.nixlore.dev>
+References: <323959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323905#issuecomment-2202153855
-X-GitHub-Login: florian-sanders-cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323959#pullrequestreview-2152927804
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Approved.
+
+Reviewed-by: pineapplehunter <pineapplehunter@users.noreply.github.com>

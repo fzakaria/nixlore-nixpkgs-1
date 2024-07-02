@@ -1,25 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams-for-linux: add darwin support
-Date: Mon, 01 Jul 2024 07:08:46 +0000
-Message-ID: <313973.rc1660572168@nixpkgs.nixlore.dev>
-In-Reply-To: <313973.patch.b14eba68e5ef@nixpkgs.nixlore.dev>
-References: <313973@nixpkgs.nixlore.dev> <313973.patch.b14eba68e5ef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-rs: 0.12.4 -> 0.12.6
+Date: Tue, 02 Jul 2024 00:27:21 +0000
+Message-ID: <313744.closed.1719880041@nixpkgs.nixlore.dev>
+In-Reply-To: <313744@nixpkgs.nixlore.dev>
+References: <313744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313973#discussion_r1660572168
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313744
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix b/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
-> @@ -48,9 +61,13 @@ stdenv.mkDerivation (finalAttrs: {
->    buildPhase = ''
->      runHook preBuild
->  
-> +    # darwin needs a writable electron directory
-> +    cp -r ${electronDist} electron-dist
-> +    chmod -R u+w electron-dist
-> +
-
-This too.
+Closed without merging.

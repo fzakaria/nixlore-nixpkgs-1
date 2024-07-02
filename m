@@ -1,53 +1,103 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yaml-language-server: drop dev dependencies to reduce closure size
-Date: Tue, 02 Jul 2024 21:46:00 +0000
-Message-ID: <324160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yaml-language-server: drop dev dependencies to reduce closure size
+Date: Tue, 02 Jul 2024 21:46:01 +0000
+Message-ID: <324160.patch.0d0a4786260f@nixpkgs.nixlore.dev>
+In-Reply-To: <324160@nixpkgs.nixlore.dev>
+References: <324160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324160/commits/0d0a4786260ff52e08d428905bcb49e7c877eee8
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
 
  ➜ nix path-info -hS ./result-before
 /nix/store/ghv9p5gvafyma394gxacv8jjazy9k0ia-yaml-language-server-1.15.0  439.6 MiB
 
  ➜ nix path-info -hS ./result-after
 /nix/store/lsxjzg66pcz4g8lrc9a5zyzbc0pf28yp-yaml-language-server-1.15.0  181.2 MiB
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../yaml-language-server/default.nix          | 49 ++++++++++++++++---
+ 1 file changed, 43 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324160
-base-commit: d387fafe2f7b6545c3b30a7cfbde9c2f2b17584c
+diff --git a/pkgs/development/tools/language-servers/yaml-language-server/default.nix b/pkgs/development/tools/language-servers/yaml-language-server/default.nix
+index 90aae9d0d82b..585ea255ef7d 100644
+--- a/pkgs/development/tools/language-servers/yaml-language-server/default.nix
++++ b/pkgs/development/tools/language-servers/yaml-language-server/default.nix
+@@ -1,10 +1,14 @@
+ { lib
+-, mkYarnPackage
+-, fetchYarnDeps
+ , fetchFromGitHub
++, fetchYarnDeps
++, fixup-yarn-lock
++, makeWrapper
++, nodejs
++, stdenv
++, yarn
+ }:
+ 
+-mkYarnPackage rec {
++stdenv.mkDerivation rec {
+   pname = "yaml-language-server";
+   version = "1.15.0";
+ 
+@@ -15,21 +19,54 @@ mkYarnPackage rec {
+     hash = "sha256-Y3Q/y9UIiy7US8Jl4vxT0Pfw8h3hiXK+Cu9TEQHyAaA=";
+   };
+ 
+-  packageJSON = ./package.json;
+   offlineCache = fetchYarnDeps {
+     yarnLock = "${src}/yarn.lock";
+     hash = "sha256-zHcxZ4VU6CGux72Nsy0foU4gFshK1wO/LTfnwOoirmg=";
+   };
+ 
++  nativeBuildInputs = [
++    makeWrapper
++    fixup-yarn-lock
++    yarn
++  ];
++
++  buildInputs = [
++    nodejs
++  ];
++
++  configurePhase = ''
++    runHook preConfigure
++
++    export HOME=$(mktemp -d)
++    yarn config --offline set yarn-offline-mirror "$offlineCache"
++    fixup-yarn-lock yarn.lock
++    yarn --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive install
++    patchShebangs node_modules
++
++    runHook postConfigure
++  '';
++
+   buildPhase = ''
+     runHook preBuild
+ 
+-    export HOME=$(mktemp -d)
+-    yarn --offline build
++    yarn --offline compile
++    yarn --offline build:libs
+ 
+     runHook postBuild
+   '';
+ 
++  installPhase = ''
++    runHook preInstall
++
++    yarn --offline --production install
++
++    mkdir -p $out/bin $out/lib/node_modules/yaml-language-server
++    cp -r . $out/lib/node_modules/yaml-language-server
++    ln -s $out/lib/node_modules/yaml-language-server/bin/yaml-language-server $out/bin/
++
++    runHook postInstall
++  '';
++
+   meta = {
+     changelog = "https://github.com/redhat-developer/yaml-language-server/blob/${src.rev}/CHANGELOG.md";
+     description = "Language Server for YAML Files";

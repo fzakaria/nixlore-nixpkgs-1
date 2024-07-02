@@ -1,55 +1,30 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "thomasjm" <tom@codedown.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Julia 1.10 fixes
-Date: Tue, 02 Jul 2024 10:42:19 +0000
-Message-ID: <324003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] julia.withPackages: add a comment about Git usage
+Date: Tue, 02 Jul 2024 10:42:20 +0000
+Message-ID: <324003.patch.9a582b1334c3@nixpkgs.nixlore.dev>
+In-Reply-To: <324003@nixpkgs.nixlore.dev>
+References: <324003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324003/commits/9a582b1334c34497415094b5bfbabf3d6dc7210a
 X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This fixes the problems with Julia 1.10 and closes #319149. I also bumped the registry.
-
-I ran the tests on the top 1000 most popular packages (on a branch with this plus my other PR I'm about to open), with these  results:
-
-* Julia 1.9: 98.6% tests passing
-* Julia 1.10: 99.2% tests passing
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-
 ---
+ pkgs/development/julia-modules/depot.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324003
-base-commit: 3ccc422e157000b1d6cd589662d71c06a76cba0f
+diff --git a/pkgs/development/julia-modules/depot.nix b/pkgs/development/julia-modules/depot.nix
+index c2189ebaf94c..017bc19acd50 100644
+--- a/pkgs/development/julia-modules/depot.nix
++++ b/pkgs/development/julia-modules/depot.nix
+@@ -56,6 +56,7 @@ runCommand "julia-depot" {
+   # See https://github.com/NixOS/nixpkgs/issues/315890
+   git config --global --add safe.directory '*'
+ 
++  # Tell Julia to use the Git binary we provide, rather than internal libgit2.
+   export JULIA_PKG_USE_CLI_GIT="true"
+ 
+   # At time of writing, this appears to be the only way to turn precompiling's

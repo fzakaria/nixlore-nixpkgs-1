@@ -1,58 +1,48 @@
-From: "BloodStainedCrow" <BloodStainedCrow@users.noreply.github.com>
+From: "AMS21" <AMS21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: services.uptime-kuma.settings.DATA_DIR is not defined as default value
-Date: Tue, 02 Jul 2024 17:38:17 +0000
-Message-ID: <324105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cmake: 3.29.6 -> 3.30.0
+Date: Tue, 02 Jul 2024 17:38:32 +0000
+Message-ID: <324106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324105
-X-GitHub-Login: BloodStainedCrow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324106
+X-GitHub-Login: AMS21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Setting a value for DATA_DIR results in `The option 'services.uptime-kuma.settings.DATA_DIR' has conflicting definition values`
+## Description of changes
+https://cmake.org/cmake/help/latest/release/3.30.html
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Add `services.uptime-kuma = {
-    enable = true;
-    settings = {
-      DATA_DIR = "/mnt/tank/uptime-kuma/data";
-    };
-  };` to your configuration.nix
+## Things done
 
-### Expected behavior
-The default value of `/var/lib/uptime-kuma/` gets overwritten by `/mnt/tank/uptime-kuma/data`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Screenshots
-![image](https://github.com/NixOS/nixpkgs/assets/23032812/57c9c32c-2e9b-4420-97aa-2e8eeb885749)
-
-### Additional context
-This is a result of the defualt value for DATA_DIR not being labeled as `mkDefault` in [it's definition](https://github.com/NixOS/nixpkgs/blame/d032c1a6dfad4eedec7e35e91986becc699d7d69/nixos/modules/services/monitoring/uptime-kuma.nix#L39)
-
-### Notify maintainers
-
-@JulienMalka
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.84, NixOS, 24.05 (Uakari), 24.05.20240701.d032c1a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.4`
- - channels(root): `"nixos-24.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/324105
+GitHub: https://github.com/NixOS/nixpkgs/pull/324106
+base-commit: 8f41c75f0f9de7edbe6fe763f0c2f749a323ef63

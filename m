@@ -1,19 +1,21 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cfdyndns: 0.2.0 -> 0.2.1
-Date: Tue, 02 Jul 2024 20:43:25 +0000
-Message-ID: <324134.r2154839679@nixpkgs.nixlore.dev>
-In-Reply-To: <324134@nixpkgs.nixlore.dev>
-References: <324134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mealie: fix Darwin builds
+Date: Tue, 02 Jul 2024 20:44:11 +0000
+Message-ID: <324137.r2154840765@nixpkgs.nixlore.dev>
+In-Reply-To: <324137@nixpkgs.nixlore.dev>
+References: <324137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324134#pullrequestreview-2154839679
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324137#pullrequestreview-2154840765
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Diff looks good, skimmed through https://github.com/nrdxp/cfdyndns/compare/v0.2.0...v0.2.1.
+Thanks for addressing this, @malob, much appreciated.
 
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+Out of personal interest: What would need to happen in order to support clang > 15?
+
+Reviewed-by: afh <afh@users.noreply.github.com>

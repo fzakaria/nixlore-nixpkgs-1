@@ -1,73 +1,68 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] osgqt: init at 3.5.7
-Date: Tue, 02 Jul 2024 12:29:24 +0000
-Message-ID: <324018.patch.c8e3b7cf2d77@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] qgv: init at 1.3.5
+Date: Tue, 02 Jul 2024 12:29:25 +0000
+Message-ID: <324018.patch.92e27aee5ff2@nixpkgs.nixlore.dev>
 In-Reply-To: <324018@nixpkgs.nixlore.dev>
 References: <324018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324018/commits/c8e3b7cf2d77dd09010560300c1243fe4e0f9d9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324018/commits/92e27aee5ff2922d28521caa20fcfc574f065795
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/os/osgqt/package.nix | 49 +++++++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/os/osgqt/package.nix
+ pkgs/by-name/qg/qgv/package.nix | 44 +++++++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/qg/qgv/package.nix
 
-diff --git a/pkgs/by-name/os/osgqt/package.nix b/pkgs/by-name/os/osgqt/package.nix
+diff --git a/pkgs/by-name/qg/qgv/package.nix b/pkgs/by-name/qg/qgv/package.nix
 new file mode 100644
-index 000000000000..12e88648edd8
+index 000000000000..d9ab3c7fc437
 --- /dev/null
-+++ b/pkgs/by-name/os/osgqt/package.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/by-name/qg/qgv/package.nix
+@@ -0,0 +1,44 @@
 +{
 +  cmake,
 +  fetchFromGitHub,
++  graphviz,
++  jrl-cmakemodules,
 +  lib,
 +  libsForQt5,
-+  openscenegraph,
 +  stdenv,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "osgQt";
-+  version = "3.5.7";
++  pname = "qgv";
++  version = "1.3.5";
 +
 +  src = fetchFromGitHub {
-+    owner = "openscenegraph";
-+    repo = "osgQt";
-+    rev = finalAttrs.version;
-+    hash = "sha256-iUeIqRDlcAHdKXWAi4WhEaOCxa7ZivQw0K5E7ccEKnM=";
++    owner = "gepetto";
++    repo = "qgv";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-NUMCVqXw7euwxm4vISU8qYFfvV5HbAJsj/IjyxEjCPw=";
 +  };
 +
-+  buildInputs = [ libsForQt5.qtbase ];
++  buildInputs = [
++    libsForQt5.qtbase
++    libsForQt5.qttools
++  ];
 +
 +  nativeBuildInputs = [
 +    cmake
 +    libsForQt5.wrapQtAppsHook
 +  ];
 +
-+  propagatedBuildInputs = [ openscenegraph ];
-+
-+  cmakeFlags = [
-+    "-DDESIRED_QT_VERSION=5"
-+    "-DOpenGL_GL_PREFERENCE=GLVND"
++  propagatedBuildInputs = [
++    graphviz
++    jrl-cmakemodules
 +  ];
 +
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt --replace-fail \
-+      "FIND_PACKAGE(Qt5Widgets REQUIRED)" \
-+      "FIND_PACKAGE(Qt5Widgets REQUIRED)
-+       FIND_PACKAGE(Qt5OpenGL REQUIRED)"
-+  '';
-+
 +  meta = {
-+    description = "Qt bindings for OpenSceneGraph";
-+    homepage = "https://github.com/openscenegraph/osgQt";
-+    license = "OpenSceneGraph Public License - free LGPL-based license";
++    description = "Interactive Qt graphViz display";
++    homepage = "https://github.com/gepetto/qgv";
++    license = lib.licenses.lgpl3Only;
 +    maintainers = [ lib.maintainers.nim65s ];
 +    platforms = lib.platforms.unix;
 +  };

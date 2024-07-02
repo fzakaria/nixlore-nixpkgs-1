@@ -1,15 +1,17 @@
-From: "purepani" <purepani@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cant upgrade to unstable nixos
-Date: Tue, 02 Jul 2024 19:50:57 +0000
-Message-ID: <324116.c2204261882@nixpkgs.nixlore.dev>
-In-Reply-To: <324116@nixpkgs.nixlore.dev>
-References: <324116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/team-list: add piotrkwiecinski to php team
+Date: Tue, 02 Jul 2024 19:54:01 +0000
+Message-ID: <324131.c2204271418@nixpkgs.nixlore.dev>
+In-Reply-To: <324131@nixpkgs.nixlore.dev>
+References: <324131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324116#issuecomment-2204261882
-X-GitHub-Login: purepani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324131#issuecomment-2204271418
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mindustry should be fixed in the nixos-unstable channel now if you want to readd it.
+hi @piotrkwiecinski :wave:
+
+are you able to tell us a bit about your motivation to join the `php` team, plans, etc...? thank you!

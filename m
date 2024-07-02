@@ -1,40 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Airradda" <Airradda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mandown: 0.1.3 -> 0.1.4
-Date: Tue, 02 Jul 2024 00:41:51 +0000
-Message-ID: <323909.patch.1388a040d22c@nixpkgs.nixlore.dev>
-In-Reply-To: <323909@nixpkgs.nixlore.dev>
-References: <323909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magnetic-catppuccin-gtk: init at 0-unstable-2024-06-27
+Date: Tue, 02 Jul 2024 00:42:03 +0000
+Message-ID: <323898.rc1661668754@nixpkgs.nixlore.dev>
+In-Reply-To: <323898@nixpkgs.nixlore.dev>
+References: <323898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323909/commits/1388a040d22cc0c554b34c73b8e9ba59f7e8444f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323898#discussion_r1661668754
+X-GitHub-Login: Airradda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/mandown/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ca/catppuccin-gtk-theme/package.nix b/pkgs/by-name/ca/catppuccin-gtk-theme/package.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +
+> +      jdupes --quiet --link-soft --recurse $out/share
+> +
+> +      runHook postInstall
+> +    '';
+> +
+> +    meta = with lib; {
+> +      description = "A GTK theme with the Rosé Pine colour palette.";
 
-diff --git a/pkgs/tools/misc/mandown/default.nix b/pkgs/tools/misc/mandown/default.nix
-index 308605e1172f..cff5d74a9bd2 100644
---- a/pkgs/tools/misc/mandown/default.nix
-+++ b/pkgs/tools/misc/mandown/default.nix
-@@ -2,14 +2,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mandown";
--  version = "0.1.3";
-+  version = "0.1.4";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-8a4sImsjw+lzeVK4V74VpIKDcAhMR1bOmJYVWzfWEfc=";
-+    sha256 = "sha256-8SHZR8frDHLGj2WYlnFGBWY3B6xv4jByET7CODt2TGw=";
-   };
- 
--  cargoHash = "sha256-Wf1+dxwgPZ4CHpas+3P6n6kKDIISbnfI01+XksjxQlQ=";
-+  cargoHash = "sha256-/IvPvJo5zwvLY+P5+hsdbR56/pfopfwncEz9UGUS1Oc=";
- 
-   meta = with lib; {
-     description = "Markdown to groff (man page) converter";
+Based on the `about` section from the repo, I believe this should this be:
+>  A GTK Theme with the Catppuccin colour scheme

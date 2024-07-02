@@ -1,31 +1,74 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] omniorb: add in python3Packages
-Date: Tue, 02 Jul 2024 12:29:23 +0000
-Message-ID: <324018.patch.87d42c3ea2fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] osgqt: init at 3.5.7
+Date: Tue, 02 Jul 2024 12:29:24 +0000
+Message-ID: <324018.patch.c8e3b7cf2d77@nixpkgs.nixlore.dev>
 In-Reply-To: <324018@nixpkgs.nixlore.dev>
 References: <324018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324018/commits/87d42c3ea2fa86336ce7bde35ac896d689b587c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324018/commits/c8e3b7cf2d77dd09010560300c1243fe4e0f9d9c
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/os/osgqt/package.nix | 49 +++++++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/os/osgqt/package.nix
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 32b947ce2e1b..b41922733dce 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9190,6 +9190,8 @@ self: super: with self; {
- 
-   omnilogic = callPackage ../development/python-modules/omnilogic { };
- 
-+  omniorb = toPythonModule (pkgs.omniorb.override { python3 = self.python; });
+diff --git a/pkgs/by-name/os/osgqt/package.nix b/pkgs/by-name/os/osgqt/package.nix
+new file mode 100644
+index 000000000000..12e88648edd8
+--- /dev/null
++++ b/pkgs/by-name/os/osgqt/package.nix
+@@ -0,0 +1,49 @@
++{
++  cmake,
++  fetchFromGitHub,
++  lib,
++  libsForQt5,
++  openscenegraph,
++  stdenv,
++}:
 +
-   omniorbpy = callPackage ../development/python-modules/omniorbpy { };
- 
-   omorfi = callPackage ../development/python-modules/omorfi { };
++stdenv.mkDerivation (finalAttrs: {
++  pname = "osgQt";
++  version = "3.5.7";
++
++  src = fetchFromGitHub {
++    owner = "openscenegraph";
++    repo = "osgQt";
++    rev = finalAttrs.version;
++    hash = "sha256-iUeIqRDlcAHdKXWAi4WhEaOCxa7ZivQw0K5E7ccEKnM=";
++  };
++
++  buildInputs = [ libsForQt5.qtbase ];
++
++  nativeBuildInputs = [
++    cmake
++    libsForQt5.wrapQtAppsHook
++  ];
++
++  propagatedBuildInputs = [ openscenegraph ];
++
++  cmakeFlags = [
++    "-DDESIRED_QT_VERSION=5"
++    "-DOpenGL_GL_PREFERENCE=GLVND"
++  ];
++
++  postPatch = ''
++    substituteInPlace CMakeLists.txt --replace-fail \
++      "FIND_PACKAGE(Qt5Widgets REQUIRED)" \
++      "FIND_PACKAGE(Qt5Widgets REQUIRED)
++       FIND_PACKAGE(Qt5OpenGL REQUIRED)"
++  '';
++
++  meta = {
++    description = "Qt bindings for OpenSceneGraph";
++    homepage = "https://github.com/openscenegraph/osgQt";
++    license = "OpenSceneGraph Public License - free LGPL-based license";
++    maintainers = [ lib.maintainers.nim65s ];
++    platforms = lib.platforms.unix;
++  };
++})

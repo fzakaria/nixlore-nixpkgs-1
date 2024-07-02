@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] biome: 1.7.3 -> 1.8.1
-Date: Mon, 01 Jul 2024 22:31:26 +0000
-Message-ID: <318258.merged.1719873086@nixpkgs.nixlore.dev>
-In-Reply-To: <318258@nixpkgs.nixlore.dev>
-References: <318258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flytectl: init at 0.9.1
+Date: Tue, 02 Jul 2024 11:31:03 +0000
+Message-ID: <318292.rc1662353649@nixpkgs.nixlore.dev>
+In-Reply-To: <318292.patch.e15413b64097@nixpkgs.nixlore.dev>
+References: <318292@nixpkgs.nixlore.dev> <318292.patch.e15413b64097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318258
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318292#discussion_r1662353649
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b38b5d5acb80d5dea14982b912f4db044856f8b.
+> diff --git a/pkgs/by-name/fl/flytectl/package.nix b/pkgs/by-name/fl/flytectl/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +, fetchzip
+> +}:
+> +
+> +buildGoModule rec {
+> +  pname = "flytectl";
+> +  version = "0.8.24";
+> +
+> +  src = fetchzip {
+
+Please use `fetchFromGitHub`: https://nixos.org/manual/nixpkgs/unstable/#fetchfromgithub

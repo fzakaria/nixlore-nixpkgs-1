@@ -1,132 +1,50 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.transformers: 4.41.2 -> 4.42.3
-Date: Tue, 02 Jul 2024 15:47:38 +0000
-Message-ID: <324064.c2203610701@nixpkgs.nixlore.dev>
-In-Reply-To: <324064@nixpkgs.nixlore.dev>
-References: <324064@nixpkgs.nixlore.dev>
+Subject: Calibre uses its own style instead of using adwaita / gnome
+Date: Tue, 02 Jul 2024 15:53:32 +0000
+Message-ID: <324082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324064#issuecomment-2203610701
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324082
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324064` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+Calibre uses its own style instead of using adwaita / gnome
 
-  40 packages marked as broken and skipped:
+### Steps To Reproduce
 
-- khoj
-- khoj.dist
-- libretranslate
-- libretranslate.dist
-- private-gpt
-- private-gpt.dist
-- python311Packages.farm-haystack
-- python311Packages.farm-haystack.dist
-- python311Packages.k-diffusion
-- python311Packages.k-diffusion.dist
-- python311Packages.libretranslate
-- python311Packages.libretranslate.dist
-- python311Packages.llama-index-embeddings-huggingface
-- python311Packages.llama-index-embeddings-huggingface.dist
-- python311Packages.llama-index-llms-openai-like
-- python311Packages.llama-index-llms-openai-like.dist
-- python311Packages.private-gpt
-- python311Packages.private-gpt.dist
-- python311Packages.spacy-transformers
-- python311Packages.spacy-transformers.dist
-- python311Packages.tinygrad
-- python311Packages.tinygrad.dist
-- python312Packages.argos-translate-files
-- python312Packages.argos-translate-files.dist
-- python312Packages.argostranslate
-- python312Packages.argostranslate.dist
-- python312Packages.ctranslate2
-- python312Packages.ctranslate2.dist
-- python312Packages.farm-haystack
-- python312Packages.farm-haystack.dist
-- python312Packages.faster-whisper
-- python312Packages.faster-whisper.dist
-- python312Packages.tinygrad
-- python312Packages.tinygrad.dist
-- python312Packages.translatehtml
-- python312Packages.translatehtml.dist
-- python312Packages.txtai
-- python312Packages.txtai.dist
-- tts
-- tts.dist
+```  
+ environment.sessionVariables = {
+    CALIBRE_USE_SYSTEM_THEME = "true";
+  };
 
-  6 packages failed to build:
+ environment.systemPackages = with pkgs; [
+    adwaita-qt
+    calibre
+    qgnomeplatform
+ ];
+```
 
-- open-webui
-- open-webui.dist
-- python311Packages.optimum
-- python311Packages.optimum.dist
-- python312Packages.optimum
-- python312Packages.optimum.dist
+![Screenshot from 2024-07-02 17-51-37](https://github.com/NixOS/nixpkgs/assets/23100970/429a2f48-3bf9-4669-96d2-17d53f6e69b0)
 
-  62 packages built:
 
-- mokuro
-- mokuro.dist
-- python311Packages.accelerate
-- python311Packages.accelerate.dist
-- python311Packages.argos-translate-files
-- python311Packages.argos-translate-files.dist
-- python311Packages.argostranslate
-- python311Packages.argostranslate.dist
-- python311Packages.ctranslate2
-- python311Packages.ctranslate2.dist
-- python311Packages.faster-whisper
-- python311Packages.faster-whisper.dist
-- python311Packages.gradio
-- python311Packages.gradio.dist
-- python311Packages.manga-ocr
-- python311Packages.manga-ocr.dist
-- python311Packages.manifest-ml
-- python311Packages.manifest-ml.dist
-- python311Packages.open-clip-torch
-- python311Packages.open-clip-torch.dist
-- python311Packages.outlines
-- python311Packages.outlines.dist
-- python311Packages.peft
-- python311Packages.peft.dist
-- python311Packages.sentence-transformers
-- python311Packages.sentence-transformers.dist
-- python311Packages.stanza
-- python311Packages.stanza.dist
-- python311Packages.torchinfo
-- python311Packages.torchinfo.dist
-- python311Packages.transformers
-- python311Packages.transformers.dist
-- python311Packages.translatehtml
-- python311Packages.translatehtml.dist
-- python311Packages.txtai
-- python311Packages.txtai.dist
-- python312Packages.accelerate
-- python312Packages.accelerate.dist
-- python312Packages.gradio
-- python312Packages.gradio.dist
-- python312Packages.manifest-ml
-- python312Packages.manifest-ml.dist
-- python312Packages.open-clip-torch
-- python312Packages.open-clip-torch.dist
-- python312Packages.outlines
-- python312Packages.outlines.dist
-- python312Packages.peft
-- python312Packages.peft.dist
-- python312Packages.sentence-transformers
-- python312Packages.sentence-transformers.dist
-- python312Packages.stanza
-- python312Packages.stanza.dist
-- python312Packages.torchinfo
-- python312Packages.torchinfo.dist
-- python312Packages.transformers
-- python312Packages.transformers.dist
-- rclip
-- rclip.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-- wyoming-faster-whisper
-- wyoming-faster-whisper.dist
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```
+[nix@87a9f8f3b6a231:~] nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.36, NixOS, 24.11 (Vicuna), 24.11pre646099.00d80d13810d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.4`
+ - channels(root): `"home-manager, nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos
+```
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/324082

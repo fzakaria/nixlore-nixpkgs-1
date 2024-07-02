@@ -1,17 +1,29 @@
-From: "0x61nas" <0x61nas@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] otree: init at 0.2.0
-Date: Mon, 01 Jul 2024 08:12:58 +0000
-Message-ID: <316252.c2199517704@nixpkgs.nixlore.dev>
-In-Reply-To: <316252@nixpkgs.nixlore.dev>
-References: <316252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Create jupyterlab execute time
+Date: Tue, 02 Jul 2024 11:34:19 +0000
+Message-ID: <316237.rc1662358315@nixpkgs.nixlore.dev>
+In-Reply-To: <316237.patch.90cb9fa187df@nixpkgs.nixlore.dev>
+References: <316237@nixpkgs.nixlore.dev> <316237.patch.90cb9fa187df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316252#issuecomment-2199517704
-X-GitHub-Login: 0x61nas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316237#discussion_r1662358315
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @0x61nas any idea what could cause the [ofborg-eval check failure](https://gist.github.com/GrahamcOfBorg/0f154ef661dc84a5f163aec353a38993)?
+> diff --git a/pkgs/development/python-modules/jupyterlab-execute-time/default.nix b/pkgs/development/python-modules/jupyterlab-execute-time/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +  # jupyterlab is required to build from source but we use the pre-build package
+> +  postPatch = ''
+> +    substituteInPlace pyproject.toml \
+> +      --replace '"jupyterlab~=4.0.0"' ""
+> +  '';
+> +
+> +  nativeBuildInputs = [
 
-at the first, i thought that it was because of our (hacky) featching, but now i am not sure why
+```suggestion
+  dependencies = [
+```

@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mabl" <mabl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.gflanguages: 0.6.1 -> 0.6.2
-Date: Tue, 02 Jul 2024 10:33:51 +0000
-Message-ID: <324001.patch.a33dedb0a3c9@nixpkgs.nixlore.dev>
-In-Reply-To: <324001@nixpkgs.nixlore.dev>
-References: <324001@nixpkgs.nixlore.dev>
+Subject: Re: wireplumber crash
+Date: Tue, 02 Jul 2024 10:34:10 +0000
+Message-ID: <323635.c2202689172@nixpkgs.nixlore.dev>
+In-Reply-To: <323635@nixpkgs.nixlore.dev>
+References: <323635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324001/commits/a33dedb0a3c90e1f6e54a2bee68c918b961a16bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323635#issuecomment-2202689172
+X-GitHub-Login: mabl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gflanguages/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/gflanguages/default.nix b/pkgs/development/python-modules/gflanguages/default.nix
-index 5f0976661fcc..53c56b2d7b69 100644
---- a/pkgs/development/python-modules/gflanguages/default.nix
-+++ b/pkgs/development/python-modules/gflanguages/default.nix
-@@ -14,13 +14,13 @@
- 
- buildPythonPackage rec {
-   pname = "gflanguages";
--  version = "0.6.1";
-+  version = "0.6.2";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-mlRNzrAgeEt1/VbQEXWIxCD9NkULMOnkFsALO5H+1SY=";
-+    hash = "sha256-v93mXDwHT/8Tau78ApLUR+dQCpL9jmRQp0BT5y/sfq4=";
-   };
- 
-   pyproject = true;
+I had the same behaviour, but it is fixed now, after updating to latest unstable.

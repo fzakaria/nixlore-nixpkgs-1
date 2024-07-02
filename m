@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.deltalake: init at 0.18.1
-Date: Tue, 02 Jul 2024 17:39:10 +0000
-Message-ID: <320485.c2203933220@nixpkgs.nixlore.dev>
-In-Reply-To: <320485@nixpkgs.nixlore.dev>
-References: <320485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdk22: 22-ga -> 22.0.1-ga
+Date: Tue, 02 Jul 2024 17:56:41 +0000
+Message-ID: <320439.merged.1719943001@nixpkgs.nixlore.dev>
+In-Reply-To: <320439@nixpkgs.nixlore.dev>
+References: <320439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320485#issuecomment-2203933220
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320439
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #324107
+Merged into master as 9e96fae5f0a7ff94aaa3bf66e4b12f2942b4f873.

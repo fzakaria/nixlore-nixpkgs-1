@@ -1,32 +1,24 @@
-From: "Raphael Robatsch" <raphael-git@tapesoftware.net>
+From: "gracicot" <gracicot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qalculate-qt: Fix source hash
-Date: Tue, 02 Jul 2024 12:26:13 +0000
-Message-ID: <324016.patch.bdcba2f752e1@nixpkgs.nixlore.dev>
-In-Reply-To: <324016@nixpkgs.nixlore.dev>
-References: <324016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] vcpkg{,-tool}: miscellaneous fixups
+Date: Tue, 02 Jul 2024 12:26:27 +0000
+Message-ID: <323866.c2203032390@nixpkgs.nixlore.dev>
+In-Reply-To: <323866@nixpkgs.nixlore.dev>
+References: <323866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324016/commits/bdcba2f752e1ad7eb5f8493d0a6dc98474f76caa
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323866#issuecomment-2203032390
+X-GitHub-Login: gracicot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version 5.2.0 has been re-tagged on the upstream GitHub repo.
----
- pkgs/applications/science/math/qalculate-qt/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@h7x4 This is a breaking change indeed, but I'm open to not break too much if there's benefit. The magic flags seems okay to me. It's not too magic, it just let the users override default locations we set up for them.
 
-diff --git a/pkgs/applications/science/math/qalculate-qt/default.nix b/pkgs/applications/science/math/qalculate-qt/default.nix
-index 5b56fe7581a3..ba47acb80e03 100644
---- a/pkgs/applications/science/math/qalculate-qt/default.nix
-+++ b/pkgs/applications/science/math/qalculate-qt/default.nix
-@@ -8,7 +8,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "qalculate";
-     repo = "qalculate-qt";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-jlzuLLEFi72ElVBJSRikrMMaHIVWKRUAWGyeqzuj7xw=";
-+    hash = "sha256-suJUPeWLX+da0lQdvsDgSBRCBYmog+s4+n/w0PnPijs=";
-   };
- 
-   nativeBuildInputs = [ qmake intltool pkg-config qttools wrapQtAppsHook ];
+Also if `vcpkg-tool` is wrapped by default, I would also provide `vcpkg-tool-unwrapped`, as with other build tools that have a wrapper
+
+For example, I might type such command to manage a private registry:
+```
+vcpkg --x-builtin-ports-root=./ports --x-builtin-registry-versions-dir=./versions x-add-version --all --verbose
+```
+
+Having a unwrapped version would make sense for such scripts

@@ -1,17 +1,19 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeal: 0.7.0 -> 0.7.1
-Date: Mon, 01 Jul 2024 10:11:01 +0000
-Message-ID: <315216.c2199754044@nixpkgs.nixlore.dev>
-In-Reply-To: <315216@nixpkgs.nixlore.dev>
-References: <315216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.jaxtyping: 0.2.28 -> 0.2.31
+Date: Tue, 02 Jul 2024 10:06:20 +0000
+Message-ID: <315102.r2153356198@nixpkgs.nixlore.dev>
+In-Reply-To: <315102@nixpkgs.nixlore.dev>
+References: <315102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315216#issuecomment-2199754044
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315102#pullrequestreview-2153356198
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Zeal still fails to build against qt 6.7.2 with this update
+Approved.
 
-Correct - it was brainfart on my side (I built and tested the qt5 version, which does work).
+Sorry for the late review. LGTM.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

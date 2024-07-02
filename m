@@ -1,19 +1,19 @@
-From: "angela-dang-src" <angela-dang-src@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia.withPackages: fix for overrides not in a registry
-Date: Tue, 02 Jul 2024 22:17:57 +0000
-Message-ID: <324004.c2204550406@nixpkgs.nixlore.dev>
-In-Reply-To: <324004@nixpkgs.nixlore.dev>
-References: <324004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] quarto: apply patch removing the usage of polyfill.io in the templates
+Date: Tue, 02 Jul 2024 22:50:52 +0000
+Message-ID: <323571.r2155010584@nixpkgs.nixlore.dev>
+In-Reply-To: <323571@nixpkgs.nixlore.dev>
+References: <323571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324004#issuecomment-2204550406
-X-GitHub-Login: angela-dang-src
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323571#pullrequestreview-2155010584
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wondering whether `julia.withPackages` is broken right now for some basic packages?
+Approved.
 
-A simple environment such as `nix-shell -p 'julia.withPackages [ "Distributions" ]'` fails to build on 24.05 and unstable.
+LGTM, `nixpkgs-review` happy, macos 12 x86_64 & nixos x86_64
 
-Other environments do build, e.g. `[ "DataFrames" ]`.
+Reviewed-by: risicle <risicle@users.noreply.github.com>

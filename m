@@ -1,13 +1,13 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] got: add withSsh flag and defaultEditor parameter
-Date: Tue, 02 Jul 2024 19:52:20 +0000
-Message-ID: <322600.rc1663083102@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jul 2024 19:58:53 +0000
+Message-ID: <322600.rc1663090585@nixpkgs.nixlore.dev>
 In-Reply-To: <322600.rc1662791713@nixpkgs.nixlore.dev>
 References: <322600@nixpkgs.nixlore.dev> <322600.rc1662791713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322600#discussion_r1663083102
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322600#discussion_r1663090585
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ''-DGOT_TAG_PATH_SIGNIFY="${lib.getExe signify}"''
 > +  ] ++ lib.optionals stdenv.isDarwin [
 
-https://logs.ofborg.org/?key=nixos/nixpkgs.322600&attempt_id=abfa1bf8-2429-45e5-8eef-84abba2145d3
-
-which, looking at it now, I realise might also need `-Wno-error=int-conversion` as well
+I'd expect these kinds of failures to be also visible here on this PR as check failures. How these do not show up? What am I missing?

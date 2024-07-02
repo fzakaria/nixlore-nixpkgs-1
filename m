@@ -1,15 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Vinetos" <Vinetos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] rcu: 2024.001o -> 2024.001p
-Date: Tue, 02 Jul 2024 14:59:45 +0000
-Message-ID: <324054.c2203461162@nixpkgs.nixlore.dev>
-In-Reply-To: <324054@nixpkgs.nixlore.dev>
-References: <324054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarkus: 3.11.3 -> 3.12.0
+Date: Tue, 02 Jul 2024 15:02:07 +0000
+Message-ID: <323953.r2154127669@nixpkgs.nixlore.dev>
+In-Reply-To: <323953@nixpkgs.nixlore.dev>
+References: <323953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324054#issuecomment-2203461162
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323953#pullrequestreview-2154127669
+X-GitHub-Login: Vinetos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like the tarball has been changed since the release, so this won't work as-is either. Trying to get in contact with the dev… :slightly_frowning_face:
+Approved.
+
+Reviewed-by: Vinetos <Vinetos@users.noreply.github.com>

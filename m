@@ -1,37 +1,19 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_nagstamon_3.2.1_=E2=86=92_3.14.0?=
-Date: Tue, 02 Jul 2024 10:23:28 +0000
-Message-ID: <323999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glrnvim: fix build on darwin
+Date: Tue, 02 Jul 2024 10:25:43 +0000
+Message-ID: <323997.c2202673288@nixpkgs.nixlore.dev>
+In-Reply-To: <323997@nixpkgs.nixlore.dev>
+References: <323997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323999
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323997#issuecomment-2202673288
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: nagstamon
-- Latest released version: 3.14.0
+Thanks for the fix. Please don't be too harsh on yourself.
 
-- Current version on the unstable channel: 3.2.1
-- Current version on the stable/release channel: 3.2.1
+Edit: Beautiful
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@pSub
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/323999
+![image](https://github.com/NixOS/nixpkgs/assets/5861043/eeee38c1-b02c-49ae-9ddc-39857f18b430)

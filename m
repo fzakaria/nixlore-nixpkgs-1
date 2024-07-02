@@ -1,35 +1,48 @@
-From: "Ivan Trubach" <mr.trubach@icloud.com>
+From: "amerinor01" <amerinor01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_lib/systems:_use_execline=E2=80=99s_exec_instead_of?= =?utf-8?q?_runtimeShell?=
-Date: Tue, 02 Jul 2024 15:02:54 +0000
-Message-ID: <324071.patch.4c6e132c7ed1@nixpkgs.nixlore.dev>
-In-Reply-To: <324071@nixpkgs.nixlore.dev>
-References: <324071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mantainers: add amerino
+Date: Tue, 02 Jul 2024 15:11:35 +0000
+Message-ID: <324072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324071/commits/4c6e132c7ed1928d347e48dc1f2ea6013f48cd6d
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324072
+X-GitHub-Login: amerinor01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/systems/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## Description of changes
+I'm currently enrolled into the summer of nix, and I plan to keep updating some packages, so I add myself as a mantainer
 
-diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-index 0b8aeda208e3..6c5cdb853348 100644
---- a/lib/systems/default.nix
-+++ b/lib/systems/default.nix
-@@ -282,8 +282,11 @@ let
-             };
-             wine = (pkgs.winePackagesFor "wine${toString final.parsed.cpu.bits}").minimal;
-           in
-+          # Note: we guarantee that the return value is either `null` or a path
-+          # to an emulator program. That is, if an emulator requires additional
-+          # arguments, a wrapper should be used.
-           if pkgs.stdenv.hostPlatform.canExecute final
--          then "${pkgs.runtimeShell} -c '\"$@\"' --"
-+          then "${pkgs.execline}/bin/exec"
-           else if final.isWindows
-           then "${wine}/bin/wine${optionalString (final.parsed.cpu.bits == 64) "64"}"
-           else if final.isLinux && pkgs.stdenv.hostPlatform.isLinux && final.qemuArch != null
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324072
+base-commit: 0aeab749216e4c073cece5d34bc01b79e717c3e0

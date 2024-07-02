@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Silver-Golden" <Silver-Golden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adns: 1.6.0 -> 1.6.1
-Date: Mon, 01 Jul 2024 22:03:14 +0000
-Message-ID: <309651.c2201155004@nixpkgs.nixlore.dev>
-In-Reply-To: <309651@nixpkgs.nixlore.dev>
-References: <309651@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: mongodb
+Date: Tue, 02 Jul 2024 16:34:51 +0000
+Message-ID: <309769.c2203787561@nixpkgs.nixlore.dev>
+In-Reply-To: <309769@nixpkgs.nixlore.dev>
+References: <309769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309651#issuecomment-2201155004
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309769#issuecomment-2203787561
+X-GitHub-Login: Silver-Golden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4184
+Thank ye so so much @angaz for that overlay    
+Currently migrating from an old 4.2 server up along and since 4.4 is out of nixpkgs now *and* its also gone from fastdl I was tearing my hair out.

@@ -1,22 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quickemu: fix Samba shares
-Date: Tue, 02 Jul 2024 20:52:01 +0000
-Message-ID: <323133.rc1663156992@nixpkgs.nixlore.dev>
-In-Reply-To: <323133.patch.9604aba3f690@nixpkgs.nixlore.dev>
-References: <323133@nixpkgs.nixlore.dev> <323133.patch.9604aba3f690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matrix-hookshot: init module
+Date: Tue, 02 Jul 2024 21:45:57 +0000
+Message-ID: <323196.rc1663203739@nixpkgs.nixlore.dev>
+In-Reply-To: <323196.patch.6974feb92c0c@nixpkgs.nixlore.dev>
+References: <323196@nixpkgs.nixlore.dev> <323196.patch.6974feb92c0c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323133#discussion_r1663156992
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323196#discussion_r1663203739
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qu/quickemu/package.nix b/pkgs/by-name/qu/quickemu/package.nix
-> @@ -73,6 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
->        -e '/OVMF_CODE_4M.fd/s|ovmfs=(|ovmfs=("${OVMF.firmware}","${OVMF.variables}" |' \
->        -e '/cp "''${VARS_IN}" "''${VARS_OUT}"/a chmod +w "''${VARS_OUT}"' \
->        -e 's/Icon=.*qemu.svg/Icon=qemu/' \
-> +      -e 's,\$(command -v smbd),${pkgs.samba}/bin/smbd,' \
+> diff --git a/nixos/modules/services/matrix/hookshot.nix b/nixos/modules/services/matrix/hookshot.nix
+> @@ -0,0 +1,94 @@
+> [...]
+> +in {
+> +  options = {
+> +    services.matrix-hookshot = {
+> +      enable = mkEnableOption "A bridge between Matrix and multiple project management services";
+> +
+> +      package = mkPackageOption pkgs "matrix-hookshot" {};
+> +
+> +      registrationFile = mkOption {type = types.path;};
 
-Well I think I failed to make it clear, the whole check can be hardcoded to true, since it's qemu's job to find smbd, not quickemu's.
+This is gonna need to be fleshed out a bit more with description and default value. I believe this is currently the reason why ofborg is failing

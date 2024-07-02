@@ -1,26 +1,19 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccache: 4.10 -> 4.10.1
-Date: Tue, 02 Jul 2024 04:27:26 +0000
-Message-ID: <323946.c2201882278@nixpkgs.nixlore.dev>
-In-Reply-To: <323946@nixpkgs.nixlore.dev>
-References: <323946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osinfo-db: 20240523 -> 20240701
+Date: Tue, 02 Jul 2024 04:33:56 +0000
+Message-ID: <323926.r2152662162@nixpkgs.nixlore.dev>
+In-Reply-To: <323926@nixpkgs.nixlore.dev>
+References: <323926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323946#issuecomment-2201882278
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323926#pullrequestreview-2152662162
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 323946` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  8 packages built:
+Contains NixOS 24.05.
 
-- ccache
-- ccache.man
-- ccacheStdenv
-- ccacheWrapper
-- python311Packages.nuitka
-- python311Packages.nuitka.dist
-- python312Packages.nuitka
-- python312Packages.nuitka.dist
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

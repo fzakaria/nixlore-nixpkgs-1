@@ -1,13 +1,13 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] got: add withSsh flag and defaultEditor parameter
-Date: Tue, 02 Jul 2024 19:58:53 +0000
-Message-ID: <322600.rc1663090585@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jul 2024 20:07:50 +0000
+Message-ID: <322600.rc1663101472@nixpkgs.nixlore.dev>
 In-Reply-To: <322600.rc1662791713@nixpkgs.nixlore.dev>
 References: <322600@nixpkgs.nixlore.dev> <322600.rc1662791713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322600#discussion_r1663090585
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322600#discussion_r1663101472
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ''-DGOT_TAG_PATH_SIGNIFY="${lib.getExe signify}"''
 > +  ] ++ lib.optionals stdenv.isDarwin [
 
-I'd expect these kinds of failures to be also visible here on this PR as check failures. How these do not show up? What am I missing?
+It was considered a "neutral" check (indicated by a grey square), which doesn't fail the CI but is still reflective of a build failure. I don't know what conditions result in a "neutral" check rather than an explicitly "failed" check.

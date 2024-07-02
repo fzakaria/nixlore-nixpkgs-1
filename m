@@ -1,49 +1,78 @@
-From: "ashkitten" <ashkitten@users.noreply.github.com>
+From: "ash lea" <example@thisismyactual.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: remove ashkitten
-Date: Tue, 02 Jul 2024 16:12:59 +0000
-Message-ID: <324087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: remove ashkitten
+Date: Tue, 02 Jul 2024 16:13:00 +0000
+Message-ID: <324087.patch.f1eaeb11be4d@nixpkgs.nixlore.dev>
+In-Reply-To: <324087@nixpkgs.nixlore.dev>
+References: <324087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324087/commits/f1eaeb11be4d0503cae4496061b67764c79091c1
 X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-nixos is dead.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix                             | 6 ------
+ pkgs/applications/emulators/dolphin-emu/default.nix         | 4 +---
+ pkgs/applications/emulators/dolphin-emu/primehack.nix       | 2 +-
+ .../networking/instant-messengers/cinny/default.nix         | 2 +-
+ 4 files changed, 3 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324087
-base-commit: 8e0f9052f56851d18fa007879e71e7ee5827c820
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 41f92f35093e..ed179dfa11d2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1780,12 +1780,6 @@
+     githubId = 104313094;
+     name = "Andrey Shaat";
+   };
+-  ashkitten = {
+-    email = "ashlea@protonmail.com";
+-    github = "ashkitten";
+-    githubId = 9281956;
+-    name = "ash lea";
+-  };
+   ashley = {
+     email = "ashley@kira64.xyz";
+     github = "kira64xyz";
+diff --git a/pkgs/applications/emulators/dolphin-emu/default.nix b/pkgs/applications/emulators/dolphin-emu/default.nix
+index 589a09a6d105..100ea1d3f953 100644
+--- a/pkgs/applications/emulators/dolphin-emu/default.nix
++++ b/pkgs/applications/emulators/dolphin-emu/default.nix
+@@ -188,8 +188,6 @@ stdenv.mkDerivation rec {
+     branch = "master";
+     license = licenses.gpl2Plus;
+     platforms = platforms.unix;
+-    maintainers = with maintainers; [
+-      ashkitten
+-    ];
++    maintainers = with maintainers; [ ];
+   };
+ }
+diff --git a/pkgs/applications/emulators/dolphin-emu/primehack.nix b/pkgs/applications/emulators/dolphin-emu/primehack.nix
+index b4698480a962..95b06b960857 100644
+--- a/pkgs/applications/emulators/dolphin-emu/primehack.nix
++++ b/pkgs/applications/emulators/dolphin-emu/primehack.nix
+@@ -143,7 +143,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/shiiion/dolphin";
+     description = "Gamecube/Wii/Triforce emulator for x86_64 and ARMv8";
+     license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ ashkitten Madouura ];
++    maintainers = with maintainers; [ Madouura ];
+     broken = stdenv.isDarwin;
+     platforms = platforms.unix;
+   };
+diff --git a/pkgs/applications/networking/instant-messengers/cinny/default.nix b/pkgs/applications/networking/instant-messengers/cinny/default.nix
+index f3ae1665fe3d..6b3f5904e975 100644
+--- a/pkgs/applications/networking/instant-messengers/cinny/default.nix
++++ b/pkgs/applications/networking/instant-messengers/cinny/default.nix
+@@ -60,7 +60,7 @@ buildNpmPackage rec {
+   meta = with lib; {
+     description = "Yet another Matrix client for the web";
+     homepage = "https://cinny.in/";
+-    maintainers = with maintainers; [ abbe ashkitten ];
++    maintainers = with maintainers; [ abbe ];
+     license = licenses.agpl3Only;
+     platforms = platforms.all;
+   };

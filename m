@@ -1,175 +1,110 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] gepetto-viewer: init at 5.1.0
-Date: Tue, 02 Jul 2024 12:29:28 +0000
-Message-ID: <324018.patch.7f83e6f787d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] gepetto-viewer-corba: init at 5.8.0
+Date: Tue, 02 Jul 2024 12:29:29 +0000
+Message-ID: <324018.patch.e4b87b0a6033@nixpkgs.nixlore.dev>
 In-Reply-To: <324018@nixpkgs.nixlore.dev>
 References: <324018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324018/commits/7f83e6f787d27c1251ae6ab064c8eba55f3f3f3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324018/commits/e4b87b0a6033fb969aa6dd8d5aa51e8680e0dbd0
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ge/gepetto-viewer/package.nix | 136 +++++++++++++++++++++
- pkgs/top-level/python-packages.nix         |   2 +
- 2 files changed, 138 insertions(+)
- create mode 100644 pkgs/by-name/ge/gepetto-viewer/package.nix
+ .../ge/gepetto-viewer-corba/package.nix       | 69 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 73 insertions(+)
+ create mode 100644 pkgs/by-name/ge/gepetto-viewer-corba/package.nix
 
-diff --git a/pkgs/by-name/ge/gepetto-viewer/package.nix b/pkgs/by-name/ge/gepetto-viewer/package.nix
+diff --git a/pkgs/by-name/ge/gepetto-viewer-corba/package.nix b/pkgs/by-name/ge/gepetto-viewer-corba/package.nix
 new file mode 100644
-index 000000000000..3ea4da20ece0
+index 000000000000..1760bea79abb
 --- /dev/null
-+++ b/pkgs/by-name/ge/gepetto-viewer/package.nix
-@@ -0,0 +1,136 @@
++++ b/pkgs/by-name/ge/gepetto-viewer-corba/package.nix
+@@ -0,0 +1,69 @@
 +{
 +  boost,
 +  cmake,
-+  darwin,
 +  doxygen,
 +  fetchFromGitHub,
-+  fetchpatch,
 +  fontconfig,
++  gepetto-viewer,
 +  lib,
-+  jrl-cmakemodules,
-+  libsForQt5,
-+  makeWrapper,
-+  openscenegraph,
-+  osgqt,
 +  pkg-config,
 +  python3Packages,
-+  qgv,
++  libsForQt5,
 +  stdenv,
-+  runCommand,
 +}:
-+let
-+  gepetto-viewer = stdenv.mkDerivation (finalAttrs: {
-+    pname = "gepetto-viewer";
-+    version = "5.1.0";
 +
-+    src = fetchFromGitHub {
-+      owner = "gepetto";
-+      repo = "gepetto-viewer";
-+      rev = "v${finalAttrs.version}";
-+      hash = "sha256-A2J3HidG+OHJO8LpLiOEvORxDtViTdeVD85AmKkkOg8=";
-+    };
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gepetto-viewer-corba";
++  version = "5.8.0";
++  pyproject = false; # CMake
 +
-+    patches = [
-+      # fix use of CMAKE_INSTALL_BINDIR for $bin output
-+      (fetchpatch {
-+        url = "https://github.com/Gepetto/gepetto-viewer/pull/230/commits/9b1b3a61da016934c3e766e6b491c1d6f3fc80d6.patch";
-+        hash = "sha256-dpviEkOyCZpTYntZ4sCG1AvobljJphPQxg7gA6JxfWs=";
-+      })
-+      # fix use of CMAKE_INSTALL_FULL_INCLUDEDIR for $dev output
-+      (fetchpatch {
-+        url = "https://github.com/Gepetto/gepetto-viewer/pull/230/commits/4e1c2bbe063db20b605e51495e9f9eca40138cca.patch";
-+        hash = "sha256-HrecvW1ulCSt9+DUaQVBOoDkilGRqU2+GUx7NUw7hqc=";
-+      })
-+    ];
++  src = fetchFromGitHub {
++    owner = "gepetto";
++    repo = "gepetto-viewer-corba";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-/bpAs4ca/+QjWEGuHhuDT8Ts2Ggg+DZWETZfjho6E0w=";
++  };
 +
-+    cmakeFlags = [
-+      (lib.cmakeBool "BUILD_PY_QCUSTOM_PLOT" (!stdenv.isDarwin))
-+      (lib.cmakeBool "BUILD_PY_QGV" (!stdenv.isDarwin))
-+    ];
++  outputs = [
++    "out"
++    "doc"
++  ];
 +
-+    outputs = [
-+      "out"
-+      "dev"
-+      "bin"
-+      "doc"
-+    ];
++  postPatch = ''
++    substituteInPlace src/CMakeLists.txt \
++      --replace-fail "ARGUMENTS $" "ARGUMENTS -p${python3Packages.omniorbpy}/${python3Packages.python.sitePackages} $" \
++      --replace-fail '$'{CMAKE_SOURCE_DIR}/cmake '$'{JRL_CMAKE_MODULES}
++  '';
 +
-+    buildInputs = [
-+      python3Packages.boost
-+      python3Packages.python-qt
-+      libsForQt5.qtbase
-+    ];
++  buildInputs = [ libsForQt5.qtbase ];
 +
-+    nativeBuildInputs = [
-+      cmake
-+      doxygen
-+      libsForQt5.wrapQtAppsHook
-+      pkg-config
-+      python3Packages.python
-+    ] ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [ darwin.autoSignDarwinBinariesHook ];
++  nativeBuildInputs = [
++    cmake
++    doxygen
++    libsForQt5.wrapQtAppsHook
++    pkg-config
++    python3Packages.omniorb
++  ];
 +
-+    propagatedBuildInputs = [
-+      jrl-cmakemodules
-+      openscenegraph
-+      osgqt
-+      qgv
-+    ];
++  propagatedBuildInputs = [
++    python3Packages.boost
++    python3Packages.gepetto-viewer
++    python3Packages.omniorbpy
++  ];
 +
-+    doCheck = true;
++  doCheck = true;
 +
-+    # wrapQtAppsHook uses isMachO, which fails to detect binaries without this
-+    # ref. https://github.com/NixOS/nixpkgs/pull/138334
-+    preFixup = lib.optionalString stdenv.isDarwin "export LC_ALL=C";
++  # Fontconfig error: Cannot load default config file: No such file: (null)
++  env.FONTCONFIG_FILE = "${fontconfig.out}/etc/fonts/fonts.conf";
 +
-+    postFixup = ''
-+      # CMake is not aware exports are in $dev
-+      substituteInPlace $dev/lib/cmake/gepetto-viewer/gepetto-viewerConfig.cmake --replace-fail \
-+        "$out/lib/cmake" \
-+        "$dev/lib/cmake"
++  # Fontconfig error: No writable cache directories
++  preBuild = "export XDG_CACHE_HOME=$(mktemp -d)";
 +
-+      # wrapQtAppsHook does only wrap stuff in $out, we want $bin
-+      echo wrapping $bin/bin/gepetto-gui
-+      wrapQtApp $bin/bin/gepetto-gui
-+    '';
-+
-+    # Fontconfig error: Cannot load default config file: No such file: (null)
-+    env.FONTCONFIG_FILE = "${fontconfig.out}/etc/fonts/fonts.conf";
-+
-+    # Fontconfig error: No writable cache directories
-+    preBuild = "export XDG_CACHE_HOME=$(mktemp -d)";
-+
-+    passthru.withPlugins =
-+      plugins:
-+      runCommand "gepetto-gui"
-+        {
-+          meta = {
-+            # can't just "inherit (gepetto-viewer) meta;" because:
-+            # error: derivation '/nix/store/…-gepetto-gui.drv' does not have wanted outputs 'bin'
-+            inherit (gepetto-viewer.meta)
-+              description
-+              homepage
-+              license
-+              maintainers
-+              mainProgram
-+              platforms
-+              ;
-+          };
-+          nativeBuildInputs = [ makeWrapper ];
-+          propagatedBuildInputs = plugins;
-+        }
-+        ''
-+          makeWrapper ${lib.getExe gepetto-viewer} $out/bin/gepetto-gui \
-+            --set GEPETTO_GUI_PLUGIN_DIRS ${lib.makeLibraryPath plugins}
-+        '';
-+
-+    meta = {
-+      description = "Graphical Interface for Pinocchio and HPP.";
-+      homepage = "https://github.com/gepetto/gepetto-viewer";
-+      license = lib.licenses.lgpl3Only;
-+      maintainers = [ lib.maintainers.nim65s ];
-+      mainProgram = "gepetto-gui";
-+      platforms = lib.platforms.unix;
-+    };
-+  });
-+in
-+gepetto-viewer
++  meta = {
++    homepage = "https://github.com/gepetto/gepetto-viewer-corba";
++    description = "CORBA client/server for gepetto-viewer.";
++    license = lib.licenses.bsd3;
++    maintainers = [ lib.maintainers.nim65s ];
++    platforms = lib.platforms.unix;
++  };
++})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 74a2066256ab..db75a639d833 100644
+index db75a639d833..fa1c0c8834ab 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4982,6 +4982,8 @@ self: super: with self; {
+@@ -4982,6 +4982,10 @@ self: super: with self; {
  
    georss-wa-dfes-client = callPackage ../development/python-modules/georss-wa-dfes-client { };
  
-+  gepetto-viewer = toPythonModule (pkgs.gepetto-viewer.override { python3Packages = self; });
++  gepetto-gui = toPythonModule (gepetto-viewer.withPlugins [ gepetto-viewer-corba ]);
 +
-   gerbonara = callPackage ../development/python-modules/gerbonara { };
++  gepetto-viewer-corba = toPythonModule (pkgs.gepetto-viewer-corba.override { python3Packages = self; });
++
+   gepetto-viewer = toPythonModule (pkgs.gepetto-viewer.override { python3Packages = self; });
  
-   getjump = callPackage ../development/python-modules/getjump { };
+   gerbonara = callPackage ../development/python-modules/gerbonara { };

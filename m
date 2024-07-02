@@ -1,31 +1,51 @@
-From: "thomasjm" <tom@codedown.io>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] julia.withPackages: fix weak deps on Julia 1.10
-Date: Tue, 02 Jul 2024 10:42:22 +0000
-Message-ID: <324003.patch.e0ce7570a2b2@nixpkgs.nixlore.dev>
-In-Reply-To: <324003@nixpkgs.nixlore.dev>
-References: <324003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] julia.withPackages: fix for overrides not in a registry
+Date: Tue, 02 Jul 2024 10:46:06 +0000
+Message-ID: <324004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324003/commits/e0ce7570a2b23d6402373c23b12739935236f841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324004
 X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/julia-modules/python/minimal_registry.py | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/development/julia-modules/python/minimal_registry.py b/pkgs/development/julia-modules/python/minimal_registry.py
-index c9527f0ef809..eea40d1fb951 100755
---- a/pkgs/development/julia-modules/python/minimal_registry.py
-+++ b/pkgs/development/julia-modules/python/minimal_registry.py
-@@ -75,7 +75,7 @@ for (uuid, versions) in uuid_to_versions.items():
-     os.makedirs(out_path / path)
- 
-     # Copy some files to the minimal repo unchanged
--    for f in ["Compat.toml", "Deps.toml"]:
-+    for f in ["Compat.toml", "Deps.toml", "WeakCompat.toml", "WeakDeps.toml"]:
-       if (registry_path / path / f).exists():
-         shutil.copy2(registry_path / path / f, out_path / path)
- 
+This is a fix for #279853, making it possible to use a package in the `packageOverrides` even if that package doesn't appear in the registry.
+
+I'm not sure if it's a totally comprehensive solution, but I added a test to the test suite for the case presented in the issue.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324004
+base-commit: 438d8ffdcf65b4fac3a12d10870acf597a23c7b7

@@ -1,50 +1,82 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lxd-unwrapped-lts: 5.21.0 -> 5.21.1
-Date: Tue, 02 Jul 2024 12:11:03 +0000
-Message-ID: <324015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lxd-unwrapped-lts: fetch from github and fix updater
+Date: Tue, 02 Jul 2024 12:11:04 +0000
+Message-ID: <324015.patch.7343db59f1f8@nixpkgs.nixlore.dev>
+In-Reply-To: <324015@nixpkgs.nixlore.dev>
+References: <324015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324015/commits/7343db59f1f8c93bd8035a118eb532604bf41a12
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **lxd-unwrapped-lts: fetch from github and fix updater**
-- **lxd-unwrapped-lts: 5.21.0 -> 5.21.1**
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lx/lxd-unwrapped-lts/package.nix | 30 +++++++++++--------
+ 1 file changed, 18 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324015
-base-commit: 0ef1870535d48aace577c99436a21636ad092c2a
+diff --git a/pkgs/by-name/lx/lxd-unwrapped-lts/package.nix b/pkgs/by-name/lx/lxd-unwrapped-lts/package.nix
+index 41b20f486068..7f287be087c6 100644
+--- a/pkgs/by-name/lx/lxd-unwrapped-lts/package.nix
++++ b/pkgs/by-name/lx/lxd-unwrapped-lts/package.nix
+@@ -4,7 +4,7 @@
+   pkg-config,
+   lxc,
+   buildGo122Module,
+-  fetchurl,
++  fetchFromGitHub,
+   acl,
+   libcap,
+   dqlite,
+@@ -13,8 +13,7 @@
+   udev,
+   installShellFiles,
+   nixosTests,
+-  gitUpdater,
+-  callPackage,
++  nix-update-script,
+ }:
+ 
+ buildGo122Module rec {
+@@ -22,12 +21,14 @@ buildGo122Module rec {
+   # major/minor are used in updateScript to pin to LTS
+   version = "5.21.0";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/canonical/lxd/releases/download/lxd-${version}/lxd-${version}.tar.gz";
+-    hash = "sha256-vnh+8Jm4Olg+VdAPpGboLSbChdnwsU84IgyzGe4ltg8=";
++  src = fetchFromGitHub {
++    owner = "canonical";
++    repo = "lxd";
++    rev = "refs/tags/lxd-${version}";
++    hash = "sha256-PqYlFnyEzdkGZhZwuDhWjPLIH5Ee5qUaVePTheMO/ls=";
+   };
+ 
+-  vendorHash = null;
++  vendorHash = "sha256-E+707xNqOMd46n+FU4m6AKt33ZklfiAM5SeA4kZBUxw=";
+ 
+   postPatch = ''
+     substituteInPlace shared/usbid/load.go \
+@@ -87,11 +88,16 @@ buildGo122Module rec {
+     installShellCompletion --bash --name lxd ./scripts/bash/lxd-client
+   '';
+ 
+-  passthru.tests.lxd = nixosTests.lxd;
+-  passthru.tests.lxd-to-incus = nixosTests.incus.lxd-to-incus;
+-  passthru.updateScript = gitUpdater {
+-    url = "https://github.com/canonical/lxd.git";
+-    rev-prefix = "lxd-5.21";
++  passthru = {
++    tests.lxd = nixosTests.lxd;
++    tests.lxd-to-incus = nixosTests.incus.lxd-to-incus;
++
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--version-regex"
++        "lxd-(5.21.*)"
++      ];
++    };
+   };
+ 
+   meta = with lib; {

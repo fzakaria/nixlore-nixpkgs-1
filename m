@@ -1,36 +1,22 @@
-From: "AMS21" <AMS21.github@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmake: 3.29.6 -> 3.30.0
-Date: Tue, 02 Jul 2024 17:38:33 +0000
-Message-ID: <324106.patch.59b88794222e@nixpkgs.nixlore.dev>
-In-Reply-To: <324106@nixpkgs.nixlore.dev>
-References: <324106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] python3Packages.deltalake: init at 0.18.1
+Date: Tue, 02 Jul 2024 17:39:10 +0000
+Message-ID: <324107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324106/commits/59b88794222ea3b1792d7cafe5c9c7486e055aaa
-X-GitHub-Login: AMS21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324107
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cm/cmake/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #320485.
 
-diff --git a/pkgs/by-name/cm/cmake/package.nix b/pkgs/by-name/cm/cmake/package.nix
-index c03c1055f724..a7eae94822d6 100644
---- a/pkgs/by-name/cm/cmake/package.nix
-+++ b/pkgs/by-name/cm/cmake/package.nix
-@@ -48,11 +48,11 @@ stdenv.mkDerivation (finalAttrs: {
-     + lib.optionalString isMinimalBuild "-minimal"
-     + lib.optionalString cursesUI "-cursesUI"
-     + lib.optionalString qt5UI "-qt5UI";
--  version = "3.29.6";
-+  version = "3.30.0";
- 
-   src = fetchurl {
-     url = "https://cmake.org/files/v${lib.versions.majorMinor finalAttrs.version}/cmake-${finalAttrs.version}.tar.gz";
--    hash = "sha256-E5ExMAO4PUjiqxFai1JaVX942MFURhi0jR2QGEoQ8K8=";
-+    hash = "sha256-FX5b5gVcFUw09YB5X+WDLyYCRlBtMpVKlxMA7XiZ9Xk=";
-   };
- 
-   patches = [
+* [X] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+  
+  New package :+1:  ~ h7x4
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324107
+base-commit: e96cecde1a12ee925c7551e7b066989d5038ec25

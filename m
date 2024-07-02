@@ -1,23 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "florian-sanders-cc" <florian-sanders-cc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scons: update to 4.7.0, drop all the old versions
-Date: Tue, 02 Jul 2024 07:15:44 +0000
-Message-ID: <323822.rc1661962293@nixpkgs.nixlore.dev>
-In-Reply-To: <323822.rc1661651792@nixpkgs.nixlore.dev>
-References: <323822@nixpkgs.nixlore.dev> <323822.rc1661651792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clever-tools: 3.7.0 -> 3.8.0
+Date: Tue, 02 Jul 2024 07:22:30 +0000
+Message-ID: <323905.c2202153855@nixpkgs.nixlore.dev>
+In-Reply-To: <323905@nixpkgs.nixlore.dev>
+References: <323905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323822#discussion_r1661962293
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323905#issuecomment-2202153855
+X-GitHub-Login: florian-sanders-cc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/scons/default.nix b/pkgs/development/tools/build-managers/scons/default.nix
-> @@ -1,28 +1,27 @@
->  { lib, fetchFromGitHub, python3 }:
-> -
-> -let
-> +python3.pkgs.buildPythonApplication rec {
-
-1. No
-2. Yes
+@ofborg eval

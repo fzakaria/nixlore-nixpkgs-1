@@ -1,15 +1,23 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scons: update to 4.7.0, drop all the old versions
-Date: Tue, 02 Jul 2024 16:27:42 +0000
-Message-ID: <323822.merged.1719937662@nixpkgs.nixlore.dev>
-In-Reply-To: <323822@nixpkgs.nixlore.dev>
-References: <323822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-hcl2: init at 4.3.4
+Date: Tue, 02 Jul 2024 16:28:40 +0000
+Message-ID: <323978.c2203776472@nixpkgs.nixlore.dev>
+In-Reply-To: <323978@nixpkgs.nixlore.dev>
+References: <323978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323822
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323978#issuecomment-2203776472
+X-GitHub-Login: shivaraj-bh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8f41c75f0f9de7edbe6fe763f0c2f749a323ef63.
+> Since pytest cannot find tests, we need to add the test directory to `pytestFlagsArray`.
+> 
+> ```
+> pytestFlagsArray = [ "test/unit" ];
+> ```
+> 
+> Also, the PyPI tarball may not include tests. In this case, please get the source from GitHub.
+
+That worked, using `fetchFromGitHub` did the job. Thanks!

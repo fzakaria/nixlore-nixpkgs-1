@@ -1,17 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _7zz: 24.06 -> 24.07
-Date: Tue, 02 Jul 2024 15:42:17 +0000
-Message-ID: <323780.r2154227170@nixpkgs.nixlore.dev>
-In-Reply-To: <323780@nixpkgs.nixlore.dev>
-References: <323780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] .git-blame-ignore-revs: add treewide desc changes, vscode extension reformatting, mdDoc refactor
+Date: Tue, 02 Jul 2024 15:42:23 +0000
+Message-ID: <323813.r2154227380@nixpkgs.nixlore.dev>
+In-Reply-To: <323813@nixpkgs.nixlore.dev>
+References: <323813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323780#pullrequestreview-2154227170
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323813#pullrequestreview-2154227380
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

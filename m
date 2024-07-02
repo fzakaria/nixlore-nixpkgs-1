@@ -1,21 +1,31 @@
-From: "StayBlue" <StayBlue@users.noreply.github.com>
+From: "xeniarose" <xeniarose@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nvidia disable Open GPU doesn't seem to work on latest Nvidia package (555.58)
-Date: Tue, 02 Jul 2024 04:45:22 +0000
-Message-ID: <323886.c2201905917@nixpkgs.nixlore.dev>
-In-Reply-To: <323886@nixpkgs.nixlore.dev>
-References: <323886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra{,-bin}: desktop file fixes
+Date: Tue, 02 Jul 2024 04:54:39 +0000
+Message-ID: <323943.c2201920828@nixpkgs.nixlore.dev>
+In-Reply-To: <323943@nixpkgs.nixlore.dev>
+References: <323943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323886#issuecomment-2201905917
-X-GitHub-Login: StayBlue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323943#issuecomment-2201920828
+X-GitHub-Login: xeniarose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > When setting open = false;, it should disable the GSP firmware.
+> > StartupWMClass
 > 
-> This definitely is wrong, if using the open driver the firmware is required, but in theory using the GSP with the proprietary driver will free up resources that the CPU/driver would normally handle.
-> 
-> What I can see happening is adding an option to enable/disable the gsp firmware, with additional defaults/validation for the open driver.
+> Is this always needed or does it depend on the specific use? I have hardly seen this in other desktop entries
 
-I only considered this a bug because the `open = false;` option did what I expected it to do on the 550 series. Setting the kernel parameter as described in the changelog disables the GSP firmware. I can close this issue if this is expected behavior.
+```
+[nix-shell:.../nixpkgs]$ ag --nix startupwmclass | wc -l
+74
+```
+
+```
+[nix-shell:/nix/store]$ ag -G 'desktop$' startupwmclass | grep -Eo "/[^:]+" | sort -u | wc -l
+24
+```
+
+applications that i have installed currently that use it include kicad, wezterm, some default KDE apps, firefox, and chromium. so it's not the most uncommon thing ever. hopefully that answers your question
+
+if you have any alternative solution in mind, feel free to share and i can update the PR

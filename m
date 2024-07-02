@@ -1,19 +1,23 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.05] quarto: apply patch removing the usage of polyfill.io in the templates
-Date: Tue, 02 Jul 2024 22:50:52 +0000
-Message-ID: <323571.r2155010584@nixpkgs.nixlore.dev>
-In-Reply-To: <323571@nixpkgs.nixlore.dev>
-References: <323571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia.withPackages: fix for overrides not in a registry
+Date: Tue, 02 Jul 2024 22:54:57 +0000
+Message-ID: <324004.c2204623213@nixpkgs.nixlore.dev>
+In-Reply-To: <324004@nixpkgs.nixlore.dev>
+References: <324004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323571#pullrequestreview-2155010584
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324004#issuecomment-2204623213
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I can't reproduce such a failure @angela-dang-src, can you provide more info such as the platform and error message?
 
-LGTM, `nixpkgs-review` happy, macos 12 x86_64 & nixos x86_64
+I usually test by going to a Nixpkgs checkout and running a command like this:
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+```shell
+nix run --impure --expr 'with import ./. {}; ((julia.withPackages) ["Distributions"])'
+```
+
+EDIT: oh, you're probably just running into #319149. You'll need to pick up the fix that was landed in https://github.com/NixOS/nixpkgs/pull/324003, or just use `julia_19` in your expression.

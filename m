@@ -1,20 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-hcl2: init at 4.3.4
-Date: Tue, 02 Jul 2024 13:17:31 +0000
-Message-ID: <323978.c2203134908@nixpkgs.nixlore.dev>
-In-Reply-To: <323978@nixpkgs.nixlore.dev>
-References: <323978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladybird: enable wayland support
+Date: Tue, 02 Jul 2024 13:19:35 +0000
+Message-ID: <324031.r2153785670@nixpkgs.nixlore.dev>
+In-Reply-To: <324031@nixpkgs.nixlore.dev>
+References: <324031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323978#issuecomment-2203134908
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324031#pullrequestreview-2153785670
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since pytest cannot find tests, we need to add the test directory to `pytestFlagsArray`.
-```
-pytestFlagsArray = [ "test/unit" ];
-```
+Approved.
 
-Also, the PyPI tarball may not include tests. In this case, please get the source from GitHub.
+LGTM + working on NixOS. Tested on kwin_wayland and SwayWM, tested with WAYLAND_DISPLAY= unset to test XWayland and DISPLAY= unset to test native Wayland, both working on both WMs. Build is already broken on Darwin, so not tested on Darwin (though the diff is pretty obviously safe.)
+
+Reviewed-by: jchv <jchv@users.noreply.github.com>

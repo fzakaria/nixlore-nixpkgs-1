@@ -1,15 +1,17 @@
-From: "NeoTheFox" <NeoTheFox@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: service.cfdyndns fails with "missing field `multiple_railguns_allowed` at line 1 column 513"
-Date: Tue, 02 Jul 2024 08:13:52 +0000
-Message-ID: <323969.c2202272941@nixpkgs.nixlore.dev>
-In-Reply-To: <323969@nixpkgs.nixlore.dev>
-References: <323969@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "[Backport release 24.05] nixos/snapper: add snapper opts"
+Date: Tue, 02 Jul 2024 08:14:00 +0000
+Message-ID: <323971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323969#issuecomment-2202272941
-X-GitHub-Login: NeoTheFox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323971
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@stuebinm forgot to ping you
+The change was breaking and should not have been backported, see https://github.com/NixOS/nixpkgs/pull/321237#issuecomment-2202266180. Reverts NixOS/nixpkgs#322217
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/323971
+base-commit: b15223af719490fb80c7555a91c47ad844a7b771

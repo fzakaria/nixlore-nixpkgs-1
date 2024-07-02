@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] konf: 0.5.1 -> 0.7.0
-Date: Tue, 02 Jul 2024 20:02:57 +0000
-Message-ID: <324045.merged.1719950577@nixpkgs.nixlore.dev>
-In-Reply-To: <324045@nixpkgs.nixlore.dev>
-References: <324045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zrok: 0.4.32 -> 0.4.34
+Date: Tue, 02 Jul 2024 20:03:32 +0000
+Message-ID: <323653.r2154752064@nixpkgs.nixlore.dev>
+In-Reply-To: <323653@nixpkgs.nixlore.dev>
+References: <323653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324045
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323653#pullrequestreview-2154752064
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25ccfd39a8ffa0e5625f08d28bb67916aca9d21c.
+Approved.
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

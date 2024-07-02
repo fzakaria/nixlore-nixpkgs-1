@@ -1,22 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spades: 3.15.5 -> 4.0.0
-Date: Tue, 02 Jul 2024 22:11:27 +0000
-Message-ID: <320502.r2154957972@nixpkgs.nixlore.dev>
-In-Reply-To: <320502@nixpkgs.nixlore.dev>
-References: <320502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] versionCheckHook: init
+Date: Tue, 02 Jul 2024 22:37:45 +0000
+Message-ID: <320266.c2204579784@nixpkgs.nixlore.dev>
+In-Reply-To: <320266@nixpkgs.nixlore.dev>
+References: <320266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320502#pullrequestreview-2154957972
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320266#issuecomment-2204579784
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I'm approving this despite Darwin build being unknown.
-
-Update: Watching build at:
-https://hydra.nixos.org/build/264908242
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+As far as I understand there are no release notes for Nixpkgs features, so I'll merge this.

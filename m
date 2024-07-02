@@ -1,21 +1,21 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wallpaper previously working via "services.xserver.desktopManager.wallpaper.mode" quit working after update.
-Date: Tue, 02 Jul 2024 18:03:05 +0000
-Message-ID: <323923.c2203984321@nixpkgs.nixlore.dev>
-In-Reply-To: <323923@nixpkgs.nixlore.dev>
-References: <323923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] angie: 1.5.2 -> 1.6.0
+Date: Tue, 02 Jul 2024 18:06:08 +0000
+Message-ID: <324005.r2154534338@nixpkgs.nixlore.dev>
+In-Reply-To: <324005@nixpkgs.nixlore.dev>
+References: <324005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323923#issuecomment-2203984321
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324005#pullrequestreview-2154534338
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I vaguely recall someone saying years ago that feh works by drawing in the X server root window. So if anything does that for whatever reason too, the background will be overwritten.
+Approved.
 
-I would recommend preferring DE/WM-native way of setting wallpaper when available since if the above is true, feh is inherently unreliable.
+https://github.com/webserver-llc/angie/releases/tag/Angie-1.6.0 doesn't report anything that looks like breaking changes.
 
-I found this for Qtile: https://old.reddit.com/r/Ubuntu/comments/jv0v3d/comment/hj719oc/
+But what's up with the eval error on aarch64-darwin? The other aarch64 test seems to just have timed out
 
-**Edit:** Apparently, the issue was the opposite – some WMs were not resetting the root window so lightdm would get stuck unless overwritten: https://github.com/NixOS/nixpkgs/issues/86338
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

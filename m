@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Isukiipko" <Isukiipko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CODEOWNERS: add natsukium to python stuff
-Date: Tue, 02 Jul 2024 19:48:38 +0000
-Message-ID: <324095.rc1663078532@nixpkgs.nixlore.dev>
-In-Reply-To: <324095.patch.f5d926d4a798@nixpkgs.nixlore.dev>
-References: <324095@nixpkgs.nixlore.dev> <324095.patch.f5d926d4a798@nixpkgs.nixlore.dev>
+Subject: Re: Cant upgrade to unstable nixos
+Date: Tue, 02 Jul 2024 19:49:31 +0000
+Message-ID: <324116.c2204256505@nixpkgs.nixlore.dev>
+In-Reply-To: <324116@nixpkgs.nixlore.dev>
+References: <324116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324095#discussion_r1663078532
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324116#issuecomment-2204256505
+X-GitHub-Login: Isukiipko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-> @@ -129,8 +129,11 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @raitobezarius
-> [...]
->  
->  # Python-related code and docs
-> -/doc/languages-frameworks/python.section.md                 @mweinelt
-> -/pkgs/development/interpreters/python/hooks
-> +/doc/languages-frameworks/python.section.md   @mweinelt @natsukium
-> +/maintainers/scripts/update-python-libraries            @natsukium
-> +/pkgs/development/interpreters/python                   @natsukium
-> +/pkgs/top-level/python-packages.nix                     @natsukium
-
-I will caution against this. It will produce a huge amount of notifications.
+Update: It has been solved, idk what i did, i literally just redid the exact same commands i have already done for the past week (i have been trying to solve this issue since like 9 days) and now it just magically worked, idk what i did, i guess i should close this issue, i think the solver for this issue is that somehow i forgot typing `sudo` somewhere, thats pretty much it.

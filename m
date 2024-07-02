@@ -1,23 +1,27 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] marwaita: 20.1 -> 20.2-unstable-2024-07-01
-Date: Tue, 02 Jul 2024 17:13:40 +0000
-Message-ID: <323803.rc1662896467@nixpkgs.nixlore.dev>
-In-Reply-To: <323803.rc1662700383@nixpkgs.nixlore.dev>
-References: <323803@nixpkgs.nixlore.dev> <323803.rc1662700383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magnetic-catppuccin-gtk: init at 0-unstable-2024-06-27
+Date: Tue, 02 Jul 2024 17:14:50 +0000
+Message-ID: <323898.rc1662897747@nixpkgs.nixlore.dev>
+In-Reply-To: <323898.rc1662817246@nixpkgs.nixlore.dev>
+References: <323898@nixpkgs.nixlore.dev> <323898.rc1662817246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323803#discussion_r1662896467
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323898#discussion_r1662897747
+X-GitHub-Login: Icy-Thought
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/marwaita/package.nix b/pkgs/by-name/ma/marwaita/package.nix
-> @@ -10,13 +10,13 @@
->  
->  stdenvNoCC.mkDerivation rec {
->    pname = "marwaita";
-> -  version = "20.1";
-> +  version = "20.2-unstable-2024-07-01";
+> diff --git a/pkgs/by-name/ca/catppuccin-gtk-theme/package.nix b/pkgs/by-name/ca/catppuccin-gtk-theme/package.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +  size ? "standard",
+> +}: let
+> +  validAccents = ["default" "purple" "pink" "red" "orange" "yellow" "green" "teal" "grey"];
+> +  validShades = ["light" "dark"];
+> +  validSizes = ["standard" "compact"];
+> +
+> +  single = x: lib.optional (x != null) x;
+> +  pname = "Catppuccin";
 
-I am including some fixes that were added upstream just after the tags were created. The released versions in pling include them.
+2nd question: since we have a couple of other themes from Fausto-Korpsvart that follows a similar format, does that mean that we have to rename them all to `magnetic-x-gtk`? I guess I can change it to `magnetic-catppuccin-gtk` if that is what y'all want. (even though I don't know what magnetic stands for still...)

@@ -1,40 +1,21 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fedifetcher: 7.1.1 -> 7.1.4
-Date: Tue, 02 Jul 2024 20:06:05 +0000
-Message-ID: <324140.patch.eefea8ad631a@nixpkgs.nixlore.dev>
-In-Reply-To: <324140@nixpkgs.nixlore.dev>
-References: <324140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/team-list: add piotrkwiecinski to php team
+Date: Tue, 02 Jul 2024 20:08:45 +0000
+Message-ID: <324131.c2204297096@nixpkgs.nixlore.dev>
+In-Reply-To: <324131@nixpkgs.nixlore.dev>
+References: <324131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324140/commits/eefea8ad631a83d164b7745ab359919000bd3315
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324131#issuecomment-2204297096
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nanos/FediFetcher/compare/refs/tags/v7.1.1...v7.1.4
----
- pkgs/tools/misc/fedifetcher/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+hi @aanderse. I'm a php developer by trade and I'm quite active on github.
+I progressively move more configuration to Nix and I would be happy to help with maintenance of PHP related packages.
 
-diff --git a/pkgs/tools/misc/fedifetcher/default.nix b/pkgs/tools/misc/fedifetcher/default.nix
-index 1210b7146fdb..bca508165e4f 100644
---- a/pkgs/tools/misc/fedifetcher/default.nix
-+++ b/pkgs/tools/misc/fedifetcher/default.nix
-@@ -2,14 +2,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "fedifetcher";
--  version = "7.1.1";
-+  version = "7.1.4";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "nanos";
-     repo = "FediFetcher";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-HMpLn73PTk3kwlNof4EZhRHRlHUEfzJt5raYaEqWrjI=";
-+    hash = "sha256-/iAmX2kBYJgtsz7b817UqLXkwVwXi7EY4KL0ZYxXYBw=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+I have 15 years of commercial experience with PHP/js related projects.
+I'm newer to Nix but I understand it better every day.
+
+I can take care of reviewing small package updates for start work on more complex things in near future.

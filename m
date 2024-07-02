@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] sshd: Use top-level ports in config check when needed
-Date: Sun, 30 Jun 2024 20:36:37 +0000
-Message-ID: <278505.closed.1719779797@nixpkgs.nixlore.dev>
-In-Reply-To: <278505@nixpkgs.nixlore.dev>
-References: <278505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] android-studio-for-platform: init at 2023.2.1.20
+Date: Tue, 02 Jul 2024 19:46:37 +0000
+Message-ID: <278361.merged.1719949597@nixpkgs.nixlore.dev>
+In-Reply-To: <278361@nixpkgs.nixlore.dev>
+References: <278361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278505
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278361
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 1ded0917354b6f66fbe25ec731c0dfd675aff327.

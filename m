@@ -1,49 +1,84 @@
-From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
+From: "shivaraj-bh" <sbh69840@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.python-hcl2: init at 4.3.4
-Date: Tue, 02 Jul 2024 08:45:14 +0000
-Message-ID: <323978@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.python-hcl2: init at 4.3.4
+Date: Tue, 02 Jul 2024 08:45:15 +0000
+Message-ID: <323978.patch.e82f378f009f@nixpkgs.nixlore.dev>
+In-Reply-To: <323978@nixpkgs.nixlore.dev>
+References: <323978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323978/commits/e82f378f009fc62c3884598302e859896ab5f578
 X-GitHub-Login: shivaraj-bh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Home: https://github.com/amplify-education/python-hcl2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
 ---
+ .../python-modules/python-hcl2/default.nix    | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-hcl2/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/323978
-base-commit: e3c9b36367fc2df34123fdb8802495f34f9edc72
+diff --git a/pkgs/development/python-modules/python-hcl2/default.nix b/pkgs/development/python-modules/python-hcl2/default.nix
+new file mode 100644
+index 000000000000..07e9d2140fa1
+--- /dev/null
++++ b/pkgs/development/python-modules/python-hcl2/default.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pythonOlder,
++  lark,
++  pytestCheckHook,
++  setuptools-scm,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "python-hcl2";
++  version = "4.3.4";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "amplify-education";
++    repo = "python-hcl2";
++    rev = "v${version}";
++    hash = "sha256-P/EZG6LVW33X9IDE4TbQxakEfenkOqBJ1RM6BZE/7Kk=";
++  };
++
++  disabled = pythonOlder "3.7";
++
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
++  dependencies = [ lark ];
++
++  pythonImportsCheck = [ "hcl2" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  meta = with lib; {
++    description = "A parser for HCL2 written in Python using Lark";
++    homepage = "https://github.com/amplify-education/python-hcl2";
++    changelog = "https://github.com/amplify-education/python-hcl2/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ shivaraj-bh ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6b165d64e4eb..62267c0672af 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9091,6 +9091,8 @@ self: super: with self; {
+ 
+   plugp100 = callPackage ../development/python-modules/plugp100 {};
+ 
++  python-hcl2 = callPackage ../development/python-modules/python-hcl2 { };
++
+   python-ndn = callPackage ../development/python-modules/python-ndn { };
+ 
+   python-nvd3 = callPackage ../development/python-modules/python-nvd3 { };

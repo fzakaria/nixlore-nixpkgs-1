@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "clementpoiret" <clementpoiret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [23.11] espeak: apply patch to remove chromium extension
-Date: Sun, 30 Jun 2024 20:32:09 +0000
-Message-ID: <299180.closed.1719779529@nixpkgs.nixlore.dev>
-In-Reply-To: <299180@nixpkgs.nixlore.dev>
-References: <299180@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: fprintd (tests timeout)
+Date: Tue, 02 Jul 2024 06:31:29 +0000
+Message-ID: <299111.c2202054357@nixpkgs.nixlore.dev>
+In-Reply-To: <299111@nixpkgs.nixlore.dev>
+References: <299111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299180
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299111#issuecomment-2202054357
+X-GitHub-Login: clementpoiret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+After a nix flake update yesterday, I am affected by this issue (unstable)

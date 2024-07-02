@@ -1,53 +1,76 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nagstamon: 3.2.1 > 3.14.0
-Date: Tue, 02 Jul 2024 12:54:30 +0000
-Message-ID: <324033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nagstamon 3.2.1 > 3.14.0
+Date: Tue, 02 Jul 2024 12:54:31 +0000
+Message-ID: <324033.patch.0433f701615b@nixpkgs.nixlore.dev>
+In-Reply-To: <324033@nixpkgs.nixlore.dev>
+References: <324033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324033/commits/0433f701615b6f18c5aa7624eeb2f979a2b2012f
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/323999
-
-Need Backport to 24.05 too.
-
-## Description of changes
-
-https://github.com/HenriWahl/Nagstamon/releases/tag/v3.14.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/NixOS/nixpkgs/issues/323999
 ---
+ maintainers/maintainer-list.nix       |  6 ++++++
+ pkgs/tools/misc/nagstamon/default.nix | 18 ++++++++----------
+ 2 files changed, 14 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324033
-base-commit: ff3a7b1d537a4282950491b7310a063994ce0a73
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 165fb180f6ca..f1ca4d2afad7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11390,6 +11390,12 @@
+     github = "liberatys";
+     githubId = 35100156;
+   };
++  liberodark = {
++    email = "liberodark@gmail.com";
++    github = "liberodark";
++    githubId = 4238928;
++    name = "liberodark";
++  };
+   libjared = {
+     email = "jared@perrycode.com";
+     github = "libjared";
+diff --git a/pkgs/tools/misc/nagstamon/default.nix b/pkgs/tools/misc/nagstamon/default.nix
+index a0570c77be5b..f004ad9b42fd 100644
+--- a/pkgs/tools/misc/nagstamon/default.nix
++++ b/pkgs/tools/misc/nagstamon/default.nix
+@@ -2,26 +2,24 @@
+ 
+ pythonPackages.buildPythonApplication rec {
+   pname = "nagstamon";
+-  version = "3.2.1";
++  version = "3.14.0";
+ 
+   src = fetchurl {
+-    url = "https://nagstamon.ifw-dresden.de/files/stable/Nagstamon-${version}.tar.gz";
+-    sha256 = "1048x55g3nlyyggn6a36xmj24w4hv08llg58f4hzc0fwg074cd58";
++    url = "https://github.com/HenriWahl/Nagstamon/archive/refs/tags/v${version}.tar.gz";
++    sha256 = "sha256-9RxQ/rfvoyjSUsY4tmAkBdVQqZYi3X6PBzQYFIeenzA=";
+   };
+ 
+   # Test assumes darwin
+   doCheck = false;
+ 
+-  propagatedBuildInputs = with pythonPackages; [ configparser pyqt5 psutil requests
+-     beautifulsoup4 keyring requests-kerberos kerberos lxml ];
++  build-system = with pythonPackages; [ setuptools ];
++  dependencies = with pythonPackages; [ configparser pyqt6 psutil requests
++     beautifulsoup4 keyring requests-kerberos lxml dbus-python python-dateutil pysocks ];
+ 
+   meta = with lib; {
+     description = "Status monitor for the desktop";
+-    homepage = "https://nagstamon.ifw-dresden.de/";
++    homepage = "https://nagstamon.de/";
+     license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ pSub ];
+-    # fails to install with:
+-    # TypeError: cannot unpack non-iterable bool object
+-    broken = true;
++    maintainers = with maintainers; [ pSub liberodark ];
+   };
+ }

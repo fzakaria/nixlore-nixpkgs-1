@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faudio: 24.06 -> 24.07
-Date: Tue, 02 Jul 2024 20:23:52 +0000
-Message-ID: <323916.merged.1719951832@nixpkgs.nixlore.dev>
-In-Reply-To: <323916@nixpkgs.nixlore.dev>
-References: <323916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aider-chat: init at 0.50.0 + python3Packages.pypager: init at 3.0.1
+Date: Tue, 02 Jul 2024 20:24:46 +0000
+Message-ID: <323927.rc1663128228@nixpkgs.nixlore.dev>
+In-Reply-To: <323927.rc1661737878@nixpkgs.nixlore.dev>
+References: <323927@nixpkgs.nixlore.dev> <323927.rc1661737878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323916
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323927#discussion_r1663128228
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bcf39940af6fa2fdaf4bf72ef71457e7ee2c22cc.
+> diff --git a/pkgs/development/python-modules/grep-ast/default.nix b/pkgs/development/python-modules/grep-ast/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    tree-sitter-languages
+> +    pathspec
+> +  ];
+> +
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "A tool to grep through the AST of a source file";
+
+in that case this should probably also have `meta.mainProgram`

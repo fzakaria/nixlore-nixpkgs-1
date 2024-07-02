@@ -1,13 +1,13 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] got: add withSsh flag and defaultEditor parameter
-Date: Tue, 02 Jul 2024 20:23:33 +0000
-Message-ID: <322600.rc1663126835@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jul 2024 20:34:43 +0000
+Message-ID: <322600.rc1663139370@nixpkgs.nixlore.dev>
 In-Reply-To: <322600.rc1662791713@nixpkgs.nixlore.dev>
 References: <322600@nixpkgs.nixlore.dev> <322600.rc1662791713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322600#discussion_r1663126835
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322600#discussion_r1663139370
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ''-DGOT_TAG_PATH_SIGNIFY="${lib.getExe signify}"''
 > +  ] ++ lib.optionals stdenv.isDarwin [
 
-If it was the current commit, you wouldn't need to go to that menu, it'd be in the list of checks below. I only mentioned that menu since the branch is currently pointing to a different commit. But, I agree it's not very obvious.
+I'll keep a close 👁️ on those checks now 🧐

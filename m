@@ -1,15 +1,21 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgadmin4: 8.8 -> 8.9
-Date: Tue, 02 Jul 2024 16:07:26 +0000
-Message-ID: <322989.merged.1719936446@nixpkgs.nixlore.dev>
-In-Reply-To: <322989@nixpkgs.nixlore.dev>
-References: <322989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcode-wrapper: allow xcodebuild to fail in version check
+Date: Tue, 02 Jul 2024 16:12:49 +0000
+Message-ID: <322641.c2203720651@nixpkgs.nixlore.dev>
+In-Reply-To: <322641@nixpkgs.nixlore.dev>
+References: <322641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322989
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322641#issuecomment-2203720651
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eeda342e3c5df9240dcb265b4a96dcf68d7c5035.
+As always Apple coming out with the most mind boggling behaviors that make no sense...
+
+I'd rather not just ignore Xcode errors. Could we not just pipe it through `cat` first so it reads all lines?
+```sh
+    currVer=$($out/bin/xcodebuild -version | cat | head -n1)
+```
+Based on your description that should not fail right? Of course we should add a comment why the `cat` is there.

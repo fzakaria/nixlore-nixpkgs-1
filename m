@@ -1,24 +1,25 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] treewide: change various flags to allow x64 darwin to default to sdk 11.0 when ready
-Date: Tue, 02 Jul 2024 22:37:37 +0000
-Message-ID: <324155.rc1663239711@nixpkgs.nixlore.dev>
-In-Reply-To: <324155.patch.3cb23cec239d@nixpkgs.nixlore.dev>
-References: <324155@nixpkgs.nixlore.dev> <324155.patch.3cb23cec239d@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jul 2024 22:39:25 +0000
+Message-ID: <324155.rc1663241788@nixpkgs.nixlore.dev>
+In-Reply-To: <324155.rc1663227064@nixpkgs.nixlore.dev>
+References: <324155@nixpkgs.nixlore.dev> <324155.rc1663227064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324155#discussion_r1663239711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324155#discussion_r1663241788
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix b/pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix
-> @@ -150,7 +154,9 @@ appleDerivation' (if headersOnly then stdenvNoCC else stdenv) (
->      mv $out/Library/Frameworks/IOKit.framework $out/Library/PrivateFrameworks
->    '';
->  
-> -  appleHeaders = builtins.readFile (./. + "/headers-${arch}.txt");
-> +  appleHeaders = let
-> +    name = if stdenv.hostPlatform.darwinSdkVersion == "10.12" then "headers-10.12-${arch}.txt" else "headers-${arch}.txt";
+> diff --git a/pkgs/development/compilers/llvm/13/default.nix b/pkgs/development/compilers/llvm/13/default.nix
+> @@ -236,7 +236,7 @@ in let
+>          # https://github.com/NixOS/nixpkgs/pull/194634#issuecomment-1272129132
+>          ++ lib.optional (
+>            stdenv.targetPlatform.isDarwin
+> -            && !stdenv.targetPlatform.isAarch64
+> +            && darwin.apple_sdk ? sdk
 
-Couldn’t this just be `headers-10.12.txt` and `headers-11.0.txt`?
+> most of the llvm checks, like this one, also check for `(lib.versionOlder darwin.apple_sdk.sdk.version "11.0")` which I assume can be dropped when using `lib.versionOlder stdenv.targetPlatform.darwinSdkVersion "11.0"`?
+
+Right. I only commented on this one, but all the identical checks could be replaced in the same way.

@@ -1,47 +1,37 @@
-From: "Peter Becich" <peterbecich@gmail.com>
+From: "plebhash" <plebhash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.tomland: fix build
-Date: Tue, 02 Jul 2024 00:52:53 +0000
-Message-ID: <323912.patch.bd04ba7524b9@nixpkgs.nixlore.dev>
-In-Reply-To: <323912@nixpkgs.nixlore.dev>
-References: <323912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lianad: init at 6.0
+Date: Tue, 02 Jul 2024 00:55:04 +0000
+Message-ID: <323696.rc1661677210@nixpkgs.nixlore.dev>
+In-Reply-To: <323696.rc1660598676@nixpkgs.nixlore.dev>
+References: <323696@nixpkgs.nixlore.dev> <323696.rc1660598676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323912/commits/bd04ba7524b91b9f3be17f21e83c1c07de7fedf9
-X-GitHub-Login: peterbecich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323696#discussion_r1661677210
+X-GitHub-Login: plebhash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-nix build .#haskellPackages.tomland
-```
-succeeds now
----
- .../haskell-modules/configuration-common.nix       | 14 --------------
- 1 file changed, 14 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -21553,6 +21553,14 @@ with pkgs;
+> [...]
+> +  liana = callPackage ../by-name/li/liana {
+> +    withGui = true;
+> +  };
+> +
+> +  lianad = callPackage ../by-name/li/liana {
+> +    withGui = false;
+> +  };
+> +
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index a3a337417940..19a82e8bfe61 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2963,20 +2963,6 @@ self: super: {
-   # 2023-03-05: restrictive bounds on base https://github.com/diagrams/diagrams-gtk/issues/11
-   diagrams-gtk = doJailbreak super.diagrams-gtk;
- 
--  tomland = overrideCabal (drv: {
--    # 2023-03-13: restrictive bounds on validation-selective (>=0.1.0 && <0.2).
--    # Get rid of this in the next release: https://github.com/kowainik/tomland/commit/37f16460a6dfe4606d48b8b86c13635d409442cd
--    jailbreak = true;
--    # Fix compilation of test suite with GHC >= 9.8
--    patches = drv.patches or [ ] ++ [
--      (pkgs.fetchpatch {
--        name = "tomland-disambiguate-string-type-for-ghc-9.8.patch";
--        url = "https://github.com/kowainik/tomland/commit/0f107269b8835a8253f618b75930b11d3a3f1337.patch";
--        sha256 = "13ndlfw32xh8jz5g6lpxzn2ks8zchb3y4j1jbbm2x279pdyvvars";
--      })
--    ];
--  }) super.tomland;
--
-   # libfuse3 fails to mount fuse file systems within the build environment
-   libfuse3 = dontCheck super.libfuse3;
- 
+> `lianad = callPackage liana.override { withGui = false; };`
+
+looks like CI [doesn't like this approach](https://github.com/NixOS/nixpkgs/actions/runs/9753108716/job/26917825105?pr=323696#step:7:16):
+```
+- Attribute `pkgs.lianad` is a new top-level package using `pkgs.callPackage ... { /* ... */ }`.
+  Please define it in pkgs/by-name/li/lianad/package.nix instead.
+  See `pkgs/by-name/README.md` for more details.
+  Since the second `callPackage` argument is not `{ }`, the manual `callPackage` in pkgs/top-level/all-packages.nix is still needed.
+
+This PR introduces additional instances of discouraged patterns as listed above. Merging is discouraged but would not break the base branch.
+```

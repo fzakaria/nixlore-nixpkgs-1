@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hyperspeedcube: 1.0.6 -> 1.0.7
-Date: Tue, 02 Jul 2024 21:09:41 +0000
-Message-ID: <319339.c2204429323@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jul 2024 21:11:12 +0000
+Message-ID: <319339.c2204433396@nixpkgs.nixlore.dev>
 In-Reply-To: <319339@nixpkgs.nixlore.dev>
 References: <319339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319339#issuecomment-2204429323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319339#issuecomment-2204433396
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

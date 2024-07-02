@@ -1,42 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chainsaw: 2.9.1 -> 2.9.1-2
-Date: Tue, 02 Jul 2024 02:50:43 +0000
-Message-ID: <323937.patch.1d3cd835858d@nixpkgs.nixlore.dev>
-In-Reply-To: <323937@nixpkgs.nixlore.dev>
-References: <323937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] WIP x64 darwin default to sdk 11
+Date: Tue, 02 Jul 2024 02:56:44 +0000
+Message-ID: <323679.c2201762921@nixpkgs.nixlore.dev>
+In-Reply-To: <323679@nixpkgs.nixlore.dev>
+References: <323679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323937/commits/1d3cd835858d26255c316ca6ff4723475e05b2f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323679#issuecomment-2201762921
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/chainsaw/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+My primary (albeit unlikely) concern would be whether switching the default back even worked. A more realistic concern would be packages removing their overrides.
 
-diff --git a/pkgs/tools/security/chainsaw/default.nix b/pkgs/tools/security/chainsaw/default.nix
-index fc1e773ce9aa..a298b3f26ba7 100644
---- a/pkgs/tools/security/chainsaw/default.nix
-+++ b/pkgs/tools/security/chainsaw/default.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "chainsaw";
--  version = "2.9.1";
-+  version = "2.9.1-2";
- 
-   src = fetchFromGitHub {
-     owner = "WithSecureLabs";
-     repo = "chainsaw";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-9UmyHf2aH6ODGEbsDBBD8pLRkRtOpc9HGKp9UV7mk0o=";
-+    hash = "sha256-daedJZnWq9UnMDY9P9npngfFbGsv5MSDP4Ep/Pr++ek=";
-   };
- 
--  cargoHash = "sha256-f4EDtRFjRU62Nuzaq5EbL+/sCKyMMgSOu6MaFsuAFec=";
-+  cargoHash = "sha256-eSpyh8wnZWU5rY6qhKtxQUFkhkZXzIB2ycPab9LC+OA=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.CoreFoundation ];
- 
+> i'm not trying to be critical of the sdk refactor not being far enough along, more just trying to be realistic about timelines. if waiting for sdk refactor i don't think that trying x64 darwin at sdk 11 happens till after 24.11.
+
+And I’m not trying to slow progress with vaporware promises. 🙂
+
+Honestly, I don’t know if updating the SDK version would possible today even if the refactor were done. When there was talk of bumping to the minimum supported version to 10.13 (for ld64 before I found a workaround), the release team wanted to put an announcement in the 24.05 release before changing the minimum version. As far as I know, that announcement didn’t make the 24.05 release notes, so I’ve been assuming the refactor would not be accompanied by a minimum version bump.
+
+> the sdk refactor / rewrite seems much more beneficial.
+
+I’ve been calling it a refactor because the first stage would be landing the 10.12.4 and 11.3 SDKs in the common pattern and as compatible as possible attribute-wise, but it’s definitely a rewrite.

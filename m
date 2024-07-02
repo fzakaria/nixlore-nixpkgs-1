@@ -1,17 +1,16 @@
-From: "megheaiulian" <megheaiulian@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] incus-lts: 6.0.0 -> 6.0.1
-Date: Tue, 02 Jul 2024 10:49:47 +0000
-Message-ID: <323536.r2153446517@nixpkgs.nixlore.dev>
-In-Reply-To: <323536@nixpkgs.nixlore.dev>
-References: <323536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] java-language-server: use headless jdk to reduce dependencies
+Date: Tue, 02 Jul 2024 11:30:25 +0000
+Message-ID: <323434.c2202879947@nixpkgs.nixlore.dev>
+In-Reply-To: <323434@nixpkgs.nixlore.dev>
+References: <323434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323536#pullrequestreview-2153446517
-X-GitHub-Login: megheaiulian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323434#issuecomment-2202879947
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: megheaiulian <megheaiulian@users.noreply.github.com>
+Successfully created backport PR for `release-24.05`:
+- #324011

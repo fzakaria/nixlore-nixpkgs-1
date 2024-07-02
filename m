@@ -1,17 +1,17 @@
-From: "ajaxbits" <ajaxbits@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] edl: add udev rules
-Date: Tue, 02 Jul 2024 21:22:49 +0000
-Message-ID: <323878.c2204465752@nixpkgs.nixlore.dev>
-In-Reply-To: <323878@nixpkgs.nixlore.dev>
-References: <323878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Drop two leaf packages
+Date: Tue, 02 Jul 2024 21:26:04 +0000
+Message-ID: <323984.r2154910023@nixpkgs.nixlore.dev>
+In-Reply-To: <323984@nixpkgs.nixlore.dev>
+References: <323984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323878#issuecomment-2204465752
-X-GitHub-Login: ajaxbits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323984#pullrequestreview-2154910023
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Actually on second thought I'm not sure that we should include 50-android.rules as that is canonically maintained in the android-udev-rules package.
+Approved.
 
-Thanks for pointing that out. I'll make that change when I have time at my desk next.
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

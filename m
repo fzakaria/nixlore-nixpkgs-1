@@ -1,13 +1,13 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] got: add withSsh flag and defaultEditor parameter
-Date: Tue, 02 Jul 2024 20:11:11 +0000
-Message-ID: <322600.rc1663106874@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jul 2024 20:20:28 +0000
+Message-ID: <322600.rc1663123491@nixpkgs.nixlore.dev>
 In-Reply-To: <322600.rc1662791713@nixpkgs.nixlore.dev>
 References: <322600@nixpkgs.nixlore.dev> <322600.rc1662791713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322600#discussion_r1663106874
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322600#discussion_r1663123491
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    ''-DGOT_TAG_PATH_SIGNIFY="${lib.getExe signify}"''
 > +  ] ++ lib.optionals stdenv.isDarwin [
 
-You can see this on https://github.com/NixOS/nixpkgs/commit/75e9a748a25a4723d31aaed9565abf68f73c030a, click on the green check next to the commit message, then scroll down to x86_64-darwin, the grey square is visible there. (This only works on desktop or in desktop mode in phone browsers.)
+⬜ doesn't indicate a failure to me as well as a ❌ does. I'll pay closer attention to these in the future, thanks!
+
+And that the checks-menu is ~~hidden~~available from the green check mark is… 🤔… not so ideal. Anyway, I'm ranting 🙂

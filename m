@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] picocrypt: init at 1.34
-Date: Tue, 02 Jul 2024 08:09:12 +0000
-Message-ID: <322846.c2202261750@nixpkgs.nixlore.dev>
-In-Reply-To: <322846@nixpkgs.nixlore.dev>
-References: <322846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildMozillaMach: icu and distutils build fixes
+Date: Tue, 02 Jul 2024 08:31:34 +0000
+Message-ID: <322905.c2202314683@nixpkgs.nixlore.dev>
+In-Reply-To: <322905@nixpkgs.nixlore.dev>
+References: <322905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322846#issuecomment-2202261750
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322905#issuecomment-2202314683
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I merged the working parts, so that we have `firefox` and `thundebird` already.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4186
+EDIT: and `firefox-esr` workaround in 8df5e0af6e390c17e680a7ae00240ad065509a88

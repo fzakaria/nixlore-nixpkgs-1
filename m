@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "plebhash" <plebhash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faudio: 24.06 -> 24.07
-Date: Tue, 02 Jul 2024 01:06:46 +0000
-Message-ID: <323916.patch.e229842474ba@nixpkgs.nixlore.dev>
-In-Reply-To: <323916@nixpkgs.nixlore.dev>
-References: <323916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lianad: init at 6.0
+Date: Tue, 02 Jul 2024 01:07:08 +0000
+Message-ID: <323696.rc1661683307@nixpkgs.nixlore.dev>
+In-Reply-To: <323696.rc1660598676@nixpkgs.nixlore.dev>
+References: <323696@nixpkgs.nixlore.dev> <323696.rc1660598676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323916/commits/e229842474ba153b5137621a43771ea95c3cddca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323696#discussion_r1661683307
+X-GitHub-Login: plebhash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/faudio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -21553,6 +21553,14 @@ with pkgs;
+> [...]
+> +  liana = callPackage ../by-name/li/liana {
+> +    withGui = true;
+> +  };
+> +
+> +  lianad = callPackage ../by-name/li/liana {
+> +    withGui = false;
+> +  };
+> +
 
-diff --git a/pkgs/development/libraries/faudio/default.nix b/pkgs/development/libraries/faudio/default.nix
-index 41775b0a9a53..aef6f10febe2 100644
---- a/pkgs/development/libraries/faudio/default.nix
-+++ b/pkgs/development/libraries/faudio/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "faudio";
--  version = "24.06";
-+  version = "24.07";
- 
-   src = fetchFromGitHub {
-     owner = "FNA-XNA";
-     repo = "FAudio";
-     rev = version;
--    sha256 = "sha256-na2aTcxrS8vHTw80zCAefY8zEQ9EMD/iTQp9l4wkIrI=";
-+    sha256 = "sha256-2J03W2jyQKD1QYRJoOZlIKElsZNqPMQ1AxAoFhWz1eU=";
-   };
- 
-   nativeBuildInputs = [cmake];
+Follwing the same syntax as `lshw-gui` [results in green CI](https://github.com/NixOS/nixpkgs/actions/runs/9753273647/job/26918261370?pr=323696):
+
+`lianad = liana.override { withGui = false; };`

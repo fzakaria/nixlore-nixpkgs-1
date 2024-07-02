@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] papermc: 1.21-37 -> 1.21-40
-Date: Tue, 02 Jul 2024 18:03:37 +0000
-Message-ID: <324112.patch.9fd74e9ec483@nixpkgs.nixlore.dev>
-In-Reply-To: <324112@nixpkgs.nixlore.dev>
-References: <324112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chance: init at 4.0.0
+Date: Tue, 02 Jul 2024 18:07:28 +0000
+Message-ID: <324090.rc1662961949@nixpkgs.nixlore.dev>
+In-Reply-To: <324090.patch.699e2e9d1aa0@nixpkgs.nixlore.dev>
+References: <324090@nixpkgs.nixlore.dev> <324090.patch.699e2e9d1aa0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324112/commits/9fd74e9ec483047d2b9ff9bdf94d5b08c5a9eeb6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324090#discussion_r1662961949
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/papermc/versions.json | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/ch/chance/package.nix b/pkgs/by-name/ch/chance/package.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +    pkg-config
+> +    rustPlatform.cargoSetupHook
+> +    rustc
+> +    wrapGAppsHook4
+> +  ];
+> +
+> +  buildInputs = [
+> +    cairo
 
-diff --git a/pkgs/games/papermc/versions.json b/pkgs/games/papermc/versions.json
-index 47732fd05b71..51bdf49551f7 100644
---- a/pkgs/games/papermc/versions.json
-+++ b/pkgs/games/papermc/versions.json
-@@ -52,11 +52,11 @@
-         "version": "1.20.5-22"
-     },
-     "1.20.6": {
--        "hash": "sha256-JMWN40FTFg87RmxwyUr87Js9KyCmaBhj6Dnfe3vblZQ=",
--        "version": "1.20.6-147"
-+        "hash": "sha256-u9adg4SOJb3w7LBAzJiiJj2V7WbjvVEoqMhVL3v5lL0=",
-+        "version": "1.20.6-148"
-     },
-     "1.21": {
--        "hash": "sha256-Anh09jDs+peSU79+jtETFMADt5N3K82QNwru7U0nyHU=",
--        "version": "1.21-37"
-+        "hash": "sha256-7gHWhy/nlRc1I5LGN1grIAPaVxT8xJST2+I86xSGSc8=",
-+        "version": "1.21-40"
-     }
- }
+Guess you can safely removing all of those except `libadwaita`.

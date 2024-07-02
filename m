@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vimPlugins.windows-nvim: dependency not found
-Date: Mon, 17 Jun 2024 15:04:35 +0000
-Message-ID: <312050.c2173660003@nixpkgs.nixlore.dev>
-In-Reply-To: <312050@nixpkgs.nixlore.dev>
-References: <312050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svt-av1: 2.0.0 -> 2.1.0-rc2
+Date: Tue, 02 Jul 2024 00:39:10 +0000
+Message-ID: <312052.closed.1719880750@nixpkgs.nixlore.dev>
+In-Reply-To: <312052@nixpkgs.nixlore.dev>
+References: <312052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312050#issuecomment-2173660003
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312052
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-should be solved by the PR linked in https://github.com/NixOS/nixpkgs/issues/318925 . Will take a few days before reaching unstable.
+Closed without merging.

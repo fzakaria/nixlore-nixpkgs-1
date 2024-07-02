@@ -1,113 +1,103 @@
-From: "kfollesdal" <kristoffer.follesdal@eviny.no>
+From: "pfzetto" <pfzetto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.deltalake: init at 0.18.1
-Date: Tue, 02 Jul 2024 17:39:12 +0000
-Message-ID: <324107.patch.6b1e9a044fb5@nixpkgs.nixlore.dev>
-In-Reply-To: <324107@nixpkgs.nixlore.dev>
-References: <324107@nixpkgs.nixlore.dev>
+Subject: stdenv improper escaped -rpath in NIX_LDFLAGS causes linking failure in flake devShell
+Date: Tue, 02 Jul 2024 17:44:38 +0000
+Message-ID: <324108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324107/commits/6b1e9a044fb5d9b0f1380655c30618d814cea352
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324108
+X-GitHub-Login: pfzetto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 80c2b2b902479c0da1f0f065655f563ded14714b)
----
- .../python-modules/deltalake/default.nix      | 73 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 75 insertions(+)
- create mode 100644 pkgs/development/python-modules/deltalake/default.nix
+### Describe the bug
+A devshell adds `-rpath $out/lib` to `NIX_LDFLAGS` when entered using `nix develop`.
+If the file path of `$out` includes spaces, the second part of the path is interpreted as a new argument by a Linker, causing it to fail.
 
-diff --git a/pkgs/development/python-modules/deltalake/default.nix b/pkgs/development/python-modules/deltalake/default.nix
-new file mode 100644
-index 000000000000..cc866d2de393
---- /dev/null
-+++ b/pkgs/development/python-modules/deltalake/default.nix
-@@ -0,0 +1,73 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, rustPlatform
-+, pyarrow
-+, pyarrow-hotfix
-+, openssl
-+, pkg-config
-+, pytestCheckHook
-+, pytest-benchmark
-+, pytest-cov
-+, pandas
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "deltalake";
-+  version = "0.18.1";
-+  format = "pyproject";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-qkmCKk1VnROK7luuPlKbIx3S3C8fzGJy8yhTyZWXyGc=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    inherit src;
-+    hash = "sha256-Dj2vm0l4b/E6tbXgs5iPvbDAsxNW0iPUSRPzT5KaA3Y=";
-+  };
-+
-+  env.OPENSSL_NO_VENDOR = 1;
-+
-+  dependencies = [
-+    pyarrow
-+    pyarrow-hotfix
-+  ];
-+
-+  buildInputs = [ openssl ];
-+
-+  nativeBuildInputs = [
-+    pkg-config # openssl-sys needs this
-+  ] ++ (with rustPlatform; [
-+    cargoSetupHook
-+    maturinBuildHook
-+  ]);
-+
-+  pythonImportsCheck = [ "deltalake" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pandas
-+    pytest-benchmark
-+    pytest-cov
-+  ];
-+
-+  preCheck = ''
-+    # For paths in test to work, we have to be in python dir
-+    cp pyproject.toml python/
-+    cd python
-+
-+    # In tests we want to use deltalake that we have built
-+    rm -rf deltalake
-+  '';
-+
-+  pytestFlagsArray = [ "-m 'not integration'" ];
-+
-+  meta = with lib; {
-+    description = "Native Rust library for Delta Lake, with bindings into Python";
-+    homepage = "https://github.com/delta-io/delta-rs";
-+    changelog = "https://github.com/delta-io/delta-rs/blob/python-v${version}/CHANGELOG.md";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ kfollesdal mslingsby harvidsen andershus ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 64f900c38f0a..46cee2d66062 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2926,6 +2926,8 @@ self: super: with self; {
- 
-   deltachat2 = callPackage ../development/python-modules/deltachat2 { };
- 
-+  deltalake = callPackage ../development/python-modules/deltalake { };
-+
-   deluge-client = callPackage ../development/python-modules/deluge-client { };
- 
-   demes = callPackage ../development/python-modules/demes { };
+I think that this bug is caused by [this function](https://github.com/NixOS/nixpkgs/blame/8c5b5a7c6d458795858b8149c7205758dd5246e5/pkgs/stdenv/generic/setup.sh#L308).
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Create a new flake in a path that includes spaces: `/tmp/Hello\ World/flake.nix` and enter it using `nix develop`
+```nix
+{
+    inputs = {
+        nixpkgs.url = "github:NixOS/nixpkgs";
+    };
+
+    outputs = { self, nixpkgs, ... }:
+    let
+        lastModifiedDate = self.lastModifiedDate or self.lastModified or "19700101";
+        version = builtins.substring 0 8 lastModifiedDate;
+
+        nixpkgsFor = system: import nixpkgs { inherit system; overlays = [ self.overlay ]; };
+    in
+    {
+        overlay = final: prev: with final; {
+            test = stdenv.mkDerivation {
+                pname = "test";
+                inherit version;
+
+                buildScript = ''
+                    make
+                '';
+
+                installScript = ''
+                    mkdir -p $out/bin
+                    cp app $out/bin
+                '';
+
+                nativeBuildInputs = with pkgs; [
+                    clang
+                    glibc
+                ];
+            };
+        };
+
+        defaultPackage."x86_64-linux" = (nixpkgsFor "x86_64-linux").test;
+    };
+}
+```
+2. build a empty c file to an object: `clang -c test.c -o test.o` 
+```c
+int main(){
+  return 0;
+}
+```
+3. link the object: `clang -o test test.o`
+4. observe linker error:
+```
+/nix/store/7v7g86ml0ri171gfcrs1d442px5bi1p3-binutils-2.41/bin/ld: cannot find World: No such file or directory
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+```
+
+### Expected behavior
+The linker exits successfully and `test` is a working executable.
+
+### Notify maintainers
+@Ericson2314 
+
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.9.1, NixOS, 24.05 (Uakari), 24.05.20240524.d12251e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos-23.11"`
+ - nixpkgs: `/nix/store/hp43s4p11vbq7qfw6v8w32vlfa9z9mry-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/324108

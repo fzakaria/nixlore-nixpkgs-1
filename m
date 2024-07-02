@@ -1,42 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zalphoid" <zalphoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rqlite: 8.26.2 -> 8.26.3
-Date: Tue, 02 Jul 2024 06:37:48 +0000
-Message-ID: <323955.patch.6ae3fb2ed658@nixpkgs.nixlore.dev>
-In-Reply-To: <323955@nixpkgs.nixlore.dev>
-References: <323955@nixpkgs.nixlore.dev>
+Subject: Documentation: WakeOnLan dependency on systemd.network is not clear to users
+Date: Tue, 02 Jul 2024 06:43:39 +0000
+Message-ID: <323956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323955/commits/6ae3fb2ed6580ac6ece4d0c3f1259ddec47eea32
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323956
+X-GitHub-Login: zalphoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/rqlite/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Problem
 
-diff --git a/pkgs/servers/sql/rqlite/default.nix b/pkgs/servers/sql/rqlite/default.nix
-index ec681de8ff45..146f2b87968f 100644
---- a/pkgs/servers/sql/rqlite/default.nix
-+++ b/pkgs/servers/sql/rqlite/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "rqlite";
--  version = "8.26.2";
-+  version = "8.26.3";
- 
-   src = fetchFromGitHub {
-     owner = "rqlite";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-GGqnhsEvv8pnaRmJO+IX64VNQVnBaGZcUKMOiW/PJaQ=";
-+    sha256 = "sha256-YtAQc2Qb7wo4whT7UMXItgbufDfNZPGR2XxL1oEtitk=";
-   };
- 
--  vendorHash = "sha256-x1W2niLqhAcroh67cssDuuiJA3Pd5W4Wkh12uKqSfDI=";
-+  vendorHash = "sha256-bzK6PYSg9z1QS+5Vk6pPM10ddrLVRm0C7rmepZt4b0M=";
- 
-   subPackages = [ "cmd/rqlite" "cmd/rqlited" "cmd/rqbench" ];
- 
+Its not clear to users that `networking.interfaces.<name>.wakeOnLan` requires `systemd-networkd`
+
+## Proposal
+
+Relocate the current wakeOnLan configuration setting to a subset of `systemd.network` and provide an alternative that creates a oneshot per interface to enable the [policy](https://search.nixos.org/options?channel=24.05&from=0&size=50&sort=relevance&type=packages&query=networking.interfaces.%3Cname%3E.wakeOnLan.policy) the user specifies leveraging ethtool.
+
+###### OR
+
+1. Update the documentation to state that it leverages `systemd-networkd`, for example, `Whether to enable wol on this interface using systemd-networkd`.
+2. Add a dependency on `systemd-networkd` and  warn users if they use `wakeOnLan` without it.
+
+## Checklist
+
+- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [x] checked [open documentation issues] for possible duplicates
+- [x] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/323956

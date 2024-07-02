@@ -1,17 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trayscale: 0.12.4 -> 0.12.5
-Date: Tue, 02 Jul 2024 18:35:29 +0000
-Message-ID: <323940.r2154584329@nixpkgs.nixlore.dev>
-In-Reply-To: <323940@nixpkgs.nixlore.dev>
-References: <323940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] treewide: remove all cargoSha256 usage
+Date: Tue, 02 Jul 2024 18:36:01 +0000
+Message-ID: <323983.c2204035457@nixpkgs.nixlore.dev>
+In-Reply-To: <323983@nixpkgs.nixlore.dev>
+References: <323983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323940#pullrequestreview-2154584329
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323983#issuecomment-2204035457
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+Once we have all treewide changes done, we can let it throw a warning, and let `cargoSha256` a history. I'm currently considering completing other changes at the same time.

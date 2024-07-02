@@ -1,19 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phraze: init at 0.3.11
-Date: Tue, 02 Jul 2024 16:40:26 +0000
-Message-ID: <323762.r2154358998@nixpkgs.nixlore.dev>
-In-Reply-To: <323762@nixpkgs.nixlore.dev>
-References: <323762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-hcl2: init at 4.3.4
+Date: Tue, 02 Jul 2024 16:43:14 +0000
+Message-ID: <323978.c2203804420@nixpkgs.nixlore.dev>
+In-Reply-To: <323978@nixpkgs.nixlore.dev>
+References: <323978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323762#pullrequestreview-2154358998
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323978#issuecomment-2203804420
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Verified [github id](https://api.github.com/user/5481629) and upstream license, diff seems good.
-
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+@ofborg build python311Packages.python-hcl2 python312Packages.python-hcl2

@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zpaqfranz: 59.9 -> 60.1
-Date: Tue, 02 Jul 2024 04:36:32 +0000
-Message-ID: <323951.patch.12d832731550@nixpkgs.nixlore.dev>
-In-Reply-To: <323951@nixpkgs.nixlore.dev>
-References: <323951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cyme: 1.6.1 -> 1.7.0
+Date: Tue, 02 Jul 2024 04:41:31 +0000
+Message-ID: <323847.r2152670034@nixpkgs.nixlore.dev>
+In-Reply-To: <323847@nixpkgs.nixlore.dev>
+References: <323847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323951/commits/12d8327315509cc6471d18b4ca9f1f9c089400b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323847#pullrequestreview-2152670034
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zp/zpaqfranz/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/zp/zpaqfranz/package.nix b/pkgs/by-name/zp/zpaqfranz/package.nix
-index 9ba51b15abad..9cdbf06294ca 100644
---- a/pkgs/by-name/zp/zpaqfranz/package.nix
-+++ b/pkgs/by-name/zp/zpaqfranz/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zpaqfranz";
--  version = "59.9";
-+  version = "60.1";
- 
-   src = fetchFromGitHub {
-     owner = "fcorbelli";
-     repo = "zpaqfranz";
-     rev = finalAttrs.version;
--    hash = "sha256-1TmJHksFeiDjkIslA9FAZrWElgfCV1HOtS7H2pq8sHY=";
-+    hash = "sha256-XvT1Ldle1RqSuMJEG+DuVaUx3MWEDqpEmgQC9L9zqE4=";
-   };
- 
-   nativeBuildInputs = [
+Result of `nixpkgs-review pr 323847` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cyme
+
+Built and tested executable.
+
+Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>

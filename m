@@ -1,39 +1,29 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.transformers: 4.41.2 -> 4.42.3
-Date: Tue, 02 Jul 2024 15:46:21 +0000
-Message-ID: <324064.c2203605532@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jul 2024 15:47:38 +0000
+Message-ID: <324064.c2203610701@nixpkgs.nixlore.dev>
 In-Reply-To: <324064@nixpkgs.nixlore.dev>
 References: <324064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324064#issuecomment-2203605532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324064#issuecomment-2203610701
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324064` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 324064` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  52 packages marked as broken and skipped:
+  40 packages marked as broken and skipped:
 
 - khoj
 - khoj.dist
 - libretranslate
 - libretranslate.dist
-- open-webui
-- open-webui.dist
 - private-gpt
 - private-gpt.dist
-- python311Packages.argos-translate-files
-- python311Packages.argos-translate-files.dist
-- python311Packages.argostranslate
-- python311Packages.argostranslate.dist
-- python311Packages.ctranslate2
-- python311Packages.ctranslate2.dist
 - python311Packages.farm-haystack
 - python311Packages.farm-haystack.dist
-- python311Packages.faster-whisper
-- python311Packages.faster-whisper.dist
 - python311Packages.k-diffusion
 - python311Packages.k-diffusion.dist
 - python311Packages.libretranslate
@@ -48,8 +38,6 @@ Result of `nixpkgs-review pr 324064` run on x86_64-darwin [1](https://github.com
 - python311Packages.spacy-transformers.dist
 - python311Packages.tinygrad
 - python311Packages.tinygrad.dist
-- python311Packages.translatehtml
-- python311Packages.translatehtml.dist
 - python312Packages.argos-translate-files
 - python312Packages.argos-translate-files.dist
 - python312Packages.argostranslate
@@ -66,22 +54,32 @@ Result of `nixpkgs-review pr 324064` run on x86_64-darwin [1](https://github.com
 - python312Packages.translatehtml.dist
 - python312Packages.txtai
 - python312Packages.txtai.dist
-- wyoming-faster-whisper
-- wyoming-faster-whisper.dist
+- tts
+- tts.dist
 
-  4 packages failed to build:
+  6 packages failed to build:
 
+- open-webui
+- open-webui.dist
 - python311Packages.optimum
 - python311Packages.optimum.dist
 - python312Packages.optimum
 - python312Packages.optimum.dist
 
-  48 packages built:
+  62 packages built:
 
 - mokuro
 - mokuro.dist
 - python311Packages.accelerate
 - python311Packages.accelerate.dist
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
+- python311Packages.ctranslate2
+- python311Packages.ctranslate2.dist
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
 - python311Packages.gradio
 - python311Packages.gradio.dist
 - python311Packages.manga-ocr
@@ -102,6 +100,8 @@ Result of `nixpkgs-review pr 324064` run on x86_64-darwin [1](https://github.com
 - python311Packages.torchinfo.dist
 - python311Packages.transformers
 - python311Packages.transformers.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
 - python311Packages.txtai
 - python311Packages.txtai.dist
 - python312Packages.accelerate
@@ -126,3 +126,7 @@ Result of `nixpkgs-review pr 324064` run on x86_64-darwin [1](https://github.com
 - python312Packages.transformers.dist
 - rclip
 - rclip.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist

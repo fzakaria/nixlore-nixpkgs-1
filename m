@@ -1,15 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlroots: use default libliftoff 0.5, not 0.4
-Date: Tue, 02 Jul 2024 03:31:34 +0000
-Message-ID: <323356.merged.1719891094@nixpkgs.nixlore.dev>
-In-Reply-To: <323356@nixpkgs.nixlore.dev>
-References: <323356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plex-desktop: init at 1.96.0
+Date: Tue, 02 Jul 2024 03:59:09 +0000
+Message-ID: <323397.c2201843724@nixpkgs.nixlore.dev>
+In-Reply-To: <323397@nixpkgs.nixlore.dev>
+References: <323397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323356
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323397#issuecomment-2201843724
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 757480edbe7f737b452c8bd52bbbb3039588a221.
+I'm a maintainer of plexamp let me know when you need approval

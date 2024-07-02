@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wallpaper previously working via "services.xserver.desktopManager.wallpaper.mode" quit working after update.
-Date: Tue, 02 Jul 2024 06:30:12 +0000
-Message-ID: <323923.c2202052125@nixpkgs.nixlore.dev>
-In-Reply-To: <323923@nixpkgs.nixlore.dev>
-References: <323923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: drop janik
+Date: Tue, 02 Jul 2024 06:30:44 +0000
+Message-ID: <323901.c2202052953@nixpkgs.nixlore.dev>
+In-Reply-To: <323901@nixpkgs.nixlore.dev>
+References: <323901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323923#issuecomment-2202052125
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323901#issuecomment-2202052953
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What desktop environment do you use?
-
-Personally, I would just remove the option as I think it is a hack that does not compose well with different DEs, resulting in issues like this.
+Thank you man... count on me on your fork :)

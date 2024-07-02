@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opensnitch: 1.6.5.1 -> 1.6.6
-Date: Tue, 02 Jul 2024 01:53:07 +0000
-Message-ID: <323928.patch.8d970df99d03@nixpkgs.nixlore.dev>
-In-Reply-To: <323928@nixpkgs.nixlore.dev>
-References: <323928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] telegram-desktop: 5.1.8 -> 5.2.2
+Date: Tue, 02 Jul 2024 01:53:21 +0000
+Message-ID: <323689.c2201656816@nixpkgs.nixlore.dev>
+In-Reply-To: <323689@nixpkgs.nixlore.dev>
+References: <323689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323928/commits/8d970df99d03c5bd5a9cdfcc9fcd25bb7987a14f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323689#issuecomment-2201656816
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opensnitch/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/op/opensnitch/package.nix b/pkgs/by-name/op/opensnitch/package.nix
-index dec178c4031c..41172f038cc8 100644
---- a/pkgs/by-name/op/opensnitch/package.nix
-+++ b/pkgs/by-name/op/opensnitch/package.nix
-@@ -16,13 +16,13 @@
- 
- buildGoModule rec {
-   pname = "opensnitch";
--  version = "1.6.5.1";
-+  version = "1.6.6";
- 
-   src = fetchFromGitHub {
-     owner = "evilsocket";
-     repo = "opensnitch";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-IVrAAHzLS7A7cYhRk+IUx8/5TGKeqC7M/7iXOpPe2ZA=";
-+    hash = "sha256-pJPpkXRp7cby6Mvc7IzxH9u6MY4PcrRPkimTw3je6iI=";
-   };
- 
-   postPatch = ''
+```
+       > /tmp/nix-build-telegram-desktop-5.2.1.drv-0/source/Telegram/lib_base/base/platform/mac/base_system_unlock_mac.mm:12:10: fatal error: 'LocalAuthentication/LocalAuthentication.h' file not found
+       > #include <LocalAuthentication/LocalAuthentication.h>
+       >          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+```

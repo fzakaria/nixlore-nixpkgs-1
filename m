@@ -1,19 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "delliottxyz" <delliottxyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] treewide: remove all cargoSha256 usage
-Date: Tue, 02 Jul 2024 11:55:00 +0000
-Message-ID: <323983.c2202970785@nixpkgs.nixlore.dev>
-In-Reply-To: <323983@nixpkgs.nixlore.dev>
-References: <323983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddns-updater: 2.6.0 -> 2.6.1
+Date: Tue, 02 Jul 2024 11:59:20 +0000
+Message-ID: <324006.r2153593473@nixpkgs.nixlore.dev>
+In-Reply-To: <324006@nixpkgs.nixlore.dev>
+References: <324006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323983#issuecomment-2202970785
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324006#pullrequestreview-2153593473
+X-GitHub-Login: delliottxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I see. The hash here will not only be consumed by buildRustPackage, it also exists as an environment variable.
+Changes requested.
 
-> Improvements like this can come atomically, like when updating that specific package.
+2.6.1 is not actually the latest version.
 
-In theory we should deprecate it and avoid further usages altogether. We have already done that for golang's vendorHash (vendorSha256).
+2.7.0 is the latest version, and a pr updating it along with other improvements can be found here: https://github.com/NixOS/nixpkgs/pull/304624
+
+Leaving open as closing it seems to cause the bot to recreate it every time.

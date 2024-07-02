@@ -1,19 +1,27 @@
-From: "adfaure" <adfaure@users.noreply.github.com>
+From: "JulesdeCube" <JulesdeCube@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.tree-sitter-grammars: init at 0.22.5
-Date: Tue, 02 Jul 2024 19:42:00 +0000
-Message-ID: <320783.c2204224930@nixpkgs.nixlore.dev>
-In-Reply-To: <320783@nixpkgs.nixlore.dev>
-References: <320783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/redis: allow to move the state directory
+Date: Tue, 02 Jul 2024 20:40:03 +0000
+Message-ID: <320607.c2204375062@nixpkgs.nixlore.dev>
+In-Reply-To: <320607@nixpkgs.nixlore.dev>
+References: <320607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320783#issuecomment-2204224930
-X-GitHub-Login: adfaure
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320607#issuecomment-2204375062
+X-GitHub-Login: JulesdeCube
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The only other alternative to have all those grammars available from Python with the current API (to my knowledge, as of 2024-04-12) would be going around and opening PRs to add a trivial binding like this https://github.com/tree-sitter/tree-sitter-python/tree/71778c2a472ed00a64abf4219544edbf8e4b86d7/bindings/python/tree_sitter_python for every upstream grammar, having them upload it to PyPI, and then packaging that. That does not scale.
+excuse me for the delay,
 
-Hi, I just want to mention that every recent enough grammar should have the binding, since the official template contains it: https://github.com/tree-sitter/tree-sitter-embedded-template.
+I try your proposition this weekend and it work (no need for `systemd.tmpfiles.rules`).
 
-So maybe, all (maintained) upstream grammars should at some point contain the binding.
+It have try before with only the `mount.8` command that fail when the folder don´t exist.
+
+`fileSystems` generate the `/etc/fstab` file that is used to by [`systemd-fstab-generator`](https://www.freedesktop.org/software/systemd/man/latest/systemd-fstab-generator.html) to generate the `systemd.mount` units.
+
+According to the `systemd.mount` it create the mounting point if it didn´t exist (see [`Where=`](https://www.freedesktop.org/software/systemd/man/latest/systemd.mount.html#Where=) )
+
+After that the redis service set the right permission at statup.
+
+So excuse me for this useless PR and thank for the time you take to answer me.

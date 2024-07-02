@@ -1,15 +1,18 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.uproot: 5.3.7 -> 5.3.9
-Date: Tue, 02 Jul 2024 14:50:33 +0000
-Message-ID: <324017.merged.1719931833@nixpkgs.nixlore.dev>
-In-Reply-To: <324017@nixpkgs.nixlore.dev>
-References: <324017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: update on 2024-07-02
+Date: Tue, 02 Jul 2024 14:52:11 +0000
+Message-ID: <323990.c2203428677@nixpkgs.nixlore.dev>
+In-Reply-To: <323990@nixpkgs.nixlore.dev>
+References: <323990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324017
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323990#issuecomment-2203428677
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0aeab749216e4c073cece5d34bc01b79e717c3e0.
+> vimPlugins.nvim-treesitter.tests is failing
+
+I suppose the parsers need to be updated.
+nvim-treesitter maintains a lockfile where parsers are only updated if the queries don't break.

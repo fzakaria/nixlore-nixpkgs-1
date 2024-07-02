@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] treewide: remove all cargoSha256 usage
-Date: Tue, 02 Jul 2024 18:36:01 +0000
-Message-ID: <323983.c2204035457@nixpkgs.nixlore.dev>
-In-Reply-To: <323983@nixpkgs.nixlore.dev>
-References: <323983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] skia: init, ladybird: 0-unstable-2024-06-08 -> 0-unstable-2024-07-01
+Date: Tue, 02 Jul 2024 19:03:40 +0000
+Message-ID: <324050.c2204091187@nixpkgs.nixlore.dev>
+In-Reply-To: <324050@nixpkgs.nixlore.dev>
+References: <324050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323983#issuecomment-2204035457
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324050#issuecomment-2204091187
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Once we have all treewide changes done, we can let it throw a warning, and let `cargoSha256` a history. I'm currently considering completing other changes at the same time.
+I thought ofborg wouldn't request reviews on draft prs. Maybe I'm mistaking that with CODEOWNERS? Anyway, sorry for the ping everyone. I'm closing this and will open separate PRs.
+
+edit: looks like icu was already bumped on staging (#290509). great!

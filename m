@@ -1,53 +1,35 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] maintainers: remove lilyinstarlight
-Date: Tue, 02 Jul 2024 00:12:43 +0000
-Message-ID: <323903.patch.fadcc5eae7a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] codeowners: remove lilyinstarlight
+Date: Tue, 02 Jul 2024 00:12:44 +0000
+Message-ID: <323903.patch.3fec42f3bfca@nixpkgs.nixlore.dev>
 In-Reply-To: <323903@nixpkgs.nixlore.dev>
 References: <323903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323903/commits/fadcc5eae7a72735e857c68a6050c5e64b0241f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323903/commits/3fec42f3bfcac0647e594d29b8eafce1d90eac2b
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 -------
- maintainers/team-list.nix       | 5 +----
- 2 files changed, 1 insertion(+), 11 deletions(-)
+ .github/CODEOWNERS | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index c360cac04422..60dd6afe3fd9 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -11428,13 +11428,6 @@
-     githubId = 714;
-     name = "Lily Ballard";
-   };
--  lilyinstarlight = {
--    email = "lily@lily.flowers";
--    matrix = "@lily:lily.flowers";
--    github = "lilyinstarlight";
--    githubId = 298109;
--    name = "Lily Foster";
--  };
-   limeytexan = {
-     email = "limeytexan@gmail.com";
-     github = "limeytexan";
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 51b5f575487a..61ea0eaafce9 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -709,10 +709,7 @@ with lib.maintainers;
-   };
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index 41b749827317..7c17b732b2f3 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -319,9 +319,9 @@ pkgs/by-name/fo/forgejo/package.nix     @adamcstephens @bendlas @emilylange
+ /doc/languages-frameworks/dotnet.section.md @IvarWithoutBones
  
-   node = {
--    members = [
--      lilyinstarlight
--      winter
--    ];
-+    members = [ winter ];
-     scope = "Maintain Node.js runtimes and build tooling.";
-     shortName = "Node.js";
-     enableFeatureFreezePing = true;
+ # Node.js
+-/pkgs/build-support/node/build-npm-package      @lilyinstarlight @winterqt
+-/pkgs/build-support/node/fetch-npm-deps         @lilyinstarlight @winterqt
+-/doc/languages-frameworks/javascript.section.md @lilyinstarlight @winterqt
++/pkgs/build-support/node/build-npm-package      @winterqt
++/pkgs/build-support/node/fetch-npm-deps         @winterqt
++/doc/languages-frameworks/javascript.section.md @winterqt
+ 
+ # environment.noXlibs option aka NoX
+ /nixos/modules/config/no-x-libs.nix  @SuperSandro2000

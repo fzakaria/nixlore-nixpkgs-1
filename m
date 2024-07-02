@@ -1,15 +1,23 @@
-From: "Saiv46" <Saiv46@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] systemd: 255.9 -> 256.2
-Date: Tue, 02 Jul 2024 02:58:24 +0000
-Message-ID: <307068.c2201766188@nixpkgs.nixlore.dev>
-In-Reply-To: <307068@nixpkgs.nixlore.dev>
-References: <307068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/29] Request to Added temp-throttle package
+Date: Tue, 02 Jul 2024 09:53:27 +0000
+Message-ID: <307074.c2202597587@nixpkgs.nixlore.dev>
+In-Reply-To: <307074@nixpkgs.nixlore.dev>
+References: <307074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307068#issuecomment-2201766188
-X-GitHub-Login: Saiv46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307074#issuecomment-2202597587
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As initrd is broken, is there a way to build and use systemd-cryptenroll from this PR directly?
+> Into which of these three should I put adding the commit for module to services list? (Or should it be a fourth commit?)
+
+Create a commit for each logical unit, see the relevant documentation:
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions
+https://github.com/NixOS/nixpkgs/blob/master/nixos/README.md#commit-conventions
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions
+
+There's also a ton of examples you can learn from:
+https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+label%3A%228.has%3A+module+%28new%29%22+is%3Amerged

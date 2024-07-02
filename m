@@ -1,15 +1,34 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] editorconfig-checker: 3.0.1 -> 3.0.2
-Date: Tue, 02 Jul 2024 13:48:10 +0000
-Message-ID: <324029.merged.1719928090@nixpkgs.nixlore.dev>
-In-Reply-To: <324029@nixpkgs.nixlore.dev>
-References: <324029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.uproot: 5.3.7 -> 5.3.9
+Date: Tue, 02 Jul 2024 13:48:17 +0000
+Message-ID: <324017.c2203223107@nixpkgs.nixlore.dev>
+In-Reply-To: <324017@nixpkgs.nixlore.dev>
+References: <324017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324029
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324017#issuecomment-2203223107
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 721023740b39d69a6cc2b541495c75bf87d709dc.
+Result of `nixpkgs-review pr 324017` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  16 packages built:
+
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python311Packages.dask-awkward
+- python311Packages.dask-awkward.dist
+- python311Packages.mplhep
+- python311Packages.mplhep.dist
+- python311Packages.uproot
+- python311Packages.uproot.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.dask-awkward
+- python312Packages.dask-awkward.dist
+- python312Packages.mplhep
+- python312Packages.mplhep.dist
+- python312Packages.uproot
+- python312Packages.uproot.dist

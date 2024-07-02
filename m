@@ -1,105 +1,98 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.django-mysql: drop
-Date: Tue, 02 Jul 2024 09:18:28 +0000
-Message-ID: <323984.patch.3ea5320a58ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.faster-fifo: drop
+Date: Tue, 02 Jul 2024 09:18:29 +0000
+Message-ID: <323984.patch.bf80eeabf674@nixpkgs.nixlore.dev>
 In-Reply-To: <323984@nixpkgs.nixlore.dev>
 References: <323984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323984/commits/3ea5320a58ef566db8bc8018df67a04bd36a9db6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323984/commits/bf80eeabf67483116bd3289c6d7466f9cfc53d35
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was introduced for pretalx, but support for MySQL never materaialized in
-the module, because we already had support for PostgreSQL.
+Was used in frigate, but ultimately removed.
 ---
- .../python-modules/django-mysql/default.nix   | 51 -------------------
+ .../python-modules/faster-fifo/default.nix    | 45 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 53 deletions(-)
- delete mode 100644 pkgs/development/python-modules/django-mysql/default.nix
+ 3 files changed, 1 insertion(+), 47 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/faster-fifo/default.nix
 
-diff --git a/pkgs/development/python-modules/django-mysql/default.nix b/pkgs/development/python-modules/django-mysql/default.nix
+diff --git a/pkgs/development/python-modules/faster-fifo/default.nix b/pkgs/development/python-modules/faster-fifo/default.nix
 deleted file mode 100644
-index 9cb828f9b247..000000000000
---- a/pkgs/development/python-modules/django-mysql/default.nix
+index 1b6d4a0ce90d..000000000000
+--- a/pkgs/development/python-modules/faster-fifo/default.nix
 +++ /dev/null
-@@ -1,51 +0,0 @@
+@@ -1,45 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
 -  fetchFromGitHub,
 -
 -  # build-system
+-  cython,
 -  setuptools,
 -
--  # dependencies
--  django,
--
 -  # tests
--  pytest-django,
--  pytestCheckHook,
+-  numpy,
+-  unittestCheckHook,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "django-mysql";
--  version = "4.13.0";
--  pyproject = true;
+-  pname = "faster-fifo";
+-  version = "1.4.6";
+-  format = "pyproject";
 -
 -  src = fetchFromGitHub {
--    owner = "adamchainz";
--    repo = "django-mysql";
--    rev = "refs/tags/${version}";
--    hash = "sha256-hIvkLLv9R23u+JC6t/zwbMvmgLMstYp0ytuSqNiohJg=";
+-    owner = "alex-petrenko";
+-    repo = "faster-fifo";
+-    rev = "v${version}";
+-    hash = "sha256-vgaaIJTtNg2XqEZ9TB7tTMPJ9yMyWjtfdgNU/lcNLcg=";
 -  };
 -
--  build-system = [ setuptools ];
--
--  dependencies = [ django ];
--
--  doCheck = false; # requires mysql/mariadb server
--
--  env.DJANGO_SETTINGS_MODULE = "tests.settings";
--
--  nativeCheckInputs = [
--    pytest-django
--    pytestCheckHook
+-  nativeBuildInputs = [
+-    cython
+-    setuptools
 -  ];
 -
--  pythonImportsCheck = [ "django_mysql" ];
+-  pythonImportsCheck = [ "faster_fifo" ];
+-
+-  nativeCheckInputs = [
+-    numpy
+-    unittestCheckHook
+-  ];
 -
 -  meta = with lib; {
--    changelog = "https://github.com/adamchainz/django-mysql/blob/${version}/docs/changelog.rst";
--    description = "Extensions to Django for use with MySQL/MariaD";
--    homepage = "https://github.com/adamchainz/django-mysql";
+-    description = "Faster alternative to Python's multiprocessing.Queue (IPC FIFO queue";
+-    homepage = "https://github.com/alex-petrenko/faster-fifo";
 -    license = licenses.mit;
 -    maintainers = with maintainers; [ hexa ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 09a3029bda53..8c70cb447e4e 100644
+index 8c70cb447e4e..2a126eec9987 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -132,6 +132,7 @@ mapAliases ({
-   django_hijack_admin = django-hijack-admin; # added 2023-05-16
-   django-hijack-admin = throw "django-hijack-admin has been removed, since it is no longer compatible to django-hijack"; # added 2023-06-21
-   django_modelcluster = django-modelcluster; # added 2022-04-02
-+  django-mysql = throw "django-mysql has been removed, since it was an unused leaf package"; # added 2024-07-02
-   django_nose = django-nose; # added 2023-07-25
-   django-nose = throw "django-nose has been removed since it has not been maintained and there are no dependent packages"; # added 2024-05-21
-   django_reversion = django-reversion; # added 2022-06-18
+@@ -161,6 +161,7 @@ mapAliases ({
+   face_recognition_models = face-recognition-models; # added 2022-10-15
+   factory_boy = factory-boy; # added 2023-10-08
+   fake_factory = throw "fake_factory has been removed because it is unused and deprecated by upstream since 2016."; # added 2022-05-30
++  faster-fifo = throw "faster-fifo has been removed since it was an unused leaf package"; # added 2024-07-02
+   fastnlo_toolkit = fastnlo-toolkit; # added 2024-01-03
+   fastpair = throw "fastpair is unmaintained upstream and has therefore been removed"; # added 2024-05-01
+   faulthandler = throw "faulthandler is built into ${python.executable}"; # added 2021-07-12
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 729f73f94e6d..c4fdbfe375e6 100644
+index c4fdbfe375e6..7d2c9b1570c0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3321,8 +3321,6 @@ self: super: with self; {
+@@ -4175,8 +4175,6 @@ self: super: with self; {
  
-   django-mptt = callPackage ../development/python-modules/django-mptt { };
+   fastentrypoints = callPackage ../development/python-modules/fastentrypoints { };
  
--  django-mysql = callPackage ../development/python-modules/django-mysql { };
+-  faster-fifo = callPackage ../development/python-modules/faster-fifo { };
 -
-   django-ninja = callPackage ../development/python-modules/django-ninja { };
+   faster-whisper = callPackage ../development/python-modules/faster-whisper { };
  
-   django-oauth-toolkit = callPackage ../development/python-modules/django-oauth-toolkit { };
+   fastimport = callPackage ../development/python-modules/fastimport { };

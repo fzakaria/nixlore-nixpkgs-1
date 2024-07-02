@@ -1,13 +1,13 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] steam-play-none: init at 0-unstable-2022-12-15
-Date: Tue, 02 Jul 2024 14:35:40 +0000
-Message-ID: <314116.rc1662656931@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jul 2024 14:41:54 +0000
+Message-ID: <314116.rc1662668823@nixpkgs.nixlore.dev>
 In-Reply-To: <314116.rc1612830093@nixpkgs.nixlore.dev>
 References: <314116@nixpkgs.nixlore.dev> <314116.rc1612830093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314116#discussion_r1662656931
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314116#discussion_r1662668823
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with lib.maintainers; [ matthewcroughan scrumplex ];
 > +    platforms = [ "x86_64-linux" ];
 
-Not sure, should I set it to `platforms.all` then?
+Let's also keep this for now, I don't think the script has much use on aarch64-linux or darwin.

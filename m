@@ -1,15 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheHttpd: 2.4.59 -> 2.4.61
-Date: Tue, 02 Jul 2024 11:02:24 +0000
-Message-ID: <323805.c2202752931@nixpkgs.nixlore.dev>
-In-Reply-To: <323805@nixpkgs.nixlore.dev>
-References: <323805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asm-lsp: 0.6.0 -> 0.7.1
+Date: Tue, 02 Jul 2024 11:04:04 +0000
+Message-ID: <323967.c2202759821@nixpkgs.nixlore.dev>
+In-Reply-To: <323967@nixpkgs.nixlore.dev>
+References: <323967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323805#issuecomment-2202752931
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323967#issuecomment-2202759821
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-all good everyone? this is a pretty big one so we should get this merged ASAP.
+Result of `nixpkgs-review pr 323967` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- asm-lsp

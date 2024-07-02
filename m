@@ -1,18 +1,19 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins: update on 2024-07-02
-Date: Tue, 02 Jul 2024 14:52:11 +0000
-Message-ID: <323990.c2203428677@nixpkgs.nixlore.dev>
-In-Reply-To: <323990@nixpkgs.nixlore.dev>
-References: <323990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slskd: 0.19.5 -> 0.21.1
+Date: Tue, 02 Jul 2024 14:52:48 +0000
+Message-ID: <323871.c2203431200@nixpkgs.nixlore.dev>
+In-Reply-To: <323871@nixpkgs.nixlore.dev>
+References: <323871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323990#issuecomment-2203428677
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323871#issuecomment-2203431200
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> vimPlugins.nvim-treesitter.tests is failing
+Result of `nixpkgs-review pr 323871` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I suppose the parsers need to be updated.
-nvim-treesitter maintains a lockfile where parsers are only updated if the queries don't break.
+  1 package built:
+
+- slskd

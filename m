@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python311Packages.pymc: 5.15.1 -> 5.16.1
-Date: Mon, 01 Jul 2024 23:48:13 +0000
-Message-ID: <322498.c2201448819@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jul 2024 00:34:47 +0000
+Message-ID: <322498.c2201532176@nixpkgs.nixlore.dev>
 In-Reply-To: <322498@nixpkgs.nixlore.dev>
 References: <322498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322498#issuecomment-2201448819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322498#issuecomment-2201532176
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 322498` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 322498` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages marked as broken and skipped:
 

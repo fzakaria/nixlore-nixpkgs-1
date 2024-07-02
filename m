@@ -1,24 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "sarpedondev" <sarpedondev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oink: init at 1.1.1
-Date: Tue, 02 Jul 2024 11:07:24 +0000
-Message-ID: <313466.c2202773225@nixpkgs.nixlore.dev>
-In-Reply-To: <313466@nixpkgs.nixlore.dev>
-References: <313466@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: exodus ("The requested URL returned error: 403")
+Date: Tue, 02 Jul 2024 16:58:59 +0000
+Message-ID: <313548.c2203846821@nixpkgs.nixlore.dev>
+In-Reply-To: <313548@nixpkgs.nixlore.dev>
+References: <313548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313466#issuecomment-2202773225
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313548#issuecomment-2203846821
+X-GitHub-Login: sarpedondev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-313466-to-release-24.05 origin/release-24.05
-cd .worktree/backport-313466-to-release-24.05
-git switch --create backport-313466-to-release-24.05
-git cherry-pick -x dd846b37bc57af7a755394c78fef9544231e28b8 20fc095a1cfbbd570557220e14ecb8b69ee143c0
-```
+This still happens, can anyone implement the requireFile idea?

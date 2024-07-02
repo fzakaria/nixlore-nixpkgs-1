@@ -1,53 +1,24 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ccache: 4.10 -> 4.10.1
-Date: Tue, 02 Jul 2024 03:59:28 +0000
-Message-ID: <323946.patch.81d33312aa54@nixpkgs.nixlore.dev>
-In-Reply-To: <323946@nixpkgs.nixlore.dev>
-References: <323946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] build: upgrade exegol derivation to version "4.3.4"
+Date: Tue, 02 Jul 2024 04:04:07 +0000
+Message-ID: <323585.c2201851996@nixpkgs.nixlore.dev>
+In-Reply-To: <323585@nixpkgs.nixlore.dev>
+References: <323585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323946/commits/81d33312aa540032d52f4619675250146aeece07
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323585#issuecomment-2201851996
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cc/ccache/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Thanks for the PR!
 
-diff --git a/pkgs/by-name/cc/ccache/package.nix b/pkgs/by-name/cc/ccache/package.nix
-index f4e2bceeaefe..f685076d6727 100644
---- a/pkgs/by-name/cc/ccache/package.nix
-+++ b/pkgs/by-name/cc/ccache/package.nix
-@@ -20,7 +20,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ccache";
--  version = "4.10";
-+  version = "4.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "ccache";
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
-         exit 1
-       fi
-     '';
--    hash = "sha256-YHSr2pnk17QEdrIHInXX2eBFN9OGjdleaB41VLaqlnA=";
-+    hash = "sha256-CUQ16VthGl2vtixOv8UGI9gCsb6iEVD9XHKAYivWMrw=";
-   };
- 
-   outputs = [
-@@ -177,11 +177,11 @@ stdenv.mkDerivation (finalAttrs: {
-       builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version
-     }";
-     license = licenses.gpl3Plus;
--    mainProgram = "ccache";
-     maintainers = with maintainers; [
-       kira-bruneau
-       r-burns
-     ];
-     platforms = platforms.unix;
-+    mainProgram = "ccache";
-   };
- })
+Per the commit conventions for nixpkgs, you'll want to rebase your changes here into just 3 commits and format the messages as follows:
+1. `exegol: 4.3.1 -> 4.3.4`
+2. `maintainers: add charB66`
+3. `exegol: add charB66 as maintainer`
+
+The first commit should only update the version of this package. The second commit should only add you to the `maintainers-list.nix` file. The third commit should only add you to the list of maintainers for this package.
+
+My other suggestion would be to avoid the formatting changes to the maintainer files; those will likely be better received as their own pull requests that apply formatting to the whole files in question rather than as part of this pR.

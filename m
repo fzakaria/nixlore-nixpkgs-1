@@ -1,22 +1,23 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Nubca" <Nubca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: add `rocmPath` to `LD_LIBRARY_PATH` in wrapper
-Date: Tue, 02 Jul 2024 21:05:56 +0000
-Message-ID: <323900.rc1663170230@nixpkgs.nixlore.dev>
-In-Reply-To: <323900.patch.559cffd86496@nixpkgs.nixlore.dev>
-References: <323900@nixpkgs.nixlore.dev> <323900.patch.559cffd86496@nixpkgs.nixlore.dev>
+Subject: Re: Wallpaper previously working via "services.xserver.desktopManager.wallpaper.mode" quit working after update.
+Date: Tue, 02 Jul 2024 21:07:24 +0000
+Message-ID: <323923.c2204423265@nixpkgs.nixlore.dev>
+In-Reply-To: <323923@nixpkgs.nixlore.dev>
+References: <323923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323900#discussion_r1663170230
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323923#issuecomment-2204423265
+X-GitHub-Login: Nubca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-> @@ -126,6 +126,7 @@ let
->      # until these llama-cpp binaries can have their runpath patched
->      "--suffix LD_LIBRARY_PATH : '${addDriverRunpath.driverLink}/lib'"
->    ] ++ lib.optionals enableRocm [
-> +    "--suffix LD_LIBRARY_PATH : '${rocmPath}'"
+> I would recommend preferring DE/WM-native way of setting wallpaper when available since if the above is true, feh is inherently unreliable.
 
-I think this used to be `makeLibraryPath [ rocmPath ]` (which adds the `/lib` suffix)
+I went with your recommendation and integrated the wallpaper with Qtile directly.
+
+Thank you.
+
+I still think a note or depreciation of the option could be in order.
+
+Thanks again.

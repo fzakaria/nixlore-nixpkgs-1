@@ -1,15 +1,34 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bubblewrap: 0.8.0 -> 0.9.0
-Date: Tue, 02 Jul 2024 14:34:23 +0000
-Message-ID: <324047.merged.1719930863@nixpkgs.nixlore.dev>
-In-Reply-To: <324047@nixpkgs.nixlore.dev>
-References: <324047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.uproot: 5.3.7 -> 5.3.9
+Date: Tue, 02 Jul 2024 14:36:03 +0000
+Message-ID: <324017.c2203390318@nixpkgs.nixlore.dev>
+In-Reply-To: <324017@nixpkgs.nixlore.dev>
+References: <324017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324047
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324017#issuecomment-2203390318
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d49679d00dedf21e4db29218c6ac27edad7855c.
+Result of `nixpkgs-review pr 324017` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  16 packages built:
+
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python311Packages.dask-awkward
+- python311Packages.dask-awkward.dist
+- python311Packages.mplhep
+- python311Packages.mplhep.dist
+- python311Packages.uproot
+- python311Packages.uproot.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.dask-awkward
+- python312Packages.dask-awkward.dist
+- python312Packages.mplhep
+- python312Packages.mplhep.dist
+- python312Packages.uproot
+- python312Packages.uproot.dist

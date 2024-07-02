@@ -1,15 +1,15 @@
-From: "jkachmar" <jkachmar@users.noreply.github.com>
+From: "RobFisherAtSky" <RobFisherAtSky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cpuinfo: init at 0-unstable-2024-06-02
-Date: Tue, 02 Jul 2024 14:16:39 +0000
-Message-ID: <323890.c2203346028@nixpkgs.nixlore.dev>
-In-Reply-To: <323890@nixpkgs.nixlore.dev>
-References: <323890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.awslambdaric: 2.0.11 -> 2.1.0
+Date: Tue, 02 Jul 2024 14:18:35 +0000
+Message-ID: <323651.c2203350243@nixpkgs.nixlore.dev>
+In-Reply-To: <323651@nixpkgs.nixlore.dev>
+References: <323651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323890#issuecomment-2203346028
-X-GitHub-Login: jkachmar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323651#issuecomment-2203350243
+X-GitHub-Login: RobFisherAtSky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh hey nice, when this merges i should hopefully be able to rebase https://github.com/NixOS/nixpkgs/pull/319880 & drop the vendored `cpuinfo` there
+I made the commit an input to my flake and used its version of the package: this has solved my problem. Thanks!

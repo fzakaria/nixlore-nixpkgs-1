@@ -1,34 +1,29 @@
-From: "Alexander Sieg" <alex@xanderio.de>
+From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ovn: fix ovn trying to create socket in nix store
-Date: Tue, 02 Jul 2024 11:10:21 +0000
-Message-ID: <324007.patch.05bf0573f2d1@nixpkgs.nixlore.dev>
-In-Reply-To: <324007@nixpkgs.nixlore.dev>
-References: <324007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-hcl2: init at 4.3.4
+Date: Tue, 02 Jul 2024 11:14:06 +0000
+Message-ID: <323978.c2202801361@nixpkgs.nixlore.dev>
+In-Reply-To: <323978@nixpkgs.nixlore.dev>
+References: <323978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324007/commits/05bf0573f2d184757e238f1df7dcbdf8c3b39974
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323978#issuecomment-2202801361
+X-GitHub-Login: shivaraj-bh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 35cea338a5959a6aa9af183407826d59e0d5cd96)
----
- pkgs/by-name/ov/ovn/generic.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+@natsukium After adding `pytestCheckHook` it fails with:
 
-diff --git a/pkgs/by-name/ov/ovn/generic.nix b/pkgs/by-name/ov/ovn/generic.nix
-index a584a9ce15f3..c3dbb8f145d9 100644
---- a/pkgs/by-name/ov/ovn/generic.nix
-+++ b/pkgs/by-name/ov/ovn/generic.nix
-@@ -58,6 +58,10 @@ stdenv.mkDerivation rec {
-     popd
-   '';
- 
-+  configureFlags = [
-+    "--localstatedir=/var"
-+  ];
-+
-   enableParallelBuilding = true;
- 
-   # disable tests due to networking issues and because individual tests can't be skipped easily
+```sh
+> Executing pytestCheckPhase
+       > ============================= test session starts ==============================
+       > platform linux -- Python 3.11.9, pytest-8.1.1, pluggy-1.4.0
+       > rootdir: /build/python-hcl2-4.3.4
+       > configfile: pyproject.toml
+       > collected 0 items
+       >
+       > ============================ no tests ran in 0.01s =============================
+       > /nix/store/d3dzfy4amjl826fb8j00qp1d9887h7hm-stdenv-linux/setup: line 1579: pop_var_context: head of shell_variables not a function context
+```
+
+Any idea why this might happen? I don’t see a lot of helpful information to figure out the fix.

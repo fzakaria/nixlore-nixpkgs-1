@@ -1,17 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/team-list: add piotrkwiecinski to php team
-Date: Tue, 02 Jul 2024 19:54:01 +0000
-Message-ID: <324131.c2204271418@nixpkgs.nixlore.dev>
-In-Reply-To: <324131@nixpkgs.nixlore.dev>
-References: <324131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trickest-cli: 1.7.5 -> 1.8.0
+Date: Tue, 02 Jul 2024 19:55:39 +0000
+Message-ID: <324128.r2154737892@nixpkgs.nixlore.dev>
+In-Reply-To: <324128@nixpkgs.nixlore.dev>
+References: <324128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324131#issuecomment-2204271418
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324128#pullrequestreview-2154737892
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hi @piotrkwiecinski :wave:
+Approved.
 
-are you able to tell us a bit about your motivation to join the `php` team, plans, etc...? thank you!
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

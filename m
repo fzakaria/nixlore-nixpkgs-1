@@ -1,32 +1,15 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rcu: Fix hash
-Date: Tue, 02 Jul 2024 20:02:08 +0000
-Message-ID: <324139.patch.c2886beb5549@nixpkgs.nixlore.dev>
-In-Reply-To: <324139@nixpkgs.nixlore.dev>
-References: <324139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] immich: init at 1.115.0; nixos/immich: init module
+Date: Tue, 02 Jul 2024 20:03:33 +0000
+Message-ID: <324127.r2154738322@nixpkgs.nixlore.dev>
+In-Reply-To: <324127@nixpkgs.nixlore.dev>
+References: <324127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324139/commits/c2886beb5549f93042a09e0f42f3d9c67cb554ad
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#pullrequestreview-2154738322
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2024.001(p) had a small fixup. Getting the original src is still possible, but less convenient. Let's just give in this time.
----
- pkgs/by-name/rc/rcu/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/rc/rcu/package.nix b/pkgs/by-name/rc/rcu/package.nix
-index 3398236ec6a5..ea319d0d8b19 100644
---- a/pkgs/by-name/rc/rcu/package.nix
-+++ b/pkgs/by-name/rc/rcu/package.nix
-@@ -21,7 +21,7 @@ python3Packages.buildPythonApplication rec {
-   src = let
-     src-tarball = requireFile {
-       name = "rcu-d${version}-source.tar.gz";
--      sha256 = "1njsfj4pfqh4c9gppkdlkkfba31v186wjz3zm94adhhpdwzx2ybb";
-+      sha256 = "15559537bjrviq5n87yz4q6n3y3l3bwip8rxg34zf0w9zmr4zmqn";
-       url = "http://www.davisr.me/projects/rcu/";
-     };
-   in runCommand "${src-tarball.name}-unpacked" {} ''
+Thank you greatly for your work on this! I had some feedback and questions below:

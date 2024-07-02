@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] itch: 26.1.3 -> 26.1.9
-Date: Tue, 02 Jul 2024 15:30:46 +0000
-Message-ID: <320861.merged.1719934246@nixpkgs.nixlore.dev>
-In-Reply-To: <320861@nixpkgs.nixlore.dev>
-References: <320861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dart-sass: 1.77.4 -> 1.77.6, chores
+Date: Tue, 02 Jul 2024 16:15:55 +0000
+Message-ID: <320921.r2154302607@nixpkgs.nixlore.dev>
+In-Reply-To: <320921@nixpkgs.nixlore.dev>
+References: <320921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320861
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320921#pullrequestreview-2154302607
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9547e46d03a02cac28b957f2ac834df8990d87b2.
+Approved.
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

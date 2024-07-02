@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cyclonedds-cxx: init at v0.10.4
-Date: Sat, 29 Jun 2024 15:17:40 +0000
-Message-ID: <263036.merged.1719674260@nixpkgs.nixlore.dev>
-In-Reply-To: <263036@nixpkgs.nixlore.dev>
-References: <263036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minimeters: init at 0.8.8
+Date: Tue, 02 Jul 2024 00:09:52 +0000
+Message-ID: <262773.closed.1719878992@nixpkgs.nixlore.dev>
+In-Reply-To: <262773@nixpkgs.nixlore.dev>
+References: <262773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263036
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262773
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb1ba314aff505efb42bce45f47542a517fc3c03.
+Closed without merging.

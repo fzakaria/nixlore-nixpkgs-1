@@ -1,17 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.128.0 -> 0.128.1
-Date: Tue, 02 Jul 2024 20:00:24 +0000
-Message-ID: <324075.r2154745814@nixpkgs.nixlore.dev>
-In-Reply-To: <324075@nixpkgs.nixlore.dev>
-References: <324075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] immich: init at 1.115.0; nixos/immich: init module
+Date: Tue, 02 Jul 2024 20:00:27 +0000
+Message-ID: <324127.rc1663091978@nixpkgs.nixlore.dev>
+In-Reply-To: <324127.patch.2900bc2f17e6@nixpkgs.nixlore.dev>
+References: <324127@nixpkgs.nixlore.dev> <324127.patch.2900bc2f17e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324075#pullrequestreview-2154745814
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#discussion_r1663091978
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
+> @@ -0,0 +1,241 @@
+> [...]
+> +
+> +      cp -r build $out
+> +
+> +      runHook postInstall
+> +    '';
+> +  };
+> +
+> +  python = python3;
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+```suggestion
+```
+Normally we'd just use `python3` directly, we don't support python2 stuff anyway

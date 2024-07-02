@@ -1,13 +1,13 @@
-From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] magnetic-catppuccin-gtk: init at 0-unstable-2024-06-27
-Date: Tue, 02 Jul 2024 17:14:50 +0000
-Message-ID: <323898.rc1662897747@nixpkgs.nixlore.dev>
+Date: Tue, 02 Jul 2024 17:20:50 +0000
+Message-ID: <323898.rc1662904611@nixpkgs.nixlore.dev>
 In-Reply-To: <323898.rc1662817246@nixpkgs.nixlore.dev>
 References: <323898@nixpkgs.nixlore.dev> <323898.rc1662817246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323898#discussion_r1662897747
-X-GitHub-Login: Icy-Thought
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323898#discussion_r1662904611
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +  single = x: lib.optional (x != null) x;
 > +  pname = "Catppuccin";
 
-2nd question: since we have a couple of other themes from Fausto-Korpsvart that follows a similar format, does that mean that we have to rename them all to `magnetic-x-gtk`? I guess I can change it to `magnetic-catppuccin-gtk` if that is what y'all want. (even though I don't know what magnetic stands for still...)
+i got the magnetic from the readme since its based of some `magnetic` gtk theme https://github.com/Fausto-Korpsvart/Catppuccin-GTK-Theme/blob/0bd2869e7f0fdb36c720a4fb873d4fed361b0606/README.md?plain=1#L11
+
+> rename them all to `magnetic-x-gtk`
+
+I don't think it's that important, this is just because of the name clash and keeping them seperated.

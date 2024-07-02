@@ -1,15 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gscan2pdf: 2.13.2 -> 2.13.3
-Date: Tue, 02 Jul 2024 16:50:04 +0000
-Message-ID: <323565.c2203820514@nixpkgs.nixlore.dev>
-In-Reply-To: <323565@nixpkgs.nixlore.dev>
-References: <323565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magnetic-catppuccin-gtk: init at 0-unstable-2024-06-27
+Date: Tue, 02 Jul 2024 16:53:43 +0000
+Message-ID: <323898.rc1662870589@nixpkgs.nixlore.dev>
+In-Reply-To: <323898.rc1662817246@nixpkgs.nixlore.dev>
+References: <323898@nixpkgs.nixlore.dev> <323898.rc1662817246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323565#issuecomment-2203820514
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323898#discussion_r1662870589
+X-GitHub-Login: Icy-Thought
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.05 with exitcode 1
+> diff --git a/pkgs/by-name/ca/catppuccin-gtk-theme/package.nix b/pkgs/by-name/ca/catppuccin-gtk-theme/package.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +  size ? "standard",
+> +}: let
+> +  validAccents = ["default" "purple" "pink" "red" "orange" "yellow" "green" "teal" "grey"];
+> +  validShades = ["light" "dark"];
+> +  validSizes = ["standard" "compact"];
+> +
+> +  single = x: lib.optional (x != null) x;
+> +  pname = "Catppuccin";
+
+Does the latest change satisfy the `pname` requirements now?

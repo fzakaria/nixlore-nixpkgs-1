@@ -1,19 +1,15 @@
-From: "totoroot" <totoroot@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sql-proxy: add passthru.updateScript
-Date: Tue, 02 Jul 2024 13:05:44 +0000
-Message-ID: <320826.r2153748069@nixpkgs.nixlore.dev>
-In-Reply-To: <320826@nixpkgs.nixlore.dev>
-References: <320826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] itch: 26.1.3 -> 26.1.9
+Date: Tue, 02 Jul 2024 15:30:46 +0000
+Message-ID: <320861.merged.1719934246@nixpkgs.nixlore.dev>
+In-Reply-To: <320861@nixpkgs.nixlore.dev>
+References: <320861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320826#pullrequestreview-2153748069
-X-GitHub-Login: totoroot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320861
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Didn't know it was that easy. Thanks!
-
-Reviewed-by: totoroot <totoroot@users.noreply.github.com>
+Merged into master as 9547e46d03a02cac28b957f2ac834df8990d87b2.

@@ -1,53 +1,61 @@
-From: "imadnyc" <imadnyc@users.noreply.github.com>
+From: "Enric Morales" <me@enric.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] icestudio: init at 0.12
-Date: Tue, 02 Jul 2024 14:54:51 +0000
-Message-ID: <324068@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] icestudio: init at 0.12
+Date: Tue, 02 Jul 2024 14:54:52 +0000
+Message-ID: <324068.patch.20788f0673f8@nixpkgs.nixlore.dev>
+In-Reply-To: <324068@nixpkgs.nixlore.dev>
+References: <324068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324068/commits/20788f0673f8542011a74bc67b2d166cbce011dd
 X-GitHub-Login: imadnyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Packaged the appimage for icestudio. Closes #275765, and is based on work from https://github.com/FPGAwars/icestudio/issues/750. Tried to build from source, but issues from grunt and node made it hard to do so, so this is a stopgap until more work there can be done.
-
-**Flashing is untested, so may require additional dependencies + udev rules.**
-
-Thanks to @crabdancing for their work on [initial packaging here.](https://github.com/crabdancing/flake-icestudio/blob/master/pkg.nix)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Abdullah Imad <me@imad.nyc>
+Co-authored-by: Alberto Merino <amerinor01@gmail.com>
+Co-authored-by: Enric Morales <me@enric.me>
+Co-authored-by: Jack Leightcap <jack@leightcap.com>
+Co-authored-by: Roland Coeurjoly <rolandcoeurjoly@gmail.com>
+Signed-off-by: Jack Leightcap <jack@leightcap.com>
 ---
+ pkgs/by-name/ic/icestudio/package.nix | 30 +++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+ create mode 100644 pkgs/by-name/ic/icestudio/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324068
-base-commit: aa8c9e6f2d72cc6c2ef45d1ce5fe72ff17e83c3c
+diff --git a/pkgs/by-name/ic/icestudio/package.nix b/pkgs/by-name/ic/icestudio/package.nix
+new file mode 100644
+index 000000000000..474ac6c3982d
+--- /dev/null
++++ b/pkgs/by-name/ic/icestudio/package.nix
+@@ -0,0 +1,30 @@
++{
++  lib,
++  appimageTools,
++  fetchurl,
++}:
++appimageTools.wrapType2 rec {
++  pname = "icestudio";
++  version = "0.12";
++
++  src = fetchurl {
++    url = "https://github.com/FPGAwars/icestudio/releases/download/v${version}/icestudio-${version}-linux64.AppImage";
++    hash = "sha256-s+hvD+S2f30u8GrYadFOIjexmyicw6bOlFOvyYyjHeE=";
++  };
++  extraPkgs = pkgs: [ pkgs.python3 ];
++
++  meta = {
++    description = "Visual editor for open FPGA boards";
++    homepage = "https://github.com/FPGAwars/icestudio";
++    license = lib.licenses.gpl2;
++    maintainers = with lib.maintainers; [
++      imadnyc
++      jleightcap
++      amerino
++      rcoeurjoly
++    ];
++    mainProgram = "icestudio";
++    platforms = [ "x86_64-linux" ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++  };
++}

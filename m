@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qq: 3.2.9_240606 -> 3.2.9_240617
-Date: Tue, 02 Jul 2024 20:13:27 +0000
-Message-ID: <320552.c2204307861@nixpkgs.nixlore.dev>
-In-Reply-To: <320552@nixpkgs.nixlore.dev>
-References: <320552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spades: 3.15.5 -> 4.0.0
+Date: Tue, 02 Jul 2024 22:05:42 +0000
+Message-ID: <320502.c2204533961@nixpkgs.nixlore.dev>
+In-Reply-To: <320502@nixpkgs.nixlore.dev>
+References: <320502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320552#issuecomment-2204307861
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320502#issuecomment-2204533961
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, no.
+@bzizou LGTM. Only the Darwin build needs to be confirmed.
+By any chance, are you able to build this package for Darwin?
+If not, we can ping Darwin maintainers for this.

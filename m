@@ -1,54 +1,44 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] n8n: refactor build process
-Date: Tue, 02 Jul 2024 14:08:14 +0000
-Message-ID: <324057.patch.c359e73b8ea1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] n8n: 1.46.0 -> 1.48.3
+Date: Tue, 02 Jul 2024 14:08:15 +0000
+Message-ID: <324057.patch.e33042a9fbff@nixpkgs.nixlore.dev>
 In-Reply-To: <324057@nixpkgs.nixlore.dev>
 References: <324057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324057/commits/c359e73b8ea1a89eba75632c97aa82ae9f28cab9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324057/commits/e33042a9fbff7d136154c3a549c2408e81a617e6
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/n8/n8n/package.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/by-name/n8/n8n/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/n8/n8n/package.nix b/pkgs/by-name/n8/n8n/package.nix
-index 8e0bb92906c8..d13c1bb96cdc 100644
+index d13c1bb96cdc..b2bfe9cad3a7 100644
 --- a/pkgs/by-name/n8/n8n/package.nix
 +++ b/pkgs/by-name/n8/n8n/package.nix
-@@ -53,7 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
-     node-gyp rebuild
-     popd
+@@ -17,18 +17,18 @@
  
--    pnpm build
-+    # TODO: use deploy after resolved https://github.com/pnpm/pnpm/issues/5315
-+    pnpm build --filter=n8n
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "n8n";
+-  version = "1.46.0";
++  version = "1.48.3";
  
-     runHook postBuild
-   '';
-@@ -61,10 +62,10 @@ stdenv.mkDerivation (finalAttrs: {
-   installPhase = ''
-     runHook preInstall
- 
--    mkdir -p $out/{lib,bin}
--    cp -r {packages,node_modules} $out/lib
-+    mkdir -p $out/{bin,lib/n8n}
-+    mv {packages,node_modules} $out/lib/n8n
- 
--    makeWrapper $out/lib/packages/cli/bin/n8n $out/bin/n8n \
-+    makeWrapper $out/lib/n8n/packages/cli/bin/n8n $out/bin/n8n \
-       --set N8N_RELEASE_TYPE "stable"
- 
-     runHook postInstall
-@@ -94,6 +95,6 @@ stdenv.mkDerivation (finalAttrs: {
-     ];
-     license = licenses.sustainableUse;
-     mainProgram = "n8n";
--    platforms = lib.platforms.unix;
-+    platforms = platforms.unix;
+   src = fetchFromGitHub {
+     owner = "n8n-io";
+     repo = "n8n";
+     rev = "n8n@${finalAttrs.version}";
+-    hash = "sha256-9T/x2k7XIO+PV0olTQhb4WF1congTbXFvHqaxoaNbp4=";
++    hash = "sha256-aCMbii5+iJ7m4P6Krr1/pcoH6fBsrFLtSjCx9DBYOeg=";
    };
- })
+ 
+   pnpmDeps = pnpm.fetchDeps {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-oldvZC0B/r3fagI5hCn16wjQsD9n4q9foo73lJBJXeU=";
++    hash = "sha256-n1U5ftbB7BbiDIkZMVPG2ieoRBlJ+nPYFT3fNJRRTCI=";
+   };
+ 
+   nativeBuildInputs = [

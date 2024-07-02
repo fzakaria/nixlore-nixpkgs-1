@@ -1,22 +1,30 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "gungun974" <gungun974@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spades: 3.15.5 -> 4.0.0
-Date: Tue, 02 Jul 2024 07:00:05 +0000
-Message-ID: <320502.c2202104886@nixpkgs.nixlore.dev>
-In-Reply-To: <320502@nixpkgs.nixlore.dev>
-References: <320502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fish-lsp: init at 1.0.7
+Date: Tue, 02 Jul 2024 07:05:29 +0000
+Message-ID: <320463.rc1661947627@nixpkgs.nixlore.dev>
+In-Reply-To: <320463.rc1643889185@nixpkgs.nixlore.dev>
+References: <320463@nixpkgs.nixlore.dev> <320463.rc1643889185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320502#issuecomment-2202104886
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320463#discussion_r1661947627
+X-GitHub-Login: gungun974
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please add:
+> diff --git a/pkgs/development/tools/language-servers/fish-lsp/default.nix b/pkgs/development/tools/language-servers/fish-lsp/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +  fetchYarnDeps,
+> +  fixup-yarn-lock,
+> +  fetchFromGitHub,
+> +  yarn,
+> +  fish,
+> +  nodejs,
+> +}: let
+> +  version = "1.0.6";
 
-> strictDeps = true;
+> It looks like there's a 1.0.6 and a 1.0.7 tag now (https://github.com/ndonfris/fish-lsp/tags). Is there anything I can do to help move this forward?
 
-(This is useful in separating kinds of dependencies for cross build. This should be `true` by default but for legacy reasons it is not)
-
-Then, you can check if `python3` (maybe `bzip2`?) are only needed during build time, hence `nativeBuildInputs`. Otherwise if needed for final output it's `buildInputs`.
-Also, check if application work as expected. (To confirm these dependencies are not needed at runtime.)
+Thanks for you message, It's been almost a week I was testing in local my package do verify if every was working that I forgot I need one day to push my change.
+I update my package for 1.0.7

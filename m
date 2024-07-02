@@ -1,19 +1,19 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] authelia: 4.37.5 -> 4.38.9
-Date: Fri, 28 Jun 2024 17:01:32 +0000
-Message-ID: <299309.r2148486014@nixpkgs.nixlore.dev>
-In-Reply-To: <299309@nixpkgs.nixlore.dev>
-References: <299309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bubblewrap: 0.8.0 -> 0.9.0
+Date: Tue, 02 Jul 2024 13:38:34 +0000
+Message-ID: <299352.r2153862398@nixpkgs.nixlore.dev>
+In-Reply-To: <299352@nixpkgs.nixlore.dev>
+References: <299352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299309#pullrequestreview-2148486014
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299352#pullrequestreview-2153862398
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Excellent!
+LGTM, tested steam
 
-Reviewed-by: bendlas <bendlas@users.noreply.github.com>
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

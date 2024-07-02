@@ -1,15 +1,17 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-rs: 0.12.4 -> 0.12.6
-Date: Tue, 02 Jul 2024 00:27:21 +0000
-Message-ID: <313744.closed.1719880041@nixpkgs.nixlore.dev>
-In-Reply-To: <313744@nixpkgs.nixlore.dev>
-References: <313744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-fixup: init at 1.6.1
+Date: Tue, 02 Jul 2024 15:54:42 +0000
+Message-ID: <313884.r2154255010@nixpkgs.nixlore.dev>
+In-Reply-To: <313884@nixpkgs.nixlore.dev>
+References: <313884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313744
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313884#pullrequestreview-2154255010
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

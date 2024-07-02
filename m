@@ -1,34 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jkachmar" <jkachmar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.uproot: 5.3.7 -> 5.3.9
-Date: Tue, 02 Jul 2024 14:15:32 +0000
-Message-ID: <324017.c2203343562@nixpkgs.nixlore.dev>
-In-Reply-To: <324017@nixpkgs.nixlore.dev>
-References: <324017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cpuinfo: init at 0-unstable-2024-06-02
+Date: Tue, 02 Jul 2024 14:16:39 +0000
+Message-ID: <323890.c2203346028@nixpkgs.nixlore.dev>
+In-Reply-To: <323890@nixpkgs.nixlore.dev>
+References: <323890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324017#issuecomment-2203343562
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323890#issuecomment-2203346028
+X-GitHub-Login: jkachmar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324017` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  16 packages built:
-
-- python311Packages.coffea
-- python311Packages.coffea.dist
-- python311Packages.dask-awkward
-- python311Packages.dask-awkward.dist
-- python311Packages.mplhep
-- python311Packages.mplhep.dist
-- python311Packages.uproot
-- python311Packages.uproot.dist
-- python312Packages.coffea
-- python312Packages.coffea.dist
-- python312Packages.dask-awkward
-- python312Packages.dask-awkward.dist
-- python312Packages.mplhep
-- python312Packages.mplhep.dist
-- python312Packages.uproot
-- python312Packages.uproot.dist
+oh hey nice, when this merges i should hopefully be able to rebase https://github.com/NixOS/nixpkgs/pull/319880 & drop the vendored `cpuinfo` there

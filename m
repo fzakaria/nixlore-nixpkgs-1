@@ -1,17 +1,15 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.bundlewrap: 4.18.0 -> 4.19.0
-Date: Tue, 02 Jul 2024 14:03:38 +0000
-Message-ID: <322543.r2153948283@nixpkgs.nixlore.dev>
-In-Reply-To: <322543@nixpkgs.nixlore.dev>
-References: <322543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] centerpiece: fix for x11
+Date: Tue, 02 Jul 2024 14:21:38 +0000
+Message-ID: <322553.c2203356977@nixpkgs.nixlore.dev>
+In-Reply-To: <322553@nixpkgs.nixlore.dev>
+References: <322553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322543#pullrequestreview-2153948283
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322553#issuecomment-2203356977
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wamserma <wamserma@users.noreply.github.com>
+Thanks everyone.

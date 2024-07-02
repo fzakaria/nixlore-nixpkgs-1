@@ -1,15 +1,25 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] nixos/lib/make-disk-image.nix: fix systemd-boot-builder clobbering /homeless-shelter
-Date: Sun, 30 Jun 2024 20:40:32 +0000
-Message-ID: <292749.closed.1719780032@nixpkgs.nixlore.dev>
-In-Reply-To: <292749@nixpkgs.nixlore.dev>
-References: <292749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moarvm: 2024.01 -> 2024.05
+Date: Tue, 02 Jul 2024 13:16:01 +0000
+Message-ID: <292574.c2203131617@nixpkgs.nixlore.dev>
+In-Reply-To: <292574@nixpkgs.nixlore.dev>
+References: <292574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292749
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292574#issuecomment-2203131617
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 292574` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- zef
+
+  3 packages built:
+
+- moarvm
+- nqp
+- rakudo

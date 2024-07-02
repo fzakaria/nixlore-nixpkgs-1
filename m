@@ -1,30 +1,35 @@
 From: "hexchen" <hexchen@lilwit.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] pythonPackages.htmllistparse: drop hexchen as maintainer
-Date: Tue, 02 Jul 2024 17:28:13 +0000
-Message-ID: <324101.patch.89ec7b9341aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] maintainers: remove hexchen
+Date: Tue, 02 Jul 2024 17:28:14 +0000
+Message-ID: <324101.patch.fe4c2f44022f@nixpkgs.nixlore.dev>
 In-Reply-To: <324101@nixpkgs.nixlore.dev>
 References: <324101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324101/commits/89ec7b9341aa5469f6277aa2f621d0645b48936d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324101/commits/fe4c2f44022fb02acdbce5ca2a1e0ca4c94aea44
 X-GitHub-Login: hexchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/htmllistparse/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ maintainers/maintainer-list.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/htmllistparse/default.nix b/pkgs/development/python-modules/htmllistparse/default.nix
-index 746726bb3637..f2f6b2110688 100644
---- a/pkgs/development/python-modules/htmllistparse/default.nix
-+++ b/pkgs/development/python-modules/htmllistparse/default.nix
-@@ -37,6 +37,6 @@ buildPythonPackage rec {
-     description = "Python parser for Apache/nginx-style HTML directory listing";
-     mainProgram = "rehttpfs";
-     license = licenses.mit;
--    maintainers = with maintainers; [ hexchen ];
-+    maintainers = with maintainers; [ ];
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 54eefb8d9bfe..004d462e7265 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8032,12 +8032,6 @@
+     githubId = 222664;
+     name = "Matthew Leach";
    };
- }
+-  hexchen = {
+-    email = "nix@lilwit.ch";
+-    github = "hexchen";
+-    githubId = 41522204;
+-    name = "hexchen";
+-  };
+   hexclover = {
+     email = "hexclover@outlook.com";
+     github = "hexclover";

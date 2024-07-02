@@ -1,38 +1,31 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] organicmaps: enable wayland support
-Date: Tue, 02 Jul 2024 11:24:38 +0000
-Message-ID: <324009.patch.b2ca215c04c8@nixpkgs.nixlore.dev>
-In-Reply-To: <324009@nixpkgs.nixlore.dev>
-References: <324009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] influxdb2-cli: install shell completion
+Date: Tue, 02 Jul 2024 11:26:39 +0000
+Message-ID: <323666.rc1662348541@nixpkgs.nixlore.dev>
+In-Reply-To: <323666.patch.ca245981f5a7@nixpkgs.nixlore.dev>
+References: <323666@nixpkgs.nixlore.dev> <323666.patch.ca245981f5a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324009/commits/b2ca215c04c8cdee957198750236e1530674592f
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323666#discussion_r1662348541
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/organicmaps/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/servers/nosql/influxdb2/cli.nix b/pkgs/servers/nosql/influxdb2/cli.nix
+> @@ -18,11 +19,19 @@ in buildGoModule {
+> [...]
+> +  nativeBuildInputs = [ installShellFiles ];
+> +
+>    vendorHash = "sha256-Ov0TPoMm0qi7kkWUUni677sCP1LwkT9+n3KHcAlQkDA=";
+>    subPackages = [ "cmd/influx" ];
+>  
+>    ldflags = [ "-X main.commit=v${version}" "-X main.version=${version}" ];
+>  
+> +  postInstall = ''
 
-diff --git a/pkgs/applications/misc/organicmaps/default.nix b/pkgs/applications/misc/organicmaps/default.nix
-index 5388b7b7485e..d21e306c8a7a 100644
---- a/pkgs/applications/misc/organicmaps/default.nix
-+++ b/pkgs/applications/misc/organicmaps/default.nix
-@@ -11,6 +11,7 @@
- , qtbase
- , qtpositioning
- , qtsvg
-+, qtwayland
- , libGLU
- , libGL
- , zlib
-@@ -68,6 +69,7 @@ in stdenv.mkDerivation rec {
-     qtbase
-     qtpositioning
-     qtsvg
-+    qtwayland
-     libGLU
-     libGL
-     zlib
+```suggestion
+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+```
+
+See https://github.com/NixOS/nixpkgs/issues/308283

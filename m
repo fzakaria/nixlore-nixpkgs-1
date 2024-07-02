@@ -1,21 +1,27 @@
-From: "jakubgs" <jakubgs@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcode-wrapper: allow xcodebuild to fail in version check
-Date: Tue, 02 Jul 2024 16:12:49 +0000
-Message-ID: <322641.c2203720651@nixpkgs.nixlore.dev>
-In-Reply-To: <322641@nixpkgs.nixlore.dev>
-References: <322641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] got: add withSsh flag and defaultEditor parameter
+Date: Tue, 02 Jul 2024 17:18:20 +0000
+Message-ID: <322600.rc1662901499@nixpkgs.nixlore.dev>
+In-Reply-To: <322600.rc1662791713@nixpkgs.nixlore.dev>
+References: <322600@nixpkgs.nixlore.dev> <322600.rc1662791713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322641#issuecomment-2203720651
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322600#discussion_r1662901499
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As always Apple coming out with the most mind boggling behaviors that make no sense...
+> diff --git a/pkgs/by-name/go/got/package.nix b/pkgs/by-name/go/got/package.nix
+> @@ -37,7 +41,15 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  lib.optionals (defaultEditor != null) [
+> +    ''-DGOT_DEFAULT_EDITOR="${lib.getExe defaultEditor}"''
+> +  ] ++ lib.optionals withSsh [
+> +    ''-DGOT_DIAL_PATH_SSH="${lib.getExe openssh}"''
+> +    ''-DGOT_TAG_PATH_SSH_KEYGEN="${lib.getExe' openssh "ssh-keygen"}"''
+> +  ] ++ lib.optionals stdenv.isLinux [
+> +    ''-DGOT_TAG_PATH_SIGNIFY="${lib.getExe signify}"''
+> +  ] ++ lib.optionals stdenv.isDarwin [
 
-I'd rather not just ignore Xcode errors. Could we not just pipe it through `cat` first so it reads all lines?
-```sh
-    currVer=$($out/bin/xcodebuild -version | cat | head -n1)
-```
-Based on your description that should not fail right? Of course we should add a comment why the `cat` is there.
+I've made the suggested change, @eclairevoyant, for my own interest could you point me to the CI error, please?

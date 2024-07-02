@@ -1,19 +1,25 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "wrmilling" <wrmilling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slskd: 0.19.5 -> 0.21.1
-Date: Tue, 02 Jul 2024 21:34:11 +0000
-Message-ID: <323871.r2154919081@nixpkgs.nixlore.dev>
-In-Reply-To: <323871@nixpkgs.nixlore.dev>
-References: <323871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asak: init at 0.3.3
+Date: Tue, 02 Jul 2024 21:38:48 +0000
+Message-ID: <324000.r2154924410@nixpkgs.nixlore.dev>
+In-Reply-To: <324000@nixpkgs.nixlore.dev>
+References: <324000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323871#pullrequestreview-2154919081
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324000#pullrequestreview-2154924410
+X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Skimmed through https://github.com/slskd/slskd/compare/0.19.5...0.21.1, with an extra bit of focus on the `docs/config.md` part. Considering the freeform `settings` option, no modification to the module seems reasonable. Diff looks good.
+LGTM, record and playback functionality worked in my limited test.
 
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+Result of `nixpkgs-review pr 324000` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- asak
+
+Reviewed-by: wrmilling <wrmilling@users.noreply.github.com>

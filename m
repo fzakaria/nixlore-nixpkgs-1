@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma 6.1 system settings pages fail to load without kdePackages.kirigami
-Date: Wed, 03 Jul 2024 19:16:56 +0000
-Message-ID: <324364.c2207021310@nixpkgs.nixlore.dev>
-In-Reply-To: <324364@nixpkgs.nixlore.dev>
-References: <324364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] apacheHttpd: 2.4.59 -> 2.4.61
+Date: Wed, 03 Jul 2024 19:19:10 +0000
+Message-ID: <324397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324364#issuecomment-2207021310
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324397
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That sounds wrong. How are you starting your session? Just normal SDDM? What shell are you using/
+Bot-based backport to `release-24.05`, triggered by a label in #323805.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324397
+base-commit: 2ccc79cca053f714e9462f356fe80ba3469ab50b

@@ -2,14 +2,14 @@ From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flac123: 0.0.12 -> 2.1.1
 Date: Wed, 03 Jul 2024 09:59:08 +0000
-Message-ID: <305169.c2205627040@nixpkgs.nixlore.dev>
+Message-ID: <305169.closed.1720000748@nixpkgs.nixlore.dev>
 In-Reply-To: <305169@nixpkgs.nixlore.dev>
 References: <305169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305169#issuecomment-2205627040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305169
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done in #310150.
+Closed without merging.

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] outline: Add localRootDir to ReadWritePaths
-Date: Sun, 30 Jun 2024 20:40:14 +0000
-Message-ID: <302133.closed.1719780014@nixpkgs.nixlore.dev>
-In-Reply-To: <302133@nixpkgs.nixlore.dev>
-References: <302133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] omniorbpy: move to python-modules
+Date: Wed, 03 Jul 2024 10:04:08 +0000
+Message-ID: <302139.c2205642954@nixpkgs.nixlore.dev>
+In-Reply-To: <302139@nixpkgs.nixlore.dev>
+References: <302139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302133
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302139#issuecomment-2205642954
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+moved to #324018

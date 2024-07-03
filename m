@@ -1,106 +1,132 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uglify-js: remove remaining aliases, entry from nodePackages
-Date: Wed, 03 Jul 2024 19:24:08 +0000
-Message-ID: <324399.patch.2040dfa81217@nixpkgs.nixlore.dev>
-In-Reply-To: <324399@nixpkgs.nixlore.dev>
-References: <324399@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/36] python312Packages.home-assistant-bluetooth: 1.12.0 -> 1.12.2
+Date: Wed, 03 Jul 2024 19:24:09 +0000
+Message-ID: <324398.patch.c4113e666959@nixpkgs.nixlore.dev>
+In-Reply-To: <324398@nixpkgs.nixlore.dev>
+References: <324398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324399/commits/2040dfa81217836516cae9f170b48e109021ba23
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324398/commits/c4113e66695957296e29b2ed9e35ebe016f7611d
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/zerobin/default.nix             |  4 ++--
- pkgs/build-support/writers/scripts.nix         |  2 +-
- .../node-packages/node-packages.nix            | 18 ------------------
- pkgs/servers/web-apps/discourse/default.nix    |  3 ++-
- 4 files changed, 5 insertions(+), 22 deletions(-)
+Diff: https://github.com/home-assistant-libs/home-assistant-bluetooth/compare/refs/tags/v1.12.0...v1.12.2
 
-diff --git a/pkgs/applications/networking/zerobin/default.nix b/pkgs/applications/networking/zerobin/default.nix
-index e75f121d5fee..62201ba6ca08 100644
---- a/pkgs/applications/networking/zerobin/default.nix
-+++ b/pkgs/applications/networking/zerobin/default.nix
-@@ -1,7 +1,7 @@
- { lib
- , python3Packages
- , fetchFromGitHub
--, nodePackages
-+, uglify-js
- }:
+Changelog: https://github.com/home-assistant-libs/home-assistant-bluetooth/blob/v1.12.2/CHANGELOG.md
+---
+ .../home-assistant-bluetooth/default.nix      | 17 +++----
+ .../habluetooth-3.0-compat.patch              | 50 -------------------
+ 2 files changed, 6 insertions(+), 61 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/home-assistant-bluetooth/habluetooth-3.0-compat.patch
+
+diff --git a/pkgs/development/python-modules/home-assistant-bluetooth/default.nix b/pkgs/development/python-modules/home-assistant-bluetooth/default.nix
+index f155a5db19c3..fc288114c374 100644
+--- a/pkgs/development/python-modules/home-assistant-bluetooth/default.nix
++++ b/pkgs/development/python-modules/home-assistant-bluetooth/default.nix
+@@ -19,7 +19,7 @@
  
- python3Packages.buildPythonApplication rec {
-@@ -20,7 +20,7 @@ python3Packages.buildPythonApplication rec {
-   nativeBuildInputs = [
-     python3Packages.doit
-     python3Packages.pyscss
--    nodePackages.uglify-js
-+    uglify-js
+ buildPythonPackage rec {
+   pname = "home-assistant-bluetooth";
+-  version = "1.12.0";
++  version = "1.12.2";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.11";
+@@ -28,34 +28,29 @@ buildPythonPackage rec {
+     owner = "home-assistant-libs";
+     repo = "home-assistant-bluetooth";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-KTaZ3xbZpBIN5zP73YdJW6QeCQThGdqejnfWwvL+0R8=";
++    hash = "sha256-WAsgiOmYqmt/PCKp+vZA2To95YZAgnYCF8ysCn5N9nc=";
+   };
+ 
+-  patches = [
+-    # https://github.com/home-assistant-libs/home-assistant-bluetooth/issues/38
+-    ./habluetooth-3.0-compat.patch
+-  ];
+-
+   postPatch = ''
+     # drop pytest parametrization (coverage, etc.)
+     sed -i '/addopts/d' pyproject.toml
+   '';
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     cython
+     poetry-core
+     setuptools
    ];
  
-   propagatedBuildInputs = with python3Packages; [
-diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
-index 93fac09c07ba..bceac1b0c959 100644
---- a/pkgs/build-support/writers/scripts.nix
-+++ b/pkgs/build-support/writers/scripts.nix
-@@ -485,7 +485,7 @@ rec {
-   # returns an executable
-   #
-   # Example:
--  #   writeJS "example" { libraries = [ pkgs.nodePackages.uglify-js ]; } ''
-+  #   writeJS "example" { libraries = [ pkgs.uglify-js ]; } ''
-   #     var UglifyJS = require("uglify-js");
-   #     var code = "function add(first, second) { return first + second; }";
-   #     var result = UglifyJS.minify(code);
-diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-index e3391a037981..8a088f092e21 100644
---- a/pkgs/development/node-packages/node-packages.nix
-+++ b/pkgs/development/node-packages/node-packages.nix
-@@ -90192,24 +90192,6 @@ in
-     bypassCache = true;
-     reconstructLock = true;
-   };
--  uglify-js = nodeEnv.buildNodePackage {
--    name = "uglify-js";
--    packageName = "uglify-js";
--    version = "3.18.0";
--    src = fetchurl {
--      url = "https://registry.npmjs.org/uglify-js/-/uglify-js-3.18.0.tgz";
--      sha512 = "SyVVbcNBCk0dzr9XL/R/ySrmYf0s372K6/hFklzgcp2lBFyXtw4I7BOdDjlLhE1aVqaI/SHWXWmYdlZxuyF38A==";
--    };
--    buildInputs = globalBuildInputs;
--    meta = {
--      description = "JavaScript parser, mangler/compressor and beautifier toolkit";
--      homepage = "https://github.com/mishoo/UglifyJS#readme";
--      license = "BSD-2-Clause";
--    };
--    production = true;
--    bypassCache = true;
--    reconstructLock = true;
--  };
-   undollar = nodeEnv.buildNodePackage {
-     name = "undollar";
-     packageName = "undollar";
-diff --git a/pkgs/servers/web-apps/discourse/default.nix b/pkgs/servers/web-apps/discourse/default.nix
-index 79d7d096f668..8d2ee2ea83bf 100644
---- a/pkgs/servers/web-apps/discourse/default.nix
-+++ b/pkgs/servers/web-apps/discourse/default.nix
-@@ -41,6 +41,7 @@
- , jq
- , moreutils
- , terser
-+, uglify-js
+-  propagatedBuildInputs = [ habluetooth ];
+-
+-  pythonImportsCheck = [ "home_assistant_bluetooth" ];
++  dependencies = [ habluetooth ];
  
- , plugins ? []
- }@args:
-@@ -214,7 +215,7 @@ let
-     nativeBuildInputs = runtimeDeps ++ [
-       postgresql
-       redis
--      nodePackages.uglify-js
-+      uglify-js
-       terser
-       yarn
-       jq
+   nativeCheckInputs = [
+     bleak
+     pytestCheckHook
+   ];
+ 
++  pythonImportsCheck = [ "home_assistant_bluetooth" ];
++
+   meta = with lib; {
+     description = "Basic bluetooth models used by Home Assistant";
+     changelog = "https://github.com/home-assistant-libs/home-assistant-bluetooth/blob/v${version}/CHANGELOG.md";
+diff --git a/pkgs/development/python-modules/home-assistant-bluetooth/habluetooth-3.0-compat.patch b/pkgs/development/python-modules/home-assistant-bluetooth/habluetooth-3.0-compat.patch
+deleted file mode 100644
+index c56d890fd8aa..000000000000
+--- a/pkgs/development/python-modules/home-assistant-bluetooth/habluetooth-3.0-compat.patch
++++ /dev/null
+@@ -1,50 +0,0 @@
+-diff --git a/tests/test_models.py b/tests/test_models.py
+-index ecfd70c..b8001f2 100644
+---- a/tests/test_models.py
+-+++ b/tests/test_models.py
+-@@ -88,6 +88,7 @@ def test_model_from_scanner():
+-         "service_uuids": ["cba20d00-224d-11e6-9fb8-0002a5d5c51b"],
+-         "source": "local",
+-         "time": now,
+-+        "tx_power": -127,
+-     }
+- 
+- 
+-@@ -109,6 +110,7 @@ def test_construct_service_info_bleak():
+-         advertisement=switchbot_adv,
+-         connectable=False,
+-         time=now,
+-+        tx_power=None,
+-     )
+- 
+-     assert service_info.service_uuids == ["cba20d00-224d-11e6-9fb8-0002a5d5c51b"]
+-@@ -132,6 +134,7 @@ def test_construct_service_info_bleak():
+-         "service_uuids": ["cba20d00-224d-11e6-9fb8-0002a5d5c51b"],
+-         "source": "local",
+-         "time": now,
+-+        "tx_power": None,
+-     }
+- 
+- 
+-@@ -165,6 +168,7 @@ def test_from_device_and_advertisement_data():
+-         "service_uuids": ["cba20d00-224d-11e6-9fb8-0002a5d5c51b"],
+-         "source": "local",
+-         "time": now_monotonic,
+-+        "tx_power": -127,
+-     }
+- 
+- 
+-@@ -200,6 +204,7 @@ def test_pyobjc_compat():
+-         advertisement=switchbot_adv,
+-         connectable=False,
+-         time=now,
+-+        tx_power=None,
+-     )
+- 
+-     assert service_info.service_uuids == ["cba20d00-224d-11e6-9fb8-0002a5d5c51b"]
+-@@ -223,4 +228,5 @@ def test_pyobjc_compat():
+-         "service_uuids": ["cba20d00-224d-11e6-9fb8-0002a5d5c51b"],
+-         "source": "local",
+-         "time": now,
+-+        "tx_power": None,
+-     }

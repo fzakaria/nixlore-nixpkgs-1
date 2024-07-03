@@ -1,32 +1,32 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.oletools: 0.60.1 -> 0.60.2
-Date: Wed, 03 Jul 2024 12:15:20 +0000
-Message-ID: <324309.c2205937509@nixpkgs.nixlore.dev>
-In-Reply-To: <324309@nixpkgs.nixlore.dev>
-References: <324309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.boto3-stubs: 1.34.137 -> 1.34.138, python312Packages.botocore-stubs: 1.34.137 -> 1.34.138
+Date: Wed, 03 Jul 2024 12:15:26 +0000
+Message-ID: <324300.c2205937710@nixpkgs.nixlore.dev>
+In-Reply-To: <324300@nixpkgs.nixlore.dev>
+References: <324300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324309#issuecomment-2205937509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324300#issuecomment-2205937710
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324309` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 324300` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   14 packages built:
 
-- oletools (python311Packages.oletools)
-- oletools.dist (python311Packages.oletools.dist)
-- open-webui
-- open-webui.dist
-- python311Packages.extract-msg
-- python311Packages.extract-msg.dist
-- python311Packages.rtfde
-- python311Packages.rtfde.dist
-- python312Packages.extract-msg
-- python312Packages.extract-msg.dist
-- python312Packages.oletools
-- python312Packages.oletools.dist
-- python312Packages.rtfde
-- python312Packages.rtfde.dist
+- aws-sam-cli
+- aws-sam-cli.dist
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python311Packages.botocore-stubs
+- python311Packages.botocore-stubs.dist
+- python311Packages.types-aiobotocore
+- python311Packages.types-aiobotocore.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist

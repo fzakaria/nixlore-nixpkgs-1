@@ -1,20 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastapi-cli: init at 0.0.4
-Date: Wed, 03 Jul 2024 11:19:12 +0000
-Message-ID: <324284.c2205840059@nixpkgs.nixlore.dev>
-In-Reply-To: <324284@nixpkgs.nixlore.dev>
-References: <324284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parrot: use unstableGitUpdater
+Date: Wed, 03 Jul 2024 11:19:25 +0000
+Message-ID: <324291.r2156178074@nixpkgs.nixlore.dev>
+In-Reply-To: <324291@nixpkgs.nixlore.dev>
+References: <324291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324284#issuecomment-2205840059
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324291#pullrequestreview-2156178074
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324284` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- fastapi-cli
-- fastapi-cli.dist
+Reviewed-by: Gerg-L <Gerg-L@users.noreply.github.com>

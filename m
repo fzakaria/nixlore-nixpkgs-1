@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rcu: Fix hash
-Date: Wed, 03 Jul 2024 12:52:59 +0000
-Message-ID: <324139.merged.1720011179@nixpkgs.nixlore.dev>
-In-Reply-To: <324139@nixpkgs.nixlore.dev>
-References: <324139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] albert: 0.24.1 -> 0.24.2
+Date: Wed, 03 Jul 2024 12:55:01 +0000
+Message-ID: <324245.merged.1720011301@nixpkgs.nixlore.dev>
+In-Reply-To: <324245@nixpkgs.nixlore.dev>
+References: <324245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324139
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324245
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92b6e5ff695888cb826c999b72b40550ed69f6de.
+Merged into master as 88def7f1a6d6c7ec4bed8eb46a4b888440db77fb.

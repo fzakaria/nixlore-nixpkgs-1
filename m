@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cfdyndns: 0.2.0 -> 0.2.1
-Date: Wed, 03 Jul 2024 04:08:18 +0000
-Message-ID: <323632.c2205058412@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jul 2024 04:42:32 +0000
+Message-ID: <323632.c2205089070@nixpkgs.nixlore.dev>
 In-Reply-To: <323632@nixpkgs.nixlore.dev>
 References: <323632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323632#issuecomment-2205058412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323632#issuecomment-2205089070
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The update has already been performed in https://github.com/NixOS/nixpkgs/pull/323855.
+Just leave it as is. I seem to find some bugs in the merge conflict detection.

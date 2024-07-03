@@ -1,15 +1,17 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-fast-build: init at 1.0.0
-Date: Wed, 03 Jul 2024 17:14:38 +0000
-Message-ID: <313554.c2206831099@nixpkgs.nixlore.dev>
-In-Reply-To: <313554@nixpkgs.nixlore.dev>
-References: <313554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] electron{,-bin}: add passthru.dist attribute and use treewide
+Date: Wed, 03 Jul 2024 17:34:14 +0000
+Message-ID: <313442.c2206872161@nixpkgs.nixlore.dev>
+In-Reply-To: <313442@nixpkgs.nixlore.dev>
+References: <313442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313554#issuecomment-2206831099
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313442#issuecomment-2206872161
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can I encourage you to avoid rec in favor of a top-level `let in` block? It's bad practice.
+> This feels reasonable to me.
+
+The main issue is that if we want to support Darwin, the directory used must be writable... In the case of `bruno` the original script didn't care about building on Darwin, that's why it just used electron.dist directly.

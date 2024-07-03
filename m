@@ -1,250 +1,43 @@
-From: "jfvillablanca" <31008330+jfvillablanca@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/67] ember-cli: init at 5.3.0
-Date: Wed, 03 Jul 2024 13:32:29 +0000
-Message-ID: <324339.patch.6da9ffc641b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/67] python311Packages.ocrmypdf: 16.3.1 -> 16.4.0
+Date: Wed, 03 Jul 2024 13:32:30 +0000
+Message-ID: <324339.patch.dc54e70b114f@nixpkgs.nixlore.dev>
 In-Reply-To: <324339@nixpkgs.nixlore.dev>
 References: <324339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324339/commits/6da9ffc641b753cae17983634a154fabb65dcb41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324339/commits/dc54e70b114f412c1c7b476f01e39db3b1e9f119
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/em/ember-cli/package.json | 182 +++++++++++++++++++++++++
- pkgs/by-name/em/ember-cli/package.nix  |  35 +++++
- 2 files changed, 217 insertions(+)
- create mode 100644 pkgs/by-name/em/ember-cli/package.json
- create mode 100644 pkgs/by-name/em/ember-cli/package.nix
+Diff: https://github.com/ocrmypdf/OCRmyPDF/compare/v16.3.1...v16.4.0
 
-diff --git a/pkgs/by-name/em/ember-cli/package.json b/pkgs/by-name/em/ember-cli/package.json
-new file mode 100644
-index 000000000000..48cd3aa8543b
---- /dev/null
-+++ b/pkgs/by-name/em/ember-cli/package.json
-@@ -0,0 +1,182 @@
-+{
-+  "name": "ember-cli",
-+  "version": "5.3.0",
-+  "description": "Command line tool for developing ambitious ember.js apps",
-+  "keywords": [
-+    "app",
-+    "app-kit",
-+    "blockchain",
-+    "cli",
-+    "ember",
-+    "ember-app-kit",
-+    "ember.js",
-+    "kit"
-+  ],
-+  "homepage": "https://cli.emberjs.com/release/",
-+  "bugs": {
-+    "url": "https://github.com/ember-cli/ember-cli/issues"
-+  },
-+  "repository": {
-+    "type": "git",
-+    "url": "https://github.com/ember-cli/ember-cli.git"
-+  },
-+  "license": "MIT",
-+  "author": "Stefan Penner, Robert Jackson and ember-cli contributors",
-+  "main": "lib/cli/index.js",
-+  "bin": {
-+    "ember": "./bin/ember"
-+  },
-+  "scripts": {
-+    "docs": "yuidoc",
-+    "lint": "eslint . --cache",
-+    "prepack": "yarn docs",
-+    "test": "node --unhandled-rejections=strict tests/runner",
-+    "test:all": "node --unhandled-rejections=strict tests/runner all",
-+    "test:cover": "nyc --all --reporter=text --reporter=lcov node tests/runner all",
-+    "test:debug": "node --unhandled-rejections=strict debug tests/runner",
-+    "test:slow": "node --unhandled-rejections=strict tests/runner slow"
-+  },
-+  "dependencies": {
-+    "@babel/core": "^7.22.10",
-+    "@pnpm/find-workspace-dir": "^6.0.2",
-+    "broccoli": "^3.5.2",
-+    "broccoli-builder": "^0.18.14",
-+    "broccoli-concat": "^4.2.5",
-+    "broccoli-config-loader": "^1.0.1",
-+    "broccoli-config-replace": "^1.1.2",
-+    "broccoli-debug": "^0.6.5",
-+    "broccoli-funnel": "^3.0.8",
-+    "broccoli-funnel-reducer": "^1.0.0",
-+    "broccoli-merge-trees": "^4.2.0",
-+    "broccoli-middleware": "^2.1.1",
-+    "broccoli-slow-trees": "^3.1.0",
-+    "broccoli-source": "^3.0.1",
-+    "broccoli-stew": "^3.0.0",
-+    "calculate-cache-key-for-tree": "^2.0.0",
-+    "capture-exit": "^2.0.0",
-+    "chalk": "^4.1.2",
-+    "ci-info": "^3.8.0",
-+    "clean-base-url": "^1.0.0",
-+    "compression": "^1.7.4",
-+    "configstore": "^5.0.1",
-+    "console-ui": "^3.1.2",
-+    "core-object": "^3.1.5",
-+    "dag-map": "^2.0.2",
-+    "diff": "^5.1.0",
-+    "ember-cli-is-package-missing": "^1.0.0",
-+    "ember-cli-lodash-subset": "^2.0.1",
-+    "ember-cli-normalize-entity-name": "^1.0.0",
-+    "ember-cli-preprocess-registry": "^5.0.1",
-+    "ember-cli-string-utils": "^1.1.0",
-+    "ensure-posix-path": "^1.1.1",
-+    "execa": "^5.1.1",
-+    "exit": "^0.1.2",
-+    "express": "^4.18.1",
-+    "filesize": "^10.0.8",
-+    "find-up": "^5.0.0",
-+    "find-yarn-workspace-root": "^2.0.0",
-+    "fixturify-project": "^2.1.1",
-+    "fs-extra": "^11.1.1",
-+    "fs-tree-diff": "^2.0.1",
-+    "get-caller-file": "^2.0.5",
-+    "git-repo-info": "^2.1.1",
-+    "glob": "^8.1.0",
-+    "heimdalljs": "^0.2.6",
-+    "heimdalljs-fs-monitor": "^1.1.1",
-+    "heimdalljs-graph": "^1.0.0",
-+    "heimdalljs-logger": "^0.1.10",
-+    "http-proxy": "^1.18.1",
-+    "inflection": "^2.0.1",
-+    "inquirer": "^9.1.5",
-+    "is-git-url": "^1.0.0",
-+    "is-language-code": "^3.1.0",
-+    "isbinaryfile": "^5.0.0",
-+    "leek": "0.0.24",
-+    "lodash.template": "^4.5.0",
-+    "markdown-it": "^13.0.1",
-+    "markdown-it-terminal": "^0.4.0",
-+    "minimatch": "^7.4.3",
-+    "morgan": "^1.10.0",
-+    "nopt": "^3.0.6",
-+    "npm-package-arg": "^10.1.0",
-+    "os-locale": "^5.0.0",
-+    "p-defer": "^3.0.0",
-+    "portfinder": "^1.0.32",
-+    "promise-map-series": "^0.3.0",
-+    "promise.hash.helper": "^1.0.8",
-+    "quick-temp": "^0.1.8",
-+    "remove-types": "^1.0.0",
-+    "resolve": "^1.22.1",
-+    "resolve-package-path": "^4.0.3",
-+    "safe-stable-stringify": "^2.4.3",
-+    "sane": "^5.0.1",
-+    "semver": "^7.3.5",
-+    "silent-error": "^1.1.1",
-+    "sort-package-json": "^1.57.0",
-+    "symlink-or-copy": "^1.3.1",
-+    "temp": "0.9.4",
-+    "testem": "^3.10.1",
-+    "tiny-lr": "^2.0.0",
-+    "tree-sync": "^2.1.0",
-+    "uuid": "^9.0.0",
-+    "walk-sync": "^3.0.0",
-+    "watch-detector": "^1.0.2",
-+    "workerpool": "^6.4.0",
-+    "yam": "^1.0.0"
-+  },
-+  "devDependencies": {
-+    "@octokit/rest": "^19.0.7",
-+    "broccoli-plugin": "^4.0.3",
-+    "broccoli-test-helper": "^2.0.0",
-+    "chai": "^4.3.7",
-+    "chai-as-promised": "^7.1.1",
-+    "chai-files": "^1.4.0",
-+    "chai-jest-snapshot": "^2.0.0",
-+    "ember-cli-blueprint-test-helpers": "^0.19.2",
-+    "ember-cli-internal-test-helpers": "^0.9.1",
-+    "eslint": "^8.44.0",
-+    "eslint-config-prettier": "^8.9.0",
-+    "eslint-plugin-chai-expect": "^3.0.0",
-+    "eslint-plugin-mocha": "^10.1.0",
-+    "eslint-plugin-n": "^16.0.1",
-+    "eslint-plugin-prettier": "^4.2.1",
-+    "fixturify": "^3.0.0",
-+    "jsdom": "^21.1.1",
-+    "latest-version": "^5.1.0",
-+    "mocha": "^10.0.0",
-+    "nock": "^13.3.0",
-+    "nyc": "^15.1.0",
-+    "prettier": "2.8.7",
-+    "release-it": "^15.10.0",
-+    "rimraf": "^3.0.2",
-+    "strip-ansi": "^6.0.0",
-+    "supertest": "^6.3.1",
-+    "testdouble": "^3.18.0",
-+    "tmp": "^0.2.1",
-+    "websocket": "^1.0.32",
-+    "which": "3.0.1",
-+    "yuidoc-ember-cli-theme": "^1.0.4",
-+    "yuidocjs": "0.10.2"
-+  },
-+  "engines": {
-+    "node": ">= 16"
-+  },
-+  "publishConfig": {
-+    "registry": "https://registry.npmjs.org"
-+  },
-+  "release-it": {
-+    "git": {
-+      "tagName": "v${version}"
-+    },
-+    "github": {
-+      "draft": true,
-+      "release": true,
-+      "tokenRef": "GITHUB_AUTH"
-+    }
-+  },
-+  "trackingCode": "UA-49225444-1",
-+  "volta": {
-+    "node": "16.19.1",
-+    "yarn": "1.22.19"
-+  }
-+}
-diff --git a/pkgs/by-name/em/ember-cli/package.nix b/pkgs/by-name/em/ember-cli/package.nix
-new file mode 100644
-index 000000000000..86f627be950e
---- /dev/null
-+++ b/pkgs/by-name/em/ember-cli/package.nix
-@@ -0,0 +1,35 @@
-+{ lib
-+, mkYarnPackage
-+, fetchFromGitHub
-+, fetchYarnDeps
-+}:
-+
-+let
-+  pname = "ember-cli";
-+  version = "5.3.0";
-+  src = fetchFromGitHub {
-+    owner = "ember-cli";
-+    repo = "ember-cli";
-+    rev = "v${version}";
-+    hash = "sha256-xkMsPE+iweIV14m4kE4ytEp4uHMJW6gr+n9oJblr4VQ=";
-+  };
-+in
-+mkYarnPackage {
-+  inherit pname version src;
-+
-+  offlineCache = fetchYarnDeps {
-+    yarnLock = src + "/yarn.lock";
-+    hash = "sha256-QgT2JFvMupJo+pJc13n2lmHMZkROJRJWoozCho3E6+c=";
-+  };
-+
-+  packageJSON = ./package.json;
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/ember-cli/ember-cli";
-+    description = "The Ember.js command line utility";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ jfvillablanca ];
-+    platforms = platforms.all;
-+    mainProgram = "ember";
-+  };
-+}
+Changelog: https://github.com/ocrmypdf/OCRmyPDF/blob/v16.4.0/docs/release_notes.rst
+---
+ pkgs/development/python-modules/ocrmypdf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ocrmypdf/default.nix b/pkgs/development/python-modules/ocrmypdf/default.nix
+index b9b961e6c9c4..f7bbc56ff29e 100644
+--- a/pkgs/development/python-modules/ocrmypdf/default.nix
++++ b/pkgs/development/python-modules/ocrmypdf/default.nix
+@@ -30,7 +30,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "ocrmypdf";
+-  version = "16.3.1";
++  version = "16.4.0";
+ 
+   disabled = pythonOlder "3.10";
+ 
+@@ -46,7 +46,7 @@ buildPythonPackage rec {
+     postFetch = ''
+       rm "$out/.git_archival.txt"
+     '';
+-    hash = "sha256-AGBLxN4XVP298a2DS14nfpDFbYTCvX3gx/BNVAj0iH8=";
++    hash = "sha256-AqOHBioK4EaKux6ZtTWZgQgWLlbtG/SWdgXPb3MYm7o=";
+   };
+ 
+   patches = [

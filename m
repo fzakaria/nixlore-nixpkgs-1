@@ -1,19 +1,19 @@
 From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker_27: 27.0.2 -> 27.0.3
-Date: Wed, 03 Jul 2024 07:23:39 +0000
-Message-ID: <324194.c2205277856@nixpkgs.nixlore.dev>
-In-Reply-To: <324194@nixpkgs.nixlore.dev>
-References: <324194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] containerd: 1.7.18 -> 1.7.19
+Date: Wed, 03 Jul 2024 07:23:41 +0000
+Message-ID: <324223.r2155662568@nixpkgs.nixlore.dev>
+In-Reply-To: <324223@nixpkgs.nixlore.dev>
+References: <324223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324194#issuecomment-2205277856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324223#pullrequestreview-2155662568
 X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324194` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+LGTM 🐳
 
-- docker_27
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>

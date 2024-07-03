@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skeema: 1.11.2 -> 1.12.0
-Date: Wed, 03 Jul 2024 08:26:30 +0000
-Message-ID: <323938.merged.1719995190@nixpkgs.nixlore.dev>
-In-Reply-To: <323938@nixpkgs.nixlore.dev>
-References: <323938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: update on 2024-07-02
+Date: Wed, 03 Jul 2024 08:29:45 +0000
+Message-ID: <323990.c2205410466@nixpkgs.nixlore.dev>
+In-Reply-To: <323990@nixpkgs.nixlore.dev>
+References: <323990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323938
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323990#issuecomment-2205410466
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d4463cc521c1ea3573769c81143422505a61224.
+@teto should we merge even though the `org` grammar is broken ?

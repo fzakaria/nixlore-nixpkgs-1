@@ -1,36 +1,28 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "jackyliu16" <jackyliu16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_joplin-desktop_2.14.17_=E2=86=92_3.0.12?=
-Date: Wed, 03 Jul 2024 19:09:50 +0000
-Message-ID: <324396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opam: 2.1.5 -> 2.2.0
+Date: Wed, 03 Jul 2024 19:14:12 +0000
+Message-ID: <324381.c2207017310@nixpkgs.nixlore.dev>
+In-Reply-To: <324381@nixpkgs.nixlore.dev>
+References: <324381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324396
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324381#issuecomment-2207017310
+X-GitHub-Login: jackyliu16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: joplin-desktop
-- Latest released version: 3.0.12
-- Current version on the unstable channel: 2.14.17
-- Current version on the stable/release channel: 2.14.17
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+Result of `nixpkgs-review pr 324381` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Notify maintainers**
-@HugoReeves @QJoly
+  10 packages failed to build:
 
-There is an auto-generated PR #295450 for upgrading to 3.0.2, but 3.0.2 is a pre-release. Note that 3.0.12 is the first 3.x version that is not a pre-release.
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/324396
+- dune-release
+- ocamlPackages.opam-core
+- ocamlPackages.opam-format
+- ocamlPackages.opam-repository
+- ocamlPackages.opam-state
+- opam
+- opam-installer
+- opam-publish
+- opam.installer
+- opam2json

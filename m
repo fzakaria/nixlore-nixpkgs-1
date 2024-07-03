@@ -1,41 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/67] python312Packages.pyexploitdb: 0.2.23 -> 0.2.24
-Date: Wed, 03 Jul 2024 13:32:56 +0000
-Message-ID: <324339.patch.69598c5288bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/67] python312Packages.pyenphase: 1.20.3 -> 1.20.5
+Date: Wed, 03 Jul 2024 13:32:57 +0000
+Message-ID: <324339.patch.006911b0741c@nixpkgs.nixlore.dev>
 In-Reply-To: <324339@nixpkgs.nixlore.dev>
 References: <324339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324339/commits/69598c5288bbf2f8dcb1b18e4ee2639fe8dcce4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324339/commits/006911b0741c2b2902096e1dbe04554f077e84a9
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/GoVanguard/pyExploitDb/blob/master/ChangeLog.md
+Diff: https://github.com/pyenphase/pyenphase/compare/refs/tags/v1.20.3...v1.20.5
+
+Changelog: https://github.com/pyenphase/pyenphase/blob/v1.20.5/CHANGELOG.md
 ---
- pkgs/development/python-modules/pyexploitdb/default.nix | 4 ++--
+ pkgs/development/python-modules/pyenphase/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyexploitdb/default.nix b/pkgs/development/python-modules/pyexploitdb/default.nix
-index 4a9dd9f6a750..012cf3f7f5c3 100644
---- a/pkgs/development/python-modules/pyexploitdb/default.nix
-+++ b/pkgs/development/python-modules/pyexploitdb/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/pyenphase/default.nix b/pkgs/development/python-modules/pyenphase/default.nix
+index 3081ed70edb5..be57e85fa5b7 100644
+--- a/pkgs/development/python-modules/pyenphase/default.nix
++++ b/pkgs/development/python-modules/pyenphase/default.nix
+@@ -19,7 +19,7 @@
  
  buildPythonPackage rec {
-   pname = "pyexploitdb";
--  version = "0.2.23";
-+  version = "0.2.24";
+   pname = "pyenphase";
+-  version = "1.20.3";
++  version = "1.20.5";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "pyExploitDb";
-     inherit version;
--    hash = "sha256-myqv7zNhSUZTdyujg0ogrbzpypA5APGJhTM+FtrgXNA=";
-+    hash = "sha256-YXqctVB4mphNzhc/u5e0yTNi2R6+ibBiFyPaqHvG7Bk=";
+   disabled = pythonOlder "3.11";
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+     owner = "pyenphase";
+     repo = "pyenphase";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-4lMsyzw56gFimUs52mEzy5eKYF9s2ClNi3yfdIBbccY=";
++    hash = "sha256-eP+tKpcRHHeRQEXMSIItgsUkv5SjQXnMsQbQMm50cpM=";
    };
  
-   build-system = [ setuptools ];
+   postPatch = ''

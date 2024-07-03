@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.laundrify-aio: 1.2.0 -> 1.2.1
-Date: Wed, 03 Jul 2024 12:20:03 +0000
-Message-ID: <324295.merged.1720009203@nixpkgs.nixlore.dev>
-In-Reply-To: <324295@nixpkgs.nixlore.dev>
-References: <324295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raycast: 1.77.3 -> 1.78.0
+Date: Wed, 03 Jul 2024 12:20:10 +0000
+Message-ID: <324324.c2205946309@nixpkgs.nixlore.dev>
+In-Reply-To: <324324@nixpkgs.nixlore.dev>
+References: <324324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324295
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324324#issuecomment-2205946309
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d2867cdaa31ae8701f2fd19c17dbfc14a9d2bff.
+Result of `nixpkgs-review pr 324324` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- raycast

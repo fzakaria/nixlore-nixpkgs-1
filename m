@@ -1,38 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/67] albert: 0.24.1 -> 0.24.2
-Date: Wed, 03 Jul 2024 13:32:39 +0000
-Message-ID: <324339.patch.300fb4f42625@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/67] yazi-unwrapped: build new yazi-cli tool
+Date: Wed, 03 Jul 2024 13:32:40 +0000
+Message-ID: <324339.patch.b53e0dae4e73@nixpkgs.nixlore.dev>
 In-Reply-To: <324339@nixpkgs.nixlore.dev>
 References: <324339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324339/commits/300fb4f4262537dac8a1cb70deee9a31253d34e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324339/commits/b53e0dae4e738b00a7899c73500735aea65e975e
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+In addition to the main program, there is a new CLI tool, now:
+https://github.com/sxyazi/yazi/issues/914
 ---
- pkgs/applications/misc/albert/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ya/yazi-unwrapped/package.nix | 3 +++
+ pkgs/by-name/ya/yazi/package.nix           | 1 +
+ 2 files changed, 4 insertions(+)
 
-diff --git a/pkgs/applications/misc/albert/default.nix b/pkgs/applications/misc/albert/default.nix
-index d4430ac9e066..0c4193aa2e5d 100644
---- a/pkgs/applications/misc/albert/default.nix
-+++ b/pkgs/applications/misc/albert/default.nix
-@@ -21,13 +21,13 @@
+diff --git a/pkgs/by-name/ya/yazi-unwrapped/package.nix b/pkgs/by-name/ya/yazi-unwrapped/package.nix
+index 7f536d92674c..c5023f339c2b 100644
+--- a/pkgs/by-name/ya/yazi-unwrapped/package.nix
++++ b/pkgs/by-name/ya/yazi-unwrapped/package.nix
+@@ -25,6 +25,9 @@ rustPlatform.buildRustPackage rec {
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "albert";
--  version = "0.24.1";
-+  version = "0.24.2";
+   env.YAZI_GEN_COMPLETIONS = true;
  
-   src = fetchFromGitHub {
-     owner = "albertlauncher";
-     repo = "albert";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-vlap8gTZYoQS70Co99bZ16Fv9eq1N3rH7skjwrLDWiM=";
-+    sha256 = "sha256-Z88amcPb2jCJduRu8CGQ20y2o5cXmL4rpRL0hGCEYgM=";
-     fetchSubmodules = true;
-   };
++  # TODO: remove in the next release
++  cargoBuildFlags = ["-p" "yazi-fm" "-p" "yazi-cli"];
++
+   nativeBuildInputs = [ installShellFiles ];
+   buildInputs = [ rust-jemalloc-sys ] ++ lib.optionals stdenv.isDarwin [ Foundation ];
  
+diff --git a/pkgs/by-name/ya/yazi/package.nix b/pkgs/by-name/ya/yazi/package.nix
+index 66d74e019d20..a6b2d5ca9498 100644
+--- a/pkgs/by-name/ya/yazi/package.nix
++++ b/pkgs/by-name/ya/yazi/package.nix
+@@ -87,6 +87,7 @@ runCommand yazi-unwrapped.name
+   ''
+     mkdir -p $out/bin
+     ln -s ${yazi-unwrapped}/share $out/share
++    ln -s ${yazi-unwrapped}/bin/ya $out/bin/ya
+     makeWrapper ${yazi-unwrapped}/bin/yazi $out/bin/yazi \
+       --prefix PATH : ${lib.makeBinPath runtimePaths} \
+       ${lib.optionalString (configHome != null) "--set YAZI_CONFIG_HOME ${configHome}"}

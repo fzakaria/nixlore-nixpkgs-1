@@ -1,20 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tinymist: 0.11.12 -> 0.11.13
-Date: Wed, 03 Jul 2024 19:06:59 +0000
-Message-ID: <324391.c2207005336@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jul 2024 19:07:32 +0000
+Message-ID: <324391.merged.1720033652@nixpkgs.nixlore.dev>
 In-Reply-To: <324391@nixpkgs.nixlore.dev>
 References: <324391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324391#issuecomment-2207005336
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324391
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324391` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- tinymist
-- vscode-extensions.myriad-dreamin.tinymist
+Merged into master as f93c5b5b1b17b22b3f2989fd529535870d841ed9.

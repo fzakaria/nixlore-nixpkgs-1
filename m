@@ -1,12 +1,12 @@
 From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containerd: 1.7.18 -> 1.7.19
-Date: Wed, 03 Jul 2024 07:23:41 +0000
-Message-ID: <324223.r2155662568@nixpkgs.nixlore.dev>
-In-Reply-To: <324223@nixpkgs.nixlore.dev>
-References: <324223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker_27: 27.0.2 -> 27.0.3
+Date: Wed, 03 Jul 2024 07:24:08 +0000
+Message-ID: <324194.r2155663412@nixpkgs.nixlore.dev>
+In-Reply-To: <324194@nixpkgs.nixlore.dev>
+References: <324194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324223#pullrequestreview-2155662568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324194#pullrequestreview-2155663412
 X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,38 +1,48 @@
-From: =?utf-8?q?Nguy=E1=BB=85n_Gia_Phong?= <cnx@loang.net>
+From: "kini" <kini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.formbox: 0.4.3 -> 1.0.0
-Date: Wed, 03 Jul 2024 00:11:54 +0000
-Message-ID: <324182.patch.7370f5d0fa0b@nixpkgs.nixlore.dev>
-In-Reply-To: <324182@nixpkgs.nixlore.dev>
-References: <324182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] avdump3: init at 8293_stable
+Date: Wed, 03 Jul 2024 00:30:05 +0000
+Message-ID: <324183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324182/commits/7370f5d0fa0b3e791eeda492f9c595ef9775b430
-X-GitHub-Login: McSinyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324183
+X-GitHub-Login: kini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/formbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/formbox/default.nix b/pkgs/development/python-modules/formbox/default.nix
-index f3f1ce44febb..a67216ebf30f 100644
---- a/pkgs/development/python-modules/formbox/default.nix
-+++ b/pkgs/development/python-modules/formbox/default.nix
-@@ -10,13 +10,13 @@
- 
- buildPythonPackage rec {
-   pname = "formbox";
--  version = "0.4.3";
-+  version = "1.0.0";
-   format = "pyproject";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchzip {
-     url = "https://trong.loang.net/~cnx/formbox/snapshot/formbox-${version}.tar.gz";
--    hash = "sha256-sRu0otyeYpxot/Fyiz3wyQJsJvl8nsgIVitzT8frxLE=";
-+    hash = "sha256-YS0hkmEly7SXQvMIPLmqY89ux6E951twAy7iA3K+asA=";
-   };
- 
-   nativeBuildInputs = [ flit-core ];
+Add `avdump3`, a tool for scanning media files for audio/video metadata / fingerprinting, and usually uploading the resulting analysis to [AniDB](https://anidb.net) (a website for tracking anime).
+
+Home page, such as it is: https://wiki.anidb.net/Avdump3
+Partial source code, excluding some proprietary parts: https://github.com/DvdKhl/AVDump3
+Repology page: https://repology.org/project/avdump3
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324183
+base-commit: 7af6b797ea7cd82fe853c015172e318050ebd3fc

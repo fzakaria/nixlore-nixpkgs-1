@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/localsend: init
-Date: Tue, 02 Jul 2024 11:09:19 +0000
-Message-ID: <311189.c2202781505@nixpkgs.nixlore.dev>
-In-Reply-To: <311189@nixpkgs.nixlore.dev>
-References: <311189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] felix-fm: 2.12.1 -> 2.13.0
+Date: Wed, 03 Jul 2024 10:08:16 +0000
+Message-ID: <311265.c2205656865@nixpkgs.nixlore.dev>
+In-Reply-To: <311265@nixpkgs.nixlore.dev>
+References: <311265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311189#issuecomment-2202781505
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311265#issuecomment-2205656865
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test nixosTests.localsend
+Done in #314609.

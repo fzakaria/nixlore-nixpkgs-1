@@ -1,74 +1,44 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] telegram-desktop: use finalAttrs pattern to simplify packaging tdesktop forks
-Date: Wed, 03 Jul 2024 13:14:36 +0000
-Message-ID: <324337.patch.86f1167d09c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] fetchNuGet: add SRI hash support
+Date: Wed, 03 Jul 2024 13:14:37 +0000
+Message-ID: <324337.patch.ae8814dab95a@nixpkgs.nixlore.dev>
 In-Reply-To: <324337@nixpkgs.nixlore.dev>
 References: <324337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/86f1167d09c2a19815c98fc5f75204b9bb281054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/ae8814dab95a7a70bb3380bec81e895c432fee84
 X-GitHub-Login: arielhernandezmusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../telegram/telegram-desktop/default.nix       | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ pkgs/build-support/dotnet/fetchnuget/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-index b81582a65fd5..26a9813441b7 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-@@ -59,16 +59,15 @@ let
-       cxxStandard = "20";
+diff --git a/pkgs/build-support/dotnet/fetchnuget/default.nix b/pkgs/build-support/dotnet/fetchnuget/default.nix
+index 061da746cead..a8e85270e73f 100644
+--- a/pkgs/build-support/dotnet/fetchnuget/default.nix
++++ b/pkgs/build-support/dotnet/fetchnuget/default.nix
+@@ -5,15 +5,19 @@ attrs @
+ , version
+ , url ? "https://www.nuget.org/api/v2/package/${pname}/${version}"
+ , sha256 ? ""
++, hash ? ""
+ , md5 ? ""
+ , ...
+ }:
+ if md5 != "" then
+-  throw "fetchnuget does not support md5 anymore, please use sha256"
++  throw "fetchnuget does not support md5 anymore, please use 'hash' attribute with SRI hash"
++# This is also detected in fetchurl, but we just throw here to avoid confusion
++else if (sha256 != "" && hash != "") then
++  throw "multiple hashes passed to fetchNuGet"
+ else
+   buildDotnetPackage ({
+     src = fetchurl {
+-      inherit url sha256;
++      inherit url sha256 hash;
+       name = "${pname}.${version}.zip";
      };
-   };
--  mainProgram = if stdenv.isLinux then "telegram-desktop" else "Telegram";
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "telegram-desktop";
-   version = "5.2.2";
  
-   src = fetchFromGitHub {
-     owner = "telegramdesktop";
-     repo = "tdesktop";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
-     hash = "sha256-rvd4Ei4MpWiilHCV291UrJkHaUcwth9AWc3PSqjj+EI=";
-   };
-@@ -200,19 +199,19 @@ stdenv.mkDerivation rec {
- 
-   installPhase = lib.optionalString stdenv.isDarwin ''
-     mkdir -p $out/Applications
--    cp -r ${mainProgram}.app $out/Applications
--    ln -s $out/{Applications/${mainProgram}.app/Contents/MacOS,bin}
-+    cp -r ${finalAttrs.meta.mainProgram}.app $out/Applications
-+    ln -s $out/{Applications/${finalAttrs.meta.mainProgram}.app/Contents/MacOS,bin}
-   '';
- 
-   postFixup = lib.optionalString stdenv.isLinux ''
-     # This is necessary to run Telegram in a pure environment.
-     # We also use gappsWrapperArgs from wrapGAppsHook.
--    wrapProgram $out/bin/${mainProgram} \
-+    wrapProgram $out/bin/${finalAttrs.meta.mainProgram} \
-       "''${gappsWrapperArgs[@]}" \
-       "''${qtWrapperArgs[@]}" \
-       --suffix PATH : ${lib.makeBinPath [ xdg-utils ]}
-   '' + lib.optionalString stdenv.isDarwin ''
--    wrapQtApp $out/Applications/${mainProgram}.app/Contents/MacOS/${mainProgram}
-+    wrapQtApp $out/Applications/${finalAttrs.meta.mainProgram}.app/Contents/MacOS/${finalAttrs.meta.mainProgram}
-   '';
- 
-   passthru = {
-@@ -231,6 +230,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://desktop.telegram.org/";
-     changelog = "https://github.com/telegramdesktop/tdesktop/releases/tag/v${version}";
-     maintainers = with maintainers; [ nickcao ];
--    inherit mainProgram;
-+    mainProgram = if stdenv.hostPlatform.isLinux then "telegram-desktop" else "Telegram";
-   };
--}
-+})

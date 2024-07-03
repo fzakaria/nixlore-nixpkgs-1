@@ -1,93 +1,71 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] lib/modules: Use fixed lib instead of args.lib
-Date: Wed, 03 Jul 2024 09:15:01 +0000
-Message-ID: <324268.patch.4a014ed92e46@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] lib/modules: Memoize addErrorContext lookup
+Date: Wed, 03 Jul 2024 09:15:02 +0000
+Message-ID: <324268.patch.0a0e37c217f4@nixpkgs.nixlore.dev>
 In-Reply-To: <324268@nixpkgs.nixlore.dev>
 References: <324268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324268/commits/4a014ed92e468cce5ba375d086f61fa31512682b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324268/commits/0a0e37c217f40ea7134059680569b526b0ea805e
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The practical use for this should be very limited because I don't
-think anyone should change `lib`, let alone change `lib.functionArgs`,
-but, but it would be even stranger to rely on `args.lib` (or really
-`specialArgs.lib` for what's clearly a behavior of the current
-`evalModules`, which uses its own ambient lib for basically everything.
-
-The shadowing of `lib` by `args.lib` here seems to be a small mistake,
-which is easy to make.
 ---
- lib/modules.nix                       |  4 ++--
- lib/tests/modules.sh                  |  2 ++
- lib/tests/modules/specialArgs-lib.nix | 28 +++++++++++++++++++++++++++
- 3 files changed, 32 insertions(+), 2 deletions(-)
- create mode 100644 lib/tests/modules/specialArgs-lib.nix
+ lib/modules.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
 diff --git a/lib/modules.nix b/lib/modules.nix
-index 79892f50c4fe..44de50769633 100644
+index 44de50769633..04207203f8f2 100644
 --- a/lib/modules.nix
 +++ b/lib/modules.nix
-@@ -485,10 +485,10 @@ let
-         config = addFreeformType (removeAttrs m ["_class" "_file" "key" "disabledModules" "require" "imports" "freeformType"]);
-       };
+@@ -2,6 +2,7 @@
  
--  applyModuleArgsIfFunction = key: f: args@{ config, options, lib, ... }:
-+  applyModuleArgsIfFunction = key: f: args@{ config, ... }:
-     if isFunction f then applyModuleArgs key f args else f;
+ let
+   inherit (lib)
++    addErrorContext
+     all
+     any
+     attrByPath
+@@ -265,9 +266,9 @@ let
+               let
+                 optText = showOption (prefix ++ firstDef.prefix);
+                 defText =
+-                  builtins.addErrorContext
++                  addErrorContext
+                     "while evaluating the error message for definitions for `${optText}', which is an option that does not exist"
+-                    (builtins.addErrorContext
++                    (addErrorContext
+                       "while evaluating a definition from `${firstDef.file}'"
+                       ( showDefs [ firstDef ])
+                     );
+@@ -503,8 +504,8 @@ let
+       # not their values.  The values are forwarding the result of the
+       # evaluation of the option.
+       context = name: ''while evaluating the module argument `${name}' in "${key}":'';
+-      extraArgs = builtins.mapAttrs (name: _:
+-        builtins.addErrorContext (context name)
++      extraArgs = mapAttrs (name: _:
++        addErrorContext (context name)
+           (args.${name} or config._module.args.${name})
+       ) (lib.functionArgs f);
  
--  applyModuleArgs = key: f: args@{ config, options, lib, ... }:
-+  applyModuleArgs = key: f: args@{ config, ... }:
-     let
-       # Module arguments are resolved in a strict manner when attribute set
-       # deconstruction is used.  As the arguments are now defined with the
-diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-index 750b1d025e02..280d0b47d574 100755
---- a/lib/tests/modules.sh
-+++ b/lib/tests/modules.sh
-@@ -94,6 +94,8 @@ checkConfigOutput '^true$' config.result ./module-argument-default.nix
- # gvariant
- checkConfigOutput '^true$' config.assertion ./gvariant.nix
+@@ -806,7 +807,7 @@ let
+           "The type `types.${opt.type.name}' of option `${showOption loc}' defined in ${showFiles opt.declarations} is deprecated. ${opt.type.deprecationMessage}";
  
-+checkConfigOutput '"ok"' config.result ./specialArgs-lib.nix
-+
- # https://github.com/NixOS/nixpkgs/pull/131205
- # We currently throw this error already in `config`, but throwing in `config.wrong1` would be acceptable.
- checkConfigError 'It seems as if you.re trying to declare an option by placing it into .config. rather than .options.' config.wrong1 ./error-mkOption-in-config.nix
-diff --git a/lib/tests/modules/specialArgs-lib.nix b/lib/tests/modules/specialArgs-lib.nix
-new file mode 100644
-index 000000000000..8c9d2103862a
---- /dev/null
-+++ b/lib/tests/modules/specialArgs-lib.nix
-@@ -0,0 +1,28 @@
-+{ config, lib, ... }:
-+
-+{
-+  options = {
-+    result = lib.mkOption { };
-+    weird = lib.mkOption {
-+      type = lib.types.submoduleWith {
-+        # I generally recommend against overriding lib, because that leads to
-+        # slightly incompatible dialects of the module system.
-+        # Nonetheless, it's worth guarding the property that the module system
-+        # evaluates with a completely custom lib, as a matter of separation of
-+        # concerns.
-+        specialArgs.lib = { };
-+        modules = [ ];
-+      };
-+    };
-+  };
-+  config.weird = args@{ ... /* note the lack of a `lib` argument */ }:
-+  assert args.lib == { };
-+  assert args.specialArgs == { lib = { }; };
-+  {
-+    options.foo = lib.mkOption { };
-+    config.foo = lib.mkIf true "alright";
-+  };
-+  config.result =
-+    assert config.weird.foo == "alright";
-+    "ok";
-+}
+     in warnDeprecation opt //
+-      { value = builtins.addErrorContext "while evaluating the option `${showOption loc}':" value;
++      { value = addErrorContext "while evaluating the option `${showOption loc}':" value;
+         inherit (res.defsFinal') highestPrio;
+         definitions = map (def: def.value) res.defsFinal;
+         files = map (def: def.file) res.defsFinal;
+@@ -822,7 +823,7 @@ let
+       let
+         # Process mkMerge and mkIf properties.
+         defs' = concatMap (m:
+-          map (value: { inherit (m) file; inherit value; }) (builtins.addErrorContext "while evaluating definitions from `${m.file}':" (dischargeProperties m.value))
++          map (value: { inherit (m) file; inherit value; }) (addErrorContext "while evaluating definitions from `${m.file}':" (dischargeProperties m.value))
+         ) defs;
+ 
+         # Process mkOverride properties.

@@ -1,18 +1,19 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "e1mo" <git@e1mo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] borgbackup: 1.2.8 -> 1.4.0
-Date: Wed, 03 Jul 2024 11:52:17 +0000
-Message-ID: <324323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] borgbackup: 1.2.8 -> 1.4.0
+Date: Wed, 03 Jul 2024 11:52:18 +0000
+Message-ID: <324323.patch.bf3af291600e@nixpkgs.nixlore.dev>
+In-Reply-To: <324323@nixpkgs.nixlore.dev>
+References: <324323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324323/commits/bf3af291600ea04bd5ce1da15cec4b50165542e1
 X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Various fixes, new `BORG_EXIT_CODES=modern` and `borg version`, documentation improvements.
+Various fixes, new `BORG_EXIT_CODES=modern` and `borg version`,
+documentation improvements.
 
 Changelog:
 <https://github.com/borgbackup/borg/blob/1.4.0/docs/changes.rst>
@@ -21,37 +22,45 @@ Changelog:
 > (if you already did them when upgrading to that version, otherwise see below).
 
 Upgrade notes: https://github.com/borgbackup/borg/blob/1.4.0/docs/changes.rst#upgrade-notes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/backup/borgbackup/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324323
-base-commit: 11ec093542c219f27fbeaad3314cb8e95c66f1de
+diff --git a/pkgs/tools/backup/borgbackup/default.nix b/pkgs/tools/backup/borgbackup/default.nix
+index 778f5a5aad9f..ab43dfbef0ce 100644
+--- a/pkgs/tools/backup/borgbackup/default.nix
++++ b/pkgs/tools/backup/borgbackup/default.nix
+@@ -19,14 +19,14 @@ let
+ in
+ python.pkgs.buildPythonApplication rec {
+   pname = "borgbackup";
+-  version = "1.2.8";
++  version = "1.4.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "borgbackup";
+     repo = "borg";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-+FHqOVuHlY9QUjCrYVnrMBZPMFH9Z2U7eZ6eUSINSrw=";
++    hash = "sha256-n1hCM7Sp0t2bOJEzErEd1PS/Xc7c+KDmJ4PjQuuF140=";
+   };
+ 
+   postPatch = ''
+@@ -82,7 +82,6 @@ python.pkgs.buildPythonApplication rec {
+   nativeCheckInputs = with python.pkgs; [
+     e2fsprogs
+     py
+-    python-dateutil
+     pytest-benchmark
+     pytest-xdist
+     pytestCheckHook
+@@ -121,6 +120,8 @@ python.pkgs.buildPythonApplication rec {
+ 
+   outputs = [ "out" "doc" "man" ];
+ 
++  disabled = python.pythonOlder "3.9";
++
+   meta = with lib; {
+     changelog = "https://github.com/borgbackup/borg/blob/${src.rev}/docs/changes.rst";
+     description = "Deduplicating archiver with compression and encryption";

@@ -1,48 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.asteval: 0.9.33 -> 1.0.0
-Date: Wed, 03 Jul 2024 10:37:26 +0000
-Message-ID: <324283.patch.8b9af965417f@nixpkgs.nixlore.dev>
-In-Reply-To: <324283@nixpkgs.nixlore.dev>
-References: <324283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] python311Packages.libknot: 3.3.6 -> 3.3.7
+Date: Wed, 03 Jul 2024 10:37:56 +0000
+Message-ID: <324282.c2205756204@nixpkgs.nixlore.dev>
+In-Reply-To: <324282@nixpkgs.nixlore.dev>
+References: <324282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324283/commits/8b9af965417f4f7e6ee41007c5c268e5aeb56437
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324282#issuecomment-2205756204
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/lmfit/asteval/releases/tag/1.0.0
----
- pkgs/development/python-modules/asteval/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/asteval/default.nix b/pkgs/development/python-modules/asteval/default.nix
-index e9eed2ac38e0..097a85098883 100644
---- a/pkgs/development/python-modules/asteval/default.nix
-+++ b/pkgs/development/python-modules/asteval/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "asteval";
--  version = "0.9.33";
-+  version = "1.0.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -18,12 +18,12 @@ buildPythonPackage rec {
-     owner = "lmfit";
-     repo = "asteval";
-     rev = "refs/tags/${version}";
--    hash = "sha256-j07HH84cn2AA5DyMcM7sXiBubCjZP67RJXVcErMPyBk=";
-+    hash = "sha256-2Oj/3tMDC5s4OouSarAJo3TCwBOCY3DYjAZk3TcV9CQ=";
-   };
- 
-   postPatch = ''
--    substituteInPlace setup.cfg \
--      --replace-fail " --cov=asteval --cov-report xml" ""
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "--cov=asteval --cov-report html" ""
-   '';
- 
-   build-system = [ setuptools-scm ];
+@ofborg build python311Packages.libknot

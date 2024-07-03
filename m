@@ -1,19 +1,15 @@
-From: "robbins" <robbins@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-studio-for-platform: remove gnome_vfs & GConf
-Date: Wed, 03 Jul 2024 01:20:12 +0000
-Message-ID: <324173.r2155162566@nixpkgs.nixlore.dev>
-In-Reply-To: <324173@nixpkgs.nixlore.dev>
-References: <324173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dolphin-emu: 5.0-21460 -> 2407, adopt
+Date: Wed, 03 Jul 2024 01:24:59 +0000
+Message-ID: <324187.c2204845952@nixpkgs.nixlore.dev>
+In-Reply-To: <324187@nixpkgs.nixlore.dev>
+References: <324187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324173#pullrequestreview-2155162566
-X-GitHub-Login: robbins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324187#issuecomment-2204845952
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested, still works.
-
-Reviewed-by: robbins <robbins@users.noreply.github.com>
+I was going to adopt this, indeed my intention is to somehow group such emulators since they use similar technologies.

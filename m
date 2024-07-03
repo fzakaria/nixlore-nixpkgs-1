@@ -1,39 +1,28 @@
-From: "Richard Davis" <davisrichard437@gmail.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gscreenshot: 3.5.0 -> 3.5.1
-Date: Wed, 03 Jul 2024 14:32:14 +0000
-Message-ID: <324355.patch.c6d90fd20d54@nixpkgs.nixlore.dev>
-In-Reply-To: <324355@nixpkgs.nixlore.dev>
-References: <324355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.process-tests: optional ignore_case param to wait_for_strings
+Date: Wed, 03 Jul 2024 14:33:43 +0000
+Message-ID: <324348.rc1664298312@nixpkgs.nixlore.dev>
+In-Reply-To: <324348.patch.e5d13765ec9c@nixpkgs.nixlore.dev>
+References: <324348@nixpkgs.nixlore.dev> <324348.patch.e5d13765ec9c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324355/commits/c6d90fd20d5448d3b97a084e6c1bb66fe1d1330f
-X-GitHub-Login: davisrichard437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324348#discussion_r1664298312
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/thenaterhood/gscreenshot/releases/tag/v3.5.1
----
- pkgs/applications/graphics/gscreenshot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/process-tests/default.nix b/pkgs/development/python-modules/process-tests/default.nix
+> @@ -15,6 +16,14 @@ buildPythonPackage rec {
+>      hash = "sha256-5dV96nFhJR6RytuEvz7MhSdfsSH9R45Xn4AHd7HUJL0=";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      # Add optional ignore_case param to wait_for_strings
+> +      url = "https://github.com/ionelmc/python-process-tests/pull/7.diff";
 
-diff --git a/pkgs/applications/graphics/gscreenshot/default.nix b/pkgs/applications/graphics/gscreenshot/default.nix
-index c3468f65dcab..f0869bca596d 100644
---- a/pkgs/applications/graphics/gscreenshot/default.nix
-+++ b/pkgs/applications/graphics/gscreenshot/default.nix
-@@ -18,13 +18,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "gscreenshot";
--  version = "3.5.0";
-+  version = "3.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "thenaterhood";
-     repo = "${pname}";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-BA118PwMslqvnlRES2fEgTjzfNvKNVae7GzWSyuaqYM=";
-+    sha256 = "sha256-3CvPJLenEVpTLNZUj+TG1cEfyWGmtaPZH/FD/AgK1io=";
-   };
- 
-   # needed for wrapGAppsHook3 to function
+```suggestion
+      url = "https://github.com/ionelmc/python-process-tests/commit/236c3e83722a36eddb4abb111a2fcceb49cc9ab7.patch";
+```
+`fetchpatch` produces a fixed-output-derivation, which means that its result should never change. To ensure this, please use the link to the specific commit. The diff of PR # 7 can change, the specific commit can only vanish.

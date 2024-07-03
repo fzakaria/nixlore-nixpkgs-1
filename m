@@ -1,17 +1,19 @@
-From: "YvesStraten" <YvesStraten@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picom-pijulius: 8.2-unstable-2024-06-13 -> 8.2-unstable-2024-07-01
-Date: Wed, 03 Jul 2024 10:06:01 +0000
-Message-ID: <324249.r2156027772@nixpkgs.nixlore.dev>
-In-Reply-To: <324249@nixpkgs.nixlore.dev>
-References: <324249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.codesnap-nvim: 1.3.1 -> 1.4.0
+Date: Wed, 03 Jul 2024 10:06:36 +0000
+Message-ID: <324277.c2205651191@nixpkgs.nixlore.dev>
+In-Reply-To: <324277@nixpkgs.nixlore.dev>
+References: <324277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324249#pullrequestreview-2156027772
-X-GitHub-Login: YvesStraten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324277#issuecomment-2205651191
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 324277` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: YvesStraten <YvesStraten@users.noreply.github.com>
+  1 package built:
+
+- vimPlugins.codesnap-nvim

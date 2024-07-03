@@ -1,17 +1,17 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawterm: 0-unstable-2024-05-23 -> 0-unstable-2024-06-10
-Date: Wed, 03 Jul 2024 18:08:21 +0000
-Message-ID: <324287.r2157079208@nixpkgs.nixlore.dev>
-In-Reply-To: <324287@nixpkgs.nixlore.dev>
-References: <324287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] serpl: 0.1.26 -> 0.1.30
+Date: Wed, 03 Jul 2024 18:12:04 +0000
+Message-ID: <324331.c2206929236@nixpkgs.nixlore.dev>
+In-Reply-To: <324331@nixpkgs.nixlore.dev>
+References: <324331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324287#pullrequestreview-2157079208
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324331#issuecomment-2206929236
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Builds fine, however I was not able to use the search & replace functionality on my test build. Could a new dependency have been added?
 
-Reviewed-by: qbit <qbit@users.noreply.github.com>
+I'm not seeing any changes of the sort, just documentation, keybinds, and a small UI improvement that I authored.

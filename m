@@ -1,67 +1,43 @@
-From: "Guanran Wang" <guanran928@outlook.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] dopamine: init at 3.0.0-preview.26
-Date: Wed, 03 Jul 2024 13:15:14 +0000
-Message-ID: <324337.patch.65f12ce7cdce@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] python312Packages.deebot-client: 8.0.0 -> 8.1.1
+Date: Wed, 03 Jul 2024 13:15:15 +0000
+Message-ID: <324337.patch.62eb67870f70@nixpkgs.nixlore.dev>
 In-Reply-To: <324337@nixpkgs.nixlore.dev>
 References: <324337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/65f12ce7cdce9af681b6cae9107f909f8476fec7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/62eb67870f7018ef7c29c409de213c37fc0612c8
 X-GitHub-Login: arielhernandezmusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Leonardo Eugênio <lelgenio@lelgenio.com>
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
-Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
----
- pkgs/by-name/do/dopamine/package.nix | 39 ++++++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/do/dopamine/package.nix
+Diff: https://github.com/DeebotUniverse/client.py/compare/refs/tags/8.0.0...8.1.1
 
-diff --git a/pkgs/by-name/do/dopamine/package.nix b/pkgs/by-name/do/dopamine/package.nix
-new file mode 100644
-index 000000000000..37f61c723d63
---- /dev/null
-+++ b/pkgs/by-name/do/dopamine/package.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  fetchurl,
-+  appimageTools,
-+  nix-update-script,
-+}:
-+appimageTools.wrapType2 rec {
-+  pname = "dopamine";
-+  version = "3.0.0-preview.26";
-+
-+  src = fetchurl {
-+    url = "https://github.com/digimezzo/dopamine/releases/download/v${version}/Dopamine-${version}.AppImage";
-+    hash = "sha256-wINHglhP4t5wNyHzIircW4Z5qC21ZbHBQD2AVp33/KQ=";
-+  };
-+
-+  extraInstallCommands =
-+    let
-+      contents = appimageTools.extract { inherit pname version src; };
-+    in
-+    ''
-+      install -Dm644 ${contents}/dopamine.desktop $out/share/applications/dopamine.desktop
-+      substituteInPlace $out/share/applications/dopamine.desktop \
-+        --replace-fail 'Exec=AppRun' 'Exec=dopamine'
-+      cp -r ${contents}/usr/share/icons $out/share
-+    '';
-+
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=unstable" ]; };
-+
-+  meta = {
-+    changelog = "https://github.com/digimezzo/dopamine/blob/${version}/CHANGELOG.md";
-+    description = "Audio player that keeps it simple";
-+    homepage = "https://github.com/digimezzo/dopamine";
-+    license = lib.licenses.gpl3Only;
-+    mainProgram = "dopamine";
-+    maintainers = with lib.maintainers; [ Guanran928 ];
-+    platforms = [ "x86_64-linux" ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+  };
-+}
+Changelog: https://github.com/DeebotUniverse/client.py/releases/tag/8.1.1
+---
+ pkgs/development/python-modules/deebot-client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/deebot-client/default.nix b/pkgs/development/python-modules/deebot-client/default.nix
+index 697758093fef..4b002da52acf 100644
+--- a/pkgs/development/python-modules/deebot-client/default.nix
++++ b/pkgs/development/python-modules/deebot-client/default.nix
+@@ -21,7 +21,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "deebot-client";
+-  version = "8.0.0";
++  version = "8.1.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.12";
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+     owner = "DeebotUniverse";
+     repo = "client.py";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-iAUGk7ErRG7ZgvjbmEZRLAOFlMHKZ/iM8pkwAtFla2E=";
++    hash = "sha256-q52dMygpBzL92yW8DFIKpjxykGqW86CNM1xqxGf/JJ0=";
+   };
+ 
+   build-system = [

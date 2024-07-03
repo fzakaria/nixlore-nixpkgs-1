@@ -1,17 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] onlyoffice: drop 7.2.0 version
-Date: Wed, 03 Jul 2024 12:29:14 +0000
-Message-ID: <324301.c2205963115@nixpkgs.nixlore.dev>
-In-Reply-To: <324301@nixpkgs.nixlore.dev>
-References: <324301@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jul 2024 12:29:49 +0000
+Message-ID: <324301.rc1664112821@nixpkgs.nixlore.dev>
+In-Reply-To: <324301.patch.b3bef99d14e1@nixpkgs.nixlore.dev>
+References: <324301@nixpkgs.nixlore.dev> <324301.patch.b3bef99d14e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324301#issuecomment-2205963115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324301#discussion_r1664112821
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Btw why did the `callPackage` statements get removed in this PR #285888? I thought every package needs those?
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1025,8 +1025,9 @@ mapAliases ({
+>    optparse-bash = throw "'optparse-bash' (GitHub: nk412/optparse) has been removed. Use 'argparse' instead"; # Added 2024-01-12
+>    orchis = orchis-theme; # Added 2021-06-09
+>    oni2 = throw "oni2 was removed, because it is unmaintained and was abandoned years ago."; #Added 2024-01-15
+> -  onlyoffice-bin_7_2 = throw "onlyoffice-bin_7_2 has been renamed to onlyoffice-bin"; # Added 2024-02-05
+> -  onlyoffice-bin_7_5 = throw "onlyoffice-bin_7_5 has been renamed to onlyoffice-bin_latest (and updated from 7.5.x)"; # Added 2024-02-05
+> +  onlyoffice-bin_7_2 = throw "onlyoffice-bin_7_2 has been renamed to onlyoffice-bin"; # Added 2024-07-03
+> +  onlyoffice-bin_7_5 = throw "onlyoffice-bin_7_5 has been renamed to onlyoffice-bin"; # Added 2024-07-03
+> +  onlyoffice-bin_latest = throw "onlyoffice-bin_latest has been renamed to onlyoffice-bin"; # Added 2024-07-03
 
-Not the packages in pkgs/by-name
+```suggestion
+  onlyoffice-bin_latest = onlyoffice-bin; # Added 2024-07-03
+```

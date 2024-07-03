@@ -1,27 +1,19 @@
-From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dep-tree: init at 0.20.3
-Date: Tue, 02 Jul 2024 22:52:39 +0000
-Message-ID: <319146.rc1663254729@nixpkgs.nixlore.dev>
-In-Reply-To: <319146.rc1660054680@nixpkgs.nixlore.dev>
-References: <319146@nixpkgs.nixlore.dev> <319146.rc1660054680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ngrok: 3.7.0 -> 3.10.1
+Date: Wed, 03 Jul 2024 00:19:51 +0000
+Message-ID: <319368.c2204763807@nixpkgs.nixlore.dev>
+In-Reply-To: <319368@nixpkgs.nixlore.dev>
+References: <319368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319146#discussion_r1663254729
-X-GitHub-Login: BirdeeHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319368#issuecomment-2204763807
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/dep-tree/package.nix b/pkgs/by-name/de/dep-tree/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +    longDescription = ''
-> +      dep-tree is a tool for interactively visualizing the complexity of a code base.
-> +      It helps analyze the interconnectedness of the codebase and create goals to improve maintainability.
-> +    '';
-> +    homepage = "https://github.com/gabotechs/dep-tree";
-> +    changelog = "https://github.com/gabotechs/dep-tree/releases/tag/v${version}";
-> +    license = lib.licenses.mit;
-> +    platforms = lib.platforms.all;
+Result of `nixpkgs-review pr 319368` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-im a noob and this is giving me a merge conflict to merge it into the first of the 2 commits so.... give me like an hour because re-cloning nixpkgs takes forever XD
+  1 package built:
+
+- ngrok

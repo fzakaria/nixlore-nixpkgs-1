@@ -1,19 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "nbdd0121" <nbdd0121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] argc: 1.14.0 -> 1.17.0
-Date: Wed, 03 Jul 2024 13:49:39 +0000
-Message-ID: <292869.c2206126596@nixpkgs.nixlore.dev>
-In-Reply-To: <292869@nixpkgs.nixlore.dev>
-References: <292869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bpf-linker: 0.9.5 -> 0.9.10, and add an option to use Rust LLVM instead of system LLVM
+Date: Wed, 03 Jul 2024 15:41:50 +0000
+Message-ID: <292566.c2206610253@nixpkgs.nixlore.dev>
+In-Reply-To: <292566@nixpkgs.nixlore.dev>
+References: <292566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292869#issuecomment-2206126596
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292566#issuecomment-2206610253
+X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am discouraged due to the very slow review and merge timelines.
-
-The slow review process is a long-lasting problem for Nixpkgs and is undoubtedly frustrating. The root cause is the vast rate of pull requests popping out and the comparatively small number of committers.
-
-NixOS/rfcs#172 proposes a solution to this problem by allowing bot-based merging when a given number of maintainers approve a PR. This RFC is currently being discussed, as it changes the security model of Nixpkg's review process. You may be interested.
+ping @NickCao @figsoda

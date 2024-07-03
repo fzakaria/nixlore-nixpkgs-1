@@ -1,15 +1,35 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "StayBlue" <StayBlue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pcffont: 0.0.14 -> 0.0.15
-Date: Wed, 03 Jul 2024 20:07:26 +0000
-Message-ID: <324250.merged.1720037246@nixpkgs.nixlore.dev>
-In-Reply-To: <324250@nixpkgs.nixlore.dev>
-References: <324250@nixpkgs.nixlore.dev>
+Subject: Re: Second monitor stops working after nvidia update
+Date: Wed, 03 Jul 2024 20:07:44 +0000
+Message-ID: <324252.c2207146780@nixpkgs.nixlore.dev>
+In-Reply-To: <324252@nixpkgs.nixlore.dev>
+References: <324252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324250
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324252#issuecomment-2207146780
+X-GitHub-Login: StayBlue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa84eac0eb45b62e9cb45d397bf30195f5e80bcf.
+> > > Possibly related issue:
+> > > 
+> > > * [Nvidia disable Open GPU doesn't seem to work on latest Nvidia package (555.58) #323886](https://github.com/NixOS/nixpkgs/issues/323886)
+> > 
+> > 
+> > You can try adding `nvidia.NVreg_EnableGpuFirmware=0` to your `kernel.kernelParams` to disable the GSP firmware.
+> 
+> Same issue, I tried this:
+> 
+> ```nix
+>   kernel.kernelParams = [
+>     "nvidia.NVreg_EnableGpuFirmware=0"
+>   ];
+> ```
+
+I don't know if what you did or what I did makes any difference, but this is what I did in my configuration to disable GSP:
+```nix
+boot.kernelParams = ["NVreg_EnableGpuFirmware=0"];
+```
+
+You can look at the linked issue to see how I verified whether GSP is enabled or not.

@@ -1,125 +1,37 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cc-wrapper: add support for pacret hardening flag on aarch64
-Date: Wed, 03 Jul 2024 22:28:22 +0000
-Message-ID: <324429.patch.48bde3a18998@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] doc/stdenv: hardening flags: add section on pacret hardening flag
+Date: Wed, 03 Jul 2024 22:28:23 +0000
+Message-ID: <324429.patch.745046d26650@nixpkgs.nixlore.dev>
 In-Reply-To: <324429@nixpkgs.nixlore.dev>
 References: <324429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324429/commits/48bde3a18998965707d7243ff976095f964ba987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324429/commits/745046d26650d11880d1a6612dab1d1a711487ad
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2411.section.md        | 2 ++
- pkgs/build-support/cc-wrapper/add-hardening.sh           | 6 +++++-
- pkgs/development/compilers/gcc/default.nix               | 1 +
- pkgs/development/compilers/llvm/common/clang/default.nix | 5 +++++
- pkgs/stdenv/generic/make-derivation.nix                  | 1 +
- pkgs/stdenv/linux/bootstrap-tools/default.nix            | 1 +
- pkgs/top-level/stage.nix                                 | 1 +
- 7 files changed, 16 insertions(+), 1 deletion(-)
+ doc/stdenv/stdenv.chapter.md | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index f50ac2e908e2..3185137f971f 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -265,6 +265,8 @@
+diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+index f219b9eb4185..35330305f189 100644
+--- a/doc/stdenv/stdenv.chapter.md
++++ b/doc/stdenv/stdenv.chapter.md
+@@ -1564,6 +1564,14 @@ sorry, unimplemented: __builtin_clear_padding not supported for variable length
  
- - The `stackclashprotection` hardening flag has been added, though disabled by default.
+ This flag adds the `-fstack-clash-protection` compiler option, which causes growth of a program's stack to access each successive page in order. This should force the guard page to be accessed and cause an attempt to "jump over" this guard page to crash.
  
-+- The `pacret` hardening flag has been added, though disabled by default.
++#### `pacret` {#pacret}
 +
- - `cargoSha256` in `rustPlatform.buildRustPackage` has been deprecated in favor
-   of `cargoHash` which supports SRI hashes. See
-   [buildRustPackage: Compiling Rust applications with Cargo](https://nixos.org/manual/nixpkgs/unstable/#compiling-rust-applications-with-cargo)
-diff --git a/pkgs/build-support/cc-wrapper/add-hardening.sh b/pkgs/build-support/cc-wrapper/add-hardening.sh
-index fc457ed0134a..4440d99ccaba 100644
---- a/pkgs/build-support/cc-wrapper/add-hardening.sh
-+++ b/pkgs/build-support/cc-wrapper/add-hardening.sh
-@@ -32,7 +32,7 @@ if [[ -n "${hardeningEnableMap[fortify3]-}" ]]; then
- fi
- 
- if (( "${NIX_DEBUG:-0}" >= 1 )); then
--  declare -a allHardeningFlags=(fortify fortify3 shadowstack stackprotector stackclashprotection pie pic strictoverflow format trivialautovarinit zerocallusedregs)
-+  declare -a allHardeningFlags=(fortify fortify3 shadowstack stackprotector stackclashprotection pacret pie pic strictoverflow format trivialautovarinit zerocallusedregs)
-   declare -A hardeningDisableMap=()
- 
-   # Determine which flags were effectively disabled so we can report below.
-@@ -79,6 +79,10 @@ for flag in "${!hardeningEnableMap[@]}"; do
-       if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling shadowstack >&2; fi
-       hardeningCFlagsBefore+=('-fcf-protection=return')
-       ;;
-+    pacret)
-+      if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling pacret >&2; fi
-+      hardeningCFlagsBefore+=('-mbranch-protection=pac-ret')
-+      ;;
-     stackprotector)
-       if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling stackprotector >&2; fi
-       hardeningCFlagsBefore+=('-fstack-protector-strong' '--param' 'ssp-buffer-size=4')
-diff --git a/pkgs/development/compilers/gcc/default.nix b/pkgs/development/compilers/gcc/default.nix
-index 53d0bf1159f3..fb9e97b15a9a 100644
---- a/pkgs/development/compilers/gcc/default.nix
-+++ b/pkgs/development/compilers/gcc/default.nix
-@@ -437,6 +437,7 @@ pipe ((callFile ./common/builder.nix {}) ({
-         && targetPlatform.isx86_64
-         && targetPlatform.libc == "glibc"
-       )) "shadowstack"
-+      ++ optional (!(atLeast9 && targetPlatform.isLinux && targetPlatform.isAarch64)) "pacret"
-       ++ optionals (langFortran) [ "fortify" "format" ];
-   };
- 
-diff --git a/pkgs/development/compilers/llvm/common/clang/default.nix b/pkgs/development/compilers/llvm/common/clang/default.nix
-index 862c5cbb1178..659d29d1c564 100644
---- a/pkgs/development/compilers/llvm/common/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/common/clang/default.nix
-@@ -143,6 +143,11 @@ let
-           || !targetPlatform.isLinux
-           || !targetPlatform.isx86_64
-         ) "shadowstack"
-+        ++ lib.optional (
-+          (lib.versionOlder release_version "8")
-+          || !targetPlatform.isAarch64
-+          || !targetPlatform.isLinux
-+        ) "pacret"
-         ++ lib.optional (
-           (lib.versionOlder release_version "11")
-           || (targetPlatform.isAarch64 && (lib.versionOlder release_version "18.1"))
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index bda0060900dd..7da4f4ac8740 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -116,6 +116,7 @@ let
-     "fortify"
-     "fortify3"
-     "shadowstack"
-+    "pacret"
-     "pic"
-     "pie"
-     "relro"
-diff --git a/pkgs/stdenv/linux/bootstrap-tools/default.nix b/pkgs/stdenv/linux/bootstrap-tools/default.nix
-index 3b69f7c53194..6064f7693834 100644
---- a/pkgs/stdenv/linux/bootstrap-tools/default.nix
-+++ b/pkgs/stdenv/linux/bootstrap-tools/default.nix
-@@ -18,6 +18,7 @@ derivation ({
-   hardeningUnsupportedFlags = [
-     "fortify3"
-     "shadowstack"
-+    "pacret"
-     "stackclashprotection"
-     "trivialautovarinit"
-     "zerocallusedregs"
-diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-index 363f5fd0de14..b19559dd7f1f 100644
---- a/pkgs/top-level/stage.nix
-+++ b/pkgs/top-level/stage.nix
-@@ -323,6 +323,7 @@ let
-           stdenv = super'.withDefaultHardeningFlags (
-             super'.stdenv.cc.defaultHardeningFlags ++ [
-               "shadowstack"
-+              "pacret"
-               "stackclashprotection"
-               "trivialautovarinit"
-             ]
++This flag adds the `-mbranch-protection=pac-ret` compiler option on aarch64-linux targets. This uses ARM v8.3's Pointer Authentication feature to sign function return pointers before adding them to the stack. The pointer's authenticity is then validated before returning to its destination. This dramatically increases the difficulty of ROP exploitation techniques.
++
++This may cause problems with code that does advanced stack manipulation, and debugging/stack-unwinding tools need to be pac-ret aware to work correctly when these features are in operation.
++
++Pre-ARM v8.3 processors will ignore Pointer Authentication instructions, so code built with this flag will continue to work on older processors, though without any of the intended protections. If enabling this flag, it is recommended to ensure the resultant packages are tested against an ARM v8.3+ linux system with known-working Pointer Authentication support so that any breakage caused by this feature is actually detected.
++
+ [^footnote-stdenv-ignored-build-platform]: The build platform is ignored because it is a mere implementation detail of the package satisfying the dependency: As a general programming principle, dependencies are always *specified* as interfaces, not concrete implementation.
+ [^footnote-stdenv-native-dependencies-in-path]: Currently, this means for native builds all dependencies are put on the `PATH`. But in the future that may not be the case for sake of matching cross: the platforms would be assumed to be unique for native and cross builds alike, so only the `depsBuild*` and `nativeBuildInputs` would be added to the `PATH`.
+ [^footnote-stdenv-propagated-dependencies]: Nix itself already takes a package’s transitive dependencies into account, but this propagation ensures nixpkgs-specific infrastructure like [setup hooks](#ssec-setup-hooks) also are run as if it were a propagated dependency.

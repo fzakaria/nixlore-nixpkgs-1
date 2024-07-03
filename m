@@ -1,50 +1,25 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] qmplay2: 24.04.07 -> 24.06.16
-Date: Wed, 03 Jul 2024 16:34:31 +0000
-Message-ID: <321056.rc1664472200@nixpkgs.nixlore.dev>
-In-Reply-To: <321056.rc1663037641@nixpkgs.nixlore.dev>
-References: <321056@nixpkgs.nixlore.dev> <321056.rc1663037641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] talecast: init at 0.1.39
+Date: Wed, 03 Jul 2024 20:05:35 +0000
+Message-ID: <321113.r2157295831@nixpkgs.nixlore.dev>
+In-Reply-To: <321113@nixpkgs.nixlore.dev>
+References: <321113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321056#discussion_r1664472200
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321113#pullrequestreview-2157295831
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qm/qmplay2/sources.nix b/pkgs/by-name/qm/qmplay2/sources.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +        rev = self.version;
-> +        fetchSubmodules = true;
-> +        hash = "sha256-ECDEyF16GwIKn1raG7J56HFMYk4G6ezwAG2BEy8hUZs=";
-> +      };
-> +    };
-> +  in
-> +    self;
-> +}
+Approved.
 
-Sorry, I think I worded my questions a bit poorly. What I meant to ask was:
+LGTM. thanks!
 
-- I can see why you would want to split the source fetchers off the package once they become large, but is there any merit to doing it preemptively?
+Result of `nixpkgs-review pr 321113` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- Avoiding `rec` is fair, but why use recursion within the `let` block? Wouldn't it be easier to both read and write (and possibly evaluate) something like this instead?
+  1 package built:
 
-```nix
-qmplay2 = 
-  let
-    version = "24.06.16";
-  in
-  {
-    pname = "qmplay2";
-    inherit version;
+- talecast
 
-    src = fetchFromGitHub {
-      owner = "zaps166";
-      repo = "QMPlay2";
-      rev = version;
-      fetchSubmodules = true;
-      hash = "sha256-ECDEyF16GwIKn1raG7J56HFMYk4G6ezwAG2BEy8hUZs=";
-    };
-  };
-```
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

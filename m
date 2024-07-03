@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exploitdb: 2024-06-27 -> 2024-07-02
-Date: Wed, 03 Jul 2024 10:50:40 +0000
-Message-ID: <324294.patch.d625dfd53615@nixpkgs.nixlore.dev>
-In-Reply-To: <324294@nixpkgs.nixlore.dev>
-References: <324294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: 0.2.25 -> 0.2.27
+Date: Wed, 03 Jul 2024 10:51:16 +0000
+Message-ID: <324239.r2156116284@nixpkgs.nixlore.dev>
+In-Reply-To: <324239@nixpkgs.nixlore.dev>
+References: <324239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324294/commits/d625dfd536159c1b568d63051984e36dbcf6eebc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324239#pullrequestreview-2156116284
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/exploitdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
-index c74c2aa6b05a..e2d9842ca4f2 100644
---- a/pkgs/tools/security/exploitdb/default.nix
-+++ b/pkgs/tools/security/exploitdb/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "exploitdb";
--  version = "2024-06-27";
-+  version = "2024-07-02";
- 
-   src = fetchFromGitLab {
-     owner = "exploit-database";
-     repo = "exploitdb";
-     rev = "refs/tags/${version}";
--    hash = "sha256-8TYraSY6dA7Q9CE9sTjfteNzrVIc6CuMPD6umOmAoHk=";
-+    hash = "sha256-lgnuUsIbRDtI5/KA9EBJxNfDTel/1+7VjLLMAoB0il0=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Reviewed-by: numinit <numinit@users.noreply.github.com>

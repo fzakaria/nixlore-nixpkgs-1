@@ -1,67 +1,23 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.std-uritemplate: 1.0.2 -> 1.0.3
-Date: Wed, 03 Jul 2024 12:15:06 +0000
-Message-ID: <324311.c2205937073@nixpkgs.nixlore.dev>
-In-Reply-To: <324311@nixpkgs.nixlore.dev>
-References: <324311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.reolink-aio: 0.9.3 -> 0.9.4
+Date: Wed, 03 Jul 2024 12:15:11 +0000
+Message-ID: <324310.c2205937231@nixpkgs.nixlore.dev>
+In-Reply-To: <324310@nixpkgs.nixlore.dev>
+References: <324310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324311#issuecomment-2205937073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324310#issuecomment-2205937231
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324311` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 324310` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
+  5 packages built:
 
-- python311Packages.parsedmarc
-- python311Packages.parsedmarc.dist
-
-  44 packages built:
-
-- parsedmarc
-- parsedmarc.dist
-- prowler
-- prowler.dist
-- python311Packages.microsoft-kiota-abstractions
-- python311Packages.microsoft-kiota-abstractions.dist
-- python311Packages.microsoft-kiota-authentication-azure
-- python311Packages.microsoft-kiota-authentication-azure.dist
-- python311Packages.microsoft-kiota-http
-- python311Packages.microsoft-kiota-http.dist
-- python311Packages.microsoft-kiota-serialization-form
-- python311Packages.microsoft-kiota-serialization-form.dist
-- python311Packages.microsoft-kiota-serialization-json
-- python311Packages.microsoft-kiota-serialization-json.dist
-- python311Packages.microsoft-kiota-serialization-multipart
-- python311Packages.microsoft-kiota-serialization-multipart.dist
-- python311Packages.microsoft-kiota-serialization-text
-- python311Packages.microsoft-kiota-serialization-text.dist
-- python311Packages.msgraph-core
-- python311Packages.msgraph-core.dist
-- python311Packages.msgraph-sdk
-- python311Packages.msgraph-sdk.dist
-- python311Packages.std-uritemplate
-- python311Packages.std-uritemplate.dist
-- python312Packages.microsoft-kiota-abstractions
-- python312Packages.microsoft-kiota-abstractions.dist
-- python312Packages.microsoft-kiota-authentication-azure
-- python312Packages.microsoft-kiota-authentication-azure.dist
-- python312Packages.microsoft-kiota-http
-- python312Packages.microsoft-kiota-http.dist
-- python312Packages.microsoft-kiota-serialization-form
-- python312Packages.microsoft-kiota-serialization-form.dist
-- python312Packages.microsoft-kiota-serialization-json
-- python312Packages.microsoft-kiota-serialization-json.dist
-- python312Packages.microsoft-kiota-serialization-multipart
-- python312Packages.microsoft-kiota-serialization-multipart.dist
-- python312Packages.microsoft-kiota-serialization-text
-- python312Packages.microsoft-kiota-serialization-text.dist
-- python312Packages.msgraph-core
-- python312Packages.msgraph-core.dist
-- python312Packages.msgraph-sdk
-- python312Packages.msgraph-sdk.dist
-- python312Packages.std-uritemplate
-- python312Packages.std-uritemplate.dist
+- home-assistant-component-tests.reolink
+- python311Packages.reolink-aio
+- python311Packages.reolink-aio.dist
+- python312Packages.reolink-aio
+- python312Packages.reolink-aio.dist

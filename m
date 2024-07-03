@@ -1,19 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipse: 0.0.71 -> 1.0.0
-Date: Wed, 03 Jul 2024 08:22:45 +0000
-Message-ID: <324204.c2205396924@nixpkgs.nixlore.dev>
-In-Reply-To: <324204@nixpkgs.nixlore.dev>
-References: <324204@nixpkgs.nixlore.dev>
+Subject: Re: Switch from `mkYarnPackage` to `yarn{Config,Build}Hook`.
+Date: Wed, 03 Jul 2024 08:24:06 +0000
+Message-ID: <324246.c2205399522@nixpkgs.nixlore.dev>
+In-Reply-To: <324246@nixpkgs.nixlore.dev>
+References: <324246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324204#issuecomment-2205396924
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324246#issuecomment-2205399522
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324204` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- clipse
+Thanks for all your work @doronbehar !
+I looked through your examples. AFAI can see I could rely on my update script and build script as it is now and not use the newly introduced hooks and everything should continue to work fine. I don't use `mkYarnPackage` anyway. However I will look into it if there is a way to use the hooks and maybe get rid of the packaged `yarn.lock` file in the future!

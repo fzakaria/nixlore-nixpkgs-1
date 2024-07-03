@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wget: 1.21.4 -> 1.24.5
-Date: Wed, 03 Jul 2024 13:40:01 +0000
-Message-ID: <324152.c2206105327@nixpkgs.nixlore.dev>
-In-Reply-To: <324152@nixpkgs.nixlore.dev>
-References: <324152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/renovate: allow AF_UNIX access
+Date: Wed, 03 Jul 2024 13:40:11 +0000
+Message-ID: <324114.r2156487333@nixpkgs.nixlore.dev>
+In-Reply-To: <324114@nixpkgs.nixlore.dev>
+References: <324114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324152#issuecomment-2206105327
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324114#pullrequestreview-2156487333
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build wget
+Approved.
+
+Thank you.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

@@ -1,31 +1,31 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] openrefine: update mvnHash
-Date: Wed, 03 Jul 2024 23:19:45 +0000
-Message-ID: <324437.patch.ccffb46f87ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] runelite: update mvnHash
+Date: Wed, 03 Jul 2024 23:19:46 +0000
+Message-ID: <324437.patch.e7899adcd0ef@nixpkgs.nixlore.dev>
 In-Reply-To: <324437@nixpkgs.nixlore.dev>
 References: <324437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324437/commits/ccffb46f87aea73dc75071dbaa1b6f607f631893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324437/commits/e7899adcd0ef2401af900881274248b6bc8c27cd
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/misc/openrefine/default.nix | 2 +-
+ pkgs/games/runelite/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/science/misc/openrefine/default.nix b/pkgs/applications/science/misc/openrefine/default.nix
-index b94f23671024..4f928e727da1 100644
---- a/pkgs/applications/science/misc/openrefine/default.nix
-+++ b/pkgs/applications/science/misc/openrefine/default.nix
-@@ -56,7 +56,7 @@ in maven'.buildMavenPackage {
-     cp -r ${npmPkg} main/webapp/modules/core/3rdparty
-   '';
-   mvnParameters = "-pl !packaging";
--  mvnHash = "sha256-0qsKUMV9M0ZaddR5ust8VikSrsutdxVNNezKqR+F/6M=";
-+  mvnHash = "sha256-FD4g0Mshz39N1h8MDAk907PhF5TguWTZ7AXKECHuhzQ=";
+diff --git a/pkgs/games/runelite/default.nix b/pkgs/games/runelite/default.nix
+index 031cd81f13d5..22db910b30d2 100644
+--- a/pkgs/games/runelite/default.nix
++++ b/pkgs/games/runelite/default.nix
+@@ -25,7 +25,7 @@ mavenJdk17.buildMavenPackage rec {
+     rev = version;
+     hash = "sha256-7T9n23qMl4IJQL7yWLXKvRzYcMeXDUwkY8MBFc2t3Rw=";
+   };
+-  mvnHash = "sha256-bsJlsIXIIVzZyVgEF/SN+GgpZt6v0u800arO1c5QYHk=";
++  mvnHash = "sha256-FpfHtGIfo84z6v9/nzc47+JeIM43MR9mWhVOPSi0xhM=";
  
-   nativeBuildInputs = [ makeWrapper ];
- 
+   desktop = makeDesktopItem {
+     name = "RuneLite";

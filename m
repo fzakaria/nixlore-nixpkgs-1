@@ -1,42 +1,15 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parrot: use unstableGitUpdater
-Date: Wed, 03 Jul 2024 10:43:46 +0000
-Message-ID: <324291.patch.60b60d4bfb75@nixpkgs.nixlore.dev>
-In-Reply-To: <324291@nixpkgs.nixlore.dev>
-References: <324291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] python311Packages.libknot: 3.3.6 -> 3.3.7
+Date: Wed, 03 Jul 2024 10:44:26 +0000
+Message-ID: <324282.merged.1720003466@nixpkgs.nixlore.dev>
+In-Reply-To: <324282@nixpkgs.nixlore.dev>
+References: <324282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324291/commits/60b60d4bfb750db9b74a971a6908e64b73f6d604
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324282
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/parrot/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/parrot/default.nix b/pkgs/applications/audio/parrot/default.nix
-index db5b89bb39fa..a0b2972ca037 100644
---- a/pkgs/applications/audio/parrot/default.nix
-+++ b/pkgs/applications/audio/parrot/default.nix
-@@ -5,7 +5,7 @@
- , ffmpeg
- , libopus
- , makeBinaryWrapper
--, nix-update-script
-+, unstableGitUpdater
- , openssl
- , pkg-config
- , stdenv
-@@ -35,7 +35,9 @@ rustPlatform.buildRustPackage {
-       --prefix PATH : ${lib.makeBinPath [ ffmpeg yt-dlp ]}
-   '';
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru.updateScript = unstableGitUpdater {
-+    tagPrefix = "v";
-+  };
- 
-   meta = {
-     description = "Hassle-free Discord music bot";
+Merged into release-24.05 as 1f439c8c685b028794ae22bdff64e97b0539231d.

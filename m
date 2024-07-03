@@ -1,19 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] albert: 0.24.1 -> 0.24.2
-Date: Wed, 03 Jul 2024 08:16:02 +0000
-Message-ID: <324245.r2155773734@nixpkgs.nixlore.dev>
-In-Reply-To: <324245@nixpkgs.nixlore.dev>
-References: <324245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages_6: fix builds by using python311
+Date: Wed, 03 Jul 2024 08:16:09 +0000
+Message-ID: <324235.c2205383994@nixpkgs.nixlore.dev>
+In-Reply-To: <324235@nixpkgs.nixlore.dev>
+References: <324235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324245#pullrequestreview-2155773734
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324235#issuecomment-2205383994
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested this locally and everything looks good.
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+I removed the update commit, as it seems to be too involved according to the ofborg errors.

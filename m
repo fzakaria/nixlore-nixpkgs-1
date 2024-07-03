@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsCross.aarch64-multiplatform.buildGoModule requires go to be built
-Date: Sat, 22 Jun 2024 02:53:55 +0000
-Message-ID: <264775.closed.1719024835@nixpkgs.nixlore.dev>
-In-Reply-To: <264775@nixpkgs.nixlore.dev>
-References: <264775@nixpkgs.nixlore.dev>
+Subject: Re: Package request: prometheus-qbittorrent-exporter
+Date: Wed, 03 Jul 2024 15:14:41 +0000
+Message-ID: <264637.c2206498125@nixpkgs.nixlore.dev>
+In-Reply-To: <264637@nixpkgs.nixlore.dev>
+References: <264637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264775
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264637#issuecomment-2206498125
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Here's an initial version, untested though, which I hope you can do: https://github.com/NixOS/nixpkgs/pull/324360 :D

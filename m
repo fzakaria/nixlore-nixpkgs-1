@@ -1,27 +1,23 @@
-From: "jackyliu16" <jackyliu16@users.noreply.github.com>
+From: "seanrmurphy" <seanrmurphy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gaphor: 2.8.2 -> 2.25.1; better-exceptions: init at 0.3.3
-Date: Wed, 03 Jul 2024 20:46:31 +0000
-Message-ID: <322887.rc1664772907@nixpkgs.nixlore.dev>
-In-Reply-To: <322887.patch.a36d2885e975@nixpkgs.nixlore.dev>
-References: <322887@nixpkgs.nixlore.dev> <322887.patch.a36d2885e975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wrangler: init at 3.62.0
+Date: Wed, 03 Jul 2024 20:46:34 +0000
+Message-ID: <322573.c2207245453@nixpkgs.nixlore.dev>
+In-Reply-To: <322573@nixpkgs.nixlore.dev>
+References: <322573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322887#discussion_r1664772907
-X-GitHub-Login: jackyliu16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322573#issuecomment-2207245453
+X-GitHub-Login: seanrmurphy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/gaphor/default.nix b/pkgs/tools/misc/gaphor/default.nix
-> @@ -1,52 +1,66 @@
-> [...]
-> +  version = "2.25.1";
->  
->    format = "pyproject";
->  
->    src = fetchPypi {
->      inherit pname version;
-> -    sha256 = "sha256-+qqsSLjdY2I19fxdfkOEQ9DhTTHccUDll4O5yqtLiz0=";
-> +    sha256 = "sha256-9PNgU1/9RL6QXba0gn4zHCAtSV3iY0HOY1Rf6bkyzxY=";
+> yeah that's a lot of gb. i did find the miniflare thing while trying to get it to compile but hadn't found the issue with `wrangler dev` and `workerd`. i'm not entirely sure how to solve that, i'm guessing we would need to package it and then bring it into this package?
 
-same as previous
+I don't know how to do this - I did spend a few minutes looking at `workerd` but it's v complex. It's all based on Bazel which has its own ideas about dependencies and setting up build tools etc - there has been work on making nix and Bazel play nice together, but taking a complex project like `workerd` and changing its build from vanilla Bazel to some nixified Bazel looks quite non trivial and I guess there are reasons it has not been done before.
+
+That said, having a nixified build of `workerd` is something to be aimed for.
+
+What's unclear to me is how the wrangler build within the previous `node-packages` file does not seem to suffer from this - somehow, it must be able to run a version of `workerd` but it doesn't seem to be built by nix...
+
+In other news, I did a simple check on the 1.3G of files in the derivation - seems there is some quite long tail of packages with the largest one being about 120M; also, there seems to be a lot of duplication of node packages with many packages being present multiple times with different versions.

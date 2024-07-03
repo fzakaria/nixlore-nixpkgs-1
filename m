@@ -1,79 +1,56 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "Hraban Luyat" <hraban@0brg.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] next-ls: init at 0.23.0
-Date: Wed, 03 Jul 2024 13:14:46 +0000
-Message-ID: <324337.patch.1f0a06102fb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] cloudflare-dyndns: configurable systemd frequency
+Date: Wed, 03 Jul 2024 13:14:47 +0000
+Message-ID: <324337.patch.2d4857c8db25@nixpkgs.nixlore.dev>
 In-Reply-To: <324337@nixpkgs.nixlore.dev>
 References: <324337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/1f0a06102fb59a71f28863ec14bcf2b58cf7f470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/2d4857c8db255ef6751dc8c1eb27cdaf215a7051
 X-GitHub-Login: arielhernandezmusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ne/next-ls/package.nix | 54 +++++++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
- create mode 100644 pkgs/by-name/ne/next-ls/package.nix
+ .../services/networking/cloudflare-dyndns.nix       | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ne/next-ls/package.nix b/pkgs/by-name/ne/next-ls/package.nix
-new file mode 100644
-index 000000000000..1a375bfe309f
---- /dev/null
-+++ b/pkgs/by-name/ne/next-ls/package.nix
-@@ -0,0 +1,54 @@
-+{
-+  lib,
+diff --git a/nixos/modules/services/networking/cloudflare-dyndns.nix b/nixos/modules/services/networking/cloudflare-dyndns.nix
+index ab5b1a08539a..a15de2ddd861 100644
+--- a/nixos/modules/services/networking/cloudflare-dyndns.nix
++++ b/nixos/modules/services/networking/cloudflare-dyndns.nix
+@@ -28,6 +28,16 @@ in
+         '';
+       };
+ 
++      frequency = mkOption {
++        type = types.nullOr types.str;
++        default = "*:0/5";
++        description = ''
++          Run cloudflare-dyndns with the given frequency (see
++          {manpage}`systemd.time(7)` for the format).
++          If null, do not run automatically.
++        '';
++      };
 +
-+  beam_minimal,
-+  fetchFromGitHub,
-+}:
-+
-+let
-+  beamPackages = beam_minimal.packages.erlang_27;
-+  elixir = beamPackages.elixir_1_17;
-+in
-+
-+beamPackages.mixRelease rec {
-+  pname = "next-ls";
-+  version = "0.23.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "elixir-tools";
-+    repo = pname;
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-wTEf0pxVIT7qmPufAN9vGR9rY31kWjNabYZwKe/hkVU=";
-+  };
-+
-+  mixFodDeps = beamPackages.fetchMixDeps {
-+    inherit src version elixir;
-+    pname = "next-ls-deps";
-+    hash = "sha256-4Rt5Q0fX+fbncvxyXdpIhgEvn9VYX/QDxDdnbanT21Q=";
-+  };
-+
-+  inherit elixir;
-+  inherit (beamPackages) erlang;
-+
-+  removeCookie = false;
-+
-+  # replace installPhase to change release target
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mix release --no-deps-check --path $out plain
-+    makeWrapper $out/bin/plain $out/bin/nextls --add-flags "eval \"System.no_halt(true); Application.ensure_all_started(:next_ls)\""
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://www.elixir-tools.dev/next-ls/";
-+    changelog = "https://github.com/elixir-tools/next-ls/releases/tag/v${version}";
-+    description = "The language server for Elixir that just works";
-+    license = licenses.mit;
-+    mainProgram = "nextls";
-+    maintainers = [ maintainers.adamcstephens ];
-+    platforms = beamPackages.erlang.meta.platforms;
-+  };
-+}
+       proxied = mkOption {
+         type = types.bool;
+         default = false;
+@@ -67,7 +77,6 @@ in
+       description = "CloudFlare Dynamic DNS Client";
+       after = [ "network.target" ];
+       wantedBy = [ "multi-user.target" ];
+-      startAt = "*:0/5";
+ 
+       environment = {
+         CLOUDFLARE_DOMAINS = toString cfg.domains;
+@@ -88,6 +97,8 @@ in
+           in
+           "${pkgs.cloudflare-dyndns}/bin/cloudflare-dyndns ${toString args}";
+       };
++    } // optionalAttrs (cfg.frequency != null) {
++      startAt = cfg.frequency;
+     };
+   };
+ }

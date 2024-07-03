@@ -1,15 +1,26 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rapidfuzz-cpp: 3.0.4 -> 3.0.5
-Date: Wed, 03 Jul 2024 10:33:37 +0000
-Message-ID: <324205.merged.1720002817@nixpkgs.nixlore.dev>
-In-Reply-To: <324205@nixpkgs.nixlore.dev>
-References: <324205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/snapper: fix timeline options type
+Date: Wed, 03 Jul 2024 10:34:08 +0000
+Message-ID: <324083.rc1663973204@nixpkgs.nixlore.dev>
+In-Reply-To: <324083.patch.e37b07ffba34@nixpkgs.nixlore.dev>
+References: <324083@nixpkgs.nixlore.dev> <324083.patch.e37b07ffba34@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324205
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324083#discussion_r1663973204
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6e4ef08e4a6eab4fd8a45672df6b2cd4e483bcf.
+> diff --git a/nixos/modules/services/misc/snapper.nix b/nixos/modules/services/misc/snapper.nix
+> @@ -353,4 +353,6 @@ in
+>        ) (attrNames cfg.configs);
+>      }
+>    );
+> +
+> +  meta.maintainers =  with lib.maintainers; [ Djabx ];
+
+```suggestion
+  meta.maintainers = with lib.maintainers; [ Djabx ];
+```
+Sorry a space...

@@ -1,15 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parrot: 1.6.0-unstable-2024-02-28 -> 1.6.0
-Date: Wed, 03 Jul 2024 12:08:14 +0000
-Message-ID: <298846.closed.1720008494@nixpkgs.nixlore.dev>
-In-Reply-To: <298846@nixpkgs.nixlore.dev>
-References: <298846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.ollama: init at 0.5.0
+Date: Wed, 03 Jul 2024 12:50:41 +0000
+Message-ID: <298676.c2206004309@nixpkgs.nixlore.dev>
+In-Reply-To: <298676@nixpkgs.nixlore.dev>
+References: <298676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298846
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298676#issuecomment-2206004309
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> Why? Could you point me to any relevant documentation/issues/etc?
+
+see #229475

@@ -1,31 +1,74 @@
-From: "arielhernandezmusa" <arielhernandezmusa@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] nixos/doc/rl-2411: Document programs.envision
-Date: Wed, 03 Jul 2024 13:14:35 +0000
-Message-ID: <324337.patch.a98fc480e622@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] telegram-desktop: use finalAttrs pattern to simplify packaging tdesktop forks
+Date: Wed, 03 Jul 2024 13:14:36 +0000
+Message-ID: <324337.patch.86f1167d09c2@nixpkgs.nixlore.dev>
 In-Reply-To: <324337@nixpkgs.nixlore.dev>
 References: <324337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/a98fc480e622a9cec10ff7fce30c2aaec9831276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/86f1167d09c2a19815c98fc5f75204b9bb281054
 X-GitHub-Login: arielhernandezmusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2411.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+ .../telegram/telegram-desktop/default.nix       | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index 02483c66ae3f..54c281b0670b 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -24,6 +24,8 @@
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
+index b81582a65fd5..26a9813441b7 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
+@@ -59,16 +59,15 @@ let
+       cxxStandard = "20";
+     };
+   };
+-  mainProgram = if stdenv.isLinux then "telegram-desktop" else "Telegram";
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "telegram-desktop";
+   version = "5.2.2";
  
- - [wg-access-server](https://github.com/freifunkMUC/wg-access-server/), an all-in-one WireGuard VPN solution with a web ui for connecting devices. Available at [services.wg-access-server](#opt-services.wg-access-server.enable).
+   src = fetchFromGitHub {
+     owner = "telegramdesktop";
+     repo = "tdesktop";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+     hash = "sha256-rvd4Ei4MpWiilHCV291UrJkHaUcwth9AWc3PSqjj+EI=";
+   };
+@@ -200,19 +199,19 @@ stdenv.mkDerivation rec {
  
-+- [Envision](https://gitlab.com/gabmus/envision), a UI for building, configuring and running Monado, the open source OpenXR runtime. Available as [programs.envision](#opt-programs.envision.enable).
-+
- - [Playerctld](https://github.com/altdesktop/playerctl), a daemon to track media player activity. Available as [services.playerctld](option.html#opt-services.playerctld).
+   installPhase = lib.optionalString stdenv.isDarwin ''
+     mkdir -p $out/Applications
+-    cp -r ${mainProgram}.app $out/Applications
+-    ln -s $out/{Applications/${mainProgram}.app/Contents/MacOS,bin}
++    cp -r ${finalAttrs.meta.mainProgram}.app $out/Applications
++    ln -s $out/{Applications/${finalAttrs.meta.mainProgram}.app/Contents/MacOS,bin}
+   '';
  
- ## Backward Incompatibilities {#sec-release-24.11-incompatibilities}
+   postFixup = lib.optionalString stdenv.isLinux ''
+     # This is necessary to run Telegram in a pure environment.
+     # We also use gappsWrapperArgs from wrapGAppsHook.
+-    wrapProgram $out/bin/${mainProgram} \
++    wrapProgram $out/bin/${finalAttrs.meta.mainProgram} \
+       "''${gappsWrapperArgs[@]}" \
+       "''${qtWrapperArgs[@]}" \
+       --suffix PATH : ${lib.makeBinPath [ xdg-utils ]}
+   '' + lib.optionalString stdenv.isDarwin ''
+-    wrapQtApp $out/Applications/${mainProgram}.app/Contents/MacOS/${mainProgram}
++    wrapQtApp $out/Applications/${finalAttrs.meta.mainProgram}.app/Contents/MacOS/${finalAttrs.meta.mainProgram}
+   '';
+ 
+   passthru = {
+@@ -231,6 +230,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://desktop.telegram.org/";
+     changelog = "https://github.com/telegramdesktop/tdesktop/releases/tag/v${version}";
+     maintainers = with maintainers; [ nickcao ];
+-    inherit mainProgram;
++    mainProgram = if stdenv.hostPlatform.isLinux then "telegram-desktop" else "Telegram";
+   };
+-}
++})

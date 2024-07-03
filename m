@@ -1,31 +1,31 @@
-From: "abysssol" <abysssol@pm.me>
+From: "DrymarchonShaun" <DrymarchonShaun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ollama: add necessary `/lib` suffix to fix rocm
-Date: Wed, 03 Jul 2024 03:34:00 +0000
-Message-ID: <324206.patch.2e750d417d6b@nixpkgs.nixlore.dev>
-In-Reply-To: <324206@nixpkgs.nixlore.dev>
-References: <324206@nixpkgs.nixlore.dev>
+Subject: Package request: py7zr
+Date: Wed, 03 Jul 2024 03:36:11 +0000
+Message-ID: <324207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324206/commits/2e750d417d6bae5a8588d08ca921c4b9d43ac537
-X-GitHub-Login: abysssol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324207
+X-GitHub-Login: DrymarchonShaun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ol/ollama/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+**Project description**
+py7zr is a library and utility to support 7zip archive compression, decompression, encryption and decryption written by Python programming language.
 
-diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index e7f76f55ac02..2b5e3a8540bf 100644
---- a/pkgs/by-name/ol/ollama/package.nix
-+++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -126,7 +126,7 @@ let
-     # until these llama-cpp binaries can have their runpath patched
-     "--suffix LD_LIBRARY_PATH : '${addDriverRunpath.driverLink}/lib'"
-   ] ++ lib.optionals enableRocm [
--    "--suffix LD_LIBRARY_PATH : '${rocmPath}'"
-+    "--suffix LD_LIBRARY_PATH : '${rocmPath}/lib'"
-     "--set-default HIP_PATH '${rocmPath}'"
-   ];
-   wrapperArgs = builtins.concatStringsSep " " wrapperOptions;
+**Metadata**
+
+* homepage [https://py7zr.readthedocs.io/en/latest](https://py7zr.readthedocs.io/en/latest/):
+* source [https://github.com/miurahr/py7zr](https://github.com/miurahr/py7zr):
+* license: LGPL2.1
+* platforms: Linux, ???, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/324207

@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.ocrmypdf: 16.3.1 -> 16.4.0
-Date: Wed, 03 Jul 2024 12:53:46 +0000
-Message-ID: <321478.merged.1720011226@nixpkgs.nixlore.dev>
-In-Reply-To: <321478@nixpkgs.nixlore.dev>
-References: <321478@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nodePackages.webtorrent-cli
+Date: Wed, 03 Jul 2024 12:56:23 +0000
+Message-ID: <321300.c2206015449@nixpkgs.nixlore.dev>
+In-Reply-To: <321300@nixpkgs.nixlore.dev>
+References: <321300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321478
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321300#issuecomment-2206015449
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7160087599d9cd4a52b0c9a1f6b83e3296d3c100.
+It seems like the package tries to download additional things while building. When providing a patch please consider converting the package to buildNpmPackage

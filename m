@@ -1,94 +1,49 @@
-From: "JB Gosselin" <1536838+jbgosselin@users.noreply.github.com>
+From: "Vcele" <Vcele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.ctap-keyring-device: fix build override fido2 dependency
-Date: Wed, 03 Jul 2024 16:13:40 +0000
-Message-ID: <324373.patch.422d5611d10f@nixpkgs.nixlore.dev>
-In-Reply-To: <324373@nixpkgs.nixlore.dev>
-References: <324373@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_mongocxx:_3.8.2_=E2=86=92_3.10.2?=
+Date: Wed, 03 Jul 2024 16:15:53 +0000
+Message-ID: <324374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324373/commits/422d5611d10fa14c1465dce66e1beb17da8d17ae
-X-GitHub-Login: jbgosselin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324374
+X-GitHub-Login: Vcele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ctap-keyring-device/default.nix           | 26 +++++++++++++------
- 1 file changed, 18 insertions(+), 8 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/ctap-keyring-device/default.nix b/pkgs/development/python-modules/ctap-keyring-device/default.nix
-index 07cf1b616027..ce81bfa36bca 100644
---- a/pkgs/development/python-modules/ctap-keyring-device/default.nix
-+++ b/pkgs/development/python-modules/ctap-keyring-device/default.nix
-@@ -4,28 +4,40 @@
-   fetchPypi,
-   setuptools-scm,
-   # install requirements
-+  six,
-   fido2,
-   keyring,
-   cryptography,
-   # test requirements
-   pytestCheckHook,
-+  unittestCheckHook,
-+  mock,
- }:
- 
- let
-   fido2_0 = fido2.overridePythonAttrs (oldAttrs: rec {
-     version = "0.9.3";
--    format = "setuptools";
-     src = fetchPypi {
-       inherit (oldAttrs) pname;
-       inherit version;
-       hash = "sha256-tF6JphCc/Lfxu1E3dqotZAjpXEgi+DolORi5RAg0Zuw=";
-     };
-+    postPatch = ''
-+      substituteInPlace setup.py test/test_attestation.py \
-+        --replace-fail "distutils.version" "setuptools._distutils.version"
-+    '';
-+    build-system = [ setuptools-scm ];
-+    dependencies = oldAttrs.dependencies ++ [ six ];
-+    nativeCheckInputs = [
-+      unittestCheckHook
-+      mock
-+    ];
-   });
- in
- buildPythonPackage rec {
-   pname = "ctap-keyring-device";
-   version = "1.0.6";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     inherit version pname;
-@@ -38,16 +50,14 @@ buildPythonPackage rec {
-       --replace "--flake8 --black --cov" ""
-   '';
- 
--  nativeBuildInputs = [
--    setuptools-scm
--  ];
--
-   pythonRemoveDeps = [
-     # This is a darwin requirement missing pyobjc
-     "pyobjc-framework-LocalAuthentication"
-   ];
- 
--  propagatedBuildInputs = [
-+  build-system = [ setuptools-scm ];
-+
-+  dependencies = [
-     keyring
-     fido2_0
-     cryptography
-@@ -55,7 +65,7 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "ctap_keyring_device" ];
- 
--  checkInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
-   disabledTests = [
-     # Disabled tests that needs pyobjc or windows
+- Updated mongocxx from 3.8.1 to 3.10.2
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324374
+base-commit: da83608b87ac12153d080c7788f3456841704cad

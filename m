@@ -1,15 +1,29 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "kamchatskiy" <kamchatskiy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] albert: 0.24.1 -> 0.24.2
-Date: Wed, 03 Jul 2024 12:55:01 +0000
-Message-ID: <324245.merged.1720011301@nixpkgs.nixlore.dev>
-In-Reply-To: <324245@nixpkgs.nixlore.dev>
-References: <324245@nixpkgs.nixlore.dev>
+Subject: Package request: edex-ui
+Date: Wed, 03 Jul 2024 12:59:51 +0000
+Message-ID: <324335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324245
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324335
+X-GitHub-Login: kamchatskiy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88def7f1a6d6c7ec4bed8eb46a4b888440db77fb.
+**Project description**
+
+eDEX-UI is a fullscreen, cross-platform terminal emulator and system monitor that looks and feels like a sci-fi computer interface.
+
+**Metadata**
+
+* homepage URL: https://github.com/GitSquared/edex-ui
+* source URL: https://github.com/GitSquared/edex-ui
+* license: gpl3-3.0
+* platforms: unix, linux, macos, windows
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/324335

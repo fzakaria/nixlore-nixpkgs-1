@@ -1,17 +1,15 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zwave-js-server: 1.35.0 -> 1.36.0
-Date: Wed, 03 Jul 2024 16:09:30 +0000
-Message-ID: <323350.r2156865431@nixpkgs.nixlore.dev>
-In-Reply-To: <323350@nixpkgs.nixlore.dev>
-References: <323350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 3091 -> 3260
+Date: Wed, 03 Jul 2024 16:54:05 +0000
+Message-ID: <323331.c2206792435@nixpkgs.nixlore.dev>
+In-Reply-To: <323331@nixpkgs.nixlore.dev>
+References: <323331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323350#pullrequestreview-2156865431
-X-GitHub-Login: graham33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323331#issuecomment-2206792435
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: graham33 <graham33@users.noreply.github.com>
+I want to update local-ai which depends on this PR. Can we merge this PR?

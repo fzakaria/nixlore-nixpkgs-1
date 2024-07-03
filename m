@@ -1,15 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/k3s: add `registries` option
-Date: Wed, 03 Jul 2024 10:01:38 +0000
-Message-ID: <292023.c2205634777@nixpkgs.nixlore.dev>
-In-Reply-To: <292023@nixpkgs.nixlore.dev>
-References: <292023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.objgraph: use pyproject = true
+Date: Wed, 03 Jul 2024 12:37:21 +0000
+Message-ID: <291981.r2156332180@nixpkgs.nixlore.dev>
+In-Reply-To: <291981@nixpkgs.nixlore.dev>
+References: <291981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292023#issuecomment-2205634777
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291981#pullrequestreview-2156332180
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for not being able to review this.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

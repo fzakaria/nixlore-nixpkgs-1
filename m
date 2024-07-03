@@ -1,43 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.velbus-aio: 2024.7.0 -> 2024.7.1
-Date: Wed, 03 Jul 2024 11:15:02 +0000
-Message-ID: <324313.patch.2633ccda874c@nixpkgs.nixlore.dev>
-In-Reply-To: <324313@nixpkgs.nixlore.dev>
-References: <324313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.python-technove: 1.2.3 -> 1.3.0
+Date: Wed, 03 Jul 2024 11:15:20 +0000
+Message-ID: <324304.c2205833799@nixpkgs.nixlore.dev>
+In-Reply-To: <324304@nixpkgs.nixlore.dev>
+References: <324304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324313/commits/2633ccda874c374bc3ac8f1e99bf0ce61f7bd58a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324304#issuecomment-2205833799
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Cereal2nd/velbus-aio/compare/refs/tags/2024.7.0...2024.7.1
+Result of `nixpkgs-review pr 324304` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/Cereal2nd/velbus-aio/releases/tag/2024.7.1
----
- pkgs/development/python-modules/velbus-aio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  5 packages built:
 
-diff --git a/pkgs/development/python-modules/velbus-aio/default.nix b/pkgs/development/python-modules/velbus-aio/default.nix
-index 96a891c72839..3b1dbb241b8b 100644
---- a/pkgs/development/python-modules/velbus-aio/default.nix
-+++ b/pkgs/development/python-modules/velbus-aio/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "velbus-aio";
--  version = "2024.7.0";
-+  version = "2024.7.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "Cereal2nd";
-     repo = "velbus-aio";
-     rev = "refs/tags/${version}";
--    hash = "sha256-FR5tpCvuJuMhW2bl8tf8jaxyDS1E+Od5y93qazXcSto=";
-+    hash = "sha256-lKCeNQkI+KxhDZ2DYZPteLxJ5J1vBahyH2S7QTYAUiQ=";
-     fetchSubmodules = true;
-   };
- 
+- home-assistant-component-tests.technove
+- python311Packages.python-technove
+- python311Packages.python-technove.dist
+- python312Packages.python-technove
+- python312Packages.python-technove.dist

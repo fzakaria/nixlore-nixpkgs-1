@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wangxiaoerYah" <wangxiaoerYah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slskd: 0.19.5 -> 0.21.1
-Date: Wed, 03 Jul 2024 22:22:14 +0000
-Message-ID: <323871.merged.1720045334@nixpkgs.nixlore.dev>
-In-Reply-To: <323871@nixpkgs.nixlore.dev>
-References: <323871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] halo: 2.16.3 -> 2.17.0
+Date: Wed, 03 Jul 2024 22:24:54 +0000
+Message-ID: <324037.r2157598905@nixpkgs.nixlore.dev>
+In-Reply-To: <324037@nixpkgs.nixlore.dev>
+References: <324037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323871
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324037#pullrequestreview-2157598905
+X-GitHub-Login: wangxiaoerYah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efd559ba57e871d355879c1eef7fb8cf3bade111.
+Approved.
+
+Reviewed-by: wangxiaoerYah <wangxiaoerYah@users.noreply.github.com>

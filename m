@@ -1,38 +1,19 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] immich: init at 1.115.0; nixos/immich: init module
-Date: Wed, 03 Jul 2024 00:51:47 +0000
-Message-ID: <324127.rc1663341155@nixpkgs.nixlore.dev>
-In-Reply-To: <324127.patch.2900bc2f17e6@nixpkgs.nixlore.dev>
-References: <324127@nixpkgs.nixlore.dev> <324127.patch.2900bc2f17e6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pomerium: 0.26.0 -> 0.26.1
+Date: Wed, 03 Jul 2024 00:59:20 +0000
+Message-ID: <324159.c2204808285@nixpkgs.nixlore.dev>
+In-Reply-To: <324159@nixpkgs.nixlore.dev>
+References: <324159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#discussion_r1663341155
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324159#issuecomment-2204808285
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
-> @@ -0,0 +1,241 @@
-> [...]
-> +
-> +    nativeBuildInputs = with python.pkgs; [
-> +      pythonRelaxDepsHook
-> +      poetry-core
-> +      cython
-> +      makeWrapper
-> +    ];
-> +
+Result of `nixpkgs-review pr 324159` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-if we're going to have `pythonRelaxDepsHook`, might as well use it :)
-```suggestion
+  1 package built:
 
-    pythonRelaxDeps = [
-      "setuptools"
-      "pydantic"
-    ];
-
-    pythonRemoveDeps = [
-      "opencv-python-headless"
-    ];
-```
+- pomerium

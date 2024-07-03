@@ -1,27 +1,27 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprls: init at 0.2.0
-Date: Wed, 03 Jul 2024 03:55:03 +0000
-Message-ID: <323392.rc1663448939@nixpkgs.nixlore.dev>
-In-Reply-To: <323392.patch.84503818c60c@nixpkgs.nixlore.dev>
-References: <323392@nixpkgs.nixlore.dev> <323392.patch.84503818c60c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] outguess: init at 0.4
+Date: Wed, 03 Jul 2024 05:48:47 +0000
+Message-ID: <323310.rc1663527459@nixpkgs.nixlore.dev>
+In-Reply-To: <323310.patch.e77a61078cfb@nixpkgs.nixlore.dev>
+References: <323310@nixpkgs.nixlore.dev> <323310.patch.e77a61078cfb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323392#discussion_r1663448939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323310#discussion_r1663527459
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hyprls/package.nix b/pkgs/by-name/hy/hyprls/package.nix
-> @@ -0,0 +1,30 @@
+> diff --git a/pkgs/by-name/ou/outguess/package.nix b/pkgs/by-name/ou/outguess/package.nix
+> @@ -0,0 +1,36 @@
 > [...]
-> +  vendorHash = "sha256-rG+oGJOABA9ee5nIpC5/U0mMsPhwvVtQvJBlQWfxi5Y=";
+> +  buildPhase = ''
+> +    ./autogen.sh
+> +    ./configure --with-generic-jconfig --prefix=$out
+> +    make
+> +  '';
 > +
-> +  checkFlags = [
-> +    # Not yet implemented
-> +    "-skip=TestHighLevelParse"
-> +  ];
-> +
-> +  meta = with lib; {
+> +  installPhase = ''
+> +    make install
 
-Better to avoid `with lib`
+This should be ran automatically.

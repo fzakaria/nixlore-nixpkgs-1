@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sladeUnstable: unstable-2023-09-30 -> unstable-2024-02-09
-Date: Wed, 03 Jul 2024 09:46:30 +0000
-Message-ID: <278799.closed.1719999990@nixpkgs.nixlore.dev>
-In-Reply-To: <278799@nixpkgs.nixlore.dev>
-References: <278799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove superfluous pname - round I
+Date: Wed, 03 Jul 2024 15:11:02 +0000
+Message-ID: <278611.c2206482415@nixpkgs.nixlore.dev>
+In-Reply-To: <278611@nixpkgs.nixlore.dev>
+References: <278611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278799
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278611#issuecomment-2206482415
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing as bit-rotten.

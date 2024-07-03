@@ -1,23 +1,19 @@
-From: "Djabx" <Djabx@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/snapper: fix timeline options type
-Date: Wed, 03 Jul 2024 11:53:00 +0000
-Message-ID: <324083.rc1664066977@nixpkgs.nixlore.dev>
-In-Reply-To: <324083.rc1663973204@nixpkgs.nixlore.dev>
-References: <324083@nixpkgs.nixlore.dev> <324083.rc1663973204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flex-ncat: 0.4-20231210.1 -> 0.4-20240702
+Date: Wed, 03 Jul 2024 11:53:41 +0000
+Message-ID: <324197.c2205899240@nixpkgs.nixlore.dev>
+In-Reply-To: <324197@nixpkgs.nixlore.dev>
+References: <324197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324083#discussion_r1664066977
-X-GitHub-Login: Djabx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324197#issuecomment-2205899240
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/snapper.nix b/nixos/modules/services/misc/snapper.nix
-> @@ -353,4 +353,6 @@ in
->        ) (attrNames cfg.configs);
->      }
->    );
-> +
-> +  meta.maintainers =  with lib.maintainers; [ Djabx ];
+Result of `nixpkgs-review pr 324197` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fixed.
+  1 package built:
+
+- flex-ncat

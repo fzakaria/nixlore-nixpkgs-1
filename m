@@ -1,51 +1,58 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] discourse: 3.2.2 -> 3.2.3
-Date: Wed, 03 Jul 2024 14:09:13 +0000
-Message-ID: <324349@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] discourse: fix update script after nix-universal-prefetch removal
+Date: Wed, 03 Jul 2024 14:09:14 +0000
+Message-ID: <324349.patch.10a6847471b2@nixpkgs.nixlore.dev>
+In-Reply-To: <324349@nixpkgs.nixlore.dev>
+References: <324349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324349/commits/10a6847471b2a59a188f4eac4f9314f2b2dbfdf6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://meta.discourse.org/t/3-2-3-security-and-bug-fix-release/313392
-
-Fixes the update script by replaceing nix-universal-prefetch with nurl.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Replaces nix-universal-prefetch with nurl.
 ---
+ pkgs/servers/web-apps/discourse/update.py | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324349
-base-commit: 794e497348ea2019c258aeefc2c9526a0873f9be
+diff --git a/pkgs/servers/web-apps/discourse/update.py b/pkgs/servers/web-apps/discourse/update.py
+index 5d17b9798b60..9d922de7c9cc 100755
+--- a/pkgs/servers/web-apps/discourse/update.py
++++ b/pkgs/servers/web-apps/discourse/update.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#! nix-shell -i python3 -p bundix bundler nix-update nix-universal-prefetch "python3.withPackages (ps: with ps; [ requests click click-log packaging ])" prefetch-yarn-deps
++#! nix-shell -i python3 -p bundix bundler nix-update nurl "python3.withPackages (ps: with ps; [ requests click click-log packaging ])" prefetch-yarn-deps
+ from __future__ import annotations
+ 
+ import click
+@@ -301,6 +301,11 @@ def update_plugins():
+         name = plugin.get('name')
+         repo_name = plugin.get('repo_name') or name
+ 
++        if fetcher == "fetchFromGitHub":
++            url = f"https://github.com/{owner}/{repo_name}"
++        else:
++            raise NotImplementedError(f"Missing URL pattern for {fetcher}")
++
+         repo = DiscourseRepo(owner=owner, repo=repo_name)
+ 
+         # implement the plugin pinning algorithm laid out here:
+@@ -378,10 +383,11 @@ def update_plugins():
+ 
+         prev_hash = _nix_eval(f'discourse.plugins.{name}.src.outputHash')
+         new_hash = subprocess.check_output([
+-            'nix-universal-prefetch', fetcher,
+-            '--owner', owner,
+-            '--repo', repo_name,
+-            '--rev', rev,
++            "nurl",
++            "--fetcher", fetcher,
++            "--hash",
++            url,
++            rev,
+         ], text=True).strip("\n")
+ 
+         click.echo(f"Update {name}, {prev_commit_sha} -> {rev} in {filename}")

@@ -1,38 +1,38 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nqp: 2024.01 -> 2024.06
-Date: Wed, 03 Jul 2024 10:24:10 +0000
-Message-ID: <324279.patch.a31177f3d02c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] moarvm: 2024.05 -> 2024.06
+Date: Wed, 03 Jul 2024 10:24:11 +0000
+Message-ID: <324279.patch.02398a8b49bb@nixpkgs.nixlore.dev>
 In-Reply-To: <324279@nixpkgs.nixlore.dev>
 References: <324279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324279/commits/a31177f3d02c0efca1ae16a0dbf751e0702be0dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324279/commits/02398a8b49bb8a9ba16dcf92324b7a12c389e3d4
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/rakudo/nqp.nix | 4 ++--
+ pkgs/development/interpreters/rakudo/moarvm.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/rakudo/nqp.nix b/pkgs/development/interpreters/rakudo/nqp.nix
-index 75d4964d15b9..fafc53267dd8 100644
---- a/pkgs/development/interpreters/rakudo/nqp.nix
-+++ b/pkgs/development/interpreters/rakudo/nqp.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/interpreters/rakudo/moarvm.nix b/pkgs/development/interpreters/rakudo/moarvm.nix
+index 6840021212bc..704d75b73bbc 100644
+--- a/pkgs/development/interpreters/rakudo/moarvm.nix
++++ b/pkgs/development/interpreters/rakudo/moarvm.nix
+@@ -8,13 +8,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "nqp";
--  version = "2024.01";
+   pname = "moarvm";
+-  version = "2024.05";
 +  version = "2024.06";
  
    src = fetchFromGitHub {
-     owner = "raku";
-     repo = "nqp";
+     owner = "moarvm";
+     repo = "moarvm";
      rev = version;
--    hash = "sha256-vcGj+PKCpCRLyjS158+U42BppJ0Yl53srZCde+fng0c=";
-+    hash = "sha256-FqZPUtzlS+ZSlyuCFMWHofLXPuXCWAT6Oak0g3o8cgM=";
+-    hash = "sha256-6bVglWmnohGR0Hrib8X5ZEfy+clxP89NSEMgbljpuQs=";
++    hash = "sha256-y+xtJ4YbzPr1168tu+148Co7Ke/iC68aOQBwTINlp2Y=";
      fetchSubmodules = true;
    };
  

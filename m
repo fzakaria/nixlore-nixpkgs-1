@@ -1,31 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] niri: add updateScript
-Date: Wed, 03 Jul 2024 22:13:32 +0000
-Message-ID: <324401.rc1664866850@nixpkgs.nixlore.dev>
-In-Reply-To: <324401.patch.75ecdf96c1a3@nixpkgs.nixlore.dev>
-References: <324401@nixpkgs.nixlore.dev> <324401.patch.75ecdf96c1a3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-instafix: add quodlibetor as maintainer
+Date: Wed, 03 Jul 2024 22:14:02 +0000
+Message-ID: <324405.c2207396229@nixpkgs.nixlore.dev>
+In-Reply-To: <324405@nixpkgs.nixlore.dev>
+References: <324405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324401#discussion_r1664866850
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324405#issuecomment-2207396229
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/niri/package.nix b/pkgs/by-name/ni/niri/package.nix
-> @@ -76,6 +81,32 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> +      new_version="$'' + ''{new_version#v}"
-> +      popd
-> +      update-source-version \
-> +          "$UPDATE_NIX_ATTR_PATH" \
-> +          "$new_version"
-> +      cp "$tmpdir/Cargo.lock" ./pkgs/by-name/ni/niri/Cargo.lock
-> +    '';
-> +  });
+Add yourself to this file:
 
-```suggestion
-  passthru.updateScript = nix-update-script { };
-```
+https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix
 
-https://github.com/Mic92/nix-update?tab=readme-ov-file#features
+It should be a different/discrete commit. And it should come first. Follow this order and commit titles:
+
+> maintainers: add quodlibetor
+
+> git-instafix: add quodlibetor as maintainer
+
+The order is necessary because second commit depends on first. Or else, eval fails!
+
+Thanks for helping in upkeep.

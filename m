@@ -1,13 +1,13 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] gradle: add setup hook
-Date: Wed, 03 Jul 2024 09:13:00 +0000
-Message-ID: <272380.rc1663852473@nixpkgs.nixlore.dev>
-In-Reply-To: <272380@nixpkgs.nixlore.dev>
-References: <272380@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jul 2024 11:59:42 +0000
+Message-ID: <272380.rc1664075387@nixpkgs.nixlore.dev>
+In-Reply-To: <272380.rc1663852473@nixpkgs.nixlore.dev>
+References: <272380@nixpkgs.nixlore.dev> <272380.rc1663852473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#discussion_r1663852473
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#discussion_r1664075387
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +# run after fetching the dependencies (in sandbox)
 > +, postBuild ? ""
 
-would it maybe be better to make `preBuild`, `script`, `postBuild` an actual phase like `gradleUpdatePhase` or `gradleUpdateDepsPhase` or `gradleFetchDepsPhase` or `gradleFetchPhase`?
-
-It would make overriding easier, and `preBuild` would turn from a magical argument (it's distinct from the derivation's `preBuild`, which is called in the update script as well) into a proper `preGradleUpdate` hook, but it may be weird that the phase is never used when actually building the package.
-
-Alternatively, I can simply rename `preBuild` to `preGradleUpdate`, `script` to `gradleUpdateTask` and `gradleUpdatePhase`, `postBuild` to `postGradleUpdate`, export them in `gradle-commands.sh`, and run them via `genericBuild`
+Maybe call it gradleUpdateCommands or Script or something to better indicate that it isn't run by the normal phases?

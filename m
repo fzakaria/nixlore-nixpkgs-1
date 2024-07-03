@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tile38: 1.33.0 -> 1.33.1
-Date: Wed, 03 Jul 2024 06:30:36 +0000
-Message-ID: <324242.patch.752a737ae145@nixpkgs.nixlore.dev>
-In-Reply-To: <324242@nixpkgs.nixlore.dev>
-References: <324242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rstudio: 2024.04.1+748 -> 2024.04.2.764
+Date: Wed, 03 Jul 2024 06:33:59 +0000
+Message-ID: <324153.c2205199020@nixpkgs.nixlore.dev>
+In-Reply-To: <324153@nixpkgs.nixlore.dev>
+References: <324153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324242/commits/752a737ae1451b6e04fc724577701fae46c9859d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324153#issuecomment-2205199020
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tile38/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Tested on linux and working for me.
+One thing though, I always have to set
 
-diff --git a/pkgs/by-name/ti/tile38/package.nix b/pkgs/by-name/ti/tile38/package.nix
-index 53f9baafc082..99d83ed7e5b4 100644
---- a/pkgs/by-name/ti/tile38/package.nix
-+++ b/pkgs/by-name/ti/tile38/package.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "tile38";
--  version = "1.33.0";
-+  version = "1.33.1";
- 
-   src = fetchFromGitHub {
-     owner = "tidwall";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-07Yp64JaIyKD4WrwUKOIupin8tdN2iL72Yf6l5PSIg0=";
-+    sha256 = "sha256-Rr1TcZedC+dJDN/oZTbKXS1Z1QYMofVtMS4YLA1r27E=";
-   };
- 
-   vendorHash = "sha256-nnamNwowRPWQBKUMg800bFgijv8iHbdh/wUwTfX0NcY=";
+```
+export QT_XCB_GL_INTEGRATION=none
+```
+
+before running rstudio to make it work. Is that only me or is that something that we should put in the expression so it's always called?

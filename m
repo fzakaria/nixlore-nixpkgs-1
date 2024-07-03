@@ -1,20 +1,38 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] python311Packages.libknot: 3.3.6 -> 3.3.7
-Date: Wed, 03 Jul 2024 10:35:23 +0000
-Message-ID: <324282@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.libknot: 3.3.6 -> 3.3.7
+Date: Wed, 03 Jul 2024 10:35:24 +0000
+Message-ID: <324282.patch.ff8169603ef9@nixpkgs.nixlore.dev>
+In-Reply-To: <324282@nixpkgs.nixlore.dev>
+References: <324282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324282/commits/ff8169603ef974a74c8f0107e955d536d8d295f2
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #322475.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 1937e0db5ef3ddccee8a973e3702d3b773d1bc29)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/324282
-base-commit: b18ed9f675dd43b316089a807f2335ee454aa480
+ pkgs/development/python-modules/libknot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/libknot/default.nix b/pkgs/development/python-modules/libknot/default.nix
+index 60c282a1e59b..7800dbd0f6b5 100644
+--- a/pkgs/development/python-modules/libknot/default.nix
++++ b/pkgs/development/python-modules/libknot/default.nix
+@@ -12,12 +12,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "libknot";
+-  version = "3.3.6";
++  version = "3.3.7";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-N96gdO5sezMyKt0QdX7ORg5DnEVSqb1j+WohvOHdYYU=";
++    hash = "sha256-3t/YYP7Hnua3fZ4PPN59BcPKHWukygUlcBGfNPOjJAE=";
+   };
+ 
+   postPatch = ''

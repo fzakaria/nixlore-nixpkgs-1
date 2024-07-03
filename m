@@ -1,88 +1,50 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] discourse.plugins.discourse-migratepassword: 1.16.3 -> 1.17.0
-Date: Wed, 03 Jul 2024 14:09:16 +0000
-Message-ID: <324349.patch.c8c381efaf7e@nixpkgs.nixlore.dev>
-In-Reply-To: <324349@nixpkgs.nixlore.dev>
-References: <324349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.huawei-lte-api: 1.8.1 -> 1.9.3
+Date: Wed, 03 Jul 2024 14:10:06 +0000
+Message-ID: <324350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324349/commits/c8c381efaf7e0d9ead949bfc48230ed3560a00c0
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324350
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../discourse/plugins/discourse-migratepassword/Gemfile      | 1 -
- .../discourse/plugins/discourse-migratepassword/Gemfile.lock | 5 ++---
- .../discourse/plugins/discourse-migratepassword/default.nix  | 4 ++--
- .../discourse/plugins/discourse-migratepassword/gemset.nix   | 4 ++--
- 4 files changed, 6 insertions(+), 8 deletions(-)
+## Description of changes
+Diff: https://github.com/Salamek/huawei-lte-api/compare/refs/tags/1.8.1...1.9.3
 
-diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-migratepassword/Gemfile b/pkgs/servers/web-apps/discourse/plugins/discourse-migratepassword/Gemfile
-index d2a2d943c408..ba35ee28efa9 100644
---- a/pkgs/servers/web-apps/discourse/plugins/discourse-migratepassword/Gemfile
-+++ b/pkgs/servers/web-apps/discourse/plugins/discourse-migratepassword/Gemfile
-@@ -5,6 +5,5 @@ source "https://rubygems.org"
- # gem "rails"
- gem 'bcrypt', '3.1.13'
- gem 'unix-crypt', '1.3.0'
--gem 'ffi', '1.16.3', require: false
- gem 'ffi-compiler', '1.0.1', require: false
- gem 'argon2', '2.2.0'
-diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-migratepassword/Gemfile.lock b/pkgs/servers/web-apps/discourse/plugins/discourse-migratepassword/Gemfile.lock
-index a7bfa717ed9d..e806952546ee 100644
---- a/pkgs/servers/web-apps/discourse/plugins/discourse-migratepassword/Gemfile.lock
-+++ b/pkgs/servers/web-apps/discourse/plugins/discourse-migratepassword/Gemfile.lock
-@@ -5,7 +5,7 @@ GEM
-       ffi (~> 1.15)
-       ffi-compiler (~> 1.0)
-     bcrypt (3.1.13)
--    ffi (1.16.3)
-+    ffi (1.17.0)
-     ffi-compiler (1.0.1)
-       ffi (>= 1.0.0)
-       rake
-@@ -18,9 +18,8 @@ PLATFORMS
- DEPENDENCIES
-   argon2 (= 2.2.0)
-   bcrypt (= 3.1.13)
--  ffi (= 1.16.3)
-   ffi-compiler (= 1.0.1)
-   unix-crypt (= 1.3.0)
- 
- BUNDLED WITH
--   2.5.9
-+   2.5.11
-diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-migratepassword/default.nix b/pkgs/servers/web-apps/discourse/plugins/discourse-migratepassword/default.nix
-index 2189ba854eb7..d220f050e20a 100644
---- a/pkgs/servers/web-apps/discourse/plugins/discourse-migratepassword/default.nix
-+++ b/pkgs/servers/web-apps/discourse/plugins/discourse-migratepassword/default.nix
-@@ -6,8 +6,8 @@ mkDiscoursePlugin {
-   src = fetchFromGitHub {
-     owner = "communiteq";
-     repo = "discourse-migratepassword";
--    rev = "32d5fca6de3e8daf3869696ce835fefca1f00bfa";
--    sha256 = "sha256-kNYkA6zuiuUZlPgvIvaO49P8bD+nNysEsow33xG1PnI=";
-+    rev = "a732ae244cd4125561fd225a67bae95ef5f738d0";
-+    sha256 = "sha256-EO+QnFTy3PgxZ92DZBm9sP8sFAny3ZpFw+faTX32j7Q=";
-   };
-   meta = with lib; {
-     homepage = "https://github.com/communiteq/discourse-migratepassword";
-diff --git a/pkgs/servers/web-apps/discourse/plugins/discourse-migratepassword/gemset.nix b/pkgs/servers/web-apps/discourse/plugins/discourse-migratepassword/gemset.nix
-index 49174f05d0e9..bff0d82479a3 100644
---- a/pkgs/servers/web-apps/discourse/plugins/discourse-migratepassword/gemset.nix
-+++ b/pkgs/servers/web-apps/discourse/plugins/discourse-migratepassword/gemset.nix
-@@ -25,10 +25,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "1yvii03hcgqj30maavddqamqy50h7y6xcn2wcyq72wn823zl4ckd";
-+      sha256 = "07139870npj59jnl8vmk39ja3gdk3fb5z9vc0lf32y2h891hwqsi";
-       type = "gem";
-     };
--    version = "1.16.3";
-+    version = "1.17.0";
-   };
-   ffi-compiler = {
-     dependencies = ["ffi" "rake"];
+Changelog: https://github.com/Salamek/huawei-lte-api/releases/tag/1.9.3
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324350
+base-commit: 794e497348ea2019c258aeefc2c9526a0873f9be

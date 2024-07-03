@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apptainer: 1.3.2 -> 1.3.3
-Date: Wed, 03 Jul 2024 21:51:54 +0000
-Message-ID: <324415.c2207373804@nixpkgs.nixlore.dev>
-In-Reply-To: <324415@nixpkgs.nixlore.dev>
-References: <324415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawterm: 0-unstable-2024-05-23 -> 0-unstable-2024-06-10
+Date: Wed, 03 Jul 2024 22:03:00 +0000
+Message-ID: <324287.merged.1720044180@nixpkgs.nixlore.dev>
+In-Reply-To: <324287@nixpkgs.nixlore.dev>
+References: <324287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324415#issuecomment-2207373804
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324287
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`apptainer.tests` builds fine on both `aarch64-linux` and `x86_64-linux`.
+Merged into master as c007518973c3a18a8790a12caabf2c135f8226a9.

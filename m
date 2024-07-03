@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "juliusrickert" <juliusrickert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] router: 1.49.1 -> 1.50.0
-Date: Wed, 03 Jul 2024 22:04:33 +0000
-Message-ID: <324241.merged.1720044273@nixpkgs.nixlore.dev>
-In-Reply-To: <324241@nixpkgs.nixlore.dev>
-References: <324241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nicstat: init at 0-unstable-2018-05-09
+Date: Wed, 03 Jul 2024 22:04:54 +0000
+Message-ID: <324417.rc1664860856@nixpkgs.nixlore.dev>
+In-Reply-To: <324417.rc1664842869@nixpkgs.nixlore.dev>
+References: <324417@nixpkgs.nixlore.dev> <324417.rc1664842869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324241
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324417#discussion_r1664860856
+X-GitHub-Login: juliusrickert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1da8fa1a3f4aee1700c0bdb4e41e7f7ca2e253bf.
+> diff --git a/pkgs/by-name/ni/nicstat/package.nix b/pkgs/by-name/ni/nicstat/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +
+> +    install -d "$out/share/man/man1"
+> +    install -m 644 nicstat.1 "$out/share/man/man1"
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+
+Isn't the `with lib;` usage generally accepted for the `meta` attribute set?

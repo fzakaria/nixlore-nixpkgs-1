@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker_27: 27.0.2 -> 27.0.3
-Date: Wed, 03 Jul 2024 08:04:53 +0000
-Message-ID: <324194.merged.1719993893@nixpkgs.nixlore.dev>
-In-Reply-To: <324194@nixpkgs.nixlore.dev>
-References: <324194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixfmt: unstable-2024-05-28 -> unstable-2024-07-03
+Date: Wed, 03 Jul 2024 08:05:38 +0000
+Message-ID: <324192.r2155749609@nixpkgs.nixlore.dev>
+In-Reply-To: <324192@nixpkgs.nixlore.dev>
+References: <324192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324194
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324192#pullrequestreview-2155749609
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f33bc1aaff3d984a23d772953931da3fc73472e0.
+Approved.
+
+Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>

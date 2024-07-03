@@ -1,80 +1,49 @@
-From: "laniusv0" <s57vlani@uni-bonn.de>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mongocxx: 3.8.1 -> 3.10.2
-Date: Wed, 03 Jul 2024 16:15:55 +0000
-Message-ID: <324374.patch.f21d4e7004ae@nixpkgs.nixlore.dev>
-In-Reply-To: <324374@nixpkgs.nixlore.dev>
-References: <324374@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] stardust-xr-server: init at 0.44.1
+Date: Wed, 03 Jul 2024 16:17:40 +0000
+Message-ID: <324375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324374/commits/f21d4e7004ae3a2eaa9f6cf3f768981ece245fed
-X-GitHub-Login: Vcele
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324375
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add stenv override in top-level
----
- .../libraries/mongocxx/default.nix            | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/mongocxx/default.nix b/pkgs/development/libraries/mongocxx/default.nix
-index a17e7f8d037f..5659043e2f62 100644
---- a/pkgs/development/libraries/mongocxx/default.nix
-+++ b/pkgs/development/libraries/mongocxx/default.nix
-@@ -1,5 +1,5 @@
- { lib
--, stdenv
-+, pkgs
- , fetchFromGitHub
- , mongoc
- , openssl
-@@ -7,23 +7,26 @@
- , cmake
- , validatePkgConfig
- , testers
-+, darwin
- }:
- 
-+let stdenv = if pkgs.stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else pkgs.stdenv; in
-+
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mongocxx";
--  version = "3.8.1";
-+  version = "3.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "mongodb";
-     repo = "mongo-cxx-driver";
-     rev = "refs/tags/r${finalAttrs.version}";
--    hash = "sha256-fBZg69jsvXzhllpcPBGXkjYyvUQImnGNkb2Ek5Oi0p4=";
-+    hash = "sha256-nGLE0vyCe3PaNJf3duXdBfAhTdRvdeQ+OCwcaSDxi5Y=";
-   };
- 
-   postPatch = ''
--    substituteInPlace src/bsoncxx/config/CMakeLists.txt \
--      src/mongocxx/config/CMakeLists.txt \
--      --replace "\\\''${prefix}/" ""
-+    substituteInPlace src/bsoncxx/cmake/libbsoncxx.pc.in \
-+      src/mongocxx/cmake/libmongocxx.pc.in \
-+      --replace "\''${prefix}/" ""
-   '';
- 
-   nativeBuildInputs = [
-@@ -35,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-     mongoc
-     openssl
-     cyrus_sasl
--  ];
-+  ] ++ lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
- 
-   cmakeFlags = [
-     "-DCMAKE_CXX_STANDARD=20"
-@@ -49,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Official C++ client library for MongoDB";
-     homepage = "http://mongocxx.org";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ adriandole ];
-+    maintainers = with maintainers; [ adriandole vcele ];
-     pkgConfigModules = [ "libmongocxx" "libbsoncxx" ];
-     platforms = platforms.all;
-     badPlatforms = [ "x86_64-darwin" ]; # needs sdk >= 10.14
+Closes https://github.com/NixOS/nixpkgs/issues/299584
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324375
+base-commit: b9106c977b4ee1d9a4a3cbdbe384d8e2852a0263

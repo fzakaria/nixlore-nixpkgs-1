@@ -1,19 +1,31 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2024-06-27 -> 2024-07-02
-Date: Wed, 03 Jul 2024 12:14:02 +0000
-Message-ID: <324294.c2205935196@nixpkgs.nixlore.dev>
-In-Reply-To: <324294@nixpkgs.nixlore.dev>
-References: <324294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mailpit: implement `passthru.updateScript`
+Date: Wed, 03 Jul 2024 12:14:07 +0000
+Message-ID: <324302.rc1664092808@nixpkgs.nixlore.dev>
+In-Reply-To: <324302.patch.7047c0331acc@nixpkgs.nixlore.dev>
+References: <324302@nixpkgs.nixlore.dev> <324302.patch.7047c0331acc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324294#issuecomment-2205935196
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324302#discussion_r1664092808
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324294` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/mail/mailpit/update.sh b/pkgs/servers/mail/mailpit/update.sh
+> @@ -0,0 +1,73 @@
+> [...]
+> +#!nix-shell -i bash -p nix coreutils curl jq nix-prefetch-git prefetch-npm-deps
+> +
+> +set -x -euo pipefail
+> +
+> +OWNER=axllent
+> +REPO=mailpit
+> +
+> +TARGET_TAG="$(curl https://api.github.com/repos/$OWNER/$REPO/releases/latest | jq -r '.tag_name')"
 
-  1 package built:
+This should optionally take a GITHUB_TOKEN
 
-- exploitdb
+```suggestion
+TARGET_TAG="$(curl -L -s ${GITHUB_TOKEN:+-u ":${GITHUB_TOKEN}"} https://api.github.com/repos/axllent/mailpit/releases/latest | jq -r '.tag_name')"
+```

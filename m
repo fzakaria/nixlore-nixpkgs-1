@@ -1,35 +1,43 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] cosmic-tasks -> tasks
-Date: Wed, 03 Jul 2024 13:14:26 +0000
-Message-ID: <324337.patch.d3aa234085a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] gitea: 1.22.0 -> 1.22.1
+Date: Wed, 03 Jul 2024 13:14:27 +0000
+Message-ID: <324337.patch.b1cb05c94468@nixpkgs.nixlore.dev>
 In-Reply-To: <324337@nixpkgs.nixlore.dev>
 References: <324337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/d3aa234085a258d3d6004266e2ebca2e81f1048e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/b1cb05c944684b19d9c4fa43d97db6619d7234fc
 X-GitHub-Login: arielhernandezmusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/go-gitea/gitea/compare/v1.22.0...v1.22.1
 ---
- pkgs/by-name/co/cosmic-tasks/Cargo.lock  | 6716 ----------------------
- pkgs/by-name/co/cosmic-tasks/package.nix |   99 -
- pkgs/by-name/ta/tasks/Cargo.lock         | 6716 ++++++++++++++++++++++
- pkgs/by-name/ta/tasks/package.nix        |   99 +
- pkgs/top-level/aliases.nix               |    1 +
- 5 files changed, 6816 insertions(+), 6815 deletions(-)
- delete mode 100644 pkgs/by-name/co/cosmic-tasks/Cargo.lock
- delete mode 100644 pkgs/by-name/co/cosmic-tasks/package.nix
- create mode 100644 pkgs/by-name/ta/tasks/Cargo.lock
- create mode 100644 pkgs/by-name/ta/tasks/package.nix
+ pkgs/by-name/gi/gitea/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-[nixlore: this patch is 349432 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/by-name/co/cosmic-tasks/Cargo.lock b/pkgs/by-name/co/cosmic-tasks/Cargo.lock
-diff --git a/pkgs/by-name/co/cosmic-tasks/package.nix b/pkgs/by-name/co/cosmic-tasks/package.nix
-diff --git a/pkgs/by-name/ta/tasks/Cargo.lock b/pkgs/by-name/ta/tasks/Cargo.lock
-diff --git a/pkgs/by-name/ta/tasks/package.nix b/pkgs/by-name/ta/tasks/package.nix
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/d3aa234085a258d3d6004266e2ebca2e81f1048e.patch
+diff --git a/pkgs/by-name/gi/gitea/package.nix b/pkgs/by-name/gi/gitea/package.nix
+index 68cd69d380b0..a86b19032ad1 100644
+--- a/pkgs/by-name/gi/gitea/package.nix
++++ b/pkgs/by-name/gi/gitea/package.nix
+@@ -38,16 +38,16 @@ let
+   };
+ in buildGoModule rec {
+   pname = "gitea";
+-  version = "1.22.0";
++  version = "1.22.1";
+ 
+   src = fetchFromGitHub {
+     owner = "go-gitea";
+     repo = "gitea";
+     rev = "v${gitea.version}";
+-    hash = "sha256-LdNEiPch2BZNYMOjE9yWsq78g6DolMjM5wUci3jXj30=";
++    hash = "sha256-s7su3gMdXv2sT1uYYtx29n7QDvmPU9QB3QR6ctOlE58=";
+   };
+ 
+-  vendorHash = "sha256-8VoJR4p2WnhG6nTFMzBlcrd/B6UwaOU3Q/rnDx9MtWc=";
++  vendorHash = "sha256-nzhjIfQMzSf1nuBMTIe0xn+NMDFbDZ9jRHu8Nwzmp4w=";
+ 
+   outputs = [ "out" "data" ];
+ 

@@ -1,31 +1,31 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] tabula-java: update mvnHash
-Date: Wed, 03 Jul 2024 13:14:13 +0000
-Message-ID: <324337.patch.1c006980d9f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] openrefine: update mvnHash
+Date: Wed, 03 Jul 2024 13:14:14 +0000
+Message-ID: <324337.patch.7980b600fbf7@nixpkgs.nixlore.dev>
 In-Reply-To: <324337@nixpkgs.nixlore.dev>
 References: <324337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/1c006980d9f0ee2d37b9f6a4e7c6bb962fa03112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/7980b600fbf779bddf3fa536272e762134bd7b50
 X-GitHub-Login: arielhernandezmusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/tabula-java/default.nix | 2 +-
+ pkgs/applications/science/misc/openrefine/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/tabula-java/default.nix b/pkgs/applications/misc/tabula-java/default.nix
-index 4c437ea6df5d..011f92362a31 100644
---- a/pkgs/applications/misc/tabula-java/default.nix
-+++ b/pkgs/applications/misc/tabula-java/default.nix
-@@ -16,7 +16,7 @@ maven.buildMavenPackage rec {
-     hash = "sha256-lg8/diyGhfkUU0w7PEOlxb1WNpJZVDDllxMMsTIU/Cw=";
-   };
- 
--  mvnHash = "sha256-yULCBHgctZZU3Deod+nQujssmUy+kgdFdgE3NUuFhOw=";
-+  mvnHash = "sha256-CXJm9YlYsYViChFcH9e2P9pxK0q/tLWODOzZPXZ8hK0=";
-   mvnParameters = "compile assembly:single -Dmaven.test.skip=true";
+diff --git a/pkgs/applications/science/misc/openrefine/default.nix b/pkgs/applications/science/misc/openrefine/default.nix
+index b94f23671024..4f928e727da1 100644
+--- a/pkgs/applications/science/misc/openrefine/default.nix
++++ b/pkgs/applications/science/misc/openrefine/default.nix
+@@ -56,7 +56,7 @@ in maven'.buildMavenPackage {
+     cp -r ${npmPkg} main/webapp/modules/core/3rdparty
+   '';
+   mvnParameters = "-pl !packaging";
+-  mvnHash = "sha256-0qsKUMV9M0ZaddR5ust8VikSrsutdxVNNezKqR+F/6M=";
++  mvnHash = "sha256-FD4g0Mshz39N1h8MDAk907PhF5TguWTZ7AXKECHuhzQ=";
  
    nativeBuildInputs = [ makeWrapper ];
+ 

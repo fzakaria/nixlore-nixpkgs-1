@@ -1,15 +1,18 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildFHSEnv: Add capability support
-Date: Wed, 03 Jul 2024 02:35:54 +0000
-Message-ID: <309906.closed.1719974154@nixpkgs.nixlore.dev>
-In-Reply-To: <309906@nixpkgs.nixlore.dev>
-References: <309906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hdf5: 1.14.3 -> 1.14.4.3
+Date: Wed, 03 Jul 2024 06:42:36 +0000
+Message-ID: <309595.c2205210190@nixpkgs.nixlore.dev>
+In-Reply-To: <309595@nixpkgs.nixlore.dev>
+References: <309595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309906
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309595#issuecomment-2205210190
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+FYI, this or something else recent broke x86_64-darwin build (only that one, I think)
+https://hydra.nixos.org/build/264567971
+
+/cc staging-next #322145 (report says it blocks 375 builds)

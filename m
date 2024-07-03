@@ -1,33 +1,24 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/gdm: Fix fingerprint auth rules
-Date: Wed, 03 Jul 2024 14:54:39 +0000
-Message-ID: <324347.rc1664337154@nixpkgs.nixlore.dev>
-In-Reply-To: <324347.patch.af0cdb44a001@nixpkgs.nixlore.dev>
-References: <324347@nixpkgs.nixlore.dev> <324347.patch.af0cdb44a001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages_6: fix builds by using python311
+Date: Wed, 03 Jul 2024 14:54:41 +0000
+Message-ID: <324235.rc1664337263@nixpkgs.nixlore.dev>
+In-Reply-To: <324235.rc1664096146@nixpkgs.nixlore.dev>
+References: <324235@nixpkgs.nixlore.dev> <324235.rc1664096146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324347#discussion_r1664337154
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324235#discussion_r1664337263
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
-> @@ -321,21 +322,31 @@ in
-> [...]
-> -        auth       optional                    pam_permit.so
->          auth       required                    pam_env.so
->          auth       [success=ok default=1]      ${pkgs.gnome.gdm}/lib/security/pam_gdm.so
-> +        ${lib.optionalString
-> +          pamCfg.gdm-fingerprint.enableGnomeKeyring
-> +          "auth       optional                    ${pkgs.gnome-keyring}/lib/security/pam_gnome_keyring.so"}
-> +        # So that pam_gdm has something to skip over in the default branch when gnome-keyring is disabled.
-> +        auth       optional                    pam_permit.so
+> diff --git a/pkgs/development/rocm-modules/6/default.nix b/pkgs/development/rocm-modules/6/default.nix
+> @@ -4,7 +4,7 @@
+>  , symlinkJoin
+>  , fetchFromGitHub
+>  , cudaPackages
+> -, python3Packages
 
-```suggestion
-        ${if pamCfg.gdm-fingerprint.enableGnomeKeyring then
-          "auth       optional                    ${pkgs.gnome-keyring}/lib/security/pam_gnome_keyring.so" else
-          # So that pam_gdm has something to skip over in the default branch when gnome-keyring is disabled.
-          "auth       optional                    pam_permit.so"}
-```
-So that the `pam_permit.so` line is only included when it needs to be.
+> I would recommend to overwrite python3Packages with python311Packages in this file, instead of every other file.
+
+I was thinking about it, but it turned out to be a bit harder then running a `sed` command, because there is no `newScope` in this file.. I'm open to suggestions though.

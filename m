@@ -1,39 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_08/15]_gnome-online-accounts:_3.50.2_=E2=86=92_3.50.3?=
-Date: Wed, 03 Jul 2024 13:39:51 +0000
-Message-ID: <324341.patch.346519c003b2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_09/15]_orca:_46.1_=E2=86=92_46.2?=
+Date: Wed, 03 Jul 2024 13:39:52 +0000
+Message-ID: <324341.patch.7cb770e70bf9@nixpkgs.nixlore.dev>
 In-Reply-To: <324341@nixpkgs.nixlore.dev>
 References: <324341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324341/commits/346519c003b2c52965d2fec6f36fffbc2dbf059e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324341/commits/7cb770e70bf9e89466cc46c487cd79305a98176f
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-online-accounts/-/compare/3.50.2...3.50.3
+https://gitlab.gnome.org/GNOME/orca/-/compare/ORCA_46_1...ORCA_46_2
 ---
- pkgs/development/libraries/gnome-online-accounts/default.nix | 4 ++--
+ pkgs/by-name/or/orca/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gnome-online-accounts/default.nix b/pkgs/development/libraries/gnome-online-accounts/default.nix
-index 43ce34ec2ed4..4b5df003dcf7 100644
---- a/pkgs/development/libraries/gnome-online-accounts/default.nix
-+++ b/pkgs/development/libraries/gnome-online-accounts/default.nix
-@@ -31,13 +31,13 @@
+diff --git a/pkgs/by-name/or/orca/package.nix b/pkgs/by-name/or/orca/package.nix
+index edc89bbaf2ba..026b7fdbf0b6 100644
+--- a/pkgs/by-name/or/orca/package.nix
++++ b/pkgs/by-name/or/orca/package.nix
+@@ -28,13 +28,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-online-accounts";
--  version = "3.50.2";
-+  version = "3.50.3";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "orca";
+-  version = "46.1";
++  version = "46.2";
  
-   outputs = [ "out" "dev" ] ++ lib.optionals enableBackend [ "man" "devdoc" ];
+   format = "other";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-online-accounts/${lib.versions.majorMinor finalAttrs.version}/gnome-online-accounts-${finalAttrs.version}.tar.xz";
--    hash = "sha256-3xatl10TnGv8TrsuyLuDJyl6eR7yvwuXfHgHavX6qY4=";
-+    hash = "sha256-5xSmfRccVxRDYet07oKhexXQqCIo/xiM+ScE9WJsopQ=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-z2deNQwYrA+ilDbGVZ0dqXX3///vqAjr5HbY+enRERQ=";
++    hash = "sha256-j2MpmxpPnDCFfCKfapzhbyxD6u6pD7+QkxTKi7c+/V4=";
    };
  
-   mesonFlags = [
+   patches = [

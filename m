@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "dezren39" <dezren39@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ticktick: 2.0.20 -> 2.0.30
-Date: Wed, 03 Jul 2024 04:59:06 +0000
-Message-ID: <322798.c2205102580@nixpkgs.nixlore.dev>
-In-Reply-To: <322798@nixpkgs.nixlore.dev>
-References: <322798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wrangler: init at 3.62.0
+Date: Wed, 03 Jul 2024 05:02:37 +0000
+Message-ID: <322573.rc1663489285@nixpkgs.nixlore.dev>
+In-Reply-To: <322573.patch.5c5b65579976@nixpkgs.nixlore.dev>
+References: <322573@nixpkgs.nixlore.dev> <322573.patch.5c5b65579976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322798#issuecomment-2205102580
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322573#discussion_r1663489285
+X-GitHub-Login: dezren39
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build ticktick
+> diff --git a/pkgs/by-name/wr/wrangler/package.nix b/pkgs/by-name/wr/wrangler/package.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    nodejs
+> +    pnpm_9.configHook
+> +  ];
+> +
+> +  pnpmDeps = pnpm_9.fetchDeps {
+> +    inherit (finalAttrs) pname version src;
+> +    hash = "sha256-aTTaiGXm1WYwmy+ljUC9yO3qtvN20SA+24T83dWYrI0=";
+
+how do you determine the pnpmDeps hash?

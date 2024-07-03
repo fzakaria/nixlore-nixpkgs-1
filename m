@@ -1,16 +1,15 @@
-From: "typetetris" <typetetris@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] procps: 3.3.17 -> 4.0.4
-Date: Tue, 02 Jul 2024 17:05:10 +0000
-Message-ID: <298505.c2203858130@nixpkgs.nixlore.dev>
-In-Reply-To: <298505@nixpkgs.nixlore.dev>
-References: <298505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osgqt: init at 3.5.7
+Date: Wed, 03 Jul 2024 10:04:30 +0000
+Message-ID: <298326.c2205644184@nixpkgs.nixlore.dev>
+In-Reply-To: <298326@nixpkgs.nixlore.dev>
+References: <298326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298505#issuecomment-2203858130
-X-GitHub-Login: typetetris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298326#issuecomment-2205644184
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you don't want to add yourself as maintainer, we should open a ticket about procps being unmaintained, if somebody really merges this PR.
-My machine is still compiling, had to abort and restart several times and twiddle with `max-jobs` and `cores` so it doesn't swap ...
+moved to #324018

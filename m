@@ -1,19 +1,21 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-gadget: 0.29.0 -> 0.30.0
-Date: Wed, 03 Jul 2024 11:43:32 +0000
-Message-ID: <323825.c2205881967@nixpkgs.nixlore.dev>
-In-Reply-To: <323825@nixpkgs.nixlore.dev>
-References: <323825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Regression test for libvirt NSS modules
+Date: Wed, 03 Jul 2024 11:58:15 +0000
+Message-ID: <323728.r2156252085@nixpkgs.nixlore.dev>
+In-Reply-To: <323728@nixpkgs.nixlore.dev>
+References: <323728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323825#issuecomment-2205881967
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323728#pullrequestreview-2156252085
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 323825` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Tested this PR, both cherry-picked into master and hard-reset to the PR branch. Both succeed (on aarch64-linux).
 
-- kubectl-gadget
+Let's get this in!
+
+Reviewed-by: flokli <flokli@users.noreply.github.com>

@@ -1,23 +1,35 @@
-From: "quodlibetor" <quodlibetor@users.noreply.github.com>
+From: "Brandon W Maister" <quodlibetor@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] git-instafix: add quodlibetor as maintainer
-Date: Wed, 03 Jul 2024 20:43:25 +0000
-Message-ID: <324405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add quodlibetor
+Date: Wed, 03 Jul 2024 20:43:26 +0000
+Message-ID: <324405.patch.f250a75bedf9@nixpkgs.nixlore.dev>
+In-Reply-To: <324405@nixpkgs.nixlore.dev>
+References: <324405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324405/commits/f250a75bedf9f82162f2940687fe2351673c4e73
 X-GitHub-Login: quodlibetor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I write git-instafix and I want to be added to the reviewers list when it gets updated in nixpkgs.
-
-## Things done
-
-No changes or testing except adding myself as a maintainer.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/324405
-base-commit: 16e401f01842c5bb2499e78c1fe227f939c0c474
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b9fe6d429ba9..f8e9fa807718 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -16479,6 +16479,12 @@
+     githubId = 39039420;
+     name = "Quinn Dougherty";
+   };
++  quodlibetor = {
++    email = "quodlibetor@gmail.com";
++    github = "quodlibetor";
++    githubId = 277161;
++    name = "Brandon W Maister";
++  };
+   qusic = {
+     email = "qusicx@gmail.com";
+     github = "Qusic";

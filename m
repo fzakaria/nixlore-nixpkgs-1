@@ -1,81 +1,31 @@
 From: "arielhernandezmusa" <arielhernandezmusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] nixos/envision: init module
-Date: Wed, 03 Jul 2024 13:14:34 +0000
-Message-ID: <324337.patch.240405b5c0c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] nixos/doc/rl-2411: Document programs.envision
+Date: Wed, 03 Jul 2024 13:14:35 +0000
+Message-ID: <324337.patch.a98fc480e622@nixpkgs.nixlore.dev>
 In-Reply-To: <324337@nixpkgs.nixlore.dev>
 References: <324337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/240405b5c0c73eeafb8442417cb6e3139dac65c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/a98fc480e622a9cec10ff7fce30c2aaec9831276
 X-GitHub-Login: arielhernandezmusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix       |  1 +
- nixos/modules/programs/envision.nix | 43 +++++++++++++++++++++++++++++
- 2 files changed, 44 insertions(+)
- create mode 100644 nixos/modules/programs/envision.nix
+ nixos/doc/manual/release-notes/rl-2411.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index b4c9faeef29e..868943512810 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -180,6 +180,7 @@
-   ./programs/dublin-traceroute.nix
-   ./programs/ecryptfs.nix
-   ./programs/environment.nix
-+  ./programs/envision.nix
-   ./programs/evince.nix
-   ./programs/extra-container.nix
-   ./programs/fcast-receiver.nix
-diff --git a/nixos/modules/programs/envision.nix b/nixos/modules/programs/envision.nix
-new file mode 100644
-index 000000000000..8849420a6b5f
---- /dev/null
-+++ b/nixos/modules/programs/envision.nix
-@@ -0,0 +1,43 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 02483c66ae3f..54c281b0670b 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -24,6 +24,8 @@
+ 
+ - [wg-access-server](https://github.com/freifunkMUC/wg-access-server/), an all-in-one WireGuard VPN solution with a web ui for connecting devices. Available at [services.wg-access-server](#opt-services.wg-access-server.enable).
+ 
++- [Envision](https://gitlab.com/gabmus/envision), a UI for building, configuring and running Monado, the open source OpenXR runtime. Available as [programs.envision](#opt-programs.envision.enable).
 +
-+let
-+  cfg = config.programs.envision;
-+in
-+{
-+
-+  options = {
-+    programs.envision = {
-+      enable = lib.mkEnableOption "envision";
-+
-+      package = lib.mkPackageOption pkgs "envision" {};
-+
-+      openFirewall = lib.mkEnableOption "the default ports in the firewall for the WiVRn server" // {
-+        default = true;
-+      };
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    services.avahi = {
-+      enable = true;
-+      publish = {
-+        enable = true;
-+        userServices = true;
-+      };
-+    };
-+
-+    environment.systemPackages = [ cfg.package ];
-+
-+    networking.firewall = lib.mkIf cfg.openFirewall {
-+      allowedTCPPorts = [ 9757 ];
-+      allowedUDPPorts = [ 9757 ];
-+    };
-+  };
-+
-+  meta.maintainers = pkgs.envision.meta.maintainers;
-+}
+ - [Playerctld](https://github.com/altdesktop/playerctl), a daemon to track media player activity. Available as [services.playerctld](option.html#opt-services.playerctld).
+ 
+ ## Backward Incompatibilities {#sec-release-24.11-incompatibilities}

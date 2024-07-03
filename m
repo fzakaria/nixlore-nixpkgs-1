@@ -1,49 +1,36 @@
-From: "LilleAila" <LilleAila@users.noreply.github.com>
+From: "LilleAila" <olai.solsvik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] geogebra6: enable wayland when NIXOS_OZONE_WL=1
-Date: Wed, 03 Jul 2024 11:29:50 +0000
-Message-ID: <324314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add LilleAila
+Date: Wed, 03 Jul 2024 11:29:51 +0000
+Message-ID: <324314.patch.2137ecc63e93@nixpkgs.nixlore.dev>
+In-Reply-To: <324314@nixpkgs.nixlore.dev>
+References: <324314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324314/commits/2137ecc63e9312e8323d8ec840f57b90c6036b2d
 X-GitHub-Login: LilleAila
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I have enabled the `--ozone-platform-hint=auto` and `--enable-features=WaylandWindowDecorations` flags to the resulting package when `NIXOS_OZONE_WL=1`. Also formatted the file using `nixfmt-rfc-style`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324314
-base-commit: 2bdf0bdcfb9c31d52be77b4bf8842d41bc271506
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c22ecbdce8cf..f3bd5bb21c90 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11448,6 +11448,13 @@
+     githubId = 101508537;
+     name = "Yuchen He";
+   };
++  LilleAila = {
++    name = "Olai";
++    email = "olai@olai.dev";
++    github = "LilleAila";
++    githubId = 67327023;
++    keys = [ { fingerprint = "8185 29F9 BB4C 33F0 69BB  9782 D1AC CDCF 2B9B 9799"; } ];
++  };
+   lillycham = {
+     email = "lillycat332@gmail.com";
+     github = "lillycat332";

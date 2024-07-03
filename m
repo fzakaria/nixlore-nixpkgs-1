@@ -1,48 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/67] python312Packages.asteval: 0.9.33 -> 1.0.0
-Date: Wed, 03 Jul 2024 13:32:45 +0000
-Message-ID: <324339.patch.8b9af965417f@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/67] checkov: 3.2.164 -> 3.2.168
+Date: Wed, 03 Jul 2024 13:32:46 +0000
+Message-ID: <324339.patch.9c7da0923081@nixpkgs.nixlore.dev>
 In-Reply-To: <324339@nixpkgs.nixlore.dev>
 References: <324339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324339/commits/8b9af965417f4f7e6ee41007c5c268e5aeb56437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324339/commits/9c7da092308186da79646e81aee24159b32ecbdf
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/lmfit/asteval/releases/tag/1.0.0
----
- pkgs/development/python-modules/asteval/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/3.2.164...3.2.168
 
-diff --git a/pkgs/development/python-modules/asteval/default.nix b/pkgs/development/python-modules/asteval/default.nix
-index e9eed2ac38e0..097a85098883 100644
---- a/pkgs/development/python-modules/asteval/default.nix
-+++ b/pkgs/development/python-modules/asteval/default.nix
-@@ -9,7 +9,7 @@
+Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.2.168
+---
+ pkgs/development/tools/analysis/checkov/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
+index aa5253562138..94ef1e5592fb 100644
+--- a/pkgs/development/tools/analysis/checkov/default.nix
++++ b/pkgs/development/tools/analysis/checkov/default.nix
+@@ -6,14 +6,14 @@
  
- buildPythonPackage rec {
-   pname = "asteval";
--  version = "0.9.33";
-+  version = "1.0.0";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "checkov";
+-  version = "3.2.164";
++  version = "3.2.168";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -18,12 +18,12 @@ buildPythonPackage rec {
-     owner = "lmfit";
-     repo = "asteval";
+   src = fetchFromGitHub {
+     owner = "bridgecrewio";
+     repo = "checkov";
      rev = "refs/tags/${version}";
--    hash = "sha256-j07HH84cn2AA5DyMcM7sXiBubCjZP67RJXVcErMPyBk=";
-+    hash = "sha256-2Oj/3tMDC5s4OouSarAJo3TCwBOCY3DYjAZk3TcV9CQ=";
+-    hash = "sha256-/QqrlNTO9/E/MGc0Zhv8MoV1uBGN3aC013mrugbHjxE=";
++    hash = "sha256-hyOnYXk88btH9SdEoBQovZxJqEfy5yClakGyua/Px80=";
    };
  
-   postPatch = ''
--    substituteInPlace setup.cfg \
--      --replace-fail " --cov=asteval --cov-report xml" ""
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "--cov=asteval --cov-report html" ""
-   '';
- 
-   build-system = [ setuptools-scm ];
+   patches = [ ./flake8-compat-5.x.patch ];

@@ -1,52 +1,165 @@
-From: "RafaelKr" <RafaelKr@users.noreply.github.com>
+From: "Rafael Kraut" <14234815+RafaelKr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] mailpit: implement `passthru.updateScript`
-Date: Wed, 03 Jul 2024 10:58:06 +0000
-Message-ID: <324302@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mailpit: implement passthru.updateScript
+Date: Wed, 03 Jul 2024 10:58:07 +0000
+Message-ID: <324302.patch.d2379e6fbc7e@nixpkgs.nixlore.dev>
+In-Reply-To: <324302@nixpkgs.nixlore.dev>
+References: <324302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324302/commits/d2379e6fbc7e6141780438e9e393684821cc5201
 X-GitHub-Login: RafaelKr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Supersedes #324026 with the following improvements:
-- Remove the leading `v` from the version number
-- Correctly indent `versions.nix`
-- Don't update the version with this PR yet, only implement the update script. Let's wait for @r-ryantm bot to create the PR to ensure it's also working in the real context. (Of course I tested it locally with `nix-shell maintainers/scripts/update.nix --argstr package mailpit --argstr commit true`)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/mail/mailpit/default.nix  | 15 ++++--
+ pkgs/servers/mail/mailpit/update.sh    | 73 ++++++++++++++++++++++++++
+ pkgs/servers/mail/mailpit/versions.nix |  6 +++
+ 3 files changed, 90 insertions(+), 4 deletions(-)
+ create mode 100755 pkgs/servers/mail/mailpit/update.sh
+ create mode 100644 pkgs/servers/mail/mailpit/versions.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324302
-base-commit: b67f16cfbf2df79bff3a2cdf16a16743b3e67fe8
+diff --git a/pkgs/servers/mail/mailpit/default.nix b/pkgs/servers/mail/mailpit/default.nix
+index 273489107580..d06c3d874a38 100644
+--- a/pkgs/servers/mail/mailpit/default.nix
++++ b/pkgs/servers/mail/mailpit/default.nix
+@@ -12,13 +12,15 @@
+ }:
+ 
+ let
+-  version = "1.15.1";
++  versions = import ./versions.nix;
++
++  version = versions.version;
+ 
+   src = fetchFromGitHub {
+     owner = "axllent";
+     repo = "mailpit";
+     rev = "v${version}";
+-    hash = "sha256-5QEn4sEZgtoFrVonZsAtvzhEkxYGDEWwhJOxqwWQJTk=";
++    hash = versions.hash;
+   };
+ 
+   # Separate derivation, because if we mix this in buildGoModule, the separate
+@@ -30,7 +32,7 @@ let
+ 
+     npmDeps = fetchNpmDeps {
+       inherit src;
+-      hash = "sha256-5F68ia2V8mw4iPAjSoz0b8z1lplWtAg98BgDXYOmMKs=";
++      hash = versions.npmDepsHash;
+     };
+ 
+     env = lib.optionalAttrs (stdenv.isDarwin && stdenv.isx86_64) {
+@@ -56,7 +58,7 @@ buildGoModule {
+   pname = "mailpit";
+   inherit src version;
+ 
+-  vendorHash = "sha256-e2mlOwGDU5NlKZSstHMdTidSfhNeeY6cBgtW+W9nwV8=";
++  vendorHash = versions.vendorHash;
+ 
+   CGO_ENABLED = 0;
+ 
+@@ -71,6 +73,11 @@ buildGoModule {
+     command = "mailpit version";
+   };
+ 
++  passthru.updateScript = {
++    supportedFeatures = [ "commit" ];
++    command = ./update.sh;
++  };
++
+   meta = with lib; {
+     description = "Email and SMTP testing tool with API for developers";
+     homepage = "https://github.com/axllent/mailpit";
+diff --git a/pkgs/servers/mail/mailpit/update.sh b/pkgs/servers/mail/mailpit/update.sh
+new file mode 100755
+index 000000000000..78df16834a60
+--- /dev/null
++++ b/pkgs/servers/mail/mailpit/update.sh
+@@ -0,0 +1,73 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p nix coreutils curl jq nix-prefetch-git prefetch-npm-deps
++
++set -x -euo pipefail
++
++OWNER=axllent
++REPO=mailpit
++
++TARGET_TAG="$(curl https://api.github.com/repos/$OWNER/$REPO/releases/latest | jq -r '.tag_name')"
++TARGET_VERSION="$(echo "$TARGET_TAG" | sed -e 's/^v//')"
++
++if [[ "$UPDATE_NIX_OLD_VERSION" == "$TARGET_VERSION" ]]; then
++    # mailpit is up-to-date
++    if [[ -n "$UPDATE_NIX_ATTR_PATH" ]]; then
++        echo "[{}]";
++    fi
++
++    exit 0
++fi
++
++extractVendorHash() {
++    original="${1?original hash missing}"
++    result="$(nix-build -A mailpit.goModules 2>&1 | tail -n3 | grep 'got:' | cut -d: -f2- | xargs echo || true)"
++    [ -z "$result" ] && { echo "$original"; } || { echo "$result"; }
++}
++
++TMP="$(mktemp -d)"
++trap 'rm -rf "$TMP"' exit
++
++NIXPKGS_MAILPIT_PATH=$(cd $(dirname ${BASH_SOURCE[0]}); pwd -P)/
++VERSIONS_NIX="$NIXPKGS_MAILPIT_PATH/versions.nix"
++
++PREFETCH_JSON=$TMP/prefetch.json
++nix-prefetch-git --rev "$TARGET_TAG" --url https://github.com/$OWNER/$REPO > "$PREFETCH_JSON"
++PREFETCH_HASH="$(jq '.hash' -r < "$PREFETCH_JSON")"
++PREFETCH_PATH="$(jq '.path' -r < "$PREFETCH_JSON")"
++NPM_DEPS_HASH="$(prefetch-npm-deps $PREFETCH_PATH/package-lock.json)"
++
++FAKE_HASH="sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
++
++cat > $VERSIONS_NIX <<-EOF
++{
++  version = "$TARGET_VERSION";
++  hash = "$PREFETCH_HASH";
++  npmDepsHash = "$NPM_DEPS_HASH";
++  vendorHash = "$FAKE_HASH";
++}
++EOF
++
++GO_HASH="$(nix-instantiate --eval -A mailpit.vendorHash | tr -d '"')"
++VENDOR_HASH=$(extractVendorHash "$GO_HASH")
++
++cat > $VERSIONS_NIX <<-EOF
++{
++  version = "$TARGET_VERSION";
++  hash = "$PREFETCH_HASH";
++  npmDepsHash = "$NPM_DEPS_HASH";
++  vendorHash = "$VENDOR_HASH";
++}
++EOF
++
++if [[ -z "$UPDATE_NIX_ATTR_PATH" ]]; then
++    exit 0
++fi
++
++cat <<-EOF
++[{
++  "attrPath": "$UPDATE_NIX_ATTR_PATH",
++  "oldVersion": "$UPDATE_NIX_OLD_VERSION",
++  "newVersion": "$TARGET_VERSION",
++  "files": ["$VERSIONS_NIX"]
++}]
++EOF
+diff --git a/pkgs/servers/mail/mailpit/versions.nix b/pkgs/servers/mail/mailpit/versions.nix
+new file mode 100644
+index 000000000000..f0348307b0c2
+--- /dev/null
++++ b/pkgs/servers/mail/mailpit/versions.nix
+@@ -0,0 +1,6 @@
++{
++  version = "1.15.1";
++  hash = "sha256-5QEn4sEZgtoFrVonZsAtvzhEkxYGDEWwhJOxqwWQJTk=";
++  npmDepsHash = "sha256-5QEn4sEZgtoFrVonZsAtvzhEkxYGDEWwhJOxqwWQJTk=";
++  vendorHash = "sha256-e2mlOwGDU5NlKZSstHMdTidSfhNeeY6cBgtW+W9nwV8=";
++}

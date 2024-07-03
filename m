@@ -1,16 +1,26 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Switch from `mkYarnPackage` to `yarn{Config,Build}Hook`.
-Date: Wed, 03 Jul 2024 08:24:06 +0000
-Message-ID: <324246.c2205399522@nixpkgs.nixlore.dev>
-In-Reply-To: <324246@nixpkgs.nixlore.dev>
-References: <324246@nixpkgs.nixlore.dev>
+Subject: Re: Second monitor stops working after nvidia update
+Date: Wed, 03 Jul 2024 08:24:24 +0000
+Message-ID: <324252.c2205400075@nixpkgs.nixlore.dev>
+In-Reply-To: <324252@nixpkgs.nixlore.dev>
+References: <324252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324246#issuecomment-2205399522
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324252#issuecomment-2205400075
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for all your work @doronbehar !
-I looked through your examples. AFAI can see I could rely on my update script and build script as it is now and not use the newly introduced hooks and everything should continue to work fine. I don't use `mkYarnPackage` anyway. However I will look into it if there is a way to use the hooks and maybe get rid of the packaged `yarn.lock` file in the future!
+> > Possibly related issue:
+> > 
+> > * [Nvidia disable Open GPU doesn't seem to work on latest Nvidia package (555.58) #323886](https://github.com/NixOS/nixpkgs/issues/323886)
+> 
+> You can try adding `nvidia.NVreg_EnableGpuFirmware=0` to your `kernel.kernelParams` to disable the GSP firmware.
+
+Same issue, I tried this:
+```nix
+  kernel.kernelParams = [
+    "nvidia.NVreg_EnableGpuFirmware=0"
+  ];
+```

@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "davisrichard437" <davisrichard437@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.emoji: 2.10.1 -> 2.11.1
-Date: Wed, 03 Jul 2024 13:42:45 +0000
-Message-ID: <311351.closed.1720014165@nixpkgs.nixlore.dev>
-In-Reply-To: <311351@nixpkgs.nixlore.dev>
-References: <311351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.abjad: fix build
+Date: Wed, 03 Jul 2024 14:16:36 +0000
+Message-ID: <311252.rc1664270794@nixpkgs.nixlore.dev>
+In-Reply-To: <311252.rc1661593680@nixpkgs.nixlore.dev>
+References: <311252@nixpkgs.nixlore.dev> <311252.rc1661593680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311351
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311252#discussion_r1664270794
+X-GitHub-Login: davisrichard437
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/abjad/default.nix b/pkgs/development/python-modules/abjad/default.nix
+> @@ -1,13 +1,13 @@
+> [...]
+> +, fetchPypi
+> +, ply
+> +, roman
+> +, uqbar
+> +, pythonOlder
+> +, pytestCheckHook
+> +, lilypond
+> +, typing-extensions
+
+All done!

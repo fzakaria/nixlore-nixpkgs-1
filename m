@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] opera: 110.0.5130.49 -> 111.0.5168.43
-Date: Wed, 03 Jul 2024 08:59:28 +0000
-Message-ID: <324162.merged.1719997168@nixpkgs.nixlore.dev>
-In-Reply-To: <324162@nixpkgs.nixlore.dev>
-References: <324162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptsetup: 2.7.1 -> 2.7.3
+Date: Wed, 03 Jul 2024 09:01:24 +0000
+Message-ID: <324189.c2205475630@nixpkgs.nixlore.dev>
+In-Reply-To: <324189@nixpkgs.nixlore.dev>
+References: <324189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324162
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324189#issuecomment-2205475630
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as b18ed9f675dd43b316089a807f2335ee454aa480.
+You should target staging, not master. I think this was already merged, but is pending a staging rebuild.

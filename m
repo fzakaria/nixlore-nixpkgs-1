@@ -1,31 +1,51 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/gdm: Fix fingerprint auth rules
-Date: Wed, 03 Jul 2024 18:45:30 +0000
-Message-ID: <324347.rc1664610211@nixpkgs.nixlore.dev>
-In-Reply-To: <324347.rc1664337154@nixpkgs.nixlore.dev>
-References: <324347@nixpkgs.nixlore.dev> <324347.rc1664337154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [24.05] python3Packages.astropy: apply patch removing the usage of polyfill.io
+Date: Wed, 03 Jul 2024 18:45:50 +0000
+Message-ID: <324392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324347#discussion_r1664610211
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324392
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
-> @@ -321,21 +322,31 @@ in
-> [...]
-> -        auth       optional                    pam_permit.so
->          auth       required                    pam_env.so
->          auth       [success=ok default=1]      ${pkgs.gnome.gdm}/lib/security/pam_gdm.so
-> +        ${lib.optionalString
-> +          pamCfg.gdm-fingerprint.enableGnomeKeyring
-> +          "auth       optional                    ${pkgs.gnome-keyring}/lib/security/pam_gnome_keyring.so"}
-> +        # So that pam_gdm has something to skip over in the default branch when gnome-keyring is disabled.
-> +        auth       optional                    pam_permit.so
+## Description of changes
 
-Hmm, I am split on whether that is easier to read. But it gave me an idea – I wonder if it would make sense to remove the `pam_permit.so` altogether and use something like the following control for `pam_gdm.so`:
+`cdn.polyfill.io` is now considered to be a bad actor.
 
-```nix
-${if pamCfg.gdm-fingerprint.enableGnomeKeyring then "[success=ok default=1]" else "optional"}
-```
+https://sansec.io/research/polyfill-supply-chain-attack
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux (the test suite does not seem to like me but that does not seem to be new)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324392
+base-commit: 2ccc79cca053f714e9462f356fe80ba3469ab50b

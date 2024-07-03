@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_protonmail-desktop_1.03_=E2=86=92_1.04?=
-Date: Wed, 03 Jul 2024 14:12:48 +0000
-Message-ID: <324342.c2206227078@nixpkgs.nixlore.dev>
-In-Reply-To: <324342@nixpkgs.nixlore.dev>
-References: <324342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: Add lyndeno
+Date: Wed, 03 Jul 2024 14:15:18 +0000
+Message-ID: <324089.r2156581073@nixpkgs.nixlore.dev>
+In-Reply-To: <324089@nixpkgs.nixlore.dev>
+References: <324089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324342#issuecomment-2206227078
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324089#pullrequestreview-2156581073
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How do I generate that string?
+Approved.
 
-Make hash empty and then run `nix-build`.
+Reviewed-by: 4evy <4evy@users.noreply.github.com>

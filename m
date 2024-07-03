@@ -1,41 +1,74 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/36] python312Packages.pyrisco: 0.6.3 -> 0.6.4
-Date: Wed, 03 Jul 2024 19:24:20 +0000
-Message-ID: <324398.patch.076db0ab8250@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/36] python312Packages.python-kasa: 0.6.2.1 -> 0.7.0.2
+Date: Wed, 03 Jul 2024 19:24:21 +0000
+Message-ID: <324398.patch.b9ebc70b93c7@nixpkgs.nixlore.dev>
 In-Reply-To: <324398@nixpkgs.nixlore.dev>
 References: <324398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324398/commits/076db0ab8250b55820fbb6f1fb2c308360211807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324398/commits/b9ebc70b93c7bcc81000d2214768079225e9224a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/OnFreund/pyrisco/releases/tag/v0.6.4
+https://github.com/python-kasa/python-kasa/blob/0.7.0.2/CHANGELOG.md
 ---
- pkgs/development/python-modules/pyrisco/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/python-kasa/default.nix           | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyrisco/default.nix b/pkgs/development/python-modules/pyrisco/default.nix
-index f01ff7b0f2e4..faec26a7fe31 100644
---- a/pkgs/development/python-modules/pyrisco/default.nix
-+++ b/pkgs/development/python-modules/pyrisco/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/python-kasa/default.nix b/pkgs/development/python-modules/python-kasa/default.nix
+index 1ccae8b44d0e..b5844b0874d1 100644
+--- a/pkgs/development/python-modules/python-kasa/default.nix
++++ b/pkgs/development/python-modules/python-kasa/default.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   aiohttp,
+-  anyio,
+   async-timeout,
+   asyncclick,
+   buildPythonPackage,
+@@ -12,6 +11,7 @@
+   poetry-core,
+   pydantic,
+   pytest-asyncio,
++  pytest-freezer,
+   pytest-mock,
+   pytestCheckHook,
+   pythonOlder,
+@@ -20,7 +20,7 @@
  
  buildPythonPackage rec {
-   pname = "pyrisco";
--  version = "0.6.3";
-+  version = "0.6.4";
+   pname = "python-kasa";
+-  version = "0.6.2.1";
++  version = "0.7.0.2";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "OnFreund";
-     repo = "pyrisco";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-E/KVQSoyJWJJ+UFtu3SzJDfXu2cj7A0puYgcUxrHKRo=";
-+    hash = "sha256-Xd6m7P/9ZB0tY6io59kCr8n4H8PXMO3nyMRmm8rpgJs=";
+   disabled = pythonOlder "3.8";
+@@ -29,14 +29,13 @@ buildPythonPackage rec {
+     owner = "python-kasa";
+     repo = "python-kasa";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-iCqJY3qkA3ZVXTCfxvQoaZsaqGui8PwKGAmLXKZgLJs=";
++    hash = "sha256-Ah2SmKHinpjPMNl1cn2I5FouxhVvg56tg70dOM7C444=";
    };
  
-   build-system = [ setuptools ];
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     aiohttp
+-    anyio
+     async-timeout
+     asyncclick
+     cryptography
+@@ -45,6 +44,7 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     pytest-asyncio
++    pytest-freezer
+     pytest-mock
+     pytestCheckHook
+     voluptuous

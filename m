@@ -1,15 +1,15 @@
-From: "abysssol" <abysssol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nodePackages.ollama: init at 0.5.0
-Date: Wed, 03 Jul 2024 09:36:03 +0000
-Message-ID: <298676.c2205574454@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jul 2024 09:37:25 +0000
+Message-ID: <298676.c2205576973@nixpkgs.nixlore.dev>
 In-Reply-To: <298676@nixpkgs.nixlore.dev>
 References: <298676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298676#issuecomment-2205574454
-X-GitHub-Login: abysssol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298676#issuecomment-2205576973
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the status of this pr? Are there any remaining blockers? From what I can see, it looks ready to merge.
+We don't want to add new packages to nodePackages and it should be packaged separately. You seem to care for this PR. Could you open a PR for that?

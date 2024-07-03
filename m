@@ -1,52 +1,34 @@
 From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] nixos/graylog: Added more test gates
-Date: Wed, 03 Jul 2024 13:15:24 +0000
-Message-ID: <324337.patch.4d3d1c66c16f@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] nixos/graylog: Increased disk size, fixes preflight check:
+Date: Wed, 03 Jul 2024 13:15:25 +0000
+Message-ID: <324337.patch.c44aea398d27@nixpkgs.nixlore.dev>
 In-Reply-To: <324337@nixpkgs.nixlore.dev>
 References: <324337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/4d3d1c66c16f68de6277452afb1794cc58525177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/c44aea398d27249e810f4bdb2d096452fa29d1fa
 X-GitHub-Login: arielhernandezmusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Preflight check failed with error: Journal directory
+</var/lib/graylog/data/journal> has not enough free space (3412 MB) available.
+You need to provide additional 1707 MB to contain 'message_journal_max_size = 5120 MB'
 ---
- nixos/tests/graylog.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ nixos/tests/graylog.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/tests/graylog.nix b/nixos/tests/graylog.nix
-index 3f7cc3a91439..cb9e5f8c7ffb 100644
+index cb9e5f8c7ffb..9d19dcf028eb 100644
 --- a/nixos/tests/graylog.nix
 +++ b/nixos/tests/graylog.nix
-@@ -65,9 +65,18 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
-   in ''
-     machine.start()
-     machine.wait_for_unit("graylog.service")
-+
-+    machine.wait_until_succeeds(
-+      "journalctl -o cat -u graylog.service | grep 'Started REST API at <127.0.0.1:9000>'"
-+    )
-+
-     machine.wait_for_open_port(9000)
-     machine.succeed("curl -sSfL http://127.0.0.1:9000/")
+@@ -4,7 +4,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
  
-+    machine.wait_until_succeeds(
-+      "journalctl -o cat -u graylog.service | grep 'Graylog server up and running'"
-+    )
-+
-     session = machine.succeed(
-         "curl -X POST "
-         + "-sSfL http://127.0.0.1:9000/api/system/sessions "
-@@ -87,6 +96,10 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
-         + "-H 'x-requested-by: cli' "
-     )
+   nodes.machine = { pkgs, ... }: {
+     virtualisation.memorySize = 4096;
+-    virtualisation.diskSize = 4096;
++    virtualisation.diskSize = 1024 * 6;
  
-+    machine.wait_until_succeeds(
-+      "journalctl -o cat -u graylog.service | grep -E 'Input \[GELF UDP/Demo/[[:alnum:]]{24}\] is now RUNNING'"
-+    )
-+
-     machine.wait_until_succeeds(
-         "test \"$(curl -sSfL 'http://127.0.0.1:9000/api/cluster/inputstates' "
-         + f"-u {session}:session "
+     services.mongodb.enable = true;
+     services.elasticsearch.enable = true;

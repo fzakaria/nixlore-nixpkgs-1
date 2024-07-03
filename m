@@ -1,15 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-gtk: fix inconsistent theme name
-Date: Wed, 03 Jul 2024 09:40:04 +0000
-Message-ID: <324265.c2205582203@nixpkgs.nixlore.dev>
-In-Reply-To: <324265@nixpkgs.nixlore.dev>
-References: <324265@nixpkgs.nixlore.dev>
+Subject: Re: `thinkfan` fails to run
+Date: Wed, 03 Jul 2024 09:46:40 +0000
+Message-ID: <324253.c2205594723@nixpkgs.nixlore.dev>
+In-Reply-To: <324253@nixpkgs.nixlore.dev>
+References: <324253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324265#issuecomment-2205582203
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324253#issuecomment-2205594723
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can't really do much there since upstream was archived, but it doesn't make sense to leave it as it is now either as `default` is [not a valid tweak](https://github.com/catppuccin/gtk/blob/23b52b5b9cde1e11c07315e79a55804d2ac77e3a/sources/build/theme.py#L11).
+OK, my guess is wrong then.
+
+From the log, it seems like a user config error instead of a Nixpkgs error:  You need to specify the sensor using `services.thinkfan.sensors` instead of relying on its default value.

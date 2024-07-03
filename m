@@ -1,67 +1,41 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/67] fastapi-cli: init at 0.0.4
-Date: Wed, 03 Jul 2024 13:33:03 +0000
-Message-ID: <324339.patch.e03a1b329aec@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/67] python312Packages.oletools: 0.60.1 -> 0.60.2
+Date: Wed, 03 Jul 2024 13:33:04 +0000
+Message-ID: <324339.patch.1290947c3f3d@nixpkgs.nixlore.dev>
 In-Reply-To: <324339@nixpkgs.nixlore.dev>
 References: <324339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324339/commits/e03a1b329aecab4c39551d1a210ffadf3f5ae015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324339/commits/1290947c3f3dfff197214bc711fd0901243335b1
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/decalage2/oletools/compare/v0.60.1...v0.60.2
 ---
- pkgs/by-name/fa/fastapi-cli/package.nix | 42 +++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/fa/fastapi-cli/package.nix
+ pkgs/development/python-modules/oletools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fa/fastapi-cli/package.nix b/pkgs/by-name/fa/fastapi-cli/package.nix
-new file mode 100644
-index 000000000000..f940531aa46c
---- /dev/null
-+++ b/pkgs/by-name/fa/fastapi-cli/package.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  python3,
-+  fetchFromGitHub,
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "fastapi-cli";
-+  version = "0.0.4";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "tiangolo";
-+    repo = "fastapi-cli";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-eWvZn7ZeLnQZAvGOzY77o6oO5y+QV2cx+peBov9YpJE=";
-+  };
-+
-+  build-system = [ python3.pkgs.pdm-backend ];
-+
-+  dependencies = with python3.pkgs; [
-+    rich
-+    typer
-+  ];
-+
-+  optional-dependencies = with python3.pkgs; {
-+    standard = [
-+      fastapi
-+      uvicorn
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "fastapi_cli" ];
-+
-+  meta = {
-+    description = "Run and manage FastAPI apps from the command line with FastAPI CLI";
-+    homepage = "https://github.com/tiangolo/fastapi-cli";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ drupol ];
-+    mainProgram = "fastapi-cli";
-+  };
-+}
+diff --git a/pkgs/development/python-modules/oletools/default.nix b/pkgs/development/python-modules/oletools/default.nix
+index 72fc64e65c5b..f253c73d8899 100644
+--- a/pkgs/development/python-modules/oletools/default.nix
++++ b/pkgs/development/python-modules/oletools/default.nix
+@@ -15,7 +15,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "oletools";
+-  version = "0.60.1";
++  version = "0.60.2";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.8";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "decalage2";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-H3oL8sk2r267wV0hoHOq9r9DY2Atxs+hZUVb6tmHy0w=";
++    hash = "sha256-ons1VeWStxUZw2CPpnX9p5I3Q7cMhi34JU8TeuUDt+Y=";
+   };
+ 
+   propagatedBuildInputs = [

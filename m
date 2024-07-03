@@ -1,26 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Second monitor stops working after nvidia update
-Date: Wed, 03 Jul 2024 08:24:24 +0000
-Message-ID: <324252.c2205400075@nixpkgs.nixlore.dev>
-In-Reply-To: <324252@nixpkgs.nixlore.dev>
-References: <324252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clipse: 0.0.71 -> 1.0.0
+Date: Wed, 03 Jul 2024 08:24:29 +0000
+Message-ID: <324204.merged.1719995069@nixpkgs.nixlore.dev>
+In-Reply-To: <324204@nixpkgs.nixlore.dev>
+References: <324204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324252#issuecomment-2205400075
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324204
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Possibly related issue:
-> > 
-> > * [Nvidia disable Open GPU doesn't seem to work on latest Nvidia package (555.58) #323886](https://github.com/NixOS/nixpkgs/issues/323886)
-> 
-> You can try adding `nvidia.NVreg_EnableGpuFirmware=0` to your `kernel.kernelParams` to disable the GSP firmware.
-
-Same issue, I tried this:
-```nix
-  kernel.kernelParams = [
-    "nvidia.NVreg_EnableGpuFirmware=0"
-  ];
-```
+Merged into master as 6cbe19651ac6db8e8d59b86ddd7ea6378fddde9d.

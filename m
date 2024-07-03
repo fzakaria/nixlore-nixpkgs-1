@@ -1,40 +1,32 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.botocore-stubs: 1.34.137 -> 1.34.138
-Date: Wed, 03 Jul 2024 10:53:56 +0000
-Message-ID: <324300.patch.d23449e93351@nixpkgs.nixlore.dev>
-In-Reply-To: <324300@nixpkgs.nixlore.dev>
-References: <324300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.asteval: 0.9.33 -> 1.0.0
+Date: Wed, 03 Jul 2024 10:55:28 +0000
+Message-ID: <324283.c2205789335@nixpkgs.nixlore.dev>
+In-Reply-To: <324283@nixpkgs.nixlore.dev>
+References: <324283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324300/commits/d23449e9335144b7dfbc90f5f454389d52d7ef82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324283#issuecomment-2205789335
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/botocore-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 324283` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/botocore-stubs/default.nix b/pkgs/development/python-modules/botocore-stubs/default.nix
-index 019e7466c43b..f3b436618cfd 100644
---- a/pkgs/development/python-modules/botocore-stubs/default.nix
-+++ b/pkgs/development/python-modules/botocore-stubs/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "botocore-stubs";
--  version = "1.34.137";
-+  version = "1.34.138";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "botocore_stubs";
-     inherit version;
--    hash = "sha256-e9q7P0pJWRhBswGgg8TwbHZdzsAO1xEAivsKLfmp1N4=";
-+    hash = "sha256-YiRtRxlej8GTmtVK0Rb9CjMLvSULPf9vmL1J2iWgK8A=";
-   };
- 
-   nativeBuildInputs = [ poetry-core ];
+  14 packages built:
+
+- hledger-utils (python311Packages.hledger-utils)
+- hledger-utils.dist (python311Packages.hledger-utils.dist)
+- jrnl
+- jrnl.dist
+- python311Packages.asteval
+- python311Packages.asteval.dist
+- python311Packages.lmfit
+- python311Packages.lmfit.dist
+- python312Packages.asteval
+- python312Packages.asteval.dist
+- python312Packages.hledger-utils
+- python312Packages.hledger-utils.dist
+- python312Packages.lmfit
+- python312Packages.lmfit.dist

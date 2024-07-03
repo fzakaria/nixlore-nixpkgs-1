@@ -1,21 +1,36 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/gdm: Fix fingerprint auth rules
-Date: Wed, 03 Jul 2024 19:07:56 +0000
-Message-ID: <324347.c2207006932@nixpkgs.nixlore.dev>
-In-Reply-To: <324347@nixpkgs.nixlore.dev>
-References: <324347@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_joplin-desktop_2.14.17_=E2=86=92_3.0.12?=
+Date: Wed, 03 Jul 2024 19:09:50 +0000
+Message-ID: <324396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324347#issuecomment-2207006932
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324396
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good point, `gdm-password.enableGnomeKeyring = true;` and `gdm-autologin.enableGnomeKeyring = true;` won’t do anything either.
+- Package name: joplin-desktop
+- Latest released version: 3.0.12
+- Current version on the unstable channel: 2.14.17
+- Current version on the stable/release channel: 2.14.17
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-Though, I do not think it makes sense to copy the Arch PAM config as-is everywhere – we already have `pam_gnome_keyring.so` in `login` PAM module.
+**Notify maintainers**
+@HugoReeves @QJoly
 
-Actually, maybe, thanks to that, we might not need `pam_gnome_keyring.so` here at all.
+There is an auto-generated PR #295450 for upgrading to 3.0.2, but 3.0.2 is a pre-release. Note that 3.0.12 is the first 3.x version that is not a pre-release.
 
-I believe Arch skips the `pam_gnome_keyring.so` rule when `pam_gdm.so` fails. But since we were already calling `pam_gnome_keyring.so` in `pam.d/login` without issue even without running `pam_gdm.so`, it is probably fine to get rid of the conditional. After all, the only thing `pam_gdm.so` does is make sure passwords from early boot are available to later rules (same as `pam_systemd_loadkeys.so`, which should replace it). And I would expect the `optional pam_gnome_keyring.so` rule to just fail (which would be ignored) when a password is not available.
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/324396

@@ -1,15 +1,17 @@
-From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
+From: "stehessel" <stehessel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: py7zr
-Date: Wed, 03 Jul 2024 10:49:55 +0000
-Message-ID: <324207.c2205778093@nixpkgs.nixlore.dev>
-In-Reply-To: <324207@nixpkgs.nixlore.dev>
-References: <324207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roxctl: 4.4.3 -> 4.4.4
+Date: Wed, 03 Jul 2024 10:50:06 +0000
+Message-ID: <324237.r2156114178@nixpkgs.nixlore.dev>
+In-Reply-To: <324237@nixpkgs.nixlore.dev>
+References: <324237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324207#issuecomment-2205778093
-X-GitHub-Login: ByteSudoer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324237#pullrequestreview-2156114178
+X-GitHub-Login: stehessel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I created a PR https://github.com/NixOS/nixpkgs/pull/324293 based on this packaging request.
+Approved.
+
+Reviewed-by: stehessel <stehessel@users.noreply.github.com>

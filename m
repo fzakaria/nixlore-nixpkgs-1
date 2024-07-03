@@ -1,12 +1,12 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hyprls: init at 0.2.0
-Date: Wed, 03 Jul 2024 03:54:46 +0000
-Message-ID: <323392.rc1663448777@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jul 2024 03:55:03 +0000
+Message-ID: <323392.rc1663448939@nixpkgs.nixlore.dev>
 In-Reply-To: <323392.patch.84503818c60c@nixpkgs.nixlore.dev>
 References: <323392@nixpkgs.nixlore.dev> <323392.patch.84503818c60c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323392#discussion_r1663448777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323392#discussion_r1663448939
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,6 +15,7 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/hy/hyprls/package.nix b/pkgs/by-name/hy/hyprls/package.nix
 > @@ -0,0 +1,30 @@
 > [...]
+> +  vendorHash = "sha256-rG+oGJOABA9ee5nIpC5/U0mMsPhwvVtQvJBlQWfxi5Y=";
 > +
 > +  checkFlags = [
 > +    # Not yet implemented
@@ -22,8 +23,5 @@ Content-Transfer-Encoding: 8bit
 > +  ];
 > +
 > +  meta = with lib; {
-> +    description = "A LSP server for Hyprland's configuration language";
 
-```suggestion
-    description = "LSP server for Hyprland's configuration language";
-```
+Better to avoid `with lib`

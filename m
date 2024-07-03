@@ -1,63 +1,106 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/36] python312Packages.habluetooth: 3.1.1 -> 3.1.3
+Subject: [PATCH 1/1] uglify-js: remove remaining aliases, entry from nodePackages
 Date: Wed, 03 Jul 2024 19:24:08 +0000
-Message-ID: <324398.patch.a0e47c9f2d2b@nixpkgs.nixlore.dev>
-In-Reply-To: <324398@nixpkgs.nixlore.dev>
-References: <324398@nixpkgs.nixlore.dev>
+Message-ID: <324399.patch.2040dfa81217@nixpkgs.nixlore.dev>
+In-Reply-To: <324399@nixpkgs.nixlore.dev>
+References: <324399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324398/commits/a0e47c9f2d2bdc14938f134ce14ca6502a535bda
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324399/commits/2040dfa81217836516cae9f170b48e109021ba23
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/habluetooth/compare/refs/tags/v3.1.1...v3.1.3
-
-Changelog: https://github.com/Bluetooth-Devices/habluetooth/blob/v3.1.3/CHANGELOG.md
 ---
- .../development/python-modules/habluetooth/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ .../networking/zerobin/default.nix             |  4 ++--
+ pkgs/build-support/writers/scripts.nix         |  2 +-
+ .../node-packages/node-packages.nix            | 18 ------------------
+ pkgs/servers/web-apps/discourse/default.nix    |  3 ++-
+ 4 files changed, 5 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/development/python-modules/habluetooth/default.nix b/pkgs/development/python-modules/habluetooth/default.nix
-index 4a1f28a60b43..170a29ef8cf9 100644
---- a/pkgs/development/python-modules/habluetooth/default.nix
-+++ b/pkgs/development/python-modules/habluetooth/default.nix
-@@ -10,6 +10,7 @@
-   cython,
-   fetchFromGitHub,
-   poetry-core,
-+  pytest-asyncio,
-   pytestCheckHook,
-   pythonOlder,
-   setuptools,
-@@ -18,7 +19,7 @@
+diff --git a/pkgs/applications/networking/zerobin/default.nix b/pkgs/applications/networking/zerobin/default.nix
+index e75f121d5fee..62201ba6ca08 100644
+--- a/pkgs/applications/networking/zerobin/default.nix
++++ b/pkgs/applications/networking/zerobin/default.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , python3Packages
+ , fetchFromGitHub
+-, nodePackages
++, uglify-js
+ }:
  
- buildPythonPackage rec {
-   pname = "habluetooth";
--  version = "3.1.1";
-+  version = "3.1.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -27,7 +28,7 @@ buildPythonPackage rec {
-     owner = "Bluetooth-Devices";
-     repo = "habluetooth";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-HlQAYR+feu1awKFf11Q5Us4zSeHASu8OscJ8T8tlm5M=";
-+    hash = "sha256-HG2G/ymSw6e03KJOB/F5ja2Cv5nD+nPgOjMHPCYNSH8=";
-   };
- 
-   postPatch = ''
-@@ -51,7 +52,10 @@ buildPythonPackage rec {
-     bluetooth-data-tools
+ python3Packages.buildPythonApplication rec {
+@@ -20,7 +20,7 @@ python3Packages.buildPythonApplication rec {
+   nativeBuildInputs = [
+     python3Packages.doit
+     python3Packages.pyscss
+-    nodePackages.uglify-js
++    uglify-js
    ];
  
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
+   propagatedBuildInputs = with python3Packages; [
+diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
+index 93fac09c07ba..bceac1b0c959 100644
+--- a/pkgs/build-support/writers/scripts.nix
++++ b/pkgs/build-support/writers/scripts.nix
+@@ -485,7 +485,7 @@ rec {
+   # returns an executable
+   #
+   # Example:
+-  #   writeJS "example" { libraries = [ pkgs.nodePackages.uglify-js ]; } ''
++  #   writeJS "example" { libraries = [ pkgs.uglify-js ]; } ''
+   #     var UglifyJS = require("uglify-js");
+   #     var code = "function add(first, second) { return first + second; }";
+   #     var result = UglifyJS.minify(code);
+diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+index e3391a037981..8a088f092e21 100644
+--- a/pkgs/development/node-packages/node-packages.nix
++++ b/pkgs/development/node-packages/node-packages.nix
+@@ -90192,24 +90192,6 @@ in
+     bypassCache = true;
+     reconstructLock = true;
+   };
+-  uglify-js = nodeEnv.buildNodePackage {
+-    name = "uglify-js";
+-    packageName = "uglify-js";
+-    version = "3.18.0";
+-    src = fetchurl {
+-      url = "https://registry.npmjs.org/uglify-js/-/uglify-js-3.18.0.tgz";
+-      sha512 = "SyVVbcNBCk0dzr9XL/R/ySrmYf0s372K6/hFklzgcp2lBFyXtw4I7BOdDjlLhE1aVqaI/SHWXWmYdlZxuyF38A==";
+-    };
+-    buildInputs = globalBuildInputs;
+-    meta = {
+-      description = "JavaScript parser, mangler/compressor and beautifier toolkit";
+-      homepage = "https://github.com/mishoo/UglifyJS#readme";
+-      license = "BSD-2-Clause";
+-    };
+-    production = true;
+-    bypassCache = true;
+-    reconstructLock = true;
+-  };
+   undollar = nodeEnv.buildNodePackage {
+     name = "undollar";
+     packageName = "undollar";
+diff --git a/pkgs/servers/web-apps/discourse/default.nix b/pkgs/servers/web-apps/discourse/default.nix
+index 79d7d096f668..8d2ee2ea83bf 100644
+--- a/pkgs/servers/web-apps/discourse/default.nix
++++ b/pkgs/servers/web-apps/discourse/default.nix
+@@ -41,6 +41,7 @@
+ , jq
+ , moreutils
+ , terser
++, uglify-js
  
-   pythonImportsCheck = [ "habluetooth" ];
- 
+ , plugins ? []
+ }@args:
+@@ -214,7 +215,7 @@ let
+     nativeBuildInputs = runtimeDeps ++ [
+       postgresql
+       redis
+-      nodePackages.uglify-js
++      uglify-js
+       terser
+       yarn
+       jq

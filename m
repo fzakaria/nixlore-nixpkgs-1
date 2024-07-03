@@ -1,27 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.tree-sitter-grammars: init at 0.22.5
-Date: Wed, 03 Jul 2024 07:54:14 +0000
-Message-ID: <320783.rc1663710370@nixpkgs.nixlore.dev>
-In-Reply-To: <320783.rc1653095635@nixpkgs.nixlore.dev>
-References: <320783@nixpkgs.nixlore.dev> <320783.rc1653095635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cadical: 1.9.5 -> 2.0.0
+Date: Wed, 03 Jul 2024 08:22:31 +0000
+Message-ID: <320909.merged.1719994951@nixpkgs.nixlore.dev>
+In-Reply-To: <320909@nixpkgs.nixlore.dev>
+References: <320909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320783#discussion_r1663710370
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320909
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tree-sitter-grammars/default.nix b/pkgs/development/python-modules/tree-sitter-grammars/default.nix
-> @@ -0,0 +1,128 @@
-> [...]
-> +    tree_sitter_org_nvim = "tree_sitter_org";
-> +  };
-> +  langIdent = langIdentOverrides.${snakeCaseName} or snakeCaseName;
-> +in
-> +assert (lib.assertMsg (!(grammarDrv.meta ? license)) ''
-> +  As of this writing, ${grammarDrv.pname} surprisingly doesn't have a license.
-> +  This trap is set here to guarantee that if it ever does have a license, this package will inherit the license.
-> +'');
-
-We've set all the licenses to MIT
+Merged into master as 43ec339723992ac76db76ea037b9d178a517f585.

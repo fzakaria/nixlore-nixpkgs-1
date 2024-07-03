@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: albert 0.23.0: Could not load any frontend
-Date: Sat, 29 Jun 2024 10:29:06 +0000
-Message-ID: <305081.closed.1719656946@nixpkgs.nixlore.dev>
-In-Reply-To: <305081@nixpkgs.nixlore.dev>
-References: <305081@nixpkgs.nixlore.dev>
+Subject: Re: Package request: nx
+Date: Wed, 03 Jul 2024 12:54:08 +0000
+Message-ID: <305148.c2206011153@nixpkgs.nixlore.dev>
+In-Reply-To: <305148@nixpkgs.nixlore.dev>
+References: <305148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305081
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305148#issuecomment-2206011153
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This should be packaged using buildNpmPackage

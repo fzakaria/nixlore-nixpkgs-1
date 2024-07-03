@@ -1,45 +1,40 @@
-From: "Ashish SHUKLA" <ashish.is@lostca.se>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] nfs-utils: 2.6.2 -> 2.6.4
-Date: Wed, 03 Jul 2024 13:15:21 +0000
-Message-ID: <324337.patch.30b9ce787add@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] komikku: 1.49.0 -> 1.50.0
+Date: Wed, 03 Jul 2024 13:15:22 +0000
+Message-ID: <324337.patch.a767707e3c75@nixpkgs.nixlore.dev>
 In-Reply-To: <324337@nixpkgs.nixlore.dev>
 References: <324337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/30b9ce787add4cecfbfcefa83c6b4de432028438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/a767707e3c754eefcf278d34a0d1d6c2d89271cf
 X-GitHub-Login: arielhernandezmusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/nfs-utils/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/graphics/komikku/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/nfs-utils/default.nix b/pkgs/os-specific/linux/nfs-utils/default.nix
-index fb366afdb1ca..e3b8bc97e4d7 100644
---- a/pkgs/os-specific/linux/nfs-utils/default.nix
-+++ b/pkgs/os-specific/linux/nfs-utils/default.nix
-@@ -10,11 +10,11 @@ in
+diff --git a/pkgs/applications/graphics/komikku/default.nix b/pkgs/applications/graphics/komikku/default.nix
+index 9b6e71057aa2..73a15bdd291f 100644
+--- a/pkgs/applications/graphics/komikku/default.nix
++++ b/pkgs/applications/graphics/komikku/default.nix
+@@ -19,7 +19,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "nfs-utils";
--  version = "2.6.2";
-+  version = "2.6.4";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "komikku";
+-  version = "1.49.0";
++  version = "1.50.0";
  
-   src = fetchurl {
-     url = "mirror://kernel/linux/utils/nfs-utils/${version}/${pname}-${version}.tar.xz";
--    hash = "sha256-UgCHPoHE1hDiRi/CYv4YE18tvni3l5+VrM0VmuZNUBE=";
-+    hash = "sha256-AbOw+5x9C7q/URTHNlQgMHSMeI7C/Zc0dEIB6bChEZ0=";
+   format = "other";
+ 
+@@ -28,7 +28,7 @@ python3.pkgs.buildPythonApplication rec {
+     owner = "valos";
+     repo = "Komikku";
+     rev = "v${version}";
+-    hash = "sha256-AMlhhsbwLhofV/Sy/EXuE4l0UAwZf2Gxn9+x3MHno4Y=";
++    hash = "sha256-lyBXMctEL8Z6rscsSDHh7xLhjvnpN2q4qMVV2ek9Cyk=";
    };
  
-   # libnfsidmap is built together with nfs-utils from the same source,
-@@ -69,7 +69,7 @@ stdenv.mkDerivation rec {
-       substituteInPlace systemd/nfs-utils.service \
-         --replace "/bin/true" "${coreutils}/bin/true"
- 
--      substituteInPlace tools/nfsrahead/Makefile.in \
-+      substituteInPlace tools/nfsrahead/Makefile.in systemd/Makefile.in \
-         --replace "/usr/lib/udev/rules.d/" "$out/lib/udev/rules.d/"
- 
-       substituteInPlace utils/mount/Makefile.in \
+   nativeBuildInputs = [

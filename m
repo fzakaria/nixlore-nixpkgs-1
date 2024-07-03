@@ -1,49 +1,75 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] Handbrake: refactor
-Date: Wed, 03 Jul 2024 21:29:09 +0000
-Message-ID: <324418@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] handbrake: internalize darwin
+Date: Wed, 03 Jul 2024 21:29:10 +0000
+Message-ID: <324418.patch.e5b1d675b0a2@nixpkgs.nixlore.dev>
+In-Reply-To: <324418@nixpkgs.nixlore.dev>
+References: <324418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324418/commits/e5b1d675b0a268bd336bd3791973486c90190f8a
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Splitted from https://github.com/NixOS/nixpkgs/pull/324199
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/handbrake/default.nix | 15 ++++++++-------
+ pkgs/top-level/all-packages.nix               |  5 +----
+ 2 files changed, 9 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324418
-base-commit: 79ba441d002128b9685ee9e11de0c6a6037f93d3
+diff --git a/pkgs/applications/video/handbrake/default.nix b/pkgs/applications/video/handbrake/default.nix
+index f9761bd85bb5..0dc3ebc0fe38 100644
+--- a/pkgs/applications/video/handbrake/default.nix
++++ b/pkgs/applications/video/handbrake/default.nix
+@@ -7,8 +7,8 @@
+ # be nice to add the native GUI (and/or the GTK GUI) as an option too, but that
+ # requires invoking the Xcode build system, which is non-trivial for now.
+ 
+-{ stdenv
+-, lib
++{ lib
++, stdenv
+ , fetchFromGitHub
+ , fetchpatch
+   # For tests
+@@ -59,10 +59,7 @@
+ , libdvdcss
+ , libbluray
+   # Darwin-specific
+-, AudioToolbox
+-, Foundation
+-, libobjc
+-, VideoToolbox
++, darwin
+   # GTK
+   # NOTE: 2019-07-19: The gtk3 package has a transitive dependency on dbus,
+   # which in turn depends on systemd. systemd is not supported on Darwin, so
+@@ -266,7 +263,11 @@ let
+       udev
+     ]
+     ++ optional useFdk fdk_aac
+-    ++ optionals stdenv.isDarwin [ AudioToolbox Foundation libobjc VideoToolbox ]
++    ++ optionals stdenv.isDarwin
++      ([ darwin.libobjc ]
++       ++ (with darwin.apple_sdk.frameworks; [
++         AudioToolbox Foundation VideoToolbox
++       ]))
+     # NOTE: 2018-12-27: Handbrake supports nv-codec-headers for Linux only,
+     # look at ./make/configure.py search "enable_nvenc"
+     ++ optional stdenv.isLinux nv-codec-headers;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 343d36b57e36..bae1bf6f6d05 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32097,10 +32097,7 @@ with pkgs;
+ 
+   lxdvdrip = callPackage ../applications/video/lxdvdrip { };
+ 
+-  handbrake = callPackage ../applications/video/handbrake {
+-    inherit (darwin.apple_sdk.frameworks) AudioToolbox Foundation VideoToolbox;
+-    inherit (darwin) libobjc;
+-  };
++  handbrake = callPackage ../applications/video/handbrake { };
+ 
+   handlr = callPackage ../tools/misc/handlr { };
+ 

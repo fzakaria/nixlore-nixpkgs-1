@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: 1.21.11 -> 1.21.12
-Date: Wed, 03 Jul 2024 02:06:54 +0000
-Message-ID: <324126.merged.1719972414@nixpkgs.nixlore.dev>
-In-Reply-To: <324126@nixpkgs.nixlore.dev>
-References: <324126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mealie: fix Darwin builds
+Date: Wed, 03 Jul 2024 02:07:54 +0000
+Message-ID: <324137.r2155197553@nixpkgs.nixlore.dev>
+In-Reply-To: <324137@nixpkgs.nixlore.dev>
+References: <324137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324126
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324137#pullrequestreview-2155197553
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a509316fd8781479ce12e585f723df72d43d55f.
+Approved.
+
+LGTM. tested with `nix-build  -E 'with import ./.{}; mealie.override { stdenv = clangStdenv; }'` on x64 linux
+
+Reviewed-by: paparodeo <paparodeo@users.noreply.github.com>

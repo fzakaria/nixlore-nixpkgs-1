@@ -1,19 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdal: 3.9.0 -> 3.9.1
-Date: Wed, 03 Jul 2024 11:45:06 +0000
-Message-ID: <322663.rc1664057474@nixpkgs.nixlore.dev>
-In-Reply-To: <322663.rc1664055481@nixpkgs.nixlore.dev>
-References: <322663@nixpkgs.nixlore.dev> <322663.rc1664055481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python312Packages.dbus-fast: 2.21.3 -> 2.22.1
+Date: Wed, 03 Jul 2024 12:19:08 +0000
+Message-ID: <322703.merged.1720009148@nixpkgs.nixlore.dev>
+In-Reply-To: <322703@nixpkgs.nixlore.dev>
+References: <322703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322663#discussion_r1664057474
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322703
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
-> @@ -89,14 +88,6 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-xEekgF9GzsPYkwk7Nny9b1DMLTxBqTSdudYxaz4jl/c=";
-
-i.e. you've been probably testing 3.9.0 with only the path named 3.9.1.
+Merged into home-assistant as .

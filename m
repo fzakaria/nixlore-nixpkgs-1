@@ -1,17 +1,17 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nss: 3.90.2 -> 3.101.1
-Date: Wed, 03 Jul 2024 20:18:03 +0000
-Message-ID: <323282.r2157331391@nixpkgs.nixlore.dev>
-In-Reply-To: <323282@nixpkgs.nixlore.dev>
-References: <323282@nixpkgs.nixlore.dev>
+Subject: Re: Another call for Darwin maintainers
+Date: Wed, 03 Jul 2024 20:26:02 +0000
+Message-ID: <323144.c2207191567@nixpkgs.nixlore.dev>
+In-Reply-To: <323144@nixpkgs.nixlore.dev>
+References: <323144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323282#pullrequestreview-2157331391
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323144#issuecomment-2207191567
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Invited @juliusrickert, @Aleksanaa, @kashw2 and @thecaralice.
 
-Reviewed-by: lukegb <lukegb@users.noreply.github.com>
+Welcome to the team!

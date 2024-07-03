@@ -1,17 +1,19 @@
-From: "jackyliu16" <jackyliu16@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cpuinfo: init at 0-unstable-2024-06-02
-Date: Wed, 03 Jul 2024 15:44:18 +0000
-Message-ID: <323890.c2206619780@nixpkgs.nixlore.dev>
-In-Reply-To: <323890@nixpkgs.nixlore.dev>
-References: <323890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: update on 2024-07-02
+Date: Wed, 03 Jul 2024 15:57:59 +0000
+Message-ID: <323990.c2206673630@nixpkgs.nixlore.dev>
+In-Reply-To: <323990@nixpkgs.nixlore.dev>
+References: <323990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323890#issuecomment-2206619780
-X-GitHub-Login: jackyliu16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323990#issuecomment-2206673630
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pawelchcki I have nothing to update, if you want to format it with nixfmt-rfc-style package, so much the better.
+> Can the org grammar be fixed by pinning it ? is is an upstream problem ?
 
-Base on https://github.com/NixOS/rfcs/pull/166 and https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/check-nix-format.yml will be mandatory formatting in future.
+Well, the test is failing in the same exact way on master. This is not a regression (the grammar in question is not updated by this patch).
+
+Merging.

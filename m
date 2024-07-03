@@ -1,42 +1,84 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "shivaraj-bh" <sbh69840@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/67] cinnamon.nemo: Backport search window fix
-Date: Wed, 03 Jul 2024 13:32:35 +0000
-Message-ID: <324339.patch.6c51c1ed908e@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/67] python3Packages.python-hcl2: init at 4.3.4
+Date: Wed, 03 Jul 2024 13:32:36 +0000
+Message-ID: <324339.patch.e82f378f009f@nixpkgs.nixlore.dev>
 In-Reply-To: <324339@nixpkgs.nixlore.dev>
 References: <324339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324339/commits/6c51c1ed908e7b2405a745781b068dcc9f5ffa7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324339/commits/e82f378f009fc62c3884598302e859896ab5f578
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
 ---
- pkgs/desktops/cinnamon/nemo/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ .../python-modules/python-hcl2/default.nix    | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-hcl2/default.nix
 
-diff --git a/pkgs/desktops/cinnamon/nemo/default.nix b/pkgs/desktops/cinnamon/nemo/default.nix
-index 6a9121768054..20c067b44ab5 100644
---- a/pkgs/desktops/cinnamon/nemo/default.nix
-+++ b/pkgs/desktops/cinnamon/nemo/default.nix
-@@ -1,4 +1,5 @@
- { fetchFromGitHub
-+, fetchpatch
- , glib
- , gobject-introspection
- , meson
-@@ -37,6 +38,13 @@ stdenv.mkDerivation rec {
-     # Load extensions from NEMO_EXTENSION_DIR environment variable
-     # https://github.com/NixOS/nixpkgs/issues/78327
-     ./load-extensions-from-env.patch
+diff --git a/pkgs/development/python-modules/python-hcl2/default.nix b/pkgs/development/python-modules/python-hcl2/default.nix
+new file mode 100644
+index 000000000000..07e9d2140fa1
+--- /dev/null
++++ b/pkgs/development/python-modules/python-hcl2/default.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pythonOlder,
++  lark,
++  pytestCheckHook,
++  setuptools-scm,
++  setuptools,
++}:
 +
-+    # Don't tie the interactive search box with the window's lifetime
-+    # https://github.com/linuxmint/nemo/issues/3423
-+    (fetchpatch {
-+      url = "https://github.com/linuxmint/nemo/commit/055b47af0e1a830e556989372f3689bbd36b639d.patch";
-+      hash = "sha256-cMtBz1uLGCV4nnrBITzXAV/SffI0nNcEdeujrHxAzQc=";
-+    })
-   ];
++buildPythonPackage rec {
++  pname = "python-hcl2";
++  version = "4.3.4";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "amplify-education";
++    repo = "python-hcl2";
++    rev = "v${version}";
++    hash = "sha256-P/EZG6LVW33X9IDE4TbQxakEfenkOqBJ1RM6BZE/7Kk=";
++  };
++
++  disabled = pythonOlder "3.7";
++
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
++  dependencies = [ lark ];
++
++  pythonImportsCheck = [ "hcl2" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  meta = with lib; {
++    description = "A parser for HCL2 written in Python using Lark";
++    homepage = "https://github.com/amplify-education/python-hcl2";
++    changelog = "https://github.com/amplify-education/python-hcl2/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ shivaraj-bh ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6b165d64e4eb..62267c0672af 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9091,6 +9091,8 @@ self: super: with self; {
  
-   outputs = [ "out" "dev" ];
+   plugp100 = callPackage ../development/python-modules/plugp100 {};
+ 
++  python-hcl2 = callPackage ../development/python-modules/python-hcl2 { };
++
+   python-ndn = callPackage ../development/python-modules/python-ndn { };
+ 
+   python-nvd3 = callPackage ../development/python-modules/python-nvd3 { };

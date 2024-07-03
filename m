@@ -1,17 +1,17 @@
-From: "ri-char" <ri-char@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] affine: init at 0.13.1
-Date: Wed, 03 Jul 2024 06:25:09 +0000
-Message-ID: <294925.c2205187887@nixpkgs.nixlore.dev>
-In-Reply-To: <294925@nixpkgs.nixlore.dev>
-References: <294925@nixpkgs.nixlore.dev>
+Subject: Re: Request: Enable intel-xe-kmd for mesa
+Date: Wed, 03 Jul 2024 06:40:02 +0000
+Message-ID: <294788.c2205206717@nixpkgs.nixlore.dev>
+In-Reply-To: <294788@nixpkgs.nixlore.dev>
+References: <294788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294925#issuecomment-2205187887
-X-GitHub-Login: ri-char
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294788#issuecomment-2205206717
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hey thank you for this, this is very nice ! Do you have plans for makign a service, is there anything you need help with ?
+> For context, mesa was updated [by a direct commit](https://github.com/NixOS/nixpkgs/commit/3118b08635f5bd23d4daa1465571030683f38d1a), without a pr, to 24.0.5. (why Idk??)
 
-Hi, thanks for your kind words! I currently don't have plans to add this, but feel free to submit a PR if you'd like to contribute.
+FWIW it came via GH-301941 to staging-next, then via GH-303527 (including that commit you referenced) to master.

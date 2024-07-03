@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnetCorePackages.sdk_9_0: 9.0.100-preview.2.24157.14 -> 9.0.100-preview.3.24204.13
-Date: Wed, 03 Jul 2024 10:00:04 +0000
-Message-ID: <303774.closed.1720000804@nixpkgs.nixlore.dev>
-In-Reply-To: <303774@nixpkgs.nixlore.dev>
-References: <303774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] brainflow: init at 5.12.1
+Date: Wed, 03 Jul 2024 18:17:53 +0000
+Message-ID: <303718.c2206937467@nixpkgs.nixlore.dev>
+In-Reply-To: <303718@nixpkgs.nixlore.dev>
+References: <303718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303774
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303718#issuecomment-2206937467
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg build brainflow python3Packages.brainflow

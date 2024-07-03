@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/67] flex-ncat: 0.4-20231210.1 -> 0.4-20240702
-Date: Wed, 03 Jul 2024 13:32:38 +0000
-Message-ID: <324339.patch.22b43d853652@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/67] albert: 0.24.1 -> 0.24.2
+Date: Wed, 03 Jul 2024 13:32:39 +0000
+Message-ID: <324339.patch.300fb4f42625@nixpkgs.nixlore.dev>
 In-Reply-To: <324339@nixpkgs.nixlore.dev>
 References: <324339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324339/commits/22b43d853652ef8c9460fbabce5218250bdd58ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324339/commits/300fb4f4262537dac8a1cb70deee9a31253d34e9
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/radio/flex-ncat/default.nix | 4 ++--
+ pkgs/applications/misc/albert/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/radio/flex-ncat/default.nix b/pkgs/applications/radio/flex-ncat/default.nix
-index 96912b95d183..61663376a02d 100644
---- a/pkgs/applications/radio/flex-ncat/default.nix
-+++ b/pkgs/applications/radio/flex-ncat/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/misc/albert/default.nix b/pkgs/applications/misc/albert/default.nix
+index d4430ac9e066..0c4193aa2e5d 100644
+--- a/pkgs/applications/misc/albert/default.nix
++++ b/pkgs/applications/misc/albert/default.nix
+@@ -21,13 +21,13 @@
  
- buildGoModule rec {
-   pname = "flex-ncat";
--  version = "0.4-20231210.1";
-+  version = "0.4-20240702";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "albert";
+-  version = "0.24.1";
++  version = "0.24.2";
  
    src = fetchFromGitHub {
-     owner = "kc2g-flex-tools";
-     repo = "nCAT";
-     rev = "v${version}";
--    hash = "sha256-oC7TPq+Xsl960B7qJP81cWF+GGc28Miv4L8+1vWo7jA=";
-+    hash = "sha256-ggSQnQfUzceucF2ZtNx6cHy4DW+gu91AdEHrvFciARE=";
+     owner = "albertlauncher";
+     repo = "albert";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-vlap8gTZYoQS70Co99bZ16Fv9eq1N3rH7skjwrLDWiM=";
++    sha256 = "sha256-Z88amcPb2jCJduRu8CGQ20y2o5cXmL4rpRL0hGCEYgM=";
+     fetchSubmodules = true;
    };
  
-   vendorHash = "sha256-1i9v8Ej7TMIO+aMYFPFxdfD4b5j84/zkegaYb67WokU=";

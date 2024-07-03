@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tagparser: 12.1.0 -> 12.2.0
-Date: Wed, 03 Jul 2024 08:09:08 +0000
-Message-ID: <324190.c2205369571@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jul 2024 08:15:08 +0000
+Message-ID: <324190.r2155771630@nixpkgs.nixlore.dev>
 In-Reply-To: <324190@nixpkgs.nixlore.dev>
 References: <324190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324190#issuecomment-2205369571
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324190#pullrequestreview-2155771630
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324190` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

@@ -1,29 +1,67 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mailpit: implement `passthru.updateScript`
-Date: Wed, 03 Jul 2024 12:14:49 +0000
-Message-ID: <324302.rc1664093658@nixpkgs.nixlore.dev>
-In-Reply-To: <324302.patch.7047c0331acc@nixpkgs.nixlore.dev>
-References: <324302@nixpkgs.nixlore.dev> <324302.patch.7047c0331acc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.std-uritemplate: 1.0.2 -> 1.0.3
+Date: Wed, 03 Jul 2024 12:15:06 +0000
+Message-ID: <324311.c2205937073@nixpkgs.nixlore.dev>
+In-Reply-To: <324311@nixpkgs.nixlore.dev>
+References: <324311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324302#discussion_r1664093658
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324311#issuecomment-2205937073
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mail/mailpit/update.sh b/pkgs/servers/mail/mailpit/update.sh
-> @@ -0,0 +1,73 @@
-> [...]
-> +TMP="$(mktemp -d)"
-> +trap 'rm -rf "$TMP"' exit
-> +
-> +NIXPKGS_MAILPIT_PATH=$(cd $(dirname ${BASH_SOURCE[0]}); pwd -P)/
-> +VERSIONS_NIX="$NIXPKGS_MAILPIT_PATH/versions.nix"
-> +
-> +PREFETCH_JSON=$TMP/prefetch.json
-> +nix-prefetch-git --rev "$TARGET_TAG" --url https://github.com/$OWNER/$REPO > "$PREFETCH_JSON"
+Result of `nixpkgs-review pr 324311` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-nix-prefetch-git --rev "$TARGET_TAG" --url https://github.com/axllent/mailpit > "$PREFETCH_JSON"
-```
+  2 packages marked as broken and skipped:
+
+- python311Packages.parsedmarc
+- python311Packages.parsedmarc.dist
+
+  44 packages built:
+
+- parsedmarc
+- parsedmarc.dist
+- prowler
+- prowler.dist
+- python311Packages.microsoft-kiota-abstractions
+- python311Packages.microsoft-kiota-abstractions.dist
+- python311Packages.microsoft-kiota-authentication-azure
+- python311Packages.microsoft-kiota-authentication-azure.dist
+- python311Packages.microsoft-kiota-http
+- python311Packages.microsoft-kiota-http.dist
+- python311Packages.microsoft-kiota-serialization-form
+- python311Packages.microsoft-kiota-serialization-form.dist
+- python311Packages.microsoft-kiota-serialization-json
+- python311Packages.microsoft-kiota-serialization-json.dist
+- python311Packages.microsoft-kiota-serialization-multipart
+- python311Packages.microsoft-kiota-serialization-multipart.dist
+- python311Packages.microsoft-kiota-serialization-text
+- python311Packages.microsoft-kiota-serialization-text.dist
+- python311Packages.msgraph-core
+- python311Packages.msgraph-core.dist
+- python311Packages.msgraph-sdk
+- python311Packages.msgraph-sdk.dist
+- python311Packages.std-uritemplate
+- python311Packages.std-uritemplate.dist
+- python312Packages.microsoft-kiota-abstractions
+- python312Packages.microsoft-kiota-abstractions.dist
+- python312Packages.microsoft-kiota-authentication-azure
+- python312Packages.microsoft-kiota-authentication-azure.dist
+- python312Packages.microsoft-kiota-http
+- python312Packages.microsoft-kiota-http.dist
+- python312Packages.microsoft-kiota-serialization-form
+- python312Packages.microsoft-kiota-serialization-form.dist
+- python312Packages.microsoft-kiota-serialization-json
+- python312Packages.microsoft-kiota-serialization-json.dist
+- python312Packages.microsoft-kiota-serialization-multipart
+- python312Packages.microsoft-kiota-serialization-multipart.dist
+- python312Packages.microsoft-kiota-serialization-text
+- python312Packages.microsoft-kiota-serialization-text.dist
+- python312Packages.msgraph-core
+- python312Packages.msgraph-core.dist
+- python312Packages.msgraph-sdk
+- python312Packages.msgraph-sdk.dist
+- python312Packages.std-uritemplate
+- python312Packages.std-uritemplate.dist

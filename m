@@ -1,40 +1,31 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] gol: update mvnHash
-Date: Wed, 03 Jul 2024 13:14:08 +0000
-Message-ID: <324337.patch.f989249ea24a@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] h2: update mvnHash
+Date: Wed, 03 Jul 2024 13:14:09 +0000
+Message-ID: <324337.patch.bf4bad30f0ee@nixpkgs.nixlore.dev>
 In-Reply-To: <324337@nixpkgs.nixlore.dev>
 References: <324337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/f989249ea24a690ec0def88255a5ca5121ce61b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/bf4bad30f0eec87bf32ba29b7a6340985cb52e33
 X-GitHub-Login: arielhernandezmusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/go/gol/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/h2/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/go/gol/package.nix b/pkgs/by-name/go/gol/package.nix
-index 050fee242f6c..7096d7b854b4 100644
---- a/pkgs/by-name/go/gol/package.nix
-+++ b/pkgs/by-name/go/gol/package.nix
-@@ -11,7 +11,7 @@ maven.buildMavenPackage rec {
-     hash = "sha256-F/tMRD+nWn/fRPX7cTan371zlOTxh7oR98wREmokULo=";
+diff --git a/pkgs/servers/h2/default.nix b/pkgs/servers/h2/default.nix
+index a143dd990e08..a083075711b8 100644
+--- a/pkgs/servers/h2/default.nix
++++ b/pkgs/servers/h2/default.nix
+@@ -14,7 +14,7 @@ maven.buildMavenPackage rec {
    };
  
--  mvnHash = "sha256-b0nkp23gv4kejac/xrvm3xWo3Z8if7zveNUHBg7ZBm4=";
-+  mvnHash = "sha256-6EX+y7/lGdB5LgW9MIER+KgvtPjvMCDjgq89f1g2GlY=";
-   mvnParameters = "compile assembly:single -Dmaven.test.skip=true";
+   mvnParameters = "-f h2/pom.xml";
+-  mvnHash = "sha256-hUzE4F+RNCAfoY836pjrivf04xqN4m9SkiLXhmVzZRA=";
++  mvnHash = "sha256-kWRwaHb9+O07/jq8tgQnYpJa6zFsAMBCEnhT7HNKM4s=";
  
    nativeBuildInputs = [ makeWrapper ];
-@@ -20,7 +20,7 @@ maven.buildMavenPackage rec {
-     runHook preInstall
  
-     mkdir -p $out/{bin,lib}
--    cp /build/source/target/gol-tool-${version}-jar-with-dependencies.jar $out/lib/gol-tool.jar
-+    cp target/gol-tool-${version}-jar-with-dependencies.jar $out/lib/gol-tool.jar
- 
-     makeWrapper ${jre}/bin/java $out/bin/gol \
-       --add-flags "-cp $out/lib/gol-tool.jar" \

@@ -1,41 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "freekvh" <freekvh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-camo: 2.5.0 -> 2.5.1
-Date: Wed, 03 Jul 2024 13:56:04 +0000
-Message-ID: <324346.patch.007e6b333ae1@nixpkgs.nixlore.dev>
-In-Reply-To: <324346@nixpkgs.nixlore.dev>
-References: <324346@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_protonmail-desktop_1.03_=E2=86=92_1.04?=
+Date: Wed, 03 Jul 2024 14:01:09 +0000
+Message-ID: <324342.c2206175622@nixpkgs.nixlore.dev>
+In-Reply-To: <324342@nixpkgs.nixlore.dev>
+References: <324342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324346/commits/007e6b333ae18d65a15b9c04a0ae4e1cfc399275
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324342#issuecomment-2206175622
+X-GitHub-Login: freekvh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cactus/go-camo/compare/v2.5.0...v2.5.1
-
-Changelog: https://github.com/cactus/go-camo/releases/tag/v2.5.1
----
- pkgs/by-name/go/go-camo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/go/go-camo/package.nix b/pkgs/by-name/go/go-camo/package.nix
-index 858f1d1aa98c..65f845a4dd4d 100644
---- a/pkgs/by-name/go/go-camo/package.nix
-+++ b/pkgs/by-name/go/go-camo/package.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "go-camo";
--  version = "2.5.0";
-+  version = "2.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "cactus";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-m4WGmY/H2XQO23klpHxbTtDxjeUkVvI+T5ZCPy5bjac=";
-+    sha256 = "sha256-xNdikp3Kd/VAzn7QjqIrNvifFI0mMTJ5U+zk+QbJAk0=";
-   };
- 
-   vendorHash = "sha256-xN0FJntfQ2V2IsxD8dEi0vR+psnjGR7G6+ssxNTuzc4=";
+Apologies, I thought I had (because it is explicitly asked in the issue file ui) and didn't run into it... Anyway, thanx for maintaining this. One question thought, I was in the process of opening a PR myself (not needed anymore obviously) but I couldn't reproduce the format of your sha256 string, I used `sha256 proton-mail_1.0.4_amd64.deb` this produces a string that does not look like your `hash = "sha256-opavVpXQmA/VDZ+K/k0NJFwQHUUJhg+bUm/w8Ertopw=";` line... How do I generate that string?

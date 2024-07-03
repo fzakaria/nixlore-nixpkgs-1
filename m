@@ -1,45 +1,45 @@
 From: =?utf-8?q?Jalil_David_Salam=C3=A9_Messina?= <jalil.salame@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] mdbook: 0.4.37 -> 0.4.40
-Date: Wed, 03 Jul 2024 22:58:06 +0000
-Message-ID: <324432.patch.9be682083cd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] mdbook: remove arguments to callPackage
+Date: Wed, 03 Jul 2024 22:58:07 +0000
+Message-ID: <324432.patch.4fb38a9c2cfa@nixpkgs.nixlore.dev>
 In-Reply-To: <324432@nixpkgs.nixlore.dev>
 References: <324432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324432/commits/9be682083cd3c292e74628acae37eafad706b8bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324432/commits/4fb38a9c2cfaa510d43fc64a3375fa94125f4971
 X-GitHub-Login: jalil-salame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Changelog][1]
-
-[1]: https://github.com/rust-lang/mdBook/blob/master/CHANGELOG.md#mdbook-0440
+This allows us to easily move it to pkgs/by-name
 ---
- pkgs/tools/text/mdbook/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/text/mdbook/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix    | 4 +---
+ 2 files changed, 2 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/tools/text/mdbook/default.nix b/pkgs/tools/text/mdbook/default.nix
-index e6a4409345fe..7fd39f40ef0a 100644
+index 7fd39f40ef0a..9e4d5f41f5f6 100644
 --- a/pkgs/tools/text/mdbook/default.nix
 +++ b/pkgs/tools/text/mdbook/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchFromGitHub, nix, rustPlatform, CoreServices, installShellFiles }: let
--  version = "0.4.37";
-+  version = "0.4.40";
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, nix, rustPlatform, CoreServices, installShellFiles }: let
++{ lib, stdenv, fetchFromGitHub, nix, rustPlatform, darwin, CoreServices ? darwin.apple_sdk.frameworks.CoreServices, installShellFiles }: let
+   version = "0.4.40";
  in rustPlatform.buildRustPackage {
    inherit version;
-   pname = "mdbook";
-@@ -8,10 +8,10 @@ in rustPlatform.buildRustPackage {
-     owner = "rust-lang";
-     repo = "mdBook";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-A8ZSqIG+rGKwggs9ogvbMIi9gClFKe8gS6D5W426ebc=";
-+    sha256 = "sha256-GGQK2Mf3EK1rwBMzQkAzWAaK6Fh0Qqqf8dtDjZPxOMA=";
-   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 415053c03d0a..73b9a169eaa9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9744,9 +9744,7 @@ with pkgs;
  
--  cargoHash = "sha256-8GQM4pHiFbyoRkOx3SXuIV118ndzL+O+eA+Gd2jbsdI=";
-+  cargoHash = "sha256-jriSQHn+Y+EWtwDJeMTAuCCHR7fEtWsErAxbG9a4pts=";
+   md2gemini = with python3.pkgs; toPythonApplication md2gemini;
  
-   nativeBuildInputs = [ installShellFiles ];
+-  mdbook = callPackage ../tools/text/mdbook {
+-    inherit (darwin.apple_sdk.frameworks) CoreServices;
+-  };
++  mdbook = callPackage ../tools/text/mdbook { };
+ 
+   mdbook-emojicodes = callPackage ../tools/text/mdbook-emojicodes { };
  

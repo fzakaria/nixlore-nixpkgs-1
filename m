@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bandithedoge" <bandithedoge@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] yanic: 1.5.2 -> 1.6.1
-Date: Wed, 03 Jul 2024 13:15:26 +0000
-Message-ID: <324337.patch.024c6aecc120@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] lutris: 0.5.16 -> 0.5.17
+Date: Wed, 03 Jul 2024 13:15:27 +0000
+Message-ID: <324337.patch.bc86352393dd@nixpkgs.nixlore.dev>
 In-Reply-To: <324337@nixpkgs.nixlore.dev>
 References: <324337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/024c6aecc120518da0b2a65bf8627b383024f0e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/bc86352393dddfb9d3812c985afd81bcf7233d4c
 X-GitHub-Login: arielhernandezmusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/lutris/lutris/releases/tag/v0.5.17
 ---
- pkgs/by-name/ya/yanic/package.nix | 6 +++---
+ pkgs/applications/misc/lutris/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ya/yanic/package.nix b/pkgs/by-name/ya/yanic/package.nix
-index 33384aa727d7..4784d98dccc3 100644
---- a/pkgs/by-name/ya/yanic/package.nix
-+++ b/pkgs/by-name/ya/yanic/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "yanic";
--  version = "1.5.2";
-+  version = "1.6.1";
+diff --git a/pkgs/applications/misc/lutris/default.nix b/pkgs/applications/misc/lutris/default.nix
+index 299ac3a9e2d4..7a85860cac0d 100644
+--- a/pkgs/applications/misc/lutris/default.nix
++++ b/pkgs/applications/misc/lutris/default.nix
+@@ -75,13 +75,13 @@ let
+ in
+ buildPythonApplication rec {
+   pname = "lutris-unwrapped";
+-  version = "0.5.16";
++  version = "0.5.17";
  
    src = fetchFromGitHub {
-     owner = "FreifunkBremen";
-     repo = "yanic";
+     owner = "lutris";
+     repo = "lutris";
      rev = "v${version}";
--    sha256 = "sha256-UxTlo8HkC5iTfcfTAlhSkRQo8QJhI03JDSSItuE7BCE=";
-+    sha256 = "sha256-tXngAnq30xBxR1dpVbE4kMNhvX2Rt5D22EBytB6qHUI=";
+-    hash = "sha256-Ed1bhugBe97XmY050A5jCPcnLj0Fd7qPX2p/Ab+YbOE=";
++    hash = "sha256-Tr5k5LU0s75+1B17oK8tlgA6SlS1SHyyLS6UBKadUmw=";
    };
  
--  vendorHash = "sha256-D9V53/+C/+iv1U4kVrYWzJ8iD0MA1QcR8f5ifejFhLo=";
-+  vendorHash = "sha256-6UiiajKLzW5e7y0F6GMYDZP6xTyOiccLIKlwvOY7LRo=";
+   nativeBuildInputs = [ wrapGAppsHook3 gobject-introspection ];
+@@ -121,7 +121,7 @@ buildPythonApplication rec {
  
-   ldflags = [ "-s" "-w" ];
+   postPatch = ''
+     substituteInPlace lutris/util/magic.py \
+-      --replace "'libmagic.so.1'" "'${lib.getLib file}/lib/libmagic.so.1'"
++      --replace '"libmagic.so.1"' "'${lib.getLib file}/lib/libmagic.so.1'"
+   '';
  
+   nativeCheckInputs = [ xvfb-run nose2 flake8 ] ++ requiredTools;

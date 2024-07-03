@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.jaxtyping: 0.2.28 -> 0.2.31
-Date: Tue, 02 Jul 2024 10:09:32 +0000
-Message-ID: <315102.c2202641290@nixpkgs.nixlore.dev>
-In-Reply-To: <315102@nixpkgs.nixlore.dev>
-References: <315102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] finamp: init at 0.9.8-beta
+Date: Wed, 03 Jul 2024 06:11:03 +0000
+Message-ID: <315139.r2155536310@nixpkgs.nixlore.dev>
+In-Reply-To: <315139@nixpkgs.nixlore.dev>
+References: <315139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315102#issuecomment-2202641290
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315139#pullrequestreview-2155536310
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry for the late review. LGTM.
+Approved.
 
-No worry, thank you very much !
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

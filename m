@@ -1,22 +1,22 @@
-From: "jackyliu16" <jackyliu16@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_mongocxx:_3.8.2_=E2=86=92_3.10.2?=
-Date: Wed, 03 Jul 2024 16:32:40 +0000
-Message-ID: <324374.c2206759031@nixpkgs.nixlore.dev>
-In-Reply-To: <324374@nixpkgs.nixlore.dev>
-References: <324374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnome.gnome-remote-desktop: re-enable tests
+Date: Wed, 03 Jul 2024 16:37:28 +0000
+Message-ID: <324361.rc1664475226@nixpkgs.nixlore.dev>
+In-Reply-To: <324361@nixpkgs.nixlore.dev>
+References: <324361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324374#issuecomment-2206759031
-X-GitHub-Login: jackyliu16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324361#discussion_r1664475226
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then you should use squash method in git rebase command to <del>merge these three commit into one.</del>.
+> diff --git a/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix b/pkgs/desktops/gnome/core/gnome-remote-desktop/default.nix
+> @@ -20,12 +20,18 @@
+>  , libopus
+>  , libxkbcommon
+>  , gdk-pixbuf
+> +, cmake
 
-which is basically
-git rebase -i "lastest commit before you change"
-change the first words for the commit you want to squash to previous
-edit commit message or others.
-
-finally use git push --force to override the commit in your branch (and it will be automatically update here)
+Are you sure `cmake` is needed? Meson supports it for finding dependencies but typically, `pkg-config` will be sufficient. See <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/meson-cmake.md> for more info.

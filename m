@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2ray: 5.15.3 -> 5.16.1
-Date: Tue, 02 Jul 2024 23:03:23 +0000
-Message-ID: <309322.merged.1719961403@nixpkgs.nixlore.dev>
-In-Reply-To: <309322@nixpkgs.nixlore.dev>
-References: <309322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.dbt-core: 1.7.13 -> 1.7.14
+Date: Wed, 03 Jul 2024 10:06:31 +0000
+Message-ID: <309301.c2205650883@nixpkgs.nixlore.dev>
+In-Reply-To: <309301@nixpkgs.nixlore.dev>
+References: <309301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309301#issuecomment-2205650883
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ed90641fd0d41d3f7dab21dde2399b88203b5a8.
+Already on master.

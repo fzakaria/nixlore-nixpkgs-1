@@ -1,31 +1,15 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] borgbackup: 1.2.8 -> 1.4.0
-Date: Wed, 03 Jul 2024 16:48:44 +0000
-Message-ID: <324323.c2206784368@nixpkgs.nixlore.dev>
-In-Reply-To: <324323@nixpkgs.nixlore.dev>
-References: <324323@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.smtcoq:_2.1_=E2=86=92_2.2?=
+Date: Wed, 03 Jul 2024 16:49:22 +0000
+Message-ID: <324132.merged.1720025362@nixpkgs.nixlore.dev>
+In-Reply-To: <324132@nixpkgs.nixlore.dev>
+References: <324132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324323#issuecomment-2206784368
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324132
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324323` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  13 packages built:
-
-- borgbackup
-- borgbackup.dist
-- borgbackup.doc
-- borgbackup.man
-- borgmatic
-- borgmatic.dist
-- emborg (python311Packages.emborg)
-- emborg.dist (python311Packages.emborg.dist)
-- pika-backup
-- python312Packages.emborg
-- python312Packages.emborg.dist
-- vorta
-- vorta.dist
+Merged into master as 66f2bf71eb459ec22892fb981fdf1b00f0a148dc.

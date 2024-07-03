@@ -1,32 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.boto3-stubs: 1.34.136 -> 1.34.137, python312Packages.botocore-stubs: 1.34.136 -> 1.34.137
-Date: Wed, 03 Jul 2024 09:49:06 +0000
-Message-ID: <323991.c2205599108@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jul 2024 09:49:37 +0000
+Message-ID: <323991.merged.1720000177@nixpkgs.nixlore.dev>
 In-Reply-To: <323991@nixpkgs.nixlore.dev>
 References: <323991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323991#issuecomment-2205599108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323991
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 323991` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  14 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-- python311Packages.boto3-stubs
-- python311Packages.boto3-stubs.dist
-- python311Packages.botocore-stubs
-- python311Packages.botocore-stubs.dist
-- python311Packages.types-aiobotocore
-- python311Packages.types-aiobotocore.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.botocore-stubs
-- python312Packages.botocore-stubs.dist
-- python312Packages.types-aiobotocore
-- python312Packages.types-aiobotocore.dist
+Merged into master as 8c9af742b34813ca97e7a98b8bb983ca7ecfbc63.

@@ -1,15 +1,31 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages_6: fix builds by using python311
-Date: Wed, 03 Jul 2024 12:09:31 +0000
-Message-ID: <324235.c2205927183@nixpkgs.nixlore.dev>
-In-Reply-To: <324235@nixpkgs.nixlore.dev>
-References: <324235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mailpit: implement `passthru.updateScript`
+Date: Wed, 03 Jul 2024 12:12:01 +0000
+Message-ID: <324302.rc1664090240@nixpkgs.nixlore.dev>
+In-Reply-To: <324302.patch.7047c0331acc@nixpkgs.nixlore.dev>
+References: <324302@nixpkgs.nixlore.dev> <324302.patch.7047c0331acc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324235#issuecomment-2205927183
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324302#discussion_r1664090240
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You could get distutils by adding `setuptools` (not sure if normally suffices or by withPackages).  But no idea if there are other incompatibilities as well.
+> diff --git a/pkgs/servers/mail/mailpit/default.nix b/pkgs/servers/mail/mailpit/default.nix
+> @@ -1,24 +1,27 @@
+> [...]
+> +  mailpit,
+>  }:
+>  
+>  let
+> -  version = "1.15.1";
+> +  versions = import ./versions.nix;
+> +
+> +  version = versions.version;
+
+```suggestion
+  source = import ./source.nix;
+
+  inherit (source) version vendorHash;
+```

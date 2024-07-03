@@ -1,13 +1,13 @@
-From: "jasonodoom" <jasonodoom@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.dmt-core: init at 2.1.0
-Date: Wed, 03 Jul 2024 04:55:10 +0000
-Message-ID: <320189.rc1663482037@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jul 2024 05:42:06 +0000
+Message-ID: <320189.rc1663521172@nixpkgs.nixlore.dev>
 In-Reply-To: <320189.rc1663468991@nixpkgs.nixlore.dev>
 References: <320189@nixpkgs.nixlore.dev> <320189.rc1663468991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320189#discussion_r1663482037
-X-GitHub-Login: jasonodoom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320189#discussion_r1663521172
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    format = "wheel";
 > +  };
 
-Do you mean I should package these dependencies separately into their own default.nix?
+Yes, as we are saying quite a long time already

@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] znc: fix modtcl rce
-Date: Wed, 03 Jul 2024 16:08:23 +0000
-Message-ID: <324371.merged.1720022903@nixpkgs.nixlore.dev>
-In-Reply-To: <324371@nixpkgs.nixlore.dev>
-References: <324371@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] znc: fix modtcl rce
+Date: Wed, 03 Jul 2024 16:08:56 +0000
+Message-ID: <324372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324371
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324372
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88f3dab52d2cc42945f70f4e84c4505dedaa377d.
+Bot-based backport to `release-24.05`, triggered by a label in #324371.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324372
+base-commit: 85f6b7357bd9c8eb0732d6ba0dde65d6cf0683cf

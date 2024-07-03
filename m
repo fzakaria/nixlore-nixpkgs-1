@@ -1,17 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] staging-next 2024-06-24
-Date: Wed, 03 Jul 2024 12:39:51 +0000
-Message-ID: <322145.c2205983022@nixpkgs.nixlore.dev>
+Date: Wed, 03 Jul 2024 12:45:30 +0000
+Message-ID: <322145.c2205994040@nixpkgs.nixlore.dev>
 In-Reply-To: <322145@nixpkgs.nixlore.dev>
 References: <322145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322145#issuecomment-2205983022
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322145#issuecomment-2205994040
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, the version is the same. The archives contain the same files and metadata according to diffoscope but the archive itself is different.
+>- [ ] `nodejs` on *-darwin still unresolved (maybe PR https://github.com/NixOS/nixpkgs/pull/262124 addresses that, I don't know)
 
-Perhaps we should be using `fetchunzip` instead of re-packing, since the flags we pass to `tar` are clearly not sufficient to ensure deterministic output across versions. (If the source modification actually necessary.)
+The PR builds on *-darwin with sandbox enabled (and is **ready for review**), so unless there are some other breaking changes in staging-next, it should fix *-darwin and v{18,22} builds for Node.js.

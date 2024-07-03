@@ -1,23 +1,27 @@
-From: "dezren39" <dezren39@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wrangler: init at 3.62.0
-Date: Wed, 03 Jul 2024 01:58:55 +0000
-Message-ID: <322573.c2204890850@nixpkgs.nixlore.dev>
-In-Reply-To: <322573@nixpkgs.nixlore.dev>
-References: <322573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: Document stability guarantee
+Date: Wed, 03 Jul 2024 02:31:56 +0000
+Message-ID: <322733.rc1663397343@nixpkgs.nixlore.dev>
+In-Reply-To: <322733.rc1657970150@nixpkgs.nixlore.dev>
+References: <322733@nixpkgs.nixlore.dev> <322733.rc1657970150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322573#issuecomment-2204890850
-X-GitHub-Login: dezren39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322733#discussion_r1663397343
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I did a little more on this and this variant seems to somehow work (in the sense that it is possible to print version, login and list dbs) but it feels very brittle and I really don't have much understanding of any model assumed by `pnpm` (ie what should go where) so I guess it can be done better. In particular, this copies an entire `node_modules` dir which is used in the build process across a monorepo which prob is adding too much to the resulting package.
+> diff --git a/lib/README.md b/lib/README.md
+> @@ -57,6 +57,17 @@ Don't have multiple changes in one PR, instead split it up into multiple ones.
+> [...]
+> +
+> +`lib` is the effective standard library for Nix, both for Nixpkgs and third-parties.
+> +Because of that it's important to make sure that the interface isn't changed in a breaking way.
+> +
+> +The only exceptions are:
+> +- Breaking changes to interfaces that aren't in a release yet
+> +- Breaking changes that are unlikely to cause problems for users
+> +- Removal of functions that have been deprecated for at least one release
 
-getting closer, now i'm looking at this when i run the derivation as part of a larger nixos deploy
-
-```
- > error: collision between `/nix/store/8h5s7xk9pq5i0nqv5qhs6pn4vw8mrj5f-typescript-5.5.2/lib/node_modules/typescript/package.json' and `/nix/store/pxji292jk5b1mqz45vyfhhgi9x8j723r-wrangler-3.62.0/lib/node_modules/typescript/package.json'
-```
-
-i'm guessing i pull in typescript as part of the build or something, but i'm not sure if that's a good solution. there are probably other npm deps after typescript. i'm definitely way out past my ski's here, but i'll try hacking a bit at this on my laptop for a while.
+They can be removed immediately following the release branch-off, so that the release will have the warning, while the next one won't, I'll clarify this.

@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cfdyndns: 0.2.0 -> 0.2.1
-Date: Wed, 03 Jul 2024 04:58:12 +0000
-Message-ID: <323632.closed.1719982692@nixpkgs.nixlore.dev>
-In-Reply-To: <323632@nixpkgs.nixlore.dev>
-References: <323632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia.withPackages: fix for overrides not in a registry
+Date: Wed, 03 Jul 2024 05:05:36 +0000
+Message-ID: <324004.c2205107914@nixpkgs.nixlore.dev>
+In-Reply-To: <324004@nixpkgs.nixlore.dev>
+References: <324004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323632
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324004#issuecomment-2205107914
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+All right, updated the test to use my own `HelloWorld.jl` package.

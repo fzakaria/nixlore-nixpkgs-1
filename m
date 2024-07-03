@@ -1,15 +1,15 @@
-From: "merspieler" <merspieler@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Seadrive
-Date: Tue, 02 Jul 2024 21:06:56 +0000
-Message-ID: <303872.closed.1719954416@nixpkgs.nixlore.dev>
-In-Reply-To: <303872@nixpkgs.nixlore.dev>
-References: <303872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnetCorePackages.sdk_9_0: 9.0.100-preview.2.24157.14 -> 9.0.100-preview.3.24204.13
+Date: Wed, 03 Jul 2024 10:00:03 +0000
+Message-ID: <303774.c2205630070@nixpkgs.nixlore.dev>
+In-Reply-To: <303774@nixpkgs.nixlore.dev>
+References: <303774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303872
-X-GitHub-Login: merspieler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303774#issuecomment-2205630070
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Already on master.

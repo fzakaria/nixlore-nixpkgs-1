@@ -1,108 +1,59 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] python311Packages.pytest-examples: 0.0.10 -> 0.0.12
-Date: Wed, 03 Jul 2024 13:15:28 +0000
-Message-ID: <324337.patch.3db9349b758b@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] bitwarden-desktop: 2024.6.0 -> 2024.6.4
+Date: Wed, 03 Jul 2024 13:15:29 +0000
+Message-ID: <324337.patch.6374f853120d@nixpkgs.nixlore.dev>
 In-Reply-To: <324337@nixpkgs.nixlore.dev>
 References: <324337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/3db9349b758b7720b57d6584a3200acffaff2fd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/6374f853120d62b513737c70448cc3d3248ebeea
 X-GitHub-Login: arielhernandezmusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pydantic/pytest-examples/compare/refs/tags/v0.0.10...v0.0.12
+Diff: https://github.com/bitwarden/clients/compare/desktop-v2024.6.0...desktop-v2024.6.4
 
-Changelog: https://github.com/pydantic/pytest-examples/releases/tag/v0.0.12
+Changelog: https://github.com/bitwarden/clients/releases/tag/desktop-v2024.6.4
 ---
- .../pytest-examples/default.nix               | 41 ++++++-------------
- 1 file changed, 13 insertions(+), 28 deletions(-)
+ pkgs/by-name/bi/bitwarden-desktop/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-examples/default.nix b/pkgs/development/python-modules/pytest-examples/default.nix
-index 8dd796c5e0bf..1776290a1581 100644
---- a/pkgs/development/python-modules/pytest-examples/default.nix
-+++ b/pkgs/development/python-modules/pytest-examples/default.nix
-@@ -3,7 +3,6 @@
-   black,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   hatchling,
-   pytest,
-   pytestCheckHook,
-@@ -14,61 +13,47 @@
- 
- buildPythonPackage rec {
-   pname = "pytest-examples";
--  version = "0.0.10";
--  format = "pyproject";
-+  version = "0.0.12";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.7";
+diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
+index 60e212bf475a..aeced48e70f3 100644
+--- a/pkgs/by-name/bi/bitwarden-desktop/package.nix
++++ b/pkgs/by-name/bi/bitwarden-desktop/package.nix
+@@ -29,13 +29,13 @@ let
+   electron = electron_29;
+ in buildNpmPackage rec {
+   pname = "bitwarden-desktop";
+-  version = "2024.6.0";
++  version = "2024.6.4";
  
    src = fetchFromGitHub {
-     owner = "pydantic";
-     repo = "pytest-examples";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-jCxOGDJlFkMH9VtaaPsE5zt+p3Z/mrVzhdNSI51/nVM=";
-+    hash = "sha256-hTLTL3w4OEv8Pkzc/h9qDMnlhe6P+Q6XUImLVDsDKvk=";
+     owner = "bitwarden";
+     repo = "clients";
+     rev = "desktop-v${version}";
+-    hash = "sha256-qiUUrs23WHE3+KFsWDknuDSA6M3Zwjz9Jdjq6mn5XkE=";
++    hash = "sha256-oQ2VZoxePdYUC+xMKlRMpvPubSPULvt31XSh/OBw3Ec=";
    };
  
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/pydantic/pytest-examples/commit/551ba911713c2859caabc91b664723dd6bc800c5.patch";
--      hash = "sha256-Y3OU4fNyLADhBQGwX2jY0gagVV2q2dcn3kJRLUyCtZI=";
--    })
--    (fetchpatch {
--      url = "https://github.com/pydantic/pytest-examples/commit/3bef5d644fe3fdb076270833768e4c6df9148530.patch";
--      hash = "sha256-pf+WKzZNqgjbJiblMMLHWk23kjg4W9nm+KBmC8rG8Lw=";
--    })
--  ];
--
-   postPatch = ''
-     # ruff binary is used directly, the ruff Python package is not needed
-     substituteInPlace pytest_examples/lint.py \
--      --replace "'ruff'" "'${ruff}/bin/ruff'"
-+      --replace-fail "'ruff'" "'${lib.getExe ruff}'"
-   '';
+   patches = [
+@@ -60,7 +60,7 @@ in buildNpmPackage rec {
+   makeCacheWritable = true;
+   npmFlags = [ "--engine-strict" "--legacy-peer-deps" ];
+   npmWorkspace = "apps/desktop";
+-  npmDepsHash = "sha256-Mgd15eFJtWoBqFFCsjmsnlNbcg5NDs1U7DlMkE0hIb8=";
++  npmDepsHash = "sha256-9d9pWrFYelAx/PPDHY3m92Frp8RSQuBqpiOjmWtm/1g=";
  
-   pythonRemoveDeps = [ "ruff" ];
- 
-   nativeBuildInputs = [
--    hatchling
-     pythonRelaxDepsHook
-   ];
- 
-+  build-system = [
-+    hatchling
-+  ];
-+
-   buildInputs = [ pytest ];
- 
--  propagatedBuildInputs = [ black ];
-+  dependencies = [ black ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   pythonImportsCheck = [ "pytest_examples" ];
- 
--  disabledTests = [
--    # Test fails with latest ruff v0.1.2
--    # See https://github.com/pydantic/pytest-examples/issues/26
--    "test_ruff_error"
--  ];
--
--  meta = with lib; {
-+  meta = {
-     description = "Pytest plugin for testing examples in docstrings and markdown files";
-     homepage = "https://github.com/pydantic/pytest-examples";
-     changelog = "https://github.com/pydantic/pytest-examples/releases/tag/v${version}";
--    license = licenses.mit;
--    maintainers = with maintainers; [ fab ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fab ];
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     name = "${pname}-${version}";
+@@ -76,7 +76,7 @@ in buildNpmPackage rec {
+       patches;
+     patchFlags = [ "-p4" ];
+     sourceRoot = "${src.name}/${cargoRoot}";
+-    hash = "sha256-BL+j2hMwb3QGgS29Y6LjqnKscH+tEXMCOyivilHHwVI=";
++    hash = "sha256-ZmblY1APVa8moAR1waVBZPhrf5Wt1Gi6dvAxkhizckQ=";
    };
- }
+   cargoRoot = "apps/desktop/desktop_native";
+ 

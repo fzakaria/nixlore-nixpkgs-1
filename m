@@ -1,15 +1,23 @@
-From: "florian-sanders-cc" <florian-sanders-cc@users.noreply.github.com>
+From: "quodlibetor" <quodlibetor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clever-tools: 3.8.0 -> 3.8.1
-Date: Wed, 03 Jul 2024 20:43:24 +0000
-Message-ID: <324240.c2207237576@nixpkgs.nixlore.dev>
-In-Reply-To: <324240@nixpkgs.nixlore.dev>
-References: <324240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] git-instafix: add quodlibetor as maintainer
+Date: Wed, 03 Jul 2024 20:43:25 +0000
+Message-ID: <324405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324240#issuecomment-2207237576
-X-GitHub-Login: florian-sanders-cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324405
+X-GitHub-Login: quodlibetor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## Description of changes
+
+I write git-instafix and I want to be added to the reviewers list when it gets updated in nixpkgs.
+
+## Things done
+
+No changes or testing except adding myself as a maintainer.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324405
+base-commit: 16e401f01842c5bb2499e78c1fe227f939c0c474

@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pytorch-metric-learning: refactor
-Date: Wed, 03 Jul 2024 10:42:19 +0000
-Message-ID: <318385.c2205764226@nixpkgs.nixlore.dev>
-In-Reply-To: <318385@nixpkgs.nixlore.dev>
-References: <318385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] monado: unstable-2024-01-02 -> 24.0.0
+Date: Wed, 03 Jul 2024 12:20:55 +0000
+Message-ID: <318203.merged.1720009255@nixpkgs.nixlore.dev>
+In-Reply-To: <318203@nixpkgs.nixlore.dev>
+References: <318203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318385#issuecomment-2205764226
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318203
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #324288
+Merged into master as cd43d05d95c2d56d5d48c7768bdc6c13cda184a9.

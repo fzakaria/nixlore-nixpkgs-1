@@ -1,21 +1,91 @@
-From: "delan" <delan@users.noreply.github.com>
+From: "Delan Azabani" <delan@azabani.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: remove delan
-Date: Wed, 03 Jul 2024 14:22:40 +0000
-Message-ID: <324353@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: remove delan
+Date: Wed, 03 Jul 2024 14:22:41 +0000
+Message-ID: <324353.patch.01aa0779989b@nixpkgs.nixlore.dev>
+In-Reply-To: <324353@nixpkgs.nixlore.dev>
+References: <324353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324353/commits/01aa0779989b2c7a4c04bdac0bf0354d54cf6a44
 X-GitHub-Login: delan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The past few months have squandered any hope I had that things will change for the better here.
-
-So many people I respect have gotten burned out, driven out, or otherwise hurt by those that know exactly what they were doing and those that (for whatever reason) failed to stop them. I no longer feel welcome here, and at this point, staying seems exhausting at best and [hazardous](https://mastodon.delroth.net/@delroth/112674476924776876) at worst.
-
-@lf- said it better than I ever could: “It's been a long run and I've met a lot of lovely people working on the Nix ecosystem. Let's hope that the technology lives on, and that I can keep working with the lovely people I have spent most of my time working with, _but outside of Nix_.”
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/324353
-base-commit: ba3cc7e442e8cbad6030ceca57cafe8c4f20a72b
+ maintainers/maintainer-list.nix                 | 6 ------
+ pkgs/games/osu-lazer/bin.nix                    | 2 +-
+ pkgs/misc/cups/drivers/fxlinuxprint/default.nix | 2 +-
+ pkgs/tools/misc/fxlinuxprintutil/default.nix    | 2 +-
+ pkgs/tools/networking/bore/default.nix          | 2 +-
+ 5 files changed, 4 insertions(+), 10 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c22ecbdce8cf..76e0c652bc18 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4750,12 +4750,6 @@
+     github = "deinferno";
+     githubId = 14363193;
+   };
+-  delan = {
+-    name = "Delan Azabani";
+-    email = "delan@azabani.com";
+-    github = "delan";
+-    githubId = 465303;
+-  };
+   delehef = {
+     name = "Franklin Delehelle";
+     email = "nix@odena.eu";
+diff --git a/pkgs/games/osu-lazer/bin.nix b/pkgs/games/osu-lazer/bin.nix
+index a6081ca2c3f8..add7a63b8618 100644
+--- a/pkgs/games/osu-lazer/bin.nix
++++ b/pkgs/games/osu-lazer/bin.nix
+@@ -35,7 +35,7 @@ let
+       unfreeRedistributable # osu-framework contains libbass.so in repository
+     ];
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    maintainers = with lib.maintainers; [ delan gepbird spacefault stepbrobd ];
++    maintainers = with lib.maintainers; [ gepbird spacefault stepbrobd ];
+     mainProgram = "osu!";
+     platforms = [ "aarch64-darwin" "x86_64-darwin" "x86_64-linux" ];
+   };
+diff --git a/pkgs/misc/cups/drivers/fxlinuxprint/default.nix b/pkgs/misc/cups/drivers/fxlinuxprint/default.nix
+index e0936b73b08a..4bd6174b7ca5 100644
+--- a/pkgs/misc/cups/drivers/fxlinuxprint/default.nix
++++ b/pkgs/misc/cups/drivers/fxlinuxprint/default.nix
+@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://onlinesupport.fujixerox.com";
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.unfree;
+-    maintainers = with maintainers; [ delan ];
++    maintainers = with maintainers; [ ];
+     platforms = platforms.linux;
+   };
+ }
+diff --git a/pkgs/tools/misc/fxlinuxprintutil/default.nix b/pkgs/tools/misc/fxlinuxprintutil/default.nix
+index fba442e4aa0c..e041202576fb 100644
+--- a/pkgs/tools/misc/fxlinuxprintutil/default.nix
++++ b/pkgs/tools/misc/fxlinuxprintutil/default.nix
+@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://onlinesupport.fujixerox.com";
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.unfree;
+-    maintainers = with maintainers; [ delan ];
++    maintainers = with maintainers; [ ];
+     platforms = platforms.linux;
+   };
+ }
+diff --git a/pkgs/tools/networking/bore/default.nix b/pkgs/tools/networking/bore/default.nix
+index f32e9ff7542c..1ffbe6a603d3 100644
+--- a/pkgs/tools/networking/bore/default.nix
++++ b/pkgs/tools/networking/bore/default.nix
+@@ -44,7 +44,7 @@ rustPlatform.buildRustPackage rec {
+     description = "DNS query tool";
+     homepage = "https://crates.io/crates/bore";
+     license = licenses.isc;
+-    maintainers = [ maintainers.delan ];
++    maintainers = [ ];
+     mainProgram = "bore";
+     broken = stdenv.isDarwin; # bindgen fails on: "in6_addr_union_(...)" is not a valid Ident
+   };

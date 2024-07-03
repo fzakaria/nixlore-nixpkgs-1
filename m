@@ -1,20 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apptainer: 1.3.2 -> 1.3.3
-Date: Wed, 03 Jul 2024 21:34:11 +0000
-Message-ID: <324415.c2207351457@nixpkgs.nixlore.dev>
-In-Reply-To: <324415@nixpkgs.nixlore.dev>
-References: <324415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/gdm: Fix fingerprint auth rules
+Date: Wed, 03 Jul 2024 21:34:59 +0000
+Message-ID: <324347.rc1664841131@nixpkgs.nixlore.dev>
+In-Reply-To: <324347.rc1664337154@nixpkgs.nixlore.dev>
+References: <324347@nixpkgs.nixlore.dev> <324347.rc1664337154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324415#issuecomment-2207351457
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324347#discussion_r1664841131
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324415` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
+> @@ -321,21 +322,31 @@ in
+> [...]
+> -        auth       optional                    pam_permit.so
+>          auth       required                    pam_env.so
+>          auth       [success=ok default=1]      ${pkgs.gnome.gdm}/lib/security/pam_gdm.so
+> +        ${lib.optionalString
+> +          pamCfg.gdm-fingerprint.enableGnomeKeyring
+> +          "auth       optional                    ${pkgs.gnome-keyring}/lib/security/pam_gnome_keyring.so"}
+> +        # So that pam_gdm has something to skip over in the default branch when gnome-keyring is disabled.
+> +        auth       optional                    pam_permit.so
 
-  2 packages built:
-
-- apptainer
-- apptainer-overriden-nixos
+Decided to make both lines conditional instead, since that will be even cleaner. There are no further `auth` rules that could benefit from `pam_gdm.so` doing something.

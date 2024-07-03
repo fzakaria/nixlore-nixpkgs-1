@@ -1,20 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tinymist: 0.11.12 -> 0.11.13
-Date: Wed, 03 Jul 2024 18:50:45 +0000
-Message-ID: <324391.c2206983082@nixpkgs.nixlore.dev>
-In-Reply-To: <324391@nixpkgs.nixlore.dev>
-References: <324391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pybind11: 2.12.0 -> 2.13.1
+Date: Wed, 03 Jul 2024 18:52:21 +0000
+Message-ID: <324343.r2157147049@nixpkgs.nixlore.dev>
+In-Reply-To: <324343@nixpkgs.nixlore.dev>
+References: <324343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324391#issuecomment-2206983082
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324343#pullrequestreview-2157147049
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324391` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Looks great to me, thanks!
 
-- tinymist
-- vscode-extensions.myriad-dreamin.tinymist
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>

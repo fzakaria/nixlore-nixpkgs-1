@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] Create yarnBuildHook and yarnConfigHook
-Date: Wed, 03 Jul 2024 07:59:02 +0000
-Message-ID: <318015.c2205344474@nixpkgs.nixlore.dev>
-In-Reply-To: <318015@nixpkgs.nixlore.dev>
-References: <318015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] panamax: 1.0.12 -> 1.0.14
+Date: Wed, 03 Jul 2024 08:41:17 +0000
+Message-ID: <317773.merged.1719996077@nixpkgs.nixlore.dev>
+In-Reply-To: <317773@nixpkgs.nixlore.dev>
+References: <317773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318015#issuecomment-2205344474
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317773
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK so I decided I won't force myself to edit all of the `mkYarnPackage` packages myself, because many of these packages are too complex, and this is not worth waiting and risking merge conflicts. I opened https://github.com/NixOS/nixpkgs/issues/324246 to keep track of the attributes I won't modify here.
-
-I also added documentation and I will mark this is ready for review after `nixpkgs-review` is green ~~(which I'm running now)~~.
+Merged into master as 64610c7b0a8838c4810f3f303571a13898d99a36.

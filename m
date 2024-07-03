@@ -1,51 +1,50 @@
-From: "leon-erd" <leon-erd@users.noreply.github.com>
+From: "Leon" <leon.erd@student.uibk.ac.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ranger: make ueberzug default for image preview
-Date: Wed, 03 Jul 2024 11:37:33 +0000
-Message-ID: <324319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ranger: make ueberzug default for image preview
+Date: Wed, 03 Jul 2024 11:37:34 +0000
+Message-ID: <324319.patch.35dc93558eee@nixpkgs.nixlore.dev>
+In-Reply-To: <324319@nixpkgs.nixlore.dev>
+References: <324319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324319/commits/35dc93558eeeb2db7482ee361d4361aa9dc3a40f
 X-GitHub-Login: leon-erd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update the package to the latest master commit and change default image preview method from w3m to ueberzug (which supports wayland). Fixes https://github.com/NixOS/nixpkgs/issues/189866.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/file-managers/ranger/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-@toonn @9ary
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324319
-base-commit: 8e7409e0c2dcd6bb3955cc0cbcd3e62e09af4ccc
+diff --git a/pkgs/applications/file-managers/ranger/default.nix b/pkgs/applications/file-managers/ranger/default.nix
+index ee2df2a60f69..3c2c796a6189 100644
+--- a/pkgs/applications/file-managers/ranger/default.nix
++++ b/pkgs/applications/file-managers/ranger/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchFromGitHub, python3Packages, file, less, highlight, w3m, ranger, imagemagick, testers
++{ lib, fetchFromGitHub, python3Packages, file, less, highlight, ueberzugpp, ranger, imagemagick, testers
+ , imagePreviewSupport ? true
+ , sixelPreviewSupport ? true
+ , neoVimSupport ? true
+@@ -23,7 +23,7 @@ python3Packages.buildPythonApplication rec {
+   propagatedBuildInputs = [
+     less
+     file
+-  ] ++ lib.optionals imagePreviewSupport [ python3Packages.pillow ]
++  ] ++ lib.optionals imagePreviewSupport [ python3Packages.pillow ueberzugpp ]
+     ++ lib.optionals sixelPreviewSupport [ imagemagick ]
+     ++ lib.optionals neoVimSupport [ python3Packages.pynvim ]
+     ++ lib.optionals improvedEncodingDetection [ python3Packages.chardet ]
+@@ -43,10 +43,9 @@ python3Packages.buildPythonApplication rec {
+       --replace /usr/share $out/share \
+       --replace "#set preview_script ~/.config/ranger/scope.sh" "set preview_script $out/share/doc/ranger/config/scope.sh"
+   '' + lib.optionalString imagePreviewSupport ''
+-    substituteInPlace ranger/ext/img_display.py \
+-      --replace /usr/lib/w3m ${w3m}/libexec/w3m
++    substituteInPlace ranger/config/rc.conf \
++      --replace "set preview_images_method w3m" "set preview_images_method ueberzug"
+ 
+-    # give image previews out of the box when building with w3m
+     substituteInPlace ranger/config/rc.conf \
+       --replace "set preview_images false" "set preview_images true"
+   '';

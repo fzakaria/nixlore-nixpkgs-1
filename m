@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.boto3-stubs: 1.34.137 -> 1.34.138, python312Packages.botocore-stubs: 1.34.137 -> 1.34.138
-Date: Wed, 03 Jul 2024 12:27:23 +0000
-Message-ID: <324300.merged.1720009643@nixpkgs.nixlore.dev>
-In-Reply-To: <324300@nixpkgs.nixlore.dev>
-References: <324300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onlyoffice: drop 7.2.0 version
+Date: Wed, 03 Jul 2024 12:29:14 +0000
+Message-ID: <324301.c2205963115@nixpkgs.nixlore.dev>
+In-Reply-To: <324301@nixpkgs.nixlore.dev>
+References: <324301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324301#issuecomment-2205963115
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc5876ccc43e2a37e580f7c53be2affde7766a40.
+> Btw why did the `callPackage` statements get removed in this PR #285888? I thought every package needs those?
+
+Not the packages in pkgs/by-name

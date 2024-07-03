@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.dtlssocket: 0.1.18 -> 0.1.19
-Date: Wed, 03 Jul 2024 20:14:33 +0000
-Message-ID: <323346.merged.1720037673@nixpkgs.nixlore.dev>
-In-Reply-To: <323346@nixpkgs.nixlore.dev>
-References: <323346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nss: 3.90.2 -> 3.101.1
+Date: Wed, 03 Jul 2024 20:18:03 +0000
+Message-ID: <323282.r2157331391@nixpkgs.nixlore.dev>
+In-Reply-To: <323282@nixpkgs.nixlore.dev>
+References: <323282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323346
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323282#pullrequestreview-2157331391
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3597c3736c6f7aad942fe70090b5ad1a27f5c4e8.
+Approved.
+
+Reviewed-by: lukegb <lukegb@users.noreply.github.com>

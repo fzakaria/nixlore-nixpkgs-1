@@ -1,15 +1,15 @@
-From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
+From: "benjamb" <benjamb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dep-tree: init at 0.20.3
-Date: Wed, 03 Jul 2024 12:14:04 +0000
-Message-ID: <319146.c2205935271@nixpkgs.nixlore.dev>
-In-Reply-To: <319146@nixpkgs.nixlore.dev>
-References: <319146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] j4-dmenu-desktop: unstable-2023-09-12 -> r3.2
+Date: Wed, 03 Jul 2024 21:30:16 +0000
+Message-ID: <319066.c2207344301@nixpkgs.nixlore.dev>
+In-Reply-To: <319066@nixpkgs.nixlore.dev>
+References: <319066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319146#issuecomment-2205935271
-X-GitHub-Login: BirdeeHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319066#issuecomment-2207344301
+X-GitHub-Login: benjamb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I did what was asked with the code changes, fixing up the link farm and then getting rid of the recursiveness, and I ran it through the formatter pkgs.nixfmt-rfc-style so there will be no formatting complaints going forward XD
+@ericsagnes You're marked as a maintainer of this package, could I please get a review?

@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "steadygaze" <steadygaze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_ocamlPackages.merlin_4.14-501_=E2=86=92_5.0?= =?utf-8?q?-502?=
-Date: Tue, 02 Jul 2024 05:39:52 +0000
-Message-ID: <312506.c2201977664@nixpkgs.nixlore.dev>
-In-Reply-To: <312506@nixpkgs.nixlore.dev>
-References: <312506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pgx_ulid: init at 0.1.5
+Date: Wed, 03 Jul 2024 02:53:31 +0000
+Message-ID: <312398.c2204968930@nixpkgs.nixlore.dev>
+In-Reply-To: <312398@nixpkgs.nixlore.dev>
+References: <312398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312506#issuecomment-2201977664
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312398#issuecomment-2204968930
+X-GitHub-Login: steadygaze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR  #323954 adds version 5.1 (for OCaml 5.2). Could you please test it?
+This PR seems stalled; is there anything I can do to help get it merged?

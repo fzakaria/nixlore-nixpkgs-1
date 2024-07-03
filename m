@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.result: 0.16.1 -> 0.17.0
-Date: Wed, 03 Jul 2024 13:43:10 +0000
-Message-ID: <316909.merged.1720014190@nixpkgs.nixlore.dev>
-In-Reply-To: <316909@nixpkgs.nixlore.dev>
-References: <316909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Remove cko from maintainers
+Date: Wed, 03 Jul 2024 15:12:48 +0000
+Message-ID: <316769.c2206489960@nixpkgs.nixlore.dev>
+In-Reply-To: <316769@nixpkgs.nixlore.dev>
+References: <316769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316909
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316769#issuecomment-2206489960
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3893c0652674e99ee9aacd1a746ee561e045c025.
+Why is so difficult to remove someone dormant here?
+
+https://github.com/NixOS/nixpkgs/pull/322266

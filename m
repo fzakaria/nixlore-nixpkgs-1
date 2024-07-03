@@ -1,102 +1,53 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-qbittorrent-exporter: init
-Date: Wed, 03 Jul 2024 15:04:27 +0000
-Message-ID: <324360.patch.53ff56e842dc@nixpkgs.nixlore.dev>
-In-Reply-To: <324360@nixpkgs.nixlore.dev>
-References: <324360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gnome.gnome-remote-desktop: re-enable tests
+Date: Wed, 03 Jul 2024 15:09:34 +0000
+Message-ID: <324361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324360/commits/53ff56e842dc87890c0d0d34d3b7ad7de52bff79
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324361
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../package.nix                               | 38 +++++++++++++++++++
- .../source-info.json                          |  4 ++
- .../prometheus-qbittorrent-exporter/update.sh | 19 ++++++++++
- 3 files changed, 61 insertions(+)
- create mode 100644 pkgs/by-name/pr/prometheus-qbittorrent-exporter/package.nix
- create mode 100644 pkgs/by-name/pr/prometheus-qbittorrent-exporter/source-info.json
- create mode 100755 pkgs/by-name/pr/prometheus-qbittorrent-exporter/update.sh
+## Description of changes
 
-diff --git a/pkgs/by-name/pr/prometheus-qbittorrent-exporter/package.nix b/pkgs/by-name/pr/prometheus-qbittorrent-exporter/package.nix
-new file mode 100644
-index 000000000000..0697ff25d40b
---- /dev/null
-+++ b/pkgs/by-name/pr/prometheus-qbittorrent-exporter/package.nix
-@@ -0,0 +1,38 @@
-+{ lib
-+, python3
-+, fetchPypi
-+, sourceInfo ? builtins.fromJSON (builtins.readFile ./source-info.json)
-+}:
-+python3.pkgs.buildPythonApplication {
-+  pname = "prometheus-qbittorrent-exporter";
-+  version = sourceInfo.version;
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    pname = "prometheus_qbittorrent_exporter";
-+    inherit (sourceInfo) version;
-+    hash = "sha256:${sourceInfo.sha256}";
-+  };
-+
-+  nativeBuildInputs = [
-+    python3.pkgs.pdm-backend
-+  ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    prometheus-client
-+    python-json-logger
-+    qbittorrent-api
-+  ];
-+
-+  pythonImportsCheck = [ "qbittorrent_exporter" ];
-+
-+  passthru.updateScript = ./update.sh;
-+
-+  meta = with lib; {
-+    description = "Prometheus exporter for qbittorrent";
-+    homepage = "https://pypi.org/project/prometheus-qbittorrent-exporter";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ ];
-+    mainProgram = "prometheus-qbittorrent-exporter";
-+  };
-+}
-diff --git a/pkgs/by-name/pr/prometheus-qbittorrent-exporter/source-info.json b/pkgs/by-name/pr/prometheus-qbittorrent-exporter/source-info.json
-new file mode 100644
-index 000000000000..2668aa426745
---- /dev/null
-+++ b/pkgs/by-name/pr/prometheus-qbittorrent-exporter/source-info.json
-@@ -0,0 +1,4 @@
-+{
-+  "version": "1.5.1",
-+  "sha256": "3faf451ff89ab1e2c0ec26a62912093c72cbe896100764148867ac1a35337f12"
-+}
-diff --git a/pkgs/by-name/pr/prometheus-qbittorrent-exporter/update.sh b/pkgs/by-name/pr/prometheus-qbittorrent-exporter/update.sh
-new file mode 100755
-index 000000000000..becd871f7827
---- /dev/null
-+++ b/pkgs/by-name/pr/prometheus-qbittorrent-exporter/update.sh
-@@ -0,0 +1,19 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash --pure -p curl jq cacert
-+
-+set -euo pipefail
-+
-+# https://stackoverflow.com/a/246128
-+SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
-+
-+info=$(curl -LsSf https://pypi.python.org/pypi/prometheus_qbittorrent_exporter/json)
-+
-+version=$(jq -r .info.version <<< "$info")
-+sha256=$(jq -r '.urls[] | select(.packagetype == "sdist") | .digests.sha256' <<< "$info")
-+
-+jq -n \
-+    --arg version "$version" \
-+    --arg sha256 "$sha256" \
-+    '$ARGS.named' \
-+    | tee "$SCRIPT_DIR"/source-info.json 1>&2
-+
+Adds enough build inputs to ensure the built-in tests run.
+
+This partially reverts commits efb08d9060b804c4d8525c42be2b960a53354a0a (#247766) / 1de0e97b3721f5361c738d13308123e02f563515 (#160343).
+
+@bobby285271 @jtojnar This was done as a naive precursor to #266774, and I'm not sure whether there are any additional caveats I'm not aware of beyond the tests being flaky at the time they were disabled.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324361
+base-commit: b5aaa1df2248a3fbc3366aba3a43cf890dab75ab

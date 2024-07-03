@@ -2,14 +2,14 @@ From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.django-ipware: 6.0.5 -> 7.0.1
 Date: Wed, 03 Jul 2024 10:04:13 +0000
-Message-ID: <308639.c2205643222@nixpkgs.nixlore.dev>
+Message-ID: <308639.closed.1720001053@nixpkgs.nixlore.dev>
 In-Reply-To: <308639@nixpkgs.nixlore.dev>
 References: <308639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308639#issuecomment-2205643222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308639
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done in #305471.
+Closed without merging.

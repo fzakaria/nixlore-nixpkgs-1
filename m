@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] sigi: 3.6.4 -> 3.7.0
-Date: Wed, 03 Jul 2024 23:44:48 +0000
-Message-ID: <324243.merged.1720050288@nixpkgs.nixlore.dev>
-In-Reply-To: <324243@nixpkgs.nixlore.dev>
-References: <324243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] sigi: 3.7.0 -> 3.7.1
+Date: Wed, 03 Jul 2024 23:45:24 +0000
+Message-ID: <324441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324243
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324441
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as f81c07adf0d2bdde04e82943e20c055ff91d4804.
+Bot-based backport to `release-24.05`, triggered by a label in #317570.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324441
+base-commit: f81c07adf0d2bdde04e82943e20c055ff91d4804

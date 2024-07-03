@@ -1,35 +1,46 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] Revert "nixos/gnome-keyring: enable gnome-keyring for fingerprint authentication'"
-Date: Wed, 03 Jul 2024 14:03:55 +0000
-Message-ID: <324347.patch.0e83d6737370@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Revert "nixos/gnome-keyring: unlock keyring with gdm-password, gdm-autologin"
+Date: Wed, 03 Jul 2024 14:03:56 +0000
+Message-ID: <324347.patch.68211b354677@nixpkgs.nixlore.dev>
 In-Reply-To: <324347@nixpkgs.nixlore.dev>
 References: <324347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324347/commits/0e83d6737370e1cfeb11bf3c42a428e7279bbaf8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324347/commits/68211b354677d26e0e90b0a0cf7b62bd863c3a54
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`gdm-fingerprint` PAM module is defined using the `text` option, so the option here is a no-op.
+`gdm-autologin` and `gdm-password` PAM modules are defined using the `text` option, so the option here is a no-op.
 
-This reverts commit 6bb516d45f2cbb56a817adf4c7f0ee680e3cf9e9.
+Furthermore, `gdm-password` already includes `login` for all module types,
+and that invokes `pam_gnome_keyring.so` in the same way Arch’s `gdm-password` module would:
+https://gitlab.gnome.org/GNOME/gdm/-/blob/81ee658c11381912131dd4a29e84190f7f9cd039/data/pam-arch/gdm-password.pam
+
+This reverts commit c24c7933ba2e5266d91978f1eaefdd81c760af67.
 ---
- nixos/modules/services/desktops/gnome/gnome-keyring.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ .../modules/services/desktops/gnome/gnome-keyring.nix  | 10 +---------
+ 1 file changed, 1 insertion(+), 9 deletions(-)
 
 diff --git a/nixos/modules/services/desktops/gnome/gnome-keyring.nix b/nixos/modules/services/desktops/gnome/gnome-keyring.nix
-index 96089d718c17..5f0542769ca6 100644
+index 5f0542769ca6..550c6ba8eff5 100644
 --- a/nixos/modules/services/desktops/gnome/gnome-keyring.nix
 +++ b/nixos/modules/services/desktops/gnome/gnome-keyring.nix
-@@ -43,9 +43,6 @@ in
-         gdm-password.enableGnomeKeyring = true;
-         gdm-autologin.enableGnomeKeyring = true;
-       })
--      (lib.mkIf (config.services.xserver.displayManager.gdm.enable && config.services.fprintd.enable) {
--        gdm-fingerprint.enableGnomeKeyring = true;
+@@ -35,15 +35,7 @@ in
+ 
+     xdg.portal.extraPortals = [ pkgs.gnome-keyring ];
+ 
+-    security.pam.services = lib.mkMerge [
+-      {
+-        login.enableGnomeKeyring = true;
+-      }
+-      (lib.mkIf config.services.xserver.displayManager.gdm.enable {
+-        gdm-password.enableGnomeKeyring = true;
+-        gdm-autologin.enableGnomeKeyring = true;
 -      })
-     ];
+-    ];
++    security.pam.services.login.enableGnomeKeyring = true;
  
      security.wrappers.gnome-keyring-daemon = {
+       owner = "root";

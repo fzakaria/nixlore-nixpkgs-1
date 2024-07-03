@@ -1,50 +1,59 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitwarden-desktop: 2024.6.0 -> 2024.6.4
-Date: Wed, 03 Jul 2024 12:31:04 +0000
-Message-ID: <324328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitwarden-desktop: 2024.6.0 -> 2024.6.4
+Date: Wed, 03 Jul 2024 12:31:05 +0000
+Message-ID: <324328.patch.79d79953cb54@nixpkgs.nixlore.dev>
+In-Reply-To: <324328@nixpkgs.nixlore.dev>
+References: <324328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324328/commits/79d79953cb54ce5cdce4dc1f3100e8859d3c796e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Diff: https://github.com/bitwarden/clients/compare/desktop-v2024.6.0...desktop-v2024.6.4
 
 Changelog: https://github.com/bitwarden/clients/releases/tag/desktop-v2024.6.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bi/bitwarden-desktop/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324328
-base-commit: bc5876ccc43e2a37e580f7c53be2affde7766a40
+diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
+index 60e212bf475a..aeced48e70f3 100644
+--- a/pkgs/by-name/bi/bitwarden-desktop/package.nix
++++ b/pkgs/by-name/bi/bitwarden-desktop/package.nix
+@@ -29,13 +29,13 @@ let
+   electron = electron_29;
+ in buildNpmPackage rec {
+   pname = "bitwarden-desktop";
+-  version = "2024.6.0";
++  version = "2024.6.4";
+ 
+   src = fetchFromGitHub {
+     owner = "bitwarden";
+     repo = "clients";
+     rev = "desktop-v${version}";
+-    hash = "sha256-qiUUrs23WHE3+KFsWDknuDSA6M3Zwjz9Jdjq6mn5XkE=";
++    hash = "sha256-oQ2VZoxePdYUC+xMKlRMpvPubSPULvt31XSh/OBw3Ec=";
+   };
+ 
+   patches = [
+@@ -60,7 +60,7 @@ in buildNpmPackage rec {
+   makeCacheWritable = true;
+   npmFlags = [ "--engine-strict" "--legacy-peer-deps" ];
+   npmWorkspace = "apps/desktop";
+-  npmDepsHash = "sha256-Mgd15eFJtWoBqFFCsjmsnlNbcg5NDs1U7DlMkE0hIb8=";
++  npmDepsHash = "sha256-9d9pWrFYelAx/PPDHY3m92Frp8RSQuBqpiOjmWtm/1g=";
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     name = "${pname}-${version}";
+@@ -76,7 +76,7 @@ in buildNpmPackage rec {
+       patches;
+     patchFlags = [ "-p4" ];
+     sourceRoot = "${src.name}/${cargoRoot}";
+-    hash = "sha256-BL+j2hMwb3QGgS29Y6LjqnKscH+tEXMCOyivilHHwVI=";
++    hash = "sha256-ZmblY1APVa8moAR1waVBZPhrf5Wt1Gi6dvAxkhizckQ=";
+   };
+   cargoRoot = "apps/desktop/desktop_native";
+ 

@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.uglify-js: repackage with buildNpmPackage
-Date: Wed, 03 Jul 2024 13:49:10 +0000
-Message-ID: <323702.merged.1720014550@nixpkgs.nixlore.dev>
-In-Reply-To: <323702@nixpkgs.nixlore.dev>
-References: <323702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] quarto: apply patch removing the usage of polyfill.io in the templates
+Date: Wed, 03 Jul 2024 13:57:41 +0000
+Message-ID: <323571.r2156535687@nixpkgs.nixlore.dev>
+In-Reply-To: <323571@nixpkgs.nixlore.dev>
+References: <323571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323702
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323571#pullrequestreview-2156535687
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 794e497348ea2019c258aeefc2c9526a0873f9be.
+Approved.
+
+Good catch!
+
+LGTM, thanks!
+
+Reviewed-by: minijackson <minijackson@users.noreply.github.com>

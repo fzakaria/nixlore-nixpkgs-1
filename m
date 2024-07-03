@@ -1,16 +1,17 @@
-From: "marnym" <marnym@users.noreply.github.com>
+From: "crertel" <crertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia.withPackages: fix for overrides not in a registry
-Date: Wed, 03 Jul 2024 02:21:03 +0000
-Message-ID: <324004.c2204919523@nixpkgs.nixlore.dev>
-In-Reply-To: <324004@nixpkgs.nixlore.dev>
-References: <324004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: add crertel
+Date: Wed, 03 Jul 2024 02:46:03 +0000
+Message-ID: <323904.c2204960718@nixpkgs.nixlore.dev>
+In-Reply-To: <323904@nixpkgs.nixlore.dev>
+References: <323904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324004#issuecomment-2204919523
-X-GitHub-Login: marnym
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323904#issuecomment-2204960718
+X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A question/suggestion on the test case. Would it be better to use some other package as the test case, such as creating a simple `HelloWorld` package? 
-If the author of `CellFishing.jl` decides to remove the repository it would make the test fail.
+@h7x4 should be fixed now!
+
+@Aleksanaa VSCode kinda lost its mind autoformatting on save, thanks for the catch.

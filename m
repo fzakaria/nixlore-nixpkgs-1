@@ -1,54 +1,72 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] wakatime-cli: 1.90.0 -> 1.93.0
-Date: Wed, 03 Jul 2024 13:15:30 +0000
-Message-ID: <324337.patch.ddc04a1f7da8@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] python311Packages.pint: 0.24 -> 0.24.1
+Date: Wed, 03 Jul 2024 13:15:31 +0000
+Message-ID: <324337.patch.222b00261d42@nixpkgs.nixlore.dev>
 In-Reply-To: <324337@nixpkgs.nixlore.dev>
 References: <324337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/ddc04a1f7da8253a3e038f2672bf3caa7b746db2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/222b00261d426b886a427359e7b93160d7fafbbb
 X-GitHub-Login: arielhernandezmusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wakatime-cli/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+Diff: https://github.com/hgrecco/pint/compare/refs/tags/0.24...0.24.1
 
-diff --git a/pkgs/by-name/wa/wakatime-cli/package.nix b/pkgs/by-name/wa/wakatime-cli/package.nix
-index dcec3c2b314b..89a3d4b8f7cb 100644
---- a/pkgs/by-name/wa/wakatime-cli/package.nix
-+++ b/pkgs/by-name/wa/wakatime-cli/package.nix
-@@ -8,16 +8,16 @@
+Changelog: https://github.com/hgrecco/pint/blob/0.24.1/CHANGES
+---
+ .../python-modules/pint/default.nix            | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pint/default.nix b/pkgs/development/python-modules/pint/default.nix
+index 178e738ed165..211027c8c4f6 100644
+--- a/pkgs/development/python-modules/pint/default.nix
++++ b/pkgs/development/python-modules/pint/default.nix
+@@ -25,24 +25,24 @@
  
- buildGo122Module rec {
-   pname = "wakatime-cli";
--  version = "1.90.0";
-+  version = "1.93.0";
+ buildPythonPackage rec {
+   pname = "pint";
+-  version = "0.24";
+-  format = "pyproject";
++  version = "0.24.1";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.9";
  
    src = fetchFromGitHub {
-     owner = "wakatime";
-     repo = "wakatime-cli";
-     rev = "v${version}";
--    hash = "sha256-A2YrDrXmMR4BJUOYuo3h3Pa5HqyYSoDr/qdH54INU3w=";
-+    hash = "sha256-S4AvAGpaxp5lKi9RnLLaN8qLURYsLWIzhtXKRgQPuGc=";
+     owner = "hgrecco";
+     repo = "pint";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-zMcLC3SSl/W7+xX4ah3ZV7fN/LIGJzatqH4MNK8/fec=";
++    hash = "sha256-PQAQvjMi7pFgNhUbw20vc306aTyEbCQNHGef/pxxpXo=";
    };
  
--  vendorHash = "sha256-pejrUFcv9c4ZAE3Cuw7uytc1T2pr7SOZNJ/Wr8K+fas=";
-+  vendorHash = "sha256-+9zdEIaKQlLcBwFaY5Fe5mpHWQDqfV+j1TPmDkdRjyk=";
- 
-   ldflags = [
-     "-s"
-@@ -25,6 +25,11 @@ buildGo122Module rec {
-     "-X github.com/wakatime/wakatime-cli/pkg/version.Version=${version}"
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
+     setuptools-scm
    ];
  
-+  postPatch = ''
-+    substituteInPlace go.mod \
-+      --replace-fail "go 1.22.4" "go 1.22.3"
-+  '';
-+
-   checkFlags =
-     let
-       skippedTests = [
+-  propagatedBuildInputs = [
++  dependencies = [
+     appdirs
+     flexcache
+     flexparser
+@@ -67,12 +67,12 @@ buildPythonPackage rec {
+     export HOME=$(mktemp -d)
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     changelog = "https://github.com/hgrecco/pint/blob/${version}/CHANGES";
+     description = "Physical quantities module";
+     mainProgram = "pint-convert";
+-    license = licenses.bsd3;
++    license = lib.licenses.bsd3;
+     homepage = "https://github.com/hgrecco/pint/";
+-    maintainers = with maintainers; [ doronbehar ];
++    maintainers = with lib.maintainers; [ doronbehar ];
+   };
+ }

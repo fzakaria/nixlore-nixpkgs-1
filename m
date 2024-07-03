@@ -1,32 +1,15 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] programs/kde-pim: init
-Date: Wed, 03 Jul 2024 07:50:38 +0000
-Message-ID: <299599.rc1663704517@nixpkgs.nixlore.dev>
-In-Reply-To: <299599.patch.aa5ebae159f7@nixpkgs.nixlore.dev>
-References: <299599@nixpkgs.nixlore.dev> <299599.patch.aa5ebae159f7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.webauthn: 2.0.0 -> 2.1.0
+Date: Wed, 03 Jul 2024 09:57:16 +0000
+Message-ID: <299895.c2205621376@nixpkgs.nixlore.dev>
+In-Reply-To: <299895@nixpkgs.nixlore.dev>
+References: <299895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299599#discussion_r1663704517
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299895#issuecomment-2205621376
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/kde-pim.nix b/nixos/modules/programs/kde-pim.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +
-> +  config = lib.mkIf cfg.enable {
-> +    environment.systemPackages = with pkgs.kdePackages; [
-> +      # core packages
-> +      akonadi
-> +      kdepim-runtime
-> +    ] ++ lib.optionals cfg.kmail [
-> +      akonadiconsole
-
-```suggestion
-      akonadiconsole
-      akonadi-search
-```
-
-The search is required for indexing the mails.
+Done in #309338.

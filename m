@@ -1,17 +1,22 @@
-From: "k3d3" <k3d3@users.noreply.github.com>
+From: "dezren39" <dezren39@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_prusa-slicer_2.7.4_=E2=86=92_2.8.0?=
-Date: Wed, 03 Jul 2024 00:47:43 +0000
-Message-ID: <322910.c2204795935@nixpkgs.nixlore.dev>
-In-Reply-To: <322910@nixpkgs.nixlore.dev>
-References: <322910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wrangler: init at 3.62.0
+Date: Wed, 03 Jul 2024 01:11:35 +0000
+Message-ID: <322573.rc1663351527@nixpkgs.nixlore.dev>
+In-Reply-To: <322573.patch.03f89535d577@nixpkgs.nixlore.dev>
+References: <322573@nixpkgs.nixlore.dev> <322573.patch.03f89535d577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322910#issuecomment-2204795935
-X-GitHub-Login: k3d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322573#discussion_r1663351527
+X-GitHub-Login: dezren39
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OrcaSlicer appears to also not distribute tarballs - though I'm not sure how far the two have deviated from each other, would [this PR](https://github.com/NixOS/nixpkgs/pull/324086) help at all?
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -18037,6 +18043,12 @@
+>      githubId = 11613056;
+>      name = "Scott Dier";
+>    };
+> +  seanrmurphy = {
 
-Also the AppImage (and I assume the no-longer-available release tarball) is a pre-built binary - is that something that's suitable for nixpkgs packaging?
+@seanrmurphy i added you here and as a maintainer on the wrangler derivation because you put a good bit of work into it, please let me know if you'd rather i remove this or change it.

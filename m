@@ -1,17 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Switch from `mkYarnPackage` to `yarn{Config,Build}Hook`.
-Date: Wed, 03 Jul 2024 08:06:35 +0000
-Message-ID: <324246.c2205364081@nixpkgs.nixlore.dev>
-In-Reply-To: <324246@nixpkgs.nixlore.dev>
-References: <324246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyctl: 0.2.75 -> 0.2.79
+Date: Wed, 03 Jul 2024 08:08:10 +0000
+Message-ID: <324233.r2155755183@nixpkgs.nixlore.dev>
+In-Reply-To: <324233@nixpkgs.nixlore.dev>
+References: <324233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324246#issuecomment-2205364081
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324233#pullrequestreview-2155755183
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for willing to cooperate @gador . Indeed this can become complex... The new hooks I added indeed usually makes things a bit simpler, but in such a complex case as you describe, you will have to play with it yourself, and there is no migration guide. However, there are many migration examples in #318015 .
+Approved.
 
-The non-trivial update scripts were discussed a bit in https://github.com/NixOS/nixpkgs/pull/318015 . I believe that with the new hooks you should be able to reach a point where you don't vendor any file (neither `yarn.lock` or `package.json`), and you should also be able to update your package with `nix-update` which is capable of updating the hash of the `offlineCache` by itself.
+Reviewed-by: RaghavSood <RaghavSood@users.noreply.github.com>

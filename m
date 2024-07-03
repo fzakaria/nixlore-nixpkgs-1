@@ -1,57 +1,21 @@
-From: "aleksana" <me@aleksana.moe>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc/meta: make meta.description consistent with contributing document
-Date: Wed, 03 Jul 2024 14:20:09 +0000
-Message-ID: <324352.patch.19bbe0b3eb9c@nixpkgs.nixlore.dev>
-In-Reply-To: <324352@nixpkgs.nixlore.dev>
-References: <324352@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_protonmail-desktop_1.03_=E2=86=92_1.04?=
+Date: Wed, 03 Jul 2024 14:20:41 +0000
+Message-ID: <324342.c2206260443@nixpkgs.nixlore.dev>
+In-Reply-To: <324342@nixpkgs.nixlore.dev>
+References: <324342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324352/commits/19bbe0b3eb9cb49ca1c92c84ffb57c041afb432c
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324342#issuecomment-2206260443
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/stdenv/meta.chapter.md | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+> Some people are [listed on nixpackages](https://search.nixos.org/packages?channel=24.05&show=protonmail-desktop&from=0&size=50&sort=relevance&type=packages&query=protonmail-desktop)
 
-diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
-index b5955b96eeb6..e6de030ff9c1 100644
---- a/doc/stdenv/meta.chapter.md
-+++ b/doc/stdenv/meta.chapter.md
-@@ -22,6 +22,10 @@ Meta-attributes are not passed to the builder of the package. Thus, a change to
- 
- ## Standard meta-attributes {#sec-standard-meta-attributes}
- 
-+If the package is to be submitted to Nixpkgs, please check out the
-+[requirements for meta attributes](https://github.com/NixOS/nixpkgs/tree/master/pkgs#meta-attributes)
-+in the contributing documentation.
-+
- It is expected that each meta-attribute is one of the following:
- 
- ### `description` {#var-meta-description}
-@@ -29,11 +33,21 @@ It is expected that each meta-attribute is one of the following:
- A short (one-line) description of the package.
- This is displayed on [search.nixos.org](https://search.nixos.org/packages).
- 
--Don’t include a period at the end. Don’t include newline characters. Capitalise the first character. For brevity, don’t repeat the name of package --- just describe what it does.
-+The general requirements of a description are:
-+
-+- Be short, just one sentence.
-+- Be capitalized.
-+- Not start with definite ("The") or indefinite ("A"/"An") article.
-+- Not start with the package name.
-+  - More generally, it should not refer to the package name.
-+- Not end with a period (or any punctuation for that matter).
-+- Provide factual information.
-+  - Avoid subjective language.
-+
- 
- Wrong: `"libpng is a library that allows you to decode PNG images."`
- 
--Right: `"A library for decoding PNG images"`
-+Right: `"Library for decoding PNG images"`
- 
- ### `longDescription` {#var-meta-longDescription}
- 
+That's a good source.
+See https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix for GitHub usernames.
+You can also check
+https://github.com/NixOS/nixpkgs/blob/794e497348ea2019c258aeefc2c9526a0873f9be/pkgs/by-name/pr/protonmail-desktop/package.nix#L73-L77
+for the maintainers.

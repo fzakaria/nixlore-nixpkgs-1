@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] grafana-loki: 3.0.0 -> 3.1.0
-Date: Wed, 03 Jul 2024 03:06:33 +0000
-Message-ID: <324203.patch.d61ae81374e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] grafana-loki: add new subpackage
+Date: Wed, 03 Jul 2024 03:06:34 +0000
+Message-ID: <324203.patch.de49883a28ed@nixpkgs.nixlore.dev>
 In-Reply-To: <324203@nixpkgs.nixlore.dev>
 References: <324203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324203/commits/d61ae81374e634293a2cc23345b2fa8233a92fa6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324203/commits/de49883a28ed843fc802d8c8b4b9d9a6a5dd7a5d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/loki/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/monitoring/loki/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/servers/monitoring/loki/default.nix b/pkgs/servers/monitoring/loki/default.nix
-index 0cf35895ca6c..e0036633399a 100644
+index e0036633399a..febeccee760c 100644
 --- a/pkgs/servers/monitoring/loki/default.nix
 +++ b/pkgs/servers/monitoring/loki/default.nix
-@@ -10,14 +10,14 @@
- }:
+@@ -28,6 +28,7 @@ buildGoModule rec {
+     "cmd/loki-canary"
+     "clients/cmd/promtail"
+     "cmd/logcli"
++    "cmd/lokitool"
+   ];
  
- buildGoModule rec {
--  version = "3.0.0";
-+  version = "3.1.0";
-   pname = "grafana-loki";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "loki";
-     rev = "v${version}";
--    hash = "sha256-2+OST6bKIjuhrXJKA+8vUERKT1/min7tN8oFxKn3L74=";
-+    hash = "sha256-HISDW6qxpfJpOFweUQo6T+8aV5mvB3o3jnx8CZxweJo=";
-   };
- 
-   vendorHash = null;
+   tags = ["promtail_journal_enabled"];

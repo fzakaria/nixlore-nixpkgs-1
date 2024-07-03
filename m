@@ -1,40 +1,17 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.amaranth: 0.4.5 -> 0.5.0
-Date: Wed, 03 Jul 2024 23:06:53 +0000
-Message-ID: <322278.c2207447161@nixpkgs.nixlore.dev>
-In-Reply-To: <322278@nixpkgs.nixlore.dev>
-References: <322278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.base64io: 1.0.3-unstable-2023-10-30 -> 1.0.3-unstable-2024-06-24
+Date: Wed, 03 Jul 2024 23:24:02 +0000
+Message-ID: <322270.r2157644946@nixpkgs.nixlore.dev>
+In-Reply-To: <322270@nixpkgs.nixlore.dev>
+References: <322270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322278#issuecomment-2207447161
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322270#pullrequestreview-2157644946
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 322278` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  22 packages built:
-
-- glasgow
-- glasgow.dist
-- libfx2 (python311Packages.fx2)
-- libfx2.dist (python311Packages.fx2.dist)
-- python311Packages.amaranth
-- python311Packages.amaranth-boards
-- python311Packages.amaranth-boards.dist
-- python311Packages.amaranth-soc
-- python311Packages.amaranth-soc.dist
-- python311Packages.amaranth.dist
-- python311Packages.jschon
-- python311Packages.jschon.dist
-- python312Packages.amaranth
-- python312Packages.amaranth-boards
-- python312Packages.amaranth-boards.dist
-- python312Packages.amaranth-soc
-- python312Packages.amaranth-soc.dist
-- python312Packages.amaranth.dist
-- python312Packages.fx2
-- python312Packages.fx2.dist
-- python312Packages.jschon
-- python312Packages.jschon.dist
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

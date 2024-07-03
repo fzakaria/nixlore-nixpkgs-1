@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/36] python312Packages.pyfritzhome: 0.6.11 -> 0.6.12
-Date: Wed, 03 Jul 2024 19:24:19 +0000
-Message-ID: <324398.patch.c23de254fdec@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/36] python312Packages.pyrisco: 0.6.3 -> 0.6.4
+Date: Wed, 03 Jul 2024 19:24:20 +0000
+Message-ID: <324398.patch.076db0ab8250@nixpkgs.nixlore.dev>
 In-Reply-To: <324398@nixpkgs.nixlore.dev>
 References: <324398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324398/commits/c23de254fdeca17f5a895a0ab8a6355174439031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324398/commits/076db0ab8250b55820fbb6f1fb2c308360211807
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hthiery/python-fritzhome/releases/tag/0.6.12
+https://github.com/OnFreund/pyrisco/releases/tag/v0.6.4
 ---
- pkgs/development/python-modules/pyfritzhome/default.nix | 4 ++--
+ pkgs/development/python-modules/pyrisco/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyfritzhome/default.nix b/pkgs/development/python-modules/pyfritzhome/default.nix
-index 72731b0d1a31..865bf8832fa9 100644
---- a/pkgs/development/python-modules/pyfritzhome/default.nix
-+++ b/pkgs/development/python-modules/pyfritzhome/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/pyrisco/default.nix b/pkgs/development/python-modules/pyrisco/default.nix
+index f01ff7b0f2e4..faec26a7fe31 100644
+--- a/pkgs/development/python-modules/pyrisco/default.nix
++++ b/pkgs/development/python-modules/pyrisco/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "pyfritzhome";
--  version = "0.6.11";
-+  version = "0.6.12";
+   pname = "pyrisco";
+-  version = "0.6.3";
++  version = "0.6.4";
    pyproject = true;
  
    disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "hthiery";
-     repo = "python-fritzhome";
-     rev = "refs/tags/${version}";
--    hash = "sha256-YzrRkFa4J3NXdc4W5CHrHvqSVJ8yBGtaf6gRqmiY7gI=";
-+    hash = "sha256-L+9CjSXJrPmlLif1SYfJr6C76IufUzj9FHSGQO78Vsw=";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "OnFreund";
+     repo = "pyrisco";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-E/KVQSoyJWJJ+UFtu3SzJDfXu2cj7A0puYgcUxrHKRo=";
++    hash = "sha256-Xd6m7P/9ZB0tY6io59kCr8n4H8PXMO3nyMRmm8rpgJs=";
    };
  
-   nativeBuildInputs = [ setuptools ];
+   build-system = [ setuptools ];

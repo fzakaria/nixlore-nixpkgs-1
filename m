@@ -1,38 +1,39 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Defelo" <elodef42@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_076/100]_framac:_28.1_(Nickel)_=E2=86=92_29.0_(Copper)?=
-Date: Wed, 03 Jul 2024 13:15:07 +0000
-Message-ID: <324337.patch.0af41b007b26@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] rtl8821ce: unstable-2024-01-20 -> unstable-2024-03-26
+Date: Wed, 03 Jul 2024 13:15:08 +0000
+Message-ID: <324337.patch.4b71d509e3ea@nixpkgs.nixlore.dev>
 In-Reply-To: <324337@nixpkgs.nixlore.dev>
 References: <324337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/0af41b007b264c0ed4684501eca12f4e20feba40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/4b71d509e3eaba047b5164e565be745214d881a2
 X-GitHub-Login: arielhernandezmusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/analysis/frama-c/default.nix | 6 +++---
+ pkgs/os-specific/linux/rtl8821ce/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/frama-c/default.nix b/pkgs/development/tools/analysis/frama-c/default.nix
-index 87234ba584db..f682196a458f 100644
---- a/pkgs/development/tools/analysis/frama-c/default.nix
-+++ b/pkgs/development/tools/analysis/frama-c/default.nix
-@@ -37,12 +37,12 @@ in
+diff --git a/pkgs/os-specific/linux/rtl8821ce/default.nix b/pkgs/os-specific/linux/rtl8821ce/default.nix
+index b82a9e681634..91b0391dcbc3 100644
+--- a/pkgs/os-specific/linux/rtl8821ce/default.nix
++++ b/pkgs/os-specific/linux/rtl8821ce/default.nix
+@@ -7,13 +7,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "frama-c";
--  version = "28.1";
--  slang   = "Nickel";
-+  version = "29.0";
-+  slang   = "Copper";
+   pname = "rtl8821ce";
+-  version = "${kernel.version}-unstable-2024-01-20";
++  version = "${kernel.version}-unstable-2024-03-26";
  
-   src = fetchurl {
-     url  = "https://frama-c.com/download/frama-c-${version}-${slang}.tar.gz";
--    hash = "sha256-AiC8dDt9okaM65JvMx7cfd+qfGA7pHli3j4zyOHj9ZM=";
-+    hash = "sha256-0vuzuND/g5RYcunm+iWOk0pwY2DmmNrjtNX5ca3fdJM=";
+   src = fetchFromGitHub {
+     owner = "tomaspinho";
+     repo = "rtl8821ce";
+-    rev = "66983b69120a13699acf40a12979317f29012111";
+-    hash = "sha256-Zxb9cOgP67QdCeTNEme0tAsBqd9j/2k+gcE1QKkUQU4=";
++    rev = "f119398d868b1a3395f40c1df2e08b57b2c882cd";
++    hash = "sha256-EfpKa5ZRBVM5T8EVim3cVX1PP1UM9CyG6tN5Br8zYww=";
    };
  
-   preConfigure = ''
+   hardeningDisable = [ "pic" ];

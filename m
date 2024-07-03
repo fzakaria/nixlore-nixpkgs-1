@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "jackyliu16" <jackyliu16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/meta: make meta.description consistent with contributing document
-Date: Wed, 03 Jul 2024 17:28:26 +0000
-Message-ID: <324352.merged.1720027706@nixpkgs.nixlore.dev>
-In-Reply-To: <324352@nixpkgs.nixlore.dev>
-References: <324352@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_mongocxx:_3.8.2_=E2=86=92_3.10.2?=
+Date: Wed, 03 Jul 2024 17:30:22 +0000
+Message-ID: <324374.c2206866643@nixpkgs.nixlore.dev>
+In-Reply-To: <324374@nixpkgs.nixlore.dev>
+References: <324374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324352
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324374#issuecomment-2206866643
+X-GitHub-Login: jackyliu16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6fd558c210c90f72c8116a0ea509f4280356d2bb.
+The commit message is correct right now. Great jobs

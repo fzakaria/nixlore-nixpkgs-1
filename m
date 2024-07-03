@@ -1,15 +1,20 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinnamon.nemo: Backport search window fix
-Date: Wed, 03 Jul 2024 12:45:18 +0000
-Message-ID: <324056.merged.1720010718@nixpkgs.nixlore.dev>
-In-Reply-To: <324056@nixpkgs.nixlore.dev>
-References: <324056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] cinnamon.nemo: Backport search window fix
+Date: Wed, 03 Jul 2024 12:46:12 +0000
+Message-ID: <324332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324056
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324332
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35d4f619c75b6926394e7367094a594bf8fe61c3.
+Bot-based backport to `release-24.05`, triggered by a label in #324056.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324332
+base-commit: 18577b44733554f2aa324cc95aa9f33f4ac8d0c1

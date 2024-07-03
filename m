@@ -1,27 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ooklaserver: init at 2.11.1.2
-Date: Wed, 03 Jul 2024 23:31:43 +0000
-Message-ID: <324410.rc1664907950@nixpkgs.nixlore.dev>
-In-Reply-To: <324410.patch.155b675882ae@nixpkgs.nixlore.dev>
-References: <324410@nixpkgs.nixlore.dev> <324410.patch.155b675882ae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasmusic-toolbar: 1.2.1 -> 1.2.2
+Date: Wed, 03 Jul 2024 23:39:37 +0000
+Message-ID: <324369.r2157654566@nixpkgs.nixlore.dev>
+In-Reply-To: <324369@nixpkgs.nixlore.dev>
+References: <324369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324410#discussion_r1664907950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324369#pullrequestreview-2157654566
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/oo/ooklaserver/package.nix b/pkgs/by-name/oo/ooklaserver/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +  filenameMapping = {
-> +    "x86_64-linux" = "OoklaServer-linux-x86_64-static-musl.zip";
-> +    # Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit executable x86_64] [arm64]
-> +    "x86_64-darwin" = "OoklaServer-macosx.zip";
-> +    "aarch64-darwin" = "OoklaServer-macosx.zip";
-> +    "aarch64-linux" = "OoklaServer-linux-aarch64-static-musl.zip";
-> +    "i686-windows" = "OoklaServer-windows32.zip";
-> +    "x86_64-windows" = "OoklaServer-windows64.zip";
+Approved.
 
-I believe the binary name for windows platform is different?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

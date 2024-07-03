@@ -1,17 +1,24 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rstudio: 2024.04.1+748 -> 2024.04.2.764
-Date: Wed, 03 Jul 2024 19:39:36 +0000
-Message-ID: <324153.c2207062345@nixpkgs.nixlore.dev>
-In-Reply-To: <324153@nixpkgs.nixlore.dev>
-References: <324153@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ligo:_1.6.0_=E2=86=92_1.7.1?=
+Date: Wed, 03 Jul 2024 19:41:44 +0000
+Message-ID: <324231.r2157236508@nixpkgs.nixlore.dev>
+In-Reply-To: <324231@nixpkgs.nixlore.dev>
+References: <324231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324153#issuecomment-2207062345
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324231#pullrequestreview-2157236508
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me it works without setting any env vars (NixOS, Gnome), so maybe that depends on your GUI? I don't know if there would be any negative consequence of setting `QT_XCB_GL_INTEGRATION=none`. Some more input is appreciated. 
+Approved.
 
-Also if anyone wants to try to fix visual mode in the rmd/qmd editor, please go ahead :)
+LIGO compiles and runs correctly in some quick tests. The version output looks "funny", but I don't think that is on us.
+```
+./ligo version
+((build_time(1970-01-01 01:00:00.000000+01:00))(x_library_inlining false)(portable_int63 true)(dynlinkable_code false)(ocaml_version"")(executable_path"")(build_system""))
+1.7.1
+```
+
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>

@@ -1,41 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/67] python312Packages.laundrify-aio: 1.2.0 -> 1.2.1
-Date: Wed, 03 Jul 2024 13:32:53 +0000
-Message-ID: <324339.patch.ce99d9a5b725@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/67] python312Packages.python-technove: 1.2.2 -> 1.2.3
+Date: Wed, 03 Jul 2024 13:32:54 +0000
+Message-ID: <324339.patch.1755fa11d878@nixpkgs.nixlore.dev>
 In-Reply-To: <324339@nixpkgs.nixlore.dev>
 References: <324339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324339/commits/ce99d9a5b725d50f0a2c099a7e346a25ebcdf96a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324339/commits/1755fa11d878990cc2a68588595b67ca79245910
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/laundrify/laundrify-pypi/compare/v1.2.0...v1.2.1
+Diff: https://github.com/Moustachauve/pytechnove/compare/refs/tags/v1.2.2...v1.2.3
+
+Changelog: https://github.com/Moustachauve/pytechnove/releases/tag/v1.2.3
 ---
- pkgs/development/python-modules/laundrify-aio/default.nix | 4 ++--
+ pkgs/development/python-modules/python-technove/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/laundrify-aio/default.nix b/pkgs/development/python-modules/laundrify-aio/default.nix
-index 70244547abec..a34e6a533fd3 100644
---- a/pkgs/development/python-modules/laundrify-aio/default.nix
-+++ b/pkgs/development/python-modules/laundrify-aio/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/python-technove/default.nix b/pkgs/development/python-modules/python-technove/default.nix
+index 55a92fbc7281..a11e6caef647 100644
+--- a/pkgs/development/python-modules/python-technove/default.nix
++++ b/pkgs/development/python-modules/python-technove/default.nix
+@@ -16,7 +16,7 @@
  
  buildPythonPackage rec {
-   pname = "laundrify-aio";
--  version = "1.2.0";
-+  version = "1.2.1";
-   format = "setuptools";
+   pname = "python-technove";
+-  version = "1.2.2";
++  version = "1.2.3";
+   pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "laundrify";
-     repo = "laundrify-pypi";
-     rev = "v${version}";
--    hash = "sha256-mIdw2167H4Ume/DqV+fjRiBrph+8Jj5EEUALDDj4ah8=";
-+    hash = "sha256-XhdIKitUyC5RWW/o98ZyhG7BuVCINsiNWlh3liITKCs=";
+   disabled = pythonOlder "3.11";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "Moustachauve";
+     repo = "pytechnove";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-kc5jR0IM2OagvmtqhicnBbrwrdk3E/iJhRIgUtKoirI=";
++    hash = "sha256-jQOvnOlRROmYXZBJvRj+Z6aCAGj8YYT6h/79KYntiRY=";
    };
  
-   propagatedBuildInputs = [
+   postPatch = ''

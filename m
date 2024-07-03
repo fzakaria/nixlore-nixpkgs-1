@@ -1,17 +1,22 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Another call for Darwin maintainers
-Date: Tue, 02 Jul 2024 23:32:41 +0000
-Message-ID: <323144.c2204684146@nixpkgs.nixlore.dev>
-In-Reply-To: <323144@nixpkgs.nixlore.dev>
-References: <323144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vyper: 0.3.10 -> 0.4.0
+Date: Wed, 03 Jul 2024 00:23:05 +0000
+Message-ID: <323252.c2204766421@nixpkgs.nixlore.dev>
+In-Reply-To: <323252@nixpkgs.nixlore.dev>
+References: <323252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323144#issuecomment-2204684146
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323252#issuecomment-2204766421
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@winterqt Sure, that would be great to see! I know @Enzime put work into this too; IIRC the hard parts involved automating macOS installation in AArch64 VMs. I wanted to try and keep similar code paths on `x86_64-darwin` and `aarch64-darwin` which seemed like it might be tricky at the time, but it was quite a while ago so the virtualization situation might be simpler now. And of course there’s Apple’s draconian licensing limits on concurrent VMs we’d have to consider that would be an inherent bottleneck unless we can use multiple physical machines.
+Result of `nixpkgs-review pr 323252` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-That said, we should probably keep this issue focused on people joining the Darwin maintainers team – I’m available in [#nix-darwin-dev:matrix.org](https://matrix.to/#/#nix-darwin-dev:matrix.org) or via email if you want to share what you got working.
+  4 packages built:
+
+- vyper (python311Packages.vyper)
+- vyper.dist (python311Packages.vyper.dist)
+- python312Packages.vyper
+- python312Packages.vyper.dist

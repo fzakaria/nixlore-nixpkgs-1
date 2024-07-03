@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] komikku: 1.49.0 -> 1.50.0
-Date: Wed, 03 Jul 2024 13:15:22 +0000
-Message-ID: <324337.patch.a767707e3c75@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] tests/lomiri: Fix OCR detection
+Date: Wed, 03 Jul 2024 13:15:23 +0000
+Message-ID: <324337.patch.3b27587e29b5@nixpkgs.nixlore.dev>
 In-Reply-To: <324337@nixpkgs.nixlore.dev>
 References: <324337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/a767707e3c754eefcf278d34a0d1d6c2d89271cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/3b27587e29b511d83cd0ad24f13764e43cf21d9b
 X-GitHub-Login: arielhernandezmusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/komikku/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/lomiri.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/graphics/komikku/default.nix b/pkgs/applications/graphics/komikku/default.nix
-index 9b6e71057aa2..73a15bdd291f 100644
---- a/pkgs/applications/graphics/komikku/default.nix
-+++ b/pkgs/applications/graphics/komikku/default.nix
-@@ -19,7 +19,7 @@
+diff --git a/nixos/tests/lomiri.nix b/nixos/tests/lomiri.nix
+index d1fbab7aba08..35e8dcf52b72 100644
+--- a/nixos/tests/lomiri.nix
++++ b/nixos/tests/lomiri.nix
+@@ -282,6 +282,7 @@ in {
+         # Testing any more would require more applications & setup, the fact that it's already being attempted is a good sign
+         machine.send_key("esc")
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "komikku";
--  version = "1.49.0";
-+  version = "1.50.0";
++        machine.sleep(2) # sleep a tiny bit so morph can close & the focus can return to LSS
+         machine.send_key("alt-f4")
  
-   format = "other";
- 
-@@ -28,7 +28,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "valos";
-     repo = "Komikku";
-     rev = "v${version}";
--    hash = "sha256-AMlhhsbwLhofV/Sy/EXuE4l0UAwZf2Gxn9+x3MHno4Y=";
-+    hash = "sha256-lyBXMctEL8Z6rscsSDHh7xLhjvnpN2q4qMVV2ek9Cyk=";
-   };
- 
-   nativeBuildInputs = [
+     # The ayatana indicators are an important part of the experience, and they hold the only graphical way of exiting the session.

@@ -1,17 +1,19 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia.withPackages: fix for overrides not in a registry
-Date: Wed, 03 Jul 2024 00:55:21 +0000
-Message-ID: <324004.c2204803142@nixpkgs.nixlore.dev>
-In-Reply-To: <324004@nixpkgs.nixlore.dev>
-References: <324004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-gadget: 0.29.0 -> 0.30.0
+Date: Wed, 03 Jul 2024 00:56:03 +0000
+Message-ID: <323825.c2204803614@nixpkgs.nixlore.dev>
+In-Reply-To: <323825@nixpkgs.nixlore.dev>
+References: <323825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324004#issuecomment-2204803142
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323825#issuecomment-2204803614
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, something's going on with `DelaunayTriangulation.jl`. I typically run tests against the top 1000 most popular Julia packages, but we don't have complete coverage of all packages.
+Result of `nixpkgs-review pr 323825` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This appears unrelated to the `packageOverrides` issue, could you file a separate issue?
+  1 package built:
+
+- kubectl-gadget

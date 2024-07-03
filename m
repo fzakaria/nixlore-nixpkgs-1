@@ -1,17 +1,19 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Another call for Darwin maintainers
-Date: Wed, 03 Jul 2024 09:11:34 +0000
-Message-ID: <323144.c2205497480@nixpkgs.nixlore.dev>
-In-Reply-To: <323144@nixpkgs.nixlore.dev>
-References: <323144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickemu: fix Samba shares
+Date: Wed, 03 Jul 2024 09:59:19 +0000
+Message-ID: <323133.r2156013584@nixpkgs.nixlore.dev>
+In-Reply-To: <323133@nixpkgs.nixlore.dev>
+References: <323133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323144#issuecomment-2205497480
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323133#pullrequestreview-2156013584
+X-GitHub-Login: flexiondotorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I gave @toonn team maintainer so he can add existing org members himself.
+Approved.
 
-Added @donn as he isn't an org member yet!
+We can be certain that via Nix smbd is going to be available so I agree with this change for the Nix packaging.
+
+Reviewed-by: flexiondotorg <flexiondotorg@users.noreply.github.com>

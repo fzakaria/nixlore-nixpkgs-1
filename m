@@ -1,17 +1,17 @@
-From: "Vcele" <Vcele@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_mongocxx:_3.8.2_=E2=86=92_3.10.2?=
-Date: Wed, 03 Jul 2024 17:18:51 +0000
-Message-ID: <324374.c2206844157@nixpkgs.nixlore.dev>
-In-Reply-To: <324374@nixpkgs.nixlore.dev>
-References: <324374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/meta: make meta.description consistent with contributing document
+Date: Wed, 03 Jul 2024 17:19:16 +0000
+Message-ID: <324352.r2156985391@nixpkgs.nixlore.dev>
+In-Reply-To: <324352@nixpkgs.nixlore.dev>
+References: <324352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324374#issuecomment-2206844157
-X-GitHub-Login: Vcele
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324352#pullrequestreview-2156985391
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am just struggling a bit with git. I don't quite know how the interactive rebase editor works yet.
+Thanks for this, Aleksana, very much appreciated! 👍 
 
-Ok got It can you take a look if it's all correct now?
+Please find below a subjective suggestion on how to possibly improve the wording.

@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] picom-pijulius: 8.2-unstable-2024-06-13 -> 8.2-unstable-2024-07-01
-Date: Wed, 03 Jul 2024 07:48:48 +0000
-Message-ID: <324249.patch.ba223032b1de@nixpkgs.nixlore.dev>
-In-Reply-To: <324249@nixpkgs.nixlore.dev>
-References: <324249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] direvent: 5.3 -> 5.4
+Date: Wed, 03 Jul 2024 07:49:26 +0000
+Message-ID: <324191.c2205327493@nixpkgs.nixlore.dev>
+In-Reply-To: <324191@nixpkgs.nixlore.dev>
+References: <324191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324249/commits/ba223032b1deb3a09a043853ceb846a9545e6884
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324191#issuecomment-2205327493
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/picom-pijulius/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 324191` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/pi/picom-pijulius/package.nix b/pkgs/by-name/pi/picom-pijulius/package.nix
-index 998514b3f981..8337b0f694b4 100644
---- a/pkgs/by-name/pi/picom-pijulius/package.nix
-+++ b/pkgs/by-name/pi/picom-pijulius/package.nix
-@@ -8,13 +8,13 @@
- }:
- picom.overrideAttrs (previousAttrs: {
-   pname = "picom-pijulius";
--  version = "8.2-unstable-2024-06-13";
-+  version = "8.2-unstable-2024-07-01";
- 
-   src = fetchFromGitHub {
-     owner = "pijulius";
-     repo = "picom";
--    rev = "a0e818855daba0d2f11a298f7fd238f8a6049167";
--    hash = "sha256-w1SWYhPfFGX2EumEe8UBZA3atW4jvW54GsMYLGg59Ys=";
-+    rev = "b8fe9323e7606709d692976a7fe7d2455b328bc6";
-+    hash = "sha256-bXeoWg1ZukXv+6ZNeRc8gGNsbtBztyW5lpfK0lQK+DE=";
-   };
- 
-   buildInputs = (previousAttrs.buildInputs or [ ]) ++ [ pcre ];
+  1 package built:
+
+- direvent

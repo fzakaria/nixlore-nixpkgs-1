@@ -1,43 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] python312Packages.mkdocs-rss-plugin: 1.14.0 -> 1.15.0
-Date: Wed, 03 Jul 2024 13:14:54 +0000
-Message-ID: <324337.patch.54942c360a73@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] python312Packages.archinfo: 9.2.108 -> 9.2.109
+Date: Wed, 03 Jul 2024 13:14:55 +0000
+Message-ID: <324337.patch.5a2ce35995fb@nixpkgs.nixlore.dev>
 In-Reply-To: <324337@nixpkgs.nixlore.dev>
 References: <324337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/54942c360a73035d6849927667eccaff9f899b52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/5a2ce35995fb01a0b33b607c79881aec2e1b1d56
 X-GitHub-Login: arielhernandezmusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Guts/mkdocs-rss-plugin/compare/refs/tags/1.14.0...1.15.0
-
-Changelog: https://github.com/Guts/mkdocs-rss-plugin/blob/refs/tags/1.15.0/CHANGELOG.md
+Diff: https://github.com/angr/archinfo/compare/refs/tags/v9.2.108...v9.2.109
 ---
- pkgs/development/python-modules/mkdocs-rss-plugin/default.nix | 4 ++--
+ pkgs/development/python-modules/archinfo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mkdocs-rss-plugin/default.nix b/pkgs/development/python-modules/mkdocs-rss-plugin/default.nix
-index d3fdfd625bb1..42455ed84cc6 100644
---- a/pkgs/development/python-modules/mkdocs-rss-plugin/default.nix
-+++ b/pkgs/development/python-modules/mkdocs-rss-plugin/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/archinfo/default.nix b/pkgs/development/python-modules/archinfo/default.nix
+index 8842ab7201db..222a2a4567dd 100644
+--- a/pkgs/development/python-modules/archinfo/default.nix
++++ b/pkgs/development/python-modules/archinfo/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "mkdocs-rss-plugin";
--  version = "1.14.0";
-+  version = "1.15.0";
+   pname = "archinfo";
+-  version = "9.2.108";
++  version = "9.2.109";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "Guts";
-     repo = "mkdocs-rss-plugin";
-     rev = "refs/tags/${version}";
--    hash = "sha256-4/sLwdScYatDXfAGbEsiYMdQ7IYMSlA3X1u04G3XcOc=";
-+    hash = "sha256-sGm6uWlZeW65uorfTK8pk8ZT2AE9nmsZhe+UYVrSr+8=";
+   disabled = pythonOlder "3.8";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "angr";
+     repo = "archinfo";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-KMpTShw5aLQc1KMTuWVzhV7mV+Y9KnpNhVv153tggyM=";
++    hash = "sha256-hyUzJO8e2XMkz91wBt9PP0dx1uVDlX2KDBkT5v/M1YQ=";
    };
  
-   postPatch = ''
+   build-system = [ setuptools ];

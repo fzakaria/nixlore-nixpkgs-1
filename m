@@ -1,32 +1,15 @@
-From: "lVentus" <lVentus@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: kde-material-you-colors
-Date: Wed, 03 Jul 2024 22:47:45 +0000
-Message-ID: <324431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] znc: update CVE_2024-39844 patch
+Date: Wed, 03 Jul 2024 22:47:51 +0000
+Message-ID: <324412.merged.1720046871@nixpkgs.nixlore.dev>
+In-Reply-To: <324412@nixpkgs.nixlore.dev>
+References: <324412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324431
-X-GitHub-Login: lVentus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324412
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-Automatically generate light/dark color themes for KDE (and pywal if installed) from your current wallpaper, using [@T-Dynamos Python implementation](https://github.com/T-Dynamos/materialyoucolor-python) of Google's [Material Color Utilities](https://github.com/material-foundation/material-color-utilities)
-
-**Metadata**
-
-* homepage URL: https://github.com/luisbocanegra/kde-material-you-colors
-* source URL: https://github.com/luisbocanegra/kde-material-you-colors
-* license: gpl3
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/324431
+Merged into release-24.05 as cd4f49b0edb04dc791adc07b048f126616f34823.

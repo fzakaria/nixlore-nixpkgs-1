@@ -1,27 +1,28 @@
-From: "juliusrickert" <juliusrickert@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nicstat: init at 0-unstable-2018-05-09
-Date: Wed, 03 Jul 2024 22:04:54 +0000
-Message-ID: <324417.rc1664860856@nixpkgs.nixlore.dev>
-In-Reply-To: <324417.rc1664842869@nixpkgs.nixlore.dev>
-References: <324417@nixpkgs.nixlore.dev> <324417.rc1664842869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawio: 24.6.1 -> 24.6.4
+Date: Wed, 03 Jul 2024 22:05:17 +0000
+Message-ID: <324385.c2207387772@nixpkgs.nixlore.dev>
+In-Reply-To: <324385@nixpkgs.nixlore.dev>
+References: <324385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324417#discussion_r1664860856
-X-GitHub-Login: juliusrickert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324385#issuecomment-2207387772
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nicstat/package.nix b/pkgs/by-name/ni/nicstat/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +
-> +    install -d "$out/share/man/man1"
-> +    install -m 644 nicstat.1 "$out/share/man/man1"
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with lib; {
+Result of `nixpkgs-review pr 324385` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Isn't the `with lib;` usage generally accepted for the `meta` attribute set?
+  6 packages marked as broken and skipped:
+
+- pandoc-drawio-filter
+- pandoc-drawio-filter.dist
+- python311Packages.mkdocs-drawio-exporter
+- python311Packages.mkdocs-drawio-exporter.dist
+- python312Packages.mkdocs-drawio-exporter
+- python312Packages.mkdocs-drawio-exporter.dist
+
+  1 package built:
+
+- drawio

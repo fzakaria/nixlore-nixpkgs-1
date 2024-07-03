@@ -1,47 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.codesnap-nvim: 1.3.1 -> 1.4.0
-Date: Wed, 03 Jul 2024 09:59:58 +0000
-Message-ID: <324277.patch.7bf389797a18@nixpkgs.nixlore.dev>
-In-Reply-To: <324277@nixpkgs.nixlore.dev>
-References: <324277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/snapper: fix timeline options type
+Date: Wed, 03 Jul 2024 10:02:57 +0000
+Message-ID: <324083.c2205639061@nixpkgs.nixlore.dev>
+In-Reply-To: <324083@nixpkgs.nixlore.dev>
+References: <324083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324277/commits/7bf389797a18c28a1158ef1402c6cce96786264b
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324083#issuecomment-2205639061
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mistricky/codesnap.nvim/compare/refs/tags/v1.3.1...v1.4.0
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 450595595cf3..1389a0b5603e 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -408,12 +408,12 @@
- 
-   codesnap-nvim =
-     let
--      version = "1.3.1";
-+      version = "1.4.0";
-       src = fetchFromGitHub {
-         owner = "mistricky";
-         repo = "codesnap.nvim";
-         rev = "refs/tags/v${version}";
--        hash = "sha256-nS/bAWsBQ1L4M9437Yp6FdmHoogzalKlLIAXnRZyMp0=";
-+        hash = "sha256-fBeojxvi++3ShqxvFQ5/sv8WbpVrN7+XRPZWWrbpEL4=";
-       };
-       codesnap-lib = rustPlatform.buildRustPackage {
-         pname = "codesnap-lib";
-@@ -421,7 +421,7 @@
- 
-         sourceRoot = "${src.name}/generator";
- 
--        cargoHash = "sha256-FTQl5WIGEf+RQKYJ4BbIE3cCeN+NYUp7VXIrpxB05tU=";
-+        cargoHash = "sha256-lDy+FUph4CognY0oN7qhFsbnoC3gxguwq5YVtsiP1lo=";
- 
-         nativeBuildInputs = [
-           pkg-config
+The commit that adds yourself as maintainer has to come first. Or else, the NixOS module will fail eval considering that maintainer doesn't exist.

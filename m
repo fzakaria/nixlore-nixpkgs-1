@@ -1,51 +1,52 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Reno Dakota" <170618376+paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] darwin.xnu: use unwrapped clang for MIGCC
-Date: Wed, 03 Jul 2024 23:25:30 +0000
-Message-ID: <324440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] darwin.xnu: use unwrapped clang for MIGCC
+Date: Wed, 03 Jul 2024 23:25:31 +0000
+Message-ID: <324440.patch.bae30f206d83@nixpkgs.nixlore.dev>
+In-Reply-To: <324440@nixpkgs.nixlore.dev>
+References: <324440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324440/commits/bae30f206d83e0940cdd3b416b615dc7157b1a2e
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/NixOS/nixpkgs/pull/324155#discussion_r1663244263
-
-the mig header build requires a 32 bit arch but the wrapped compiler specifies `-arch 64-bit-arch` on the command line causing compile failures. This was worked around for aarch64 by patching out the 32 bit arch but that ignores the comment and the code saying that 32 bit arch is required and thus will generate the wrong sizes for the structures in the headers. Using the unwrapped clang mig can pass whatever arch it desires.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+the mig header build requires a 32 bit arch but the wrapped compiler
+specifies `-arch 64-bit-arch` on the command line causing compile
+failures. This was worked around for aarch64 by patching out the 32 bit
+arch but that ignores the comment and the code saying that 32 bit arch
+is required and thus will generate the wrong sizes for the structures in
+the headers. Using the unwrapped clang mig can pass whatever arch it
+desires.
 ---
+ .../darwin/apple-source-releases/xnu/default.nix         | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324440
-base-commit: 176a56c40f05b237758a6e2bb600a1842968e231
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix b/pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix
+index 2820df1db1b1..1ba9a278ecc5 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix
+@@ -44,8 +44,7 @@ appleDerivation' (if headersOnly then stdenvNoCC else stdenv) (
+       --replace " -o 0" "" \
+       --replace '$SRC/$mig' '-I$DSTROOT/include $SRC/$mig' \
+       --replace '$SRC/servers/netname.defs' '-I$DSTROOT/include $SRC/servers/netname.defs' \
+-      --replace '$BUILT_PRODUCTS_DIR/mig_hdr' '$BUILT_PRODUCTS_DIR' \
+-      --replace 'MACHINE_ARCH=armv7' 'MACHINE_ARCH=arm64' # this might break the comments saying 32-bit is required
++      --replace '$BUILT_PRODUCTS_DIR/mig_hdr' '$BUILT_PRODUCTS_DIR'
+ 
+     patchShebangs .
+   '' + lib.optionalString (lib.versionAtLeast stdenv.hostPlatform.darwinSdkVersion "11") ''
+@@ -72,11 +71,7 @@ appleDerivation' (if headersOnly then stdenvNoCC else stdenv) (
+   HOST_FLEX = "flex";
+   HOST_BISON = "bison";
+   HOST_GM4 = "m4";
+-  # use unwrapped clang to generate headers because wrapper is not compatible with a 32 bit -arch.
+-  # aarch64 should likely do this as well and remove the --replace MACHINE_ARCH above
+-  MIGCC = if stdenv.isx86_64 && lib.versionAtLeast stdenv.hostPlatform.darwinSdkVersion "11"
+-    then "${lib.getBin pkgsBuildBuild.stdenv.cc.cc}/bin/clang"
+-    else "cc";
++  MIGCC = "${lib.getBin pkgsBuildBuild.stdenv.cc.cc}/bin/clang";
+   ARCHS = arch;
+   ARCH_CONFIGS = arch;
+ 

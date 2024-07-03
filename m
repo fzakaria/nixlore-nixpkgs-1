@@ -1,19 +1,19 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Second monitor stops working after nvidia update
-Date: Wed, 03 Jul 2024 08:16:37 +0000
-Message-ID: <324252.c2205385051@nixpkgs.nixlore.dev>
-In-Reply-To: <324252@nixpkgs.nixlore.dev>
-References: <324252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traefik: 3.0.3 -> 3.0.4
+Date: Wed, 03 Jul 2024 08:19:05 +0000
+Message-ID: <324150.c2205389711@nixpkgs.nixlore.dev>
+In-Reply-To: <324150@nixpkgs.nixlore.dev>
+References: <324150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324252#issuecomment-2205385051
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324150#issuecomment-2205389711
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Possibly related issue:
-> 
-> * [Nvidia disable Open GPU doesn't seem to work on latest Nvidia package (555.58) #323886](https://github.com/NixOS/nixpkgs/issues/323886)
+Result of `nixpkgs-review pr 324150` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-You can try adding `nvidia.NVreg_EnableGpuFirmware=0` to your `kernel.kernelParams` to disable the GSP firmware.
+  1 package built:
+
+- traefik

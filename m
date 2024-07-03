@@ -1,21 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mistral-rs: 0.1.18 -> 0.3.0
-Date: Wed, 03 Jul 2024 14:14:15 +0000
-Message-ID: <323788.c2206233176@nixpkgs.nixlore.dev>
-In-Reply-To: <323788@nixpkgs.nixlore.dev>
-References: <323788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] retext: remove unfree dependency
+Date: Wed, 03 Jul 2024 14:32:29 +0000
+Message-ID: <323677.r2156625881@nixpkgs.nixlore.dev>
+In-Reply-To: <323677@nixpkgs.nixlore.dev>
+References: <323677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323788#issuecomment-2206233176
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323677#pullrequestreview-2156625881
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ah, ok. Perhaps a solution would be to put `plotly` behind a (default on) feature flag, and here you can set default to false and enable the features you want? Is that something that can be done here?
+Approved.
 
-That would be a very nice first step indeed.
-Having plotly would require us to patch the `plotly_kaleido` crate and allow for a `KALEIDO_PATH` to be provided by the user.
-We could then prepare a nix-friendly `kaleido` derivation and provide it to the build environment using this environment variable.
-
-Would such a change be accepted into the crate @andrei-ng ?
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

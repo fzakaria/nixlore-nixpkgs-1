@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "davisrichard437" <davisrichard437@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/67] _7zz: replace fetchurl with fetchzip for stabler hashes
-Date: Wed, 03 Jul 2024 17:15:57 +0000
-Message-ID: <324339.c2206835899@nixpkgs.nixlore.dev>
-In-Reply-To: <324339@nixpkgs.nixlore.dev>
-References: <324339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasmusic-toolbar: 1.2.1 -> 1.2.2
+Date: Wed, 03 Jul 2024 17:17:57 +0000
+Message-ID: <324369.r2156990414@nixpkgs.nixlore.dev>
+In-Reply-To: <324369@nixpkgs.nixlore.dev>
+References: <324369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324339#issuecomment-2206835899
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324369#pullrequestreview-2156990414
+X-GitHub-Login: davisrichard437
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.  I'm sorry for the UI blowup.  It's just a single commit.  Suboptimal order of my actions.
+Approved.
+
+Looks good to me!
+
+Reviewed-by: davisrichard437 <davisrichard437@users.noreply.github.com>

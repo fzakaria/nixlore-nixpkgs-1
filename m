@@ -1,84 +1,32 @@
-From: "shivaraj-bh" <sbh69840@gmail.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/67] python3Packages.python-hcl2: init at 4.3.4
-Date: Wed, 03 Jul 2024 13:32:36 +0000
-Message-ID: <324339.patch.e82f378f009f@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/67] rcu: Fix hash
+Date: Wed, 03 Jul 2024 13:32:37 +0000
+Message-ID: <324339.patch.c2886beb5549@nixpkgs.nixlore.dev>
 In-Reply-To: <324339@nixpkgs.nixlore.dev>
 References: <324339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324339/commits/e82f378f009fc62c3884598302e859896ab5f578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324339/commits/c2886beb5549f93042a09e0f42f3d9c67cb554ad
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
+2024.001(p) had a small fixup. Getting the original src is still possible, but less convenient. Let's just give in this time.
 ---
- .../python-modules/python-hcl2/default.nix    | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-hcl2/default.nix
+ pkgs/by-name/rc/rcu/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/python-hcl2/default.nix b/pkgs/development/python-modules/python-hcl2/default.nix
-new file mode 100644
-index 000000000000..07e9d2140fa1
---- /dev/null
-+++ b/pkgs/development/python-modules/python-hcl2/default.nix
-@@ -0,0 +1,44 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pythonOlder,
-+  lark,
-+  pytestCheckHook,
-+  setuptools-scm,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "python-hcl2";
-+  version = "4.3.4";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "amplify-education";
-+    repo = "python-hcl2";
-+    rev = "v${version}";
-+    hash = "sha256-P/EZG6LVW33X9IDE4TbQxakEfenkOqBJ1RM6BZE/7Kk=";
-+  };
-+
-+  disabled = pythonOlder "3.7";
-+
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  dependencies = [ lark ];
-+
-+  pythonImportsCheck = [ "hcl2" ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  meta = with lib; {
-+    description = "A parser for HCL2 written in Python using Lark";
-+    homepage = "https://github.com/amplify-education/python-hcl2";
-+    changelog = "https://github.com/amplify-education/python-hcl2/releases/tag/v${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ shivaraj-bh ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6b165d64e4eb..62267c0672af 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9091,6 +9091,8 @@ self: super: with self; {
- 
-   plugp100 = callPackage ../development/python-modules/plugp100 {};
- 
-+  python-hcl2 = callPackage ../development/python-modules/python-hcl2 { };
-+
-   python-ndn = callPackage ../development/python-modules/python-ndn { };
- 
-   python-nvd3 = callPackage ../development/python-modules/python-nvd3 { };
+diff --git a/pkgs/by-name/rc/rcu/package.nix b/pkgs/by-name/rc/rcu/package.nix
+index 3398236ec6a5..ea319d0d8b19 100644
+--- a/pkgs/by-name/rc/rcu/package.nix
++++ b/pkgs/by-name/rc/rcu/package.nix
+@@ -21,7 +21,7 @@ python3Packages.buildPythonApplication rec {
+   src = let
+     src-tarball = requireFile {
+       name = "rcu-d${version}-source.tar.gz";
+-      sha256 = "1njsfj4pfqh4c9gppkdlkkfba31v186wjz3zm94adhhpdwzx2ybb";
++      sha256 = "15559537bjrviq5n87yz4q6n3y3l3bwip8rxg34zf0w9zmr4zmqn";
+       url = "http://www.davisr.me/projects/rcu/";
+     };
+   in runCommand "${src-tarball.name}-unpacked" {} ''

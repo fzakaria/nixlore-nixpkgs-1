@@ -1,24 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.twilio: 9.2.1 -> 9.2.3
-Date: Wed, 03 Jul 2024 12:14:23 +0000
-Message-ID: <324312.c2205935822@nixpkgs.nixlore.dev>
-In-Reply-To: <324312@nixpkgs.nixlore.dev>
-References: <324312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mailpit: implement `passthru.updateScript`
+Date: Wed, 03 Jul 2024 12:14:27 +0000
+Message-ID: <324302.rc1664093204@nixpkgs.nixlore.dev>
+In-Reply-To: <324302.patch.7047c0331acc@nixpkgs.nixlore.dev>
+References: <324302@nixpkgs.nixlore.dev> <324302.patch.7047c0331acc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324312#issuecomment-2205935822
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324302#discussion_r1664093204
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324312` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/mail/mailpit/update.sh b/pkgs/servers/mail/mailpit/update.sh
+> @@ -0,0 +1,73 @@
+> +#!/usr/bin/env nix-shell
+> +#!nix-shell -i bash -p nix coreutils curl jq nix-prefetch-git prefetch-npm-deps
+> +
+> +set -x -euo pipefail
 
-  6 packages built:
-
-- authentik
-- home-assistant-component-tests.twilio
-- python311Packages.twilio
-- python311Packages.twilio.dist
-- python312Packages.twilio
-- python312Packages.twilio.dist
+```suggestion
+set -euo pipefail
+```

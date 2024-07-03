@@ -1,110 +1,51 @@
-From: "Victor Engmark" <victor@engmark.name>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnome.gnome-remote-desktop: re-enable tests
-Date: Wed, 03 Jul 2024 15:09:36 +0000
-Message-ID: <324361.patch.e1e46e8439e4@nixpkgs.nixlore.dev>
-In-Reply-To: <324361@nixpkgs.nixlore.dev>
-References: <324361@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs_18: fix build with python312
+Date: Wed, 03 Jul 2024 15:12:16 +0000
+Message-ID: <324362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324361/commits/e1e46e8439e4d8fb3dfded6a5d5257c2f0428f32
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324362
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This partially reverts commits
-efb08d9060b804c4d8525c42be2b960a53354a0a/1de0e97b3721f5361c738d13308123e02f563515.
+## Description of changes
 
-Co-Authored-By: Jan Tojnar <jtojnar@gmail.com>
+Fixes Python 3.12 compatibility for Node.js v18.
+
+Split from #262124 (see https://github.com/NixOS/nixpkgs/pull/262124#issuecomment-2206001359).
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../gn/gnome-remote-desktop/package.nix       | 31 +++++++++++++++++--
- 1 file changed, 29 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-remote-desktop/package.nix b/pkgs/by-name/gn/gnome-remote-desktop/package.nix
-index ce35f48917fa..fe6a984d6b92 100644
---- a/pkgs/by-name/gn/gnome-remote-desktop/package.nix
-+++ b/pkgs/by-name/gn/gnome-remote-desktop/package.nix
-@@ -1,6 +1,7 @@
- {
-   asciidoc,
-   cairo,
-+  dbus,
-   fdk_aac,
-   fetchurl,
-   freerdp3,
-@@ -12,13 +13,17 @@
-   libdrm,
-   libei,
-   libepoxy,
-+  libgudev,
-   libnotify,
-   libopus,
-   libsecret,
-   libxkbcommon,
-+  mesa,
-   meson,
-+  mutter,
-   ninja,
-   nv-codec-headers-11,
-+  openssl,
-   pipewire,
-   pkg-config,
-   polkit,
-@@ -26,6 +31,7 @@
-   stdenv,
-   systemd,
-   tpm2-tss,
-+  wireplumber,
-   wrapGAppsHook3,
- }:
- 
-@@ -38,6 +44,17 @@ stdenv.mkDerivation rec {
-     hash = "sha256-iqVXdXV7KZ3r5Bfhaebij+y/GM5hHtF2+g1lCrU0R3Y=";
-   };
- 
-+  postPatch = ''
-+    patchShebangs \
-+      tests/prepare-test-environment.sh \
-+      tests/run-vnc-tests.py
-+
-+    substituteInPlace tests/prepare-test-environment.sh \
-+      --replace-fail \
-+        dbus_run_session=\$\{DBUS_RUN_SESSION_BIN:-dbus-run-session\} \
-+        'dbus_run_session="dbus-run-session --config-file=${dbus}/share/dbus-1/session.conf"'
-+  '';
-+
-   nativeBuildInputs = [
-     asciidoc
-     meson
-@@ -66,7 +83,7 @@ stdenv.mkDerivation rec {
-     polkit # For polkit-gobject
-     systemd
-     tpm2-tss
--  ];
-+  ] ++ lib.optional doCheck checkInputs;
- 
-   mesonFlags = [
-     "-Dconf_dir=/etc/gnome-remote-desktop"
-@@ -74,11 +91,21 @@ stdenv.mkDerivation rec {
-     "-Dsystemd_system_unit_dir=${placeholder "out"}/lib/systemd/system"
-     "-Dsystemd_sysusers_dir=${placeholder "out"}/lib/sysusers.d"
-     "-Dsystemd_tmpfiles_dir=${placeholder "out"}/lib/tmpfiles.d"
--    "-Dtests=false" # Too deep of a rabbit hole.
-     # TODO: investigate who should be fixed here.
-     "-Dc_args=-I${freerdp3}/include/winpr3"
-   ];
- 
-+  doCheck = true;
-+
-+  checkInputs = [
-+    dbus # for dbus-run-session
-+    libgudev
-+    mesa # for gbm
-+    mutter
-+    openssl
-+    wireplumber
-+  ];
-+
-   passthru = {
-     updateScript = gnome.updateScript { packageName = "gnome-remote-desktop"; };
-   };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324362
+base-commit: c087a46e7be10c5b797f0af3e3c328b1bf05cae5

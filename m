@@ -1,21 +1,16 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2024-06-24
-Date: Wed, 03 Jul 2024 13:13:32 +0000
-Message-ID: <322145.c2206049950@nixpkgs.nixlore.dev>
-In-Reply-To: <322145@nixpkgs.nixlore.dev>
-References: <322145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonmail-desktop: 1.0.3 -> 1.0.4
+Date: Wed, 03 Jul 2024 13:55:17 +0000
+Message-ID: <322434.c2206149439@nixpkgs.nixlore.dev>
+In-Reply-To: <322434@nixpkgs.nixlore.dev>
+References: <322434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322145#issuecomment-2206049950
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322434#issuecomment-2206149439
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No, the version is the same. The archives contain the same files and metadata according to diffoscope but the archive itself is different.
-
-Where are you getting this information from? I was just tagged in a message with basically no context :)
-
-> Perhaps we should be using `fetchunzip` instead of re-packing
-
-Good idea.
+Successfully created backport PR for `release-24.05`:
+- #324345

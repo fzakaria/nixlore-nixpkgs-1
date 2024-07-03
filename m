@@ -1,32 +1,38 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] sops: update homepage
-Date: Wed, 03 Jul 2024 13:14:03 +0000
-Message-ID: <324337.patch.11057028fa76@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] ldc: 1.38.0 -> 1.39.0
+Date: Wed, 03 Jul 2024 13:14:04 +0000
+Message-ID: <324337.patch.b5d20f863ed0@nixpkgs.nixlore.dev>
 In-Reply-To: <324337@nixpkgs.nixlore.dev>
 References: <324337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/11057028fa7686a470a4d49f588a095ce8896b1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337/commits/b5d20f863ed088aff9a1429996bab8acd8853685
 X-GitHub-Login: arielhernandezmusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/tools/security/sops/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ld/ldc/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/sops/default.nix b/pkgs/tools/security/sops/default.nix
-index 85830357e5b0..3ca39e21c2bc 100644
---- a/pkgs/tools/security/sops/default.nix
-+++ b/pkgs/tools/security/sops/default.nix
-@@ -20,7 +20,7 @@ buildGoModule rec {
-   passthru.updateScript = nix-update-script { };
+diff --git a/pkgs/by-name/ld/ldc/package.nix b/pkgs/by-name/ld/ldc/package.nix
+index a807831ec435..5b6aeae29a0b 100644
+--- a/pkgs/by-name/ld/ldc/package.nix
++++ b/pkgs/by-name/ld/ldc/package.nix
+@@ -31,13 +31,13 @@ in
  
-   meta = with lib; {
--    homepage = "https://github.com/getsops/sops";
-+    homepage = "https://getsops.io/";
-     description = "Simple and flexible tool for managing secrets";
-     changelog = "https://github.com/getsops/sops/blob/v${version}/CHANGELOG.rst";
-     mainProgram = "sops";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ldc";
+-  version = "1.38.0";
++  version = "1.39.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ldc-developers";
+     repo = "ldc";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-d/UREh+fHRRh0r3H60uPjHute+qspcm9TBFWZMbGDxk=";
++    hash = "sha256-ZiG0ATsY6Asu2nus3Y404fvqIwtKYoHl1JRUDU5A6mo=";
+     fetchSubmodules = true;
+   };
+ 

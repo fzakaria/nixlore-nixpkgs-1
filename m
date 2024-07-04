@@ -1,15 +1,17 @@
-From: "kpcyrd" <kpcyrd@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustls-ffi: 0.10.0 -> 0.13.0
-Date: Thu, 04 Jul 2024 18:50:21 +0000
-Message-ID: <305391.c2209456215@nixpkgs.nixlore.dev>
-In-Reply-To: <305391@nixpkgs.nixlore.dev>
-References: <305391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpac: 2.2.1 -> 2.4.0, clear knownVulnerabilities list
+Date: Thu, 04 Jul 2024 22:13:12 +0000
+Message-ID: <305402.c2209603378@nixpkgs.nixlore.dev>
+In-Reply-To: <305402@nixpkgs.nixlore.dev>
+References: <305402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305391#issuecomment-2209456215
-X-GitHub-Login: kpcyrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305402#issuecomment-2209603378
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also in favor of merging this
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4194

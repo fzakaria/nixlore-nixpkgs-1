@@ -1,19 +1,32 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Set home directory parent tree permissions to 0755
-Date: Thu, 04 Jul 2024 21:08:25 +0000
-Message-ID: <324618.r2159498578@nixpkgs.nixlore.dev>
-In-Reply-To: <324618@nixpkgs.nixlore.dev>
-References: <324618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.boto3-stubs: 1.34.138 -> 1.34.139, python312Packages.botocore-stubs: 1.34.138 -> 1.34.139
+Date: Thu, 04 Jul 2024 21:09:53 +0000
+Message-ID: <324639.c2209565298@nixpkgs.nixlore.dev>
+In-Reply-To: <324639@nixpkgs.nixlore.dev>
+References: <324639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324618#pullrequestreview-2159498578
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324639#issuecomment-2209565298
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, makes sense to me.
+Result of `nixpkgs-review pr 324639` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I guess there might be some cases where the home directory is part of some service-specific directory tree where 700 might be desirable but 755 is probably more suitable in more commonly.
+  14 packages built:
 
-Could you also please squash the two commits since the second one is just a fixup, and include the reasoning in the commit message so that it is easily accessible with `git blame` and in case GitHub is unavailable?
+- aws-sam-cli
+- aws-sam-cli.dist
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python311Packages.botocore-stubs
+- python311Packages.botocore-stubs.dist
+- python311Packages.types-aiobotocore
+- python311Packages.types-aiobotocore.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist

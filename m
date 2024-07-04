@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib/modules: lib fix and tidying
-Date: Thu, 04 Jul 2024 17:34:33 +0000
-Message-ID: <324268.merged.1720114473@nixpkgs.nixlore.dev>
-In-Reply-To: <324268@nixpkgs.nixlore.dev>
-References: <324268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.90.2 -> 1.91.0
+Date: Thu, 04 Jul 2024 17:34:46 +0000
+Message-ID: <324394.merged.1720114486@nixpkgs.nixlore.dev>
+In-Reply-To: <324394@nixpkgs.nixlore.dev>
+References: <324394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324268
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324394
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ca504a59ac29ff04f9c8134d6a0d5d896a2c092.
+Merged into master as 84ba16b03703296ad270fc47981792bd45e653a0.

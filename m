@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.codesnap-nvim: 1.4.0 -> 1.4.1
-Date: Thu, 04 Jul 2024 06:05:17 +0000
-Message-ID: <324494.c2208181274@nixpkgs.nixlore.dev>
-In-Reply-To: <324494@nixpkgs.nixlore.dev>
-References: <324494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] db4: fix pthread configure detection
+Date: Thu, 04 Jul 2024 06:07:38 +0000
+Message-ID: <324471.c2208183894@nixpkgs.nixlore.dev>
+In-Reply-To: <324471@nixpkgs.nixlore.dev>
+References: <324471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324494#issuecomment-2208181274
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324471#issuecomment-2208183894
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324494` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- vimPlugins.codesnap-nvim
+Don't you think this patch should be submitted upstream instead ?

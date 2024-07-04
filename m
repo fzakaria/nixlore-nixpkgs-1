@@ -1,22 +1,21 @@
-From: "MangoIV" <MangoIV@users.noreply.github.com>
+From: "dani0854" <dani0854@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] astromenace: 1.4.1 -> 1.4.2, adopt
-Date: Thu, 04 Jul 2024 14:44:44 +0000
-Message-ID: <316218.c2209158999@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jul 2024 22:05:22 +0000
+Message-ID: <316218.r2159531738@nixpkgs.nixlore.dev>
 In-Reply-To: <316218@nixpkgs.nixlore.dev>
 References: <316218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316218#issuecomment-2209158999
-X-GitHub-Login: MangoIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316218#pullrequestreview-2159531738
+X-GitHub-Login: dani0854
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1 package built:
-astromenace
+Approved.
 
-Result of `nixpkgs-review pr 316218` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Built and tested on x86_64-linux.
 
-  1 package built:
+P.S. Playing a game to review a PR, that's a first)))
 
-- astromenace
+Reviewed-by: dani0854 <dani0854@users.noreply.github.com>

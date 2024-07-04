@@ -1,27 +1,18 @@
-From: "Tochiaha" <Tochiaha@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] NOT FOR MERGE Ophcrack
-Date: Thu, 04 Jul 2024 14:23:11 +0000
-Message-ID: <324518.rc1665783031@nixpkgs.nixlore.dev>
-In-Reply-To: <324518.rc1665441103@nixpkgs.nixlore.dev>
-References: <324518@nixpkgs.nixlore.dev> <324518.rc1665441103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] forgejo: 7.0.4 -> 7.0.5
+Date: Thu, 04 Jul 2024 14:32:08 +0000
+Message-ID: <324497.c2209135816@nixpkgs.nixlore.dev>
+In-Reply-To: <324497@nixpkgs.nixlore.dev>
+References: <324497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324518#discussion_r1665783031
-X-GitHub-Login: Tochiaha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324497#issuecomment-2209135816
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/ophcrack/package.nix b/pkgs/by-name/op/ophcrack/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +        ]
-> +      else
-> +        [ "--disable-gui" ]
-> +    );
-> +
-> +  postinstall = lib.optional enableGui ''
-> +    wrapProgram $out/bin/ophcrack \
-> +      --prefix PATH : "${libsForQt5.qtbase}/bin"
-
-with this nix expression their wont be any need for the postinstall. i was experiencing this [error](https://discourse.nixos.org/t/appimage-run-fails-loading-qt-platform-plugin-xcb/29293?u=tochi4h4) before this solution.
+❯ nix-build -A forgejo.passthru.tests --argstr system aarch64-linux
+/nix/store/icy4n8nfxbn7m978l4qkl2hzz3bw8zmm-vm-test-run-forgejo-mysql
+/nix/store/ryhv2v4ybq8566j5h53y1hqxxdrs55sf-vm-test-run-forgejo-postgres
+/nix/store/5z632wcjrz424ywcg0a739a65i7gjwkc-vm-test-run-forgejo-sqlite3

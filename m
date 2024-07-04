@@ -1,19 +1,19 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spades: fix build on darwin
-Date: Thu, 04 Jul 2024 06:47:09 +0000
-Message-ID: <324430.r2158106154@nixpkgs.nixlore.dev>
-In-Reply-To: <324430@nixpkgs.nixlore.dev>
-References: <324430@nixpkgs.nixlore.dev>
+Subject: Re: `thinkfan` fails to run
+Date: Thu, 04 Jul 2024 06:53:12 +0000
+Message-ID: <324253.c2208246764@nixpkgs.nixlore.dev>
+In-Reply-To: <324253@nixpkgs.nixlore.dev>
+References: <324253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324430#pullrequestreview-2158106154
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324253#issuecomment-2208246764
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> System monitors like btop show my cpu temperature just fine, so i don't know why thinkfan can't read them
 
-LGTM
+There are several interfaces for reading the temperature sensor and controlling the fans. The one thinkfan uses by default is mostly relevant to older thinkpads, newer models such as the one you have yourself use a more streamlined on. You should read the example configuration from upstream: 
 
-Reviewed-by: bzizou <bzizou@users.noreply.github.com>
+https://github.com/vmatare/thinkfan/blob/master/examples/thinkfan.yaml

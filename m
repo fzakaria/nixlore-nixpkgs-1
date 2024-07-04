@@ -1,41 +1,36 @@
-From: "emilylange" <git@emilylange.de>
+From: "danielalvsaaker" <30574112+danielalvsaaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] chromium: 126.0.6478.114 -> 126.0.6478.126
-Date: Thu, 04 Jul 2024 13:32:54 +0000
-Message-ID: <324561.patch.6d9dedfd669e@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] maintainers: add danielalvsaaker
+Date: Thu, 04 Jul 2024 13:32:55 +0000
+Message-ID: <324561.patch.8084345f9745@nixpkgs.nixlore.dev>
 In-Reply-To: <324561@nixpkgs.nixlore.dev>
 References: <324561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324561/commits/6d9dedfd669e6a90bc9d4a6c3701b3d7019b2fe8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324561/commits/8084345f974591f86942f96689e9907f9ce683d5
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2024/06/stable-channel-update-for-desktop_24.html
-
-This update includes 5 security fixes.
-
-CVEs:
-CVE-2024-6290 CVE-2024-6291 CVE-2024-6292 CVE-2024-6293
-
-(cherry picked from commit 010fac78763b8b92bad3e298767b24421f694e0c)
+(cherry picked from commit eec3d6bdf904fa5f59a795a5aa7611a6fe7d27ea)
 ---
- .../networking/browsers/chromium/upstream-info.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index b70da3324924..c426337836f5 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -15,8 +15,8 @@
-         version = "2024-05-13";
-       };
-     };
--    hash = "sha256-sXP+/KXDoy3QnRoa9acGbsXKVCPspyNGtZTLMHBqxvw=";
--    version = "126.0.6478.114";
-+    hash = "sha256-Z0QeUG4ykNqdlxXYgLteJQ0jS8apC5kwW5hwlUnhod0=";
-+    version = "126.0.6478.126";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d24d19f25a37..ad41ec4883ec 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4459,6 +4459,12 @@
+     githubId = 24708079;
+     name = "Dan Eads";
    };
-   ungoogled-chromium = {
-     deps = {
++  danielalvsaaker = {
++    email = "daniel.alvsaaker@proton.me";
++    github = "danielalvsaaker";
++    githubId = 30574112;
++    name = "Daniel Alvsåker";
++  };
+   danielbarter = {
+     email = "danielbarter@gmail.com";
+     github = "danielbarter";

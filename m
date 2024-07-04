@@ -1,19 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] odin: dev-2024-06 -> dev-2024-07
-Date: Thu, 04 Jul 2024 18:57:51 +0000
-Message-ID: <324380.r2159409837@nixpkgs.nixlore.dev>
-In-Reply-To: <324380@nixpkgs.nixlore.dev>
-References: <324380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireviz: 0.3.2 -> 0.4
+Date: Thu, 04 Jul 2024 19:00:08 +0000
+Message-ID: <324184.merged.1720119608@nixpkgs.nixlore.dev>
+In-Reply-To: <324184@nixpkgs.nixlore.dev>
+References: <324184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324380#pullrequestreview-2159409837
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324184
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-~~The pinning of packages at top-level might not be necessary. Which means, that maybe the top-level entry can be removed if confirmed.~~
-
-I'm waiting for Darwin build here.
+Merged into master as 78a93368744c9f3044e8436173c318faf32cdd60.

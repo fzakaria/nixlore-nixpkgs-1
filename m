@@ -1,22 +1,23 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Sakooooo" <Sakooooo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] {gcal,git-cola}: set meta.mainProgram
-Date: Thu, 04 Jul 2024 15:07:05 +0000
-Message-ID: <324569.c2209199429@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jul 2024 15:08:27 +0000
+Message-ID: <324569.c2209201768@nixpkgs.nixlore.dev>
 In-Reply-To: <324569@nixpkgs.nixlore.dev>
 References: <324569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324569#issuecomment-2209199429
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324569#issuecomment-2209201768
+X-GitHub-Login: Sakooooo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> Yes,
+> 
+> ![image](https://private-user-images.githubusercontent.com/42209822/345878719-3c9965e2-5dea-4a8b-b237-69a3bf8959b2.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MjAxMDU5MTcsIm5iZiI6MTcyMDEwNTYxNywicGF0aCI6Ii80MjIwOTgyMi8zNDU4Nzg3MTktM2M5OTY1ZTItNWRlYS00YThiLWIyMzctNjlhM2JmODk1OWIyLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDA3MDQlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwNzA0VDE1MDY1N1omWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTIzMzExZmMwYTBlZmExNTM2NzY3NGUwNWJhN2JkYWY5YThhN2Y5NTc5NWEzNDM1MDVjNzJiNjc1NDgyZDcxM2QmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.gKNuAA6DLFiJ3la4x9bJbCoDrfrmbcoiFg3tGsxjq5M)
+> 
+> But
+> 
+> ![image](https://private-user-images.githubusercontent.com/42209822/345878676-c06e594b-8ba3-4029-a461-5426896b3357.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MjAxMDU5MTcsIm5iZiI6MTcyMDEwNTYxNywicGF0aCI6Ii80MjIwOTgyMi8zNDU4Nzg2NzYtYzA2ZTU5NGItOGJhMy00MDI5LWE0NjEtNTQyNjg5NmIzMzU3LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDA3MDQlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwNzA0VDE1MDY1N1omWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTM5ZGEyNzk1YWViZTg4MzhkNTFjOWI1Y2QzNDExYzNlYjI0ZjFkMzA4Mzk3MTY2NjJjMDhkYmQ4ZWFkNmIxZjImWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.QGIt8xFbQ4BWlYV1BjlZPKpSnuIlPQXBthuevgAGdGI)
 
-> We can drop both. I think they are leftover artifacts from the Marvin review bot.
-
-I personally think they are pretty useful for me as a commiter to find PRs that have been approved but stale for a while, or have a urgency to get merged.
-
-If a PR has been ready but stale for a while, the tag can be used to indicate it needs attention. 
-
-(We do have `approvals: x` but still `needs_merger` is pretty useful)
+maybe it was about the journey and not the destination

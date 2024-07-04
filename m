@@ -1,31 +1,35 @@
 From: "Reno Dakota" <170618376+paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/30] ayatana-indicator-datetime: fix strict deps
-Date: Thu, 04 Jul 2024 12:09:32 +0000
-Message-ID: <324545.patch.a802048d43fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/30] clblas: fix strict deps
+Date: Thu, 04 Jul 2024 12:09:33 +0000
+Message-ID: <324545.patch.6d48747e20ee@nixpkgs.nixlore.dev>
 In-Reply-To: <324545@nixpkgs.nixlore.dev>
 References: <324545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324545/commits/a802048d43facd9da6fd5fa4a5137f1c42633960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324545/commits/6d48747e20ee148bbb0c70d37a987a3d5a7638a1
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dbus-test-runner is executed and thus required in nativeCheckInputs
+move python3 from buildInputs to nativeBuildInputs
 ---
- pkgs/by-name/ay/ayatana-indicator-datetime/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/libraries/science/math/clblas/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ay/ayatana-indicator-datetime/package.nix b/pkgs/by-name/ay/ayatana-indicator-datetime/package.nix
-index 0f7ce4b43d11..d55574c0629e 100644
---- a/pkgs/by-name/ay/ayatana-indicator-datetime/package.nix
-+++ b/pkgs/by-name/ay/ayatana-indicator-datetime/package.nix
-@@ -85,6 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/libraries/science/math/clblas/default.nix b/pkgs/development/libraries/science/math/clblas/default.nix
+index e5ad0e3e63d9..910c40a4e0c0 100644
+--- a/pkgs/development/libraries/science/math/clblas/default.nix
++++ b/pkgs/development/libraries/science/math/clblas/default.nix
+@@ -42,10 +42,9 @@ stdenv.mkDerivation rec {
+      "-DBUILD_TEST=OFF"
+   ];
  
-   nativeCheckInputs = [
-     dbus
-+    dbus-test-runner
-     (python3.withPackages (ps: with ps; [
-       python-dbusmock
-     ]))
+-  nativeBuildInputs = [ cmake gfortran ];
++  nativeBuildInputs = [ cmake gfortran python3 ];
+   buildInputs = [
+     blas
+-    python3
+     boost
+   ] ++ lib.optionals (!stdenv.isDarwin) [
+     ocl-icd

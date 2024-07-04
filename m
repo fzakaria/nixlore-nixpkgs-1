@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "zoechi" <zoechi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-23.11] nodejs: make buildNpmPackage git dep lockfile fixup fail gracefully when no lockfile exists and git deps forced
-Date: Sun, 30 Jun 2024 20:31:56 +0000
-Message-ID: <304883.closed.1719779516@nixpkgs.nixlore.dev>
-In-Reply-To: <304883@nixpkgs.nixlore.dev>
-References: <304883@nixpkgs.nixlore.dev>
+Subject: Re: mongodb build requires a lot more memory than before
+Date: Thu, 04 Jul 2024 15:39:44 +0000
+Message-ID: <305015.c2209253104@nixpkgs.nixlore.dev>
+In-Reply-To: <305015@nixpkgs.nixlore.dev>
+References: <305015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304883
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305015#issuecomment-2209253104
+X-GitHub-Login: zoechi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I cannot reproduce currently. 
+It's back to where it was before I reported the bug.
+mongo-db is still built from source every time, but it doesn't take that long and that much ram and disk space anymore.

@@ -1,15 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: fix building with llvm
-Date: Thu, 04 Jul 2024 16:39:28 +0000
-Message-ID: <320432.c2209331763@nixpkgs.nixlore.dev>
-In-Reply-To: <320432@nixpkgs.nixlore.dev>
-References: <320432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo,clippy,rustc,rustfmt: 1.78.0 -> 1.79.0
+Date: Thu, 04 Jul 2024 18:12:54 +0000
+Message-ID: <320250.c2209425145@nixpkgs.nixlore.dev>
+In-Reply-To: <320250@nixpkgs.nixlore.dev>
+References: <320250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320432#issuecomment-2209331763
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320250#issuecomment-2209425145
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying to figure out how to get `librustc_driver` to use the right `libLLVM` so that it links against `libc++` but it seems that I can't get it to do that.
+> Is this likely to be backported to NixOS 24.05?
+
+No, unless a package that needs to be updated in 24.05 for security reasons (most likely Firefox) starts requiring it.

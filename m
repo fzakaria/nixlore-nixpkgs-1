@@ -1,13 +1,13 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/hysteria: init
-Date: Thu, 04 Jul 2024 14:29:11 +0000
-Message-ID: <307601.rc1665790049@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jul 2024 14:34:09 +0000
+Message-ID: <307601.rc1665795852@nixpkgs.nixlore.dev>
 In-Reply-To: <307601.rc1665484055@nixpkgs.nixlore.dev>
 References: <307601@nixpkgs.nixlore.dev> <307601.rc1665484055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307601#discussion_r1665790049
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307601#discussion_r1665795852
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      default = null;
 > +      type = lib.types.nullOr lib.types.path;
 
-Does hysteria also work with json?
+Yes, JSON YAML TOML

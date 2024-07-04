@@ -1,45 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/31] python311Packages.dissect-ffs: 3.8 -> 3.9
-Date: Thu, 04 Jul 2024 19:57:21 +0000
-Message-ID: <324656.patch.f4675ddb5c69@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/31] python311Packages.dissect-hypervisor: 3.13 -> 3.14
+Date: Thu, 04 Jul 2024 19:57:22 +0000
+Message-ID: <324656.patch.4924a1ba9c51@nixpkgs.nixlore.dev>
 In-Reply-To: <324656@nixpkgs.nixlore.dev>
 References: <324656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324656/commits/f4675ddb5c691688379c364712fd6f8e3d9d65a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324656/commits/4924a1ba9c51e543542d550627ea73096e8bf7b7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fox-it/dissect.ffs/compare/refs/tags/3.8...3.9
+Diff: https://github.com/fox-it/dissect.hypervisor/compare/refs/tags/3.13...3.14
 
-Changelog: https://github.com/fox-it/dissect.ffs/releases/tag/3.9
+Changelog: https://github.com/fox-it/dissect.hypervisor/releases/tag/3.14
 ---
- pkgs/development/python-modules/dissect-ffs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../development/python-modules/dissect-hypervisor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect-ffs/default.nix b/pkgs/development/python-modules/dissect-ffs/default.nix
-index fac9898633bc..29d5e3a68380 100644
---- a/pkgs/development/python-modules/dissect-ffs/default.nix
-+++ b/pkgs/development/python-modules/dissect-ffs/default.nix
-@@ -12,16 +12,16 @@
+diff --git a/pkgs/development/python-modules/dissect-hypervisor/default.nix b/pkgs/development/python-modules/dissect-hypervisor/default.nix
+index b24f1e69f867..6ea8e4bc8278 100644
+--- a/pkgs/development/python-modules/dissect-hypervisor/default.nix
++++ b/pkgs/development/python-modules/dissect-hypervisor/default.nix
+@@ -15,7 +15,7 @@
  
  buildPythonPackage rec {
-   pname = "dissect-ffs";
--  version = "3.8";
-+  version = "3.9";
+   pname = "dissect-hypervisor";
+-  version = "3.13";
++  version = "3.14";
    pyproject = true;
  
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchFromGitHub {
+   disabled = pythonOlder "3.9";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
      owner = "fox-it";
-     repo = "dissect.ffs";
+     repo = "dissect.hypervisor";
      rev = "refs/tags/${version}";
--    hash = "sha256-L2LL+Er5nSYpRBW5CO9EBkYY85vnDkuvaOP0kbkH2T4=";
-+    hash = "sha256-PRf3w9s0N3Zfcaoo3RtBEYcv7Ocs4h6V+3XshRI2XXI=";
+-    hash = "sha256-6sjRkhZOmAckzu/lUA4Sw48cmKfMOGLGgB5dB6M06qQ=";
++    hash = "sha256-27GfO1HEy9EWdWuPkznOjju6Xy3W2kjKDP0gF3NqYs0=";
    };
  
    build-system = [

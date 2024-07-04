@@ -1,55 +1,55 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] open-webui: 0.3.7 -> 0.3.8
-Date: Thu, 04 Jul 2024 18:17:15 +0000
-Message-ID: <324629.patch.a7bda90b0ed0@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] python3Packages.ctranslate2: disable TensorFlow tests
+Date: Thu, 04 Jul 2024 18:17:16 +0000
+Message-ID: <324629.patch.d6e14ec84e70@nixpkgs.nixlore.dev>
 In-Reply-To: <324629@nixpkgs.nixlore.dev>
 References: <324629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324629/commits/a7bda90b0ed0d5f81f219f98645ee4549f583952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324629/commits/d6e14ec84e70cd49e30038e5163d330ea5bdee35
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff: https://github.com/open-webui/open-webui/compare/v0.3.7..v0.3.8
-changelog: https://github.com/open-webui/open-webui/releases/tag/v0.3.8
 ---
- pkgs/by-name/op/open-webui/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../python-modules/ctranslate2/default.nix           | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
-index bffa3c7d3e1c..22de3691cbd3 100644
---- a/pkgs/by-name/op/open-webui/package.nix
-+++ b/pkgs/by-name/op/open-webui/package.nix
-@@ -7,19 +7,19 @@
- }:
- let
-   pname = "open-webui";
--  version = "0.3.7";
-+  version = "0.3.8";
+diff --git a/pkgs/development/python-modules/ctranslate2/default.nix b/pkgs/development/python-modules/ctranslate2/default.nix
+index 976944c33780..da76a4d63dbe 100644
+--- a/pkgs/development/python-modules/ctranslate2/default.nix
++++ b/pkgs/development/python-modules/ctranslate2/default.nix
+@@ -13,7 +13,6 @@
  
-   src = fetchFromGitHub {
-     owner = "open-webui";
-     repo = "open-webui";
-     rev = "v${version}";
--    hash = "sha256-tsJILQ+CuVy8LYSixYNJAwSIZtRegrXXvGzvyf7Knd0=";
-+    hash = "sha256-kUdy8zSt8RvGlMKa0gxp0tnZbo7/igDeFV2zsel5LXA=";
-   };
+   # tests
+   pytestCheckHook,
+-  tensorflow-bin,
+   torch,
+   transformers,
+   wurlitzer,
+@@ -48,7 +47,6 @@ buildPythonPackage rec {
  
-   frontend = buildNpmPackage {
-     inherit pname version src;
+   nativeCheckInputs = [
+     pytestCheckHook
+-    tensorflow-bin
+     torch
+     transformers
+     wurlitzer
+@@ -64,6 +62,16 @@ buildPythonPackage rec {
+   disabledTests = [
+     # AssertionError: assert 'int8' in {'float32'}
+     "test_get_supported_compute_types"
++    # Tensorflow (tf) not available in Python 3.12 yet
++    # To remove when https://github.com/NixOS/nixpkgs/pull/325224 is fixed
++    "test_opennmt_tf_model_conversion"
++    "test_opennmt_tf_model_quantization"
++    "test_opennmt_tf_model_conversion_invalid_vocab"
++    "test_opennmt_tf_model_conversion_invalid_dir"
++    "test_opennmt_tf_shared_embeddings_conversion"
++    "test_opennmt_tf_postnorm_transformer_conversion"
++    "test_opennmt_tf_gpt_conversion"
++    "test_opennmt_tf_multi_features"
+   ];
  
--    npmDepsHash = "sha256-fB5gvC2sLfH2dJJi+CYyF7PRg+GhZDavhKgeRStaR7I=";
-+    npmDepsHash = "sha256-sjQJn94GmSdOY1B2bmFTsxjLrc7LSBgDpWNrXIHunsg=";
- 
-     # Disabling `pyodide:fetch` as it downloads packages during `buildPhase`
-     # Until this is solved, running python packages from the browser will not work.
-@@ -63,6 +63,7 @@ python3.pkgs.buildPythonApplication rec {
- 
-   dependencies = with python3.pkgs; [
-     aiohttp
-+    alembic
-     anthropic
-     apscheduler
-     argon2-cffi
+   disabledTestPaths = [

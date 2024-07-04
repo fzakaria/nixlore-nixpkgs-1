@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "jburrer" <jburrer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kvmarwaita: init at 0-unstable-2024-06-27
-Date: Thu, 04 Jul 2024 01:36:54 +0000
-Message-ID: <323513.merged.1720057014@nixpkgs.nixlore.dev>
-In-Reply-To: <323513@nixpkgs.nixlore.dev>
-References: <323513@nixpkgs.nixlore.dev>
+Subject: Re: RaySession fails to detect JACK when using pipewire jack compatibility
+Date: Thu, 04 Jul 2024 02:11:28 +0000
+Message-ID: <323195.c2207873203@nixpkgs.nixlore.dev>
+In-Reply-To: <323195@nixpkgs.nixlore.dev>
+References: <323195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323513
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323195#issuecomment-2207873203
+X-GitHub-Login: jburrer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e4cda72fcee65122fccd43967732eecfbc62a43.
+I believe I'm having this same issue

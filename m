@@ -1,39 +1,31 @@
 From: "Reno Dakota" <170618376+paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/30] liblinphone: fix strict deps
-Date: Thu, 04 Jul 2024 12:09:38 +0000
-Message-ID: <324545.patch.0809c206cc4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/30] lomiri.hfd-service: fix strict deps
+Date: Thu, 04 Jul 2024 12:09:39 +0000
+Message-ID: <324545.patch.a99b6096f6da@nixpkgs.nixlore.dev>
 In-Reply-To: <324545@nixpkgs.nixlore.dev>
 References: <324545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324545/commits/0809c206cc4ef7e2f78bc8eab11a0f152b24c397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324545/commits/a99b6096f6da8326447c697beee54bff00b206ca
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-move python3 to nativeBuildInputs
+add qtdeclarative to nativeBuildInputs
 ---
- pkgs/development/libraries/liblinphone/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/desktops/lomiri/services/hfd-service/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/liblinphone/default.nix b/pkgs/development/libraries/liblinphone/default.nix
-index c4b792e673fc..a4a1e03e93ef 100644
---- a/pkgs/development/libraries/liblinphone/default.nix
-+++ b/pkgs/development/libraries/liblinphone/default.nix
-@@ -59,7 +59,6 @@ stdenv.mkDerivation rec {
- 
-     jsoncpp
-     libxml2
--    (python3.withPackages (ps: [ ps.pystache ps.six ]))
-     sqlite
-     xercesc
-     zxing-cpp
-@@ -68,6 +67,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/desktops/lomiri/services/hfd-service/default.nix b/pkgs/desktops/lomiri/services/hfd-service/default.nix
+index cdffee5edaef..ff5f34abc294 100644
+--- a/pkgs/desktops/lomiri/services/hfd-service/default.nix
++++ b/pkgs/desktops/lomiri/services/hfd-service/default.nix
+@@ -45,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
    nativeBuildInputs = [
      cmake
-     doxygen
-+    (python3.withPackages (ps: [ ps.pystache ps.six ]))
+     pkg-config
++    qtdeclarative
    ];
  
-   strictDeps = true;
+   buildInputs = [

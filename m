@@ -1,68 +1,27 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.python-ulid: 2.2.0 -> 2.7.0
-Date: Thu, 04 Jul 2024 07:00:46 +0000
-Message-ID: <324498.patch.e514b692f567@nixpkgs.nixlore.dev>
-In-Reply-To: <324498@nixpkgs.nixlore.dev>
-References: <324498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] db4: fix pthread configure detection
+Date: Thu, 04 Jul 2024 07:01:16 +0000
+Message-ID: <324471.rc1665226679@nixpkgs.nixlore.dev>
+In-Reply-To: <324471.patch.f8f44e161099@nixpkgs.nixlore.dev>
+References: <324471@nixpkgs.nixlore.dev> <324471.patch.f8f44e161099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324498/commits/e514b692f567e024c51066c84c8a55b9f14ad396
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324471#discussion_r1665226679
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mdomke/python-ulid/compare/refs/tags/2.2.0...2.7.0
+> diff --git a/pkgs/development/libraries/db/generic.nix b/pkgs/development/libraries/db/generic.nix
+> @@ -67,8 +67,7 @@ stdenv.mkDerivation (rec {
+>        (if compat185 then "--enable-compat185" else "--disable-compat185")
+>      ]
+>      ++ lib.optional dbmSupport "--enable-dbm"
+> -    ++ lib.optional stdenv.isFreeBSD "--with-pic"
+> -    ++ (drvArgs.configureFlags or []);
+> +    ++ lib.optional stdenv.isFreeBSD "--with-pic";
 
-Changelog: https://github.com/mdomke/python-ulid/blob/refs/tags/2.7.0/CHANGELOG.rst
----
- .../python-modules/python-ulid/default.nix          | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/python-ulid/default.nix b/pkgs/development/python-modules/python-ulid/default.nix
-index 59c07c6453c8..9dc439fde706 100644
---- a/pkgs/development/python-modules/python-ulid/default.nix
-+++ b/pkgs/development/python-modules/python-ulid/default.nix
-@@ -6,13 +6,14 @@
-   hatch-fancy-pypi-readme,
-   hatch-vcs,
-   hatchling,
-+  pydantic,
-   freezegun,
-   pytestCheckHook,
- }:
- 
- buildPythonPackage rec {
-   pname = "python-ulid";
--  version = "2.2.0";
-+  version = "2.7.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -21,19 +22,23 @@ buildPythonPackage rec {
-     owner = "mdomke";
-     repo = "python-ulid";
-     rev = "refs/tags/${version}";
--    hash = "sha256-d5jCPxWUOfw/OCtbA9Db9+s1D5DAdL+vbPR8zavgbbo=";
-+    hash = "sha256-Z9rYqekhrYa8ab17AVmKyObvq4HTOij7+LMlvRSqUQM=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     hatch-fancy-pypi-readme
-     hatch-vcs
-     hatchling
-   ];
- 
-+  optional-dependencies = {
-+    pydantic = [ pydantic ];
-+  };
-+
-   nativeCheckInputs = [
-     freezegun
-     pytestCheckHook
--  ];
-+  ] ++ optional-dependencies.pydantic;
- 
-   pythonImportsCheck = [ "ulid" ];
- 
+```suggestion
+    ++ lib.optionals stdenv.isFreeBSD [ "--with-pic" ];
+```
+Opinionated: I would use `lib.optionals` instead, since `configureFlags` is a list. Semantically, it makes more sense to me.

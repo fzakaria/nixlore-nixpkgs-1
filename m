@@ -1,103 +1,68 @@
 From: "linsui" <linsui@inbox.lv>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] jami: 20240529.0 -> 20240627.0
-Date: Thu, 04 Jul 2024 14:44:02 +0000
-Message-ID: <324577.patch.7e7eefd27c35@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] restinio_0_6: remove
+Date: Thu, 04 Jul 2024 14:44:03 +0000
+Message-ID: <324577.patch.37a00568d920@nixpkgs.nixlore.dev>
 In-Reply-To: <324577@nixpkgs.nixlore.dev>
 References: <324577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324577/commits/7e7eefd27c35bf37da54450171a26bfa69131b1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324577/commits/37a00568d920ad9a6c1e06e240dae5ff531012e6
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/jami/default.nix        | 18 +++++++++---------
- pkgs/top-level/all-packages.nix                |  1 -
- 2 files changed, 9 insertions(+), 10 deletions(-)
+ pkgs/by-name/re/restinio_0_6/package.nix | 30 ------------------------
+ pkgs/top-level/aliases.nix               |  1 +
+ 2 files changed, 1 insertion(+), 30 deletions(-)
+ delete mode 100644 pkgs/by-name/re/restinio_0_6/package.nix
 
-diff --git a/pkgs/applications/networking/instant-messengers/jami/default.nix b/pkgs/applications/networking/instant-messengers/jami/default.nix
-index efbfad191c95..d893bc8bca66 100644
---- a/pkgs/applications/networking/instant-messengers/jami/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/jami/default.nix
-@@ -16,7 +16,7 @@
-   fmt,
-   gmp,
-   gnutls,
--  http-parser,
-+  llhttp,
-   jack,
-   jsoncpp,
-   libarchive,
-@@ -65,25 +65,25 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jami";
--  version = "20240529.0";
-+  version = "20240627.0";
- 
-   src = fetchFromGitLab {
-     domain = "git.jami.net";
-     owner = "savoirfairelinux";
-     repo = "jami-client-qt";
-     rev = "stable/${version}";
--    hash = "sha256-v2GFvgHHJ2EMoayZ+//OZ0U+P1fh5Mgp5fAoqtZts7U=";
-+    hash = "sha256-aePF1c99ju9y7JEgC+F2BPfpSAZlLd5OI5Jm6i9VlQQ=";
-     fetchSubmodules = true;
-   };
- 
-   pjsip-jami = pjsip.overrideAttrs (old: rec {
--    version = "797f1a38cc1066acc4adc9561aa1288afabe72d5";
-+    version = "8fc165b833eea6e3c88d67a541385424b129fd3f";
- 
-     src = fetchFromGitHub {
-       owner = "savoirfairelinux";
-       repo = "pjproject";
-       rev = version;
--      hash = "sha256-lTDbJF09R2G+EIkMj1YyKa4XokH9LlcIG+RhRJhzUes=";
-+      hash = "sha256-uA6ZJYUgAu3cK4CKCGtqaI0KPM/0szExPS2pCOflz5A=";
-     };
- 
-     configureFlags = [
-@@ -117,8 +117,8 @@ stdenv.mkDerivation rec {
-       src = fetchFromGitHub {
-         owner = "savoirfairelinux";
-         repo = "opendht";
--        rev = "f2cee8e9ce24746caa7dee1847829c526d340284";
--        hash = "sha256-ZnIrlybF3MCiXxxv80tRzCJ5CJ54S42prGUjq1suJNA=";
-+        rev = "074e05cc3254d5d73b0d96ee772a6e01bb3113e5";
-+        hash = "sha256-WuaURlC7eDDxvnM3YuyU9CNrwnE4WBQUIEw3z/0zjN8=";
-       };
-     }).override
-       {
-@@ -147,7 +147,7 @@ stdenv.mkDerivation rec {
-       asio
-       fmt
-       gnutls
--      http-parser
-+      llhttp
-       jsoncpp
-       libupnp
-       msgpack-cxx
-@@ -194,7 +194,7 @@ stdenv.mkDerivation rec {
-       ffmpeg_6
-       gmp
-       gnutls
--      http-parser
-+      llhttp
-       jack
-       jsoncpp
-       libarchive
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c66be68a5ffb..76d54f5c9a44 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -40490,7 +40490,6 @@ with pkgs;
-     # TODO: remove once `udev` is `systemdMinimal` everywhere.
-     udev = systemdMinimal;
-     jack = libjack2;
--    restinio = restinio_0_6;
-   };
- 
-   jitsi-meet-electron = callPackage ../applications/networking/instant-messengers/jitsi-meet-electron { };
+diff --git a/pkgs/by-name/re/restinio_0_6/package.nix b/pkgs/by-name/re/restinio_0_6/package.nix
+deleted file mode 100644
+index 91b83060ecbe..000000000000
+--- a/pkgs/by-name/re/restinio_0_6/package.nix
++++ /dev/null
+@@ -1,30 +0,0 @@
+-{ lib, stdenvNoCC, fetchurl }:
+-
+-stdenvNoCC.mkDerivation rec {
+-  pname = "restinio";
+-  version = "0.6.19";
+-
+-  src = fetchurl {
+-    url = "https://github.com/Stiffstream/restinio/releases/download/v.${version}/${pname}-${version}.tar.bz2";
+-    hash = "sha256-fyHuvrlm4XDWq1TpsZiskn1DkJASFzngN8D6O7NnskA=";
+-  };
+-
+-  sourceRoot = ".";
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/include
+-    mv restinio-*/dev/restinio $out/include
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = with lib; {
+-    description = "Cross-platform, efficient, customizable, and robust asynchronous HTTP/WebSocket server C++14 library";
+-    homepage = "https://github.com/Stiffstream/restinio";
+-    changelog = "https://github.com/Stiffstream/restinio/releases/tag/v.${version}";
+-    license = licenses.bsd3;
+-    platforms = platforms.all;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 5871a61f155e..f51bbb63ced8 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1186,6 +1186,7 @@ mapAliases ({
+   redocly-cli = redocly; # Added 2024-04-14
+   redpanda = redpanda-client; # Added 2023-10-14
+   redpanda-server = throw "'redpanda-server' has been removed because it was broken for a long time"; # Added 2024-06-10
++  restinio_0_6 = throw "restinio_0_6 has been removed from nixpkgs as it's not needed by downstream packages"; # Added 2024-07-04
+   restya-board = throw "'restya-board' has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2024-01-22
+   retdec-full = throw "'retdec-full' is no longer needed, please use 'retdec'"; # Added 2024-02-05
+   retroshare06 = retroshare;

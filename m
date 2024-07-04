@@ -1,94 +1,56 @@
-From: "Sam Schweigel" <s.schweigel@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] uftrace: add optional dependencies
-Date: Thu, 04 Jul 2024 18:16:50 +0000
-Message-ID: <324629.patch.06cbcd0501fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python312Packages.zha: 0.0.15 -> 0.0.19
+Date: Thu, 04 Jul 2024 18:16:51 +0000
+Message-ID: <324629.patch.16d84c9dc9ec@nixpkgs.nixlore.dev>
 In-Reply-To: <324629@nixpkgs.nixlore.dev>
 References: <324629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324629/commits/06cbcd0501fbaf28a60dd00d15a66abbcbd5de05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324629/commits/16d84c9dc9ec73c32332a3313b96412808be62d5
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build uftrace with all optional dependencies, save for libunwind (for debugging
-uftrace only).  Link with Python and LuaJIT only in the "uftraceFull" version to
-keep the closure size down.
+Changelog: https://github.com/zigpy/zha/releases/tag/0.0.19
 ---
- pkgs/development/tools/uftrace/default.nix | 34 ++++++++++++++++++++--
- pkgs/top-level/all-packages.nix            |  5 ++++
- 2 files changed, 36 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/zha/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/uftrace/default.nix b/pkgs/development/tools/uftrace/default.nix
-index beb0a511aacf..8b8f9d80feb1 100644
---- a/pkgs/development/tools/uftrace/default.nix
-+++ b/pkgs/development/tools/uftrace/default.nix
-@@ -1,4 +1,17 @@
--{lib, stdenv, fetchFromGitHub}:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, pkg-config
-+, pandoc
-+, capstone
-+, elfutils
-+, libtraceevent
-+, ncurses
-+, withLuaJIT ? false
-+, luajit
-+, withPython ? false
-+, python3
-+}:
+diff --git a/pkgs/development/python-modules/zha/default.nix b/pkgs/development/python-modules/zha/default.nix
+index 87d5d230d7a0..03e1e01eb609 100644
+--- a/pkgs/development/python-modules/zha/default.nix
++++ b/pkgs/development/python-modules/zha/default.nix
+@@ -27,7 +27,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "uftrace";
-@@ -11,8 +24,23 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-JuBwyE6JH3CpJH863LbnWELUIIEKVaAcz8h8beeABGQ=";
+ buildPythonPackage rec {
+   pname = "zha";
+-  version = "0.0.15";
++  version = "0.0.19";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.12";
+@@ -36,12 +36,12 @@ buildPythonPackage rec {
+     owner = "zigpy";
+     repo = "zha";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-k4Wqxv7WJGDDGXA80qW+RUICTUcgLsWJNiV+zsOkfuM=";
++    hash = "sha256-12VxNj2XVfp1x0czwTZL05RaViQQdAQu7r4i0vGgUUU=";
    };
  
-+  nativeBuildInputs = [ pkg-config pandoc ];
-+  buildInputs =
-+    [ capstone elfutils libtraceevent ncurses ]
-+    ++ lib.optional withLuaJIT luajit
-+    ++ lib.optional withPython python3;
-+
-+  # libmcount.so dlopens python and luajit, make sure they're in the RUNPATH
-+  preBuild =
-+    let
-+      libs = lib.optional withLuaJIT "luajit" ++ lib.optional withPython "python3-embed";
-+    in
-+    lib.optionalString (withLuaJIT || withPython) ''
-+      makeFlagsArray+=(LDFLAGS_lib="$(pkg-config --libs ${lib.concatStringsSep " " libs})")
-+    '';
-+
-   postUnpack = ''
--        patchShebangs .
-+    patchShebangs .
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail '"setuptools-git-versioning<2"' "" \
++      --replace-fail '"setuptools-git-versioning<3"' "" \
+       --replace-fail 'dynamic = ["version"]' 'version = "${version}"'
    '';
  
-   meta = {
-@@ -21,6 +49,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/namhyung/uftrace";
-     license = lib.licenses.gpl2;
-     platforms = lib.platforms.linux;
--    maintainers = [lib.maintainers.nthorne];
-+    maintainers = [ lib.maintainers.nthorne ];
+@@ -117,7 +117,7 @@ buildPythonPackage rec {
+     description = "Zigbee Home Automation";
+     homepage = "https://github.com/zigpy/zha";
+     changelog = "https://github.com/zigpy/zha/releases/tag/${version}";
+-    license = licenses.gpl3Only;
++    license = licenses.asl20;
+     maintainers = with maintainers; [ fab ];
    };
  }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6cfa6a4f74f3..7291546d0def 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13786,6 +13786,11 @@ with pkgs;
- 
-   uftrace = callPackage ../development/tools/uftrace { };
- 
-+  uftraceFull = uftrace.override {
-+    withLuaJIT = true;
-+    withPython = true;
-+  };
-+
-   uftpd = callPackage ../servers/ftp/uftpd {};
- 
-   uget = callPackage ../tools/networking/uget { };

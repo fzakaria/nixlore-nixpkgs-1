@@ -1,17 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo,clippy,rustc,rustfmt: 1.78.0 -> 1.79.0
-Date: Thu, 04 Jul 2024 18:12:54 +0000
-Message-ID: <320250.c2209425145@nixpkgs.nixlore.dev>
-In-Reply-To: <320250@nixpkgs.nixlore.dev>
-References: <320250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] versionCheckHook: init
+Date: Thu, 04 Jul 2024 19:47:22 +0000
+Message-ID: <320266.rc1666029857@nixpkgs.nixlore.dev>
+In-Reply-To: <320266.rc1645254630@nixpkgs.nixlore.dev>
+References: <320266@nixpkgs.nixlore.dev> <320266.rc1645254630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320250#issuecomment-2209425145
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320266#discussion_r1666029857
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is this likely to be backported to NixOS 24.05?
+> diff --git a/doc/hooks/versionCheckHook.section.md b/doc/hooks/versionCheckHook.section.md
+> @@ -0,0 +1,35 @@
+> [...]
+> +Note that for [`buildPythonPackage`](#buildpythonpackage-function) and [`buildPythonApplication`](#buildpythonapplication-function), `doInstallCheck` is enabled by default.
+> +
+> +It does so in a clean environment (using `env --ignore-environment`), and it checks for the `${version}` string in both the `stdout` and the `stderr` of the command. It will report to you in the build log the output it received and it will fail the build if it failed to find `${version}`.
+> +
+> +The variables that this phase control are:
+> +
+> +- `dontVersionCheck`: Disable adding this hook to the [`preDistPhases`](#var-stdenv-preDist). Useful if you do want to load the bash functions of the hook, but run them differently.
+> +- `versionCheckProgram`: The full path to the program that should print the `${version}` string. Defaults roughly to `$out/bin/$pname`.
 
-No, unless a package that needs to be updated in 24.05 for security reasons (most likely Firefox) starts requiring it.
+As someone who stumbled into this check being applied, it was confusing to me that `versionCheckProgram` had to be a full path. The placeholder does work.

@@ -1,52 +1,45 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python311Packages.pint-pandas: 0.4 -> 0.6
-Date: Thu, 04 Jul 2024 12:35:04 +0000
-Message-ID: <324550.patch.cd93ad9076a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python311Packages.cf-xarray: 0.9.1 -> 0.9.3
+Date: Thu, 04 Jul 2024 12:35:05 +0000
+Message-ID: <324550.patch.423db5243799@nixpkgs.nixlore.dev>
 In-Reply-To: <324550@nixpkgs.nixlore.dev>
 References: <324550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324550/commits/cd93ad9076a881ad25db7e41da0aaab06d2a09d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324550/commits/423db52437990a73f0397b5360aca9c3d7e3ea56
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hgrecco/pint-pandas/compare/0.4...0.6
----
- .../python-modules/pint-pandas/default.nix    | 21 +++++++++++--------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+Diff:
+https://github.com/xarray-contrib/cf-xarray/compare/refs/tags/v0.9.1...v0.9.3
 
-diff --git a/pkgs/development/python-modules/pint-pandas/default.nix b/pkgs/development/python-modules/pint-pandas/default.nix
-index 33a982ce11ec..3e7f18366266 100644
---- a/pkgs/development/python-modules/pint-pandas/default.nix
-+++ b/pkgs/development/python-modules/pint-pandas/default.nix
-@@ -3,6 +3,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  pythonOlder,
-   setuptools,
-   setuptools-scm,
-   wheel,
-@@ -13,34 +14,36 @@
+Changelog:
+https://github.com/xarray-contrib/cf-xarray/releases/tag/v0.9.3
+---
+ .../python-modules/cf-xarray/default.nix           | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cf-xarray/default.nix b/pkgs/development/python-modules/cf-xarray/default.nix
+index f7ee7ccd1831..2ed4c9407ac0 100644
+--- a/pkgs/development/python-modules/cf-xarray/default.nix
++++ b/pkgs/development/python-modules/cf-xarray/default.nix
+@@ -20,7 +20,7 @@
  
  buildPythonPackage rec {
-   pname = "pint-pandas";
--  version = "0.4";
--  format = "pyproject";
-+  version = "0.6";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.9";
+   pname = "cf-xarray";
+-  version = "0.9.1";
++  version = "0.9.3";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "hgrecco";
-     repo = "pint-pandas";
--    rev = version;
--    hash = "sha256-FuH6wksSCkkL2AyQN46hwTnfeAZFwkWRl6KEEhsxmUY=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-5/Qk6HZlfeKkfSqnVA8aADjJ99SUiurYCqSIUBPFIzc=";
+   disabled = pythonOlder "3.9";
+@@ -29,17 +29,17 @@ buildPythonPackage rec {
+     owner = "xarray-contrib";
+     repo = "cf-xarray";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-Og84lB99576G3IZz8LNafF86TyYP+ooe2tL8wb60RPw=";
++    hash = "sha256-7eL8z2r1+X80QqiL/5XzfA+Jlx+WuKvuxIWG4YLCwfg=";
    };
  
 -  nativeBuildInputs = [
@@ -54,24 +47,26 @@ index 33a982ce11ec..3e7f18366266 100644
      setuptools
      setuptools-scm
      wheel
+     xarray
    ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     pint
-     pandas
-   ];
+-  propagatedBuildInputs = [ xarray ];
++  dependencies = [ xarray ];
  
-   nativeCheckInputs = [ pytestCheckHook ];
+   passthru.optional-dependencies = {
+     all = [
+@@ -66,11 +66,11 @@ buildPythonPackage rec {
+     "cf_xarray/tests/test_helpers.py"
+   ];
  
 -  meta = with lib; {
 +  meta = {
-     broken = stdenv.isDarwin;
-     description = "Pandas support for pint";
--    license = licenses.bsd3;
-+    license = lib.licenses.bsd3;
-     homepage = "https://github.com/hgrecco/pint-pandas";
--    maintainers = with maintainers; [ doronbehar ];
-+    maintainers = with lib.maintainers; [ doronbehar ];
+     description = "Accessor for xarray objects that interprets CF attributes";
+     homepage = "https://github.com/xarray-contrib/cf-xarray";
+     changelog = "https://github.com/xarray-contrib/cf-xarray/releases/tag/v${version}";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ fab ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ fab ];
    };
  }

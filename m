@@ -1,17 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "adminy" <adminy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildDotnetModule: fix PublishAOT failing on .NET7 and above
-Date: Wed, 03 Jul 2024 15:59:57 +0000
-Message-ID: <306161.c2206681159@nixpkgs.nixlore.dev>
-In-Reply-To: <306161@nixpkgs.nixlore.dev>
-References: <306161@nixpkgs.nixlore.dev>
+Subject: Re: ags (unstable): systemtray service not working (missing packages)
+Date: Thu, 04 Jul 2024 10:20:58 +0000
+Message-ID: <306446.c2208628939@nixpkgs.nixlore.dev>
+In-Reply-To: <306446@nixpkgs.nixlore.dev>
+References: <306446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306161#issuecomment-2206681159
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306446#issuecomment-2208628939
+X-GitHub-Login: adminy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have been working on and off on AOT support.  Current progress is here: https://github.com/corngood/nixpkgs/commits/dotnet-aot
-
-It's working fine on linux, but I'm still trying to sort out some toolchain stuff on darwin...
+same here, there are 2 issues that came up, after missing libdbusmenu-gtk3 package, I was also missing `services.upower.enable = true;` and `gtk3` package. Still no icon theme, the default one is missing all of the example config icons. so also the `gnome.adwaita-icon-theme` package.

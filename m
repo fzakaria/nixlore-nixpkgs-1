@@ -1,21 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "massix" <massix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] displaylink: 5.8.0-63.33 -> 6.0.0-24
-Date: Thu, 04 Jul 2024 09:10:27 +0000
-Message-ID: <324121.r2158405384@nixpkgs.nixlore.dev>
-In-Reply-To: <324121@nixpkgs.nixlore.dev>
-References: <324121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-pass: 1.18.0 -> 1.19.2
+Date: Thu, 04 Jul 2024 09:10:35 +0000
+Message-ID: <324484.r2158405650@nixpkgs.nixlore.dev>
+In-Reply-To: <324484@nixpkgs.nixlore.dev>
+References: <324484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324121#pullrequestreview-2158405384
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324484#pullrequestreview-2158405650
+X-GitHub-Login: massix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Diff LGTM.
+LGTM! :+1: 
 
-Were you able to test ?
+Tested locally, everything seems to work perfectly
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Reviewed-by: massix <massix@users.noreply.github.com>

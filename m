@@ -1,34 +1,28 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] toml11: Support windows
-Date: Thu, 04 Jul 2024 13:34:21 +0000
-Message-ID: <324561.patch.1ea8a3737907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] nixos/httpd: Switch to mkEnableOption
+Date: Thu, 04 Jul 2024 13:35:29 +0000
+Message-ID: <324561.c2209011907@nixpkgs.nixlore.dev>
 In-Reply-To: <324561@nixpkgs.nixlore.dev>
 References: <324561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324561/commits/1ea8a37379072ef739d1152ada693488dbaf971a
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324561#issuecomment-2209011907
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For nix
+It looks like you accidentally mass-pinged a bunch of people, which are now subscribed
+and getting notifications for everything in this pull request. Unfortunately, they
+cannot be automatically unsubscribed from the issue (removing review request does not
+unsubscribe), therefore development cannot continue in this pull request anymore.
 
-https://www.github.com/NixOS/nix/commit/b87e048b3baeafd7c4d612674e6b02b9202d8272
----
- pkgs/development/libraries/toml11/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Please create a new pull request, link back to this one and ping the
+people actually involved in here over there. For the next time, remember to set your PR to draft status before rebasing. In draft status, you can preview the list of maintainers that are about to be requested for review, which allows you to sidestep this issue.
 
-diff --git a/pkgs/development/libraries/toml11/default.nix b/pkgs/development/libraries/toml11/default.nix
-index 641b72aa1e8c..2747dd4ee399 100644
---- a/pkgs/development/libraries/toml11/default.nix
-+++ b/pkgs/development/libraries/toml11/default.nix
-@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-     license = licenses.mit;
-     maintainers = with maintainers; [ AndersonTorres ];
--    platforms = platforms.unix;
-+    platforms = platforms.unix ++ platforms.windows;
-   };
- })
- # TODO [ AndersonTorres ]: tests
+In order to avoid this in the future, there are instructions for how to properly
+rebase between branches in our [contribution guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging).
+Setting your pull request to draft prior to rebasing is strongly recommended.
+In draft status, you can preview the list of people that are about to be requested
+for review, which allows you to sidestep this issue.
+This is not a bulletproof method, though, as OfBorg still does review requests even on draft PRs.

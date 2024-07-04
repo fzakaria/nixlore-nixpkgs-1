@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitea: 1.22.0 -> 1.22.1
-Date: Thu, 04 Jul 2024 23:07:12 +0000
-Message-ID: <324563.c2209630487@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jul 2024 23:07:27 +0000
+Message-ID: <324563.c2209630705@nixpkgs.nixlore.dev>
 In-Reply-To: <324563@nixpkgs.nixlore.dev>
 References: <324563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324563#issuecomment-2209630487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324563#issuecomment-2209630705
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

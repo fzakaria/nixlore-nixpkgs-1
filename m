@@ -1,17 +1,114 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] gradle: add setup hook
-Date: Thu, 04 Jul 2024 08:46:55 +0000
-Message-ID: <272380.c2208439839@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jul 2024 14:10:30 +0000
+Message-ID: <272380.c2209095998@nixpkgs.nixlore.dev>
 In-Reply-To: <272380@nixpkgs.nixlore.dev>
 References: <272380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#issuecomment-2208439839
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#issuecomment-2209095998
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't really see any remaining issues with this PR. Everything builds on Linux and Darwin, the update scripts work, with the amount of time I've had I made sure the individual package diffs were as small as possible (to make it easier for maintainers to reason about the derivations) while removing as much maintainer overhead as possible.
+Result of `nixpkgs-review pr 272380` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The only thing I'm not sure about is the last commit in this PR (gradleUpdateScript phase), so I'd appreciate some opinions on it, and then this can be merged.
+  8 packages marked as broken and skipped:
+
+- corretto19
+- corretto19.debug
+- javaPackages.openjfx15
+- javaPackages.openjfx19
+- javaPackages.openjfx20
+- openjfx15
+- openjfx19
+- openjfx20
+
+  4 packages failed to build:
+
+- bluej
+- freenet
+- greenfoot
+- scenic-view
+
+  78 packages built:
+
+- apkleaks
+- apkleaks.dist
+- apksigcopier
+- apksigcopier.dist
+- apksigner
+- armitage
+- autopsy
+- bisq-desktop
+- cie-middleware-linux
+- corretto11
+- corretto11.debug
+- corretto17
+- corretto17.debug
+- corretto21
+- corretto21.debug
+- cryptomator
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- experienced-pixel-dungeon
+- fastddsgen
+- fdroidserver
+- fdroidserver.dist
+- freeplane
+- ganttproject-bin
+- ghidra
+- ghidra-extensions.gnudisassembler
+- ghidra-extensions.machinelearning
+- ghidra-extensions.sleighdevtools
+- gradle (gradle_8)
+- gradle-unwrapped (gradle_8-unwrapped)
+- gradle_6
+- gradle_6-unwrapped
+- gradle_7
+- gradle_7-unwrapped
+- gscan2pdf
+- gscan2pdf.man
+- jabref
+- jadx
+- openjfx11 (javaPackages.openjfx11)
+- openjfx (javaPackages.openjfx17 ,openjfx17)
+- openjfx21 (javaPackages.openjfx21)
+- openjfx22 (javaPackages.openjfx22)
+- jd-gui
+- jextract
+- jextract-21
+- key
+- kotlin-language-server
+- ma1sd
+- maptool
+- mcaselector
+- microsoft-identity-broker
+- mindustry
+- mindustry-server
+- mindustry-wayland
+- mitm-cache
+- moneydance
+- mucommander
+- ns-usbloader
+- olvid
+- pattypan
+- pdf-sign
+- pdfchain
+- pdfsam-basic
+- pdftk
+- pidginPackages.purple-signald
+- quark-goldleaf
+- rat-king-adventure
+- rkpd2
+- scenebuilder
+- shattered-pixel-dungeon
+- shorter-pixel-dungeon
+- signald
+- signaturepdf
+- sparrow
+- sparrow-unwrapped
+- stirling-pdf
+- summoning-pixel-dungeon

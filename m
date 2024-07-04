@@ -1,45 +1,45 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/31] python311Packages.dissect-ntfs: 3.10 -> 3.11
-Date: Thu, 04 Jul 2024 19:57:23 +0000
-Message-ID: <324656.patch.06f17c569214@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/31] python311Packages.dissect-ole: 3.8 -> 3.9
+Date: Thu, 04 Jul 2024 19:57:24 +0000
+Message-ID: <324656.patch.bde0f38fe9d6@nixpkgs.nixlore.dev>
 In-Reply-To: <324656@nixpkgs.nixlore.dev>
 References: <324656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324656/commits/06f17c569214e2ae35eb2a565adb1e287f9ba860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324656/commits/bde0f38fe9d6175d41d65cb75bbeadc0002439f7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fox-it/dissect.ntfs/compare/refs/tags/3.10...3.11
+Diff: https://github.com/fox-it/dissect.ole/compare/refs/tags/3.8...3.9
 
-Changelog: https://github.com/fox-it/dissect.ntfs/releases/tag/3.11
+Changelog: https://github.com/fox-it/dissect.ole/releases/tag/3.9
 ---
- pkgs/development/python-modules/dissect-ntfs/default.nix | 6 +++---
+ pkgs/development/python-modules/dissect-ole/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect-ntfs/default.nix b/pkgs/development/python-modules/dissect-ntfs/default.nix
-index 046eec0aa74e..6e79803b03bf 100644
---- a/pkgs/development/python-modules/dissect-ntfs/default.nix
-+++ b/pkgs/development/python-modules/dissect-ntfs/default.nix
-@@ -12,16 +12,16 @@
+diff --git a/pkgs/development/python-modules/dissect-ole/default.nix b/pkgs/development/python-modules/dissect-ole/default.nix
+index cb84b16aa8fe..e3a11e4e8a46 100644
+--- a/pkgs/development/python-modules/dissect-ole/default.nix
++++ b/pkgs/development/python-modules/dissect-ole/default.nix
+@@ -11,16 +11,16 @@
  
  buildPythonPackage rec {
-   pname = "dissect-ntfs";
--  version = "3.10";
-+  version = "3.11";
-   format = "pyproject";
+   pname = "dissect-ole";
+-  version = "3.8";
++  version = "3.9";
+   pyproject = true;
  
--  disabled = pythonOlder "3.10";
-+  disabled = pythonOlder "3.11";
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
  
    src = fetchFromGitHub {
      owner = "fox-it";
-     repo = "dissect.ntfs";
+     repo = "dissect.ole";
      rev = "refs/tags/${version}";
--    hash = "sha256-7D+5Btvm9fWwtVjVpKNc0VU7seyZXFxR7tEh7CAh7io=";
-+    hash = "sha256-rwn7nKfEmv92JdSMhKztMWptvggzlWhGA0gg5C0EbFM=";
+-    hash = "sha256-VWbgQhKV1vJBRQROrJXbJ7qDIVOfZwvjsRwUbm7q7OQ=";
++    hash = "sha256-MW76O7JH9hkDlIncPqoydZ8bzpmXqmvvm0i1IOF6Pnk=";
    };
  
-   nativeBuildInputs = [
+   build-system = [

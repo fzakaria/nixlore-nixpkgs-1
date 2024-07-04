@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "NeverBehave" <NeverBehave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.rapidfuzz: 3.9.3 -> 3.9.4
-Date: Thu, 04 Jul 2024 00:01:00 +0000
-Message-ID: <324326.merged.1720051260@nixpkgs.nixlore.dev>
-In-Reply-To: <324326@nixpkgs.nixlore.dev>
-References: <324326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ooklaserver: init at 2.11.1.2
+Date: Thu, 04 Jul 2024 00:02:30 +0000
+Message-ID: <324410.rc1664920956@nixpkgs.nixlore.dev>
+In-Reply-To: <324410.rc1664907950@nixpkgs.nixlore.dev>
+References: <324410@nixpkgs.nixlore.dev> <324410.rc1664907950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324326
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324410#discussion_r1664920956
+X-GitHub-Login: NeverBehave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0661b023ad2ceba85f50edffb8debdb3b929a23b.
+> diff --git a/pkgs/by-name/oo/ooklaserver/package.nix b/pkgs/by-name/oo/ooklaserver/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  filenameMapping = {
+> +    "x86_64-linux" = "OoklaServer-linux-x86_64-static-musl.zip";
+> +    # Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit executable x86_64] [arm64]
+> +    "x86_64-darwin" = "OoklaServer-macosx.zip";
+> +    "aarch64-darwin" = "OoklaServer-macosx.zip";
+> +    "aarch64-linux" = "OoklaServer-linux-aarch64-static-musl.zip";
+> +    "i686-windows" = "OoklaServer-windows32.zip";
+> +    "x86_64-windows" = "OoklaServer-windows64.zip";
+
+ah good catch, it ends in `.exe`.

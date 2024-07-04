@@ -1,37 +1,39 @@
 From: "Reno Dakota" <170618376+paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/30] grap: fix strict deps
-Date: Thu, 04 Jul 2024 12:09:36 +0000
-Message-ID: <324545.patch.fe9118678b1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/30] hyprlock: fix strict deps
+Date: Thu, 04 Jul 2024 12:09:37 +0000
+Message-ID: <324545.patch.bf282d892145@nixpkgs.nixlore.dev>
 In-Reply-To: <324545@nixpkgs.nixlore.dev>
 References: <324545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324545/commits/fe9118678b1c89d5dc29b5a02250135592e1916e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324545/commits/bf282d892145e7e2cab221ff35d0dfa7e16f5a26
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-move swig4 from buildInputs to nativeBuildInputs
+requires wayland-scanner (wayland) in nativeBuildInputs
 ---
- pkgs/tools/security/grap/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/hy/hyprlock/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/security/grap/default.nix b/pkgs/tools/security/grap/default.nix
-index 1d77e9bf99cb..4d8f347e048a 100644
---- a/pkgs/tools/security/grap/default.nix
-+++ b/pkgs/tools/security/grap/default.nix
-@@ -16,12 +16,12 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/by-name/hy/hyprlock/package.nix b/pkgs/by-name/hy/hyprlock/package.nix
+index 36df8a7ceac5..ac691786cd1f 100644
+--- a/pkgs/by-name/hy/hyprlock/package.nix
++++ b/pkgs/by-name/hy/hyprlock/package.nix
+@@ -11,6 +11,7 @@
+   pam,
+   wayland,
+   wayland-protocols,
++  wayland-scanner,
+   cairo,
+   file,
+   libjpeg,
+@@ -37,6 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
      cmake
-     flex
-     python3
-+    swig4
+     pkg-config
++    wayland-scanner
    ];
  
    buildInputs = [
-     boost.all
-     libseccomp
--    swig4
-   ];
- 
-   strictDeps = true;

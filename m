@@ -1,55 +1,125 @@
-From: "cfhammill" <cfhammill@users.noreply.github.com>
+From: "cfhammill" <christopher.hammill@unityhealth.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cudaPackages.cutensor: 1.7.0 -> 2.0.2.4
-Date: Thu, 04 Jul 2024 21:03:24 +0000
-Message-ID: <324674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cutensor: add version 2.0.2.4
+Date: Thu, 04 Jul 2024 21:03:25 +0000
+Message-ID: <324674.patch.c2196f281203@nixpkgs.nixlore.dev>
+In-Reply-To: <324674@nixpkgs.nixlore.dev>
+References: <324674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324674/commits/c2196f281203b4c522cc64288f108eb99afcb3ca
 X-GitHub-Login: cfhammill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds an additional new version of cutensor to cudaPackages. This was done by copying the manifest files from the previous version and modifying the paths and the hash for the x86_64-linux version.
-
-TODO:
-- fix md5 and size for the x86_64-linux version
-- correct md5, size, and hash for all other versions
-
-CC @SomeoneSerge @samuela - is there an easy way to update the redistrib json file to get the sha/md5/size for the other architectures?
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../cuda-modules/cutensor/extension.nix       |  1 +
+ .../cutensor/manifests/feature_2.0.2.json     | 44 +++++++++++++++++++
+ .../cutensor/manifests/redistrib_2.0.2.json   | 35 +++++++++++++++
+ 3 files changed, 80 insertions(+)
+ create mode 100644 pkgs/development/cuda-modules/cutensor/manifests/feature_2.0.2.json
+ create mode 100644 pkgs/development/cuda-modules/cutensor/manifests/redistrib_2.0.2.json
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324674
-base-commit: ba6e3dc802f4035a3346fc747c2436198ecfa9e9
+diff --git a/pkgs/development/cuda-modules/cutensor/extension.nix b/pkgs/development/cuda-modules/cutensor/extension.nix
+index 4688b57ce551..0d6e65f6c75d 100644
+--- a/pkgs/development/cuda-modules/cutensor/extension.nix
++++ b/pkgs/development/cuda-modules/cutensor/extension.nix
+@@ -40,6 +40,7 @@ let
+     "1.5.0"
+     "1.6.2"
+     "1.7.0"
++    "2.0.2"
+   ];
+ 
+   # Manifests :: { redistrib, feature }
+diff --git a/pkgs/development/cuda-modules/cutensor/manifests/feature_2.0.2.json b/pkgs/development/cuda-modules/cutensor/manifests/feature_2.0.2.json
+new file mode 100644
+index 000000000000..99679aecbc44
+--- /dev/null
++++ b/pkgs/development/cuda-modules/cutensor/manifests/feature_2.0.2.json
+@@ -0,0 +1,44 @@
++{
++  "libcutensor": {
++    "linux-ppc64le": {
++      "outputs": {
++        "bin": false,
++        "dev": true,
++        "doc": false,
++        "lib": true,
++        "sample": false,
++        "static": true
++      }
++    },
++    "linux-sbsa": {
++      "outputs": {
++        "bin": false,
++        "dev": true,
++        "doc": false,
++        "lib": true,
++        "sample": false,
++        "static": true
++      }
++    },
++    "linux-x86_64": {
++      "outputs": {
++        "bin": false,
++        "dev": true,
++        "doc": false,
++        "lib": true,
++        "sample": false,
++        "static": true
++      }
++    },
++    "windows-x86_64": {
++      "outputs": {
++        "bin": false,
++        "dev": true,
++        "doc": false,
++        "lib": false,
++        "sample": false,
++        "static": false
++      }
++    }
++  }
++}
+diff --git a/pkgs/development/cuda-modules/cutensor/manifests/redistrib_2.0.2.json b/pkgs/development/cuda-modules/cutensor/manifests/redistrib_2.0.2.json
+new file mode 100644
+index 000000000000..cf790b7746c2
+--- /dev/null
++++ b/pkgs/development/cuda-modules/cutensor/manifests/redistrib_2.0.2.json
+@@ -0,0 +1,35 @@
++{
++    "release_date": "2024-06-24",
++    "release_label": "2.0.2",
++    "release_product": "cutensor",
++    "libcutensor": {
++        "name": "NVIDIA cuTENSOR",
++        "license": "cuTensor",
++        "license_path": "libcutensor/LICENSE.txt",
++        "version": "2.0.2.4",
++        "linux-x86_64": {
++            "relative_path": "libcutensor/linux-x86_64/libcutensor-linux-x86_64-2.0.2.4-archive.tar.xz",
++            "sha256": "957b04ef6343aca404fe5f4a3f1f1d3ac0bd04ceb3acecc93e53f4d63bd91157",
++            "md5": "2b994ecba434e69ee55043cf353e05b4",
++            "size": "545271628"
++        },
++        "linux-ppc64le": {
++            "relative_path": "libcutensor/linux-ppc64le/libcutensor-linux-ppc64le-2.0.2.4-archive.tar.xz",
++            "sha256": "db2c05e231a26fb5efee470e1d8e11cb1187bfe0726b665b87cbbb62a9901ba0",
++            "md5": "6b00e29407452333946744c4084157e8",
++            "size": "543070992"
++        },
++        "linux-sbsa": {
++            "relative_path": "libcutensor/linux-sbsa/libcutensor-linux-sbsa-2.0.2.4-archive.tar.xz",
++            "sha256": "9712b54aa0988074146867f9b6f757bf11a61996f3b58b21e994e920b272301b",
++            "md5": "c9bb31a92626a092d0c7152b8b3eaa18",
++            "size": "540299376"
++        },
++        "windows-x86_64": {
++            "relative_path": "libcutensor/windows-x86_64/libcutensor-windows-x86_64-2.0.2.4-archive.zip",
++            "sha256": "ab2fca16d410863d14f2716cec0d07fb21d20ecd24ee47d309e9970c9c01ed4a",
++            "md5": "f6cfdb29a9a421a1ee4df674dd54028c",
++            "size": "921154033"
++        }
++    }
++}

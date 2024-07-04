@@ -1,17 +1,27 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/eintopf: init; eintopf: init at 0.13.16
-Date: Thu, 04 Jul 2024 13:08:50 +0000
-Message-ID: <293210.r2158879270@nixpkgs.nixlore.dev>
-In-Reply-To: <293210@nixpkgs.nixlore.dev>
-References: <293210@nixpkgs.nixlore.dev>
+Subject: Re: Automatic `finalAttrs` pattern migration
+Date: Thu, 04 Jul 2024 16:44:50 +0000
+Message-ID: <293452.c2209337365@nixpkgs.nixlore.dev>
+In-Reply-To: <293452@nixpkgs.nixlore.dev>
+References: <293452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293210#pullrequestreview-2158879270
-X-GitHub-Login: e1mo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293452#issuecomment-2209337365
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> The `finalAttrs` pattern in fact makes it easier to override `src`, as you _may_ only need to set `outputHash`:
+> 
+> ```nix
+> packageName.overrideAttrs (oldAttrs: {
+>   version = "0.1.1";
+> 
+>   src = oldAttrs.src.overrideAttrs {
+>     outputHash = "...";
+>   };
+> })
+> ```
 
-Looks fine from going trough the nix code, except for the license being wrong ;)
+:thinking: So here `oldAttrs` is actually `finalAttrs` which picks the new overridden `version`? It seems weird to me, if it's not `oldAttrs`, why does `src = finalAttrs.src.overrideAttrs ...` not causing an immediate infinite recursion? If it's actually not `oldAttrs`, we also need to update all relevant documentations.

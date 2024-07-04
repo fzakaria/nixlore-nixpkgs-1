@@ -1,27 +1,55 @@
-From: "kini" <kini@users.noreply.github.com>
+From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avdump3: init at 8293_stable
-Date: Thu, 04 Jul 2024 07:13:35 +0000
-Message-ID: <324183.rc1665240796@nixpkgs.nixlore.dev>
-In-Reply-To: <324183.rc1665234596@nixpkgs.nixlore.dev>
-References: <324183@nixpkgs.nixlore.dev> <324183.rc1665234596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] devhub: init at 0.120.0
+Date: Thu, 04 Jul 2024 07:16:04 +0000
+Message-ID: <324499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324183#discussion_r1665240796
-X-GitHub-Login: kini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324499
+X-GitHub-Login: ByteSudoer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/av/avdump3/package.nix b/pkgs/by-name/av/avdump3/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +      metadata for new files.
-> +    '';
-> +    homepage = "https://wiki.anidb.net/Avdump3";
-> +    sourceProvenance = with sourceTypes; [ binaryNativeCode binaryBytecode ];
-> +    # partial source code available under MIT license at https://github.com/DvdKhl/AVDump3
-> +    license = with licenses; [ mit unfree ];
-> +    maintainers = with maintainers; [ kini ];
-> +    platforms = [ "x86_64-linux" "aarch64-linux" ];
+## Description of changes
+Project description
+A beautiful desktop app to help you manage GitHub Notifications and stay on top of repository activities.
 
-`x86_64-linux` is working. I don't have an `aarch64-linux` machine to test, but I see there are `.so` files for it in the archive. Any suggestion what to do here? Just mark it as `x86_64-linux` exclusive for now and wait for some ARM user to come along and offer to test it on their platform?
+Metadata
+- homepage URL: https://devhubapp.com/
+- source URL: https://github.com/devhubapp/devhub
+- license: gpl-3
+- platforms: linux, darwin
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [X] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324499
+base-commit: 3080cffe343a9636e23c8ec00ef2dec93173f31a

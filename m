@@ -1,20 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeium: 1.8.69 -> 1.8.80
-Date: Thu, 04 Jul 2024 08:57:21 +0000
-Message-ID: <324510.c2208460629@nixpkgs.nixlore.dev>
-In-Reply-To: <324510@nixpkgs.nixlore.dev>
-References: <324510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] xprintidle: 0.2.5 -> 0.3.0
+Date: Thu, 04 Jul 2024 08:58:31 +0000
+Message-ID: <324506.merged.1720083511@nixpkgs.nixlore.dev>
+In-Reply-To: <324506@nixpkgs.nixlore.dev>
+References: <324506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324510#issuecomment-2208460629
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324506
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324510` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- codeium
-- emacsPackages.codeium
+Merged into release-24.05 as e6eb9ad249f8c2f43190bb3d66bf9339a73c9146.

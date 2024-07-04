@@ -1,23 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages: make getOutput work again (again)
-Date: Thu, 04 Jul 2024 14:28:14 +0000
-Message-ID: <323056.rc1665788955@nixpkgs.nixlore.dev>
-In-Reply-To: <323056.rc1665672625@nixpkgs.nixlore.dev>
-References: <323056@nixpkgs.nixlore.dev> <323056.rc1665672625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plex-desktop: init at 1.96.0
+Date: Thu, 04 Jul 2024 15:05:15 +0000
+Message-ID: <323397.c2209196216@nixpkgs.nixlore.dev>
+In-Reply-To: <323397@nixpkgs.nixlore.dev>
+References: <323397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323056#discussion_r1665788955
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323397#issuecomment-2209196216
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-> @@ -140,17 +140,15 @@ in
->  goBuild ((lib.optionalAttrs enableRocm {
->    ROCM_PATH = rocmPath;
->    CLBlast_DIR = "${clblast}/lib/cmake/CLBlast";
-> -}) // (lib.optionalAttrs enableCuda {
-> -  CUDA_LIB_DIR = "${cudaToolkit}/lib";
+> No worries. Not expecting you to put any time in just noting what doesn't work. If this is good enough for whoever has merge rights, I'd say let's get it in and I'll keep trying to figure out where the problem lies and issue another PR then.
 
-Could you test the runtime?
+I believe you'll have to post in discord because only nixos team members have perms to merge new packages. Also once it's merge we should remove the much older and outdated version of plex desktop.

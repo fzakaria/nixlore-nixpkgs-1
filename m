@@ -1,49 +1,73 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] evil-helix: init at 20240618
-Date: Thu, 04 Jul 2024 12:03:15 +0000
-Message-ID: <324544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] evil-helix: init at 20240618
+Date: Thu, 04 Jul 2024 12:03:16 +0000
+Message-ID: <324544.patch.bd9e118b3a9a@nixpkgs.nixlore.dev>
+In-Reply-To: <324544@nixpkgs.nixlore.dev>
+References: <324544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324544/commits/bd9e118b3a9a1a64bf6ce5403639b578ef60d479
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Soft fork of Helix Editor, with vim keybindings: https://github.com/usagi-flow/evil-helix.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ev/evil-helix/package.nix | 48 ++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+ create mode 100644 pkgs/by-name/ev/evil-helix/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324544
-base-commit: afff253285bf6d3b3631f62a9344c6f0ac3edda2
+diff --git a/pkgs/by-name/ev/evil-helix/package.nix b/pkgs/by-name/ev/evil-helix/package.nix
+new file mode 100644
+index 000000000000..c03d58f192c1
+--- /dev/null
++++ b/pkgs/by-name/ev/evil-helix/package.nix
+@@ -0,0 +1,48 @@
++{ lib
++, fetchFromGitHub
++, helix
++, installShellFiles
++, rustPlatform
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "evil-helix";
++  version = "20240618";
++
++  src = fetchFromGitHub {
++    owner = "usagi-flow";
++    repo = "evil-helix";
++    rev = "release-${version}";
++    hash = "sha256-lzae2ypoTyHDpAkL3L7t8FhZ1XXSSkD5958dBEcsTOc=";
++  };
++
++  cargoHash = "sha256-803maQB+QYuLlZnvDGfE4jRjLnwkufPcfU7Lq9SX9uM=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  env = {
++    # disable fetching and building of tree-sitter grammars in the helix-term build.rs
++    HELIX_DISABLE_AUTO_GRAMMAR_BUILD = "1";
++    HELIX_DEFAULT_RUNTIME = "${placeholder "out"}/lib/runtime";
++  };
++
++  postInstall = ''
++    mkdir -p $out/lib
++    cp -r runtime $out/lib
++    # copy tree-sitter grammars from helix package
++    # TODO: build it from source instead
++    cp -r ${helix}/lib/runtime/grammars/* $out/lib/runtime/grammars/
++    installShellCompletion contrib/completion/hx.{bash,fish,zsh}
++    mkdir -p $out/share/{applications,icons/hicolor/256x256/apps}
++    cp contrib/Helix.desktop $out/share/applications
++    cp contrib/helix.png $out/share/icons/hicolor/256x256/apps
++  '';
++
++  meta = {
++    description = "Post-modern modal text editor, with vim keybindings";
++    homepage = "https://github.com/usagi-flow/evil-helix";
++    license = lib.licenses.mpl20;
++    mainProgram = "hx";
++    maintainers = with lib.maintainers; [ thiagokokada ];
++  };
++}

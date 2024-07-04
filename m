@@ -1,17 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Treewide Nix reformat pass 1 [skip treewide]
-Date: Thu, 04 Jul 2024 03:11:17 +0000
-Message-ID: <322537.c2207964818@nixpkgs.nixlore.dev>
-In-Reply-To: <322537@nixpkgs.nixlore.dev>
-References: <322537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitbutler: 0.12.2 -> 0.12.7
+Date: Thu, 04 Jul 2024 04:10:21 +0000
+Message-ID: <322285.c2208085215@nixpkgs.nixlore.dev>
+In-Reply-To: <322285@nixpkgs.nixlore.dev>
+References: <322285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322537#issuecomment-2207964818
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322285#issuecomment-2208085215
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd say we should block on https://github.com/NixOS/nixfmt/issues/153. There are also many issues about either awkward formatting result or implementation correctness. It's no good to race reformatting everything before that.
+Result of `nixpkgs-review pr 322285` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The good thing here is we can skip formatting if something weird really happens, because it doesn't make subsequent CI check fail.
+  1 package built:
+
+- gitbutler

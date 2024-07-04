@@ -1,53 +1,101 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: fix runHook spelling mistakes
-Date: Thu, 04 Jul 2024 16:18:40 +0000
-Message-ID: <324603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: fix runHook spelling mistakes
+Date: Thu, 04 Jul 2024 16:18:41 +0000
+Message-ID: <324603.patch.8e35bfbeba88@nixpkgs.nixlore.dev>
+In-Reply-To: <324603@nixpkgs.nixlore.dev>
+References: <324603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324603/commits/8e35bfbeba883b827bf453e9ccd24df7a4471b8f
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Found by https://github.com/NixOS/nixpkgs/pull/324444. *When you find a cockroach under the light, there may be countless cockroaches in the dark.*
-
-Even if you do not define these pre and post, as long as you define phase yourself, you should add them. This is for convenience in overriding.
-
-We should probably enforce CI on this.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/stepreduce/default.nix                   | 2 +-
+ pkgs/by-name/ke/keepass/package.nix                             | 2 +-
+ pkgs/by-name/li/literate/package.nix                            | 2 +-
+ pkgs/tools/misc/panoply/default.nix                             | 2 +-
+ pkgs/tools/misc/rmate-sh/default.nix                            | 2 +-
+ .../package-management/disnix/DisnixWebService/default.nix      | 2 +-
+ 6 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324603
-base-commit: 4b42a2b912baddaf186650550ac6d31073603368
+diff --git a/pkgs/applications/misc/stepreduce/default.nix b/pkgs/applications/misc/stepreduce/default.nix
+index 40e0986c5d01..d6122ec0bbb3 100644
+--- a/pkgs/applications/misc/stepreduce/default.nix
++++ b/pkgs/applications/misc/stepreduce/default.nix
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+ 
+     install -Dm755 stepreduce $out/bin/stepreduce
+ 
+-    runHook prostInstall
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
+diff --git a/pkgs/by-name/ke/keepass/package.nix b/pkgs/by-name/ke/keepass/package.nix
+index 06c83d2ebfa5..45af2a1dc577 100644
+--- a/pkgs/by-name/ke/keepass/package.nix
++++ b/pkgs/by-name/ke/keepass/package.nix
+@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     xbuild /p:Configuration=Release
+ 
+-    runHook postBuld
++    runHook postBuild
+   '';
+ 
+   outputFiles = [
+diff --git a/pkgs/by-name/li/literate/package.nix b/pkgs/by-name/li/literate/package.nix
+index 29b177ec53a8..bfd53ce1e5f0 100644
+--- a/pkgs/by-name/li/literate/package.nix
++++ b/pkgs/by-name/li/literate/package.nix
+@@ -27,7 +27,7 @@ buildDubPackage {
+   installPhase = ''
+     runHook preInstall
+     install -Dm755 bin/lit -t $out/bin
+-    runHook preInstall
++    runHook postInstall
+   '';
+ 
+   meta = {
+diff --git a/pkgs/tools/misc/panoply/default.nix b/pkgs/tools/misc/panoply/default.nix
+index 2aef5a0788a8..aa8c3d756984 100644
+--- a/pkgs/tools/misc/panoply/default.nix
++++ b/pkgs/tools/misc/panoply/default.nix
+@@ -24,7 +24,7 @@ stdenvNoCC.mkDerivation rec {
+ 
+     wrapProgram "$out/bin/panoply" --prefix PATH : "${jre}/bin"
+ 
+-    runHook postHook
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
+diff --git a/pkgs/tools/misc/rmate-sh/default.nix b/pkgs/tools/misc/rmate-sh/default.nix
+index 81189a1cd6c7..b362807f19d2 100644
+--- a/pkgs/tools/misc/rmate-sh/default.nix
++++ b/pkgs/tools/misc/rmate-sh/default.nix
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+         'echo "${hostname}/bin/hostname"'
+     patsh -f rmate -s ${builtins.storeDir}
+ 
+-    runHook preBuild
++    runHook postBuild
+   '';
+ 
+   installPhase = ''
+diff --git a/pkgs/tools/package-management/disnix/DisnixWebService/default.nix b/pkgs/tools/package-management/disnix/DisnixWebService/default.nix
+index d11bc0958994..e486f0b1300e 100644
+--- a/pkgs/tools/package-management/disnix/DisnixWebService/default.nix
++++ b/pkgs/tools/package-management/disnix/DisnixWebService/default.nix
+@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
+   installPhase = ''
+     runHook preInstall
+     ant install
+-    runHook postIntall
++    runHook postInstall
+   '';
+ 
+   meta = {

@@ -1,48 +1,167 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pdfarranger: migrate to by-name, modernise, and reformat
-Date: Thu, 04 Jul 2024 16:38:00 +0000
-Message-ID: <324611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pdfarranger: migrate to pkgs/by-name
+Date: Thu, 04 Jul 2024 16:38:01 +0000
+Message-ID: <324611.patch.55cdd65163c3@nixpkgs.nixlore.dev>
+In-Reply-To: <324611@nixpkgs.nixlore.dev>
+References: <324611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324611/commits/55cdd65163c34fa899557305ffc68fad02ed7d39
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-migrate to pkgs/by-name, modernise the packaging, and reformat
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../applications/misc/pdfarranger/default.nix | 60 -------------------
+ pkgs/by-name/pd/pdfarranger/package.nix       | 60 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 60 insertions(+), 62 deletions(-)
+ delete mode 100644 pkgs/applications/misc/pdfarranger/default.nix
+ create mode 100644 pkgs/by-name/pd/pdfarranger/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324611
-base-commit: b797a7d4ae47b97ec87f38818aff78648fdbb4f4
+diff --git a/pkgs/applications/misc/pdfarranger/default.nix b/pkgs/applications/misc/pdfarranger/default.nix
+deleted file mode 100644
+index 5dda053eb753..000000000000
+--- a/pkgs/applications/misc/pdfarranger/default.nix
++++ /dev/null
+@@ -1,60 +0,0 @@
+-{ fetchFromGitHub
+-, lib
+-, wrapGAppsHook3
+-, python3Packages
+-, gtk3
+-, poppler_gi
+-, libhandy
+-}:
+-
+-python3Packages.buildPythonApplication rec {
+-  pname = "pdfarranger";
+-  version = "1.11.0";
+-  pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "pdfarranger";
+-    repo = "pdfarranger";
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-bHV6EluA7xp+HyejnSWJwfRBDcTuZq5Gzz0KWIs0qhA=";
+-  };
+-
+-  nativeBuildInputs = [
+-    wrapGAppsHook3
+-  ] ++ (with python3Packages; [
+-    setuptools
+-  ]);
+-
+-  buildInputs = [
+-    gtk3
+-    poppler_gi
+-    libhandy
+-  ];
+-
+-  propagatedBuildInputs = with python3Packages; [
+-    pygobject3
+-    pikepdf
+-    img2pdf
+-    setuptools
+-    python-dateutil
+-  ];
+-
+-  # incompatible with wrapGAppsHook3
+-  strictDeps = false;
+-  dontWrapGApps = true;
+-  preFixup = ''
+-    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+-  '';
+-
+-  doCheck = false; # no tests
+-
+-  meta = with lib; {
+-    inherit (src.meta) homepage;
+-    description = "Merge or split pdf documents and rotate, crop and rearrange their pages using an interactive and intuitive graphical interface";
+-    mainProgram = "pdfarranger";
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ symphorien ];
+-    license = licenses.gpl3Plus;
+-    changelog = "https://github.com/pdfarranger/pdfarranger/releases/tag/${version}";
+-  };
+-}
+diff --git a/pkgs/by-name/pd/pdfarranger/package.nix b/pkgs/by-name/pd/pdfarranger/package.nix
+new file mode 100644
+index 000000000000..5dda053eb753
+--- /dev/null
++++ b/pkgs/by-name/pd/pdfarranger/package.nix
+@@ -0,0 +1,60 @@
++{ fetchFromGitHub
++, lib
++, wrapGAppsHook3
++, python3Packages
++, gtk3
++, poppler_gi
++, libhandy
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "pdfarranger";
++  version = "1.11.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "pdfarranger";
++    repo = "pdfarranger";
++    rev = "refs/tags/${version}";
++    hash = "sha256-bHV6EluA7xp+HyejnSWJwfRBDcTuZq5Gzz0KWIs0qhA=";
++  };
++
++  nativeBuildInputs = [
++    wrapGAppsHook3
++  ] ++ (with python3Packages; [
++    setuptools
++  ]);
++
++  buildInputs = [
++    gtk3
++    poppler_gi
++    libhandy
++  ];
++
++  propagatedBuildInputs = with python3Packages; [
++    pygobject3
++    pikepdf
++    img2pdf
++    setuptools
++    python-dateutil
++  ];
++
++  # incompatible with wrapGAppsHook3
++  strictDeps = false;
++  dontWrapGApps = true;
++  preFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
++
++  doCheck = false; # no tests
++
++  meta = with lib; {
++    inherit (src.meta) homepage;
++    description = "Merge or split pdf documents and rotate, crop and rearrange their pages using an interactive and intuitive graphical interface";
++    mainProgram = "pdfarranger";
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ symphorien ];
++    license = licenses.gpl3Plus;
++    changelog = "https://github.com/pdfarranger/pdfarranger/releases/tag/${version}";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 56cd947e5bec..6a20e0cb6e81 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11601,8 +11601,6 @@ with pkgs;
+ 
+   pdf-quench = callPackage ../applications/misc/pdf-quench { };
+ 
+-  pdfarranger = callPackage ../applications/misc/pdfarranger { };
+-
+   briss = callPackage ../tools/graphics/briss { };
+ 
+   brickd = callPackage ../servers/brickd { };

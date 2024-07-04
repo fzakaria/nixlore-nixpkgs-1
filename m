@@ -1,27 +1,16 @@
-From: "RCoeurjoly" <RCoeurjoly@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icestudio: init at 0.12
-Date: Thu, 04 Jul 2024 16:34:21 +0000
-Message-ID: <324068.rc1665905556@nixpkgs.nixlore.dev>
-In-Reply-To: <324068.rc1665094235@nixpkgs.nixlore.dev>
-References: <324068@nixpkgs.nixlore.dev> <324068.rc1665094235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse-unwrapped: 1.109.0 -> 1.110.0
+Date: Thu, 04 Jul 2024 16:37:25 +0000
+Message-ID: <324423.c2209329686@nixpkgs.nixlore.dev>
+In-Reply-To: <324423@nixpkgs.nixlore.dev>
+References: <324423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324068#discussion_r1665905556
-X-GitHub-Login: RCoeurjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324423#issuecomment-2209329686
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ic/icestudio/package.nix b/pkgs/by-name/ic/icestudio/package.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    homepage = "https://github.com/FPGAwars/icestudio";
-> +    license = licenses.gpl2;
-> +    maintainers = with maintainers; [ imadnyc jleightcap amerino ];
-> +    mainProgram = "icestudio";
-> +    platforms = ["x86_64-linux"];
-> +  };
-> +in
-> +appimageTools.wrapType2 {
-
-Done. Thanks for the suggestion
+Going to deploy this to my hs in a second.
+Given that there's no security advisory and recent fallout (on stable), I'd like to keep this open for about a day and merge after that from now on.

@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "voidptrr" <voidptrr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {llvm,freebsd.libcxxrt}: Sort out references to unwind functions
-Date: Thu, 04 Jul 2024 11:13:06 +0000
-Message-ID: <320472.merged.1720091586@nixpkgs.nixlore.dev>
-In-Reply-To: <320472@nixpkgs.nixlore.dev>
-References: <320472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zls: 0.12 -> 0.13
+Date: Thu, 04 Jul 2024 13:21:46 +0000
+Message-ID: <320079.c2208979537@nixpkgs.nixlore.dev>
+In-Reply-To: <320079@nixpkgs.nixlore.dev>
+References: <320079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320472
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320079#issuecomment-2208979537
+X-GitHub-Login: voidptrr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c4a8b4f896ec9e7250cbc56c10efbb52b419934.
+Any update on this? Keep getting warning from zig about zls being 0.12 instead of 0.13.

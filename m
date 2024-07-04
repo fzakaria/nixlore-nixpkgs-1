@@ -1,66 +1,32 @@
-From: "danielalvsaaker" <30574112+danielalvsaaker@users.noreply.github.com>
+From: "Soispha" <soispha@vhack.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] azurite: init at 3.31.0
-Date: Thu, 04 Jul 2024 13:32:56 +0000
-Message-ID: <324561.patch.d6eb5d864009@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] onlykey-agent: add missing `pkg_resources` dependency
+Date: Thu, 04 Jul 2024 13:32:57 +0000
+Message-ID: <324561.patch.c6d50264fc12@nixpkgs.nixlore.dev>
 In-Reply-To: <324561@nixpkgs.nixlore.dev>
 References: <324561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324561/commits/d6eb5d864009bc1c715b1aceaa38a194bb0589c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324561/commits/c6d50264fc12eeff8b16fcdf614fc86bc80ce9ae
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8eed63c05e466c14818687a17203d8bdd42edff9)
+(cherry picked from commit 16367bebf75f1beaa64dcda55ebcc2c87cb7cd34)
 ---
- pkgs/by-name/az/azurite/package.nix | 40 +++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/az/azurite/package.nix
+ pkgs/tools/security/onlykey-agent/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/az/azurite/package.nix b/pkgs/by-name/az/azurite/package.nix
-new file mode 100644
-index 000000000000..8f70c247fc1e
---- /dev/null
-+++ b/pkgs/by-name/az/azurite/package.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, buildNpmPackage
-+, fetchFromGitHub
-+, stdenv
-+, darwin
-+, libsecret
-+, pkg-config
-+, python3
-+}:
-+
-+buildNpmPackage rec {
-+  pname = "azurite";
-+  version = "3.31.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Azure";
-+    repo = "Azurite";
-+    rev = "v${version}";
-+    hash = "sha256-WT1eprN6SBnsfITCopybEHCuxrHvKEhdmVs7xL3cUi0=";
-+  };
-+
-+  npmDepsHash = "sha256-+ptjsz2MDIB/aqu4UxkBLCcehtamFdmswNUsHs23LuE=";
-+
-+  nativeBuildInputs = [ pkg-config python3 ];
-+  buildInputs = lib.optionals stdenv.isLinux [
-+    libsecret
-+  ] ++ lib.optionals stdenv.isDarwin (with darwin; [
-+    Security
-+    apple_sdk.frameworks.AppKit
-+  ]);
-+
-+  meta = {
-+    description = "An open source Azure Storage API compatible server";
-+    homepage = "https://github.com/Azure/Azurite";
-+    changelog = "https://github.com/Azure/Azurite/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ danielalvsaaker ];
-+    mainProgram = "azurite";
-+  };
-+}
+diff --git a/pkgs/tools/security/onlykey-agent/default.nix b/pkgs/tools/security/onlykey-agent/default.nix
+index c88e1d2b064d..36a1cb284759 100644
+--- a/pkgs/tools/security/onlykey-agent/default.nix
++++ b/pkgs/tools/security/onlykey-agent/default.nix
+@@ -52,7 +52,7 @@ python3Packages.buildPythonApplication rec {
+     sha256 = "sha256-SbGb7CjcD7cFPvASZtip56B4uxRiFKZBvbsf6sb8fds=";
+   };
+ 
+-  propagatedBuildInputs = with python3Packages; [ lib-agent onlykey-cli ];
++  propagatedBuildInputs = with python3Packages; [ lib-agent onlykey-cli setuptools ];
+ 
+   # move the python library into the sitePackages.
+   postInstall = ''

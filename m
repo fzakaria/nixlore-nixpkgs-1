@@ -1,15 +1,19 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "jackyliu16" <jackyliu16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] darling-dmg: 1.0.4+git20200427 -> 1.0.4-unstable-2023-07-26
-Date: Thu, 04 Jul 2024 17:57:28 +0000
-Message-ID: <323877.c2209411322@nixpkgs.nixlore.dev>
-In-Reply-To: <323877@nixpkgs.nixlore.dev>
-References: <323877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperlib: init at 3.1.6
+Date: Thu, 04 Jul 2024 18:41:19 +0000
+Message-ID: <323958.c2209448650@nixpkgs.nixlore.dev>
+In-Reply-To: <323958@nixpkgs.nixlore.dev>
+References: <323958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323877#issuecomment-2209411322
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323958#issuecomment-2209448650
+X-GitHub-Login: jackyliu16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why does this package even depend on darling? I don't see it in the list of inputs. Can you please tell me how darling-dmg depends on darling?
+Result of `nixpkgs-review pr 323958` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- paperlib

@@ -1,12 +1,12 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] treewide: remove cpages from meta.maintainers [all orphans]
-Date: Thu, 04 Jul 2024 18:16:44 +0000
-Message-ID: <324629.patch.990e7c31a3e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] treewide: remove cpages from meta.maintainers [no orphans]
+Date: Thu, 04 Jul 2024 18:16:45 +0000
+Message-ID: <324629.patch.699ee6b3aafe@nixpkgs.nixlore.dev>
 In-Reply-To: <324629@nixpkgs.nixlore.dev>
 References: <324629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324629/commits/990e7c31a3e549fa0ac48355badb93e291c63f0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324629/commits/699ee6b3aafe67e4fef067107041fe2569b448f6
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,45 +16,33 @@ Tracking issue: https://github.com/NixOS/nixpkgs/issues/290642
 
 Inactive since 2020
 ---
- pkgs/development/libraries/rapidxml/default.nix | 2 +-
- pkgs/games/openxcom/default.nix                 | 2 +-
- pkgs/servers/amqp/qpid-cpp/default.nix          | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/jsoncpp/default.nix | 2 +-
+ pkgs/games/minecraft/default.nix               | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/rapidxml/default.nix b/pkgs/development/libraries/rapidxml/default.nix
-index 3a353b7a2bda..1b20f76eaa29 100644
---- a/pkgs/development/libraries/rapidxml/default.nix
-+++ b/pkgs/development/libraries/rapidxml/default.nix
-@@ -21,6 +21,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://rapidxml.sourceforge.net/";
-     license = licenses.boost;
-     platforms = platforms.unix;
--    maintainers = with maintainers; [ cpages ];
-+    maintainers = with maintainers; [ ];
+diff --git a/pkgs/development/libraries/jsoncpp/default.nix b/pkgs/development/libraries/jsoncpp/default.nix
+index ea530a955f75..f7b6d1c4baab 100644
+--- a/pkgs/development/libraries/jsoncpp/default.nix
++++ b/pkgs/development/libraries/jsoncpp/default.nix
+@@ -51,7 +51,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     homepage = "https://github.com/open-source-parsers/jsoncpp";
+     description = "C++ library for interacting with JSON";
+-    maintainers = with maintainers; [ ttuegel cpages ];
++    maintainers = with maintainers; [ ttuegel ];
+     license = licenses.mit;
+     platforms = platforms.all;
    };
- }
-diff --git a/pkgs/games/openxcom/default.nix b/pkgs/games/openxcom/default.nix
-index 25b3bd8116b8..bfd22c3825eb 100644
---- a/pkgs/games/openxcom/default.nix
-+++ b/pkgs/games/openxcom/default.nix
-@@ -49,7 +49,7 @@ stdenv.mkDerivation {
-     mainProgram = "openxcom";
-     homepage = "https://openxcom.org";
-     license = lib.licenses.gpl3;
--    maintainers = with lib.maintainers; [ cpages ];
-+    maintainers = with lib.maintainers; [ ];
-     platforms = lib.platforms.linux;
-   };
- }
-diff --git a/pkgs/servers/amqp/qpid-cpp/default.nix b/pkgs/servers/amqp/qpid-cpp/default.nix
-index c6cac7d7fa08..a8588663a8c1 100644
---- a/pkgs/servers/amqp/qpid-cpp/default.nix
-+++ b/pkgs/servers/amqp/qpid-cpp/default.nix
-@@ -47,6 +47,6 @@ stdenv.mkDerivation rec {
-     description = "AMQP message broker and a C++ messaging API";
-     license = licenses.asl20;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ cpages ];
-+    maintainers = with maintainers; [ ];
-   };
- }
+diff --git a/pkgs/games/minecraft/default.nix b/pkgs/games/minecraft/default.nix
+index b4a74fecd4f5..9bbe09367dd0 100644
+--- a/pkgs/games/minecraft/default.nix
++++ b/pkgs/games/minecraft/default.nix
+@@ -147,7 +147,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Official launcher for Minecraft, a sandbox-building game";
+     homepage = "https://minecraft.net";
+-    maintainers = with maintainers; [ cpages ryantm ];
++    maintainers = with maintainers; [ ryantm ];
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.unfree;
+     platforms = [ "x86_64-linux" ];

@@ -1,43 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/31] python311Packages.dissect-clfs: 1.8 -> 1.9
-Date: Thu, 04 Jul 2024 19:57:12 +0000
-Message-ID: <324656.patch.429b0a15ae5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/31] python311Packages.dissect-thumbcache: 1.8 -> 1.9
+Date: Thu, 04 Jul 2024 19:57:13 +0000
+Message-ID: <324656.patch.a371f46cffa0@nixpkgs.nixlore.dev>
 In-Reply-To: <324656@nixpkgs.nixlore.dev>
 References: <324656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324656/commits/429b0a15ae5f7f9986ed97e30276e5d6796cb894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324656/commits/a371f46cffa0a9baa71340c29e5b56cc4026bed7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fox-it/dissect.clfs/compare/refs/tags/1.8...1.9
+Diff: https://github.com/fox-it/dissect.thumbcache/compare/refs/tags/1.8...1.9
 
-Changelog: https://github.com/fox-it/dissect.clfs/releases/tag/1.9
+Changelog: https://github.com/fox-it/dissect.thumbcache/releases/tag/1.9
 ---
- pkgs/development/python-modules/dissect-clfs/default.nix | 4 ++--
+ .../development/python-modules/dissect-thumbcache/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect-clfs/default.nix b/pkgs/development/python-modules/dissect-clfs/default.nix
-index 287896b2448d..3f3be066d2c4 100644
---- a/pkgs/development/python-modules/dissect-clfs/default.nix
-+++ b/pkgs/development/python-modules/dissect-clfs/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/dissect-thumbcache/default.nix b/pkgs/development/python-modules/dissect-thumbcache/default.nix
+index 60091bb17823..4fed8a55122c 100644
+--- a/pkgs/development/python-modules/dissect-thumbcache/default.nix
++++ b/pkgs/development/python-modules/dissect-thumbcache/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "dissect-clfs";
+   pname = "dissect-thumbcache";
 -  version = "1.8";
 +  version = "1.9";
    pyproject = true;
  
    disabled = pythonOlder "3.9";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
      owner = "fox-it";
-     repo = "dissect.clfs";
+     repo = "dissect.thumbcache";
      rev = "refs/tags/${version}";
--    hash = "sha256-C1a85OLMkj0vjnRpenfC/xyxJ1TjYSlHPOq0jIrA/Ng=";
-+    hash = "sha256-VK17Q28Bqdu/NckBZNMJciWbnGkhfEbPmBeVo0etnW0=";
+-    hash = "sha256-LcuuRVSnZVFtht03MD8qVNNPljVUzGa8vXu9GQPOgjs=";
++    hash = "sha256-ab7Ci64eeeUcmY2opa16weuVvsWn5UgvSauE55gVH/w=";
    };
  
    build-system = [

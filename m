@@ -1,50 +1,141 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "John Garcia" <jgarcia3788@yahoo.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] remnote: 1.16.48 -> 1.16.55
-Date: Thu, 04 Jul 2024 13:47:50 +0000
-Message-ID: <324567@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] remnote: move to pkgs/by-name
+Date: Thu, 04 Jul 2024 13:47:51 +0000
+Message-ID: <324567.patch.0c1af79e5a7a@nixpkgs.nixlore.dev>
+In-Reply-To: <324567@nixpkgs.nixlore.dev>
+References: <324567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324567/commits/0c1af79e5a7ab84aa1df65a842774a0230e510dd
 X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-- Moved remnote to pkgs/by-name
-- Updated remnote from 1.16.48 -> 1.16.55
-https://feedback.remnote.com/changelog
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/remnote/default.nix | 47 ----------------------
+ pkgs/by-name/re/remnote/package.nix        | 47 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 -
+ 3 files changed, 47 insertions(+), 49 deletions(-)
+ delete mode 100644 pkgs/applications/misc/remnote/default.nix
+ create mode 100644 pkgs/by-name/re/remnote/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324567
-base-commit: fd598bf2cdeafcf13d6156b1f0cd03c0f38c5965
+diff --git a/pkgs/applications/misc/remnote/default.nix b/pkgs/applications/misc/remnote/default.nix
+deleted file mode 100644
+index b86a69ea2794..000000000000
+--- a/pkgs/applications/misc/remnote/default.nix
++++ /dev/null
+@@ -1,47 +0,0 @@
+-{
+-  lib,
+-  fetchurl,
+-  appimageTools,
+-  writeScript,
+-}:
+-let
+-  pname = "remnote";
+-  version = "1.16.48";
+-  src = fetchurl {
+-    url = "https://download2.remnote.io/remnote-desktop2/RemNote-${version}.AppImage";
+-    hash = "sha256-tECIn43fTr+Enkp63S7INUjOrs8Ni7Nmhxsr/p6kPzo=";
+-  };
+-  appimageContents = appimageTools.extractType2 { inherit pname version src; };
+-in
+-appimageTools.wrapType2 {
+-  inherit pname version src;
+-
+-  extraInstallCommands = ''
+-    install -Dm444 ${appimageContents}/remnote.desktop -t $out/share/applications
+-    substituteInPlace $out/share/applications/remnote.desktop \
+-      --replace-fail 'Exec=AppRun --no-sandbox %U' 'Exec=remnote %u'
+-    install -Dm444 ${appimageContents}/remnote.png -t $out/share/pixmaps
+-  '';
+-
+-  passthru.updateScript = writeScript "update.sh" ''
+-    #!/usr/bin/env nix-shell
+-    #!nix-shell -i bash -p curl coreutils gnused common-updater-scripts
+-    set -eu -o pipefail
+-    url="$(curl -ILs -w %{url_effective} -o /dev/null https://backend.remnote.com/desktop/linux)"
+-    version="$(echo $url | sed -n 's/.*RemNote-\([0-9]\+\.[0-9]\+\.[0-9]\+\).*/\1/p')"
+-    currentVersion=$(nix-instantiate --eval -E "with import ./. {}; remnote.version or (lib.getVersion remnote)" | tr -d '"')
+-    if [[ "$version" != "$currentVersion" ]]; then
+-      hash=$(nix-hash --to-sri --type sha256 "$(nix-prefetch-url "$url")")
+-      update-source-version remnote "$version" "$hash" --print-changes
+-    fi
+-  '';
+-
+-  meta = with lib; {
+-    description = "Note-taking application focused on learning and productivity";
+-    homepage = "https://remnote.com/";
+-    maintainers = with maintainers; [ chewblacka ];
+-    license = licenses.unfree;
+-    platforms = [ "x86_64-linux" ];
+-    mainProgram = "remnote";
+-  };
+-}
+diff --git a/pkgs/by-name/re/remnote/package.nix b/pkgs/by-name/re/remnote/package.nix
+new file mode 100644
+index 000000000000..b86a69ea2794
+--- /dev/null
++++ b/pkgs/by-name/re/remnote/package.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  fetchurl,
++  appimageTools,
++  writeScript,
++}:
++let
++  pname = "remnote";
++  version = "1.16.48";
++  src = fetchurl {
++    url = "https://download2.remnote.io/remnote-desktop2/RemNote-${version}.AppImage";
++    hash = "sha256-tECIn43fTr+Enkp63S7INUjOrs8Ni7Nmhxsr/p6kPzo=";
++  };
++  appimageContents = appimageTools.extractType2 { inherit pname version src; };
++in
++appimageTools.wrapType2 {
++  inherit pname version src;
++
++  extraInstallCommands = ''
++    install -Dm444 ${appimageContents}/remnote.desktop -t $out/share/applications
++    substituteInPlace $out/share/applications/remnote.desktop \
++      --replace-fail 'Exec=AppRun --no-sandbox %U' 'Exec=remnote %u'
++    install -Dm444 ${appimageContents}/remnote.png -t $out/share/pixmaps
++  '';
++
++  passthru.updateScript = writeScript "update.sh" ''
++    #!/usr/bin/env nix-shell
++    #!nix-shell -i bash -p curl coreutils gnused common-updater-scripts
++    set -eu -o pipefail
++    url="$(curl -ILs -w %{url_effective} -o /dev/null https://backend.remnote.com/desktop/linux)"
++    version="$(echo $url | sed -n 's/.*RemNote-\([0-9]\+\.[0-9]\+\.[0-9]\+\).*/\1/p')"
++    currentVersion=$(nix-instantiate --eval -E "with import ./. {}; remnote.version or (lib.getVersion remnote)" | tr -d '"')
++    if [[ "$version" != "$currentVersion" ]]; then
++      hash=$(nix-hash --to-sri --type sha256 "$(nix-prefetch-url "$url")")
++      update-source-version remnote "$version" "$hash" --print-changes
++    fi
++  '';
++
++  meta = with lib; {
++    description = "Note-taking application focused on learning and productivity";
++    homepage = "https://remnote.com/";
++    maintainers = with maintainers; [ chewblacka ];
++    license = licenses.unfree;
++    platforms = [ "x86_64-linux" ];
++    mainProgram = "remnote";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8ceac84943d3..6dd04c3b66c2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33815,8 +33815,6 @@ with pkgs;
+ 
+   rednotebook = python3Packages.callPackage ../applications/editors/rednotebook { };
+ 
+-  remnote = callPackage ../applications/misc/remnote { };
+-
+   remotebox = callPackage ../applications/virtualization/remotebox { };
+ 
+   restique = libsForQt5.callPackage ../applications/backup/restique { };

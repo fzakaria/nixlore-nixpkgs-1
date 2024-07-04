@@ -1,39 +1,31 @@
 From: "Reno Dakota" <170618376+paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/30] partio: fix strict deps
-Date: Thu, 04 Jul 2024 12:09:52 +0000
-Message-ID: <324545.patch.75cfdd39e084@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/30] pwsafe: fix strict deps
+Date: Thu, 04 Jul 2024 12:09:53 +0000
+Message-ID: <324545.patch.265155d89766@nixpkgs.nixlore.dev>
 In-Reply-To: <324545@nixpkgs.nixlore.dev>
 References: <324545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324545/commits/75cfdd39e0842945366883faa136cb4ac2b3c90f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324545/commits/265155d89766ba580fbf3b84df9b6f1cdc0e4fff
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-move python3 to nativeBuildInputs
+add wxGTK32 to nativeBuildInputs
 ---
- pkgs/development/libraries/partio/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/misc/pwsafe/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/partio/default.nix b/pkgs/development/libraries/partio/default.nix
-index a567612fae4f..05c8abfafb2a 100644
---- a/pkgs/development/libraries/partio/default.nix
-+++ b/pkgs/development/libraries/partio/default.nix
-@@ -31,6 +31,7 @@ stdenv.mkDerivation rec {
-     unzip
-     cmake
-     doxygen
-+    python3
+diff --git a/pkgs/applications/misc/pwsafe/default.nix b/pkgs/applications/misc/pwsafe/default.nix
+index f752052da2c8..dc2de8b0cd73 100644
+--- a/pkgs/applications/misc/pwsafe/default.nix
++++ b/pkgs/applications/misc/pwsafe/default.nix
+@@ -44,6 +44,7 @@ stdenv.mkDerivation rec {
+     gettext
+     perl
+     pkg-config
++    wxGTK32
+     zip
    ];
  
-   buildInputs = [
-@@ -38,7 +39,6 @@ stdenv.mkDerivation rec {
-     swig
-     xorg.libXi
-     xorg.libXmu
--    python3
-   ] ++ lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.Cocoa
-     darwin.apple_sdk.frameworks.GLUT

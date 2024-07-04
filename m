@@ -1,50 +1,84 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.greeclimate: 1.4.6 -> 2.0.0
-Date: Thu, 04 Jul 2024 14:29:50 +0000
-Message-ID: <324570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.greeclimate: 1.4.6 -> 2.0.0
+Date: Thu, 04 Jul 2024 14:29:51 +0000
+Message-ID: <324570.patch.13c8f826417d@nixpkgs.nixlore.dev>
+In-Reply-To: <324570@nixpkgs.nixlore.dev>
+References: <324570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324570/commits/13c8f826417d045fd3caca95d19bd9198b23ade7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Diff: https://github.com/cmroche/greeclimate/compare/refs/tags/v1.4.6...v2.0.0
 
 Changelog: https://github.com/cmroche/greeclimate/blob/refs/tags/v2.0.0/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/greeclimate/default.nix    | 30 +++++++++++++++----
+ 1 file changed, 25 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324570
-base-commit: 39a1c7c963fd3ce2e99b9c8a9c07d55afeaa9c4b
+diff --git a/pkgs/development/python-modules/greeclimate/default.nix b/pkgs/development/python-modules/greeclimate/default.nix
+index 0d27b5bf7107..f1e5c52f0f92 100644
+--- a/pkgs/development/python-modules/greeclimate/default.nix
++++ b/pkgs/development/python-modules/greeclimate/default.nix
+@@ -4,6 +4,7 @@
+   buildPythonPackage,
+   pythonOlder,
+   fetchFromGitHub,
++  setuptools,
+   netifaces,
+   pycryptodome,
+   pytest-asyncio,
+@@ -12,19 +13,21 @@
+ 
+ buildPythonPackage rec {
+   pname = "greeclimate";
+-  version = "1.4.6";
+-  format = "setuptools";
++  version = "2.0.0";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "cmroche";
+     repo = "greeclimate";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-yoCbFLtyPEtELp2ptpBBdJTE7yyMqUeMRWT3wfKk5JM=";
++    hash = "sha256-EHVUbvz0lz0gnmLd8XpIVo8OaZPr2k96l1Wu57pnIJE=";
+   };
+ 
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     netifaces
+     pycryptodome
+   ];
+@@ -34,6 +37,23 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
++  disabledTests = [
++    # OSError: [Errno 101] Network is unreachable
++    "test_get_device_info"
++    "test_device_bind"
++    "test_device_late_bind"
++    "test_update_properties"
++    "test_set_properties"
++    "test_uninitialized_properties"
++    "test_update_current_temp"
++    "test_send_temperature"
++    "test_enable_disable_sleep_mode"
++    "test_mismatch_temrec_farenheit"
++    "test_device_equality"
++    "test_issue_69_TemSen_40_should_not_set_firmware_v4"
++    "test_issue_87_quiet_should_set_2"
++  ];
++
+   pythonImportsCheck = [
+     "greeclimate"
+     "greeclimate.device"

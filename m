@@ -1,10 +1,12 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.whenever: 0.5.2 -> 0.6.1
-Date: Thu, 04 Jul 2024 18:26:30 +0000
-Message-ID: <324631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.whenever: 0.5.2 -> 0.6.1
+Date: Thu, 04 Jul 2024 18:26:31 +0000
+Message-ID: <324631.patch.8d9ef57935f3@nixpkgs.nixlore.dev>
+In-Reply-To: <324631@nixpkgs.nixlore.dev>
+References: <324631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324631/commits/8d9ef57935f30d4e4c8d94f41e8c8b19ee1d1183
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,96 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/ariebovenberg/whenever/compare/refs/tags/0.5.2...0.6.1
 
 Changelog: https://github.com/ariebovenberg/whenever/blob/refs/tags/0.6.1/CHANGELOG.rst
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/whenever/default.nix       | 48 +++++++++++++------
+ 1 file changed, 34 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324631
-base-commit: 1a7b2519f7815974675f37a584791b79cdeee5eb
+diff --git a/pkgs/development/python-modules/whenever/default.nix b/pkgs/development/python-modules/whenever/default.nix
+index 00fbeb703bf6..184d987f63a7 100644
+--- a/pkgs/development/python-modules/whenever/default.nix
++++ b/pkgs/development/python-modules/whenever/default.nix
+@@ -1,11 +1,15 @@
+ {
+   lib,
++  stdenv,
+   fetchFromGitHub,
+   pythonOlder,
++  rustPlatform,
++  cargo,
++  rustc,
++  libiconv,
+   buildPythonPackage,
+-  poetry-core,
+-  backports-zoneinfo,
+-  tzdata,
++  setuptools,
++  setuptools-rust,
+   pytestCheckHook,
+   pytest-mypy-plugins,
+   hypothesis,
+@@ -14,38 +18,54 @@
+ 
+ buildPythonPackage rec {
+   pname = "whenever";
+-  version = "0.5.2";
++  version = "0.6.1";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "ariebovenberg";
+     repo = "whenever";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-bG8LV+r5MjA1JwBHWy9/Io4daldAlyEGYNLW+5ITuOw=";
++    hash = "sha256-uUjQtaqPO/Ie7vVddQhc3dxORX2PxNRaDJzCr+vieUo=";
+   };
+ 
+-  postPatch = ''
+-    # unrecognized arguments since we don't use pytest-benchmark in nixpkgs
+-    substituteInPlace pytest.ini \
+-      --replace-fail '--benchmark-disable' '#--benchmark-disable'
+-  '';
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    hash = "sha256-8U3pGKY9UQ0JpzUn3Ny6YSD3wzXPDi1pupD5fpEJFvw=";
++  };
+ 
+-  build-system = [ poetry-core ];
++  build-system = [
++    setuptools
++    setuptools-rust
++    rustPlatform.cargoSetupHook
++    cargo
++    rustc
++  ];
+ 
+-  dependencies = [ tzdata ] ++ lib.optionals (pythonOlder "3.9") [ backports-zoneinfo ];
++  buildInputs = lib.optionals stdenv.isDarwin [
++    libiconv
++  ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+     pytest-mypy-plugins
++    # pytest-benchmark # developer sanity check, should not block distribution
+     hypothesis
+     freezegun
+   ];
+ 
++  disabledTestPaths = [
++    # benchmarks
++    "benchmarks/python/test_date.py"
++    "benchmarks/python/test_instant.py"
++    "benchmarks/python/test_local_datetime.py"
++    "benchmarks/python/test_zoned_datetime.py"
++  ];
++
+   pythonImportsCheck = [ "whenever" ];
+ 
+-  # early TDD, many tests are failing
++  # a bunch of failures, including an assumption of what the timezone on the host is
+   # TODO: try enabling on bump
+   doCheck = false;
+ 

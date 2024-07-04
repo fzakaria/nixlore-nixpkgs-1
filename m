@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] moonlight-qt: 5.0.1 -> 6.0.1, and other enhancements
-Date: Thu, 04 Jul 2024 17:27:53 +0000
-Message-ID: <319743.c2209382739@nixpkgs.nixlore.dev>
-In-Reply-To: <319743@nixpkgs.nixlore.dev>
-References: <319743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/47] Move various packages out of gnome scope
+Date: Thu, 04 Jul 2024 18:39:38 +0000
+Message-ID: <319659.c2209447523@nixpkgs.nixlore.dev>
+In-Reply-To: <319659@nixpkgs.nixlore.dev>
+References: <319659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319743#issuecomment-2209382739
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319659#issuecomment-2209447523
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/intel-video-acceleration-changes-going-from-23-11-24-05/48377/12
+It is lot of work so I am doing it in waves – more will be come later (help appreciated). Aliases should have been added – if I missed any we should fix that.

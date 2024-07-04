@@ -1,15 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.llama-index-vector-stores-chroma: 0.1.9 -> 0.1.10
-Date: Thu, 04 Jul 2024 04:35:37 +0000
-Message-ID: <323112.merged.1720067737@nixpkgs.nixlore.dev>
-In-Reply-To: <323112@nixpkgs.nixlore.dev>
-References: <323112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-release-cli: init at 0.18.0
+Date: Thu, 04 Jul 2024 04:46:26 +0000
+Message-ID: <323147.rc1665111570@nixpkgs.nixlore.dev>
+In-Reply-To: <323147.patch.2582c01cfaba@nixpkgs.nixlore.dev>
+References: <323147@nixpkgs.nixlore.dev> <323147.patch.2582c01cfaba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323112
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323147#discussion_r1665111570
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 692605e9c2252abac3d7aa69f8a696013f6785ad.
+> diff --git a/pkgs/by-name/gi/gitlab-release-cli/package.nix b/pkgs/by-name/gi/gitlab-release-cli/package.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  pname = "gitlab-release-cli";
+> +  version = "0.18.0";
+> +
+> +  src = fetchFromGitLab {
+> +    owner = "gitlab-org";
+> +    repo = "release-cli";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-CCSice/uMf2OfFNEpwwhX6A0wrSsC1v9XWEhAAwQRso=";
+
+```suggestion
+    hash = "sha256-CCSice/uMf2OfFNEpwwhX6A0wrSsC1v9XWEhAAwQRso=";
+```

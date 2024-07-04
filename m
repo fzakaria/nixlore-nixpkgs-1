@@ -1,15 +1,19 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/47] Move various packages out of gnome scope
-Date: Thu, 04 Jul 2024 18:49:01 +0000
-Message-ID: <319659.c2209455053@nixpkgs.nixlore.dev>
-In-Reply-To: <319659@nixpkgs.nixlore.dev>
-References: <319659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] garnet: 1.0.6 -> 1.0.13; cleanup
+Date: Thu, 04 Jul 2024 18:49:15 +0000
+Message-ID: <319943.c2209455231@nixpkgs.nixlore.dev>
+In-Reply-To: <319943@nixpkgs.nixlore.dev>
+References: <319943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319659#issuecomment-2209455053
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319943#issuecomment-2209455231
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, sorry, I forgot that I disabled allowAliases. :facepalm:  it takes me some time to figure out which packages are moved and fix all of them.
+Result of `nixpkgs-review pr 319943` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- garnet

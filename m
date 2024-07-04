@@ -1,16 +1,26 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Screensharing on Wayland is broken with the latest `nixpkgs`
-Date: Thu, 04 Jul 2024 07:16:57 +0000
-Message-ID: <319500.c2208280807@nixpkgs.nixlore.dev>
-In-Reply-To: <319500@nixpkgs.nixlore.dev>
-References: <319500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dep-tree: init at 0.20.3
+Date: Thu, 04 Jul 2024 09:29:20 +0000
+Message-ID: <319146.rc1665425046@nixpkgs.nixlore.dev>
+In-Reply-To: <319146.patch.4d8ba53242c8@nixpkgs.nixlore.dev>
+References: <319146@nixpkgs.nixlore.dev> <319146.patch.4d8ba53242c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319500#issuecomment-2208280807
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319146#discussion_r1665425046
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works for me on Vesktop (using Hyprland), and the above comment mentions that it's fixed by updating nixpkgs. 
-I assumed that it's a issue caused by a broken commit, which got fixed later, feel free to reopen if this is still an issue with latest Nixpkgs.
+> diff --git a/pkgs/by-name/de/dep-tree/package.nix b/pkgs/by-name/de/dep-tree/package.nix
+> @@ -0,0 +1,75 @@
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +  buildGoModule,
+> +  linkFarm,
+> +  ...
+
+```suggestion
+  linkFarm,
+```

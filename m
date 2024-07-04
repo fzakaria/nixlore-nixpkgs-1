@@ -1,31 +1,32 @@
 From: "Reno Dakota" <170618376+paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/30] pwsafe: fix strict deps
-Date: Thu, 04 Jul 2024 12:09:53 +0000
-Message-ID: <324545.patch.265155d89766@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/30] python311Packages.hpp-fcl: fix strict deps
+Date: Thu, 04 Jul 2024 12:09:54 +0000
+Message-ID: <324545.patch.6aff48c3a9cd@nixpkgs.nixlore.dev>
 In-Reply-To: <324545@nixpkgs.nixlore.dev>
 References: <324545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324545/commits/265155d89766ba580fbf3b84df9b6f1cdc0e4fff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324545/commits/6aff48c3a9cd8b7ec1ad796e09dfbb5c0869eb89
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add wxGTK32 to nativeBuildInputs
+add python3Packages.numpy to nativeBuildInputs
 ---
- pkgs/applications/misc/pwsafe/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/libraries/hpp-fcl/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/misc/pwsafe/default.nix b/pkgs/applications/misc/pwsafe/default.nix
-index f752052da2c8..dc2de8b0cd73 100644
---- a/pkgs/applications/misc/pwsafe/default.nix
-+++ b/pkgs/applications/misc/pwsafe/default.nix
-@@ -44,6 +44,7 @@ stdenv.mkDerivation rec {
-     gettext
-     perl
-     pkg-config
-+    wxGTK32
-     zip
+diff --git a/pkgs/development/libraries/hpp-fcl/default.nix b/pkgs/development/libraries/hpp-fcl/default.nix
+index ea8c89f53eea..430e1bf16322 100644
+--- a/pkgs/development/libraries/hpp-fcl/default.nix
++++ b/pkgs/development/libraries/hpp-fcl/default.nix
+@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     cmake
+     doxygen
++  ] ++ lib.optionals pythonSupport [
++    python3Packages.numpy
    ];
  
+   propagatedBuildInputs = [

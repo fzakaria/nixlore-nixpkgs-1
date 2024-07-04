@@ -1,46 +1,43 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] nixos/ibus: improve error message for non-engine packages
-Date: Thu, 04 Jul 2024 18:16:32 +0000
-Message-ID: <324629.patch.470ab4f97168@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] build(deps): bump korthout/backport-action from 2.5.0 to 3.0.2
+Date: Thu, 04 Jul 2024 18:16:33 +0000
+Message-ID: <324629.patch.833049f88244@nixpkgs.nixlore.dev>
 In-Reply-To: <324629@nixpkgs.nixlore.dev>
 References: <324629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324629/commits/470ab4f97168ce279cc898870b61753aa9cebb40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324629/commits/833049f8824491f3c7487515e7db08e4b2144314
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-when setting the option i18n.inputMethod.ibus.engines to a non-engine, like this:
-    i18n.inputMethod.ibus.engines = [ pkgs.sl ];
+Bumps [korthout/backport-action](https://github.com/korthout/backport-action) from 2.5.0 to 3.0.2.
+- [Release notes](https://github.com/korthout/backport-action/releases)
+- [Commits](https://github.com/korthout/backport-action/compare/ef20d86abccbac3ee3a73cb2efbdc06344c390e5...bd410d37cdcae80be6d969823ff5a225fe5c833f)
 
-the error message would be quite misleading:
-
-error: A definition for option `nodes.machine.i18n.inputMethod.ibus.engines."[definition 1-entry 1]"' is not of type `package'. Definition values:
-- In `makeTest parameters': <derivation sl-5.05>
-
-sl is rejected and yet it *is* a package.
-
-This change improves the error message to this:
-error: A definition for option `nodes.machine.i18n.inputMethod.ibus.engines."[definition 1-entry 1]"' is not of type `ibus-engine'. Definition values:
-- In `makeTest parameters': <derivation sl-5.05>
 ---
- nixos/modules/i18n/input-method/ibus.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+updated-dependencies:
+- dependency-name: korthout/backport-action
+  dependency-type: direct:production
+  update-type: version-update:semver-major
+...
 
-diff --git a/nixos/modules/i18n/input-method/ibus.nix b/nixos/modules/i18n/input-method/ibus.nix
-index c82f0099253b..c44c86823599 100644
---- a/nixos/modules/i18n/input-method/ibus.nix
-+++ b/nixos/modules/i18n/input-method/ibus.nix
-@@ -5,8 +5,9 @@ with lib;
- let
-   cfg = config.i18n.inputMethod.ibus;
-   ibusPackage = pkgs.ibus-with-plugins.override { plugins = cfg.engines; };
--  ibusEngine = types.package // {
-+  ibusEngine = lib.types.mkOptionType {
-     name  = "ibus-engine";
-+    inherit (lib.types.package) descriptionClass merge;
-     check = x: (lib.types.package.check x) && (attrByPath ["meta" "isIbusEngine"] false x);
-   };
- 
+Signed-off-by: dependabot[bot] <support@github.com>
+---
+ .github/workflows/backport.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
+index 188d2709740f..86f5ca3bb64b 100644
+--- a/.github/workflows/backport.yml
++++ b/.github/workflows/backport.yml
+@@ -24,7 +24,7 @@ jobs:
+         with:
+           ref: ${{ github.event.pull_request.head.sha }}
+       - name: Create backport PRs
+-        uses: korthout/backport-action@ef20d86abccbac3ee3a73cb2efbdc06344c390e5 # v2.5.0
++        uses: korthout/backport-action@bd410d37cdcae80be6d969823ff5a225fe5c833f # v3.0.2
+         with:
+           # Config README: https://github.com/korthout/backport-action#backport-action
+           copy_labels_pattern: 'severity:\ssecurity'

@@ -1,15 +1,20 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireviz: 0.3.2 -> 0.4
-Date: Thu, 04 Jul 2024 19:00:08 +0000
-Message-ID: <324184.merged.1720119608@nixpkgs.nixlore.dev>
-In-Reply-To: <324184@nixpkgs.nixlore.dev>
-References: <324184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] odin: dev-2024-06 -> dev-2024-07
+Date: Thu, 04 Jul 2024 19:06:20 +0000
+Message-ID: <324380.c2209469587@nixpkgs.nixlore.dev>
+In-Reply-To: <324380@nixpkgs.nixlore.dev>
+References: <324380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324184
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324380#issuecomment-2209469587
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78a93368744c9f3044e8436173c318faf32cdd60.
+Result of `nixpkgs-review pr 324380` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- odin
+- ols

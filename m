@@ -1,15 +1,36 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Alexandros Liarokapis" <liarokapis.v@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] Merge pull request #322985 from NixOS/backport-315684-to-release-24.05
-Date: Thu, 04 Jul 2024 13:34:12 +0000
-Message-ID: <324561.patch.f507f450a927@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] maintainers: add liarokapisv
+Date: Thu, 04 Jul 2024 13:34:13 +0000
+Message-ID: <324561.patch.efa938dacc15@nixpkgs.nixlore.dev>
 In-Reply-To: <324561@nixpkgs.nixlore.dev>
 References: <324561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324561/commits/f507f450a9270eccc0e3e4cceee828e4f39d6959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324561/commits/efa938dacc15396d78b41bcbb91b1a19d73bb7e3
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f507f450a9270eccc0e3e4cceee828e4f39d6959 is a merge and has no patch of its own.]
+(cherry picked from commit 4d58d59beb8636911088704d940dd2ca03c013f6)
+---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ad41ec4883ec..919d87fa37af 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11639,6 +11639,12 @@
+     githubId = 1769386;
+     name = "Liam Diprose";
+   };
++  liarokapisv = {
++    email = "liarokapis.v@gmail.com";
++    github = "liarokapisv";
++    githubId = 19633626;
++    name = "Alexandros Liarokapis";
++  };
+   liassica = {
+     email = "git-commit.jingle869@aleeas.com";
+     github = "Liassica";

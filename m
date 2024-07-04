@@ -1,25 +1,15 @@
-From: "jalil-salame" <jalil-salame@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mdbook: 0.4.37 -> 0.4.40
-Date: Thu, 04 Jul 2024 11:53:14 +0000
-Message-ID: <324432.rc1665598814@nixpkgs.nixlore.dev>
-In-Reply-To: <324432.rc1665592483@nixpkgs.nixlore.dev>
-References: <324432@nixpkgs.nixlore.dev> <324432.rc1665592483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n98-magerun: 2.3.0 -> 1.97.14
+Date: Thu, 04 Jul 2024 11:55:38 +0000
+Message-ID: <324533.closed.1720094138@nixpkgs.nixlore.dev>
+In-Reply-To: <324533@nixpkgs.nixlore.dev>
+References: <324533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324432#discussion_r1665598814
-X-GitHub-Login: jalil-salame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324533
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9744,7 +9744,7 @@ with pkgs;
->  
->    md2gemini = with python3.pkgs; toPythonApplication md2gemini;
->  
-> -  mdbook = callPackage ../tools/text/mdbook {
-> +  mdbook = callPackage ../by-name/md/mdbook/package.nix {
->      inherit (darwin.apple_sdk.frameworks) CoreServices;
->    };
-
-I gave it a try and it didn't work, but thinking about it i might've messed something up
+Closed without merging.

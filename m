@@ -1,49 +1,70 @@
-From: "bbenno" <bbenno@users.noreply.github.com>
+From: "Benno Bielmeier" <nix@bbenno.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] nixos/elasticsearch: refactoring
-Date: Thu, 04 Jul 2024 22:37:10 +0000
-Message-ID: <324692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nixos/elasticsearch: rename extraConf -> extraConfig
+Date: Thu, 04 Jul 2024 22:37:11 +0000
+Message-ID: <324692.patch.4e4d97efb16e@nixpkgs.nixlore.dev>
+In-Reply-To: <324692@nixpkgs.nixlore.dev>
+References: <324692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324692/commits/4e4d97efb16e63bd0395ad82a95c42f423952a23
 X-GitHub-Login: bbenno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Refactoring configurations options in `services.elasticsearch` to ensure consistency.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+`extraConfig` is by far more used and in none of the official
+doumentations is `extraConf` to be found.
 ---
+ nixos/doc/manual/release-notes/rl-2411.section.md |  2 ++
+ nixos/modules/services/search/elasticsearch.nix   | 11 +++++++++--
+ 2 files changed, 11 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324692
-base-commit: 015ea99aea473d55168dd21f69421df434efc64e
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index fadc14827a9f..d7bc95c6cea7 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -174,6 +174,8 @@
+ 
+ - The `services.patroni.raft` option has been removed, as Raft has been [deprecated by upstream since 3.0.0](https://github.com/patroni/patroni/blob/master/docs/releases.rst#version-300)
+ 
++- The `services.elasticsearch.extraConf` option has been renamed to `extraConfig` for consistency
++
+ ## Other Notable Changes {#sec-release-24.11-notable-changes}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+diff --git a/nixos/modules/services/search/elasticsearch.nix b/nixos/modules/services/search/elasticsearch.nix
+index db19e47493a6..ba77bb725479 100644
+--- a/nixos/modules/services/search/elasticsearch.nix
++++ b/nixos/modules/services/search/elasticsearch.nix
+@@ -16,7 +16,7 @@ let
+     http.port: ${toString cfg.port}
+     transport.port: ${toString cfg.tcp_port}
+ 
+-    ${cfg.extraConf}
++    ${cfg.extraConfig}
+   '';
+ 
+   configDir = cfg.dataDir + "/config";
+@@ -41,6 +41,13 @@ let
+ in
+ {
+ 
++  imports = [
++    (mkRenamedOptionModule
++      [ "services" "elasticsearch" "extraConf" ]
++      [ "services" "elasticsearch" "extraConfig" ]
++    )
++  ];
++
+   ###### interface
+ 
+   options.services.elasticsearch = {
+@@ -82,7 +89,7 @@ in
+       type = types.bool;
+     };
+ 
+-    extraConf = mkOption {
++    extraConfig = mkOption {
+       description = "Extra configuration for elasticsearch.";
+       default = "";
+       type = types.str;

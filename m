@@ -1,33 +1,36 @@
 From: "Reno Dakota" <170618376+paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/30] lomiri.lomiri: disable strict deps
-Date: Thu, 04 Jul 2024 12:09:48 +0000
-Message-ID: <324545.patch.9ff361bf1fd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/30] nextpnr: fix strict deps
+Date: Thu, 04 Jul 2024 12:09:49 +0000
+Message-ID: <324545.patch.4337744556b5@nixpkgs.nixlore.dev>
 In-Reply-To: <324545@nixpkgs.nixlore.dev>
 References: <324545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324545/commits/9ff361bf1fd7e5b276cadf9bd7e985a8a9a13b77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324545/commits/4337744556b5bc0bdb6044b4e2e2bf2eddf9cbb3
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-configure phase looks for executables to be used in the runtime which is
-not compatible with strictDeps.
+move python3 from buildInputs to nativeBuildInputs
 ---
- pkgs/desktops/lomiri/applications/lomiri/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/ne/nextpnr/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/lomiri/applications/lomiri/default.nix b/pkgs/desktops/lomiri/applications/lomiri/default.nix
-index 8d6b3884ad37..e34eaf265b78 100644
---- a/pkgs/desktops/lomiri/applications/lomiri/default.nix
-+++ b/pkgs/desktops/lomiri/applications/lomiri/default.nix
-@@ -155,8 +155,6 @@ stdenv.mkDerivation (finalAttrs: {
-     patchShebangs tests/whitespace/check_whitespace.py
-   '';
+diff --git a/pkgs/by-name/ne/nextpnr/package.nix b/pkgs/by-name/ne/nextpnr/package.nix
+index 49c86cfc2ab3..9b00d388b578 100644
+--- a/pkgs/by-name/ne/nextpnr/package.nix
++++ b/pkgs/by-name/ne/nextpnr/package.nix
+@@ -40,10 +40,10 @@ stdenv.mkDerivation rec {
+   sourceRoot = main_src.name;
  
--  strictDeps = true;
--
-   nativeBuildInputs = [
-     cmake
-     glib # populates GSETTINGS_SCHEMAS_PATH
+   nativeBuildInputs
+-     = [ cmake ]
++     = [ cmake python3 ]
+     ++ (lib.optional enableGui wrapQtAppsHook);
+   buildInputs
+-     = [ boostPython python3 eigen python3Packages.apycula ]
++     = [ boostPython eigen python3Packages.apycula ]
+     ++ (lib.optional enableGui qtbase)
+     ++ (lib.optional stdenv.cc.isClang llvmPackages.openmp);
+ 

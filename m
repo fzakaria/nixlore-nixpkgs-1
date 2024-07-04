@@ -1,29 +1,29 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gcal: set meta.mainProgram
-Date: Thu, 04 Jul 2024 13:58:55 +0000
-Message-ID: <324569.patch.cf417cc38f32@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] git-cola: set meta.mainProgram
+Date: Thu, 04 Jul 2024 13:58:56 +0000
+Message-ID: <324569.patch.b83ab59f0bd4@nixpkgs.nixlore.dev>
 In-Reply-To: <324569@nixpkgs.nixlore.dev>
 References: <324569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324569/commits/cf417cc38f323f79c9a47a23c74b50ffebfad252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324569/commits/b83ab59f0bd4164ef68b3ee774c664f6b41a3d92
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/gcal/default.nix | 1 +
+ pkgs/applications/version-management/git-cola/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/misc/gcal/default.nix b/pkgs/applications/misc/gcal/default.nix
-index a6b98ccccf08..8f345f39b534 100644
---- a/pkgs/applications/misc/gcal/default.nix
-+++ b/pkgs/applications/misc/gcal/default.nix
-@@ -34,5 +34,6 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.gpl3Plus;
-     platforms = lib.platforms.unix;
-     maintainers = [ lib.maintainers.romildo ];
-+    mainProgram = "gcal";
+diff --git a/pkgs/applications/version-management/git-cola/default.nix b/pkgs/applications/version-management/git-cola/default.nix
+index 870479f11f82..2bad97d7286c 100644
+--- a/pkgs/applications/version-management/git-cola/default.nix
++++ b/pkgs/applications/version-management/git-cola/default.nix
+@@ -64,5 +64,6 @@ python3Packages.buildPythonApplication rec {
+     description = "Sleek and powerful Git GUI";
+     license = licenses.gpl2;
+     maintainers = [ maintainers.bobvanderlinden ];
++    mainProgram = "git-cola";
    };
  }

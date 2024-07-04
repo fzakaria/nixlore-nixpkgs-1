@@ -1,13 +1,13 @@
-From: "NeverBehave" <NeverBehave@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ooklaserver: init at 2.11.1.2
-Date: Thu, 04 Jul 2024 00:20:16 +0000
-Message-ID: <324410.rc1664931215@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jul 2024 00:21:26 +0000
+Message-ID: <324410.rc1664931676@nixpkgs.nixlore.dev>
 In-Reply-To: <324410.rc1664907950@nixpkgs.nixlore.dev>
 References: <324410@nixpkgs.nixlore.dev> <324410.rc1664907950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324410#discussion_r1664931215
-X-GitHub-Login: NeverBehave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324410#discussion_r1664931676
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "i686-windows" = "OoklaServer-windows32.zip";
 > +    "x86_64-windows" = "OoklaServer-windows64.zip";
 
-I saw some code refer to `stdenv.isWindows` but it seems that does not exists. Any suggestion on alternative?
+There is `stdenv.hostPlatform.isWindows`, but `stdenv.hostPlatform.extensions.executable` is a better choice.

@@ -1,15 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `singularity` fails to run images
-Date: Wed, 03 Jul 2024 19:56:09 +0000
-Message-ID: <295809.closed.1720036569@nixpkgs.nixlore.dev>
-In-Reply-To: <295809@nixpkgs.nixlore.dev>
-References: <295809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "python312Packages.robomachine: normalize pname"
+Date: Thu, 04 Jul 2024 06:02:14 +0000
+Message-ID: <296048.closed.1720072934@nixpkgs.nixlore.dev>
+In-Reply-To: <296048@nixpkgs.nixlore.dev>
+References: <296048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295809
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296048
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

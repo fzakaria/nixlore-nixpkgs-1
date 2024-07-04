@@ -1,22 +1,27 @@
-From: "CyberShadow" <CyberShadow@users.noreply.github.com>
+From: "kini" <kini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ldc: split includes to separate output
-Date: Thu, 04 Jul 2024 07:11:31 +0000
-Message-ID: <324400.c2208272526@nixpkgs.nixlore.dev>
-In-Reply-To: <324400@nixpkgs.nixlore.dev>
-References: <324400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avdump3: init at 8293_stable
+Date: Thu, 04 Jul 2024 07:12:02 +0000
+Message-ID: <324183.rc1665238970@nixpkgs.nixlore.dev>
+In-Reply-To: <324183.rc1665232814@nixpkgs.nixlore.dev>
+References: <324183@nixpkgs.nixlore.dev> <324183.rc1665232814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324400#issuecomment-2208272526
-X-GitHub-Login: CyberShadow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324183#discussion_r1665238970
+X-GitHub-Login: kini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To clarify what's going on:
+> diff --git a/pkgs/by-name/av/avdump3/package.nix b/pkgs/by-name/av/avdump3/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  src = fetchzip {
+> +    url = "https://cdn.anidb.net/client/avdump3/avdump3_8293_stable.zip";
+> +    hash = "sha256-H9Sn3I4S9CmymKIMHVagDy+7svHs285S3EJgYQo+ks0=";
+> +    stripRoot = false;
+> +  };
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/share/${pname} $out/bin
 
-- Programs built by LDC have references to LDC, even without `-g` or `-shared`.
-- Without `-g` or `-shared`, these references are all to source files in Phobos. I think they're coming from `__FILE__` instances in exception constructor default arguments.
-- LDC itself (the compiler binaries) is big, but it is also pulling in LLVM, which is even bigger.
-- By moving the Phobos sources to a separate output (`include`), we can make it so that LDC-built programs only depend on those sources. Those sources in turn don't depend on anything, so we can avoid pulling in LLVM etc.
-- Nothing changes from LDC's perspective, other than that the Phobos sources are at a new location. The output containing the compiler binaries now also references the output containing the includes.
-- There is room for more improvements to do the same thing for `-shared` builds, if we can move the shared libraries to their own separate output as well. However, that one doesn't seem to be quite as simple as for `include`.
+Sure. I wasn't doing that for conciseness but for flexibility in case the derivation needed to be cloned with a different name or something (I've seen this happen with a few packages in the past I think). But that's premature optimization so I'll get rid of it as you suggest.

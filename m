@@ -1,13 +1,13 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.nireports: init at 23.2.1
-Date: Thu, 04 Jul 2024 02:48:23 +0000
-Message-ID: <317618.rc1665021729@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jul 2024 05:15:30 +0000
+Message-ID: <317618.rc1665134326@nixpkgs.nixlore.dev>
 In-Reply-To: <317618.rc1664983099@nixpkgs.nixlore.dev>
 References: <317618@nixpkgs.nixlore.dev> <317618.rc1664983099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317618#discussion_r1665021729
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317618#discussion_r1665134326
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
 > +
 
-Didn't work for me even rebasing on `master` and explicitly adding `setuptools-scm` to `build-system`:
-
-```
-LookupError: Error getting the version from source `vcs`: setuptools-scm was unable to detect version for /build/source.
- ...
-```
+I didn't notice that this package uses hatch-vsc.
+Thanks for trying.

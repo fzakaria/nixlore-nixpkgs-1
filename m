@@ -1,51 +1,78 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] python311Packages.devito: 4.8.9 -> 4.8.10
-Date: Thu, 04 Jul 2024 18:17:12 +0000
-Message-ID: <324629.patch.dd99a18bb975@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_045/100]_ocamlPackages.zarith:_1.13_=E2=86=92_1.14?=
+Date: Thu, 04 Jul 2024 18:17:13 +0000
+Message-ID: <324629.patch.563a6f804fbc@nixpkgs.nixlore.dev>
 In-Reply-To: <324629@nixpkgs.nixlore.dev>
 References: <324629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324629/commits/dd99a18bb975b42f470340c5b57ed071b45e72ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324629/commits/563a6f804fbc2367683803b55f8a8063e24c8299
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/devitocodes/devito/compare/refs/tags/v4.8.9...v4.8.10
-
-Changelog: https://github.com/devitocodes/devito/releases/tag/v4.8.10
 ---
- pkgs/development/python-modules/devito/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/ocaml-modules/zarith/default.nix | 14 +++++++++-----
+ pkgs/top-level/all-packages.nix                   |  4 +++-
+ 2 files changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/devito/default.nix b/pkgs/development/python-modules/devito/default.nix
-index 10f33e1155d3..492998653c3e 100644
---- a/pkgs/development/python-modules/devito/default.nix
-+++ b/pkgs/development/python-modules/devito/default.nix
-@@ -25,7 +25,7 @@
+diff --git a/pkgs/development/ocaml-modules/zarith/default.nix b/pkgs/development/ocaml-modules/zarith/default.nix
+index b260d946ce1e..c09b5a828f92 100644
+--- a/pkgs/development/ocaml-modules/zarith/default.nix
++++ b/pkgs/development/ocaml-modules/zarith/default.nix
+@@ -1,20 +1,24 @@
+ { lib, stdenv, fetchFromGitHub
+ , ocaml, findlib, pkg-config
+ , gmp
++, version ? if lib.versionAtLeast ocaml.version "4.08" then "1.14" else "1.13"
+ }:
  
- buildPythonPackage rec {
-   pname = "devito";
--  version = "4.8.9";
-+  version = "4.8.10";
-   format = "setuptools";
+ if lib.versionOlder ocaml.version "4.04"
+ then throw "zarith is not available for OCaml ${ocaml.version}"
+ else
  
-   disabled = pythonOlder "3.8";
-@@ -34,7 +34,7 @@ buildPythonPackage rec {
-     owner = "devitocodes";
-     repo = "devito";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-uCZBCq1Lzc2IwjvqAY+wZzyEOeYraegt0242aI5CPUI=";
-+    hash = "sha256-r3HsVZo+2WnjxIToGTOR/xp1l4G2a3+sHslBA8iEdSo=";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "ocaml${ocaml.version}-zarith";
+-  version = "1.13";
++  inherit version;
+   src = fetchFromGitHub {
+     owner = "ocaml";
+     repo = "Zarith";
+     rev = "release-${version}";
+-    sha256 = "sha256-CNVKoJeO3fsmWaV/dwnUA8lgI4ZlxR/LKCXpCXUrpSg=";
++    hash = {
++      "1.13" = "sha256-CNVKoJeO3fsmWaV/dwnUA8lgI4ZlxR/LKCXpCXUrpSg=";
++      "1.14" = "sha256-xUrBDr+M8uW2KOy7DZieO/vDgsSOnyBnpOzQDlXJ0oE=";
++    }."${finalAttrs.version}";
    };
  
-   pythonRemoveDeps = [
-@@ -46,7 +46,6 @@ buildPythonPackage rec {
+   nativeBuildInputs = [ pkg-config ocaml findlib ];
+@@ -31,9 +35,9 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Fast, arbitrary precision OCaml integers";
+     homepage    = "https://github.com/ocaml/Zarith";
+-    changelog   = "https://github.com/ocaml/Zarith/raw/${src.rev}/Changes";
++    changelog   = "https://github.com/ocaml/Zarith/raw/${finalAttrs.src.rev}/Changes";
+     license     = licenses.lgpl2;
+     inherit (ocaml.meta) platforms;
+     maintainers = with maintainers; [ thoughtpolice vbgl ];
+   };
+-}
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 046a6cb88624..3b7c468e3cfa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9529,7 +9529,9 @@ with pkgs;
+   last-resort = callPackage ../data/fonts/last-resort { };
  
-   pythonRelaxDeps = true;
- 
--
-   dependencies = [
-     anytree
-     cached-property
+   ligo =
+-    let ocaml_p = ocaml-ng.ocamlPackages_4_14; in
++    let ocaml_p = ocaml-ng.ocamlPackages_4_14.overrideScope (self: super: {
++      zarith = super.zarith.override { version = "1.13"; };
++    }); in
+     callPackage ../development/compilers/ligo {
+     coq = coq_8_13.override {
+       customOCamlPackages = ocaml_p;

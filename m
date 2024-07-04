@@ -1,40 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python312Packages.opower: 0.5.0 -> 0.5.2
-Date: Thu, 04 Jul 2024 18:17:22 +0000
-Message-ID: <324629.patch.7188fd1fa917@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python312Packages.pytest: remove optional nose dependency
+Date: Thu, 04 Jul 2024 18:17:23 +0000
+Message-ID: <324629.patch.d9779c5002db@nixpkgs.nixlore.dev>
 In-Reply-To: <324629@nixpkgs.nixlore.dev>
 References: <324629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324629/commits/7188fd1fa91787b0c9a271036b0e1ebed6a960d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324629/commits/d9779c5002dbd20b666683858119e608faefb632
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It was removed in the 8.1.0 release cycle.
 ---
- pkgs/development/python-modules/opower/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pytest/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/opower/default.nix b/pkgs/development/python-modules/opower/default.nix
-index 3aea4088e47a..e6cc3d7c814a 100644
---- a/pkgs/development/python-modules/opower/default.nix
-+++ b/pkgs/development/python-modules/opower/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
+index 558909a61d25..38675d502277 100644
+--- a/pkgs/development/python-modules/pytest/default.nix
++++ b/pkgs/development/python-modules/pytest/default.nix
+@@ -4,7 +4,6 @@
+   callPackage,
+   pythonOlder,
+   fetchPypi,
+-  fetchpatch2,
+   writeText,
  
- buildPythonPackage rec {
-   pname = "opower";
--  version = "0.5.0";
-+  version = "0.5.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "tronikos";
-     repo = "opower";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Rv5ttUUlBqa4yFEV5WWrZ+fhL/mrvjoYFsMN6xnFUhQ=";
-+    hash = "sha256-aK/zpeSe9GBONDbFqLF6ZGkBkhp2/GzH5gg3hfJcl/U=";
-   };
- 
-   build-system = [ setuptools ];
+   # build-system
+@@ -23,7 +22,6 @@
+   argcomplete,
+   hypothesis,
+   mock,
+-  nose,
+   pygments,
+   requests,
+   xmlschema,
+@@ -72,7 +70,6 @@ buildPythonPackage rec {
+       attrs
+       hypothesis
+       mock
+-      nose
+       pygments
+       requests
+       setuptools

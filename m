@@ -1,65 +1,77 @@
-From: "TRPB" <TRPB@users.noreply.github.com>
+From: "Tom Butler" <tom@r.je>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Set home directory parent tree permissions to 0755
-Date: Thu, 04 Jul 2024 17:02:23 +0000
-Message-ID: <324618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Set home directory parent tree permissions to 0755
+Date: Thu, 04 Jul 2024 17:02:24 +0000
+Message-ID: <324618.patch.e7ab222bf5fc@nixpkgs.nixlore.dev>
+In-Reply-To: <324618@nixpkgs.nixlore.dev>
+References: <324618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324618/commits/e7ab222bf5fc4990d13e3fb0f2e0836588b562bd
 X-GitHub-Login: TRPB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+When the user's home directory is created using `createHome` e.g.
 
-If the user's home directory is set using this code:
-```nix
-users.users.tom = {
-    home = "/users/tom";
+```
+users.users.alice = {
+    home = "/users/alice";
     createHome = true;
 };
 ```
-Then the directory structure gets created like this:
+
+The `/users` directory was created with the same permissions as `/users/alice`, `0700` by default.
+
+The parent directory `/users` permissions results in `createHome` creating a home directory that is inaccessible to the user:
+
 ```
-0700 root /users 
-0700 tom /users/tom
+$ su alice
+$ cd /user/alice
+cd: permission denied: /users/alice
 ```
-The issue is due to `make_path($u->{home}, { mode => oct($u->{homeMode}) })` and `homeMode` defaulting to `0700` causes `/users` to be inaccesble to the `tom` user. In this example `cd ~` (or `cd /users/tom)` gives `Permission denied`.
 
-While `0700` absolutely makes sense for the actual home directory and the default permission for `homeMode` it does not make sense to apply that mode to the parent folder. We should use `0755` which is the standard permission applied to directories like `/var`, `/etc`, `/usr`, `/dev` etc so that the user can view the contents and navigate into the directory.
-
-`homeMode` is still used two lines later to configure the actual home directory.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The underlying cause is `make_path($u->{home}, { mode => oct($u->{homeMode}) })` which sets, in the example above`, `/users` to `0700`. Instead it should be `0755` like other system directories `/var`, `/dev`, etc.
 ---
+ nixos/modules/config/update-users-groups.pl | 2 +-
+ nixos/tests/user-home-mode.nix              | 8 ++++++++
+ 2 files changed, 9 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324618
-base-commit: d85dd22b7076332bb5bf6c74af51cece577ba534
+diff --git a/nixos/modules/config/update-users-groups.pl b/nixos/modules/config/update-users-groups.pl
+index 7c6851473f42..f0b692a759d1 100644
+--- a/nixos/modules/config/update-users-groups.pl
++++ b/nixos/modules/config/update-users-groups.pl
+@@ -234,7 +234,7 @@ foreach my $u (@{$spec->{users}}) {
+ 
+     # Ensure home directory incl. ownership and permissions.
+     if ($u->{createHome} and !$is_dry) {
+-        make_path($u->{home}, { mode => oct($u->{homeMode}) }) if ! -e $u->{home};
++        make_path($u->{home}, { mode => 0755 }) if ! -e $u->{home};
+         chown $u->{uid}, $u->{gid}, $u->{home};
+         chmod oct($u->{homeMode}), $u->{home};
+     }
+diff --git a/nixos/tests/user-home-mode.nix b/nixos/tests/user-home-mode.nix
+index 070cb0b75cc9..2d6d1af3f391 100644
+--- a/nixos/tests/user-home-mode.nix
++++ b/nixos/tests/user-home-mode.nix
+@@ -12,6 +12,12 @@ import ./make-test-python.nix ({ lib, ... }: {
+       isNormalUser = true;
+       homeMode = "750";
+     };
++    users.users.carol = {
++      initialPassword = "pass3";
++      isNormalUser = true;
++      createHome = true;
++      home = "/users/carol";
++    };
+   };
+ 
+   testScript = ''
+@@ -23,5 +29,7 @@ import ./make-test-python.nix ({ lib, ... }: {
+     machine.send_chars("pass1\n")
+     machine.succeed('[ "$(stat -c %a /home/alice)" == "700" ]')
+     machine.succeed('[ "$(stat -c %a /home/bob)" == "750" ]')
++    machine.succeed('[ "$(stat -c %a /users)" == "755" ]')
++    machine.succeed('[ "$(stat -c %a /users/carol)" == "700" ]')
+   '';
+ })

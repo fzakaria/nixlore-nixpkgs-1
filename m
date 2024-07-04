@@ -1,15 +1,17 @@
-From: "steadygaze" <steadygaze@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pgx_ulid: init at 0.1.5
-Date: Wed, 03 Jul 2024 02:53:31 +0000
-Message-ID: <312398.c2204968930@nixpkgs.nixlore.dev>
-In-Reply-To: <312398@nixpkgs.nixlore.dev>
-References: <312398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libimagequant: 4.3.0 -> 4.3.1
+Date: Thu, 04 Jul 2024 09:51:26 +0000
+Message-ID: <312305.r2158512677@nixpkgs.nixlore.dev>
+In-Reply-To: <312305@nixpkgs.nixlore.dev>
+References: <312305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312398#issuecomment-2204968930
-X-GitHub-Login: steadygaze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312305#pullrequestreview-2158512677
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR seems stalled; is there anything I can do to help get it merged?
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

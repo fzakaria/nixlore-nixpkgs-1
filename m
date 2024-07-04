@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] flyctl: 0.2.72 -> 0.2.75
-Date: Thu, 04 Jul 2024 13:34:03 +0000
-Message-ID: <324561.patch.310d247a8db4@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] Merge pull request #321759 from getchoo/backport-317447-to-release-24.05
+Date: Thu, 04 Jul 2024 13:34:04 +0000
+Message-ID: <324561.patch.e615dda9f2e4@nixpkgs.nixlore.dev>
 In-Reply-To: <324561@nixpkgs.nixlore.dev>
 References: <324561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324561/commits/310d247a8db456902343d0a5e445ce645f9d99a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324561/commits/e615dda9f2e4acdce09010e91bd33d6df461cc4e
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ef3b725431fd14539f3095ceac7925b50dd150ef)
----
- pkgs/development/web/flyctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
-index e04421421180..47743d296e59 100644
---- a/pkgs/development/web/flyctl/default.nix
-+++ b/pkgs/development/web/flyctl/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.2.72";
-+  version = "0.2.75";
- 
-   src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
-     rev = "v${version}";
--    hash = "sha256-v2+xDeErVkgiGavPpBtKg7+BBhiKZdmbo2NIFL7iXvw=";
-+    hash = "sha256-7qJDlMy2LmrUMxeacH6n/JP8Zg4ln12iC1BGysejMws=";
-   };
- 
--  vendorHash = "sha256-iRZrjkWQxuUW/YM5TygFt+g8suM5iLGsWsCt4QQOX3M=";
-+  vendorHash = "sha256-RSLwEOtZsYfTgBdkZIxccxehz8lbozWJV5UdKiMeoLU=";
- 
-   subPackages = [ "." ];
- 
+[nixlore: commit e615dda9f2e4acdce09010e91bd33d6df461cc4e is a merge and has no patch of its own.]

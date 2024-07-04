@@ -1,90 +1,69 @@
-From: "Valentin Gagarin" <valentin.gagarin@tweag.io>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] nixVersions: bump patch releases
-Date: Thu, 04 Jul 2024 13:34:19 +0000
-Message-ID: <324561.patch.c03d3ce3c7af@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] nixVersions.git: 2.23.0 -> 2.23.1 (hashes)
+Date: Thu, 04 Jul 2024 13:34:20 +0000
+Message-ID: <324561.patch.f27c665c67a1@nixpkgs.nixlore.dev>
 In-Reply-To: <324561@nixpkgs.nixlore.dev>
 References: <324561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324561/commits/c03d3ce3c7afa63662300386770cd68a21366031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324561/commits/f27c665c67a1c08e0da061be8e1d65117f841d32
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 144ac0d7fc16609847d957d53a715d393caaeef2)
+`suffix`,`rev`, and `hash` weren't updated in the `version` update
 ---
- .../installer/tools/nix-fallback-paths.nix    | 10 ++++-----
- pkgs/tools/package-management/nix/default.nix | 22 +++++++++----------
- 2 files changed, 16 insertions(+), 16 deletions(-)
+ pkgs/tools/package-management/nix/common.nix  | 4 ++++
+ pkgs/tools/package-management/nix/default.nix | 6 +++---
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/installer/tools/nix-fallback-paths.nix b/nixos/modules/installer/tools/nix-fallback-paths.nix
-index 9669ec5e37f3..54d3a107d627 100644
---- a/nixos/modules/installer/tools/nix-fallback-paths.nix
-+++ b/nixos/modules/installer/tools/nix-fallback-paths.nix
-@@ -1,7 +1,7 @@
- {
--  x86_64-linux = "/nix/store/yrsmzlw2lgbknzwic1gy1gmv3l2w1ax8-nix-2.18.3";
--  i686-linux = "/nix/store/ds9381l9mlwfaclvqnkzn3jl4qb8m3y1-nix-2.18.3";
--  aarch64-linux = "/nix/store/hw1zny3f8520zyskmp1qaybv1ir5ilxh-nix-2.18.3";
--  x86_64-darwin = "/nix/store/z08yc4sl1fr65q53wz6pw30h67qafaln-nix-2.18.3";
--  aarch64-darwin = "/nix/store/p57m7m0wrz8sqxiwinzpwzqzak82zn75-nix-2.18.3";
-+  x86_64-linux = "/nix/store/1w4b47zhp33md29wjhgg549pc281vv02-nix-2.18.4";
-+  i686-linux = "/nix/store/hz02kn0ffn3wdi2xs7lndpr88v4v4fp2-nix-2.18.4";
-+  aarch64-linux = "/nix/store/90zwqa9z2fgldc7ki1p5gfvglchjh9r6-nix-2.18.4";
-+  x86_64-darwin = "/nix/store/bd1ix5mj9lj2yh7bqnmdjc24zlg5jivk-nix-2.18.4";
-+  aarch64-darwin = "/nix/store/5hvsmklhqiay5i4q5vdkg60p8qpc69rz-nix-2.18.4";
- }
+diff --git a/pkgs/tools/package-management/nix/common.nix b/pkgs/tools/package-management/nix/common.nix
+index 9005cd594dbe..8558fa6ad144 100644
+--- a/pkgs/tools/package-management/nix/common.nix
++++ b/pkgs/tools/package-management/nix/common.nix
+@@ -19,6 +19,7 @@ let
+   atLeast219 = lib.versionAtLeast version "2.19pre";
+   atLeast220 = lib.versionAtLeast version "2.20pre";
+   atLeast221 = lib.versionAtLeast version "2.21pre";
++  atLeast224 = lib.versionAtLeast version "2.24pre";
+   # Major.minor versions unaffected by CVE-2024-27297
+   unaffectedByFodSandboxEscape = [
+     "2.3"
+@@ -58,6 +59,7 @@ in
+ , libxml2
+ , libxslt
+ , lowdown
++, toml11
+ , man
+ , mdbook
+ , mdbook-linkcheck
+@@ -135,6 +137,8 @@ self = stdenv.mkDerivation {
+     lowdown
+   ] ++ lib.optionals atLeast220 [
+     libgit2
++  ] ++ lib.optionals (atLeast224 || lib.versionAtLeast version "pre20240626") [
++    toml11
+   ] ++ lib.optionals stdenv.isDarwin [
+     Security
+   ] ++ lib.optionals (stdenv.isx86_64) [
 diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index ea0423455ad7..8bd64bb638b5 100644
+index 8bd64bb638b5..0715d39dad4d 100644
 --- a/pkgs/tools/package-management/nix/default.nix
 +++ b/pkgs/tools/package-management/nix/default.nix
-@@ -147,37 +147,37 @@ in lib.makeExtensible (self: ({
-   };
- 
-   nix_2_18 = common {
--    version = "2.18.3";
--    hash = "sha256-430V4oN1Pid0h3J1yucrik6lbDh5D+pHI455bzLPEDY=";
-+    version = "2.18.4";
-+    hash = "sha256-tebjp83ABKrBW3d/6n/Irr1+xhtw8qIkqHZHJOoJaLk=";
-     self_attribute_name = "nix_2_18";
-   };
- 
-   nix_2_19 = common {
--    version = "2.19.4";
--    hash = "sha256-qXjyVmDm1SFWk1az3GWIsJ0fVG0nWet2FdldFOnUydI=";
-+    version = "2.19.5";
-+    hash = "sha256-n4efeDi8KtLgkAKl5kBQ4svmdxfnRp8KrSZGrlFsr/E=";
-     self_attribute_name = "nix_2_19";
-   };
- 
-   nix_2_20 = common {
--    version = "2.20.6";
--    hash = "sha256-BSl8Jijq1A4n1ToQy0t0jDJCXhJK+w1prL8QMHS5t54=";
-+    version = "2.20.7";
-+    hash = "sha256-hWElUtAHYbL/LjyW0Vovz9zJLhv5zC6/tDu8uPkbQqY=";
-     self_attribute_name = "nix_2_20";
-   };
- 
-   nix_2_21 = common {
--    version = "2.21.2";
--    hash = "sha256-ObaVDDPtnOeIE0t7m4OVk5G+OS6d9qYh+ktK67Fe/zE=";
-+    version = "2.21.3";
-+    hash = "sha256-oaRT9rGrYKxebZ6aiBFTx2OwcIDQthkzRdeez3EARH4=";
-     self_attribute_name = "nix_2_21";
-   };
- 
-   nix_2_22 = common {
--    version = "2.22.1";
--    hash = "sha256-5Q1WkpTWH7fkVfYhHDc5r0A+Vc+K5xB1UhzrLzBCrB8=";
-+    version = "2.22.2";
-+    hash = "sha256-/ABtOUnfN6od/MtLxO5cJX90Ags/vOBQav6MyhKy4r4=";
-     self_attribute_name = "nix_2_22";
-   };
+@@ -178,12 +178,12 @@ in lib.makeExtensible (self: ({
  
    git = common rec {
--    version = "2.23.0";
-+    version = "2.23.1";
-     suffix = "pre20240526_${lib.substring 0 8 src.rev}";
+     version = "2.23.1";
+-    suffix = "pre20240526_${lib.substring 0 8 src.rev}";
++    suffix = "pre20240627_${lib.substring 0 8 src.rev}";
      src = fetchFromGitHub {
        owner = "NixOS";
+       repo = "nix";
+-      rev = "7de033d63fbcf97aad164e131ae3a85e5dcebce7";
+-      hash = "sha256-LtsyUsVpr9sM0n1L7MeTw8/6wGtGeXFvKAbPR5lqN8Q=";
++      rev = "b44909ac2244bda4c387b9a17748e8a94ada9e78";
++      hash = "sha256-tS8i/fyi2DO5GM103b+G7K/XwFWhWvb2VDjqpLH5Kxc=";
+     };
+     self_attribute_name = "git";
+   };

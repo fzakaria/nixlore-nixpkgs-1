@@ -1,49 +1,68 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] kodi: fix build with Python 3.12
-Date: Thu, 04 Jul 2024 20:42:41 +0000
-Message-ID: <324669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kodi: fix build with Python 3.12
+Date: Thu, 04 Jul 2024 20:42:42 +0000
+Message-ID: <324669.patch.17d592a64fca@nixpkgs.nixlore.dev>
+In-Reply-To: <324669@nixpkgs.nixlore.dev>
+References: <324669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324669/commits/17d592a64fca24fd54c9612f64416195c368c53e
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I'm not a big fan of this but it works.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/kodi/no-python-lib.patch | 13 +++++++++++++
+ pkgs/applications/video/kodi/unwrapped.nix       |  7 ++++++-
+ 2 files changed, 19 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/video/kodi/no-python-lib.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324669
-base-commit: 3f2ede54b4fc8414f0ea4fbcb7d1999aadd90ccf
+diff --git a/pkgs/applications/video/kodi/no-python-lib.patch b/pkgs/applications/video/kodi/no-python-lib.patch
+new file mode 100644
+index 000000000000..d45e02dd1846
+--- /dev/null
++++ b/pkgs/applications/video/kodi/no-python-lib.patch
+@@ -0,0 +1,13 @@
++diff --git a/cmake/scripts/linux/Install.cmake b/cmake/scripts/linux/Install.cmake
++index 9c45c91774..763d6acab4 100644
++--- a/cmake/scripts/linux/Install.cmake
+++++ b/cmake/scripts/linux/Install.cmake
++@@ -199,8 +199,6 @@ install(FILES ${CMAKE_BINARY_DIR}/${CORE_BUILD_DIR}/scripts/${APP_NAME}Config.cm
++ 
++ if(ENABLE_EVENTCLIENTS)
++   find_package(PythonInterpreter REQUIRED)
++-  execute_process(COMMAND ${PYTHON_EXECUTABLE} -c "from distutils.sysconfig import get_python_lib; print(get_python_lib(prefix=''))"
++-                  OUTPUT_VARIABLE PYTHON_LIB_PATH OUTPUT_STRIP_TRAILING_WHITESPACE)
++   # Install kodi-eventclients-common BT python files
++   install(PROGRAMS ${CMAKE_SOURCE_DIR}/tools/EventClients/lib/python/bt/__init__.py
++                    ${CMAKE_SOURCE_DIR}/tools/EventClients/lib/python/bt/bt.py
+diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
+index e8e5b5844f1f..b3fd8d87881a 100644
+--- a/pkgs/applications/video/kodi/unwrapped.nix
++++ b/pkgs/applications/video/kodi/unwrapped.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub, fetchzip
++{ stdenv, lib, fetchFromGitHub, fetchzip, fetchpatch
+ , autoconf, automake, libtool, makeWrapper
+ , pkg-config, cmake, yasm, python3Packages
+ , libxcrypt, libgcrypt, libgpg-error, libunistring
+@@ -97,6 +97,10 @@ in stdenv.mkDerivation (finalAttrs: {
+       hash  = "sha256-xrFWqgwTkurEwt3/+/e4SCM6Uk9nxuW62SrCFWWqZO0=";
+     };
+ 
++    patches = [
++      ./no-python-lib.patch
++    ];
++
+     # make  derivations declared in the let binding available here, so
+     # they can be overridden
+     inherit libdvdcss libdvdnav libdvdread groovy
+@@ -189,6 +193,7 @@ in stdenv.mkDerivation (finalAttrs: {
+       "-DSWIG_EXECUTABLE=${buildPackages.swig}/bin/swig"
+       "-DFLATBUFFERS_FLATC_EXECUTABLE=${buildPackages.flatbuffers}/bin/flatc"
+       "-DPYTHON_EXECUTABLE=${buildPackages.python3Packages.python}/bin/python"
++      "-DPYTHON_LIB_PATH=${python3Packages.python.sitePackages}"
+       # When wrapped KODI_HOME will likely contain symlinks to static assets
+       # that Kodi's built in webserver will cautiously refuse to serve up
+       # (because their realpaths are outside of KODI_HOME and the other

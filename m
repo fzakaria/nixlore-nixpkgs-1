@@ -1,17 +1,27 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackfire: 2.28.6 -> 2.28.7
-Date: Thu, 04 Jul 2024 09:35:52 +0000
-Message-ID: <324501.r2158479800@nixpkgs.nixlore.dev>
-In-Reply-To: <324501@nixpkgs.nixlore.dev>
-References: <324501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] NOT FOR MERGE Ophcrack
+Date: Thu, 04 Jul 2024 09:40:10 +0000
+Message-ID: <324518.rc1665441103@nixpkgs.nixlore.dev>
+In-Reply-To: <324518.patch.34d99c679bbf@nixpkgs.nixlore.dev>
+References: <324518@nixpkgs.nixlore.dev> <324518.patch.34d99c679bbf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324501#pullrequestreview-2158479800
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324518#discussion_r1665441103
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/op/ophcrack/package.nix b/pkgs/by-name/op/ophcrack/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +        ]
+> +      else
+> +        [ "--disable-gui" ]
+> +    );
+> +
+> +  postinstall = lib.optional enableGui ''
+> +    wrapProgram $out/bin/ophcrack \
+> +      --prefix PATH : "${libsForQt5.qtbase}/bin"
 
-Reviewed-by: shyim <shyim@users.noreply.github.com>
+@Tochiaha can you explain why this is necessary ?

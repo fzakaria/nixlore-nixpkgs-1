@@ -1,49 +1,74 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_telegram-desktop:_use_finalAttrs_pattern_to_simplif?= =?utf-8?q?y_packaging_tdeskt=E2=80=A6?=
-Date: Thu, 04 Jul 2024 18:21:11 +0000
-Message-ID: <324630@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] telegram-desktop: use finalAttrs pattern to simplify packaging tdesktop forks
+Date: Thu, 04 Jul 2024 18:21:12 +0000
+Message-ID: <324630.patch.f037c473af82@nixpkgs.nixlore.dev>
+In-Reply-To: <324630@nixpkgs.nixlore.dev>
+References: <324630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324630/commits/f037c473af8268e5ef7696ee02d3248f0aa8f2eb
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…op forks
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../telegram/telegram-desktop/default.nix       | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324630
-base-commit: 0717ce75c4364b4549be3e5d99b7451c308924c4
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
+index b81582a65fd5..26a9813441b7 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
+@@ -59,16 +59,15 @@ let
+       cxxStandard = "20";
+     };
+   };
+-  mainProgram = if stdenv.isLinux then "telegram-desktop" else "Telegram";
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "telegram-desktop";
+   version = "5.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "telegramdesktop";
+     repo = "tdesktop";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+     hash = "sha256-rvd4Ei4MpWiilHCV291UrJkHaUcwth9AWc3PSqjj+EI=";
+   };
+@@ -200,19 +199,19 @@ stdenv.mkDerivation rec {
+ 
+   installPhase = lib.optionalString stdenv.isDarwin ''
+     mkdir -p $out/Applications
+-    cp -r ${mainProgram}.app $out/Applications
+-    ln -s $out/{Applications/${mainProgram}.app/Contents/MacOS,bin}
++    cp -r ${finalAttrs.meta.mainProgram}.app $out/Applications
++    ln -s $out/{Applications/${finalAttrs.meta.mainProgram}.app/Contents/MacOS,bin}
+   '';
+ 
+   postFixup = lib.optionalString stdenv.isLinux ''
+     # This is necessary to run Telegram in a pure environment.
+     # We also use gappsWrapperArgs from wrapGAppsHook.
+-    wrapProgram $out/bin/${mainProgram} \
++    wrapProgram $out/bin/${finalAttrs.meta.mainProgram} \
+       "''${gappsWrapperArgs[@]}" \
+       "''${qtWrapperArgs[@]}" \
+       --suffix PATH : ${lib.makeBinPath [ xdg-utils ]}
+   '' + lib.optionalString stdenv.isDarwin ''
+-    wrapQtApp $out/Applications/${mainProgram}.app/Contents/MacOS/${mainProgram}
++    wrapQtApp $out/Applications/${finalAttrs.meta.mainProgram}.app/Contents/MacOS/${finalAttrs.meta.mainProgram}
+   '';
+ 
+   passthru = {
+@@ -231,6 +230,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://desktop.telegram.org/";
+     changelog = "https://github.com/telegramdesktop/tdesktop/releases/tag/v${version}";
+     maintainers = with maintainers; [ nickcao ];
+-    inherit mainProgram;
++    mainProgram = if stdenv.hostPlatform.isLinux then "telegram-desktop" else "Telegram";
+   };
+-}
++})

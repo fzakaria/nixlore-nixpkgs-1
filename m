@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.05] {gcal,git-cola}: set meta.mainProgram
-Date: Thu, 04 Jul 2024 16:23:09 +0000
-Message-ID: <324607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {gcal,git-cola}: set meta.mainProgram
+Date: Thu, 04 Jul 2024 16:23:10 +0000
+Message-ID: <324569.c2209313996@nixpkgs.nixlore.dev>
+In-Reply-To: <324569@nixpkgs.nixlore.dev>
+References: <324569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324569#issuecomment-2209313996
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #324569.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324607
-base-commit: d0a1c51718f0df428b2b590aaf91bb3467a6ef88
+Successfully created backport PR for `release-24.05`:
+- #324607

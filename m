@@ -1,42 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasmer: 4.3.2 -> 4.3.3
-Date: Thu, 04 Jul 2024 16:19:07 +0000
-Message-ID: <324604.patch.c1ab863b2415@nixpkgs.nixlore.dev>
-In-Reply-To: <324604@nixpkgs.nixlore.dev>
-References: <324604@nixpkgs.nixlore.dev>
+Subject: Package request: reportbug
+Date: Thu, 04 Jul 2024 16:19:28 +0000
+Message-ID: <324605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324604/commits/c1ab863b2415311035ef2ad8c5fc44c7fe5b13e1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324605
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/wasmer/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/interpreters/wasmer/default.nix b/pkgs/development/interpreters/wasmer/default.nix
-index 4b855186bc31..b021c43ab9d7 100644
---- a/pkgs/development/interpreters/wasmer/default.nix
-+++ b/pkgs/development/interpreters/wasmer/default.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wasmer";
--  version = "4.3.2";
-+  version = "4.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "wasmerio";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-FxbODuIWGHdhGAt6EFDwrashmYFy+ldkfUucUkLzyms=";
-+    hash = "sha256-k0XyVdSbb0sP4CwU6q0yiY+Ki6don742hCmL0zaj1tQ=";
-   };
- 
--  cargoHash = "sha256-ZPYqMXzX7yMaNrFUKuvUPyfQovd/E5/3T3n535oD+Tw=";
-+  cargoHash = "sha256-5OxBrYCNBBr7d+wdnJma/RJ3P9vc+nRVrzFGu8UmPWc=";
- 
-   nativeBuildInputs = [
-     rustPlatform.bindgenHook
+Reporting bug tool for Debian
+
+**Metadata**
+
+* homepage URL: https://wiki.debian.org/reportbug
+* source URL: https://salsa.debian.org/reportbug-team/reportbug
+* license: custom ??
+
+> LICENSE = """\
+> Permission to use, copy, modify, and distribute this software and its
+> documentation for any purpose and without fee is hereby granted,
+> provided that the above copyright notice appears in all copies and that
+> both that copyright notice and this permission notice appear in
+> supporting documentation.
+>
+> I DISCLAIM ALL WARRANTIES WITH REGARD TO THIS SOFTWARE, INCLUDING ALL
+> IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS, IN NO EVENT SHALL I
+> BE LIABLE FOR ANY SPECIAL, INDIRECT OR CONSEQUENTIAL DAMAGES OR ANY
+> DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+> WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+> ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS
+> SOFTWARE."""
+>
+* platforms: unix, linux
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/324605

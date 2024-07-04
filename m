@@ -1,15 +1,26 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwipe: 0.34 -> 0.37; move to by-name
-Date: Thu, 04 Jul 2024 18:50:10 +0000
-Message-ID: <320026.merged.1720119010@nixpkgs.nixlore.dev>
-In-Reply-To: <320026@nixpkgs.nixlore.dev>
-References: <320026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] moonlight-qt: 5.0.1 -> 6.0.1, and other enhancements
+Date: Thu, 04 Jul 2024 19:49:27 +0000
+Message-ID: <319743.rc1666030807@nixpkgs.nixlore.dev>
+In-Reply-To: <319743.rc1639478743@nixpkgs.nixlore.dev>
+References: <319743@nixpkgs.nixlore.dev> <319743.rc1639478743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320026
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319743#discussion_r1666030807
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34556e5376cc6562d4b1d55f338c1e6a6110b253.
+> diff --git a/pkgs/by-name/mo/moonlight-qt/package.nix b/pkgs/by-name/mo/moonlight-qt/package.nix
+> @@ -0,0 +1,112 @@
+> +{
+> +  stdenv,
+> +  lib,
+> +  fetchFromGitHub,
+> +  fetchpatch,
+> +  darwin,
+> +  overrideSDK,
+> +  libsForQt5,
+
+That's an upstream issue most likely

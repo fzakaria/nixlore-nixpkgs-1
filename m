@@ -1,15 +1,15 @@
-From: "CUexter" <CUexter@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: .
-Date: Sat, 29 Jun 2024 14:40:40 +0000
-Message-ID: <277507.c2198216946@nixpkgs.nixlore.dev>
-In-Reply-To: <277507@nixpkgs.nixlore.dev>
-References: <277507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/monetdb, nixos/sks: remove primeos from maintainers
+Date: Thu, 04 Jul 2024 16:17:43 +0000
+Message-ID: <277366.merged.1720109863@nixpkgs.nixlore.dev>
+In-Reply-To: <277366@nixpkgs.nixlore.dev>
+References: <277366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277507#issuecomment-2198216946
-X-GitHub-Login: CUexter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277366
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i got the same error but i am using flakes
+Merged into master as 10cbea290552f490a610454a14754b55eadacbcb.

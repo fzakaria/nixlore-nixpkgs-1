@@ -1,62 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python311Packages.parsel: refactor
-Date: Thu, 04 Jul 2024 19:13:52 +0000
-Message-ID: <324644.patch.8575fbc2879e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python312Packages.lacuscore: 1.9.6 -> 1.10.0
+Date: Thu, 04 Jul 2024 19:13:53 +0000
+Message-ID: <324644.patch.3200f9fb0f3b@nixpkgs.nixlore.dev>
 In-Reply-To: <324644@nixpkgs.nixlore.dev>
 References: <324644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324644/commits/8575fbc2879eadaea900d4643221f1f6312b670a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324644/commits/3200f9fb0f3bbbde3ca13b07099965d5cc8216e9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- clean-up
----
- pkgs/development/python-modules/parsel/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+Diff: https://github.com/ail-project/LacusCore/compare/refs/tags/v1.9.6...v1.10.0
 
-diff --git a/pkgs/development/python-modules/parsel/default.nix b/pkgs/development/python-modules/parsel/default.nix
-index 457456c678bf..1c0f6a521ad8 100644
---- a/pkgs/development/python-modules/parsel/default.nix
-+++ b/pkgs/development/python-modules/parsel/default.nix
-@@ -9,13 +9,14 @@
-   psutil,
-   pytestCheckHook,
-   pythonOlder,
-+  setuptools,
-   w3lib,
- }:
+Changelog: https://github.com/ail-project/LacusCore/releases/tag/v1.10.0
+---
+ pkgs/development/python-modules/lacuscore/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/lacuscore/default.nix b/pkgs/development/python-modules/lacuscore/default.nix
+index cd18863618ad..2f5fbf4e6901 100644
+--- a/pkgs/development/python-modules/lacuscore/default.nix
++++ b/pkgs/development/python-modules/lacuscore/default.nix
+@@ -17,7 +17,7 @@
  
  buildPythonPackage rec {
-   pname = "parsel";
-   version = "1.9.1";
--  format = "setuptools";
-+  pyproject = true;
+   pname = "lacuscore";
+-  version = "1.9.6";
++  version = "1.10.0";
+   pyproject = true;
  
-   disabled = pythonOlder "3.7";
- 
-@@ -24,12 +25,9 @@ buildPythonPackage rec {
-     hash = "sha256-FOANwHcxyQMNtiDBlfyuiEtbSEjp+cUjxhGfcIzPqaw=";
+   disabled = pythonOlder "3.8";
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+     owner = "ail-project";
+     repo = "LacusCore";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-SCObCYcZ+aDzWOkE5tzkKMkgAP/h7HDNyHXMFmYjiHQ=";
++    hash = "sha256-hbMMKV/LJSfCgl293Tm4kkpwoYYpgydV/reri9ONj+4=";
    };
  
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace '"pytest-runner",' ""
--  '';
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     cssselect
-     jmespath
-     lxml
-@@ -47,6 +45,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python library to extract data from HTML and XML using XPath and CSS selectors";
-     homepage = "https://github.com/scrapy/parsel";
-+    changelog = "https://github.com/scrapy/parsel/blob/v${version}/NEWS";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ fab ];
-   };
+   pythonRelaxDeps = [

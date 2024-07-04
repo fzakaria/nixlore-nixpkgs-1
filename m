@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] unpackerr: 0.13.1 -> 0.14.0
-Date: Thu, 04 Jul 2024 18:16:59 +0000
-Message-ID: <324629.patch.e35afbca025d@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] python312Packages.pudb: 2024.1 -> 2024.1.1
+Date: Thu, 04 Jul 2024 18:17:00 +0000
+Message-ID: <324629.patch.267e9b0fa393@nixpkgs.nixlore.dev>
 In-Reply-To: <324629@nixpkgs.nixlore.dev>
 References: <324629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324629/commits/e35afbca025da5284d45ef48f4c4eb0b7b0055f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324629/commits/267e9b0fa393965ddede47b12bfda625770f2713
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/unpackerr/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pudb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/unpackerr/default.nix b/pkgs/servers/unpackerr/default.nix
-index eb945eb32795..5d0b90265deb 100644
---- a/pkgs/servers/unpackerr/default.nix
-+++ b/pkgs/servers/unpackerr/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/python-modules/pudb/default.nix b/pkgs/development/python-modules/pudb/default.nix
+index cfafbc0fb7a6..44ca0a695068 100644
+--- a/pkgs/development/python-modules/pudb/default.nix
++++ b/pkgs/development/python-modules/pudb/default.nix
+@@ -13,14 +13,14 @@
  
- buildGoModule rec {
-   pname = "unpackerr";
--  version = "0.13.1";
-+  version = "0.14.0";
+ buildPythonPackage rec {
+   pname = "pudb";
+-  version = "2024.1";
++  version = "2024.1.1";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "davidnewhall";
-     repo = "unpackerr";
-     rev = "v${version}";
--    sha256 = "sha256-K6ZDRDtxeqtjToElix1qVgclHaEeOY0W6hOwehFNIgo=";
-+    sha256 = "sha256-boDDxQVEUnPOt+ido8J1MvkVUrZRusdSORY0/mPfjDw=";
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-/J1ql2pZtZB2TIN57CAP7NR/qoQlm2Tv2M2GBmoK8zg=";
++    hash = "sha256-/19TleNqGaZfIvUi/WAn0no2q3g95FEbQckUhKthSXU=";
    };
  
--  vendorHash = "sha256-1OSZzs/hUvauRIE5lzlXPIS2EkHm4aNK1iddjKCb6zA=";
-+  vendorHash = "sha256-rxoAHcVxjKII945FQ4/HD3UjtZTwmlFx8zJx0Rfumu4=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ Cocoa WebKit ];
- 
+   propagatedBuildInputs = [

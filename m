@@ -1,19 +1,21 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove buffet
-Date: Thu, 04 Jul 2024 11:44:49 +0000
-Message-ID: <324536.r2158734830@nixpkgs.nixlore.dev>
-In-Reply-To: <324536@nixpkgs.nixlore.dev>
-References: <324536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mdbook: 0.4.37 -> 0.4.40
+Date: Thu, 04 Jul 2024 11:46:40 +0000
+Message-ID: <324432.r2158738078@nixpkgs.nixlore.dev>
+In-Reply-To: <324432@nixpkgs.nixlore.dev>
+References: <324432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324536#pullrequestreview-2158734830
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324432#pullrequestreview-2158738078
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks for contributions.
+LGTM.
 
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+I am not sure whether I want to run a nixpkgs-review, because it might be large :sweat_smile:
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

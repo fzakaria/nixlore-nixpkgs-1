@@ -1,33 +1,15 @@
-From: "Sean Behan" <codebam@riseup.net>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] linux_testing: 6.10-rc1 -> 6.10-rc2
-Date: Thu, 04 Jul 2024 13:33:46 +0000
-Message-ID: <324561.patch.93b59142fa90@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] Merge pull request #322920 from NixOS/backport-316766-to-release-24.05
+Date: Thu, 04 Jul 2024 13:33:47 +0000
+Message-ID: <324561.patch.c83451d8d443@nixpkgs.nixlore.dev>
 In-Reply-To: <324561@nixpkgs.nixlore.dev>
 References: <324561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324561/commits/93b59142fa902e4a0831b82ee4a4ada726c91726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324561/commits/c83451d8d443ead65b267b2800294a883f600ebe
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3655cb233f8982001c8bf0f78960a60321e7636b)
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 85161bb3b6bb..8a589db113e5 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -1,7 +1,7 @@
- {
-     "testing": {
--        "version": "6.10-rc1",
--        "hash": "sha256:006frl76cwi9a4mw7x6vsyazgrjfiz1gn4q4hvpykqql5mar3a05"
-+        "version": "6.10-rc2",
-+        "hash": "sha256:1c6ipsw7v1j849lmg4llfpm4j140kadi0i1w9fqb1rmfbp7vkp62"
-     },
-     "6.1": {
-         "version": "6.1.95",
+[nixlore: commit c83451d8d443ead65b267b2800294a883f600ebe is a merge and has no patch of its own.]

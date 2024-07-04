@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] gradle: add setup hook
-Date: Wed, 03 Jul 2024 11:59:42 +0000
-Message-ID: <272380.rc1664075387@nixpkgs.nixlore.dev>
-In-Reply-To: <272380.rc1663852473@nixpkgs.nixlore.dev>
-References: <272380@nixpkgs.nixlore.dev> <272380.rc1663852473@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jul 2024 08:46:55 +0000
+Message-ID: <272380.c2208439839@nixpkgs.nixlore.dev>
+In-Reply-To: <272380@nixpkgs.nixlore.dev>
+References: <272380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#discussion_r1664075387
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#issuecomment-2208439839
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/gradle/update-deps.nix b/pkgs/build-support/gradle/update-deps.nix
-> @@ -0,0 +1,152 @@
-> [...]
-> +# this is relevant for downstream users
-> +, bwrapFlags ? "--ro-bind \"$PWD\" \"$PWD\""
-> +# run before fetching the dependencies (in sandbox)
-> +, preBuild ? ""
-> +# the gradle commands for fetching the necessary dependencies
-> +, script ? "gradle nixDownloadDeps"
-> +# run after fetching the dependencies (in sandbox)
-> +, postBuild ? ""
+I don't really see any remaining issues with this PR. Everything builds on Linux and Darwin, the update scripts work, with the amount of time I've had I made sure the individual package diffs were as small as possible (to make it easier for maintainers to reason about the derivations) while removing as much maintainer overhead as possible.
 
-Maybe call it gradleUpdateCommands or Script or something to better indicate that it isn't run by the normal phases?
+The only thing I'm not sure about is the last commit in this PR (gradleUpdateScript phase), so I'd appreciate some opinions on it, and then this can be merged.

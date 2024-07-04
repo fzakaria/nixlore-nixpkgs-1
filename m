@@ -1,19 +1,27 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] maven: 3.9.6 -> 3.9.8
-Date: Thu, 04 Jul 2024 20:37:22 +0000
-Message-ID: <324437.r2159479495@nixpkgs.nixlore.dev>
-In-Reply-To: <324437@nixpkgs.nixlore.dev>
-References: <324437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] release-cuda: build with config.cudaSupport
+Date: Thu, 04 Jul 2024 21:15:26 +0000
+Message-ID: <324379.rc1666066867@nixpkgs.nixlore.dev>
+In-Reply-To: <324379.rc1664515003@nixpkgs.nixlore.dev>
+References: <324379@nixpkgs.nixlore.dev> <324379.rc1664515003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324437#pullrequestreview-2159479495
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324379#discussion_r1666066867
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/release-cuda.nix b/pkgs/top-level/release-cuda.nix
+> @@ -1,60 +1,41 @@
+> [...]
+> -  release-lib = import ./release-lib.nix {
+> -    inherit supportedSystems nixpkgsArgs;
+> +  release-lib = import ./release-lib.nix { inherit supportedSystems nixpkgsArgs; };
+> +
+> +  inherit (release-lib) mapTestOn packagePlatforms pkgs;
+> +
+> +  jobs = {
+> +    pkgs = mapTestOn (packagePlatforms pkgs);
 
-Diff looks good
-
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+Picked a smaller subset now

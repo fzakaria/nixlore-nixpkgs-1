@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lazarus-qt6: init at 3.4-0
-Date: Thu, 04 Jul 2024 17:49:53 +0000
-Message-ID: <324035.c2209403715@nixpkgs.nixlore.dev>
-In-Reply-To: <324035@nixpkgs.nixlore.dev>
-References: <324035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] darling-dmg: 1.0.4+git20200427 -> 1.0.4-unstable-2023-07-26
+Date: Thu, 04 Jul 2024 17:57:28 +0000
+Message-ID: <323877.c2209411322@nixpkgs.nixlore.dev>
+In-Reply-To: <323877@nixpkgs.nixlore.dev>
+References: <323877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324035#issuecomment-2209403715
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323877#issuecomment-2209411322
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently cudatext was using the moved library?
+Why does this package even depend on darling? I don't see it in the list of inputs. Can you please tell me how darling-dmg depends on darling?

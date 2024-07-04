@@ -1,71 +1,76 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python311Packages.pint: 0.24 -> 0.24.1
-Date: Thu, 04 Jul 2024 12:35:03 +0000
-Message-ID: <324550.patch.04b8f3b11c41@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python311Packages.pint-pandas: 0.4 -> 0.6
+Date: Thu, 04 Jul 2024 12:35:04 +0000
+Message-ID: <324550.patch.cd93ad9076a8@nixpkgs.nixlore.dev>
 In-Reply-To: <324550@nixpkgs.nixlore.dev>
 References: <324550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324550/commits/04b8f3b11c41b2e9af5be4610e40887359a8badf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324550/commits/cd93ad9076a881ad25db7e41da0aaab06d2a09d0
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hgrecco/pint/compare/refs/tags/0.24...0.24.1
-
-Changelog: https://github.com/hgrecco/pint/blob/0.24.1/CHANGES
+Diff: https://github.com/hgrecco/pint-pandas/compare/0.4...0.6
 ---
- .../python-modules/pint/default.nix            | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ .../python-modules/pint-pandas/default.nix    | 21 +++++++++++--------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pint/default.nix b/pkgs/development/python-modules/pint/default.nix
-index 178e738ed165..211027c8c4f6 100644
---- a/pkgs/development/python-modules/pint/default.nix
-+++ b/pkgs/development/python-modules/pint/default.nix
-@@ -25,24 +25,24 @@
+diff --git a/pkgs/development/python-modules/pint-pandas/default.nix b/pkgs/development/python-modules/pint-pandas/default.nix
+index 33a982ce11ec..3e7f18366266 100644
+--- a/pkgs/development/python-modules/pint-pandas/default.nix
++++ b/pkgs/development/python-modules/pint-pandas/default.nix
+@@ -3,6 +3,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  pythonOlder,
+   setuptools,
+   setuptools-scm,
+   wheel,
+@@ -13,34 +14,36 @@
  
  buildPythonPackage rec {
-   pname = "pint";
--  version = "0.24";
+   pname = "pint-pandas";
+-  version = "0.4";
 -  format = "pyproject";
-+  version = "0.24.1";
++  version = "0.6";
 +  pyproject = true;
- 
--  disabled = pythonOlder "3.6";
++
 +  disabled = pythonOlder "3.9";
  
    src = fetchFromGitHub {
      owner = "hgrecco";
-     repo = "pint";
-     rev = "refs/tags/${version}";
--    hash = "sha256-zMcLC3SSl/W7+xX4ah3ZV7fN/LIGJzatqH4MNK8/fec=";
-+    hash = "sha256-PQAQvjMi7pFgNhUbw20vc306aTyEbCQNHGef/pxxpXo=";
+     repo = "pint-pandas";
+-    rev = version;
+-    hash = "sha256-FuH6wksSCkkL2AyQN46hwTnfeAZFwkWRl6KEEhsxmUY=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-5/Qk6HZlfeKkfSqnVA8aADjJ99SUiurYCqSIUBPFIzc=";
    };
  
 -  nativeBuildInputs = [
 +  build-system = [
      setuptools
      setuptools-scm
+     wheel
    ];
  
 -  propagatedBuildInputs = [
 +  dependencies = [
-     appdirs
-     flexcache
-     flexparser
-@@ -67,12 +67,12 @@ buildPythonPackage rec {
-     export HOME=$(mktemp -d)
-   '';
+     pint
+     pandas
+   ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
  
 -  meta = with lib; {
 +  meta = {
-     changelog = "https://github.com/hgrecco/pint/blob/${version}/CHANGES";
-     description = "Physical quantities module";
-     mainProgram = "pint-convert";
+     broken = stdenv.isDarwin;
+     description = "Pandas support for pint";
 -    license = licenses.bsd3;
 +    license = lib.licenses.bsd3;
-     homepage = "https://github.com/hgrecco/pint/";
+     homepage = "https://github.com/hgrecco/pint-pandas";
 -    maintainers = with maintainers; [ doronbehar ];
 +    maintainers = with lib.maintainers; [ doronbehar ];
    };

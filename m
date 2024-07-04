@@ -1,27 +1,27 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] geoserver: add service
-Date: Thu, 04 Jul 2024 13:03:34 +0000
-Message-ID: <318188.rc1665684768@nixpkgs.nixlore.dev>
-In-Reply-To: <318188.rc1634751910@nixpkgs.nixlore.dev>
-References: <318188@nixpkgs.nixlore.dev> <318188.rc1634751910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clash-verge-rev: 1.6.6 -> 1.6.4, build from source
+Date: Thu, 04 Jul 2024 16:09:33 +0000
+Message-ID: <318525.rc1665887789@nixpkgs.nixlore.dev>
+In-Reply-To: <318525.rc1663614778@nixpkgs.nixlore.dev>
+References: <318525@nixpkgs.nixlore.dev> <318525.rc1663614778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318188#discussion_r1665684768
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318525#discussion_r1665887789
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/geoserver.nix b/nixos/modules/services/web-apps/geoserver.nix
-> @@ -0,0 +1,76 @@
+> diff --git a/pkgs/by-name/cl/clash-verge/package.nix b/pkgs/by-name/cl/clash-verge/package.nix
+> @@ -1,66 +1,114 @@
 > [...]
-> +      environment = {
-> +        GEOSERVER_HOME = "${cfg.package}/share/geoserver";
-> +        GEOSERVER_DATA_DIR = "${cfg.datadir}";
-> +        JAVA_OPTS = "${cfg.jvmOpts}";
-> +      };
-> +
-> +      serviceConfig = {
-> +        User = cfg.user;
+> -    maintainers = with maintainers; [ zendo ];
+> +  meta = {
+> +    description = "Clash Meta GUI based on Tauri, Continuation of Clash Verge";
+> +    homepage = "https://github.com/clash-verge-rev/clash-verge-rev";
+> +    license = lib.licenses.gpl3Plus;
+> +    platforms = lib.platforms.linux;
+>      mainProgram = "clash-verge";
+> +    maintainers = with lib.maintainers; [ zendo ];
 
-@rolfschr , are you still interested in finishing this PR ?
+done.

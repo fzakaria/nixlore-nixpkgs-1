@@ -1,46 +1,43 @@
-From: "networkException" <git@nwex.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] ungoogled-chromium: 126.0.6478.114-1 -> 126.0.6478.126-1
-Date: Thu, 04 Jul 2024 13:33:23 +0000
-Message-ID: <324561.patch.1171b70c292a@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] btcd: 0.24.0 -> 0.24.2
+Date: Thu, 04 Jul 2024 13:33:24 +0000
+Message-ID: <324561.patch.931bd70fb889@nixpkgs.nixlore.dev>
 In-Reply-To: <324561@nixpkgs.nixlore.dev>
 References: <324561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324561/commits/1171b70c292a6c3c84412bb4b9f720d80d1b9e31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324561/commits/931bd70fb88981e1b1677843cb6564539fd35e70
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2024/06/stable-channel-update-for-desktop_24.html
-
-This update includes 5 security fixes.
-
-CVEs:
-CVE-2024-6290 CVE-2024-6291 CVE-2024-6292 CVE-2024-6293
-
-(cherry picked from commit f424ca5c4fa297ba784f41ec8bd3ba63c3e61076)
+(cherry picked from commit c2114f74ccec7d633dbf664f6d50b0b3898764e4)
 ---
- .../networking/browsers/chromium/upstream-info.nix        | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/blockchains/btcd/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 54d4e2417f69..7a6ad1abca4d 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -27,11 +27,11 @@
-         version = "2024-05-13";
-       };
-       ungoogled-patches = {
--        hash = "sha256-lj/XYWkEo7M1i3D5e1MVXTXh02U55lNoo+sxKpu8FNc=";
--        rev = "126.0.6478.114-1";
-+        hash = "sha256-DLxtXcm4gPVzBeGxjD4harmdQWoH8LKn6GBlhtq/MVM=";
-+        rev = "126.0.6478.126-1";
-       };
-     };
--    hash = "sha256-sXP+/KXDoy3QnRoa9acGbsXKVCPspyNGtZTLMHBqxvw=";
--    version = "126.0.6478.114";
-+    hash = "sha256-Z0QeUG4ykNqdlxXYgLteJQ0jS8apC5kwW5hwlUnhod0=";
-+    version = "126.0.6478.126";
+diff --git a/pkgs/applications/blockchains/btcd/default.nix b/pkgs/applications/blockchains/btcd/default.nix
+index a5bdc2bb9846..39106e843d49 100644
+--- a/pkgs/applications/blockchains/btcd/default.nix
++++ b/pkgs/applications/blockchains/btcd/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "btcd";
+-  version = "0.24.0";
++  version = "0.24.2";
+ 
+   src = fetchFromGitHub {
+     owner = "btcsuite";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-TLnJZW2CkvAqPTnJKfBY41siHtdZ+HRABsc+4vnQ9/w=";
++    hash = "sha256-83eiVYXpyiGgLmYxj3rFk4CHG7F9UQ3vk1ZHm64Cm4A=";
    };
- }
+ 
+-  vendorHash = "sha256-quJEpSDltXhJcgI9H707p3HeLj1uuLzaMplT+YXzh/4=";
++  vendorHash = "sha256-ek+gaolwpwoEEWHKYpK2OxCpk/0vywF784J3CC0UCZ4=";
+ 
+   subPackages = [ "." "cmd/*" ];
+ 

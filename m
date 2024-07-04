@@ -1,19 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basedpyright: 1.13.1 -> 1.13.2
-Date: Thu, 04 Jul 2024 08:11:26 +0000
-Message-ID: <324504.c2208371520@nixpkgs.nixlore.dev>
-In-Reply-To: <324504@nixpkgs.nixlore.dev>
-References: <324504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-gtk: fix inconsistent theme name
+Date: Thu, 04 Jul 2024 08:13:23 +0000
+Message-ID: <324265.c2208374865@nixpkgs.nixlore.dev>
+In-Reply-To: <324265@nixpkgs.nixlore.dev>
+References: <324265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324504#issuecomment-2208371520
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324265#issuecomment-2208374865
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324504` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  1 package built:
-
-- basedpyright
+https://discourse.nixos.org/t/gtk-settings-suddenly-not-applying/47381/13

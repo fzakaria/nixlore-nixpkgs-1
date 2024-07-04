@@ -1,27 +1,17 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] niri: add updateScript
-Date: Thu, 04 Jul 2024 01:35:07 +0000
-Message-ID: <324401.rc1664968552@nixpkgs.nixlore.dev>
-In-Reply-To: <324401.rc1664866850@nixpkgs.nixlore.dev>
-References: <324401@nixpkgs.nixlore.dev> <324401.rc1664866850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] home-assistant: 2024.6.4 -> 2024.7.0
+Date: Thu, 04 Jul 2024 01:39:32 +0000
+Message-ID: <324398.c2207843166@nixpkgs.nixlore.dev>
+In-Reply-To: <324398@nixpkgs.nixlore.dev>
+References: <324398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324401#discussion_r1664968552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324398#issuecomment-2207843166
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/niri/package.nix b/pkgs/by-name/ni/niri/package.nix
-> @@ -76,6 +81,32 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> +      new_version="$'' + ''{new_version#v}"
-> +      popd
-> +      update-source-version \
-> +          "$UPDATE_NIX_ATTR_PATH" \
-> +          "$new_version"
-> +      cp "$tmpdir/Cargo.lock" ./pkgs/by-name/ni/niri/Cargo.lock
-> +    '';
-> +  });
+> I think hexa knows what he is doing in that case :)
 
-`nix-update-script` does not update `Cargo.lock` files. A copy of `Cargo.lock` is necessary as there is a git-versioned dependency.
+Just out of curiosity, can you explain why `staging-next` is the correct branch? I would have thought that since this triggers a mass rebuild and isn't designed to fix build errors in `staging-next`, it should go in `staging`. Is there something I'm not understanding / unaware of?

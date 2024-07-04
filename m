@@ -1,69 +1,81 @@
 From: "midchildan" <git@midchildan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] svox: extend target platform to unix
-Date: Thu, 04 Jul 2024 20:37:43 +0000
-Message-ID: <324666.patch.ca6ae0d5e7c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] speechd: extend target platform to unix
+Date: Thu, 04 Jul 2024 20:37:44 +0000
+Message-ID: <324666.patch.726828932a19@nixpkgs.nixlore.dev>
 In-Reply-To: <324666@nixpkgs.nixlore.dev>
 References: <324666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324666/commits/ca6ae0d5e7c09ca6b422ff74b1229cf62c1227c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324666/commits/726828932a19926609c92fc4c16cb19c0db2e2f1
 X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/svox/default.nix      |  4 +++-
- .../svox/fix-darwin-endian-h-include.patch    | 21 +++++++++++++++++++
- 2 files changed, 24 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/applications/audio/svox/fix-darwin-endian-h-include.patch
+ .../development/libraries/speechd/default.nix | 23 +++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/svox/default.nix b/pkgs/applications/audio/svox/default.nix
-index acd1de1a20c9..ed52e8caa7eb 100644
---- a/pkgs/applications/audio/svox/default.nix
-+++ b/pkgs/applications/audio/svox/default.nix
-@@ -12,6 +12,8 @@ stdenv.mkDerivation {
-     sha256 = "0k3m7vh1ak9gmxd83x29cvhzfkybgz5hnlhd9xj19l1bjyx84s8v";
-   };
- 
-+  patches = [ ./fix-darwin-endian-h-include.patch ];
+diff --git a/pkgs/development/libraries/speechd/default.nix b/pkgs/development/libraries/speechd/default.nix
+index b0472e1b004a..5b6d99f8608e 100644
+--- a/pkgs/development/libraries/speechd/default.nix
++++ b/pkgs/development/libraries/speechd/default.nix
+@@ -3,6 +3,8 @@
+ , substituteAll
+ , pkg-config
+ , fetchurl
++, fetchpatch
++, darwin
+ , python3Packages
+ , gettext
+ , itstool
+@@ -40,6 +42,20 @@ in stdenv.mkDerivation rec {
+       src = ./fix-paths.patch;
+       utillinux = util-linux;
+     })
 +
-   postPatch = ''
-     cd pico
-   '';
-@@ -23,7 +25,7 @@ stdenv.mkDerivation {
-   meta = with lib; {
-     description = "Text-to-speech engine";
-     homepage = "https://android.googlesource.com/platform/external/svox";
++    # Fix Darwin build
++    (fetchpatch {
++      url = "https://patch-diff.githubusercontent.com/raw/brailcom/speechd/pull/852.patch";
++      hash = "sha256-/+CTq96M4Qo35GRZUIoWmjjy0O/EiEhpp03YnhwDuO8=";
++    })
++    (fetchpatch {
++      url = "https://patch-diff.githubusercontent.com/raw/brailcom/speechd/pull/853.patch";
++      hash = "sha256-fWWE+j8ytgsH1/+0lQ9xoj2/eU9ak7/srHvSxdvZi1A=";
++    })
++    (fetchpatch {
++      url = "https://patch-diff.githubusercontent.com/raw/brailcom/speechd/pull/861.patch";
++      hash = "sha256-QzKw9+N0Na8rPoI0lqzLVI1/6tGO7SqNMIK4LvhWrjM=";
++    })
+   ] ++ lib.optionals (withEspeak && espeak.mbrolaSupport) [
+     # Replace FHS paths.
+     (substituteAll {
+@@ -64,8 +80,9 @@ in stdenv.mkDerivation rec {
+     libsndfile
+     libao
+     libpulseaudio
+-    alsa-lib
+     python
++  ] ++ lib.optionals withAlsa [
++    alsa-lib
+   ] ++ lib.optionals withEspeak [
+     espeak
+     sonic
+@@ -74,6 +91,8 @@ in stdenv.mkDerivation rec {
+     flite
+   ] ++ lib.optionals withPico [
+     svox
++  ] ++ lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.AudioUnit
+   ];
+ 
+   pythonPath = [
+@@ -118,7 +137,7 @@ in stdenv.mkDerivation rec {
+       berce
+       jtojnar
+     ];
 -    platforms = platforms.linux;
 +    platforms = platforms.unix;
-     license = licenses.asl20;
-     maintainers = with maintainers; [ abbradar ];
-     mainProgram = "pico2wave";
-diff --git a/pkgs/applications/audio/svox/fix-darwin-endian-h-include.patch b/pkgs/applications/audio/svox/fix-darwin-endian-h-include.patch
-new file mode 100644
-index 000000000000..1d40c119746a
---- /dev/null
-+++ b/pkgs/applications/audio/svox/fix-darwin-endian-h-include.patch
-@@ -0,0 +1,21 @@
-+diff --git a/pico/lib/picopltf.h b/pico/lib/picopltf.h
-+index e206b6a..8af8663 100644
-+--- a/pico/lib/picopltf.h
-++++ b/pico/lib/picopltf.h
-+@@ -66,7 +66,16 @@
-+ #define PICO_PLATFORM_STRING "UnknownPlatform"
-+ #endif
-+ 
-++#if defined(__FreeBSD__)
-++#define __BYTE_ORDER _BYTE_ORDER
-++#define __BIG_ENDIAN _BIG_ENDIAN
-++#include <sys/endian.h>
-++#elif (PICO_PLATFORM == PICO_MacOSX)
-++#include <machine/endian.h>
-++#else
-+ #include <endian.h>
-++#endif
-++
-+ #if __BYTE_ORDER == __BIG_ENDIAN
-+ #define PICO_ENDIANNESS ENDIANNESS_BIG
-+ #else
+     mainProgram = "speech-dispatcher";
+   };
+ }

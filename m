@@ -1,73 +1,58 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "NotAShelf" <raf@notashelf.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/roundcube: adjust maxAttachmentSize, clarify documentation
-Date: Thu, 04 Jul 2024 16:56:20 +0000
-Message-ID: <324617@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/roundcube: adjust maxAttachmentSize, clarify documentation
+Date: Thu, 04 Jul 2024 16:56:21 +0000
+Message-ID: <324617.patch.48d1d14633df@nixpkgs.nixlore.dev>
+In-Reply-To: <324617@nixpkgs.nixlore.dev>
+References: <324617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324617/commits/48d1d14633dfb23122cb5e6bdc8608c6edf769d5
 X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I've picked up #271968 as it seemed abandoned by the author after the latest review was left.
-
-Adjusts adjust `maxAttachmentSize` to add a `* 1.37` transformation and includes
-motivation for this change in the option documentation.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See
-  [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests)
-    (look inside
-    [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or
-    [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in
-    [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or
-    [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are
-    [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking)
-    to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using
-      `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all
-      changes have to be committed, also see
-      [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in
-      `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md)
-  (or backporting
-  [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md)
-  and
-  [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md)
-  Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or
-        breaking
-  - [x] (Module updates) Added a release notes entry if the change is
-        significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS
-        module
-- [x] Fits
-      [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/release-notes/rl-2411.section.md |  2 ++
+ nixos/modules/services/mail/roundcube.nix         | 12 ++++++++----
+ 2 files changed, 10 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324617
-base-commit: 225b5d75242add18ffaf67579acb6549510ca2f7
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index fadc14827a9f..ae410c54cbd3 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -174,6 +174,8 @@
+ 
+ - The `services.patroni.raft` option has been removed, as Raft has been [deprecated by upstream since 3.0.0](https://github.com/patroni/patroni/blob/master/docs/releases.rst#version-300)
+ 
++- `services.roundcube.maxAttachmentSize` will multiply the value set with `1.37` to offset overhead introduced by the base64 encoding applied to attachments.
++
+ ## Other Notable Changes {#sec-release-24.11-notable-changes}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+diff --git a/nixos/modules/services/mail/roundcube.nix b/nixos/modules/services/mail/roundcube.nix
+index 78f627d33e2d..2914877bdccd 100644
+--- a/nixos/modules/services/mail/roundcube.nix
++++ b/nixos/modules/services/mail/roundcube.nix
+@@ -93,13 +93,17 @@ in
+     maxAttachmentSize = mkOption {
+       type = types.int;
+       default = 18;
++      apply = configuredMaxAttachmentSize: "${toString (configuredMaxAttachmentSize * 1.37)}M";
+       description = ''
+         The maximum attachment size in MB.
+-
+-        Note: Since roundcube only uses 70% of max upload values configured in php
+-        30% is added automatically to [](#opt-services.roundcube.maxAttachmentSize).
++        [upstream issue comment]: https://github.com/roundcube/roundcubemail/issues/7979#issuecomment-808879209
++        ::: {.note}
++        Since there is some overhead in base64 encoding applied to attachments, + 37% will be added
++        to the value set in this option in order to offset the overhead. For example, setting
++        `maxAttachmentSize` to `100` would result in `137M` being the real value in the configuration.
++        See [upstream issue comment] for more details on the motivations behind this.
++        :::
+       '';
+-      apply = configuredMaxAttachmentSize: "${toString (configuredMaxAttachmentSize * 1.3)}M";
+     };
+ 
+     configureNginx = lib.mkOption {

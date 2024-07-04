@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] home-assistant: 2024.6.4 -> 2024.7.0
-Date: Thu, 04 Jul 2024 09:43:46 +0000
-Message-ID: <324398.c2208556985@nixpkgs.nixlore.dev>
-In-Reply-To: <324398@nixpkgs.nixlore.dev>
-References: <324398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vnote: 3.17.0 -> 3.18.0
+Date: Thu, 04 Jul 2024 09:47:57 +0000
+Message-ID: <324100.c2208565381@nixpkgs.nixlore.dev>
+In-Reply-To: <324100@nixpkgs.nixlore.dev>
+References: <324100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324398#issuecomment-2208556985
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324100#issuecomment-2208565381
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1218 rebuilds, 825 of which are tests, leaving 393 actual packages. I sent you a message on Matrix fwiw.
+CVE-2023-5701

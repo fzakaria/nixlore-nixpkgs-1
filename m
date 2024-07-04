@@ -1,68 +1,265 @@
-From: "K900" <me@0upti.me>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodi: fix build with Python 3.12
-Date: Thu, 04 Jul 2024 20:42:42 +0000
-Message-ID: <324669.patch.17d592a64fca@nixpkgs.nixlore.dev>
-In-Reply-To: <324669@nixpkgs.nixlore.dev>
-References: <324669@nixpkgs.nixlore.dev>
+Subject: Re: Unable to use fingerprint for reader `10a5:9800`
+Date: Thu, 04 Jul 2024 20:43:19 +0000
+Message-ID: <324624.c2209545879@nixpkgs.nixlore.dev>
+In-Reply-To: <324624@nixpkgs.nixlore.dev>
+References: <324624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324669/commits/17d592a64fca24fd54c9612f64416195c368c53e
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324624#issuecomment-2209545879
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/kodi/no-python-lib.patch | 13 +++++++++++++
- pkgs/applications/video/kodi/unwrapped.nix       |  7 ++++++-
- 2 files changed, 19 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/applications/video/kodi/no-python-lib.patch
+Hello I also have Lenovo E16
+Maybe you need add firmware section?
+  hardware.enableRedistributableFirmware = true;
+  hardware.enableAllFirmware = true;
+Here is my full config
+```
+{ config, pkgs, ... }:
 
-diff --git a/pkgs/applications/video/kodi/no-python-lib.patch b/pkgs/applications/video/kodi/no-python-lib.patch
-new file mode 100644
-index 000000000000..d45e02dd1846
---- /dev/null
-+++ b/pkgs/applications/video/kodi/no-python-lib.patch
-@@ -0,0 +1,13 @@
-+diff --git a/cmake/scripts/linux/Install.cmake b/cmake/scripts/linux/Install.cmake
-+index 9c45c91774..763d6acab4 100644
-+--- a/cmake/scripts/linux/Install.cmake
-++++ b/cmake/scripts/linux/Install.cmake
-+@@ -199,8 +199,6 @@ install(FILES ${CMAKE_BINARY_DIR}/${CORE_BUILD_DIR}/scripts/${APP_NAME}Config.cm
-+ 
-+ if(ENABLE_EVENTCLIENTS)
-+   find_package(PythonInterpreter REQUIRED)
-+-  execute_process(COMMAND ${PYTHON_EXECUTABLE} -c "from distutils.sysconfig import get_python_lib; print(get_python_lib(prefix=''))"
-+-                  OUTPUT_VARIABLE PYTHON_LIB_PATH OUTPUT_STRIP_TRAILING_WHITESPACE)
-+   # Install kodi-eventclients-common BT python files
-+   install(PROGRAMS ${CMAKE_SOURCE_DIR}/tools/EventClients/lib/python/bt/__init__.py
-+                    ${CMAKE_SOURCE_DIR}/tools/EventClients/lib/python/bt/bt.py
-diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
-index e8e5b5844f1f..b3fd8d87881a 100644
---- a/pkgs/applications/video/kodi/unwrapped.nix
-+++ b/pkgs/applications/video/kodi/unwrapped.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchFromGitHub, fetchzip
-+{ stdenv, lib, fetchFromGitHub, fetchzip, fetchpatch
- , autoconf, automake, libtool, makeWrapper
- , pkg-config, cmake, yasm, python3Packages
- , libxcrypt, libgcrypt, libgpg-error, libunistring
-@@ -97,6 +97,10 @@ in stdenv.mkDerivation (finalAttrs: {
-       hash  = "sha256-xrFWqgwTkurEwt3/+/e4SCM6Uk9nxuW62SrCFWWqZO0=";
-     };
- 
-+    patches = [
-+      ./no-python-lib.patch
-+    ];
-+
-     # make  derivations declared in the let binding available here, so
-     # they can be overridden
-     inherit libdvdcss libdvdnav libdvdread groovy
-@@ -189,6 +193,7 @@ in stdenv.mkDerivation (finalAttrs: {
-       "-DSWIG_EXECUTABLE=${buildPackages.swig}/bin/swig"
-       "-DFLATBUFFERS_FLATC_EXECUTABLE=${buildPackages.flatbuffers}/bin/flatc"
-       "-DPYTHON_EXECUTABLE=${buildPackages.python3Packages.python}/bin/python"
-+      "-DPYTHON_LIB_PATH=${python3Packages.python.sitePackages}"
-       # When wrapped KODI_HOME will likely contain symlinks to static assets
-       # that Kodi's built in webserver will cautiously refuse to serve up
-       # (because their realpaths are outside of KODI_HOME and the other
+{
+  # Hardware
+  imports =
+    [ 
+      ./hardware-configuration.nix
+      <home-manager/nixos>
+    ];
+
+  hardware.bluetooth.enable = false;
+  hardware.pulseaudio.enable = false;
+  hardware.enableRedistributableFirmware = true;
+  hardware.enableAllFirmware = true;
+
+  # System version
+  system.stateVersion = "24.11";
+  system.copySystemConfiguration = true;
+  system.autoUpgrade = {
+    enable = true;
+    flags = [ "--update-input" "nixpkgs" "-L" ];
+    dates = "02:00";
+    randomizedDelaySec = "45min";
+  };
+
+  # Bootloader with plymouth
+  boot = {
+    # Enable "Silent Boot"
+    consoleLogLevel = 0;
+    initrd.verbose = false;
+    initrd.systemd.enable = true;
+    kernelParams = [
+      "quiet"
+      "splash"
+      "boot.shell_on_fail"
+      "loglevel=3"
+      "rd.systemd.show_status=false"
+      "rd.udev.log_level=3"
+      "udev.log_priority=3"
+    ];
+    loader = {
+      timeout = 0;
+      systemd-boot.enable = true;
+      efi.canTouchEfiVariables = true;
+    };
+
+    # Hardening
+    kernel.sysctl = {
+      "kernel.exec-shield" = "2";
+      "fs.protected_hardlinks" = "1";
+      "fs.protected_symlinks" = "1";
+      "kernel.randomize_va_space" = "2";
+      "fs.file-max" = "65535";
+      "kernel.pid_max" = "65536";
+      "net.ipv4.ip_local_port_range" = "2000 65000";
+      "net.ipv4.tcp_rfc1337" = "1";
+      "net.ipv4.icmp_ignore_bogus_error_responses" = "1";
+      "net.ipv4.tcp_rmem" = "4096 87380 8388608";
+      "net.ipv4.tcp_wmem" = "4096 87380 8388608";
+      "net.core.netdev_max_backlog" = "5000";
+      "net.ipv4.tcp_window_scaling" = "1";
+      "net.ipv4.ip_forward" = "0";
+      "net.ipv4.conf.all.rp_filter" = "1";
+      "net.ipv4.conf.default.rp_filter" = "1";
+      "kernel.core_uses_pid" = "1";
+      "kernel.yama.ptrace_scope" = "2";
+      "net.ipv4.tcp_syncookies" = "1";
+      "net.ipv4.tcp_synack_retries" = "5";
+      "net.ipv4.conf.all.send_redirects" = "0";
+      "net.ipv4.conf.default.send_redirects" = "0";
+      "net.ipv4.conf.all.accept_redirects" = "0";
+      "net.ipv4.conf.all.secure_redirects" = "0";
+      "net.ipv4.conf.all.log_martians" = "1";
+      "net.ipv4.conf.default.accept_source_route" = "0";
+      "net.ipv4.conf.default.accept_redirects" = "0";
+      "net.ipv4.conf.default.secure_redirects" = "0";
+      "net.ipv4.icmp_echo_ignore_broadcasts" = "1";
+      "net.ipv6.conf.all.disable_ipv6" = "1";
+      "net.ipv6.conf.default.disable_ipv6" = "1";
+      "net.ipv6.conf.all.accept_ra" = "0";
+      "net.ipv6.conf.default.accept_ra" = "0";
+      "net.ipv4.tcp_sack" = "0";
+      "net.ipv4.tcp_dsack" = "0";
+      "net.ipv4.tcp_fack" = "0";
+      "vm.swappiness" = "0";
+      "vm.mmap_rnd_bits" = "32";
+      "vm.mmap_rnd_compat_bits" = "16";
+    };
+    plymouth = {
+      enable = true;
+      theme = "breeze";
+    };
+  };
+
+  virtualisation.libvirtd.enable = true;
+  virtualisation.libvirtd.qemu.package = pkgs.qemu_kvm;
+  virtualisation.libvirtd.qemu.runAsRoot = true;
+  virtualisation.libvirtd.qemu.swtpm.enable = true;
+  virtualisation.libvirtd.qemu.ovmf.enable = true;
+  virtualisation.libvirtd.qemu.ovmf.packages = [(pkgs.OVMF.override {
+    secureBoot = true;
+    tpmSupport = true;
+  }).fd];
+
+  networking.hostName = "87a9f8f3b6a231";
+  networking.networkmanager.enable = true;
+  networking.firewall.enable  = true;
+  networking.firewall.allowPing  = false;
+
+  time.timeZone = "Europe/Warsaw";
+
+  console.keyMap = "pl2";
+  i18n.defaultLocale = "en_GB.UTF-8";
+  i18n.extraLocaleSettings = {
+    LC_ADDRESS = "pl_PL.UTF-8";
+    LC_IDENTIFICATION = "pl_PL.UTF-8";
+    LC_MEASUREMENT = "pl_PL.UTF-8";
+    LC_MONETARY = "pl_PL.UTF-8";
+    LC_NAME = "pl_PL.UTF-8";
+    LC_NUMERIC = "pl_PL.UTF-8";
+    LC_PAPER = "pl_PL.UTF-8";
+    LC_TELEPHONE = "pl_PL.UTF-8";
+    LC_TIME = "pl_PL.UTF-8";
+  };
+
+  services.displayManager.autoLogin.enable = true;
+  services.displayManager.autoLogin.user = "nix";
+  services.gnome.core-utilities.enable = false;
+  services.pipewire.alsa.enable = true;
+  services.pipewire.alsa.support32Bit = true;
+  services.pipewire.enable = true;
+  services.pipewire.pulse.enable = true;
+  services.power-profiles-daemon.enable = true;
+  services.printing.enable = false;
+  services.thermald.enable = true;
+  services.xserver.desktopManager.gnome.enable = true;
+  services.xserver.desktopManager.xterm.enable = false;
+  services.xserver.displayManager.gdm.enable = true;
+  services.xserver.enable = true;
+  services.xserver.excludePackages = with pkgs; [ xterm ];
+  services.xserver.xkb.layout = "pl";
+  services.xserver.xkb.variant = "";
+  services.fprintd.enable = true;
+  services.fprintd.tod.enable = true;
+  services.fprintd.tod.driver = pkgs.libfprint-2-tod1-goodix-550a; # Goodix 550a driver (from Lenovo)
+
+  systemd.services."autovt@tty1".enable = false;
+  systemd.services."getty@tty1".enable = false;
+  systemd.services.fprintd = {
+    wantedBy = [ "multi-user.target" ];
+    serviceConfig.Type = "simple";
+  };
+
+  security.rtkit.enable = true;
+  # security.apparmor.enable = true;
+
+  users.users.nix = {
+    isNormalUser = true;
+    description = "admin";
+    extraGroups = [ "networkmanager" "wheel" "libvirtd" "docker" ];
+  };
+
+  home-manager.users.nix = { pkgs, ... }: {
+    home.stateVersion = "24.11";
+    home.packages = [ ];
+  };
+
+  nix.settings.experimental-features = "nix-command flakes";
+  nix.settings.auto-optimise-store = true;
+  
+  nix.optimise.automatic = true;
+  nix.optimise.dates = [ "20:00" ];
+
+  nix.gc.automatic = true;
+  nix.gc.dates = "weekly";
+  nix.gc.options = "--delete-older-than 7d";
+
+  programs.firefox.enable = true;
+  programs.neovim.enable = true;
+  programs.neovim.defaultEditor = true;
+  programs.dconf.enable = true;
+  programs.bash.promptInit = ''
+    PS1="[\u@\h:\w] "
+  '';
+
+  nixpkgs.config.allowUnfree = true;
+
+  # Problems with 'graphane-hardened' and "scudo" option any browser can't be initized
+  # environment.memoryAllocator.provider = "scudo";
+
+  environment.sessionVariables = {
+    CALIBRE_USE_SYSTEM_THEME = "true";
+    QT_STYLE_OVERRIDE = "adwaita";
+    QT_WAYLAND_DECORATION = "adwaita";
+    QT_QPA_PLATFORM = "wayland";
+  };
+
+  qt.enable = true;
+  qt.platformTheme = "gnome";
+  qt.style = "adwaita";
+  
+  environment.gnome.excludePackages = with pkgs; [
+    nixos-render-docs
+    gnome.yelp
+    gnome-tour
+    gnome-extension-manager
+    gnome-extensions-cli
+    gnome.gnome-backgrounds
+    xterm
+    nano
+    cups
+  ];
+
+  environment.systemPackages = with pkgs; [
+    gnome.nautilus
+    gnome-console
+    loupe
+    gnome.gnome-tweaks
+    gnome.gnome-themes-extra
+    gnome.gnome-calendar
+    gnomeExtensions.just-perfection
+    nixos-bgrt-plymouth
+    nix-bash-completions
+    bash-completion
+    keepassxc
+    cherrytree
+    ticktick
+    protonvpn-gui
+    ibm-plex
+    virt-manager
+    cloud-init
+    calibre
+    xorriso
+    usbutils
+    krita
+    evince
+    git
+    home-manager
+    qgnomeplatform
+  ];
+}
+```
+![Screenshot from 2024-07-04 22-42-41](https://github.com/NixOS/nixpkgs/assets/23100970/70aa8185-c99e-4a3e-b224-36f8c7535662)
+
+![Screenshot from 2024-07-04 22-43-08](https://github.com/NixOS/nixpkgs/assets/23100970/ebbb912b-8334-479c-a7bd-157f73cce214)

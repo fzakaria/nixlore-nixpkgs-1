@@ -1,13 +1,13 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/hysteria: init
-Date: Thu, 04 Jul 2024 10:16:49 +0000
-Message-ID: <307601.rc1665489447@nixpkgs.nixlore.dev>
-In-Reply-To: <307601.rc1665484410@nixpkgs.nixlore.dev>
-References: <307601@nixpkgs.nixlore.dev> <307601.rc1665484410@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jul 2024 13:32:00 +0000
+Message-ID: <307601.rc1665719640@nixpkgs.nixlore.dev>
+In-Reply-To: <307601.rc1665484055@nixpkgs.nixlore.dev>
+References: <307601@nixpkgs.nixlore.dev> <307601.rc1665484055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307601#discussion_r1665489447
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307601#discussion_r1665719640
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/networking/hysteria.nix b/nixos/modules/services/networking/hysteria.nix
 > @@ -0,0 +1,108 @@
 > [...]
-> +    assertions = [
-> +      {
-> +        assertion = cfg.configFile != null;
-> +        message = "A configuration file is required for Hysteria";
-> +      }
-> +    ];
+> +      ];
+> +      default = "server";
+> +      description = "Whether to use Hysteria as a client or a server.";
+> +    };
 > +
-> +    systemd.services."hysteria" = {
+> +    configFile = lib.mkOption {
+> +      default = null;
+> +      type = lib.types.nullOr lib.types.path;
 
-Will rebase together
+Could you please add settings besides configFile?

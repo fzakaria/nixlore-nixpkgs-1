@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "melvyn2" <melvyn2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] btop: 1.2.13 -> 1.3.0
-Date: Sun, 30 Jun 2024 20:44:28 +0000
-Message-ID: <290123.closed.1719780268@nixpkgs.nixlore.dev>
-In-Reply-To: <290123@nixpkgs.nixlore.dev>
-References: <290123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/seafile: add persistent user, configurable storage path, and gc service
+Date: Thu, 04 Jul 2024 06:25:17 +0000
+Message-ID: <290104.c2208207793@nixpkgs.nixlore.dev>
+In-Reply-To: <290104@nixpkgs.nixlore.dev>
+References: <290104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290123
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290104#issuecomment-2208207793
+X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing in favor of #318727

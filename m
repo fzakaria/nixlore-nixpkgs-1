@@ -1,23 +1,19 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "CyberShadow" <CyberShadow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php81Packages.phpstan: 1.11.5 -> 1.11.6
-Date: Thu, 04 Jul 2024 11:39:27 +0000
-Message-ID: <324535.r2158725108@nixpkgs.nixlore.dev>
-In-Reply-To: <324535@nixpkgs.nixlore.dev>
-References: <324535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ldc: split includes to separate output
+Date: Thu, 04 Jul 2024 11:39:44 +0000
+Message-ID: <324400.c2208756060@nixpkgs.nixlore.dev>
+In-Reply-To: <324400@nixpkgs.nixlore.dev>
+References: <324400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324535#pullrequestreview-2158725108
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324400#issuecomment-2208756060
+X-GitHub-Login: CyberShadow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks!
 
-Built locally:
-```
-/nix/store/yfhpp80krjvq3m87l92hd350qh1166fi-phpstan-1.11.6/bin/phpstan --version
-PHPStan - PHP Static Analysis Tool 1.11.6
-```
-
-Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
+Added two tweaks:
+1. Moved `.d` files into `include/d/` so as to not make a mess with `buildEnv` et al
+2. Added a test

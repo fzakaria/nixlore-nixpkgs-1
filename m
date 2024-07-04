@@ -1,18 +1,61 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nv-codec-headers: recreate under by-name
-Date: Thu, 04 Jul 2024 12:55:17 +0000
-Message-ID: <324199.c2208913397@nixpkgs.nixlore.dev>
-In-Reply-To: <324199@nixpkgs.nixlore.dev>
-References: <324199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pytest-examples: 0.0.10 -> 0.0.12
+Date: Thu, 04 Jul 2024 12:56:10 +0000
+Message-ID: <324548.c2208916561@nixpkgs.nixlore.dev>
+In-Reply-To: <324548@nixpkgs.nixlore.dev>
+References: <324548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324199#issuecomment-2208913397
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324548#issuecomment-2208916561
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Formatting? This is a whole new derivation written basically from scratch that does the same as the previous one.
-There is no `nixfmt` happening here.
+Result of `nixpkgs-review pr 324548` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Any "intermediate steps" would be broken by definition.
+  2 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+
+  38 packages built:
+
+- open-webui
+- open-webui.dist
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.instructor
+- python311Packages.instructor.dist
+- python311Packages.langchain
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.langchain
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- shell-gpt
+- shell-gpt.dist

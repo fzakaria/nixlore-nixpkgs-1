@@ -1,41 +1,31 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esphome: 2024.6.4 -> 2024.6.6
-Date: Thu, 04 Jul 2024 21:51:08 +0000
-Message-ID: <324681.patch.9dafb71293ff@nixpkgs.nixlore.dev>
-In-Reply-To: <324681@nixpkgs.nixlore.dev>
-References: <324681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages: move __attrsFailEvaluation to allow deeper inspection
+Date: Thu, 04 Jul 2024 21:51:23 +0000
+Message-ID: <324682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324681/commits/9dafb71293fffffb4d41a8f986cb1d2c81cb9d56
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324682
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/esphome/esphome/releases/tag/2024.6.5
-https://github.com/esphome/esphome/releases/tag/2024.6.6
----
- pkgs/tools/misc/esphome/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
-index ea6e7a3471d1..fb41ba8b9e1d 100644
---- a/pkgs/tools/misc/esphome/default.nix
-+++ b/pkgs/tools/misc/esphome/default.nix
-@@ -19,14 +19,14 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "esphome";
--  version = "2024.6.4";
-+  version = "2024.6.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-Wdq6sduIjvvLZAumYGmlm3QDaSKqmg/rssQNjdxQuaA=";
-+    hash = "sha256-/EGj6kEgUhQefdFz/IllKWeVGLhC3STiOOsy3Pq4pIM=";
-   };
- 
-   nativeBuildInputs = with python.pkgs; [
+- #324619
+
+The test (`nix-build pkgs/test/release/default.nix`) continues to pass.
+
+These lines were added in https://github.com/NixOS/nixpkgs/pull/269356.
+
+New derivations reported: https://gist.github.com/philiptaron/918e9ec33ec9e9eddf6c23639643dbb9
+
+## Things done
+
+- [x] Tested, as applicable:
+  - [x] `nix-build pkgs/test/release/default.nix`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324682
+base-commit: 528945994acf638d51faa2b906a4541ccabb9189

@@ -1,40 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python312Packages.geoalchemy2: 0.15.1 -> 0.15.2
-Date: Thu, 04 Jul 2024 18:17:10 +0000
-Message-ID: <324629.patch.0e083a337b38@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] python311Packages.numpyro: 0.15.0 -> 0.15.1
+Date: Thu, 04 Jul 2024 18:17:11 +0000
+Message-ID: <324629.patch.146d8a7c68dd@nixpkgs.nixlore.dev>
 In-Reply-To: <324629@nixpkgs.nixlore.dev>
 References: <324629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324629/commits/0e083a337b386b67fb75a108f6c55d6fffd0e2dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324629/commits/146d8a7c68ddd126911d12715e6b3ec17aa936f7
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/pyro-ppl/numpyro/releases/tag/0.15.1
 ---
- pkgs/development/python-modules/geoalchemy2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/numpyro/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/geoalchemy2/default.nix b/pkgs/development/python-modules/geoalchemy2/default.nix
-index 35969322e75e..bd3cd71bfa47 100644
---- a/pkgs/development/python-modules/geoalchemy2/default.nix
-+++ b/pkgs/development/python-modules/geoalchemy2/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/numpyro/default.nix b/pkgs/development/python-modules/numpyro/default.nix
+index b26e61b945ce..620152dcbfa7 100644
+--- a/pkgs/development/python-modules/numpyro/default.nix
++++ b/pkgs/development/python-modules/numpyro/default.nix
+@@ -17,14 +17,14 @@
  
  buildPythonPackage rec {
-   pname = "geoalchemy2";
--  version = "0.15.1";
-+  version = "0.15.2";
+   pname = "numpyro";
+-  version = "0.15.0";
++  version = "0.15.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "geoalchemy";
-     repo = "geoalchemy2";
-     rev = "refs/tags/${version}";
--    hash = "sha256-EMsaB6VDDDvXg9LKa9ms0+AfzX1rG+yeR898EK59DDs=";
-+    hash = "sha256-c5PvkQdfKajQha2nAtqYq7aHCgP/n41ekE04Rl2Pnr0=";
+   disabled = pythonOlder "3.9";
+ 
+   src = fetchPypi {
+     inherit version pname;
+-    hash = "sha256-4WyfR8wx4qollYSgtslEMSCB0zypJAYCJjKtWEsOYA0=";
++    hash = "sha256-HnX6sYRdEpbCMDXHsk1l/h60630ZwmED3SUioLA3wrU=";
    };
  
-   build-system = [
+   build-system = [ setuptools ];
+@@ -69,11 +69,11 @@ buildPythonPackage rec {
+   # TODO: remove when tensorflow-probability gets fixed.
+   disabledTestPaths = [ "test/test_distributions.py" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Library for probabilistic programming with NumPy";
+     homepage = "https://num.pyro.ai/";
+     changelog = "https://github.com/pyro-ppl/numpyro/releases/tag/${version}";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ fab ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ fab ];
+   };
+ }

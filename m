@@ -1,19 +1,72 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Properly build nixos-containers when nixpkgs.hostPlatform isn't set
-Date: Thu, 04 Jul 2024 16:13:42 +0000
-Message-ID: <272106.c2209298962@nixpkgs.nixlore.dev>
-In-Reply-To: <272106@nixpkgs.nixlore.dev>
-References: <272106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] gradle: add setup hook
+Date: Thu, 04 Jul 2024 20:21:15 +0000
+Message-ID: <272380.c2209529857@nixpkgs.nixlore.dev>
+In-Reply-To: <272380@nixpkgs.nixlore.dev>
+References: <272380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272106#issuecomment-2209298962
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#issuecomment-2209529857
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~This issue is caused by passing `pkgs` to nixosSystem, which breaks all `nixpkgs.*` options without error. Therefore this PR does would notsolve the issues stemming from this anti-pattern.~~
+Result of `nixpkgs-review pr 272380` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-~~The correct solution would be to officially discourage passing `pkgs` to `nixosSystem`.~~
+  1 package marked as broken and skipped:
 
-Edit: I was distracted by the `pkgs` passed to `nixosSystem` in the reproducible example. This PR fixes the issue.
+- scenic-view
+
+  8 packages failed to build:
+
+- armitage
+- corretto11
+- corretto17
+- corretto21
+- ghidra
+- ghidra-extensions.gnudisassembler
+- ghidra-extensions.machinelearning
+- ghidra-extensions.sleighdevtools
+
+  39 packages built:
+
+- apkleaks
+- apkleaks.dist
+- apksigcopier
+- apksigcopier.dist
+- apksigner
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- experienced-pixel-dungeon
+- fastddsgen
+- fdroidserver
+- fdroidserver.dist
+- gradle (gradle_8)
+- gradle-unwrapped
+- gradle_6
+- gradle_6-unwrapped
+- gradle_7
+- gradle_7-unwrapped
+- jadx
+- jd-gui
+- jextract
+- jextract-21
+- key
+- kotlin-language-server
+- ma1sd
+- mindustry-server
+- mitm-cache
+- mucommander
+- pdf-sign
+- pdfchain
+- pdftk
+- rat-king-adventure
+- rkpd2
+- shattered-pixel-dungeon
+- shorter-pixel-dungeon
+- signald
+- signaturepdf
+- stirling-pdf
+- summoning-pixel-dungeon

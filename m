@@ -1,17 +1,15 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] {gcal,git-cola}: set meta.mainProgram
-Date: Thu, 04 Jul 2024 14:18:22 +0000
-Message-ID: <324569.r2159043184@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jul 2024 14:19:02 +0000
+Message-ID: <324569.c2209111883@nixpkgs.nixlore.dev>
 In-Reply-To: <324569@nixpkgs.nixlore.dev>
 References: <324569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324569#pullrequestreview-2159043184
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324569#issuecomment-2209111883
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+Okay let's stop on that

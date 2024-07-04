@@ -1,17 +1,27 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scc: 3.3.4 -> 3.3.5
-Date: Thu, 04 Jul 2024 13:38:28 +0000
-Message-ID: <324236.r2158961298@nixpkgs.nixlore.dev>
-In-Reply-To: <324236@nixpkgs.nixlore.dev>
-References: <324236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cosmic-tasks: 0-unstable-2024-04-30 -> 0.1.0 + rename to tasks
+Date: Thu, 04 Jul 2024 13:39:12 +0000
+Message-ID: <324528.rc1665728624@nixpkgs.nixlore.dev>
+In-Reply-To: <324528.patch.b7aa573309f0@nixpkgs.nixlore.dev>
+References: <324528@nixpkgs.nixlore.dev> <324528.patch.b7aa573309f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324236#pullrequestreview-2158961298
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324528#discussion_r1665728624
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ta/tasks/package.nix b/pkgs/by-name/ta/tasks/package.nix
+> @@ -0,0 +1,111 @@
+> [...]
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "Simple task management application for the COSMIC desktop";
+> +    homepage = "https://github.com/edfloreshz/tasks";
+> +    license = licenses.gpl3Only;
+> +    maintainers = with maintainers; [ GaetanLepage ];
+> +    platforms = platforms.linux;
 
-Reviewed-by: uncenter <uncenter@users.noreply.github.com>
+What's missing for full darwin support?

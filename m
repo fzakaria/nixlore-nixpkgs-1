@@ -1,34 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] firefox: fetch signing key with curl
-Date: Thu, 04 Jul 2024 13:32:59 +0000
-Message-ID: <324561.patch.661d4cdf9b0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] firefox-unwrapped: 127.0.1 -> 127.0.2
+Date: Thu, 04 Jul 2024 13:33:00 +0000
+Message-ID: <324561.patch.6be2b4bdb942@nixpkgs.nixlore.dev>
 In-Reply-To: <324561@nixpkgs.nixlore.dev>
 References: <324561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324561/commits/661d4cdf9b0ea4e8f43d5af9f3d8c7441f9a564b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324561/commits/6be2b4bdb942de113df096b49bb0e9d52c29d2d8
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The hkp protocol keeps erroring out with "server indicated failure".
-
-(cherry picked from commit 29224f6778817f6dd9cb03fd04f02e37bbd8dbe1)
+https://www.mozilla.org/en-US/firefox/127.0.2/releasenotes/
+(cherry picked from commit 783f56274fca369c1455393d58690f9d2f106628)
 ---
- pkgs/applications/networking/browsers/firefox/update.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/update.nix b/pkgs/applications/networking/browsers/firefox/update.nix
-index 46e3a5cb4a95..95820bc406c4 100644
---- a/pkgs/applications/networking/browsers/firefox/update.nix
-+++ b/pkgs/applications/networking/browsers/firefox/update.nix
-@@ -22,7 +22,7 @@ writeScript "update-${attrPath}" ''
-   set -eux
-   HOME=`mktemp -d`
-   export GNUPGHOME=`mktemp -d`
--  gpg --receive-keys ADD7079479700DCADFDD5337E36D3B13F3D93274
-+  curl https://keys.openpgp.org/vks/v1/by-fingerprint/14F26682D0916CDD81E37B6D61B7B526D98F0353 | gpg --import -
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 2eecb368364c..a48dd918b310 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -3,10 +3,10 @@
+ {
+   firefox = buildMozillaMach rec {
+     pname = "firefox";
+-    version = "127.0.1";
++    version = "127.0.2";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "13df770a89b703033601cab56892a2fc62427521936b366893008e68cd1f48d7b18917a3cede23764d024208819037ad0d28c2d4b73b99fdc204cbd53bb1297e";
++      sha512 = "d5a959a032309b8a42690b7f5afd5110c2e6ca7de426e1529d50f59cf065e67623ed98bf3aab39ce4d345ccfad2a273b24ce4f87c7ba7e6eccf2e9dfe3008d8b";
+     };
  
-   url=${baseUrl}
- 
+     extraPatches = [

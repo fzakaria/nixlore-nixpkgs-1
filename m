@@ -1,50 +1,51 @@
-From: "Lin Jian" <me@linj.tech>
+From: "Thomas Gerbet" <thomas.gerbet@enalean.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] emacs.pkgs.org: stop applying a patch if not needed
-Date: Thu, 04 Jul 2024 13:33:30 +0000
-Message-ID: <324561.patch.335a2cfd1e43@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] pandoc: apply patch removing the usage of polyfill.io in the templates
+Date: Thu, 04 Jul 2024 13:33:31 +0000
+Message-ID: <324561.patch.89ad925e0530@nixpkgs.nixlore.dev>
 In-Reply-To: <324561@nixpkgs.nixlore.dev>
 References: <324561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324561/commits/335a2cfd1e43ec75f4a92cb2104d7b6da7ad8e7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324561/commits/89ad925e0530e93d235cbd3bcef5c8cad18745a6
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Org 9.7.5 has this patch.
+If you output HTML with MathJax content Pandoc might uses a JS library
+provided by cdn.polyfill.io which is now considered to be a bad actor.
 
-This fixes https://github.com/nix-community/emacs-overlay/issues/411.
+https://sansec.io/research/polyfill-supply-chain-attack
 
-(cherry picked from commit fdcd6eee1b01fadb5121f31b0d660cab6fe023a3)
+Pandoc does not use this domain in recent versions but upgrading it
+seems more complex right now especially if we consider backports to
+the stable releases.
+
+(cherry picked from commit 08c21134cdf4852f251a71bac0b859f9e3237ba2)
 ---
- .../editors/emacs/elisp-packages/elpa-devel-packages.nix        | 2 +-
- .../applications/editors/emacs/elisp-packages/elpa-packages.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ .../haskell-modules/configuration-common.nix         | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix
-index 9550969adbbe..192320fab674 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix
-@@ -66,7 +66,7 @@ self: let
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 69c47bc98703..98766bbb959d 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1930,7 +1930,17 @@ self: super: {
+   readline = appendPatch ./patches/readline-fix-for-cabal-3.patch super.readline;
  
-       org = super.org.overrideAttrs (old: {
-         dontUnpack = false;
--        patches = old.patches or [ ] ++ [
-+        patches = old.patches or [ ] ++ lib.optionals (lib.versionOlder old.version "9.7.5") [
-           # security fix backported from 9.7.5
-           (pkgs.fetchpatch {
-             url = "https://git.savannah.gnu.org/cgit/emacs/org-mode.git/patch/?id=f4cc61636947b5c2f0afc67174dd369fe3277aa8";
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
-index a3d729b636ee..3e8ab4625fec 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
-@@ -143,7 +143,7 @@ self: let
+   # https://github.com/jgm/pandoc/issues/9589
+-  pandoc = assert super.pandoc.version == "3.1.11.1"; dontCheck super.pandoc;
++  pandoc = assert super.pandoc.version == "3.1.11.1"; lib.pipe super.pandoc
++    [
++      dontCheck
++      (appendPatch
++        (pkgs.fetchpatch {
++          name = "drop-usage-known-bad-actor-cdn.patch";
++          url = "https://github.com/jgm/pandoc/commit/5877ec546df29115163b36de32837f5e08506092.patch";
++          hash = "sha256-2ffdL2dS/hHWBjJcIHbae5OdL/VKlHNKUMDHRy3hqvc=";
++        })
++      )
++    ];
  
-       org = super.org.overrideAttrs (old: {
-         dontUnpack = false;
--        patches = old.patches or [ ] ++ [
-+        patches = old.patches or [ ] ++ lib.optionals (lib.versionOlder old.version "9.7.5") [
-           # security fix backported from 9.7.5
-           (pkgs.fetchpatch {
-             url = "https://git.savannah.gnu.org/cgit/emacs/org-mode.git/patch/?id=f4cc61636947b5c2f0afc67174dd369fe3277aa8";
+   # 2020-12-06: Restrictive upper bounds w.r.t. pandoc-types (https://github.com/owickstrom/pandoc-include-code/issues/27)
+   pandoc-include-code = doJailbreak super.pandoc-include-code;

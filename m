@@ -1,44 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "dec05eba" <dec05eba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/31] python312Packages.dissect: support cobaltstrike is suspended
-Date: Thu, 04 Jul 2024 19:57:40 +0000
-Message-ID: <324656.patch.9dca7ee120c1@nixpkgs.nixlore.dev>
-In-Reply-To: <324656@nixpkgs.nixlore.dev>
-References: <324656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gpu-screen-recorder{,-gtk}: Update to unstable-2024-07-05 (+ systemd unit and capabilities)
+Date: Thu, 04 Jul 2024 19:58:47 +0000
+Message-ID: <324585.rc1666035141@nixpkgs.nixlore.dev>
+In-Reply-To: <324585.rc1665849474@nixpkgs.nixlore.dev>
+References: <324585@nixpkgs.nixlore.dev> <324585.rc1665849474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324656/commits/9dca7ee120c1ddfb2509002a3ca30f6b5f959b81
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324585#discussion_r1666035141
+X-GitHub-Login: dec05eba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dissect/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+> diff --git a/pkgs/applications/video/gpu-screen-recorder/default.nix b/pkgs/applications/video/gpu-screen-recorder/default.nix
+> @@ -37,16 +43,21 @@ stdenv.mkDerivation {
+> [...]
+> -    ./build.sh
+> -  '';
+> +  mesonFlags = [
+> +    # FIXME: systemd unit file gets installed to absolute path.
+> +    "-Dsystemd=false"
+> +
+> +    # FIXME: Capabilities can not be set if not running the build with root permissions.
+> +    "-Dcapabilities=false"
 
-diff --git a/pkgs/development/python-modules/dissect/default.nix b/pkgs/development/python-modules/dissect/default.nix
-index 900d8ab3a156..b14ad477132e 100644
---- a/pkgs/development/python-modules/dissect/default.nix
-+++ b/pkgs/development/python-modules/dissect/default.nix
-@@ -5,7 +5,6 @@
-   dissect-btrfs,
-   dissect-cim,
-   dissect-clfs,
--  dissect-cobaltstrike,
-   dissect-cstruct,
-   dissect-esedb,
-   dissect-etl,
-@@ -55,13 +54,11 @@ buildPythonPackage rec {
-     setuptools-scm
-   ];
- 
--
-   dependencies = [
-     dissect-archive
-     dissect-btrfs
-     dissect-cim
-     dissect-clfs
--    dissect-cobaltstrike
-     dissect-cstruct
-     dissect-esedb
-     dissect-etl
+In the case of nix it has to be done differently: https://github.com/NixOS/nixpkgs/issues/275481

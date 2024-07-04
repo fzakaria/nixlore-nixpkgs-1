@@ -1,15 +1,17 @@
-From: "peterbecich" <peterbecich@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.cabal_3_12_0_0: fix build
-Date: Thu, 04 Jul 2024 16:57:10 +0000
-Message-ID: <324492.c2209350125@nixpkgs.nixlore.dev>
-In-Reply-To: <324492@nixpkgs.nixlore.dev>
-References: <324492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [24.05] gitlab: 16.11.5 -> 17.1.1
+Date: Thu, 04 Jul 2024 16:58:49 +0000
+Message-ID: <324554.r2159270911@nixpkgs.nixlore.dev>
+In-Reply-To: <324554@nixpkgs.nixlore.dev>
+References: <324554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324492#issuecomment-2209350125
-X-GitHub-Login: peterbecich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324554#pullrequestreview-2159270911
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~There were no changes to that file needed~~. You're right, one minute.
+Approved.
+
+Reviewed-by: xanderio <xanderio@users.noreply.github.com>

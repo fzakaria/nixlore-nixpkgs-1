@@ -1,58 +1,39 @@
-From: "Yaya" <github@uwu.is>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] [24.05] gitlab-runner: 16.11.1 -> 17.1.0 (#321783)
-Date: Thu, 04 Jul 2024 13:32:45 +0000
-Message-ID: <324561.patch.4b6d5338622a@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] koboldcpp: 1.67 -> 1.68
+Date: Thu, 04 Jul 2024 13:32:46 +0000
+Message-ID: <324561.patch.aac07612df7c@nixpkgs.nixlore.dev>
 In-Reply-To: <324561@nixpkgs.nixlore.dev>
 References: <324561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324561/commits/4b6d5338622ae23cd2603cd6e58af266dbdfd6e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324561/commits/aac07612df7c8121b8b4df165700b9a6837cfc62
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* gitlab-runner: 16.11.1 -> 17.0.0 (#312369)
-
-(cherry picked from commit 3a43ca158984506bcb44b70141734ffd1511facf)
-
-* gitlab-runner: 17.0.0 -> 17.1.0
-
-(cherry picked from commit 234181f73713ba3373a22d19982935bbe5e69966)
-
----------
-
-Co-authored-by: R. RyanTM <ryantm-bot@ryantm.com>
+(cherry picked from commit 421a15f6e031f4ddaf9120efcc1783c63427e046)
 ---
- .../tools/continuous-integration/gitlab-runner/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ko/koboldcpp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-index 1c6cfdc5090e..6f6a8fd68259 100644
---- a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-+++ b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-@@ -1,7 +1,7 @@
- { lib, buildGoModule, fetchFromGitLab, bash }:
- 
- let
--  version = "16.11.1";
-+  version = "17.1.0";
+diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
+index cb973f0b2325..4b22ca58e5ae 100644
+--- a/pkgs/by-name/ko/koboldcpp/package.nix
++++ b/pkgs/by-name/ko/koboldcpp/package.nix
+@@ -43,13 +43,13 @@ let
  in
- buildGoModule rec {
-   inherit version;
-@@ -17,13 +17,13 @@ buildGoModule rec {
-   # For patchShebangs
-   buildInputs = [ bash ];
+ effectiveStdenv.mkDerivation (finalAttrs: {
+   pname = "koboldcpp";
+-  version = "1.67";
++  version = "1.68";
  
--  vendorHash = "sha256-ms93Ea2Un/F9TDmNttSxi/CtZGsOnmptCf/hjtgCMB0=";
-+  vendorHash = "sha256-Rk5/h8wqVwGzovtAjjNkvexG71Dj36mFxU8OsLJzpUo=";
- 
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "gitlab-runner";
-     rev = "v${version}";
--    sha256 = "sha256-ISL11AvKIy/tW/3MhVZ2/XT5RcaYj+x9rHKWAB/9TdU=";
-+    sha256 = "sha256-mRL62PIAkPK0aLA7uYpGlUvaJfbD354RDOD4P8MLzx8=";
+   src = fetchFromGitHub {
+     owner = "LostRuins";
+     repo = "koboldcpp";
+     rev = "refs/tags/v${finalAttrs.version}";
+-    sha256 = "sha256-FqByklvPPwTGPM1r10Ktv3uMnyyiqZ8z/h0m28wVv68=";
++    sha256 = "sha256-zqRlQ8HgT4fmGHD6uxxa2duZrx9Vhxd+gm1XQ7w9ay0=";
    };
  
-   patches = [
+   enableParallelBuilding = true;

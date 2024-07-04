@@ -1,13 +1,13 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/monado: install monado-vulkan-layers
-Date: Wed, 03 Jul 2024 15:09:52 +0000
-Message-ID: <301044.rc1664360432@nixpkgs.nixlore.dev>
-In-Reply-To: <301044.patch.0642aa2f5374@nixpkgs.nixlore.dev>
-References: <301044@nixpkgs.nixlore.dev> <301044.patch.0642aa2f5374@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jul 2024 12:36:53 +0000
+Message-ID: <301044.rc1665651622@nixpkgs.nixlore.dev>
+In-Reply-To: <301044.rc1664360432@nixpkgs.nixlore.dev>
+References: <301044@nixpkgs.nixlore.dev> <301044.rc1664360432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301044#discussion_r1664360432
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301044#discussion_r1665651622
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    hardwarePackage = mkPackageOption pkgs "xr-hardware" {};
 
-Should we allow users to set `null` to disable either of these?
+I don't really think there is much of a point to this. If someone really wants to "debloat" their systems, they could set these to an empty derivation.

@@ -1,27 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gnome-clocks: add missing gstreamer dependency
-Date: Thu, 04 Jul 2024 11:02:12 +0000
-Message-ID: <324495.rc1665543146@nixpkgs.nixlore.dev>
-In-Reply-To: <324495.rc1665306046@nixpkgs.nixlore.dev>
-References: <324495@nixpkgs.nixlore.dev> <324495.rc1665306046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] maintainers: remove bb010g
+Date: Thu, 04 Jul 2024 11:06:46 +0000
+Message-ID: <324521.merged.1720091206@nixpkgs.nixlore.dev>
+In-Reply-To: <324521@nixpkgs.nixlore.dev>
+References: <324521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324495#discussion_r1665543146
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324521
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/apps/gnome-clocks/default.nix b/pkgs/desktops/gnome/apps/gnome-clocks/default.nix
-> @@ -1,34 +1,36 @@
-> [...]
-> +  wrapGAppsHook4,
-> +  itstool,
-> +  desktop-file-utils,
-> +  vala,
-> +  libxml2,
-> +  gtk4,
-> +  glib,
-> +  sound-theme-freedesktop,
-
-Looks like there is [`xdg.sounds.enable`](https://search.nixos.org/options?channel=unstable&show=xdg.sounds.enable&from=0&size=50&sort=relevance&type=packages&query=sound), enabled by default. So let's remove this?
+Merged into master as f33fb076cd8014a0d349d1956938dbd9683ac695.

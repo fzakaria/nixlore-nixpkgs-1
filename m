@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] okolors: 0.7.0 -> 0.8.0
-Date: Thu, 04 Jul 2024 04:09:16 +0000
-Message-ID: <324473.patch.56d9a722c8c3@nixpkgs.nixlore.dev>
-In-Reply-To: <324473@nixpkgs.nixlore.dev>
-References: <324473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.xnu: use unwrapped clang for MIGCC
+Date: Thu, 04 Jul 2024 04:11:45 +0000
+Message-ID: <324440.c2208086127@nixpkgs.nixlore.dev>
+In-Reply-To: <324440@nixpkgs.nixlore.dev>
+References: <324440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324473/commits/56d9a722c8c31df6f5b5601b2d9d097ef6856cae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324440#issuecomment-2208086127
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ok/okolors/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+[xnu headers built fine on aarch64](https://logs.ofborg.org/?attempt_id=4e749675-f6a0-42e3-bed9-f1252b78982a&key=nixos%2Fnixpkgs.324440)
 
-diff --git a/pkgs/by-name/ok/okolors/package.nix b/pkgs/by-name/ok/okolors/package.nix
-index f3b35e2bc160..411021f9593e 100644
---- a/pkgs/by-name/ok/okolors/package.nix
-+++ b/pkgs/by-name/ok/okolors/package.nix
-@@ -5,16 +5,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "okolors";
--  version = "0.7.0";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "Ivordir";
-     repo = "Okolors";
-     rev = "v${version}";
--    sha256 = "sha256-xroiiDTm3B2sVC1sO7oe3deqh+j3URmiy/ctwqrvvkI=";
-+    sha256 = "sha256-U7rLynXZGHCeZjaXoXx2IRDgUFv7zOKfb4BPgDROzBc=";
-   };
- 
--  cargoHash = "sha256-Ru7VZM+vLGkYeLqWilQvpWUnbNZqkJHn1D/Vo/KUmRk=";
-+  cargoHash = "sha256-xRCxpmIocvkg1ErYVqBLHb/jXV2eWeWHg4IO/QsnnF0=";
- 
-   meta = with lib; {
-     description = "Generate a color palette from an image using k-means clustering in the Oklab color space";
+moving to staging.

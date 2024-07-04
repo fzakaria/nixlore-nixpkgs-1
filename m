@@ -1,55 +1,49 @@
-From: "nbdd0121" <nbdd0121@users.noreply.github.com>
+From: "Gary Guo" <gary@garyguo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos-firewall-tool: add nftables support
-Date: Thu, 04 Jul 2024 16:53:39 +0000
-Message-ID: <324615@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add rvfg and garyguo
+Date: Thu, 04 Jul 2024 16:53:40 +0000
+Message-ID: <324615.patch.4059698520ae@nixpkgs.nixlore.dev>
+In-Reply-To: <324615@nixpkgs.nixlore.dev>
+References: <324615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324615/commits/4059698520ae68ee43f9b0fd6ebc7f2bd37978a7
 X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add nftables support in `nixos-firewall-tool` and install it by default when NixOS firewall is enabled.
-
-Also add some tests for `nixos-firewall-tool` in `nixosTests.firewall`.
-
-This is the continuation of work of #275126 by @duament. I removed the dependency on #275371 (although I think it's still a good refactor to have, but it doesn't have to block this PR).
-
-All the temporary port openings are added to the temp-ports nft set, so that resetting to default would only require flushing this set. This avoids disrupting tables and sets that are maintained by other services.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Rvfg <i@rvf6.com>
 ---
+ maintainers/maintainer-list.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324615
-base-commit: 065da7698d7c51c093d061714df289ee6e81641c
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5d2d0e1c0e9f..7cda1dbf6806 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7608,6 +7608,12 @@
+     githubId = 91987;
+     name = "Jim Garrison";
+   };
++  garyguo = {
++    email = "gary@garyguo.net";
++    github = "nbdd0121";
++    githubId = 4065244;
++    name = "Gary Guo";
++  };
+   gavin = {
+     email = "gavin.rogers@holo.host";
+     github = "gavinrogers";
+@@ -18709,6 +18715,12 @@
+     githubId = 141248;
+     name = "Ramses";
+   };
++  rvfg = {
++    email = "i@rvf6.com";
++    github = "duament";
++    githubId = 30264485;
++    name = "Rvfg";
++  };
+   rvl = {
+     email = "dev+nix@rodney.id.au";
+     github = "rvl";

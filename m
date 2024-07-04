@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libedit: 20230828-3.1 -> 20240517-3.1
-Date: Thu, 04 Jul 2024 09:52:58 +0000
-Message-ID: <313232.merged.1720086778@nixpkgs.nixlore.dev>
-In-Reply-To: <313232@nixpkgs.nixlore.dev>
-References: <313232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python312Packages.python-kasa: 0.7.0.3 -> 0.7.0.4
+Date: Thu, 04 Jul 2024 20:43:20 +0000
+Message-ID: <313162.c2209545891@nixpkgs.nixlore.dev>
+In-Reply-To: <313162@nixpkgs.nixlore.dev>
+References: <313162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313232
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313162#issuecomment-2209545891
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9cfaa1961bb27302922e73130bdf39430a3ec852.
+Result of `nixpkgs-review pr 313162` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- home-assistant-component-tests.tplink
+
+  4 packages built:
+
+- python311Packages.python-kasa
+- python311Packages.python-kasa.dist
+- python312Packages.python-kasa
+- python312Packages.python-kasa.dist

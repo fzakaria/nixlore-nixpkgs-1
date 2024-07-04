@@ -1,51 +1,88 @@
-From: "seanrmurphy" <seanrmurphy@users.noreply.github.com>
+From: "Sean Murphy" <sean@gopaddy.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] skypilot: init at 0.6.0
-Date: Thu, 04 Jul 2024 16:16:54 +0000
-Message-ID: <324602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] skypilot: init at 0.6.0
+Date: Thu, 04 Jul 2024 16:16:55 +0000
+Message-ID: <324602.patch.b9bc4a9d299c@nixpkgs.nixlore.dev>
+In-Reply-To: <324602@nixpkgs.nixlore.dev>
+References: <324602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324602/commits/b9bc4a9d299cee20914a158c3bc1ef8ffb183ad7
 X-GitHub-Login: seanrmurphy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Add python package skypilot. This generates an executable called `sky`.
-- skypilot git repo: https://github.com/skypilot-org/skypilot
--  v0.6.0 release notes: https://github.com/skypilot-org/skypilot/releases/tag/v0.6.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: aos <25783780+aos@users.noreply.github.com>
 ---
+ pkgs/by-name/sk/skypilot/package.nix | 62 ++++++++++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
+ create mode 100644 pkgs/by-name/sk/skypilot/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324602
-base-commit: cc411da87c8d6c0d7354bfe7f938f1dec34a1970
+diff --git a/pkgs/by-name/sk/skypilot/package.nix b/pkgs/by-name/sk/skypilot/package.nix
+new file mode 100644
+index 000000000000..0a951a8cd96d
+--- /dev/null
++++ b/pkgs/by-name/sk/skypilot/package.nix
+@@ -0,0 +1,62 @@
++{
++  lib,
++  pkgs,
++  stdenv,
++  fetchFromGitHub,
++  python3Packages,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "skypilot";
++  version = "0.6.0";
++
++  src = fetchFromGitHub {
++    owner = "skypilot-org";
++    repo = "skypilot";
++    rev = "v${version}";
++    hash = "sha256-SddXouful2RSp7ijx6YLzfBhBvzN9xKM2dRzivgNflw==";
++  };
++
++  pyproject = true;
++
++  build-system = with python3Packages; [ setuptools ];
++
++  # when updating, please ensure package version constraints stipulaed
++  # in setup.py are met
++  propagatedBuildInputs = with python3Packages; [
++    cachetools
++    click
++    colorama
++    cryptography
++    filelock
++    jinja2
++    jsonschema
++    networkx
++    packaging
++    pandas
++    pendulum
++    prettytable
++    psutil
++    python-dotenv
++    pyyaml
++    pulp
++    requests
++    rich
++    tabulate
++    typing-extensions
++    wheel
++  ];
++
++  meta = {
++    description = "Run LLMs and AI on any Cloud";
++    longDescription = ''
++      SkyPilot is a framework for running LLMs, AI, and batch jobs on any
++      cloud, offering maximum cost savings, highest GPU availability, and
++      managed execution.
++    '';
++    homepage = "https://github.com/skypilot-org/skypilot";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ seanrmurphy ];
++    mainProgram = "sky";
++  };
++}

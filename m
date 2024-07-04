@@ -1,51 +1,61 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] basedpyright: 1.13.1 -> 1.13.2
-Date: Thu, 04 Jul 2024 07:57:55 +0000
-Message-ID: <324504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] basedpyright: 1.13.1 -> 1.13.2
+Date: Thu, 04 Jul 2024 07:57:56 +0000
+Message-ID: <324504.patch.0808fdb7ef06@nixpkgs.nixlore.dev>
+In-Reply-To: <324504@nixpkgs.nixlore.dev>
+References: <324504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324504/commits/0808fdb7ef0644e85bebe338342eb497ce8169ed
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff:
+https://github.com/DetachHead/basedpyright/compare/v1.13.1...v1.13.2
 
-Changelog: https://github.com/DetachHead/basedpyright/releases/tag/v1.13.2
-
-cc @kiike
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog:
+https://github.com/DetachHead/basedpyright/releases/tag/v1.13.2
 ---
+ pkgs/by-name/ba/basedpyright/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324504
-base-commit: f0d8cd8702a69015fe1381174ea00295190e0768
+diff --git a/pkgs/by-name/ba/basedpyright/package.nix b/pkgs/by-name/ba/basedpyright/package.nix
+index d300a1edf649..053ab265301b 100644
+--- a/pkgs/by-name/ba/basedpyright/package.nix
++++ b/pkgs/by-name/ba/basedpyright/package.nix
+@@ -11,13 +11,13 @@
+ }:
+ 
+ let
+-  version = "1.13.1";
++  version = "1.13.2";
+ 
+   src = fetchFromGitHub {
+     owner = "detachhead";
+     repo = "basedpyright";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-dIIYHVsDSNwhedWlPnLCvB5aGgVukGLs5K84WHqQyVM=";
++    hash = "sha256-Qi5MYyNrEH56hNa2HHeSrnZQvJTkLXVIpCHUJCzOM+c=";
+   };
+ 
+   patchedPackageJSON = runCommand "package.json" { } ''
+@@ -47,7 +47,7 @@ let
+     pname = "pyright-internal";
+     inherit version src;
+     sourceRoot = "${src.name}/packages/pyright-internal";
+-    npmDepsHash = "sha256-OZHCAJd/O6u1LhkJZ/TK9L8s4bcXMMNVlKF3If+Ms1A=";
++    npmDepsHash = "sha256-eEBlX2F3B/njTb2sONXzDqe+a2TVddam7NDXt5s8QFs=";
+     dontNpmBuild = true;
+     # FIXME: Remove this flag when TypeScript 5.5 is released
+     npmFlags = [ "--legacy-peer-deps" ];
+@@ -94,7 +94,7 @@ buildNpmPackage rec {
+   inherit version src;
+ 
+   sourceRoot = "${src.name}/packages/pyright";
+-  npmDepsHash = "sha256-wjwF1OlR9ohrl8gWW7ctVpeCq2Fu2m1XdHOEkXt7zjA=";
++  npmDepsHash = "sha256-JIpbef6ADktKILifRra4jrfdLHY1o/eFsdVkwQupMZw=";
+ 
+   postPatch = ''
+     chmod +w ../../

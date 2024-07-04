@@ -1,49 +1,48 @@
-From: "Maren van Otterdijk" <maren.van.otterdijk@gmail.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] swiProlog: 9.1.21 -> 9.2.5
-Date: Thu, 04 Jul 2024 18:16:39 +0000
-Message-ID: <324629.patch.f3851cb7814f@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] treewide: remove vrthra and lovek323 from meta.maintainers [no orphans]
+Date: Thu, 04 Jul 2024 18:16:40 +0000
+Message-ID: <324629.patch.6ec7cc37375f@nixpkgs.nixlore.dev>
 In-Reply-To: <324629@nixpkgs.nixlore.dev>
 References: <324629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324629/commits/f3851cb7814fd0429613f7640810b822bda4467d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324629/commits/6ec7cc37375f88066b82e4cd67d997c04eb92f13
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/swi-prolog/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+Tracking issue: https://github.com/NixOS/nixpkgs/issues/290642
 
-diff --git a/pkgs/development/compilers/swi-prolog/default.nix b/pkgs/development/compilers/swi-prolog/default.nix
-index 305c77fbdb8f..c9cb3a9fdeb6 100644
---- a/pkgs/development/compilers/swi-prolog/default.nix
-+++ b/pkgs/development/compilers/swi-prolog/default.nix
-@@ -34,7 +34,8 @@
- }:
- 
- let
--  version = "9.1.21";
-+  # minorVersion is even for stable, odd for unstable
-+  version = "9.2.5";
-   packInstall = swiplPath: pack:
-     ''${swiplPath}/bin/swipl -g "pack_install(${pack}, [package_directory(\"${swiplPath}/lib/swipl/pack\"), silent(true), interactive(false)])." -t "halt."
-     '';
-@@ -43,11 +44,14 @@ stdenv.mkDerivation {
-   pname = "swi-prolog";
-   inherit version;
- 
-+  # SWI-Prolog has two repositories: swipl and swipl-devel.
-+  # - `swipl`, which tracks stable releases and backports
-+  # - `swipl-devel` which tracks continuous development
-   src = fetchFromGitHub {
-     owner = "SWI-Prolog";
--    repo = "swipl-devel";
-+    repo = "swipl";
-     rev = "V${version}";
--    hash = "sha256-c4OSntnwIzo6lGhpyNVtNM4el5FGrn8kcz8WkDRfQhU=";
-+    hash = "sha256-WbpYu6b0WPfKoAOkBZduWK20vwOYuDUDpJuj19qzPtw=";
-     fetchSubmodules = true;
+Inactive since at least 2017 and 2022 respectively.
+---
+ pkgs/development/interpreters/guile/2.0.nix | 2 +-
+ pkgs/development/interpreters/guile/2.2.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/guile/2.0.nix b/pkgs/development/interpreters/guile/2.0.nix
+index 18daad800568..57ff88025690 100644
+--- a/pkgs/development/interpreters/guile/2.0.nix
++++ b/pkgs/development/interpreters/guile/2.0.nix
+@@ -152,7 +152,7 @@ builder rec {
+         processing.
+       '';
+     license = licenses.lgpl3Plus;
+-    maintainers = with maintainers; [ ludo lovek323 vrthra ];
++    maintainers = with maintainers; [ ludo ];
+     platforms = platforms.all;
    };
- 
+ }
+diff --git a/pkgs/development/interpreters/guile/2.2.nix b/pkgs/development/interpreters/guile/2.2.nix
+index 918735517ea3..9dd102012068 100644
+--- a/pkgs/development/interpreters/guile/2.2.nix
++++ b/pkgs/development/interpreters/guile/2.2.nix
+@@ -142,7 +142,7 @@ builder rec {
+       foreign function call interface, and powerful string processing.
+     '';
+     license = licenses.lgpl3Plus;
+-    maintainers = with maintainers; [ ludo lovek323 vrthra ];
++    maintainers = with maintainers; [ ludo ];
+     platforms = platforms.all;
+   };
+ }

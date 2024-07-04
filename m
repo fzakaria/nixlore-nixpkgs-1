@@ -1,33 +1,27 @@
-From: "kefniark" <kefniark@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: parlay
-Date: Thu, 04 Jul 2024 12:31:57 +0000
-Message-ID: <324547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-verge-rev: build from source
+Date: Thu, 04 Jul 2024 12:33:57 +0000
+Message-ID: <324541.rc1665648203@nixpkgs.nixlore.dev>
+In-Reply-To: <324541.patch.13f7c7ef76b5@nixpkgs.nixlore.dev>
+References: <324541@nixpkgs.nixlore.dev> <324541.patch.13f7c7ef76b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324547
-X-GitHub-Login: kefniark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324541#discussion_r1665648203
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/by-name/cl/clash-verge-rev/package.nix b/pkgs/by-name/cl/clash-verge-rev/package.nix
+> @@ -1,19 +1,229 @@
+> [...]
+> +  unset_dns = fetchurl {
+> +    url = "https://github.com/clash-verge-rev/set-dns-script/releases/download/script/unset_dns.sh";
+> +    hash = "sha256-Nj0bYqUvtxxMVi1Kv5OydWrmO+fhJyMUkSeO8AnjWmo=";
+> +  };
+> +  country = fetchurl {
+> +    url = "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/country.mmdb";
+> +    hash = "sha256-eb5jeWzpP/nblMBGTMDsXSYh/rD5jxk/RWpDNFtyhTs=";
+> +  };
 
-**Parlay** is an open source tool from Snyk that enriches SBOMs
-The increasing adoption of software bill of materials (SBOM) standards are starting to drive better interoperability between security tools.
-
-**Metadata**
-
-* homepage URL: https://snyk.io/blog/introducing-parlay/
-* source URL: https://github.com/snyk/parlay
-* license:  Apache-2.0 license
-* platforms: linux, darwin, ...
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/324547
+Do they contain stable hashes?

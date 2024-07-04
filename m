@@ -1,15 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] Merge pull request #326587 from r-ryantm/auto-update/vdr
-Date: Thu, 04 Jul 2024 18:18:08 +0000
-Message-ID: <324629.patch.1dfd09c688fe@nixpkgs.nixlore.dev>
-In-Reply-To: <324629@nixpkgs.nixlore.dev>
-References: <324629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-software: add glib-networking to fix screenshots
+Date: Thu, 04 Jul 2024 18:20:45 +0000
+Message-ID: <324559.merged.1720117245@nixpkgs.nixlore.dev>
+In-Reply-To: <324559@nixpkgs.nixlore.dev>
+References: <324559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324629/commits/1dfd09c688fe8e2b998d347ee2c22e2eb23ae8dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324559
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1dfd09c688fe8e2b998d347ee2c22e2eb23ae8dd is a merge and has no patch of its own.]
+Merged into master as 0717ce75c4364b4549be3e5d99b7451c308924c4.

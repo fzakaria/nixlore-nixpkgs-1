@@ -1,39 +1,45 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] jellyfin: 10.9.6 -> 10.9.7
-Date: Thu, 04 Jul 2024 13:34:16 +0000
-Message-ID: <324561.patch.fb030c6fb3e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] jellyfin-web: 10.9.6 -> 10.9.7
+Date: Thu, 04 Jul 2024 13:34:17 +0000
+Message-ID: <324561.patch.28ba7f385d2c@nixpkgs.nixlore.dev>
 In-Reply-To: <324561@nixpkgs.nixlore.dev>
 References: <324561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324561/commits/fb030c6fb3e211d7c9c28261d2e0e003077f06a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324561/commits/28ba7f385d2ce9e0c40306bd5aded10f4a25f4a1
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5fdf534b0cda86e15563a4291208bd033f8faff9)
+(cherry picked from commit 7ddbb4a9c16d8bfdc630b447499a0fe9fa336156)
 ---
- pkgs/by-name/je/jellyfin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/je/jellyfin-web/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/je/jellyfin/package.nix b/pkgs/by-name/je/jellyfin/package.nix
-index ea916aff0219..93a9bf98f68f 100644
---- a/pkgs/by-name/je/jellyfin/package.nix
-+++ b/pkgs/by-name/je/jellyfin/package.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/by-name/je/jellyfin-web/package.nix b/pkgs/by-name/je/jellyfin-web/package.nix
+index 8eae2d9addb8..c80bf01ab799 100644
+--- a/pkgs/by-name/je/jellyfin-web/package.nix
++++ b/pkgs/by-name/je/jellyfin-web/package.nix
+@@ -27,7 +27,7 @@ let
+ in
+ buildNpmPackage' rec {
+   pname = "jellyfin-web";
+-  version = "10.9.6";
++  version = "10.9.7";
  
- buildDotnetModule rec {
-   pname = "jellyfin";
--  version = "10.9.6"; # ensure that jellyfin-web has matching version
-+  version = "10.9.7"; # ensure that jellyfin-web has matching version
+   src =
+     assert version == jellyfin.version;
+@@ -35,10 +35,10 @@ buildNpmPackage' rec {
+       owner = "jellyfin";
+       repo = "jellyfin-web";
+       rev = "v${version}";
+-      hash = "sha256-cKMKcT2roah35Pv36KJqYIhwoYXaT1yYfvOsxbt+EfE=";
++      hash = "sha256-vjp96NTcSY1Uj1PeEOPIdZuMFNcO3ZyjRvYYT0AQCrk=";
+     };
  
-   src = fetchFromGitHub {
-     owner = "jellyfin";
-     repo = "jellyfin";
-     rev = "v${version}";
--    sha256 = "sha256-Ze1KO+Rx4sz8qdKa1U2g096Ck/Qc+JdQj4MNqaJRhb8=";
-+    sha256 = "sha256-jxOFbmYrgxP6jbjnWubajqXInLXu7TO4vssU4E1oeoc=";
-   };
+-  npmDepsHash = "sha256-9uAFWlbzDzd8f8G/v/eLWJ3Is4aO5mqEd4o/YZXDkTQ=";
++  npmDepsHash = "sha256-CKUssg4YWZd2Gzz7FtO5zA4ngQeLXkFu0VskXrFNwjM=";
  
-   propagatedBuildInputs = [ sqlite ];
+   npmBuildScript = [ "build:production" ];
+ 

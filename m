@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kinfocenter: hardcode paths for additional tools
-Date: Thu, 04 Jul 2024 12:14:17 +0000
-Message-ID: <324357.rc1665624086@nixpkgs.nixlore.dev>
-In-Reply-To: <324357.rc1665517684@nixpkgs.nixlore.dev>
-References: <324357@nixpkgs.nixlore.dev> <324357.rc1665517684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] znc: fix modtcl rce
+Date: Thu, 04 Jul 2024 12:15:24 +0000
+Message-ID: <324371.c2208825251@nixpkgs.nixlore.dev>
+In-Reply-To: <324371@nixpkgs.nixlore.dev>
+References: <324371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324357#discussion_r1665624086
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324371#issuecomment-2208825251
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/plasma/kinfocenter/default.nix b/pkgs/kde/plasma/kinfocenter/default.nix
-> @@ -1,30 +1,64 @@
-> [...]
-> +  xdpyinfo,
->  }:
-> +let
-> +  tools = {
-> +    aha = lib.getExe aha;
-> +    clinfo = lib.getExe clinfo;
-> +    dmidecode = lib.getExe' dmidecode "dmidecode";
-> +    eglinfo = lib.getExe' glxinfo "eglinfo";
+Was fixed in https://github.com/NixOS/nixpkgs/pull/324388
 
-Should we alias the package then?
+It was still around for ofBorg to grab a copy :melting_face:

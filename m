@@ -1,15 +1,30 @@
-From: "mwalid207" <mwalid207@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Cassowary
-Date: Thu, 04 Jul 2024 00:23:44 +0000
-Message-ID: <323642.c2207639655@nixpkgs.nixlore.dev>
-In-Reply-To: <323642@nixpkgs.nixlore.dev>
-References: <323642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-local: init at 0.18.2
+Date: Thu, 04 Jul 2024 00:26:16 +0000
+Message-ID: <323981.rc1664934310@nixpkgs.nixlore.dev>
+In-Reply-To: <323981.r2157689311@nixpkgs.nixlore.dev>
+References: <323981@nixpkgs.nixlore.dev> <323981.r2157689311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323642#issuecomment-2207639655
-X-GitHub-Login: mwalid207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323981#discussion_r1664934310
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**One more for this packaging request.**
+> diff --git a/pkgs/development/python-modules/terraform-local/default.nix b/pkgs/development/python-modules/terraform-local/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  python-hcl2,
+> +  packaging,
+> +  localstack-client,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "terraform_local";
+> +  version = "0.18.2";
+
+```suggestion
+  version = "0.18.2";
+  pyproject = true;
+```

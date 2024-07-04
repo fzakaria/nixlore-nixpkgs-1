@@ -1,31 +1,21 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-release-cli: init at 0.18.0
-Date: Thu, 04 Jul 2024 17:15:41 +0000
-Message-ID: <323147.rc1665933116@nixpkgs.nixlore.dev>
-In-Reply-To: <323147.rc1665915749@nixpkgs.nixlore.dev>
-References: <323147@nixpkgs.nixlore.dev> <323147.rc1665915749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: 2.17.0 -> 2.17.5
+Date: Thu, 04 Jul 2024 17:20:09 +0000
+Message-ID: <323354.c2209375002@nixpkgs.nixlore.dev>
+In-Reply-To: <323354@nixpkgs.nixlore.dev>
+References: <323354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323147#discussion_r1665933116
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323354#issuecomment-2209375002
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gitlab-release-cli/package.nix b/pkgs/by-name/gi/gitlab-release-cli/package.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +    rev = "v${version}";
-> +    hash = "sha256-CCSice/uMf2OfFNEpwwhX6A0wrSsC1v9XWEhAAwQRso=";
-> +  };
-> +
-> +  vendorHash = "sha256-UwDMRsWbk8rEv2d5FssIzCLby68YZULoxd3/JGLsCQU=";
-> +
-> +  meta = {
-> +    description = "GitLab toolset to create, retrieve and update releases";
+Result of `nixpkgs-review pr 323354` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-How is this, @Aleksanaa? 🙂 
+  3 packages built:
 
-```suggestion
-    description = "Toolset to create, retrieve and update releases on GitLab";
-```
+- awscli2
+- awscli2.dist
+- liquidsoap

@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] your-editor: 1506 -> 1600
-Date: Thu, 04 Jul 2024 03:43:42 +0000
-Message-ID: <324467.patch.2b5fdbc3f1b6@nixpkgs.nixlore.dev>
-In-Reply-To: <324467@nixpkgs.nixlore.dev>
-References: <324467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] home-assistant: 2024.6.4 -> 2024.7.0
+Date: Thu, 04 Jul 2024 03:45:09 +0000
+Message-ID: <324398.c2208068301@nixpkgs.nixlore.dev>
+In-Reply-To: <324398@nixpkgs.nixlore.dev>
+References: <324398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324467/commits/2b5fdbc3f1b6f3f7535f6d98d48529c836fad641
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324398#issuecomment-2208068301
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/your-editor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/your-editor/default.nix b/pkgs/applications/editors/your-editor/default.nix
-index aa4e5eef3c92..80f8374c378f 100644
---- a/pkgs/applications/editors/your-editor/default.nix
-+++ b/pkgs/applications/editors/your-editor/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "your-editor";
--  version = "1506";
-+  version = "1600";
- 
-   src = fetchFromGitHub {
-     owner = "your-editor";
-     repo = "yed";
-     rev = version;
--    sha256 = "sha256-QmUquXoDGhoan+Y1kdkTirdkIvYPBkeAEkMLkaE9QKk=";
-+    sha256 = "sha256-bSW0ZAPIBDh3+VhAJlp16W1z4fEIPUkI73grJE/KUx4=";
-   };
- 
-   installPhase = ''
+@Pandapip1 This PR would usually go to master because it's not an actual mass rebuild—the number of rebuilds is inflated by Home Assistant tests. But since a lot of Python updates were made recently that are currently only in staging-next, it makes more sense to base on that until staging-next is merged into master.

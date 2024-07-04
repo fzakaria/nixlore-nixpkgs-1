@@ -1,49 +1,69 @@
-From: "eliandoran" <eliandoran@users.noreply.github.com>
+From: "midchildan" <git@midchildan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] calibre: fix darwin build
-Date: Thu, 04 Jul 2024 20:37:42 +0000
-Message-ID: <324666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] svox: extend target platform to unix
+Date: Thu, 04 Jul 2024 20:37:43 +0000
+Message-ID: <324666.patch.ca6ae0d5e7c0@nixpkgs.nixlore.dev>
+In-Reply-To: <324666@nixpkgs.nixlore.dev>
+References: <324666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324666/commits/ca6ae0d5e7c09ca6b422ff74b1229cf62c1227c2
 X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Attempt to update and fix #280559 by [midchildan](https://github.com/midchildan) for `x86-64_darwin`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/svox/default.nix      |  4 +++-
+ .../svox/fix-darwin-endian-h-include.patch    | 21 +++++++++++++++++++
+ 2 files changed, 24 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/audio/svox/fix-darwin-endian-h-include.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324666
-base-commit: b42b780c8a73b6a4e9d4ffb590d2238cfa439809
+diff --git a/pkgs/applications/audio/svox/default.nix b/pkgs/applications/audio/svox/default.nix
+index acd1de1a20c9..ed52e8caa7eb 100644
+--- a/pkgs/applications/audio/svox/default.nix
++++ b/pkgs/applications/audio/svox/default.nix
+@@ -12,6 +12,8 @@ stdenv.mkDerivation {
+     sha256 = "0k3m7vh1ak9gmxd83x29cvhzfkybgz5hnlhd9xj19l1bjyx84s8v";
+   };
+ 
++  patches = [ ./fix-darwin-endian-h-include.patch ];
++
+   postPatch = ''
+     cd pico
+   '';
+@@ -23,7 +25,7 @@ stdenv.mkDerivation {
+   meta = with lib; {
+     description = "Text-to-speech engine";
+     homepage = "https://android.googlesource.com/platform/external/svox";
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     license = licenses.asl20;
+     maintainers = with maintainers; [ abbradar ];
+     mainProgram = "pico2wave";
+diff --git a/pkgs/applications/audio/svox/fix-darwin-endian-h-include.patch b/pkgs/applications/audio/svox/fix-darwin-endian-h-include.patch
+new file mode 100644
+index 000000000000..1d40c119746a
+--- /dev/null
++++ b/pkgs/applications/audio/svox/fix-darwin-endian-h-include.patch
+@@ -0,0 +1,21 @@
++diff --git a/pico/lib/picopltf.h b/pico/lib/picopltf.h
++index e206b6a..8af8663 100644
++--- a/pico/lib/picopltf.h
+++++ b/pico/lib/picopltf.h
++@@ -66,7 +66,16 @@
++ #define PICO_PLATFORM_STRING "UnknownPlatform"
++ #endif
++ 
+++#if defined(__FreeBSD__)
+++#define __BYTE_ORDER _BYTE_ORDER
+++#define __BIG_ENDIAN _BIG_ENDIAN
+++#include <sys/endian.h>
+++#elif (PICO_PLATFORM == PICO_MacOSX)
+++#include <machine/endian.h>
+++#else
++ #include <endian.h>
+++#endif
+++
++ #if __BYTE_ORDER == __BIG_ENDIAN
++ #define PICO_ENDIANNESS ENDIANNESS_BIG
++ #else

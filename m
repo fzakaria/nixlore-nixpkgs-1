@@ -1,31 +1,39 @@
 From: "Reno Dakota" <170618376+paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/30] ricochet-refresh: fix strict deps
-Date: Thu, 04 Jul 2024 12:09:55 +0000
-Message-ID: <324545.patch.745ab2c3f232@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/30] spicy-parser-generator: fix strict deps
+Date: Thu, 04 Jul 2024 12:09:56 +0000
+Message-ID: <324545.patch.9aa4cc28d640@nixpkgs.nixlore.dev>
 In-Reply-To: <324545@nixpkgs.nixlore.dev>
 References: <324545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324545/commits/745ab2c3f2324e7d44d351f43be19a7ffbd99f37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324545/commits/9aa4cc28d6404ebf94130eafd3ea703b1c935984
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add protobuf to nativeBuildInputs
+add flex & bison to nativeBuildInputs
 ---
- pkgs/by-name/ri/ricochet-refresh/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/tools/parsing/spicy/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ri/ricochet-refresh/package.nix b/pkgs/by-name/ri/ricochet-refresh/package.nix
-index e0e55bb8c515..8bbc781bb4f5 100644
---- a/pkgs/by-name/ri/ricochet-refresh/package.nix
-+++ b/pkgs/by-name/ri/ricochet-refresh/package.nix
-@@ -37,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/tools/parsing/spicy/default.nix b/pkgs/development/tools/parsing/spicy/default.nix
+index 9738ffb41bca..f9ef5f37df24 100644
+--- a/pkgs/development/tools/parsing/spicy/default.nix
++++ b/pkgs/development/tools/parsing/spicy/default.nix
+@@ -24,13 +24,14 @@ stdenv.mkDerivation rec {
+   };
  
    nativeBuildInputs = [
-     pkg-config
-+    protobuf
++    bison
      cmake
-     qt5.wrapQtAppsHook
++    flex
+     makeWrapper
+     python3
+   ];
+ 
+   buildInputs = [
+-    bison
+     flex
+     zlib
    ];

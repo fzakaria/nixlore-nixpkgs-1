@@ -1,15 +1,24 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: hyprlandPlugins.hyprtrails
-Date: Thu, 04 Jul 2024 06:28:38 +0000
-Message-ID: <297198.closed.1720074518@nixpkgs.nixlore.dev>
-In-Reply-To: <297198@nixpkgs.nixlore.dev>
-References: <297198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add nixos/ly module and package update
+Date: Thu, 04 Jul 2024 22:10:44 +0000
+Message-ID: <297434.c2209602290@nixpkgs.nixlore.dev>
+In-Reply-To: <297434@nixpkgs.nixlore.dev>
+References: <297434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297198
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297434#issuecomment-2209602290
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 297434` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  1 package built:
+
+- ly

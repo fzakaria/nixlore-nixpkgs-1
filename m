@@ -1,15 +1,17 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse-unwrapped: 1.109.0 -> 1.110.0
-Date: Thu, 04 Jul 2024 18:01:47 +0000
-Message-ID: <324423.c2209415185@nixpkgs.nixlore.dev>
-In-Reply-To: <324423@nixpkgs.nixlore.dev>
-References: <324423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bearer: 1.44.1 -> 1.45.0
+Date: Thu, 04 Jul 2024 18:02:21 +0000
+Message-ID: <324546.r2159363607@nixpkgs.nixlore.dev>
+In-Reply-To: <324546@nixpkgs.nixlore.dev>
+References: <324546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324423#issuecomment-2209415185
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324546#pullrequestreview-2159363607
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am running with workers and so far no issues.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

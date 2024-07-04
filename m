@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] niri: add updateScript
-Date: Thu, 04 Jul 2024 12:58:29 +0000
-Message-ID: <324401.rc1665678557@nixpkgs.nixlore.dev>
+Date: Thu, 04 Jul 2024 12:58:53 +0000
+Message-ID: <324401.rc1665679059@nixpkgs.nixlore.dev>
 In-Reply-To: <324401.rc1664866850@nixpkgs.nixlore.dev>
 References: <324401@nixpkgs.nixlore.dev> <324401.rc1664866850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324401#discussion_r1665678557
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324401#discussion_r1665679059
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    '';
 > +  });
 
-wegank is right, they work:
-
-https://github.com/NixOS/nixpkgs/commit/10318b71e8132fd91b9341e6bcc06184897d5608
+I guess it's worth creating an issue/PR at https://github.com/Mic92/nix-update for them to clarify the behavior of updating `cargoDeps` in readme.

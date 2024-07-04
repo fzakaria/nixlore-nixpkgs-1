@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] telegram-desktop: 5.1.8 -> 5.2.2
-Date: Thu, 04 Jul 2024 02:53:12 +0000
-Message-ID: <323689.merged.1720061592@nixpkgs.nixlore.dev>
-In-Reply-To: <323689@nixpkgs.nixlore.dev>
-References: <323689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] policycoreutils: 3.6 -> 3.7
+Date: Thu, 04 Jul 2024 04:04:38 +0000
+Message-ID: <323980.r2157905133@nixpkgs.nixlore.dev>
+In-Reply-To: <323980@nixpkgs.nixlore.dev>
+References: <323980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323689
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323980#pullrequestreview-2157905133
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38fbfd3011ac652dcd4ab2673c8604efbf376d7c.
+Approved.
+
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>

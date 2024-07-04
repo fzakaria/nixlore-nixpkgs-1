@@ -1,47 +1,74 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] silice: unstable-2022-08-05 -> 0-unstable-2024-06-23, adopt
-Date: Thu, 04 Jul 2024 16:24:02 +0000
-Message-ID: <324608@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] silice: unstable-2022-08-05 -> 0-unstable-2024-06-23
+Date: Thu, 04 Jul 2024 16:24:03 +0000
+Message-ID: <324608.patch.e34cb050c842@nixpkgs.nixlore.dev>
+In-Reply-To: <324608@nixpkgs.nixlore.dev>
+References: <324608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324608/commits/e34cb050c84233baac164f80c96bc30d06d6475b
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/silice/default.nix | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324608
-base-commit: b696c018f1b8a573f2eafe2e40535f61eb973562
+diff --git a/pkgs/development/compilers/silice/default.nix b/pkgs/development/compilers/silice/default.nix
+index 287862b5f2b8..cf3cd6e6fb5f 100644
+--- a/pkgs/development/compilers/silice/default.nix
++++ b/pkgs/development/compilers/silice/default.nix
+@@ -1,19 +1,21 @@
+ { stdenv, fetchFromGitHub, lib
+ , cmake, pkg-config, openjdk
+ , libuuid, python3
++, glfw
+ , silice, yosys, nextpnr, verilator
+ , dfu-util, icestorm, trellis
++, unstableGitUpdater
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "silice";
+-  version = "unstable-2022-08-05";
++  version = "0-unstable-2024-06-23";
+ 
+   src = fetchFromGitHub {
+     owner = "sylefeb";
+     repo = pname;
+-    rev = "e26662ac757151e5dd8c60c45291b44906b1299f";
+-    sha256 = "sha256-Q1JdgDlEErutZh0OfxYy5C4aVijFKlf6Hm5Iv+1jsj4=";
++    rev = "5ba9ef0d03b3c8d4a43efe10acfb51c97d3679ef";
++    sha256 = "sha256-LrLUaCpwzaxH02TGyEfARIumPi0s2REc1g79fSxJjFc=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -21,12 +23,16 @@ stdenv.mkDerivation rec {
+     cmake
+     pkg-config
+     openjdk
++    glfw
+   ];
+   buildInputs = [
+     libuuid
+   ];
+   propagatedBuildInputs = [
+-    (python3.withPackages (p: with p; [ edalize ]))
++    (python3.withPackages (p: [
++      p.edalize
++      p.termcolor
++    ]))
+   ];
+ 
+   postPatch = ''
+@@ -78,6 +84,8 @@ stdenv.mkDerivation rec {
+       pipeline_sort = testProject "pipeline_sort";
+     };
+ 
++  passthru.updateScript = unstableGitUpdater { };
++
+   meta = with lib; {
+     description = "Open source language that simplifies prototyping and writing algorithms on FPGA architectures";
+     homepage = "https://github.com/sylefeb/Silice";

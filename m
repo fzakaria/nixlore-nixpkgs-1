@@ -1,15 +1,23 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ldc: 1.38.0 -> 1.39.0
-Date: Thu, 04 Jul 2024 20:48:29 +0000
-Message-ID: <324598.c2209549899@nixpkgs.nixlore.dev>
-In-Reply-To: <324598@nixpkgs.nixlore.dev>
-References: <324598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.inkbird-ble: 0.5.7 -> 0.5.8
+Date: Thu, 04 Jul 2024 20:50:04 +0000
+Message-ID: <324667.c2209550879@nixpkgs.nixlore.dev>
+In-Reply-To: <324667@nixpkgs.nixlore.dev>
+References: <324667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324598#issuecomment-2209549899
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324667#issuecomment-2209550879
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+Result of `nixpkgs-review pr 324667` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.inkbird
+- python311Packages.inkbird-ble
+- python311Packages.inkbird-ble.dist
+- python312Packages.inkbird-ble
+- python312Packages.inkbird-ble.dist

@@ -1,19 +1,33 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "kefniark" <kefniark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evil-helix: init at 20240618
-Date: Thu, 04 Jul 2024 12:29:17 +0000
-Message-ID: <324544.c2208856213@nixpkgs.nixlore.dev>
-In-Reply-To: <324544@nixpkgs.nixlore.dev>
-References: <324544@nixpkgs.nixlore.dev>
+Subject: Package request: parlay
+Date: Thu, 04 Jul 2024 12:31:57 +0000
+Message-ID: <324547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324544#issuecomment-2208856213
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324547
+X-GitHub-Login: kefniark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324544` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  1 package built:
+**Parlay** is an open source tool from Snyk that enriches SBOMs
+The increasing adoption of software bill of materials (SBOM) standards are starting to drive better interoperability between security tools.
 
-- evil-helix
+**Metadata**
+
+* homepage URL: https://snyk.io/blog/introducing-parlay/
+* source URL: https://github.com/snyk/parlay
+* license:  Apache-2.0 license
+* platforms: linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/324547

@@ -1,45 +1,121 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] jellyfin-web: 10.9.6 -> 10.9.7
-Date: Thu, 04 Jul 2024 13:34:17 +0000
-Message-ID: <324561.patch.28ba7f385d2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] gitlab: 16.11.4 -> 16.11.5
+Date: Thu, 04 Jul 2024 13:34:18 +0000
+Message-ID: <324561.patch.ffb2aff40d4b@nixpkgs.nixlore.dev>
 In-Reply-To: <324561@nixpkgs.nixlore.dev>
 References: <324561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324561/commits/28ba7f385d2ce9e0c40306bd5aded10f4a25f4a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324561/commits/ffb2aff40d4bc33e2aecf3ffc9e1c9c46479c5ad
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7ddbb4a9c16d8bfdc630b447499a0fe9fa336156)
----
- pkgs/by-name/je/jellyfin-web/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://gitlab.com/gitlab-org/gitlab/-/blob/v16.11.5-ee/CHANGELOG.md
 
-diff --git a/pkgs/by-name/je/jellyfin-web/package.nix b/pkgs/by-name/je/jellyfin-web/package.nix
-index 8eae2d9addb8..c80bf01ab799 100644
---- a/pkgs/by-name/je/jellyfin-web/package.nix
-+++ b/pkgs/by-name/je/jellyfin-web/package.nix
-@@ -27,7 +27,7 @@ let
- in
- buildNpmPackage' rec {
-   pname = "jellyfin-web";
--  version = "10.9.6";
-+  version = "10.9.7";
+Fixes CVE-2024-1493
+Fixes CVE-2024-1816
+Fixes CVE-2024-2177
+Fixes CVE-2024-2191
+Fixes CVE-2024-3115
+Fixes CVE-2024-3959
+Fixes CVE-2024-4011
+Fixes CVE-2024-4025
+Fixes CVE-2024-4557
+Fixes CVE-2024-4901
+Fixes CVE-2024-4994
+Fixes CVE-2024-5430
+Fixes CVE-2024-5655
+Fixes CVE-2024-6323
+
+(cherry picked from commit aff7eed4e7a1eddce866312da4f131b4b8af4066)
+---
+ .../applications/version-management/gitlab/data.json | 12 ++++++------
+ .../version-management/gitlab/gitaly/default.nix     |  4 ++--
+ .../gitlab/gitlab-pages/default.nix                  |  4 ++--
+ .../gitlab/gitlab-workhorse/default.nix              |  2 +-
+ 4 files changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
+index 382038ac99a5..41fe2756ff47 100644
+--- a/pkgs/applications/version-management/gitlab/data.json
++++ b/pkgs/applications/version-management/gitlab/data.json
+@@ -1,15 +1,15 @@
+ {
+-  "version": "16.11.4",
+-  "repo_hash": "sha256-VtjGV/0Xtmwqu/YZa6P6jUvlTYj9FNKALcJ3ZvMUJBw=",
++  "version": "16.11.5",
++  "repo_hash": "1bhg6glb644m55m50q2kp0azf3c4if11vymjn823rhs68jw3jqcp",
+   "yarn_hash": "03q7h8dyssvsr91klr1jk65f5jz1ac71lx0114zq9c7awxrgp6kq",
+   "owner": "gitlab-org",
+   "repo": "gitlab",
+-  "rev": "v16.11.4-ee",
++  "rev": "v16.11.5-ee",
+   "passthru": {
+-    "GITALY_SERVER_VERSION": "16.11.4",
+-    "GITLAB_PAGES_VERSION": "16.11.4",
++    "GITALY_SERVER_VERSION": "16.11.5",
++    "GITLAB_PAGES_VERSION": "16.11.5",
+     "GITLAB_SHELL_VERSION": "14.35.0",
+     "GITLAB_ELASTICSEARCH_INDEXER_VERSION": "4.8.0",
+-    "GITLAB_WORKHORSE_VERSION": "16.11.4"
++    "GITLAB_WORKHORSE_VERSION": "16.11.5"
+   }
+ }
+diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+index 78f64f07b2cb..b9c67b96d80c 100644
+--- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+@@ -6,7 +6,7 @@
+ }:
  
-   src =
-     assert version == jellyfin.version;
-@@ -35,10 +35,10 @@ buildNpmPackage' rec {
-       owner = "jellyfin";
-       repo = "jellyfin-web";
+ let
+-  version = "16.11.4";
++  version = "16.11.5";
+   package_version = "v${lib.versions.major version}";
+   gitaly_package = "gitlab.com/gitlab-org/gitaly/${package_version}";
+ 
+@@ -18,7 +18,7 @@ let
+       owner = "gitlab-org";
+       repo = "gitaly";
        rev = "v${version}";
--      hash = "sha256-cKMKcT2roah35Pv36KJqYIhwoYXaT1yYfvOsxbt+EfE=";
-+      hash = "sha256-vjp96NTcSY1Uj1PeEOPIdZuMFNcO3ZyjRvYYT0AQCrk=";
+-      hash = "sha256-sdRKKOWoX0yyqUGpu/mqDdTq2nLZ2Gr5GNV9x99rdeU=";
++      hash = "sha256-iBLRhkFPsopy6m3y+9Qc+v3FCbV5nOWMs+DMwW+JiSk=";
      };
  
--  npmDepsHash = "sha256-9uAFWlbzDzd8f8G/v/eLWJ3Is4aO5mqEd4o/YZXDkTQ=";
-+  npmDepsHash = "sha256-CKUssg4YWZd2Gzz7FtO5zA4ngQeLXkFu0VskXrFNwjM=";
+     vendorHash = "sha256-WCZF7XVW6J1zyPx8e/Mcn+HmHElAUGcEICxiF5HLzBg=";
+diff --git a/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix b/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix
+index 480d9921f9c7..3cb270e2cae0 100644
+--- a/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitlab-pages/default.nix
+@@ -2,14 +2,14 @@
  
-   npmBuildScript = [ "build:production" ];
+ buildGoModule rec {
+   pname = "gitlab-pages";
+-  version = "16.11.4";
++  version = "16.11.5";
  
+   # nixpkgs-update: no auto update
+   src = fetchFromGitLab {
+     owner = "gitlab-org";
+     repo = "gitlab-pages";
+     rev = "v${version}";
+-    hash = "sha256-6Fh1IKCs2Bg7Eg44kbCMM8YhLmwWvdZnXp39fphLzcE=";
++    hash = "sha256-mJKzaFICE7f4aIFGeV/4PbbQkaxwmRd9QO2pRXpM2ag=";
+   };
+ 
+   vendorHash = "sha256-WrR4eZRAuYkhr7ZqP7OXqJ6uwvxzn+t+3OdBNcNaq0M=";
+diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
+index d01deb57b200..682376e40a11 100644
+--- a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
+@@ -5,7 +5,7 @@ in
+ buildGoModule rec {
+   pname = "gitlab-workhorse";
+ 
+-  version = "16.11.4";
++  version = "16.11.5";
+ 
+   # nixpkgs-update: no auto update
+   src = fetchFromGitLab {

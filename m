@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python312Packages.pymsteams: 0.2.2 -> 0.2.3
-Date: Thu, 04 Jul 2024 18:16:54 +0000
-Message-ID: <324629.patch.bb9beeca512a@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] cpuinfo: 0-unstable-2024-06-02 -> 0-unstable-2024-07-10
+Date: Thu, 04 Jul 2024 18:16:55 +0000
+Message-ID: <324629.patch.7f30c01c6584@nixpkgs.nixlore.dev>
 In-Reply-To: <324629@nixpkgs.nixlore.dev>
 References: <324629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324629/commits/bb9beeca512abe86560407a4c07fa578a0d1416a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324629/commits/7f30c01c6584502330cec146f91b3246dcabce8f
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pymsteams/default.nix | 6 +++---
+ pkgs/by-name/cp/cpuinfo/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymsteams/default.nix b/pkgs/development/python-modules/pymsteams/default.nix
-index d4b9156a66b6..1ce652ac018e 100644
---- a/pkgs/development/python-modules/pymsteams/default.nix
-+++ b/pkgs/development/python-modules/pymsteams/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/by-name/cp/cpuinfo/package.nix b/pkgs/by-name/cp/cpuinfo/package.nix
+index 19d90c11191c..00a7f2c2f995 100644
+--- a/pkgs/by-name/cp/cpuinfo/package.nix
++++ b/pkgs/by-name/cp/cpuinfo/package.nix
+@@ -10,13 +10,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "cpuinfo";
+-  version = "0-unstable-2024-06-02";
++  version = "0-unstable-2024-07-10";
  
- buildPythonPackage rec {
-   pname = "pymsteams";
--  version = "0.2.2";
-+  version = "0.2.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -16,8 +16,8 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "rveachkc";
-     repo = pname;
--    rev = version;
--    hash = "sha256-H1AEjUnEK+seKsnFnHpn1/aHxXcbyz67NbzhlGDtbk4=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-suPCAzjQp46+kKFiCtm65lxBbsn78Owq4dVmWCdhIpA=";
+     owner = "pytorch";
+     repo = "cpuinfo";
+-    rev = "05332fd802d9109a2a151ec32154b107c1e5caf9";
+-    hash = "sha256-VhTRHpT+4g97m+amOZ52lJWavHsN5QVnjnEn6wJzE3A=";
++    rev = "ca678952a9a8eaa6de112d154e8e104b22f9ab3f";
++    hash = "sha256-UKy9TIiO/UJ5w+qLRlMd085CX2qtdVH2W3rtxB5r6MY=";
    };
  
-   propagatedBuildInputs = [ requests ];
+   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };

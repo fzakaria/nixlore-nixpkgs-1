@@ -1,15 +1,24 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fiji: 20201104-1356 -> 20240614-2117
-Date: Thu, 04 Jul 2024 10:56:35 +0000
-Message-ID: <323874.c2208687574@nixpkgs.nixlore.dev>
-In-Reply-To: <323874@nixpkgs.nixlore.dev>
-References: <323874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-local: init at 0.18.2
+Date: Thu, 04 Jul 2024 10:59:19 +0000
+Message-ID: <323981.r2158649286@nixpkgs.nixlore.dev>
+In-Reply-To: <323981@nixpkgs.nixlore.dev>
+References: <323981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323874#issuecomment-2208687574
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323981#pullrequestreview-2158649286
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build fiji
+Approved.
+
+> - Can’t run pytestCheckHook because the tests are integration tests and expect localstack to be present, which in turn expects docker to be running.
+> - There is no pythonImportsCheck because the package only outputs a binary: tflocal
+
+Could you please leave the comments for this along with `doCheck = false` and `dontUsePythonImportsCheck = true`?
+
+Besides this, lgtm.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

@@ -1,74 +1,25 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] telegram-desktop: use finalAttrs pattern to simplify packaging tdesktop forks
-Date: Thu, 04 Jul 2024 18:21:12 +0000
-Message-ID: <324630.patch.f037c473af82@nixpkgs.nixlore.dev>
-In-Reply-To: <324630@nixpkgs.nixlore.dev>
-References: <324630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging-next] binutils: fix build on Darwin
+Date: Thu, 04 Jul 2024 18:22:47 +0000
+Message-ID: <324613.rc1665989052@nixpkgs.nixlore.dev>
+In-Reply-To: <324613.rc1665963270@nixpkgs.nixlore.dev>
+References: <324613@nixpkgs.nixlore.dev> <324613.rc1665963270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324630/commits/f037c473af8268e5ef7696ee02d3248f0aa8f2eb
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324613#discussion_r1665989052
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../telegram/telegram-desktop/default.nix       | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+> diff --git a/pkgs/development/tools/misc/binutils/0001-libtool.m4-update-macos-version-detection-block.patch b/pkgs/development/tools/misc/binutils/0001-libtool.m4-update-macos-version-detection-block.patch
+> @@ -1,47 +1,24 @@
+> -From 33a8dc728eb5da3e1d3439c96810d1f6b2660b89 Mon Sep 17 00:00:00 2001
+> -From: Andrew Childs <andrew.childs@bibo.com.ph>
+> -Date: Tue, 22 Feb 2022 12:24:46 +0900
+> +From 368f26bfece3899a8c992cfec66427266918ab80 Mon Sep 17 00:00:00 2001
+> +From: Randy Eckenrode <randy@largeandhighquality.com>
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-index b81582a65fd5..26a9813441b7 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-@@ -59,16 +59,15 @@ let
-       cxxStandard = "20";
-     };
-   };
--  mainProgram = if stdenv.isLinux then "telegram-desktop" else "Telegram";
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "telegram-desktop";
-   version = "5.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "telegramdesktop";
-     repo = "tdesktop";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
-     hash = "sha256-rvd4Ei4MpWiilHCV291UrJkHaUcwth9AWc3PSqjj+EI=";
-   };
-@@ -200,19 +199,19 @@ stdenv.mkDerivation rec {
- 
-   installPhase = lib.optionalString stdenv.isDarwin ''
-     mkdir -p $out/Applications
--    cp -r ${mainProgram}.app $out/Applications
--    ln -s $out/{Applications/${mainProgram}.app/Contents/MacOS,bin}
-+    cp -r ${finalAttrs.meta.mainProgram}.app $out/Applications
-+    ln -s $out/{Applications/${finalAttrs.meta.mainProgram}.app/Contents/MacOS,bin}
-   '';
- 
-   postFixup = lib.optionalString stdenv.isLinux ''
-     # This is necessary to run Telegram in a pure environment.
-     # We also use gappsWrapperArgs from wrapGAppsHook.
--    wrapProgram $out/bin/${mainProgram} \
-+    wrapProgram $out/bin/${finalAttrs.meta.mainProgram} \
-       "''${gappsWrapperArgs[@]}" \
-       "''${qtWrapperArgs[@]}" \
-       --suffix PATH : ${lib.makeBinPath [ xdg-utils ]}
-   '' + lib.optionalString stdenv.isDarwin ''
--    wrapQtApp $out/Applications/${mainProgram}.app/Contents/MacOS/${mainProgram}
-+    wrapQtApp $out/Applications/${finalAttrs.meta.mainProgram}.app/Contents/MacOS/${finalAttrs.meta.mainProgram}
-   '';
- 
-   passthru = {
-@@ -231,6 +230,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://desktop.telegram.org/";
-     changelog = "https://github.com/telegramdesktop/tdesktop/releases/tag/v${version}";
-     maintainers = with maintainers; [ nickcao ];
--    inherit mainProgram;
-+    mainProgram = if stdenv.hostPlatform.isLinux then "telegram-desktop" else "Telegram";
-   };
--}
-+})
+I don’t think this is the right fix for upstream. It doesn’t even try to address the versioning logic in `libtool.m4`. It’s a replacement for the previous patch, which I assume had stopped applying due to [079b20e](https://sourceware.org/git/?p=binutils-gdb.git;a=commitdiff;h=047b13da37d308778c91bfb744e8d695e56af77d;hp=079b20e89d3c511716bafb3369336e2b1c165bd5).
+
+What’s the correct fix? I don’t know. Upstream could update the deployment target check, add a check for `darwin2*`, or even probe the linker to see which features it supports for weak linking. Homebrew doesn’t apply any patches, so it may be that our linker is too old, or there’s something weird about our environment.

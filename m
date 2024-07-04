@@ -1,38 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gnome-clocks: add missing gstreamer dependency
-Date: Thu, 04 Jul 2024 06:31:52 +0000
-Message-ID: <324495.c2208220180@nixpkgs.nixlore.dev>
-In-Reply-To: <324495@nixpkgs.nixlore.dev>
-References: <324495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gdbm: rewrite and update
+Date: Thu, 04 Jul 2024 06:33:51 +0000
+Message-ID: <324436.c2208222495@nixpkgs.nixlore.dev>
+In-Reply-To: <324436@nixpkgs.nixlore.dev>
+References: <324436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324495#issuecomment-2208220180
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324436#issuecomment-2208222495
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324495` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> gdbm: refactor
 
-  20 packages built:
+IMHO, when replacing meta.maintainers, there should be a comment in the commit message.
 
-- adapta-gtk-theme
-- gnome-browser-connector
-- gnome-tweaks
-- gnome.gnome-clocks
-- gnome.gnome-session
-- gnome.gnome-session.debug
-- gnome.gnome-session.sessions
-- gnome.gnome-shell
-- gnome.gnome-shell.debug
-- gnome.gnome-shell.devdoc
-- gnome.nixos-gsettings-overrides
-- gnomeExtensions.easyScreenCast
-- gnomeExtensions.gsconnect
-- gnomeExtensions.gsconnect.installedTests
-- mojave-gtk-theme
-- pantheon.elementary-session-settings
-- phosh
-- phosh-mobile-settings
-- vimix-gtk-themes
-- whitesur-gtk-theme
+I think "refactoring" means having internal changes and not external, but this commit changes the external interface (replacing maintainers, adding multiple outputs).

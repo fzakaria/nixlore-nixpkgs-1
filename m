@@ -1,15 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jackyliu16" <jackyliu16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python311Packages.nettigo-air-monitor: 3.1.0 -> 3.2.0
-Date: Wed, 03 Jul 2024 14:11:05 +0000
-Message-ID: <318325.merged.1720015865@nixpkgs.nixlore.dev>
-In-Reply-To: <318325@nixpkgs.nixlore.dev>
-References: <318325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clash-verge-rev: 1.6.6 -> 1.6.4, build from source
+Date: Thu, 04 Jul 2024 12:52:59 +0000
+Message-ID: <318525.rc1665671372@nixpkgs.nixlore.dev>
+In-Reply-To: <318525.rc1632311413@nixpkgs.nixlore.dev>
+References: <318525@nixpkgs.nixlore.dev> <318525.rc1632311413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318325
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318525#discussion_r1665671372
+X-GitHub-Login: jackyliu16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as .
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -234,6 +234,8 @@ mapAliases ({
+>    clang_10 = throw "clang_10 has been removed from nixpkgs"; # Added 2024-01-26
+>    clang_11 = throw "clang_11 has been removed from nixpkgs"; # Added 2023-01-24
+>  
+> +  clash-verge-rev = throw "clash-verge-rev has been renamed to clash-verge"; # Added 2024-06-09
+
+By the ways, should we remove clash-verge BC it's under maintain.

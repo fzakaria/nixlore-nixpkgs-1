@@ -1,28 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycastr: init at 0.9.18
-Date: Thu, 04 Jul 2024 04:30:43 +0000
-Message-ID: <323232.rc1665098818@nixpkgs.nixlore.dev>
-In-Reply-To: <323232.patch.413b10edb0ea@nixpkgs.nixlore.dev>
-References: <323232@nixpkgs.nixlore.dev> <323232.patch.413b10edb0ea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.llama-index-vector-stores-chroma: 0.1.9 -> 0.1.10
+Date: Thu, 04 Jul 2024 04:35:22 +0000
+Message-ID: <323112.r2157930923@nixpkgs.nixlore.dev>
+In-Reply-To: <323112@nixpkgs.nixlore.dev>
+References: <323112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323232#discussion_r1665098818
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323112#pullrequestreview-2157930923
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ke/keycastr/package.nix b/pkgs/by-name/ke/keycastr/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +  sourceRoot = ".";
-> +
-> +  nativeBuildInputs = [ unzip ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out/{bin,Applications}
+Approved.
 
-```suggestion
-```
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

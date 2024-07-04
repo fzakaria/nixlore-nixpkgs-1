@@ -1,20 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] odin: dev-2024-06 -> dev-2024-07
-Date: Thu, 04 Jul 2024 19:41:13 +0000
-Message-ID: <324380.c2209496836@nixpkgs.nixlore.dev>
-In-Reply-To: <324380@nixpkgs.nixlore.dev>
-References: <324380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/spiped: remove broken chmod's from preStart
+Date: Thu, 04 Jul 2024 20:25:13 +0000
+Message-ID: <324540.c2209532355@nixpkgs.nixlore.dev>
+In-Reply-To: <324540@nixpkgs.nixlore.dev>
+References: <324540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324380#issuecomment-2209496836
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324540#issuecomment-2209532355
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324380` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+`PermissionsStartOnly` is long deprecated but this module still uses it 
 
-  2 packages built:
-
-- odin
-- ols
+maybe this PR is a good opportunity for cleaning that up

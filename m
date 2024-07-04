@@ -1,69 +1,34 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] nixVersions.git: 2.23.0 -> 2.23.1 (hashes)
-Date: Thu, 04 Jul 2024 13:34:20 +0000
-Message-ID: <324561.patch.f27c665c67a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] toml11: Support windows
+Date: Thu, 04 Jul 2024 13:34:21 +0000
+Message-ID: <324561.patch.1ea8a3737907@nixpkgs.nixlore.dev>
 In-Reply-To: <324561@nixpkgs.nixlore.dev>
 References: <324561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324561/commits/f27c665c67a1c08e0da061be8e1d65117f841d32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324561/commits/1ea8a37379072ef739d1152ada693488dbaf971a
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`suffix`,`rev`, and `hash` weren't updated in the `version` update
----
- pkgs/tools/package-management/nix/common.nix  | 4 ++++
- pkgs/tools/package-management/nix/default.nix | 6 +++---
- 2 files changed, 7 insertions(+), 3 deletions(-)
+For nix
 
-diff --git a/pkgs/tools/package-management/nix/common.nix b/pkgs/tools/package-management/nix/common.nix
-index 9005cd594dbe..8558fa6ad144 100644
---- a/pkgs/tools/package-management/nix/common.nix
-+++ b/pkgs/tools/package-management/nix/common.nix
-@@ -19,6 +19,7 @@ let
-   atLeast219 = lib.versionAtLeast version "2.19pre";
-   atLeast220 = lib.versionAtLeast version "2.20pre";
-   atLeast221 = lib.versionAtLeast version "2.21pre";
-+  atLeast224 = lib.versionAtLeast version "2.24pre";
-   # Major.minor versions unaffected by CVE-2024-27297
-   unaffectedByFodSandboxEscape = [
-     "2.3"
-@@ -58,6 +59,7 @@ in
- , libxml2
- , libxslt
- , lowdown
-+, toml11
- , man
- , mdbook
- , mdbook-linkcheck
-@@ -135,6 +137,8 @@ self = stdenv.mkDerivation {
-     lowdown
-   ] ++ lib.optionals atLeast220 [
-     libgit2
-+  ] ++ lib.optionals (atLeast224 || lib.versionAtLeast version "pre20240626") [
-+    toml11
-   ] ++ lib.optionals stdenv.isDarwin [
-     Security
-   ] ++ lib.optionals (stdenv.isx86_64) [
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 8bd64bb638b5..0715d39dad4d 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -178,12 +178,12 @@ in lib.makeExtensible (self: ({
- 
-   git = common rec {
-     version = "2.23.1";
--    suffix = "pre20240526_${lib.substring 0 8 src.rev}";
-+    suffix = "pre20240627_${lib.substring 0 8 src.rev}";
-     src = fetchFromGitHub {
-       owner = "NixOS";
-       repo = "nix";
--      rev = "7de033d63fbcf97aad164e131ae3a85e5dcebce7";
--      hash = "sha256-LtsyUsVpr9sM0n1L7MeTw8/6wGtGeXFvKAbPR5lqN8Q=";
-+      rev = "b44909ac2244bda4c387b9a17748e8a94ada9e78";
-+      hash = "sha256-tS8i/fyi2DO5GM103b+G7K/XwFWhWvb2VDjqpLH5Kxc=";
-     };
-     self_attribute_name = "git";
+https://www.github.com/NixOS/nix/commit/b87e048b3baeafd7c4d612674e6b02b9202d8272
+---
+ pkgs/development/libraries/toml11/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/toml11/default.nix b/pkgs/development/libraries/toml11/default.nix
+index 641b72aa1e8c..2747dd4ee399 100644
+--- a/pkgs/development/libraries/toml11/default.nix
++++ b/pkgs/development/libraries/toml11/default.nix
+@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+     license = licenses.mit;
+     maintainers = with maintainers; [ AndersonTorres ];
+-    platforms = platforms.unix;
++    platforms = platforms.unix ++ platforms.windows;
    };
+ })
+ # TODO [ AndersonTorres ]: tests

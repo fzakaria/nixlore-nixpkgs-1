@@ -1,27 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_bluez:_5.75_=E2=86=92_5.76?=
-Date: Thu, 04 Jul 2024 11:12:07 +0000
-Message-ID: <322127.rc1665554012@nixpkgs.nixlore.dev>
-In-Reply-To: <322127.patch.d0eebe82f63b@nixpkgs.nixlore.dev>
-References: <322127@nixpkgs.nixlore.dev> <322127.patch.d0eebe82f63b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.argon2: fix build
+Date: Thu, 04 Jul 2024 12:44:26 +0000
+Message-ID: <322272.c2208887226@nixpkgs.nixlore.dev>
+In-Reply-To: <322272@nixpkgs.nixlore.dev>
+References: <322272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322127#discussion_r1665554012
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322272#issuecomment-2208887226
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/bluez/package.nix b/pkgs/by-name/bl/bluez/package.nix
-> @@ -18,17 +19,23 @@
-> [...]
-> +      url = "https://github.com/bluez/bluez/commit/5ebaeab4164f80539904b9a520d9b7a8307e06e2.patch";
-> +      hash = "sha256-f1A8DmRPfm+zid4XMj1zsfcLZ0WTEax3YPbydKZF9RE=";
-> +    })
-> +  ]
->      # Disable one failing test with musl libc, also seen by alpine
->      # https://github.com/bluez/bluez/issues/726
-> -    lib.optional (stdenv.hostPlatform.isMusl && stdenv.hostPlatform.isx86_64)
-> +    ++ lib.optional (stdenv.hostPlatform.isMusl && stdenv.hostPlatform.isx86_64)
+Patch looks benign.
 
-Is there any problem in patching unconditionally here?
+Thank you!

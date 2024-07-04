@@ -1,49 +1,114 @@
-From: "phfroidmont" <phfroidmont@users.noreply.github.com>
+From: "Paul-Henri Froidmont" <git.contact-57n2p@froidmont.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/patroni: remove raft
-Date: Thu, 04 Jul 2024 00:39:59 +0000
-Message-ID: <324450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/patroni: remove raft
+Date: Thu, 04 Jul 2024 00:40:00 +0000
+Message-ID: <324450.patch.bca32a4163da@nixpkgs.nixlore.dev>
+In-Reply-To: <324450@nixpkgs.nixlore.dev>
+References: <324450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324450/commits/bca32a4163da01973a0c683b91b494c6ba06699f
 X-GitHub-Login: phfroidmont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Raft support has been deprecated by upstream for more than a year and I don't use it personally (it was unreliable when I tested it).
-So I think it's best not to keep supporting it in the module.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual/release-notes/rl-2411.section.md   |  2 ++
+ .../services/cluster/patroni/default.nix      | 36 ++++++-------------
+ 2 files changed, 13 insertions(+), 25 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324450
-base-commit: 3ab7078e0faea43cfcf578587ff6be0e03d9ce96
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index f8730cfc29d6..fadc14827a9f 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -172,6 +172,8 @@
+ - The `services.prometheus.exporters.minio` option has been removed, as it's upstream implementation was broken and unmaintained.
+   Minio now has built-in [Prometheus metrics exposure](https://min.io/docs/minio/linux/operations/monitoring/collect-minio-metrics-using-prometheus.html), which can be used instead.
+ 
++- The `services.patroni.raft` option has been removed, as Raft has been [deprecated by upstream since 3.0.0](https://github.com/patroni/patroni/blob/master/docs/releases.rst#version-300)
++
+ ## Other Notable Changes {#sec-release-24.11-notable-changes}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+diff --git a/nixos/modules/services/cluster/patroni/default.nix b/nixos/modules/services/cluster/patroni/default.nix
+index d1a165603fda..3b563bb89fff 100644
+--- a/nixos/modules/services/cluster/patroni/default.nix
++++ b/nixos/modules/services/cluster/patroni/default.nix
+@@ -10,6 +10,15 @@ let
+   configFile = format.generate configFileName cfg.settings;
+ in
+ {
++  imports = [
++    (lib.mkRemovedOptionModule [ "services" "patroni" "raft" ] ''
++      Raft has been deprecated by upstream.
++    '')
++    (lib.mkRemovedOptionModule [ "services" "patroni" "raftPort" ] ''
++      Raft has been deprecated by upstream.
++    '')
++  ];
++
+   options.services.patroni = {
+ 
+     enable = mkEnableOption "Patroni";
+@@ -68,7 +77,7 @@ in
+       type = types.path;
+       default = "/var/lib/patroni";
+       description = ''
+-        Folder where Patroni data will be written, used by Raft as well if enabled.
++        Folder where Patroni data will be written, this is where the pgpass password file will be written.
+       '';
+     };
+ 
+@@ -120,22 +129,6 @@ in
+       '';
+     };
+ 
+-    raft = mkOption {
+-      type = types.bool;
+-      default = false;
+-      description = ''
+-        This will configure Patroni to use its own RAFT implementation instead of using a dedicated DCS.
+-      '';
+-    };
+-
+-    raftPort = mkOption {
+-      type = types.port;
+-      default = 5010;
+-      description = ''
+-        The port on which RAFT listens.
+-      '';
+-    };
+-
+     softwareWatchdog = mkOption {
+       type = types.bool;
+       default = false;
+@@ -178,12 +171,6 @@ in
+         connect_address = "${cfg.nodeIp}:${toString cfg.restApiPort}";
+       };
+ 
+-      raft = mkIf cfg.raft {
+-        data_dir = "${cfg.dataDir}/raft";
+-        self_addr = "${cfg.nodeIp}:5010";
+-        partner_addrs = map (ip: ip + ":5010") cfg.otherNodesIps;
+-      };
+-
+       postgresql = {
+         listen = "${cfg.nodeIp}:${toString cfg.postgresqlPort}";
+         connect_address = "${cfg.nodeIp}:${toString cfg.postgresqlPort}";
+@@ -235,7 +222,7 @@ in
+             KillMode = "process";
+           }
+           (mkIf (cfg.postgresqlDataDir == "/var/lib/postgresql/${cfg.postgresqlPackage.psqlSchema}" && cfg.dataDir == "/var/lib/patroni") {
+-            StateDirectory = "patroni patroni/raft postgresql postgresql/${cfg.postgresqlPackage.psqlSchema}";
++            StateDirectory = "patroni postgresql postgresql/${cfg.postgresqlPackage.psqlSchema}";
+             StateDirectoryMode = "0750";
+           })
+         ];
+@@ -251,7 +238,6 @@ in
+     environment.systemPackages = [
+       pkgs.patroni
+       cfg.postgresqlPackage
+-      (mkIf cfg.raft pkgs.python310Packages.pysyncobj)
+     ];
+ 
+     environment.etc."${configFileName}".source = configFile;

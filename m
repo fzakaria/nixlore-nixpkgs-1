@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] checkSSLCert: 2.81.1 -> 2.82.0
-Date: Thu, 04 Jul 2024 18:17:14 +0000
-Message-ID: <324629.patch.2a198b20f00c@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] open-webui: 0.3.7 -> 0.3.8
+Date: Thu, 04 Jul 2024 18:17:15 +0000
+Message-ID: <324629.patch.a7bda90b0ed0@nixpkgs.nixlore.dev>
 In-Reply-To: <324629@nixpkgs.nixlore.dev>
 References: <324629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324629/commits/2a198b20f00cdb26e67b9de6d74fdfb0aebacb3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324629/commits/a7bda90b0ed0d5f81f219f98645ee4549f583952
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+diff: https://github.com/open-webui/open-webui/compare/v0.3.7..v0.3.8
+changelog: https://github.com/open-webui/open-webui/releases/tag/v0.3.8
 ---
- pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/op/open-webui/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix b/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix
-index c3098a8a8e27..86098d640223 100644
---- a/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix
-+++ b/pkgs/servers/monitoring/nagios/plugins/check_ssl_cert.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "check_ssl_cert";
--  version = "2.81.1";
-+  version = "2.82.0";
+diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
+index bffa3c7d3e1c..22de3691cbd3 100644
+--- a/pkgs/by-name/op/open-webui/package.nix
++++ b/pkgs/by-name/op/open-webui/package.nix
+@@ -7,19 +7,19 @@
+ }:
+ let
+   pname = "open-webui";
+-  version = "0.3.7";
++  version = "0.3.8";
  
    src = fetchFromGitHub {
-     owner = "matteocorti";
-     repo = "check_ssl_cert";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ZF1izxIgpoQrWWI+G5vuAJsbc/IwUlAZHhUIHKCY2DA=";
-+    hash = "sha256-u+/IXevDt4mlnQ4a1M1t2Zh26/FBd9yAtpr71NrdXTY=";
+     owner = "open-webui";
+     repo = "open-webui";
+     rev = "v${version}";
+-    hash = "sha256-tsJILQ+CuVy8LYSixYNJAwSIZtRegrXXvGzvyf7Knd0=";
++    hash = "sha256-kUdy8zSt8RvGlMKa0gxp0tnZbo7/igDeFV2zsel5LXA=";
    };
  
-   nativeBuildInputs = [
+   frontend = buildNpmPackage {
+     inherit pname version src;
+ 
+-    npmDepsHash = "sha256-fB5gvC2sLfH2dJJi+CYyF7PRg+GhZDavhKgeRStaR7I=";
++    npmDepsHash = "sha256-sjQJn94GmSdOY1B2bmFTsxjLrc7LSBgDpWNrXIHunsg=";
+ 
+     # Disabling `pyodide:fetch` as it downloads packages during `buildPhase`
+     # Until this is solved, running python packages from the browser will not work.
+@@ -63,6 +63,7 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   dependencies = with python3.pkgs; [
+     aiohttp
++    alembic
+     anthropic
+     apscheduler
+     argon2-cffi

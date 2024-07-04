@@ -1,44 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubescape: 3.0.11 -> 3.0.12
-Date: Thu, 04 Jul 2024 00:25:22 +0000
-Message-ID: <324448.patch.b13ab6413642@nixpkgs.nixlore.dev>
-In-Reply-To: <324448@nixpkgs.nixlore.dev>
-References: <324448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] voms: normalize pname and version
+Date: Thu, 04 Jul 2024 00:25:25 +0000
+Message-ID: <324278.c2207644517@nixpkgs.nixlore.dev>
+In-Reply-To: <324278@nixpkgs.nixlore.dev>
+References: <324278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324448/commits/b13ab641364264484260bf45132429caeb0d3f3e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324278#issuecomment-2207644517
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/kubescape/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 324278` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/kubescape/default.nix b/pkgs/tools/security/kubescape/default.nix
-index d4827d0f5961..d4b25ce91441 100644
---- a/pkgs/tools/security/kubescape/default.nix
-+++ b/pkgs/tools/security/kubescape/default.nix
-@@ -11,18 +11,18 @@
- 
- buildGoModule rec {
-   pname = "kubescape";
--  version = "3.0.11";
-+  version = "3.0.12";
- 
-   src = fetchFromGitHub {
-     owner = "kubescape";
-     repo = "kubescape";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-hxHVQ8Ssvwq5lk+b7v1kLrYeGSfJEj/FudSd0V3tUnQ=";
-+    hash = "sha256-K9I3vazeAk6hqswgQ+wRurwXvXBs7oFDBeNk7q7lXLo=";
-     fetchSubmodules = true;
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-JWpviZqegrIUIOtGG6yvDGxq30TUw+fZcqCJevYqxvY";
-+  vendorHash = "sha256-1IpgtFm7P6IKoXWLkZ4RQMbk93lSfo1jayIGVChjtjA=";
- 
-   subPackages = [ "." ];
- 
+  4 packages marked as broken and skipped:
+
+- python312Packages.gfal2-python
+- python312Packages.gfal2-python.dist
+- python312Packages.gfal2-util
+- python312Packages.gfal2-util.dist
+
+  2 packages failed to build:
+
+- python311Packages.coffea
+- python311Packages.coffea.dist
+
+  38 packages built:
+
+- gfal2
+- gfal2-util (python311Packages.gfal2-util)
+- gfal2-util.dist (python311Packages.gfal2-util.dist)
+- hepmc3
+- htcondor
+- ns-3
+- python311Packages.fsspec-xrootd
+- python311Packages.fsspec-xrootd.dist
+- python311Packages.gfal2-python
+- python311Packages.gfal2-python.dist
+- python311Packages.hepmc3
+- python311Packages.snakemake-storage-plugin-xrootd
+- python311Packages.snakemake-storage-plugin-xrootd.dist
+- python311Packages.xrootd
+- python311Packages.xrootd.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.fsspec-xrootd
+- python312Packages.fsspec-xrootd.dist
+- python312Packages.hepmc3
+- python312Packages.snakemake-storage-plugin-xrootd
+- python312Packages.snakemake-storage-plugin-xrootd.dist
+- python312Packages.xrootd
+- python312Packages.xrootd.dist
+- root
+- root.debug
+- voms
+- voms.bin
+- voms.dev
+- voms.etc
+- voms.man
+- xfitter
+- xrootd
+- xrootd.bin
+- xrootd.dev
+- xrootd.etc
+- xrootd.man
+- yoda-with-root

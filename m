@@ -1,23 +1,15 @@
-From: "roosemberth" <roosemberth@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-annex: Update hash
-Date: Thu, 04 Jul 2024 05:36:42 +0000
-Message-ID: <324403.rc1665147981@nixpkgs.nixlore.dev>
-In-Reply-To: <324403.rc1665116730@nixpkgs.nixlore.dev>
-References: <324403@nixpkgs.nixlore.dev> <324403.rc1665116730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flarectl: 0.98.0 -> 0.99.0
+Date: Thu, 04 Jul 2024 05:40:31 +0000
+Message-ID: <324482.c2208156639@nixpkgs.nixlore.dev>
+In-Reply-To: <324482@nixpkgs.nixlore.dev>
+References: <324482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324403#discussion_r1665147981
-X-GitHub-Login: roosemberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324482#issuecomment-2208156639
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -407,7 +407,7 @@ self: super: {
->        name = "git-annex-${super.git-annex.version}-src";
->        url = "git://git-annex.branchable.com/";
->        rev = "refs/tags/" + super.git-annex.version;
-> -      sha256 = "sha256-adV7I1P0O/dqH1rEyf3c2Vp4GSiiHReJyqnkSOYQGT0=";
-> +      sha256 = "sha256-D/lvNe2pa1vZvMEsVV4SuwPAJd2Aer0yA3bRae6j3jQ=";
-
-Applied suggestion.
+@NixOS/nixpkgs-merge-bot merge

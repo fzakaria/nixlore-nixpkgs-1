@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cosmic-tasks: 0-unstable-2024-04-30 -> 0.1.0 + rename to tasks
-Date: Thu, 04 Jul 2024 13:39:12 +0000
-Message-ID: <324528.rc1665728624@nixpkgs.nixlore.dev>
-In-Reply-To: <324528.patch.b7aa573309f0@nixpkgs.nixlore.dev>
-References: <324528@nixpkgs.nixlore.dev> <324528.patch.b7aa573309f0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cirrus-cli: 0.120.1 -> 0.120.2
+Date: Thu, 04 Jul 2024 13:40:38 +0000
+Message-ID: <324483.r2158965989@nixpkgs.nixlore.dev>
+In-Reply-To: <324483@nixpkgs.nixlore.dev>
+References: <324483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324528#discussion_r1665728624
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324483#pullrequestreview-2158965989
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/tasks/package.nix b/pkgs/by-name/ta/tasks/package.nix
-> @@ -0,0 +1,111 @@
-> [...]
-> +  };
-> +
-> +  meta = with lib; {
-> +    description = "Simple task management application for the COSMIC desktop";
-> +    homepage = "https://github.com/edfloreshz/tasks";
-> +    license = licenses.gpl3Only;
-> +    maintainers = with maintainers; [ GaetanLepage ];
-> +    platforms = platforms.linux;
+Approved.
 
-What's missing for full darwin support?
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

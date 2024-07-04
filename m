@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] re2c: amend updater script to skip non-release tags
-Date: Thu, 04 Jul 2024 09:51:00 +0000
-Message-ID: <312270.merged.1720086660@nixpkgs.nixlore.dev>
-In-Reply-To: <312270@nixpkgs.nixlore.dev>
-References: <312270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rtl8821ce: unstable-2024-01-20 -> unstable-2024-03-26
+Date: Thu, 04 Jul 2024 16:52:08 +0000
+Message-ID: <312271.rc1665916627@nixpkgs.nixlore.dev>
+In-Reply-To: <312271.patch.62cedf828fca@nixpkgs.nixlore.dev>
+References: <312271@nixpkgs.nixlore.dev> <312271.patch.62cedf828fca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312270
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312271#discussion_r1665916627
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4260fcd35d7b20b100072cd3768f26d3b28671ed.
+> diff --git a/pkgs/os-specific/linux/rtl8821ce/default.nix b/pkgs/os-specific/linux/rtl8821ce/default.nix
+> @@ -7,13 +7,13 @@
+>  
+>  stdenv.mkDerivation rec {
+
+This can be moved to `finalAttrs`.

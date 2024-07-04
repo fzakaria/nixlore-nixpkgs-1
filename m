@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openapi-changes: v0.0.61 -> v0.0.65
-Date: Thu, 04 Jul 2024 12:35:56 +0000
-Message-ID: <323837.merged.1720096556@nixpkgs.nixlore.dev>
-In-Reply-To: <323837@nixpkgs.nixlore.dev>
-References: <323837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.lib.compose: don't disable library profiling in justStaticExecutables
+Date: Thu, 04 Jul 2024 12:53:04 +0000
+Message-ID: <323823.c2208906522@nixpkgs.nixlore.dev>
+In-Reply-To: <323823@nixpkgs.nixlore.dev>
+References: <323823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323837
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323823#issuecomment-2208906522
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4896e51accd310cdf748feb26be4d2d8c58b098.
+Great, thank you!

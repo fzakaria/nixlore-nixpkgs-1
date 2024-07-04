@@ -1,43 +1,66 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Zebreus" <lennart@zebre.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] build(deps): bump korthout/backport-action from 2.5.0 to 3.0.2
-Date: Thu, 04 Jul 2024 18:16:33 +0000
-Message-ID: <324629.patch.833049f88244@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] sturmflut: init at 0-unstable-2023-04-25
+Date: Thu, 04 Jul 2024 18:16:34 +0000
+Message-ID: <324629.patch.d490a7e69ff3@nixpkgs.nixlore.dev>
 In-Reply-To: <324629@nixpkgs.nixlore.dev>
 References: <324629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324629/commits/833049f8824491f3c7487515e7db08e4b2144314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324629/commits/d490a7e69ff3510431794cad0c0c177463b12f92
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps [korthout/backport-action](https://github.com/korthout/backport-action) from 2.5.0 to 3.0.2.
-- [Release notes](https://github.com/korthout/backport-action/releases)
-- [Commits](https://github.com/korthout/backport-action/compare/ef20d86abccbac3ee3a73cb2efbdc06344c390e5...bd410d37cdcae80be6d969823ff5a225fe5c833f)
-
 ---
-updated-dependencies:
-- dependency-name: korthout/backport-action
-  dependency-type: direct:production
-  update-type: version-update:semver-major
-...
+ pkgs/by-name/st/sturmflut/package.nix | 41 +++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/st/sturmflut/package.nix
 
-Signed-off-by: dependabot[bot] <support@github.com>
----
- .github/workflows/backport.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-index 188d2709740f..86f5ca3bb64b 100644
---- a/.github/workflows/backport.yml
-+++ b/.github/workflows/backport.yml
-@@ -24,7 +24,7 @@ jobs:
-         with:
-           ref: ${{ github.event.pull_request.head.sha }}
-       - name: Create backport PRs
--        uses: korthout/backport-action@ef20d86abccbac3ee3a73cb2efbdc06344c390e5 # v2.5.0
-+        uses: korthout/backport-action@bd410d37cdcae80be6d969823ff5a225fe5c833f # v3.0.2
-         with:
-           # Config README: https://github.com/korthout/backport-action#backport-action
-           copy_labels_pattern: 'severity:\ssecurity'
+diff --git a/pkgs/by-name/st/sturmflut/package.nix b/pkgs/by-name/st/sturmflut/package.nix
+new file mode 100644
+index 000000000000..ad5ee4fbefdc
+--- /dev/null
++++ b/pkgs/by-name/st/sturmflut/package.nix
+@@ -0,0 +1,41 @@
++{
++  stdenv,
++  lib,
++  pkg-config,
++  imagemagick,
++  fetchFromGitHub,
++  unstableGitUpdater,
++}:
++
++stdenv.mkDerivation {
++  pname = "sturmflut";
++  version = "0-unstable-2023-04-25";
++
++  src = fetchFromGitHub {
++    owner = "TobleMiner";
++    repo = "sturmflut";
++    rev = "0e3092ab6db23d2529b8ddc95e5d5e2c3ae8fc9d";
++    hash = "sha256-amNkCDdfG1AqfQ5RCT4941uOtjQRSFt/opzE8yIaftc=";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ imagemagick ];
++
++  installPhase = ''
++    runHook preInstall
++    install -m755 -D sturmflut $out/bin/sturmflut
++    runHook postInstall
++  '';
++
++  passthru.updateScript = unstableGitUpdater { };
++
++  meta = {
++    description = "Fast (80+ Gbit/s) pixelflut client with full IPv6 and animation support";
++    homepage = "https://github.com/TobleMiner/sturmflut";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ zebreus ];
++    platforms = lib.platforms.linux;
++    mainProgram = "sturmflut";
++  };
++}

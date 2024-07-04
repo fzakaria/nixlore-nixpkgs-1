@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] npmHooks.npmInstallHook: ignore rather than error for missing bin/man keys in package.json
-Date: Sun, 30 Jun 2024 20:34:50 +0000
-Message-ID: <276554.closed.1719779690@nixpkgs.nixlore.dev>
-In-Reply-To: <276554@nixpkgs.nixlore.dev>
-References: <276554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu-guest: Remove hwclock workaround as it breaks xtime on VMs.
+Date: Thu, 04 Jul 2024 16:32:06 +0000
+Message-ID: <276507.r2159245169@nixpkgs.nixlore.dev>
+In-Reply-To: <276507@nixpkgs.nixlore.dev>
+References: <276507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276554
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276507#pullrequestreview-2159245169
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Thanks for the investigation. Sounds reasonable.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

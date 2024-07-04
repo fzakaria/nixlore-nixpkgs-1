@@ -1,73 +1,50 @@
-From: "Gary Guo" <gary@garyguo.net>
+From: "yshui" <yshui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixosTests.firewall: add tests for nixos-firewall-tool
-Date: Thu, 04 Jul 2024 16:53:42 +0000
-Message-ID: <324615.patch.9d662d95ee8f@nixpkgs.nixlore.dev>
-In-Reply-To: <324615@nixpkgs.nixlore.dev>
-References: <324615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ollama: fix cuda support
+Date: Thu, 04 Jul 2024 16:54:34 +0000
+Message-ID: <324616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324615/commits/9d662d95ee8f1dafe20502e86479e1bc887a46e8
-X-GitHub-Login: nbdd0121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324616
+X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Rvfg <i@rvf6.com>
----
- nixos/tests/firewall.nix | 31 ++++++++++++++++++++++++++++---
- 1 file changed, 28 insertions(+), 3 deletions(-)
+Fixes: 82018339bd1a587e63f5a12c8517252f334220e0
 
-diff --git a/nixos/tests/firewall.nix b/nixos/tests/firewall.nix
-index 139bc3117740..89f4878fd47f 100644
---- a/nixos/tests/firewall.nix
-+++ b/nixos/tests/firewall.nix
-@@ -3,14 +3,31 @@
- import ./make-test-python.nix ( { pkgs, nftables, ... } : {
-   name = "firewall" + pkgs.lib.optionalString nftables "-nftables";
-   meta = with pkgs.lib.maintainers; {
--    maintainers = [ ];
-+    maintainers = [ rvfg garyguo ];
-   };
- 
-   nodes =
-     { walled =
-         { ... }:
--        { networking.firewall.enable = true;
--          networking.firewall.logRefusedPackets = true;
-+        { networking.firewall = {
-+            enable = true;
-+            logRefusedPackets = true;
-+            # Syntax smoke test, not actually verified otherwise
-+            allowedTCPPorts = [ 25 993 8005 ];
-+            allowedTCPPortRanges = [
-+              { from = 980; to = 1000; }
-+              { from = 990; to = 1010; }
-+              { from = 8000; to = 8010; }
-+            ];
-+            interfaces.eth0 = {
-+              allowedTCPPorts = [ 10003 ];
-+              allowedTCPPortRanges = [ { from = 10000; to = 10005; } ];
-+            };
-+            interfaces.eth3 = {
-+              allowedUDPPorts = [ 10003 ];
-+              allowedUDPPortRanges = [ { from = 10000; to = 10005; } ];
-+            };
-+          };
-           networking.nftables.enable = nftables;
-           services.httpd.enable = true;
-           services.httpd.adminAddr = "foo@example.org";
-@@ -48,6 +65,14 @@ import ./make-test-python.nix ( { pkgs, nftables, ... } : {
-     walled.succeed("curl -v http://attacker/ >&2")
-     walled.succeed("ping -c 1 attacker >&2")
- 
-+    # Open tcp port 80 at runtime
-+    walled.succeed("nixos-firewall-tool open tcp 80")
-+    attacker.succeed("curl -v http://walled/ >&2")
-+
-+    # Reset the firewall
-+    walled.succeed("nixos-firewall-tool reset")
-+    attacker.fail("curl --fail --connect-timeout 2 http://walled/ >&2")
-+
-     # If we stop the firewall, then connections should succeed.
-     walled.stop_job("${unit}")
-     attacker.succeed("curl -v http://walled/ >&2")
+## Description of changes
+Make sure ollama is built with CUDA support when asked to.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324616
+base-commit: a1ecdd6b1ad1dcf345ca0a83e9a96b391e951544

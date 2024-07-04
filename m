@@ -1,31 +1,34 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Remove test-pkgs, buildPackages, and buildFreebsd from excluded-attrnames-at-any-depth
-Date: Thu, 04 Jul 2024 23:07:38 +0000
-Message-ID: <324696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Remove buildPackages and test-pkgs from excluded-attrnames-at-any-depth
+Date: Thu, 04 Jul 2024 23:07:39 +0000
+Message-ID: <324696.patch.bb7a5dd57914@nixpkgs.nixlore.dev>
+In-Reply-To: <324696@nixpkgs.nixlore.dev>
+References: <324696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324696/commits/bb7a5dd5791401c434d83ceb81cf1eba4c1683f1
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #324619
-
-## Description of changes
-
-The test (`nix-build pkgs/test/release/default.nix`) continues to pass.
-
-These lines were added in https://github.com/NixOS/nixpkgs/pull/269356.
-
-There is no difference in the package names generated.
-
-## Things done
-
-- [x] Tested, as applicable:
-  - [x] `nix-build pkgs/test/release/default.nix`
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/324696
-base-commit: 9cb99744c338ed8c6b53bcda61b2fb5c77d4563a
+ pkgs/top-level/release-attrpaths-superset.nix | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/pkgs/top-level/release-attrpaths-superset.nix b/pkgs/top-level/release-attrpaths-superset.nix
+index e9b13437742a..7a2b04169f4d 100644
+--- a/pkgs/top-level/release-attrpaths-superset.nix
++++ b/pkgs/top-level/release-attrpaths-superset.nix
+@@ -75,11 +75,7 @@ let
+     newScope = true;
+     scope = true;
+     pkgs = true;
+-    test-pkgs = true;
+-
+-    buildPackages = true;
+     buildFreebsd = true;
+-
+     callPackage = true;
+     mkDerivation = true;
+     overrideDerivation = true;

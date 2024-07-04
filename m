@@ -1,17 +1,15 @@
-From: "alienman5k" <alienman5k@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bruno tabs show unnecessary scrollbar on Darwin systems making the UI to look bad
-Date: Thu, 04 Jul 2024 23:10:04 +0000
-Message-ID: <324176.c2209632256@nixpkgs.nixlore.dev>
-In-Reply-To: <324176@nixpkgs.nixlore.dev>
-References: <324176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [24.05] gitlab: 16.11.5 -> 17.1.1
+Date: Thu, 04 Jul 2024 23:56:06 +0000
+Message-ID: <324554.merged.1720137366@nixpkgs.nixlore.dev>
+In-Reply-To: <324554@nixpkgs.nixlore.dev>
+References: <324554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324176#issuecomment-2209632256
-X-GitHub-Login: alienman5k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324554
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I created the PR https://github.com/NixOS/nixpkgs/pull/324697
-
-Let me know if something seems odd to change or fix, thanks in advance.
+Merged into release-24.05 as f2a40608e6b55661cac28e473e28b6208da53c01.

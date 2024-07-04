@@ -1,29 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gdbm: rewrite and update
-Date: Thu, 04 Jul 2024 11:18:40 +0000
-Message-ID: <324436.c2208722808@nixpkgs.nixlore.dev>
-In-Reply-To: <324436@nixpkgs.nixlore.dev>
-References: <324436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dracula-theme: 4.0.0-unstable-2024-06-19 -> 4.0.0-unstable-2024-06-27
+Date: Thu, 04 Jul 2024 11:18:44 +0000
+Message-ID: <324490.c2208722895@nixpkgs.nixlore.dev>
+In-Reply-To: <324490@nixpkgs.nixlore.dev>
+References: <324490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324436#issuecomment-2208722808
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324490#issuecomment-2208722895
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > gdbm: refactor
-> 
-> IMHO, when replacing meta.maintainers, there should be a comment in the commit message.
+Result of `nixpkgs-review pr 324490` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@vrthra does not respond to pings anymore.
-It became mere formality at this point.
+  1 package built:
 
-I don't even know why the bots are calling so much people and still ignoring `meta.maintainers`.
-
-P.S.: https://github.com/NixOS/nixpkgs/pull/324539
-
-
-> I think "refactoring" means having internal changes and not external, but this commit changes the external interface (replacing maintainers, adding multiple outputs).
-
-I will think on a better name.
+- dracula-theme

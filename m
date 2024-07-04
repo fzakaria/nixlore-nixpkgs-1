@@ -1,69 +1,36 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] hyprland, hyprlandPlugins: add johnrtitor as maintainer
-Date: Thu, 04 Jul 2024 13:33:10 +0000
-Message-ID: <324561.patch.01a69d0a267b@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] networkmanager: 1.46.0 -> 1.46.2
+Date: Thu, 04 Jul 2024 13:33:11 +0000
+Message-ID: <324561.patch.58565c90f497@nixpkgs.nixlore.dev>
 In-Reply-To: <324561@nixpkgs.nixlore.dev>
 References: <324561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324561/commits/01a69d0a267b1996fcbf752e3756b99802358cd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324561/commits/58565c90f4979f422ae79b1694d504b3ebeae304
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am willing to merge and review PRs of hyprland related packages
-
-(cherry picked from commit e60665293aaf5bb6d33bc00cd3a160fee0eaeb13)
 ---
- .../window-managers/hyprwm/hyprland-plugins/hy3.nix          | 5 ++++-
- .../hyprwm/hyprland-plugins/hyprland-plugins.nix             | 5 ++++-
- pkgs/by-name/hy/hyprland/package.nix                         | 3 ++-
- 3 files changed, 10 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/networkmanager/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hy3.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hy3.nix
-index a1708fb0a506..bd4422cb33fb 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hy3.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hy3.nix
-@@ -25,6 +25,9 @@ mkHyprlandPlugin hyprland rec {
-     description = "Hyprland plugin for an i3 / sway like manual tiling layout";
-     license = lib.licenses.gpl3;
-     platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ aacebedo ];
-+    maintainers = with lib.maintainers; [
-+      aacebedo
-+      johnrtitor
-+    ];
+diff --git a/pkgs/tools/networking/networkmanager/default.nix b/pkgs/tools/networking/networkmanager/default.nix
+index 3c338ddc10cb..3e7f1011d7b4 100644
+--- a/pkgs/tools/networking/networkmanager/default.nix
++++ b/pkgs/tools/networking/networkmanager/default.nix
+@@ -60,11 +60,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "networkmanager";
+-  version = "1.46.0";
++  version = "1.46.2";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/NetworkManager/${lib.versions.majorMinor version}/NetworkManager-${version}.tar.xz";
+-    hash = "sha256-ciZJ4lNiaTszQ3FHOAKnKbDsnuKDN1CWkF+GiAjnQGg=";
++    hash = "sha256-2x3VI7Dp69lo3jVXEk4te4ZDZFq1g69uWs9UyQQC6kc=";
    };
- }
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprland-plugins.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprland-plugins.nix
-index 16de4e42e543..b3bd59f7b525 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprland-plugins.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprland-plugins.nix
-@@ -33,7 +33,10 @@ let
-               homepage = "https://github.com/hyprwm/hyprland-plugins";
-               description = "Hyprland ${description} plugin";
-               license = lib.licenses.bsd3;
--              maintainers = with lib.maintainers; [ fufexan ];
-+              maintainers = with lib.maintainers; [
-+                fufexan
-+                johnrtitor
-+              ];
-               platforms = lib.platforms.linux;
-             };
-           }
-diff --git a/pkgs/by-name/hy/hyprland/package.nix b/pkgs/by-name/hy/hyprland/package.nix
-index abcf501be846..7ebb723d6abe 100644
---- a/pkgs/by-name/hy/hyprland/package.nix
-+++ b/pkgs/by-name/hy/hyprland/package.nix
-@@ -186,8 +186,9 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "A dynamic tiling Wayland compositor that doesn't sacrifice on its looks";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [
--      wozeparrot
-       fufexan
-+      johnrtitor
-+      wozeparrot
-     ];
-     mainProgram = "Hyprland";
-     platforms = lib.platforms.linux;
+ 
+   outputs = [ "out" "dev" "devdoc" "man" "doc" ];

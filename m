@@ -1,39 +1,39 @@
-From: "seth" <getchoo@tuta.io>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] maturin: add updateScript
-Date: Thu, 04 Jul 2024 18:17:06 +0000
-Message-ID: <324629.patch.c64a719620b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python312Packages.dbt-adapters: 1.3.2 -> 1.3.3
+Date: Thu, 04 Jul 2024 18:17:07 +0000
+Message-ID: <324629.patch.a0292e41785d@nixpkgs.nixlore.dev>
 In-Reply-To: <324629@nixpkgs.nixlore.dev>
 References: <324629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324629/commits/c64a719620b28462a7b6ae9b537f7d6c0aac4843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324629/commits/a0292e41785dbc7f9f3805fb18378b78fb6ebe4b
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/maturin/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/dbt-adapters/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ma/maturin/package.nix b/pkgs/by-name/ma/maturin/package.nix
-index b80bfa29f4c6..64f5639dc851 100644
---- a/pkgs/by-name/ma/maturin/package.nix
-+++ b/pkgs/by-name/ma/maturin/package.nix
-@@ -7,6 +7,7 @@
-   darwin,
-   libiconv,
-   testers,
-+  nix-update-script,
-   maturin,
- }:
+diff --git a/pkgs/development/python-modules/dbt-adapters/default.nix b/pkgs/development/python-modules/dbt-adapters/default.nix
+index ad2616490319..04e52796cf80 100644
+--- a/pkgs/development/python-modules/dbt-adapters/default.nix
++++ b/pkgs/development/python-modules/dbt-adapters/default.nix
+@@ -14,14 +14,14 @@
  
-@@ -36,6 +37,8 @@ rustPlatform.buildRustPackage rec {
-       version = testers.testVersion { package = maturin; };
-       pyo3 = callPackage ./pyo3-test { };
-     };
-+
-+    updateScript = nix-update-script { };
+ buildPythonPackage rec {
+   pname = "dbt-adapters";
+-  version = "1.3.2";
++  version = "1.3.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "dbt-labs";
+     repo = "dbt-adapters";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-Erx/j1x+I4ypPqBFzJRZk3ILr3ZG97Hvk4vXe2p6cDc=";
++    hash = "sha256-M7n+WcHGBMNZ5k9GZRR05g8KzPDWjmB83iZSD16G774=";
    };
  
-   meta = {
+   build-system = [ hatchling ];

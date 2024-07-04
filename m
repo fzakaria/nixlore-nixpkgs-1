@@ -1,32 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.boto3-stubs: 1.34.138 -> 1.34.139, python312Packages.botocore-stubs: 1.34.138 -> 1.34.139
-Date: Thu, 04 Jul 2024 21:09:53 +0000
-Message-ID: <324639.c2209565298@nixpkgs.nixlore.dev>
-In-Reply-To: <324639@nixpkgs.nixlore.dev>
-References: <324639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.cupy: 13.0->13.2, patch to find libcudart-static
+Date: Thu, 04 Jul 2024 21:12:52 +0000
+Message-ID: <324672.rc1666066185@nixpkgs.nixlore.dev>
+In-Reply-To: <324672.patch.eb06541057f6@nixpkgs.nixlore.dev>
+References: <324672@nixpkgs.nixlore.dev> <324672.patch.eb06541057f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324639#issuecomment-2209565298
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324672#discussion_r1666066185
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324639` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/cupy/default.nix b/pkgs/development/python-modules/cupy/default.nix
+> @@ -41,16 +42,27 @@ let
+> [...]
+> -    inherit pname version;
+> -    hash = "sha256-LwTnhX9pKnEzYNycOwZwmAarhAT8o5ta+XIcBKKXmq4=";
+> +  src = fetchFromGitHub {
+> +    owner = "cupy";
+> +    repo = "cupy";
+> +    rev = "v13.2.0";
+> +    hash = "sha256-vZAtpIZztmsYeJeuq7yl7kgZse2azrIM3efHDmUswJI=";
+> +    fetchSubmodules = true;
 
-  14 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-- python311Packages.boto3-stubs
-- python311Packages.boto3-stubs.dist
-- python311Packages.botocore-stubs
-- python311Packages.botocore-stubs.dist
-- python311Packages.types-aiobotocore
-- python311Packages.types-aiobotocore.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.botocore-stubs
-- python312Packages.botocore-stubs.dist
-- python312Packages.types-aiobotocore
-- python312Packages.types-aiobotocore.dist
+Thanks. Can you clarify which submodules are being used?

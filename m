@@ -1,27 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycastr: init at 0.9.18
-Date: Thu, 04 Jul 2024 20:19:27 +0000
-Message-ID: <323232.rc1666043810@nixpkgs.nixlore.dev>
-In-Reply-To: <323232.rc1665098302@nixpkgs.nixlore.dev>
-References: <323232@nixpkgs.nixlore.dev> <323232.rc1665098302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] nodejs_20: 20.12.2 -> 20.14.0
+Date: Thu, 04 Jul 2024 20:24:13 +0000
+Message-ID: <323119.c2209531711@nixpkgs.nixlore.dev>
+In-Reply-To: <323119@nixpkgs.nixlore.dev>
+References: <323119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323232#discussion_r1666043810
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323119#issuecomment-2209531711
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ke/keycastr/package.nix b/pkgs/by-name/ke/keycastr/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    homepage = "https://github.com/keycastr/keycastr";
-> +    description = "KeyCastr, an open-source keystroke visualizer";
-> +    license = lib.licenses.bsd3;
-> +    platforms = lib.platforms.darwin;
-
-Darwin people got me 🤣 yes, it is an universal app, for both Intel and Apple Silicon
+As said in the description, this is a bot-generated backport, it would require someone with write access to change its head and/or base. Or maybe we should just close it and cherry-pick the commits manually.

@@ -1,103 +1,51 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `julia.withPackages`fails to build
-Date: Thu, 04 Jul 2024 19:49:45 +0000
-Message-ID: <324654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.docker-tools: fix for hello's new versionCheckHook
+Date: Thu, 04 Jul 2024 19:53:19 +0000
+Message-ID: <324655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324654
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324655
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I'm trying to setup a `julia` environment with packages using `withPackages`, but get a build error.
+## Description of changes
 
-Using the following flake.nix
-```nix
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-24.05";
-  inputs.flake-utils.url = "github:numtide/flake-utils";
+Fix a test.
 
-  outputs = { self, nixpkgs, flake-utils }:
-    flake-utils.lib.eachDefaultSystem (system:
-      let
-        pkgs = nixpkgs.legacyPackages.${system};
-        juliaPackages = [ "Plots"
-                          #"GLMakie"
-                          "CairoMakie" ];
-      in {
-        # nix develop
-        devShells.default = pkgs.mkShell {
-          packages = [
-            (pkgs.julia.withPackages juliaPackages)
-          ];
-        };
-      });
-}
+The overrides on `hello` used in the test were incompatible with the change in https://github.com/NixOS/nixpkgs/pull/320266/files#diff-f2d917a31a2c26dd8318983fdc16be581b0fe3b5c2a2c6b8c8f1aa952f5109b0.
 
-```
-and running `nix develop` results in the error
-```nix
-$ nix develop 
-warning: Git tree '/home/user/tmp/julia/test-1' is dirty
-error: builder for '/nix/store/1mhgfxnpy129j4m7wmnfdz2rmvn7x9x7-DelaunayTriangulation.jl-26eb8e2.drv' failed with exit code 1;
-       last 6 log lines:
-       > exporting https://github.com/DanielVandH/DelaunayTriangulation.jl.git (rev 26eb8e2331b55735c3d305d949aabd7363f07ba7) into /nix/store/3kg5pc715rj2ymzd79ph36dimpzl4shc-DelaunayTriangulation.jl-26eb8e2
-       > Initialized empty Git repository in /nix/store/3kg5pc715rj2ymzd79ph36dimpzl4shc-DelaunayTriangulation.jl-26eb8e2/.git/
-       > fatal: could not read Username for 'https://github.com': No such device or address
-       > fatal: could not read Username for 'https://github.com': No such device or address
-       > fatal: could not read Username for 'https://github.com': No such device or address
-       > Unable to checkout 26eb8e2331b55735c3d305d949aabd7363f07ba7 from https://github.com/DanielVandH/DelaunayTriangulation.jl.git.
-       For full logs, run 'nix log /nix/store/1mhgfxnpy129j4m7wmnfdz2rmvn7x9x7-DelaunayTriangulation.jl-26eb8e2.drv'.
-error: 1 dependencies of derivation '/nix/store/c25g3p8qmnvljia533yipa2n5q4y1s14-julia-DelaunayTriangulation-0.8.11.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/6jgwxyb17rj956by3n757gxs024wqwg0-dependency-uuid-to-repo.yml.drv' failed to build
-error:
-       … while calling the 'derivationStrict' builtin
+## Things done
 
-         at /builtin/derivation.nix:9:12: (source not available)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-       … while evaluating derivation 'nix-shell'
-         whose name attribute is located at /nix/store/0z4i8wyg3ymm7kkb1gk2wyh08x230c6z-source/pkgs/stdenv/generic/make-derivation.nix:331:7
-
-       … while evaluating attribute 'nativeBuildInputs' of derivation 'nix-shell'
-
-         at /nix/store/0z4i8wyg3ymm7kkb1gk2wyh08x230c6z-source/pkgs/stdenv/generic/make-derivation.nix:375:7:
-
-          374|       depsBuildBuild              = elemAt (elemAt dependencies 0) 0;
-          375|       nativeBuildInputs           = elemAt (elemAt dependencies 0) 1;
-             |       ^
-          376|       depsBuildTarget             = elemAt (elemAt dependencies 0) 2;
-
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: 1 dependencies of derivation '/nix/store/qrim6xzsddzk13iyg4xp66jvvbhn5m7a-julia-artifacts.nix.drv' failed to build
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. run `nix develop` on the above `flake.nix`
-
-### Notify maintainers
-@thomasjm @NickCao @joshniemela
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.36, NixOS, 24.05 (Uakari), 24.05.2355.d032c1a6dfad`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.4`
- - channels(user): `""`
- - channels(root): `"nixos-24.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/324654
+GitHub: https://github.com/NixOS/nixpkgs/pull/324655
+base-commit: ff3896167e6d844a1b41f551d5bdab69dae50a59

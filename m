@@ -1,16 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse-unwrapped: 1.109.0 -> 1.110.0
-Date: Thu, 04 Jul 2024 16:37:25 +0000
-Message-ID: <324423.c2209329686@nixpkgs.nixlore.dev>
-In-Reply-To: <324423@nixpkgs.nixlore.dev>
-References: <324423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joplin-desktop: 2.14.17 -> 3.0.12
+Date: Thu, 04 Jul 2024 16:37:49 +0000
+Message-ID: <324551.rc1665907921@nixpkgs.nixlore.dev>
+In-Reply-To: <324551.rc1665898923@nixpkgs.nixlore.dev>
+References: <324551@nixpkgs.nixlore.dev> <324551.rc1665898923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324423#issuecomment-2209329686
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324551#discussion_r1665907921
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Going to deploy this to my hs in a second.
-Given that there's no security advisory and recent fallout (on stable), I'd like to keep this open for about a day and merge after that from now on.
+> diff --git a/pkgs/applications/misc/joplin-desktop/default.nix b/pkgs/applications/misc/joplin-desktop/default.nix
+> @@ -16,9 +16,9 @@ let
+> [...]
+>      url = "https://github.com/laurent22/joplin/releases/download/v${version}/Joplin-${version}${suffix}";
+>      sha256 = {
+> -      x86_64-linux = "sha256-u4wEchyljurmwVZsRnmUBITZUR6SxDxyGczZjXNsJkg=";
+> -      x86_64-darwin = "sha256-KjNwAnJZGX/DvHDPw15vGlSbJ47s6YT59EalARt1mx4=";
+> -      aarch64-darwin = "sha256-OYpsHPI+7riMVNAp2JpBlmdFdJUSNqNvBmeYHDw6yzY=";
+> +      x86_64-linux = "sha256-vMz+ZeBHP+9Ugy8KO8lbp8zqC8VHtf1TWw10YytQFSs=";
+> +      x86_64-darwin = "";
+> +      aarch64-darwin = "";
+
+Yup, already saw that. Now just waiting for `x86_64-darwin`, and ideally people with that architectures reporting back that it works for them, since I can only test `x86_64-linux`.

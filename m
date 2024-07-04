@@ -1,25 +1,44 @@
-From: "crimeminister" <crimeminister@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add iroh service
-Date: Thu, 04 Jul 2024 20:52:16 +0000
-Message-ID: <324648.c2209552331@nixpkgs.nixlore.dev>
-In-Reply-To: <324648@nixpkgs.nixlore.dev>
-References: <324648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.angr: 9.2.108 -> 9.2.109
+Date: Thu, 04 Jul 2024 20:54:27 +0000
+Message-ID: <324653.c2209553706@nixpkgs.nixlore.dev>
+In-Reply-To: <324653@nixpkgs.nixlore.dev>
+References: <324653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324648#issuecomment-2209552331
-X-GitHub-Login: crimeminister
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324653#issuecomment-2209553706
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> hello 👋
-> 
-> thanks for contributing your time and energy to make NixOS better!
-> 
-> could you please fill out the "motivation" section of the PR template? i ask because even after reading upstream documentation i am still not sure what the motivation for adding this as a service to NixOS is 🤷‍♂️ is the idea that this would be useful for developers working on a project? or useful to other software which might depend on `iroh`? maybe `iroh` is somehow directly useful to end users? etc...
-> 
-> i would love to learn more about what this software is useful for and how it might be useful in NixOS
-> 
-> thanks!
+Result of `nixpkgs-review pr 324653` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Hi @aanderse, I added a little blurb to the PR description, let me know if it should be further fleshed out. The tl;dr is "like IPFS, but in Rust and maybe faster/more scalable".
+  26 packages built:
+
+- python311Packages.ailment
+- python311Packages.ailment.dist
+- python311Packages.angr
+- python311Packages.angr.dist
+- python311Packages.angrcli
+- python311Packages.angrcli.dist
+- python311Packages.angrop
+- python311Packages.angrop.dist
+- python311Packages.archinfo
+- python311Packages.archinfo.dist
+- python311Packages.claripy
+- python311Packages.claripy.dist
+- python311Packages.cle
+- python311Packages.cle.dist
+- python311Packages.pyvex
+- python311Packages.pyvex.dist
+- python312Packages.ailment
+- python312Packages.ailment.dist
+- python312Packages.archinfo
+- python312Packages.archinfo.dist
+- python312Packages.claripy
+- python312Packages.claripy.dist
+- python312Packages.cle
+- python312Packages.cle.dist
+- python312Packages.pyvex
+- python312Packages.pyvex.dist

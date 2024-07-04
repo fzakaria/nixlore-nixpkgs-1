@@ -1,15 +1,34 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] Merge pull request #322476 from NixOS/backport-298655-to-release-24.05
-Date: Thu, 04 Jul 2024 13:32:58 +0000
-Message-ID: <324561.patch.994b9c5be2b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] firefox: fetch signing key with curl
+Date: Thu, 04 Jul 2024 13:32:59 +0000
+Message-ID: <324561.patch.661d4cdf9b0e@nixpkgs.nixlore.dev>
 In-Reply-To: <324561@nixpkgs.nixlore.dev>
 References: <324561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324561/commits/994b9c5be2b943f8b67586e4caf2d072b371060b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324561/commits/661d4cdf9b0ea4e8f43d5af9f3d8c7441f9a564b
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 994b9c5be2b943f8b67586e4caf2d072b371060b is a merge and has no patch of its own.]
+The hkp protocol keeps erroring out with "server indicated failure".
+
+(cherry picked from commit 29224f6778817f6dd9cb03fd04f02e37bbd8dbe1)
+---
+ pkgs/applications/networking/browsers/firefox/update.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/update.nix b/pkgs/applications/networking/browsers/firefox/update.nix
+index 46e3a5cb4a95..95820bc406c4 100644
+--- a/pkgs/applications/networking/browsers/firefox/update.nix
++++ b/pkgs/applications/networking/browsers/firefox/update.nix
+@@ -22,7 +22,7 @@ writeScript "update-${attrPath}" ''
+   set -eux
+   HOME=`mktemp -d`
+   export GNUPGHOME=`mktemp -d`
+-  gpg --receive-keys ADD7079479700DCADFDD5337E36D3B13F3D93274
++  curl https://keys.openpgp.org/vks/v1/by-fingerprint/14F26682D0916CDD81E37B6D61B7B526D98F0353 | gpg --import -
+ 
+   url=${baseUrl}
+ 

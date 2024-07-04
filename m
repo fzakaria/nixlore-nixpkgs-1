@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.05] discourse: 3.2.2 -> 3.2.3
-Date: Thu, 04 Jul 2024 17:44:43 +0000
-Message-ID: <324597.merged.1720115083@nixpkgs.nixlore.dev>
-In-Reply-To: <324597@nixpkgs.nixlore.dev>
-References: <324597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] remnote: 1.16.48 -> 1.16.55
+Date: Thu, 04 Jul 2024 17:44:50 +0000
+Message-ID: <324567.c2209398825@nixpkgs.nixlore.dev>
+In-Reply-To: <324567@nixpkgs.nixlore.dev>
+References: <324567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324597
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324567#issuecomment-2209398825
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 0f8e5a078ae2ba3c07424c7d7312d7bd11ad7037.
+Result of `nixpkgs-review pr 324567` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- remnote

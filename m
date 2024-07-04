@@ -1,15 +1,23 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "yshui" <yshui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskellPackages.ghc98: fix singletons packages
-Date: Thu, 04 Jul 2024 12:50:29 +0000
-Message-ID: <323273.merged.1720097429@nixpkgs.nixlore.dev>
-In-Reply-To: <323273@nixpkgs.nixlore.dev>
-References: <323273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages: make getOutput work again (again)
+Date: Thu, 04 Jul 2024 12:53:57 +0000
+Message-ID: <323056.rc1665672625@nixpkgs.nixlore.dev>
+In-Reply-To: <323056.patch.82018339bd1a@nixpkgs.nixlore.dev>
+References: <323056@nixpkgs.nixlore.dev> <323056.patch.82018339bd1a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323273
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323056#discussion_r1665672625
+X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 75bb5191a75bdb27a4eaf9dc14a33b7f1a059780.
+> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+> @@ -140,17 +140,15 @@ in
+>  goBuild ((lib.optionalAttrs enableRocm {
+>    ROCM_PATH = rocmPath;
+>    CLBlast_DIR = "${clblast}/lib/cmake/CLBlast";
+> -}) // (lib.optionalAttrs enableCuda {
+> -  CUDA_LIB_DIR = "${cudaToolkit}/lib";
+
+ollama needs this for cuda support.

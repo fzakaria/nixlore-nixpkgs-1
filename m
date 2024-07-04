@@ -1,55 +1,49 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] python3Packages.ctranslate2: disable TensorFlow tests
-Date: Thu, 04 Jul 2024 18:17:16 +0000
-Message-ID: <324629.patch.d6e14ec84e70@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] python3Packages.langchain-community: disable tests requiring `duckdb-engine`
+Date: Thu, 04 Jul 2024 18:17:17 +0000
+Message-ID: <324629.patch.076063ab15f9@nixpkgs.nixlore.dev>
 In-Reply-To: <324629@nixpkgs.nixlore.dev>
 References: <324629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324629/commits/d6e14ec84e70cd49e30038e5163d330ea5bdee35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324629/commits/076063ab15f9bd5269beac5d7294610a8354cca2
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ctranslate2/default.nix           | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ .../python-modules/langchain-community/default.nix          | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ctranslate2/default.nix b/pkgs/development/python-modules/ctranslate2/default.nix
-index 976944c33780..da76a4d63dbe 100644
---- a/pkgs/development/python-modules/ctranslate2/default.nix
-+++ b/pkgs/development/python-modules/ctranslate2/default.nix
-@@ -13,7 +13,6 @@
- 
-   # tests
-   pytestCheckHook,
--  tensorflow-bin,
-   torch,
-   transformers,
-   wurlitzer,
-@@ -48,7 +47,6 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/langchain-community/default.nix b/pkgs/development/python-modules/langchain-community/default.nix
+index 4bf2cd9bd0f9..c291bd41d78d 100644
+--- a/pkgs/development/python-modules/langchain-community/default.nix
++++ b/pkgs/development/python-modules/langchain-community/default.nix
+@@ -6,7 +6,6 @@
+   pythonOlder,
+   aiohttp,
+   dataclasses-json,
+-  duckdb-engine,
+   langchain,
+   langchain-core,
+   langsmith,
+@@ -65,7 +64,6 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "langchain_community" ];
  
    nativeCheckInputs = [
-     pytestCheckHook
--    tensorflow-bin
-     torch
-     transformers
-     wurlitzer
-@@ -64,6 +62,16 @@ buildPythonPackage rec {
+-    duckdb-engine
+     lark
+     pandas
+     pytest-asyncio
+@@ -88,6 +86,10 @@ buildPythonPackage rec {
    disabledTests = [
-     # AssertionError: assert 'int8' in {'float32'}
-     "test_get_supported_compute_types"
-+    # Tensorflow (tf) not available in Python 3.12 yet
-+    # To remove when https://github.com/NixOS/nixpkgs/pull/325224 is fixed
-+    "test_opennmt_tf_model_conversion"
-+    "test_opennmt_tf_model_quantization"
-+    "test_opennmt_tf_model_conversion_invalid_vocab"
-+    "test_opennmt_tf_model_conversion_invalid_dir"
-+    "test_opennmt_tf_shared_embeddings_conversion"
-+    "test_opennmt_tf_postnorm_transformer_conversion"
-+    "test_opennmt_tf_gpt_conversion"
-+    "test_opennmt_tf_multi_features"
+     # Test require network access
+     "test_ovhcloud_embed_documents"
++    # duckdb-engine needs python-wasmer which is not yet available in Python 3.12
++    # See https://github.com/NixOS/nixpkgs/pull/326337 and https://github.com/wasmerio/wasmer-python/issues/778
++    "test_table_info"
++    "test_sql_database_run"
    ];
  
-   disabledTestPaths = [
+   meta = {

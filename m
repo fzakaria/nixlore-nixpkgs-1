@@ -1,17 +1,35 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_prusa-slicer_2.7.4_=E2=86=92_2.8.0?=
-Date: Thu, 04 Jul 2024 17:37:30 +0000
-Message-ID: <322910.c2209392752@nixpkgs.nixlore.dev>
-In-Reply-To: <322910@nixpkgs.nixlore.dev>
-References: <322910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dictd: treat SIGTERM exit status as success
+Date: Thu, 04 Jul 2024 17:47:18 +0000
+Message-ID: <323020.c2209400898@nixpkgs.nixlore.dev>
+In-Reply-To: <323020@nixpkgs.nixlore.dev>
+References: <323020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322910#issuecomment-2209392752
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323020#issuecomment-2209400898
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> WTF? What does _pre-built binary tarballs_ have to do with prusa-slicer in nixpkgs? prusa-slicer in nixpkgs is being build from source code fetched directly via `fetchFromGitHub` **as it should**! https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/prusa-slicer/default.nix
+@alyssais: Here's some prior art from nixpkgs:
 
-I wasn't aware that the package for Prusa Slicer is building directly from source, was warning in case it actually was.
+> $ git grep SuccessExitStatus
+nixos/modules/programs/ssh.nix:            SuccessExitStatus = "0 2";
+nixos/modules/security/acme/default.nix:          # Exit 10 so that users can potentially amend SuccessExitStatus to ignore this error.
+nixos/modules/services/backup/tsm.nix:        SuccessExitStatus = "4 8";
+nixos/modules/services/databases/cassandra.nix:        SuccessExitStatus = 143;
+nixos/modules/services/home-automation/home-assistant.nix:        SuccessExitStatus = "100";
+nixos/modules/services/misc/apache-kafka.nix:        SuccessExitStatus = "0 143";
+nixos/modules/services/misc/jellyfin.nix:        SuccessExitStatus = ["0" "143"];
+nixos/modules/services/networking/haproxy.nix:        SuccessExitStatus = "143";
+nixos/modules/services/networking/monero.nix:        SuccessExitStatus = [ 0 1 ];
+nixos/modules/services/networking/syncthing.nix:          SuccessExitStatus = "3 4";
+nixos/modules/services/security/clamav.nix:        SuccessExitStatus = "1"; # if databases are up to date
+nixos/modules/services/security/haveged.nix:        SuccessExitStatus = "137 143";
+nixos/modules/system/boot/grow-partition.nix:        SuccessExitStatus = "0 1";
+nixos/modules/system/boot/kernel.nix:                SuccessExitStatus = "0 1";
+nixos/modules/tasks/cpu-freq.nix:          SuccessExitStatus = "0 237";
+nixos/modules/virtualisation/nixos-containers.nix:    SuccessExitStatus = "133";
+
+Here's the glibc info on SIGTERM: https://www.gnu.org/software/libc/manual/html_node/Termination-Signals.html#index-SIGTERM. It seems reasonable to exit with status 0 when receiving it.

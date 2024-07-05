@@ -1,26 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python312Packages.python-kasa: 0.7.0.3 -> 0.7.0.4
-Date: Thu, 04 Jul 2024 20:43:20 +0000
-Message-ID: <313162.c2209545891@nixpkgs.nixlore.dev>
-In-Reply-To: <313162@nixpkgs.nixlore.dev>
-References: <313162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qwerty-fr: init at 0.7.3
+Date: Fri, 05 Jul 2024 08:49:36 +0000
+Message-ID: <313260.rc1666530766@nixpkgs.nixlore.dev>
+In-Reply-To: <313260.patch.bf0c89562b79@nixpkgs.nixlore.dev>
+References: <313260@nixpkgs.nixlore.dev> <313260.patch.bf0c89562b79@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313162#issuecomment-2209545891
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313260#discussion_r1666530766
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 313162` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/qw/qwerty-fr/package.nix b/pkgs/by-name/qw/qwerty-fr/package.nix
+> @@ -0,0 +1,32 @@
+> +{ stdenv
+> +, fetchurl
+> +, lib
+> +, unzip
+> +,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
 
-  1 package failed to build:
-
-- home-assistant-component-tests.tplink
-
-  4 packages built:
-
-- python311Packages.python-kasa
-- python311Packages.python-kasa.dist
-- python312Packages.python-kasa
-- python312Packages.python-kasa.dist
+You may want to use `stdenvNoCC`

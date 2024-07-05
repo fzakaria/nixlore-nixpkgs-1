@@ -1,26 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.cyclonedx-python-lib: 7.4.1 -> 7.5.0
-Date: Fri, 05 Jul 2024 08:51:47 +0000
-Message-ID: <324735.c2210471359@nixpkgs.nixlore.dev>
-In-Reply-To: <324735@nixpkgs.nixlore.dev>
-References: <324735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ollama: smaller cuda plus minor simplifications
+Date: Fri, 05 Jul 2024 08:51:50 +0000
+Message-ID: <324659.rc1666533310@nixpkgs.nixlore.dev>
+In-Reply-To: <324659.patch.ef732278c71d@nixpkgs.nixlore.dev>
+References: <324659@nixpkgs.nixlore.dev> <324659.patch.ef732278c71d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324735#issuecomment-2210471359
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324659#discussion_r1666533310
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324735` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+> @@ -156,8 +165,7 @@ goBuild ((lib.optionalAttrs enableRocm {
+>    ] ++ lib.optionals (enableRocm || enableCuda) [
+>      makeWrapper
+>      autoAddDriverRunpath
+> -  ] ++ lib.optionals stdenv.isDarwin
+> -    metalFrameworks;
+> +  ];
 
-  8 packages built:
+From what I remember, the metal frameworks needed to be in both `nativeBuildInputs` and `buildInputs` for `ollama` to build right on darwin/macos. See [this comment](https://github.com/NixOS/nixpkgs/pull/289108#issuecomment-1947591413) after I tried moving them from `nativeBuildInputs` to `buildInputs`.
 
-- checkov
-- checkov.dist
-- pip-audit
-- pip-audit.dist
-- python311Packages.cyclonedx-python-lib
-- python311Packages.cyclonedx-python-lib.dist
-- python312Packages.cyclonedx-python-lib
-- python312Packages.cyclonedx-python-lib.dist
+If you really want to leave this in, we'll need to verify that ollama works right on darwin, but I think this change should be removed.

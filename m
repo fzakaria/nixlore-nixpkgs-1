@@ -1,17 +1,21 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixos/fcgiwrap: refactor to fix permissions
-Date: Fri, 05 Jul 2024 16:46:17 +0000
-Message-ID: <318599.c2211158607@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jul 2024 17:19:07 +0000
+Message-ID: <318599.c2211182702@nixpkgs.nixlore.dev>
 In-Reply-To: <318599@nixpkgs.nixlore.dev>
 References: <318599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318599#issuecomment-2211158607
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318599#issuecomment-2211182702
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It has been an hectic week and I'm too tired to work efficiently on this tonight. I will get back to it tomorrow to see how we improve the migration phase/improve the warnings and provide more context around the whole thing.
+@LeSuisse thanks for the olive branch and for staying level-headed.
 
-Since I saw you were looking for my username on Discourse, it's [@tgerbet](https://discourse.nixos.org/u/tgerbet) (and I'm `@tgerbet:matrix.org` in the Matrix rooms if you want to reach me)
+I'd like ask your forgiveness (as well as other participants in this PR) for me escalating this immediately and putting your nose to the grindstone to that degree.
+
+In a sense, it was just unlucky for this particular PR to be the one where I've finally had enough, and me getting that "loud" wasn't exactly deserved for what happened here.
+
+ I'm 100% willing to help sort this out in a productive and constructive way (including just letting it be), if you still want my help after this.

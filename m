@@ -1,27 +1,17 @@
-From: "zazedd" <zazedd@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.gitlab: init at 0.1.8
-Date: Fri, 05 Jul 2024 19:28:55 +0000
-Message-ID: <324790.rc1667081562@nixpkgs.nixlore.dev>
-In-Reply-To: <324790.rc1667078495@nixpkgs.nixlore.dev>
-References: <324790@nixpkgs.nixlore.dev> <324790.rc1667078495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtail: 3.0.3 -> 3.0.5
+Date: Fri, 05 Jul 2024 19:29:06 +0000
+Message-ID: <324833.r2161169811@nixpkgs.nixlore.dev>
+In-Reply-To: <324833@nixpkgs.nixlore.dev>
+References: <324833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324790#discussion_r1667081562
-X-GitHub-Login: zazedd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324833#pullrequestreview-2161169811
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/gitlab/unix.nix b/pkgs/development/ocaml-modules/gitlab/unix.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    gitlab
-> +    cmdliner
-> +    cohttp
-> +    cohttp-lwt-unix
-> +    tls
-> +    lwt
-> +    stringext
-> +  ];
+Approved.
 
-This is a great tip. I will make the changes now, and run `nixfmt-rfc-style`.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

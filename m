@@ -1,52 +1,70 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] flaresolverr: init at 3.3.21 + nixos/flaresolverr: initial commit
-Date: Fri, 05 Jul 2024 20:15:19 +0000
-Message-ID: <324894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] chromedriver: use autoPatchelfHook, clean up deps
+Date: Fri, 05 Jul 2024 20:15:20 +0000
+Message-ID: <324894.patch.372fac0e5630@nixpkgs.nixlore.dev>
+In-Reply-To: <324894@nixpkgs.nixlore.dev>
+References: <324894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324894/commits/372fac0e5630120997c28283129c57ff9ff9379f
 X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/FlareSolverr/FlareSolverr
-https://github.com/ultrafunkamsterdam/undetected-chromedriver
-
-Closes https://github.com/NixOS/nixpkgs/issues/294789.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/selenium/chromedriver/default.nix   | 28 +++++--------------
+ 1 file changed, 7 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324894
-base-commit: b098e0c792c4aa5af5b8b698b840383f045f8ab7
+diff --git a/pkgs/development/tools/selenium/chromedriver/default.nix b/pkgs/development/tools/selenium/chromedriver/default.nix
+index 41982c3d7d3e..1f9590ee5d1b 100644
+--- a/pkgs/development/tools/selenium/chromedriver/default.nix
++++ b/pkgs/development/tools/selenium/chromedriver/default.nix
+@@ -1,7 +1,5 @@
+-{ lib, stdenv, fetchurl, unzip, makeWrapper
+-, cairo, fontconfig, freetype, gdk-pixbuf, glib
+-, glibc, gtk2, libX11, nspr, nss, pango
+-, libxcb, libXi, libXrender, libXext, dbus
++{ lib, stdenv, fetchurl, unzip, autoPatchelfHook
++, glib, nspr, nss, libxcb
+ , testers, chromedriver
+ }:
+ 
+@@ -26,16 +24,6 @@ let
+ 
+   spec = allSpecs.${stdenv.hostPlatform.system}
+     or (throw "missing chromedriver binary for ${stdenv.hostPlatform.system}");
+-
+-  libs = lib.makeLibraryPath [
+-    stdenv.cc.cc.lib
+-    cairo fontconfig freetype
+-    gdk-pixbuf glib gtk2
+-    libX11 nspr nss pango libXrender
+-    libxcb libXext libXi
+-    dbus
+-  ];
+-
+ in stdenv.mkDerivation rec {
+   pname = "chromedriver";
+   version = upstream-info.version;
+@@ -45,15 +33,13 @@ in stdenv.mkDerivation rec {
+     hash = spec.hash;
+   };
+ 
+-  nativeBuildInputs = [ unzip makeWrapper ];
+-
+-  unpackPhase = "unzip $src";
++  nativeBuildInputs = [ unzip autoPatchelfHook ];
++  buildInputs = lib.optionals (!stdenv.isDarwin) [
++    glib nspr nss libxcb
++  ];
+ 
+   installPhase = ''
+-    install -m755 -D "chromedriver-${spec.system}/chromedriver" $out/bin/chromedriver
+-  '' + lib.optionalString (!stdenv.isDarwin) ''
+-    patchelf --set-interpreter ${glibc.out}/lib/ld-linux-x86-64.so.2 $out/bin/chromedriver
+-    wrapProgram "$out/bin/chromedriver" --prefix LD_LIBRARY_PATH : "${libs}"
++    install -m555 -D "chromedriver" $out/bin/chromedriver
+   '';
+ 
+   passthru.tests.version = testers.testVersion { package = chromedriver; };

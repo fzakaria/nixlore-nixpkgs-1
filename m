@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/graylog: Fix disk preflight check
-Date: Fri, 05 Jul 2024 07:33:04 +0000
-Message-ID: <322275.merged.1720164784@nixpkgs.nixlore.dev>
-In-Reply-To: <322275@nixpkgs.nixlore.dev>
-References: <322275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ryd-client: init at 0.0.6
+Date: Fri, 05 Jul 2024 08:54:39 +0000
+Message-ID: <322094.c2210476002@nixpkgs.nixlore.dev>
+In-Reply-To: <322094@nixpkgs.nixlore.dev>
+References: <322094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322094#issuecomment-2210476002
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71c36a21fefc83046ec7682e4827a97f197cd2ce.
+@ofborg build python3Packages.ryd-client

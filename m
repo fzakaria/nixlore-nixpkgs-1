@@ -1,47 +1,68 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "Guanran Wang" <guanran928@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] valent: 0-unstable-2024-02-12 -> 1.0.0.alpha.45
-Date: Fri, 05 Jul 2024 04:14:54 +0000
-Message-ID: <324720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] valent: 0-unstable-2024-02-12 -> 1.0.0.alpha.45
+Date: Fri, 05 Jul 2024 04:14:55 +0000
+Message-ID: <324720.patch.2f08c207096e@nixpkgs.nixlore.dev>
+In-Reply-To: <324720@nixpkgs.nixlore.dev>
+References: <324720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324720/commits/2f08c207096e6309cb23475c8bf7244cdf1ddc92
 X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/valent/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324720
-base-commit: 7220592b15a72f057f1bdd954e8533bc2ca0f0d9
+diff --git a/pkgs/applications/misc/valent/default.nix b/pkgs/applications/misc/valent/default.nix
+index 1071f39d43d2..224e105e51e7 100644
+--- a/pkgs/applications/misc/valent/default.nix
++++ b/pkgs/applications/misc/valent/default.nix
+@@ -15,20 +15,21 @@
+ , libadwaita
+ , libpeas2
+ , libportal-gtk4
++, pipewire
+ , pulseaudio
+ , sqlite
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "valent";
+-  version = "0-unstable-2024-02-12";
++  version = "1.0.0.alpha.45";
+ 
+   src = fetchFromGitHub {
+     owner = "andyholmes";
+     repo = "valent";
+-    rev = "70ef1aa42eb2df5e9c3aa4faa014c8d539450018";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-hOVWvk4U6VoWAvXNHK1vTm/am69EFqDmSb0NofWVQj8=";
+     fetchSubmodules = true;
+-    hash = "sha256-JdrkAtn21NoX+SI6PNWMdE8HLKhLc3HKFhwKydENkvg=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -50,6 +51,7 @@ stdenv.mkDerivation rec {
+     libadwaita
+     libpeas2
+     libportal-gtk4
++    pipewire
+     pulseaudio
+     sqlite
+   ];
+@@ -81,9 +83,9 @@ stdenv.mkDerivation rec {
+       ```
+     '';
+     homepage = "https://valent.andyholmes.ca";
+-    changelog = "https://github.com/andyholmes/valent/blob/${src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/andyholmes/valent/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+     license = with lib.licenses; [ gpl3Plus cc0 cc-by-sa-30 ];
+     maintainers = with lib.maintainers; [ aleksana ];
+     platforms = lib.platforms.linux;
+   };
+-}
++})

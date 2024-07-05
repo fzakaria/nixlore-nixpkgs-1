@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "KuenzelIT" <KuenzelIT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quickemu: fix Samba shares
-Date: Fri, 05 Jul 2024 13:25:45 +0000
-Message-ID: <323133.c2210876760@nixpkgs.nixlore.dev>
-In-Reply-To: <323133@nixpkgs.nixlore.dev>
-References: <323133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.05] albert: 0.23.0 -> 0.24.1
+Date: Fri, 05 Jul 2024 13:34:29 +0000
+Message-ID: <323342.c2210890311@nixpkgs.nixlore.dev>
+In-Reply-To: <323342@nixpkgs.nixlore.dev>
+References: <323342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323133#issuecomment-2210876760
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323342#issuecomment-2210890311
+X-GitHub-Login: KuenzelIT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Want to point out this adds an entire gig to the closure, only 1/5 of which is related to samba :upside_down_face:
+@eljamm Thank you SO much! Albert is really essential for my workflow and now it is working again. Also first time usage of an overlay. You are a life saver!

@@ -1,12 +1,12 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openjph: init at 0.14.2
-Date: Fri, 05 Jul 2024 03:17:54 +0000
-Message-ID: <324125.rc1666188826@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jul 2024 03:17:59 +0000
+Message-ID: <324125.rc1666188876@nixpkgs.nixlore.dev>
 In-Reply-To: <324125.patch.fedc0b231a6b@nixpkgs.nixlore.dev>
 References: <324125@nixpkgs.nixlore.dev> <324125.patch.fedc0b231a6b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324125#discussion_r1666188826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324125#discussion_r1666188876
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/op/openjph/package.nix b/pkgs/by-name/op/openjph/package.nix
 > @@ -0,0 +1,31 @@
 > [...]
-> +
-> +  cmakeFlags = [
-> +    "-DOJPH_ENABLE_TIFF_SUPPORT=OFF"
 > +  ];
 > +
 > +  strictDeps = true;
 > +
 > +  meta = with lib; {
+> +    description = "Open-source implementation of JPEG2000 Part-15 (or JPH or HTJ2K)";
+> +    homepage = "https://openjph.org/";
+> +    maintainers = with maintainers; [ abustany ];
 
 ```suggestion
-  meta = {
+    maintainers = with lib.maintainers; [ abustany ];
 ```
-https://github.com/NixOS/nixpkgs/issues/208242

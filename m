@@ -1,83 +1,48 @@
-From: "Eric Yen" <eric@ericyen.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] it-tools: init at 2024.5.13-a0bc346
-Date: Fri, 05 Jul 2024 05:12:04 +0000
-Message-ID: <324728.patch.8402c5f559dd@nixpkgs.nixlore.dev>
-In-Reply-To: <324728@nixpkgs.nixlore.dev>
-References: <324728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.mkl-service: refactor and remove nose
+Date: Fri, 05 Jul 2024 05:12:29 +0000
+Message-ID: <324729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324728/commits/8402c5f559dd04bfd432ef8e0b2d11c6970e9da9
-X-GitHub-Login: EricTheMagician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324729
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/it/it-tools/package.nix | 58 ++++++++++++++++++++++++++++
- 1 file changed, 58 insertions(+)
- create mode 100644 pkgs/by-name/it/it-tools/package.nix
+## Description of changes
+part of https://github.com/NixOS/nixpkgs/issues/311054
 
-diff --git a/pkgs/by-name/it/it-tools/package.nix b/pkgs/by-name/it/it-tools/package.nix
-new file mode 100644
-index 000000000000..704226e94105
---- /dev/null
-+++ b/pkgs/by-name/it/it-tools/package.nix
-@@ -0,0 +1,58 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  nodejs,
-+  pnpm,
-+  nixosTests,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "it-tools";
-+  version = "2024.5.13-a0bc346";
-+
-+  src = fetchFromGitHub {
-+    owner = "CorentinTh";
-+    repo = "it-tools";
-+    rev = "v${version}";
-+    hash = "sha256-hU+iPefnEt9MCipETAzaeguxi7aU9iyjwJdeddILJzU=";
-+  };
-+
-+  pnpmDeps = pnpm.fetchDeps {
-+    inherit pname version src;
-+    hash = "sha256-hQwfJ0zLHyrvwbYa9hmQg0VWR1WwrZyR+hCmv+tHP3w=";
-+  };
-+  nativeBuildInputs = [
-+    pnpm.configHook
-+    nodejs
-+  ];
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    pnpm build
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    cp -r dist $out
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    tests = nixosTests.n8n;
-+  };
-+
-+  meta = with lib; {
-+    description = "Collection of handy online tools for developers, with great UX";
-+    homepage = "https://github.com/CorentinTh/it-tools";
-+    changelog = "https://github.com/CorentinTh/it-tools/blob/${src.rev}/CHANGELOG.md";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ ericthemagician ];
-+    mainProgram = "it-tools";
-+    platforms = platforms.all;
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324729
+base-commit: fcef8d5b8526c01003958047459618b21da9c8c7

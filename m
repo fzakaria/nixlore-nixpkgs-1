@@ -1,19 +1,22 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libeatmydata: patch out LFS64 usage
-Date: Fri, 05 Jul 2024 09:01:30 +0000
-Message-ID: <324772.r2160289277@nixpkgs.nixlore.dev>
-In-Reply-To: <324772@nixpkgs.nixlore.dev>
-References: <324772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cyclopts: 2.9.1 -> 2.9.3
+Date: Fri, 05 Jul 2024 09:01:43 +0000
+Message-ID: <324736.c2210487797@nixpkgs.nixlore.dev>
+In-Reply-To: <324736@nixpkgs.nixlore.dev>
+References: <324736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324772#pullrequestreview-2160289277
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324736#issuecomment-2210487797
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 324736` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Works on i686-linux and armv7l-linux (glibc)
+  4 packages built:
 
-Reviewed-by: misuzu <misuzu@users.noreply.github.com>
+- python311Packages.cyclopts
+- python311Packages.cyclopts.dist
+- python312Packages.cyclopts
+- python312Packages.cyclopts.dist

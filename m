@@ -1,23 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] blendfarm: init at 1.1.6; nixos/blendfarm: init
-Date: Thu, 04 Jul 2024 16:48:17 +0000
-Message-ID: <306516.c2209341320@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jul 2024 11:30:31 +0000
+Message-ID: <306516.c2210710840@nixpkgs.nixlore.dev>
 In-Reply-To: <306516@nixpkgs.nixlore.dev>
 References: <306516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306516#issuecomment-2209341320
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306516#issuecomment-2210710840
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 306516` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Is this blendfarm or blend**er**farm? According to https://github.com/LogicReinc/LogicReinc.BlendFarm it is the former.
 
-  1 package blacklisted:
+Darn, you're absolutely right.
 
-- nixos-install-tools
-
-  1 package built:
-
-- blenderfarm
+I changed it. Thanks for your review!

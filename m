@@ -1,15 +1,16 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zenity: 4.0.1 -> 4.0.2
+Subject: Re: [PATCH 0/1] [Backport release-24.05] yanic: 1.5.2 -> 1.6.1
 Date: Fri, 05 Jul 2024 07:47:42 +0000
-Message-ID: <324677.c2210373104@nixpkgs.nixlore.dev>
-In-Reply-To: <324677@nixpkgs.nixlore.dev>
-References: <324677@nixpkgs.nixlore.dev>
+Message-ID: <324759.c2210373097@nixpkgs.nixlore.dev>
+In-Reply-To: <324759@nixpkgs.nixlore.dev>
+References: <324759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324677#issuecomment-2210373104
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324759#issuecomment-2210373097
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes look okay, why staging, though?
+@herbetom merge not permitted (#305350): 
+pr is not targeted to any of the allowed branches: staging, staging-next, master

@@ -1,19 +1,19 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "DavHau" <hsngrmpf+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.doRename: add test for nested option priorities
-Date: Fri, 05 Jul 2024 12:09:21 +0000
-Message-ID: <324798@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.doRename: add test for nested option priorities
+Date: Fri, 05 Jul 2024 12:09:22 +0000
+Message-ID: <324798.patch.8cd8dec9220e@nixpkgs.nixlore.dev>
+In-Reply-To: <324798@nixpkgs.nixlore.dev>
+References: <324798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324798/commits/8cd8dec9220ec9728e84f73212dde91e20630582
 X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-issue: https://github.com/NixOS/nixpkgs/issues/324802
-This test demonstrates a bug where lib.doRename leads to a crash when a nested old option is defined with priority
+This test demonstrates a bug where lib.doRename leads to a crash when a nested old option is defined with priority:
 
-If `old.foo` is defined with priority (mkDefault in this example) and then `old` is renamed to `new`, evaluation crashes with a misleading type error:
 ```
  error: A definition for option `new.foo' is not of type `signed integer'. Definition values:
        - In [...]:
@@ -23,38 +23,41 @@ If `old.foo` is defined with priority (mkDefault in this example) and then `old`
              priority = 1000;
            }
 ```
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/tests/modules.sh                                |  2 ++
+ .../modules/doRename-nested-option-priorities.nix   | 13 +++++++++++++
+ 2 files changed, 15 insertions(+)
+ create mode 100644 lib/tests/modules/doRename-nested-option-priorities.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324798
-base-commit: 73969938603f7413591a90951162121721e6a5c9
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index 280d0b47d574..cf4ec9256c2f 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -492,6 +492,8 @@ checkConfigOutput '^"The option `a\.b. defined in `.*/doRename-warnings\.nix. ha
+ checkConfigOutput "^true$" config.result ./doRename-condition.nix ./doRename-condition-enable.nix
+ checkConfigOutput "^true$" config.result ./doRename-condition.nix ./doRename-condition-no-enable.nix
+ checkConfigOutput "^true$" config.result ./doRename-condition.nix ./doRename-condition-migrated.nix
++# doRename works with priorities on nested options
++checkConfigOutput '^1234$' config.new.foo ./doRename-nested-option-priorities.nix
+ 
+ # Anonymous modules get deduplicated by key
+ checkConfigOutput '^"pear"$' config.once.raw ./merge-module-with-key.nix
+diff --git a/lib/tests/modules/doRename-nested-option-priorities.nix b/lib/tests/modules/doRename-nested-option-priorities.nix
+new file mode 100644
+index 000000000000..ca68cea57c7b
+--- /dev/null
++++ b/lib/tests/modules/doRename-nested-option-priorities.nix
+@@ -0,0 +1,13 @@
++{ lib, ... }: {
++  imports = [
++    (lib.doRename { from = ["old"]; to = ["new"]; warn = true; use = x: x; visible = true; })
++  ];
++  options = {
++    new.foo = lib.mkOption {
++      type = lib.types.int;
++    };
++  };
++  config = {
++    old.foo = lib.mkDefault 1234;
++  };
++}

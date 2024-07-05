@@ -1,31 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] debase: init at 2
-Date: Fri, 05 Jul 2024 15:25:42 +0000
-Message-ID: <318702.rc1666931113@nixpkgs.nixlore.dev>
-In-Reply-To: <318702@nixpkgs.nixlore.dev>
-References: <318702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/fcgiwrap: refactor to fix permissions
+Date: Fri, 05 Jul 2024 16:46:17 +0000
+Message-ID: <318599.c2211158607@nixpkgs.nixlore.dev>
+In-Reply-To: <318599@nixpkgs.nixlore.dev>
+References: <318599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318702#discussion_r1666931113
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318599#issuecomment-2211158607
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/debase/default.nix b/pkgs/applications/version-management/debase/default.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +    (fetchpatch {
-> +      url = "https://github.com/toasterllc/debase/commit/d483c5ac016ac2ef3600e93ae4022cd9d7781c83.patch";
-> +      hash = "sha256-vVQMOEiLTd46+UknZm8Y197sjyK/kTK/M+9sRX9AssY=";
-> +    })
-> +  ];
-> +
-> +  # The Makefile depends on .git/index existing. An empty file suffices.
-> +  preBuild = "touch .git/index";
+It has been an hectic week and I'm too tired to work efficiently on this tonight. I will get back to it tomorrow to see how we improve the migration phase/improve the warnings and provide more context around the whole thing.
 
-```suggestion
-  preBuild = ''
-    touch .git/index
-  '';
-```
+Since I saw you were looking for my username on Discourse, it's [@tgerbet](https://discourse.nixos.org/u/tgerbet) (and I'm `@tgerbet:matrix.org` in the Matrix rooms if you want to reach me)

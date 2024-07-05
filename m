@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmer: 4.3.2 -> 4.3.3
-Date: Fri, 05 Jul 2024 19:35:30 +0000
-Message-ID: <324604.merged.1720208130@nixpkgs.nixlore.dev>
-In-Reply-To: <324604@nixpkgs.nixlore.dev>
-References: <324604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.gitlab: init at 0.1.8
+Date: Fri, 05 Jul 2024 19:39:18 +0000
+Message-ID: <324790.c2211334130@nixpkgs.nixlore.dev>
+In-Reply-To: <324790@nixpkgs.nixlore.dev>
+References: <324790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324604
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324790#issuecomment-2211334130
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c876bed7c04c18a5753db4cd24efa57e875c1b23.
+Please, (always) squash commits. One commit per package is (usually) ideal.
+
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions

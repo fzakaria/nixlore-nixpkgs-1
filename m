@@ -1,69 +1,107 @@
 From: "Pavel Sobolev" <contact@paveloom.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] undetected-chromedriver: init at 126.0.6478.126
-Date: Fri, 05 Jul 2024 20:15:23 +0000
-Message-ID: <324894.patch.6f69acaa23bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] flaresolverr: init at 3.3.21
+Date: Fri, 05 Jul 2024 20:15:24 +0000
+Message-ID: <324894.patch.ebbc04096888@nixpkgs.nixlore.dev>
 In-Reply-To: <324894@nixpkgs.nixlore.dev>
 References: <324894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324894/commits/6f69acaa23bfbcaa5d91723bb49f58a7924077e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324894/commits/ebbc0409688869938bbcf630da1c1c13744d2a7b
 X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../un/undetected-chromedriver/package.nix    | 44 +++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/un/undetected-chromedriver/package.nix
+ pkgs/by-name/fl/flaresolverr/package.nix | 82 ++++++++++++++++++++++++
+ 1 file changed, 82 insertions(+)
+ create mode 100644 pkgs/by-name/fl/flaresolverr/package.nix
 
-diff --git a/pkgs/by-name/un/undetected-chromedriver/package.nix b/pkgs/by-name/un/undetected-chromedriver/package.nix
+diff --git a/pkgs/by-name/fl/flaresolverr/package.nix b/pkgs/by-name/fl/flaresolverr/package.nix
 new file mode 100644
-index 000000000000..3976f3cc685b
+index 000000000000..07e02231997c
 --- /dev/null
-+++ b/pkgs/by-name/un/undetected-chromedriver/package.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/by-name/fl/flaresolverr/package.nix
+@@ -0,0 +1,82 @@
 +{
 +  lib,
 +  stdenv,
++  fetchFromGitHub,
 +
-+  chromedriver,
++  makeWrapper,
++
++  chromium,
 +  python3,
-+
-+  testers,
 +  undetected-chromedriver,
++  xorg,
++
++  nixosTests,
 +}:
 +
-+stdenv.mkDerivation {
-+  pname = "undetected-chromedriver";
-+  inherit (chromedriver) version;
++let
++  python = python3.withPackages (
++    ps: with ps; [
++      bottle
++      func-timeout
++      prometheus-client
++      selenium
++      waitress
++      xvfbwrapper
 +
-+  nativeBuildInputs = [ (python3.withPackages (ps: [ ps.undetected-chromedriver ])) ];
++      # For `undetected_chromedriver`
++      looseversion
++      requests
++      websockets
++    ]
++  );
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "flaresolverr";
++  version = "3.3.21";
 +
-+  buildCommand = ''
-+    export HOME=$(mktemp -d)
++  src = fetchFromGitHub {
++    owner = "FlareSolverr";
++    repo = "FlareSolverr";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-M/snpYKZK3pgzlhYjRYEiAPlK9DUKYRiiu43KcrAy9g=";
++  };
 +
-+    cp ${chromedriver}/bin/chromedriver .
-+    chmod +w chromedriver
++  nativeBuildInputs = [ makeWrapper ];
 +
-+    python <<EOF
-+    import logging
-+    from undetected_chromedriver.patcher import Patcher
++  postPatch = ''
++    substituteInPlace src/undetected_chromedriver/patcher.py \
++      --replace-fail \
++        "from distutils.version import LooseVersion" \
++        "from looseversion import LooseVersion"
 +
-+    logging.basicConfig(level=logging.DEBUG)
-+
-+    success = Patcher(executable_path="chromedriver").patch()
-+    assert success, "Failed to patch ChromeDriver"
-+    EOF
-+
-+    install -D -m 0555 chromedriver $out/bin/undetected-chromedriver
++    substituteInPlace src/utils.py \
++      --replace-fail \
++        'CHROME_EXE_PATH = None' \
++        'CHROME_EXE_PATH = "${lib.getExe chromium}"' \
++      --replace-fail \
++        'PATCHED_DRIVER_PATH = None' \
++        'PATCHED_DRIVER_PATH = "${lib.getExe undetected-chromedriver}"'
 +  '';
 +
-+  passthru.tests.version = testers.testVersion { package = undetected-chromedriver; };
++  installPhase = ''
++    mkdir -p $out/{bin,share/${finalAttrs.pname}-${finalAttrs.version}}
++    cp -r * $out/share/${finalAttrs.pname}-${finalAttrs.version}/.
 +
-+  meta = chromedriver.meta // {
-+    description = "Custom Selenium ChromeDriver that passes all bot mitigation systems";
-+    mainProgram = "undetected-chromedriver";
-+    maintainers = with lib.maintainers; [ paveloom ];
++    makeWrapper ${python}/bin/python $out/bin/flaresolverr \
++      --add-flags "$out/share/${finalAttrs.pname}-${finalAttrs.version}/src/flaresolverr.py" \
++      --prefix PATH : "${lib.makeBinPath [ xorg.xvfb ]}"
++  '';
++
++  passthru = {
++    tests.smoke-test = nixosTests.flaresolverr;
 +  };
-+}
++
++  meta = with lib; {
++    description = "Proxy server to bypass Cloudflare protection";
++    homepage = "https://github.com/FlareSolverr/FlareSolverr";
++    license = licenses.mit;
++    mainProgram = "flaresolverr";
++    maintainers = with maintainers; [ paveloom ];
++    inherit (undetected-chromedriver.meta) platforms;
++  };
++})

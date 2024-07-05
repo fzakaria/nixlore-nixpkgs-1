@@ -1,31 +1,58 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] python312Packages.pytenable: relax defusedxml constraint
-Date: Fri, 05 Jul 2024 04:06:30 +0000
-Message-ID: <324719.patch.a7bd73f7db9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] python312Packages.glyphset: fix build, cleanup
+Date: Fri, 05 Jul 2024 04:06:31 +0000
+Message-ID: <324719.patch.be64c2a49ed9@nixpkgs.nixlore.dev>
 In-Reply-To: <324719@nixpkgs.nixlore.dev>
 References: <324719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324719/commits/a7bd73f7db9a6f2675cab0e1fc0feb9b8f22dbb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324719/commits/be64c2a49ed9507030a04b913a2cb752fbf69744
 X-GitHub-Login: w3irdrobot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytenable/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../python-modules/glyphsets/default.nix          | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytenable/default.nix b/pkgs/development/python-modules/pytenable/default.nix
-index 88aa722c89b8..0eb36db86388 100644
---- a/pkgs/development/python-modules/pytenable/default.nix
-+++ b/pkgs/development/python-modules/pytenable/default.nix
-@@ -34,6 +34,8 @@ buildPythonPackage rec {
-     hash = "sha256-uLZ1TQx5awHOOF+IR3aWTwwYTd71O/V+EHaDrb1LAXU=";
+diff --git a/pkgs/development/python-modules/glyphsets/default.nix b/pkgs/development/python-modules/glyphsets/default.nix
+index 2792bec5c3ed..e918de58ae85 100644
+--- a/pkgs/development/python-modules/glyphsets/default.nix
++++ b/pkgs/development/python-modules/glyphsets/default.nix
+@@ -24,6 +24,16 @@ buildPythonPackage rec {
+     hash = "sha256-fa+W1IGIZcn1P1xNKm1Yb/TOuf4QdDVnIvlDkOLOcLY=";
    };
  
-+  pythonRelaxDeps = [ "defusedxml" ];
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail "setuptools_scm>=8.0.4,<8.1" "setuptools_scm"
++  '';
 +
-   build-system = [ setuptools ];
- 
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
    dependencies = [
+     defcon
+     fonttools
+@@ -31,16 +41,15 @@ buildPythonPackage rec {
+     glyphslib
+     pyyaml
+     requests
+-    setuptools
+     unicodedata2
+   ];
+-  build-system = [ setuptools-scm ];
+ 
+-  doCheck = true;
+   nativeCheckInputs = [ pytestCheckHook ];
++
+   preCheck = ''
+     export PATH="$out/bin:$PATH"
+   '';
++
+   disabledTests = [
+     # This "test" just tries to connect to PyPI and look for newer releases. Not needed.
+     "test_dependencies"

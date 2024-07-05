@@ -1,15 +1,24 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] marwaita: 20.1 -> 20.2-unstable-2024-07-01
-Date: Fri, 05 Jul 2024 10:14:45 +0000
-Message-ID: <323803.merged.1720174485@nixpkgs.nixlore.dev>
-In-Reply-To: <323803@nixpkgs.nixlore.dev>
-References: <323803@nixpkgs.nixlore.dev>
+Subject: Re: Paperless document_exporter failing because of `read-only file system`
+Date: Fri, 05 Jul 2024 10:30:44 +0000
+Message-ID: <323602.c2210630233@nixpkgs.nixlore.dev>
+In-Reply-To: <323602@nixpkgs.nixlore.dev>
+References: <323602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323803
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323602#issuecomment-2210630233
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a18432a9b90c094ff11c483607cf2e45e244526.
+`borgbackup-job-paperless.service`  sets `ProtectSystem = strict`, so `/var` is read-only.
+Try adding this to your config:
+```nix
+services.borgbackup.jobs = {
+  paperless = {
+    readWritePaths = [ config.services.paperless.dataDir ];
+    # ...
+  };
+};
+```

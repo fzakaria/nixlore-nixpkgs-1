@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove unused occurence of stdenv (and other) arguments
-Date: Fri, 05 Jul 2024 15:33:37 +0000
-Message-ID: <324767.c2211076427@nixpkgs.nixlore.dev>
-In-Reply-To: <324767@nixpkgs.nixlore.dev>
-References: <324767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raycast: 1.78.0 -> 1.78.1
+Date: Fri, 05 Jul 2024 15:33:50 +0000
+Message-ID: <324841.c2211076748@nixpkgs.nixlore.dev>
+In-Reply-To: <324841@nixpkgs.nixlore.dev>
+References: <324841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324767#issuecomment-2211076427
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324841#issuecomment-2211076748
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@corngood Are you aware that this PR breaks eval?
+Result of `nixpkgs-review pr 324841` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- raycast

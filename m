@@ -1,34 +1,61 @@
 From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustc: fix building with llvm
-Date: Fri, 05 Jul 2024 19:40:25 +0000
-Message-ID: <320432.c2211335142@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jul 2024 21:19:00 +0000
+Message-ID: <320432.c2211422193@nixpkgs.nixlore.dev>
 In-Reply-To: <320432@nixpkgs.nixlore.dev>
 References: <320432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320432#issuecomment-2211335142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320432#issuecomment-2211422193
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ```
-$ /nix/store/5wai507cjnqi8v510nxamhxwlp63i938-llvm-18.1.7-dev/bin/llvm-config --ldflags
--L/nix/store/bgfnx7dszvnxqnh858ahcnxwh4jwqjv7-llvm-18.1.7-lib/lib
-
-$ lddtree /nix/store/bgfnx7dszvnxqnh858ahcnxwh4jwqjv7-llvm-18.1.7-lib/lib/libLLVM.so
-/nix/store/bgfnx7dszvnxqnh858ahcnxwh4jwqjv7-llvm-18.1.7-lib/lib/libLLVM.so (interpreter => None)
-    libffi.so.8 => /nix/store/zzasymskvwvj4x4x4xrni5g255ngq4lx-libffi-3.4.6/lib/libffi.so.8
-    librt.so.1 => /nix/store/xkq5l64pzxp6kb2g6dphd17b8l55cjd4-glibc-2.39-52/lib/librt.so.1
-    libdl.so.2 => /nix/store/xkq5l64pzxp6kb2g6dphd17b8l55cjd4-glibc-2.39-52/lib/libdl.so.2
-    libz.so.1 => /nix/store/2qxcwya8zizcdmiwhpd7wvdxad5x5ygw-zlib-1.3.1/lib/libz.so.1
-    libncursesw.so.6 => /nix/store/924k307m9myphvm8aqc82nmj44iqsqgl-ncurses-6.4.20221231/lib/libncursesw.so.6
-    libxml2.so.2 => /nix/store/w7yxq7ff9i21427j9r2wshkfa8gxlfvm-libxml2-2.12.7/lib/libxml2.so.2
-    libstdc++.so.6 => /nix/store/fhwb7ciggg1prl74bahcg36r5bhnkza1-gcc-13.3.0-lib/lib/libstdc++.so.6
-    libm.so.6 => /nix/store/xkq5l64pzxp6kb2g6dphd17b8l55cjd4-glibc-2.39-52/lib/libm.so.6
-    libgcc_s.so.1 => /nix/store/fhwb7ciggg1prl74bahcg36r5bhnkza1-gcc-13.3.0-lib/lib/libgcc_s.so.1
-    libc.so.6 => /nix/store/xkq5l64pzxp6kb2g6dphd17b8l55cjd4-glibc-2.39-52/lib/libc.so.6
-    ld-linux-aarch64.so.1 => /nix/store/xkq5l64pzxp6kb2g6dphd17b8l55cjd4-glibc-2.39-52/lib/ld-linux-aarch64.so.1
+rustc> error: failed to run custom build command for `profiler_builtins v0.0.0 (/build/rustc-1.78.0-src/library/profiler_builtins)`
+rustc>
+rustc> Caused by:
+rustc>   process didn't exit successfully: `/build/rustc-1.78.0-src/build/aarch64-unknown-linux-gnu/stage2-std/release/build/profiler_builtins-0d5a800c8b24bf7d/build-script-build` (exit status: 1)
+rustc>   --- stdout
+rustc>   cargo:rerun-if-env-changed=LLVM_PROFILER_RT_LIB
+rustc>   TARGET = Some("wasm32-unknown-unknown")
+rustc>   OPT_LEVEL = Some("3")
+rustc>   HOST = Some("aarch64-unknown-linux-gnu")
+rustc>   cargo:rerun-if-env-changed=CC_wasm32-unknown-unknown
+rustc>   CC_wasm32-unknown-unknown = None
+rustc>   cargo:rerun-if-env-changed=CC_wasm32_unknown_unknown
+rustc>   CC_wasm32_unknown_unknown = Some("aarch64-unknown-linux-gnu-clang")
+rustc>   cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
+rustc>   CRATE_CC_NO_DEFAULTS = None
+rustc>   DEBUG = Some("false")
+rustc>   cargo:rerun-if-env-changed=CFLAGS_wasm32-unknown-unknown
+rustc>   CFLAGS_wasm32-unknown-unknown = None
+rustc>   cargo:rerun-if-env-changed=CFLAGS_wasm32_unknown_unknown
+rustc>   CFLAGS_wasm32_unknown_unknown = Some("-ffunction-sections -fdata-sections -fPIC --target=wasm32-unknown-unknown")
+rustc>   cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT
+rustc>   cargo:warning=../../src/llvm-project/compiler-rt/lib/profile/InstrProfilingPlatformOther.c:92:50: error: use of undeclared identifier 'BitmapFirst'; did you mean 'DataFirst'?
+rustc>   cargo:warning=   92 | char *__llvm_profile_begin_bitmap(void) { return BitmapFirst; }
+rustc>   cargo:warning=      |                                                  ^~~~~~~~~~~
+rustc>   cargo:warning=      |                                                  DataFirst
+rustc>   cargo:warning=../../src/llvm-project/compiler-rt/lib/profile/InstrProfilingPlatformOther.c:19:35: note: 'DataFirst' declared here
+rustc>   cargo:warning=   19 | static const __llvm_profile_data *DataFirst = NULL;
+rustc>   cargo:warning=      |                                   ^
+rustc>   cargo:warning=../../src/llvm-project/compiler-rt/lib/profile/InstrProfilingPlatformOther.c:92:50: warning: incompatible pointer types returning 'const __llvm_profile_data *' (aka 'const struct __llvm_profile_data *') from a function with result type 'char *' [-Wincompatible-pointer-types]
+rustc>   cargo:warning=   92 | char *__llvm_profile_begin_bitmap(void) { return BitmapFirst; }
+rustc>   cargo:warning=      |                                                  ^~~~~~~~~~~
+rustc>   cargo:warning=../../src/llvm-project/compiler-rt/lib/profile/InstrProfilingPlatformOther.c:94:48: error: use of undeclared identifier 'BitmapLast'; did you mean 'DataLast'?
+rustc>   cargo:warning=   94 | char *__llvm_profile_end_bitmap(void) { return BitmapLast; }
+rustc>   cargo:warning=      |                                                ^~~~~~~~~~
+rustc>   cargo:warning=      |                                                DataLast
+rustc>   cargo:warning=../../src/llvm-project/compiler-rt/lib/profile/InstrProfilingPlatformOther.c:20:35: note: 'DataLast' declared here
+rustc>   cargo:warning=   20 | static const __llvm_profile_data *DataLast = NULL;
+rustc>   cargo:warning=      |                                   ^
+rustc>   cargo:warning=../../src/llvm-project/compiler-rt/lib/profile/InstrProfilingPlatformOther.c:94:48: warning: incompatible pointer types returning 'const __llvm_profile_data *' (aka 'const struct __llvm_profile_data *') from a function with result type 'char *' [-Wincompatible-pointer-types]
+rustc>   cargo:warning=   94 | char *__llvm_profile_end_bitmap(void) { return BitmapLast; }
+rustc>   cargo:warning=      |                                                ^~~~~~~~~~
+rustc>   cargo:warning=2 warnings and 2 errors generated.
+rustc>
+rustc>   --- stderr
 ```
-
-Ah ha, we need to figure out how to enable producing LLVM with libc++ enabled instead of libstdc++.
+Progress, idk what this compiler-rt problem is though.

@@ -1,19 +1,21 @@
-From: "henkery" <henkery@users.noreply.github.com>
+From: "sjamaan" <sjamaan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunatask: 2.0.0 -> 2.0.4
-Date: Fri, 05 Jul 2024 07:20:51 +0000
-Message-ID: <324707.r2160108853@nixpkgs.nixlore.dev>
-In-Reply-To: <324707@nixpkgs.nixlore.dev>
-References: <324707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Use pbkdf2 in luksFormat example in manual
+Date: Fri, 05 Jul 2024 07:20:52 +0000
+Message-ID: <324753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324707#pullrequestreview-2160108853
-X-GitHub-Login: henkery
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324753
+X-GitHub-Login: sjamaan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+When installing NixOS from a minimal image, the manual is available for reading, but the instructions won't work if you intend to boot from the partition.
 
-Checked and works
+See also the discourse topic here: https://discourse.nixos.org/t/grub-fails-to-decrypt-boot-partition-are-my-configs-at-fault/43709
 
-Reviewed-by: henkery <henkery@users.noreply.github.com>
+Power-users who want to use Argon2 will know what to do anyway. This is aimed at helping out hapless users who are stuck on the minimal boot image, reading the manual there.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324753
+base-commit: 0b239e51db821b6164fc007ea98741600bc1f604

@@ -1,54 +1,104 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] soundconverter: 4.0.3 -> 4.0.5
-Date: Fri, 05 Jul 2024 05:26:16 +0000
-Message-ID: <324731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] soundconverter: format with nixfmt-rfc-style
+Date: Fri, 05 Jul 2024 05:26:17 +0000
+Message-ID: <324731.patch.01831dd339c6@nixpkgs.nixlore.dev>
+In-Reply-To: <324731@nixpkgs.nixlore.dev>
+References: <324731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324731/commits/01831dd339c6f76aec740d68280c15b273fb95c2
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/pull/306447
-Closes https://github.com/NixOS/nixpkgs/pull/259343
-
-Tested
-
-![image](https://github.com/NixOS/nixpkgs/assets/42209822/1a37d4fe-e5e0-451a-93b8-57b767fe7b7f)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../audio/soundconverter/default.nix          | 64 ++++++++++++-------
+ 1 file changed, 42 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324731
-base-commit: fcef8d5b8526c01003958047459618b21da9c8c7
+diff --git a/pkgs/applications/audio/soundconverter/default.nix b/pkgs/applications/audio/soundconverter/default.nix
+index 27238e36d088..e495ef18391f 100644
+--- a/pkgs/applications/audio/soundconverter/default.nix
++++ b/pkgs/applications/audio/soundconverter/default.nix
+@@ -1,9 +1,19 @@
+-{ lib, fetchurl
+-# Optional due to unfree license.
+-, faacSupport ? false
+-, glib, python3Packages, gtk3, wrapGAppsHook3
+-, gsettings-desktop-schemas, intltool, xvfb-run
+-, gobject-introspection, gst_all_1, fdk-aac-encoder }:
++{
++  lib,
++  fetchurl,
++  # Optional due to unfree license.
++  faacSupport ? false,
++  glib,
++  python3Packages,
++  gtk3,
++  wrapGAppsHook3,
++  gsettings-desktop-schemas,
++  intltool,
++  xvfb-run,
++  gobject-introspection,
++  gst_all_1,
++  fdk-aac-encoder,
++}:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "soundconverter";
+@@ -37,9 +47,7 @@ python3Packages.buildPythonApplication rec {
+     python3Packages.pygobject3
+   ];
+ 
+-  nativeCheckInputs = [
+-    xvfb-run
+-  ];
++  nativeCheckInputs = [ xvfb-run ];
+ 
+   postPatch = ''
+     substituteInPlace  bin/soundconverter --replace \
+@@ -47,19 +55,31 @@ python3Packages.buildPythonApplication rec {
+       "DATA_PATH = '$out/share/soundconverter'"
+   '';
+ 
+-  preCheck = let
+-    self = { outPath = "$out"; name = "${pname}-${version}"; };
+-    xdgPaths = lib.concatMapStringsSep ":" glib.getSchemaDataDirPath;
+-  in ''
+-    export HOME=$TMPDIR
+-    export XDG_DATA_DIRS=$XDG_DATA_DIRS:${xdgPaths [gtk3 gsettings-desktop-schemas self]}
+-    # FIXME: Fails due to weird Gio.file_parse_name() behavior.
+-    sed -i '49 a\    @unittest.skip("Gio.file_parse_name issues")' tests/testcases/names.py
+-  '' + lib.optionalString (!faacSupport) ''
+-    substituteInPlace tests/testcases/integration.py --replace \
+-      "for encoder in ['fdkaacenc', 'faac', 'avenc_aac']:" \
+-      "for encoder in ['fdkaacenc', 'avenc_aac']:"
+-  '';
++  preCheck =
++    let
++      self = {
++        outPath = "$out";
++        name = "${pname}-${version}";
++      };
++      xdgPaths = lib.concatMapStringsSep ":" glib.getSchemaDataDirPath;
++    in
++    ''
++      export HOME=$TMPDIR
++      export XDG_DATA_DIRS=$XDG_DATA_DIRS:${
++        xdgPaths [
++          gtk3
++          gsettings-desktop-schemas
++          self
++        ]
++      }
++      # FIXME: Fails due to weird Gio.file_parse_name() behavior.
++      sed -i '49 a\    @unittest.skip("Gio.file_parse_name issues")' tests/testcases/names.py
++    ''
++    + lib.optionalString (!faacSupport) ''
++      substituteInPlace tests/testcases/integration.py --replace \
++        "for encoder in ['fdkaacenc', 'faac', 'avenc_aac']:" \
++        "for encoder in ['fdkaacenc', 'avenc_aac']:"
++    '';
+ 
+   checkPhase = ''
+     runHook preCheck

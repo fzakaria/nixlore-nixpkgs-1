@@ -1,16 +1,18 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse-unwrapped: 1.109.0 -> 1.110.0
-Date: Fri, 05 Jul 2024 08:13:05 +0000
-Message-ID: <324423.c2210411435@nixpkgs.nixlore.dev>
-In-Reply-To: <324423@nixpkgs.nixlore.dev>
-References: <324423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Added ory oathkeeper
+Date: Fri, 05 Jul 2024 08:47:28 +0000
+Message-ID: <324509.r2160262884@nixpkgs.nixlore.dev>
+In-Reply-To: <324509@nixpkgs.nixlore.dev>
+References: <324509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324423#issuecomment-2210411435
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324509#pullrequestreview-2160262884
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #324762
+Please squash into two commits:
+
+1. `maintainers: add camcalaquian`
+2. `oathkeeper: init at 0.40.7`

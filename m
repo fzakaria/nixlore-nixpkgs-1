@@ -1,40 +1,256 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Loupe problem with global theme (only dark theme is available)
-Date: Fri, 05 Jul 2024 19:00:21 +0000
-Message-ID: <324878@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_mypy:_1.10.0_=E2=86=92_1.10.1?=
+Date: Fri, 05 Jul 2024 19:00:34 +0000
+Message-ID: <324867.c2211296837@nixpkgs.nixlore.dev>
+In-Reply-To: <324867@nixpkgs.nixlore.dev>
+References: <324867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324878
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324867#issuecomment-2211296837
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Loupe problem with global theme (only dark theme is available)
+Result of `nixpkgs-review pr 324867` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-![Screenshot from 2024-07-05 20-56-42](https://github.com/NixOS/nixpkgs/assets/23100970/24c8f6c2-5634-4125-bed2-4cf9dc48de28)
+  2 packages marked as broken and skipped:
 
-### Notify maintainers
+- prospector
+- prospector.dist
 
-[Jack](https://github.com/06kellyjac) <[hello+nixpkgs@j-k.io](mailto:hello+nixpkgs@j-k.io)>
-[Bobby Rong](https://github.com/bobby285271) <[rjl931189261@126.com](mailto:rjl931189261@126.com)>
-[Tor Hedin Brønner](https://github.com/hedning) <[torhedinbronner@gmail.com](mailto:torhedinbronner@gmail.com)>
-[Jan Tojnar](https://github.com/jtojnar) <[jtojnar@gmail.com](mailto:jtojnar@gmail.com)>
-[Daniel Șerbănescu](https://github.com/dasj19) <[daniel@serbanescu.dk](mailto:daniel@serbanescu.dk)>
+  233 packages built:
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
-[nix@87a9f8f3b6a231:~]  nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.36, NixOS, 24.11 (Vicuna), 24.11pre647193.9f4128e00b0a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.4`
- - channels(root): `"home-manager, nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/324878
+- activitywatch
+- aw-watcher-afk
+- aw-watcher-afk.dist
+- bitwarden-menu
+- bitwarden-menu.dist
+- buku
+- buku.dist
+- cmake-format
+- cmake-format.dist
+- cmake-language-server
+- cmake-language-server.dist
+- coconut (python311Packages.coconut)
+- coconut.dist (python311Packages.coconut.dist)
+- conan
+- conan.dist
+- cwltool
+- cwltool.dist
+- emacsPackages.python-isort
+- flitter
+- gup
+- home-assistant-component-tests.github
+- isort (python311Packages.isort)
+- isort.dist (python311Packages.isort.dist)
+- keepmenu
+- keepmenu.dist
+- mypy (python311Packages.mypy)
+- mypy.dist (python311Packages.mypy.dist)
+- nbqa
+- nbqa.dist
+- pokete
+- pylint (python311Packages.pylint)
+- pylint.dist (python311Packages.pylint.dist)
+- python311Packages.aiogithubapi
+- python311Packages.aiogithubapi.dist
+- python311Packages.algebraic-data-types
+- python311Packages.algebraic-data-types.dist
+- python311Packages.avro-python3
+- python311Packages.avro-python3.dist
+- python311Packages.betterproto
+- python311Packages.betterproto.dist
+- python311Packages.brotli-asgi
+- python311Packages.brotli-asgi.dist
+- python311Packages.crossandra
+- python311Packages.crossandra.dist
+- python311Packages.cwl-upgrader
+- python311Packages.cwl-upgrader.dist
+- python311Packages.cwl-utils
+- python311Packages.cwl-utils.dist
+- python311Packages.diff-cover
+- python311Packages.diff-cover.dist
+- python311Packages.django-stubs
+- python311Packages.django-stubs.dist
+- python311Packages.djangorestframework-stubs
+- python311Packages.djangorestframework-stubs.dist
+- python311Packages.dragonfly
+- python311Packages.dragonfly.dist
+- python311Packages.fastapi-sso
+- python311Packages.fastapi-sso.dist
+- python311Packages.flake8-import-order
+- python311Packages.flake8-import-order.dist
+- python311Packages.lxml-stubs
+- python311Packages.lxml-stubs.dist
+- python311Packages.mkdocs-rss-plugin
+- python311Packages.mkdocs-rss-plugin.dist
+- python311Packages.mypy-boto3-builder
+- python311Packages.mypy-boto3-builder.dist
+- python311Packages.pipdeptree
+- python311Packages.pipdeptree.dist
+- python311Packages.pylama
+- python311Packages.pylama.dist
+- python311Packages.pylint-celery
+- python311Packages.pylint-celery.dist
+- python311Packages.pylint-django
+- python311Packages.pylint-django.dist
+- python311Packages.pylint-flask
+- python311Packages.pylint-flask.dist
+- python311Packages.pylint-plugin-utils
+- python311Packages.pylint-plugin-utils.dist
+- python311Packages.pyls-flake8
+- python311Packages.pyls-flake8.dist
+- python311Packages.pyls-isort
+- python311Packages.pyls-isort.dist
+- python311Packages.pyls-memestra
+- python311Packages.pyls-memestra.dist
+- python311Packages.pyls-spyder
+- python311Packages.pyls-spyder.dist
+- python311Packages.pylsp-mypy
+- python311Packages.pylsp-mypy.dist
+- python311Packages.pylsp-rope
+- python311Packages.pylsp-rope.dist
+- python311Packages.pyngo
+- python311Packages.pyngo.dist
+- python311Packages.pynput
+- python311Packages.pynput.dist
+- python311Packages.pytest-isort
+- python311Packages.pytest-isort.dist
+- python311Packages.pytest-mypy
+- python311Packages.pytest-mypy-plugins
+- python311Packages.pytest-mypy-plugins.dist
+- python311Packages.pytest-mypy.dist
+- python311Packages.pytest-pylint
+- python311Packages.pytest-pylint.dist
+- python311Packages.python-lsp-black
+- python311Packages.python-lsp-black.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.python-lsp-server
+- python311Packages.python-lsp-server.dist
+- python311Packages.schema-salad
+- python311Packages.schema-salad.dist
+- python311Packages.setuptools-lint
+- python311Packages.setuptools-lint.dist
+- python311Packages.sigstore
+- python311Packages.sigstore-protobuf-specs
+- python311Packages.sigstore-protobuf-specs.dist
+- python311Packages.sigstore.dist
+- spyder (python311Packages.spyder)
+- spyder.dist (python311Packages.spyder.dist)
+- python311Packages.unstructured-api-tools
+- python311Packages.unstructured-api-tools.dist
+- python311Packages.validator-collection
+- python311Packages.validator-collection.dist
+- python311Packages.voluptuous-stubs
+- python311Packages.voluptuous-stubs.dist
+- python312Packages.aiogithubapi
+- python312Packages.aiogithubapi.dist
+- python312Packages.algebraic-data-types
+- python312Packages.algebraic-data-types.dist
+- python312Packages.avro-python3
+- python312Packages.avro-python3.dist
+- python312Packages.betterproto
+- python312Packages.betterproto.dist
+- python312Packages.brotli-asgi
+- python312Packages.brotli-asgi.dist
+- python312Packages.coconut
+- python312Packages.coconut.dist
+- python312Packages.crossandra
+- python312Packages.crossandra.dist
+- python312Packages.cwl-upgrader
+- python312Packages.cwl-upgrader.dist
+- python312Packages.cwl-utils
+- python312Packages.cwl-utils.dist
+- python312Packages.diff-cover
+- python312Packages.diff-cover.dist
+- python312Packages.django-stubs
+- python312Packages.django-stubs.dist
+- python312Packages.djangorestframework-stubs
+- python312Packages.djangorestframework-stubs.dist
+- python312Packages.fastapi-sso
+- python312Packages.fastapi-sso.dist
+- python312Packages.flake8-import-order
+- python312Packages.flake8-import-order.dist
+- python312Packages.isort
+- python312Packages.isort.dist
+- python312Packages.lxml-stubs
+- python312Packages.lxml-stubs.dist
+- python312Packages.mkdocs-rss-plugin
+- python312Packages.mkdocs-rss-plugin.dist
+- python312Packages.mypy
+- python312Packages.mypy-boto3-builder
+- python312Packages.mypy-boto3-builder.dist
+- python312Packages.mypy.dist
+- python312Packages.pipdeptree
+- python312Packages.pipdeptree.dist
+- python312Packages.pylama
+- python312Packages.pylama.dist
+- python312Packages.pylint
+- python312Packages.pylint-celery
+- python312Packages.pylint-celery.dist
+- python312Packages.pylint-django
+- python312Packages.pylint-django.dist
+- python312Packages.pylint-flask
+- python312Packages.pylint-flask.dist
+- python312Packages.pylint-plugin-utils
+- python312Packages.pylint-plugin-utils.dist
+- python312Packages.pylint.dist
+- python312Packages.pyls-flake8
+- python312Packages.pyls-flake8.dist
+- python312Packages.pyls-isort
+- python312Packages.pyls-isort.dist
+- python312Packages.pyls-memestra
+- python312Packages.pyls-memestra.dist
+- python312Packages.pyls-spyder
+- python312Packages.pyls-spyder.dist
+- python312Packages.pylsp-mypy
+- python312Packages.pylsp-mypy.dist
+- python312Packages.pylsp-rope
+- python312Packages.pylsp-rope.dist
+- python312Packages.pyngo
+- python312Packages.pyngo.dist
+- python312Packages.pytest-isort
+- python312Packages.pytest-isort.dist
+- python312Packages.pytest-mypy
+- python312Packages.pytest-mypy-plugins
+- python312Packages.pytest-mypy-plugins.dist
+- python312Packages.pytest-mypy.dist
+- python312Packages.pytest-pylint
+- python312Packages.pytest-pylint.dist
+- python312Packages.python-lsp-black
+- python312Packages.python-lsp-black.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.python-lsp-server
+- python312Packages.python-lsp-server.dist
+- python312Packages.schema-salad
+- python312Packages.schema-salad.dist
+- python312Packages.setuptools-lint
+- python312Packages.setuptools-lint.dist
+- python312Packages.sigstore
+- python312Packages.sigstore-protobuf-specs
+- python312Packages.sigstore-protobuf-specs.dist
+- python312Packages.sigstore.dist
+- python312Packages.unstructured-api-tools
+- python312Packages.unstructured-api-tools.dist
+- python312Packages.validator-collection
+- python312Packages.validator-collection.dist
+- python312Packages.voluptuous-stubs
+- python312Packages.voluptuous-stubs.dist
+- ranger
+- ranger.dist
+- refurb
+- refurb.dist
+- remarkable-mouse
+- remarkable-mouse.dist
+- sqlfluff
+- sqlfluff.dist
+- streamdeck-ui
+- streamdeck-ui.dist
+- thonny
+- thonny.dist
+- todoman
+- todoman.dist
+- vimPlugins.vim-isort

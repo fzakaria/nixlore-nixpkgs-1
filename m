@@ -1,30 +1,15 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chance: init at 4.0.0
-Date: Fri, 05 Jul 2024 03:54:52 +0000
-Message-ID: <324090.rc1666224323@nixpkgs.nixlore.dev>
-In-Reply-To: <324090.patch.699e2e9d1aa0@nixpkgs.nixlore.dev>
-References: <324090@nixpkgs.nixlore.dev> <324090.patch.699e2e9d1aa0@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jul 2024 03:55:08 +0000
+Message-ID: <324090.r2159719833@nixpkgs.nixlore.dev>
+In-Reply-To: <324090@nixpkgs.nixlore.dev>
+References: <324090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324090#discussion_r1666224323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324090#pullrequestreview-2159719833
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/chance/package.nix b/pkgs/by-name/ch/chance/package.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +  desktop-file-utils,
-> +  fetchFromGitLab,
-> +  gdk-pixbuf,
-> +  glib,
-> +  gtk4,
-> +  libadwaita,
-> +  meson,
-> +  ninja,
-
-```suggestion
-  ninja,
-  nix-update-script,
-```
+Changes requested.

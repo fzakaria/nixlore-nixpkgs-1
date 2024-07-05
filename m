@@ -1,49 +1,63 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crosvm: 125.0 -> 126.0
-Date: Fri, 05 Jul 2024 09:16:02 +0000
-Message-ID: <324774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crosvm: 125.0 -> 126.0
+Date: Fri, 05 Jul 2024 09:16:03 +0000
+Message-ID: <324774.patch.91cffeffbc86@nixpkgs.nixlore.dev>
+In-Reply-To: <324774@nixpkgs.nixlore.dev>
+References: <324774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324774/commits/91cffeffbc8678bd05f9f4a5156005f150ec4ae3
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The musl test fails on x86_64 at the moment because mesa doesn't build for x86_64-unknown-linux-musl from x86_64-unknown-linux-gnu, but I've checked that crosvm builds for musl on x86_64 with a native build.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The musl test fails on x86_64 at the moment because mesa doesn't build
+for x86_64-unknown-linux-musl from x86_64-unknown-linux-gnu, but I've
+checked that crosvm builds for musl on x86_64 with a native build.
 ---
+ .../virtualization/crosvm/default.nix         | 19 +++++--------------
+ 1 file changed, 5 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324774
-base-commit: 17ed894f2d27a8df13c091ef772028df0d3c0da8
+diff --git a/pkgs/applications/virtualization/crosvm/default.nix b/pkgs/applications/virtualization/crosvm/default.nix
+index d2fda361660e..cc6b7f269c69 100644
+--- a/pkgs/applications/virtualization/crosvm/default.nix
++++ b/pkgs/applications/virtualization/crosvm/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, rustPlatform, fetchgit, fetchpatch
++{ lib, rustPlatform, fetchgit
+ , pkg-config, protobuf, python3, wayland-scanner
+ , libcap, libdrm, libepoxy, minijail, virglrenderer, wayland, wayland-protocols
+ , pkgsCross
+@@ -6,27 +6,18 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "crosvm";
+-  version = "125.0";
++  version = "126.0";
+ 
+   src = fetchgit {
+     url = "https://chromium.googlesource.com/chromiumos/platform/crosvm";
+-    rev = "6a7ff1ecb7fad6820d3bbfe8b11e65854059aba5";
+-    hash = "sha256-y/vHU8i9YNbzSHla853z/2w914mVMFOryyaHE1uxlvM=";
++    rev = "5533201f3ff3230d121e06100557d369c055e6dc";
++    hash = "sha256-Ufi8dIhNgXvD53PWLG2uj7CD37UZIegrqAQz3wTKTvE=";
+     fetchSubmodules = true;
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "musl.patch";
+-      url = "https://chromium.googlesource.com/chromiumos/platform/crosvm/+/128e591037c0be0362ed814d0b5583aa65ff09e1%5E%21/?format=TEXT";
+-      decode = "base64 -d";
+-      hash = "sha256-p5VzHRb0l0vCJNe48cRl/uBYHwTQMEykMcBOMzL3yaY=";
+-    })
+-  ];
+-
+   separateDebugInfo = true;
+ 
+-  cargoHash = "sha256-1AUfd9dhIZvVVUsVbnGoLKc0lBfccwM4wqWgU4yZWOE=";
++  cargoHash = "sha256-E2lyBgptQs+/5JS2WJc4ietguXdK16DFEVzqylmX+Pk=";
+ 
+   nativeBuildInputs = [
+     pkg-config protobuf python3 rustPlatform.bindgenHook wayland-scanner

@@ -1,27 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] undollar: migrate from nodePackages
-Date: Fri, 05 Jul 2024 17:57:05 +0000
-Message-ID: <323303.rc1667031879@nixpkgs.nixlore.dev>
-In-Reply-To: <323303.rc1660320477@nixpkgs.nixlore.dev>
-References: <323303@nixpkgs.nixlore.dev> <323303.rc1660320477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickemu: fix Samba shares
+Date: Fri, 05 Jul 2024 19:30:07 +0000
+Message-ID: <323133.c2211323978@nixpkgs.nixlore.dev>
+In-Reply-To: <323133@nixpkgs.nixlore.dev>
+References: <323133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323303#discussion_r1667031879
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323133#issuecomment-2211323978
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/un/undollar/package.nix b/pkgs/by-name/un/undollar/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  };
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    mv undollar.js $out/bin/$
-> +    substituteInPlace $out/bin/$ \
-> +      --replace-fail "/usr/bin/env node" "${lib.getExe nodejs}"
-> +  '';
+> Want to point out this adds an entire gig to the closure, only 1/5 of which is related to samba 🙃
 
-Fixed
+But we don't have a qemu_smb attribute cached on hydra.

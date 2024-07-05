@@ -1,71 +1,20 @@
-From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ocamlPackages.xenstore: drop cstruct dependency
-Date: Fri, 05 Jul 2024 22:22:06 +0000
-Message-ID: <324913.patch.b952554a81d8@nixpkgs.nixlore.dev>
-In-Reply-To: <324913@nixpkgs.nixlore.dev>
-References: <324913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] exe2hex: init at 1.5.2-unstable-2020-04-27
+Date: Fri, 05 Jul 2024 22:23:49 +0000
+Message-ID: <324914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324913/commits/b952554a81d842392bbfdca2ddf0164b9b0794c4
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324914
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also begins fetching sources from git, instead of the release.
+Bot-based backport to `release-24.05`, triggered by a label in #288126.
 
-Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- .../ocaml-modules/xenstore/default.nix        | 27 +++++++++++--------
- 1 file changed, 16 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/development/ocaml-modules/xenstore/default.nix b/pkgs/development/ocaml-modules/xenstore/default.nix
-index acbf1c270ffa..296597a6a629 100644
---- a/pkgs/development/ocaml-modules/xenstore/default.nix
-+++ b/pkgs/development/ocaml-modules/xenstore/default.nix
-@@ -1,21 +1,23 @@
--{ lib, buildDunePackage, fetchurl
--, cstruct, ppx_cstruct, lwt, ounit2
-+{
-+  lib,
-+  buildDunePackage,
-+  fetchFromGitHub,
-+  lwt,
-+  ounit2,
- }:
- 
- buildDunePackage rec {
-   pname = "xenstore";
-   version = "2.3.0";
- 
--  minimalOCamlVersion = "4.08";
--  duneVersion = "3";
--
--  src = fetchurl {
--    url = "https://github.com/mirage/ocaml-xenstore/releases/download/v${version}/xenstore-${version}.tbz";
--    hash = "sha256-1jxrvLLTwpd2fYPAoPbdRs7P1OaR8c9cW2VURF7Bs/Q=";
-+  src = fetchFromGitHub {
-+    owner = "mirage";
-+    repo = "ocaml-xenstore";
-+    rev = "v${version}";
-+    hash = "sha256-LaynsbCE/+2QfbQCOLZi8nw1rqmZtgrwAov9cSxYZw8=";
-   };
- 
--  buildInputs = [ ppx_cstruct ];
--  propagatedBuildInputs = [ cstruct lwt ];
-+  propagatedBuildInputs = [ lwt ];
- 
-   doCheck = true;
-   checkInputs = [ ounit2 ];
-@@ -23,7 +25,10 @@ buildDunePackage rec {
-   meta = with lib; {
-     description = "Xenstore protocol in pure OCaml";
-     license = licenses.lgpl21Only;
--    maintainers = [ maintainers.sternenseemann ];
-+    maintainers = with maintainers; [
-+      sternenseemann
-+      sigmasquadron
-+    ];
-     homepage = "https://github.com/mirage/ocaml-xenstore";
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/324914
+base-commit: 1381f815eea0934dc88e5a72f21bc26431d33593

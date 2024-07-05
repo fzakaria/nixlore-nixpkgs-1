@@ -1,36 +1,23 @@
-From: "Ariel Hernandez Musa" <arielhernandezmusa@gmail.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains-toolbox: 2.3.2.31487 -> 2.4.0.32175
-Date: Fri, 05 Jul 2024 22:05:29 +0000
-Message-ID: <324910.patch.f338689ca57b@nixpkgs.nixlore.dev>
-In-Reply-To: <324910@nixpkgs.nixlore.dev>
-References: <324910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phraze: 0.3.11 -> 0.3.12
+Date: Fri, 05 Jul 2024 22:07:42 +0000
+Message-ID: <324893.r2161292673@nixpkgs.nixlore.dev>
+In-Reply-To: <324893@nixpkgs.nixlore.dev>
+References: <324893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324910/commits/f338689ca57b2d524e9271b155b870360ce7d90d
-X-GitHub-Login: arielhernandezmusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324893#pullrequestreview-2161292673
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/je/jetbrains-toolbox/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/je/jetbrains-toolbox/package.nix b/pkgs/by-name/je/jetbrains-toolbox/package.nix
-index 912ec7595ca6..7c88f7e4634d 100644
---- a/pkgs/by-name/je/jetbrains-toolbox/package.nix
-+++ b/pkgs/by-name/je/jetbrains-toolbox/package.nix
-@@ -9,11 +9,11 @@
- }:
- let
-   pname = "jetbrains-toolbox";
--  version = "2.3.2.31487";
-+  version = "2.4.0.32175";
- 
-   src = fetchzip {
-     url = "https://download.jetbrains.com/toolbox/jetbrains-toolbox-${version}.tar.gz";
--    sha256 = "sha256-5dgtaqi9cMpEoSl3MRaHWzCA8ktU5Mgjvt9CnBzr1ME=";
-+    hash = "sha256-+EKl8o+S5nwV3u+RrhxuOm/6dLH6zRSvFnyaZRO8xc0=";
-     stripRoot = false;
-   };
- 
+Result of `nixpkgs-review pr 324893` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- phraze
+
+Reviewed-by: ryand56 <ryand56@users.noreply.github.com>

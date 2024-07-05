@@ -1,21 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] arduino-cli: 1.0.1 -> 1.0.2, add myself as maintainer
-Date: Fri, 05 Jul 2024 21:03:54 +0000
-Message-ID: <324097.rc1667151065@nixpkgs.nixlore.dev>
-In-Reply-To: <324097.rc1667081149@nixpkgs.nixlore.dev>
-References: <324097@nixpkgs.nixlore.dev> <324097.rc1667081149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] maintainers: remove bb010g
+Date: Fri, 05 Jul 2024 21:20:14 +0000
+Message-ID: <324521.c2211423607@nixpkgs.nixlore.dev>
+In-Reply-To: <324521@nixpkgs.nixlore.dev>
+References: <324521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324097#discussion_r1667151065
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324521#issuecomment-2211423607
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/embedded/arduino/arduino-cli/default.nix b/pkgs/development/embedded/arduino/arduino-cli/default.nix
-> @@ -68,7 +68,7 @@ let
->        mainProgram = "arduino-cli";
->        changelog = "https://github.com/arduino/arduino-cli/releases/tag/${version}";
->        license = licenses.gpl3Only;
-
-Oops, I was so focused at looking for dependency changes that I missed this. Done.
+I've only backported PRs affecting the CODEOWNERs file, sorry, I'd rather not be responsible for backporting a dozen other PRs

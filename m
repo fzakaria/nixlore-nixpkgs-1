@@ -1,77 +1,60 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "cfhammill" <cfhammill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.safety: 3.2.3 -> 3.2.4
-Date: Fri, 05 Jul 2024 20:16:23 +0000
-Message-ID: <324896.patch.cea85f2b1eb5@nixpkgs.nixlore.dev>
-In-Reply-To: <324896@nixpkgs.nixlore.dev>
-References: <324896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages.cutensor: 1.7.0 -> 2.0.2.4
+Date: Fri, 05 Jul 2024 20:23:26 +0000
+Message-ID: <324674.c2211375819@nixpkgs.nixlore.dev>
+In-Reply-To: <324674@nixpkgs.nixlore.dev>
+References: <324674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324896/commits/cea85f2b1eb58d95bf7b42c2bd793cc4f117f191
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324674#issuecomment-2211375819
+X-GitHub-Login: cfhammill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/pyupio/safety/blob/3.2.4/CHANGELOG.md
----
- .../python-modules/safety/default.nix            | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+wrote a little python script to automate getting the hashes and sizes, seems to still work for x86_64-linux. The script is
 
-diff --git a/pkgs/development/python-modules/safety/default.nix b/pkgs/development/python-modules/safety/default.nix
-index 3999897c9082..9e85497ac44f 100644
---- a/pkgs/development/python-modules/safety/default.nix
-+++ b/pkgs/development/python-modules/safety/default.nix
-@@ -19,12 +19,13 @@
-   pydantic,
-   safety-schemas,
-   typing-extensions,
-+  filelock,
-   pytestCheckHook,
- }:
- 
- buildPythonPackage rec {
-   pname = "safety";
--  version = "3.2.3";
-+  version = "3.2.4";
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -32,7 +33,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-QUFUk08XJ9r4pkc0k5RP7LOAVAw/AIddwa43c4L32D8=";
-+    hash = "sha256-usAgIBbXNqIRgFeWSg45g/og/yVj/RA8rD86we0/6hE=";
-   };
- 
-   postPatch = ''
-@@ -47,18 +48,14 @@ buildPythonPackage rec {
-       --replace-fail "telemetry=True" "telemetry=False"
-   '';
- 
--  nativeBuildInputs = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
-   pythonRelaxDeps = [
--    "packaging"
-     "dparse"
--    "authlib"
--    "pydantic"
-+    "filelock"
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     setuptools
-     click
-     urllib3
-@@ -75,6 +72,7 @@ buildPythonPackage rec {
-     pydantic
-     safety-schemas
-     typing-extensions
-+    filelock
-   ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
+```
+import json
+import subprocess
+import copy
+import os
+import sys
+
+data = json.load(sys.stdin)
+
+dl_prefix = "https://developer.download.nvidia.com/compute/cutensor/redist/"
+
+def get_info(path):
+    o = subprocess.run(["nix-prefetch-url", "--print-path", path],
+                           capture_output=True, check=True, text=True)
+    sha256, store_path = o.stdout.strip().split("\n")
+    fsize = os.path.getsize(store_path)
+
+    o = subprocess.run(["nix-hash", "--type", "md5", "--base16", "--flat", store_path],
+                       capture_output=True, check=True, text=True)
+
+    md5 = o.stdout.strip()
+
+    subprocess.run(["nix-store", "--delete", store_path], stdout=subprocess.DEVNULL)
+
+    return {
+        "sha256" : sha256,
+        "md5"    : md5,
+        "size"   : str(fsize)
+    }
+
+
+libs = set(data.keys()).difference({"release_date"})
+for lib in libs:
+    archs = set(data[lib].keys()).difference({"name", "license", "version"})
+    for arch in archs:
+        arch_info = data[lib][arch]
+        path = dl_prefix + arch_info["relative_path"]
+        new_info = get_info(path)
+        arch_info.update(new_info)
+
+print(json.dumps(data, indent=2))
+```
+
+happy to contrib this if something doesn't already exist and this would be useful to the cudaPackages maintainers.

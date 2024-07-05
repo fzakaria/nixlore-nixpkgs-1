@@ -1,13 +1,13 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/zabbixWeb: Add nginx as webserver, add zabbix 6.4
-Date: Fri, 05 Jul 2024 11:12:08 +0000
-Message-ID: <318285.rc1666680228@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jul 2024 12:58:26 +0000
+Message-ID: <318285.rc1666779499@nixpkgs.nixlore.dev>
 In-Reply-To: <318285.rc1661061165@nixpkgs.nixlore.dev>
 References: <318285@nixpkgs.nixlore.dev> <318285.rc1661061165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318285#discussion_r1666680228
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318285#discussion_r1666779499
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        enable = true;
 > +        virtualHosts.${cfg.hostname} = mkMerge [
 
-No, it doesn't (or I couldn't find any official documentation about it). It basically ports the existing apache config to an nginx config. 
-There are a bunch of inofficial forum posts about it, but this (as well as the preexisting apache config) is a minimal working example to display the `php` server files
+thanks for doing the leg work then!

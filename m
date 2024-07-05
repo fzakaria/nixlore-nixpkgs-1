@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] rcu: 2024.001o -> 2024.001p
-Date: Fri, 05 Jul 2024 21:53:08 +0000
-Message-ID: <324054.closed.1720216388@nixpkgs.nixlore.dev>
-In-Reply-To: <324054@nixpkgs.nixlore.dev>
-References: <324054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update astral-sh uv to 0.2.18
+Date: Fri, 05 Jul 2024 21:54:24 +0000
+Message-ID: <323832.closed.1720216464@nixpkgs.nixlore.dev>
+In-Reply-To: <323832@nixpkgs.nixlore.dev>
+References: <323832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324054
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323832
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

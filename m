@@ -1,15 +1,15 @@
-From: "Tochiaha" <Tochiaha@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Package.ssort: init at 0.13.0
-Date: Fri, 05 Jul 2024 07:05:58 +0000
-Message-ID: <324722.reopened.1720163158@nixpkgs.nixlore.dev>
-In-Reply-To: <324722@nixpkgs.nixlore.dev>
-References: <324722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests/lomiri: Fix OCR detection
+Date: Fri, 05 Jul 2024 07:08:57 +0000
+Message-ID: <324661.merged.1720163337@nixpkgs.nixlore.dev>
+In-Reply-To: <324661@nixpkgs.nixlore.dev>
+References: <324661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324722
-X-GitHub-Login: Tochiaha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324661
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 0b239e51db821b6164fc007ea98741600bc1f604.

@@ -1,43 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] python312Packages.anyio: smoke test starlette in passthru.tests
-Date: Fri, 05 Jul 2024 04:05:58 +0000
-Message-ID: <324719.patch.7996b484fb28@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python312Packages.djangorestframework: disable failing test
+Date: Fri, 05 Jul 2024 04:05:59 +0000
+Message-ID: <324719.patch.508c583ca629@nixpkgs.nixlore.dev>
 In-Reply-To: <324719@nixpkgs.nixlore.dev>
 References: <324719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324719/commits/7996b484fb28806aca893f235742d2d2c6135392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324719/commits/508c583ca6295dab3a45bcd02facb6e09099f630
 X-GitHub-Login: w3irdrobot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/anyio/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../python-modules/djangorestframework/default.nix           | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/anyio/default.nix b/pkgs/development/python-modules/anyio/default.nix
-index e317f6fe5775..3c1492c98223 100644
---- a/pkgs/development/python-modules/anyio/default.nix
-+++ b/pkgs/development/python-modules/anyio/default.nix
-@@ -26,6 +26,9 @@
-   pytestCheckHook,
-   trustme,
-   uvloop,
+diff --git a/pkgs/development/python-modules/djangorestframework/default.nix b/pkgs/development/python-modules/djangorestframework/default.nix
+index d151b538bf99..184307a5a2e4 100644
+--- a/pkgs/development/python-modules/djangorestframework/default.nix
++++ b/pkgs/development/python-modules/djangorestframework/default.nix
+@@ -57,6 +57,11 @@ buildPythonPackage rec {
+     pyyaml
+   ];
+ 
++  disabledTests = [
++    # https://github.com/encode/django-rest-framework/issues/9422
++    "test_urlpatterns"
++  ];
 +
-+  # smoke tests
-+  starlette,
- }:
+   pythonImportsCheck = [ "rest_framework" ];
  
- buildPythonPackage rec {
-@@ -96,6 +99,10 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "anyio" ];
- 
-+  passthru.tests = {
-+    inherit starlette;
-+  };
-+
    meta = with lib; {
-     changelog = "https://github.com/agronholm/anyio/blob/${src.rev}/docs/versionhistory.rst";
-     description = "High level compatibility layer for multiple asynchronous event loop implementations on Python";

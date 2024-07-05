@@ -1,34 +1,33 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python312Packages.djangorestframework: disable failing test
-Date: Fri, 05 Jul 2024 04:05:59 +0000
-Message-ID: <324719.patch.508c583ca629@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] python312Packages.aioesphomeapi: disable failing tests
+Date: Fri, 05 Jul 2024 04:06:00 +0000
+Message-ID: <324719.patch.23ef3cebc8c5@nixpkgs.nixlore.dev>
 In-Reply-To: <324719@nixpkgs.nixlore.dev>
 References: <324719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324719/commits/508c583ca6295dab3a45bcd02facb6e09099f630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324719/commits/23ef3cebc8c5c9f2d5d0df226ca63e608e454c5c
 X-GitHub-Login: w3irdrobot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/djangorestframework/default.nix           | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/aioesphomeapi/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/djangorestframework/default.nix b/pkgs/development/python-modules/djangorestframework/default.nix
-index d151b538bf99..184307a5a2e4 100644
---- a/pkgs/development/python-modules/djangorestframework/default.nix
-+++ b/pkgs/development/python-modules/djangorestframework/default.nix
-@@ -57,6 +57,11 @@ buildPythonPackage rec {
-     pyyaml
+diff --git a/pkgs/development/python-modules/aioesphomeapi/default.nix b/pkgs/development/python-modules/aioesphomeapi/default.nix
+index 8c6a5c70c78d..579142fbeec3 100644
+--- a/pkgs/development/python-modules/aioesphomeapi/default.nix
++++ b/pkgs/development/python-modules/aioesphomeapi/default.nix
+@@ -70,6 +70,10 @@ buildPythonPackage rec {
+   disabledTests = [
+     # https://github.com/esphome/aioesphomeapi/issues/837
+     "test_reconnect_logic_stop_callback"
++    # python3.12.4 regression
++    # https://github.com/esphome/aioesphomeapi/issues/889
++    "test_start_connection_cannot_increase_recv_buffer"
++    "test_start_connection_can_only_increase_buffer_size_to_262144"
    ];
  
-+  disabledTests = [
-+    # https://github.com/encode/django-rest-framework/issues/9422
-+    "test_urlpatterns"
-+  ];
-+
-   pythonImportsCheck = [ "rest_framework" ];
- 
-   meta = with lib; {
+   pythonImportsCheck = [ "aioesphomeapi" ];

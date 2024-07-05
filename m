@@ -1,12 +1,12 @@
 From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] svlangserver: init
-Date: Fri, 05 Jul 2024 09:50:49 +0000
-Message-ID: <292950.rc1666600547@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jul 2024 09:53:57 +0000
+Message-ID: <292950.rc1666603812@nixpkgs.nixlore.dev>
 In-Reply-To: <292950.patch.16e23ba2b7db@nixpkgs.nixlore.dev>
 References: <292950@nixpkgs.nixlore.dev> <292950.patch.16e23ba2b7db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292950#discussion_r1666600547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292950#discussion_r1666603812
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  meta = with lib; {
 
-i think we should add mainProgram
+`with lib;` is considered bad 
+
+https://github.com/NixOS/nixpkgs/issues/208242

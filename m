@@ -1,51 +1,117 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mdbook-pandoc: init at 0.6.4
-Date: Fri, 05 Jul 2024 16:17:45 +0000
-Message-ID: <324856@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mdbook-pandoc: init at 0.6.4
+Date: Fri, 05 Jul 2024 16:17:46 +0000
+Message-ID: <324856.patch.4181229e551e@nixpkgs.nixlore.dev>
+In-Reply-To: <324856@nixpkgs.nixlore.dev>
+References: <324856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324856/commits/4181229e551ece8979fca44a1c36a842c52abb06
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Grabbing the work from https://github.com/NixOS/nixpkgs/pull/292105
-
-_I guess we know the score_...
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/md/mdbook-pandoc/package.nix | 70 +++++++++++++++++++++++
+ pkgs/by-name/md/mdbook-pandoc/wrapper.nix | 14 +++++
+ 2 files changed, 84 insertions(+)
+ create mode 100644 pkgs/by-name/md/mdbook-pandoc/package.nix
+ create mode 100644 pkgs/by-name/md/mdbook-pandoc/wrapper.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324856
-base-commit: 1eb5e94d66b0ebeefb338cbb97e69c35f2a452fc
+diff --git a/pkgs/by-name/md/mdbook-pandoc/package.nix b/pkgs/by-name/md/mdbook-pandoc/package.nix
+new file mode 100644
+index 000000000000..1371d039b1e9
+--- /dev/null
++++ b/pkgs/by-name/md/mdbook-pandoc/package.nix
+@@ -0,0 +1,70 @@
++{
++  lib,
++  callPackage,
++  fetchFromGitHub,
++  makeWrapper,
++  pandoc,
++  rustPlatform,
++  texliveSmall,
++}:
++
++let
++  self = rustPlatform.buildRustPackage {
++    pname = "mdbook-pandoc";
++    version = "0.6.4";
++
++    src = fetchFromGitHub {
++      owner = "max-heller";
++      repo = "mdbook-pandoc";
++      rev= "v${self.version}";
++      hash = "sha256-WaRcNfVfex9ujZ1fD8NhQ72phUh4WgyZtI3zuZ63Koc=";
++    };
++
++    cargoHash = "sha256-XT/YkR8kRJ30bCXmfxKQJQL7tPl+eAPr4jIhmStJ8TM=";
++
++    nativeBuildInputs = [ makeWrapper ];
++
++    nativeCheckInputs = [
++      pandoc
++      # some tests require pdflatex
++      texliveSmall
++    ];
++
++    checkFlags = let
++      skippedTests = [
++      # require network access
++      "remote_images"
++      "cargo_book"
++      "mdbook_guide"
++      "nomicon"
++      "rust_book"
++      "rust_by_example"
++      "rust_edition_guide"
++      "rust_embedded"
++      "rust_reference"
++      "rustc_dev_guide"
++      # failed because pandoc
++      "code_block_with_very_long_line"
++      "code_block_with_very_long_line_with_special_characters"
++      ];
++    in
++      builtins.map (x: "--skip " + x) skippedTests;
++
++    passthru = {
++      wrapper = callPackage ./wrapper.nix { };
++    };
++
++    meta = {
++      homepage = "https://github.com/max-heller/mdbook-pandoc";
++      description = "A mdbook backend powered by Pandoc";
++      changelog = "https://github.com/max-heller/mdbook-pandoc/releases/tag/${self.src.rev}";
++      license = with lib.licenses; [
++        asl20
++        /* or */
++        mit
++      ];
++      maintainers = with lib.maintainers; [ AndersonTorres ];
++    };
++  };
++in
++self
+diff --git a/pkgs/by-name/md/mdbook-pandoc/wrapper.nix b/pkgs/by-name/md/mdbook-pandoc/wrapper.nix
+new file mode 100644
+index 000000000000..3d8d69a07398
+--- /dev/null
++++ b/pkgs/by-name/md/mdbook-pandoc/wrapper.nix
+@@ -0,0 +1,14 @@
++{
++  mdbook-pandoc,
++  pandoc,
++  symlinkJoin,
++}:
++
++symlinkJoin {
++  name = "mdbook-pandoc-wrapped-${mdbook-pandoc.version}";
++
++  paths = [
++    mdbook-pandoc
++    pandoc
++  ];
++}

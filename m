@@ -1,36 +1,20 @@
-From: "Anifyuli" <Anifyuli@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_`vscode`_1.90.2_=E2=86=92_1.91.0?=
-Date: Fri, 05 Jul 2024 07:30:57 +0000
-Message-ID: <324755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wakatime-cli: 1.90.0 -> 1.93.0
+Date: Fri, 05 Jul 2024 07:32:14 +0000
+Message-ID: <324750.c2210351216@nixpkgs.nixlore.dev>
+In-Reply-To: <324750@nixpkgs.nixlore.dev>
+References: <324750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324755
-X-GitHub-Login: Anifyuli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324750#issuecomment-2210351216
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: vscode
-- Latest released version: 1.91.0
+Result of `nixpkgs-review pr 324750` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-- Current version on the unstable channel: 1.89.1
-- Current version on the stable/release channel: 1.90.2
+  2 packages built:
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@eadwu @Synthetica9 @bobby285271 @Enzime
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/324755
+- fishPlugins.wakatime-fish
+- wakatime-cli

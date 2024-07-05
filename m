@@ -1,17 +1,27 @@
-From: "nbdd0121" <nbdd0121@users.noreply.github.com>
+From: "cfhammill" <cfhammill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos-firewall-tool: add nftables support
-Date: Fri, 05 Jul 2024 13:58:08 +0000
-Message-ID: <324615.c2210930282@nixpkgs.nixlore.dev>
-In-Reply-To: <324615@nixpkgs.nixlore.dev>
-References: <324615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.cupy: 13.0->13.2, patch to find libcudart-static
+Date: Fri, 05 Jul 2024 13:59:22 +0000
+Message-ID: <324672.rc1666845422@nixpkgs.nixlore.dev>
+In-Reply-To: <324672.rc1666066322@nixpkgs.nixlore.dev>
+References: <324672@nixpkgs.nixlore.dev> <324672.rc1666066322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324615#issuecomment-2210930282
-X-GitHub-Login: nbdd0121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324672#discussion_r1666845422
+X-GitHub-Login: cfhammill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if the nixos-firewall-tool should just be a single script that handles both iptables and nftables. I was thinking of checking `/etc/systemd/system/nftables.service` for existence to tell which one is in use.
+> diff --git a/pkgs/development/python-modules/cupy/default.nix b/pkgs/development/python-modules/cupy/default.nix
+> @@ -41,16 +42,27 @@ let
+> [...]
+> +    hash = "sha256-vZAtpIZztmsYeJeuq7yl7kgZse2azrIM3efHDmUswJI=";
+> +    fetchSubmodules = true;
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      url =
+> +        "https://patch-diff.githubusercontent.com/raw/cfhammill/cupy/pull/1.patch";
 
-What do you think? @clerie
+fixed.

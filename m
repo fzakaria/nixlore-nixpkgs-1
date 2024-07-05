@@ -1,16 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] init `devShellTools`
-Date: Fri, 05 Jul 2024 11:45:35 +0000
-Message-ID: <323398.c2210730227@nixpkgs.nixlore.dev>
-In-Reply-To: <323398@nixpkgs.nixlore.dev>
-References: <323398@nixpkgs.nixlore.dev>
+Subject: Re: Another call for Darwin maintainers
+Date: Fri, 05 Jul 2024 11:50:35 +0000
+Message-ID: <323144.c2210736944@nixpkgs.nixlore.dev>
+In-Reply-To: <323144@nixpkgs.nixlore.dev>
+References: <323144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323398#issuecomment-2210730227
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323144#issuecomment-2210736944
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Next step
-- https://github.com/NixOS/nixpkgs/pull/324789
+@eliandoran, invited. Welcome to the team!
+
+@tko, testing PRs is most conveniently done using [nixpkgs-review](https://github.com/Mic92/nixpkgs-review). Though to actually give approval you should review the code changes.

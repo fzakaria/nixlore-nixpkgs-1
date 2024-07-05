@@ -1,35 +1,28 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] surfer: init at v0.2.0
-Date: Fri, 05 Jul 2024 02:41:15 +0000
-Message-ID: <324637.rc1666173477@nixpkgs.nixlore.dev>
-In-Reply-To: <324637.patch.be9a31666067@nixpkgs.nixlore.dev>
-References: <324637@nixpkgs.nixlore.dev> <324637.patch.be9a31666067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.whenever: 0.5.2 -> 0.6.1
+Date: Fri, 05 Jul 2024 02:41:57 +0000
+Message-ID: <324631.rc1666173794@nixpkgs.nixlore.dev>
+In-Reply-To: <324631.patch.8d9ef57935f3@nixpkgs.nixlore.dev>
+References: <324631@nixpkgs.nixlore.dev> <324631.patch.8d9ef57935f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324637#discussion_r1666173477
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324631#discussion_r1666173794
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/su/surfer/package.nix b/pkgs/by-name/su/surfer/package.nix
-> @@ -0,0 +1,56 @@
+> diff --git a/pkgs/development/python-modules/whenever/default.nix b/pkgs/development/python-modules/whenever/default.nix
+> @@ -14,38 +17,52 @@
 > [...]
-> +      "tracing-tree-0.2.0" = "sha256-/JNeAKjAXmKPh0et8958yS7joORDbid9dhFB0VUAhZc=";
-> +    };
-> +  };
-> +
-> +  doCheck = false;
-> +
-> +  meta = {
-> +    description = "An Extensible and Snappy Waveform Viewer";
+> +    setuptools-rust
+> +    rustPlatform.cargoSetupHook
+> +    cargo
+> +    rustc
+> +  ];
+>  
+> -  dependencies = [ tzdata ] ++ lib.optionals (pythonOlder "3.9") [ backports-zoneinfo ];
+> +  dependencies = [ tzdata ];
 
-```suggestion
-    description = "Extensible and Snappy Waveform Viewer";
-```
-from the [contributing guidelines](https://github.com/NixOS/nixpkgs/tree/665394853091a08d679eb0c166900cb4f57a5bf5/pkgs#meta-attributes)
-
-> - meta.description must:
->   - Be short, just one sentence.
->   - Be capitalized.
->   - ***Not start with the definite or an indefinite article.***
+I don't think we need `tzdata` for unix/linux.
+https://github.com/ariebovenberg/whenever/blob/66592b4d218393772ce1bdfbd987ab231a8ece49/pyproject.toml#L29-L31

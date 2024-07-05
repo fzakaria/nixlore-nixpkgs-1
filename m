@@ -1,20 +1,20 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python311Packages.qcodes: 0.45.0 -> 0.46.0
-Date: Fri, 05 Jul 2024 10:44:36 +0000
-Message-ID: <324550.c2210649429@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jul 2024 10:52:33 +0000
+Message-ID: <324550.c2210660201@nixpkgs.nixlore.dev>
 In-Reply-To: <324550@nixpkgs.nixlore.dev>
 References: <324550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324550#issuecomment-2210649429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324550#issuecomment-2210660201
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324550` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 324550` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  36 packages marked as broken and skipped:
+  28 packages marked as broken and skipped:
 
 - aw-watcher-afk
 - aw-watcher-afk.dist
@@ -24,8 +24,6 @@ Result of `nixpkgs-review pr 324550` run on aarch64-darwin [1](https://github.co
 - pokete
 - prospector
 - prospector.dist
-- python311Packages.dragonfly
-- python311Packages.dragonfly.dist
 - python311Packages.pint-pandas
 - python311Packages.pint-pandas.dist
 - python311Packages.pynput
@@ -36,8 +34,6 @@ Result of `nixpkgs-review pr 324550` run on aarch64-darwin [1](https://github.co
 - python311Packages.qcengine.dist
 - python311Packages.stravalib
 - python311Packages.stravalib.dist
-- python312Packages.dragonfly
-- python312Packages.dragonfly.dist
 - python312Packages.pint-pandas
 - python312Packages.pint-pandas.dist
 - python312Packages.pynput
@@ -48,10 +44,6 @@ Result of `nixpkgs-review pr 324550` run on aarch64-darwin [1](https://github.co
 - python312Packages.qcengine.dist
 - python312Packages.stravalib
 - python312Packages.stravalib.dist
-- remarkable-mouse
-- remarkable-mouse.dist
-- streamdeck-ui
-- streamdeck-ui.dist
 
   2 packages failed to build:
 

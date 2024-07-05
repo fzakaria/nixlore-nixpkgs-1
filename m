@@ -1,44 +1,48 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] python312Packages.pysequoia: 0.1.20 -> 0.1.24
-Date: Fri, 05 Jul 2024 04:06:45 +0000
-Message-ID: <324719.patch.6bbf66eb105e@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] python312Packages.quil: 0.9.1 -> 0.10.0
+Date: Fri, 05 Jul 2024 04:06:46 +0000
+Message-ID: <324719.patch.c1e2b777e359@nixpkgs.nixlore.dev>
 In-Reply-To: <324719@nixpkgs.nixlore.dev>
 References: <324719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324719/commits/6bbf66eb105ef45f8b0ca5fbdcbea70e844d9e6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324719/commits/c1e2b777e3596441bbebd2362ae67dc65e79a3d6
 X-GitHub-Login: w3irdrobot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/rigetti/quil-rs/blob/quil-py/v0.10.0/quil-py/CHANGELOG.md
 ---
- pkgs/development/python-modules/pysequoia/default.nix | 6 +++---
+ pkgs/development/python-modules/quil/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysequoia/default.nix b/pkgs/development/python-modules/pysequoia/default.nix
-index f0fe36b94d03..3fb8236f9b71 100644
---- a/pkgs/development/python-modules/pysequoia/default.nix
-+++ b/pkgs/development/python-modules/pysequoia/default.nix
-@@ -17,18 +17,18 @@
+diff --git a/pkgs/development/python-modules/quil/default.nix b/pkgs/development/python-modules/quil/default.nix
+index c1530c320617..b03c8998e8c0 100644
+--- a/pkgs/development/python-modules/quil/default.nix
++++ b/pkgs/development/python-modules/quil/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "pysequoia";
--  version = "0.1.20";
-+  version = "0.1.24";
-   format = "pyproject";
+   pname = "quil";
+-  version = "0.9.1";
++  version = "0.10.0";
+   pyproject = true;
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-KavsLp17e4ckX11B0pefiQ1Hma/O9x0VY/uVPiJm4Fs=";
-+    hash = "sha256-sLGPVyUVh1MxAJz8933xGAxaI9+0L/D6wViy5ARLe44=";
+   disabled = pythonOlder "3.8";
+@@ -22,13 +22,13 @@ buildPythonPackage rec {
+     owner = "rigetti";
+     repo = "quil-rs";
+     rev = "quil-py/v${version}";
+-    hash = "sha256-c9nFF74Mr6S2b7NthRVUnarwxFZ9s5RUaoxYruE6QvI=";
++    hash = "sha256-GJ39pvIqYs2bMGAHJL8OgB0OfmIpo/k3FxorYvdOvhI=";
    };
  
    cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
      name = "${pname}-${version}";
--    hash = "sha256-7Lw6gR6o2HJ/zyG4b0wz4nmU2AIIAhyK9zaQ6w+/RgE=";
-+    hash = "sha256-DLMAL1pJwJ5xU9XzJXlrqfNGloK9VNGxnapnh34bRhI=";
+     inherit src;
+-    hash = "sha256-FNkXdBLfKnrD9aUe25uJHi+TtApgFSCryYCY1r8ebho=";
++    hash = "sha256-VvnjdCFrpo/rDLNJrHpZoV+E+fQGgNW/nBOvMG91sHQ=";
    };
  
-   nativeBuildInputs = [
+   buildAndTestSubdir = "quil-py";

@@ -1,265 +1,67 @@
 From: "Martin Messer" <martin.messer@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] pkgs.logstash: add logstash8 attribute
-Date: Fri, 05 Jul 2024 11:14:37 +0000
-Message-ID: <324787.patch.316b90eb5e64@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] elasticsearch module: add elastic8 compatibility and enhance postStart check for server availability
+Date: Fri, 05 Jul 2024 11:14:38 +0000
+Message-ID: <324787.patch.3ec33e747361@nixpkgs.nixlore.dev>
 In-Reply-To: <324787@nixpkgs.nixlore.dev>
 References: <324787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324787/commits/316b90eb5e64c55e349395c2beed8f34e448e605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324787/commits/3ec33e747361871492dc366a4d9c96332800289a
 X-GitHub-Login: messemar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/logstash/7.x.nix     |  88 ---------------------
- pkgs/tools/misc/logstash/default.nix | 112 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  14 +++-
- 3 files changed, 123 insertions(+), 91 deletions(-)
- delete mode 100644 pkgs/tools/misc/logstash/7.x.nix
- create mode 100644 pkgs/tools/misc/logstash/default.nix
+ .../modules/services/search/elasticsearch.nix | 31 ++++++++++++++++---
+ 1 file changed, 26 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/misc/logstash/7.x.nix b/pkgs/tools/misc/logstash/7.x.nix
-deleted file mode 100644
-index c7e21e0521d4..000000000000
---- a/pkgs/tools/misc/logstash/7.x.nix
-+++ /dev/null
-@@ -1,88 +0,0 @@
--{ config
--, elk7Version
--, enableUnfree ? true
--, lib
--, stdenv
--, fetchurl
--, makeWrapper
--, nixosTests
--, jre
--}:
--
--let
--  info = lib.splitString "-" stdenv.hostPlatform.system;
--  arch = lib.elemAt info 0;
--  plat = lib.elemAt info 1;
--  hashes =
--    if enableUnfree
--    then {
--      x86_64-linux  = "sha512-ze0hJxUHCN52bOxUs5upDj64tIE58P2BTow2kaCo6HreRiF9rfTTzNkNr/hCmEgE+/oFbgSEuOQLz+6G373RDQ==";
--      x86_64-darwin = "sha512-FOFd8d+4UddSGorjuUWW/JbQ5fQH4LU1f1HJLmdbfnb8Q5L4GEveb2LmWNILU8/a85V4HGmD6lL8mCJqH9CULQ==";
--      aarch64-linux = "sha512-giYqW88/6iT3haXzJVn/+b7uxjYhHq4GERmiq3tMIvjxDyu7B6g+X7JneaTYxhpNdn6gOD/hfXgNv+hFRq6lgg==";
--    }
--    else {
--      x86_64-linux  = "sha512-OC9gx76k+RMdjqcDkrJCNbPYSQameyddaYMxUIB0foVxCmo6UvbdcwZGXRLPPn95in8rYOCjvPoBkmupiQw9xQ==";
--      x86_64-darwin = "sha512-1OEfEED/jjlT3Fd095Y5VYiWKnovytI3UYCCy1Rs3tEvkZPHYwqIQHfMQYeAvGgUci37ADwEDu8xrSQULHToLw==";
--      aarch64-linux = "sha512-QWW0AXOMNIXThxpUiRomvINm+917MvGrSDndrEw11IYYuvi0d0dckJiRytfnBbBNoOKpVhB68uOmfjIcZBNpWQ==";
--    };
--  this = stdenv.mkDerivation rec {
--    version = elk7Version;
--    pname = "logstash${lib.optionalString (!enableUnfree) "-oss"}";
--
--
--    src = fetchurl {
--      url = "https://artifacts.elastic.co/downloads/logstash/${pname}-${version}-${plat}-${arch}.tar.gz";
--      hash = hashes.${stdenv.hostPlatform.system} or (throw "Unknown architecture");
--    };
--
--    dontBuild = true;
--    dontPatchELF = true;
--    dontStrip = true;
--    dontPatchShebangs = true;
--
--    nativeBuildInputs = [
--      makeWrapper
--    ];
--
--    buildInputs = [
--      jre
--    ];
--
--    installPhase = ''
--      runHook preInstall
--      mkdir -p $out
--      cp -r {Gemfile*,modules,vendor,lib,bin,config,data,logstash-core,logstash-core-plugin-api} $out
--
--      patchShebangs $out/bin/logstash
--      patchShebangs $out/bin/logstash-plugin
--
--      wrapProgram $out/bin/logstash \
--         --set JAVA_HOME "${jre}"
--
--      wrapProgram $out/bin/logstash-plugin \
--         --set JAVA_HOME "${jre}"
--      runHook postInstall
--    '';
--
--    meta = with lib; {
--      description = "Logstash is a data pipeline that helps you process logs and other event data from a variety of systems";
--      homepage = "https://www.elastic.co/products/logstash";
--      sourceProvenance = with sourceTypes; [
--        fromSource
--        binaryBytecode  # source bundles dependencies as jars
--        binaryNativeCode  # bundled jruby includes native code
--      ];
--      license = if enableUnfree then licenses.elastic20 else licenses.asl20;
--      platforms = platforms.unix;
--      maintainers = with maintainers; [ offline basvandijk ];
--    };
--    passthru.tests =
--      lib.optionalAttrs (config.allowUnfree && enableUnfree) (
--        assert this.drvPath == nixosTests.elk.unfree.ELK-7.elkPackages.logstash.drvPath;
--        {
--          elk = nixosTests.elk.unfree.ELK-7;
--        }
--      );
--  };
--in
--this
-diff --git a/pkgs/tools/misc/logstash/default.nix b/pkgs/tools/misc/logstash/default.nix
-new file mode 100644
-index 000000000000..f4977edc11d6
---- /dev/null
-+++ b/pkgs/tools/misc/logstash/default.nix
-@@ -0,0 +1,112 @@
-+{ config
-+, elk7Version
-+, elk8Version
-+, enableUnfree ? true
-+, lib
-+, stdenv
-+, fetchurl
-+, makeWrapper
-+, nixosTests
-+, jre
-+}:
-+
-+let
-+  info = lib.splitString "-" stdenv.hostPlatform.system;
-+  arch = lib.elemAt info 0;
-+  plat = lib.elemAt info 1;
-+  hashes = {
-+    "7.17.16" = if enableUnfree
-+      then {
-+        x86_64-linux  = "sha512-ze0hJxUHCN52bOxUs5upDj64tIE58P2BTow2kaCo6HreRiF9rfTTzNkNr/hCmEgE+/oFbgSEuOQLz+6G373RDQ==";
-+        x86_64-darwin = "sha512-FOFd8d+4UddSGorjuUWW/JbQ5fQH4LU1f1HJLmdbfnb8Q5L4GEveb2LmWNILU8/a85V4HGmD6lL8mCJqH9CULQ==";
-+        aarch64-linux = "sha512-giYqW88/6iT3haXzJVn/+b7uxjYhHq4GERmiq3tMIvjxDyu7B6g+X7JneaTYxhpNdn6gOD/hfXgNv+hFRq6lgg==";
-+      }
-+      else {
-+        x86_64-linux  = "sha512-OC9gx76k+RMdjqcDkrJCNbPYSQameyddaYMxUIB0foVxCmo6UvbdcwZGXRLPPn95in8rYOCjvPoBkmupiQw9xQ==";
-+        x86_64-darwin = "sha512-1OEfEED/jjlT3Fd095Y5VYiWKnovytI3UYCCy1Rs3tEvkZPHYwqIQHfMQYeAvGgUci37ADwEDu8xrSQULHToLw==";
-+        aarch64-linux = "sha512-QWW0AXOMNIXThxpUiRomvINm+917MvGrSDndrEw11IYYuvi0d0dckJiRytfnBbBNoOKpVhB68uOmfjIcZBNpWQ==";
-+      };
-+    "8.14.1" = if enableUnfree
-+      then {
-+        x86_64-linux  = "sha512-psuE1o0Fo26UyfKsYdCUdaZx+oebwxQfd0sGg0BWJPsb8+zvzar6SYzLwI2uB3ZOchXh4jFJAWtYI0zE5WC7nw==";
-+        x86_64-darwin = "sha512-5sPRzCpwOYW4nhykgFvYS1S/ghLCHS+BxMpUytODE1xec1TyRb+LWQYuluY133apf9aO61rhW1bcV1khbiAMyg==";
-+        aarch64-linux = "sha512-STDq62/biZSd5tgqLGZlNlV8FbC60UuP3FGRDX5g9UFvG0BsZUY/H0vPrU7+ARpzn78jdp1gBTmGtJpdWY7I7g==";
-+      }
-+      else {
-+        x86_64-linux  = "sha512-rinfcD1xWrwApanlM4mZdFqAp47tihMvq1WRWHpep08ZdLoXrPppclYSsVqGLcaY0NABuMpzu9gGnIfbRZtiXQ==";
-+        x86_64-darwin = "sha512-+U9gBsKZHwul3pl9FvRr+H1gmZp8xT1grj8+oH+cI9g69f5bHmNA41cejRCexEUkNpth3ttN28vIGhtWZPB5QQ==";
-+        aarch64-linux = "sha512-qzGrLmFHS5PIYns28HcSqClnmySiy80E5DnY/s7MQUE8bDMho1Z4uc1nzdulNHEtleW1HcbSCnGo3qTb2J4pqA==";
-+      };
-+  };
-+  logstash = elkVersion: extraAttrs: stdenv.mkDerivation rec {
-+    version = elkVersion;
-+    pname = "logstash${lib.optionalString (!enableUnfree) "-oss"}";
-+
-+
-+    src = fetchurl {
-+      url = "https://artifacts.elastic.co/downloads/logstash/${pname}-${version}-${plat}-${arch}.tar.gz";
-+      hash = hashes."${version}".${stdenv.hostPlatform.system} or (throw "Unknown architecture");
-+    };
-+
-+    dontBuild = true;
-+    dontPatchELF = true;
-+    dontStrip = true;
-+    dontPatchShebangs = true;
-+
-+    nativeBuildInputs = [
-+      makeWrapper
-+    ];
-+
-+    buildInputs = [
-+      jre
-+    ];
-+
-+    installPhase = ''
-+      runHook preInstall
-+      mkdir -p $out
-+      cp -r {Gemfile*,modules,vendor,lib,bin,config,data,logstash-core,logstash-core-plugin-api} $out
-+
-+      patchShebangs $out/bin/logstash
-+      patchShebangs $out/bin/logstash-plugin
-+
-+      wrapProgram $out/bin/logstash \
-+         --set LS_JAVA_HOME "${jre}"
-+
-+      wrapProgram $out/bin/logstash-plugin \
-+         --set LS_JAVA_HOME "${jre}"
-+      runHook postInstall
-+    '';
-+
-+    meta = with lib; {
-+      description = "Logstash is a data pipeline that helps you process logs and other event data from a variety of systems";
-+      homepage = "https://www.elastic.co/products/logstash";
-+      sourceProvenance = with sourceTypes; [
-+        fromSource
-+        binaryBytecode  # source bundles dependencies as jars
-+        binaryNativeCode  # bundled jruby includes native code
-+      ];
-+      license = if enableUnfree then licenses.elastic20 else licenses.asl20;
-+      platforms = platforms.unix;
-+      maintainers = with maintainers; [ offline basvandijk ];
-+    };
-+  } // extraAttrs;
-+in rec {
-+  logstash7 = logstash elk7Version {
-+     passthru.tests =
-+      lib.optionalAttrs (config.allowUnfree && enableUnfree) (
-+        assert logstash7.drvPath == nixosTests.elk.unfree.ELK-7.elkPackages.logstash.drvPath;
-+        {
-+          elk = nixosTests.elk.unfree.ELK-7;
-+        }
-+      );
-+  };
-+  logstash8 = logstash elk8Version {
-+    passthru.tests =
-+      lib.optionalAttrs (config.allowUnfree && enableUnfree) (
-+        assert logstash7.drvPath == nixosTests.elk.unfree.ELK-8.elkPackages.logstash.drvPath;
-+        {
-+          elk = nixosTests.elk.unfree.ELK-8;
-+        }
-+      );
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cd7459ef34fb..658339c0523a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9623,15 +9623,23 @@ with pkgs;
+diff --git a/nixos/modules/services/search/elasticsearch.nix b/nixos/modules/services/search/elasticsearch.nix
+index db19e47493a6..e3d2499c18df 100644
+--- a/nixos/modules/services/search/elasticsearch.nix
++++ b/nixos/modules/services/search/elasticsearch.nix
+@@ -5,7 +5,7 @@ with lib;
+ let
+   cfg = config.services.elasticsearch;
  
-   loganalyzer = libsForQt5.callPackage ../development/tools/loganalyzer { };
+-  es7 = builtins.compareVersions cfg.package.version "7" >= 0;
++  es7 = builtins.compareVersions cfg.package.version "7" >= 0 && builtins.compareVersions cfg.package.version "8" < 0;
  
--  logstash7 = callPackage ../tools/misc/logstash/7.x.nix {
-+  logstash7 = (callPackage ../tools/misc/logstash {
-     # https://www.elastic.co/support/matrix#logstash-and-jvm
-     jre = jdk11_headless;
--  };
--  logstash7-oss = callPackage ../tools/misc/logstash/7.x.nix {
-+  }).logstash7;
-+
-+  logstash7-oss = callPackage ../tools/misc/logstash {
-     enableUnfree = false;
-     # https://www.elastic.co/support/matrix#logstash-and-jvm
-     jre = jdk11_headless;
-   };
-+
-+  logstash8 = (callPackage ../tools/misc/logstash {}).logstash8;
-+
-+  logstash8-oss = (callPackage ../tools/misc/logstash {
-+    enableUnfree = false;
-+  }).logstash8;
-+
-   logstash = logstash7;
- 
-   logstash-contrib = callPackage ../tools/misc/logstash/contrib.nix { };
+   esConfig = ''
+     network.host: ${cfg.listenAddress}
+@@ -211,10 +211,31 @@ in
+         if [ "$(id -u)" = 0 ]; then chown -R elasticsearch:elasticsearch ${cfg.dataDir}; fi
+       '';
+       postStart = ''
+-        # Make sure elasticsearch is up and running before dependents
+-        # are started
+-        while ! ${pkgs.curl}/bin/curl -sS -f http://${cfg.listenAddress}:${toString cfg.port} 2>/dev/null; do
+-          sleep 1
++        # In elastic 8 we can't just  curl the api, because we might have no access to the instance, because security is enabled.
++        # We check whether we get a success http status code or an empty return from the server or an unauthorized access http status code.
++        while true; do
++          case "$(${pkgs.curl}/bin/curl -sS -f http://${cfg.listenAddress}:${toString cfg.port} -o /dev/null -w "%{exitcode},%{http_code}" 2> /dev/null)" in
++            0,* )
++              # Successful connected
++              break
++              ;;
++            22,401 )
++              # The connection was established, but we are not allowed to get an answer
++              # due to missing creadentials -> the service is running, but we cant obtain the requested page
++              # most likely if security is enabled, but xpack..security.http.ssl is disabled (ssl is provided by an
++              # other service)
++              break
++              ;;
++            52,* )
++              # empty response from server (see man curl for details)
++              # An empty response means, that an http request is sent to an https endpoint, and the server
++              # has dropped the request -> successful, because the service is available
++              break
++              ;;
++            *)
++              sleep 1
++              ;;
++          esac
+         done
+       '';
+     };

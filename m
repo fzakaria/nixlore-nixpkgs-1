@@ -1,31 +1,24 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] Init: chromium-bin
-Date: Fri, 05 Jul 2024 07:57:06 +0000
-Message-ID: <324701.rc1666469087@nixpkgs.nixlore.dev>
-In-Reply-To: <324701.patch.ee482c089a30@nixpkgs.nixlore.dev>
-References: <324701@nixpkgs.nixlore.dev> <324701.patch.ee482c089a30@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bruno: fix css issue with patch file
+Date: Fri, 05 Jul 2024 07:58:34 +0000
+Message-ID: <324697.rc1666470866@nixpkgs.nixlore.dev>
+In-Reply-To: <324697.patch.ac48770c383e@nixpkgs.nixlore.dev>
+References: <324697@nixpkgs.nixlore.dev> <324697.patch.ac48770c383e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324701#discussion_r1666469087
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324697#discussion_r1666470866
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/chromium-bin/default.nix b/pkgs/applications/networking/browsers/chromium-bin/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +      arch = "Mac";
-> +      sha256 = "sha256-YVUPCu7+lpKksITsBncif2fqoo08iJ/+dCwnoftHpm8=";
-> +      version = "1171203";
-> +    };
-> +  };
-> +  spec = specs.${stdenv.hostPlatform.system} or {
-> +    arch = "";
-> +    sha25 = "";
+> diff --git a/pkgs/by-name/br/bruno/package.nix b/pkgs/by-name/br/bruno/package.nix
+> @@ -73,6 +73,10 @@ buildNpmPackage' rec {
+>      })
+>    ];
+>  
+> +  patches = [
+> +    ./scroll-width-fix.patch
+> +  ];
 
-```suggestion
-    sha256 = "";
-```
-
-or even better convert everything to use `hash` https://nixos.org/manual/nixpkgs/unstable/#sec-pkgs-fetchers-fetchurl
+A comment pointing to a NixOS/bruno issue so other maintainers will know what this patch is for would be nice.

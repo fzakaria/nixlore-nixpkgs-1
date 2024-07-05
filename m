@@ -1,34 +1,46 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] chipsec: fix tests with python312
-Date: Fri, 05 Jul 2024 04:06:09 +0000
-Message-ID: <324719.patch.2f42c81512a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] dblatex: pin to python3.11 due to distutils usage
+Date: Fri, 05 Jul 2024 04:06:10 +0000
+Message-ID: <324719.patch.873fd5afd5d8@nixpkgs.nixlore.dev>
 In-Reply-To: <324719@nixpkgs.nixlore.dev>
 References: <324719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324719/commits/2f42c81512a9c8d7740e95acec98d790bad4fb0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324719/commits/873fd5afd5d8adc502bbe95f3d460954713187f1
 X-GitHub-Login: w3irdrobot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/chipsec/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/tools/typesetting/tex/dblatex/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/chipsec/default.nix b/pkgs/tools/security/chipsec/default.nix
-index 689719237ed2..304b10ca8abb 100644
---- a/pkgs/tools/security/chipsec/default.nix
-+++ b/pkgs/tools/security/chipsec/default.nix
-@@ -23,6 +23,11 @@ python3.pkgs.buildPythonApplication rec {
+diff --git a/pkgs/tools/typesetting/tex/dblatex/default.nix b/pkgs/tools/typesetting/tex/dblatex/default.nix
+index 4574b44f8448..39069029e57c 100644
+--- a/pkgs/tools/typesetting/tex/dblatex/default.nix
++++ b/pkgs/tools/typesetting/tex/dblatex/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, python3, libxslt, texliveBasic
++{ lib, stdenv, fetchurl, python311, libxslt, texliveBasic
+ , enableAllFeatures ? false, imagemagick, fig2dev, inkscape, fontconfig, ghostscript
  
-   patches = lib.optionals withDriver [ ./ko-path.diff ./compile-ko.diff ];
+ , tex ? texliveBasic.withPackages (ps: with ps; [ # satisfy all packages that ./configure mentions
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0yd09nypswy3q4scri1dg7dr99d7gd6r2dwx0xm81l9f4y32gs0n";
+   };
  
-+  postPatch = ''
-+    substituteInPlace tests/software/util.py \
-+      --replace-fail "assertRegexpMatches" "assertRegex"
-+  '';
-+
-   KSRC = lib.optionalString withDriver "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
+-  buildInputs = [ python3 libxslt tex ]
++  buildInputs = [ python311 libxslt tex ]
+     ++ lib.optionals enableAllFeatures [ imagemagick fig2dev ];
  
-   nativeBuildInputs = [
+   # TODO: dblatex tries to execute texindy command, but nixpkgs doesn't have
+@@ -52,7 +52,7 @@ stdenv.mkDerivation rec {
+   dontBuild = true;
+ 
+   installPhase = ''
+-    ${python3.interpreter} ./setup.py install --prefix="$out" --use-python-path --verbose
++    ${python311.interpreter} ./setup.py install --prefix="$out" --use-python-path --verbose
+   '';
+ 
+   passthru = { inherit tex; };

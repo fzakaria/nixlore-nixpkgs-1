@@ -1,141 +1,52 @@
-From: "kilianar" <mail@kilianar.de>
+From: "spl3g" <spl3g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.beancount: refactor
-Date: Fri, 05 Jul 2024 13:11:18 +0000
-Message-ID: <324813.patch.39921962a5ac@nixpkgs.nixlore.dev>
-In-Reply-To: <324813@nixpkgs.nixlore.dev>
-References: <324813@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spmp: init at 0.3.2
+Date: Fri, 05 Jul 2024 13:13:19 +0000
+Message-ID: <324814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324813/commits/39921962a5ac2dad1733cd750ff32a47a2a455f6
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324814
+X-GitHub-Login: spl3g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/beancount/beancount/releases/tag/3.0.0
----
- .../python-modules/beancount/default.nix      | 66 ++++++++++---------
- .../beancount/subprocess_python.patch         | 13 ++++
- 2 files changed, 47 insertions(+), 32 deletions(-)
- create mode 100644 pkgs/development/python-modules/beancount/subprocess_python.patch
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/beancount/default.nix b/pkgs/development/python-modules/beancount/default.nix
-index b0e9c97c5d1a..a6110a096bd2 100644
---- a/pkgs/development/python-modules/beancount/default.nix
-+++ b/pkgs/development/python-modules/beancount/default.nix
-@@ -2,19 +2,12 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  isPy3k,
--  beautifulsoup4,
--  bottle,
--  chardet,
-+  click,
-+  gnupg,
-   python-dateutil,
--  google-api-python-client,
--  google-auth-oauthlib,
--  lxml,
--  oauth2client,
--  ply,
--  pytest,
--  python-magic,
--  requests,
-+  pythonOlder,
-+  pytestCheckHook,
-+  regex,
- }:
- 
- buildPythonPackage rec {
-@@ -22,34 +15,43 @@ buildPythonPackage rec {
-   format = "setuptools";
-   pname = "beancount";
- 
--  disabled = !isPy3k;
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-z2aGhpx+o+78CU7hPthmv196K7DGHk1PXfPjX4Rs/98=";
-   };
- 
--  # Tests require files not included in the PyPI archive.
--  doCheck = false;
-+  patches = [
-+    ./subprocess_python.patch
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    gnupg
-+  ];
-+
-+  disabledTests = [
-+    "test_hash_parser_source_files" # AssertionError: False is not true
-+    "test_export_basic" # ValueError: Failed to find the root directory.
-+    "test_example_files" # ValueError: Failed to find the root directory.
-+    # for all tests below: AssertionError 2 != 0
-+    "test_linked_explicit_link"
-+    "test_linked_lineno_only"
-+    "test_linked_multiple_files"
-+  ];
-+
-+  preCheck = ''
-+    cd $out
-+  '';
- 
--  propagatedBuildInputs = [
--    beautifulsoup4
--    bottle
--    chardet
-+  dependencies = [
-+    click
-     python-dateutil
--    google-api-python-client
--    google-auth-oauthlib
--    lxml
--    oauth2client
--    ply
--    python-magic
--    requests
--    # pytest really is a runtime dependency
--    # https://github.com/beancount/beancount/blob/v2/setup.py#L81-L82
--    pytest
-+    regex
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/beancount/beancount";
-     description = "Double-entry bookkeeping computer language";
-     longDescription = ''
-@@ -57,7 +59,7 @@ buildPythonPackage rec {
-       financial transaction records in a text file, read them in memory,
-       generate a variety of reports from them, and provides a web interface.
-     '';
--    license = licenses.gpl2Only;
--    maintainers = with maintainers; [ bhipple ];
-+    license = lib.licenses.gpl2Only;
-+    maintainers = with lib.maintainers; [ bhipple ];
-   };
- }
-diff --git a/pkgs/development/python-modules/beancount/subprocess_python.patch b/pkgs/development/python-modules/beancount/subprocess_python.patch
-new file mode 100644
-index 000000000000..da8955e2ef0d
---- /dev/null
-+++ b/pkgs/development/python-modules/beancount/subprocess_python.patch
-@@ -0,0 +1,13 @@
-+diff --git a/beancount/tools/treeify_test.py b/beancount/tools/treeify_test.py
-+index 851e7692..65f35916 100644
-+--- a/beancount/tools/treeify_test.py
-++++ b/beancount/tools/treeify_test.py
-+@@ -20,7 +20,7 @@ def treeify(string, options=None):
-+     Returns:
-+       The treeified string.
-+     """
-+-    pipe = subprocess.Popen([PROGRAM] + (options or []),
-++    pipe = subprocess.Popen(["python", PROGRAM] + (options or []),
-+                             shell=False,
-+                             stdin=subprocess.PIPE,
-+                             stdout=subprocess.PIPE,
+A YouTube Music client with a focus on customisation of colours and song metadata, built using Compose Multiplatform for Android and desktop
+link: https://github.com/toasterofbread/spmp
+
+Closes #302372
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324814
+base-commit: 5c7d5fbce4f018d7451243b1ef24b9bc66aeb130

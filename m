@@ -1,27 +1,45 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {audacious, audacious-plugins}: 4.3.1 -> 4.4, port to qt6
-Date: Fri, 05 Jul 2024 17:21:23 +0000
-Message-ID: <324857.rc1667011128@nixpkgs.nixlore.dev>
-In-Reply-To: <324857.patch.ffd8cb921747@nixpkgs.nixlore.dev>
-References: <324857@nixpkgs.nixlore.dev> <324857.patch.ffd8cb921747@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/4]_mypy:_1.10.0_=E2=86=92_1.10.1?=
+Date: Fri, 05 Jul 2024 17:24:34 +0000
+Message-ID: <324867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324857#discussion_r1667011128
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324867
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -29447,12 +29447,11 @@ with pkgs;
-> [...]
-> -  audacious = libsForQt5.callPackage ../applications/audio/audacious { };
-> -  audacious-plugins = libsForQt5.callPackage ../applications/audio/audacious/plugins.nix {
-> +  audacious = qt6Packages.callPackage ../applications/audio/audacious { };
-> +  audacious-plugins = qt6Packages.callPackage ../applications/audio/audacious/plugins.nix {
->      # Avoid circular dependency
->      audacious = audacious.override { audacious-plugins = null; };
->    };
-> -  audaciousQt5 = audacious;
+## Description of changes
 
-Please add an alias throwing this older version.
+In `mypy`:
+- add `passthru.updateScript`
+  otherwise, automatic update (with `update.nix`) did not work
+- update to [v1.10.1](https://github.com/python/mypy/compare/v1.10.0...v1.10.1)
+  backports an error-reporting bugfix
+
+In `cwltool` and `python3Packages.schema-salad`, fix the version constraint of the `mypy` dependency.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] Tested `mypy.passthru.tests`, i.e. `nixosTests.nixos-test-driver`
+- [x] Tested compilation of all affected packages using `nixpkgs-review`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+  ran `mypy` under CPython 3.12, on a Python project I was just working on, it reports the same output
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324867
+base-commit: feb2849fdeb70028c70d73b848214b00d324a497

@@ -1,25 +1,27 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cherry-picks check is generally incorrect
-Date: Fri, 05 Jul 2024 22:14:42 +0000
-Message-ID: <324889.c2211464688@nixpkgs.nixlore.dev>
-In-Reply-To: <324889@nixpkgs.nixlore.dev>
-References: <324889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs: Allow passing `{host,build}Platform` directly + Nixpkgs fn docs
+Date: Fri, 05 Jul 2024 22:14:55 +0000
+Message-ID: <324614.c2211464798@nixpkgs.nixlore.dev>
+In-Reply-To: <324614@nixpkgs.nixlore.dev>
+References: <324614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324889#issuecomment-2211464688
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324614#issuecomment-2211464798
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Every manual backport is _not_ going to fail
+> What do you mean by "the config", the NixOS config? I think it already does that.
 
-Fine, I should have more carefully repeated "every manual backport _that requires manual resolution of merge conflicts_ is going to fail".
+~~ah so `nixpkgs.hostPlatform.system = "x86_64-linux";` and `nixpkgs.hostPlatform = "x86_64-linux";` are equivalent, and i would also be able to pass `hostPlatform.system = "x86_64-linux"` instead the "short-handed"  `hostPlatform = "x86_64-linux"` ?~~
 
-Look, I'm not here to argue, I barely even create issues in this repo, compared to how many other people's issues I respond to and send PRs for. The only reason I created this issue was because I believe such an issue warrants getting feedback, and I tagged you in case you are already working on some similar topic.
+~~If so i missunderstood it before (so that i can pass both), and i would be then fine i guess, tho maybe a hint that its the same in the docs would be nice (tho i am not sure if the as-function.md is the right place, possibly not, maybe a ref in the link list would be nice if there is any doc how `*Platform` is specified).~~
 
-If you want to respond to an issue report with _did you read the message_ and then project an accusation of antagonism, and you're not interested in actually resolving the issue, feel free to keep that to reddit.
+~~With the config i meant in either `hardware-configuration.nix` or `configuration.nix`, like how `nixos-generate-config` does generate.~~
 
-> Any "semantic diff" tool would have to understand not only nix, but also json, yaml, toml, markdown, xml, bash, and untold other formats we have in our source tree.
+> , so I feel like rejecting it here would cause at least as much confusion.
 
-Yes, tree-sitter exists, and for diff tools specifically I know of difftastic. I've no idea if it's scriptable but surely that's a much better false-positive rate than what we have now.
+~~it its the same, i totally agree that it should not be rejected when passing as argument to the function.~~
+
+**edit:** okay i saw in the tests, that there is also a `*Platform.system = "<some system>";`, so i assume that it can both be used :slightly_smiling_face: Might have been better from my side to fully check the diff first and not stop after the markdown document.  So i guess the point is clear and fine for me

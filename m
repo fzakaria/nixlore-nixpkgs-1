@@ -1,33 +1,18 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.gitlab: init at 0.1.8
-Date: Fri, 05 Jul 2024 22:40:32 +0000
-Message-ID: <324790.rc1667193452@nixpkgs.nixlore.dev>
-In-Reply-To: <324790.patch.c1ee3e7ed5ea@nixpkgs.nixlore.dev>
-References: <324790@nixpkgs.nixlore.dev> <324790.patch.c1ee3e7ed5ea@nixpkgs.nixlore.dev>
+Subject: Re: Steam fails to start due to segmentation fault
+Date: Fri, 05 Jul 2024 22:41:18 +0000
+Message-ID: <324875.c2211478945@nixpkgs.nixlore.dev>
+In-Reply-To: <324875@nixpkgs.nixlore.dev>
+References: <324875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324790#discussion_r1667193452
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324875#issuecomment-2211478945
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/gitlab/unix.nix b/pkgs/development/ocaml-modules/gitlab/unix.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +buildDunePackage {
-> +  pname = "gitlab-unix";
-> +  inherit (gitlab) version src;
-> +
-> +  minimalOCamlVersion = "4.08";
-> +
-> +  postPatch = ''
-> +    substituteInPlace unix/dune --replace 'gitlab bytes' 'gitlab'
+CC @Atemu @k900 @mkg20001
+I guess we forgot to update the package maintainer since a while :sweat_smile:
 
-```suggestion
-    substituteInPlace unix/dune --replace-fail "gitlab bytes" "gitlab"
-```
-
-`--replace` is deprecated. Likely should be: `--replace-fail`
-
-Also I'd prefer if you used `"` instead of \' because the string uses `''`.
+Also should we have some `NixOS/steam` team?

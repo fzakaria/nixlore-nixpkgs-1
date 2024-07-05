@@ -1,37 +1,40 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_python3Packages.pynput:_1.7.6_=E2=86=92_1.7.7?=
-Date: Fri, 05 Jul 2024 19:14:51 +0000
-Message-ID: <324879@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pynput: Add `updateScript`
+Date: Fri, 05 Jul 2024 19:14:52 +0000
+Message-ID: <324879.patch.50534c32b809@nixpkgs.nixlore.dev>
+In-Reply-To: <324879@nixpkgs.nixlore.dev>
+References: <324879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324879/commits/50534c32b80968004a89f851afebee2466fc71d6
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-In `python3Packages.pynput`:
-- add `passthru.updateScript`,
-- update to v1.7.7 using `update.nix`,
-- update the `postPatch` phase, as the list of dependencies in `setup.py` changed
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-- [x] Tested compilation of all affected packages using `nixpkgs-review`.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pynput/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324879
-base-commit: 13594e1d9c916da247e873c70f9a050086a08faf
+diff --git a/pkgs/development/python-modules/pynput/default.nix b/pkgs/development/python-modules/pynput/default.nix
+index ed6b964f0ca5..56a06a1bd47d 100644
+--- a/pkgs/development/python-modules/pynput/default.nix
++++ b/pkgs/development/python-modules/pynput/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
++  gitUpdater,
+ 
+   # build-system
+   setuptools,
+@@ -30,6 +31,9 @@ buildPythonPackage rec {
+     rev = "refs/tags/v${version}";
+     hash = "sha256-gRq4LS9NvPL98N0Jk09Z0GfoHS09o3zM284BEWS+NW4=";
+   };
++  passthru.updateScript = gitUpdater {
++    rev-prefix = "v";
++  };
+ 
+   postPatch = ''
+     substituteInPlace setup.py \

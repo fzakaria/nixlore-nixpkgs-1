@@ -1,10 +1,12 @@
-From: "sjamaan" <sjamaan@users.noreply.github.com>
+From: "Peter Bex" <sjamaan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Remove key management setting in wpa_cli examples
-Date: Fri, 05 Jul 2024 07:41:09 +0000
-Message-ID: <324757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/doc: remove key management setting in wpa_cli examples
+Date: Fri, 05 Jul 2024 07:41:10 +0000
+Message-ID: <324757.patch.1c8fe3219522@nixpkgs.nixlore.dev>
+In-Reply-To: <324757@nixpkgs.nixlore.dev>
+References: <324757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324757/commits/1c8fe3219522146a0d7c3bb7d91a7faf052740ed
 X-GitHub-Login: sjamaan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,9 +17,29 @@ When manually setting the key management, this will actually cause wifi to not c
 WPA supplicant typically can detect the key management from the access point's broadcast, and not overriding it has a bigger chance of succeeding.
 
 As a `wpa_cli` newbie, I just followed the instructions in the manual on the minimal install disk and they didn't work. I tried setting `key_mgmt` what was shown in the scan results, but `wpa_cli` barfed at the string (quoted or unquoted). Only when dropping the `set key_mgmt` line entirely, it worked. So I think this would provide a better help for people using the minimal install disk.
-
-**NOTE:** IMO a better approach would be to provide something like `wicd-curses` or `nmtui` in the minimal installation disk instead, as they're a little bit more user-friendly than `wpa_cli`.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/324757
-base-commit: 17ed894f2d27a8df13c091ef772028df0d3c0da8
+ nixos/doc/manual/installation/installing.chapter.md | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/nixos/doc/manual/installation/installing.chapter.md b/nixos/doc/manual/installation/installing.chapter.md
+index b6db40878ba7..9f3ff2ac6bac 100644
+--- a/nixos/doc/manual/installation/installing.chapter.md
++++ b/nixos/doc/manual/installation/installing.chapter.md
+@@ -174,8 +174,6 @@ commands:
+ OK
+ > set_network 0 psk "mypassword"
+ OK
+-> set_network 0 key_mgmt WPA-PSK
+-OK
+ > enable_network 0
+ OK
+ ```
+@@ -191,8 +189,6 @@ OK
+ OK
+ > set_network 0 password "mypassword"
+ OK
+-> set_network 0 key_mgmt WPA-EAP
+-OK
+ > enable_network 0
+ OK
+ ```

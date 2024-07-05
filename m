@@ -1,29 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chance: init at 4.0.0
-Date: Fri, 05 Jul 2024 04:10:12 +0000
-Message-ID: <324090.rc1666242895@nixpkgs.nixlore.dev>
-In-Reply-To: <324090.patch.699e2e9d1aa0@nixpkgs.nixlore.dev>
-References: <324090@nixpkgs.nixlore.dev> <324090.patch.699e2e9d1aa0@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_deja-dup:_45.2_=E2=86=92_46.1?=
+Date: Fri, 05 Jul 2024 04:10:29 +0000
+Message-ID: <324267.c2210095433@nixpkgs.nixlore.dev>
+In-Reply-To: <324267@nixpkgs.nixlore.dev>
+References: <324267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324090#discussion_r1666242895
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324267#issuecomment-2210095433
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/chance/package.nix b/pkgs/by-name/ch/chance/package.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +    repo = "rollit";
-> +    rev = finalAttrs.version;
-> +    hash = "sha256-2lZ7iMHMFE1wTSlJj0mIUV62jO0NundYiOC8rdUJGkQ=";
-> +  };
-> +
-> +  cargoDeps = rustPlatform.fetchCargoTarball {
-> +    inherit (finalAttrs) src;
-> +    name = "${finalAttrs.pname}-${finalAttrs.version}";
+Result of `nixpkgs-review pr 324267` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    name = "chance-${finalAttrs.version}";
-```
+  1 package built:
+
+- deja-dup

@@ -1,16 +1,27 @@
-From: "aikooo7" <aikooo7@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sillytavern: init at 1.11.5
-Date: Fri, 05 Jul 2024 14:09:40 +0000
-Message-ID: <287908.c2210949264@nixpkgs.nixlore.dev>
-In-Reply-To: <287908@nixpkgs.nixlore.dev>
-References: <287908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weevely: init at 4.0.2-unstable-2024-04-29
+Date: Fri, 05 Jul 2024 18:21:12 +0000
+Message-ID: <287904.rc1667044823@nixpkgs.nixlore.dev>
+In-Reply-To: <287904.rc1665175558@nixpkgs.nixlore.dev>
+References: <287904@nixpkgs.nixlore.dev> <287904.rc1665175558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287908#issuecomment-2210949264
-X-GitHub-Login: aikooo7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287904#discussion_r1667044823
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is this still being maintained? @aikooo7
-I couldn't make it work
+> diff --git a/pkgs/by-name/we/weevely/package.nix b/pkgs/by-name/we/weevely/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +, python3Packages
+> +, makeWrapper
+> +, installShellFiles
+> +}:
+> +
+> +python3Packages.buildPythonApplication rec {
+> +  pname = "weevely";
+> +  version = "4.0.1-unstable-2023-06-18";
+
+I will use `4.0.2-unstable-<date-of-last-commit>`.

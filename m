@@ -1,47 +1,55 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "AkechiShiro" <14914796+AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hextazy: init at 0.2
-Date: Fri, 05 Jul 2024 11:52:49 +0000
-Message-ID: <324795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hextazy: init at 0.2
+Date: Fri, 05 Jul 2024 11:52:50 +0000
+Message-ID: <324795.patch.310919e07110@nixpkgs.nixlore.dev>
+In-Reply-To: <324795@nixpkgs.nixlore.dev>
+References: <324795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324795/commits/310919e0711035a1a2fe096637fcf14b5b25fb57
 X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Add licence MIT
 ---
+ pkgs/by-name/he/hextazy/package.nix | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+ create mode 100644 pkgs/by-name/he/hextazy/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324795
-base-commit: a6c83f4952ad4e43176cb3bda4f2cf7e08ffd321
+diff --git a/pkgs/by-name/he/hextazy/package.nix b/pkgs/by-name/he/hextazy/package.nix
+new file mode 100644
+index 000000000000..d67f5cf25e66
+--- /dev/null
++++ b/pkgs/by-name/he/hextazy/package.nix
+@@ -0,0 +1,29 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  rustPlatform,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "hextazy";
++  version = "0.2";
++
++  src = fetchFromGitHub {
++    owner = "faelian";
++    repo = "hextazy";
++    rev = "${version}";
++    hash = "sha256-e1uoKMejdTz8KH7uFkZ9YCE1WTwaxCZjcxh4g2ermNY=";
++  };
++
++  cargoHash = "sha256-5Z+ptr1JmeiP4hK8k+M1d189I0X53/jRUEFwgWGK3xQ=";
++
++  meta = {
++    description = "TUI hexeditor in Rust with colored bytes";
++    homepage = "https://github.com/faelian/hextazy";
++    changelog = "https://github.com/faelian/hextazy/releases/tags/${src.rev}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ akechishiro ];
++    mainProgram = "hextazy";
++  };
++}

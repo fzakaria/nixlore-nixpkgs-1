@@ -1,19 +1,19 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] gradle: add setup hook
-Date: Fri, 05 Jul 2024 08:46:02 +0000
-Message-ID: <272380.r2160260197@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jul 2024 22:01:00 +0000
+Message-ID: <272380.r2161289834@nixpkgs.nixlore.dev>
 In-Reply-To: <272380@nixpkgs.nixlore.dev>
 References: <272380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#pullrequestreview-2160260197
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#pullrequestreview-2161289834
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-This looks good to me. Thanks @chayleaf and everyone else for the amazing work.
+This works well for me. Thank you very much for this!
 
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+Reviewed-by: wentasah <wentasah@users.noreply.github.com>

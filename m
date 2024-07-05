@@ -1,48 +1,52 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python312Packages.pydevd: disable failing tests
-Date: Fri, 05 Jul 2024 04:06:05 +0000
-Message-ID: <324719.patch.92fc472f286d@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python312Packages.dj-databse-url: adopt PEP517 build
+Date: Fri, 05 Jul 2024 04:06:06 +0000
+Message-ID: <324719.patch.dbfbc5fc07a2@nixpkgs.nixlore.dev>
 In-Reply-To: <324719@nixpkgs.nixlore.dev>
 References: <324719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324719/commits/92fc472f286d42127fdd5687a3dfea3a20d9e4c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324719/commits/dbfbc5fc07a2e2ed5a6752051fa4248142045566
 X-GitHub-Login: w3irdrobot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pydevd/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../python-modules/dj-database-url/default.nix        | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydevd/default.nix b/pkgs/development/python-modules/pydevd/default.nix
-index 840784222544..8cb99dd9806f 100644
---- a/pkgs/development/python-modules/pydevd/default.nix
-+++ b/pkgs/development/python-modules/pydevd/default.nix
-@@ -6,6 +6,7 @@
-   setuptools,
-   numpy,
-   psutil,
-+  pytest-xdist,
-   pytestCheckHook,
-   pythonAtLeast,
+diff --git a/pkgs/development/python-modules/dj-database-url/default.nix b/pkgs/development/python-modules/dj-database-url/default.nix
+index 4922cefdbc78..aec84b910291 100644
+--- a/pkgs/development/python-modules/dj-database-url/default.nix
++++ b/pkgs/development/python-modules/dj-database-url/default.nix
+@@ -4,12 +4,14 @@
+   fetchFromGitHub,
+   django,
    pythonOlder,
-@@ -34,6 +35,7 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     numpy
-     psutil
-+    pytest-xdist
-     pytestCheckHook
-     trio
-     untangle
-@@ -66,6 +68,9 @@ buildPythonPackage rec {
-       "test_case_stop_async_iteration_exception"
-       "test_case_unhandled_exception_generator"
-       "test_function_breakpoints_async"
-+      # raise segmentation fault
-+      # https://github.com/fabioz/PyDev.Debugger/issues/269
-+      "test_evaluate_expression"
-     ]
-     ++ lib.optionals stdenv.isDarwin [
-       "test_multiprocessing_simple"
++  setuptools,
++  typing-extensions,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "dj-database-url";
+   version = "2.2.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -20,7 +22,12 @@ buildPythonPackage rec {
+     hash = "sha256-i2btutob+5R+FFPlGwRSNF01MTfxVop8xaePDHxnqLE=";
+   };
+ 
+-  propagatedBuildInputs = [ django ];
++  build-system = [ setuptools ];
++
++  dependencies = [
++    django
++    typing-extensions
++  ];
+ 
+   # Tests access a DB via network
+   doCheck = false;

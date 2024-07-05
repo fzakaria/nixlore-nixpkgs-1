@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fd" <fd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [Backport release-24.05] Kernel updates for 2024-07-05
-Date: Fri, 05 Jul 2024 15:55:01 +0000
-Message-ID: <324849.merged.1720194901@nixpkgs.nixlore.dev>
-In-Reply-To: <324849@nixpkgs.nixlore.dev>
-References: <324849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shopify-cli: v2.34.0 -> v3.63.2
+Date: Fri, 05 Jul 2024 15:56:45 +0000
+Message-ID: <324811.rc1666958584@nixpkgs.nixlore.dev>
+In-Reply-To: <324811.rc1666954847@nixpkgs.nixlore.dev>
+References: <324811@nixpkgs.nixlore.dev> <324811.rc1666954847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324849
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324811#discussion_r1666958584
+X-GitHub-Login: fd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 2c3e2b6d9f9ffcbe991258ccd8b68f9859e0a9ba.
+> diff --git a/pkgs/by-name/sh/shopify-cli_3/package.nix b/pkgs/by-name/sh/shopify-cli_3/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +      package = shopify-cli_3;
+> +      command = "shopify version";
+> +    };
+> +  };
+> +
+> +  postInstall = ''
+> +    # Disable the installCLIDependencies function.
+> +    substituteInPlace $(${ripgrep}/bin/rg 'await installCLIDependencies' $out/lib/node_modules/shopify/node_modules/@shopify/cli/dist --files-with-matches) \
+
+Yes, I'll swap out `ripgrep` for `grep`. thx!

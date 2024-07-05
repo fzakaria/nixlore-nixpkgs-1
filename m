@@ -1,325 +1,138 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "Julien Malka" <julien@malka.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] baserow: 1.14.0 -> 1.28.0
-Date: Fri, 05 Jul 2024 09:30:37 +0000
-Message-ID: <324777.patch.e3fb1f50d5d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] baserow.frontend: init at 1.28.0
+Date: Fri, 05 Jul 2024 09:30:38 +0000
+Message-ID: <324777.patch.2c70d38e0b0e@nixpkgs.nixlore.dev>
 In-Reply-To: <324777@nixpkgs.nixlore.dev>
 References: <324777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324777/commits/e3fb1f50d5d76007820cfd957d6f2637ac291c0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324777/commits/2c70d38e0b0e35ab37a40d85e7568dab24ece3e6
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../0001-backend-package-HTML-templates.patch |  26 ++
- pkgs/by-name/ba/baserow/package.nix           | 252 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 -
- 3 files changed, 278 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/ba/baserow/0001-backend-package-HTML-templates.patch
- create mode 100644 pkgs/by-name/ba/baserow/package.nix
+ pkgs/by-name/ba/baserow/frontend.nix        | 98 +++++++++++++++++++++
+ pkgs/by-name/ba/baserow/nuxt.config.prod.js |  7 ++
+ 2 files changed, 105 insertions(+)
+ create mode 100644 pkgs/by-name/ba/baserow/frontend.nix
+ create mode 100644 pkgs/by-name/ba/baserow/nuxt.config.prod.js
 
-diff --git a/pkgs/by-name/ba/baserow/0001-backend-package-HTML-templates.patch b/pkgs/by-name/ba/baserow/0001-backend-package-HTML-templates.patch
+diff --git a/pkgs/by-name/ba/baserow/frontend.nix b/pkgs/by-name/ba/baserow/frontend.nix
 new file mode 100644
-index 000000000000..ea090e5911f5
+index 000000000000..108942b71f16
 --- /dev/null
-+++ b/pkgs/by-name/ba/baserow/0001-backend-package-HTML-templates.patch
-@@ -0,0 +1,26 @@
-+From d30489f46fec68ee2ddd369963fe22ed37999d81 Mon Sep 17 00:00:00 2001
-+From: Raito Bezarius <masterancpp@gmail.com>
-+Date: Mon, 8 May 2023 07:44:16 +0200
-+Subject: [PATCH] backend: package HTML templates
-+
-+---
-+ setup.py | 3 +++
-+ 1 file changed, 3 insertions(+)
-+
-+diff --git a/setup.py b/setup.py
-+index 0309d164..bee79602 100644
-+--- a/setup.py
-++++ b/setup.py
-+@@ -30,6 +30,9 @@ setup(
-+     "technical expertise. Build a table and define custom fields "
-+     "like text, number, file and many more.",
-+     platforms=["linux"],
-++    package_data={
-++        'baserow.core': ['templates/*.html', 'templates/*.eta', 'templates/**/*.eta', 'templates/**/*.html']
-++    },
-+     package_dir={"": "src"},
-+     packages=find_packages("src"),
-+     include_package_data=True,
-+-- 
-+2.40.1
-+
-diff --git a/pkgs/by-name/ba/baserow/package.nix b/pkgs/by-name/ba/baserow/package.nix
-new file mode 100644
-index 000000000000..c576bcd2b22a
---- /dev/null
-+++ b/pkgs/by-name/ba/baserow/package.nix
-@@ -0,0 +1,252 @@
++++ b/pkgs/by-name/ba/baserow/frontend.nix
+@@ -0,0 +1,98 @@
 +{
++  pkgs,
 +  lib,
++  stdenv,
++  fetchFromGitLab,
 +  fetchFromGitHub,
-+  makeWrapper,
 +  python3,
-+  callPackage,
-+  nixosTests,
-+  antlr4_9,
-+  extraPremiumPatches ? [ ],
-+  postgresql,
-+  postgresqlTestHook
++  fetchYarnDeps,
++  prefetch-yarn-deps,
++  pkg-config,
++  libsass,
++  nodejs_21,
++  breakpointHook,
++  baserow,
++  fixup-yarn-lock,
 +}:
 +
 +let
-+
-+  version = "1.27.2";
-+  src = fetchFromGitHub {
-+    owner = "bram2w";
-+    repo = "baserow";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-Dc7ehsn0OpnSWlEpoLXfUUE70Yd8KAZtHwB8fUO3Grc=";
-+  };
-+
-+  python = python3.override {
-+    packageOverrides = self: super: {
-+
-+      antlr4-python3-runtime = super.antlr4-python3-runtime.override {
-+        antlr4 = antlr4_9;
-+      };
-+
-+      baserow_premium = self.buildPythonPackage rec {
-+        inherit src version;
-+        pname = "baserow_premium";
-+        pyproject = true;
-+
-+        nativeBuildInputs = [ python.pkgs.setuptools ];
-+
-+        patches = extraPremiumPatches;
-+
-+        sourceRoot = "source/premium/backend";
-+      };
-+
-+      baserow_enterprise = self.buildPythonPackage rec {
-+        inherit src version;
-+        pname = "baserow_enterprise";
-+        pyproject = true;
-+
-+        nativeBuildInputs = [ python.pkgs.setuptools ];
-+
-+        sourceRoot = "source/enterprise/backend";
-+      };
-+
-+    };
-+  };
++  # For Node.js 16.x: https://gitlab.com/baserow/baserow/-/issues/1714
++  yarn_env = (pkgs.yarn.override { nodejs = nodejs_21; });
++  node = nodejs_21;
++  # Fix me for later: computation of `baserow_${modDir}` is very incorrect.
++  mkBaserowFrontendModule = modDir: "${modDir}/web-frontend/modules/baserow_${modDir}/module.js";
++  modules = lib.concatStringsSep "," (
++    map mkBaserowFrontendModule [
++      "$out/premium"
++      "$out/enterprise"
++    ]
++  );
 +in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "baserow-frontend";
++  inherit (baserow) version src;
 +
-+python.pkgs.buildPythonApplication rec {
-+  inherit src version;
-+  pname = "baserow";
-+  format = "pyproject";
++  sourceRoot = "${finalAttrs.src.name}/web-frontend";
 +
-+  sourceRoot = "source/backend";
-+
-+  postPatch = ''
-+    sed -i 's|../../../../tests/cases/|../tests/cases/|' src/baserow/test_utils/helpers.py
-+
-+    sed -i 's|addopts = --disable-warnings|addopts = --disable-warnings --ignore=../enterprise/backend/tests|' pytest.ini
-+  '';
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  dependencies = with python.pkgs; [
-+    advocate
-+    antlr4-python3-runtime
-+    autobahn
-+    azure-core
-+    azure-storage-blob
-+    baserow_enterprise
-+    baserow_premium
-+    boto3
-+    brotli
-+    cached-property
-+    celery-redbeat
-+    celery-singleton
-+    channels
-+    channels-redis
-+    daphne
-+    decorator
-+    dj-database-url
-+    django-cachalot
-+    django-celery-beat
-+    django-celery-email
-+    django-cors-headers
-+    django-health-check
-+    django-redis
-+    django-storages
-+    djangorestframework-simplejwt
-+    drf-spectacular
-+    faker
-+    google-api-core
-+    google-cloud-core
-+    google-cloud-storage
-+    google-crc32c
-+    google-resumable-media
-+    gunicorn
-+    importlib-resources
-+    isodate
-+    itsdangerous
-+    loguru
-+    opentelemetry-api
-+    opentelemetry-exporter-otlp-proto-http
-+    opentelemetry-instrumentation
-+    opentelemetry-instrumentation-aiohttp-client
-+    opentelemetry-instrumentation-asgi
-+    opentelemetry-instrumentation-django
-+    opentelemetry-instrumentation-grpc
-+    opentelemetry-instrumentation-wsgi
-+    opentelemetry-sdk
-+    opentelemetry-semantic-conventions
-+    opentelemetry-util-http
-+    pillow
-+    posthog
-+    psutil
-+    psycopg2
-+    pyparsing
-+    pysaml2
-+    redis
-+    regex
-+    requests
-+    requests-oauthlib
-+    sentry-sdk
-+    service-identity
-+    setuptools
-+    tqdm
-+    twisted
-+    unicodecsv
-+    uvicorn
-+    validators
-+    watchgod
-+    zipp
-+
-+    ollama
-+    openai
-+    langchain-core
-+    prosemirror
-+    opentelemetry-instrumentation-botocore
-+    opentelemetry-instrumentation-celery
-+    opentelemetry-instrumentation-psycopg2
-+    opentelemetry-instrumentation-redis
-+    opentelemetry-instrumentation-requests
-+    icalendar
-+  ] ++ uvicorn.optional-dependencies.standard;
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/baserow \
-+      --prefix PYTHONPATH : "$PYTHONPATH" \
-+      --prefix DJANGO_SETTINGS_MODULE : "baserow.config.settings.base"
-+
-+    cp -r "${src}/tests" $out/${python.sitePackages}/baserow/
-+  '';
-+  #
-+  nativeCheckInputs = with python.pkgs; [
-+    #baserow_premium
-+    boto3
-+    freezegun
-+    httpretty
-+    openapi-spec-validator
-+    pyinstrument
-+    pytestCheckHook
-+    pytest-django
-+    pytest-asyncio
-+    pytest-unordered
-+    responses
-+    zope_interface
-+
-+    postgresql
-+    postgresqlTestHook
-+  ];
-+
-+  env = {
-+    PGDATABASE = "test_baserow";
-+    PGUSER = "baserow";
++  offlineCache = fetchYarnDeps {
++    yarnLock = "${finalAttrs.src}/web-frontend/yarn.lock";
++    hash = "sha256-b+xmSIyMgThYezKQnb5k8pfZ8ZurYxjvSaSrwsmin88=";
 +  };
 +
-+  preCheck = ''
-+    export DATABASE_HOST="localhost";
-+    export postgresqlEnableTCP=1;
-+    export postgresqlTestUserOptions="LOGIN SUPERUSER";
++  nativeBuildInputs = [
++    python3
++    yarn_env
++    prefetch-yarn-deps
++    nodejs_21
++    pkg-config
++    libsass
++    breakpointHook
++    fixup-yarn-lock
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    export HOME=$(mktemp -d)
++
++    fixup-yarn-lock yarn.lock
++    yarn config --offline set yarn-offline-mirror $offlineCache
++    fixup-yarn-lock yarn.lock
++    yarn --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive install
++    patchShebangs node_modules
++
++    mkdir -p $HOME/.node-gyp/${node.version}
++    echo 9 > $HOME/.node-gyp/${node.version}/installVersion
++
++    ln -sfv ${node}/include $HOME/.node-gyp/${node.version}
++    export npm_config_nodedir=${node}
++
++    pushd node_modules/node-sass
++    LIBSASS_EXT=auto yarn run build --offline
++    popd
++
++    NUXT_TELEMETRY_DISABLED=1 yarn build-local
++    cd ../
++
++    runHook postBuild
 +  '';
 +
-+  checkInputs = with python.pkgs; [ fakeredis ];
-+
-+  fixupPhase = ''
-+    cp -r src/baserow/contrib/database/{api,action,trash,formula,file_import} \
-+      $out/lib/${python.libPrefix}/site-packages/baserow/contrib/database/
-+    cp -r src/baserow/core/management/backup $out/lib/${python.libPrefix}/site-packages/baserow/core/management/
++  installPhase = ''
++    mkdir -p $out
++    cp -r web-frontend $out/web-frontend
++    # Built-in plugins
++    mkdir -p $out/premium
++    cp -r premium/web-frontend $out/premium/web-frontend
++    mkdir -p $out/enterprise
++    cp -r enterprise/web-frontend $out/enterprise/web-frontend
++    # Wrap nuxt with `ADDITIONAL_MODULES`
++    # wrapProgram $out/node_modules/.bin/nuxt \
++    #  --set ADDITIONAL_MODULES "${modules}"
 +  '';
 +
-+  disabledTests = [
-+    # Disable linting checks
-+    "flake8_plugins"
-+  ];
-+
-+  disabledTestPaths = [
-+    # Disable enterprise & premium tests
-+    # because they require a database.
-+    "../enterprise/backend/tests"
-+    "../enterprise/backend/src"
-+    "../premium/backend/tests"
-+    "../premium/backend/src"
-+    # Disable database related tests
-+    "tests/baserow/contrib/database"
-+    "tests/baserow/api"
-+    "tests/baserow/core"
-+    "tests/baserow/ws"
-+    # Requires an installed app or something, investigate later
-+    "tests/baserow/contrib/builder/"
-+  ];
-+
-+  pythonImportsCheck = [
-+    "baserow"
-+    "baserow_premium.config.settings"
-+    "baserow_enterprise.config.settings"
-+  ];
-+
-+  DJANGO_SETTINGS_MODULE = "baserow.config.settings.test";
-+
-+  passthru = {
-+    ui = callPackage ./frontend.nix { };
-+    #premium = baserow_premium;
-+    #enterprise = baserow_enterprise;
-+    # PYTHONPATH of all dependencies used by the package
-+    inherit python;
-+    pythonPath = python.pkgs.makePythonPath dependencies;
-+
-+    tests = {
-+      inherit (nixosTests) baserow;
-+    };
-+  };
++  distPhase = "true";
 +
 +  meta = {
-+    description = "No-code database and Airtable alternative";
-+    homepage = "https://baserow.io";
-+    changelog = "https://github.com/bram2w/baserow/blob/${src.rev}/changelog.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      julienmalka
-+      onny
-+      raitobezarius
-+    ];
++    inherit (baserow.meta) homepage description license maintainers;
 +  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e9c67d18a97c..16480f175044 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24121,8 +24121,6 @@ with pkgs;
- 
-   asterisk-ldap = lowPrio (asterisk.override { ldapSupport = true; });
- 
--  baserow = callPackage ../servers/baserow { };
--
-   bftpd = callPackage ../servers/ftp/bftpd { };
- 
-   bind = callPackage ../servers/dns/bind { };
++})
+diff --git a/pkgs/by-name/ba/baserow/nuxt.config.prod.js b/pkgs/by-name/ba/baserow/nuxt.config.prod.js
+new file mode 100644
+index 000000000000..4645e4cddba0
+--- /dev/null
++++ b/pkgs/by-name/ba/baserow/nuxt.config.prod.js
+@@ -0,0 +1,7 @@
++import base from './nuxt.config.base.js';
++
++export default base(
++  @baseModules@,
++  @premiumModules@,
++  @enterpriseModules@
++)

@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python311Packages.qcodes: 0.45.0 -> 0.46.0
-Date: Fri, 05 Jul 2024 07:32:15 +0000
-Message-ID: <324550.c2210351231@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jul 2024 07:33:29 +0000
+Message-ID: <324550.c2210353063@nixpkgs.nixlore.dev>
 In-Reply-To: <324550@nixpkgs.nixlore.dev>
 References: <324550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324550#issuecomment-2210351231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324550#issuecomment-2210353063
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324550` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 324550` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   6 packages marked as broken and skipped:
 
@@ -23,7 +23,7 @@ Result of `nixpkgs-review pr 324550` run on x86_64-linux [1](https://github.com/
 - python312Packages.stravalib
 - python312Packages.stravalib.dist
 
-  225 packages built:
+  221 packages built:
 
 - activitywatch
 - aw-watcher-afk
@@ -139,8 +139,6 @@ Result of `nixpkgs-review pr 324550` run on x86_64-linux [1](https://github.com/
 - python311Packages.sigstore-protobuf-specs
 - python311Packages.sigstore-protobuf-specs.dist
 - python311Packages.sigstore.dist
-- python311Packages.simple-dftd3
-- python311Packages.simple-dftd3.dist
 - spyder (python311Packages.spyder)
 - spyder.dist (python311Packages.spyder.dist)
 - python311Packages.validator-collection
@@ -231,8 +229,6 @@ Result of `nixpkgs-review pr 324550` run on x86_64-linux [1](https://github.com/
 - python312Packages.sigstore-protobuf-specs
 - python312Packages.sigstore-protobuf-specs.dist
 - python312Packages.sigstore.dist
-- python312Packages.simple-dftd3
-- python312Packages.simple-dftd3.dist
 - python312Packages.validator-collection
 - python312Packages.validator-collection.dist
 - python312Packages.vulture

@@ -1,25 +1,24 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixos/fcgiwrap: refactor to fix permissions
-Date: Fri, 05 Jul 2024 12:40:28 +0000
-Message-ID: <318599.c2210808305@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jul 2024 12:48:05 +0000
+Message-ID: <318599.c2210818725@nixpkgs.nixlore.dev>
 In-Reply-To: <318599@nixpkgs.nixlore.dev>
 References: <318599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318599#issuecomment-2210808305
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318599#issuecomment-2210818725
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No, you don't get to make this "about our users", if your production deployments run on NixOS _Unstable_. You will have to deal with breaking changes that we usually announce in release notes every once in a while. Of course that'll hit you faster on NixOS Unstable.
+Hello,
 
-I do get to, I did, and I think the whole community should do more of that.
+> Breaking options on a stable release is absolutely unacceptable. I'd usually not blame the author in this, but since @pacien is also a Member, you should also be held to a higher standard.
 
-But speaking of that: I do see a release note update, but where are the upgrade instructions in that?
+Thank you for the feedback and I can understand the frustration.
 
-> > How about we introduce the multi-instance options as maybe services.fcgiwraps. and deprecate services.fcgiwrap, forwarding it to services.fcgiwraps.default?
-> 
-> I think that is undesirable.
-
-How so?
+To be clear, I merged this because:
+* I did not see a way to fix the footgun/LPE introduced by the existing module in a backward compatible way
+* the bundle with the support of multi-instances made sense and something desirable, especially since users are going to need to check/adjust their config for the first bullet point anyway
+* I did not have the intention to merge it as is in stable but it is easier to have a discussion on what we do and how we can do it if we have something concrete to discuss on

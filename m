@@ -1,17 +1,22 @@
-From: "RafaelKr" <RafaelKr@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mailpit: implement `passthru.updateScript`
-Date: Fri, 05 Jul 2024 07:35:32 +0000
-Message-ID: <324302.c2210355851@nixpkgs.nixlore.dev>
-In-Reply-To: <324302@nixpkgs.nixlore.dev>
-References: <324302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Added ory oathkeeper
+Date: Fri, 05 Jul 2024 07:37:47 +0000
+Message-ID: <324509.rc1666447053@nixpkgs.nixlore.dev>
+In-Reply-To: <324509@nixpkgs.nixlore.dev>
+References: <324509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324302#issuecomment-2210355851
-X-GitHub-Login: RafaelKr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324509#discussion_r1666447053
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I just pushed some of your suggested changes, thanks again!
+> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+> @@ -25,6 +25,8 @@
+>  
+>  - [Playerctld](https://github.com/altdesktop/playerctl), a daemon to track media player activity. Available as [services.playerctld](option.html#opt-services.playerctld).
+>  
+> +- [Oathkeeper](https://www.ory.sh/oathkeeper/), authenticate, authorize and mutate any incoming network traffic, using a Zero Trust / BeyondCorp security model
 
-I resolved all conversations which are done and kept the others open for further discussion :)
+That's a package not a service. We usually don't add new packages to release notes, otherwise it will be too long

@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "9ary" <9ary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkd: allow KeepCarrier in tunConfig and tapConfig
-Date: Thu, 04 Jul 2024 16:36:08 +0000
-Message-ID: <276135.c2209328398@nixpkgs.nixlore.dev>
-In-Reply-To: <276135@nixpkgs.nixlore.dev>
-References: <276135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam/u2f: implement RFC0042
+Date: Fri, 05 Jul 2024 14:08:44 +0000
+Message-ID: <276106.c2210947740@nixpkgs.nixlore.dev>
+In-Reply-To: <276106@nixpkgs.nixlore.dev>
+References: <276106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276135#issuecomment-2209328398
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276106#issuecomment-2210947740
+X-GitHub-Login: 9ary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #324610
+Rebased to fix merge conflict on changelog. Confirmed working.

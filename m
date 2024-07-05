@@ -1,15 +1,28 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_{12,13,14,15,16,17,18,git}.llvm: use libcxx under llvm platform
-Date: Fri, 05 Jul 2024 21:51:27 +0000
-Message-ID: <324489.closed.1720216287@nixpkgs.nixlore.dev>
-In-Reply-To: <324489@nixpkgs.nixlore.dev>
-References: <324489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] update jetbrains toolbox to latest version
+Date: Fri, 05 Jul 2024 21:51:54 +0000
+Message-ID: <324337.c2211449746@nixpkgs.nixlore.dev>
+In-Reply-To: <324337@nixpkgs.nixlore.dev>
+References: <324337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324489
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324337#issuecomment-2211449746
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+It looks like you accidentally mass-pinged a bunch of people, which are now subscribed
+and getting notifications for everything in this pull request. Unfortunately, they
+cannot be automatically unsubscribed from the issue (removing review request does not
+unsubscribe), therefore development cannot continue in this pull request anymore.
+
+Please create a new pull request, link back to this one and ping the
+people actually involved in here over there. For the next time, remember to set your PR to draft status before rebasing. In draft status, you can preview the list of maintainers that are about to be requested for review, which allows you to sidestep this issue.
+
+In order to avoid this in the future, there are instructions for how to properly
+rebase between branches in our [contribution guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging).
+Setting your pull request to draft prior to rebasing is strongly recommended.
+In draft status, you can preview the list of people that are about to be requested
+for review, which allows you to sidestep this issue.
+This is not a bulletproof method, though, as OfBorg still does review requests even on draft PRs.

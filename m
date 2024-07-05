@@ -1,51 +1,131 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] SDL2_Image: rewrite and modernize
-Date: Fri, 05 Jul 2024 14:40:53 +0000
-Message-ID: <324837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] SDL2_image: migrate to by-name
+Date: Fri, 05 Jul 2024 14:40:54 +0000
+Message-ID: <324837.patch.04f569eec170@nixpkgs.nixlore.dev>
+In-Reply-To: <324837@nixpkgs.nixlore.dev>
+References: <324837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324837/commits/04f569eec17018eb9ddd15ea6e5f5a6c1e901ccf
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Related to
-
-https://github.com/NixOS/nixpkgs/issues/318323
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sd/SDL2_image/package.nix        | 42 +++++++++++++++++++
+ .../libraries/SDL2_image/default.nix          | 42 -------------------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 43 insertions(+), 43 deletions(-)
+ create mode 100644 pkgs/by-name/sd/SDL2_image/package.nix
+ delete mode 100644 pkgs/development/libraries/SDL2_image/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324837
-base-commit: ebf7d93e823162fadde8a923b3bff88e1ac80b80
+diff --git a/pkgs/by-name/sd/SDL2_image/package.nix b/pkgs/by-name/sd/SDL2_image/package.nix
+new file mode 100644
+index 000000000000..03b3f146ca93
+--- /dev/null
++++ b/pkgs/by-name/sd/SDL2_image/package.nix
+@@ -0,0 +1,42 @@
++{ lib, stdenv, fetchurl
++, pkg-config
++, SDL2, libpng, libjpeg, libtiff, giflib, libwebp, libXpm, zlib, Foundation
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "SDL2_image";
++  version = "2.8.2";
++
++  src = fetchurl {
++    url = "https://www.libsdl.org/projects/SDL_image/release/SDL2_image-${finalAttrs.version}.tar.gz";
++    hash = "sha256-j0hrv7z4Rk3VjJ5dkzlKsCVc5otRxalmqRgkSCCnbdw=";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ SDL2 libpng libjpeg libtiff giflib libwebp libXpm zlib ]
++    ++ lib.optional stdenv.isDarwin Foundation;
++
++  configureFlags = [
++    # Disable dynamically loaded dependencies
++    "--disable-jpg-shared"
++    "--disable-png-shared"
++    "--disable-tif-shared"
++    "--disable-webp-shared"
++  ] ++ lib.optionals stdenv.isDarwin [
++    # Darwin headless will hang when trying to run the SDL test program
++    "--disable-sdltest"
++    # Don't use native macOS frameworks
++    "--disable-imageio"
++  ];
++
++  enableParallelBuilding = true;
++
++  meta = with lib; {
++    description = "SDL image library";
++    homepage = "http://www.libsdl.org/projects/SDL_image/";
++    platforms = platforms.unix;
++    license = licenses.zlib;
++    maintainers = with maintainers; [ cpages ];
++  };
++})
+diff --git a/pkgs/development/libraries/SDL2_image/default.nix b/pkgs/development/libraries/SDL2_image/default.nix
+deleted file mode 100644
+index 03b3f146ca93..000000000000
+--- a/pkgs/development/libraries/SDL2_image/default.nix
++++ /dev/null
+@@ -1,42 +0,0 @@
+-{ lib, stdenv, fetchurl
+-, pkg-config
+-, SDL2, libpng, libjpeg, libtiff, giflib, libwebp, libXpm, zlib, Foundation
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "SDL2_image";
+-  version = "2.8.2";
+-
+-  src = fetchurl {
+-    url = "https://www.libsdl.org/projects/SDL_image/release/SDL2_image-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-j0hrv7z4Rk3VjJ5dkzlKsCVc5otRxalmqRgkSCCnbdw=";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config ];
+-
+-  buildInputs = [ SDL2 libpng libjpeg libtiff giflib libwebp libXpm zlib ]
+-    ++ lib.optional stdenv.isDarwin Foundation;
+-
+-  configureFlags = [
+-    # Disable dynamically loaded dependencies
+-    "--disable-jpg-shared"
+-    "--disable-png-shared"
+-    "--disable-tif-shared"
+-    "--disable-webp-shared"
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    # Darwin headless will hang when trying to run the SDL test program
+-    "--disable-sdltest"
+-    # Don't use native macOS frameworks
+-    "--disable-imageio"
+-  ];
+-
+-  enableParallelBuilding = true;
+-
+-  meta = with lib; {
+-    description = "SDL image library";
+-    homepage = "http://www.libsdl.org/projects/SDL_image/";
+-    platforms = platforms.unix;
+-    license = licenses.zlib;
+-    maintainers = with maintainers; [ cpages ];
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4e3d9969761e..5caae5ae3df0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24030,7 +24030,7 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) AudioUnit Cocoa CoreAudio CoreServices ForceFeedback OpenGL;
+   };
+ 
+-  SDL2_image = callPackage ../development/libraries/SDL2_image {
++  SDL2_image = callPackage ../by-name/sd/SDL2_image/package.nix {
+     inherit (darwin.apple_sdk.frameworks) Foundation;
+   };
+   # Pinned for pygame, toppler

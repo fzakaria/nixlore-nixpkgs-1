@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/fcgiwrap: refactor to fix permissions
-Date: Fri, 05 Jul 2024 14:41:35 +0000
-Message-ID: <318599.c2210999756@nixpkgs.nixlore.dev>
-In-Reply-To: <318599@nixpkgs.nixlore.dev>
-References: <318599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] debase: init at 2
+Date: Fri, 05 Jul 2024 15:20:39 +0000
+Message-ID: <318702.rc1666926325@nixpkgs.nixlore.dev>
+In-Reply-To: <318702.patch.162acc638ece@nixpkgs.nixlore.dev>
+References: <318702@nixpkgs.nixlore.dev> <318702.patch.162acc638ece@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318599#issuecomment-2210999756
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318702#discussion_r1666926325
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2217,6 +2217,8 @@ with pkgs;
+>  
+>    delta = darwin.apple_sdk_11_0.callPackage ../applications/version-management/delta { };
+>  
+> +  debase = darwin.apple_sdk_11_0.callPackage ../applications/version-management/debase { };
 
-https://discourse.nixos.org/t/can-we-please-stop-breaking-stuff-willy-nilly/48496/20
+```suggestion
+  debase = callPackage ../by-name/de/debase { inherit (darwin.apple_sdk_11_0) stdenv; };
+```
+
+This will allow putting in `by-name`

@@ -1,101 +1,123 @@
 From: "Michael Vogel" <michael.vogel@cts.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/20] extractDarwinApp: support more source formats
-Date: Fri, 05 Jul 2024 01:09:33 +0000
-Message-ID: <324701.patch.2f85c6eed236@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/20] refactor(chromium-bin) Only return darwin package
+Date: Fri, 05 Jul 2024 01:09:34 +0000
+Message-ID: <324701.patch.5f5e9600e882@nixpkgs.nixlore.dev>
 In-Reply-To: <324701@nixpkgs.nixlore.dev>
 References: <324701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324701/commits/2f85c6eed236dd0c1e523414630a6f6c481e46c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324701/commits/5f5e9600e882b8540d4cc7edbdb7403692bde909
 X-GitHub-Login: lrworth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The arguments and documentation implied that only `.app` and `.dmg`
-we supported, but that wasn't true.
-The case for `src = ./some/folder` and non-dmg archives with multiple
-folders was not supported.
-
-Now, the user can specify srcHasManySubfolders which sets the
-`sourceRoot` for `mkDerivation` to a default value.
-The user also can directly set `sourceRoot` themselves.
+This allows nix to handle the supported platforms
+instead of throwing a string for unsupported platforms.
 ---
- .../extract-darwin-app/default.nix            | 36 +++++++++++++------
- 1 file changed, 25 insertions(+), 11 deletions(-)
+ .../browsers/chromium-bin/darwin.nix          | 41 -----------------
+ .../browsers/chromium-bin/default.nix         | 45 +++++++++++++++++--
+ 2 files changed, 41 insertions(+), 45 deletions(-)
+ delete mode 100644 pkgs/applications/networking/browsers/chromium-bin/darwin.nix
 
-diff --git a/pkgs/build-support/extract-darwin-app/default.nix b/pkgs/build-support/extract-darwin-app/default.nix
-index 53ac20a6b6a3..78290a46d7c4 100644
---- a/pkgs/build-support/extract-darwin-app/default.nix
-+++ b/pkgs/build-support/extract-darwin-app/default.nix
-@@ -5,9 +5,12 @@
-   undmg,
+diff --git a/pkgs/applications/networking/browsers/chromium-bin/darwin.nix b/pkgs/applications/networking/browsers/chromium-bin/darwin.nix
+deleted file mode 100644
+index 113f3f3ff245..000000000000
+--- a/pkgs/applications/networking/browsers/chromium-bin/darwin.nix
++++ /dev/null
+@@ -1,41 +0,0 @@
+-{
+-  lib,
+-  extractDarwinApp,
+-  fetchzip,
+-  stdenv,
+-}:
+-let
+-  specs = {
+-    aarch64-darwin = {
+-      arch = "Mac_Arm";
+-      sha256 = "sha256-8FeYbXzMDoTVxeAaKe3F4SYRKDz2pirRj3BAF7gtCR8=";
+-      version = "1169958";
+-    };
+-    x86_64-darwin = {
+-      arch = "Mac";
+-      sha256 = "sha256-Dje78MSnczxHIzJG7xXkTUqF/nsdSOAvpKhGU/rxoTg=";
+-      version = "1171203";
+-    };
+-  };
+-  spec = specs.${stdenv.hostPlatform.system} or (throw "Unknown platform");
+-in
+-extractDarwinApp rec {
+-  appName = "Chromium";
+-  binaryName = appName;
+-  pname = "chromium-bin";
+-  version = spec.version;
+-  src = fetchzip {
+-    url = "https://commondatastorage.googleapis.com/chromium-browser-snapshots/${spec.arch}/${spec.version}/chrome-mac.zip";
+-    sha256 = spec.sha256;
+-  };
+-
+-  wrapBinary = true;
+-  packageMeta = {
+-      description = "An open source web browser from Google";
+-      platforms = builtins.attrNames specs;
+-      license = lib.licenses.bsd3;
+-      maintainers = with lib.maintainers; [
+-        michaelCTS
+-      ];
+-  };
+-}
+diff --git a/pkgs/applications/networking/browsers/chromium-bin/default.nix b/pkgs/applications/networking/browsers/chromium-bin/default.nix
+index af55fa02528c..a19ec07a79de 100644
+--- a/pkgs/applications/networking/browsers/chromium-bin/default.nix
++++ b/pkgs/applications/networking/browsers/chromium-bin/default.nix
+@@ -1,8 +1,45 @@
+ {
+-  callPackage,
++  lib,
++  extractDarwinApp,
++  fetchzip,
+   stdenv,
  }:
- 
--/** A function to make a derivation from a darwin binary
-+/** A function to make a derivation from a darwin bundle
-   *
--  * It makes the assumption that the binary comes in a ".app" or ".dmg".
-+  * It makes the assumption that the bundle passed to src is:
-+  *  - an archive with a single folder: $appName.app
-+  *  - a .dmg (pass the isDmg attribute)
-+  *  - a folder containing a Contents/ folder e.g `src = ./AnApp.app`
-   *
-   * Information about the bundles can be found:
-   * - https://en.wikipedia.org/wiki/Bundle_(macOS)
-@@ -26,12 +29,15 @@
-   version,
-   /** a nix path or derivation to be used as mkDerivation.src */
-   src,
--  /** is src a .dmg .
--    * These contain multiple folders after extraction
--    * which requires special treatment in the unpackPhase
--    * TODO: Detect this automatically someday
-+  /** The unpackPhase fails with many subfolders!
-+    * Also set this if `src` is a .dmg or another archive
-+    *  that extracts to a folder containing multiple subfolders.
-+    * The assumption is made a folder named "$appName.app" exists.
-+    * Should you know the true name, use the `sourceRoot` option instead.
-     */
--  isDmg ? false,
-+  srcHasManySubfolders ? false,
-+  /** See `srcHasManySubfolders` */
-+  sourceRoot ? null,
-   /** Whether to use makeWrapper for the binary.
-     * For some packages symbolic links just don't work
-     */
-@@ -41,22 +47,30 @@
-   /** Can use a custom function e.g stdenvNoCC.mkDerivation */
-   derivationFunction ? stdenv.mkDerivation,
- }:
+-if stdenv.isDarwin
+-then callPackage ./darwin.nix {}
+-else throw "chromium-bin has not been packaged for linux. use chromium instead"
 +let
-+  # Prefer sourceRoot over srcHasManySubfolders (if both are set)
-+  _sourceRoot = (lib.findFirst ( el: el.condition) { value = null; } [
-+    { condition = sourceRoot != null; value = sourceRoot ;}
-+    { condition = srcHasManySubfolders; value = "${appName}.app"; }
-+  ]).value;
++  specs = {
++    aarch64-darwin = {
++      arch = "Mac_Arm";
++      sha256 = "sha256-8FeYbXzMDoTVxeAaKe3F4SYRKDz2pirRj3BAF7gtCR8=";
++      version = "1169958";
++    };
++    x86_64-darwin = {
++      arch = "Mac";
++      sha256 = "sha256-Dje78MSnczxHIzJG7xXkTUqF/nsdSOAvpKhGU/rxoTg=";
++      version = "1171203";
++    };
++  };
++  spec = specs.${stdenv.hostPlatform.system} or ({
++      arch = "";
++      sha25 = "";
++      version = "";
++  });
 +in
- derivationFunction (
-     # .dmg extracts have multiple folders
-     # the unpack phase requires only one folder
--    (lib.attrsets.optionalAttrs isDmg {
--      sourceRoot = "${appName}.app";
-+    (lib.attrsets.optionalAttrs (lib.isString _sourceRoot) {
-+      sourceRoot = _sourceRoot;
-     }) // {
-     inherit pname version src;
--    nativeBuildInputs = (lib.optional wrapBinary makeWrapper) ++ (lib.optional isDmg undmg) ;
-+    nativeBuildInputs = (lib.optional wrapBinary makeWrapper) ++ [ undmg ];
++extractDarwinApp rec {
++  appName = "Chromium";
++  binaryName = appName;
++  pname = "chromium-bin";
++  version = spec.version;
++  src = fetchzip {
++    url = "https://commondatastorage.googleapis.com/chromium-browser-snapshots/${spec.arch}/${spec.version}/chrome-mac.zip";
++    sha256 = spec.sha256;
++  };
  
-     installPhase = ''
-     appDir="$out/Applications/${appName}.app"
-     binDir="$appDir"/Contents/MacOS
- 
-     mkdir -p $out/bin
--    if [[ "${toString isDmg}" = "1" ]] ; then
-+    if [[ -d Contents/ ]] ; then
-       # .dmg uses sourceRoot, which means PWD is already in the sourceRoot
-+      # Passing a .app folder also means we've already cd'ed into the folder
-       mkdir -p $appDir
-       cp -r Contents $appDir
-     else
++  wrapBinary = true;
++  packageMeta = {
++      description = "An open source web browser from Google";
++      platforms = builtins.attrNames specs;
++      license = lib.licenses.bsd3;
++      maintainers = with lib.maintainers; [
++        michaelCTS
++      ];
++  };
++}

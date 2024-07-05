@@ -1,15 +1,17 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alvr: build from source
-Date: Thu, 04 Jul 2024 17:39:21 +0000
-Message-ID: <308097.c2209394410@nixpkgs.nixlore.dev>
-In-Reply-To: <308097@nixpkgs.nixlore.dev>
-References: <308097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keet: 1.2.1 -> 2.2.0
+Date: Fri, 05 Jul 2024 21:00:39 +0000
+Message-ID: <308337.c2211407693@nixpkgs.nixlore.dev>
+In-Reply-To: <308337@nixpkgs.nixlore.dev>
+References: <308337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308097#issuecomment-2209394410
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308337#issuecomment-2211407693
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm going to try my hand at it, finally got my desktop up and running.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4197

@@ -1,107 +1,97 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] flye: refactor
-Date: Fri, 05 Jul 2024 04:05:50 +0000
-Message-ID: <324719.patch.791055c12625@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] python312Packages.fastapi-cli: init at 0.0.4
+Date: Fri, 05 Jul 2024 04:05:51 +0000
+Message-ID: <324719.patch.d18d3b227a4c@nixpkgs.nixlore.dev>
 In-Reply-To: <324719@nixpkgs.nixlore.dev>
 References: <324719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324719/commits/791055c126250db135d6a95c12d50b1e44cb63a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324719/commits/d18d3b227a4c3caf7f6192931649b4681db62f88
 X-GitHub-Login: w3irdrobot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fl/flye/aarch64-fix.patch | 15 ------------
- pkgs/by-name/fl/flye/package.nix       | 33 ++++++++++++++++----------
- 2 files changed, 21 insertions(+), 27 deletions(-)
- delete mode 100644 pkgs/by-name/fl/flye/aarch64-fix.patch
+ .../python-modules/fastapi-cli/default.nix    | 58 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fastapi-cli/default.nix
 
-diff --git a/pkgs/by-name/fl/flye/aarch64-fix.patch b/pkgs/by-name/fl/flye/aarch64-fix.patch
-deleted file mode 100644
-index 02588fc63e21..000000000000
---- a/pkgs/by-name/fl/flye/aarch64-fix.patch
-+++ /dev/null
-@@ -1,15 +0,0 @@
--diff --git a/Makefile b/Makefile
--index 75f62aed..91b9571b 100644
----- a/Makefile
--+++ b/Makefile
--@@ -16,6 +16,10 @@ ifeq ($(shell uname -m),arm64)
-- 	export aarch64=1
-- endif
-- 
--+ifeq ($(shell uname -m),aarch64)
--+	export aarch64=1
--+endif
--+
-- .PHONY: clean all profile debug minimap2 samtools
-- 
-- .DEFAULT_GOAL := all
-diff --git a/pkgs/by-name/fl/flye/package.nix b/pkgs/by-name/fl/flye/package.nix
-index 0efcde87220e..41e098609597 100644
---- a/pkgs/by-name/fl/flye/package.nix
-+++ b/pkgs/by-name/fl/flye/package.nix
-@@ -12,6 +12,7 @@
- python3Packages.buildPythonApplication rec {
-   pname = "flye";
-   version = "2.9.4";
+diff --git a/pkgs/development/python-modules/fastapi-cli/default.nix b/pkgs/development/python-modules/fastapi-cli/default.nix
+new file mode 100644
+index 000000000000..f717ccee0428
+--- /dev/null
++++ b/pkgs/development/python-modules/fastapi-cli/default.nix
+@@ -0,0 +1,58 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pdm-backend
++, typer
++, fastapi
++, uvicorn
++
++# checks
++, pytestCheckHook
++, rich
++}:
++
++let self = buildPythonPackage rec {
++  pname = "fastapi-cli";
++  version = "0.0.4";
 +  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "tiangolo";
++    repo = "fastapi-cli";
++    rev = version;
++    hash = "sha256-eWvZn7ZeLnQZAvGOzY77o6oO5y+QV2cx+peBov9YpJE=";
++  };
++
++  build-system = [ pdm-backend ];
++
++  dependencies = [ typer ];
++
++  optional-dependencies = {
++    standard = [
++      fastapi
++      uvicorn
++    ];
++  };
++
++  doCheck = false;
++
++  passthru.tests.pytest = self.overridePythonAttrs { doCheck = true; };
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    rich
++  ] ++ optional-dependencies.standard;
++
++  # coverage
++  disabledTests = [ "test_script" ];
++
++  pythonImportsCheck = [ "fastapi_cli" ];
++
++  meta = with lib; {
++    description = "Run and manage FastAPI apps from the command line with FastAPI CLI";
++    homepage = "https://github.com/tiangolo/fastapi-cli";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ];
++  };
++};
++in self
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9830175391f4..ab7e845c0cf7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4145,6 +4145,8 @@ self: super: with self; {
  
-   src = fetchFromGitHub {
-     owner = "fenderglass";
-@@ -20,18 +21,13 @@ python3Packages.buildPythonApplication rec {
-     hash = "sha256-lwiY0VTEsLMMXt1VowsS3jj44v30Z766xNRwQtQKr10=";
-   };
+   fastapi = callPackage ../development/python-modules/fastapi { };
  
--  nativeCheckInputs = [ python3Packages.pytestCheckHook ];
--
--  propagatedBuildInputs = [ coreutils ];
--
--  buildInputs = [
--    zlib
--    curl
--    libdeflate
--  ];
--
-   patches = [
--    ./aarch64-fix.patch
-+    (fetchpatch {
-+      # https://github.com/mikolmogorov/Flye/pull/691
-+      name = "aarch64-fix.patch";
-+      url = "https://github.com/mikolmogorov/Flye/commit/e4dcc3fdf0fa1430a974fcd7da31b03ea642df9b.patch";
-+      hash = "sha256-Ny2daPt8eYOKnwZ6bdBoCcFWhe9eiIHF4vJU/occwU0=";
-+    })
-     (fetchpatch {
-       # https://github.com/mikolmogorov/Flye/pull/711
-       name = "remove-distutils.patch";
-@@ -51,6 +47,20 @@ python3Packages.buildPythonApplication rec {
-       --replace-fail "/bin/bash" "${lib.getExe bash}"
-   '';
++  fastapi-cli = callPackage ../development/python-modules/fastapi-cli { };
++
+   fastapi-mail = callPackage ../development/python-modules/fastapi-mail { };
  
-+  build-system = [ python3Packages.setuptools ];
-+
-+  propagatedBuildInputs = [ coreutils ];
-+
-+  buildInputs = [
-+    zlib
-+    curl
-+    libdeflate
-+  ];
-+
-+  pythonImportsCheck = [ "flye" ];
-+
-+  nativeCheckInputs = [ python3Packages.pytestCheckHook ];
-+
-   preCheck = ''
-     export PATH=$out/bin:$PATH
-   '';
-@@ -59,7 +69,6 @@ python3Packages.buildPythonApplication rec {
-     description = "De novo assembler for single molecule sequencing reads using repeat graphs";
-     homepage = "https://github.com/fenderglass/Flye";
-     license = licenses.bsd3;
--    platforms = platforms.unix;
-     mainProgram = "flye";
-     maintainers = with maintainers; [ assistant ];
-   };
+   fastapi-sso = callPackage ../development/python-modules/fastapi-sso { };

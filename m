@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stress-ng: 0.18.00 -> 0.18.01
-Date: Fri, 05 Jul 2024 15:53:26 +0000
-Message-ID: <324529.merged.1720194806@nixpkgs.nixlore.dev>
-In-Reply-To: <324529@nixpkgs.nixlore.dev>
-References: <324529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stardust-xr-core: init at 0-unstable-2024-06-06
+Date: Fri, 05 Jul 2024 16:47:59 +0000
+Message-ID: <324389.closed.1720198079@nixpkgs.nixlore.dev>
+In-Reply-To: <324389@nixpkgs.nixlore.dev>
+References: <324389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324529
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324389
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 554d2634ab60e5bfaf877a38522da2df2b6f0a67.
+Closed without merging.

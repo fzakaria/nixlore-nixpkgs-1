@@ -1,21 +1,23 @@
-From: "timschumi" <timschumi@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gpu-screen-recorder{,-gtk}: Update to unstable-2024-07-05 (+ systemd unit and capabilities)
-Date: Fri, 05 Jul 2024 21:35:57 +0000
-Message-ID: <324585.c2211439031@nixpkgs.nixlore.dev>
-In-Reply-To: <324585@nixpkgs.nixlore.dev>
-References: <324585@nixpkgs.nixlore.dev>
+Subject: Re: cherry-picks check is generally incorrect
+Date: Fri, 05 Jul 2024 21:38:43 +0000
+Message-ID: <324889.c2211441215@nixpkgs.nixlore.dev>
+In-Reply-To: <324889@nixpkgs.nixlore.dev>
+References: <324889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324585#issuecomment-2211439031
-X-GitHub-Login: timschumi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324889#issuecomment-2211441215
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes since last push:
+> every manual backport is going to fail
 
-- Rebased onto current `master` to resolve `gpu-screen-recorder-gtk`-related conflicts (diff from last time without rebase noise available [here](https://github.com/NixOS/nixpkgs/compare/032e70533b134ea30c0359886dcdec547134dbdd..03363893bdc348c943aa5fe3e009ef6e1f8cffd4)).
-- Update `gpu-screen-recorder-gtk` in lockstep. This includes returning to an un-"tagged" revision to match `gpu-screen-recorder`.
-- Switch `gpu-screen-recorder-gtk` to the Meson build system (direct result of previous entry).
-- Return to tarball downloading for `gpu-screen-recorder-gtk` as originally requested by the maintainer in #268443.
-- Uprev from 2024-07-04 to 2024-07-05.
+Every manual backport is *not* going to fail, and if you took the trouble to look at all the its runs you will see *many* cases of manual backports passing https://github.com/NixOS/nixpkgs/actions/workflows/check-cherry-picks.yml. You will also see plenty of cases where it fails the first time, nudging the author to fix up their references causing it to pass the second or third time.
+
+> Like I said above, the check is fundamentally broken, and should not use git.
+
+Any "semantic diff" tool would have to understand not only nix, but also json, yaml, toml, markdown, xml, bash, and untold other formats we have in our source tree. And remember we're not talking about diffing e.g. json here, we're talking about diffing *diffs* of json. Semantically. And it would still create false positives because backports frequently fundamentally have to have differences between them.
+
+You also seem to have perfected the technique of reporting issues in antagonistic ways, so I don't think I really have anything further to add to this conversation other than: patches welcome.

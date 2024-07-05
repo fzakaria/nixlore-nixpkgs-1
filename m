@@ -1,51 +1,67 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rmg: 0.5.7 -> 0.6.5
-Date: Fri, 05 Jul 2024 11:10:21 +0000
-Message-ID: <324785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rmg: 0.5.7 -> 0.6.5
+Date: Fri, 05 Jul 2024 11:10:22 +0000
+Message-ID: <324785.patch.39af80aaca5d@nixpkgs.nixlore.dev>
+In-Reply-To: <324785@nixpkgs.nixlore.dev>
+References: <324785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324785/commits/39af80aaca5d36f33a8b19e08df42a22504168b8
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Launches, though I again don't have any ROM dumps to test this with.
-
-Couldn't get `nixpkgs-update` setup, so I just added a regular `updateScript` & used `nix-shell maintainers/scripts/update.nix`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/rm/rmg/package.nix | 17 +++++------------
+ 1 file changed, 5 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324785
-base-commit: 4ae00589aa2bc2d6de217d90888a2069707deacc
+diff --git a/pkgs/by-name/rm/rmg/package.nix b/pkgs/by-name/rm/rmg/package.nix
+index 4c2643346a44..6b04798900ad 100644
+--- a/pkgs/by-name/rm/rmg/package.nix
++++ b/pkgs/by-name/rm/rmg/package.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , fetchFromGitHub
+ , fetchpatch
++, gitUpdater
+ , boost
+ , cmake
+ , discord-rpc
+@@ -30,25 +31,15 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "rmg";
+-  version = "0.5.7";
++  version = "0.6.5";
+ 
+   src = fetchFromGitHub {
+     owner = "Rosalie241";
+     repo = "RMG";
+     rev = "v${version}";
+-    hash = "sha256-j3OVhcTGUXPC0+AqvAJ7+mc+IFqJeBITU99pvfXIunQ=";
++    hash = "sha256-mgb9Ed11fBQVnhhU5w1958a19dbTOL0ADczUOxKAnqA=";
+   };
+ 
+-  patches = [
+-    # Fix bad concatenation of CMake GNUInstallDirs variables, causing broken asset lookup paths
+-    # Remove when version > 0.5.7
+-    (fetchpatch {
+-      name = "0001-rmg-Fix-GNUInstallDirs-usage.patch";
+-      url = "https://github.com/Rosalie241/RMG/commit/685aa597c7ee7ad7cfd4dd782f40d21863b75899.patch";
+-      hash = "sha256-HnaxUAX+3Z/VTtYYuhoXOtsDtV61nskgyzEcp8fdBsU=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     nasm
+@@ -87,6 +78,8 @@ stdenv.mkDerivation rec {
+     "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ vulkan-loader ]}"
+   ] ++ lib.optional withWayland "--set RMG_WAYLAND 1";
+ 
++  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
++
+   meta = with lib; {
+     homepage = "https://github.com/Rosalie241/RMG";
+     description = "Rosalie's Mupen GUI";

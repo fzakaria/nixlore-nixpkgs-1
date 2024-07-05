@@ -1,25 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pnpm.fetchDeps: Add workspace and custom pnpm config commands support
-Date: Fri, 05 Jul 2024 14:06:43 +0000
-Message-ID: <323493.rc1666853259@nixpkgs.nixlore.dev>
-In-Reply-To: <323493.patch.875c9f044f4d@nixpkgs.nixlore.dev>
-References: <323493@nixpkgs.nixlore.dev> <323493.patch.875c9f044f4d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-release-cli: init at 0.18.0
+Date: Fri, 05 Jul 2024 15:32:04 +0000
+Message-ID: <323147.r2160937649@nixpkgs.nixlore.dev>
+In-Reply-To: <323147@nixpkgs.nixlore.dev>
+References: <323147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323493#discussion_r1666853259
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323147#pullrequestreview-2160937649
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/pnpm/fetch-deps/pnpm-config-hook.sh b/pkgs/development/tools/pnpm/fetch-deps/pnpm-config-hook.sh
-> @@ -24,7 +24,12 @@ pnpmConfigHook() {
->  
->      echo "Installing dependencies"
->  
-> -    pnpm install --offline --frozen-lockfile --ignore-script
-> +    if [[ -n "$pnpmWorkspace" ]]; then
-> +        extraPnpmInstallFlags="--filter=$pnpmWorkspace"
-> +    fi
+Approved.
 
-If we set this already, why are we doing the buildPhases above by hand? I am confused
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

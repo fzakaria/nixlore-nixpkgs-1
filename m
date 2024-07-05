@@ -1,15 +1,51 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] debianutils: 5.19 -> 5.20
-Date: Fri, 05 Jul 2024 12:16:33 +0000
-Message-ID: <324711.c2210773838@nixpkgs.nixlore.dev>
-In-Reply-To: <324711@nixpkgs.nixlore.dev>
-References: <324711@nixpkgs.nixlore.dev>
+Subject: lib.doRename crashes on nested options with priorities
+Date: Fri, 05 Jul 2024 12:16:59 +0000
+Message-ID: <324802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324711#issuecomment-2210773838
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324802
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+### Describe the bug
+If `old.foo` is defined with priority (mkDefault in this example) and then `old` is renamed to `new`, evaluation crashes with a misleading type error:
+```
+ error: A definition for option `new.foo' is not of type `signed integer'. Definition values:
+       - In [...]:
+           {
+             _type = "override";
+             content = 1234;
+             priority = 1000;
+           }
+```
+-> It seems that the mkDefault statement was not evaluated and instead interpreted as a value.
+
+### Steps To Reproduce
+
+see test added by https://github.com/NixOS/nixpkgs/pull/324798
+
+### Expected behavior
+No crash
+
+### Notify maintainers
+
+@infinisil @roberth
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/324802

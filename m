@@ -1,27 +1,46 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs: Allow passing `{host,build}Platform` directly + Nixpkgs fn docs
-Date: Fri, 05 Jul 2024 22:14:55 +0000
-Message-ID: <324614.c2211464798@nixpkgs.nixlore.dev>
-In-Reply-To: <324614@nixpkgs.nixlore.dev>
-References: <324614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/xen: refactor dom0 configuration
+Date: Fri, 05 Jul 2024 22:17:01 +0000
+Message-ID: <324911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324614#issuecomment-2211464798
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324911
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What do you mean by "the config", the NixOS config? I think it already does that.
+## Description of changes
 
-~~ah so `nixpkgs.hostPlatform.system = "x86_64-linux";` and `nixpkgs.hostPlatform = "x86_64-linux";` are equivalent, and i would also be able to pass `hostPlatform.system = "x86_64-linux"` instead the "short-handed"  `hostPlatform = "x86_64-linux"` ?~~
+Refactors the Xen module for Domain 0.
 
-~~If so i missunderstood it before (so that i can pass both), and i would be then fine i guess, tho maybe a hint that its the same in the docs would be nice (tho i am not sure if the as-function.md is the right place, possibly not, maybe a ref in the link list would be nice if there is any doc how `*Platform` is specified).~~
+- Cleans up downstream systemd units in favour of using upstream units.
+- Xen 4.18 on Nixpkgs now supports EFI booting, so we have an EFI boot builder here that runs after systemd-boot-builder.py.
+- Add more options for setting up dom0 resource limits.
+- Adds options for the declarative configuration of oxenstored.
+- Disables the automatic bridge configuration, as it was broken.
+- Deprecates legacy boot.
 
-~~With the config i meant in either `hardware-configuration.nix` or `configuration.nix`, like how `nixos-generate-config` does generate.~~
+## Things done
 
-> , so I feel like rejecting it here would cause at least as much confusion.
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested, as applicable:
+  - No automated tests for `NixOS/xen` yet.
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+    - I added a release note under highlights. Let me know if this is too presumptuous. 
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-~~it its the same, i totally agree that it should not be rejected when passing as argument to the function.~~
+Closes #129780, closes #127404.
+---
 
-**edit:** okay i saw in the tests, that there is also a `*Platform.system = "<some system>";`, so i assume that it can both be used :slightly_smiling_face: Might have been better from my side to fully check the diff first and not stop after the markdown document.  So i guess the point is clear and fine for me
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324911
+base-commit: a6f26992066b2f30094a7fe46e1999ebc318ab3d

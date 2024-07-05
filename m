@@ -1,21 +1,35 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] php84: init at 8.4.0alpha1
-Date: Fri, 05 Jul 2024 21:59:57 +0000
-Message-ID: <324831.c2211455185@nixpkgs.nixlore.dev>
-In-Reply-To: <324831@nixpkgs.nixlore.dev>
-References: <324831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.gitlab: init at 0.1.8
+Date: Fri, 05 Jul 2024 22:02:02 +0000
+Message-ID: <324790.rc1667182343@nixpkgs.nixlore.dev>
+In-Reply-To: <324790.patch.c1ee3e7ed5ea@nixpkgs.nixlore.dev>
+References: <324790@nixpkgs.nixlore.dev> <324790.patch.c1ee3e7ed5ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324831#issuecomment-2211455185
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324790#discussion_r1667182343
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't really understand the blackfire fix attempt: it seems to be mixed with reformatting making a review kinda hard.
+> diff --git a/pkgs/development/ocaml-modules/gitlab/default.nix b/pkgs/development/ocaml-modules/gitlab/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    atdgen
+> +    yojson
+> +    iso8601
+> +  ];
+> +
+> +  doCheck = true;
+> +
+> +  meta = with lib; {
 
-I removed the fix, check again now ;)
+1. Changelog is missing:
 
-> Btw what are your plans for backport? 8.2/8.3 only I guess?
+> changelog = "https://github.com/tmcgilchrist/ocaml-gitlab/releases/tag/${version}";
 
-I guess yes.
+---
+
+2. Nested `with` is discouraged. (Nested means more than one.)
+
+![image](https://github.com/NixOS/nixpkgs/assets/5861043/e27fc795-2810-447e-9ee9-768f0621b5e4)

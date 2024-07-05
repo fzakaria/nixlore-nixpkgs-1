@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] nixos/fcgiwrap: refactor to fix permissions
-Date: Fri, 05 Jul 2024 11:39:16 +0000
-Message-ID: <318599.c2210722270@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jul 2024 12:25:21 +0000
+Message-ID: <318599.c2210786659@nixpkgs.nixlore.dev>
 In-Reply-To: <318599@nixpkgs.nixlore.dev>
 References: <318599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318599#issuecomment-2210722270
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318599#issuecomment-2210786659
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+On a way forward: I do see value in making fcgiwrap multi-instance, so I wouldn't like to have to outright revert all of this.
 
-https://discourse.nixos.org/t/can-we-please-stop-breaking-stuff-willy-nilly/48496/1
+How about we introduce the multi-instance options as maybe `services.fcgiwraps.<name>` and deprecate `services.fcgiwrap`, forwarding it to `services.fcgiwraps.default`?

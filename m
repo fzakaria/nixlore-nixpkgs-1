@@ -1,48 +1,83 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] macs2: refactor
-Date: Fri, 05 Jul 2024 04:06:02 +0000
-Message-ID: <324719.patch.d80d5059c152@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] python312Packages.pyro-ppl: refactor
+Date: Fri, 05 Jul 2024 04:06:03 +0000
+Message-ID: <324719.patch.bff21cdb276e@nixpkgs.nixlore.dev>
 In-Reply-To: <324719@nixpkgs.nixlore.dev>
 References: <324719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324719/commits/d80d5059c15282e0710644ec6483b058de7ff81c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324719/commits/bff21cdb276e109af3b114856d1bc21a09987ad4
 X-GitHub-Login: w3irdrobot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/biology/macs2/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ .../python-modules/pyro-ppl/default.nix       | 25 +++++++++++--------
+ 1 file changed, 14 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/science/biology/macs2/default.nix b/pkgs/applications/science/biology/macs2/default.nix
-index 9061454f510d..153f85535f94 100644
---- a/pkgs/applications/science/biology/macs2/default.nix
-+++ b/pkgs/applications/science/biology/macs2/default.nix
-@@ -5,7 +5,7 @@
- python311.pkgs.buildPythonPackage rec {
-   pname = "macs2";
-   version = "2.2.9.1";
--  format = "pyproject";
-+  pyproject = true;
+diff --git a/pkgs/development/python-modules/pyro-ppl/default.nix b/pkgs/development/python-modules/pyro-ppl/default.nix
+index ca8ef85186c4..94d2c640d97e 100644
+--- a/pkgs/development/python-modules/pyro-ppl/default.nix
++++ b/pkgs/development/python-modules/pyro-ppl/default.nix
+@@ -3,18 +3,20 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   graphviz,
+-  jupyter,
++  ipywidgets,
+   matplotlib,
+-  networkx,
++  notebook,
++  numpy,
+   opt-einsum,
+   pandas,
+   pillow,
+   pyro-api,
+   pythonOlder,
+-  torch,
+   scikit-learn,
++  scipy,
+   seaborn,
+   setuptools,
++  torch,
+   torchvision,
+   tqdm,
+   wget,
+@@ -34,27 +36,28 @@ buildPythonPackage rec {
+     hash = "sha256-Dvbl/80EGoGWGhWYVIf/xjovUJG1+3WtpMH+lx1oB2E=";
+   };
  
-   src = fetchPypi {
-     pname = lib.toUpper pname;
-@@ -22,14 +22,13 @@ python311.pkgs.buildPythonPackage rec {
-     })
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
++    numpy
++    opt-einsum
+     pyro-api
+     torch
+-    networkx
+-    opt-einsum
+     tqdm
    ];
  
--  nativeBuildInputs = with python311.pkgs; [
-+  build-system = with python311.pkgs; [
-     cython_0
-     numpy
-     setuptools
--    wheel
-   ];
- 
--  propagatedBuildInputs = with python311.pkgs; [
-+  dependencies = with python311.pkgs; [
-     numpy
-   ];
- 
+-  passthru.optional-dependencies = {
++  optional-dependencies = {
+     extras = [
++      notebook
++      ipywidgets
+       graphviz
+-      jupyter
+-      # lap
+       matplotlib
++      torchvision
+       pandas
+       pillow
+       scikit-learn
+       seaborn
+-      torchvision
++      scipy
+       # visdom
+       wget
+     ];

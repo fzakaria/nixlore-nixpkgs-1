@@ -1,249 +1,51 @@
-From: "Martin Wimpress" <martin@wimpress.org>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] wavebox: format with nixfmt-rfc-style
-Date: Fri, 05 Jul 2024 13:42:31 +0000
-Message-ID: <324822.patch.f6e2d3bece3d@nixpkgs.nixlore.dev>
-In-Reply-To: <324822@nixpkgs.nixlore.dev>
-References: <324822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruff: 0.5.0 -> 0.5.1
+Date: Fri, 05 Jul 2024 13:47:08 +0000
+Message-ID: <324823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324822/commits/f6e2d3bece3d5aac4c57512289253f216f25067f
-X-GitHub-Login: flexiondotorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324823
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/wavebox/default.nix    | 211 +++++++++++++-----
- 1 file changed, 156 insertions(+), 55 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/instant-messengers/wavebox/default.nix b/pkgs/applications/networking/instant-messengers/wavebox/default.nix
-index 828c80747849..eb4a9de8425d 100644
---- a/pkgs/applications/networking/instant-messengers/wavebox/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/wavebox/default.nix
-@@ -1,62 +1,160 @@
--{ lib, stdenv, patchelf, makeWrapper, fetchurl, writeScript
--
--# Libraries
--, glib, fontconfig, freetype, pango, cairo, libX11, libXi, atk, nss, nspr
--, libXcursor, libXext, libXfixes, libXrender, libXScrnSaver, libXcomposite, libxcb
--, alsa-lib, libXdamage, libXtst, libXrandr, libxshmfence, expat, cups
--, dbus, gtk3, gtk4, gdk-pixbuf, gcc-unwrapped, at-spi2-atk, at-spi2-core
--, libkrb5, libdrm, libglvnd, mesa
--, libxkbcommon, pipewire, wayland
--
--, coreutils
--
--# command line arguments which are always set e.g "--disable-gpu"
--, commandLineArgs ? ""
--
--, systemd
--
--# Loaded at runtime.
--, libexif, pciutils
--
--, liberation_ttf, curl, util-linux, xdg-utils, wget
--, flac, harfbuzz, icu, libpng, libopus, snappy, speechd
--, bzip2, libcap
--
--# Necessary for USB audio devices.
--, pulseSupport ? true, libpulseaudio
--
--, gsettings-desktop-schemas
--
--# Allow video acceleration via VA-API to be disabled on systems where is doesn't
--# work reliably (--enable-features=VaapiVideoDecoder)
--, libvaSupport ? true, libva
--
--# For Vulkan support (--enable-features=Vulkan)
--, addDriverRunpath
-+{
-+  lib,
-+  stdenv,
-+  patchelf,
-+  makeWrapper,
-+  fetchurl,
-+  writeScript,
-+
-+  # Libraries
-+  glib,
-+  fontconfig,
-+  freetype,
-+  pango,
-+  cairo,
-+  libX11,
-+  libXi,
-+  atk,
-+  nss,
-+  nspr,
-+  libXcursor,
-+  libXext,
-+  libXfixes,
-+  libXrender,
-+  libXScrnSaver,
-+  libXcomposite,
-+  libxcb,
-+  alsa-lib,
-+  libXdamage,
-+  libXtst,
-+  libXrandr,
-+  libxshmfence,
-+  expat,
-+  cups,
-+  dbus,
-+  gtk3,
-+  gtk4,
-+  gdk-pixbuf,
-+  gcc-unwrapped,
-+  at-spi2-atk,
-+  at-spi2-core,
-+  libkrb5,
-+  libdrm,
-+  libglvnd,
-+  mesa,
-+  libxkbcommon,
-+  pipewire,
-+  wayland,
-+
-+  coreutils,
-+
-+  # command line arguments which are always set e.g "--disable-gpu"
-+  commandLineArgs ? "",
-+
-+  systemd,
-+
-+  # Loaded at runtime.
-+  libexif,
-+  pciutils,
-+
-+  liberation_ttf,
-+  curl,
-+  util-linux,
-+  xdg-utils,
-+  wget,
-+  flac,
-+  harfbuzz,
-+  icu,
-+  libpng,
-+  libopus,
-+  snappy,
-+  speechd,
-+  bzip2,
-+  libcap,
-+
-+  # Necessary for USB audio devices.
-+  pulseSupport ? true,
-+  libpulseaudio,
-+
-+  gsettings-desktop-schemas,
-+
-+  # Allow video acceleration via VA-API to be disabled on systems where is doesn't
-+  # work reliably (--enable-features=VaapiVideoDecoder)
-+  libvaSupport ? true,
-+  libva,
-+
-+  # For Vulkan support (--enable-features=Vulkan)
-+  addDriverRunpath,
- }:
- 
- let
--  opusWithCustomModes = libopus.override {
--    withCustomModes = true;
--  };
--
--  deps = [
--    glib fontconfig freetype pango cairo libX11 libXi atk nss nspr
--    libXcursor libXext libXfixes libXrender libXScrnSaver libXcomposite libxcb
--    alsa-lib libXdamage libXtst libXrandr libxshmfence expat cups
--    dbus gdk-pixbuf gcc-unwrapped.lib
--    systemd
--    libexif pciutils
--    liberation_ttf curl util-linux wget
--    flac harfbuzz icu libpng opusWithCustomModes snappy speechd
--    bzip2 libcap at-spi2-atk at-spi2-core
--    libkrb5 libdrm libglvnd mesa coreutils
--    libxkbcommon pipewire wayland
--  ] ++ lib.optional pulseSupport libpulseaudio
-+  opusWithCustomModes = libopus.override { withCustomModes = true; };
-+
-+  deps =
-+    [
-+      glib
-+      fontconfig
-+      freetype
-+      pango
-+      cairo
-+      libX11
-+      libXi
-+      atk
-+      nss
-+      nspr
-+      libXcursor
-+      libXext
-+      libXfixes
-+      libXrender
-+      libXScrnSaver
-+      libXcomposite
-+      libxcb
-+      alsa-lib
-+      libXdamage
-+      libXtst
-+      libXrandr
-+      libxshmfence
-+      expat
-+      cups
-+      dbus
-+      gdk-pixbuf
-+      gcc-unwrapped.lib
-+      systemd
-+      libexif
-+      pciutils
-+      liberation_ttf
-+      curl
-+      util-linux
-+      wget
-+      flac
-+      harfbuzz
-+      icu
-+      libpng
-+      opusWithCustomModes
-+      snappy
-+      speechd
-+      bzip2
-+      libcap
-+      at-spi2-atk
-+      at-spi2-core
-+      libkrb5
-+      libdrm
-+      libglvnd
-+      mesa
-+      coreutils
-+      libxkbcommon
-+      pipewire
-+      wayland
-+    ]
-+    ++ lib.optional pulseSupport libpulseaudio
-     ++ lib.optional libvaSupport libva
--    ++ [ gtk3 gtk4 ];
-+    ++ [
-+      gtk3
-+      gtk4
-+    ];
- 
--in stdenv.mkDerivation (finalAttrs: {
-+in
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "wavebox";
-   version = "10.127.10-2";
- 
-@@ -65,7 +163,10 @@ in stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-x095V2UhRJfPmmG+4/i7I9AnCU4WVrw0b71nEu73uew=";
-   };
- 
--  nativeBuildInputs = [ patchelf makeWrapper ];
-+  nativeBuildInputs = [
-+    patchelf
-+    makeWrapper
-+  ];
-   buildInputs = [
-     gsettings-desktop-schemas # needed for GSETTINGS_SCHEMAS_PATH
-     glib
+Diff: https://github.com/astral-sh/ruff/compare/refs/tags/0.5.0...0.5.1
+
+Changelog: https://github.com/astral-sh/ruff/releases/tag/0.5.1
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324823
+base-commit: 1f86d2ae2cb15b411e11ff1e4638beb079b7190d

@@ -1,201 +1,93 @@
-From: "K900" <me@0upti.me>
+From: "Pavel Sobolev" <contact@paveloom.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] chromedriver: build from source where possible
-Date: Fri, 05 Jul 2024 20:15:21 +0000
-Message-ID: <324894.patch.4919b62fde5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.undetected-chromedriver: init at 3.5.5
+Date: Fri, 05 Jul 2024 20:15:22 +0000
+Message-ID: <324894.patch.859f3466f867@nixpkgs.nixlore.dev>
 In-Reply-To: <324894@nixpkgs.nixlore.dev>
 References: <324894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324894/commits/4919b62fde5fbeb9a5bc518d0edb813616f5b12e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324894/commits/859f3466f86783158dffbdc35d4a9b5cf4af2212
 X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/selenium/chromedriver/binary.nix    | 64 +++++++++++++++++
- .../tools/selenium/chromedriver/default.nix   | 68 ++-----------------
- .../tools/selenium/chromedriver/source.nix    | 30 ++++++++
- 3 files changed, 98 insertions(+), 64 deletions(-)
- create mode 100644 pkgs/development/tools/selenium/chromedriver/binary.nix
- create mode 100644 pkgs/development/tools/selenium/chromedriver/source.nix
+ .../undetected-chromedriver/default.nix       | 54 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/undetected-chromedriver/default.nix
 
-diff --git a/pkgs/development/tools/selenium/chromedriver/binary.nix b/pkgs/development/tools/selenium/chromedriver/binary.nix
+diff --git a/pkgs/development/python-modules/undetected-chromedriver/default.nix b/pkgs/development/python-modules/undetected-chromedriver/default.nix
 new file mode 100644
-index 000000000000..d58dc30e5b15
+index 000000000000..bcb349bfe36d
 --- /dev/null
-+++ b/pkgs/development/tools/selenium/chromedriver/binary.nix
-@@ -0,0 +1,64 @@
-+{ lib, stdenv, fetchurl, autoPatchelfHook
-+, glib, nspr, nss, libxcb
-+, testers, chromedriver
++++ b/pkgs/development/python-modules/undetected-chromedriver/default.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  setuptools,
++
++  looseversion,
++  requests,
++  selenium,
++  websockets,
 +}:
 +
-+let
-+  upstream-info = (import ../../../../applications/networking/browsers/chromium/upstream-info.nix).stable.chromedriver;
-+  allSpecs = {
-+    x86_64-linux = {
-+      system = "linux64";
-+      hash = upstream-info.hash_linux;
-+    };
++buildPythonPackage {
++  pname = "undetected-chromedriver";
++  version = "3.5.5";
++  pyproject = true;
 +
-+    x86_64-darwin = {
-+      system = "mac-x64";
-+      hash = upstream-info.hash_darwin;
-+    };
-+
-+    aarch64-darwin = {
-+      system = "mac-arm64";
-+      hash = upstream-info.hash_darwin_aarch64;
-+    };
++  src = fetchFromGitHub {
++    owner = "ultrafunkamsterdam";
++    repo = "undetected-chromedriver";
++    # Upstream uses the summaries of commits for specifying versions
++    rev = "0aa5fbe252370b4cb2b95526add445392cad27ba";
++    hash = "sha256-Qe+GrsUPnhjJMDgjdUCloapjj0ggFlm/Dr42WLcmb1o=";
 +  };
 +
-+  spec = allSpecs.${stdenv.hostPlatform.system}
-+    or (throw "missing chromedriver binary for ${stdenv.hostPlatform.system}");
-+in stdenv.mkDerivation rec {
-+  pname = "chromedriver";
-+  version = upstream-info.version;
++  build-system = [ setuptools ];
 +
-+  src = fetchurl {
-+    url = "https://storage.googleapis.com/chrome-for-testing-public/${version}/${spec.system}/chromedriver-${spec.system}.zip";
-+    hash = spec.hash;
-+  };
-+
-+  nativeBuildInputs = [ autoPatchelfHook ];
-+  buildInputs = lib.optionals (!stdenv.isDarwin) [
-+    glib nspr nss libxcb
++  dependencies = [
++    looseversion
++    requests
++    selenium
++    websockets
 +  ];
 +
-+  installPhase = ''
-+    install -m555 -D "chromedriver" $out/bin/chromedriver
-+  '';
++  # No tests
++  doCheck = false;
 +
-+  passthru.tests.version = testers.testVersion { package = chromedriver; };
++  pythonImportsCheck = [ "undetected_chromedriver" ];
++
++  postPatch = ''
++    substituteInPlace undetected_chromedriver/patcher.py \
++      --replace-fail \
++        "from distutils.version import LooseVersion" \
++        "from looseversion import LooseVersion"
++  '';
 +
 +  meta = with lib; {
-+    homepage = "https://chromedriver.chromium.org/";
-+    description = "WebDriver server for running Selenium tests on Chrome";
-+    longDescription = ''
-+      WebDriver is an open source tool for automated testing of webapps across
-+      many browsers. It provides capabilities for navigating to web pages, user
-+      input, JavaScript execution, and more. ChromeDriver is a standalone
-+      server that implements the W3C WebDriver standard.
-+    '';
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ goibhniu primeos ];
-+    # Note from primeos: By updating Chromium I also update Google Chrome and
-+    # ChromeDriver.
-+    platforms = attrNames allSpecs;
-+    mainProgram = "chromedriver";
++    description = "Python library for the custom Selenium ChromeDriver that passes all bot mitigation systems";
++    homepage = "https://github.com/ultrafunkamsterdam/undetected-chromedriver";
++    license = licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ paveloom ];
 +  };
 +}
-diff --git a/pkgs/development/tools/selenium/chromedriver/default.nix b/pkgs/development/tools/selenium/chromedriver/default.nix
-index 1f9590ee5d1b..4d62e7b8692d 100644
---- a/pkgs/development/tools/selenium/chromedriver/default.nix
-+++ b/pkgs/development/tools/selenium/chromedriver/default.nix
-@@ -1,64 +1,4 @@
--{ lib, stdenv, fetchurl, unzip, autoPatchelfHook
--, glib, nspr, nss, libxcb
--, testers, chromedriver
--}:
--
--let
--  upstream-info = (import ../../../../applications/networking/browsers/chromium/upstream-info.nix).stable.chromedriver;
--  allSpecs = {
--    x86_64-linux = {
--      system = "linux64";
--      hash = upstream-info.hash_linux;
--    };
--
--    x86_64-darwin = {
--      system = "mac-x64";
--      hash = upstream-info.hash_darwin;
--    };
--
--    aarch64-darwin = {
--      system = "mac-arm64";
--      hash = upstream-info.hash_darwin_aarch64;
--    };
--  };
--
--  spec = allSpecs.${stdenv.hostPlatform.system}
--    or (throw "missing chromedriver binary for ${stdenv.hostPlatform.system}");
--in stdenv.mkDerivation rec {
--  pname = "chromedriver";
--  version = upstream-info.version;
--
--  src = fetchurl {
--    url = "https://storage.googleapis.com/chrome-for-testing-public/${version}/${spec.system}/chromedriver-${spec.system}.zip";
--    hash = spec.hash;
--  };
--
--  nativeBuildInputs = [ unzip autoPatchelfHook ];
--  buildInputs = lib.optionals (!stdenv.isDarwin) [
--    glib nspr nss libxcb
--  ];
--
--  installPhase = ''
--    install -m555 -D "chromedriver" $out/bin/chromedriver
--  '';
--
--  passthru.tests.version = testers.testVersion { package = chromedriver; };
--
--  meta = with lib; {
--    homepage = "https://chromedriver.chromium.org/";
--    description = "WebDriver server for running Selenium tests on Chrome";
--    longDescription = ''
--      WebDriver is an open source tool for automated testing of webapps across
--      many browsers. It provides capabilities for navigating to web pages, user
--      input, JavaScript execution, and more. ChromeDriver is a standalone
--      server that implements the W3C WebDriver standard.
--    '';
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ goibhniu primeos ];
--    # Note from primeos: By updating Chromium I also update Google Chrome and
--    # ChromeDriver.
--    platforms = attrNames allSpecs;
--    mainProgram = "chromedriver";
--  };
--}
-+{ lib, stdenv, chromium, callPackage }:
-+if lib.meta.availableOn stdenv.hostPlatform chromium
-+  then callPackage ./source.nix {}
-+  else callPackage ./binary.nix {}
-diff --git a/pkgs/development/tools/selenium/chromedriver/source.nix b/pkgs/development/tools/selenium/chromedriver/source.nix
-new file mode 100644
-index 000000000000..fcb22c406644
---- /dev/null
-+++ b/pkgs/development/tools/selenium/chromedriver/source.nix
-@@ -0,0 +1,30 @@
-+{ chromium, testers, chromedriver }:
-+chromium.mkDerivation (_: {
-+  name = "chromedriver";
-+  packageName = "chromedriver";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b31e805460b6..c0342015c5ae 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16738,6 +16738,8 @@ self: super: with self; {
+ 
+   undefined = callPackage ../development/python-modules/undefined { };
+ 
++  undetected-chromedriver = callPackage ../development/python-modules/undetected-chromedriver { };
 +
-+  # Build the unstripped target, because stripping in Chromium relies on a prebuilt strip binary
-+  # that doesn't run on NixOS, and we will strip everything ourselves later anyway.
-+  buildTargets = [ "chromedriver.unstripped" ];
-+
-+  installPhase = ''
-+    install -Dm555 $buildPath/chromedriver.unstripped $out/bin/chromedriver
-+  '';
-+
-+  # Kill existing postFixup that tries to patchelf things
-+  postFixup = null;
-+
-+  passthru.tests.version = testers.testVersion { package = chromedriver; };
-+
-+  meta = chromium.meta // {
-+    homepage = "https://chromedriver.chromium.org/";
-+    description = "WebDriver server for running Selenium tests on Chrome";
-+    longDescription = ''
-+      WebDriver is an open source tool for automated testing of webapps across
-+      many browsers. It provides capabilities for navigating to web pages, user
-+      input, JavaScript execution, and more. ChromeDriver is a standalone
-+      server that implements the W3C WebDriver standard.
-+    '';
-+    mainProgram = "chromedriver";
-+  };
-+})
+   unearth = callPackage ../development/python-modules/unearth { };
+ 
+   unicodecsv = callPackage ../development/python-modules/unicodecsv { };

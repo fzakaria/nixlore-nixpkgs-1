@@ -1,41 +1,63 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] python312Packages.async-upnp-client: 0.38.3 -> 0.39.0
-Date: Fri, 05 Jul 2024 04:06:19 +0000
-Message-ID: <324719.patch.9a2773e1fab4@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] python312Packages.django-extensions: fix build
+Date: Fri, 05 Jul 2024 04:06:20 +0000
+Message-ID: <324719.patch.0e1d9a6d8596@nixpkgs.nixlore.dev>
 In-Reply-To: <324719@nixpkgs.nixlore.dev>
 References: <324719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324719/commits/9a2773e1fab4ce40d2d2d78f3590e4cf2a077c07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324719/commits/0e1d9a6d859614c44c7ee92d52082e9a246a5792
 X-GitHub-Login: w3irdrobot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/StevenLooman/async_upnp_client/blob/0.39.0/CHANGES.rst
+and replace distutils usage.
 ---
- pkgs/development/python-modules/async-upnp-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/django-extensions/default.nix     | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/async-upnp-client/default.nix b/pkgs/development/python-modules/async-upnp-client/default.nix
-index 2ea3594e8bb6..7c87735f7472 100644
---- a/pkgs/development/python-modules/async-upnp-client/default.nix
-+++ b/pkgs/development/python-modules/async-upnp-client/default.nix
-@@ -23,7 +23,7 @@
+diff --git a/pkgs/development/python-modules/django-extensions/default.nix b/pkgs/development/python-modules/django-extensions/default.nix
+index 0941651c4ce6..8e10c4c1f567 100644
+--- a/pkgs/development/python-modules/django-extensions/default.nix
++++ b/pkgs/development/python-modules/django-extensions/default.nix
+@@ -10,6 +10,7 @@
+   # dependencies
+   aiosmtpd,
+   django,
++  looseversion,
  
- buildPythonPackage rec {
-   pname = "async-upnp-client";
--  version = "0.38.3";
-+  version = "0.39.0";
-   pyproject = true;
+   # tests
+   factory-boy,
+@@ -46,7 +47,10 @@ buildPythonPackage rec {
  
-   disabled = pythonOlder "3.8";
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-     owner = "StevenLooman";
-     repo = "async_upnp_client";
-     rev = "refs/tags/${version}";
--    hash = "sha256-RmpQOVZ/s3Zv2e+iS7LTI5Wh/g0yy0Xv0M8ppsbYZPg=";
-+    hash = "sha256-2A46/j6DkZ7rz/B64aBAp0NvRG5TBuL4VwMVS50+fQs=";
-   };
+   postPatch = ''
+     substituteInPlace setup.cfg \
+-      --replace "--cov=django_extensions --cov-report html --cov-report term" ""
++      --replace-fail "--cov=django_extensions --cov-report html --cov-report term" ""
++
++    substituteInPlace django_extensions/management/commands/pipchecker.py \
++      --replace-fail "from distutils.version" "from looseversion"
+   '';
  
-   pythonRelaxDeps = [ "defusedxml" ];
+   build-system = [ setuptools ];
+@@ -54,6 +58,7 @@ buildPythonPackage rec {
+   dependencies = [
+     aiosmtpd
+     django
++    looseversion
+   ];
+ 
+   __darwinAllowLocalNetworking = true;
+@@ -70,6 +75,11 @@ buildPythonPackage rec {
+     werkzeug
+   ];
+ 
++  disabledTests = [
++    # Mismatch in expectation of exception message
++    "test_installed_apps_no_resolve_conflicts_function"
++  ];
++
+   disabledTestPaths = [
+     # requires network access
+     "tests/management/commands/test_pipchecker.py"

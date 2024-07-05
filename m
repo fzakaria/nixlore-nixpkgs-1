@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "kolaente" <kolaente@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dictd: treat SIGTERM exit status as success
-Date: Thu, 04 Jul 2024 18:02:04 +0000
-Message-ID: <323020.c2209415438@nixpkgs.nixlore.dev>
-In-Reply-To: <323020@nixpkgs.nixlore.dev>
-References: <323020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm_9: 9.3.0 -> 9.4.0
+Date: Fri, 05 Jul 2024 08:22:37 +0000
+Message-ID: <322753.r2160217152@nixpkgs.nixlore.dev>
+In-Reply-To: <322753@nixpkgs.nixlore.dev>
+References: <322753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323020#issuecomment-2209415438
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322753#pullrequestreview-2160217152
+X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #324626
+Approved.
+
+Reviewed-by: kolaente <kolaente@users.noreply.github.com>

@@ -1,40 +1,31 @@
 From: "Martin Wimpress" <martin@wimpress.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] wavebox: complete the removal of $appname variable
-Date: Fri, 05 Jul 2024 13:42:27 +0000
-Message-ID: <324822.patch.f5318fbd3b98@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] wavebox: use callPackage from all-packages.nix; wavebox is not a Qt5 app
+Date: Fri, 05 Jul 2024 13:42:28 +0000
+Message-ID: <324822.patch.2fb95500cd5b@nixpkgs.nixlore.dev>
 In-Reply-To: <324822@nixpkgs.nixlore.dev>
 References: <324822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324822/commits/f5318fbd3b98fc532cf1168a9f4b44b1b9afb858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324822/commits/2fb95500cd5b86d712c9361cfa02c0027e9f07f4
 X-GitHub-Login: flexiondotorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/instant-messengers/wavebox/default.nix     | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/wavebox/default.nix b/pkgs/applications/networking/instant-messengers/wavebox/default.nix
-index ff7a9dd914b6..d143664601b2 100644
---- a/pkgs/applications/networking/instant-messengers/wavebox/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/wavebox/default.nix
-@@ -89,13 +89,13 @@ in stdenv.mkDerivation (finalAttrs: {
-     cp -a usr/share/* $out/share
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ee98649d944a..6959145f5883 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33721,7 +33721,7 @@ with pkgs;
  
+   viber = callPackage ../applications/networking/instant-messengers/viber { };
  
--    substituteInPlace $out/share/wavebox.io/$appname/$appname-launcher \
-+    substituteInPlace $out/share/wavebox.io/wavebox/wavebox-launcher \
-       --replace-fail 'CHROME_WRAPPER' 'WRAPPER'
--    substituteInPlace $out/share/applications/$appname.desktop \
-+    substituteInPlace $out/share/applications/wavebox.desktop \
-       --replace-fail /opt/wavebox.io/wavebox/wavebox-launcher $exe
--    substituteInPlace $out/share/menu/$appname.menu \
-+    substituteInPlace $out/share/menu/wavebox.menu \
-       --replace-fail /opt $out/share \
--      --replace-fail $out/share/wavebox.io/$appname/$appname $exe
-+      --replace-fail $out/share/wavebox.io/wavebox/wavebox $exe
+-  wavebox = libsForQt5.callPackage ../applications/networking/instant-messengers/wavebox { };
++  wavebox = callPackage ../applications/networking/instant-messengers/wavebox { };
  
-     for icon_file in $out/share/wavebox.io/wavebox/product_logo_[0-9]*.png; do
-       num_and_suffix="''${icon_file##*logo_}"
+   sonic-pi = libsForQt5.callPackage ../applications/audio/sonic-pi { };
+ 

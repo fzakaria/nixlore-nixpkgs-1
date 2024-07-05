@@ -1,15 +1,22 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: hydrasect
-Date: Fri, 05 Jul 2024 13:36:39 +0000
-Message-ID: <323985.closed.1720186599@nixpkgs.nixlore.dev>
-In-Reply-To: <323985@nixpkgs.nixlore.dev>
-References: <323985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.2.15 -> 0.2.21
+Date: Fri, 05 Jul 2024 14:02:36 +0000
+Message-ID: <323861.c2210937740@nixpkgs.nixlore.dev>
+In-Reply-To: <323861@nixpkgs.nixlore.dev>
+References: <323861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323985
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323861#issuecomment-2210937740
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Result of `nixpkgs-review pr 323861` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- uv (python311Packages.uv)
+- uv.dist (python311Packages.uv.dist)
+- python312Packages.uv
+- python312Packages.uv.dist

@@ -1,48 +1,63 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] python312Packages.watchfiles: 0.21.0 -> 0.22.0
-Date: Fri, 05 Jul 2024 04:06:37 +0000
-Message-ID: <324719.patch.b44a77713e0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python311Packages.wasmer: 1.1.0 -> 1.2.0
+Date: Fri, 05 Jul 2024 04:06:38 +0000
+Message-ID: <324719.patch.45a250563792@nixpkgs.nixlore.dev>
 In-Reply-To: <324719@nixpkgs.nixlore.dev>
 References: <324719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324719/commits/b44a77713e0e60593c1255dc212b7325dd836bea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324719/commits/45a250563792176d420a9ff06453dcad4f9036e5
 X-GitHub-Login: w3irdrobot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/samuelcolvin/watchfiles/compare/refs/tags/v0.21.0...v0.22.0
+https://github.com/wasmerio/wasmer-python/compare/1.1.0...1.2.0
 ---
- pkgs/development/python-modules/watchfiles/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/wasmer/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/watchfiles/default.nix b/pkgs/development/python-modules/watchfiles/default.nix
-index 751a2886f472..22cd171afae5 100644
---- a/pkgs/development/python-modules/watchfiles/default.nix
-+++ b/pkgs/development/python-modules/watchfiles/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/development/python-modules/wasmer/default.nix b/pkgs/development/python-modules/wasmer/default.nix
+index e3a419589913..8408780ef637 100644
+--- a/pkgs/development/python-modules/wasmer/default.nix
++++ b/pkgs/development/python-modules/wasmer/default.nix
+@@ -25,7 +25,7 @@ let
+     }:
+     buildPythonPackage rec {
+       inherit pname;
+-      version = "1.1.1";
++      version = "1.2.0";
+       format = "pyproject";
  
- buildPythonPackage rec {
-   pname = "watchfiles";
--  version = "0.21.0";
-+  version = "0.22.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -27,13 +27,13 @@ buildPythonPackage rec {
-     owner = "samuelcolvin";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-/qNgkPF5N8jzSV3M0YFWvQngZ4Hf4WM/GBS1LtgFbWM=";
-+    hash = "sha256-TtRSRgtMOqsnhdvsic3lg33xlA+r/DcYHlzewSOu/44=";
+       outputs = [ "out" ] ++ lib.optional (pname == "wasmer") "testsout";
+@@ -87,19 +87,19 @@ in
+   wasmer = common {
+     pname = "wasmer";
+     buildAndTestSubdir = "packages/api";
+-    cargoHash = "sha256-vpbwU1HrIQmQkce9SK8UOHrX5tOLv/XKsfJHteqOteA=";
++    cargoHash = "sha256-HKbVss6jGFdnCgXV3UYf6RxtmQM3+tq3cHfOSKw5JnY=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-sqHTW1+E7Fp33KW6IYlNa77AYc2iCfaSoBRXzrhEKr8=";
-+    hash = "sha256-n9yN/VRNQWCxh+BoliIMkKqJC51inpB9DQ9WtqR4oA0=";
+   wasmer-compiler-cranelift = common {
+     pname = "wasmer-compiler-cranelift";
+     buildAndTestSubdir = "packages/compiler-cranelift";
+-    cargoHash = "sha256-nv4cr52mUIuR3LWRT3eXU5b2LORwuN4iMbLX1efzovI=";
++    cargoHash = "sha256-BTBkoTluK7IVS+TpbQnMjn2Wvwhfxv1ev5PZWS/kW0w=";
    };
  
-   buildInputs = lib.optionals stdenv.isDarwin [
+   wasmer-compiler-llvm = common {
+     pname = "wasmer-compiler-llvm";
+     buildAndTestSubdir = "packages/compiler-llvm";
+-    cargoHash = "sha256-FA/xXlPaK8NxZIw7MCm9Fyesgu72Dsxhmb5xzOIINhE=";
++    cargoHash = "sha256-AfLp4RLfnJ3R1Wg+RCJRmYr7748LQtl1W+ttTgIMls4=";
+     extraNativeBuildInputs = [ llvm_14 ];
+     extraBuildInputs = [
+       libffi
+@@ -112,6 +112,6 @@ in
+   wasmer-compiler-singlepass = common {
+     pname = "wasmer-compiler-singlepass";
+     buildAndTestSubdir = "packages/compiler-singlepass";
+-    cargoHash = "sha256-yew7cB/7RLjW55jZmHFfIvaErgZ6XVxL1ucGGX2Cx18=";
++    cargoHash = "sha256-4DoeKRjS/2ijpUva0p/AE3qoIyt8CvCjkPWFPyLH6gs=";
+   };
+ }

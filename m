@@ -1,244 +1,72 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] nixosTests.docker-tools-nix-shell: Extract
-Date: Fri, 05 Jul 2024 11:16:53 +0000
-Message-ID: <324789.patch.6881d9b18119@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] build-support/docker/default.nix: Refer to docs and tests
+Date: Fri, 05 Jul 2024 11:16:54 +0000
+Message-ID: <324789.patch.412601690e7f@nixpkgs.nixlore.dev>
 In-Reply-To: <324789@nixpkgs.nixlore.dev>
 References: <324789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324789/commits/6881d9b181198418cff2c9052082f5cc17ab0819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324789/commits/412601690e7f696f2037e5dfa6b654780799fa99
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These tests should run as part of the `tests.devShellTools` suite,
-and they're a significant portion of the general docker tools test
-duration.
+This removes redundant inline docs, because
+- users should consult the better docs in the manual,
+- contributors should add to the manual, not the inline comments
 ---
- nixos/tests/all-tests.nix                     |  1 +
- nixos/tests/docker-tools-nix-shell.nix        | 90 +++++++++++++++++++
- nixos/tests/docker-tools.nix                  | 66 --------------
- .../dev-shell-tools/tests/default.nix         | 10 ++-
- 4 files changed, 99 insertions(+), 68 deletions(-)
- create mode 100644 nixos/tests/docker-tools-nix-shell.nix
+ pkgs/build-support/docker/default.nix | 32 +++++++++++----------------
+ 1 file changed, 13 insertions(+), 19 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 96cc6215118c..e7d6b7a6290d 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -264,6 +264,7 @@ in {
-   docker-rootless = handleTestOn ["aarch64-linux" "x86_64-linux"] ./docker-rootless.nix {};
-   docker-registry = handleTest ./docker-registry.nix {};
-   docker-tools = handleTestOn ["x86_64-linux"] ./docker-tools.nix {};
-+  docker-tools-nix-shell = runTestOn ["x86_64-linux"] ./docker-tools-nix-shell.nix;
-   docker-tools-cross = handleTestOn ["x86_64-linux" "aarch64-linux"] ./docker-tools-cross.nix {};
-   docker-tools-overlay = handleTestOn ["x86_64-linux"] ./docker-tools-overlay.nix {};
-   documize = handleTest ./documize.nix {};
-diff --git a/nixos/tests/docker-tools-nix-shell.nix b/nixos/tests/docker-tools-nix-shell.nix
-new file mode 100644
-index 000000000000..2472cd80a9f0
---- /dev/null
-+++ b/nixos/tests/docker-tools-nix-shell.nix
-@@ -0,0 +1,90 @@
-+# nix-build -A nixosTests.docker-tools-nix-shell
-+{ config, lib, ... }:
-+let
-+  inherit (config.node.pkgs.dockerTools) examples;
-+in
-+{
-+  name = "docker-tools-nix-shell";
-+  meta = with lib.maintainers; {
-+    maintainers = [ infinisil roberth ];
-+  };
-+
-+  nodes = {
-+    docker = { ... }: {
-+      virtualisation = {
-+        diskSize = 3072;
-+        docker.enable = true;
-+      };
-+    };
-+  };
-+
-+  testScript = ''
-+    docker.wait_for_unit("sockets.target")
-+
-+    with subtest("buildImageWithNixDB: Has a nix database"):
-+        docker.succeed(
-+            "docker load --input='${examples.nix}'",
-+            "docker run --rm ${examples.nix.imageName} nix-store -q --references /bin/bash"
-+        )
-+
-+    with subtest("buildNixShellImage: Can build a basic derivation"):
-+        docker.succeed(
-+            "${examples.nix-shell-basic} | docker load",
-+            "docker run --rm nix-shell-basic bash -c 'buildDerivation && $out/bin/hello' | grep '^Hello, world!$'"
-+        )
-+
-+    with subtest("buildNixShellImage: Runs the shell hook"):
-+        docker.succeed(
-+            "${examples.nix-shell-hook} | docker load",
-+            "docker run --rm -it nix-shell-hook | grep 'This is the shell hook!'"
-+        )
-+
-+    with subtest("buildNixShellImage: Sources stdenv, making build inputs available"):
-+        docker.succeed(
-+            "${examples.nix-shell-inputs} | docker load",
-+            "docker run --rm -it nix-shell-inputs | grep 'Hello, world!'"
-+        )
-+
-+    with subtest("buildNixShellImage: passAsFile works"):
-+        docker.succeed(
-+            "${examples.nix-shell-pass-as-file} | docker load",
-+            "docker run --rm -it nix-shell-pass-as-file | grep 'this is a string'"
-+        )
-+
-+    with subtest("buildNixShellImage: run argument works"):
-+        docker.succeed(
-+            "${examples.nix-shell-run} | docker load",
-+            "docker run --rm -it nix-shell-run | grep 'This shell is not interactive'"
-+        )
-+
-+    with subtest("buildNixShellImage: command argument works"):
-+        docker.succeed(
-+            "${examples.nix-shell-command} | docker load",
-+            "docker run --rm -it nix-shell-command | grep 'This shell is interactive'"
-+        )
-+
-+    with subtest("buildNixShellImage: home directory is writable by default"):
-+        docker.succeed(
-+            "${examples.nix-shell-writable-home} | docker load",
-+            "docker run --rm -it nix-shell-writable-home"
-+        )
-+
-+    with subtest("buildNixShellImage: home directory can be made non-existent"):
-+        docker.succeed(
-+            "${examples.nix-shell-nonexistent-home} | docker load",
-+            "docker run --rm -it nix-shell-nonexistent-home"
-+        )
-+
-+    with subtest("buildNixShellImage: can build derivations"):
-+        docker.succeed(
-+            "${examples.nix-shell-build-derivation} | docker load",
-+            "docker run --rm -it nix-shell-build-derivation"
-+        )
-+
-+    with subtest("streamLayeredImage: with nix db"):
-+        docker.succeed(
-+            "${examples.nix-layered} | docker load",
-+            "docker run --rm ${examples.nix-layered.imageName} nix-store -q --references /bin/bash"
-+        )
-+  '';
-+}
-diff --git a/nixos/tests/docker-tools.nix b/nixos/tests/docker-tools.nix
-index 8c315ee731ea..eabd65da60e9 100644
---- a/nixos/tests/docker-tools.nix
-+++ b/nixos/tests/docker-tools.nix
-@@ -567,66 +567,6 @@ in {
-         docker.succeed("docker run --rm image-with-certs:latest test -r /etc/pki/tls/certs/ca-bundle.crt")
-         docker.succeed("docker image rm image-with-certs:latest")
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index efc5054be887..b06ed6149a18 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -1129,26 +1129,18 @@ rec {
+   );
  
--    with subtest("buildImageWithNixDB: Has a nix database"):
--        docker.succeed(
--            "docker load --input='${examples.nix}'",
--            "docker run --rm ${examples.nix.imageName} nix-store -q --references /bin/bash"
--        )
--
--    with subtest("buildNixShellImage: Can build a basic derivation"):
--        docker.succeed(
--            "${examples.nix-shell-basic} | docker load",
--            "docker run --rm nix-shell-basic bash -c 'buildDerivation && $out/bin/hello' | grep '^Hello, world!$'"
--        )
--
--    with subtest("buildNixShellImage: Runs the shell hook"):
--        docker.succeed(
--            "${examples.nix-shell-hook} | docker load",
--            "docker run --rm -it nix-shell-hook | grep 'This is the shell hook!'"
--        )
--
--    with subtest("buildNixShellImage: Sources stdenv, making build inputs available"):
--        docker.succeed(
--            "${examples.nix-shell-inputs} | docker load",
--            "docker run --rm -it nix-shell-inputs | grep 'Hello, world!'"
--        )
--
--    with subtest("buildNixShellImage: passAsFile works"):
--        docker.succeed(
--            "${examples.nix-shell-pass-as-file} | docker load",
--            "docker run --rm -it nix-shell-pass-as-file | grep 'this is a string'"
--        )
--
--    with subtest("buildNixShellImage: run argument works"):
--        docker.succeed(
--            "${examples.nix-shell-run} | docker load",
--            "docker run --rm -it nix-shell-run | grep 'This shell is not interactive'"
--        )
--
--    with subtest("buildNixShellImage: command argument works"):
--        docker.succeed(
--            "${examples.nix-shell-command} | docker load",
--            "docker run --rm -it nix-shell-command | grep 'This shell is interactive'"
--        )
--
--    with subtest("buildNixShellImage: home directory is writable by default"):
--        docker.succeed(
--            "${examples.nix-shell-writable-home} | docker load",
--            "docker run --rm -it nix-shell-writable-home"
--        )
--
--    with subtest("buildNixShellImage: home directory can be made non-existent"):
--        docker.succeed(
--            "${examples.nix-shell-nonexistent-home} | docker load",
--            "docker run --rm -it nix-shell-nonexistent-home"
--        )
--
--    with subtest("buildNixShellImage: can build derivations"):
--        docker.succeed(
--            "${examples.nix-shell-build-derivation} | docker load",
--            "docker run --rm -it nix-shell-build-derivation"
--        )
--
-     with subtest("streamLayeredImage: chown is persistent in fakeRootCommands"):
-         docker.succeed(
-             "${chownTestImage} | docker load",
-@@ -638,11 +578,5 @@ in {
-             "${nonRootTestImage} | docker load",
-             "docker run --rm ${chownTestImage.imageName} | diff /dev/stdin <(echo 12345:12345)"
-         )
--
--    with subtest("streamLayeredImage: with nix db"):
--        docker.succeed(
--            "${examples.nix-layered} | docker load",
--            "docker run --rm ${examples.nix-layered.imageName} nix-store -q --references /bin/bash"
--        )
-   '';
- })
-diff --git a/pkgs/build-support/dev-shell-tools/tests/default.nix b/pkgs/build-support/dev-shell-tools/tests/default.nix
-index 3f347bc4595a..7efe33c99d49 100644
---- a/pkgs/build-support/dev-shell-tools/tests/default.nix
-+++ b/pkgs/build-support/dev-shell-tools/tests/default.nix
-@@ -5,7 +5,8 @@
-   stdenv,
-   hello,
-   writeText,
--  runCommand, zlib,
-+  zlib,
-+  nixosTests,
- }:
- let
-   inherit (lib)
-@@ -15,7 +16,12 @@ let
-     mapAttrsToList
-     ;
- in
--{
-+lib.recurseIntoAttrs {
-+
-+  nixos = lib.recurseIntoAttrs {
-+    inherit (nixosTests) docker-tools-nix-shell;
-+  };
-+
-   # nix-build -A tests.devShellTools.valueToString
-   valueToString =
-     let inherit (devShellTools) valueToString; in
+   # This function streams a docker image that behaves like a nix-shell for a derivation
++  # Docs: doc/build-helpers/images/dockertools.section.md
++  # Tests: nixos/tests/docker-tools-nix-shell.nix
+   streamNixShellImage =
+-    { # The derivation whose environment this docker image should be based on
+-      drv
+-    , # Image Name
+-      name ? drv.name + "-env"
+-    , # Image tag, the Nix's output hash will be used if null
+-      tag ? null
+-    , # User id to run the container as. Defaults to 1000, because many
+-      # binaries don't like to be run as root
+-      uid ? 1000
+-    , # Group id to run the container as, see also uid
+-      gid ? 1000
+-    , # The home directory of the user
+-      homeDirectory ? "/build"
+-    , # The path to the bash binary to use as the shell. See `NIX_BUILD_SHELL` in `man nix-shell`
+-      shell ? bashInteractive + "/bin/bash"
+-    , # Run this command in the environment of the derivation, in an interactive shell. See `--command` in `man nix-shell`
+-      command ? null
+-    , # Same as `command`, but runs the command in a non-interactive shell instead. See `--run` in `man nix-shell`
+-      run ? null
++    { drv
++    , name ? drv.name + "-env"
++    , tag ? null
++    , uid ? 1000
++    , gid ? 1000
++    , homeDirectory ? "/build"
++    , shell ? bashInteractive + "/bin/bash"
++    , command ? null
++    , run ? null
+     }:
+       assert lib.assertMsg (! (drv.drvAttrs.__structuredAttrs or false))
+         "streamNixShellImage: Does not work with the derivation ${drv.name} because it uses __structuredAttrs";
+@@ -1284,6 +1276,8 @@ rec {
+       };
+ 
+   # Wrapper around streamNixShellImage to build an image from the result
++  # Docs: doc/build-helpers/images/dockertools.section.md
++  # Tests: nixos/tests/docker-tools-nix-shell.nix
+   buildNixShellImage = { drv, compressor ? "gz", ... }@args:
+     let
+       stream = streamNixShellImage (builtins.removeAttrs args ["compressor"]);

@@ -1,17 +1,28 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] surfer: init at v0.2.0
+Subject: Re: [PATCH 0/1] melonDS: darwin support
 Date: Fri, 05 Jul 2024 02:53:05 +0000
-Message-ID: <324637.rc1666179020@nixpkgs.nixlore.dev>
-In-Reply-To: <324637.patch.4929fa19e634@nixpkgs.nixlore.dev>
-References: <324637@nixpkgs.nixlore.dev> <324637.patch.4929fa19e634@nixpkgs.nixlore.dev>
+Message-ID: <324673.rc1666179026@nixpkgs.nixlore.dev>
+In-Reply-To: <324673.rc1666170628@nixpkgs.nixlore.dev>
+References: <324673@nixpkgs.nixlore.dev> <324673.rc1666170628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324637#discussion_r1666179020
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324673#discussion_r1666179026
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> diff --git a/pkgs/by-name/me/melonDS/package.nix b/pkgs/by-name/me/melonDS/package.nix
+> @@ -46,16 +48,26 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  ] ++ lib.optionals stdenv.isDarwin [
+> +    "--prefix DYLD_LIBRARY_PATH : ${lib.makeLibraryPath [ libpcap ]}"
+>    ];
+>  
+> +  installPhase = lib.optionalString stdenv.isDarwin ''
+> +    runHook preInstall
+> +    mkdir -p $out/Applications
+> +    cp -r melonDS.app $out/Applications/
 
-this should be split into a separate commit (prior to adding surfer itself)
+Does it make any difference? Garbage-collect and let it go.
+This is not as if we are dealing with embedded DS...

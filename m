@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/languagetool: add jvm options
-Date: Thu, 04 Jul 2024 21:55:44 +0000
-Message-ID: <276692.c2209593244@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jul 2024 06:16:21 +0000
+Message-ID: <276692.r2159997834@nixpkgs.nixlore.dev>
 In-Reply-To: <276692@nixpkgs.nixlore.dev>
 References: <276692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276692#issuecomment-2209593244
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276692#pullrequestreview-2159997834
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4193
+Reviewed-by: fedeinthemix <fedeinthemix@users.noreply.github.com>

@@ -1,17 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] piv-agent: 0.21.1 -> 0.21.2
-Date: Fri, 05 Jul 2024 19:56:11 +0000
-Message-ID: <324860.r2161191643@nixpkgs.nixlore.dev>
-In-Reply-To: <324860@nixpkgs.nixlore.dev>
-References: <324860@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] CODEOWNERS: remove samueldr
+Date: Fri, 05 Jul 2024 19:56:27 +0000
+Message-ID: <324887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324860#pullrequestreview-2161191643
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324887
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #323228.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324887
+base-commit: 2c3e2b6d9f9ffcbe991258ccd8b68f9859e0a9ba

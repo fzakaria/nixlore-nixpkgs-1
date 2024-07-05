@@ -1,15 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rclone: update to fuse3
-Date: Fri, 05 Jul 2024 13:22:37 +0000
-Message-ID: <291585.c2210871996@nixpkgs.nixlore.dev>
-In-Reply-To: <291585@nixpkgs.nixlore.dev>
-References: <291585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] typescript-language-server: use fetchYarnDeps
+Date: Fri, 05 Jul 2024 15:52:20 +0000
+Message-ID: <291918.rc1666955108@nixpkgs.nixlore.dev>
+In-Reply-To: <291918.rc1508239245@nixpkgs.nixlore.dev>
+References: <291918@nixpkgs.nixlore.dev> <291918.rc1508239245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291585#issuecomment-2210871996
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291918#discussion_r1666955108
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yep, that looks right
+> diff --git a/pkgs/by-name/ty/typescript-language-server/package.nix b/pkgs/by-name/ty/typescript-language-server/package.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +
+> +  meta = {
+> +    changelog = "https://github.com/typescript-language-server/typescript-language-server/releases/tag/v${finalAttrs.version}";
+> +    description = "Language Server Protocol implementation for TypeScript using tsserver";
+> +    homepage = "https://github.com/typescript-language-server/typescript-language-server";
+> +    license = with lib.licenses; [ asl20 mit ];
+> +    mainProgram = "typescript-language-server";
+> +    maintainers = with lib.maintainers; [ malo ];
+
+Feel free to cherry-pick my maintainer commit from here: https://github.com/NixOS/nixpkgs/pull/281134/commits
+it is not merged yet

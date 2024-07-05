@@ -1,49 +1,49 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.unicurses: 3.0.0 -> 3.1.2
-Date: Fri, 05 Jul 2024 10:05:06 +0000
-Message-ID: <324778.patch.5afaa83ee023@nixpkgs.nixlore.dev>
-In-Reply-To: <324778@nixpkgs.nixlore.dev>
-References: <324778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kdePackages.kde-cli-tools: install a symlink to kdesu in bin
+Date: Fri, 05 Jul 2024 10:08:18 +0000
+Message-ID: <324779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324778/commits/5afaa83ee023870a1ced8914341ea01400d2f092
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324779
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/unicurses/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/unicurses/default.nix b/pkgs/development/python-modules/unicurses/default.nix
-index 273fc56d4b81..bdb2a33f8109 100644
---- a/pkgs/development/python-modules/unicurses/default.nix
-+++ b/pkgs/development/python-modules/unicurses/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "unicurses";
--  version = "3.0.0";
-+  version = "3.1.2";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "Uni-Curses";
--    hash = "sha256-ZJUKWxu2cQlFGN1RNtyDacwSOtBiUKzk9SIDD0IQiuU=";
-+    hash = "sha256-M4mjdmy2NSf5KiTVYznPy86bVgZB5u1vDi6GIH1Frc4=";
-   };
- 
-   propagatedBuildInputs = [ x256 ];
-@@ -22,8 +22,8 @@ buildPythonPackage rec {
-   # Necessary because ctypes.util.find_library does not find the ncurses libraries
-   postPatch = ''
-     substituteInPlace './unicurses/__init__.py' \
--      --replace "find_library('ncursesw')" '"${ncurses}/lib/libncursesw.so.6"' \
--      --replace "find_library('panelw')" '"${ncurses}/lib/libpanelw.so.6"'
-+      --replace-fail "find_library('ncursesw')" '"${ncurses}/lib/libncursesw.so.6"' \
-+      --replace-fail "find_library('panelw')" '"${ncurses}/lib/libpanelw.so.6"'
-   '';
- 
-   pythonImportsCheck = [ "unicurses" ];
+Installs a symbolic link to `kdesu` in `$out/bin`, so that `kdesu` can eventually be found in `$PATH`.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324779
+base-commit: daeb19c6a7edabb2a7417dcf0bc75095b7403b70

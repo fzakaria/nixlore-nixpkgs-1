@@ -1,27 +1,19 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chance: init at 4.0.0
-Date: Fri, 05 Jul 2024 03:56:04 +0000
-Message-ID: <324090.rc1666225737@nixpkgs.nixlore.dev>
-In-Reply-To: <324090.rc1666223734@nixpkgs.nixlore.dev>
-References: <324090@nixpkgs.nixlore.dev> <324090.rc1666223734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesonlsp: 4.2.2 -> 4.3.0
+Date: Fri, 05 Jul 2024 04:10:07 +0000
+Message-ID: <324390.c2210094862@nixpkgs.nixlore.dev>
+In-Reply-To: <324390@nixpkgs.nixlore.dev>
+References: <324390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324090#discussion_r1666225737
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324390#issuecomment-2210094862
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/chance/package.nix b/pkgs/by-name/ch/chance/package.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +    rev = finalAttrs.version;
-> +    hash = "sha256-2lZ7iMHMFE1wTSlJj0mIUV62jO0NundYiOC8rdUJGkQ=";
-> +  };
-> +
-> +  cargoDeps = rustPlatform.fetchCargoTarball {
-> +    inherit (finalAttrs) src;
-> +    name = "${finalAttrs.pname}-${finalAttrs.version}";
-> +    hash = "sha256-7klyWhV9ih9OzJ9JYWLWGHSR9shBHQMBRN+03QuY7bg=";
+Result of `nixpkgs-review pr 324390` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Huh, that's weird
+  1 package built:
+
+- mesonlsp

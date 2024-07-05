@@ -1,38 +1,33 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] maintainers: remove jonringer
-Date: Fri, 05 Jul 2024 19:53:29 +0000
-Message-ID: <324886.patch.3e155b828e15@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] azure-cli: add katexochen as maintainer
+Date: Fri, 05 Jul 2024 19:53:30 +0000
+Message-ID: <324886.patch.91a6b39abb59@nixpkgs.nixlore.dev>
 In-Reply-To: <324886@nixpkgs.nixlore.dev>
 References: <324886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324886/commits/3e155b828e152d51a3637912cb5502b6c2761b2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324886/commits/91a6b39abb591dfe647e0a23e2db87e0820e464a
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
-(cherry picked from commit 0d67d7131f8c7d8b09a54961e29a14dfa1012339)
+(cherry picked from commit 7c2203aa29e7fb3bcead643673db3209bfdd4936)
 ---
- maintainers/maintainer-list.nix | 7 -------
- 1 file changed, 7 deletions(-)
+ pkgs/tools/admin/azure-cli/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2ea845b25f54..f53e940a20aa 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10019,13 +10019,6 @@
-     github = "jonochang";
-     githubId = 13179;
+diff --git a/pkgs/tools/admin/azure-cli/default.nix b/pkgs/tools/admin/azure-cli/default.nix
+index 95ffe372d487..fe0fb57f67a0 100644
+--- a/pkgs/tools/admin/azure-cli/default.nix
++++ b/pkgs/tools/admin/azure-cli/default.nix
+@@ -375,7 +375,7 @@ py.pkgs.toPythonApplication (py.pkgs.buildAzureCliPackage rec {
+     sourceProvenance = [ sourceTypes.fromSource ];
+     license = licenses.mit;
+     mainProgram = "az";
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ katexochen ];
+     platforms = platforms.all;
    };
--  jonringer = {
--    email = "jonringer117@gmail.com";
--    matrix = "@jonringer:matrix.org";
--    github = "jonringer";
--    githubId = 7673602;
--    name = "Jonathan Ringer";
--  };
-   jopejoe1 = {
-     email = "johannes@joens.email";
-     matrix = "@jopejoe1:matrix.org";
+ })

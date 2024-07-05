@@ -1,33 +1,19 @@
-From: "aleksana" <me@aleksana.moe>
+From: "mgttlinger" <mgttlinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] soundconverter: add aleksana to maintainers
-Date: Fri, 05 Jul 2024 05:26:19 +0000
-Message-ID: <324731.patch.14cb110d9470@nixpkgs.nixlore.dev>
-In-Reply-To: <324731@nixpkgs.nixlore.dev>
-References: <324731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typos: 1.22.9 -> 1.23.0
+Date: Fri, 05 Jul 2024 05:29:44 +0000
+Message-ID: <324715.r2159928314@nixpkgs.nixlore.dev>
+In-Reply-To: <324715@nixpkgs.nixlore.dev>
+References: <324715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324731/commits/14cb110d94705710029d1a660ca0b26a402a43cb
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324715#pullrequestreview-2159928314
+X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/soundconverter/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/applications/audio/soundconverter/default.nix b/pkgs/applications/audio/soundconverter/default.nix
-index 0c1ac2e2476f..5e5303bb1da3 100644
---- a/pkgs/applications/audio/soundconverter/default.nix
-+++ b/pkgs/applications/audio/soundconverter/default.nix
-@@ -109,6 +109,9 @@ python3Packages.buildPythonApplication rec {
-     '';
-     license = lib.licenses.gpl3Only;
-     platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ jakubgs ];
-+    maintainers = with lib.maintainers; [
-+      jakubgs
-+      aleksana
-+    ];
-   };
- }
+Changes look good to me and executable seems to work.
+
+Reviewed-by: mgttlinger <mgttlinger@users.noreply.github.com>

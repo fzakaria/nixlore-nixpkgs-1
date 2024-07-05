@@ -1,22 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geoserver: 2.25.1 -> 2.25.2
-Date: Fri, 05 Jul 2024 11:09:54 +0000
-Message-ID: <321753.rc1666678267@nixpkgs.nixlore.dev>
-In-Reply-To: <321753.rc1665653485@nixpkgs.nixlore.dev>
-References: <321753@nixpkgs.nixlore.dev> <321753.rc1665653485@nixpkgs.nixlore.dev>
+Subject: Re: Node.js always builds as if cross-compiling
+Date: Fri, 05 Jul 2024 12:34:19 +0000
+Message-ID: <321847.c2210799276@nixpkgs.nixlore.dev>
+In-Reply-To: <321847@nixpkgs.nixlore.dev>
+References: <321847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321753#discussion_r1666678267
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321847#issuecomment-2210799276
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/geospatial/geoserver/extensions.nix b/pkgs/servers/geospatial/geoserver/extensions.nix
-> @@ -29,325 +29,325 @@ in
->  {
->    app-schema = mkGeoserverExtension {
->      name = "app-schema";
-> -    version = "2.24.2"; # app-schema
-
-OK, so it should be fine for a next time. Thanks.
+I think this has been fixed by https://github.com/NixOS/nixpkgs/pull/322799. Closing for now, let me know if I missed something.

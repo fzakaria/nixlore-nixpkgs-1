@@ -1,38 +1,69 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.oelint-parser: 3.5.3 -> 3.5.4
-Date: Fri, 05 Jul 2024 07:09:57 +0000
-Message-ID: <324752.patch.8793d278c4f1@nixpkgs.nixlore.dev>
-In-Reply-To: <324752@nixpkgs.nixlore.dev>
-References: <324752@nixpkgs.nixlore.dev>
+Subject: Re: Package request: reportbug
+Date: Fri, 05 Jul 2024 07:18:11 +0000
+Message-ID: <324605.c2210332573@nixpkgs.nixlore.dev>
+In-Reply-To: <324605@nixpkgs.nixlore.dev>
+References: <324605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324752/commits/8793d278c4f16e5f406b2c10541a76dadea9828e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324605#issuecomment-2210332573
+X-GitHub-Login: ByteSudoer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oelint-parser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@AkechiShiro  Here is the derivation so far. The problem is that the program `reportbug` expects some apt configuration files installed globally (in `/etc` for example). Feel free to tinker with it.
+![image](https://github.com/NixOS/nixpkgs/assets/88513682/8467b802-ba03-4a47-a744-1b3ed2029dcd)
 
-diff --git a/pkgs/development/python-modules/oelint-parser/default.nix b/pkgs/development/python-modules/oelint-parser/default.nix
-index be36594a57cf..39fb0bf3a4bc 100644
---- a/pkgs/development/python-modules/oelint-parser/default.nix
-+++ b/pkgs/development/python-modules/oelint-parser/default.nix
-@@ -10,13 +10,13 @@
- 
- buildPythonPackage rec {
-   pname = "oelint-parser";
--  version = "3.5.3";
-+  version = "3.5.4";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "oelint_parser";
--    hash = "sha256-ExW/wSuuLQH6MB9PIXjmHgdUxhqX6AXnKPDe9PJ2T/4=";
-+    hash = "sha256-2ZGzGJaVChd7XQM45qQF4vDw70iCEqxrVQP8lhGNfUg=";
-   };
- 
-   buildInputs = [ pip ];
+```nix
+{ lib
+, python3
+, fetchFromGitLab
+
+, xdg-utils
+}:
+
+python3.pkgs.buildPythonApplication rec {
+  pname = "reportbug";
+  version = "13.0.1";
+  pyproject = true;
+
+  src = fetchFromGitLab {
+    domain = "salsa.debian.org";
+    owner = "reportbug-team";
+    repo = "reportbug";
+    rev = version;
+    hash = "sha256-DBhfajuqtW2Ye+D/WUtf0Woy+IV+vh2QTBS2BwZVUGM=";
+  };
+
+  build-system = with python3.pkgs;[
+    setuptools
+    wheel
+  ];
+
+  nativeCheckInpouts = with python3.pkgs;[
+    pytestCheckHook
+  ];
+
+  buildInputs = [
+    xdg-utils
+    # apt
+  ];
+
+  dependencies = with python3.pkgs; [
+    requests
+    python-apt
+  ];
+
+  pythonImportsCheck = [ "reportbug" ];
+
+  meta = with lib; {
+    description = "Reporting bug tool for Debian";
+    homepage = "https://salsa.debian.org/reportbug-team/reportbug/-/archive/13.0.1/reportbug-13.0.1.zip";
+    license = licenses.mit; # Mentioned  in the setup.py file
+    maintainers = with maintainers; [ ByteSudoer ];
+    platforms = lib.platforms.unix;
+    mainProgram = "reportbug";
+  };
+}
+```

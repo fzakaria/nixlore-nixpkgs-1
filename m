@@ -1,15 +1,24 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gruvbox-gtk-theme: 0-unstable-2024-06-12 -> 0-unstable-2024-06-27
-Date: Fri, 05 Jul 2024 22:12:11 +0000
-Message-ID: <323486.merged.1720217531@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jul 2024 22:12:39 +0000
+Message-ID: <323486.c2211463634@nixpkgs.nixlore.dev>
 In-Reply-To: <323486@nixpkgs.nixlore.dev>
 References: <323486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323486
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323486#issuecomment-2211463634
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cccdeaffb6f676b44e58ff7ef37415239ec863b.
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-323486-to-release-24.05 origin/release-24.05
+cd .worktree/backport-323486-to-release-24.05
+git switch --create backport-323486-to-release-24.05
+git cherry-pick -x ea19ca0205651a8eb54597bd511146df95ecd90a
+```

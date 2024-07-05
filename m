@@ -1,28 +1,28 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python312Packages.flexcache: init at 0.3
-Date: Fri, 05 Jul 2024 04:05:46 +0000
-Message-ID: <324719.patch.483560903301@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] python312Packages.flexparser: init at 0.3.1
+Date: Fri, 05 Jul 2024 04:05:47 +0000
+Message-ID: <324719.patch.d1e288438da1@nixpkgs.nixlore.dev>
 In-Reply-To: <324719@nixpkgs.nixlore.dev>
 References: <324719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324719/commits/483560903301caa3b660ff0696de2122a4cf5a50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324719/commits/d1e288438da1977af26da7762ff53fee4330f944
 X-GitHub-Login: w3irdrobot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flexcache/default.nix      | 55 +++++++++++++++++++
+ .../python-modules/flexparser/default.nix     | 55 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/flexcache/default.nix
+ create mode 100644 pkgs/development/python-modules/flexparser/default.nix
 
-diff --git a/pkgs/development/python-modules/flexcache/default.nix b/pkgs/development/python-modules/flexcache/default.nix
+diff --git a/pkgs/development/python-modules/flexparser/default.nix b/pkgs/development/python-modules/flexparser/default.nix
 new file mode 100644
-index 000000000000..18572f62c050
+index 000000000000..ebbbdf67f35e
 --- /dev/null
-+++ b/pkgs/development/python-modules/flexcache/default.nix
++++ b/pkgs/development/python-modules/flexparser/default.nix
 @@ -0,0 +1,55 @@
 +{
 +  lib,
@@ -44,24 +44,24 @@ index 000000000000..18572f62c050
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "flexcache";
-+  version = "0.3";
++  pname = "flexparser";
++  version = "0.3.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "hgrecco";
-+    repo = "flexcache";
++    repo = "flexparser";
 +    rev = version;
-+    hash = "sha256-MAbTe7NxzfRPzo/Wnb5SnPJvJWf6zVeYsaw/g9OJYSE=";
++    hash = "sha256-9ImG8uh1SZ+pAbqzWBkTVn+3EBAGzzdP8vqqP59IgIw=";
 +  };
 +
-+  build-system = [
++  nativeBuildInputs = [
 +    setuptools
 +    setuptools-scm
 +    wheel
 +  ];
 +
-+  dependencies = [ typing-extensions ];
++  propagatedBuildInputs = [ typing-extensions ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
@@ -69,26 +69,26 @@ index 000000000000..18572f62c050
 +    pytest-subtests
 +  ];
 +
-+  pythonImportsCheck = [ "flexcache" ];
++  pythonImportsCheck = [ "flexparser" ];
 +
 +  meta = with lib; {
-+    description = "An robust and extensible package to cache on disk the result of expensive calculations";
-+    homepage = "https://github.com/hgrecco/flexcache";
-+    changelog = "https://github.com/hgrecco/flexcache/blob/${src.rev}/CHANGES";
++    description = "Parsing made fun ... using typing";
++    homepage = "https://github.com/hgrecco/flexparser";
++    changelog = "https://github.com/hgrecco/flexparser/blob/${src.rev}/CHANGES";
 +    license = licenses.bsd3;
 +    maintainers = with maintainers; [ ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 990c37308375..6b4049498fab 100644
+index 6b4049498fab..9830175391f4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4453,6 +4453,8 @@ self: super: with self; {
+@@ -4457,6 +4457,8 @@ self: super: with self; {
  
-   flet-runtime = callPackage ../development/python-modules/flet-runtime { };
- 
-+  flexcache = callPackage ../development/python-modules/flexcache { };
-+
    flexmock = callPackage ../development/python-modules/flexmock { };
  
++  flexparser = callPackage ../development/python-modules/flexparser { };
++
    flickrapi = callPackage ../development/python-modules/flickrapi { };
+ 
+   flipr-api = callPackage ../development/python-modules/flipr-api { };

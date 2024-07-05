@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.twill: 3.2.4 -> 3.2.5
-Date: Fri, 05 Jul 2024 16:13:16 +0000
-Message-ID: <324855.patch.e594375206bc@nixpkgs.nixlore.dev>
-In-Reply-To: <324855@nixpkgs.nixlore.dev>
-References: <324855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shopify-cli: v2.34.0 -> v3.63.2
+Date: Fri, 05 Jul 2024 16:14:33 +0000
+Message-ID: <324811.c2211128727@nixpkgs.nixlore.dev>
+In-Reply-To: <324811@nixpkgs.nixlore.dev>
+References: <324811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324855/commits/e594375206bc166e1398cfcf21576abe469afa83
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324811#issuecomment-2211128727
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/twill/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/twill/default.nix b/pkgs/development/python-modules/twill/default.nix
-index 3077cee0c6d1..c3992bb7ca0a 100644
---- a/pkgs/development/python-modules/twill/default.nix
-+++ b/pkgs/development/python-modules/twill/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "twill";
--  version = "3.2.4";
-+  version = "3.2.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-YlZKvOGxLWwGh+MqCXf8tfruxLK60H73k1VQhGOSTc8=";
-+    hash = "sha256-/WIcM/zQ2UjGlGiJRYg9iTCQayzisxGBa5P0/2FDK2Q=";
-   };
- 
-   pythonRelaxDeps = [ "lxml" ];
+We still have the v2 CLI in tree. We can probably drop-in update it and only keep the v3.

@@ -1,17 +1,20 @@
-From: "sjamaan" <sjamaan@users.noreply.github.com>
+From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove key management setting in wpa_cli examples
-Date: Fri, 05 Jul 2024 09:08:51 +0000
-Message-ID: <324757.c2210500292@nixpkgs.nixlore.dev>
-In-Reply-To: <324757@nixpkgs.nixlore.dev>
-References: <324757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] surfer: init at v0.2.0
+Date: Fri, 05 Jul 2024 09:09:43 +0000
+Message-ID: <324637.c2210501668@nixpkgs.nixlore.dev>
+In-Reply-To: <324637@nixpkgs.nixlore.dev>
+References: <324637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324757#issuecomment-2210500292
-X-GitHub-Login: sjamaan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324637#issuecomment-2210501668
+X-GitHub-Login: hakan-demirli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks good, please reword commit to `nixos/doc: remove key management setting in wpa_cli examples`
+Thanks for the review. My takeaways are. I should have:
+- Used `nixfmt-rfc-style` not `alejandra`.
+- **Read** the docs not skim.
 
-Done
+
+I will open another separate PR to add myself as a maintainer. Then I will fix this PR.

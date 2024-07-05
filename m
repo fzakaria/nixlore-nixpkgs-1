@@ -1,17 +1,36 @@
-From: "olivia-fl" <olivia-fl@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove Benjamin-L
-Date: Fri, 05 Jul 2024 00:11:48 +0000
-Message-ID: <324699.c2209657635@nixpkgs.nixlore.dev>
-In-Reply-To: <324699@nixpkgs.nixlore.dev>
-References: <324699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ldc: bump to LLVM 18, expose `ldcBootstrap` in passthru
+Date: Fri, 05 Jul 2024 00:13:25 +0000
+Message-ID: <324690.c2209658500@nixpkgs.nixlore.dev>
+In-Reply-To: <324690@nixpkgs.nixlore.dev>
+References: <324690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324699#issuecomment-2209657635
-X-GitHub-Login: olivia-fl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324690#issuecomment-2209658500
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You forgot nixos/tests/soju.nix
+Result of `nixpkgs-review pr 324690` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks! fixed
+  18 packages built:
+
+- btdu
+- cheesecutter
+- dstep
+- dtools
+- dub
+- gtkd
+- inochi-creator
+- inochi-session
+- ldc
+- literate
+- luneta
+- onedrive
+- onedrivegui
+- onedrivegui.dist
+- rund
+- sambamba
+- serve-d
+- tilix

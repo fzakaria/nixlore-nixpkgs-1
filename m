@@ -1,70 +1,51 @@
 From: "Luke Worth" <luke.worth@bellroy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/20] refactor(extract-darwin-app): remove wrapBinary
-Date: Fri, 05 Jul 2024 01:09:39 +0000
-Message-ID: <324701.patch.8f10332216a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/20] refactor(extract-darwin-app): remove unused Contents/ functionality
+Date: Fri, 05 Jul 2024 01:09:40 +0000
+Message-ID: <324701.patch.2dd2fc57e11e@nixpkgs.nixlore.dev>
 In-Reply-To: <324701@nixpkgs.nixlore.dev>
 References: <324701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324701/commits/8f10332216a16b3d14ad3312689aace8f4452e7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324701/commits/2dd2fc57e11e3d77cc911008fce98482fab7b9c9
 X-GitHub-Login: lrworth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This parameter was always set to `true`, so remove the logic for it
-being `false`.
 ---
- .../networking/browsers/chromium-bin/default.nix     |  1 -
- pkgs/build-support/extract-darwin-app/default.nix    | 12 ++----------
- 2 files changed, 2 insertions(+), 11 deletions(-)
+ pkgs/build-support/extract-darwin-app/default.nix | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium-bin/default.nix b/pkgs/applications/networking/browsers/chromium-bin/default.nix
-index c8febfd84ab4..fccf8ec61c55 100644
---- a/pkgs/applications/networking/browsers/chromium-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/chromium-bin/default.nix
-@@ -33,7 +33,6 @@ extractDarwinApp rec {
-     sha256 = spec.sha256;
-   };
- 
--  wrapBinary = true;
-   packageMeta = {
-     description = "An open source web browser from Google";
-     platforms = builtins.attrNames specs;
 diff --git a/pkgs/build-support/extract-darwin-app/default.nix b/pkgs/build-support/extract-darwin-app/default.nix
-index 31b86926ddd4..becd88eee80a 100644
+index becd88eee80a..f6b274e4a7fd 100644
 --- a/pkgs/build-support/extract-darwin-app/default.nix
 +++ b/pkgs/build-support/extract-darwin-app/default.nix
-@@ -28,10 +28,6 @@
- , version
- , /** a nix path or derivation to be used as mkDerivation.src */
-   src
--, /** Whether to use makeWrapper for the binary.
--    * For some packages symbolic links just don't work
--    */
--  wrapBinary ? false
- , /** The meta attribute passed to mkDerivation */
-   packageMeta ? { }
- }:
-@@ -40,7 +36,7 @@ stdenv.mkDerivation
-   # the unpack phase requires only one folder
- {
-   inherit pname version src;
--  nativeBuildInputs = (lib.optional wrapBinary makeWrapper) ++ [ undmg ];
-+  nativeBuildInputs = [ makeWrapper undmg ];
+@@ -8,8 +8,6 @@
+   *
+   * It makes the assumption that the bundle passed to src is:
+   *  - an archive with a single folder: $appName.app
+-  *  - a .dmg (pass the isDmg attribute)
+-  *  - a folder containing a Contents/ folder e.g `src = ./AnApp.app`
+   *
+   * Information about the bundles can be found:
+   * - https://en.wikipedia.org/wiki/Bundle_(macOS)
+@@ -43,16 +41,9 @@ stdenv.mkDerivation
+     binDir="$appDir"/Contents/MacOS
  
-   installPhase = ''
-     appDir="$out/Applications/${appName}.app"
-@@ -59,11 +55,7 @@ stdenv.mkDerivation
-     fi
+     mkdir -p $out/bin
+-    if [[ -d Contents/ ]] ; then
+-      # .dmg uses sourceRoot, which means PWD is already in the sourceRoot
+-      # Passing a .app folder also means we've already cd'ed into the folder
+-      mkdir -p $appDir
+-      cp -r Contents $appDir
+-    else
+-      # expects a .app folder in the source folder
+-      mkdir $out/Applications
+-      cp -r ${appName}.app/ $appDir
+-    fi
++    # expects a .app folder in the source folder
++    mkdir $out/Applications
++    cp -r ${appName}.app/ $appDir
  
      # Make application available in bin/
--    if [[ "${toString wrapBinary}" = "1" ]] ; then
--      makeWrapper $binDir/${binaryName} $out/bin/${pname}
--    else
--      ln -s $binDir/${binaryName} $out/bin
--    fi
-+    makeWrapper $binDir/${binaryName} $out/bin/${pname}
-   '';
- 
-   meta = {
+     makeWrapper $binDir/${binaryName} $out/bin/${pname}

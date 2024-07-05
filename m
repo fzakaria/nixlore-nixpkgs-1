@@ -1,22 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.hstspreload: 2024.6.1 -> 2024.7.1
-Date: Fri, 05 Jul 2024 09:01:14 +0000
-Message-ID: <324741.c2210486942@nixpkgs.nixlore.dev>
-In-Reply-To: <324741@nixpkgs.nixlore.dev>
-References: <324741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libeatmydata: patch out LFS64 usage
+Date: Fri, 05 Jul 2024 09:01:30 +0000
+Message-ID: <324772.r2160289277@nixpkgs.nixlore.dev>
+In-Reply-To: <324772@nixpkgs.nixlore.dev>
+References: <324772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324741#issuecomment-2210486942
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324772#pullrequestreview-2160289277
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324741` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+Works on i686-linux and armv7l-linux (glibc)
 
-- python311Packages.hstspreload
-- python311Packages.hstspreload.dist
-- python312Packages.hstspreload
-- python312Packages.hstspreload.dist
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

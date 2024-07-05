@@ -1,15 +1,30 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsx2: 1.7.5779 -> 1.7.5919
-Date: Fri, 05 Jul 2024 03:16:51 +0000
-Message-ID: <324113.r2159675984@nixpkgs.nixlore.dev>
-In-Reply-To: <324113@nixpkgs.nixlore.dev>
-References: <324113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjph: init at 0.14.2
+Date: Fri, 05 Jul 2024 03:17:54 +0000
+Message-ID: <324125.rc1666188826@nixpkgs.nixlore.dev>
+In-Reply-To: <324125.patch.fedc0b231a6b@nixpkgs.nixlore.dev>
+References: <324125@nixpkgs.nixlore.dev> <324125.patch.fedc0b231a6b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324113#pullrequestreview-2159675984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324125#discussion_r1666188826
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/op/openjph/package.nix b/pkgs/by-name/op/openjph/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +  cmakeFlags = [
+> +    "-DOJPH_ENABLE_TIFF_SUPPORT=OFF"
+> +  ];
+> +
+> +  strictDeps = true;
+> +
+> +  meta = with lib; {
+
+```suggestion
+  meta = {
+```
+https://github.com/NixOS/nixpkgs/issues/208242

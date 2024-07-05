@@ -1,30 +1,19 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pyside2: mark as broken on darwin
-Date: Fri, 05 Jul 2024 07:42:20 +0000
-Message-ID: <324758.patch.d7b200a19781@nixpkgs.nixlore.dev>
-In-Reply-To: <324758@nixpkgs.nixlore.dev>
-References: <324758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yanic: 1.5.2 -> 1.6.1
+Date: Fri, 05 Jul 2024 07:45:05 +0000
+Message-ID: <324716.r2160149614@nixpkgs.nixlore.dev>
+In-Reply-To: <324716@nixpkgs.nixlore.dev>
+References: <324716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324758/commits/d7b200a1978111e42d9e3fc8c0208d47b8304b29
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324716#pullrequestreview-2160149614
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyside2/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pyside2/default.nix b/pkgs/development/python-modules/pyside2/default.nix
-index aa92b81e2dde..c622d13b7414 100644
---- a/pkgs/development/python-modules/pyside2/default.nix
-+++ b/pkgs/development/python-modules/pyside2/default.nix
-@@ -79,5 +79,7 @@ stdenv.mkDerivation rec {
-     license = licenses.lgpl21;
-     homepage = "https://wiki.qt.io/Qt_for_Python";
-     maintainers = with maintainers; [ gebner ];
-+    platforms = platforms.all;
-+    broken = stdenv.isDarwin;
-   };
- }
+LGTM
+
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>

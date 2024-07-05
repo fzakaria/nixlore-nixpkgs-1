@@ -1,12 +1,12 @@
 From: "melvyn2" <melvyn2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Seafile: 10.0.1 -> 11.0.12
-Date: Fri, 05 Jul 2024 22:13:51 +0000
-Message-ID: <318727.rc1667186496@nixpkgs.nixlore.dev>
-In-Reply-To: <318727.rc1665440657@nixpkgs.nixlore.dev>
-References: <318727@nixpkgs.nixlore.dev> <318727.rc1665440657@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jul 2024 22:14:06 +0000
+Message-ID: <318727.rc1667186572@nixpkgs.nixlore.dev>
+In-Reply-To: <318727.rc1665441359@nixpkgs.nixlore.dev>
+References: <318727@nixpkgs.nixlore.dev> <318727.rc1665441359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318727#discussion_r1667186496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318727#discussion_r1667186572
 X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,7 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/djangosaml2/default.nix b/pkgs/development/python-modules/djangosaml2/default.nix
 > @@ -0,0 +1,38 @@
-> +{ lib, buildPythonPackage, fetchFromGitHub, defusedxml, django, pysaml2
-> +, pythonOlder, }:
+> [...]
+> +    runHook postCheck
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Django SAML2 Service Provider based on pySAML2";
+> +    homepage = "https://github.com/IdentityPython/djangosaml2";
+> +    changelog =
+> +      "https://github.com/IdentityPython/djangosaml2/blob/v${version}/CHANGES";
 
 applied nixfmt

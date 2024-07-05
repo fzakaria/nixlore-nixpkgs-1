@@ -1,17 +1,15 @@
-From: "seqizz" <seqizz@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krohnkite: 0.8.2 -> 0.9.7
-Date: Fri, 05 Jul 2024 21:16:51 +0000
-Message-ID: <324903.c2211420763@nixpkgs.nixlore.dev>
-In-Reply-To: <324903@nixpkgs.nixlore.dev>
-References: <324903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Set home directory parent tree permissions to 0755
+Date: Fri, 05 Jul 2024 21:17:15 +0000
+Message-ID: <324618.c2211421063@nixpkgs.nixlore.dev>
+In-Reply-To: <324618@nixpkgs.nixlore.dev>
+References: <324618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324903#issuecomment-2211420763
-X-GitHub-Login: seqizz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324618#issuecomment-2211421063
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't really vouch for it tbh, not using plasma for a long time now.
-
-Original repo actually seems stale, and people on issues mentioned the new one, which has [visible differences](https://github.com/esjeon/krohnkite/compare/master...anametologin:krohnkite:master) over the original. Looked good enough.
+Seems reasonable, also in context of some of the permission discussions (but this is not a part of NixOS that I keep reusing after stopping to use NixOS mainline)

@@ -1,38 +1,33 @@
-From: "savedram" <michael.savedra@ovo.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clipse: 1.0.0 -> 1.0.3
-Date: Fri, 05 Jul 2024 18:07:55 +0000
-Message-ID: <324873.patch.a4e661d260dd@nixpkgs.nixlore.dev>
-In-Reply-To: <324873@nixpkgs.nixlore.dev>
-References: <324873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melonDS: darwin support
+Date: Fri, 05 Jul 2024 18:14:52 +0000
+Message-ID: <324673.rc1667041481@nixpkgs.nixlore.dev>
+In-Reply-To: <324673.rc1666170628@nixpkgs.nixlore.dev>
+References: <324673@nixpkgs.nixlore.dev> <324673.rc1666170628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324873/commits/a4e661d260dda7e6a48ae4e19af50d988ffa38de
-X-GitHub-Login: savedra1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324673#discussion_r1667041481
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clipse/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/me/melonDS/package.nix b/pkgs/by-name/me/melonDS/package.nix
+> @@ -46,16 +48,26 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  ] ++ lib.optionals stdenv.isDarwin [
+> +    "--prefix DYLD_LIBRARY_PATH : ${lib.makeLibraryPath [ libpcap ]}"
+>    ];
+>  
+> +  installPhase = lib.optionalString stdenv.isDarwin ''
+> +    runHook preInstall
+> +    mkdir -p $out/Applications
+> +    cp -r melonDS.app $out/Applications/
 
-diff --git a/pkgs/by-name/cl/clipse/package.nix b/pkgs/by-name/cl/clipse/package.nix
-index eac5a000fc60..417ae4ea44f6 100644
---- a/pkgs/by-name/cl/clipse/package.nix
-+++ b/pkgs/by-name/cl/clipse/package.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "clipse";
--  version = "1.0.0";
-+  version = "1.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "savedra1";
-     repo = "clipse";
-     rev = "v${version}";
--    hash = "sha256-9r/Ih73eYb45LYOu8HMXqdme/rUwLBI6+gctF603C2w=";
-+    hash = "sha256-EnT4gnP145FoUysL3L87vY1LrlJoPT1VqDEoH2Fqh2g=";
-   };
- 
-   vendorHash = "sha256-QEBRlwNS8K44chB3fMOJZxYnIaWMnuDySIhKfF7XtxM=";
+> Does it make any difference?
+
+yes; it should be faster and not cause duplication of what's basically all of $out. 
+
+> This is not as if we are dealing with embedded DS...
+
+does that mean we should just slow down builds and take up space for no reason? i don't understand your point here. there isn't any reason `cp` should be preferred here

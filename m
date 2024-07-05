@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 11.10.0 -> 11.11.0
-Date: Fri, 05 Jul 2024 09:24:20 +0000
-Message-ID: <324737.merged.1720171460@nixpkgs.nixlore.dev>
-In-Reply-To: <324737@nixpkgs.nixlore.dev>
-References: <324737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cyclopts: 2.9.1 -> 2.9.3
+Date: Fri, 05 Jul 2024 09:24:38 +0000
+Message-ID: <324736.merged.1720171478@nixpkgs.nixlore.dev>
+In-Reply-To: <324736@nixpkgs.nixlore.dev>
+References: <324736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324736
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1741eabe1e856f3f513331370c29f1918b6d0064.
+Merged into master as ae557501bbb199a8bd8316c0f300d81076b7e2b8.

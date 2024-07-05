@@ -1,16 +1,16 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-knot-exporter: 3.3.6 -> 3.3.7
-Date: Fri, 05 Jul 2024 10:59:48 +0000
-Message-ID: <323097.c2210669744@nixpkgs.nixlore.dev>
-In-Reply-To: <323097@nixpkgs.nixlore.dev>
-References: <323097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] init `devShellTools`
+Date: Fri, 05 Jul 2024 11:45:35 +0000
+Message-ID: <323398.c2210730227@nixpkgs.nixlore.dev>
+In-Reply-To: <323398@nixpkgs.nixlore.dev>
+References: <323398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323097#issuecomment-2210669744
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323398#issuecomment-2210730227
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #324783
+Next step
+- https://github.com/NixOS/nixpkgs/pull/324789

@@ -1,53 +1,83 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] php84Extensions.apcu: fix broken test with PHP 8.4
-Date: Fri, 05 Jul 2024 14:37:43 +0000
-Message-ID: <324831.patch.acfd3859d759@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] php.extension.blackfire: Clean up
+Date: Fri, 05 Jul 2024 14:37:44 +0000
+Message-ID: <324831.patch.872caa237087@nixpkgs.nixlore.dev>
 In-Reply-To: <324831@nixpkgs.nixlore.dev>
 References: <324831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324831/commits/acfd3859d759f18d5bfd49d33e78114bf3c8ed65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324831/commits/872caa237087d82f7651c21e0d91e907bf8a104b
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+0006d8ae77677ad3fab03ededd9eb31846646ea7 switched Linux package to downloading individual `.so` files to match Darwin files so we no longer need special casing for that structure – the path will always be `[«system» hash «phpMajor»]`.
 ---
- pkgs/development/php-packages/apcu/default.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ .../tools/misc/blackfire/php-probe.nix        | 39 ++++++-------------
+ 1 file changed, 12 insertions(+), 27 deletions(-)
 
-diff --git a/pkgs/development/php-packages/apcu/default.nix b/pkgs/development/php-packages/apcu/default.nix
-index 9cfe9b96cf34..2e8294d0345b 100644
---- a/pkgs/development/php-packages/apcu/default.nix
-+++ b/pkgs/development/php-packages/apcu/default.nix
-@@ -1,6 +1,7 @@
- {
-   buildPecl,
-   lib,
-+  fetchpatch,
-   pcre2,
-   fetchFromGitHub,
- }:
-@@ -19,6 +20,22 @@ buildPecl {
-     sha256 = "sha256-UDKLLCCnYJj/lCD8ZkkDf2WYZMoIbcP75+0/IXo4vdQ=";
+diff --git a/pkgs/development/tools/misc/blackfire/php-probe.nix b/pkgs/development/tools/misc/blackfire/php-probe.nix
+index e31984a2c28f..5a49201a8ffb 100644
+--- a/pkgs/development/tools/misc/blackfire/php-probe.nix
++++ b/pkgs/development/tools/misc/blackfire/php-probe.nix
+@@ -63,7 +63,6 @@ let
+     let
+       isLinux = builtins.match ".+-linux" system != null;
+     in
+-    assert !isLinux -> (phpMajor != null);
+     fetchurl {
+       url = "https://packages.blackfire.io/binaries/blackfire-php/${version}/blackfire-php-${if isLinux then "linux" else "darwin"}_${hashes.${system}.system}-php-${builtins.replaceStrings [ "." ] [ "" ] phpMajor}.so";
+       hash = hashes.${system}.hash.${phpMajor};
+@@ -114,39 +113,25 @@ stdenv.mkDerivation (finalAttrs: {
+     # All sources for updating by the update script.
+     updateables =
+       let
+-        createName = path:
+-          builtins.replaceStrings [ "." ] [ "_" ] (lib.concatStringsSep "_" path);
+-
+-        createSourceParams = path:
+-          let
+-            # The path will be either [«system» sha256], or [«system» sha256 «phpMajor» «zts»],
+-            # Let’s skip the sha256.
+-            rest = builtins.tail (builtins.tail path);
+-          in
+-          {
+-            system =
+-              builtins.head path;
+-            phpMajor =
+-              if builtins.length rest == 0
+-              then null
+-              else builtins.head rest;
+-          };
+-
+-        createUpdateable = path: _value:
++        createName = { phpMajor, system }:
++          "php${builtins.replaceStrings [ "." ] [ "" ] phpMajor}_${system}";
++
++        createUpdateable = sourceParams:
+           lib.nameValuePair
+-            (createName path)
++            (createName sourceParams)
+             (finalAttrs.finalPackage.overrideAttrs (attrs: {
+-              src = makeSource (createSourceParams path);
++              src = makeSource sourceParams;
+             }));
+ 
+         # Filter out all attributes other than hashes.
+         hashesOnly = lib.filterAttrsRecursive (name: _value: name != "system") hashes;
+       in
+-      builtins.listToAttrs
+-        # Collect all leaf attributes (containing hashes).
+-        (lib.collect
+-          (attrs: attrs ? name)
+-          (lib.mapAttrsRecursive createUpdateable hashesOnly));
++      lib.concatMapAttrs (
++        system:
++        { hashes, ... }:
++
++        lib.mapAttrs' (phpMajor: _hash: createUpdateable { inherit phpMajor system; })
++      ) hashes;
    };
  
-+  patches = [
-+    # Fix broken test (apc_entry_002) with PHP 8.4 alpha1
-+    # See https://github.com/krakjoe/apcu/issues/510
-+    (fetchpatch {
-+      url = "https://github.com/krakjoe/apcu/commit/9dad016db50cc46321afec592ea9b49520c1cf13.patch";
-+      hash = "sha256-8CPUNhEGCVVSXWYridN1+4N4JzCfXZbmUIsPYs/9jfk=";
-+    })
-+
-+    # Fix ZTS detection in tests with PHP 8.4
-+    # https://github.com/krakjoe/apcu/pull/511
-+    (fetchpatch {
-+      url = "https://github.com/krakjoe/apcu/commit/15766e615264620427c2db37061ca9614d3b7319.patch";
-+      hash = "sha256-gbSkx47Uo9E28CfJJj4+3ydcw8cXW9NNN/3FuYYTVPY=";
-+    })
-+  ];
-+
-   buildInputs = [ pcre2 ];
-   doCheck = true;
-   checkTarget = "test";
+   meta = {

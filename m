@@ -1,84 +1,140 @@
-From: "Quentin Frey" <51170829+Limosine@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vnote: 3.17.0 -> 3.18.0
-Date: Fri, 05 Jul 2024 20:07:14 +0000
-Message-ID: <324890.patch.5e2a31c2f67e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vnote: move to pkgs/by-name
+Date: Fri, 05 Jul 2024 20:07:15 +0000
+Message-ID: <324890.patch.556219d16f5a@nixpkgs.nixlore.dev>
 In-Reply-To: <324890@nixpkgs.nixlore.dev>
 References: <324890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324890/commits/5e2a31c2f67eb37ff87195e9f38b4ed8fa9050b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324890/commits/556219d16f5a70231d3fe88c1851e163f441ef6c
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 475d0d445873ae1a3ff32ed793c461d75a585ddf)
+(cherry picked from commit 6f3c3f0f2511011c055af7a5a8caa76176c80ccd)
 ---
- pkgs/applications/office/vnote/default.nix | 18 ++++++++++++------
- pkgs/top-level/all-packages.nix            |  2 +-
- 2 files changed, 13 insertions(+), 7 deletions(-)
+ pkgs/applications/office/vnote/default.nix | 49 ----------------------
+ pkgs/by-name/vn/vnote/package.nix          | 43 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 -
+ 3 files changed, 43 insertions(+), 51 deletions(-)
+ delete mode 100644 pkgs/applications/office/vnote/default.nix
+ create mode 100644 pkgs/by-name/vn/vnote/package.nix
 
 diff --git a/pkgs/applications/office/vnote/default.nix b/pkgs/applications/office/vnote/default.nix
-index 4394a58bdb3e..35fe79a57a27 100644
+deleted file mode 100644
+index 35fe79a57a27..000000000000
 --- a/pkgs/applications/office/vnote/default.nix
-+++ b/pkgs/applications/office/vnote/default.nix
-@@ -1,34 +1,40 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, qmake
++++ /dev/null
+@@ -1,49 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, cmake
+-, qtbase
+-, qtwebengine
+-, qtsvg
+-, qttools
+-, qt5compat
+-, qtwayland
+-, wrapQtAppsHook
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "vnote";
+-  version = "3.18.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "vnotex";
+-    repo = "vnote";
+-    rev = "v${finalAttrs.version}";
+-    fetchSubmodules = true;
+-    hash = "sha256-OpQjMngSEnmtTMLXLllDlIzucdSLSqdFU4ZtPb7ytvQ=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    wrapQtAppsHook
+-  ];
+-
+-  buildInputs = [
+-    qtbase
+-    qtwebengine
+-    qtsvg
+-    qttools
+-    qt5compat
+-    qtwayland
+-  ];
+-
+-  meta = {
+-    homepage = "https://vnotex.github.io/vnote";
+-    description = "A pleasant note-taking platform";
+-    mainProgram = "vnote";
+-    changelog = "https://github.com/vnotex/vnote/releases/tag/${finalAttrs.src.rev}";
+-    license = lib.licenses.lgpl3Plus;
+-    maintainers = with lib.maintainers; [ AndersonTorres ];
+-    platforms = lib.platforms.linux;
+-  };
+-})
+diff --git a/pkgs/by-name/vn/vnote/package.nix b/pkgs/by-name/vn/vnote/package.nix
+new file mode 100644
+index 000000000000..1f018d5dd754
+--- /dev/null
++++ b/pkgs/by-name/vn/vnote/package.nix
+@@ -0,0 +1,43 @@
++{ lib
++, stdenv
++, fetchFromGitHub
 +, cmake
- , qtbase
- , qtwebengine
--, qtx11extras
-+, qtsvg
-+, qttools
-+, qt5compat
-+, qtwayland
- , wrapQtAppsHook
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vnote";
--  version = "3.17.0";
++, qt6
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "vnote";
 +  version = "3.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "vnotex";
-     repo = "vnote";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-NUVu6tKXrrwAoT4BgxX05mmGSC9yx20lwvXzd4y19Zs=";
++
++  src = fetchFromGitHub {
++    owner = "vnotex";
++    repo = "vnote";
++    rev = "v${finalAttrs.version}";
++    fetchSubmodules = true;
 +    hash = "sha256-OpQjMngSEnmtTMLXLllDlIzucdSLSqdFU4ZtPb7ytvQ=";
-   };
- 
-   nativeBuildInputs = [
--    qmake
++  };
++
++  nativeBuildInputs = [
 +    cmake
-     wrapQtAppsHook
-   ];
- 
-   buildInputs = [
-     qtbase
-     qtwebengine
--    qtx11extras
-+    qtsvg
-+    qttools
-+    qt5compat
-+    qtwayland
-   ];
- 
-   meta = {
++    qt6.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    qt6.qtbase
++    qt6.qtwebengine
++    qt6.qtsvg
++    qt6.qttools
++    qt6.qt5compat
++    qt6.qtwayland
++  ];
++
++  meta = {
++    homepage = "https://vnotex.github.io/vnote";
++    description = "A pleasant note-taking platform";
++    mainProgram = "vnote";
++    changelog = "https://github.com/vnotex/vnote/releases/tag/${finalAttrs.src.rev}";
++    license = lib.licenses.lgpl3Plus;
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++    platforms = lib.platforms.linux;
++  };
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6c96eef29fd9..df2502b35173 100644
+index df2502b35173..50bf60a1976f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -40185,7 +40185,7 @@ with pkgs;
+@@ -40185,8 +40185,6 @@ with pkgs;
      buildGoModule = buildGo122Module;
    };
  
--  vnote = libsForQt5.callPackage ../applications/office/vnote { };
-+  vnote = qt6Packages.callPackage ../applications/office/vnote { };
- 
+-  vnote = qt6Packages.callPackage ../applications/office/vnote { };
+-
    sshportal = callPackage ../servers/sshportal { };
  
+   ssh-audit = callPackage ../tools/security/ssh-audit { };

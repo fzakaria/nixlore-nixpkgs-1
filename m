@@ -1,15 +1,19 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hwloc: 2.11.0 -> 2.11.1
-Date: Fri, 05 Jul 2024 09:45:56 +0000
-Message-ID: <324726.c2210559753@nixpkgs.nixlore.dev>
-In-Reply-To: <324726@nixpkgs.nixlore.dev>
-References: <324726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [24.05] quickemu: 4.9.4 -> 4.9.5
+Date: Fri, 05 Jul 2024 09:48:29 +0000
+Message-ID: <324760.r2160374127@nixpkgs.nixlore.dev>
+In-Reply-To: <324760@nixpkgs.nixlore.dev>
+References: <324760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324726#issuecomment-2210559753
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324760#pullrequestreview-2160374127
+X-GitHub-Login: flexiondotorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://raw.githubusercontent.com/open-mpi/hwloc/v2.11/NEWS
+Approved.
+
+Thanks for putting this backport together. Looks good.
+
+Reviewed-by: flexiondotorg <flexiondotorg@users.noreply.github.com>

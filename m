@@ -1,30 +1,30 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ruff: 0.4.10 -> 0.5.0
-Date: Fri, 05 Jul 2024 12:49:42 +0000
-Message-ID: <322953.c2210821405@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jul 2024 13:07:08 +0000
+Message-ID: <322953.c2210847903@nixpkgs.nixlore.dev>
 In-Reply-To: <322953@nixpkgs.nixlore.dev>
 References: <322953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322953#issuecomment-2210821405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322953#issuecomment-2210847903
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 322953` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 322953` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
+  4 packages marked as broken and skipped:
 
 - khoj
 - khoj.dist
+- open-webui
+- open-webui.dist
 
-  18 packages failed to build:
+  16 packages failed to build:
 
 - maigret
 - maigret.dist
-- open-webui
-- open-webui.dist
 - pentestgpt
 - pentestgpt.dist
 - python311Packages.pyhanko

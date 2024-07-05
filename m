@@ -1,38 +1,36 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "motiejus" <motiejus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] melonDS: darwin support
-Date: Fri, 05 Jul 2024 21:07:45 +0000
-Message-ID: <324673.rc1667155084@nixpkgs.nixlore.dev>
-In-Reply-To: <324673.rc1666170628@nixpkgs.nixlore.dev>
-References: <324673@nixpkgs.nixlore.dev> <324673.rc1666170628@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [24.05] inotify-info 0.0.1 -> 0.0.3
+Date: Fri, 05 Jul 2024 21:07:50 +0000
+Message-ID: <324904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324673#discussion_r1667155084
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324904
+X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/melonDS/package.nix b/pkgs/by-name/me/melonDS/package.nix
-> @@ -46,16 +48,26 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +  ] ++ lib.optionals stdenv.isDarwin [
-> +    "--prefix DYLD_LIBRARY_PATH : ${lib.makeLibraryPath [ libpcap ]}"
->    ];
->  
-> +  installPhase = lib.optionalString stdenv.isDarwin ''
-> +    runHook preInstall
-> +    mkdir -p $out/Applications
-> +    cp -r melonDS.app $out/Applications/
+## Description of changes
 
-> yes; it should be faster and not cause duplication of what's basically all of $out.
+bump in 24.05; the upstream changes are backwards-compatible.
 
-Why? There are no guarantees that the files are in the same filesystem, as far as I remember.
+Notably, removes `-march=native` and equivalent.
 
-Also, moving things around - copy-then-delete - is not how the typical installation scripts do the things. 
-They usually employ the `install` command - that has [some differences from `cp`](https://unix.stackexchange.com/questions/104982/why-use-install-rather-than-cp-and-mkdir) - instead of `mv`.
+## Things done
 
-And, taking out space in a disposable intermediate-build directory?
-This is not an issue - or else each and every package manager should run `make distclean`  or `rm -fr $builderDirectory` as its last phase...
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Finally, as far as I remember, Nix allows to keep the build directory, for debugging purposes. 
-Copying (instead of moving) can be useful in this scenario.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324904
+base-commit: 2c3e2b6d9f9ffcbe991258ccd8b68f9859e0a9ba

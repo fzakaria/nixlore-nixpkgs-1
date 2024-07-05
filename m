@@ -1,51 +1,39 @@
 From: "Luke Worth" <luke.worth@bellroy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/20] refactor(extract-darwin-app): remove unused Contents/ functionality
-Date: Fri, 05 Jul 2024 01:09:40 +0000
-Message-ID: <324701.patch.2dd2fc57e11e@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/20] refactor(extract-darwin-app): remove unused undmg
+Date: Fri, 05 Jul 2024 01:09:41 +0000
+Message-ID: <324701.patch.af991246fab2@nixpkgs.nixlore.dev>
 In-Reply-To: <324701@nixpkgs.nixlore.dev>
 References: <324701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324701/commits/2dd2fc57e11e3d77cc911008fce98482fab7b9c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324701/commits/af991246fab21031008fc927ab7ce41e72410d54
 X-GitHub-Login: lrworth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/extract-darwin-app/default.nix | 15 +++------------
- 1 file changed, 3 insertions(+), 12 deletions(-)
+ pkgs/build-support/extract-darwin-app/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/build-support/extract-darwin-app/default.nix b/pkgs/build-support/extract-darwin-app/default.nix
-index becd88eee80a..f6b274e4a7fd 100644
+index f6b274e4a7fd..7c65d951356c 100644
 --- a/pkgs/build-support/extract-darwin-app/default.nix
 +++ b/pkgs/build-support/extract-darwin-app/default.nix
-@@ -8,8 +8,6 @@
-   *
-   * It makes the assumption that the bundle passed to src is:
-   *  - an archive with a single folder: $appName.app
--  *  - a .dmg (pass the isDmg attribute)
--  *  - a folder containing a Contents/ folder e.g `src = ./AnApp.app`
-   *
-   * Information about the bundles can be found:
-   * - https://en.wikipedia.org/wiki/Bundle_(macOS)
-@@ -43,16 +41,9 @@ stdenv.mkDerivation
-     binDir="$appDir"/Contents/MacOS
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , makeWrapper
+-, undmg
+ }:
  
-     mkdir -p $out/bin
--    if [[ -d Contents/ ]] ; then
--      # .dmg uses sourceRoot, which means PWD is already in the sourceRoot
--      # Passing a .app folder also means we've already cd'ed into the folder
--      mkdir -p $appDir
--      cp -r Contents $appDir
--    else
--      # expects a .app folder in the source folder
--      mkdir $out/Applications
--      cp -r ${appName}.app/ $appDir
--    fi
-+    # expects a .app folder in the source folder
-+    mkdir $out/Applications
-+    cp -r ${appName}.app/ $appDir
+ /** A function to make a derivation from a darwin bundle
+@@ -34,7 +33,7 @@ stdenv.mkDerivation
+   # the unpack phase requires only one folder
+ {
+   inherit pname version src;
+-  nativeBuildInputs = [ makeWrapper undmg ];
++  nativeBuildInputs = [ makeWrapper ];
  
-     # Make application available in bin/
-     makeWrapper $binDir/${binaryName} $out/bin/${pname}
+   installPhase = ''
+     appDir="$out/Applications/${appName}.app"

@@ -1,24 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] melonDS: darwin support
-Date: Fri, 05 Jul 2024 02:52:11 +0000
-Message-ID: <324673.rc1666178527@nixpkgs.nixlore.dev>
-In-Reply-To: <324673.patch.0da1ef93cb1c@nixpkgs.nixlore.dev>
-References: <324673@nixpkgs.nixlore.dev> <324673.patch.0da1ef93cb1c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] surfer: init at v0.2.0
+Date: Fri, 05 Jul 2024 02:53:05 +0000
+Message-ID: <324637.rc1666179020@nixpkgs.nixlore.dev>
+In-Reply-To: <324637.patch.4929fa19e634@nixpkgs.nixlore.dev>
+References: <324637@nixpkgs.nixlore.dev> <324637.patch.4929fa19e634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324673#discussion_r1666178527
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324637#discussion_r1666179020
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/melonDS/package.nix b/pkgs/by-name/me/melonDS/package.nix
-> @@ -88,6 +100,6 @@ stdenv.mkDerivation (finalAttrs: {
->        benley
->        shamilton
->      ];
-> -    platforms = lib.platforms.linux;
-> +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
 
-Is there any Darwin maintainer to keep this running? 
-I am tired of Darwin bitrot.
+this should be split into a separate commit (prior to adding surfer itself)

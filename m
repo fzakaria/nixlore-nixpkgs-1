@@ -1,39 +1,42 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] libftdi1: 1.5 -> 1.5-unstable-2023-12-21
-Date: Fri, 05 Jul 2024 04:07:03 +0000
-Message-ID: <324719.patch.0dab21bf7248@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] python311Packages.niapy: test with pytest7
+Date: Fri, 05 Jul 2024 04:07:04 +0000
+Message-ID: <324719.patch.9619366cdfd8@nixpkgs.nixlore.dev>
 In-Reply-To: <324719@nixpkgs.nixlore.dev>
 References: <324719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324719/commits/0dab21bf724800c1392cfd53e73aa195e2b1cab4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324719/commits/9619366cdfd8654535f781ab283aa44d2d1506d5
 X-GitHub-Login: w3irdrobot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For Python 3.12. support and a docs build fix.
+Fails with pytest8 https://redirect.github.com/NiaOrg/NiaPy/issues/510
+and patch doesn't cleanly apply https://redirect.github.com/NiaOrg/NiaPy/pull/512
 ---
- pkgs/development/libraries/libftdi/1.x.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/niapy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libftdi/1.x.nix b/pkgs/development/libraries/libftdi/1.x.nix
-index 116f1dca1bbb..5d579cf8cb33 100644
---- a/pkgs/development/libraries/libftdi/1.x.nix
-+++ b/pkgs/development/libraries/libftdi/1.x.nix
-@@ -21,12 +21,12 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "libftdi";
--  version = "1.5";
-+  version = "1.5-unstable-2023-12-21";
+diff --git a/pkgs/development/python-modules/niapy/default.nix b/pkgs/development/python-modules/niapy/default.nix
+index 60308f21573f..17457f8552cd 100644
+--- a/pkgs/development/python-modules/niapy/default.nix
++++ b/pkgs/development/python-modules/niapy/default.nix
+@@ -7,7 +7,7 @@
+   openpyxl,
+   pandas,
+   poetry-core,
+-  pytestCheckHook,
++  pytest7CheckHook,
+   pythonOlder,
+ }:
  
-   src = fetchgit {
-     url = "git://developer.intra2net.com/libftdi";
--    rev = "v${version}";
--    sha256 = "0vipg3y0kbbzjhxky6hfyxy42mpqhvwn1r010zr5givcfp8ghq26";
-+    rev = "de9f01ece34d2fe6e842e0250a38f4b16eda2429";
-+    hash = "sha256-U37M5P7itTF1262oW+txbKxcw2lhYHAwy1ML51SDVMs=";
-   };
+@@ -34,7 +34,7 @@ buildPythonPackage rec {
+     pandas
+   ];
  
-   strictDeps = true;
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [ pytest7CheckHook ];
+ 
+   pythonImportsCheck = [ "niapy" ];
+ 

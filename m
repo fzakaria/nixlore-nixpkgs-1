@@ -1,197 +1,265 @@
 From: "Martin Messer" <martin.messer@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] pkgs.*beat8: add elk8 packages
-Date: Fri, 05 Jul 2024 11:14:36 +0000
-Message-ID: <324787.patch.9d9ecdf24988@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] pkgs.logstash: add logstash8 attribute
+Date: Fri, 05 Jul 2024 11:14:37 +0000
+Message-ID: <324787.patch.316b90eb5e64@nixpkgs.nixlore.dev>
 In-Reply-To: <324787@nixpkgs.nixlore.dev>
 References: <324787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324787/commits/9d9ecdf2498847a1ceb09311b6123647ecb4ff7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324787/commits/316b90eb5e64c55e349395c2beed8f34e448e605
 X-GitHub-Login: messemar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/logging/beats/7.x.nix     | 60 ----------------------
- pkgs/misc/logging/beats/default.nix | 79 +++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  9 +++-
- 3 files changed, 86 insertions(+), 62 deletions(-)
- delete mode 100644 pkgs/misc/logging/beats/7.x.nix
- create mode 100644 pkgs/misc/logging/beats/default.nix
+ pkgs/tools/misc/logstash/7.x.nix     |  88 ---------------------
+ pkgs/tools/misc/logstash/default.nix | 112 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  14 +++-
+ 3 files changed, 123 insertions(+), 91 deletions(-)
+ delete mode 100644 pkgs/tools/misc/logstash/7.x.nix
+ create mode 100644 pkgs/tools/misc/logstash/default.nix
 
-diff --git a/pkgs/misc/logging/beats/7.x.nix b/pkgs/misc/logging/beats/7.x.nix
+diff --git a/pkgs/tools/misc/logstash/7.x.nix b/pkgs/tools/misc/logstash/7.x.nix
 deleted file mode 100644
-index 70c1e26a49d6..000000000000
---- a/pkgs/misc/logging/beats/7.x.nix
+index c7e21e0521d4..000000000000
+--- a/pkgs/tools/misc/logstash/7.x.nix
 +++ /dev/null
-@@ -1,60 +0,0 @@
--{ lib, fetchFromGitHub, elk7Version, buildGoModule, libpcap, nixosTests, systemd, config }:
+@@ -1,88 +0,0 @@
+-{ config
+-, elk7Version
+-, enableUnfree ? true
+-, lib
+-, stdenv
+-, fetchurl
+-, makeWrapper
+-, nixosTests
+-, jre
+-}:
 -
--let beat = package: extraArgs: buildGoModule (lib.attrsets.recursiveUpdate (rec {
--  pname = package;
--  version = elk7Version;
+-let
+-  info = lib.splitString "-" stdenv.hostPlatform.system;
+-  arch = lib.elemAt info 0;
+-  plat = lib.elemAt info 1;
+-  hashes =
+-    if enableUnfree
+-    then {
+-      x86_64-linux  = "sha512-ze0hJxUHCN52bOxUs5upDj64tIE58P2BTow2kaCo6HreRiF9rfTTzNkNr/hCmEgE+/oFbgSEuOQLz+6G373RDQ==";
+-      x86_64-darwin = "sha512-FOFd8d+4UddSGorjuUWW/JbQ5fQH4LU1f1HJLmdbfnb8Q5L4GEveb2LmWNILU8/a85V4HGmD6lL8mCJqH9CULQ==";
+-      aarch64-linux = "sha512-giYqW88/6iT3haXzJVn/+b7uxjYhHq4GERmiq3tMIvjxDyu7B6g+X7JneaTYxhpNdn6gOD/hfXgNv+hFRq6lgg==";
+-    }
+-    else {
+-      x86_64-linux  = "sha512-OC9gx76k+RMdjqcDkrJCNbPYSQameyddaYMxUIB0foVxCmo6UvbdcwZGXRLPPn95in8rYOCjvPoBkmupiQw9xQ==";
+-      x86_64-darwin = "sha512-1OEfEED/jjlT3Fd095Y5VYiWKnovytI3UYCCy1Rs3tEvkZPHYwqIQHfMQYeAvGgUci37ADwEDu8xrSQULHToLw==";
+-      aarch64-linux = "sha512-QWW0AXOMNIXThxpUiRomvINm+917MvGrSDndrEw11IYYuvi0d0dckJiRytfnBbBNoOKpVhB68uOmfjIcZBNpWQ==";
+-    };
+-  this = stdenv.mkDerivation rec {
+-    version = elk7Version;
+-    pname = "logstash${lib.optionalString (!enableUnfree) "-oss"}";
 -
--  src = fetchFromGitHub {
--    owner = "elastic";
--    repo = "beats";
--    rev = "v${version}";
--    hash = "sha256-0qwWHRIDLlnaPOCRmiiFGg+/jdanWuQtggM2QSaMR1o=";
--  };
 -
--  vendorHash = "sha256-rwCCpptppkpvwQWUtqTjBUumP8GSpPHBTCaj0nYVQv8=";
+-    src = fetchurl {
+-      url = "https://artifacts.elastic.co/downloads/logstash/${pname}-${version}-${plat}-${arch}.tar.gz";
+-      hash = hashes.${stdenv.hostPlatform.system} or (throw "Unknown architecture");
+-    };
 -
--  subPackages = [ package ];
+-    dontBuild = true;
+-    dontPatchELF = true;
+-    dontStrip = true;
+-    dontPatchShebangs = true;
 -
--  meta = with lib; {
--    homepage = "https://www.elastic.co/products/beats";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ fadenb basvandijk dfithian ];
--    platforms = platforms.linux;
--  };
--}) extraArgs);
--in
--rec {
--  auditbeat7 = beat "auditbeat" { meta.description = "Lightweight shipper for audit data"; };
--  filebeat7 = beat "filebeat" {
--    meta.description = "Lightweight shipper for logfiles";
--    buildInputs = [ systemd ];
--    tags = [ "withjournald" ];
--    postFixup = ''
--      patchelf --set-rpath ${lib.makeLibraryPath [ (lib.getLib systemd) ]} "$out/bin/filebeat"
+-    nativeBuildInputs = [
+-      makeWrapper
+-    ];
+-
+-    buildInputs = [
+-      jre
+-    ];
+-
+-    installPhase = ''
+-      runHook preInstall
+-      mkdir -p $out
+-      cp -r {Gemfile*,modules,vendor,lib,bin,config,data,logstash-core,logstash-core-plugin-api} $out
+-
+-      patchShebangs $out/bin/logstash
+-      patchShebangs $out/bin/logstash-plugin
+-
+-      wrapProgram $out/bin/logstash \
+-         --set JAVA_HOME "${jre}"
+-
+-      wrapProgram $out/bin/logstash-plugin \
+-         --set JAVA_HOME "${jre}"
+-      runHook postInstall
 -    '';
--  };
--  heartbeat7 = beat "heartbeat" { meta.description = "Lightweight shipper for uptime monitoring"; };
--  metricbeat7 = beat "metricbeat" {
--    meta.description = "Lightweight shipper for metrics";
+-
+-    meta = with lib; {
+-      description = "Logstash is a data pipeline that helps you process logs and other event data from a variety of systems";
+-      homepage = "https://www.elastic.co/products/logstash";
+-      sourceProvenance = with sourceTypes; [
+-        fromSource
+-        binaryBytecode  # source bundles dependencies as jars
+-        binaryNativeCode  # bundled jruby includes native code
+-      ];
+-      license = if enableUnfree then licenses.elastic20 else licenses.asl20;
+-      platforms = platforms.unix;
+-      maintainers = with maintainers; [ offline basvandijk ];
+-    };
 -    passthru.tests =
--      lib.optionalAttrs config.allowUnfree (
--        assert metricbeat7.drvPath == nixosTests.elk.unfree.ELK-7.elkPackages.metricbeat.drvPath;
+-      lib.optionalAttrs (config.allowUnfree && enableUnfree) (
+-        assert this.drvPath == nixosTests.elk.unfree.ELK-7.elkPackages.logstash.drvPath;
 -        {
 -          elk = nixosTests.elk.unfree.ELK-7;
 -        }
 -      );
 -  };
--  packetbeat7 = beat "packetbeat" {
--    buildInputs = [ libpcap ];
--    meta.description = "Network packet analyzer that ships data to Elasticsearch";
--    meta.longDescription = ''
--      Packetbeat is an open source network packet analyzer that ships the
--      data to Elasticsearch.
--
--      Think of it like a distributed real-time Wireshark with a lot more
--      analytics features. The Packetbeat shippers sniff the traffic between
--      your application processes, parse on the fly protocols like HTTP, MySQL,
--      PostgreSQL, Redis or Thrift and correlate the messages into transactions.
--    '';
--  };
--}
-diff --git a/pkgs/misc/logging/beats/default.nix b/pkgs/misc/logging/beats/default.nix
+-in
+-this
+diff --git a/pkgs/tools/misc/logstash/default.nix b/pkgs/tools/misc/logstash/default.nix
 new file mode 100644
-index 000000000000..6445dfb685c7
+index 000000000000..f4977edc11d6
 --- /dev/null
-+++ b/pkgs/misc/logging/beats/default.nix
-@@ -0,0 +1,79 @@
-+{ lib, fetchFromGitHub, elk7Version, elk8Version, buildGoModule, libpcap, nixosTests, systemd, config }:
++++ b/pkgs/tools/misc/logstash/default.nix
+@@ -0,0 +1,112 @@
++{ config
++, elk7Version
++, elk8Version
++, enableUnfree ? true
++, lib
++, stdenv
++, fetchurl
++, makeWrapper
++, nixosTests
++, jre
++}:
 +
-+let beat = package: extraArgs: elkVersion: buildGoModule (lib.attrsets.recursiveUpdate (rec {
-+  pname = package;
-+  version = elkVersion;
-+
-+  src = fetchFromGitHub {
-+    owner = "elastic";
-+    repo = "beats";
-+    rev = "v${version}";
-+    hash = "sha256-0qwWHRIDLlnaPOCRmiiFGg+/jdanWuQtggM2QSaMR1o=";
++let
++  info = lib.splitString "-" stdenv.hostPlatform.system;
++  arch = lib.elemAt info 0;
++  plat = lib.elemAt info 1;
++  hashes = {
++    "7.17.16" = if enableUnfree
++      then {
++        x86_64-linux  = "sha512-ze0hJxUHCN52bOxUs5upDj64tIE58P2BTow2kaCo6HreRiF9rfTTzNkNr/hCmEgE+/oFbgSEuOQLz+6G373RDQ==";
++        x86_64-darwin = "sha512-FOFd8d+4UddSGorjuUWW/JbQ5fQH4LU1f1HJLmdbfnb8Q5L4GEveb2LmWNILU8/a85V4HGmD6lL8mCJqH9CULQ==";
++        aarch64-linux = "sha512-giYqW88/6iT3haXzJVn/+b7uxjYhHq4GERmiq3tMIvjxDyu7B6g+X7JneaTYxhpNdn6gOD/hfXgNv+hFRq6lgg==";
++      }
++      else {
++        x86_64-linux  = "sha512-OC9gx76k+RMdjqcDkrJCNbPYSQameyddaYMxUIB0foVxCmo6UvbdcwZGXRLPPn95in8rYOCjvPoBkmupiQw9xQ==";
++        x86_64-darwin = "sha512-1OEfEED/jjlT3Fd095Y5VYiWKnovytI3UYCCy1Rs3tEvkZPHYwqIQHfMQYeAvGgUci37ADwEDu8xrSQULHToLw==";
++        aarch64-linux = "sha512-QWW0AXOMNIXThxpUiRomvINm+917MvGrSDndrEw11IYYuvi0d0dckJiRytfnBbBNoOKpVhB68uOmfjIcZBNpWQ==";
++      };
++    "8.14.1" = if enableUnfree
++      then {
++        x86_64-linux  = "sha512-psuE1o0Fo26UyfKsYdCUdaZx+oebwxQfd0sGg0BWJPsb8+zvzar6SYzLwI2uB3ZOchXh4jFJAWtYI0zE5WC7nw==";
++        x86_64-darwin = "sha512-5sPRzCpwOYW4nhykgFvYS1S/ghLCHS+BxMpUytODE1xec1TyRb+LWQYuluY133apf9aO61rhW1bcV1khbiAMyg==";
++        aarch64-linux = "sha512-STDq62/biZSd5tgqLGZlNlV8FbC60UuP3FGRDX5g9UFvG0BsZUY/H0vPrU7+ARpzn78jdp1gBTmGtJpdWY7I7g==";
++      }
++      else {
++        x86_64-linux  = "sha512-rinfcD1xWrwApanlM4mZdFqAp47tihMvq1WRWHpep08ZdLoXrPppclYSsVqGLcaY0NABuMpzu9gGnIfbRZtiXQ==";
++        x86_64-darwin = "sha512-+U9gBsKZHwul3pl9FvRr+H1gmZp8xT1grj8+oH+cI9g69f5bHmNA41cejRCexEUkNpth3ttN28vIGhtWZPB5QQ==";
++        aarch64-linux = "sha512-qzGrLmFHS5PIYns28HcSqClnmySiy80E5DnY/s7MQUE8bDMho1Z4uc1nzdulNHEtleW1HcbSCnGo3qTb2J4pqA==";
++      };
 +  };
++  logstash = elkVersion: extraAttrs: stdenv.mkDerivation rec {
++    version = elkVersion;
++    pname = "logstash${lib.optionalString (!enableUnfree) "-oss"}";
 +
-+  vendorHash = "sha256-rwCCpptppkpvwQWUtqTjBUumP8GSpPHBTCaj0nYVQv8=";
 +
-+  subPackages = [ package ];
++    src = fetchurl {
++      url = "https://artifacts.elastic.co/downloads/logstash/${pname}-${version}-${plat}-${arch}.tar.gz";
++      hash = hashes."${version}".${stdenv.hostPlatform.system} or (throw "Unknown architecture");
++    };
 +
-+  meta = with lib; {
-+    homepage = "https://www.elastic.co/products/beats";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ fadenb basvandijk dfithian ];
-+    platforms = platforms.linux;
-+  };
-+}) extraArgs);
++    dontBuild = true;
++    dontPatchELF = true;
++    dontStrip = true;
++    dontPatchShebangs = true;
 +
-+  auditbeat = beat "auditbeat" { meta.description = "Lightweight shipper for audit data"; };
-+  filebeat = beat "filebeat" {
-+    meta.description = "Lightweight shipper for logfiles";
-+    buildInputs = [ systemd ];
-+    tags = [ "withjournald" ];
-+    postFixup = ''
-+      patchelf --set-rpath ${lib.makeLibraryPath [ (lib.getLib systemd) ]} "$out/bin/filebeat"
++    nativeBuildInputs = [
++      makeWrapper
++    ];
++
++    buildInputs = [
++      jre
++    ];
++
++    installPhase = ''
++      runHook preInstall
++      mkdir -p $out
++      cp -r {Gemfile*,modules,vendor,lib,bin,config,data,logstash-core,logstash-core-plugin-api} $out
++
++      patchShebangs $out/bin/logstash
++      patchShebangs $out/bin/logstash-plugin
++
++      wrapProgram $out/bin/logstash \
++         --set LS_JAVA_HOME "${jre}"
++
++      wrapProgram $out/bin/logstash-plugin \
++         --set LS_JAVA_HOME "${jre}"
++      runHook postInstall
 +    '';
-+  };
-+  heartbeat = beat "heartbeat" { meta.description = "Lightweight shipper for uptime monitoring"; };
-+  packetbeat = beat "packetbeat" {
-+    buildInputs = [ libpcap ];
-+    meta.description = "Network packet analyzer that ships data to Elasticsearch";
-+    meta.longDescription = ''
-+      Packetbeat is an open source network packet analyzer that ships the
-+      data to Elasticsearch.
 +
-+      Think of it like a distributed real-time Wireshark with a lot more
-+      analytics features. The Packetbeat shippers sniff the traffic between
-+      your application processes, parse on the fly protocols like HTTP, MySQL,
-+      PostgreSQL, Redis or Thrift and correlate the messages into transactions.
-+    '';
-+  };
++    meta = with lib; {
++      description = "Logstash is a data pipeline that helps you process logs and other event data from a variety of systems";
++      homepage = "https://www.elastic.co/products/logstash";
++      sourceProvenance = with sourceTypes; [
++        fromSource
++        binaryBytecode  # source bundles dependencies as jars
++        binaryNativeCode  # bundled jruby includes native code
++      ];
++      license = if enableUnfree then licenses.elastic20 else licenses.asl20;
++      platforms = platforms.unix;
++      maintainers = with maintainers; [ offline basvandijk ];
++    };
++  } // extraAttrs;
 +in rec {
-+  auditbeat7 = auditbeat elk7Version;
-+  filebeat7 = filebeat elk7Version;
-+  heartbeat7 = heartbeat elk7Version;
-+  metricbeat7 = beat "metricbeat" {
-+    meta.description = "Lightweight shipper for metrics";
-+    passthru.tests =
-+      lib.optionalAttrs config.allowUnfree (
-+        assert metricbeat7.drvPath == nixosTests.elk.unfree.ELK-7.elkPackages.metricbeat.drvPath;
++  logstash7 = logstash elk7Version {
++     passthru.tests =
++      lib.optionalAttrs (config.allowUnfree && enableUnfree) (
++        assert logstash7.drvPath == nixosTests.elk.unfree.ELK-7.elkPackages.logstash.drvPath;
 +        {
 +          elk = nixosTests.elk.unfree.ELK-7;
 +        }
 +      );
-+  } elk7Version;
-+  packetbeat7 = packetbeat elk7Version;
-+
-+  auditbeat8 = auditbeat elk8Version;
-+  filebeat8 = filebeat elk8Version;
-+  heartbeat8 = heartbeat elk8Version;
-+  metricbeat8 = beat "metricbeat" {
-+    meta.description = "Lightweight shipper for metrics";
++  };
++  logstash8 = logstash elk8Version {
 +    passthru.tests =
-+      lib.optionalAttrs config.allowUnfree (
-+        assert metricbeat8.drvPath == nixosTests.elk.unfree.ELK-8.elkPackages.metricbeat.drvPath;
++      lib.optionalAttrs (config.allowUnfree && enableUnfree) (
++        assert logstash7.drvPath == nixosTests.elk.unfree.ELK-8.elkPackages.logstash.drvPath;
 +        {
 +          elk = nixosTests.elk.unfree.ELK-8;
 +        }
 +      );
-+  } elk8Version;
-+  packetbeat8 = packetbeat elk8Version;
++  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2adeb2266662..cd7459ef34fb 100644
+index cd7459ef34fb..658339c0523a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4191,12 +4191,17 @@ with pkgs;
+@@ -9623,15 +9623,23 @@ with pkgs;
  
-   bchunk = callPackage ../tools/cd-dvd/bchunk { };
+   loganalyzer = libsForQt5.callPackage ../development/tools/loganalyzer { };
  
--  inherit (callPackages ../misc/logging/beats/7.x.nix { })
-+  inherit (callPackages ../misc/logging/beats { })
-     auditbeat7
-+    auditbeat8
-     filebeat7
-+    filebeat8
-     heartbeat7
-+    heartbeat8
-     metricbeat7
--    packetbeat7;
-+    metricbeat8
-+    packetbeat7
-+    packetbeat8;
+-  logstash7 = callPackage ../tools/misc/logstash/7.x.nix {
++  logstash7 = (callPackage ../tools/misc/logstash {
+     # https://www.elastic.co/support/matrix#logstash-and-jvm
+     jre = jdk11_headless;
+-  };
+-  logstash7-oss = callPackage ../tools/misc/logstash/7.x.nix {
++  }).logstash7;
++
++  logstash7-oss = callPackage ../tools/misc/logstash {
+     enableUnfree = false;
+     # https://www.elastic.co/support/matrix#logstash-and-jvm
+     jre = jdk11_headless;
+   };
++
++  logstash8 = (callPackage ../tools/misc/logstash {}).logstash8;
++
++  logstash8-oss = (callPackage ../tools/misc/logstash {
++    enableUnfree = false;
++  }).logstash8;
++
+   logstash = logstash7;
  
-   auditbeat = auditbeat7;
-   filebeat = filebeat7;
+   logstash-contrib = callPackage ../tools/misc/logstash/contrib.nix { };

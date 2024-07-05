@@ -1,26 +1,37 @@
-From: "Pizmovc" <Pizmovc@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argc: 1.14.0 -> 1.19.0
-Date: Fri, 05 Jul 2024 19:11:49 +0000
-Message-ID: <324665.c2211307438@nixpkgs.nixlore.dev>
-In-Reply-To: <324665@nixpkgs.nixlore.dev>
-References: <324665@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_python3Packages.pynput:_1.7.6_=E2=86=92_1.7.7?=
+Date: Fri, 05 Jul 2024 19:14:51 +0000
+Message-ID: <324879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324665#issuecomment-2211307438
-X-GitHub-Login: Pizmovc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324879
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So the problem is that we expect the Unicode associative array value be preserved as something like `"世界"`, but it turns out to be `$'\344\270\226\347\225\214'`.
-> 
-> `$'\344\270\226\347\225\214'` is just the UTF-8-encoded `"世界"` [in octal](https://www.gnu.org/software/bash/manual/html_node/ANSI_002dC-Quoting.html). Guess what,
-> 
-> ```
-> $ echo $'\344\270\226\347\225\214'
-> 世界
-> ```
+## Description of changes
 
-Alright, but these tests pass on the source repo CI, so it has to be something in our environment that we're missing.
+In `python3Packages.pynput`:
+- add `passthru.updateScript`,
+- update to v1.7.7 using `update.nix`,
+- update the `postPatch` phase, as the list of dependencies in `setup.py` changed
 
-I was able to verify that the `1.15.0` already contains the change that breaks our execution of the same tests.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- [x] Tested compilation of all affected packages using `nixpkgs-review`.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324879
+base-commit: 13594e1d9c916da247e873c70f9a050086a08faf

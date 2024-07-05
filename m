@@ -1,15 +1,15 @@
-From: "martijnbastiaan" <martijnbastiaan@users.noreply.github.com>
+From: "ADKaster" <ADKaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghdl-gcc: init at 4.1.0
-Date: Fri, 05 Jul 2024 20:12:40 +0000
-Message-ID: <322259.c2211366868@nixpkgs.nixlore.dev>
-In-Reply-To: <322259@nixpkgs.nixlore.dev>
-References: <322259@nixpkgs.nixlore.dev>
+Subject: Re: ladybird: add GPU support
+Date: Fri, 05 Jul 2024 20:45:19 +0000
+Message-ID: <322203.c2211394593@nixpkgs.nixlore.dev>
+In-Reply-To: <322203@nixpkgs.nixlore.dev>
+References: <322203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322259#issuecomment-2211366868
-X-GitHub-Login: martijnbastiaan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322203#issuecomment-2211394593
+X-GitHub-Login: ADKaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Aleksanaa Fixed. CI seems good now. Is there anything I can do to help this getting merged?
+Note that the ENABLE_ACCELERATED_GRAPHICS flag (which uses OpenGL) is planned to be deprecated for using Skia to access the GPU. Ideally with a Vulkan dep on Linux and Metal dep on macOS.

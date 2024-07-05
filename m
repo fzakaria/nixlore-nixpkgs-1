@@ -1,23 +1,15 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "abustany" <abustany@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dolphin-emu: 5.0-21460 -> 2407, adopt
-Date: Fri, 05 Jul 2024 14:54:48 +0000
-Message-ID: <324187.r2160882281@nixpkgs.nixlore.dev>
-In-Reply-To: <324187@nixpkgs.nixlore.dev>
-References: <324187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjph: init at 0.14.2
+Date: Fri, 05 Jul 2024 15:03:55 +0000
+Message-ID: <324125.c2211034890@nixpkgs.nixlore.dev>
+In-Reply-To: <324125@nixpkgs.nixlore.dev>
+References: <324125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324187#pullrequestreview-2160882281
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324125#issuecomment-2211034890
+X-GitHub-Login: abustany
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 324187` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- dolphin-emu
-
-Reviewed-by: qubitnano <qubitnano@users.noreply.github.com>
+@getchoo Thanks for all the suggestions! I implemented all of them.

@@ -1,68 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.cpe: enable tests
-Date: Fri, 05 Jul 2024 06:22:13 +0000
-Message-ID: <324744.patch.6f80b637fb6c@nixpkgs.nixlore.dev>
-In-Reply-To: <324744@nixpkgs.nixlore.dev>
-References: <324744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] media-downloader: drop extension package support
+Date: Fri, 05 Jul 2024 06:22:42 +0000
+Message-ID: <324745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324744/commits/6f80b637fb6ca24b46a5a28e1ddf4dcc80b8121d
-X-GitHub-Login: Tochiaha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324745
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/cpe/default.nix            | 22 +++++++++++++++----
- 1 file changed, 18 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/cpe/default.nix b/pkgs/development/python-modules/cpe/default.nix
-index fe73936a04f3..97f617bbd674 100644
---- a/pkgs/development/python-modules/cpe/default.nix
-+++ b/pkgs/development/python-modules/cpe/default.nix
-@@ -1,10 +1,19 @@
--{ lib, fetchFromGitHub, buildPythonPackage, sphinx, setuptools }:
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pytestCheckHook,
-+  pythonOlder,
-+  setuptools,
-+}:
- 
- buildPythonPackage rec {
-   pname = "cpe";
-   version = "1.2.1";
-   pyproject = true;
- 
-+  disabled = pythonOlder "3.10";
-+
-   src = fetchFromGitHub {
-     owner = "nilp0inter";
-     repo = "cpe";
-@@ -14,16 +23,21 @@ buildPythonPackage rec {
- 
-   build-system = [ setuptools ];
- 
--  dependencies = [ sphinx ];
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
-   pythonImportsCheck = [ "cpe" ];
- 
--  doCheck = false;
-+  disabledTests = [
-+    # Tests are outdated
-+    "testfile_cpelang2"
-+    "test_incompatible_versions"
-+    "test_equals"
-+  ];
- 
-   meta = {
-     description = "Common platform enumeration for python";
-     homepage = "https://github.com/nilp0inter/cpe";
--    license = lib.licenses.lgpl3Only;
-+    license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [ tochiaha ];
-   };
- }
+Looks like my last PR (https://github.com/NixOS/nixpkgs/pull/320357) was incorrect, but because of my local cache I didn't find it.
+
+See https://github.com/mhogomchungu/media-downloader/issues/411
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324745
+base-commit: f15b44e5f29cd55ca5bbdf7e704ed8d9859e9a1d

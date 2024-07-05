@@ -1,27 +1,17 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.gitlab: init at 0.1.8
-Date: Fri, 05 Jul 2024 18:53:36 +0000
-Message-ID: <324790.rc1667062236@nixpkgs.nixlore.dev>
-In-Reply-To: <324790.patch.c1ee3e7ed5ea@nixpkgs.nixlore.dev>
-References: <324790@nixpkgs.nixlore.dev> <324790.patch.c1ee3e7ed5ea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] granted: 0.28.0 -> 0.29.0
+Date: Fri, 05 Jul 2024 18:54:50 +0000
+Message-ID: <324620.r2161140646@nixpkgs.nixlore.dev>
+In-Reply-To: <324620@nixpkgs.nixlore.dev>
+References: <324620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324790#discussion_r1667062236
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324620#pullrequestreview-2161140646
+X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/gitlab/default.nix b/pkgs/development/ocaml-modules/gitlab/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "tmcgilchrist";
-> +    repo = "ocaml-gitlab";
-> +    rev = "${version}";
-> +    sha256 = "sha256-7pUpH1SoP4eW8ild5j+Tcy+aTXq0+eSkhKUOXJ6Z30k=";
-> +  };
-> +
-> +  duneVersion = "3";
+Approved.
 
-This is the default and is therefor not needed.
+Reviewed-by: ivankovnatsky <ivankovnatsky@users.noreply.github.com>

@@ -1,19 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] php84: init at 8.4.0alpha1
-Date: Fri, 05 Jul 2024 21:57:05 +0000
-Message-ID: <324831.r2161288053@nixpkgs.nixlore.dev>
-In-Reply-To: <324831@nixpkgs.nixlore.dev>
-References: <324831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpunit: 11.2.5 -> 11.2.6
+Date: Fri, 05 Jul 2024 21:57:51 +0000
+Message-ID: <324906.c2211453768@nixpkgs.nixlore.dev>
+In-Reply-To: <324906@nixpkgs.nixlore.dev>
+References: <324906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324831#pullrequestreview-2161288053
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324906#issuecomment-2211453768
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update itself looks good, also the changes for 8.2/8.3
-
-I don't really understand the blackfire fix attempt: it seems to be mixed with reformatting making a review kinda hard.
-
-Btw what are your plans for backport? 8.2/8.3 only I guess?
+Run locally:
+```
+ /nix/store/z3daq6q6gl6fvbgj8l28jqz5c2k7m89s-phpunit-11.2.6/bin/phpunit --version
+PHPUnit 11.2.6 by Sebastian Bergmann and contributors.
+```

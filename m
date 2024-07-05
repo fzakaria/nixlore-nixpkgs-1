@@ -1,17 +1,23 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "sjamaan" <sjamaan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] input-fonts: Parallelise postFetch
-Date: Fri, 05 Jul 2024 07:40:23 +0000
-Message-ID: <324748.c2210362946@nixpkgs.nixlore.dev>
-In-Reply-To: <324748@nixpkgs.nixlore.dev>
-References: <324748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Remove key management setting in wpa_cli examples
+Date: Fri, 05 Jul 2024 07:41:09 +0000
+Message-ID: <324757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324748#issuecomment-2210362946
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324757
+X-GitHub-Login: sjamaan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/706eef542dec88cc0ed25b9075d3037564b2d164/pkgs/data/fonts/input-fonts/default.nix#L92-L95
+When manually setting the key management, this will actually cause wifi to not connect if a different type is used by the access point.
 
-Since OfBorg doesn't wanna do it: CC @jtojnar @romildo
+WPA supplicant typically can detect the key management from the access point's broadcast, and not overriding it has a bigger chance of succeeding.
+
+As a `wpa_cli` newbie, I just followed the instructions in the manual on the minimal install disk and they didn't work. I tried setting `key_mgmt` what was shown in the scan results, but `wpa_cli` barfed at the string (quoted or unquoted). Only when dropping the `set key_mgmt` line entirely, it worked. So I think this would provide a better help for people using the minimal install disk.
+
+**NOTE:** IMO a better approach would be to provide something like `wicd-curses` or `nmtui` in the minimal installation disk instead, as they're a little bit more user-friendly than `wpa_cli`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324757
+base-commit: 17ed894f2d27a8df13c091ef772028df0d3c0da8

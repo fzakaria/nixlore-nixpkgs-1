@@ -1,15 +1,15 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] yanic: 1.5.2 -> 1.6.1
-Date: Fri, 05 Jul 2024 07:47:38 +0000
-Message-ID: <324759.c2210373009@nixpkgs.nixlore.dev>
-In-Reply-To: <324759@nixpkgs.nixlore.dev>
-References: <324759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zenity: 4.0.1 -> 4.0.2
+Date: Fri, 05 Jul 2024 07:47:42 +0000
+Message-ID: <324677.c2210373104@nixpkgs.nixlore.dev>
+In-Reply-To: <324677@nixpkgs.nixlore.dev>
+References: <324677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324759#issuecomment-2210373009
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324677#issuecomment-2210373104
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Changes look okay, why staging, though?

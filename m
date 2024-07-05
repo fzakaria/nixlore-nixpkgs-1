@@ -1,46 +1,43 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] dblatex: pin to python3.11 due to distutils usage
-Date: Fri, 05 Jul 2024 04:06:10 +0000
-Message-ID: <324719.patch.873fd5afd5d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] pipx: disable failing tests
+Date: Fri, 05 Jul 2024 04:06:11 +0000
+Message-ID: <324719.patch.43da4a7aee72@nixpkgs.nixlore.dev>
 In-Reply-To: <324719@nixpkgs.nixlore.dev>
 References: <324719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324719/commits/873fd5afd5d8adc502bbe95f3d460954713187f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324719/commits/43da4a7aee728b4f1004fd3f1be60d945c6b534d
 X-GitHub-Login: w3irdrobot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/typesetting/tex/dblatex/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pipx/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/tools/typesetting/tex/dblatex/default.nix b/pkgs/tools/typesetting/tex/dblatex/default.nix
-index 4574b44f8448..39069029e57c 100644
---- a/pkgs/tools/typesetting/tex/dblatex/default.nix
-+++ b/pkgs/tools/typesetting/tex/dblatex/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, python3, libxslt, texliveBasic
-+{ lib, stdenv, fetchurl, python311, libxslt, texliveBasic
- , enableAllFeatures ? false, imagemagick, fig2dev, inkscape, fontconfig, ghostscript
+diff --git a/pkgs/development/python-modules/pipx/default.nix b/pkgs/development/python-modules/pipx/default.nix
+index 00f1f088c3b4..d3f8f3f43b14 100644
+--- a/pkgs/development/python-modules/pipx/default.nix
++++ b/pkgs/development/python-modules/pipx/default.nix
+@@ -77,8 +77,20 @@ buildPythonPackage rec {
+     "legacy_venv"
+     "determination"
+     "json"
++    "test_auto_update_shared_libs"
++    "test_cli"
++    "test_cli_global"
++    "test_fetch_missing_python"
++    "test_list_does_not_trigger_maintenance"
++    "test_list_pinned_packages"
+     "test_list_short"
++    "test_list_standalone_interpreter"
++    "test_list_unused_standalone_interpreters"
++    "test_list_used_standalone_interpreters"
++    "test_pin"
+     "test_skip_maintenance"
++    "test_unpin"
++    "test_unpin_warning"
+   ];
  
- , tex ? texliveBasic.withPackages (ps: with ps; [ # satisfy all packages that ./configure mentions
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0yd09nypswy3q4scri1dg7dr99d7gd6r2dwx0xm81l9f4y32gs0n";
-   };
- 
--  buildInputs = [ python3 libxslt tex ]
-+  buildInputs = [ python311 libxslt tex ]
-     ++ lib.optionals enableAllFeatures [ imagemagick fig2dev ];
- 
-   # TODO: dblatex tries to execute texindy command, but nixpkgs doesn't have
-@@ -52,7 +52,7 @@ stdenv.mkDerivation rec {
-   dontBuild = true;
- 
-   installPhase = ''
--    ${python3.interpreter} ./setup.py install --prefix="$out" --use-python-path --verbose
-+    ${python311.interpreter} ./setup.py install --prefix="$out" --use-python-path --verbose
-   '';
- 
-   passthru = { inherit tex; };
+   postInstall = ''

@@ -1,36 +1,52 @@
-From: "motiejus" <motiejus@users.noreply.github.com>
+From: =?utf-8?q?Motiejus_Jak=C5=A1tys?= <motiejus@jakstys.lt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [24.05] inotify-info 0.0.1 -> 0.0.3
-Date: Fri, 05 Jul 2024 20:38:18 +0000
-Message-ID: <324898@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] [24.05] inotify-info 0.0.1 -> 0.0.3
+Date: Fri, 05 Jul 2024 20:38:19 +0000
+Message-ID: <324898.patch.a489fefb59ca@nixpkgs.nixlore.dev>
+In-Reply-To: <324898@nixpkgs.nixlore.dev>
+References: <324898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324898/commits/a489fefb59ca8b381554e61aacd14b65f9da9bf2
 X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-bump in 24.05; the upstream changes are backwards-compatible.
-
-Notably, removes `-march=native` and equivalent.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/324898
-base-commit: 706eef542dec88cc0ed25b9075d3037564b2d164
+ pkgs/by-name/in/inotify-info/package.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/in/inotify-info/package.nix b/pkgs/by-name/in/inotify-info/package.nix
+index ea7235917caf..21de48577df6 100644
+--- a/pkgs/by-name/in/inotify-info/package.nix
++++ b/pkgs/by-name/in/inotify-info/package.nix
+@@ -5,23 +5,21 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "inotify-info";
+-  version = "0.0.1";
++  version = "0.0.3";
+ 
+   src = fetchFromGitHub {
+     owner = "mikesart";
+     repo = "inotify-info";
+     rev = "refs/tags/v${finalAttrs.version}";
+-    hash = "sha256-fsUvIXWnP6Iy9Db0wDG+ntSw6mUt0MQOTJA5vFxhH+U=";
++    hash = "sha256-mxZpJMmSCgm5uV5/wknVb1PdxRIF/b2k+6rdOh4b8zA=";
+   };
+ 
+-  installPhase = ''
+-    runHook preInstall
+-    install -Dm755 _release/inotify-info $out/bin/inotify-info
+-    runHook postInstall
+-  '';
++  buildFlags = ["INOTIFYINFO_VERSION=v${finalAttrs.version}"];
++
++  installFlags = ["PREFIX=$$out"];
+ 
+   meta = with lib; {
+-    description = "Easily track down the number of inotify watches, instances, and which files are being watched.";
++    description = "Easily track down the number of inotify watches, instances, and which files are being watched";
+     homepage = "https://github.com/mikesart/inotify-info";
+     license = licenses.mit;
+     mainProgram = "inotify-info";

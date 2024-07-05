@@ -1,21 +1,27 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "aos" <aos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: nixpkgs-staging-bisecter
-Date: Fri, 05 Jul 2024 13:42:40 +0000
-Message-ID: <324093.c2210903045@nixpkgs.nixlore.dev>
-In-Reply-To: <324093@nixpkgs.nixlore.dev>
-References: <324093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raffi: init at 0.4.0
+Date: Fri, 05 Jul 2024 13:59:48 +0000
+Message-ID: <324393.rc1666845892@nixpkgs.nixlore.dev>
+In-Reply-To: <324393.rc1666212152@nixpkgs.nixlore.dev>
+References: <324393@nixpkgs.nixlore.dev> <324393.rc1666212152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324093#issuecomment-2210903045
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324393#discussion_r1666845892
+X-GitHub-Login: aos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `nixpkgs-staging-bisecter` only supports commands starting by `nix-build`
+> diff --git a/pkgs/by-name/ra/raffi/package.nix b/pkgs/by-name/ra/raffi/package.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    owner = "chmouel";
+> +    repo = "raffi";
+> +    rev = "v${version}";
+> +    hash = "sha256-i4PM82vGb9Z2pwW006114/h9crokVLUpLxNjr7tgAU8=";
+> +  };
+> +
+> +  cargoHash = "sha256-DS56H2XjEgdXC9TKLjwyfLpFHB9dUThhr8pNFEJuAZE=";
+> +
 
-> The first run will run the specified nix-build command with `--dry-build` on all commits in the git bisect range to determine rebuild counts, so this will be very slow
-
-> If you change the behavior of the command during the bisection (in my example by changing `temp/vm.nix`) you must invalidate the cache by nuking `$XDG_CACHE_HOME/bisecter`.
-
-Seems like there are a lot of footguns and problems, is this software actually useful?
+Thanks for reviewing - I was wondering about this but couldn't articulate it into words.

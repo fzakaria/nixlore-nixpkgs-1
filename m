@@ -1,46 +1,44 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python311Packages.lzallright: 0.2.3 -> 0.2.4
-Date: Fri, 05 Jul 2024 04:06:44 +0000
-Message-ID: <324719.patch.ba6ae00c9fff@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python312Packages.pysequoia: 0.1.20 -> 0.1.24
+Date: Fri, 05 Jul 2024 04:06:45 +0000
+Message-ID: <324719.patch.6bbf66eb105e@nixpkgs.nixlore.dev>
 In-Reply-To: <324719@nixpkgs.nixlore.dev>
 References: <324719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324719/commits/ba6ae00c9fff4dfc99d7f768a5786814509003c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324719/commits/6bbf66eb105ef45f8b0ca5fbdcbea70e844d9e6f
 X-GitHub-Login: w3irdrobot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/vlaci/lzallright/compare/v0.2.3...v0.2.4
 ---
- pkgs/development/python-modules/lzallright/default.nix | 6 +++---
+ pkgs/development/python-modules/pysequoia/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lzallright/default.nix b/pkgs/development/python-modules/lzallright/default.nix
-index d6dbde3cc457..697acafb6ed6 100644
---- a/pkgs/development/python-modules/lzallright/default.nix
-+++ b/pkgs/development/python-modules/lzallright/default.nix
-@@ -10,19 +10,19 @@
+diff --git a/pkgs/development/python-modules/pysequoia/default.nix b/pkgs/development/python-modules/pysequoia/default.nix
+index f0fe36b94d03..3fb8236f9b71 100644
+--- a/pkgs/development/python-modules/pysequoia/default.nix
++++ b/pkgs/development/python-modules/pysequoia/default.nix
+@@ -17,18 +17,18 @@
  
  buildPythonPackage rec {
-   pname = "lzallright";
--  version = "0.2.3";
-+  version = "0.2.4";
+   pname = "pysequoia";
+-  version = "0.1.20";
++  version = "0.1.24";
+   format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "vlaci";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-Zzif6WtecgAkNmml0kt0Z+Ewx0L30ahr+kwzYR5aUAM=";
-+    hash = "sha256-6Dez14qlZ7cnVQfaiTHGuiTSAHvBoKtolgKF7ne9ASw=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-KavsLp17e4ckX11B0pefiQ1Hma/O9x0VY/uVPiJm4Fs=";
++    hash = "sha256-sLGPVyUVh1MxAJz8933xGAxaI9+0L/D6wViy5ARLe44=";
    };
  
    cargoDeps = rustPlatform.fetchCargoTarball {
      inherit src;
      name = "${pname}-${version}";
--    hash = "sha256-+pV9q2QM6qFA1a5E10OAsE7KJEUsTiEiU1KqO4/2rFw=";
-+    hash = "sha256-ZYFAWkcDdX10024hc+gdARyaJFpNNcXf+gGLxBP5VlA=";
+-    hash = "sha256-7Lw6gR6o2HJ/zyG4b0wz4nmU2AIIAhyK9zaQ6w+/RgE=";
++    hash = "sha256-DLMAL1pJwJ5xU9XzJXlrqfNGloK9VNGxnapnh34bRhI=";
    };
  
-   format = "pyproject";
+   nativeBuildInputs = [

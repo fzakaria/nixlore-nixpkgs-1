@@ -1,45 +1,51 @@
-From: "Peter Bex" <sjamaan@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/doc: remove key management setting in wpa_cli examples
-Date: Fri, 05 Jul 2024 07:41:10 +0000
-Message-ID: <324757.patch.1c8fe3219522@nixpkgs.nixlore.dev>
-In-Reply-To: <324757@nixpkgs.nixlore.dev>
-References: <324757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.pyside2: mark as broken on darwin
+Date: Fri, 05 Jul 2024 07:42:19 +0000
+Message-ID: <324758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324757/commits/1c8fe3219522146a0d7c3bb7d91a7faf052740ed
-X-GitHub-Login: sjamaan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324758
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When manually setting the key management, this will actually cause wifi to not connect if a different type is used by the access point.
+## Description of changes
 
-WPA supplicant typically can detect the key management from the access point's broadcast, and not overriding it has a bigger chance of succeeding.
+Build log: https://pastebin.com/01khAyjz
 
-As a `wpa_cli` newbie, I just followed the instructions in the manual on the minimal install disk and they didn't work. I tried setting `key_mgmt` what was shown in the scan results, but `wpa_cli` barfed at the string (quoted or unquoted). Only when dropping the `set key_mgmt` line entirely, it worked. So I think this would provide a better help for people using the minimal install disk.
+cc @gebner
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/doc/manual/installation/installing.chapter.md | 4 ----
- 1 file changed, 4 deletions(-)
 
-diff --git a/nixos/doc/manual/installation/installing.chapter.md b/nixos/doc/manual/installation/installing.chapter.md
-index b6db40878ba7..9f3ff2ac6bac 100644
---- a/nixos/doc/manual/installation/installing.chapter.md
-+++ b/nixos/doc/manual/installation/installing.chapter.md
-@@ -174,8 +174,6 @@ commands:
- OK
- > set_network 0 psk "mypassword"
- OK
--> set_network 0 key_mgmt WPA-PSK
--OK
- > enable_network 0
- OK
- ```
-@@ -191,8 +189,6 @@ OK
- OK
- > set_network 0 password "mypassword"
- OK
--> set_network 0 key_mgmt WPA-EAP
--OK
- > enable_network 0
- OK
- ```
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324758
+base-commit: e806b64f7f1c5469f253b742a41ea2b5842f3eb2

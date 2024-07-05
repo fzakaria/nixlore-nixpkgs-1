@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.rubicon-objc: 0.4.8 -> 0.4.9
-Date: Fri, 05 Jul 2024 19:40:57 +0000
-Message-ID: <324708.merged.1720208457@nixpkgs.nixlore.dev>
-In-Reply-To: <324708@nixpkgs.nixlore.dev>
-References: <324708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] xen: 4.15 -> {4.16,4.17,4.18,4.19}
+Date: Fri, 05 Jul 2024 19:41:18 +0000
+Message-ID: <324693.c2211336514@nixpkgs.nixlore.dev>
+In-Reply-To: <324693@nixpkgs.nixlore.dev>
+References: <324693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324708
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324693#issuecomment-2211336514
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b85f368792e1f4d015b3735ce1d810a66d3cc75.
+Would you be willing to cherry-pick the maintainers and `ocamlPackages.xenstore` commits to a separate PR and add me as reviewer?
+
+Then we can try to merge bits and pieces of this so that only the gnarly stuff that I'm not comfortable with is left :smile:

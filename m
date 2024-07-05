@@ -1,15 +1,26 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bruno: 1.20.0 -> 1.20.1
-Date: Fri, 05 Jul 2024 08:50:55 +0000
-Message-ID: <324574.merged.1720169455@nixpkgs.nixlore.dev>
-In-Reply-To: <324574@nixpkgs.nixlore.dev>
-References: <324574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cyclonedx-python-lib: 7.4.1 -> 7.5.0
+Date: Fri, 05 Jul 2024 08:51:47 +0000
+Message-ID: <324735.c2210471359@nixpkgs.nixlore.dev>
+In-Reply-To: <324735@nixpkgs.nixlore.dev>
+References: <324735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324574
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324735#issuecomment-2210471359
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c54175934a00686aa2f266ecbfd1074ee7c0fa93.
+Result of `nixpkgs-review pr 324735` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- checkov
+- checkov.dist
+- pip-audit
+- pip-audit.dist
+- python311Packages.cyclonedx-python-lib
+- python311Packages.cyclonedx-python-lib.dist
+- python312Packages.cyclonedx-python-lib
+- python312Packages.cyclonedx-python-lib.dist

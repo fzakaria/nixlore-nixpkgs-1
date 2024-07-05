@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clang_18: Upstream patch to fix an ICE
-Date: Fri, 05 Jul 2024 14:01:01 +0000
-Message-ID: <318565.merged.1720188061@nixpkgs.nixlore.dev>
-In-Reply-To: <318565@nixpkgs.nixlore.dev>
-References: <318565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/fcgiwrap: refactor to fix permissions
+Date: Fri, 05 Jul 2024 14:41:35 +0000
+Message-ID: <318599.c2210999756@nixpkgs.nixlore.dev>
+In-Reply-To: <318599@nixpkgs.nixlore.dev>
+References: <318599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318565
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318599#issuecomment-2210999756
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da06c32a5f5a6306a3865b524abbdabbc4553e58.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/can-we-please-stop-breaking-stuff-willy-nilly/48496/20

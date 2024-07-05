@@ -1,31 +1,47 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] python312Packages.pandoc-xnos: relax psutil contraint
-Date: Fri, 05 Jul 2024 13:37:20 +0000
-Message-ID: <324820.patch.d3964bd0ae70@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] python312Packages.gpytorch: fix compatibility with scipy1.14
+Date: Fri, 05 Jul 2024 13:37:21 +0000
+Message-ID: <324820.patch.4c68f7827908@nixpkgs.nixlore.dev>
 In-Reply-To: <324820@nixpkgs.nixlore.dev>
 References: <324820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324820/commits/d3964bd0ae707c7ac7e9c41706587b67116a9562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324820/commits/4c68f7827908775a240989cb63cb36549797d7b9
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pandoc-xnos/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/gpytorch/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pandoc-xnos/default.nix b/pkgs/development/python-modules/pandoc-xnos/default.nix
-index c41e2811ae31..af8c05f9a9eb 100644
---- a/pkgs/development/python-modules/pandoc-xnos/default.nix
-+++ b/pkgs/development/python-modules/pandoc-xnos/default.nix
-@@ -21,6 +21,8 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/gpytorch/default.nix b/pkgs/development/python-modules/gpytorch/default.nix
+index 5c82e860ed5a..27bc11f0ee0e 100644
+--- a/pkgs/development/python-modules/gpytorch/default.nix
++++ b/pkgs/development/python-modules/gpytorch/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+   linear-operator,
+   scikit-learn,
+   setuptools,
+@@ -23,6 +24,16 @@ buildPythonPackage rec {
+     hash = "sha256-cpkfjx5G/4duL1Rr4nkHTHi03TDcYbcx3bKP2Ny7Ijo=";
+   };
  
-   nativeBuildInputs = [ setuptools ];
- 
-+  pythonRelaxDeps = [ "psutil" ];
++  patches = [
++    (fetchpatch {
++      # https://github.com/cornellius-gp/gpytorch/pull/2545
++      name = "scipy-1.14-compatibility.patch";
++      url = "https://github.com/cornellius-gp/gpytorch/commit/2562be472521b8aec366de2619e3130a96fab982.patch";
++      excludes = [ "setup.py" ];
++      hash = "sha256-znOFpN6go2iIxP24VjJLKF3Laxcr4xV/IyP2y36g4QY=";
++    })
++  ];
 +
-   propagatedBuildInputs = [
-     pandocfilters
-     psutil
+   nativeBuildInputs = [
+     setuptools
+     setuptools-scm

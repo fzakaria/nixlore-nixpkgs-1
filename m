@@ -1,29 +1,17 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] surfer: init at v0.2.0
-Date: Fri, 05 Jul 2024 02:43:12 +0000
-Message-ID: <324637.rc1666174301@nixpkgs.nixlore.dev>
-In-Reply-To: <324637.patch.be9a31666067@nixpkgs.nixlore.dev>
-References: <324637@nixpkgs.nixlore.dev> <324637.patch.be9a31666067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.mkdocs-jupyter: 0.24.6 -> 0.24.8
+Date: Fri, 05 Jul 2024 02:43:39 +0000
+Message-ID: <324628.r2159658149@nixpkgs.nixlore.dev>
+In-Reply-To: <324628@nixpkgs.nixlore.dev>
+References: <324628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324637#discussion_r1666174301
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324628#pullrequestreview-2159658149
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/su/surfer/package.nix b/pkgs/by-name/su/surfer/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +
-> +  doCheck = false;
-> +
-> +  meta = {
-> +    description = "An Extensible and Snappy Waveform Viewer";
-> +    homepage = "http://surfer-project.org/";
-> +    license = lib.licenses.eupl12;
-> +    maintainers = with lib.maintainers; [hakan-demirli];
+Approved.
 
-```suggestion
-    maintainers = with lib.maintainers; [ hakan-demirli ];
-```
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

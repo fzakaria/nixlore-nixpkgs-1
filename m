@@ -1,54 +1,15 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Tochiaha" <Tochiaha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wakatime-cli: 1.90.0 -> 1.93.0
-Date: Fri, 05 Jul 2024 07:04:45 +0000
-Message-ID: <324750.patch.e889bc83a18a@nixpkgs.nixlore.dev>
-In-Reply-To: <324750@nixpkgs.nixlore.dev>
-References: <324750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Package.ssort: init at 0.13.0
+Date: Fri, 05 Jul 2024 07:05:58 +0000
+Message-ID: <324722.reopened.1720163158@nixpkgs.nixlore.dev>
+In-Reply-To: <324722@nixpkgs.nixlore.dev>
+References: <324722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324750/commits/e889bc83a18ae7430fe6c4f4388d592bd0e55e1c
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324722
+X-GitHub-Login: Tochiaha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wakatime-cli/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/wa/wakatime-cli/package.nix b/pkgs/by-name/wa/wakatime-cli/package.nix
-index dcec3c2b314b..89a3d4b8f7cb 100644
---- a/pkgs/by-name/wa/wakatime-cli/package.nix
-+++ b/pkgs/by-name/wa/wakatime-cli/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGo122Module rec {
-   pname = "wakatime-cli";
--  version = "1.90.0";
-+  version = "1.93.0";
- 
-   src = fetchFromGitHub {
-     owner = "wakatime";
-     repo = "wakatime-cli";
-     rev = "v${version}";
--    hash = "sha256-A2YrDrXmMR4BJUOYuo3h3Pa5HqyYSoDr/qdH54INU3w=";
-+    hash = "sha256-S4AvAGpaxp5lKi9RnLLaN8qLURYsLWIzhtXKRgQPuGc=";
-   };
- 
--  vendorHash = "sha256-pejrUFcv9c4ZAE3Cuw7uytc1T2pr7SOZNJ/Wr8K+fas=";
-+  vendorHash = "sha256-+9zdEIaKQlLcBwFaY5Fe5mpHWQDqfV+j1TPmDkdRjyk=";
- 
-   ldflags = [
-     "-s"
-@@ -25,6 +25,11 @@ buildGo122Module rec {
-     "-X github.com/wakatime/wakatime-cli/pkg/version.Version=${version}"
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace go.mod \
-+      --replace-fail "go 1.22.4" "go 1.22.3"
-+  '';
-+
-   checkFlags =
-     let
-       skippedTests = [
+Reopened.

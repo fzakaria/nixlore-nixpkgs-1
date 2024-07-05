@@ -1,27 +1,19 @@
-From: "kilimnik" <kilimnik@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitlab-release-cli: init at 0.18.0
-Date: Fri, 05 Jul 2024 09:35:08 +0000
-Message-ID: <323147.rc1666583175@nixpkgs.nixlore.dev>
-In-Reply-To: <323147.rc1665915749@nixpkgs.nixlore.dev>
-References: <323147@nixpkgs.nixlore.dev> <323147.rc1665915749@nixpkgs.nixlore.dev>
+Date: Fri, 05 Jul 2024 09:44:35 +0000
+Message-ID: <323147.c2210557525@nixpkgs.nixlore.dev>
+In-Reply-To: <323147@nixpkgs.nixlore.dev>
+References: <323147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323147#discussion_r1666583175
-X-GitHub-Login: kilimnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323147#issuecomment-2210557525
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gitlab-release-cli/package.nix b/pkgs/by-name/gi/gitlab-release-cli/package.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +    rev = "v${version}";
-> +    hash = "sha256-CCSice/uMf2OfFNEpwwhX6A0wrSsC1v9XWEhAAwQRso=";
-> +  };
-> +
-> +  vendorHash = "sha256-UwDMRsWbk8rEv2d5FssIzCLby68YZULoxd3/JGLsCQU=";
-> +
-> +  meta = {
-> +    description = "GitLab toolset to create, retrieve and update releases";
+Result of `nixpkgs-review pr 323147` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Thank you for the discussion,  I applied the last description.
+  1 package built:
+
+- gitlab-release-cli

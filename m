@@ -1,23 +1,17 @@
-From: "Jan Kremer" <mail@jankremer.eu>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nodePackages: update
-Date: Fri, 05 Jul 2024 10:41:55 +0000
-Message-ID: <324782.patch.cf6d8cd3c77e@nixpkgs.nixlore.dev>
-In-Reply-To: <324782@nixpkgs.nixlore.dev>
-References: <324782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] matrix-synapse-unwrapped: 1.109.0 -> 1.110.0
+Date: Fri, 05 Jul 2024 10:56:36 +0000
+Message-ID: <324762.r2160484978@nixpkgs.nixlore.dev>
+In-Reply-To: <324762@nixpkgs.nixlore.dev>
+References: <324762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324782/commits/cf6d8cd3c77e06738b0366f10aac506b247de524
-X-GitHub-Login: jukremer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324762#pullrequestreview-2160484978
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../node-packages/node-packages.nix           | 24978 +++++++---------
- 1 file changed, 11490 insertions(+), 13488 deletions(-)
+Approved.
 
-[nixlore: this patch is 1345928 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/cf6d8cd3c77e06738b0366f10aac506b247de524.patch
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

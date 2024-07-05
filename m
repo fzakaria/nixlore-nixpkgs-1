@@ -1,36 +1,29 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ldc: bump to LLVM 18, expose `ldcBootstrap` in passthru
-Date: Fri, 05 Jul 2024 00:13:25 +0000
-Message-ID: <324690.c2209658500@nixpkgs.nixlore.dev>
-In-Reply-To: <324690@nixpkgs.nixlore.dev>
-References: <324690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove Benjamin-L
+Date: Fri, 05 Jul 2024 00:33:18 +0000
+Message-ID: <324699.c2209668410@nixpkgs.nixlore.dev>
+In-Reply-To: <324699@nixpkgs.nixlore.dev>
+References: <324699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324690#issuecomment-2209658500
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324699#issuecomment-2209668410
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324690` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Looks good but should wait for full ofborg run.
+Hope to see you somewhere else in the future.
 
-  18 packages built:
+Jul 5, 2024 2:12:11 AM Benjamin Lee ***@***.***>:
 
-- btdu
-- cheesecutter
-- dstep
-- dtools
-- dub
-- gtkd
-- inochi-creator
-- inochi-session
-- ldc
-- literate
-- luneta
-- onedrive
-- onedrivegui
-- onedrivegui.dist
-- rund
-- sambamba
-- serve-d
-- tilix
+> 
+> You forgot nixos/tests/soju.nix
+> 
+> Thanks! fixed
+> 
+> —
+> Reply to this email directly, view it on GitHub[https://github.com/NixOS/nixpkgs/pull/324699#issuecomment-2209657635], or unsubscribe[https://github.com/notifications/unsubscribe-auth/AURNSZKD2ZN7LEWIWXAI4XTZKXQFVAVCNFSM6AAAAABKMHQYKKVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDEMBZGY2TONRTGU].
+> You are receiving this because you commented.
+> [Tracking image][https://github.com/notifications/beacon/AURNSZLU5IISMT46MKLDGMDZKXQFVA5CNFSM6AAAAABKMHQYKKWGG33NNVSW45C7OR4XAZNMJFZXG5LFINXW23LFNZ2KUY3PNVWWK3TUL5UWJTUDWSZSG.gif]
+>

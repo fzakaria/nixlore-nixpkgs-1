@@ -1,17 +1,22 @@
-From: "jakubgs" <jakubgs@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcodeenv: accept version & perform runtime checks
-Date: Fri, 05 Jul 2024 10:32:10 +0000
-Message-ID: <324248.r2160448555@nixpkgs.nixlore.dev>
-In-Reply-To: <324248@nixpkgs.nixlore.dev>
-References: <324248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borgbackup: 1.2.8 -> 1.4.0
+Date: Fri, 05 Jul 2024 10:38:55 +0000
+Message-ID: <324323.rc1666650428@nixpkgs.nixlore.dev>
+In-Reply-To: <324323.patch.bf3af291600e@nixpkgs.nixlore.dev>
+References: <324323@nixpkgs.nixlore.dev> <324323.patch.bf3af291600e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324248#pullrequestreview-2160448555
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324323#discussion_r1666650428
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/backup/borgbackup/default.nix b/pkgs/tools/backup/borgbackup/default.nix
+> @@ -82,7 +82,6 @@ python.pkgs.buildPythonApplication rec {
+>    nativeCheckInputs = with python.pkgs; [
+>      e2fsprogs
+>      py
+> -    python-dateutil
 
-Reviewed-by: jakubgs <jakubgs@users.noreply.github.com>
+How did you learn about this input being unneeded?

@@ -1,47 +1,54 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wakatime-cli: 1.90.0 -> 1.93.0
-Date: Fri, 05 Jul 2024 07:04:44 +0000
-Message-ID: <324750@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wakatime-cli: 1.90.0 -> 1.93.0
+Date: Fri, 05 Jul 2024 07:04:45 +0000
+Message-ID: <324750.patch.e889bc83a18a@nixpkgs.nixlore.dev>
+In-Reply-To: <324750@nixpkgs.nixlore.dev>
+References: <324750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324750/commits/e889bc83a18ae7430fe6c4f4388d592bd0e55e1c
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wa/wakatime-cli/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324750
-base-commit: f15b44e5f29cd55ca5bbdf7e704ed8d9859e9a1d
+diff --git a/pkgs/by-name/wa/wakatime-cli/package.nix b/pkgs/by-name/wa/wakatime-cli/package.nix
+index dcec3c2b314b..89a3d4b8f7cb 100644
+--- a/pkgs/by-name/wa/wakatime-cli/package.nix
++++ b/pkgs/by-name/wa/wakatime-cli/package.nix
+@@ -8,16 +8,16 @@
+ 
+ buildGo122Module rec {
+   pname = "wakatime-cli";
+-  version = "1.90.0";
++  version = "1.93.0";
+ 
+   src = fetchFromGitHub {
+     owner = "wakatime";
+     repo = "wakatime-cli";
+     rev = "v${version}";
+-    hash = "sha256-A2YrDrXmMR4BJUOYuo3h3Pa5HqyYSoDr/qdH54INU3w=";
++    hash = "sha256-S4AvAGpaxp5lKi9RnLLaN8qLURYsLWIzhtXKRgQPuGc=";
+   };
+ 
+-  vendorHash = "sha256-pejrUFcv9c4ZAE3Cuw7uytc1T2pr7SOZNJ/Wr8K+fas=";
++  vendorHash = "sha256-+9zdEIaKQlLcBwFaY5Fe5mpHWQDqfV+j1TPmDkdRjyk=";
+ 
+   ldflags = [
+     "-s"
+@@ -25,6 +25,11 @@ buildGo122Module rec {
+     "-X github.com/wakatime/wakatime-cli/pkg/version.Version=${version}"
+   ];
+ 
++  postPatch = ''
++    substituteInPlace go.mod \
++      --replace-fail "go 1.22.4" "go 1.22.3"
++  '';
++
+   checkFlags =
+     let
+       skippedTests = [

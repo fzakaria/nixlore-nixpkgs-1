@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_lutris-unwrapped_0.5.16_=E2=86=92_0.5.17?=
-Date: Fri, 05 Jul 2024 07:46:07 +0000
-Message-ID: <314414.closed.1720165567@nixpkgs.nixlore.dev>
-In-Reply-To: <314414@nixpkgs.nixlore.dev>
-References: <314414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] isabelle: 2023 -> 2024
+Date: Fri, 05 Jul 2024 18:50:55 +0000
+Message-ID: <314295.c2211286757@nixpkgs.nixlore.dev>
+In-Reply-To: <314295@nixpkgs.nixlore.dev>
+References: <314295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314414
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314295#issuecomment-2211286757
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Both linux architectures work now, but darwin just says `I/O error`. I would go ahead and just mark darwin as broken. I don't have a mac and cannot (or want not) really debug this

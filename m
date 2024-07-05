@@ -1,37 +1,17 @@
-From: "Kristina-Pianykh" <Kristina-Pianykh@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_databricks-cli_0.18.0_=E2=86=92_0.223.1?=
-Date: Fri, 05 Jul 2024 13:18:47 +0000
-Message-ID: <324815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpc-qt: 23.12 -> 24.06
+Date: Fri, 05 Jul 2024 13:20:57 +0000
+Message-ID: <324784.r2160716190@nixpkgs.nixlore.dev>
+In-Reply-To: <324784@nixpkgs.nixlore.dev>
+References: <324784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324815
-X-GitHub-Login: Kristina-Pianykh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324784#pullrequestreview-2160716190
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: databricks-cli
-- Latest released version: [0.223.1](https://github.com/databricks/cli/releases/tag/v0.223.1)
+Approved.
 
-- Current version on the unstable channel: [0.18.0](https://github.com/databricks/databricks-cli)
-- Current version on the stable/release channel: [0.18.0
-](https://github.com/databricks/databricks-cli)
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@symphorien , @fabaff , @mweinelt
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/324815
+Reviewed-by: romildo <romildo@users.noreply.github.com>

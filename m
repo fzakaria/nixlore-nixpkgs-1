@@ -1,15 +1,17 @@
-From: "Rosalie241" <Rosalie241@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmg: 0.5.7 -> 0.6.5
-Date: Fri, 05 Jul 2024 14:51:25 +0000
-Message-ID: <324785.c2211015020@nixpkgs.nixlore.dev>
-In-Reply-To: <324785@nixpkgs.nixlore.dev>
-References: <324785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix runHook spelling mistakes
+Date: Fri, 05 Jul 2024 14:54:51 +0000
+Message-ID: <324603.c2211020135@nixpkgs.nixlore.dev>
+In-Reply-To: <324603@nixpkgs.nixlore.dev>
+References: <324603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324785#issuecomment-2211015020
-X-GitHub-Login: Rosalie241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324603#issuecomment-2211020135
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you :heart:, I really appreciate it
+> We should probably enforce CI on this.
+
+This remembers a concept the software engineers call _smell_. Such a repetition of boilerplate code indicates some sneaky problem happening.

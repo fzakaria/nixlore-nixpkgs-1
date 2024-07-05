@@ -1,19 +1,17 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "pawelchcki" <pawelchcki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nagstamon: 3.2.1 > 3.14.0
-Date: Fri, 05 Jul 2024 11:00:58 +0000
-Message-ID: <324033.c2210671299@nixpkgs.nixlore.dev>
-In-Reply-To: <324033@nixpkgs.nixlore.dev>
-References: <324033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cpuinfo: init at 0-unstable-2024-06-02
+Date: Fri, 05 Jul 2024 11:04:55 +0000
+Message-ID: <323890.c2210676694@nixpkgs.nixlore.dev>
+In-Reply-To: <323890@nixpkgs.nixlore.dev>
+References: <323890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324033#issuecomment-2210671299
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323890#issuecomment-2210676694
+X-GitHub-Login: pawelchcki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+Thanks for very indepth review @natsukium :bow:. I've disabled the benchmark builds and used `cmakeBool` for everything as you suggested.
 
-If anyone can help me to improve this PR ?
-
-Best Regards
+Also I reformatted the source using nixfmt-rfc.

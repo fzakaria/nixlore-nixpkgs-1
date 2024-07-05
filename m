@@ -1,29 +1,27 @@
-From: "jeremyschlatter" <jeremyschlatter@users.noreply.github.com>
+From: "melvyn2" <melvyn2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] debase: init at 2
-Date: Fri, 05 Jul 2024 22:08:12 +0000
-Message-ID: <318702.rc1667184199@nixpkgs.nixlore.dev>
-In-Reply-To: <318702.rc1666929233@nixpkgs.nixlore.dev>
-References: <318702@nixpkgs.nixlore.dev> <318702.rc1666929233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Seafile: 10.0.1 -> 11.0.12
+Date: Fri, 05 Jul 2024 22:09:51 +0000
+Message-ID: <318727.rc1667184999@nixpkgs.nixlore.dev>
+In-Reply-To: <318727.rc1665260963@nixpkgs.nixlore.dev>
+References: <318727@nixpkgs.nixlore.dev> <318727.rc1665260963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318702#discussion_r1667184199
-X-GitHub-Login: jeremyschlatter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318727#discussion_r1667184999
+X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/debase/default.nix b/pkgs/applications/version-management/debase/default.nix
-> @@ -0,0 +1,90 @@
+> diff --git a/nixos/modules/services/networking/seafile.nix b/nixos/modules/services/networking/seafile.nix
+> @@ -269,30 +385,76 @@ in
 > [...]
-> +  src =
-> +    (fetchFromGitHub {
-> +      owner = "toasterllc";
-> +      repo = "debase";
-> +      rev = "refs/tags/v${version}";
-> +      hash = "sha256-FIWGJtjmLpvxHxDbmbL55FKNkRaBvcPsdWimGWdPfmU=";
-> +      fetchSubmodules = true;
-> +      leaveDotGit = true;
+> +                # run django migrations
+> +                ${seahub}/manage.py migrate
+> +                echo "${seahub.version}-mysql" > "${seafRoot}/seahub-setup"
+>              fi
+>            '';
+>          };
+> +
+> +        seaf-gc = {
 
-I didn't know that. Thanks. We only needed it for the commit hash, so instead I'm just including the hash as a literal string: https://github.com/NixOS/nixpkgs/pull/318702/files#diff-319911f9c744f0ad71f957f7d339493a2843a178e11cf7a45f18e4af5f57bb0aR37
-
-I wanted to get the hash programmatically, but I don't know a way to do it in the sandbox without `leaveDotGit`. I suppose it's easy enough to update it manually. I added comments reminding future editors to do so.
+I reformatted the gc options into its own attrset, and added the options that nix.gc presented.

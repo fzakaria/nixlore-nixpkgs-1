@@ -1,56 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] python312Packages.selenium: 4.18.1 -> 4.22.0
-Date: Fri, 05 Jul 2024 04:06:34 +0000
-Message-ID: <324719.patch.ea7c93b6a2bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] libreoffice: pin to python3.11
+Date: Fri, 05 Jul 2024 04:06:35 +0000
+Message-ID: <324719.patch.0cd882cba0d9@nixpkgs.nixlore.dev>
 In-Reply-To: <324719@nixpkgs.nixlore.dev>
 References: <324719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324719/commits/ea7c93b6a2bdeb42c0eb18c7fc782bb3d96f5e2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324719/commits/0cd882cba0d926e8c9125f80b6da5d576ad24e01
 X-GitHub-Login: w3irdrobot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Both still and fresh at this point rely on distutils in their configure
+script.
 ---
- pkgs/development/python-modules/selenium/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/applications/office/libreoffice/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/selenium/default.nix b/pkgs/development/python-modules/selenium/default.nix
-index 4865e3f6636d..9009d6bf3c4f 100644
---- a/pkgs/development/python-modules/selenium/default.nix
-+++ b/pkgs/development/python-modules/selenium/default.nix
-@@ -9,6 +9,7 @@
-   trio,
-   trio-websocket,
-   typing-extensions,
-+  websocket-client,
-   urllib3,
-   pytest-trio,
-   nixosTests,
-@@ -18,7 +19,7 @@
- 
- buildPythonPackage rec {
-   pname = "selenium";
--  version = "4.18.1";
-+  version = "4.22.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -28,7 +29,7 @@ buildPythonPackage rec {
-     repo = "selenium";
-     # check if there is a newer tag with or without -python suffix
-     rev = "refs/tags/selenium-${version}";
--    hash = "sha256-1C9Epsk9rFlShxHGGzbWl6smrMzPn2h3yCWlzUIMpY8=";
-+    hash = "sha256-qBuZgI5SSBwxbSBrAT0W/HzzV2JmPL00hPJ6s57QTeg=";
-   };
- 
-   preConfigure = ''
-@@ -61,6 +62,7 @@ buildPythonPackage rec {
-     trio-websocket
-     urllib3
-     typing-extensions
-+    websocket-client
-   ] ++ urllib3.optional-dependencies.socks;
- 
-   nativeCheckInputs = [
+diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+index d679b168e24f..0b85e05e5ef0 100644
+--- a/pkgs/applications/office/libreoffice/default.nix
++++ b/pkgs/applications/office/libreoffice/default.nix
+@@ -2,7 +2,7 @@
+ , fetchurl
+ , lib
+ , pam
+-, python3
++, python311
+ , libxslt
+ , perl
+ , perlPackages
+@@ -372,7 +372,7 @@ in stdenv.mkDerivation (finalAttrs: {
+     perl
+     poppler
+     postgresql
+-    python3
++    python311
+     sane-backends
+     unixODBC
+     unzip

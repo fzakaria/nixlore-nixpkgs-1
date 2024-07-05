@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "seqizz" <seqizz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/roundcube: adjust maxAttachmentSize, clarify documentation
-Date: Fri, 05 Jul 2024 21:16:45 +0000
-Message-ID: <324617.merged.1720214205@nixpkgs.nixlore.dev>
-In-Reply-To: <324617@nixpkgs.nixlore.dev>
-References: <324617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krohnkite: 0.8.2 -> 0.9.7
+Date: Fri, 05 Jul 2024 21:16:51 +0000
+Message-ID: <324903.c2211420763@nixpkgs.nixlore.dev>
+In-Reply-To: <324903@nixpkgs.nixlore.dev>
+References: <324903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324617
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324903#issuecomment-2211420763
+X-GitHub-Login: seqizz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4a59a99ba15a33e9914d052d5e58f961cabaafa.
+Can't really vouch for it tbh, not using plasma for a long time now.
+
+Original repo actually seems stale, and people on issues mentioned the new one, which has [visible differences](https://github.com/esjeon/krohnkite/compare/master...anametologin:krohnkite:master) over the original. Looked good enough.

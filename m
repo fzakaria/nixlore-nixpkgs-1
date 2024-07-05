@@ -1,140 +1,47 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vnote: move to pkgs/by-name
-Date: Fri, 05 Jul 2024 20:07:15 +0000
-Message-ID: <324890.patch.556219d16f5a@nixpkgs.nixlore.dev>
-In-Reply-To: <324890@nixpkgs.nixlore.dev>
-References: <324890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python311Packages.dask: 2024.6.2 -> 2024.7.0
+Date: Fri, 05 Jul 2024 20:07:43 +0000
+Message-ID: <324891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324890/commits/556219d16f5a70231d3fe88c1851e163f441ef6c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324891
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6f3c3f0f2511011c055af7a5a8caa76176c80ccd)
----
- pkgs/applications/office/vnote/default.nix | 49 ----------------------
- pkgs/by-name/vn/vnote/package.nix          | 43 +++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 -
- 3 files changed, 43 insertions(+), 51 deletions(-)
- delete mode 100644 pkgs/applications/office/vnote/default.nix
- create mode 100644 pkgs/by-name/vn/vnote/package.nix
+## Description of changes
 
-diff --git a/pkgs/applications/office/vnote/default.nix b/pkgs/applications/office/vnote/default.nix
-deleted file mode 100644
-index 35fe79a57a27..000000000000
---- a/pkgs/applications/office/vnote/default.nix
-+++ /dev/null
-@@ -1,49 +0,0 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, cmake
--, qtbase
--, qtwebengine
--, qtsvg
--, qttools
--, qt5compat
--, qtwayland
--, wrapQtAppsHook
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "vnote";
--  version = "3.18.0";
--
--  src = fetchFromGitHub {
--    owner = "vnotex";
--    repo = "vnote";
--    rev = "v${finalAttrs.version}";
--    fetchSubmodules = true;
--    hash = "sha256-OpQjMngSEnmtTMLXLllDlIzucdSLSqdFU4ZtPb7ytvQ=";
--  };
--
--  nativeBuildInputs = [
--    cmake
--    wrapQtAppsHook
--  ];
--
--  buildInputs = [
--    qtbase
--    qtwebengine
--    qtsvg
--    qttools
--    qt5compat
--    qtwayland
--  ];
--
--  meta = {
--    homepage = "https://vnotex.github.io/vnote";
--    description = "A pleasant note-taking platform";
--    mainProgram = "vnote";
--    changelog = "https://github.com/vnotex/vnote/releases/tag/${finalAttrs.src.rev}";
--    license = lib.licenses.lgpl3Plus;
--    maintainers = with lib.maintainers; [ AndersonTorres ];
--    platforms = lib.platforms.linux;
--  };
--})
-diff --git a/pkgs/by-name/vn/vnote/package.nix b/pkgs/by-name/vn/vnote/package.nix
-new file mode 100644
-index 000000000000..1f018d5dd754
---- /dev/null
-+++ b/pkgs/by-name/vn/vnote/package.nix
-@@ -0,0 +1,43 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, qt6
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "vnote";
-+  version = "3.18.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "vnotex";
-+    repo = "vnote";
-+    rev = "v${finalAttrs.version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-OpQjMngSEnmtTMLXLllDlIzucdSLSqdFU4ZtPb7ytvQ=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    qt6.wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    qt6.qtbase
-+    qt6.qtwebengine
-+    qt6.qtsvg
-+    qt6.qttools
-+    qt6.qt5compat
-+    qt6.qtwayland
-+  ];
-+
-+  meta = {
-+    homepage = "https://vnotex.github.io/vnote";
-+    description = "A pleasant note-taking platform";
-+    mainProgram = "vnote";
-+    changelog = "https://github.com/vnotex/vnote/releases/tag/${finalAttrs.src.rev}";
-+    license = lib.licenses.lgpl3Plus;
-+    maintainers = with lib.maintainers; [ AndersonTorres ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index df2502b35173..50bf60a1976f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -40185,8 +40185,6 @@ with pkgs;
-     buildGoModule = buildGo122Module;
-   };
- 
--  vnote = qt6Packages.callPackage ../applications/office/vnote { };
--
-   sshportal = callPackage ../servers/sshportal { };
- 
-   ssh-audit = callPackage ../tools/security/ssh-audit { };
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324891
+base-commit: 89bd10a44a2c0af7b4caf80f102a6cd33ed097d5

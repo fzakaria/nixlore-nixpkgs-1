@@ -1,56 +1,55 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [24.05] treewide: remove jonringer as package maintainer and code owner
-Date: Fri, 05 Jul 2024 19:53:25 +0000
-Message-ID: <324886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] CODEOWNERS: remove jonringer
+Date: Fri, 05 Jul 2024 19:53:26 +0000
+Message-ID: <324886.patch.2346b3aa26c6@nixpkgs.nixlore.dev>
+In-Reply-To: <324886@nixpkgs.nixlore.dev>
+References: <324886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324886/commits/2346b3aa26c67708670ba07e7d5b7d781c3ed0af
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-Backport of #322386.
-
-- **CODEOWNERS: remove jonringer**
-- **maintainers: remove jonringer from all teams**
-- **treewide: remove jonringer as package maintainer**
-- **maintainers: remove jonringer**
-- **azure-cli: add katexochen as maintainer**
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
+(cherry picked from commit 56661d09f2b251029eb00b3096e06ad286261354)
 ---
+ .github/CODEOWNERS | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324886
-base-commit: 2c3e2b6d9f9ffcbe991258ccd8b68f9859e0a9ba
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index efab498fcc5e..8561105505db 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -124,7 +124,7 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @raitobezarius @ma27
+ 
+ # Python-related code and docs
+ /doc/languages-frameworks/python.section.md                 @mweinelt
+-/pkgs/development/interpreters/python/hooks                 @jonringer
++/pkgs/development/interpreters/python/hooks
+ 
+ # Haskell
+ /doc/languages-frameworks/haskell.section.md  @sternenseemann @maralorn @ncfavier
+@@ -258,13 +258,13 @@ nixos/modules/services/networking/networkmanager.nix @Janik-Haag
+ /pkgs/top-level/emacs-packages.nix              @adisbladis
+ 
+ # Neovim
+-/pkgs/applications/editors/neovim      @figsoda @jonringer @teto
++/pkgs/applications/editors/neovim      @figsoda @teto
+ 
+ # VimPlugins
+-/pkgs/applications/editors/vim/plugins         @figsoda @jonringer
++/pkgs/applications/editors/vim/plugins         @figsoda
+ 
+ # VsCode Extensions
+-/pkgs/applications/editors/vscode/extensions   @jonringer
++/pkgs/applications/editors/vscode/extensions
+ 
+ # PHP interpreter, packages, extensions, tests and documentation
+ /doc/languages-frameworks/php.section.md          @aanderse @drupol @globin @ma27 @talyz
+@@ -361,4 +361,3 @@ pkgs/by-name/in/incus/                  @adamcstephens
+ pkgs/by-name/lx/lxc*                    @adamcstephens
+ pkgs/by-name/lx/lxd*                    @adamcstephens
+ pkgs/os-specific/linux/lxc/             @adamcstephens
+-

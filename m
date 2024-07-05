@@ -1,62 +1,53 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] SDL2_image_2_6: migrate to by-name
+Subject: [PATCH 0/2] suil: 0.10.6 -> 0.10.20
 Date: Fri, 05 Jul 2024 14:40:59 +0000
-Message-ID: <324837.patch.d7f0c009408c@nixpkgs.nixlore.dev>
-In-Reply-To: <324837@nixpkgs.nixlore.dev>
-References: <324837@nixpkgs.nixlore.dev>
+Message-ID: <324838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324837/commits/d7f0c009408c950497e0c322713f251598d76cee
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324838
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sd/SDL2_image_2_6/package.nix | 15 +++++++++++++++
- pkgs/top-level/all-packages.nix            | 10 ----------
- 2 files changed, 15 insertions(+), 10 deletions(-)
- create mode 100644 pkgs/by-name/sd/SDL2_image_2_6/package.nix
+Disables GTK2 support in favor of GTK3 and migrates the build system to Meson.
 
-diff --git a/pkgs/by-name/sd/SDL2_image_2_6/package.nix b/pkgs/by-name/sd/SDL2_image_2_6/package.nix
-new file mode 100644
-index 000000000000..ef57e146098e
---- /dev/null
-+++ b/pkgs/by-name/sd/SDL2_image_2_6/package.nix
-@@ -0,0 +1,15 @@
-+# Dependency for hedgewars:
-+# https://github.com/NixOS/nixpkgs/pull/274185#issuecomment-1856764786
-+{
-+  lib,
-+  SDL2_image,
-+  fetchurl,
-+}:
-+
-+SDL2_image.overrideAttrs (oldAttrs: {
-+  version = "2.6.3";
-+  src = fetchurl {
-+    inherit (oldAttrs.src) url;
-+    hash = "sha256-kxyb5b8dfI+um33BV4KLfu6HTiPH8ktEun7/a0g2MSw=";
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3b22e1962f34..e7382db21b0d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24030,16 +24030,6 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) AudioUnit Cocoa CoreAudio CoreServices ForceFeedback OpenGL;
-   };
- 
--  # Pinned for hedgewars:
--  #   https://github.com/NixOS/nixpkgs/pull/274185#issuecomment-1856764786
--  SDL2_image_2_6 = SDL2_image.overrideAttrs (oldAttrs: {
--    version = "2.6.3";
--    src = fetchurl {
--      inherit (oldAttrs.src) url;
--      hash = "sha256-kxyb5b8dfI+um33BV4KLfu6HTiPH8ktEun7/a0g2MSw=";
--    };
--  });
--
-   sdrplay = callPackage ../applications/radio/sdrplay { };
- 
-   sdr-j-fm = libsForQt5.callPackage ../applications/radio/sdr-j-fm { };
+Update was required for Python 3.12 support.
+
+cc #322145
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/324838
+base-commit: 49c4747aaa7f751695042bd4c6b1fa50158aabb7

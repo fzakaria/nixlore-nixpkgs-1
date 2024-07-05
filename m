@@ -1,27 +1,33 @@
-From: "cfhammill" <cfhammill@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.cupy: 13.0->13.2, patch to find libcudart-static
-Date: Fri, 05 Jul 2024 13:59:22 +0000
-Message-ID: <324672.rc1666845422@nixpkgs.nixlore.dev>
-In-Reply-To: <324672.rc1666066322@nixpkgs.nixlore.dev>
-References: <324672@nixpkgs.nixlore.dev> <324672.rc1666066322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs: Allow passing `{host,build}Platform` directly + Nixpkgs fn docs
+Date: Fri, 05 Jul 2024 14:01:24 +0000
+Message-ID: <324614.c2210935840@nixpkgs.nixlore.dev>
+In-Reply-To: <324614@nixpkgs.nixlore.dev>
+References: <324614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324672#discussion_r1666845422
-X-GitHub-Login: cfhammill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324614#issuecomment-2210935840
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cupy/default.nix b/pkgs/development/python-modules/cupy/default.nix
-> @@ -41,16 +42,27 @@ let
-> [...]
-> +    hash = "sha256-vZAtpIZztmsYeJeuq7yl7kgZse2azrIM3efHDmUswJI=";
-> +    fetchSubmodules = true;
->    };
->  
-> +  patches = [
-> +    (fetchpatch {
-> +      url =
-> +        "https://patch-diff.githubusercontent.com/raw/cfhammill/cupy/pull/1.patch";
+I am not sure where the inconsistency comes from here directly, but possibly its something that could be addressed.
 
-fixed.
+when defining the hostPlatform in the configuration one has to do like
+```nix
+nixpkgs.hostPlatform.system = "x86_64-linux";
+```
+But one can also be more specific like
+```nix
+nixpkgs.hostPlatform  = { system = "x86_64-linux"; gcc.arch = "x86-64-v3"; }; 
+```
+_(edit: or is that no longer a thing? havent used it for a while?)_
+
+
+whilst we are here passing `{ hostPlatform  = "x86_64-linux"; }`, i find it absolut confusing that one time the hostPlatform is a complex object that has a system and on the other variant it is directly defining the system.
+
+And we should possibly try to avoid to use the same "word" for different things/types to no increase the already confusing situation about `system` vs `hostPlatform` that get asked from time to time on some community platforms (which to set when and why).
+To i highly appreciate that you try to work on that :slightly_smiling_face: 
+
+Might it be reasonable to pass the same type that is used when defining it in the config itself?

@@ -1,36 +1,23 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh: fix compatibility with texinfo 7.1
-Date: Fri, 05 Jul 2024 20:53:46 +0000
-Message-ID: <324900.patch.d976a6718912@nixpkgs.nixlore.dev>
-In-Reply-To: <324900@nixpkgs.nixlore.dev>
-References: <324900@nixpkgs.nixlore.dev>
+Subject: Re: cherry-picks check is generally incorrect
+Date: Fri, 05 Jul 2024 20:55:13 +0000
+Message-ID: <324889.c2211402989@nixpkgs.nixlore.dev>
+In-Reply-To: <324889@nixpkgs.nixlore.dev>
+References: <324889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324900/commits/d976a67189123a259d08093b6ff353a8f49696cf
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324889#issuecomment-2211402989
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.zsh.org/mla/workers/2023/msg00591.html
----
- pkgs/shells/zsh/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+See the message in the failure:
 
-diff --git a/pkgs/shells/zsh/default.nix b/pkgs/shells/zsh/default.nix
-index c04d4d4bd672..ac8d3aa9a736 100644
---- a/pkgs/shells/zsh/default.nix
-+++ b/pkgs/shells/zsh/default.nix
-@@ -39,6 +39,12 @@ stdenv.mkDerivation {
-       hash = "sha256-nXB4w7qqjZJC7/+CDxnNy6wu9qNwmS3ezjj/xK7JfeU=";
-       excludes = [ "ChangeLog" ];
-     })
-+    # Fixes compatibility with texinfo 7.1. This patch can be dropped with the next release of zsh.
-+    (fetchpatch {
-+      url = "https://github.com/zsh-users/zsh/commit/ecd3f9c9506c7720dc6c0833dc5d5eb00e4459c4.patch";
-+      hash = "sha256-oA8GC8LmuqNKGuPqGfiQVhL5nWb7ArLWGUI6wjpsIW8=";
-+      excludes = [ "ChangeLog" ];
-+    })
-   ];
- 
-   strictDeps = true;
+> Note this should not necessarily be treated as a hard fail, but a reviewer's attention should be drawn to it and github actions have no way of doing that but to raise a 'failure'
+
+The whole point of this is to cause a reviewer to take a look at it.
+
+In the vast vast majority of cases, even most "manual" cherry-picks, this doesn't cause a problem. I think you're seeing this problem because your commits are large and wide-ranging and by their very nature have to diverge quite a bit between the two branches. Luckily you can ignore the "failure".
+
+There exists a PR #305628 that uses a different github API to post the check results, marking situations like this as "inconclusive". However there are several _other_ problems with that approach, and it's also questionable whether that sort of failure is noticeable enough to make a reviewer go and look at it.

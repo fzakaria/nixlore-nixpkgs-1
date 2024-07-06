@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dezren39" <dezren39@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audit.tests.musl: init
-Date: Sat, 06 Jul 2024 07:29:08 +0000
-Message-ID: <322627.c2211692709@nixpkgs.nixlore.dev>
-In-Reply-To: <322627@nixpkgs.nixlore.dev>
-References: <322627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wrangler: init at 3.62.0
+Date: Sat, 06 Jul 2024 07:37:28 +0000
+Message-ID: <322573.c2211694453@nixpkgs.nixlore.dev>
+In-Reply-To: <322573@nixpkgs.nixlore.dev>
+References: <322573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322627#issuecomment-2211692709
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322573#issuecomment-2211694453
+X-GitHub-Login: dezren39
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, why not.
+@seanrmurphy i think we should see what happens with #323493 because it contains the missing functions for pnpm workspaces

@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qwerty-fr: init at 0.7.3
-Date: Fri, 05 Jul 2024 09:01:03 +0000
-Message-ID: <313260.c2210486630@nixpkgs.nixlore.dev>
-In-Reply-To: <313260@nixpkgs.nixlore.dev>
-References: <313260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] neocmakelsp: add darwin support
+Date: Sat, 06 Jul 2024 14:53:06 +0000
+Message-ID: <313409.c2211788716@nixpkgs.nixlore.dev>
+In-Reply-To: <313409@nixpkgs.nixlore.dev>
+References: <313409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313260#issuecomment-2210486630
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313409#issuecomment-2211788716
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hopefully this pr gets updated, will take it back otherwise
+@ofborg eval

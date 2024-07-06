@@ -1,26 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.skein: fix
-Date: Sat, 06 Jul 2024 13:20:25 +0000
-Message-ID: <325036.c2211767684@nixpkgs.nixlore.dev>
-In-Reply-To: <325036@nixpkgs.nixlore.dev>
-References: <325036@nixpkgs.nixlore.dev>
+Subject: ladybird: update to July 2024 version (skia)
+Date: Sat, 06 Jul 2024 13:21:22 +0000
+Message-ID: <325045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325036#issuecomment-2211767684
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325045
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325036` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Tracking what I need to update ladybird to a commit from July 2024.
+Old attempt: #324050
 
-  8 packages built:
+* [x] #290509
+* [ ] ~~#325038~~
+* [x] #325046
+* [x] #325871
+* [x] https://github.com/LadybirdBrowser/ladybird/pull/382
+* [x] #326493
 
-- python311Packages.dask-yarn
-- python311Packages.dask-yarn.dist
-- python311Packages.skein
-- python311Packages.skein.dist
-- python312Packages.dask-yarn
-- python312Packages.dask-yarn.dist
-- python312Packages.skein
-- python312Packages.skein.dist
+Closes #322203
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/325045

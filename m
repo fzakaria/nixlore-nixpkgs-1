@@ -1,27 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "AshleyYakeley" <AshleyYakeley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] immich: init at 1.115.0; nixos/immich: init module
-Date: Sat, 06 Jul 2024 07:06:58 +0000
-Message-ID: <324127.rc1667319700@nixpkgs.nixlore.dev>
-In-Reply-To: <324127.patch.cedcd9f4f02c@nixpkgs.nixlore.dev>
-References: <324127@nixpkgs.nixlore.dev> <324127.patch.cedcd9f4f02c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joplin-desktop: 2.14.17 -> 3.0.12
+Date: Sat, 06 Jul 2024 07:26:08 +0000
+Message-ID: <324551.c2211692134@nixpkgs.nixlore.dev>
+In-Reply-To: <324551@nixpkgs.nixlore.dev>
+References: <324551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#discussion_r1667319700
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324551#issuecomment-2211692134
+X-GitHub-Login: AshleyYakeley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
-> @@ -0,0 +1,246 @@
-> [...]
-> +      extraPlugins = mkIf cfg.database.setupPgvectors (ps: with ps; [ pgvecto-rs ]);
-> +      settings = mkIf cfg.database.setupPgvectors {
-> +        shared_preload_libraries = [ "vectors.so" ];
-> +        search_path = "\"$user\", public, vectors";
-> +      };
-> +    };
-> +    systemd.services.postgresql.serviceConfig.ExecStartPost = mkIf cfg.database.setupPgvectors [ ''
-> +      +${pkgs.bash}/bin/bash -c '${pkgs.sudo}/bin/sudo -i -u postgres psql -d "${cfg.user}" -c "CREATE EXTENSION IF NOT EXISTS vectors; CREATE EXTENSION IF NOT EXISTS earthdistance CASCADE; ALTER SCHEMA vectors OWNER TO ${cfg.database.user}; GRANT SELECT ON TABLE pg_vector_index_stat TO ${cfg.database.user};"'
-
-Is there a way we could use writeTextFile for this?
+I think the proper solution is just to pick certain packages from unstable, even if all your other packages are from 24.05. It works fine, NixOS is designed with this sort of thing in mind.

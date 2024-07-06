@@ -1,12 +1,12 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] cctools: 973.0.1 -> 1010.6
-Date: Sat, 06 Jul 2024 14:36:10 +0000
-Message-ID: <307880.rc1667376036@nixpkgs.nixlore.dev>
-In-Reply-To: <307880.rc1667253384@nixpkgs.nixlore.dev>
-References: <307880@nixpkgs.nixlore.dev> <307880.rc1667253384@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jul 2024 14:36:34 +0000
+Message-ID: <307880.rc1667376067@nixpkgs.nixlore.dev>
+In-Reply-To: <307880.rc1667253464@nixpkgs.nixlore.dev>
+References: <307880@nixpkgs.nixlore.dev> <307880.rc1667253464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307880#discussion_r1667376036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307880#discussion_r1667376067
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ld/ld64/package.nix b/pkgs/by-name/ld/ld64/package.nix
 > @@ -0,0 +1,184 @@
 > [...]
-> +    # ld64 will search `/usr/lib`, `/Library/Frameworks`, etc by default. Disable that.
-> +    ./0008-Disable-searching-in-standard-library-locations.patch
-> +  ];
+> +    substituteInPlace src/ld/InputFiles.cpp \
+> +      --subst-var-by libllvm '${lib.getLib llvm}'
+> +    substituteInPlace src/ld/parsers/lto_file.cpp \
+> +      --subst-var-by libllvm '${lib.getLib llvm}'
 > +
-> +  postPatch = ''
-> +    substitute ${./meson.build} meson.build \
-> +      --subst-var-by targetPrefix '${targetPrefix}' \
-> +      --subst-var version
+> +    # Use portable includes
+> +    substituteInPlace src/ld/code-sign-blobs/endian.h \
+> +      --replace-fail '#include <machine/endian.h>' '#include <sys/types.h>'
 
-I split out `target_prefix` into a Meson option while leaving the version patch. For non-cross builds, it defualts to `''`.
+@emilazy I expanded the comments for both of these. Let me know if that helps address your concerns.

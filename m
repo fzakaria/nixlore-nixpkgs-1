@@ -1,51 +1,35 @@
-From: "omidmnz" <omidmnz@users.noreply.github.com>
+From: "Omid Momenzadeh" <omid.mnzadeh@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lilypond: avoid resetting the PATH in makeWrapper
-Date: Sat, 06 Jul 2024 11:16:03 +0000
-Message-ID: <325016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lilypond: avoid resetting the PATH in makeWrapper
+Date: Sat, 06 Jul 2024 11:16:04 +0000
+Message-ID: <325016.patch.670ac47e524e@nixpkgs.nixlore.dev>
+In-Reply-To: <325016@nixpkgs.nixlore.dev>
+References: <325016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325016/commits/670ac47e524ebcf894197d070d21273e49cffbe2
 X-GitHub-Login: omidmnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Using `--set` obscures the user's `PATH`, which `lilypond-invoke-editor` depends on. The problem can be reproduced by setting the `LYEDITOR` environment variable before executing `lilypond-invoke-editor`, which won't be able to find the set editor.
-
-Moveover, `--prefix` is what the documentation [recommends](https://github.com/NixOS/nixpkgs/blob/master/doc/stdenv/stdenv.chapter.md?plain=1#L1106) for providing run-time dependencies.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Using `--set` obscures the user's `PATH`, which
+`lilypond-invoke-editor` depends on. The problem can be reproduced by
+setting the `LYEDITOR` environment variable before executing
+`lilypond-invoke-editor`.
 ---
+ pkgs/misc/lilypond/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325016
-base-commit: 8f3b38daf25cca9a0c49137da5327cee8bb8474b
+diff --git a/pkgs/misc/lilypond/default.nix b/pkgs/misc/lilypond/default.nix
+index e66c76614fb2..97e131beb163 100644
+--- a/pkgs/misc/lilypond/default.nix
++++ b/pkgs/misc/lilypond/default.nix
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+         # its Scheme libraries.
+         wrapProgram "$f" \
+           --set GUILE_AUTO_COMPILE 0 \
+-          --set PATH "${lib.makeBinPath [ ghostscript coreutils (placeholder "out") ]}" \
++          --prefix PATH : "${lib.makeBinPath [ ghostscript coreutils (placeholder "out") ]}" \
+           --argv0 "$f"
+     done
+   '';

@@ -1,16 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] php84: init at 8.4.0alpha1
-Date: Sat, 06 Jul 2024 18:10:24 +0000
-Message-ID: <324831.c2211836844@nixpkgs.nixlore.dev>
-In-Reply-To: <324831@nixpkgs.nixlore.dev>
-References: <324831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dmd: 2.108.0 -> 2.109.1
+Date: Sat, 06 Jul 2024 18:17:44 +0000
+Message-ID: <324679.merged.1720289864@nixpkgs.nixlore.dev>
+In-Reply-To: <324679@nixpkgs.nixlore.dev>
+References: <324679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324831#issuecomment-2211836844
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324679
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't tested it with your last commit that apparently fixes apcu :)
-Can do so later
+Merged into master as 6380849540806ed73e1659a12a123212c7fac76f.

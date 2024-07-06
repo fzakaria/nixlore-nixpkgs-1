@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.sensor-state-data: 2.18.0 -> 2.18.1
-Date: Sat, 06 Jul 2024 04:31:27 +0000
-Message-ID: <324957.c2211631129@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jul 2024 04:31:30 +0000
+Message-ID: <324957.c2211631147@nixpkgs.nixlore.dev>
 In-Reply-To: <324957@nixpkgs.nixlore.dev>
 References: <324957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324957#issuecomment-2211631129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324957#issuecomment-2211631147
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

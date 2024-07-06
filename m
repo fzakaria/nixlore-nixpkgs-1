@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.oslo-db: 15.1.0 -> 16.0.0
-Date: Sat, 06 Jul 2024 07:36:24 +0000
-Message-ID: <324985.patch.b55ffeecb810@nixpkgs.nixlore.dev>
-In-Reply-To: <324985@nixpkgs.nixlore.dev>
-References: <324985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] php84: init at 8.4.0alpha1
+Date: Sat, 06 Jul 2024 07:50:24 +0000
+Message-ID: <324831.c2211697074@nixpkgs.nixlore.dev>
+In-Reply-To: <324831@nixpkgs.nixlore.dev>
+References: <324831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324985/commits/b55ffeecb810e4a3555ba109727fcc86167fc855
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324831#issuecomment-2211697074
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oslo-db/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Eh noticed just now, apcu on 8.4[1] apcu fails on tests:
+> 
+> ```
+> =====================================================================
+> FAILED TEST SUMMARY
+> ---------------------------------------------------------------------
+> APC: apcu_entry (exception) [tests/apc_entry_002.phpt]
+> =====================================================================
+> ```
+> 
+> [1] I'm still somehow used to typing 7.4 here oO
 
-diff --git a/pkgs/development/python-modules/oslo-db/default.nix b/pkgs/development/python-modules/oslo-db/default.nix
-index 6b2c64de5d0c..ad4e2a99b195 100644
---- a/pkgs/development/python-modules/oslo-db/default.nix
-+++ b/pkgs/development/python-modules/oslo-db/default.nix
-@@ -21,13 +21,13 @@
- 
- buildPythonPackage rec {
-   pname = "oslo-db";
--  version = "15.1.0";
-+  version = "16.0.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "oslo.db";
-     inherit version;
--    hash = "sha256-FqvjqOYf52zaLwPZx9xZEITRnvYU8xiHvylp7fsg6E4=";
-+    hash = "sha256-8bNUjR8eEfLYEZfBwXix0lO2A474iDYdMQp2Aa7BfoE=";
-   };
- 
-   nativeBuildInputs = [
+I can build `php84` locally without any trouble. What trigger this issue on your side?

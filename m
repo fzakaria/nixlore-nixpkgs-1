@@ -1,19 +1,20 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] asc-key-to-qr-code-gif: move to by-name; cleanup; update to 0-unstable-2019-01-27
-Date: Sat, 06 Jul 2024 19:31:52 +0000
-Message-ID: <325091.c2211895116@nixpkgs.nixlore.dev>
-In-Reply-To: <325091@nixpkgs.nixlore.dev>
-References: <325091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] xorg.libXpresent: add xorg.libXfixes to propagated build inputs
+Date: Sat, 06 Jul 2024 19:33:27 +0000
+Message-ID: <325103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325091#issuecomment-2211895116
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325103
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325091` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-24.05`, triggered by a label in #323461.
 
-  1 package built:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- asc-key-to-qr-code-gif
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325103
+base-commit: 550ac3e955c30fe96dd8b2223e37e0f5d225c927

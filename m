@@ -1,15 +1,15 @@
-From: "gfaster" <gfaster@users.noreply.github.com>
+From: "WGUNDERWOOD" <WGUNDERWOOD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add Intel VTune
-Date: Fri, 05 Jul 2024 23:47:06 +0000
-Message-ID: <307132.c2211510229@nixpkgs.nixlore.dev>
-In-Reply-To: <307132@nixpkgs.nixlore.dev>
-References: <307132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] tex-fmt: init at 0.1.0
+Date: Sat, 06 Jul 2024 19:45:04 +0000
+Message-ID: <307295.closed.1720295104@nixpkgs.nixlore.dev>
+In-Reply-To: <307295@nixpkgs.nixlore.dev>
+References: <307295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307132#issuecomment-2211510229
-X-GitHub-Login: gfaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307295
+X-GitHub-Login: WGUNDERWOOD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not in a great position to test the full PR, but the `wrapGAppsHook` change matches my personal fix.
+Closed without merging.

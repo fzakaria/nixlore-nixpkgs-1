@@ -1,53 +1,68 @@
-From: "nevivurn" <nevivurn@users.noreply.github.com>
+From: "Yongun Seong" <nevivurn@nevi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnucash: 5.6 -> 5.8
-Date: Sat, 06 Jul 2024 05:51:08 +0000
-Message-ID: <324969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnucash: 5.6 -> 5.8
+Date: Sat, 06 Jul 2024 05:51:09 +0000
+Message-ID: <324969.patch.8eb0fc8d1b11@nixpkgs.nixlore.dev>
+In-Reply-To: <324969@nixpkgs.nixlore.dev>
+References: <324969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324969/commits/8eb0fc8d1b11abfc8934b4ffffd4c5c2a274fa2b
 X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Upstream releases:
-  - https://github.com/Gnucash/gnucash/releases/tag/5.7
-  - https://github.com/Gnucash/gnucash/releases/tag/5.8
-- Removed previously backported patch
-- Tested basic functionality
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/Gnucash/gnucash/compare/5.6...5.8
 ---
+ pkgs/applications/office/gnucash/default.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324969
-base-commit: 498e1283c511b10d6bd33e8cf7a7aed1394127de
+diff --git a/pkgs/applications/office/gnucash/default.nix b/pkgs/applications/office/gnucash/default.nix
+index 8d86d771d0aa..c51fe700573f 100644
+--- a/pkgs/applications/office/gnucash/default.nix
++++ b/pkgs/applications/office/gnucash/default.nix
+@@ -2,7 +2,6 @@
+ , stdenv
+ , fetchFromGitHub
+ , fetchurl
+-, fetchpatch
+ , aqbanking
+ , boost
+ , cmake
+@@ -28,12 +27,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnucash";
+-  version = "5.6";
++  version = "5.8";
+ 
+   # raw source code doesn't work out of box; fetchFromGitHub not usable
+   src = fetchurl {
+     url = "https://github.com/Gnucash/gnucash/releases/download/${version}/gnucash-${version}.tar.bz2";
+-    hash = "sha256-tLQsYmNQ8+effKHyFzVFzGPd7hrd8kYLGh8iIhvyG9E=";
++    hash = "sha256-osgj+3ALnUWYaS7IE5SVm944jY7xke/k6iwCQmu1JZM=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -79,12 +78,6 @@ stdenv.mkDerivation rec {
+     # this patch disables a flaky test
+     # see https://bugs.gnucash.org/show_bug.cgi?id=799289
+     ./0005-disable-test-lots.patch
+-    # Fix importing QIF by backporting a fix. remove on next release
+-    # https://bugs.gnucash.org/show_bug.cgi?id=799262
+-    (fetchpatch {
+-      url = "https://github.com/Gnucash/gnucash/commit/b33b864c2fa0ba72d1940465e7fa962dd36833c9.patch";
+-      hash = "sha256-A8pYW6CcNFBGC/MDijnuFJdlNAzSDS6Tcj+haCcEI/M=";
+-    })
+   ];
+ 
+   # this needs to be an environment variable and not a cmake flag to suppress
+@@ -108,7 +101,7 @@ stdenv.mkDerivation rec {
+       owner = "Gnucash";
+       repo = "gnucash-docs";
+       rev = version;
+-      hash = "sha256-rQZoau466Bi/YpPj1XpSsm67FgTYhiMfZfogTtn+m1k=";
++      hash = "sha256-3b1Nue3eEefDi4WI+o3ATfrsQ+H/I+QwTr4Nuc9J7Zg=";
+     };
+ 
+     nativeBuildInputs = [ cmake ];

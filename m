@@ -1,17 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] voms: format with `nixfmt-rfc-style` and move to the name-based package directories
-Date: Sat, 06 Jul 2024 21:20:42 +0000
-Message-ID: <325116.r2161624162@nixpkgs.nixlore.dev>
-In-Reply-To: <325116@nixpkgs.nixlore.dev>
-References: <325116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-notify_push.tests: fix the eval
+Date: Sat, 06 Jul 2024 21:26:57 +0000
+Message-ID: <325111.c2211973774@nixpkgs.nixlore.dev>
+In-Reply-To: <325111@nixpkgs.nixlore.dev>
+References: <325111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325116#pullrequestreview-2161624162
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325111#issuecomment-2211973774
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Ouch :facepalm: 
 
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+Perhaps it would make sense to generate the tests using `filterAttrs` instead?

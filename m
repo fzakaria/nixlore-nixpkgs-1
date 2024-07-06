@@ -1,46 +1,47 @@
 From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] renovate: add passthru.updateScript
-Date: Sat, 06 Jul 2024 13:02:28 +0000
-Message-ID: <325035.patch.0512ee4df6e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] renovate: 37.393.0 -> 37.424.3
+Date: Sat, 06 Jul 2024 13:02:29 +0000
+Message-ID: <325035.patch.7a2b7dc31025@nixpkgs.nixlore.dev>
 In-Reply-To: <325035@nixpkgs.nixlore.dev>
 References: <325035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325035/commits/0512ee4df6e1e5c668a2966391a076c33f7929b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325035/commits/7a2b7dc310257e6937918b8e5df7de82a2c97a24
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/renovate/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/by-name/re/renovate/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/re/renovate/package.nix b/pkgs/by-name/re/renovate/package.nix
-index ca84aa9ce4ef..a71bce8b9b90 100644
+index a71bce8b9b90..7342fc81476c 100644
 --- a/pkgs/by-name/re/renovate/package.nix
 +++ b/pkgs/by-name/re/renovate/package.nix
-@@ -11,6 +11,7 @@
-   testers,
-   xcbuild,
-   nixosTests,
-+  nix-update-script,
- }:
+@@ -21,13 +21,13 @@ let
+ in
+ stdenv'.mkDerivation (finalAttrs: {
+   pname = "renovate";
+-  version = "37.393.0";
++  version = "37.424.3";
  
- let
-@@ -88,9 +89,12 @@ stdenv'.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
--  passthru.tests = {
--    version = testers.testVersion { package = renovate; };
--    vm-test = nixosTests.renovate;
-+  passthru = {
-+    tests = {
-+      version = testers.testVersion { package = renovate; };
-+      vm-test = nixosTests.renovate;
-+    };
-+    updateScript = nix-update-script { };
+   src = fetchFromGitHub {
+     owner = "renovatebot";
+     repo = "renovate";
+     rev = "refs/tags/${finalAttrs.version}";
+-    hash = "sha256-YgxcGNMgmwrausdR7kvG1NiyQPn0FcCq/isf9qUDCFY=";
++    hash = "sha256-OOanxZte0H27U5L1MGrNUxYDWQ7ctAoNVVUukbE7v7s=";
    };
  
-   meta = {
+   postPatch = ''
+@@ -44,7 +44,7 @@ stdenv'.mkDerivation (finalAttrs: {
+ 
+   pnpmDeps = pnpm_9.fetchDeps {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-Zbe561q6xDKDIN+E/2eyQMz2GtpPvJEv2pAauMa+8pE=";
++    hash = "sha256-tOe0CqRVkN5Uu7S0o9sCV7Tdtkp3JDrupyx0r0AJfs4=";
+   };
+ 
+   env.COREPACK_ENABLE_STRICT = 0;

@@ -1,49 +1,71 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scripts/update: Set nix-update-script by default
-Date: Sat, 06 Jul 2024 16:17:28 +0000
-Message-ID: <325074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scripts/update: Set nix-update-script by default
+Date: Sat, 06 Jul 2024 16:17:29 +0000
+Message-ID: <325074.patch.cd3fa01ae370@nixpkgs.nixlore.dev>
+In-Reply-To: <325074@nixpkgs.nixlore.dev>
+References: <325074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325074/commits/cd3fa01ae3709ec0188d2b230c6b07bdfb1c6987
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Will cause `maintainers/scrips/update.nix` to use `nix-update-script { }` by default if no `passthru.updateScript` is set, *unless* `passthru.updateScript` is set to `null`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/scripts/update.nix | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325074
-base-commit: c0acb02a188cb7e2406c50e6527b275a513d4d1b
+diff --git a/maintainers/scripts/update.nix b/maintainers/scripts/update.nix
+index 6ff8596e678e..9cecfc6f5788 100755
+--- a/maintainers/scripts/update.nix
++++ b/maintainers/scripts/update.nix
+@@ -88,7 +88,7 @@ let
+   /* Recursively find all packages in `pkgs` with updateScript matching given predicate.
+    */
+   packagesWithUpdateScriptMatchingPredicate = cond:
+-    packagesWith (path: pkg: builtins.hasAttr "updateScript" pkg && cond path pkg);
++    packagesWith (path: pkg: !(builtins.hasAttr "updateScript" pkg && pkg.updateScript == null) && cond path pkg);
+ 
+   /* Recursively find all packages in `pkgs` with updateScript by given maintainer.
+    */
+@@ -120,7 +120,7 @@ let
+       if pathContent == null then
+         builtins.throw "Attribute path `${path}` does not exist."
+       else
+-        packagesWithPath prefix (path: pkg: builtins.hasAttr "updateScript" pkg)
++        packagesWithPath prefix (path: pkg: !(builtins.hasAttr "updateScript" pkg && pkg.updateScript == null))
+                        pathContent;
+ 
+   /* Find a package under `path` in `pkgs` and require that it has an updateScript.
+@@ -131,8 +131,8 @@ let
+     in
+       if package == null then
+         builtins.throw "Package with an attribute name `${path}` does not exist."
+-      else if ! builtins.hasAttr "updateScript" package then
+-        builtins.throw "Package with an attribute name `${path}` does not have a `passthru.updateScript` attribute defined."
++      else if builtins.hasAttr "updateScript" package && package.updateScript == null then
++        builtins.throw "Package with an attribute name `${path}` has `passthru.updateScript` set to null."
+       else
+         { attrPath = path; inherit package; };
+ 
+@@ -188,13 +188,15 @@ let
+ 
+   /* Transform a matched package into an object for update.py.
+    */
+-  packageData = { package, attrPath }: {
++  packageData = { package, attrPath }: let
++    packageUpdateScript = package.updateScript or (pkgs.nix-update-script { });
++  in {
+     name = package.name;
+     pname = lib.getName package;
+     oldVersion = lib.getVersion package;
+-    updateScript = map builtins.toString (lib.toList (package.updateScript.command or package.updateScript));
+-    supportedFeatures = package.updateScript.supportedFeatures or [];
+-    attrPath = package.updateScript.attrPath or attrPath;
++    updateScript = map builtins.toString (lib.toList (packageUpdateScript.command or packageUpdateScript));
++    supportedFeatures = packageUpdateScript.supportedFeatures or [];
++    attrPath = packageUpdateScript.attrPath or attrPath;
+   };
+ 
+   /* JSON file with data for update.py.

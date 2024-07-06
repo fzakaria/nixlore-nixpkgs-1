@@ -1,66 +1,70 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] imageworsener: format with `nixfmt-rfc-style`
-Date: Sat, 06 Jul 2024 18:49:29 +0000
-Message-ID: <325095.patch.a023d4dff6a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] imageworsener: modernize
+Date: Sat, 06 Jul 2024 18:49:30 +0000
+Message-ID: <325095.patch.02083c79cfa2@nixpkgs.nixlore.dev>
 In-Reply-To: <325095@nixpkgs.nixlore.dev>
 References: <325095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325095/commits/a023d4dff6a60cb4bae2053917c5c7d1c0f59b74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325095/commits/02083c79cfa2a85491f2b5bf38793a023753591b
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/im/imageworsener/package.nix | 26 ++++++++++++++++-------
- 1 file changed, 18 insertions(+), 8 deletions(-)
+ pkgs/by-name/im/imageworsener/package.nix | 24 +++++++++++++----------
+ 1 file changed, 14 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/by-name/im/imageworsener/package.nix b/pkgs/by-name/im/imageworsener/package.nix
-index bf4c4f7a9c91..ab203ea62ea9 100644
+index ab203ea62ea9..81758fe73438 100644
 --- a/pkgs/by-name/im/imageworsener/package.nix
 +++ b/pkgs/by-name/im/imageworsener/package.nix
-@@ -1,9 +1,11 @@
--{ lib, stdenv
--, fetchurl
--, zlib
--, libpng
--, libjpeg
--, libwebp
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  zlib,
-+  libpng,
-+  libjpeg,
-+  libwebp,
+@@ -8,12 +8,12 @@
+   libwebp,
  }:
  
- stdenv.mkDerivation rec {
-@@ -24,7 +26,12 @@ stdenv.mkDerivation rec {
-     cp readme.txt technical.txt $out/share/doc/imageworsener
-   '';
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "imageworsener";
+   version = "1.3.5";
  
--  buildInputs = [ zlib libpng libjpeg libwebp ];
-+  buildInputs = [
-+    zlib
-+    libpng
-+    libjpeg
-+    libwebp
-+  ];
+   src = fetchurl {
+-    url = "https://entropymine.com/${pname}/${pname}-${version}.tar.gz";
++    url = "https://entropymine.com/${finalAttrs.pname}/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
+     sha256 = "sha256-p/u2XFreZ9nrwy5SxYmIpPmGuswAjJAh/ja1mEZtXI0=";
+   };
  
+@@ -33,20 +33,24 @@ stdenv.mkDerivation rec {
+     libwebp
+   ];
+ 
++  strictDeps = true;
++
    doCheck = true;
  
-@@ -35,7 +42,10 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+-  meta = with lib; {
++  __structuredAttrs = true;
++
++  meta = {
+     description = "Raster image scaling and processing utility";
      homepage = "https://entropymine.com/imageworsener/";
-     changelog = "https://github.com/jsummers/${pname}/blob/${version}/changelog.txt";
-     license = licenses.mit;
--    maintainers = with maintainers; [ emily smitop ];
-+    maintainers = with maintainers; [
-+      emily
-+      smitop
-+    ];
+-    changelog = "https://github.com/jsummers/${pname}/blob/${version}/changelog.txt";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [
+-      emily
+-      smitop
++    changelog = "https://github.com/jsummers/${finalAttrs.pname}/blob/${finalAttrs.version}/changelog.txt";
++    license = lib.licenses.mit;
++    maintainers = [
++      lib.maintainers.emily
++      lib.maintainers.smitop
+     ];
      mainProgram = "imagew";
-     platforms = platforms.all;
+-    platforms = platforms.all;
++    platforms = lib.platforms.all;
    };
+-}
++})

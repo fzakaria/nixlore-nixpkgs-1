@@ -1,17 +1,15 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmd: merge into single file
-Date: Fri, 05 Jul 2024 21:38:08 +0000
-Message-ID: <317845.c2211440833@nixpkgs.nixlore.dev>
-In-Reply-To: <317845@nixpkgs.nixlore.dev>
-References: <317845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: only generate completions if program can be executed
+Date: Sat, 06 Jul 2024 01:03:59 +0000
+Message-ID: <317572.merged.1720227839@nixpkgs.nixlore.dev>
+In-Reply-To: <317572@nixpkgs.nixlore.dev>
+References: <317572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317845#issuecomment-2211440833
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317572
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I haven't thought of that. Do you think LDC is simpler to bootstrap from source than DMD?
-
-I thought LDC would be easier due to it not using DMD's D backend. But yes I agree GDC would probably be the best option here.
+Merged into master as 0bb881bfc2faf1e73e227ebba56fa9604686fc62.

@@ -1,35 +1,33 @@
-From: "Aleksana" <alexander.huang.y@gmail.com>
+From: "Matteo Pacini" <m+github@matteopacini.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nzbhydra2: remove jamiemagee from maintainers
-Date: Sat, 06 Jul 2024 15:07:08 +0000
-Message-ID: <325062.patch.a3d0527ccb73@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nzbhydra2: changed test maintainers
+Date: Sat, 06 Jul 2024 15:07:09 +0000
+Message-ID: <325062.patch.146fa6b114dd@nixpkgs.nixlore.dev>
 In-Reply-To: <325062@nixpkgs.nixlore.dev>
 References: <325062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325062/commits/a3d0527ccb7372908b2bb978b01b0f3b4f18981c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325062/commits/146fa6b114dddb4ccc5b51fbca1014d357fac4b9
 X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As requested by @JamieMagee in https://github.com/NixOS/nixpkgs/pull/325062#issuecomment-2212469373
+Removed jamiemagee from maintainers.
+Added myself as maintainer.
 ---
- pkgs/servers/nzbhydra2/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ nixos/tests/nzbhydra2.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/nzbhydra2/default.nix b/pkgs/servers/nzbhydra2/default.nix
-index c2519f151173..ab51aebed1be 100644
---- a/pkgs/servers/nzbhydra2/default.nix
-+++ b/pkgs/servers/nzbhydra2/default.nix
-@@ -41,10 +41,7 @@ stdenv.mkDerivation rec {
-     description = "Usenet meta search";
-     homepage = "https://github.com/theotherp/nzbhydra2";
-     license = licenses.asl20;
--    maintainers = with maintainers; [
--      jamiemagee
--      matteopacini
--    ];
-+    maintainers = with maintainers; [ matteopacini ];
-     platforms = with platforms; linux;
-     mainProgram = "nzbhydra2";
-   };
+diff --git a/nixos/tests/nzbhydra2.nix b/nixos/tests/nzbhydra2.nix
+index e1d528cd9520..6262a50b4be0 100644
+--- a/nixos/tests/nzbhydra2.nix
++++ b/nixos/tests/nzbhydra2.nix
+@@ -1,7 +1,7 @@
+ import ./make-test-python.nix ({ lib, ... }:
+   {
+     name = "nzbhydra2";
+-    meta.maintainers = with lib.maintainers; [ jamiemagee ];
++    meta.maintainers = with lib.maintainers; [ matteopacini ];
+ 
+     nodes.machine = { pkgs, ... }: { services.nzbhydra2.enable = true; };
+ 

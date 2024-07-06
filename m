@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-clocks: 'playbin' element not found
-Date: Sat, 06 Jul 2024 11:45:06 +0000
-Message-ID: <316781.closed.1720266306@nixpkgs.nixlore.dev>
-In-Reply-To: <316781@nixpkgs.nixlore.dev>
-References: <316781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.btrees: 5.2 -> 6.0
+Date: Sat, 06 Jul 2024 12:30:20 +0000
+Message-ID: <316572.closed.1720269020@nixpkgs.nixlore.dev>
+In-Reply-To: <316572@nixpkgs.nixlore.dev>
+References: <316572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316781
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316572
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

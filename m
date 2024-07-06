@@ -1,135 +1,50 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: fix tree-sitter-{org-nvim,markdown-inline} pnames
-Date: Sat, 06 Jul 2024 08:32:05 +0000
-Message-ID: <324770.c2211706696@nixpkgs.nixlore.dev>
-In-Reply-To: <324770@nixpkgs.nixlore.dev>
-References: <324770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.slack-sdk: 3.30.0 -> 3.31.0
+Date: Sat, 06 Jul 2024 08:36:03 +0000
+Message-ID: <324983.c2211707712@nixpkgs.nixlore.dev>
+In-Reply-To: <324983@nixpkgs.nixlore.dev>
+References: <324983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324770#issuecomment-2211706696
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324983#issuecomment-2211707712
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324770` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 324983` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  117 packages built:
+  2 packages marked as broken and skipped:
 
-- diffsitter
-- emacsPackages.pygn-mode
-- emacsPackages.tree-sitter-ess-r
-- emacsPackages.tree-sitter-langs
-- tree-sitter-grammars.tree-sitter-bash
-- tree-sitter-grammars.tree-sitter-beancount
-- tree-sitter-grammars.tree-sitter-bibtex
-- tree-sitter-grammars.tree-sitter-bitbake
-- tree-sitter-grammars.tree-sitter-c
-- tree-sitter-grammars.tree-sitter-c-sharp
-- tree-sitter-grammars.tree-sitter-clojure
-- tree-sitter-grammars.tree-sitter-cmake
-- tree-sitter-grammars.tree-sitter-comment
-- tree-sitter-grammars.tree-sitter-commonlisp
-- tree-sitter-grammars.tree-sitter-cpp
-- tree-sitter-grammars.tree-sitter-css
-- tree-sitter-grammars.tree-sitter-cuda
-- tree-sitter-grammars.tree-sitter-cue
-- tree-sitter-grammars.tree-sitter-dart
-- tree-sitter-grammars.tree-sitter-devicetree
-- tree-sitter-grammars.tree-sitter-dockerfile
-- tree-sitter-grammars.tree-sitter-dot
-- tree-sitter-grammars.tree-sitter-earthfile
-- tree-sitter-grammars.tree-sitter-eex
-- tree-sitter-grammars.tree-sitter-elisp
-- tree-sitter-grammars.tree-sitter-elixir
-- tree-sitter-grammars.tree-sitter-elm
-- tree-sitter-grammars.tree-sitter-embedded-template
-- tree-sitter-grammars.tree-sitter-erlang
-- tree-sitter-grammars.tree-sitter-fennel
-- tree-sitter-grammars.tree-sitter-fish
-- tree-sitter-grammars.tree-sitter-fortran
-- tree-sitter-grammars.tree-sitter-gdscript
-- tree-sitter-grammars.tree-sitter-gleam
-- tree-sitter-grammars.tree-sitter-glimmer
-- tree-sitter-grammars.tree-sitter-glsl
-- tree-sitter-grammars.tree-sitter-go
-- tree-sitter-grammars.tree-sitter-godot-resource
-- tree-sitter-grammars.tree-sitter-gomod
-- tree-sitter-grammars.tree-sitter-gowork
-- tree-sitter-grammars.tree-sitter-graphql
-- tree-sitter-grammars.tree-sitter-haskell
-- tree-sitter-grammars.tree-sitter-hcl
-- tree-sitter-grammars.tree-sitter-heex
-- tree-sitter-grammars.tree-sitter-hjson
-- tree-sitter-grammars.tree-sitter-html
-- tree-sitter-grammars.tree-sitter-http
-- tree-sitter-grammars.tree-sitter-janet-simple
-- tree-sitter-grammars.tree-sitter-java
-- tree-sitter-grammars.tree-sitter-javascript
-- tree-sitter-grammars.tree-sitter-jsdoc
-- tree-sitter-grammars.tree-sitter-json
-- tree-sitter-grammars.tree-sitter-json5
-- tree-sitter-grammars.tree-sitter-jsonnet
-- tree-sitter-grammars.tree-sitter-julia
-- tree-sitter-grammars.tree-sitter-just
-- tree-sitter-grammars.tree-sitter-koka
-- tree-sitter-grammars.tree-sitter-kotlin
-- tree-sitter-grammars.tree-sitter-latex
-- tree-sitter-grammars.tree-sitter-ledger
-- tree-sitter-grammars.tree-sitter-llvm
-- tree-sitter-grammars.tree-sitter-lua
-- tree-sitter-grammars.tree-sitter-make
-- tree-sitter-grammars.tree-sitter-markdown
-- tree-sitter-grammars.tree-sitter-nickel
-- tree-sitter-grammars.tree-sitter-nix
-- tree-sitter-grammars.tree-sitter-norg
-- tree-sitter-grammars.tree-sitter-norg-meta
-- tree-sitter-grammars.tree-sitter-nu
-- tree-sitter-grammars.tree-sitter-ocaml
-- tree-sitter-grammars.tree-sitter-ocaml-interface
-- tree-sitter-grammars.tree-sitter-perl
-- tree-sitter-grammars.tree-sitter-pgn
-- tree-sitter-grammars.tree-sitter-php
-- tree-sitter-grammars.tree-sitter-pioasm
-- tree-sitter-grammars.tree-sitter-prisma
-- tree-sitter-grammars.tree-sitter-proto
-- tree-sitter-grammars.tree-sitter-pug
-- tree-sitter-grammars.tree-sitter-python
-- tree-sitter-grammars.tree-sitter-ql
-- tree-sitter-grammars.tree-sitter-ql-dbscheme
-- tree-sitter-grammars.tree-sitter-query
-- tree-sitter-grammars.tree-sitter-r
-- tree-sitter-grammars.tree-sitter-regex
-- tree-sitter-grammars.tree-sitter-rego
-- tree-sitter-grammars.tree-sitter-rst
-- tree-sitter-grammars.tree-sitter-ruby
-- tree-sitter-grammars.tree-sitter-rust
-- tree-sitter-grammars.tree-sitter-scala
-- tree-sitter-grammars.tree-sitter-scheme
-- tree-sitter-grammars.tree-sitter-scss
-- tree-sitter-grammars.tree-sitter-smithy
-- tree-sitter-grammars.tree-sitter-solidity
-- tree-sitter-grammars.tree-sitter-sparql
-- tree-sitter-grammars.tree-sitter-sql
-- tree-sitter-grammars.tree-sitter-supercollider
-- tree-sitter-grammars.tree-sitter-surface
-- tree-sitter-grammars.tree-sitter-svelte
-- tree-sitter-grammars.tree-sitter-talon
-- tree-sitter-grammars.tree-sitter-templ
-- tree-sitter-grammars.tree-sitter-tiger
-- tree-sitter-grammars.tree-sitter-tlaplus
-- tree-sitter-grammars.tree-sitter-toml
-- tree-sitter-grammars.tree-sitter-tsq
-- tree-sitter-grammars.tree-sitter-tsx
-- tree-sitter-grammars.tree-sitter-turtle
-- tree-sitter-grammars.tree-sitter-typescript
-- tree-sitter-grammars.tree-sitter-typst
-- tree-sitter-grammars.tree-sitter-uiua
-- tree-sitter-grammars.tree-sitter-verilog
-- tree-sitter-grammars.tree-sitter-vim
-- tree-sitter-grammars.tree-sitter-vue
-- tree-sitter-grammars.tree-sitter-wgsl
-- tree-sitter-grammars.tree-sitter-wing
-- tree-sitter-grammars.tree-sitter-yaml
-- tree-sitter-grammars.tree-sitter-yang
-- tree-sitter-grammars.tree-sitter-zig
+- krr
+- krr.dist
+
+  2 packages failed to build:
+
+- prowler
+- prowler.dist
+
+  22 packages built:
+
+- opsdroid
+- opsdroid.dist
+- python311Packages.ibm-cloud-sdk-core
+- python311Packages.ibm-cloud-sdk-core.dist
+- python311Packages.ibm-watson
+- python311Packages.ibm-watson.dist
+- python311Packages.opsdroid-get-image-size
+- python311Packages.opsdroid-get-image-size.dist
+- python311Packages.slack-bolt
+- python311Packages.slack-bolt.dist
+- python311Packages.slack-sdk
+- python311Packages.slack-sdk.dist
+- python312Packages.ibm-cloud-sdk-core
+- python312Packages.ibm-cloud-sdk-core.dist
+- python312Packages.ibm-watson
+- python312Packages.ibm-watson.dist
+- python312Packages.opsdroid-get-image-size
+- python312Packages.opsdroid-get-image-size.dist
+- python312Packages.slack-bolt
+- python312Packages.slack-bolt.dist
+- python312Packages.slack-sdk
+- python312Packages.slack-sdk.dist

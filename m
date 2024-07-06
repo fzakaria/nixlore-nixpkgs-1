@@ -1,37 +1,25 @@
-From: "t-gebauer" <t-gebauer@users.noreply.github.com>
+From: "shadyalfred" <shadyalfred@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: bumblebee: should not depend on broken nvidia_11_legacy390
-Date: Sat, 06 Jul 2024 09:29:43 +0000
-Message-ID: <319838.c2211719252@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jul 2024 11:18:08 +0000
+Message-ID: <319838.c2211741830@nixpkgs.nixlore.dev>
 In-Reply-To: <319838@nixpkgs.nixlore.dev>
 References: <319838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319838#issuecomment-2211719252
-X-GitHub-Login: t-gebauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319838#issuecomment-2211741830
+X-GitHub-Login: shadyalfred
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are several weird things in your config:
-
-1. I mentioned two separate ways to work around the "broken" `nvidia_x11_legacy390` package:
-    1. Use Kernel 6.1 instead of 6.6: `linuxPackages = prev.linuxPackages_6_1;`
-      This only has one obvious downside: you are now on Kernel 6.1 instead of 6.6.
-    2. OR, remove the dependency on `nvidia_x11_legacy390` by setting some arguments to null.
-      This has the downside that it theoretically removes bumblebee's ability to launch 32bit programs. 
-
-    Only one of these is necessary to work around the "broken" package. If you are already using kernel 6.1 than trying not to depend on `nvidia_x11_legacy390` is pointless.
-
-2. You are using `overrideAttrs`. But `nvidia_x11_i686`, `libglvnd_i686`, etc. are function arguments and not attributes on the derivation. You should use `override` instead.
-  Currently, you adding new attributes to the derivation which wont have any effect.
-  https://ryantm.github.io/nixpkgs/using/overrides/
-
-3. You are explicitly depending on `nvidia_x11_legacy390` as the default `nvidia_x11` package. Do you need to do that? Maybe because your GPU does not support a newer driver?
-In this case, even if you were using `override` correctly, to set `nvidia_x11_i686` to `null`, it still won't have any effect. 
-
----
-
-My suggestion:
-1. Try to trim down your config as much as possible. Only use one workaround for the "broken" `nvidia_x11_legacy390`. If you really need the `nvidia_x11_legacy390` driver for your card, than you have no choice but to use kernel 6.1.
-2. Make sure you use `override` and `overrideAttrs` correctly.
-    Especially be careful with `overrideAttrs`. While `override` fails if you try to replace an unknown argument, `overrideAttrs` does not.
+Sorry, I was not clear in my previous comment. The correct driver for my GPU is the 390 legacy version, so I’m trying to build bumblebee against this version, but it seems that my overlay isn’t being respected, and version 550 gets installed, and bumblebee gets built against it.
+```log
+these 47 derivations will be built:
+  /nix/store/5pav4hyaydhh4zhnkcx009kqpagaq326-NVIDIA-Linux-x86_64-550.78.run.drv
+  /nix/store/0bz2724sqh1xa9qsc0nwdra798h7zzj6-nvidia-x11-550.78.drv
+  /nix/store/l8arpnahkqbwdw35sdd3mip1ic6dw1ga-primus-lib-unstable-2015-04-28.drv
+  /nix/store/878dx2z0ryhv2ragzw5fm4h0ksmg0vv5-NVIDIA-Linux-x86-390.157.run.drv
+  /nix/store/v04al1cxw87lqy66yi0gpy790cy3baa6-nvidia-x11-390.157.drv
+  /nix/store/4f55xqwfddvh9gw65zgphgb094yi28d2-primusrun.drv
+```
+I don’t know why nix installs both the 550 and the 390 versions.

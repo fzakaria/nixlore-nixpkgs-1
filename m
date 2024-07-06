@@ -1,15 +1,27 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] cctools: 973.0.1 -> 1010.6
-Date: Sat, 06 Jul 2024 05:32:51 +0000
-Message-ID: <307880.r2161386523@nixpkgs.nixlore.dev>
-In-Reply-To: <307880@nixpkgs.nixlore.dev>
-References: <307880@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jul 2024 05:36:53 +0000
+Message-ID: <307880.rc1667267502@nixpkgs.nixlore.dev>
+In-Reply-To: <307880.rc1667252228@nixpkgs.nixlore.dev>
+References: <307880@nixpkgs.nixlore.dev> <307880.rc1667252228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307880#pullrequestreview-2161386523
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307880#discussion_r1667267502
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just going over ld64. have a few questions inline.  will the bootstrap tools need to be updated as i thought i read the the linker will not be in binutils attribute.
+> diff --git a/pkgs/by-name/ld/ld64/package.nix b/pkgs/by-name/ld/ld64/package.nix
+> @@ -0,0 +1,184 @@
+> [...]
+> +
+> +  postUnpack = ''
+> +    unpackFile '${xnu}'
+> +  '';
+> +
+> +  patches = [
+> +    # Use std::atomic for atomics.
+> +    ./0004-Use-std-atomics-and-std-mutex.patch
+
+Yes. When dealing with private APIs, I opted to replace them with portable ones.

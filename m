@@ -1,29 +1,39 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sticky-notes: init at 0.2.5
-Date: Sat, 06 Jul 2024 09:44:36 +0000
-Message-ID: <324949.rc1667339550@nixpkgs.nixlore.dev>
-In-Reply-To: <324949.patch.f90841a70034@nixpkgs.nixlore.dev>
-References: <324949@nixpkgs.nixlore.dev> <324949.patch.f90841a70034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.types-awscrt: 0.20.12 -> 0.21.0
+Date: Sat, 06 Jul 2024 09:47:03 +0000
+Message-ID: <325000.c2211722634@nixpkgs.nixlore.dev>
+In-Reply-To: <325000@nixpkgs.nixlore.dev>
+References: <325000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324949#discussion_r1667339550
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325000#issuecomment-2211722634
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/sticky-notes/package.nix b/pkgs/by-name/st/sticky-notes/package.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +  ];
-> +
-> +  postFixup = ''
-> +    sed -i "1 a imports.package._findEffectiveEntryPointName = () => 'com.vixalien.sticky';" $out/bin/.com.vixalien.sticky-wrapped
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "A simple sticky notes app for GNOME";
+Result of `nixpkgs-review pr 325000` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    description = "Simple sticky notes app for GNOME";
-```
+  2 packages failed to build:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+
+  16 packages built:
+
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python311Packages.botocore-stubs
+- python311Packages.botocore-stubs.dist
+- python311Packages.types-aiobotocore
+- python311Packages.types-aiobotocore.dist
+- python311Packages.types-awscrt
+- python311Packages.types-awscrt.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist
+- python312Packages.types-awscrt
+- python312Packages.types-awscrt.dist

@@ -1,17 +1,19 @@
-From: "CyberShadow" <CyberShadow@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gdc does not include gdmd
-Date: Sat, 06 Jul 2024 07:26:25 +0000
-Message-ID: <324961.c2211692194@nixpkgs.nixlore.dev>
-In-Reply-To: <324961@nixpkgs.nixlore.dev>
-References: <324961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qrtool: 0.10.13 -> 0.11.0
+Date: Sat, 06 Jul 2024 07:31:06 +0000
+Message-ID: <324977.r2161492630@nixpkgs.nixlore.dev>
+In-Reply-To: <324977@nixpkgs.nixlore.dev>
+References: <324977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324961#issuecomment-2211692194
-X-GitHub-Login: CyberShadow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324977#pullrequestreview-2161492630
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure how to incorporate that into the gcc package though.
+Approved.
 
-Any reason why it has to be part of the `gcc` package, as opposed to packaged as a stand alone tool?
+✅
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

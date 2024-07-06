@@ -1,19 +1,20 @@
-From: "jugendhacker" <jugendhacker@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fdroidserver: reformat, refactor, unstable-2023-10-23 -> 2.3a1
-Date: Sat, 06 Jul 2024 18:52:49 +0000
-Message-ID: <325093.r2161572528@nixpkgs.nixlore.dev>
-In-Reply-To: <325093@nixpkgs.nixlore.dev>
-References: <325093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] python3Packages.nikola: 8.3.0 -> 8.3.1
+Date: Sat, 06 Jul 2024 18:57:08 +0000
+Message-ID: <325098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325093#pullrequestreview-2161572528
-X-GitHub-Login: jugendhacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325098
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #323572.
 
-Looks good to be, from what I can tell everything works as expected, but we should probably wait for @linsui to review it too
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: jugendhacker <jugendhacker@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325098
+base-commit: 550ac3e955c30fe96dd8b2223e37e0f5d225c927

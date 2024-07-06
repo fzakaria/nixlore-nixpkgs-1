@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aiolifx: 1.0.3 -> 1.0.4
-Date: Sat, 06 Jul 2024 16:11:43 +0000
-Message-ID: <325004.merged.1720282303@nixpkgs.nixlore.dev>
-In-Reply-To: <325004@nixpkgs.nixlore.dev>
-References: <325004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.zha: 0.0.15 -> 0.0.16
+Date: Sat, 06 Jul 2024 16:12:54 +0000
+Message-ID: <325002.r2161549618@nixpkgs.nixlore.dev>
+In-Reply-To: <325002@nixpkgs.nixlore.dev>
+References: <325002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325002#pullrequestreview-2161549618
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43d558fb613181d7066e5b4ad2f52e078fbf8482.
+Relicensed to asl20.

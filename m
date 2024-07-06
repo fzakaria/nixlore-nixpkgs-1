@@ -1,17 +1,15 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wallust: 2.10.0 -> 3.0.0-beta
-Date: Sat, 06 Jul 2024 11:52:18 +0000
-Message-ID: <318687.r2161521063@nixpkgs.nixlore.dev>
-In-Reply-To: <318687@nixpkgs.nixlore.dev>
-References: <318687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.conda-package-handling: 2.2.0 -> 2.3.0
+Date: Sat, 06 Jul 2024 12:30:21 +0000
+Message-ID: <318579.closed.1720269021@nixpkgs.nixlore.dev>
+In-Reply-To: <318579@nixpkgs.nixlore.dev>
+References: <318579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318687#pullrequestreview-2161521063
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318579
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: iynaix <iynaix@users.noreply.github.com>
+Closed without merging.

@@ -1,30 +1,17 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.albumentations: 1.4.9 -> 1.4.11 + fix
-Date: Sat, 06 Jul 2024 12:46:51 +0000
-Message-ID: <325019.c2211760232@nixpkgs.nixlore.dev>
-In-Reply-To: <325019@nixpkgs.nixlore.dev>
-References: <325019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-spectre: fix hash
+Date: Sat, 06 Jul 2024 12:47:58 +0000
+Message-ID: <325025.c2211760479@nixpkgs.nixlore.dev>
+In-Reply-To: <325025@nixpkgs.nixlore.dev>
+References: <325025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325019#issuecomment-2211760232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325025#issuecomment-2211760479
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325019` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> Result of `nixpkgs-review pr 325025` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  12 packages built:
-
-- python311Packages.albucore
-- python311Packages.albucore.dist
-- python311Packages.albumentations
-- python311Packages.albumentations.dist
-- python311Packages.insightface
-- python311Packages.insightface.dist
-- python312Packages.albucore
-- python312Packages.albucore.dist
-- python312Packages.albumentations
-- python312Packages.albumentations.dist
-- python312Packages.insightface
-- python312Packages.insightface.dist
+https://github.com/nvim-pack/nvim-spectre/issues/244

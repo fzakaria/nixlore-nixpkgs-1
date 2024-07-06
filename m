@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reindeer: 2024.06.24.00 -> 2024.07.01.00
-Date: Sat, 06 Jul 2024 16:15:09 +0000
-Message-ID: <324993.merged.1720282509@nixpkgs.nixlore.dev>
-In-Reply-To: <324993@nixpkgs.nixlore.dev>
-References: <324993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] cargo-run-bin: 1.7.2 -> 1.7.3
+Date: Sat, 06 Jul 2024 16:15:26 +0000
+Message-ID: <324988.merged.1720282526@nixpkgs.nixlore.dev>
+In-Reply-To: <324988@nixpkgs.nixlore.dev>
+References: <324988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324988
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b526ba8cb4a55a25c94580d0ab38d5319053b3de.
+Merged into release-24.05 as 550ac3e955c30fe96dd8b2223e37e0f5d225c927.

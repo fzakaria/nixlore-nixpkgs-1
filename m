@@ -1,49 +1,123 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chatd: init at 1.1.2
-Date: Sat, 06 Jul 2024 19:02:48 +0000
-Message-ID: <325099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chatd: init at 1.1.2
+Date: Sat, 06 Jul 2024 19:02:49 +0000
+Message-ID: <325099.patch.a7ef773882fa@nixpkgs.nixlore.dev>
+In-Reply-To: <325099@nixpkgs.nixlore.dev>
+References: <325099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325099/commits/a7ef773882fae7647c9287071027c511558993a5
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Release: https://github.com/BruceMacD/chatd/releases/tag/v1.1.2
 
-Replaces #291039
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
+ pkgs/by-name/ch/chatd/package.nix | 95 +++++++++++++++++++++++++++++++
+ 1 file changed, 95 insertions(+)
+ create mode 100644 pkgs/by-name/ch/chatd/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325099
-base-commit: 5fcc5458a384bd59530043dc0003436a360ecbc8
+diff --git a/pkgs/by-name/ch/chatd/package.nix b/pkgs/by-name/ch/chatd/package.nix
+new file mode 100644
+index 000000000000..692e7d752971
+--- /dev/null
++++ b/pkgs/by-name/ch/chatd/package.nix
+@@ -0,0 +1,95 @@
++{
++  buildNpmPackage,
++  lib,
++  autoPatchelfHook,
++  electron,
++  fetchFromGitHub,
++  gitUpdater,
++  makeWrapper,
++  ollama,
++  pkg-config,
++  stdenv,
++  vips,
++}:
++
++buildNpmPackage rec {
++  pname = "chatd";
++  version = "1.1.2";
++
++  src = fetchFromGitHub {
++    owner = "BruceMacD";
++    repo = "chatd";
++    rev = "v${version}";
++    hash = "sha256-6z5QoJk81NEP115uW+2ah7vxpDz8XQUmMLESPsZT9uU=";
++  };
++
++  makeCacheWritable = true; # sharp tries to build stuff in node_modules
++  ELECTRON_SKIP_BINARY_DOWNLOAD = true;
++
++  npmDepsHash = "sha256-jvGvhgNhY+wz/DFS7NDtmzKXbhHbNF3i0qVQoFFeB0M=";
++
++  dontNpmBuild = true; # missing script: build
++
++  nativeBuildInputs = [
++    makeWrapper
++    electron
++    autoPatchelfHook # for onnx libs
++    pkg-config
++  ];
++
++  buildInputs = [
++    stdenv.cc.cc.lib # for libstdc++.so, required by onnxruntime
++    vips # or it will try to download from the Internet
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/{bin,share}
++    cp -r . $out/share/chatd
++
++    for bin in ollama-darwin ollama-linux; do
++      makeWrapper ${lib.getExe ollama} $out/share/chatd/src/service/ollama/runners/$bin
++    done
++
++    makeWrapper ${lib.getExe electron} $out/bin/chatd \
++      --add-flags $out/share/chatd/src/index.js \
++      --chdir $out/share/chatd \
++      --set-default ELECTRON_FORCE_IS_PACKAGED 1
++    runHook postInstall
++  '';
++
++  postInstall = ''
++    substituteInPlace $out/share/chatd/node_modules/@xenova/transformers/src/env.js \
++      --replace-fail "import fs from 'fs';" "import fs from 'fs';import os from 'os';" \
++      --replace-fail 'path.dirname(path.dirname(url.fileURLToPath(import.meta.url)))' 'path.join(os.homedir(), ".cache", "chatd")'
++
++    rm -rf $out/share/electron{,-winstaller} $(find $out -name 'win32')
++    find $out/share/chatd/node_modules -name '*.exe' -or -name '*.dll' -or -name '*.pdb' -delete
++    rm -rf ${
++      lib.concatStringsSep " " (
++        (lib.optional (!stdenv.isx86_64) "$out/share/chatd/node_modules/onnxruntime-node/bin/napi-v3/*/x64")
++        ++ (lib.optional (
++          !stdenv.isAarch64
++        ) "$out/share/chatd/node_modules/onnxruntime-node/bin/napi-v3/*/arm64")
++        ++ (lib.optional (
++          !stdenv.isDarwin
++        ) "$out/share/chatd/node_modules/onnxruntime-node/bin/napi-v3/darwin")
++        ++ (lib.optional (
++          !stdenv.isLinux
++        ) "$out/share/chatd/node_modules/onnxruntime-node/bin/napi-v3/linux")
++      )
++    }
++  '';
++
++  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
++
++  meta = {
++    description = "Chat with your documents using local AI";
++    homepage = "https://github.com/BruceMacD/chatd";
++    changelog = "https://github.com/BruceMacD/chatd/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.lucasew ];
++    mainProgram = "chatd";
++    platforms = electron.meta.platforms;
++  };
++}

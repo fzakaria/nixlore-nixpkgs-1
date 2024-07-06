@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.spacy: 3.7.4 -> 3.7.5
-Date: Sat, 06 Jul 2024 18:32:43 +0000
-Message-ID: <317888.closed.1720290763@nixpkgs.nixlore.dev>
-In-Reply-To: <317888@nixpkgs.nixlore.dev>
-References: <317888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.notify-py: 0.3.42 -> 0.3.43
+Date: Sat, 06 Jul 2024 18:33:08 +0000
+Message-ID: <317882.c2211844297@nixpkgs.nixlore.dev>
+In-Reply-To: <317882@nixpkgs.nixlore.dev>
+References: <317882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317882#issuecomment-2211844297
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Done in https://github.com/NixOS/nixpkgs/commit/37a803c366f20e87283bb76cbe0d155a48a364ff.

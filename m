@@ -1,53 +1,80 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] voms: 2.1.0-rc2-unstable-2022-06-14 -> 2.1.0 (#270400)
-Date: Sat, 06 Jul 2024 18:50:44 +0000
-Message-ID: <325097.patch.bdf776d2e766@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] voms: format according to Nix RFC 166
+Date: Sat, 06 Jul 2024 18:50:45 +0000
+Message-ID: <325097.patch.8f090d768b1f@nixpkgs.nixlore.dev>
 In-Reply-To: <325097@nixpkgs.nixlore.dev>
 References: <325097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325097/commits/bdf776d2e76643237e45be00b25b632c8bc7f33f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325097/commits/8f090d768b1f84a1de13b22cea459425eb11dafc
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* voms: 2.1.0-rc2-unstable-2022-06-14 -> 2.1.0-rc3
+Format the code with nixfmt-rfc-style according to Nix RFC 166.
 
-* voms: 2.1.0-rc3 -> 2.1.0
+Add comment to elaborate the conditional output "etc" and to maipulate
+the format.
 
-(cherry picked from commit eb7805f6fae298b29b5a42b46693186f0300d029)
+(cherry picked from commit 027500a8dae78eae6bd7ad5f14b9f77ecc65440c)
 ---
- pkgs/tools/networking/voms/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/tools/networking/voms/default.nix | 35 ++++++++++++++++----------
+ 1 file changed, 22 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/tools/networking/voms/default.nix b/pkgs/tools/networking/voms/default.nix
-index ac8788384dc7..487513585312 100644
+index 487513585312..738ea776b8b0 100644
 --- a/pkgs/tools/networking/voms/default.nix
 +++ b/pkgs/tools/networking/voms/default.nix
-@@ -18,15 +18,15 @@
- , externalEtc ? "/etc"
+@@ -1,21 +1,22 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
+   # Native build inputs
+-, autoreconfHook
+-, bison
+-, flex
+-, pkg-config
++  autoreconfHook,
++  bison,
++  flex,
++  pkg-config,
+   # Build inputs
+-, expat
+-, gsoap
+-, openssl
+-, zlib
++  expat,
++  gsoap,
++  openssl,
++  zlib,
+   # Configuration overridable with .override
+   # If not null, the builder will
+   # create a new output "etc", move "$out/etc" to "$etc/etc"
+   # and symlink "$out/etc" to externalEtc.
+-, externalEtc ? "/etc"
++  externalEtc ? "/etc",
  }:
  
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "voms";
--  version = "2.1.0-rc2-unstable-2022-06-14";
-+  version = "2.1.0";
+ stdenv.mkDerivation (finalAttrs: {
+@@ -47,7 +48,15 @@ stdenv.mkDerivation (finalAttrs: {
+     zlib
+   ];
  
-   src = fetchFromGitHub {
-     owner = "italiangrid";
-     repo = "voms";
--    rev = "8e99bb96baaf197f0f557836e2829084bb1bb00e"; # develop branch
--    hash = "sha256-FG4fHO2lsQ3t/ZaKT9xY+xqdQHfdtzi5ULtxLhdPnss=";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-Xz9+NYaSZsVuoIbyuejVWmwEmsPmMVtBAD94/SXP8ag=";
-   };
+-  outputs = [ "bin" "out" "dev" "man" ]
++  outputs =
++    [
++      "bin"
++      "out"
++      "dev"
++      "man"
++    ]
++    # `etc` output for default configurations that can optionally be
++    # installed to /etc (system-wide) or profile-path>/etc.
+     ++ lib.optional (externalEtc != null) "etc";
  
-   passthru = {
-@@ -83,4 +83,4 @@ stdenv.mkDerivation {
-     platforms = platforms.linux; # gsoap is currently Linux-only in Nixpkgs
-     maintainers = with maintainers; [ ShamrockLee ];
-   };
--}
-+})
+   preAutoreconf = ''

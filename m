@@ -1,17 +1,34 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arma3-unix-launcher: init at 413
-Date: Sat, 06 Jul 2024 19:45:40 +0000
-Message-ID: <324452.r2161591534@nixpkgs.nixlore.dev>
-In-Reply-To: <324452@nixpkgs.nixlore.dev>
-References: <324452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avdump3: init at 8293_stable
+Date: Sat, 06 Jul 2024 20:00:31 +0000
+Message-ID: <324183.rc1667427979@nixpkgs.nixlore.dev>
+In-Reply-To: <324183.rc1666939881@nixpkgs.nixlore.dev>
+References: <324183@nixpkgs.nixlore.dev> <324183.rc1666939881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324452#pullrequestreview-2161591534
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324183#discussion_r1667427979
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/av/avdump3/package.nix b/pkgs/by-name/av/avdump3/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    chmod +x $out/bin/avdump3
+> +  '';
+> +
+> +  dontPatchELF = true;
+> +
+> +  meta = {
+> +    mainProgram = "avdump3";
+> +    description = "Tool for extracting audio/video metadata from media files and uploading it to AniDB";
 
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+Suggesting an opposite change for this:
+
+```diff
+-description = "Tool for extracting audio/video metadata from media files and uploading it to AniDB";
++description = "A tool for extracting audio/video metadata from media files and uploading it to AniDB";
+```
+
+Having the description be more explanatory is more valuable than shorting "tool for"

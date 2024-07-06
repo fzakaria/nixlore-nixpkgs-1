@@ -1,19 +1,39 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediainfo-gui: 24.04 -> 24.06
-Date: Sat, 06 Jul 2024 07:27:33 +0000
-Message-ID: <324208.r2161492301@nixpkgs.nixlore.dev>
-In-Reply-To: <324208@nixpkgs.nixlore.dev>
-References: <324208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brainflow: init at 5.12.1
+Date: Sat, 06 Jul 2024 07:55:07 +0000
+Message-ID: <324462.rc1667325497@nixpkgs.nixlore.dev>
+In-Reply-To: <324462.patch.98978743f31e@nixpkgs.nixlore.dev>
+References: <324462@nixpkgs.nixlore.dev> <324462.patch.98978743f31e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324208#pullrequestreview-2161492301
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324462#discussion_r1667325497
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/br/brainflow/package.nix b/pkgs/by-name/br/brainflow/package.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +  buildONNX ? true,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "brainflow";
+> +  version = "5.12.1";
+> +
+> +  # This is done so that language-specific versions of the library can use sourceRoot, avoiding an IFD.
 
-runs fine
+this is not necessary as you are using `brainflow.src.name` in python module 
 
-Reviewed-by: bbigras <bbigras@users.noreply.github.com>
+you probably did it because patches didnt apply when using sourceRoot
+
+you can use something like 
+
+```
+  preBuild = ''
+    cd python_package
+  '';
+
+I've seen several people discourage usage of sourceRoot
+```

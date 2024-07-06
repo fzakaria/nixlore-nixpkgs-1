@@ -1,27 +1,15 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix-top: init 0.3.0
-Date: Sat, 06 Jul 2024 22:20:16 +0000
-Message-ID: <325117.rc1667474141@nixpkgs.nixlore.dev>
-In-Reply-To: <325117.rc1667440794@nixpkgs.nixlore.dev>
-References: <325117@nixpkgs.nixlore.dev> <325117.rc1667440794@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jul 2024 22:43:44 +0000
+Message-ID: <325117.c2212033575@nixpkgs.nixlore.dev>
+In-Reply-To: <325117@nixpkgs.nixlore.dev>
+References: <325117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325117#discussion_r1667474141
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325117#issuecomment-2212033575
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix-top/default.nix b/pkgs/tools/package-management/nix-top/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +    makeWrapper
-> +  ];
-> +
-> +  buildInputs = [
-> +    ruby
-> +  ];
-> +
-> +  installPhase = ''
-
-Okay, I think I see ... look good now?
+Commit message should follow usual conventions when adding a new package.

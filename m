@@ -1,21 +1,19 @@
 From: "andehen" <andehen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] snowsql: Add support for darwin platforms
-Date: Sat, 06 Jul 2024 10:07:54 +0000
-Message-ID: <320328.rc1667342737@nixpkgs.nixlore.dev>
-In-Reply-To: <320328.rc1658358823@nixpkgs.nixlore.dev>
-References: <320328@nixpkgs.nixlore.dev> <320328.rc1658358823@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jul 2024 10:10:43 +0000
+Message-ID: <320328.c2211728261@nixpkgs.nixlore.dev>
+In-Reply-To: <320328@nixpkgs.nixlore.dev>
+References: <320328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320328#discussion_r1667342737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320328#issuecomment-2211728261
 X-GitHub-Login: andehen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/snowsql/linux.nix b/pkgs/applications/misc/snowsql/linux.nix
-> @@ -0,0 +1,45 @@
-> +{
-> +  lib,
-> +  stdenv,
+> Thanks for this, @andehen, much appreciated 👍
+> 
+> Please find below a few comments and suggestions for improvement. Hopefully I've been able to explain well what the intent of the suggestions are and provide helpful context, if not please ask me to clarify 🙂
 
-I tried this, but run into issues with the `preFixup` step with `patchelf`, as it depends on the dynamic linker which I guess is included with `stdenv`. Do you have any recommendations for solving that?
+Thanks a lot for your review! Really appreciate that you spent time doing this. Writing nix packages is new to me and I learned a lot 👍

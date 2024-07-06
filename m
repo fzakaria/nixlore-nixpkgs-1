@@ -1,71 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.opsdroid-get-image-size: refactor
-Date: Sat, 06 Jul 2024 07:21:15 +0000
-Message-ID: <324983.patch.18472f217f24@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.ibm-cloud-sdk-core: 3.20.0 -> 3.20.1
+Date: Sat, 06 Jul 2024 07:21:16 +0000
+Message-ID: <324983.patch.614c8cdba938@nixpkgs.nixlore.dev>
 In-Reply-To: <324983@nixpkgs.nixlore.dev>
 References: <324983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324983/commits/18472f217f246b70c416381035a687655130122e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324983/commits/614c8cdba93802bbf23543d76f5720e7e306e596
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/IBM/python-sdk-core/blob/v3.20.1/CHANGELOG.md
 ---
- .../opsdroid-get-image-size/default.nix       | 20 +++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+ .../python-modules/ibm-cloud-sdk-core/default.nix        | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/opsdroid-get-image-size/default.nix b/pkgs/development/python-modules/opsdroid-get-image-size/default.nix
-index 06b64b0cc718..e20545e9e51b 100644
---- a/pkgs/development/python-modules/opsdroid-get-image-size/default.nix
-+++ b/pkgs/development/python-modules/opsdroid-get-image-size/default.nix
-@@ -2,7 +2,9 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  pythonOlder,
+diff --git a/pkgs/development/python-modules/ibm-cloud-sdk-core/default.nix b/pkgs/development/python-modules/ibm-cloud-sdk-core/default.nix
+index 1bb75ee2c86e..9acf56259bc8 100644
+--- a/pkgs/development/python-modules/ibm-cloud-sdk-core/default.nix
++++ b/pkgs/development/python-modules/ibm-cloud-sdk-core/default.nix
+@@ -7,6 +7,7 @@
+   python-dateutil,
+   pythonAtLeast,
+   pythonOlder,
++  pythonRelaxDepsHook,
+   requests,
+   responses,
    setuptools,
-+  versioneer,
- }:
+@@ -14,18 +15,22 @@
  
  buildPythonPackage rec {
-@@ -10,24 +12,34 @@ buildPythonPackage rec {
-   version = "0.2.2";
+   pname = "ibm-cloud-sdk-core";
+-  version = "3.20.0";
++  version = "3.20.1";
    pyproject = true;
  
-+  disabled = pythonOlder "3.10";
-+
+   disabled = pythonOlder "3.8";
+ 
    src = fetchPypi {
-     pname = "opsdroid_get_image_size";
-     inherit version;
-     hash = "sha256-Cp2tvsdCZ+/86DF7FRNwx5diGcUWLYcFwQns7nYXkog=";
+     inherit pname version;
+-    hash = "sha256-CqbZcEP1ianvRRpx527KBjQTjvGBzlSmoKY1Pe5MXRA=";
++    hash = "sha256-nE1JIlYlJ5O3L7FQD5L+JvLnVs7nq4Ff6dmHvgXjj0M=";
    };
  
--  nativeBuildInputs = [ setuptools ];
-+  postPatch = ''
-+    # Remove vendorized versioneer.py
-+    rm versioneer.py
-+  '';
++  pythonRelaxDeps = [ "requests" ];
 +
-+  build-system = [ setuptools ];
+   build-system = [ setuptools ];
  
--  # test data not included on pypi
-+  nativeBuildInputs = [ versioneer ];
++  nativeBuildInputs = [ pythonRelaxDepsHook ];
 +
-+  # Test data not included on PyPI
-   doCheck = false;
- 
-   pythonImportsCheck = [ "get_image_size" ];
- 
-   meta = with lib; {
-     description = "Get image width and height given a file path using minimal dependencies";
--    mainProgram = "get-image-size";
--    license = licenses.mit;
-     homepage = "https://github.com/opsdroid/image_size";
-+    changelog = "https://github.com/opsdroid/image_size/releases/tag/${version}";
-+    license = licenses.mit;
-     maintainers = with maintainers; [ globin ];
-+    mainProgram = "get-image-size";
-   };
- }
+   dependencies = [
+     pyjwt
+     python-dateutil

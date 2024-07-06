@@ -1,34 +1,29 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclipses: 2024-03 -> 2024-06
-Date: Sat, 06 Jul 2024 23:23:34 +0000
-Message-ID: <324120.r2161677706@nixpkgs.nixlore.dev>
-In-Reply-To: <324120@nixpkgs.nixlore.dev>
-References: <324120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chance: init at 4.0.0
+Date: Sat, 06 Jul 2024 23:40:03 +0000
+Message-ID: <324090.rc1667494323@nixpkgs.nixlore.dev>
+In-Reply-To: <324090.patch.699e2e9d1aa0@nixpkgs.nixlore.dev>
+References: <324090@nixpkgs.nixlore.dev> <324090.patch.699e2e9d1aa0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324120#pullrequestreview-2161677706
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324090#discussion_r1667494323
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ch/chance/package.nix b/pkgs/by-name/ch/chance/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +    repo = "rollit";
+> +    rev = finalAttrs.version;
+> +    hash = "sha256-2lZ7iMHMFE1wTSlJj0mIUV62jO0NundYiOC8rdUJGkQ=";
+> +  };
+> +
+> +  cargoDeps = rustPlatform.fetchCargoTarball {
+> +    inherit (finalAttrs) src;
+> +    name = "chance-${finalAttrs.version}";
 
-Result of `nixpkgs-review pr 324120` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  10 packages built:
-
-- eclipses.eclipse-committers
-- eclipses.eclipse-cpp
-- eclipses.eclipse-dsl
-- eclipses.eclipse-embedcpp
-- eclipses.eclipse-java
-- eclipses.eclipse-jee
-- eclipses.eclipse-modeling
-- eclipses.eclipse-platform
-- eclipses.eclipse-rcp
-- eclipses.eclipse-sdk
-
-did basic testing like running but nothing comprehensive
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+```suggestion
+    inherit (finalAttrs) pname version src;
+```

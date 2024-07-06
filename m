@@ -1,17 +1,15 @@
-From: "croissong" <croissong@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resticprofile: init at 0.27.0
-Date: Fri, 05 Jul 2024 07:23:25 +0000
-Message-ID: <306589.r2160112883@nixpkgs.nixlore.dev>
-In-Reply-To: <306589@nixpkgs.nixlore.dev>
-References: <306589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.libmambapy: 1.5.7 -> 2024.03.25
+Date: Sat, 06 Jul 2024 17:49:48 +0000
+Message-ID: <306963.c2211831283@nixpkgs.nixlore.dev>
+In-Reply-To: <306963@nixpkgs.nixlore.dev>
+References: <306963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306589#pullrequestreview-2160112883
-X-GitHub-Login: croissong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306963#issuecomment-2211831283
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: croissong <croissong@users.noreply.github.com>
+Done in https://github.com/NixOS/nixpkgs/commit/d63df8bdae8d1d752eaff52629eb7a1af1dfd2d5.

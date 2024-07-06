@@ -1,38 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ospd-openvas: relax dependencies
-Date: Sat, 06 Jul 2024 21:41:31 +0000
-Message-ID: <325122.patch.c96f34fdfd87@nixpkgs.nixlore.dev>
-In-Reply-To: <325122@nixpkgs.nixlore.dev>
-References: <325122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nzbhydra2: 4.7.6 -> 7.2.3, add maintainer
+Date: Sat, 06 Jul 2024 21:42:13 +0000
+Message-ID: <325062.r2161627142@nixpkgs.nixlore.dev>
+In-Reply-To: <325062@nixpkgs.nixlore.dev>
+References: <325062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325122/commits/c96f34fdfd872108d6f24c1b3e590dc9267bff52
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325062#pullrequestreview-2161627142
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/ospd-openvas/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/tools/security/ospd-openvas/default.nix b/pkgs/tools/security/ospd-openvas/default.nix
-index 5d7b517ec286..a889f0168924 100644
---- a/pkgs/tools/security/ospd-openvas/default.nix
-+++ b/pkgs/tools/security/ospd-openvas/default.nix
-@@ -17,13 +17,14 @@ python3.pkgs.buildPythonApplication rec {
-   };
- 
-   pythonRelaxDeps = [
-+    "defusedxml"
-     "packaging"
-+    "psutil"
-     "python-gnupg"
-   ];
- 
-   build-system = with python3.pkgs; [ poetry-core ];
- 
--
-   propagatedBuildInputs = with python3.pkgs; [
-     defusedxml
-     deprecated
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>

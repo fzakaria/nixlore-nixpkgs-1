@@ -1,15 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_{12,13,14,15,16,17,18,git}.llvm: use libcxx under llvm platform
-Date: Sat, 06 Jul 2024 10:26:28 +0000
-Message-ID: <324489.c2211731294@nixpkgs.nixlore.dev>
-In-Reply-To: <324489@nixpkgs.nixlore.dev>
-References: <324489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] immich: init at 1.115.0; nixos/immich: init module
+Date: Sat, 06 Jul 2024 10:27:57 +0000
+Message-ID: <324127.rc1667345408@nixpkgs.nixlore.dev>
+In-Reply-To: <324127.rc1663089680@nixpkgs.nixlore.dev>
+References: <324127@nixpkgs.nixlore.dev> <324127.rc1663089680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324489#issuecomment-2211731294
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#discussion_r1667345408
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting. I've always been under (apparently erroneous) impression that it's intentional that Nixpkgs makes llvm link libstdc++ on `linux-*`. I know it's important that all libstdc++ software loads the same libstdc++ version or that the most recent is loaded first, but what exactly is the abi compatibility situation between libstdc++ and libc??
+> diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
+> @@ -0,0 +1,241 @@
+> [...]
+> +  # so we have to extract it from the container
+> +  geodata = runCommand "immich-geodata" {
+> +    outputHash = sources.geodata_hash;
+> +    outputHashMode = "recursive";
+> +  } ''
+> +    mkdir $out
+> +    echo "Downloading immich container image"
+> +    ${crane}/bin/crane export ghcr.io/immich-app/base-server-prod:${sources.container_tag} - \
+
+Upstream has agreed to publish a zip file with the geonames as part of their release workflow: https://github.com/immich-app/immich/pull/10916

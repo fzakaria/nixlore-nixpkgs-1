@@ -1,79 +1,49 @@
-From: "Fea" <feathecutie@disroot.org>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ivm: init at 0.5.0
-Date: Sat, 06 Jul 2024 18:20:32 +0000
-Message-ID: <325089.patch.bd3215c582ff@nixpkgs.nixlore.dev>
-In-Reply-To: <325089@nixpkgs.nixlore.dev>
-References: <325089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.flask-cors: add some key reverse-dependencies to `passthru.tests`
+Date: Sat, 06 Jul 2024 18:20:45 +0000
+Message-ID: <325090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325089/commits/bd3215c582ff2632eab834302e5dcac210564055
-X-GitHub-Login: feathecutie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325090
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/iv/ivm/package.nix | 54 +++++++++++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
- create mode 100644 pkgs/by-name/iv/ivm/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/iv/ivm/package.nix b/pkgs/by-name/iv/ivm/package.nix
-new file mode 100644
-index 000000000000..705bbf14a041
---- /dev/null
-+++ b/pkgs/by-name/iv/ivm/package.nix
-@@ -0,0 +1,54 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+, makeWrapper
-+, cargo
-+, llvm_16
-+, stdenv
-+, libffi
-+, libz
-+, libxml2
-+, ncurses
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "ivm";
-+  version = "0.5.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "inko-lang";
-+    repo = "ivm";
-+    rev = "v${version}";
-+    hash = "sha256-z0oo1JUZbX3iT8N9+14NcqUzalpARImcbtUiQYS4djA=";
-+  };
-+
-+  cargoHash = "sha256-EP3fS4lAGOaXJXAM22ZCn4+9Ah8TM1+wvNerKCKByo0=";
-+
-+  buildInputs = [
-+    stdenv.cc.cc.lib
-+  ];
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+  ];
-+
-+  postFixup = ''
-+    wrapProgram $out/bin/ivm \
-+      --prefix PATH : ${lib.makeBinPath [ cargo llvm_16.dev stdenv.cc ]} \
-+      --prefix LIBRARY_PATH : ${lib.makeLibraryPath [
-+        libffi
-+        libz
-+        libxml2
-+        ncurses
-+      ]}
-+  '';
-+
-+  meta = {
-+    description = "Cross-platform Inko version manager";
-+    homepage = "https://github.com/inko-lang/ivm";
-+    license = lib.licenses.mpl20;
-+    maintainers = [ lib.maintainers.feathecutie ];
-+    platforms = lib.platforms.unix;
-+    mainProgram = "ivm";
-+  };
-+}
+`flask-cors` gets its massive rebuild footprint mostly through being a dependency of `moto`, so it's best to be sure that's not broken by updates.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325090
+base-commit: 6380849540806ed73e1659a12a123212c7fac76f

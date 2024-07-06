@@ -1,49 +1,50 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] stardust-xr-non-spatial-input: Init at 0-unstable-2024-06-01
-Date: Sat, 06 Jul 2024 15:16:17 +0000
-Message-ID: <325064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fetch-cargo-vendor-util: gracefully handle duplicate cargo lock entries
+Date: Sat, 06 Jul 2024 15:16:18 +0000
+Message-ID: <325064.patch.678df3567769@nixpkgs.nixlore.dev>
+In-Reply-To: <325064@nixpkgs.nixlore.dev>
+References: <325064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325064/commits/678df3567769f3261a349e5197881f314006c26c
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-A couple fixes to the rust stuff was needed because stardust-xr-schemas is listed twice in the Cargo.lock, with different URLs each time.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../rust/fetch-cargo-vendor-util.py           | 21 +++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325064
-base-commit: 08a6a4240a4efe83537a6776c48d7202bd99bbab
+diff --git a/pkgs/build-support/rust/fetch-cargo-vendor-util.py b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
+index 183b587c4217..8094cf25e96f 100644
+--- a/pkgs/build-support/rust/fetch-cargo-vendor-util.py
++++ b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
+@@ -271,6 +271,27 @@ def create_vendor(vendor_staging_dir: Path, out_dir: Path) -> None:
+         'replace-with = "vendored-sources"',
+     ]
+ 
++    # Scan for duplicated entries
++    used_packages = {}
++    for pkg in cargo_lock_toml["package"]:
++
++        # ignore local dependenices
++        if "source" not in pkg.keys():
++            continue
++
++        this_pkg = (pkg["name"], pkg["version"])
++        if this_pkg not in used_packages:
++            used_packages[this_pkg] = []
++        used_packages[this_pkg].append(pkg["source"])
++    failed_too_many_options = False
++    for pkg in used_packages:
++        if len(used_packages[pkg]) > 1:
++            failed_too_many_options = True
++            eprint(f"Failed! Package {pkg[0]} version {pkg[1]} has multiple sources:\n - {"\n - ".join(used_packages[pkg])}")
++    if failed_too_many_options:
++        raise Exception("Can't process sources. Patch upstream to remove duplicate Cargo lock entries!")
++
++    # Fetch the dependencies
+     seen_source_keys = set()
+     for pkg in cargo_lock_toml["package"]:
+ 

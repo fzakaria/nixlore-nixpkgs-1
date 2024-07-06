@@ -1,15 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "zoedsoupe" <zoedsoupe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pdfarranger: migrate to by-name, modernise, and reformat
-Date: Sat, 06 Jul 2024 15:19:06 +0000
-Message-ID: <324611.merged.1720279146@nixpkgs.nixlore.dev>
-In-Reply-To: <324611@nixpkgs.nixlore.dev>
-References: <324611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpacks: 1.24.1 -> 1.24.4
+Date: Sat, 06 Jul 2024 15:19:29 +0000
+Message-ID: <325039.r2161544082@nixpkgs.nixlore.dev>
+In-Reply-To: <325039@nixpkgs.nixlore.dev>
+References: <325039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324611
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325039#pullrequestreview-2161544082
+X-GitHub-Login: zoedsoupe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3054a201cc9fcd286dbd697d75583093ee4e7ba5.
+Approved.
+
+Reviewed-by: zoedsoupe <zoedsoupe@users.noreply.github.com>

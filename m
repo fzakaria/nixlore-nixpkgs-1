@@ -1,17 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.afdko: disable failing tests
-Date: Sat, 06 Jul 2024 16:46:46 +0000
-Message-ID: <325056.r2161552835@nixpkgs.nixlore.dev>
-In-Reply-To: <325056@nixpkgs.nixlore.dev>
-References: <325056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scripts/update: Set nix-update-script by default
+Date: Sat, 06 Jul 2024 16:48:46 +0000
+Message-ID: <325074.rc1667392520@nixpkgs.nixlore.dev>
+In-Reply-To: <325074.patch.cd3fa01ae370@nixpkgs.nixlore.dev>
+References: <325074@nixpkgs.nixlore.dev> <325074.patch.cd3fa01ae370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325056#pullrequestreview-2161552835
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325074#discussion_r1667392520
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/scripts/update.nix b/maintainers/scripts/update.nix
+> @@ -120,7 +120,7 @@ let
+>        if pathContent == null then
+>          builtins.throw "Attribute path `${path}` does not exist."
+>        else
+> -        packagesWithPath prefix (path: pkg: builtins.hasAttr "updateScript" pkg)
+> +        packagesWithPath prefix (path: pkg: !(builtins.hasAttr "updateScript" pkg && pkg.updateScript == null))
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+not blocking, but wonder why we didn't just use `pkg ? updateScript` instead of the `hasAttr` bit

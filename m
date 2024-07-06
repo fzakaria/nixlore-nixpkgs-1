@@ -1,47 +1,51 @@
-From: "thenbe" <thenbe@users.noreply.github.com>
+From: "Naser Aleisa" <aleisa.naser@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] supabase-cli: 1.169.5 -> 1.183.0
-Date: Sat, 06 Jul 2024 06:23:56 +0000
-Message-ID: <324979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] supabase-cli: 1.169.5 -> 1.183.0
+Date: Sat, 06 Jul 2024 06:23:57 +0000
+Message-ID: <324979.patch.1af19b276733@nixpkgs.nixlore.dev>
+In-Reply-To: <324979@nixpkgs.nixlore.dev>
+References: <324979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324979/commits/1af19b276733a92aaf38e09de08f1442e987386f
 X-GitHub-Login: thenbe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/supabase-cli/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324979
-base-commit: 719302e0ecc0c43b445ecd11ae2525eb2d1e8290
+diff --git a/pkgs/development/tools/supabase-cli/default.nix b/pkgs/development/tools/supabase-cli/default.nix
+index b37324eba9cd..89ae716020b9 100644
+--- a/pkgs/development/tools/supabase-cli/default.nix
++++ b/pkgs/development/tools/supabase-cli/default.nix
+@@ -9,16 +9,16 @@
+ 
+ buildGoModule rec {
+   pname = "supabase-cli";
+-  version = "1.169.5";
++  version = "1.183.0";
+ 
+   src = fetchFromGitHub {
+     owner = "supabase";
+     repo = "cli";
+     rev = "v${version}";
+-    hash = "sha256-H0y/eBmUG5nT/EsF1iC5hbhRBhR8jwwxlYav4Q7bSqM=";
++    hash = "sha256-IQB3CGH7l8hHvZ6+wPyW3eDkbNWkT5SFz2xkak9Yao0=";
+   };
+ 
+-  vendorHash = "sha256-wZ+yYPwmePKMfYTve3Ha7teSx1mlHLnc1ZaZE6ZEdu4=";
++  vendorHash = "sha256-BK1ryal5ptOQ4Z0SyaNj452QFH871igiuMJKg/w5IiU=";
+ 
+   ldflags = [
+     "-s"
+@@ -31,7 +31,7 @@ buildGoModule rec {
+   nativeBuildInputs = [ installShellFiles ];
+ 
+   postInstall = ''
+-    rm $out/bin/{codegen,docs,listdep}
++    rm $out/bin/{docs,listdep}
+     mv $out/bin/{cli,supabase}
+ 
+     installShellCompletion --cmd supabase \

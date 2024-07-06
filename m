@@ -1,17 +1,16 @@
-From: "LilleAila" <LilleAila@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] flaresolverr: init at 3.3.21 + nixos/flaresolverr: initial commit
-Date: Sat, 06 Jul 2024 17:54:59 +0000
-Message-ID: <324894.r2161559205@nixpkgs.nixlore.dev>
-In-Reply-To: <324894@nixpkgs.nixlore.dev>
-References: <324894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] php84: init at 8.4.0alpha1
+Date: Sat, 06 Jul 2024 18:10:24 +0000
+Message-ID: <324831.c2211836844@nixpkgs.nixlore.dev>
+In-Reply-To: <324831@nixpkgs.nixlore.dev>
+References: <324831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324894#pullrequestreview-2161559205
-X-GitHub-Login: LilleAila
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324831#issuecomment-2211836844
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: LilleAila <LilleAila@users.noreply.github.com>
+I haven't tested it with your last commit that apparently fixes apcu :)
+Can do so later

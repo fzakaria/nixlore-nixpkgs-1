@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.azure-mgmt-datafactory: 7.0.0 -> 8.0.0
-Date: Sat, 06 Jul 2024 12:30:19 +0000
-Message-ID: <311895.closed.1720269019@nixpkgs.nixlore.dev>
-In-Reply-To: <311895@nixpkgs.nixlore.dev>
-References: <311895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python312Packages.detect-secrets: 1.4.0 -> 1.5.0
+Date: Sat, 06 Jul 2024 17:55:44 +0000
+Message-ID: <311874.c2211832714@nixpkgs.nixlore.dev>
+In-Reply-To: <311874@nixpkgs.nixlore.dev>
+References: <311874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311895
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311874#issuecomment-2211832714
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Partially done in https://github.com/NixOS/nixpkgs/commit/a44d7b299e4767651da233a6a8abd2e7d9b77a1b.

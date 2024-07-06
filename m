@@ -1,59 +1,34 @@
-From: "t-gebauer" <t-gebauer@users.noreply.github.com>
+From: "shadyalfred" <shadyalfred@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: bumblebee: should not depend on broken nvidia_11_legacy390
-Date: Sat, 06 Jul 2024 15:46:28 +0000
-Message-ID: <319838.c2211801900@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jul 2024 16:27:15 +0000
+Message-ID: <319838.c2211812450@nixpkgs.nixlore.dev>
 In-Reply-To: <319838@nixpkgs.nixlore.dev>
 References: <319838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319838#issuecomment-2211801900
-X-GitHub-Login: t-gebauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319838#issuecomment-2211812450
+X-GitHub-Login: shadyalfred
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still think your problems are caused by incorrect use of `overrideAttrs`.
+> I still think your problems are caused by incorrect use of `overrideAttrs`.
 
-This line has no effect, as there is no top-level `pkgs.nvidia_x11` attribute.
-```diff
--                nvidia_x11 = nvidia_x11_legacy390;
-```
+I followed your corrections, nice catch with `primusLib` btw, I don’t know why it didn’t show any error when it was evaluated.
 
-`primusLibs` should be `primusLib` (singular)! (That should fail evaluation :thinking: )
-And you want to use `override` instead of `overrideAttrs`:
-```diff
--                primusLibs = prev.primusLibs.overrideAttrs (old: {
--                  nvidia_x11 = nvidia_x11_legacy390;
--                });
-               primusLib = prev.primusLib.override {
-                 nvidia_x11 = nvidia_x11_legacy390;
-               };
-```
+> `nix-store --query --referrers`
 
-Now `bumblebee` gets a bit trickier.
-As with primusLib, you need to use `override` here to replace arguments `nvidia_x11`, `extraNvidiaDeviceOptions`, ...
-BUT, you also need `overrideAttrs` to change attributes like `nativeBuildInputs` and `CFLAGS`.
+A very helpful command, thanks!
+
+I think I’ve found the issue.
+
+https://github.com/NixOS/nixpkgs/blob/c0d0be00d4ecc4b51d2d6948e37466194c1e6c51/nixos/modules/hardware/video/bumblebee.nix#L80
+
+`nvidia_x11` was hard coded here when setting the `bumblebee` option to `true`. Fixed by adding this
 ```nix
-                bumblebee = (prev.bumblebee.override {
-                  nvidia_x11_i686 = null;
-                  libglvnd_i686 = null;
-                  nvidia_x11 = nvidia_x11_legacy390;
-                  extraNvidiaDeviceOptions = "BusID \"PCI:1:0:0\"";
-                }).overrideAttrs (old: {
-                  nativeBuildInputs =
-                    old.nativeBuildInputs
-                    ++ [
-                      pkgs.xorg.xf86inputmouse
-                    ];
-                  CFLAGS = [
-                    "-DX_MODULE_APPENDS=\\\"${xmodules}\\\""
-                  ];
-                });
+  boot.kernelPackages = pkgs.linuxKernel.packages.linux_6_1.extend (final: prev: {
+    nvidia_x11 = prev.nvidia_x11_legacy390;
+  });
 ```
 
----
-
-If that still does not work. You can check where nvidia-x11-550 gets included with:
-```sh
-nix-store --query --referrers /nix/store/0bz2724sqh1xa9qsc0nwdra798h7zzj6-nvidia-x11-550.78.drv
-```
+Now nvidia 550 does not get installed.

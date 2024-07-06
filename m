@@ -1,17 +1,15 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doggo: 0.5.7 -> 1.0.4
-Date: Sat, 06 Jul 2024 15:13:32 +0000
-Message-ID: <325008.r2161543395@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jul 2024 15:13:58 +0000
+Message-ID: <325008.merged.1720278838@nixpkgs.nixlore.dev>
 In-Reply-To: <325008@nixpkgs.nixlore.dev>
 References: <325008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325008#pullrequestreview-2161543395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325008
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Merged into master as 7a9bf32c7bdf2f87fd5dc3047cb6e84699283fd6.

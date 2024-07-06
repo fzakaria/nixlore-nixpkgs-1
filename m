@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyright: 1.1.369 -> 1.1.370
-Date: Sat, 06 Jul 2024 08:12:32 +0000
-Message-ID: <324920.c2211702585@nixpkgs.nixlore.dev>
-In-Reply-To: <324920@nixpkgs.nixlore.dev>
-References: <324920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-show-asm: 0.2.37 -> 0.2.38
+Date: Sat, 06 Jul 2024 08:15:43 +0000
+Message-ID: <324907.r2161497511@nixpkgs.nixlore.dev>
+In-Reply-To: <324907@nixpkgs.nixlore.dev>
+References: <324907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324920#issuecomment-2211702585
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324907#pullrequestreview-2161497511
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

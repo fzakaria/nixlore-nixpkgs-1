@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.mushroom: 3.6.2 -> 3.6.3
-Date: Sat, 06 Jul 2024 14:03:00 +0000
-Message-ID: <325051.merged.1720274580@nixpkgs.nixlore.dev>
-In-Reply-To: <325051@nixpkgs.nixlore.dev>
-References: <325051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwloc: 2.11.0 -> 2.11.1
+Date: Sat, 06 Jul 2024 14:03:34 +0000
+Message-ID: <324726.r2161535410@nixpkgs.nixlore.dev>
+In-Reply-To: <324726@nixpkgs.nixlore.dev>
+References: <324726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325051
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324726#pullrequestreview-2161535410
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d8596e188e2c95330f12a667d1bbfe6414e9ae6.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

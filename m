@@ -1,19 +1,27 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] cctools: 973.0.1 -> 1010.6
-Date: Sat, 06 Jul 2024 05:42:02 +0000
-Message-ID: <307880.rc1667274023@nixpkgs.nixlore.dev>
-In-Reply-To: <307880.rc1667258384@nixpkgs.nixlore.dev>
-References: <307880@nixpkgs.nixlore.dev> <307880.rc1667258384@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jul 2024 05:45:38 +0000
+Message-ID: <307880.rc1667278927@nixpkgs.nixlore.dev>
+In-Reply-To: <307880.rc1667253464@nixpkgs.nixlore.dev>
+References: <307880@nixpkgs.nixlore.dev> <307880.rc1667253464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307880#discussion_r1667274023
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307880#discussion_r1667278927
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ld/ld64/0007-Add-OpenSSL-based-CoreCrypto-digest-functions.patch b/pkgs/by-name/ld/ld64/0007-Add-OpenSSL-based-CoreCrypto-digest-functions.patch
-> @@ -0,0 +1,311 @@
-> +From 36767c7345161baf0ab125f95c8557f8e24f25db Mon Sep 17 00:00:00 2001
+> diff --git a/pkgs/by-name/ld/ld64/package.nix b/pkgs/by-name/ld/ld64/package.nix
+> @@ -0,0 +1,184 @@
+> [...]
+> +    substituteInPlace src/ld/InputFiles.cpp \
+> +      --subst-var-by libllvm '${lib.getLib llvm}'
+> +    substituteInPlace src/ld/parsers/lto_file.cpp \
+> +      --subst-var-by libllvm '${lib.getLib llvm}'
+> +
+> +    # Use portable includes
+> +    substituteInPlace src/ld/code-sign-blobs/endian.h \
+> +      --replace-fail '#include <machine/endian.h>' '#include <sys/types.h>'
 
-(if builds using ld64 will fail if these digests are broken can ignore my prev comment)
+The comments should be self-explanatory. It’s used on Darwin with an eye towards Linux (which is not complete because I wanted to get something done for Darwin because that’s what is actually important).

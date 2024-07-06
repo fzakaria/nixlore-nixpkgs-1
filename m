@@ -1,15 +1,24 @@
-From: "crertel" <crertel@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] immich: init at 1.115.0; nixos/immich: init module
-Date: Sat, 06 Jul 2024 06:40:25 +0000
-Message-ID: <324127.c2211681863@nixpkgs.nixlore.dev>
-In-Reply-To: <324127@nixpkgs.nixlore.dev>
-References: <324127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: 1.27.8 -> 1.27.9
+Date: Sat, 06 Jul 2024 06:54:35 +0000
+Message-ID: <324136.c2211684969@nixpkgs.nixlore.dev>
+In-Reply-To: <324136@nixpkgs.nixlore.dev>
+References: <324136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#issuecomment-2211681863
-X-GitHub-Login: crertel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324136#issuecomment-2211684969
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just wanted to say I'm psyched to see this getting added. Thanks for the work!
+Result of `nixpkgs-review pr 324136` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- qsyncthingtray
+- syncthing
+- syncthing-discovery
+- syncthing-relay
+- syncthingtray
+- syncthingtray-minimal

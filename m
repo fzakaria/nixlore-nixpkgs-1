@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.parts: 1.7.0 -> 2.0.0
-Date: Sat, 06 Jul 2024 12:30:23 +0000
-Message-ID: <319737.closed.1720269023@nixpkgs.nixlore.dev>
-In-Reply-To: <319737@nixpkgs.nixlore.dev>
-References: <319737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.prov: 2.0.0 -> 2.0.1
+Date: Sat, 06 Jul 2024 12:30:24 +0000
+Message-ID: <319790.closed.1720269024@nixpkgs.nixlore.dev>
+In-Reply-To: <319790@nixpkgs.nixlore.dev>
+References: <319790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319790
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,13 +1,13 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix-top: init 0.3.0
-Date: Sat, 06 Jul 2024 22:19:56 +0000
-Message-ID: <325117.rc1667473740@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jul 2024 22:20:16 +0000
+Message-ID: <325117.rc1667474141@nixpkgs.nixlore.dev>
 In-Reply-To: <325117.rc1667440794@nixpkgs.nixlore.dev>
 References: <325117@nixpkgs.nixlore.dev> <325117.rc1667440794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325117#discussion_r1667473740
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325117#discussion_r1667474141
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  installPhase = ''
 
-https://discourse.nixos.org/t/what-does-runhook-do/13861
+Okay, I think I see ... look good now?

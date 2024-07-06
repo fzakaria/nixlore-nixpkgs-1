@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] live555: 2024.05.15 -> 2024.05.30
-Date: Sat, 06 Jul 2024 16:20:47 +0000
-Message-ID: <324956.c2211811028@nixpkgs.nixlore.dev>
-In-Reply-To: <324956@nixpkgs.nixlore.dev>
-References: <324956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shairport-sync: 4.3.3 -> 4.3.4
+Date: Sat, 06 Jul 2024 16:21:12 +0000
+Message-ID: <325027.r2161550375@nixpkgs.nixlore.dev>
+In-Reply-To: <325027@nixpkgs.nixlore.dev>
+References: <325027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324956#issuecomment-2211811028
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325027#pullrequestreview-2161550375
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4205
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

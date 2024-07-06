@@ -1,41 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubescape: 3.0.12 -> 3.0.13
-Date: Sat, 06 Jul 2024 15:18:13 +0000
-Message-ID: <325065.patch.021af548aa0b@nixpkgs.nixlore.dev>
-In-Reply-To: <325065@nixpkgs.nixlore.dev>
-References: <325065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] clightning: 24.02.2 -> 24.05
+Date: Sat, 06 Jul 2024 15:20:32 +0000
+Message-ID: <325066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325065/commits/021af548aa0b2494bdeb153359272c30ea7fca0d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325066
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/kubescape/kubescape/compare/refs/tags/v3.0.12...v3.0.13
+Bot-based backport to `release-24.05`, triggered by a label in #317693.
 
-Changelog: https://github.com/kubescape/kubescape/releases/tag/v3.0.13
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/tools/security/kubescape/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/security/kubescape/default.nix b/pkgs/tools/security/kubescape/default.nix
-index d4b25ce91441..6d147eab6d73 100644
---- a/pkgs/tools/security/kubescape/default.nix
-+++ b/pkgs/tools/security/kubescape/default.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule rec {
-   pname = "kubescape";
--  version = "3.0.12";
-+  version = "3.0.13";
- 
-   src = fetchFromGitHub {
-     owner = "kubescape";
-     repo = "kubescape";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-K9I3vazeAk6hqswgQ+wRurwXvXBs7oFDBeNk7q7lXLo=";
-+    hash = "sha256-s0BaPIGMP8PbVv14e0U+tWKUFUVohAndaI5pLoMdALM=";
-     fetchSubmodules = true;
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/325066
+base-commit: a975d52f727a282c8888165a29d37513b8dacf66

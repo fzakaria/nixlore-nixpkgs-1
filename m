@@ -1,43 +1,76 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "dinduck" <dinduck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixVersions.latest: 2.23.1 -> 2.23.2
-Date: Sat, 06 Jul 2024 04:22:09 +0000
-Message-ID: <324958.patch.43a005415485@nixpkgs.nixlore.dev>
-In-Reply-To: <324958@nixpkgs.nixlore.dev>
-References: <324958@nixpkgs.nixlore.dev>
+Subject: A package issue about yosys with plugins yoys-synlig
+Date: Sat, 06 Jul 2024 04:24:10 +0000
+Message-ID: <324959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324958/commits/43a005415485050f258cf2f552304551984b8327
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324959
+X-GitHub-Login: dinduck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/NixOS/nix/compare/2.23.1...2.23.2
----
- pkgs/tools/package-management/nix/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+env
+- nixpkgs - 24.05
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index cf8159ab3f62..499a1bc352af 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -177,9 +177,17 @@ in lib.makeExtensible (self: ({
-   };
- 
-   nix_2_23 = common {
--    version = "2.23.1";
--    hash = "sha256-US+UsPhFeYoJH0ncjERRtVD1U20JtVtjsG+xhZqr/nY=";
-+    version = "2.23.2";
-+    hash = "sha256-NH1G4GGHXU4pnQWI9X/gs7r97GO0i4tJFjoaIxl0FaQ=";
-     self_attribute_name = "nix_2_23";
-+    patches = [
-+     # fixes regression in nix-prefetch-url
-+     # https://github.com/NixOS/nix/pull/11052
-+     (fetchpatch {
-+       url = "https://github.com/NixOS/nix/commit/73f3179954ef8db5c8774c79272dd1215fe6f5c2.patch";
-+       sha256 = "sha256-d/rBOONZGxOFRUPltH7z0OSYRqKbS/ZwZl/DaIXygC0=";
-+     })
-+    ];
-   };
- 
-   git = common rec {
+There i see https://github.com/NixOS/nixpkgs/tree/nixos-24.05/pkgs/development/compilers/yosys
+
+where i use yosys.withPlugins to add synlig
+```
+{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-24.05";
+    flake-utils.url = "github:numtide/flake-utils";
+  };
+  outputs = {
+    self,
+    nixpkgs,
+    flake-utils,
+  }:
+    flake-utils.lib.eachDefaultSystem
+    (
+      system: let
+        pkgs = import nixpkgs {
+          inherit system;
+          config.allowBroken = true;
+        };
+      in {
+        # flake contents here
+        devShells = {
+          default = pkgs.mkShell {
+            buildInputs = with pkgs; [
+              openfpgaloader
+              python312Packages.apycula
+              (yosys.withPlugins [yosys-synlig])
+              # yosys-synlig
+              nextpnrWithGui
+            ];
+          };
+        };
+      }
+    );
+}
+```
+when i open yosys
+![image](https://github.com/NixOS/nixpkgs/assets/120237750/bc97a5fc-ddb1-4881-ab2d-4bdf40e7cf2f)
+
+there are 2 choice to solve it in my mind
+
+so the tip is to make plugin's name and $outshare/plugins/<name>.so be in same
+
+## T1
+alter the `pligins`  filed in synlig.nix
+
+i can use `plugin -i systemverilog' to load it
+
+![image](https://github.com/NixOS/nixpkgs/assets/120237750/43d3a385-904b-4e91-a07f-09f7af6f34a3)
+
+## T2
+
+alter the installPhase to let it named 'synlig.so' same as plugin name
+![image](https://github.com/NixOS/nixpkgs/assets/120237750/68d0284b-37bd-48c6-a0b4-a9ee6fdff9b7)
+
+where use `plugin -i synlig` loaded
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/324959

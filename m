@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_`vscode`_1.90.2_=E2=86=92_1.91.0?=
-Date: Sat, 06 Jul 2024 11:47:28 +0000
-Message-ID: <324755.closed.1720266448@nixpkgs.nixlore.dev>
-In-Reply-To: <324755@nixpkgs.nixlore.dev>
-References: <324755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supabase-cli: 1.169.5 -> 1.183.0
+Date: Sat, 06 Jul 2024 11:49:44 +0000
+Message-ID: <324979.r2161520805@nixpkgs.nixlore.dev>
+In-Reply-To: <324979@nixpkgs.nixlore.dev>
+References: <324979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324755
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324979#pullrequestreview-2161520805
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

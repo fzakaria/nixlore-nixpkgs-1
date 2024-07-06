@@ -1,19 +1,33 @@
-From: "rmgpinto" <rmgpinto@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tenv: 2.2.1 -> 2.3.0
-Date: Sat, 06 Jul 2024 11:51:06 +0000
-Message-ID: <325012.r2161520934@nixpkgs.nixlore.dev>
-In-Reply-To: <325012@nixpkgs.nixlore.dev>
-References: <325012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.albumentations: 1.4.9 -> 1.4.11 + fix
+Date: Sat, 06 Jul 2024 11:53:35 +0000
+Message-ID: <325019.c2211748081@nixpkgs.nixlore.dev>
+In-Reply-To: <325019@nixpkgs.nixlore.dev>
+References: <325019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325012#pullrequestreview-2161520934
-X-GitHub-Login: rmgpinto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325019#issuecomment-2211748081
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 325019` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  4 packages marked as broken and skipped:
 
-Reviewed-by: rmgpinto <rmgpinto@users.noreply.github.com>
+- python311Packages.insightface
+- python311Packages.insightface.dist
+- python312Packages.insightface
+- python312Packages.insightface.dist
+
+  8 packages built:
+
+- python311Packages.albucore
+- python311Packages.albucore.dist
+- python311Packages.albumentations
+- python311Packages.albumentations.dist
+- python312Packages.albucore
+- python312Packages.albucore.dist
+- python312Packages.albumentations
+- python312Packages.albumentations.dist

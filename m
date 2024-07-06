@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ed: a huge refactor
-Date: Sat, 06 Jul 2024 16:20:48 +0000
-Message-ID: <323718.c2211811032@nixpkgs.nixlore.dev>
-In-Reply-To: <323718@nixpkgs.nixlore.dev>
-References: <323718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nagstamon: 3.2.1 > 3.14.0
+Date: Sat, 06 Jul 2024 17:38:09 +0000
+Message-ID: <324033.rc1667398073@nixpkgs.nixlore.dev>
+In-Reply-To: <324033.rc1667195251@nixpkgs.nixlore.dev>
+References: <324033@nixpkgs.nixlore.dev> <324033.rc1667195251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323718#issuecomment-2211811032
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324033#discussion_r1667398073
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/tools/misc/nagstamon/default.nix b/pkgs/tools/misc/nagstamon/default.nix
+> @@ -2,26 +2,23 @@
+> [...]
+>  
+>    # Test assumes darwin
+>    doCheck = false;
+>  
+> -  propagatedBuildInputs = with pythonPackages; [ configparser pyqt5 psutil requests
+> -     beautifulsoup4 keyring requests-kerberos kerberos lxml ];
+> +  propagatedBuildInputs = with pythonPackages; [ configparser pyqt6 psutil requests
+> +     beautifulsoup4 keyring requests-kerberos lxml dbus-python dateutil pysocks setuptools ];
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4205
+Im refer to [python311Packages.dateutils](https://search.nixos.org/packages?channel=24.05&from=0&size=50&sort=relevance&type=packages&query=dateutil)

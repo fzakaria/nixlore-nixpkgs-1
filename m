@@ -1,19 +1,33 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_emacs:_migrate_pkgs/build-support/emacs_to_pkgs?= =?utf-8?q?/applications/editors/=E2=80=A6?=
-Date: Sat, 06 Jul 2024 13:38:46 +0000
-Message-ID: <315949.c2211771479@nixpkgs.nixlore.dev>
-In-Reply-To: <315949@nixpkgs.nixlore.dev>
-References: <315949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyquil: 4.9.2 -> 4.10.1
+Date: Sat, 06 Jul 2024 14:56:19 +0000
+Message-ID: <316006.c2211789532@nixpkgs.nixlore.dev>
+In-Reply-To: <316006@nixpkgs.nixlore.dev>
+References: <316006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315949#issuecomment-2211771479
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316006#issuecomment-2211789532
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is a similar situation to some other package sets like the multiple versions of `nv-codec-headers`.
+Result of `nixpkgs-review pr 316006` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Answering myself, this example is outdated - and it can be a good news!
- 
-https://github.com/NixOS/nixpkgs/pull/324199
+  8 packages marked as broken and skipped:
+
+- python311Packages.cirq
+- python311Packages.cirq-rigetti
+- python311Packages.cirq-rigetti.dist
+- python311Packages.cirq.dist
+- python312Packages.cirq
+- python312Packages.cirq-rigetti
+- python312Packages.cirq-rigetti.dist
+- python312Packages.cirq.dist
+
+  4 packages built:
+
+- python311Packages.pyquil
+- python311Packages.pyquil.dist
+- python312Packages.pyquil
+- python312Packages.pyquil.dist

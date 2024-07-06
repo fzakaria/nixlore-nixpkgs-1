@@ -1,24 +1,27 @@
-From: "alienman5k" <alienman5k@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bruno: fix css issue with patch file
-Date: Sat, 06 Jul 2024 14:48:59 +0000
-Message-ID: <324697.rc1667377739@nixpkgs.nixlore.dev>
-In-Reply-To: <324697.rc1666470866@nixpkgs.nixlore.dev>
-References: <324697@nixpkgs.nixlore.dev> <324697.rc1666470866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] surfer: init at v0.2.0
+Date: Sat, 06 Jul 2024 14:49:10 +0000
+Message-ID: <324637.rc1667377761@nixpkgs.nixlore.dev>
+In-Reply-To: <324637.rc1667367555@nixpkgs.nixlore.dev>
+References: <324637@nixpkgs.nixlore.dev> <324637.rc1667367555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324697#discussion_r1667377739
-X-GitHub-Login: alienman5k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324637#discussion_r1667377761
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/br/bruno/package.nix b/pkgs/by-name/br/bruno/package.nix
-> @@ -73,6 +73,10 @@ buildNpmPackage' rec {
->      })
->    ];
->  
-> +  patches = [
-> +    ./scroll-width-fix.patch
+> diff --git a/pkgs/by-name/su/surfer/package.nix b/pkgs/by-name/su/surfer/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +  ];
+> +
+> +  runtimeDependencies = [
+> +    openssl
+> +    wayland
+> +    libxkbcommon
+> +    libGL
 > +  ];
 
-I'll make those changes tomorrow once I'm back.
+Well, the important thing is we got it working. Thanks!

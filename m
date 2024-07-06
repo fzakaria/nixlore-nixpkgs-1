@@ -1,15 +1,17 @@
-From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wavebox: 10.124.17-2 -> 10.125.28-2
-Date: Fri, 05 Jul 2024 13:32:16 +0000
-Message-ID: <316653.closed.1720186336@nixpkgs.nixlore.dev>
-In-Reply-To: <316653@nixpkgs.nixlore.dev>
-References: <316653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: add hornwall
+Date: Sat, 06 Jul 2024 09:54:13 +0000
+Message-ID: <316834.rc1667340726@nixpkgs.nixlore.dev>
+In-Reply-To: <316834.patch.bf973783aeac@nixpkgs.nixlore.dev>
+References: <316834@nixpkgs.nixlore.dev> <316834.patch.bf973783aeac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316653
-X-GitHub-Login: flexiondotorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316834#discussion_r1667340726
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/tools/security/beyond-identity/default.nix b/pkgs/tools/security/beyond-identity/default.nix
+
+Please split this into another commit "beyond-identity: add hornwall to maintainers"

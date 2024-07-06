@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] php84: init at 8.4.0alpha1
-Date: Sat, 06 Jul 2024 17:32:35 +0000
-Message-ID: <324831.c2211827250@nixpkgs.nixlore.dev>
-In-Reply-To: <324831@nixpkgs.nixlore.dev>
-References: <324831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-spectre: fix vendored spectre_oxi hash
+Date: Sat, 06 Jul 2024 17:38:01 +0000
+Message-ID: <324952.r2161557610@nixpkgs.nixlore.dev>
+In-Reply-To: <324952@nixpkgs.nixlore.dev>
+References: <324952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324831#issuecomment-2211827250
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324952#pullrequestreview-2161557610
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 What's the issue with the test? I can't find what's wrong now.
+Approved.
+
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>

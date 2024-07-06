@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tflint: 0.51.1 -> 0.51.2
-Date: Sat, 06 Jul 2024 21:00:07 +0000
-Message-ID: <325119.patch.f00ca2a51175@nixpkgs.nixlore.dev>
-In-Reply-To: <325119@nixpkgs.nixlore.dev>
-References: <325119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-top: init 0.3.0
+Date: Sat, 06 Jul 2024 21:00:25 +0000
+Message-ID: <325117.rc1667441047@nixpkgs.nixlore.dev>
+In-Reply-To: <325117@nixpkgs.nixlore.dev>
+References: <325117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325119/commits/f00ca2a511757fad894285ce2519bd6787f8a9f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325117#discussion_r1667441047
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/tflint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/package-management/nix-top/default.nix b/pkgs/tools/package-management/nix-top/default.nix
+> @@ -0,0 +1,53 @@
+> +{ stdenv
 
-diff --git a/pkgs/development/tools/analysis/tflint/default.nix b/pkgs/development/tools/analysis/tflint/default.nix
-index 93dbe645220a..ec42dc90b7ea 100644
---- a/pkgs/development/tools/analysis/tflint/default.nix
-+++ b/pkgs/development/tools/analysis/tflint/default.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "tflint";
--  version = "0.51.1";
-+  version = "0.51.2";
- 
-   src = fetchFromGitHub {
-     owner = "terraform-linters";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-f2U/DK2yaJI0t125k0N4SHjNvSUYPtqTjR91EJnimGQ=";
-+    hash = "sha256-tsp8+7LWX0W+jVI+O69LNiOCeUlSo6cN1NP9Y9NHonc=";
-   };
- 
--  vendorHash = "sha256-xx/WF/yR++oB+7az9i/JkhYuOZsPoCBgYITqBR1Gv5c=";
-+  vendorHash = "sha256-JbB78fBOb4dCeJcYLNb/tTJoj+tHqqlyS4caovYlVGE=";
- 
-   doCheck = false;
- 
+Please use nixfmt (rfc).
+Optionally: Order parameters by alphabetical order.

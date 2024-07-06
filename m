@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] salt-lint: add 0.9.2
-Date: Sat, 06 Jul 2024 09:27:43 +0000
-Message-ID: <313854.r2161505013@nixpkgs.nixlore.dev>
-In-Reply-To: <313854@nixpkgs.nixlore.dev>
-References: <313854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] authentik,authentik-outposts.ldap: 2024.2.2 -> 2024.6.0
+Date: Sat, 06 Jul 2024 11:55:05 +0000
+Message-ID: <313989.c2211748331@nixpkgs.nixlore.dev>
+In-Reply-To: <313989@nixpkgs.nixlore.dev>
+References: <313989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313854#pullrequestreview-2161505013
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313989#issuecomment-2211748331
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Others lgtm
+This update also fixes two CVEs: https://docs.goauthentik.io/docs/releases/2024.2#fixed-in-202424

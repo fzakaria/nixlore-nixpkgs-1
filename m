@@ -1,51 +1,39 @@
-From: "grahamnorris" <grahamnorris@users.noreply.github.com>
+From: "Graham J. Norris" <oss@grahamjnorris.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flashgbx: 3.37 -> 4.0.1
-Date: Sat, 06 Jul 2024 11:02:26 +0000
-Message-ID: <325014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flashgbx: 3.37 -> 4.0.1
+Date: Sat, 06 Jul 2024 11:02:27 +0000
+Message-ID: <325014.patch.781535abdeba@nixpkgs.nixlore.dev>
+In-Reply-To: <325014@nixpkgs.nixlore.dev>
+References: <325014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325014/commits/781535abdeba25677f8d63059b3fe29ad0e71c5a
 X-GitHub-Login: grahamnorris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update from 3.37 to 4.0.1
-
-- [Release notes](https://github.com/lesserkuma/FlashGBX/releases/tag/4.0.1)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/lesserkuma/FlashGBX/releases/tag/4.0.1
 ---
+ pkgs/by-name/fl/flashgbx/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325014
-base-commit: 731dc15f156f9d28a60bf6b4629994d6bf883975
+diff --git a/pkgs/by-name/fl/flashgbx/package.nix b/pkgs/by-name/fl/flashgbx/package.nix
+index c816f7d00528..ccbceacf0ed9 100644
+--- a/pkgs/by-name/fl/flashgbx/package.nix
++++ b/pkgs/by-name/fl/flashgbx/package.nix
+@@ -8,13 +8,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "flashgbx";
+-  version = "3.37";
++  version = "4.0.1";
+ 
+   src = fetchFromGitHub {
+     repo = "FlashGBX";
+     owner = "lesserkuma";
+     rev = version;
+-    hash = "sha256-3527QmSSpGotFHKTg0yb6MgHKSze+9BECQWqZM3qKsw=";
++    hash = "sha256-TDrt0dtMX+SHnIUWnWqIhiL4AKqfQdrdwrKRsoBDrpQ=";
+   };
+ 
+   desktopItems = [

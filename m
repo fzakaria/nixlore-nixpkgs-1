@@ -1,21 +1,15 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kicost: init at 1.1.18
-Date: Sat, 06 Jul 2024 14:21:12 +0000
-Message-ID: <301782.r2161537546@nixpkgs.nixlore.dev>
-In-Reply-To: <301782@nixpkgs.nixlore.dev>
-References: <301782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] selenium-manager: 4.18.1 -> 4.21.0
+Date: Sat, 06 Jul 2024 17:45:43 +0000
+Message-ID: <301665.c2211830316@nixpkgs.nixlore.dev>
+In-Reply-To: <301665@nixpkgs.nixlore.dev>
+References: <301665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301782#pullrequestreview-2161537546
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301665#issuecomment-2211830316
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested Digikey and Mouser support.
-
-1.1.19 has been released if you want to update.
-
-Reviewed-by: lopsided98 <lopsided98@users.noreply.github.com>
+Done in https://github.com/NixOS/nixpkgs/commit/17ce05499ad89ae75593f464d29ecbb4172ba1a7.

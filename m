@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_emacs:_migrate_pkgs/build-support/emacs_to_pkgs?= =?utf-8?q?/applications/editors/=E2=80=A6?=
-Date: Sat, 06 Jul 2024 15:17:41 +0000
-Message-ID: <315949.merged.1720279061@nixpkgs.nixlore.dev>
-In-Reply-To: <315949@nixpkgs.nixlore.dev>
-References: <315949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.torchdiffeq: 0.2.3 -> 0.2.4
+Date: Sat, 06 Jul 2024 18:19:40 +0000
+Message-ID: <315897.c2211839359@nixpkgs.nixlore.dev>
+In-Reply-To: <315897@nixpkgs.nixlore.dev>
+References: <315897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315949
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315897#issuecomment-2211839359
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d5046ca41333ae976ff93436ee5efb5a53b6470.
+Done in https://github.com/NixOS/nixpkgs/commit/c5a0b31440aecece5107b8dc4e44f01db807b292.

@@ -1,39 +1,48 @@
 From: "NotAShelf" <raf@notashelf.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ceptre: bump to 0-unstable-2024-8-26
-Date: Sat, 06 Jul 2024 19:54:43 +0000
-Message-ID: <325113.patch.1bca079dcae0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ceptre: cleanup
+Date: Sat, 06 Jul 2024 19:54:44 +0000
+Message-ID: <325113.patch.43f4d40e99b8@nixpkgs.nixlore.dev>
 In-Reply-To: <325113@nixpkgs.nixlore.dev>
 References: <325113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325113/commits/1bca079dcae044c505b121f26328ca78103c2b6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325113/commits/43f4d40e99b8cce8ff454705b71f324903be89a3
 X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Add myself as a maintainer so that I'm made aware of future updates, and get rid of nested `with lib`
 ---
- pkgs/by-name/ce/ceptre/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ce/ceptre/package.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ce/ceptre/package.nix b/pkgs/by-name/ce/ceptre/package.nix
-index 2fc3619afb3d..54c190e2ca47 100644
+index 54c190e2ca47..a2623e73757e 100644
 --- a/pkgs/by-name/ce/ceptre/package.nix
 +++ b/pkgs/by-name/ce/ceptre/package.nix
-@@ -7,13 +7,13 @@
+@@ -20,15 +20,21 @@ stdenv.mkDerivation {
+   nativeBuildInputs = [ mlton ];
  
- stdenv.mkDerivation {
-   pname = "ceptre";
--  version = "unstable-2016-11-27";
-+  version = "0-unstable-2024-8-26";
+   installPhase = ''
++    runHook preInstall
+     mkdir -p $out/bin
+     cp ceptre $out/bin
++    runHook postInstall
+   '';
  
-   src = fetchFromGitHub {
-     owner = "chrisamaphone";
-     repo = "interactive-lp";
--    rev = "e436fda2ccd44e9c9d226feced9d204311deacf5";
--    hash = "sha256-COYrE9O/Y1/ZBNHNakBwrUVklCuk144RF9bjwa3rl5w=";
-+    rev = "22df9ff622f3363824f345089a25016e2a897077";
-+    hash = "sha256-MKA/289KWIYzHW0RbHC0Q2fMJT45WcABZrNsCWKZr4Y=";
-     fetchSubmodules = true;
+-  meta = with lib; {
++  meta = {
+     description = "Linear logic programming language for modeling generative interactive systems";
+     mainProgram = "ceptre";
+     homepage = "https://github.com/chrisamaphone/interactive-lp";
+-    maintainers = with maintainers; [ pSub ];
+-    platforms = platforms.unix;
++    maintainers = with lib.maintainers; [
++      NotAShelf
++      pSub
++    ];
++    platforms = lib.platforms.unix;
++    license = lib.licenses.unfree;
    };
- 
+ }

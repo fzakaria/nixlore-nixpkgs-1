@@ -1,57 +1,95 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] espeak-ng: Pick mbrola voices from XDG_DATA_DIRS
-Date: Sat, 06 Jul 2024 21:45:29 +0000
-Message-ID: <325124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] mbrola-voices: init at 0-unstable-2020-03-30
+Date: Sat, 06 Jul 2024 21:45:30 +0000
+Message-ID: <325124.patch.8af3b1475bcd@nixpkgs.nixlore.dev>
+In-Reply-To: <325124@nixpkgs.nixlore.dev>
+References: <325124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325124/commits/8af3b1475bcda1d5a833ba18cc4021449cb27e68
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes: https://github.com/NixOS/nixpkgs/issues/207204, https://github.com/NixOS/nixpkgs/pull/261281
-Needed for: https://github.com/NixOS/nixpkgs/issues/226869
-
-- [x] espeak-ng patch
-- [x] move voices to a separate package
-- [x] create nixos module
-- [ ] speechd patch (leaving that for someone else)
-- [x] reorder commits
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested with `env XDG_DATA_DIRS=(nix-build -A mbrola-voices --no-out-link)/share (nix-build -A espeak-ng)/bin/espeak "Hello world!" -v mb-en1`
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Extracted from mbrola.
 ---
+ pkgs/applications/audio/mbrola/default.nix | 18 ++------------
+ pkgs/by-name/mb/mbrola-voices/package.nix  | 28 ++++++++++++++++++++++
+ 2 files changed, 30 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/by-name/mb/mbrola-voices/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325124
-base-commit: c5027e9aa5978597f1b09057cc6345f987226d44
+diff --git a/pkgs/applications/audio/mbrola/default.nix b/pkgs/applications/audio/mbrola/default.nix
+index 6cc20269dcf3..18f1bb336993 100644
+--- a/pkgs/applications/audio/mbrola/default.nix
++++ b/pkgs/applications/audio/mbrola/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub, runCommandLocal }:
++{ stdenv, lib, fetchFromGitHub, runCommandLocal, mbrola-voices }:
+ 
+ let
+   pname = "mbrola";
+@@ -12,20 +12,6 @@ let
+     homepage = "https://github.com/numediart/MBROLA";
+   };
+ 
+-  # Very big (0.65 G) so kept as a fixed-output derivation to limit "duplicates".
+-  voices = fetchFromGitHub {
+-    owner = "numediart";
+-    repo = "MBROLA-voices";
+-    rev = "fe05a0ccef6a941207fd6aaad0b31294a1f93a51";  # using latest commit
+-    sha256 = "1w0y2xjp9rndwdjagp2wxh656mdm3d6w9cs411g27rjyfy1205a0";
+-
+-    name = "${pname}-voices-${version}";
+-    meta = meta // {
+-      description = "Speech synthesizer based on the concatenation of diphones (voice files)";
+-      homepage = "https://github.com/numediart/MBROLA-voices";
+-    };
+-  };
+-
+   bin = stdenv.mkDerivation {
+     pname = "${pname}-bin";
+     inherit version;
+@@ -60,7 +46,7 @@ in
+     }
+     ''
+       mkdir -p "$out/share/mbrola"
+-      ln -s '${voices}/data' "$out/share/mbrola/voices"
++      ln -s '${mbrola-voices}/share' "$out/share"
+       ln -s '${bin}/bin' "$out/"
+     ''
+ 
+diff --git a/pkgs/by-name/mb/mbrola-voices/package.nix b/pkgs/by-name/mb/mbrola-voices/package.nix
+new file mode 100644
+index 000000000000..bcc643401477
+--- /dev/null
++++ b/pkgs/by-name/mb/mbrola-voices/package.nix
+@@ -0,0 +1,28 @@
++{ lib, fetchFromGitHub }:
++
++# Very big (0.65 G) so kept as a fixed-output derivation to limit "duplicates".
++fetchFromGitHub {
++  pname = "mbrola-voices";
++  version = "0-unstable-2020-03-30";
++
++  owner = "numediart";
++  repo = "MBROLA-voices";
++  rev = "fe05a0ccef6a941207fd6aaad0b31294a1f93a51";
++  hash = "sha256-vtPHGC/CoyZeWkKcCydY3GDaccOx3jDGposJodhiL3Y=";
++
++  postFetch = ''
++    mkdir -p "$out/share/"{mbrola,doc/mbrola-voices}
++    mv "$out/data" "$out/share/mbrola/voices"
++    mv "$out/"{LICENSE.md,README.md} "$out/share/doc/mbrola-voices"
++  '';
++
++  meta = with lib; {
++    description = "Data files of mbrola speech synthesizer voices";
++    homepage = "https://github.com/numediart/MBROLA-voices";
++    # Choosing to interpret https://github.com/numediart/MBROLA-voices/blob/fe05a0ccef6a941207fd6aaad0b31294a1f93a51/LICENSE.md liberally:
++    # “When no charge is made, this database may be copied and distributed freely, provided that this notice is copied and distributed with it.”
++    license = licenses.agpl3Plus;
++    maintainers = with maintainers; [ davidak ];
++    platforms = platforms.all;
++  };
++}

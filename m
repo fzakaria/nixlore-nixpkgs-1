@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use the maintainer type in checkMeta
-Date: Sat, 06 Jul 2024 12:54:55 +0000
-Message-ID: <272290.c2211761939@nixpkgs.nixlore.dev>
-In-Reply-To: <272290@nixpkgs.nixlore.dev>
-References: <272290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] gradle: add setup hook
+Date: Sat, 06 Jul 2024 17:09:33 +0000
+Message-ID: <272380.c2211821973@nixpkgs.nixlore.dev>
+In-Reply-To: <272380@nixpkgs.nixlore.dev>
+References: <272380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272290#issuecomment-2211761939
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#issuecomment-2211821973
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found this again. Currently there are tests scattered all over the place related to the properties a maintainer should have. It would be nice if we could merge this into `lib.types.maintainer` or something, and merge the remaining tests that require networking into another place.
+I filed #325076 for the `fdroidserver` issue, which does indeed seem to be that `buildPythonPackage` is currently broken for `format = "setuptools"` right now. The armitage build failure on aarch64-darwin is also unrelated, that's caused by nokogiri failing to compile due to `-Wincompatible-function-pointer-types` and happens on `master` too. So there are no failures related to this PR.

@@ -1,21 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/spiped: remove broken chmod's from preStart
-Date: Sat, 06 Jul 2024 05:19:12 +0000
-Message-ID: <324540.c2211647840@nixpkgs.nixlore.dev>
-In-Reply-To: <324540@nixpkgs.nixlore.dev>
-References: <324540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] direvent: 5.3 -> 5.4
+Date: Sat, 06 Jul 2024 05:19:15 +0000
+Message-ID: <324191.merged.1720243155@nixpkgs.nixlore.dev>
+In-Reply-To: <324191@nixpkgs.nixlore.dev>
+References: <324191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324540#issuecomment-2211647840
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324191
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> PermissionsStartOnly is long deprecated but this module still uses it
-
-Done.
-
-> i'll also mention [LoadCredential](https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#LoadCredential=ID:PATH) as another option here... i think it would work quite well - are you familiar with that?
-
-I've never used it, but have been meaning to. For now, it'd be nice to just fix this broken module.
+Merged into master as 6c20ec50ea3abfcb4026f044cc0f6602d747c778.

@@ -1,20 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: system configuration with xserver (after system's python version bump to 3.12?)
-Date: Sat, 06 Jul 2024 16:57:07 +0000
-Message-ID: <325070.c2211818764@nixpkgs.nixlore.dev>
-In-Reply-To: <325070@nixpkgs.nixlore.dev>
-References: <325070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scripts/update: Set nix-update-script by default
+Date: Sat, 06 Jul 2024 16:58:41 +0000
+Message-ID: <325074.c2211819094@nixpkgs.nixlore.dev>
+In-Reply-To: <325074@nixpkgs.nixlore.dev>
+References: <325074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325070#issuecomment-2211818764
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325074#issuecomment-2211819094
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I tried =)
+> What does nix-update-script { } do?
 
-Usually a query like `in:title <package>` will give the most relevant results:
-https://github.com/NixOS/nixpkgs/issues?q=in%3Atitle+afdko
-
-I didn't filter on status since recently closed issues/PRs can be useful to know about too.
+It's this, but upstreamed to nixpkgs: https://github.com/Mic92/nix-update/

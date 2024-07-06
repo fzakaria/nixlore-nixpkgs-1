@@ -1,49 +1,64 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/lomiri: Add polkit agent
-Date: Sat, 06 Jul 2024 19:30:34 +0000
-Message-ID: <325102.patch.916ba54f24b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] tests/lomiri: Add polkit agent test
+Date: Sat, 06 Jul 2024 19:30:35 +0000
+Message-ID: <325102.patch.3a788099cdc2@nixpkgs.nixlore.dev>
 In-Reply-To: <325102@nixpkgs.nixlore.dev>
 References: <325102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325102/commits/916ba54f24b487ccf8f18d831de2a71de46d6c29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325102/commits/3a788099cdc2d143e734e2c3c60546b37cab05dd
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/desktop-managers/lomiri.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ nixos/tests/lomiri.nix | 28 +++++++++++++++++++++++++++-
+ 1 file changed, 27 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/desktop-managers/lomiri.nix b/nixos/modules/services/desktop-managers/lomiri.nix
-index 0b871aa38183..fba7177307e9 100644
---- a/nixos/modules/services/desktop-managers/lomiri.nix
-+++ b/nixos/modules/services/desktop-managers/lomiri.nix
-@@ -23,6 +23,7 @@ in {
-         lomiri
-         lomiri-download-manager
-         lomiri-filemanager-app
-+        lomiri-polkit-agent
-         lomiri-schemas # exposes some required dbus interfaces
-         lomiri-session # wrappers to properly launch the session
-         lomiri-sounds
-@@ -145,6 +146,18 @@ in {
-           ExecStart = "${pkgs.lomiri.lomiri-url-dispatcher}/libexec/lomiri-url-dispatcher/lomiri-update-directory /run/current-system/sw/share/lomiri-url-dispatcher/urls/";
-         };
-       };
+diff --git a/nixos/tests/lomiri.nix b/nixos/tests/lomiri.nix
+index 35e8dcf52b72..912f4564ef7b 100644
+--- a/nixos/tests/lomiri.nix
++++ b/nixos/tests/lomiri.nix
+@@ -74,6 +74,24 @@ in {
+ 
+           inherit (alacritty) meta;
+         })
 +
-+      "lomiri-polkit-agent" = rec {
-+        description = "Lomiri Polkit agent";
-+        wantedBy = [ "lomiri.service" "lomiri-full-greeter.service" "lomiri-full-shell.service" "lomiri-greeter.service" "lomiri-shell.service" ];
-+        after = [ "graphical-session.target" ];
-+        partOf = wantedBy;
-+        serviceConfig = {
-+          Type = "simple";
-+          Restart = "always";
-+          ExecStart = "${pkgs.lomiri.lomiri-polkit-agent}/libexec/lomiri-polkit-agent/policykit-agent";
-+        };
-+      };
++        # Polkit requests eventually time out.
++        # Keep triggering them until we signal detection success
++        (writeShellApplication {
++          name = "lpa-check";
++          text = ''
++            while [ ! -f /tmp/lpa-checked ]; do
++              pkexec echo a
++            done
++          '';
++        })
++        # Signal detection success
++        (writeShellApplication {
++          name = "lpa-signal";
++          text = ''
++            touch /tmp/lpa-checked
++          '';
++        })
+       ];
      };
  
-     systemd.services = {
+@@ -201,7 +219,15 @@ in {
+         machine.wait_for_text(r"(/build/source|hub.cpp|handler.cpp|void|virtual|const)") # awaiting log messages from content-hub
+         machine.send_key("ctrl-c")
+ 
+-        machine.send_key("alt-f4")
++        # Doing this here, since we need an in-session shell & separately starting a terminal again wastes time
++        with subtest("polkit agent works"):
++            machine.send_chars("exec lpa-check\n")
++            machine.wait_for_text(r"(Elevated permissions|Login)")
++            machine.screenshot("polkit_agent")
++            machine.execute("lpa-signal")
++
++        # polkit test will quit terminal when agent request times out after OCR success
++        machine.wait_until_fails("pgrep -u ${user} -f lomiri-terminal-app")
+ 
+     # We want the ability to launch applications
+     with subtest("starter menu works"):

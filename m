@@ -1,16 +1,19 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't use sudo inside distrobox
-Date: Sat, 06 Jul 2024 19:08:51 +0000
-Message-ID: <325067.c2211867612@nixpkgs.nixlore.dev>
-In-Reply-To: <325067@nixpkgs.nixlore.dev>
-References: <325067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatd: init at 1.1.2
+Date: Sat, 06 Jul 2024 19:10:14 +0000
+Message-ID: <325099.c2211872963@nixpkgs.nixlore.dev>
+In-Reply-To: <325099@nixpkgs.nixlore.dev>
+References: <325099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325067#issuecomment-2211867612
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325099#issuecomment-2211872963
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`channels(root): "nixos-23.05"`
-Is this the issue perhaps?
+Result of `nixpkgs-review pr 325099` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- chatd

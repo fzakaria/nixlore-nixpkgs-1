@@ -1,40 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.afdko: disable failing tests
-Date: Sat, 06 Jul 2024 14:32:58 +0000
-Message-ID: <325056.patch.2b615a7660f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] release-python: update to python312, add afdko
+Date: Sat, 06 Jul 2024 14:32:59 +0000
+Message-ID: <325056.patch.bade6f818609@nixpkgs.nixlore.dev>
 In-Reply-To: <325056@nixpkgs.nixlore.dev>
 References: <325056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325056/commits/2b615a7660f4bed0a7f2843d287bc99f05e4068e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325056/commits/bade6f818609bebe1d80562177db10324f6e558a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Five tests started failing after we upgrade fontforge from 4.51 to 4.53,
-but rolling that update back is 7k rebuilds per platform, much too
-expensive.
+Failing afdko builds are channel blocking, for example due to the usage
+of noto-fonts-color-emoji in the test closure of xfce.
 ---
- pkgs/development/python-modules/afdko/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/top-level/release-python.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/afdko/default.nix b/pkgs/development/python-modules/afdko/default.nix
-index 98e3ee4a9522..a0b9efec09c1 100644
---- a/pkgs/development/python-modules/afdko/default.nix
-+++ b/pkgs/development/python-modules/afdko/default.nix
-@@ -109,7 +109,13 @@ buildPythonPackage rec {
-   '';
+diff --git a/pkgs/top-level/release-python.nix b/pkgs/top-level/release-python.nix
+index bb4ead25066d..40a42dd49978 100644
+--- a/pkgs/top-level/release-python.nix
++++ b/pkgs/top-level/release-python.nix
+@@ -45,11 +45,12 @@ let
+       constituents = [
+         jobs.nixos-render-docs.x86_64-linux              # Used in nixos manual
+         jobs.remarshal.x86_64-linux                      # Used in pkgs.formats helper
+-        jobs.python311Packages.buildcatrust.x86_64-linux # Used in pkgs.cacert
+-        jobs.python311Packages.colorama.x86_64-linux     # Used in nixos test-driver
+-        jobs.python311Packages.ptpython.x86_64-linux     # Used in nixos test-driver
+-        jobs.python311Packages.requests.x86_64-linux     # Almost ubiquous package
+-        jobs.python311Packages.sphinx.x86_64-linux       # Document creation for many packages
++        jobs.python312Packages.afdko.x86_64-linux        # Used in noto-fonts-color-emoji
++        jobs.python312Packages.buildcatrust.x86_64-linux # Used in pkgs.cacert
++        jobs.python312Packages.colorama.x86_64-linux     # Used in nixos test-driver
++        jobs.python312Packages.ptpython.x86_64-linux     # Used in nixos test-driver
++        jobs.python312Packages.requests.x86_64-linux     # Almost ubiquous package
++        jobs.python312Packages.sphinx.x86_64-linux       # Document creation for many packages
+       ];
+     };
  
-   disabledTests =
--    lib.optionals (!runAllTests) [
-+    [
-+      # broke in the fontforge 4.51 -> 4.53 update
-+      "test_glyphs_2_7"
-+      "test_hinting_data"
-+      "test_waterfallplot"
-+    ]
-+    ++ lib.optionals (!runAllTests) [
-       # Disable slow tests, reduces test time ~25 %
-       "test_report"
-       "test_post_overflow"

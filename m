@@ -1,21 +1,24 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tree-sitter: incorrect pname for some grammars
-Date: Sat, 06 Jul 2024 08:16:12 +0000
-Message-ID: <324764.c2211703283@nixpkgs.nixlore.dev>
-In-Reply-To: <324764@nixpkgs.nixlore.dev>
-References: <324764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-show-asm: 0.2.37 -> 0.2.38
+Date: Sat, 06 Jul 2024 08:16:23 +0000
+Message-ID: <324907.c2211703329@nixpkgs.nixlore.dev>
+In-Reply-To: <324907@nixpkgs.nixlore.dev>
+References: <324907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324764#issuecomment-2211703283
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324907#issuecomment-2211703329
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From these lines:
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
 
-https://github.com/NixOS/nixpkgs/blob/c9d9fd0c619e2f73f94e4a79abad722e578ff7f1/pkgs/development/tools/parsing/tree-sitter/grammar.nix#L10-L11
-
-https://github.com/NixOS/nixpkgs/blob/c9d9fd0c619e2f73f94e4a79abad722e578ff7f1/pkgs/development/tools/parsing/tree-sitter/grammar.nix#L20
-
-It seems that the correct format should be `<language>-grammar`.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-324907-to-release-24.05 origin/release-24.05
+cd .worktree/backport-324907-to-release-24.05
+git switch --create backport-324907-to-release-24.05
+git cherry-pick -x d785d89506713d739f285f80a8411eb5ff90a9b1
+```

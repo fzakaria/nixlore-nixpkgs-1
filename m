@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtksheet: 4.3.13 -> 4.3.14
-Date: Sat, 06 Jul 2024 17:31:05 +0000
-Message-ID: <325043.merged.1720287065@nixpkgs.nixlore.dev>
-In-Reply-To: <325043@nixpkgs.nixlore.dev>
-References: <325043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] php84: init at 8.4.0alpha1
+Date: Sat, 06 Jul 2024 17:32:35 +0000
+Message-ID: <324831.c2211827250@nixpkgs.nixlore.dev>
+In-Reply-To: <324831@nixpkgs.nixlore.dev>
+References: <324831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325043
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324831#issuecomment-2211827250
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c48fa25bd32c761259bef08171975533d6e56432.
+@Ma27 What's the issue with the test? I can't find what's wrong now.

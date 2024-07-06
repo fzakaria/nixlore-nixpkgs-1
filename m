@@ -1,15 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "clot27" <clot27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.latest: 2.23.1 -> 2.23.2
-Date: Sat, 06 Jul 2024 17:07:43 +0000
-Message-ID: <324958.merged.1720285663@nixpkgs.nixlore.dev>
-In-Reply-To: <324958@nixpkgs.nixlore.dev>
-References: <324958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _64gram: 1.1.29 -> 1.1.30
+Date: Sat, 06 Jul 2024 17:09:14 +0000
+Message-ID: <325015.r2161554813@nixpkgs.nixlore.dev>
+In-Reply-To: <325015@nixpkgs.nixlore.dev>
+References: <325015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324958
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325015#pullrequestreview-2161554813
+X-GitHub-Login: clot27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48206562615c7f9a7f35059e44508c8f5a305e96.
+Approved.
+
+Reviewed-by: clot27 <clot27@users.noreply.github.com>

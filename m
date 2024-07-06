@@ -1,15 +1,15 @@
-From: "nyarly" <nyarly@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lorri: 1.6.0 -> 1.7.0
-Date: Sat, 06 Jul 2024 18:28:27 +0000
-Message-ID: <322749.c2211842835@nixpkgs.nixlore.dev>
-In-Reply-To: <322749@nixpkgs.nixlore.dev>
-References: <322749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-storage: 2.16.0 -> 2.17.0
+Date: Sat, 06 Jul 2024 18:51:26 +0000
+Message-ID: <322898.c2211858288@nixpkgs.nixlore.dev>
+In-Reply-To: <322898@nixpkgs.nixlore.dev>
+References: <322898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322749#issuecomment-2211842835
-X-GitHub-Login: nyarly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322898#issuecomment-2211858288
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Sorry about the commit format - I was trying to follow the guide, and `()` as a template reference wasn't clear. It's been a little while since my last nixpkgs PR.
+Done in https://github.com/NixOS/nixpkgs/commit/fdcb00d922476a32a96fcdf50cdbf6ef5169ff3c.

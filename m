@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gnome-clocks: add missing gstreamer dependency
-Date: Sat, 06 Jul 2024 12:43:01 +0000
-Message-ID: <324495.c2211759312@nixpkgs.nixlore.dev>
-In-Reply-To: <324495@nixpkgs.nixlore.dev>
-References: <324495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pex: 2.6.2 -> 2.7.0
+Date: Sat, 06 Jul 2024 12:47:22 +0000
+Message-ID: <324493.merged.1720270042@nixpkgs.nixlore.dev>
+In-Reply-To: <324493@nixpkgs.nixlore.dev>
+References: <324493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324495#issuecomment-2211759312
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324493
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #325034
+Merged into master as 1bb0c3f6dd92e254cf66f85ea7b9910729c13f38.

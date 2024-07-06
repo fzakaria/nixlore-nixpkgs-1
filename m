@@ -1,15 +1,27 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "LilleAila" <LilleAila@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: knime
-Date: Sat, 06 Jul 2024 17:46:16 +0000
-Message-ID: <324990.closed.1720287976@nixpkgs.nixlore.dev>
-In-Reply-To: <324990@nixpkgs.nixlore.dev>
-References: <324990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] flaresolverr: init at 3.3.21 + nixos/flaresolverr: initial commit
+Date: Sat, 06 Jul 2024 17:54:36 +0000
+Message-ID: <324894.rc1667400028@nixpkgs.nixlore.dev>
+In-Reply-To: <324894.rc1667396979@nixpkgs.nixlore.dev>
+References: <324894@nixpkgs.nixlore.dev> <324894.rc1667396979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324990
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324894#discussion_r1667400028
+X-GitHub-Login: LilleAila
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+> diff --git a/pkgs/by-name/fl/flaresolverr/package.nix b/pkgs/by-name/fl/flaresolverr/package.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +
+> +      # For `undetected_chromedriver`
+> +      requests
+> +      websockets
+> +    ]
+> +  );
+> +in
+> +stdenv.mkDerivation (finalAttrs: {
+
+Didn’t know that, then lgtm!

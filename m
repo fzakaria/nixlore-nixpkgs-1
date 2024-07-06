@@ -1,55 +1,67 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Elisp updates
-Date: Sat, 06 Jul 2024 14:32:32 +0000
-Message-ID: <325055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] emacsPackages: remove enlight from manual-packages
+Date: Sat, 06 Jul 2024 14:32:33 +0000
+Message-ID: <325055.patch.3bc1b22db663@nixpkgs.nixlore.dev>
+In-Reply-To: <325055@nixpkgs.nixlore.dev>
+References: <325055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325055/commits/3bc1b22db66346b80a614ad3c2fb0a7b560f3d15
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Motivated by the melpification of enlight.
-
-Most recent Hydra job:
-- ~~https://hydra.nix-community.org/eval/8059~~
-- https://hydra.nix-community.org/eval/9676
-  - https://hydra.nix-community.org/eval/9676
-  - https://github.com/nix-community/emacs-overlay/commit/5e9c97365e40a9a7f576dba8516eae5fd4f0fc62
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Since it was melpified: https://melpa.org/#/enlight
 ---
+ .../emacs/elisp-packages/manual-packages.nix  |  2 --
+ .../manual-packages/enlight/default.nix       | 27 -------------------
+ 2 files changed, 29 deletions(-)
+ delete mode 100644 pkgs/applications/editors/emacs/elisp-packages/manual-packages/enlight/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325055
-base-commit: b40822608fb853df7917f9991d4975aa151326d7
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+index 73e7f9a2c672..5bf8b570673f 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+@@ -35,8 +35,6 @@ in
+ 
+   emacs-conflict = callPackage ./manual-packages/emacs-conflict { };
+ 
+-  enlight = callPackage ./manual-packages/enlight { };
+-
+   ess-R-object-popup = callPackage ./manual-packages/ess-R-object-popup { };
+ 
+   evil-markdown = callPackage ./manual-packages/evil-markdown { };
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/enlight/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/enlight/default.nix
+deleted file mode 100644
+index 6faa3ef8ad93..000000000000
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/enlight/default.nix
++++ /dev/null
+@@ -1,27 +0,0 @@
+-{
+-  lib,
+-  compat,
+-  fetchFromGitHub,
+-  melpaBuild,
+-}:
+-
+-melpaBuild {
+-  pname = "enlight";
+-  version = "20240601.1150";
+-
+-  src = fetchFromGitHub {
+-    owner = "ichernyshovvv";
+-    repo = "enlight";
+-    rev = "76753736da1777c8f9ebbeb08beec15b330a5878";
+-    hash = "sha256-Ccfv4Ud5B4L4FfIOI2PDKikV9x8x3a7VeHYDyLV7t4g=";
+-  };
+-
+-  packageRequires = [ compat ];
+-
+-  meta = {
+-    homepage = "https://github.com/ichernyshovvv/enlight";
+-    description = "Highly customizable startup screen for Emacs";
+-    license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [ AndersonTorres ];
+-  };
+-}

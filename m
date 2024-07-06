@@ -1,22 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyside2: mark as broken on darwin
-Date: Sat, 06 Jul 2024 08:39:31 +0000
-Message-ID: <324758.rc1667330977@nixpkgs.nixlore.dev>
-In-Reply-To: <324758.rc1667190225@nixpkgs.nixlore.dev>
-References: <324758@nixpkgs.nixlore.dev> <324758.rc1667190225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh: fix compatibility with texinfo 7.1
+Date: Sat, 06 Jul 2024 08:40:25 +0000
+Message-ID: <324900.merged.1720255225@nixpkgs.nixlore.dev>
+In-Reply-To: <324900@nixpkgs.nixlore.dev>
+References: <324900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324758#discussion_r1667330977
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324900
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyside2/default.nix b/pkgs/development/python-modules/pyside2/default.nix
-> @@ -79,5 +79,6 @@ stdenv.mkDerivation rec {
->      license = licenses.lgpl21;
->      homepage = "https://wiki.qt.io/Qt_for_Python";
->      maintainers = with maintainers; [ gebner ];
-> +    broken = stdenv.isDarwin;
-
-Good spot. Done
+Merged into staging as 017a63ea4da445fc039b5152069d11b4db51887a.

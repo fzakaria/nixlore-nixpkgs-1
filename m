@@ -1,21 +1,15 @@
-From: "DrymarchonShaun" <DrymarchonShaun@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arma3-unix-launcher: init at 413
-Date: Sat, 06 Jul 2024 17:54:00 +0000
-Message-ID: <324452.c2211832284@nixpkgs.nixlore.dev>
-In-Reply-To: <324452@nixpkgs.nixlore.dev>
-References: <324452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] opentelemetry-collector: 0.101.0 -> 0.103.0
+Date: Sat, 06 Jul 2024 17:57:37 +0000
+Message-ID: <324170.c2211833178@nixpkgs.nixlore.dev>
+In-Reply-To: <324170@nixpkgs.nixlore.dev>
+References: <324170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324452#issuecomment-2211832284
-X-GitHub-Login: DrymarchonShaun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324170#issuecomment-2211833178
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> nix-build -E 'with import <nixpkgs> {}; qt5.callPackage ./package.nix { buildDayZLauncher = true; }'
-
-That works fine. Is `qt5.callPackage` what packages in `pkgs/by-name/` are called by, though?
-
-> Interesting. I didn't think to include two instances of the package. My thought was `(pkgs.arma3-unix-launcher.override { buildDayZLauncher = true; })` would do both. New nix knowledge unlocked.
-
-I think multiple instances of the same packages works fine as long as the executables don't overlap?
+Closing in favor of #325082

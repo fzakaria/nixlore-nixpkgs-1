@@ -1,48 +1,132 @@
-From: "JManch" <JManch@users.noreply.github.com>
+From: "Joshua Manchester" <JManch@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vesktop: 1.5.2 -> 1.5.3
-Date: Sat, 06 Jul 2024 19:39:12 +0000
-Message-ID: <325104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vesktop: 1.5.2 -> 1.5.3
+Date: Sat, 06 Jul 2024 19:39:13 +0000
+Message-ID: <325104.patch.fd3e3e524c4d@nixpkgs.nixlore.dev>
+In-Reply-To: <325104@nixpkgs.nixlore.dev>
+References: <325104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325104/commits/fd3e3e524c4d302aac619df2dc6f7ea6ad3ea137
 X-GitHub-Login: JManch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://github.com/Vencord/Vesktop/releases/tag/v1.5.3
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ve/vesktop/disable_update_checking.patch  | 20 +++++++++----------
+ pkgs/by-name/ve/vesktop/package.nix           | 12 +++++------
+ .../ve/vesktop/use_system_vencord.patch       | 10 +++++-----
+ pkgs/top-level/all-packages.nix               |  2 --
+ 4 files changed, 21 insertions(+), 23 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325104
-base-commit: 98edb6ae69c613e37ee26068afed1783eea10f0d
+diff --git a/pkgs/by-name/ve/vesktop/disable_update_checking.patch b/pkgs/by-name/ve/vesktop/disable_update_checking.patch
+index 590951b675c0..a134dc0fd169 100644
+--- a/pkgs/by-name/ve/vesktop/disable_update_checking.patch
++++ b/pkgs/by-name/ve/vesktop/disable_update_checking.patch
+@@ -1,12 +1,12 @@
+-diff --git a/src/updater/main.ts b/src/updater/main.ts
+-index 059afb9..274802e 100644
+---- a/src/updater/main.ts
+-+++ b/src/updater/main.ts
+-@@ -77,6 +77,7 @@ function isOutdated(oldVersion: string, newVersion: string) {
++diff --git a/src/main/index.ts b/src/main/index.ts
++index 2e0d6f7..1108c0f 100644
++--- a/src/main/index.ts
+++++ b/src/main/index.ts
++@@ -20,7 +20,6 @@ import { isDeckGameMode } from "./utils/steamOS";
++ if (IS_DEV) {
++     require("source-map-support").install();
++ } else {
++-    autoUpdater.checkForUpdatesAndNotify();
+  }
+  
+- export async function checkUpdates() {
+-+    return;
+-     if (Settings.store.checkUpdates === false) return;
+- 
+-     try {
++ // Make the Vencord files use our DATA_DIR
+diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
+index 585c989f4c51..54cee68c90c8 100644
+--- a/pkgs/by-name/ve/vesktop/package.nix
++++ b/pkgs/by-name/ve/vesktop/package.nix
+@@ -13,7 +13,7 @@
+   pipewire,
+   libpulseaudio,
+   autoPatchelfHook,
+-  pnpm,
++  pnpm_9,
+   nodejs,
+   withTTS ? true,
+   withMiddleClickScroll ? false,
+@@ -23,29 +23,29 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vesktop";
+-  version = "1.5.2";
++  version = "1.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "Vencord";
+     repo = "Vesktop";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-cZOyydwpIW9Xq716KVi1RGtSlgVnOP3w8vXDwouS70E=";
++    hash = "sha256-HlT7ddlrMHG1qOCqdaYjuWhJD+5FF1Nkv2sfXLWd07o=";
+   };
+ 
+-  pnpmDeps = pnpm.fetchDeps {
++  pnpmDeps = pnpm_9.fetchDeps {
+     inherit (finalAttrs)
+       pname
+       version
+       src
+       patches
+       ;
+-    hash = "sha256-PogE8uf3W5cKSCqFHMz7FOvT7ONUP4FiFWGBgtk3UC8=";
++    hash = "sha256-rizJu6v04wFEpJtakC2tfPg/uylz7gAOzJiXvUwdDI4=";
+   };
+ 
+   nativeBuildInputs =
+     [
+       nodejs
+-      pnpm.configHook
++      pnpm_9.configHook
+     ]
+     ++ lib.optionals stdenv.isLinux [
+       # vesktop uses venmic, which is a shipped as a prebuilt node module
+diff --git a/pkgs/by-name/ve/vesktop/use_system_vencord.patch b/pkgs/by-name/ve/vesktop/use_system_vencord.patch
+index 242fdcbb21e7..99ac643ef653 100644
+--- a/pkgs/by-name/ve/vesktop/use_system_vencord.patch
++++ b/pkgs/by-name/ve/vesktop/use_system_vencord.patch
+@@ -1,13 +1,13 @@
+ diff --git a/src/main/constants.ts b/src/main/constants.ts
+-index d5c5fa6..a1b32f1 100644
++index 40d91a5..7b46bbf 100644
+ --- a/src/main/constants.ts
+ +++ b/src/main/constants.ts
+-@@ -16,7 +16,7 @@ export const VENCORD_THEMES_DIR = join(DATA_DIR, "themes");
+- // needs to be inline require because of circular dependency
++@@ -49,7 +49,7 @@ export const VENCORD_THEMES_DIR = join(DATA_DIR, "themes");
+  // as otherwise "DATA_DIR" (which is used by ./settings) will be uninitialised
+  export const VENCORD_FILES_DIR =
+--    (require("./settings") as typeof import("./settings")).Settings.store.vencordDir || join(DATA_DIR, "vencordDist");
+-+    (require("./settings") as typeof import("./settings")).Settings.store.vencordDir || "@vencord@";
++     (require("./settings") as typeof import("./settings")).State.store.vencordDir ||
++-    join(SESSION_DATA_DIR, "vencordFiles");
+++    "@vencord@";
+  
+  export const USER_AGENT = `Vesktop/${app.getVersion()} (https://github.com/Vencord/Vesktop)`;
+  
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f9e889de1649..1b2b6c61f809 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24588,8 +24588,6 @@ with pkgs;
+ 
+   vencord-web-extension = callPackage ../by-name/ve/vencord/package.nix { buildWebExtension = true; };
+ 
+-  vesktop = callPackage ../by-name/ve/vesktop/package.nix { pnpm = pnpm_8; };
+-
+   vid-stab = callPackage ../development/libraries/vid-stab {
+     inherit (llvmPackages) openmp;
+   };

@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-cloud-securitycenter: 1.31.0 -> 1.32.0
-Date: Sat, 06 Jul 2024 13:06:47 +0000
-Message-ID: <323121.merged.1720271207@nixpkgs.nixlore.dev>
-In-Reply-To: <323121@nixpkgs.nixlore.dev>
-References: <323121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycastr: init at 0.9.18
+Date: Sat, 06 Jul 2024 15:15:19 +0000
+Message-ID: <323232.c2211794546@nixpkgs.nixlore.dev>
+In-Reply-To: <323232@nixpkgs.nixlore.dev>
+References: <323232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323121
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323232#issuecomment-2211794546
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f1e40c44c48fbb82856752e71f580cf8c378f5e.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1800

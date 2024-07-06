@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.skein: fix
-Date: Sat, 06 Jul 2024 13:10:47 +0000
-Message-ID: <325036.c2211765646@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jul 2024 13:11:08 +0000
+Message-ID: <325036.c2211765716@nixpkgs.nixlore.dev>
 In-Reply-To: <325036@nixpkgs.nixlore.dev>
 References: <325036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325036#issuecomment-2211765646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325036#issuecomment-2211765716
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325036` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 325036` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   8 packages built:
 

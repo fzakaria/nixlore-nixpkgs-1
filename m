@@ -1,41 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.orbax-checkpoint: 0.5.17 -> 0.5.20 + fix
-Date: Sat, 06 Jul 2024 13:26:11 +0000
-Message-ID: <325044.c2211768798@nixpkgs.nixlore.dev>
-In-Reply-To: <325044@nixpkgs.nixlore.dev>
-References: <325044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] surfer: init at v0.2.0
+Date: Sat, 06 Jul 2024 13:27:42 +0000
+Message-ID: <324637.rc1667367555@nixpkgs.nixlore.dev>
+In-Reply-To: <324637.patch.be9a31666067@nixpkgs.nixlore.dev>
+References: <324637@nixpkgs.nixlore.dev> <324637.patch.be9a31666067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325044#issuecomment-2211768798
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324637#discussion_r1667367555
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325044` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/su/surfer/package.nix b/pkgs/by-name/su/surfer/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +  ];
+> +
+> +  runtimeDependencies = [
+> +    openssl
+> +    wayland
+> +    libxkbcommon
+> +    libGL
+> +  ];
 
-  8 packages marked as broken and skipped:
+Very sorry for the extra trouble, but I misplaced the last comment about extra libraries. They were meant for `runtimeDependencies`. Like here: https://github.com/dramforever/nixpkgs/commit/72d029c70275e0ed2b41555787ad0dd7c4b28fca
 
-- python311Packages.distrax
-- python311Packages.distrax.dist
-- python311Packages.elegy
-- python311Packages.elegy.dist
-- python311Packages.rlax
-- python311Packages.rlax.dist
-- python311Packages.treex
-- python311Packages.treex.dist
-
-  12 packages built:
-
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.dm-haiku
-- python311Packages.dm-haiku.dist
-- python311Packages.flax
-- python311Packages.flax.dist
-- python311Packages.orbax-checkpoint
-- python311Packages.orbax-checkpoint.dist
-- python311Packages.vqgan-jax
-- python311Packages.vqgan-jax.dist
-- python312Packages.orbax-checkpoint
-- python312Packages.orbax-checkpoint.dist
+Again sorry for the trouble 🙇

@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lxml: 5.1.0 -> 5.2.1
-Date: Thu, 04 Jul 2024 17:56:35 +0000
-Message-ID: <309077.c2209410318@nixpkgs.nixlore.dev>
-In-Reply-To: <309077@nixpkgs.nixlore.dev>
-References: <309077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.wagtail: 6.0.2 -> 6.1.2
+Date: Sat, 06 Jul 2024 12:30:18 +0000
+Message-ID: <309466.closed.1720269018@nixpkgs.nixlore.dev>
+In-Reply-To: <309466@nixpkgs.nixlore.dev>
+References: <309466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309077#issuecomment-2209410318
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309466
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah okay great! I overlooked the bump then.
+Closed without merging.

@@ -1,51 +1,74 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "Guanran Wang" <guanran928@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clash-nyanpasu: 1.4.5 -> 1.5.1
-Date: Sat, 06 Jul 2024 05:41:23 +0000
-Message-ID: <324968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clash-nyanpasu: 1.4.5 -> 1.5.1
+Date: Sat, 06 Jul 2024 05:41:24 +0000
+Message-ID: <324968.patch.50952f401d6b@nixpkgs.nixlore.dev>
+In-Reply-To: <324968@nixpkgs.nixlore.dev>
+References: <324968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324968/commits/50952f401d6b86afd8e2d6b39ec953b5dbad9a0b
 X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/issues/324928
-
-Switched to AppImage because `'result/bin/clash-nyanpasu' terminated by signal SIGSEGV (Address boundary error)` and I had no idea whats happening.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cl/clash-nyanpasu/package.nix | 43 ++++++++++++++--------
+ 1 file changed, 28 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/324968
-base-commit: b73ded94970fc4d8aa309dc74fe1c5a0dda700e6
+diff --git a/pkgs/by-name/cl/clash-nyanpasu/package.nix b/pkgs/by-name/cl/clash-nyanpasu/package.nix
+index 90da8892b094..1c63f165bedd 100644
+--- a/pkgs/by-name/cl/clash-nyanpasu/package.nix
++++ b/pkgs/by-name/cl/clash-nyanpasu/package.nix
+@@ -1,23 +1,36 @@
+-{ lib
+-, clash-verge
+-, mihomo
+-, fetchurl
++{
++  lib,
++  appimageTools,
++  fetchurl,
++  nix-update-script,
+ }:
+-
+-(clash-verge.override {
+-  clash-meta = mihomo;
+-}).overrideAttrs (old: rec {
++appimageTools.wrapType2 rec {
+   pname = "clash-nyanpasu";
+-  version = "1.4.5";
++  version = "1.5.1";
+ 
+   src = fetchurl {
+-    url = "https://github.com/keiko233/clash-nyanpasu/releases/download/v${version}/clash-nyanpasu_${version}_amd64.deb";
+-    hash = "sha256-cxaq7Rndf0ytEaqc7CGQix5SOAdsTOoTj1Jlhjr5wEA=";
++    url = "https://github.com/LibNyanpasu/clash-nyanpasu/releases/download/v${version}/clash-nyanpasu_${version}_amd64.AppImage";
++    hash = "sha256-uUWs7yfSrqe/6kTb4iMA9ty6j/Wi9qGYX65VzTG5nkc=";
+   };
+ 
+-  meta = old.meta // (with lib; {
++  extraInstallCommands =
++    let
++      appimageContents = appimageTools.extractType2 { inherit pname version src; };
++    in
++    ''
++      install -Dm444 ${appimageContents}/clash-nyanpasu.desktop -t $out/share/applications
++      cp -r ${appimageContents}/usr/share/icons $out/share
++    '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Clash GUI based on tauri";
+     homepage = "https://github.com/keiko233/clash-nyanpasu";
+-    maintainers = with maintainers; [ Guanran928 ];
++    license = lib.licenses.gpl3Plus;
+     mainProgram = "clash-nyanpasu";
+-  });
+-})
++    maintainers = with lib.maintainers; [ Guanran928 ];
++    platforms = [ "x86_64-linux" ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++  };
++}

@@ -1,12 +1,12 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] cctools: 973.0.1 -> 1010.6
-Date: Sat, 06 Jul 2024 14:37:27 +0000
-Message-ID: <307880.rc1667376139@nixpkgs.nixlore.dev>
+Date: Sat, 06 Jul 2024 14:40:54 +0000
+Message-ID: <307880.rc1667376637@nixpkgs.nixlore.dev>
 In-Reply-To: <307880.rc1667257944@nixpkgs.nixlore.dev>
 References: <307880@nixpkgs.nixlore.dev> <307880.rc1667257944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307880#discussion_r1667376139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307880#discussion_r1667376637
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        '-Wl,-client_name,ld'
 > +    ],
 
-I fixed the stack size and added a comment with a link explaining the source of the defines. I also added a comment about the need to define `PRIVATE` for libdispatch.
+Actually, since I already check for old APIs via a configure check, I moved the `-DPRIVATE` there. It will only be used with older SDKs.

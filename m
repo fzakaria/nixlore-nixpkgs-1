@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doggo: 0.5.7 -> 1.0.4
-Date: Sat, 06 Jul 2024 15:13:58 +0000
-Message-ID: <325008.merged.1720278838@nixpkgs.nixlore.dev>
-In-Reply-To: <325008@nixpkgs.nixlore.dev>
-References: <325008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.skein: fix
+Date: Sat, 06 Jul 2024 15:14:13 +0000
+Message-ID: <325036.r2161543468@nixpkgs.nixlore.dev>
+In-Reply-To: <325036@nixpkgs.nixlore.dev>
+References: <325036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325008
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325036#pullrequestreview-2161543468
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a9bf32c7bdf2f87fd5dc3047cb6e84699283fd6.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

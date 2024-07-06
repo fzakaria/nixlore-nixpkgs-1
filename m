@@ -1,45 +1,17 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nuspell: 5.1.5 -> 5.1.6
-Date: Sat, 06 Jul 2024 06:13:28 +0000
-Message-ID: <324973.patch.82d168f5dd7d@nixpkgs.nixlore.dev>
-In-Reply-To: <324973@nixpkgs.nixlore.dev>
-References: <324973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nezha-agent: 0.17.2 -> 0.17.3
+Date: Sat, 06 Jul 2024 06:13:45 +0000
+Message-ID: <324967.r2161484754@nixpkgs.nixlore.dev>
+In-Reply-To: <324967@nixpkgs.nixlore.dev>
+References: <324967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324973/commits/82d168f5dd7db32a2499c7d7d9afb52e3e59d97a
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324967#pullrequestreview-2161484754
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/nuspell/nuspell/releases/tag/v5.1.6
----
- pkgs/development/libraries/nuspell/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/nuspell/default.nix b/pkgs/development/libraries/nuspell/default.nix
-index efa44385901e..b2bd4de93f03 100644
---- a/pkgs/development/libraries/nuspell/default.nix
-+++ b/pkgs/development/libraries/nuspell/default.nix
-@@ -1,17 +1,17 @@
--{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, icu, catch2_3 }:
-+{ lib, stdenv, fetchFromGitHub, cmake, pandoc, pkg-config, icu, catch2_3 }:
- 
- stdenv.mkDerivation rec {
-   pname = "nuspell";
--  version = "5.1.5";
-+  version = "5.1.6";
- 
-   src = fetchFromGitHub {
-     owner = "nuspell";
-     repo = "nuspell";
-     rev = "v${version}";
--    hash = "sha256-uE5OkjXawYf9O/SUA/SUaIhDydwGcD460+xO5Yoqa0w=";
-+    hash = "sha256-U/lHSxpKsBnamf4ikE2aIjEPSU5fxjtuSmhZR0jxMAI=";
-   };
- 
--  nativeBuildInputs = [ cmake pkg-config ];
-+  nativeBuildInputs = [ cmake pandoc pkg-config ];
-   buildInputs = [ catch2_3 ];
-   propagatedBuildInputs = [ icu ];
- 
+Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>

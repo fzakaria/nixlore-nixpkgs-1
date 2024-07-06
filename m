@@ -1,20 +1,41 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] cargo-run-bin: 1.7.2 -> 1.7.3
-Date: Sat, 06 Jul 2024 08:16:58 +0000
-Message-ID: <324988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-run-bin: 1.7.2 -> 1.7.3
+Date: Sat, 06 Jul 2024 08:16:59 +0000
+Message-ID: <324988.patch.163d94a6aebc@nixpkgs.nixlore.dev>
+In-Reply-To: <324988@nixpkgs.nixlore.dev>
+References: <324988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324988/commits/163d94a6aebcac24ce68b7261c3a929658683822
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #324929.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit a318fec1da6609e3d454090c6f31852e59c99aa8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/324988
-base-commit: 49ee0e94463abada1de470c9c07bfc12b36dcf40
+ pkgs/development/tools/rust/cargo-run-bin/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-run-bin/default.nix b/pkgs/development/tools/rust/cargo-run-bin/default.nix
+index a12ebb8caf9b..e72f5d074273 100644
+--- a/pkgs/development/tools/rust/cargo-run-bin/default.nix
++++ b/pkgs/development/tools/rust/cargo-run-bin/default.nix
+@@ -5,14 +5,14 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-run-bin";
+-  version = "1.7.2";
++  version = "1.7.3";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    hash = "sha256-VhDCOTabj/HHc6bYdAUOErvxXOzyY3+e7GccZcb1cSQ=";
++    hash = "sha256-VMlia5EEnNiNkOzwdTZwoaKtAxHz5xAxxnGlGoSbD80=";
+   };
+ 
+-  cargoHash = "sha256-riWWxv3FsBrgzVUWGtKvV4WjhgsXImLpiS9EJ40kCn8=";
++  cargoHash = "sha256-DFsDUoYq+TE8ifwQIl5YfoeUl8udIf1z35rFmLe/4To=";
+ 
+   # multiple impurities in tests
+   doCheck = false;

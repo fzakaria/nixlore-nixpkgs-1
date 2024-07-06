@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NovaViper" <NovaViper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keet: 1.2.1 -> 2.2.0
-Date: Fri, 05 Jul 2024 21:00:39 +0000
-Message-ID: <308337.c2211407693@nixpkgs.nixlore.dev>
-In-Reply-To: <308337@nixpkgs.nixlore.dev>
-References: <308337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alvr: build from source
+Date: Sat, 06 Jul 2024 16:52:55 +0000
+Message-ID: <308097.c2211817879@nixpkgs.nixlore.dev>
+In-Reply-To: <308097@nixpkgs.nixlore.dev>
+References: <308097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308337#issuecomment-2211407693
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308097#issuecomment-2211817879
+X-GitHub-Login: NovaViper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+The draft derivation of ALVR works but I got that black screen issue, currently trying to figure out why that's happening but so far I don't see any of the Wayland issues on my end (I have a Nvidia RTX 2060 with the 555 drivers)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4197
+Edit: Got the black screen issue to go away! I had to do this [fix](https://github.com/alvr-org/ALVR/wiki/Linux-Troubleshooting#steamvr) on SteamVR; add `~/.local/share/Steam/steamapps/common/SteamVR/bin/vrmonitor.sh %command%` to SteamVR's launch settings

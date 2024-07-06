@@ -1,17 +1,19 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Set home directory parent tree permissions to 0755
-Date: Sat, 06 Jul 2024 07:15:05 +0000
-Message-ID: <324618.r2161491061@nixpkgs.nixlore.dev>
-In-Reply-To: <324618@nixpkgs.nixlore.dev>
-References: <324618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supabase-cli: 1.169.5 -> 1.183.0
+Date: Sat, 06 Jul 2024 07:17:45 +0000
+Message-ID: <324979.c2211690320@nixpkgs.nixlore.dev>
+In-Reply-To: <324979@nixpkgs.nixlore.dev>
+References: <324979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324618#pullrequestreview-2161491061
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324979#issuecomment-2211690320
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In a multi user setting being able to list the content of /home allows you to discover names of other users. This gives you one more piece of information to try to manipulate the system. To prevent this while allowing access to the home directory we can use 751.
+Result of `nixpkgs-review pr 324979` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Despite the above, I agree that in most settings 755 is more sensible, but making this permission configurable would cover more use scenarios.
+  1 package built:
+
+- supabase-cli

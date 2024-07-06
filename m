@@ -1,36 +1,48 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] github: add flutter label
-Date: Sat, 06 Jul 2024 05:08:52 +0000
-Message-ID: <324963.patch.f7c332411452@nixpkgs.nixlore.dev>
-In-Reply-To: <324963@nixpkgs.nixlore.dev>
-References: <324963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/utils: introduce genJqStructuredSecretsReplacementSnippet, deprecate genJqSecretsReplacementSnippet
+Date: Sat, 06 Jul 2024 05:11:05 +0000
+Message-ID: <324955.c2211645625@nixpkgs.nixlore.dev>
+In-Reply-To: <324955@nixpkgs.nixlore.dev>
+References: <324955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324963/commits/f7c332411452db73d785f79f7ec9b8a0dc01a8ea
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324955#issuecomment-2211645625
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/labeler.yml | 7 +++++++
- 1 file changed, 7 insertions(+)
+EDIT: the old implementation can be viewed here:
+- https://github.com/linj-fork/nixpkgs/commit/091a79037dab367ab7214bf37a8fa72883e815b8
+- https://github.com/linj-fork/nixpkgs/commit/a705ef956f5998965684963c8bc89164902793f6
 
-diff --git a/.github/labeler.yml b/.github/labeler.yml
-index eff304bb5d65..4cc115091b94 100644
---- a/.github/labeler.yml
-+++ b/.github/labeler.yml
-@@ -74,6 +74,13 @@
-         - lib/systems/flake-systems.nix
-         - nixos/modules/config/nix-flakes.nix
- 
-+"6.topic: flutter":
-+  - any:
-+    - changed-files:
-+      - any-glob-to-any-file:
-+        - pkgs/build-support/flutter/*.nix
-+        - pkgs/development/compilers/flutter/**/*.nix
-+
- "6.topic: GNOME":
-   - any:
-     - changed-files:
+---
+
+> We usually add a new function in this case and guide users to use this function in the documentation
+
+Could you provide some precedents?
+
+> Changing the current behavior seems less ideal.
+
+Providing two slightly different functions is also not good.
+
+To be clear, there is no **implicit** behavior change.  Out-of-tree usage of genJqSecretsReplacementSnippet will fail to eval **without damaging running systems**. With a post in https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574 , I consider the situation good enough.
+
+The current somewhat mysterious error message "error: cannot coerce a function to a string" can be improved at the cost of worse interface of genJqSecretsReplacementSnippet:  we decrease the number of parameters by move some parameters into the newly added attribute set like this
+
+```nix
+genJqSecretsReplacementSnippet' = attr: { set, output, quote ? false }:
+```
+
+Then the error message becomes more clear
+
+```console
+error: function 'genJqSecretsReplacementSnippet'' called without required argument 'set'
+
+       at /path/to/nixpkgs/nixos/lib/utils.nix:215:43:
+
+          214|   # attr which identifies the secret to be changed.
+          215|   genJqSecretsReplacementSnippet' = attr: { set, output, quote ? false }:
+             |                                           ^
+          216|     let
+```

@@ -1,15 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "daedric" <daedric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] neocmakelsp: add darwin support
-Date: Sat, 06 Jul 2024 14:55:58 +0000
-Message-ID: <313409.c2211789418@nixpkgs.nixlore.dev>
-In-Reply-To: <313409@nixpkgs.nixlore.dev>
-References: <313409@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: exodus ("The requested URL returned error: 403")
+Date: Sat, 06 Jul 2024 15:09:32 +0000
+Message-ID: <313548.c2211793319@nixpkgs.nixlore.dev>
+In-Reply-To: <313548@nixpkgs.nixlore.dev>
+References: <313548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313409#issuecomment-2211789418
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313548#issuecomment-2211793319
+X-GitHub-Login: daedric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi there, welcome to Nixpkgs. According to our [Contributing.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), `master` is the preferred branch for new contributions.
+In the meanwhile, you can download it via your browser and run: 
+
+    $> nix-prefetch-url file://$HOME/Downloads/exodus-linux-x64-24.19.4.zip
+
+And run `nix-shell -p exodus`.

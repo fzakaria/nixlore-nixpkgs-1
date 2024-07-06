@@ -1,65 +1,60 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] tests/lomiri: Add polkit agent test
-Date: Sat, 06 Jul 2024 22:48:29 +0000
-Message-ID: <325130.patch.4eeded0054ed@nixpkgs.nixlore.dev>
-In-Reply-To: <325130@nixpkgs.nixlore.dev>
-References: <325130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amdgpu_top: 0.8.2 -> 0.8.5
+Date: Sat, 06 Jul 2024 22:54:22 +0000
+Message-ID: <325131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325130/commits/4eeded0054edc33a5835d4dba2c6b4b76498ac37
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325131
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3a788099cdc2d143e734e2c3c60546b37cab05dd)
----
- nixos/tests/lomiri.nix | 28 +++++++++++++++++++++++++++-
- 1 file changed, 27 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/nixos/tests/lomiri.nix b/nixos/tests/lomiri.nix
-index 35e8dcf52b72..912f4564ef7b 100644
---- a/nixos/tests/lomiri.nix
-+++ b/nixos/tests/lomiri.nix
-@@ -74,6 +74,24 @@ in {
- 
-           inherit (alacritty) meta;
-         })
-+
-+        # Polkit requests eventually time out.
-+        # Keep triggering them until we signal detection success
-+        (writeShellApplication {
-+          name = "lpa-check";
-+          text = ''
-+            while [ ! -f /tmp/lpa-checked ]; do
-+              pkexec echo a
-+            done
-+          '';
-+        })
-+        # Signal detection success
-+        (writeShellApplication {
-+          name = "lpa-signal";
-+          text = ''
-+            touch /tmp/lpa-checked
-+          '';
-+        })
-       ];
-     };
- 
-@@ -201,7 +219,15 @@ in {
-         machine.wait_for_text(r"(/build/source|hub.cpp|handler.cpp|void|virtual|const)") # awaiting log messages from content-hub
-         machine.send_key("ctrl-c")
- 
--        machine.send_key("alt-f4")
-+        # Doing this here, since we need an in-session shell & separately starting a terminal again wastes time
-+        with subtest("polkit agent works"):
-+            machine.send_chars("exec lpa-check\n")
-+            machine.wait_for_text(r"(Elevated permissions|Login)")
-+            machine.screenshot("polkit_agent")
-+            machine.execute("lpa-signal")
-+
-+        # polkit test will quit terminal when agent request times out after OCR success
-+        machine.wait_until_fails("pgrep -u ${user} -f lomiri-terminal-app")
- 
-     # We want the ability to launch applications
-     with subtest("starter menu works"):
+https://github.com/Umio-Yasuno/amdgpu_top/releases/tag/v0.8.3
+https://github.com/Umio-Yasuno/amdgpu_top/releases/tag/v0.8.5
+
+Changes: https://github.com/Umio-Yasuno/amdgpu_top/compare/v0.8.2...v0.8.5
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Result of `nixpkgs-review pr 325131` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- amdgpu_top
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325131
+base-commit: 3203320d75a3966e7fdd1b8fed3b942dc1583fe9

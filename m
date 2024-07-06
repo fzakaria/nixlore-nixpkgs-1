@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fcgiwrap: add option migration instruction errors
-Date: Sat, 06 Jul 2024 14:22:23 +0000
-Message-ID: <324923.c2211781569@nixpkgs.nixlore.dev>
-In-Reply-To: <324923@nixpkgs.nixlore.dev>
-References: <324923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm: fix broken llvm-config-native for canExecute
+Date: Sat, 06 Jul 2024 14:27:02 +0000
+Message-ID: <324986.r2161538266@nixpkgs.nixlore.dev>
+In-Reply-To: <324986@nixpkgs.nixlore.dev>
+References: <324986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324923#issuecomment-2211781569
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324986#pullrequestreview-2161538266
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/can-we-please-stop-breaking-stuff-willy-nilly/48496/38
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>

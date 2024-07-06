@@ -1,39 +1,36 @@
-From: "NotAShelf" <raf@notashelf.dev>
+From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] asc-key-to-qr-code-gif: 0-unstable-2018-06-13 -> 0-unstable-2019-01-27
-Date: Sat, 06 Jul 2024 18:22:46 +0000
-Message-ID: <325091.patch.5c7eddd332f8@nixpkgs.nixlore.dev>
-In-Reply-To: <325091@nixpkgs.nixlore.dev>
-References: <325091@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_PDF4QT_1.3.7_=E2=86=92_1.4.0?=
+Date: Sat, 06 Jul 2024 18:24:09 +0000
+Message-ID: <325092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325091/commits/5c7eddd332f8e47ea0a5fbf9fc777eace08f45f4
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325092
+X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/asc-key-to-qr-code-gif/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Package name: PDF4QT
+- Latest released version: 1.4.0
+- Current version on the unstable channel: 1.3.7
+- Current version on the stable/release channel: 1.3.7
 
-diff --git a/pkgs/by-name/as/asc-key-to-qr-code-gif/package.nix b/pkgs/by-name/as/asc-key-to-qr-code-gif/package.nix
-index 32f8517a2b12..e3f879d293af 100644
---- a/pkgs/by-name/as/asc-key-to-qr-code-gif/package.nix
-+++ b/pkgs/by-name/as/asc-key-to-qr-code-gif/package.nix
-@@ -10,13 +10,13 @@
- assert testQR -> zbar != false;
- stdenvNoCC.mkDerivation {
-   pname = "asc-key-to-qr-code-gif";
--  version = "0-unstable-2018-06-13";
-+  version = "0-unstable-2019-01-27";
- 
-   src = fetchFromGitHub {
-     owner = "yishilin14";
-     repo = "asc-key-to-qr-code-gif";
--    rev = "5b7b239a0089a5269444cbe8a651c99dd43dce3f";
--    sha256 = "0yrc302a2fhbzryb10718ky4fymfcps3lk67ivis1qab5kbp6z8r";
-+    rev = "5d36a1bada8646ae0f61b04356e62ba5ef10a1aa";
-+    sha256 = "sha256-DwxYgBsioL86WM6KBFJ+DuSJo3/1pwD1Fl156XD98RY=";
-   };
- 
-   dontBuild = true;
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@Aleksanaa 
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/325092

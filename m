@@ -1,19 +1,38 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qrtool: 0.10.13 -> 0.11.0
-Date: Sat, 06 Jul 2024 07:31:06 +0000
-Message-ID: <324977.r2161492630@nixpkgs.nixlore.dev>
-In-Reply-To: <324977@nixpkgs.nixlore.dev>
-References: <324977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.slack-sdk: 3.30.0 -> 3.31.0
+Date: Sat, 06 Jul 2024 07:31:07 +0000
+Message-ID: <324983.c2211693146@nixpkgs.nixlore.dev>
+In-Reply-To: <324983@nixpkgs.nixlore.dev>
+References: <324983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324977#pullrequestreview-2161492630
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324983#issuecomment-2211693146
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 324983` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-✅
+  2 packages marked as broken and skipped:
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+- krr
+- krr.dist
+
+  4 packages failed to build:
+
+- opsdroid
+- opsdroid.dist
+- prowler
+- prowler.dist
+
+  8 packages built:
+
+- python311Packages.slack-bolt
+- python311Packages.slack-bolt.dist
+- python311Packages.slack-sdk
+- python311Packages.slack-sdk.dist
+- python312Packages.slack-bolt
+- python312Packages.slack-bolt.dist
+- python312Packages.slack-sdk
+- python312Packages.slack-sdk.dist

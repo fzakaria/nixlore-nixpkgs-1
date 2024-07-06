@@ -1,27 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gnome-clocks: add missing gstreamer dependency
-Date: Sat, 06 Jul 2024 08:20:48 +0000
-Message-ID: <324495.rc1667328609@nixpkgs.nixlore.dev>
-In-Reply-To: <324495.patch.1f9ac8af5891@nixpkgs.nixlore.dev>
-References: <324495@nixpkgs.nixlore.dev> <324495.patch.1f9ac8af5891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brainflow: init at 5.12.1
+Date: Sat, 06 Jul 2024 08:33:21 +0000
+Message-ID: <324462.rc1667330218@nixpkgs.nixlore.dev>
+In-Reply-To: <324462.patch.78936724cd8a@nixpkgs.nixlore.dev>
+References: <324462@nixpkgs.nixlore.dev> <324462.patch.78936724cd8a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324495#discussion_r1667328609
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324462#discussion_r1667330218
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/apps/gnome-clocks/default.nix b/pkgs/desktops/gnome/apps/gnome-clocks/default.nix
-> @@ -54,14 +55,9 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/python-modules/brainflow/default.nix b/pkgs/development/python-modules/brainflow/default.nix
+> @@ -0,0 +1,47 @@
 > [...]
-> -  preFixup = ''
-> -    gappsWrapperArgs+=(
-> -      # Fallback sound theme
-> -      --prefix XDG_DATA_DIRS : "${sound-theme-freedesktop}/share"
-> -    )
-> -  '';
-> +  ] ++ (with gst_all_1; [ # GStreamer plugins needed for Alarms
-> +    gstreamer gst-plugins-base gst-plugins-good
+> +  fetchFromGitHub,
+> +  brainflow,
+> +  cmake,
+> +  nptyping,
+> +  numpy,
+> +  python,
+> +  setuptools,
+> +  typish,
 
-Could you please make it one package per line?
+unsed

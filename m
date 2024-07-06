@@ -1,51 +1,41 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vulkan-headers,vulkan-loader: 1.3.283.0 -> 1.3.289
-Date: Sat, 06 Jul 2024 13:09:14 +0000
-Message-ID: <325038@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vulkan-headers: 1.3.283.0 -> 1.3.289
+Date: Sat, 06 Jul 2024 13:09:15 +0000
+Message-ID: <325038.patch.959a4b1440d3@nixpkgs.nixlore.dev>
+In-Reply-To: <325038@nixpkgs.nixlore.dev>
+References: <325038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325038/commits/959a4b1440d3d6fc20b4b08ce43c0f77a0373fd2
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Prerequisite for packaging vulkan-enabled skia 124, which is itself a prerequisite for updating ladybird, which I maintain
-
-edit: this wasn't actually needed. I have no idea why I thought it was, maybe I confused a different vulkan error
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/vulkan-headers/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325038
-base-commit: 1f5f0905f8a054346aa4a4a68e67810c9c62f483
+diff --git a/pkgs/development/libraries/vulkan-headers/default.nix b/pkgs/development/libraries/vulkan-headers/default.nix
+index cd9dbec03208..dc93f5225bff 100644
+--- a/pkgs/development/libraries/vulkan-headers/default.nix
++++ b/pkgs/development/libraries/vulkan-headers/default.nix
+@@ -1,15 +1,15 @@
+ { lib, stdenv, fetchFromGitHub, cmake }:
+ stdenv.mkDerivation rec {
+   pname = "vulkan-headers";
+-  version = "1.3.283.0";
++  version = "1.3.289";
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+   src = fetchFromGitHub {
+     owner = "KhronosGroup";
+     repo = "Vulkan-Headers";
+-    rev = "vulkan-sdk-${version}";
+-    hash = "sha256-DpbTYlEJPtyf/m9QEI8fdAm1Hw8MpFd+iCd7WB2gp/M=";
++    rev = "v${version}";
++    hash = "sha256-pcsTzdSTMwGZ4daEIS24s5COim4C6edIBcrUTbXIEBw=";
+   };
+ 
+   passthru.updateScript = ./update.sh;

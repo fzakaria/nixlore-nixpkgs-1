@@ -1,17 +1,15 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/utils: introduce genJqStructuredSecretsReplacementSnippet, deprecate genJqSecretsReplacementSnippet
-Date: Sat, 06 Jul 2024 08:09:59 +0000
-Message-ID: <324955.c2211701981@nixpkgs.nixlore.dev>
-In-Reply-To: <324955@nixpkgs.nixlore.dev>
-References: <324955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyright: 1.1.369 -> 1.1.370
+Date: Sat, 06 Jul 2024 08:12:22 +0000
+Message-ID: <324920.c2211702546@nixpkgs.nixlore.dev>
+In-Reply-To: <324920@nixpkgs.nixlore.dev>
+References: <324920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324955#issuecomment-2211701981
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324920#issuecomment-2211702546
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you provide some precedents?
-
-Maybe https://github.com/NixOS/nixpkgs/pull/287364
+@NixOS/nixpkgs-merge-bot merge

@@ -1,27 +1,27 @@
-From: "kini" <kini@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avdump3: init at 8293_stable
-Date: Sat, 06 Jul 2024 19:02:10 +0000
-Message-ID: <324183.rc1667410232@nixpkgs.nixlore.dev>
-In-Reply-To: <324183.rc1666939610@nixpkgs.nixlore.dev>
-References: <324183@nixpkgs.nixlore.dev> <324183.rc1666939610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kinfocenter: hardcode paths for additional tools
+Date: Sat, 06 Jul 2024 19:25:43 +0000
+Message-ID: <324357.rc1667417393@nixpkgs.nixlore.dev>
+In-Reply-To: <324357.patch.6f6193e31163@nixpkgs.nixlore.dev>
+References: <324357@nixpkgs.nixlore.dev> <324357.patch.6f6193e31163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324183#discussion_r1667410232
-X-GitHub-Login: kini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324357#discussion_r1667417393
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/av/avdump3/package.nix b/pkgs/by-name/av/avdump3/package.nix
-> @@ -0,0 +1,44 @@
+> diff --git a/pkgs/kde/plasma/kinfocenter/default.nix b/pkgs/kde/plasma/kinfocenter/default.nix
+> @@ -1,30 +1,69 @@
 > [...]
-> +
-> +  src = fetchzip {
-> +    url = "https://cdn.anidb.net/client/avdump3/avdump3_8293_stable.zip";
-> +    hash = "sha256-H9Sn3I4S9CmymKIMHVagDy+7svHs285S3EJgYQo+ks0=";
-> +    stripRoot = false;
-> +  };
-> +
-> +  installPhase = ''
+> -      xdpyinfo = lib.getExe xdpyinfo;
+> -    })
+> +    } // tools))
+>    ];
+>  
+> +  postPatch = ''
+> +    substituteInPlace kcms/firmware_security/fwupdmgr.sh \
+> +      --replace-fail " aha " " ${lib.getExe aha} "
 
-Oops, forgot to commit this change, sorry! Pushed now.
+Maybe resholve this just to be safe?

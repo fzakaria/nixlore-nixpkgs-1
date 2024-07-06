@@ -1,35 +1,19 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-memory-allocator: init at 3.1.0
-Date: Sat, 06 Jul 2024 14:55:33 +0000
-Message-ID: <325046.rc1667378463@nixpkgs.nixlore.dev>
-In-Reply-To: <325046.rc1667377566@nixpkgs.nixlore.dev>
-References: <325046@nixpkgs.nixlore.dev> <325046.rc1667377566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wiliwili: init at 1.4.1
+Date: Sat, 06 Jul 2024 15:00:01 +0000
+Message-ID: <324636.c2211790479@nixpkgs.nixlore.dev>
+In-Reply-To: <324636@nixpkgs.nixlore.dev>
+References: <324636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325046#discussion_r1667378463
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324636#issuecomment-2211790479
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vu/vulkan-memory-allocator/package.nix b/pkgs/by-name/vu/vulkan-memory-allocator/package.nix
-> @@ -0,0 +1,31 @@
-> +{ lib
-> +, stdenv
-> +, fetchFromGitHub
-> +, cmake
-> +}:
-> +
-> +stdenv.mkDerivation (finalAttrs: {
+Result of `nixpkgs-review pr 324636` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It does. Using stdenvNoCC gives an error:
+  1 package built:
 
-```
--- The CXX compiler identification is unknown
-CMake Error at CMakeLists.txt:3 (project):
-  No CMAKE_CXX_COMPILER could be found.
-
-  Tell CMake where to find the compiler by setting either the environment
-  variable "CXX" or the CMake cache entry CMAKE_CXX_COMPILER to the full path
-  to the compiler, or to the compiler name if it is in the PATH.
-```
+- wiliwili

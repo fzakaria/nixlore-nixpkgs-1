@@ -1,92 +1,51 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] espeak-ng: Pick mbrola voices from XDG_DATA_DIRS
-Date: Sat, 06 Jul 2024 21:45:36 +0000
-Message-ID: <325124.patch.5f1ff0f98c9b@nixpkgs.nixlore.dev>
-In-Reply-To: <325124@nixpkgs.nixlore.dev>
-References: <325124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextcloud-notify_push: filterAttrs for passthru.tests
+Date: Sat, 06 Jul 2024 21:47:05 +0000
+Message-ID: <325125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325124/commits/5f1ff0f98c9bb8da7e55ecdfe474a876caa12089
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325125
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will require that user installs e.g. `mbrola-voices` in such a way its `share/` directory ends up in `XDG_DATA_DIRS` environment variable. The NixOS module change in the parent commit will handle that automatically for GNOME.
----
- pkgs/applications/audio/espeak-ng/default.nix  | 11 +++++++++--
- pkgs/applications/audio/espeak-ng/mbrola.patch | 11 -----------
- pkgs/by-name/mb/mbrola/package.nix             | 10 ----------
- 3 files changed, 9 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/applications/audio/espeak-ng/default.nix b/pkgs/applications/audio/espeak-ng/default.nix
-index 46d13ff6910e..e8ad860026a2 100644
---- a/pkgs/applications/audio/espeak-ng/default.nix
-+++ b/pkgs/applications/audio/espeak-ng/default.nix
-@@ -41,10 +41,17 @@ stdenv.mkDerivation rec {
-       hash = "sha256-KfzqnRyQfz6nuMKnsHoUzb9rn9h/Pg54mupW1Cr+Zx0=";
-     })
-   ] ++ lib.optionals mbrolaSupport [
--    # Hardcode correct mbrola paths.
-+    # Hardcode correct mbrola path.
-     (substituteAll {
-       src = ./mbrola.patch;
--      mbrola = mbrola.combined;
-+      inherit mbrola;
-+    })
-+
-+    # Pick up mbrola voices from XDG_DATA_DIRS to reduce closure size.
-+    # https://github.com/espeak-ng/espeak-ng/pull/1948
-+    (fetchpatch {
-+      url = "https://github.com/espeak-ng/espeak-ng/commit/7d31736c04e1bdd86f59e158a15be5e0f4a5b0cd.patch";
-+      hash = "sha256-phVQeEjhm8gCZta3TARPleDtTKPGqXGUMaTQsjc9zlw=";
-     })
-   ];
- 
-diff --git a/pkgs/applications/audio/espeak-ng/mbrola.patch b/pkgs/applications/audio/espeak-ng/mbrola.patch
-index c88c814b791c..32919fdba73f 100644
---- a/pkgs/applications/audio/espeak-ng/mbrola.patch
-+++ b/pkgs/applications/audio/espeak-ng/mbrola.patch
-@@ -9,14 +9,3 @@
-  		       voice_path, "-", "-.wav", (char *)NULL);
-  		/* if execution reaches this point then the exec() failed */
-  		snprintf(mbr_errorbuf, sizeof(mbr_errorbuf),
----- a/src/libespeak-ng/synth_mbrola.c
--+++ b/src/libespeak-ng/synth_mbrola.c
--@@ -85,7 +85,7 @@
-- 	if (!load_MBR())
-- 		return ENS_MBROLA_NOT_FOUND;
-- 
---	sprintf(path, "%s/mbrola/%s", path_home, mbrola_voice);
--+	sprintf(path, "@mbrola@/share/mbrola/%s/%s", mbrola_voice, mbrola_voice);
-- #ifdef PLATFORM_POSIX
-- 	// if not found, then also look in
-- 	//   usr/share/mbrola/xx, /usr/share/mbrola/xx/xx, /usr/share/mbrola/voices/xx
-diff --git a/pkgs/by-name/mb/mbrola/package.nix b/pkgs/by-name/mb/mbrola/package.nix
-index 8a3062ecd455..20ea3ceba32c 100644
---- a/pkgs/by-name/mb/mbrola/package.nix
-+++ b/pkgs/by-name/mb/mbrola/package.nix
-@@ -2,8 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  mbrola-voices,
--  runCommandLocal,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -28,14 +26,6 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
--  passthru = {
--    combined = runCommandLocal "mbrola-combined-${finalAttrs.version}" { inherit (finalAttrs) meta; } ''
--      mkdir -p "$out/"
--      ln -s '${mbrola-voices}/share' "$out/"
--      ln -s '${finalAttrs.finalPackage}/bin' "$out/"
--    '';
--  };
--
-   meta = with lib; {
-     description = "Speech synthesizer based on the concatenation of diphones";
-     homepage = "https://github.com/numediart/MBROLA";
+## Description of changes
+The `with-postgresql-and-redis` tests also test notify push. Derive the attributes with filterAttrs instead of listing those explicitly. That way one doesn't have to remember touching this expression when adding/removing new Nextcloud majors.
+
+Follows up on #325111
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325125
+base-commit: d8d2741a369f5343f752e5f9e58721dca743021a

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fcgiwrap: add option migration instruction errors
-Date: Sat, 06 Jul 2024 00:02:21 +0000
-Message-ID: <324923.c2211520149@nixpkgs.nixlore.dev>
-In-Reply-To: <324923@nixpkgs.nixlore.dev>
-References: <324923@nixpkgs.nixlore.dev>
+Subject: Re: Steam fails to start due to segmentation fault
+Date: Sat, 06 Jul 2024 00:06:29 +0000
+Message-ID: <324875.c2211523049@nixpkgs.nixlore.dev>
+In-Reply-To: <324875@nixpkgs.nixlore.dev>
+References: <324875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324923#issuecomment-2211520149
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324875#issuecomment-2211523049
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/can-we-please-stop-breaking-stuff-willy-nilly/48496/30
+We already have lib.teams.steam, but it's not set as the package maintainer. This could be changed.

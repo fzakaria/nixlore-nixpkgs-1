@@ -1,15 +1,30 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pytapo: 3.3.21 -> 3.3.23
-Date: Sat, 06 Jul 2024 12:46:36 +0000
-Message-ID: <324761.merged.1720269996@nixpkgs.nixlore.dev>
-In-Reply-To: <324761@nixpkgs.nixlore.dev>
-References: <324761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.albumentations: 1.4.9 -> 1.4.11 + fix
+Date: Sat, 06 Jul 2024 12:46:51 +0000
+Message-ID: <325019.c2211760232@nixpkgs.nixlore.dev>
+In-Reply-To: <325019@nixpkgs.nixlore.dev>
+References: <325019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324761
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325019#issuecomment-2211760232
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ebc67556fc0dde531c2af62972a750f686f6917.
+Result of `nixpkgs-review pr 325019` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  12 packages built:
+
+- python311Packages.albucore
+- python311Packages.albucore.dist
+- python311Packages.albumentations
+- python311Packages.albumentations.dist
+- python311Packages.insightface
+- python311Packages.insightface.dist
+- python312Packages.albucore
+- python312Packages.albucore.dist
+- python312Packages.albumentations
+- python312Packages.albumentations.dist
+- python312Packages.insightface
+- python312Packages.insightface.dist

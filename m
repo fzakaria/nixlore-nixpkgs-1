@@ -1,15 +1,20 @@
-From: "w3irdrobot" <w3irdrobot@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clightning: 24.02.2 -> 24.05
-Date: Sat, 06 Jul 2024 14:27:08 +0000
-Message-ID: <317693.c2211782623@nixpkgs.nixlore.dev>
-In-Reply-To: <317693@nixpkgs.nixlore.dev>
-References: <317693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyrosimple: 2.13.0 -> 2.14.0
+Date: Sat, 06 Jul 2024 15:03:32 +0000
+Message-ID: <318053.c2211791797@nixpkgs.nixlore.dev>
+In-Reply-To: <318053@nixpkgs.nixlore.dev>
+References: <318053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317693#issuecomment-2211782623
-X-GitHub-Login: w3irdrobot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318053#issuecomment-2211791797
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-since the breaking change here was in the nixos package and not the software itself, can we get this backported to 24.05?
+Result of `nixpkgs-review pr 318053` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- pyrosimple
+- pyrosimple.dist

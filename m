@@ -1,27 +1,27 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] immich: init at 1.115.0; nixos/immich: init module
-Date: Sat, 06 Jul 2024 10:28:51 +0000
-Message-ID: <324127.rc1667345488@nixpkgs.nixlore.dev>
-In-Reply-To: <324127.rc1663091978@nixpkgs.nixlore.dev>
-References: <324127@nixpkgs.nixlore.dev> <324127.rc1663091978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcodeenv: accept version & perform runtime checks
+Date: Sat, 06 Jul 2024 10:28:53 +0000
+Message-ID: <324248.rc1667345492@nixpkgs.nixlore.dev>
+In-Reply-To: <324248.patch.15d5ce368772@nixpkgs.nixlore.dev>
+References: <324248@nixpkgs.nixlore.dev> <324248.patch.15d5ce368772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#discussion_r1667345488
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324248#discussion_r1667345492
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
-> @@ -0,0 +1,241 @@
+> diff --git a/pkgs/development/mobile/xcodeenv/compose-xcodewrapper.nix b/pkgs/development/mobile/xcodeenv/compose-xcodewrapper.nix
+> @@ -1,19 +1,39 @@
 > [...]
+> +        # here exec replaces the shell without creating a new process
+> +        # https://www.gnu.org/software/bash/manual/bash.html#index-exec
+> +        exec "${xcodebuildPath}" "$@"
+> +      fi
+> +    done
 > +
-> +      cp -r build $out
-> +
-> +      runHook postInstall
-> +    '';
-> +  };
-> +
-> +  python = python3;
+> +    echo "The installed Xcode version ($currentVer) does not match any of the allowed versions: ${lib.concatStringsSep ", " versions}"
+> +    echo "Please update your local Xcode installation to match one of the allowed versions"
 
-This was a left-over when there were extra python packages needed
+Could we use `lib.warn`?

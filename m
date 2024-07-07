@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ibus-engines.typing-booster-unwrapped: 2.25.10 -> 2.25.11
-Date: Sun, 07 Jul 2024 18:35:07 +0000
-Message-ID: <323858.c2212533376@nixpkgs.nixlore.dev>
-In-Reply-To: <323858@nixpkgs.nixlore.dev>
-References: <323858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentelemetry-collector-contrib: 0.103.0 -> 0.104.0
+Date: Sun, 07 Jul 2024 18:47:00 +0000
+Message-ID: <323942.merged.1720378020@nixpkgs.nixlore.dev>
+In-Reply-To: <323942@nixpkgs.nixlore.dev>
+References: <323942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323858#issuecomment-2212533376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323942
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 323858` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Merged into master as a4f437f0f5db62e6bcd7979c10eab177dd0fa188.

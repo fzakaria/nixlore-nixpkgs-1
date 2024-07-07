@@ -1,13 +1,13 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] maintainers-list: create a field `inactivityReason`
-Date: Sun, 07 Jul 2024 16:43:31 +0000
-Message-ID: <310759.rc1667728265@nixpkgs.nixlore.dev>
-In-Reply-To: <310759.patch.aad34d1ad86d@nixpkgs.nixlore.dev>
-References: <310759@nixpkgs.nixlore.dev> <310759.patch.aad34d1ad86d@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jul 2024 17:32:30 +0000
+Message-ID: <310759.rc1667734997@nixpkgs.nixlore.dev>
+In-Reply-To: <310759.rc1667728265@nixpkgs.nixlore.dev>
+References: <310759@nixpkgs.nixlore.dev> <310759.rc1667728265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310759#discussion_r1667728265
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310759#discussion_r1667734997
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +     # - Retirement
 > +     # - Intimate issues
 
-... what?
+I guess they meant "Private issues" or whatever fallback when you don't feel like providing reasons?

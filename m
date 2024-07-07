@@ -1,15 +1,17 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] swiProlog: 9.1.21 -> 9.2.5
-Date: Sun, 07 Jul 2024 23:53:13 +0000
-Message-ID: <325280.c2212621862@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jul 2024 23:53:42 +0000
+Message-ID: <325280.r2161956552@nixpkgs.nixlore.dev>
 In-Reply-To: <325280@nixpkgs.nixlore.dev>
 References: <325280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325280#issuecomment-2212621862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325280#pullrequestreview-2161956552
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You are correct.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

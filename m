@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.paho-mqtt_2: init at 2.1.0
-Date: Sun, 07 Jul 2024 14:31:56 +0000
-Message-ID: <325122.c2212470542@nixpkgs.nixlore.dev>
-In-Reply-To: <325122@nixpkgs.nixlore.dev>
-References: <325122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fprintd: 1.94.2 -> 1.94.3, python312Packages.pypamtest 1.1.3 -> 1.1.5, fix build issues
+Date: Sun, 07 Jul 2024 14:34:12 +0000
+Message-ID: <325196.c2212471126@nixpkgs.nixlore.dev>
+In-Reply-To: <325196@nixpkgs.nixlore.dev>
+References: <325196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325122#issuecomment-2212470542
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325196#issuecomment-2212471126
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> And I'm very confused about what we're doing with `asyncio-mqtt`, as it appears to have merged with `aiomqtt`.
+> I'm fine either way. In the end both provide the path for fprintd and fix the build issue on current master
 
-I think we can yeet asyncio-mqtt and its only consumer aiomysensors. Home Assistant uses pymysensors in the meantime.
+Actually I prefer yours.

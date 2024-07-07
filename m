@@ -1,22 +1,25 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/miniflux: vendor & use upstream systemd service
-Date: Sun, 07 Jul 2024 16:04:40 +0000
-Message-ID: <325037.c2212495187@nixpkgs.nixlore.dev>
-In-Reply-To: <325037@nixpkgs.nixlore.dev>
-References: <325037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfive: 0-unstable-2024-03-28 -> 0-unstable-2024-06-23
+Date: Sun, 07 Jul 2024 16:08:01 +0000
+Message-ID: <324700.rc1667722366@nixpkgs.nixlore.dev>
+In-Reply-To: <324700.rc1667708797@nixpkgs.nixlore.dev>
+References: <324700@nixpkgs.nixlore.dev> <324700.rc1667708797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325037#issuecomment-2212495187
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324700#discussion_r1667722366
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Seems simple enough, but that would require me to change the derivation for miniflux to also ship the systemd service unit. Should I repurpose this PR?
+> diff --git a/pkgs/development/libraries/libfive/default.nix b/pkgs/development/libraries/libfive/default.nix
+> @@ -96,7 +96,9 @@ stdenv.mkDerivation {
+>      "libfive.stdlib"
+>    ];
+>  
+> -  passthru.updateScript = unstableGitUpdater { };
+> +  passthru.updateScript = unstableGitUpdater {
+> +    tagFormat = "";
+> +  };
 
-if you're willing to that would be great! 
-
-
-> Also, I am not entirely convinced if systemd.packages is actually a better approach. What if the user wants to override the unit, how is that handled under systemd.packages in comparison to the service config set that can be overriden?
-
-you're entirely about to override everything in the unit without significant difference - and no one knows upstream better than upstream! they really ship a good unit so to me it is a clear win to utilize it
+@pbsds the default is `”*”`, which for some reason causes the script to pick up a tag from 2017 and attempt to parse it, which fails because the tag format is not numeric. I don’t know why this wasn’t encountered previously, I didn’t bother looking to see if there was a change in the updater script.

@@ -1,15 +1,26 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hplip: 3.23.8 -> 3.24.4, fix dependencies
-Date: Sun, 07 Jul 2024 10:56:58 +0000
-Message-ID: <325178.c2212407795@nixpkgs.nixlore.dev>
-In-Reply-To: <325178@nixpkgs.nixlore.dev>
-References: <325178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pinocchio: 3.0.0 -> 3.1.0
+Date: Sun, 07 Jul 2024 11:00:24 +0000
+Message-ID: <325214.c2212408699@nixpkgs.nixlore.dev>
+In-Reply-To: <325214@nixpkgs.nixlore.dev>
+References: <325214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325178#issuecomment-2212407795
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325214#issuecomment-2212408699
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pinned to 3.11 because actually fixing this right now seems to be a mess.
+Result of `nixpkgs-review pr 325214` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- crocoddyl
+- pinocchio
+- python311Packages.crocoddyl
+- python311Packages.example-robot-data
+- python311Packages.pinocchio
+- python312Packages.crocoddyl
+- python312Packages.example-robot-data
+- python312Packages.pinocchio

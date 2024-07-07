@@ -1,15 +1,16 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fooyin: 0.5.0 -> 0.5.1
-Date: Sun, 07 Jul 2024 07:58:22 +0000
-Message-ID: <324954.merged.1720339102@nixpkgs.nixlore.dev>
-In-Reply-To: <324954@nixpkgs.nixlore.dev>
-References: <324954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turtle: 0.8 -> 0.9
+Date: Sun, 07 Jul 2024 07:58:29 +0000
+Message-ID: <324976.c2212360476@nixpkgs.nixlore.dev>
+In-Reply-To: <324976@nixpkgs.nixlore.dev>
+References: <324976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324954
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324976#issuecomment-2212360476
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f590d440e8303976c94b9ca2e0a6cca03f081ed.
+Successfully created backport PR for `release-24.05`:
+- #325194

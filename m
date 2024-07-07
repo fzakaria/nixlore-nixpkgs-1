@@ -1,58 +1,67 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "Alois Wohlschlager" <alois1@gmx-topmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hplip: 3.23.8 -> 3.24.4, fix dependencies
-Date: Sun, 07 Jul 2024 05:08:24 +0000
-Message-ID: <325178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hplip: fix dependencies
+Date: Sun, 07 Jul 2024 05:08:25 +0000
+Message-ID: <325178.patch.ac20a96efdbd@nixpkgs.nixlore.dev>
+In-Reply-To: <325178@nixpkgs.nixlore.dev>
+References: <325178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325178/commits/ac20a96efdbdb9f9dd9d8a09292e1f4910687d40
 X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Release notes: https://sourceforge.net/p/hplip/news/2024/06/hplip-3244-release-notes/
-
-Added support for following new devices:
-
--    HP OfficeJet 8120 All-in-One series
--    HP OfficeJet Pro 8120 All-in-One series
--    HP OfficeJet 8130 All-in-One series
--    HP OfficeJet Pro 8130 All-in-One series
--    HP OfficeJet Pro 9720 Series
--    HP OfficeJet Pro 9730 Series
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Wrapping with gobject-introspection is required so that hp-systray is able to
+find dbus. Sip4 is outdated and seems no longer required.
 ---
+ pkgs/misc/drivers/hplip/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325178
-base-commit: ae631b1b42476a41379465e8d22ff560b8a12784
+diff --git a/pkgs/misc/drivers/hplip/default.nix b/pkgs/misc/drivers/hplip/default.nix
+index 7da63bcd5eb4..ad7c439412dd 100644
+--- a/pkgs/misc/drivers/hplip/default.nix
++++ b/pkgs/misc/drivers/hplip/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl, substituteAll
+-, pkg-config, autoreconfHook
++, pkg-config, autoreconfHook, gobject-introspection, wrapGAppsHook3
+ , cups, zlib, libjpeg, libusb1, python311Packages, sane-backends
+ , dbus, file, ghostscript, usbutils
+ , net-snmp, openssl, perl, nettools, avahi
+@@ -74,6 +74,8 @@ python311Packages.buildPythonApplication {
+     pkg-config
+     removeReferencesTo
+     autoreconfHook
++    gobject-introspection
++    wrapGAppsHook3
+   ] ++ lib.optional withQt5 qt5.wrapQtAppsHook;
+ 
+   pythonPath = with python311Packages; [
+@@ -82,7 +84,6 @@ python311Packages.buildPythonApplication {
+     pygobject3
+     reportlab
+     usbutils
+-    sip4
+     dbus-python
+     distro
+   ] ++ lib.optionals withQt5 [
+@@ -239,7 +240,8 @@ python311Packages.buildPythonApplication {
+   # 1. Calling patchPythonProgram on the original script in $out/share/hplip
+   # 2. Making our own wrapper pointing directly to the original script.
+   dontWrapPythonPrograms = true;
+-  # We also avoid double wrapping in case we add qt5 support
++  # We also avoid double (or triple in case qt5 support is added) wrapping
++  dontWrapGApps = true;
+   dontWrapQtApps = true;
+   preFixup = ''
+     buildPythonPath "$out $pythonPath"
+@@ -253,7 +255,7 @@ python311Packages.buildPythonApplication {
+       ${if withQt5 then "makeQtWrapper" else "makeWrapper"} "$py" "$bin" \
+           --prefix PATH ':' "$program_PATH" \
+           --set PYTHONNOUSERSITE "true" \
+-          $makeWrapperArgs
++          $makeWrapperArgs "''${gappsWrapperArgs[@]}"
+     done
+   '';
+ 

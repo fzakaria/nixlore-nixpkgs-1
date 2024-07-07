@@ -1,19 +1,25 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/xen: refactor dom0 configuration
-Date: Sun, 07 Jul 2024 14:39:30 +0000
-Message-ID: <324911.c2212472602@nixpkgs.nixlore.dev>
-In-Reply-To: <324911@nixpkgs.nixlore.dev>
-References: <324911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfive: 0-unstable-2024-03-28 -> 0-unstable-2024-06-23
+Date: Sun, 07 Jul 2024 14:45:31 +0000
+Message-ID: <324700.rc1667708797@nixpkgs.nixlore.dev>
+In-Reply-To: <324700.patch.f7f3327ee3f1@nixpkgs.nixlore.dev>
+References: <324700@nixpkgs.nixlore.dev> <324700.patch.f7f3327ee3f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324911#issuecomment-2212472602
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324700#discussion_r1667708797
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm afraid not. xen.efi boots the kernel cmdline added to xen.cfg, and the NixOS activation needs the init=$toplevel/init argument, which is only available in the script builder through Bootspec.
+> diff --git a/pkgs/development/libraries/libfive/default.nix b/pkgs/development/libraries/libfive/default.nix
+> @@ -96,7 +96,9 @@ stdenv.mkDerivation {
+>      "libfive.stdlib"
+>    ];
+>  
+> -  passthru.updateScript = unstableGitUpdater { };
+> +  passthru.updateScript = unstableGitUpdater {
+> +    tagFormat = "";
+> +  };
 
-I've discussed this extensively with K900, as well as with the Bootspec maintainers to see if there was a better way to get it, but Xen is an edge case that tries to be its own bootloader while also being booted from another bootloader. This is pretty much the only solution that doesn't require building an entirely new bootloader specification for Xen (though that should come later with Lanzaboote).
-
-It is impossible to produce the $toplevel path during evaluation, as it'd lead to an infinite recursion. The solution is to patch the individual bootloader build scripts (GRUB already does this for legacy boot). Regarding maintenance, I'd be happy to maintain this simple if conditional and generation regex in the long term; most of the code I've added is reused from the generation cleanup function anyway.
+can you explain why you made this change? Is the default something else than `""`?

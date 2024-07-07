@@ -1,17 +1,22 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vesktop: 1.5.2 -> 1.5.3
-Date: Sun, 07 Jul 2024 21:40:30 +0000
-Message-ID: <325104.r2161927960@nixpkgs.nixlore.dev>
-In-Reply-To: <325104@nixpkgs.nixlore.dev>
-References: <325104@nixpkgs.nixlore.dev>
+Subject: Successfully backported PRs should have `has: port to stable` applied
+Date: Sun, 07 Jul 2024 21:41:28 +0000
+Message-ID: <325359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325104#pullrequestreview-2161927960
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325359
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Issue description
 
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+It's currently not possible to discover PRs that have the backport labels applied but not acted upon.
+
+I propose that the backport bot should apply the `has: port to stable` to PRs it has successfully backported (merge).
+
+This way, any PR that has a backport label but not `has: port to stable` would be in the process of being backported, making the process more transparent.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/325359

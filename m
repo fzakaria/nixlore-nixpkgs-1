@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.types-awscrt: 0.20.12 -> 0.21.0
-Date: Sun, 07 Jul 2024 13:30:11 +0000
-Message-ID: <325000.merged.1720359011@nixpkgs.nixlore.dev>
-In-Reply-To: <325000@nixpkgs.nixlore.dev>
-References: <325000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basedpyright: fix docstubs linking target and add minor refactor WIP
+Date: Sun, 07 Jul 2024 13:30:23 +0000
+Message-ID: <324592.c2212451520@nixpkgs.nixlore.dev>
+In-Reply-To: <324592@nixpkgs.nixlore.dev>
+References: <324592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325000
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324592#issuecomment-2212451520
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66686347c2dd321a15cb20cde09d13f361913a10.
+Result of `nixpkgs-review pr 324592` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- basedpyright

@@ -1,19 +1,17 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] olympus{,-unwrapped}: init at 25.04.20.01
-Date: Sun, 07 Jul 2024 18:35:51 +0000
-Message-ID: <309327.r2161905512@nixpkgs.nixlore.dev>
-In-Reply-To: <309327@nixpkgs.nixlore.dev>
-References: <309327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] dotnet: fix aot compilation
+Date: Sun, 07 Jul 2024 22:29:56 +0000
+Message-ID: <309409.c2212597470@nixpkgs.nixlore.dev>
+In-Reply-To: <309409@nixpkgs.nixlore.dev>
+References: <309409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309327#pullrequestreview-2161905512
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309409#issuecomment-2212597470
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I managed to get this working on darwin.  Unfortunately swift is currently broken (#320900), so it won't actually work on master right now.
 
-Thanks just started using Loenn
-
-Reviewed-by: IogaMaster <IogaMaster@users.noreply.github.com>
+I'm just kicking off nixpkgs-review, and would appreciate reviews.

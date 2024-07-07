@@ -1,43 +1,40 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python312Packages.jupyter-repo2docker: 2024.03.0 -> 2024.07.0
-Date: Sun, 07 Jul 2024 08:20:10 +0000
-Message-ID: <325200.patch.c9ccb3791e00@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python312Packages.jupyterlab: 4.2.2 -> 4.2.3
+Date: Sun, 07 Jul 2024 08:20:11 +0000
+Message-ID: <325200.patch.1e686ef21b04@nixpkgs.nixlore.dev>
 In-Reply-To: <325200@nixpkgs.nixlore.dev>
 References: <325200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325200/commits/c9ccb3791e0084134000f218d47ee8bc31580aaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325200/commits/1e686ef21b04466e15d02fe4edda8c8730c37ba0
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jupyterhub/repo2docker/compare/refs/tags/2024.03.0...2024.07.0
-
-Changelog: https://github.com/jupyterhub/repo2docker/blob/refs/tags/2024.07.0/docs/source/changelog.md
+Changelog: https://github.com/jupyterlab/jupyterlab/blob/v4.2.3/CHANGELOG.md
 ---
- .../python-modules/jupyter-repo2docker/default.nix            | 4 ++--
+ pkgs/development/python-modules/jupyterlab/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyter-repo2docker/default.nix b/pkgs/development/python-modules/jupyter-repo2docker/default.nix
-index 2a5f0a783e14..6341f29b85c1 100644
---- a/pkgs/development/python-modules/jupyter-repo2docker/default.nix
-+++ b/pkgs/development/python-modules/jupyter-repo2docker/default.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/development/python-modules/jupyterlab/default.nix b/pkgs/development/python-modules/jupyterlab/default.nix
+index 9f3df60d49ca..f64f383895ff 100644
+--- a/pkgs/development/python-modules/jupyterlab/default.nix
++++ b/pkgs/development/python-modules/jupyterlab/default.nix
+@@ -21,14 +21,14 @@
  
  buildPythonPackage rec {
-   pname = "jupyter-repo2docker";
--  version = "2024.03.0";
-+  version = "2024.07.0";
+   pname = "jupyterlab";
+-  version = "4.2.2";
++  version = "4.2.3";
    pyproject = true;
  
-   disabled = pythonOlder "3.6";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "jupyterhub";
-     repo = "repo2docker";
-     rev = "refs/tags/${version}";
--    hash = "sha256-D8sgeyfQjEkBYck/CikAVNZzUSl1R9uXSv75DTXT5U0=";
-+    hash = "sha256-ZzZBuJBPDG4to1fSYn2xysupXbPS9Q6wqWr3Iq/Vds8=";
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-pTS2olcZqSpA1RT7Ezqf6PDZmBsLvOXYpfyqMzRKMDg=";
++    hash = "sha256-325Glp6lHWaBUWfyPZLxBUI7fx8G+mBNT0SusBjILHs=";
    };
  
-   nativeBuildInputs = [ setuptools ];
+   build-system = [

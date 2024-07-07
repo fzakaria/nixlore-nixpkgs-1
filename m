@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iproute2: add libbpf support
-Date: Sun, 07 Jul 2024 00:08:31 +0000
-Message-ID: <321962.merged.1720310911@nixpkgs.nixlore.dev>
-In-Reply-To: <321962@nixpkgs.nixlore.dev>
-References: <321962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.langsmith: 0.1.77 -> 0.1.81
+Date: Sun, 07 Jul 2024 07:42:25 +0000
+Message-ID: <321635.closed.1720338145@nixpkgs.nixlore.dev>
+In-Reply-To: <321635@nixpkgs.nixlore.dev>
+References: <321635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321962
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321635
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e5fadeaa2723122c0ed30f8b937f7a0f6dc134e6.
+Closed without merging.

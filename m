@@ -1,41 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "syvb" <syvb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] conftest: 0.53.0 -> 0.54.0
-Date: Sun, 07 Jul 2024 00:27:01 +0000
-Message-ID: <325144.patch.0a402e3e033b@nixpkgs.nixlore.dev>
-In-Reply-To: <325144@nixpkgs.nixlore.dev>
-References: <325144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] imageworsener: modernize and fetch source from GitHub
+Date: Sun, 07 Jul 2024 00:28:51 +0000
+Message-ID: <325095.rc1667501131@nixpkgs.nixlore.dev>
+In-Reply-To: <325095.patch.8e484a4cd100@nixpkgs.nixlore.dev>
+References: <325095@nixpkgs.nixlore.dev> <325095.patch.8e484a4cd100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325144/commits/0a402e3e033b72b11a9fd292b5b62adc92fd61c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325095#discussion_r1667501131
+X-GitHub-Login: syvb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/conftest/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/im/imageworsener/package.nix b/pkgs/by-name/im/imageworsener/package.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +      ImageWorsener is a cross-platform command-line utility and library for
+> +      image scaling and other image processing. It has full support for PNG,
+> +      JPEG, BMP formats, experimental support for WebP, read-only support for
+> +      GIF, and limited support for some other image formats. It’s not as
+> +      fast or memory-efficient as some utilities, but it’s very accurate.
+> +    '';
+> +    homepage = "https://entropymine.com/imageworsener/";
+> +    changelog = "${finalAttrs.src.meta.homepage}/blob/${finalAttrs.src.rev}/changelog.txt";
 
-diff --git a/pkgs/development/tools/conftest/default.nix b/pkgs/development/tools/conftest/default.nix
-index 76974e0fd25a..5e6b58286557 100644
---- a/pkgs/development/tools/conftest/default.nix
-+++ b/pkgs/development/tools/conftest/default.nix
-@@ -6,15 +6,15 @@
- 
- buildGoModule rec {
-   pname = "conftest";
--  version = "0.53.0";
-+  version = "0.54.0";
- 
-   src = fetchFromGitHub {
-     owner = "open-policy-agent";
-     repo = "conftest";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Fg9U6xCOivolwpH4C63HAhSEcfkTJYrNRzwr0OLtLqs=";
-+    hash = "sha256-YZ5IAQAzfynXYAZadUp18+hfwCVxRDkT5OOMHQm2h3A=";
-   };
--  vendorHash = "sha256-tFJf0wYai1Nc8zbTXE/FSM0K7IkGQjsrMCwpi3rcwzg=";
-+  vendorHash = "sha256-9vP+PgXWySjKCFbshaV27fG+UDYWSVP48HDvpKzp82Q=";
- 
-   ldflags = [
-     "-s"
+I think this results in a changelog URL like `https://entropymine.com/imageworsener/blob/6a43f725425bec281ccca7f5c690379c680e7fa2/changelog.txt`, which 404s?

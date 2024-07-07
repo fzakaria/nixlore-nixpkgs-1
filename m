@@ -1,41 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] konstraint: 0.37.0 -> 0.38.0
-Date: Sun, 07 Jul 2024 01:20:27 +0000
-Message-ID: <325151.patch.7a31db2aa8fb@nixpkgs.nixlore.dev>
-In-Reply-To: <325151@nixpkgs.nixlore.dev>
-References: <325151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scripts/update: Set nix-update-script by default
+Date: Sun, 07 Jul 2024 01:21:32 +0000
+Message-ID: <325074.c2212153590@nixpkgs.nixlore.dev>
+In-Reply-To: <325074@nixpkgs.nixlore.dev>
+References: <325074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325151/commits/7a31db2aa8fb17ccef9b2161493e773620502c1a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325074#issuecomment-2212153590
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/konstraint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/konstraint/default.nix b/pkgs/development/tools/konstraint/default.nix
-index f2f9e0340481..5ef27e097976 100644
---- a/pkgs/development/tools/konstraint/default.nix
-+++ b/pkgs/development/tools/konstraint/default.nix
-@@ -2,15 +2,15 @@
- 
- buildGoModule rec {
-   pname = "konstraint";
--  version = "0.37.0";
-+  version = "0.38.0";
- 
-   src = fetchFromGitHub {
-     owner = "plexsystems";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-poIXY4++nv2bCkcHdZHb0dRa5NVxsw9Vmg7nMVh1ocI=";
-+    sha256 = "sha256-02vmIsYGX6HB7k1HArMpNY+UxVX24IyraNPu13ht2qQ=";
-   };
--  vendorHash = "sha256-0V8B/w4K3r23tINDfjLAKe5wMpJ+8uiF4nCMr062pb0=";
-+  vendorHash = "sha256-eD0K2te9+9x0fUYMVZ6SreV2AhkYwBzQHUTyeNwuEHc=";
- 
-   # Exclude go within .github folder
-   excludedPackages = ".github";
+As far as I see, https://github.com/nix-community/nixpkgs-update/blob/main/src/Update.hs does not indicate any intelligent updating for various language builders, it just tries to update src.
+nix-update currently supports the rust, go, npm, composer, maven, and yarn builders, as well as fetchers for more obscure forges. I see no evidence nixpkgs-update is somehow "better for mass updates".

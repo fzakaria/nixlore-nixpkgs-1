@@ -1,27 +1,17 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnu-cobol: 3.1.2 -> 3.2, rename, reformat, add NIST tests
-Date: Sun, 07 Jul 2024 17:32:35 +0000
-Message-ID: <325294.rc1667734999@nixpkgs.nixlore.dev>
-In-Reply-To: <325294.patch.0e197ffeae15@nixpkgs.nixlore.dev>
-References: <325294@nixpkgs.nixlore.dev> <325294.patch.0e197ffeae15@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] edk2: fix hash
+Date: Sun, 07 Jul 2024 17:35:30 +0000
+Message-ID: <325267.c2212518191@nixpkgs.nixlore.dev>
+In-Reply-To: <325267@nixpkgs.nixlore.dev>
+References: <325267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325294#discussion_r1667734999
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325267#issuecomment-2212518191
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gn/gnucobol/package.nix b/pkgs/by-name/gn/gnucobol/package.nix
-> @@ -0,0 +1,135 @@
-> [...]
-> +      lgpl3Only
-> +    ];
-> +    maintainers = with maintainers; [
-> +      kiike
-> +      ericsagnes
-> +      lovesegfault
-> +    ];
-> +    platforms = platforms.all;
+> So is OVMF using the debundled OpenSSL?
 
-Is this right?
+~~Yes, this appears to be a revert of the non-upgrade changes from my PR, so removal of bundled openssl is a postPatch again~~

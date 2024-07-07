@@ -1,19 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pylyzer: 0.0.55 -> 0.0.56
-Date: Sun, 07 Jul 2024 18:00:24 +0000
-Message-ID: <325320.c2212524119@nixpkgs.nixlore.dev>
-In-Reply-To: <325320@nixpkgs.nixlore.dev>
-References: <325320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nzbhydra2: 4.7.6 -> 7.2.3, add maintainer
+Date: Sun, 07 Jul 2024 18:01:28 +0000
+Message-ID: <325062.r2161900916@nixpkgs.nixlore.dev>
+In-Reply-To: <325062@nixpkgs.nixlore.dev>
+References: <325062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325320#issuecomment-2212524119
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325062#pullrequestreview-2161900916
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325320` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+thanks everyone
 
-- pylyzer
+good to merge now?
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>

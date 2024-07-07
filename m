@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esbuild: 0.21.5 -> 0.22.0
-Date: Sun, 07 Jul 2024 01:39:59 +0000
-Message-ID: <323690.merged.1720316399@nixpkgs.nixlore.dev>
-In-Reply-To: <323690@nixpkgs.nixlore.dev>
-References: <323690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restic: 0.16.4 -> 0.16.5
+Date: Sun, 07 Jul 2024 01:50:22 +0000
+Message-ID: <323910.c2212234519@nixpkgs.nixlore.dev>
+In-Reply-To: <323910@nixpkgs.nixlore.dev>
+References: <323910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323690
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323910#issuecomment-2212234519
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1620d4c779853e43955354a93bf8c8c2913178b3.
+Git push to origin failed for release-24.05 with exitcode 1

@@ -1,30 +1,51 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mysql-shell-innovation: 8.4.0 -> 9.0.0,mysql-shell_8: init at 8.4.1,mysql-shell: point to mysql-shell_8
-Date: Sun, 07 Jul 2024 14:46:12 +0000
-Message-ID: <324270.rc1667708916@nixpkgs.nixlore.dev>
-In-Reply-To: <324270.patch.4d29aa8d5245@nixpkgs.nixlore.dev>
-References: <324270@nixpkgs.nixlore.dev> <324270.patch.4d29aa8d5245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devhub: init at 0.120.0
+Date: Sun, 07 Jul 2024 15:15:28 +0000
+Message-ID: <324499.rc1667713955@nixpkgs.nixlore.dev>
+In-Reply-To: <324499.patch.9ae5c4310534@nixpkgs.nixlore.dev>
+References: <324499@nixpkgs.nixlore.dev> <324499.patch.9ae5c4310534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324270#discussion_r1667708916
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324499#discussion_r1667713955
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/mysql-shell/8.nix b/pkgs/development/tools/mysql-shell/8.nix
-> @@ -34,41 +33,49 @@
+> diff --git a/pkgs/by-name/de/devhub/package.nix b/pkgs/by-name/de/devhub/package.nix
+> @@ -0,0 +1,47 @@
 > [...]
->    sourceRoot = "mysql-shell-${finalAttrs.version}-src";
->  
->    postUnpack = ''
-> -    mv mysql-${finalAttrs.version} mysql
-> +    mv mysql-${mysqlServerVersion} mysql
->    '';
->  
-> +  patches = lib.optionals stdenv.isDarwin [
+> +
+> +  meta = {
+> +    homepage = "https://devhubapp.com/";
+> +    description = "Desktop app to help you manage GitHub Notifications";
+> +    license = lib.licenses.gpl3Only;
+> +    maintainers = with lib.maintainers; [ ByteSudoer ];
+> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+> +  };
+
+Maybe we could use the sources as the list of supported platforms?
 
 ```suggestion
-  patches = [
+  sources = {
+    x86_64-darwin = {
+      url = "https://github.com/devhubapp/devhub/releases/download/v${version}/DevHub-${version}.dmg";
+      hash = "sha256-1vNI++u9mssvCkVU/6tjVHmrPyEFwKlLbB113c+S1MI=";
+    };
+    x86_64-linux = {
+      url = "https://github.com/devhubapp/devhub/releases/download/v${version}/DevHub-${version}.AppImage";
+      hash = "sha256-KGIEM8+dNhUeIXhu1nuo78XA+EUXvLrYeaMHk+VY0sY=";
+    };
+  };
+  
+  src = fetchurl (sources.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}"));
+
+  meta = {
+    homepage = "https://devhubapp.com/";
+    description = "Desktop app to help you manage GitHub Notifications";
+    license = lib.licenses.gpl3Only;
+    maintainers = with lib.maintainers; [ ByteSudoer ];
+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+    platforms = lib.attrNames sources;
+  };
 ```
-we want to notice when the patches no longer apply when updating

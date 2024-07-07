@@ -1,19 +1,24 @@
-From: "eliandoran" <eliandoran@users.noreply.github.com>
+From: "matko" <matko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] naps2: 7.4.2 -> 7.4.3
-Date: Sun, 07 Jul 2024 15:07:21 +0000
-Message-ID: <325153.r2161878076@nixpkgs.nixlore.dev>
-In-Reply-To: <325153@nixpkgs.nixlore.dev>
-References: <325153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiProlog: 9.1.21 -> 9.2.5
+Date: Sun, 07 Jul 2024 15:07:32 +0000
+Message-ID: <325280.rc1667712590@nixpkgs.nixlore.dev>
+In-Reply-To: <325280.rc1667711080@nixpkgs.nixlore.dev>
+References: <325280@nixpkgs.nixlore.dev> <325280.rc1667711080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325153#pullrequestreview-2161878076
-X-GitHub-Login: eliandoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325280#discussion_r1667712590
+X-GitHub-Login: matko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/swi-prolog/default.nix b/pkgs/development/compilers/swi-prolog/default.nix
+> @@ -43,11 +44,14 @@ stdenv.mkDerivation {
+>    pname = "swi-prolog";
+>    inherit version;
+>  
+> +  # SWI-Prolog has two repositories, swipl and swipl-devel.
+> +  # swipl is where stable is tracked, and where fixes are backported
+> +  # to. swipl-devel is where the latest development is taking place.
 
-Tested locally on `x86-64_linux`, seems fine.
-
-Reviewed-by: eliandoran <eliandoran@users.noreply.github.com>
+I accepted both suggestions and squashed it back into the main commit

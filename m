@@ -1,27 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kinfocenter: hardcode paths for additional tools
-Date: Sun, 07 Jul 2024 13:10:12 +0000
-Message-ID: <324357.rc1667690966@nixpkgs.nixlore.dev>
-In-Reply-To: <324357.rc1667417393@nixpkgs.nixlore.dev>
-References: <324357@nixpkgs.nixlore.dev> <324357.rc1667417393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiftbar: 1.4.3 -> 2.0.0
+Date: Sun, 07 Jul 2024 13:48:05 +0000
+Message-ID: <324145.c2212457286@nixpkgs.nixlore.dev>
+In-Reply-To: <324145@nixpkgs.nixlore.dev>
+References: <324145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324357#discussion_r1667690966
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324145#issuecomment-2212457286
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/plasma/kinfocenter/default.nix b/pkgs/kde/plasma/kinfocenter/default.nix
-> @@ -1,30 +1,69 @@
-> [...]
-> -      xdpyinfo = lib.getExe xdpyinfo;
-> -    })
-> +    } // tools))
->    ];
->  
-> +  postPatch = ''
-> +    substituteInPlace kcms/firmware_security/fwupdmgr.sh \
-> +      --replace-fail " aha " " ${lib.getExe aha} "
-
-I'm not sure if `fwupdmgr security` needs the daemon?
+@SuperSandro2000 Removed `hydraPlatforms = [ ];` 👍🏻

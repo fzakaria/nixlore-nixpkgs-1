@@ -1,16 +1,22 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] mini-treewide: use melpabuild in some Elisp packages
-Date: Sun, 07 Jul 2024 14:48:56 +0000
-Message-ID: <325168.c2212475009@nixpkgs.nixlore.dev>
-In-Reply-To: <325168@nixpkgs.nixlore.dev>
-References: <325168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.dask-ml: disable failing tests
+Date: Sun, 07 Jul 2024 14:49:27 +0000
+Message-ID: <325278.c2212475124@nixpkgs.nixlore.dev>
+In-Reply-To: <325278@nixpkgs.nixlore.dev>
+References: <325278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325168#issuecomment-2212475009
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325278#issuecomment-2212475124
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I discovered that melpaBuild does not accept certain files  that go too much outside the melpa format.
-But the others are working fine!
+Result of `nixpkgs-review pr 325278` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.dask-ml
+- python311Packages.dask-ml.dist
+- python312Packages.dask-ml
+- python312Packages.dask-ml.dist

@@ -1,27 +1,29 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] gradle: add setup hook
-Date: Sun, 07 Jul 2024 20:50:13 +0000
-Message-ID: <272380.rc1667762905@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jul 2024 20:51:12 +0000
+Message-ID: <272380.rc1667762997@nixpkgs.nixlore.dev>
 In-Reply-To: <272380.patch.da8cbf47787a@nixpkgs.nixlore.dev>
 References: <272380@nixpkgs.nixlore.dev> <272380.patch.da8cbf47787a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#discussion_r1667762905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#discussion_r1667762997
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/games/mindustry/default.nix b/pkgs/games/mindustry/default.nix
-> @@ -167,33 +150,26 @@ stdenv.mkDerivation rec {
+> @@ -261,9 +246,8 @@ stdenv.mkDerivation rec {
 > [...]
->    '' + optionalString enableClient ''
-> -
->      pushd ../Arc
-> -    gradle --offline --no-daemon jnigenBuild -Pbuildversion=${buildVersion}
-> -    gradle --offline --no-daemon jnigenJarNativesDesktop -Pbuildversion=${buildVersion}
-> +    gradle jnigenBuild
-> +    gradle jnigenJarNativesDesktop
->      glewlib=${lib.getLib selectedGlew}/lib/libGLEW.so
+>      license = licenses.gpl3Plus;
+>      maintainers = with maintainers; [ chkno fgaz thekostins ];
+> -    platforms = if enableClient then platforms.x86_64 else platforms.linux;
+> -    # Hash mismatch on darwin:
+> -    # https://github.com/NixOS/nixpkgs/pull/105590#issuecomment-737120293
+> -    broken = stdenv.isDarwin;
+> +    platforms = platforms.all;
+> +    # alsa-lib is linux-only
 
-OT but the rest of these feel like they should happen in install and/or fixup phases.
+```suggestion
+    # TODO alsa-lib is linux-only, can the client be built without on Darwin? 
+```

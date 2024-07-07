@@ -1,27 +1,27 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] gradle: add setup hook
-Date: Sun, 07 Jul 2024 20:31:14 +0000
-Message-ID: <272380.rc1667759412@nixpkgs.nixlore.dev>
-In-Reply-To: <272380.patch.c12b2a0b196a@nixpkgs.nixlore.dev>
-References: <272380@nixpkgs.nixlore.dev> <272380.patch.c12b2a0b196a@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jul 2024 20:36:30 +0000
+Message-ID: <272380.rc1667760024@nixpkgs.nixlore.dev>
+In-Reply-To: <272380.r2161918933@nixpkgs.nixlore.dev>
+References: <272380@nixpkgs.nixlore.dev> <272380.r2161918933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#discussion_r1667759412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#discussion_r1667760024
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/gradle.section.md b/doc/languages-frameworks/gradle.section.md
-> @@ -0,0 +1,199 @@
+> diff --git a/pkgs/build-support/gradle/update-deps.nix b/pkgs/build-support/gradle/update-deps.nix
+> @@ -0,0 +1,140 @@
 > [...]
-> +- Run the derivation's `unpackPhase`, `patchPhase`, `configurePhase`
-> +- Run the derivation's `gradleUpdateScript` (the Gradle setup hook sets
-> +  a default value for it, which runs `preBuild`, `preGradleUpdate`
-> +  hooks, fetches the dependencies using `gradleUpdateTask`, and finally
-> +  runs the `postGradleUpdate` hook)
-> +- Finally, store all of the fetched files' hashes in the lockfile. They
-> +  may be `.jar`/`.pom` files from Maven repositories, or they may be
-> +  files otherwise used for building the package.
+> +  keep = [ "MITM_CACHE_HOST" "MITM_CACHE_PORT" "MITM_CACHE_ADDRESS" "MITM_CACHE_CA" "MITM_CACHE_CERT_DIR" ];
+> +  gradleScript = writeShellScript "gradle-commands.sh" ''
+> +    set -eo pipefail
+> +    export http_proxy="$MITM_CACHE_ADDRESS"
+> +    export https_proxy="$MITM_CACHE_ADDRESS"
+> +    export SSL_CERT_FILE="$MITM_CACHE_CA"
+> +    export NIX_SSL_CERT_FILE="$MITM_CACHE_CA"
+> +    export GRADLE_USER_HOME="$(${coreutils}/bin/mktemp -d)"
 
-It's unclear that this describes the internal operation of the update script; it reads like this is something users would have to do themselves.
+It'd probably be simpler to construct a `PATH` that has coreutils in it. You could also use writeShellApplication to facilitate that.

@@ -1,53 +1,115 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fprintd: 1.94.2 -> 1.94.3, python312Packages.pypamtest 1.1.3 -> 1.1.5, fix build issues
-Date: Sun, 07 Jul 2024 08:08:05 +0000
-Message-ID: <325196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.pypamtest: 1.1.3 -> 1.1.5
+Date: Sun, 07 Jul 2024 08:08:06 +0000
+Message-ID: <325196.patch.85bb7fba790d@nixpkgs.nixlore.dev>
+In-Reply-To: <325196@nixpkgs.nixlore.dev>
+References: <325196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325196/commits/85bb7fba790db2de9e0d67b02e05bd2dea0c5747
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+fix python 3.12 compatibility
 
-Update and fix of `python312Packages.pypamtest` to fix build issue in `fprintd` (which coulnd't find the python bindings)
-
-Also updates `fprintd` and `pypamtest`
-[Release notes fprintd](https://gitlab.freedesktop.org/libfprint/fprintd/-/releases)
-[Changelog pypamtest](https://git.samba.org/?p=pam_wrapper.git;a=log;h=refs/tags/pam_wrapper-1.1.5)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
+Co-authored-by: Nick Cao <nickcao@nichi.co>
 ---
+ .../libraries/libpam-wrapper/default.nix      | 27 +++++++++----
+ .../libraries/libpam-wrapper/python.patch     | 38 +++++++++++++++++++
+ 2 files changed, 57 insertions(+), 8 deletions(-)
+ create mode 100644 pkgs/development/libraries/libpam-wrapper/python.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325196
-base-commit: d1b9c95fdfe16e551737edc6e0b9646cfb9a6850
+diff --git a/pkgs/development/libraries/libpam-wrapper/default.nix b/pkgs/development/libraries/libpam-wrapper/default.nix
+index 0701ae0fc55f..6ea6229f4dda 100644
+--- a/pkgs/development/libraries/libpam-wrapper/default.nix
++++ b/pkgs/development/libraries/libpam-wrapper/default.nix
+@@ -1,23 +1,34 @@
+-{ lib, stdenv
+-, fetchgit
+-, cmake
+-, linux-pam
+-, enablePython ? false
+-, python ? null
++{
++  lib,
++  stdenv,
++  fetchgit,
++  cmake,
++  linux-pam,
++  substituteAll,
++  enablePython ? false,
++  python ? null,
+ }:
+ 
+ assert enablePython -> python != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = "libpam-wrapper";
+-  version = "1.1.3";
++  version = "1.1.5";
+ 
+   src = fetchgit {
+     url = "git://git.samba.org/pam_wrapper.git";
+     rev = "pam_wrapper-${version}";
+-    sha256 = "00mqhsashx7njrvxz085d0b88nizhdy7m3x17ip5yhvwsl63km6p";
++    hash = "sha256-AtfkiCUvCxUfll6lOlbMyy5AhS5R2BGF1+ecC1VuwzM=";
+   };
+ 
++  patches = [
++    (substituteAll {
++      src = ./python.patch;
++      siteDir = lib.optionalString enablePython python.sitePackages;
++      includeDir = lib.optionalString enablePython "include/${python.libPrefix}";
++    })
++  ];
++
+   nativeBuildInputs = [ cmake ] ++ lib.optionals enablePython [ python ];
+ 
+   # We must use linux-pam, using openpam will result in broken fprintd.
+diff --git a/pkgs/development/libraries/libpam-wrapper/python.patch b/pkgs/development/libraries/libpam-wrapper/python.patch
+new file mode 100644
+index 000000000000..0ddb05d26fa9
+--- /dev/null
++++ b/pkgs/development/libraries/libpam-wrapper/python.patch
+@@ -0,0 +1,38 @@
++diff --git a/cmake/Modules/FindPythonSiteLibs.cmake b/cmake/Modules/FindPythonSiteLibs.cmake
++index ab2931e..08e2c98 100644
++--- a/cmake/Modules/FindPythonSiteLibs.cmake
+++++ b/cmake/Modules/FindPythonSiteLibs.cmake
++@@ -27,30 +27,9 @@
++ 
++ if (PYTHON_EXECUTABLE)
++     ### PYTHON_SITELIB
++-    execute_process(
++-        COMMAND
++-        ${PYTHON_EXECUTABLE} -c "from distutils.sysconfig import get_python_lib; print(get_python_lib(plat_specific=True, prefix=''))"
++-        OUTPUT_VARIABLE
++-            PYTHON_SITELIB_OUTPUT_VARIABLE
++-        RESULT_VARIABLE
++-            PYTHON_SITELIB_RESULT_VARIABLE
++-        OUTPUT_STRIP_TRAILING_WHITESPACE
++-    )
++-    if (NOT PYTHON_SITELIB_RESULT_VARIABLE)
++-        file(TO_CMAKE_PATH "${PYTHON_SITELIB_OUTPUT_VARIABLE}" PYTHON_SITELIB)
++-    endif ()
+++    file(TO_CMAKE_PATH "@siteDir@" PYTHON_SITELIB)
+++
++ 
++     ### PYTHON_SITEINC
++-    execute_process(
++-        COMMAND
++-            ${PYTHON_EXECUTABLE} -c "from distutils.sysconfig import get_python_inc; print(get_python_inc(plat_specific=True, prefix=''))"
++-        OUTPUT_VARIABLE
++-            PYTHON_SITEINC_OUTPUT_VARIABLE
++-        RESULT_VARIABLE
++-            PYTHON_SITEINC_RESULT_VARIABLE
++-        OUTPUT_STRIP_TRAILING_WHITESPACE
++-    )
++-    if (NOT PYTHON_SITEINC_RESULT_VARIABLE)
++-        file(TO_CMAKE_PATH "${PYTHON_SITEINC_OUTPUT_VARIABLE}" PYTHON_SITEINC)
++-    endif ()
+++    file(TO_CMAKE_PATH "@includeDir@" PYTHON_SITEINC)
++ endif (PYTHON_EXECUTABLE)

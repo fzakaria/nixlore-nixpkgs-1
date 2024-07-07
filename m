@@ -1,26 +1,33 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scripts/update: Set nix-update-script by default
-Date: Sun, 07 Jul 2024 03:41:16 +0000
-Message-ID: <325074.c2212309554@nixpkgs.nixlore.dev>
-In-Reply-To: <325074@nixpkgs.nixlore.dev>
-References: <325074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.lancedb: init at 0.9.0
+Date: Sun, 07 Jul 2024 03:45:16 +0000
+Message-ID: <325164.c2212310239@nixpkgs.nixlore.dev>
+In-Reply-To: <325164@nixpkgs.nixlore.dev>
+References: <325164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325074#issuecomment-2212309554
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325164#issuecomment-2212310239
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As far as I see, https://github.com/nix-community/nixpkgs-update/blob/main/src/Update.hs does not indicate any intelligent updating for various language builders, it just tries to update src.
+Result of `nixpkgs-review pr 325164` at 1fdd41e8 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Paradoxically, a dumb tool is better suited to a massive repetitive task.
-Many tarballs from SourceForge and GitHub were updated with this dumb tool.
+  4 packages built successfully:
 
-Further, the same nixpkgs-update honors `passthru.updateScript`.
+- python311Packages.lancedb
+- python311Packages.pylance
+- python312Packages.lancedb
+- python312Packages.pylance
 
-> I see no evidence nixpkgs-update is somehow "better for mass updates".
+--------
 
-Then the documentation of nix-update should be updated:
+Result of `nixpkgs-review pr 325164` at 1fdd41e8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> nixpkgs-update is optimized for mass-updates in nixpkgs while nix-update is better suited for interactive usage that might require user-intervention i.e. fixing the build and testing the result. nix-update is also not limited to nixpkgs.
+  4 packages built successfully:
+
+- python311Packages.lancedb
+- python311Packages.pylance
+- python312Packages.lancedb
+- python312Packages.pylance

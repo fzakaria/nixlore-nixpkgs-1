@@ -1,15 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jre_minimal: convert `passthru.tests` to an attribute set and fix pre/post hook running
-Date: Fri, 05 Jul 2024 10:27:43 +0000
-Message-ID: <299046.c2210625860@nixpkgs.nixlore.dev>
-In-Reply-To: <299046@nixpkgs.nixlore.dev>
-References: <299046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.tensorflow-estimator-bin: 2.11.0 -> 2.15.0
+Date: Sun, 07 Jul 2024 17:58:12 +0000
+Message-ID: <298882.c2212523590@nixpkgs.nixlore.dev>
+In-Reply-To: <298882@nixpkgs.nixlore.dev>
+References: <298882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299046#issuecomment-2210625860
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298882#issuecomment-2212523590
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased and resolved the merge conflicts.
+The wheel builds and looks good on my machine, although I'd retarget staging to make sure not to introduce instant regressions.

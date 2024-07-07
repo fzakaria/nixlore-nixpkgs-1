@@ -1,58 +1,65 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] emacsPackages.emacs-conflict: use melpaBuild
-Date: Sun, 07 Jul 2024 04:03:07 +0000
-Message-ID: <325168.patch.aac589487f98@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] emacsPackages.evil-markdown: use melpaBuild
+Date: Sun, 07 Jul 2024 04:03:08 +0000
+Message-ID: <325168.patch.a12ddd7ffcc7@nixpkgs.nixlore.dev>
 In-Reply-To: <325168@nixpkgs.nixlore.dev>
 References: <325168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325168/commits/aac589487f983e545244af6ea381798c6f396918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325168/commits/a12ddd7ffcc7413a91f11f51a3f0732c5e8e481c
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emacs-conflict/default.nix                | 21 +++++++++----------
- 1 file changed, 10 insertions(+), 11 deletions(-)
+ .../manual-packages/evil-markdown/default.nix | 25 ++++++++-----------
+ 1 file changed, 11 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/emacs-conflict/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/emacs-conflict/default.nix
-index b32ee2f8a9f6..74c9498b0bf7 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/emacs-conflict/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/emacs-conflict/default.nix
-@@ -1,10 +1,10 @@
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/evil-markdown/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/evil-markdown/default.nix
+index b95b05f98610..f210907ffeda 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/evil-markdown/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/evil-markdown/default.nix
+@@ -1,12 +1,12 @@
 -{ lib
--, fetchFromGitHub
 -, trivialBuild
+-, fetchFromGitHub
 -, emacs
+-, evil
+-, markdown-mode
 +{
 +  lib,
++  evil,
 +  fetchFromGitHub,
++  markdown-mode,
 +  melpaBuild,
  }:
  
--trivialBuild {
+-trivialBuild rec {
 +melpaBuild {
-   pname = "emacs-conflict";
-   version = "0-unstable-2022-11-21";
+   pname = "evil-markdown";
+   version = "0-unstable-2021-07-21";
  
-@@ -12,14 +12,13 @@ trivialBuild {
-     owner = "ibizaman";
-     repo = "emacs-conflict";
-     rev = "9f236b93930f3ceb4cb0258cf935c99599191de3";
--    sha256 = "sha256-DIGvnotSQYIgHxGxtyCALHd8ZbrfkmdvjLXlkcqQ6v4=";
-+    hash = "sha256-DIGvnotSQYIgHxGxtyCALHd8ZbrfkmdvjLXlkcqQ6v4=";
+@@ -17,18 +17,15 @@ trivialBuild rec {
+     hash = "sha256-HBBuZ1VWIn6kwK5CtGIvHM1+9eiNiKPH0GUsyvpUVN8=";
    };
  
+-  buildInputs = propagatedUserEnvPkgs;
+-
+-  propagatedUserEnvPkgs = [
++  packageRequires = [
+     evil
+     markdown-mode
+   ];
+ 
 -  meta = with lib; {
--    description = "Resolve conflicts happening when using file synchronization tools";
 +  meta = {
-     homepage = "https://github.com/ibizaman/emacs-conflict";
--    license = licenses.gpl3;
--    maintainers = with maintainers; [ ibizaman ];
+     homepage = "https://github.com/Somelauw/evil-markdown";
+     description = "Integrates Emacs evil and markdown";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ leungbk ];
 -    inherit (emacs.meta) platforms;
-+    description = "Resolve conflicts happening when using file synchronization tools";
 +    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ ibizaman ];
++    maintainers = with lib.maintainers; [ leungbk ];
    };
  }

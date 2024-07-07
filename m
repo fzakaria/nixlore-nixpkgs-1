@@ -1,17 +1,17 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsx2: 1.7.5779 -> 1.7.5919
-Date: Sat, 06 Jul 2024 23:55:23 +0000
-Message-ID: <324113.r2161680779@nixpkgs.nixlore.dev>
-In-Reply-To: <324113@nixpkgs.nixlore.dev>
-References: <324113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avdump3: init at 8293_stable
+Date: Sun, 07 Jul 2024 00:24:36 +0000
+Message-ID: <324183.c2212065990@nixpkgs.nixlore.dev>
+In-Reply-To: <324183@nixpkgs.nixlore.dev>
+References: <324183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324113#pullrequestreview-2161680779
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324183#issuecomment-2212065990
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I'm just curious if all of these are necessary for the app, because its a lot of files and its increasing closure size. If it can be trimmed down that'd be awesome.
 
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+EDIT: https://aur.archlinux.org/packages/avdump3-bin AUR doesnt seem to copy all of them, could mean they aren't necessarily required in the closure?

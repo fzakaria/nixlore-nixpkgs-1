@@ -1,32 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kinfocenter: hardcode paths for additional tools
-Date: Sun, 07 Jul 2024 17:17:54 +0000
-Message-ID: <324357.rc1667732951@nixpkgs.nixlore.dev>
-In-Reply-To: <324357.rc1667417393@nixpkgs.nixlore.dev>
-References: <324357@nixpkgs.nixlore.dev> <324357.rc1667417393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: change various flags to allow x64 darwin to default to sdk 11.0 when ready
+Date: Sun, 07 Jul 2024 17:37:15 +0000
+Message-ID: <324155.rc1667735574@nixpkgs.nixlore.dev>
+In-Reply-To: <324155.patch.3cb23cec239d@nixpkgs.nixlore.dev>
+References: <324155@nixpkgs.nixlore.dev> <324155.patch.3cb23cec239d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324357#discussion_r1667732951
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324155#discussion_r1667735574
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/plasma/kinfocenter/default.nix b/pkgs/kde/plasma/kinfocenter/default.nix
-> @@ -1,30 +1,69 @@
-> [...]
-> -      xdpyinfo = lib.getExe xdpyinfo;
-> -    })
-> +    } // tools))
->    ];
+> diff --git a/pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix b/pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix
+> @@ -150,7 +154,7 @@ appleDerivation' (if headersOnly then stdenvNoCC else stdenv) (
+>      mv $out/Library/Frameworks/IOKit.framework $out/Library/PrivateFrameworks
+>    '';
 >  
-> +  postPatch = ''
-> +    substituteInPlace kcms/firmware_security/fwupdmgr.sh \
-> +      --replace-fail " aha " " ${lib.getExe aha} "
+> -  appleHeaders = builtins.readFile (./. + "/headers-${arch}.txt");
+> +  appleHeaders = builtins.readFile (./. + "/headers-${stdenv.hostPlatform.darwinSdkVersion}-${arch}.txt");
 
-I didn't check before but apparently it does
-
-```
-$ fwupdmgr security
-Failed to connect to daemon: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
-```
+Will we ever want to split on more than the architecture? I'd say the goal is to unsplit these header checks eventually. If they're even still useful.

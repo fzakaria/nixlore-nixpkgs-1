@@ -1,13 +1,13 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] maintainers-list: create a field `inactivityReason`
-Date: Sun, 07 Jul 2024 18:56:40 +0000
-Message-ID: <310759.rc1667746258@nixpkgs.nixlore.dev>
-In-Reply-To: <310759.patch.aad34d1ad86d@nixpkgs.nixlore.dev>
-References: <310759@nixpkgs.nixlore.dev> <310759.patch.aad34d1ad86d@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jul 2024 19:01:49 +0000
+Message-ID: <310759.rc1667746966@nixpkgs.nixlore.dev>
+In-Reply-To: <310759.rc1667728265@nixpkgs.nixlore.dev>
+References: <310759@nixpkgs.nixlore.dev> <310759.rc1667728265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310759#discussion_r1667746258
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310759#discussion_r1667746966
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +     # - Retirement
 > +     # - Intimate issues
 
-```suggestion
-     # - Personal issues
-```
+Bad translation.
+The idea is "any personal issue I don't want to talk about". From rehab to mourning.

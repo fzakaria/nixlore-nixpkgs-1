@@ -1,51 +1,148 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux-firmware: remove FOD
-Date: Sun, 07 Jul 2024 16:12:14 +0000
-Message-ID: <325301@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux-firmware: remove FOD
+Date: Sun, 07 Jul 2024 16:12:15 +0000
+Message-ID: <325301.patch.6f2d668db615@nixpkgs.nixlore.dev>
+In-Reply-To: <325301@nixpkgs.nixlore.dev>
+References: <325301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325301/commits/6f2d668db6157ec8de08a4fad3d6af98eeaa8e57
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This being a FOD seems to only have historical reasons. Remove the source.nix file, as well as the custom update script, and FOD.
+This being a FOD seems to only have historical reasons.
+Remove the source.nix file, as well as the custom update script, and FOD.
 
-Simply making this a normal input-addressed derivation, with a version being interpolated makes this easy to update with update-source-version.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Simply making this a normal input-addressed derivation, with a version
+being interpolated makes this easy to update with update-source-version.
 ---
+ .../linux/firmware/linux-firmware/default.nix | 24 +++------
+ .../linux/firmware/linux-firmware/source.nix  |  7 ---
+ .../linux/firmware/linux-firmware/update.sh   | 49 +++----------------
+ 3 files changed, 14 insertions(+), 66 deletions(-)
+ delete mode 100644 pkgs/os-specific/linux/firmware/linux-firmware/source.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325301
-base-commit: ab82a9612aa45284d4adf69ee81871a389669a9e
+diff --git a/pkgs/os-specific/linux/firmware/linux-firmware/default.nix b/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
+index ae04c6a9ce32..33a1fe6e1ed7 100644
+--- a/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
++++ b/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
+@@ -1,20 +1,17 @@
+-let
+-  source = import ./source.nix;
+-in {
+-  stdenvNoCC,
+-  fetchzip,
+-  lib,
+-  rdfind,
+-  which,
++{ stdenvNoCC
++, fetchzip
++, lib
++, rdfind
++, which
+ }:
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "linux-firmware";
+-  version = source.version;
++  version = "20240610";
+ 
+   src = fetchzip {
+-    url = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/snapshot/linux-firmware-${source.revision}.tar.gz";
+-    hash = source.sourceHash;
++    url = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/snapshot/linux-firmware-${version}.tar.gz";
++    hash = "sha256-tjDqviOMvrBoEG8+Yn+XqdBlIDfQUX0KK2kpW6/jed8=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -27,10 +24,6 @@ stdenvNoCC.mkDerivation rec {
+   # Firmware blobs do not need fixing and should not be modified
+   dontFixup = true;
+ 
+-  outputHashMode = "recursive";
+-  outputHashAlgo = "sha256";
+-  outputHash = source.outputHash;
+-
+   meta = with lib; {
+     description = "Binary firmware collection packaged by kernel.org";
+     homepage = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git";
+@@ -39,6 +32,5 @@ stdenvNoCC.mkDerivation rec {
+     maintainers = with maintainers; [ fpletz ];
+     priority = 6; # give precedence to kernel firmware
+   };
+-
+   passthru.updateScript = ./update.sh;
+ }
+diff --git a/pkgs/os-specific/linux/firmware/linux-firmware/source.nix b/pkgs/os-specific/linux/firmware/linux-firmware/source.nix
+deleted file mode 100644
+index adaa4968fd56..000000000000
+--- a/pkgs/os-specific/linux/firmware/linux-firmware/source.nix
++++ /dev/null
+@@ -1,7 +0,0 @@
+-# This file is autogenerated! Run ./update.sh to regenerate.
+-{
+-  version = "20240610";
+-  revision = "20240610";
+-  sourceHash = "sha256-tjDqviOMvrBoEG8+Yn+XqdBlIDfQUX0KK2kpW6/jed8=";
+-  outputHash = "sha256-2VxzN778TLov5N1DPSnnkT7wQnLg85PyKsljZOoSoNM=";
+-}
+diff --git a/pkgs/os-specific/linux/firmware/linux-firmware/update.sh b/pkgs/os-specific/linux/firmware/linux-firmware/update.sh
+index 4b28d6e1374f..7886e93571ab 100755
+--- a/pkgs/os-specific/linux/firmware/linux-firmware/update.sh
++++ b/pkgs/os-specific/linux/firmware/linux-firmware/update.sh
+@@ -1,47 +1,10 @@
+-#!/usr/bin/env bash
+-set -euo pipefail
+-cd "$(dirname "$(readlink -f "$0")")" || exit
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p git -p common-updater-scripts
+ 
+-repo="https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git"
+-
+-# step 1: figure out the latest version from the tags
+-if [ -z "${1:-}" ]; then
+-  revision="$(git ls-remote --refs --tags --sort refname "$repo" | tail -n1 | cut -f2 | cut -d '/' -f3)"
+-  version=$revision
+-else
+-  revision=$1
+-  if [ -z "${2:-}" ]; then
+-    version="unstable-$(date "+%Y-%m-%d")"
+-  else
+-    version=$2
+-  fi
+-fi
++set -eu -o pipefail
+ 
+-# step 2: prefetch the source tarball
+-snapshotUrl="$repo/snapshot/linux-firmware-$revision.tar.gz"
+-hash="$(nix-prefetch-url --unpack "$snapshotUrl")"
+-sriHash="$(nix --experimental-features nix-command hash to-sri "sha256:$hash")"
+-
+-# step 3: rebuild as a non-FO derivation to get the right hash
+-cat > source.nix << EOF
+-{
+-  version = "$version";
+-  revision = "$revision";
+-  sourceHash = "$sriHash";
+-  outputHash = null;
+-}
+-EOF
++repo="https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git"
+ 
+-outPath="$(nix --experimental-features "nix-command flakes" build ".#linux-firmware" --no-link --print-out-paths)"
+-outHash="$(nix --experimental-features nix-command hash path "$outPath")"
++revision="$(git ls-remote --refs --tags --sort refname "$repo" | tail -n1 | cut -f2 | cut -d '/' -f3)"
+ 
+-# step 4: generate the final file
+-cat > source.nix << EOF
+-# This file is autogenerated! Run ./update.sh to regenerate.
+-{
+-  version = "$version";
+-  revision = "$revision";
+-  sourceHash = "$sriHash";
+-  outputHash = "$outHash";
+-}
+-EOF
++update-source-version linux-firmware "$revision"

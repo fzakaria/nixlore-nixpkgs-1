@@ -1,49 +1,66 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.fastapi-cli: unbreak cli
-Date: Sun, 07 Jul 2024 17:04:34 +0000
-Message-ID: <325312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.fastapi-cli: unbreak cli
+Date: Sun, 07 Jul 2024 17:04:35 +0000
+Message-ID: <325312.patch.5bc604dd7d5a@nixpkgs.nixlore.dev>
+In-Reply-To: <325312@nixpkgs.nixlore.dev>
+References: <325312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325312/commits/5bc604dd7d5acb9247c2a2f2e589a96dbdae81b0
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added missing `rich` runtime dependency, unbreaking the CLI script.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/python-modules/fastapi-cli/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325312
-base-commit: eb34e1c063e922371bcee6ce5a20f5f3d56bc868
+diff --git a/pkgs/development/python-modules/fastapi-cli/default.nix b/pkgs/development/python-modules/fastapi-cli/default.nix
+index f717ccee0428..273e2a994cee 100644
+--- a/pkgs/development/python-modules/fastapi-cli/default.nix
++++ b/pkgs/development/python-modules/fastapi-cli/default.nix
+@@ -2,13 +2,13 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , pdm-backend
++, rich
+ , typer
+ , fastapi
+ , uvicorn
+ 
+ # checks
+ , pytestCheckHook
+-, rich
+ }:
+ 
+ let self = buildPythonPackage rec {
+@@ -25,7 +25,10 @@ let self = buildPythonPackage rec {
+ 
+   build-system = [ pdm-backend ];
+ 
+-  dependencies = [ typer ];
++  dependencies = [
++    rich
++    typer
++  ];
+ 
+   optional-dependencies = {
+     standard = [
+@@ -40,7 +43,6 @@ let self = buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+-    rich
+   ] ++ optional-dependencies.standard;
+ 
+   # coverage
+@@ -51,6 +53,8 @@ let self = buildPythonPackage rec {
+   meta = with lib; {
+     description = "Run and manage FastAPI apps from the command line with FastAPI CLI";
+     homepage = "https://github.com/tiangolo/fastapi-cli";
++    changelog = "https://github.com/tiangolo/fastapi-cli/releases/tag/${version}";
++    mainProgram = "fastapi";
+     license = licenses.mit;
+     maintainers = with maintainers; [ ];
+   };

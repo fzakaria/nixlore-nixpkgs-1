@@ -1,20 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] gradle: add setup hook
-Date: Sun, 07 Jul 2024 12:07:57 +0000
-Message-ID: <272380.r2161845471@nixpkgs.nixlore.dev>
-In-Reply-To: <272380@nixpkgs.nixlore.dev>
-References: <272380@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jul 2024 14:00:18 +0000
+Message-ID: <272380.rc1667700674@nixpkgs.nixlore.dev>
+In-Reply-To: <272380.rc1667678406@nixpkgs.nixlore.dev>
+References: <272380@nixpkgs.nixlore.dev> <272380.rc1667678406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#pullrequestreview-2161845471
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#discussion_r1667700674
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`update-deps.nix` looks really good now.
+> diff --git a/pkgs/build-support/mitm-cache/default.nix b/pkgs/build-support/mitm-cache/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    inherit openssl;
+> +    ephemeral_port_reserve = python3Packages.ephemeral-port-reserve;
+> +  };
+> +
+> +  passthru.fetch = callPackage ./fetch.nix { };
+> +
+> +  meta = with lib; {
+> +    description = "A MITM caching proxy for use in nixpkgs";
 
-Do you think you could add tests and documentation specifically for contributors who want to work on the implementation?
-For example a `README.md` in `build-support/gradle` could help contributors get started more easily and tests can help them make sure they're not breaking anything.
-
-Testing fetchers can be difficult because of their network behavior. A NixOS VM test can be of help there, allowing full control, but it's also possible to test against real repositories, with [`invalidateFetcherByDrvHash`](https://nixos.org/manual/nixpkgs/unstable/#tester-invalidateFetcherByDrvHash) to make sure you're actually fetching whenever the implementation changes, instead of relying on "cached" results in your store.
+yes, in principle it could work for the interception of all GET requests, and with some modification even POST requests. Security implications have to be considered on a case-by-case basis though.

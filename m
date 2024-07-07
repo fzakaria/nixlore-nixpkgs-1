@@ -1,16 +1,15 @@
-From: "alexandru0-dev" <alexandru0-dev@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] glitchtip: init at 4.0.9
-Date: Sun, 07 Jul 2024 11:24:11 +0000
-Message-ID: <308647.c2212415123@nixpkgs.nixlore.dev>
-In-Reply-To: <308647@nixpkgs.nixlore.dev>
-References: <308647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glslang: 14.2.0 -> 14.3.0
+Date: Sun, 07 Jul 2024 16:02:34 +0000
+Message-ID: <308674.merged.1720368154@nixpkgs.nixlore.dev>
+In-Reply-To: <308674@nixpkgs.nixlore.dev>
+References: <308674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308647#issuecomment-2212415123
-X-GitHub-Login: alexandru0-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308674
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@soyouzpanda https://github.com/NixOS/nixpkgs/pull/308639 has been closed as it's merged
-what's the status on this PR?
+Merged into staging as 7fa28ec2cff1abe1898acbae1e42db28ec4c79eb.

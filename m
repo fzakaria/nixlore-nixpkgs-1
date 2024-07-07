@@ -1,25 +1,15 @@
-From: "FelipeFTN" <felipe.tenorio123456@gmail.com>
+From: "FelipeFTN" <FelipeFTN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gnomeExtensions: auto-update
-Date: Sun, 07 Jul 2024 18:28:40 +0000
-Message-ID: <325325.patch.108cce25ede3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Merge branch 'NixOS:master' into master
+Date: Sun, 07 Jul 2024 18:28:41 +0000
+Message-ID: <325325.patch.0ae16dafc99d@nixpkgs.nixlore.dev>
 In-Reply-To: <325325@nixpkgs.nixlore.dev>
 References: <325325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325325/commits/108cce25ede38dc3559766451fa385a857505b49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325325/commits/0ae16dafc99d5c4d69cda9efb53906bf974f0d6b
 X-GitHub-Login: FelipeFTN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../desktops/gnome/extensions/collisions.json |  17 +-
- .../desktops/gnome/extensions/extensions.json | 387 +++++++++++-------
- 2 files changed, 241 insertions(+), 163 deletions(-)
-
-[nixlore: this patch is 618995 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/desktops/gnome/extensions/collisions.json b/pkgs/desktops/gnome/extensions/collisions.json
-diff --git a/pkgs/desktops/gnome/extensions/extensions.json b/pkgs/desktops/gnome/extensions/extensions.json
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/108cce25ede38dc3559766451fa385a857505b49.patch
+[nixlore: commit 0ae16dafc99d5c4d69cda9efb53906bf974f0d6b is a merge and has no patch of its own.]

@@ -1,29 +1,19 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pot: 0.9.3 -> 0.9.4 and fix
-Date: Sun, 07 Jul 2024 05:39:45 +0000
-Message-ID: <325184.c2212330841@nixpkgs.nixlore.dev>
-In-Reply-To: <325184@nixpkgs.nixlore.dev>
-References: <325184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.xlib: change nose to pynose
+Date: Sun, 07 Jul 2024 05:40:11 +0000
+Message-ID: <325179.c2212330936@nixpkgs.nixlore.dev>
+In-Reply-To: <325179@nixpkgs.nixlore.dev>
+References: <325179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325184#issuecomment-2212330841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325179#issuecomment-2212330936
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325184` at 98b89f97 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Could you replace `format = setuptools` with `pyproject = true` and add `build-system = [ setuptools ]`?
 
-  2 packages built successfully:
+> On top of that, packages relying on nose have largely been unmaintained and might be dead leafs or using another test framework entirely. It is also to be expected that they need to be converted to the PEP517 builder in the process of fixing them.
 
-- python311Packages.pot
-- python312Packages.pot
-
---------
-
-Result of `nixpkgs-review pr 325184` at 98b89f97 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python311Packages.pot
-- python312Packages.pot
+For more information, see https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#buildpythonpackage-parameters-buildpythonpackage-parameters

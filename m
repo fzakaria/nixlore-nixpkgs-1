@@ -1,23 +1,25 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodi-horus: init at 1.1.9
-Date: Sun, 07 Jul 2024 19:13:17 +0000
-Message-ID: <324154.r2161908664@nixpkgs.nixlore.dev>
-In-Reply-To: <324154@nixpkgs.nixlore.dev>
-References: <324154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: change various flags to allow x64 darwin to default to sdk 11.0 when ready
+Date: Sun, 07 Jul 2024 19:17:31 +0000
+Message-ID: <324155.rc1667749068@nixpkgs.nixlore.dev>
+In-Reply-To: <324155.rc1667735574@nixpkgs.nixlore.dev>
+References: <324155@nixpkgs.nixlore.dev> <324155.rc1667735574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324154#pullrequestreview-2161908664
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324155#discussion_r1667749068
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i know i said we weren't too picky about addons but maybe we should draw the line somewhere... 😅
+> diff --git a/pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix b/pkgs/os-specific/darwin/apple-source-releases/xnu/default.nix
+> @@ -150,7 +154,7 @@ appleDerivation' (if headersOnly then stdenvNoCC else stdenv) (
+>      mv $out/Library/Frameworks/IOKit.framework $out/Library/PrivateFrameworks
+>    '';
+>  
+> -  appleHeaders = builtins.readFile (./. + "/headers-${arch}.txt");
+> +  appleHeaders = builtins.readFile (./. + "/headers-${stdenv.hostPlatform.darwinSdkVersion}-${arch}.txt");
 
-maybe this is better off in a flake or something?
+The way to do these in the future probably requires us to inventory the upstream SDKs and compare our headers to those in the SDK. Otherwise, using headers + stubs with more than a few SDKs is going to get painful quickly.
 
-specifically these points combined make me think this isn't great to include in nixpkgs:
-- this addon doesn't have its own website or source of information
-- it doesn't have its own repo
-- requires software we don't have packaged yet
-- contents are questionable... though i don't know if we actually have a policy on that or not
+(Or I wouldn’t worry too much about the current situation because it’s going to need to change.)

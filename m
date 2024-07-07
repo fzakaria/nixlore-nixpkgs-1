@@ -1,17 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] art: init at 1.22.1
-Date: Sun, 07 Jul 2024 07:55:57 +0000
-Message-ID: <325162.r2161805526@nixpkgs.nixlore.dev>
-In-Reply-To: <325162@nixpkgs.nixlore.dev>
-References: <325162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] turtle: 0.8 -> 0.9
+Date: Sun, 07 Jul 2024 07:58:28 +0000
+Message-ID: <325194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325162#pullrequestreview-2161805526
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325194
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #324976.
 
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325194
+base-commit: 550ac3e955c30fe96dd8b2223e37e0f5d225c927

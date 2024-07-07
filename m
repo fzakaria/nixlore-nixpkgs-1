@@ -1,20 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tinymist: 0.11.13 -> 0.11.14
-Date: Sun, 07 Jul 2024 14:42:02 +0000
-Message-ID: <325275.c2212473229@nixpkgs.nixlore.dev>
-In-Reply-To: <325275@nixpkgs.nixlore.dev>
-References: <325275@nixpkgs.nixlore.dev>
+Subject: Re: airshipper not launching
+Date: Sun, 07 Jul 2024 14:47:50 +0000
+Message-ID: <325248.c2212474747@nixpkgs.nixlore.dev>
+In-Reply-To: <325248@nixpkgs.nixlore.dev>
+References: <325248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325275#issuecomment-2212473229
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325248#issuecomment-2212474747
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325275` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- tinymist
-- vscode-extensions.myriad-dreamin.tinymist
+Seems to run fine on unstable in case that helps.

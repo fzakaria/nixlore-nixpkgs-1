@@ -1,47 +1,72 @@
-From: "Tochiaha" <Tochiaha@users.noreply.github.com>
+From: "tahanonu" <tochipreciousahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mybbscan: init at 3.2.0
-Date: Sun, 07 Jul 2024 06:10:08 +0000
-Message-ID: <325187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mybbscan: init at 3.2.0
+Date: Sun, 07 Jul 2024 06:10:09 +0000
+Message-ID: <325187.patch.def4dee7a5c4@nixpkgs.nixlore.dev>
+In-Reply-To: <325187@nixpkgs.nixlore.dev>
+References: <325187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325187/commits/def4dee7a5c44597de27b73a47207a926d293b19
 X-GitHub-Login: Tochiaha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Release: https://github.com/0xB9/MyBBscan/releases/tag/v3.2.0
 ---
+ pkgs/by-name/my/mybbscan/package.nix | 46 ++++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100755 pkgs/by-name/my/mybbscan/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325187
-base-commit: cd7b95ee3725af7113bacbce91dd6549cee58ca5
+diff --git a/pkgs/by-name/my/mybbscan/package.nix b/pkgs/by-name/my/mybbscan/package.nix
+new file mode 100755
+index 000000000000..c85d0d20bc68
+--- /dev/null
++++ b/pkgs/by-name/my/mybbscan/package.nix
+@@ -0,0 +1,46 @@
++{
++  fetchFromGitHub,
++  lib,
++  makeWrapper,
++  python3,
++  python3Packages,
++}:
++
++python3Packages.buildPythonPackage rec {
++  pname = "my-b-bscan";
++  version = "3.2.0";
++  pyproject = false;
++
++  src = fetchFromGitHub {
++    owner = "0xB9";
++    repo = "MyBBscan";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-cX1483JK+bejQWua9d7V3GDw6cPPvlnLX5w2XQjqMOQ=";
++  };
++
++  build-system = [ makeWrapper ];
++
++  dependencies = with python3Packages; [
++    huepy
++    requests
++  ];
++
++  installPhase = ''
++    mkdir -p $out/{bin,share/mybbscan}
++    cp -R * $out/share/mybbscan
++    makeWrapper ${python3.interpreter} $out/bin/mybbscan \
++      --set PYTHONPATH "$PYTHONPATH:$out/share/mybbscan/scan.py" \
++      --add-flags "$out/share/mybbscan/scan.py"
++  '';
++
++  meta = {
++    description = "Scans plugins directory for possible vulnerable plugins";
++    homepage = "https://github.com/0xB9/MyBBscan";
++    # https://github.com/0xB9/MyBBscan/issues/12
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [ tochiaha ];
++    mainProgram = "mybbscan";
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    platforms = lib.platforms.all;
++  };
++}

@@ -1,15 +1,27 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: enableNg causes git warning with sudo nixos-rebuild switch as root
-Date: Sun, 07 Jul 2024 19:28:18 +0000
-Message-ID: <325154.c2212545941@nixpkgs.nixlore.dev>
-In-Reply-To: <325154@nixpkgs.nixlore.dev>
-References: <325154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages_{13,14,15,16,17,18,git}: commonify the default.nix
+Date: Sun, 07 Jul 2024 19:29:47 +0000
+Message-ID: <325175.rc1667750989@nixpkgs.nixlore.dev>
+In-Reply-To: <325175.patch.80e3c2c5d0d2@nixpkgs.nixlore.dev>
+References: <325175@nixpkgs.nixlore.dev> <325175.patch.80e3c2c5d0d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325154#issuecomment-2212545941
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325175#discussion_r1667750989
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess first thought is that the switch-to-configuration program, regardless of if you're using the new implementation or not, is only responsible for the last parts of the output above. The git errors look like errors happening during the build of your config's `config.system.build.toplevel`. I can't see anything here that would cause a difference based on switch-to-configuration implementation. Have you tried using the `--use-remote-sudo` when calling nixos-rebuild instead of calling with sudo?
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1523,12 +1523,6 @@ mapAliases ({
+> [...]
+>    # LLVM packages for (integration) testing that should not be used inside Nixpkgs:
+>    llvmPackages_latest = llvmPackages_18;
+> -  llvmPackages_git = recurseIntoAttrs (callPackage ../development/compilers/llvm/git {
+> -    inherit (stdenvAdapters) overrideCC;
+> -    buildLlvmTools = buildPackages.llvmPackages_git.tools;
+> -    targetLlvmLibraries = targetPackages.llvmPackages_git.libraries or llvmPackages_git.libraries;
+> -    targetLlvm = targetPackages.llvmPackages_git.llvm or llvmPackages_git.llvm;
+> -  });
+
+This was added to aliases to prevent packages in nixpkgs from using it. Dropping it from aliases would change that. Is it intended that llvmPackages_git be usable in nixpkgs going forward?

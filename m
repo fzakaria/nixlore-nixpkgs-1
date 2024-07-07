@@ -1,49 +1,70 @@
-From: "trueNAHO" <trueNAHO@users.noreply.github.com>
+From: "NAHO" <90870942+trueNAHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: fix broken `nix.dev` URLs
-Date: Sun, 07 Jul 2024 15:18:29 +0000
-Message-ID: <325284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: fix broken 'nix.dev' URLs
+Date: Sun, 07 Jul 2024 15:18:30 +0000
+Message-ID: <325284.patch.a7cc1dcd68ab@nixpkgs.nixlore.dev>
+In-Reply-To: <325284@nixpkgs.nixlore.dev>
+References: <325284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325284/commits/a7cc1dcd68ab546d3e456cd565f802bf2429c39c
 X-GitHub-Login: trueNAHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fix broken `nix.dev` URLs.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/lib/make-options-doc/default.nix                          | 2 +-
+ .../mobile/androidenv/examples/shell-with-emulator.nix          | 2 +-
+ .../mobile/androidenv/examples/shell-without-emulator.nix       | 2 +-
+ pkgs/development/mobile/androidenv/examples/shell.nix           | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325284
-base-commit: 9f2c9d60f6915620cd5bc2a6c57908be3111b39e
+diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
+index 17e03baf3bb7..210fbd1a0e99 100644
+--- a/nixos/lib/make-options-doc/default.nix
++++ b/nixos/lib/make-options-doc/default.nix
+@@ -1,5 +1,5 @@
+ /**
+-  Generates documentation for [nix modules](https://nix.dev/tutorials/module-system/module-system.html).
++  Generates documentation for [nix modules](https://nix.dev/tutorials/module-system/index.html).
+ 
+   It uses the declared `options` to generate documentation in various formats.
+ 
+diff --git a/pkgs/development/mobile/androidenv/examples/shell-with-emulator.nix b/pkgs/development/mobile/androidenv/examples/shell-with-emulator.nix
+index 1315b1ff98a2..637dbc58f4dd 100644
+--- a/pkgs/development/mobile/androidenv/examples/shell-with-emulator.nix
++++ b/pkgs/development/mobile/androidenv/examples/shell-with-emulator.nix
+@@ -2,7 +2,7 @@
+   # To test your changes in androidEnv run `nix-shell android-sdk-with-emulator-shell.nix`
+ 
+   # If you copy this example out of nixpkgs, use these lines instead of the next.
+-  # This example pins nixpkgs: https://nix.dev/tutorials/towards-reproducibility-pinning-nixpkgs.html
++  # This example pins nixpkgs: https://nix.dev/tutorials/first-steps/towards-reproducibility-pinning-nixpkgs.html
+   /*nixpkgsSource ? (builtins.fetchTarball {
+     name = "nixpkgs-20.09";
+     url = "https://github.com/NixOS/nixpkgs/archive/20.09.tar.gz";
+diff --git a/pkgs/development/mobile/androidenv/examples/shell-without-emulator.nix b/pkgs/development/mobile/androidenv/examples/shell-without-emulator.nix
+index ec7020a0c9a9..a1308a9c1088 100644
+--- a/pkgs/development/mobile/androidenv/examples/shell-without-emulator.nix
++++ b/pkgs/development/mobile/androidenv/examples/shell-without-emulator.nix
+@@ -2,7 +2,7 @@
+   # To test your changes in androidEnv run `nix-shell android-sdk-with-emulator-shell.nix`
+ 
+   # If you copy this example out of nixpkgs, use these lines instead of the next.
+-  # This example pins nixpkgs: https://nix.dev/tutorials/towards-reproducibility-pinning-nixpkgs.html
++  # This example pins nixpkgs: https://nix.dev/tutorials/first-steps/towards-reproducibility-pinning-nixpkgs.html
+   /*nixpkgsSource ? (builtins.fetchTarball {
+     name = "nixpkgs-20.09";
+     url = "https://github.com/NixOS/nixpkgs/archive/20.09.tar.gz";
+diff --git a/pkgs/development/mobile/androidenv/examples/shell.nix b/pkgs/development/mobile/androidenv/examples/shell.nix
+index 88c1f7049ec3..0f4c0589adb0 100644
+--- a/pkgs/development/mobile/androidenv/examples/shell.nix
++++ b/pkgs/development/mobile/androidenv/examples/shell.nix
+@@ -1,6 +1,6 @@
+ {
+   # If you copy this example out of nixpkgs, use these lines instead of the next.
+-  # This example pins nixpkgs: https://nix.dev/tutorials/towards-reproducibility-pinning-nixpkgs.html
++  # This example pins nixpkgs: https://nix.dev/tutorials/first-steps/towards-reproducibility-pinning-nixpkgs.html
+   /*nixpkgsSource ? (builtins.fetchTarball {
+     name = "nixpkgs-20.09";
+     url = "https://github.com/NixOS/nixpkgs/archive/20.09.tar.gz";

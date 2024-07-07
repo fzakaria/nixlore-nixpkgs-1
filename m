@@ -1,118 +1,54 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] passExtensions.pass-audit: get rid of pythonEnv
-Date: Sun, 07 Jul 2024 11:28:48 +0000
-Message-ID: <325236.patch.d94ccbdd12ed@nixpkgs.nixlore.dev>
-In-Reply-To: <325236@nixpkgs.nixlore.dev>
-References: <325236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] blockbench: 4.10.2 -> 4.10.4
+Date: Sun, 07 Jul 2024 11:30:27 +0000
+Message-ID: <325237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325236/commits/d94ccbdd12ed948ec8adbd4a1826683f0d30e745
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325237
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems a little odd to first generate an interpreter pointing to an
-environment and then building a package from it. This commit alters the
-build process so that
+## Description of changes
 
-* dependencies are listed explicitly as in any normal python build.
-* a PYTHONPATH is then generated out of all dependencies and $out. This
-  is injected into the package's entrypoint, the `audit.bash`.
+https://github.com/JannisX11/blockbench/releases/tag/v4.10.3
+https://github.com/JannisX11/blockbench/releases/tag/v4.10.4
+
+Other than updating the version and hashes, I changed `convert` to `magick convert` to get rid of some deprecation warnings.
+
+I also did a small reformat with nixfmt, since the last two PRs that affected this file forgot to do so.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../pass/extensions/audit/default.nix         | 29 +++++++++----------
- .../security/pass/extensions/default.nix      |  6 ++--
- 2 files changed, 15 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/tools/security/pass/extensions/audit/default.nix b/pkgs/tools/security/pass/extensions/audit/default.nix
-index c8e24356797d..d3f196a20563 100644
---- a/pkgs/tools/security/pass/extensions/audit/default.nix
-+++ b/pkgs/tools/security/pass/extensions/audit/default.nix
-@@ -3,19 +3,11 @@
-   stdenv,
-   pass,
-   fetchFromGitHub,
--  pythonPackages,
-+  python3,
-   gnupg,
- }:
- 
--let
--  pythonEnv = pythonPackages.python.withPackages (p: [
--    p.requests
--    p.setuptools
--    p.zxcvbn
--  ]);
--
--in
--pythonPackages.buildPythonApplication rec {
-+python3.pkgs.buildPythonApplication rec {
-   pname = "pass-audit";
-   version = "1.2";
-   pyproject = true;
-@@ -34,7 +26,7 @@ pythonPackages.buildPythonApplication rec {
- 
-   postPatch = ''
-     substituteInPlace audit.bash \
--      --replace-fail 'python3' "${pythonEnv.interpreter}"
-+      --replace-fail python3 "${lib.getExe python3}"
-     rm Makefile
-     patchShebangs audit.bash
-   '';
-@@ -44,26 +36,31 @@ pythonPackages.buildPythonApplication rec {
-     "man"
-   ];
- 
--  build-system = with pythonPackages; [ setuptools ];
--  dependencies = [ pythonEnv ];
-+  build-system = with python3.pkgs; [ setuptools ];
-+  dependencies = with python3.pkgs; [
-+    requests
-+    setuptools
-+    zxcvbn
-+  ];
- 
-   # Tests freeze on darwin with: pass-audit-1.1 (checkPhase): EOFError
-   doCheck = !stdenv.isDarwin;
-   nativeCheckInputs = [
--    pythonPackages.green
-+    python3.pkgs.green
-     pass
-     gnupg
-   ];
-   checkPhase = ''
--    ${pythonEnv.interpreter} -m green -q
-+    python3 -m green -q
-   '';
- 
-   postInstall = ''
-     mkdir -p $out/lib/password-store/extensions
-     install -m777 audit.bash $out/lib/password-store/extensions/audit.bash
-     cp -r share $out/
-+    buildPythonPath "$out $dependencies"
-     wrapProgram $out/lib/password-store/extensions/audit.bash \
--      --prefix PYTHONPATH : "$out/${pythonEnv.sitePackages}" \
-+      --prefix PYTHONPATH : "$PYTHONPATH" \
-       --run "export COMMAND"
-   '';
- 
-diff --git a/pkgs/tools/security/pass/extensions/default.nix b/pkgs/tools/security/pass/extensions/default.nix
-index b9c45a1096d3..dfb5dfa35bd0 100644
---- a/pkgs/tools/security/pass/extensions/default.nix
-+++ b/pkgs/tools/security/pass/extensions/default.nix
-@@ -1,13 +1,11 @@
- { pkgs, ... }:
- 
- let
--  inherit (pkgs) callPackage python3Packages;
-+  inherit (pkgs) callPackage;
- in
- 
- {
--  pass-audit = callPackage ./audit {
--    pythonPackages = python3Packages;
--  };
-+  pass-audit = callPackage ./audit {};
-   pass-checkup = callPackage ./checkup.nix {};
-   pass-import = callPackage ./import.nix {};
-   pass-otp = callPackage ./otp.nix {};
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325237
+base-commit: b9d0607ec182f6e20882af96b4062e0ca30a5c96

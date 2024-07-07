@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.sphinx-autoapi: 3.1.1 -> 3.1.2
-Date: Sun, 07 Jul 2024 01:39:53 +0000
-Message-ID: <325155.patch.4435d6b904fe@nixpkgs.nixlore.dev>
-In-Reply-To: <325155@nixpkgs.nixlore.dev>
-References: <325155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] restic: 0.16.4 -> 0.16.5
+Date: Sun, 07 Jul 2024 01:50:22 +0000
+Message-ID: <325156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325155/commits/4435d6b904fe993dceeac3051087f1ebdcd146c8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325156
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sphinx-autoapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #323910.
 
-diff --git a/pkgs/development/python-modules/sphinx-autoapi/default.nix b/pkgs/development/python-modules/sphinx-autoapi/default.nix
-index 1a25fef81c24..6dba44b5cace 100644
---- a/pkgs/development/python-modules/sphinx-autoapi/default.nix
-+++ b/pkgs/development/python-modules/sphinx-autoapi/default.nix
-@@ -22,7 +22,7 @@
- 
- buildPythonPackage rec {
-   pname = "sphinx-autoapi";
--  version = "3.1.1";
-+  version = "3.1.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "sphinx_autoapi";
-     inherit version;
--    hash = "sha256-tfbjxhzYbAzbfud6nVgMD9EWcmxbKc3LHx1fMKW8ob0=";
-+    hash = "sha256-+l6xiPZ6454ZsufSUnx10GTg8Lmsf3ejVY7CbMtzHCY=";
-   };
- 
-   build-system = [ setuptools ];
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325156
+base-commit: 550ac3e955c30fe96dd8b2223e37e0f5d225c927

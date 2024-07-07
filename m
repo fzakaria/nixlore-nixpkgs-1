@@ -1,27 +1,15 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] flaresolverr: init at 3.3.21 + nixos/flaresolverr: initial commit
-Date: Sun, 07 Jul 2024 12:45:51 +0000
-Message-ID: <324894.rc1667686759@nixpkgs.nixlore.dev>
-In-Reply-To: <324894.patch.c9c14f86dbd8@nixpkgs.nixlore.dev>
-References: <324894@nixpkgs.nixlore.dev> <324894.patch.c9c14f86dbd8@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jul 2024 12:46:42 +0000
+Message-ID: <324894.r2161852068@nixpkgs.nixlore.dev>
+In-Reply-To: <324894@nixpkgs.nixlore.dev>
+References: <324894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324894#discussion_r1667686759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324894#pullrequestreview-2161852068
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/flaresolverr.nix b/nixos/tests/flaresolverr.nix
-> @@ -0,0 +1,19 @@
-> [...]
-> +      {
-> +        services.flaresolverr.enable = true;
-> +      };
-> +
-> +    testScript = ''
-> +      machine.wait_for_unit("flaresolverr.service")
-> +      machine.wait_for_open_port(8191)
-> +      machine.succeed("curl --fail http://localhost:8191/")
-
-see comment above about configurable port
+i left a review on the nixos module - i hope you find the comments useful

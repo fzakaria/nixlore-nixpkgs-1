@@ -1,34 +1,34 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "PoweredByPie" <poweredbypie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] toml11: Support windows
-Date: Sun, 07 Jul 2024 05:23:44 +0000
-Message-ID: <325180.patch.1ea8a3737907@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] Resolve _all_ Windows DLL dependencies
+Date: Sun, 07 Jul 2024 05:23:45 +0000
+Message-ID: <325180.patch.d96f9b6bdc33@nixpkgs.nixlore.dev>
 In-Reply-To: <325180@nixpkgs.nixlore.dev>
 References: <325180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325180/commits/1ea8a37379072ef739d1152ada693488dbaf971a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325180/commits/d96f9b6bdc3377ed52cad28dfd00c5f45513a1ee
 X-GitHub-Login: goproslowyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For nix
+The current DLL linker only links direct dependencies of the derivation. Indirect dependencies are sometimes missed.
 
-https://www.github.com/NixOS/nix/commit/b87e048b3baeafd7c4d612674e6b02b9202d8272
+(cherry picked from commit e72b347c1de252faa7a59b0f72f6997d9b992350)
 ---
- pkgs/development/libraries/toml11/default.nix | 2 +-
+ pkgs/build-support/setup-hooks/win-dll-link.sh | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/toml11/default.nix b/pkgs/development/libraries/toml11/default.nix
-index 641b72aa1e8c..2747dd4ee399 100644
---- a/pkgs/development/libraries/toml11/default.nix
-+++ b/pkgs/development/libraries/toml11/default.nix
-@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
-     license = licenses.mit;
-     maintainers = with maintainers; [ AndersonTorres ];
--    platforms = platforms.unix;
-+    platforms = platforms.unix ++ platforms.windows;
-   };
- })
- # TODO [ AndersonTorres ]: tests
+diff --git a/pkgs/build-support/setup-hooks/win-dll-link.sh b/pkgs/build-support/setup-hooks/win-dll-link.sh
+index 14594bcba937..2c63dbfb217c 100644
+--- a/pkgs/build-support/setup-hooks/win-dll-link.sh
++++ b/pkgs/build-support/setup-hooks/win-dll-link.sh
+@@ -68,7 +68,7 @@ linkDLLsInfolder() {
+             markFileAsDone "$file"
+             if [ ! -e "./$file" ]; then
+                 local pathsFound
+-                readarray -d '' pathsFound < <(find "${searchPaths[@]}" -name "$file" -type f -print0)
++                readarray -d '' pathsFound < <(find -L "${searchPaths[@]}" -name "$file" -type f -print0)
+                 if [ ${#pathsFound[@]} -eq 0 ]; then continue; fi
+                 local dllPath
+                 dllPath="${pathsFound[0]}"

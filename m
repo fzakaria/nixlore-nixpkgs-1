@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "L1Z3" <L1Z3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsclite: 2.1.0 -> 2.2.3
-Date: Sun, 07 Jul 2024 17:21:44 +0000
-Message-ID: <309256.r2161895947@nixpkgs.nixlore.dev>
-In-Reply-To: <309256@nixpkgs.nixlore.dev>
-References: <309256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] olympus{,-unwrapped}: init at 25.04.20.01
+Date: Sun, 07 Jul 2024 18:08:37 +0000
+Message-ID: <309327.c2212526761@nixpkgs.nixlore.dev>
+In-Reply-To: <309327@nixpkgs.nixlore.dev>
+References: <309327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309256#pullrequestreview-2161895947
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309327#issuecomment-2212526761
+X-GitHub-Login: L1Z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't build on aarch64-darwin, needs manual intervention.
+Works great now, thanks!

@@ -1,91 +1,50 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312.tensorflow: remove distutils
-Date: Sun, 07 Jul 2024 13:21:42 +0000
-Message-ID: <325224.c2212449095@nixpkgs.nixlore.dev>
-In-Reply-To: <325224@nixpkgs.nixlore.dev>
-References: <325224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgs/by-name: document toplevel argument restrictions
+Date: Sun, 07 Jul 2024 13:23:44 +0000
+Message-ID: <325262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325224#issuecomment-2212449095
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325262
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325224` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+We've been bitten by this at least twice, let's make sure to write it down.
 
-  16 packages marked as broken and skipped:
+ - https://github.com/NixOS/nixpkgs/pull/325242
+ - https://github.com/NixOS/nixpkgs/issues/310373#issuecomment-2210118825
 
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.distrax
-- python312Packages.distrax.dist
-- python312Packages.elegy
-- python312Packages.elegy.dist
-- python312Packages.n3fit
-- python312Packages.n3fit.dist
-- python312Packages.rlax
-- python312Packages.rlax.dist
-- python312Packages.tf2onnx
-- python312Packages.tf2onnx.dist
-- python312Packages.treex
-- python312Packages.treex.dist
-- python312Packages.trfl
-- python312Packages.trfl.dist
+## Things done
 
-  54 packages failed to build:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- frigate
-- gpt2tc
-- python312Packages.baselines
-- python312Packages.baselines.dist
-- python312Packages.cleanlab
-- python312Packages.cleanlab.dist
-- python312Packages.dm-haiku
-- python312Packages.dm-haiku.dist
-- python312Packages.edward
-- python312Packages.edward.dist
-- python312Packages.flax
-- python312Packages.flax.dist
-- python312Packages.gpt-2-simple
-- python312Packages.gpt-2-simple.dist
-- python312Packages.imgcat
-- python312Packages.imgcat.dist
-- python312Packages.islpy
-- python312Packages.islpy.dist
-- python312Packages.keras
-- python312Packages.keras.dist
-- python312Packages.loopy
-- python312Packages.loopy.dist
-- python312Packages.nanobind
-- python312Packages.nanobind.dist
-- python312Packages.objax
-- python312Packages.objax.dist
-- python312Packages.pot
-- python312Packages.pot.dist
-- python312Packages.pymc
-- python312Packages.pymc.dist
-- python312Packages.pyopencl
-- python312Packages.pyopencl.dist
-- python312Packages.pytensor
-- python312Packages.pytensor.dist
-- python312Packages.reikna
-- python312Packages.reikna.dist
-- python312Packages.sasmodels
-- python312Packages.sasmodels.dist
-- python312Packages.tensorflow (python312Packages.tensorflow-build ,python312Packages.tensorflowWithoutCuda)
-- python312Packages.tensorflow.dist (python312Packages.tensorflow-build.dist ,python312Packages.tensorflowWithoutCuda.dist)
-- python312Packages.tensorflow-probability
-- python312Packages.tensorflow-probability.dist
-- python312Packages.tensorflowWithCuda
-- python312Packages.tensorflowWithCuda.dist
-- python312Packages.tf-keras
-- python312Packages.tf-keras.dist
-- python312Packages.tflearn
-- python312Packages.tflearn.dist
-- python312Packages.vqgan-jax
-- python312Packages.vqgan-jax.dist
-- witnessme
-- witnessme.dist
-- wyoming-openwakeword
-- wyoming-openwakeword.dist
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325262
+base-commit: c9758a6e16fefd03a69c467c85613cb6d36df326

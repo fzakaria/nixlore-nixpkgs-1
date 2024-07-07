@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nzbhydra2: 4.7.6 -> 7.2.3, add maintainer
-Date: Sun, 07 Jul 2024 20:00:06 +0000
-Message-ID: <325062.merged.1720382406@nixpkgs.nixlore.dev>
-In-Reply-To: <325062@nixpkgs.nixlore.dev>
-References: <325062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: pin python311
+Date: Sun, 07 Jul 2024 20:02:29 +0000
+Message-ID: <325207.c2212554204@nixpkgs.nixlore.dev>
+In-Reply-To: <325207@nixpkgs.nixlore.dev>
+References: <325207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325062
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325207#issuecomment-2212554204
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9ada94572253396bdf5cf62c8c284964e0edbe3.
+@devusb https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md#changing-implicit-attribute-defaults
+
+@Aleksanaa https://github.com/NixOS/nixpkgs/pull/324786

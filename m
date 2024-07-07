@@ -1,36 +1,249 @@
-From: "maralorn" <mail@maralorn.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell-language-server: Decrease set of packages to check ABI mismatches for
-Date: Sun, 07 Jul 2024 11:38:31 +0000
-Message-ID: <325239.patch.4db6ab8aa6c5@nixpkgs.nixlore.dev>
-In-Reply-To: <325239@nixpkgs.nixlore.dev>
-References: <325239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312.tensorflow: remove distutils
+Date: Sun, 07 Jul 2024 11:41:23 +0000
+Message-ID: <325224.c2212419729@nixpkgs.nixlore.dev>
+In-Reply-To: <325224@nixpkgs.nixlore.dev>
+References: <325224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325239/commits/4db6ab8aa6c526068b4f8a76b1aa328428e5f957
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325224#issuecomment-2212419729
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inspired by: https://github.com/haskell/haskell-language-server/pull/3214#discussion_r979524591
+Result of `nixpkgs-review pr 325224` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-It should be enough to check only for ghc and template-haskell
+  231 packages marked as broken and skipped:
 
-Fixes #321569
----
- pkgs/development/haskell-modules/configuration-nix.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 6767fe1f3482..90fcf001b0ac 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -62,7 +62,7 @@ self: super: builtins.intersectAttrs super {
-     # This prevents linking issues when running TH splices.
-     postInstall = ''
-       mv "$out/bin/haskell-language-server" "$out/bin/.haskell-language-server-${self.ghc.version}-unwrapped"
--      BOOT_PKGS=`ghc-pkg-${self.ghc.version} --global list --simple-output`
-+      BOOT_PKGS="ghc-${self.ghc.version} template-haskell-$(ghc-pkg-${self.ghc.version} --global --simple-output field template-haskell version)"
-       ${pkgs.buildPackages.gnused}/bin/sed \
-         -e "s!@@EXE_DIR@@!$out/bin!" \
-         -e "s/@@EXE_NAME@@/.haskell-language-server-${self.ghc.version}-unwrapped/" \
+- frigate
+- libtensorflow
+- libtensorflow.python
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.baselines
+- python311Packages.baselines.dist
+- python311Packages.cleanlab
+- python311Packages.cleanlab.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.distrax
+- python311Packages.distrax.dist
+- python311Packages.dm-haiku
+- python311Packages.dm-haiku.dist
+- python311Packages.edward
+- python311Packages.edward.dist
+- python311Packages.elegy
+- python311Packages.elegy.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.flax
+- python311Packages.flax.dist
+- python311Packages.gpt-2-simple
+- python311Packages.gpt-2-simple.dist
+- python311Packages.imgcat
+- python311Packages.imgcat.dist
+- python311Packages.islpy
+- python311Packages.islpy.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.keras
+- python311Packages.keras.dist
+- python311Packages.llama-index
+- python311Packages.llama-index-agent-openai
+- python311Packages.llama-index-agent-openai.dist
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-cli.dist
+- python311Packages.llama-index-core
+- python311Packages.llama-index-core.dist
+- python311Packages.llama-index-embeddings-gemini
+- python311Packages.llama-index-embeddings-gemini.dist
+- python311Packages.llama-index-embeddings-google
+- python311Packages.llama-index-embeddings-google.dist
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-huggingface.dist
+- python311Packages.llama-index-embeddings-ollama
+- python311Packages.llama-index-embeddings-ollama.dist
+- python311Packages.llama-index-embeddings-openai
+- python311Packages.llama-index-embeddings-openai.dist
+- python311Packages.llama-index-graph-stores-nebula
+- python311Packages.llama-index-graph-stores-nebula.dist
+- python311Packages.llama-index-graph-stores-neo4j
+- python311Packages.llama-index-graph-stores-neo4j.dist
+- python311Packages.llama-index-graph-stores-neptune
+- python311Packages.llama-index-graph-stores-neptune.dist
+- python311Packages.llama-index-indices-managed-llama-cloud
+- python311Packages.llama-index-indices-managed-llama-cloud.dist
+- python311Packages.llama-index-legacy
+- python311Packages.llama-index-legacy.dist
+- python311Packages.llama-index-llms-ollama
+- python311Packages.llama-index-llms-ollama.dist
+- python311Packages.llama-index-llms-openai
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-llms-openai-like.dist
+- python311Packages.llama-index-llms-openai.dist
+- python311Packages.llama-index-multi-modal-llms-openai
+- python311Packages.llama-index-multi-modal-llms-openai.dist
+- python311Packages.llama-index-program-openai
+- python311Packages.llama-index-program-openai.dist
+- python311Packages.llama-index-question-gen-openai
+- python311Packages.llama-index-question-gen-openai.dist
+- python311Packages.llama-index-readers-database
+- python311Packages.llama-index-readers-database.dist
+- python311Packages.llama-index-readers-file
+- python311Packages.llama-index-readers-file.dist
+- python311Packages.llama-index-readers-json
+- python311Packages.llama-index-readers-json.dist
+- python311Packages.llama-index-readers-llama-parse
+- python311Packages.llama-index-readers-llama-parse.dist
+- python311Packages.llama-index-readers-s3
+- python311Packages.llama-index-readers-s3.dist
+- python311Packages.llama-index-readers-twitter
+- python311Packages.llama-index-readers-twitter.dist
+- python311Packages.llama-index-readers-txtai
+- python311Packages.llama-index-readers-txtai.dist
+- python311Packages.llama-index-readers-weather
+- python311Packages.llama-index-readers-weather.dist
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-chroma.dist
+- python311Packages.llama-index-vector-stores-google
+- python311Packages.llama-index-vector-stores-google.dist
+- python311Packages.llama-index-vector-stores-postgres
+- python311Packages.llama-index-vector-stores-postgres.dist
+- python311Packages.llama-index-vector-stores-qdrant
+- python311Packages.llama-index-vector-stores-qdrant.dist
+- python311Packages.llama-index.dist
+- python311Packages.llama-parse
+- python311Packages.llama-parse.dist
+- python311Packages.loopy
+- python311Packages.loopy.dist
+- python311Packages.mhcflurry
+- python311Packages.mhcflurry.dist
+- python311Packages.n3fit
+- python311Packages.n3fit.dist
+- python311Packages.nanobind
+- python311Packages.nanobind.dist
+- python311Packages.objax
+- python311Packages.objax.dist
+- python311Packages.pot
+- python311Packages.pot.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python311Packages.pyopencl
+- python311Packages.pyopencl.dist
+- python311Packages.pytensor
+- python311Packages.pytensor.dist
+- python311Packages.reikna
+- python311Packages.reikna.dist
+- python311Packages.rlax
+- python311Packages.rlax.dist
+- python311Packages.sasmodels
+- python311Packages.sasmodels.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.spacy
+- python311Packages.spacy-loggers
+- python311Packages.spacy-loggers.dist
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.tensorflow
+- python311Packages.tensorflow-build
+- python311Packages.tensorflow-build.dist
+- python311Packages.tensorflow-probability
+- python311Packages.tensorflow-probability.dist
+- python311Packages.tensorflow.dist
+- python311Packages.tensorflowWithoutCuda
+- python311Packages.tensorflowWithoutCuda.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python311Packages.tf-keras
+- python311Packages.tf-keras.dist
+- python311Packages.tf2onnx
+- python311Packages.tf2onnx.dist
+- python311Packages.tflearn
+- python311Packages.tflearn.dist
+- python311Packages.treex
+- python311Packages.treex.dist
+- python311Packages.trfl
+- python311Packages.trfl.dist
+- python311Packages.vqgan-jax
+- python311Packages.vqgan-jax.dist
+- python311Packages.wandb
+- python311Packages.wandb.dist
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.baselines
+- python312Packages.baselines.dist
+- python312Packages.cleanlab
+- python312Packages.cleanlab.dist
+- python312Packages.distrax
+- python312Packages.distrax.dist
+- python312Packages.dm-haiku
+- python312Packages.dm-haiku.dist
+- python312Packages.edward
+- python312Packages.edward.dist
+- python312Packages.elegy
+- python312Packages.elegy.dist
+- python312Packages.flax
+- python312Packages.flax.dist
+- python312Packages.gpt-2-simple
+- python312Packages.gpt-2-simple.dist
+- python312Packages.imgcat
+- python312Packages.imgcat.dist
+- python312Packages.islpy
+- python312Packages.islpy.dist
+- python312Packages.keras
+- python312Packages.keras.dist
+- python312Packages.loopy
+- python312Packages.loopy.dist
+- python312Packages.n3fit
+- python312Packages.n3fit.dist
+- python312Packages.nanobind
+- python312Packages.nanobind.dist
+- python312Packages.objax
+- python312Packages.objax.dist
+- python312Packages.pot
+- python312Packages.pot.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.pyopencl
+- python312Packages.pyopencl.dist
+- python312Packages.pytensor
+- python312Packages.pytensor.dist
+- python312Packages.reikna
+- python312Packages.reikna.dist
+- python312Packages.rlax
+- python312Packages.rlax.dist
+- python312Packages.sasmodels
+- python312Packages.sasmodels.dist
+- python312Packages.tensorflow
+- python312Packages.tensorflow-build
+- python312Packages.tensorflow-build.dist
+- python312Packages.tensorflow-probability
+- python312Packages.tensorflow-probability.dist
+- python312Packages.tensorflow.dist
+- python312Packages.tensorflowWithoutCuda
+- python312Packages.tensorflowWithoutCuda.dist
+- python312Packages.tf-keras
+- python312Packages.tf-keras.dist
+- python312Packages.tf2onnx
+- python312Packages.tf2onnx.dist
+- python312Packages.tflearn
+- python312Packages.tflearn.dist
+- python312Packages.treex
+- python312Packages.treex.dist
+- python312Packages.trfl
+- python312Packages.trfl.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- witnessme
+- witnessme.dist
+- wyoming-openwakeword
+- wyoming-openwakeword.dist

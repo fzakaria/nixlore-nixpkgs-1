@@ -1,37 +1,21 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.pygsl: fix build with gsl 2.8
-Date: Sun, 07 Jul 2024 22:29:51 +0000
-Message-ID: <325363.patch.5bc5f138bf15@nixpkgs.nixlore.dev>
-In-Reply-To: <325363@nixpkgs.nixlore.dev>
-References: <325363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veilid: 0.3.2 -> 0.3.3
+Date: Sun, 07 Jul 2024 22:30:08 +0000
+Message-ID: <325329.c2212597528@nixpkgs.nixlore.dev>
+In-Reply-To: <325329@nixpkgs.nixlore.dev>
+References: <325329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325363/commits/5bc5f138bf15050eebabf80b6fa93178d47c3c69
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325329#issuecomment-2212597528
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pygsl/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Result of `nixpkgs-review pr 325329` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pygsl/default.nix b/pkgs/development/python-modules/pygsl/default.nix
-index c8e247f7d2d9..7726badc8197 100644
---- a/pkgs/development/python-modules/pygsl/default.nix
-+++ b/pkgs/development/python-modules/pygsl/default.nix
-@@ -20,6 +20,14 @@ buildPythonPackage rec {
-     hash = "sha256-7agGgfDUgY6mRry7d38vGGNLJC4dFUniy2M/cnejDDs=";
-   };
- 
-+  # error: no member named 'n' in 'gsl_bspline_workspace'
-+  postPatch = lib.optionalString (lib.versionAtLeast gsl.version "2.8") ''
-+    substituteInPlace src/bspline/bspline.ic \
-+      --replace-fail "self->w->n" "self->w->ncontrol"
-+    substituteInPlace swig_src/bspline_wrap.c \
-+      --replace-fail "self->w->n;" "self->w->ncontrol;"
-+  '';
-+
-   nativeBuildInputs = [
-     gsl.dev
-     swig
+  3 packages built:
+
+- veilid
+- veilid.dev
+- veilid.lib

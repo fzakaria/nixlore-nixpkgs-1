@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kiike" <kiike@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.cpe: init at 1.2.1
-Date: Sun, 07 Jul 2024 13:19:49 +0000
-Message-ID: <324744.merged.1720358389@nixpkgs.nixlore.dev>
-In-Reply-To: <324744@nixpkgs.nixlore.dev>
-References: <324744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basedpyright: fix docstubs linking target and add minor refactor WIP
+Date: Sun, 07 Jul 2024 13:25:08 +0000
+Message-ID: <324592.c2212450086@nixpkgs.nixlore.dev>
+In-Reply-To: <324592@nixpkgs.nixlore.dev>
+References: <324592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324744
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324592#issuecomment-2212450086
+X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75d3eee9c77af17a10b104e32db831e2f25b10be.
+Good. I've requested reviews so that we can get this merged sooner if it works properly for everybody.

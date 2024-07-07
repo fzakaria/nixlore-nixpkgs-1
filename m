@@ -1,15 +1,19 @@
-From: "kiike" <kiike@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basedpyright: fix docstubs linking target and add minor refactor WIP
-Date: Sun, 07 Jul 2024 13:25:08 +0000
-Message-ID: <324592.c2212450086@nixpkgs.nixlore.dev>
-In-Reply-To: <324592@nixpkgs.nixlore.dev>
-References: <324592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdman: 2022.07.30 -> 2024.07.05
+Date: Sun, 07 Jul 2024 13:25:24 +0000
+Message-ID: <325028.r2161860577@nixpkgs.nixlore.dev>
+In-Reply-To: <325028@nixpkgs.nixlore.dev>
+References: <325028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324592#issuecomment-2212450086
-X-GitHub-Login: kiike
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325028#pullrequestreview-2161860577
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good. I've requested reviews so that we can get this merged sooner if it works properly for everybody.
+Approved.
+
+`man /nix/store/0mv7zh9fkkjpjinnjmyhlvi3bhnkp70n-stdman-2024.07.05/share/man/man3/deductionguidesforstd::array.3.gz` looks fine.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

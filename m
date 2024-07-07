@@ -1,28 +1,27 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/miniflux: vendor & use upstream systemd service
-Date: Sun, 07 Jul 2024 18:08:36 +0000
-Message-ID: <325037.c2212526759@nixpkgs.nixlore.dev>
-In-Reply-To: <325037@nixpkgs.nixlore.dev>
-References: <325037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] algia: init at 0.0.74
+Date: Sun, 07 Jul 2024 18:10:41 +0000
+Message-ID: <324971.rc1667740318@nixpkgs.nixlore.dev>
+In-Reply-To: <324971.rc1667700592@nixpkgs.nixlore.dev>
+References: <324971@nixpkgs.nixlore.dev> <324971.rc1667700592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325037#issuecomment-2212526759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324971#discussion_r1667740318
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for sure
+> diff --git a/pkgs/by-name/al/algia/package.nix b/pkgs/by-name/al/algia/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  vendorHash = "sha256-fko9WC/Rh5fmoypqBuFKiuIuIJYMbKV+1uQKf5tFil0=";
+> +
+> +  meta = with lib; {
+> +    description = "A cli application for nostr";
+> +    homepage = "https://github.com/mattn/algia";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ haruki7049 ];
+> +    platforms = [ "x86_64-linux" ];
 
-as a quick example to override `ExecStart` in nix: 
-
-```
-serviceConfig = {
-  ExecStart = [
-    ""
-    "${cfg.package}/bin/... etc...";
-  ];
-};
-```
-
-this follows `systemd` rules to erase the impact of a previously set value... [arch wiki](https://wiki.archlinux.org/title/systemd#Examples) writes a bit about this but upstream has more specific details
+yeah, `buildGoModule` already sets this 👍

@@ -1,35 +1,45 @@
-From: "installer" <installer@gmail.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] linuxKernel.kernels.linux_lqx: 6.9.5-lqx1 -> 6.9.7-lqx1
-Date: Sun, 07 Jul 2024 05:24:15 +0000
-Message-ID: <325180.patch.918656f33173@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] libndp: apply patch for CVE-2024-5564
+Date: Sun, 07 Jul 2024 05:24:16 +0000
+Message-ID: <325180.patch.6526143670da@nixpkgs.nixlore.dev>
 In-Reply-To: <325180@nixpkgs.nixlore.dev>
 References: <325180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325180/commits/918656f33173b900122e5dd0bbeaa3df590da4cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325180/commits/6526143670da54f4c141a3da65b97684d14a2416
 X-GitHub-Login: goproslowyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b8f40d0a271edf1aff395607721eb94bddbc1b4a)
+(cherry picked from commit e546e8ff516328a6500b68a7ebb72882f8ff4df7)
 ---
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libndp/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index 0908903e6f17..368b61c3f7e5 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -11,9 +11,9 @@ let
+diff --git a/pkgs/development/libraries/libndp/default.nix b/pkgs/development/libraries/libndp/default.nix
+index 436045da89fb..953b1101e709 100644
+--- a/pkgs/development/libraries/libndp/default.nix
++++ b/pkgs/development/libraries/libndp/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, autoreconfHook }:
++{ lib, stdenv, fetchurl, fetchpatch, autoreconfHook }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libndp";
+@@ -9,6 +9,15 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-iP+2buLrUn8Ub1wC9cy8OLqX0rDVfrRr+6SIghqwwCs=";
    };
-   # ./update-zen.py lqx
-   lqxVariant = {
--    version = "6.9.5"; #lqx
-+    version = "6.9.7"; #lqx
-     suffix = "lqx1"; #lqx
--    sha256 = "0r3pgjfyza3vkvp7kw1s7sn1gf4hxq6r6qs5wvv76gmff7s399yz"; #lqx
-+    sha256 = "09z48hnjw0qfvn3b7gm9gs7ixki590wcgy7pm0cw2y41c67f725y"; #lqx
-     isLqx = true;
-   };
-   zenKernelsFor = { version, suffix, sha256, isLqx }: buildLinux (args // {
+ 
++  patches = [
++    (fetchpatch {
++      # https://github.com/jpirko/libndp/issues/26
++      name = "CVE-2024-5564.patch";
++      url = "https://github.com/jpirko/libndp/commit/05e4ba7b0d126eea4c04387dcf40596059ee24af.patch";
++      hash = "sha256-O7AHjCqic7iUfMbKYLGgBAU+wdR9/MDWxBWJw+CFn/c=";
++    })
++  ];
++
+   nativeBuildInputs = [ autoreconfHook ];
+ 
+   configureFlags = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [

@@ -1,36 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] youtube-dl: mark as vulnerable
-Date: Sun, 07 Jul 2024 23:03:18 +0000
-Message-ID: <325371.patch.9f82aef9b451@nixpkgs.nixlore.dev>
-In-Reply-To: <325371@nixpkgs.nixlore.dev>
-References: <325371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zola: 0.18 -> 0.19.1
+Date: Sun, 07 Jul 2024 23:04:03 +0000
+Message-ID: <325370.c2212606735@nixpkgs.nixlore.dev>
+In-Reply-To: <325370@nixpkgs.nixlore.dev>
+References: <325370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325371/commits/9f82aef9b451e6ca6488a332ed407b98caf38129
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325370#issuecomment-2212606735
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-YouTube-dl has beeun maintained since late 2021, and given the security
-issues we've seen with yt-dlp¹ it prudent to make sure nixpkgs moves
-away from it.
+>  rust 1.79 has already hit master.
 
-[1] https://github.com/yt-dlp/yt-dlp/security
----
- pkgs/tools/misc/youtube-dl/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
-index 77a6eceb8a2f..5f2becdadaff 100644
---- a/pkgs/tools/misc/youtube-dl/default.nix
-+++ b/pkgs/tools/misc/youtube-dl/default.nix
-@@ -92,5 +92,8 @@ buildPythonPackage rec {
-     maintainers = with maintainers; [ bluescreen303 fpletz ];
-     platforms = with platforms; linux ++ darwin;
-     mainProgram = "youtube-dl";
-+    knownVulnerabilities = [
-+      "youtube-dl is unmaintained, migrate to yt-dlp, if possible"
-+    ];
-   };
- }
+In mere two days??

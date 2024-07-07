@@ -1,17 +1,27 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Direnv support
-Date: Sun, 07 Jul 2024 13:51:11 +0000
-Message-ID: <322650.r2161865423@nixpkgs.nixlore.dev>
-In-Reply-To: <322650@nixpkgs.nixlore.dev>
-References: <322650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayneko: init at 0-unstable-2024-03-29
+Date: Sun, 07 Jul 2024 14:46:44 +0000
+Message-ID: <322642.rc1667709002@nixpkgs.nixlore.dev>
+In-Reply-To: <322642.rc1654963948@nixpkgs.nixlore.dev>
+References: <322642@nixpkgs.nixlore.dev> <322642.rc1654963948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322650#pullrequestreview-2161865423
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322642#discussion_r1667709002
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/wa/wayneko/package.nix b/pkgs/by-name/wa/wayneko/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    repo = "wayneko";
+> +    rev = "c1919dc3a7e610d30e4c06efaa5af85941f27d86";
+> +    hash = "sha256-2cbEcDK6WZPe4HvY1pxmZVyDAj617VP1l0Gn7uSlNaE=";
+> +  };
+> +
+> +  postPatch = ''
+> +    substituteInPlace Makefile \
+> +      --replace-warn -Werror ""
 
-Reviewed-by: Stunkymonkey <Stunkymonkey@users.noreply.github.com>
+Ping

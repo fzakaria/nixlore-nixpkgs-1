@@ -1,49 +1,66 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] blender: update to python3.12, fix build
-Date: Sun, 07 Jul 2024 15:51:25 +0000
-Message-ID: <325292@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] blender: fix build
+Date: Sun, 07 Jul 2024 15:51:26 +0000
+Message-ID: <325292.patch.46861969d7e5@nixpkgs.nixlore.dev>
+In-Reply-To: <325292@nixpkgs.nixlore.dev>
+References: <325292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325292/commits/46861969d7e56eb98451d8a270b160c7cbbb37ea
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+- fetch upstream patch
+- update to python3.12
 
-Fixes build by aligning python versions again
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
+ pkgs/applications/misc/blender/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325292
-base-commit: bedbc6e36edd7934df5e09612c245e5783084427
+diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+index 0033d3e1bd2a..3cbab926ecd5 100644
+--- a/pkgs/applications/misc/blender/default.nix
++++ b/pkgs/applications/misc/blender/default.nix
+@@ -19,6 +19,7 @@
+   darwin,
+   dbus,
+   embree,
++  fetchpatch,
+   fetchurl,
+   fetchzip,
+   ffmpeg,
+@@ -71,7 +72,7 @@
+   pkg-config,
+   potrace,
+   pugixml,
+-  python311Packages, # must use instead of python3.pkgs, see https://github.com/NixOS/nixpkgs/issues/211340
++  python3Packages, # must use instead of python3.pkgs, see https://github.com/NixOS/nixpkgs/issues/211340
+   rocmPackages, # comes with a significantly larger closure size
+   runCommand,
+   spaceNavSupport ? stdenv.isLinux,
+@@ -86,7 +87,6 @@
+ }:
+ 
+ let
+-  python3Packages = python311Packages;
+   python3 = python3Packages.python;
+   pyPkgsOpenusd = python3Packages.openusd.override { withOsl = false; };
+ 
+@@ -111,7 +111,13 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-T7s69k0/hN9ccQN0hFQibBiFwawu1Tc9DOoegOgsCEg=";
+   };
+ 
+-  patches = [ ./draco.patch ] ++ lib.optional stdenv.isDarwin ./darwin.patch;
++  patches = [
++    ./draco.patch
++    (fetchpatch {
++      url = "https://projects.blender.org/blender/blender/commit/ae35b5758791bebb21741f9b505b9fca347ae50e.patch";
++      hash = "sha256-xUi55+7aiwEjtjqOi8to1YxdPlsBUThCCkCa5T6LIQc=";
++    })
++    ] ++ lib.optional stdenv.isDarwin ./darwin.patch;
+ 
+   postPatch =
+     (

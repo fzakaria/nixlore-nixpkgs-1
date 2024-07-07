@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Renha" <Renha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.websocket-client: 1.7.0 -> 1.8.0
-Date: Sat, 06 Jul 2024 18:08:14 +0000
-Message-ID: <313802.closed.1720289294@nixpkgs.nixlore.dev>
-In-Reply-To: <313802@nixpkgs.nixlore.dev>
-References: <313802@nixpkgs.nixlore.dev>
+Subject: Re: sysinit-reactivation.target takes ages on `nixos rebuild`
+Date: Sun, 07 Jul 2024 00:42:53 +0000
+Message-ID: <313696.c2212071099@nixpkgs.nixlore.dev>
+In-Reply-To: <313696@nixpkgs.nixlore.dev>
+References: <313696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313802
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313696#issuecomment-2212071099
+X-GitHub-Login: Renha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+For me it started happening when I've switched my configuration to flakes, before adding basic flake.nix it was blazing fast

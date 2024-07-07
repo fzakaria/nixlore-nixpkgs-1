@@ -1,18 +1,19 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ceptre: move to by-name; add license field; cleanup; update to 0-unstable-2024-8-26
-Date: Sun, 07 Jul 2024 17:58:59 +0000
-Message-ID: <325113.c2212523781@nixpkgs.nixlore.dev>
-In-Reply-To: <325113@nixpkgs.nixlore.dev>
-References: <325113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pylyzer: 0.0.55 -> 0.0.56
+Date: Sun, 07 Jul 2024 18:00:24 +0000
+Message-ID: <325320.c2212524119@nixpkgs.nixlore.dev>
+In-Reply-To: <325320@nixpkgs.nixlore.dev>
+References: <325320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325113#issuecomment-2212523781
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325320#issuecomment-2212524119
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it possible that rev bumping of this can be automated via a `passthru.updateScript { }`? Would be great so that it doesn't require manual bumping, especially if its a simple drv
+Result of `nixpkgs-review pr 325320` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
+  1 package built:
 
-You mean to undo updating, let  the update bot handle it?
+- pylyzer

@@ -1,51 +1,138 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.torch-bin: gpuChecks -> tests.tester-<name>.gpuCheck
-Date: Sun, 07 Jul 2024 09:52:50 +0000
-Message-ID: <325222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.torch-bin: gpuChecks -> tests.tester-<name>.gpuCheck
+Date: Sun, 07 Jul 2024 09:52:51 +0000
+Message-ID: <325222.patch.3eff20150d8e@nixpkgs.nixlore.dev>
+In-Reply-To: <325222@nixpkgs.nixlore.dev>
+References: <325222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325222/commits/3eff20150d8ecf5b0e245887f946d4267d6511cd
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-As noted in https://github.com/NixOS/nixpkgs/pull/256230#issuecomment-2212344390 (CC @trofi), in the last moment refactor (https://github.com/NixOS/nixpkgs/pull/256230/commits/79a7186f1ce8d94b0c136a7cc7c3e2e31facc794) I moved the runtime checks around in `python3Packages.torch`, but I didn't update `python3Packages.torch-bin` which now causes evaluation errors.
-
-This change should remove eval errors and make for a slightly more coherent layout...
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/torch/bin.nix |  5 ++-
+ .../python-modules/torch/gpu-checks.nix       | 40 -------------------
+ .../python-modules/torch/mk-runtime-check.nix | 19 +++++++++
+ .../python-modules/torch/tests.nix            | 22 +++++++++-
+ 4 files changed, 43 insertions(+), 43 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/torch/gpu-checks.nix
+ create mode 100644 pkgs/development/python-modules/torch/mk-runtime-check.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325222
-base-commit: 517841072fbf8de9ac8f305c1340ce8fcf764a5f
+diff --git a/pkgs/development/python-modules/torch/bin.nix b/pkgs/development/python-modules/torch/bin.nix
+index e2899c081e08..ec6843deac98 100644
+--- a/pkgs/development/python-modules/torch/bin.nix
++++ b/pkgs/development/python-modules/torch/bin.nix
+@@ -121,7 +121,10 @@ buildPythonPackage {
+ 
+   pythonImportsCheck = [ "torch" ];
+ 
+-  passthru.gpuChecks.cudaAvailable = callPackage ./test-cuda.nix { torch = torch-bin; };
++  passthru.tests = callPackage ./tests.nix {
++    torchWithCuda = torch-bin;
++    torchWithRocm = torch-bin;
++  };
+ 
+   meta = {
+     description = "PyTorch: Tensors and Dynamic neural networks in Python with strong GPU acceleration";
+diff --git a/pkgs/development/python-modules/torch/gpu-checks.nix b/pkgs/development/python-modules/torch/gpu-checks.nix
+deleted file mode 100644
+index 55a4b45f7152..000000000000
+--- a/pkgs/development/python-modules/torch/gpu-checks.nix
++++ /dev/null
+@@ -1,40 +0,0 @@
+-{
+-  lib,
+-  torchWithCuda,
+-  torchWithRocm,
+-  callPackage,
+-}:
+-
+-let
+-  accelAvailable =
+-    {
+-      feature,
+-      versionAttr,
+-      torch,
+-      cudaPackages,
+-    }:
+-    cudaPackages.writeGpuTestPython
+-      {
+-        inherit feature;
+-        libraries = [ torch ];
+-        name = "${feature}Available";
+-      }
+-      ''
+-        import torch
+-        message = f"{torch.cuda.is_available()=} and {torch.version.${versionAttr}=}"
+-        assert torch.cuda.is_available() and torch.version.${versionAttr}, message
+-        print(message)
+-      '';
+-in
+-{
+-  tester-cudaAvailable = callPackage accelAvailable {
+-    feature = "cuda";
+-    versionAttr = "cuda";
+-    torch = torchWithCuda;
+-  };
+-  tester-rocmAvailable = callPackage accelAvailable {
+-    feature = "rocm";
+-    versionAttr = "hip";
+-    torch = torchWithRocm;
+-  };
+-}
+diff --git a/pkgs/development/python-modules/torch/mk-runtime-check.nix b/pkgs/development/python-modules/torch/mk-runtime-check.nix
+new file mode 100644
+index 000000000000..14560b06f87c
+--- /dev/null
++++ b/pkgs/development/python-modules/torch/mk-runtime-check.nix
+@@ -0,0 +1,19 @@
++{
++  cudaPackages,
++  feature,
++  torch,
++  versionAttr,
++}:
++
++cudaPackages.writeGpuTestPython
++  {
++    inherit feature;
++    libraries = [ torch ];
++    name = "${feature}Available";
++  }
++  ''
++    import torch
++    message = f"{torch.cuda.is_available()=} and {torch.version.${versionAttr}=}"
++    assert torch.cuda.is_available() and torch.version.${versionAttr}, message
++    print(message)
++  ''
+diff --git a/pkgs/development/python-modules/torch/tests.nix b/pkgs/development/python-modules/torch/tests.nix
+index 5a46d0886868..76b901cbcea9 100644
+--- a/pkgs/development/python-modules/torch/tests.nix
++++ b/pkgs/development/python-modules/torch/tests.nix
+@@ -1,3 +1,21 @@
+-{ callPackage }:
++{
++  callPackage,
++  torchWithCuda,
++  torchWithRocm,
++}:
+ 
+-callPackage ./gpu-checks.nix { }
++{
++  # To perform the runtime check use either
++  # `nix run .#python3Packages.torch.tests.tester-cudaAvailable` (outside the sandbox), or
++  # `nix build .#python3Packages.torch.tests.tester-cudaAvailable.gpuCheck` (in a relaxed sandbox)
++  tester-cudaAvailable = callPackage ./mk-runtime-check.nix {
++    feature = "cuda";
++    versionAttr = "cuda";
++    torch = torchWithCuda;
++  };
++  tester-rocmAvailable = callPackage ./mk-runtime-check.nix {
++    feature = "rocm";
++    versionAttr = "hip";
++    torch = torchWithRocm;
++  };
++}

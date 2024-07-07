@@ -1,23 +1,46 @@
-From: "scottbot95" <scottbot95@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Overlays have incorrect `stdenv.hostPlatform` starting in NixOS 24.05
-Date: Sun, 07 Jul 2024 18:11:03 +0000
-Message-ID: <325318.c2212527506@nixpkgs.nixlore.dev>
-In-Reply-To: <325318@nixpkgs.nixlore.dev>
-References: <325318@nixpkgs.nixlore.dev>
+Subject: Update request: pycrdt 0.8.24 (yanked) -> 0.8.31 or 0.9.0
+Date: Sun, 07 Jul 2024 18:12:01 +0000
+Message-ID: <325323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325318#issuecomment-2212527506
-X-GitHub-Login: scottbot95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325323
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm curious about your usecase
+pycrdt 0.8.24 (our current version on stable and unstable) has been yanked from pypi: https://pypi.org/project/pycrdt/#history
 
-This is in relation to the ethereum.nix project. Specific [this issue](https://github.com/nix-community/ethereum.nix/issues/528). Basically we want to create an overlay which contains all the packages from the ethereum.nix flake that match the system of the hostPlatform. Here is the current implementation (that works pre NixOS 24.05). If you have ideas for a better/more reliable approach I'd love to hear them.
+This is due to it being quite broken: https://github.com/jupyterlab/jupyter-collaboration/issues/308
 
-https://github.com/nix-community/ethereum.nix/blob/db24350ee84b877c6d07c252bea4562af95a828c/pkgs/default.nix#L8-L11
+So it and its dependent packages (pycrdt-websocket) need a bump and probably a backport on stable as well.
 
-> why would you pull system from prev instead of final?
+However, the latest release of jupyter-collaboration might not support 0.9.0 yet, but 0.8.31 is probably fine.
 
-Can you? When I tried to use `final` instead of `prev` in my repro steps, I always run into infinite recursion.
+---
+
+- Package name: python3Packages.pycrdt
+- Latest released version: 0.8.31 and 0.9.0
+- Current version on the unstable channel: 0.8.24 __yanked on pypi__
+- Current version on the stable/release channel: 0.8.24 __yanked on pypi__
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+---
+
+**Notify maintainers**
+Jupyter team: @GaetanLepage, @natsukium, @thomasjm 
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/325323

@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hello-cpp: init
-Date: Sun, 07 Jul 2024 14:12:34 +0000
-Message-ID: <324905.rc1667702940@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jul 2024 14:13:50 +0000
+Message-ID: <324905.rc1667703118@nixpkgs.nixlore.dev>
 In-Reply-To: <324905.rc1667701354@nixpkgs.nixlore.dev>
 References: <324905@nixpkgs.nixlore.dev> <324905.rc1667701354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324905#discussion_r1667702940
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324905#discussion_r1667703118
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  src = ./src;
 > +  nativeBuildInputs = [ cmake ninja ];
 
-Looks okay, except `A` should be removed from description
+Thanks for the quick iteration on this - I've got to go AFK now but will respond in a few hours or tomorrow if there are further comments.

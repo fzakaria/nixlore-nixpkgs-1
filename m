@@ -1,17 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zola: 0.18 -> 0.19.1
-Date: Sun, 07 Jul 2024 23:04:03 +0000
-Message-ID: <325370.c2212606735@nixpkgs.nixlore.dev>
-In-Reply-To: <325370@nixpkgs.nixlore.dev>
-References: <325370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [wip] create categories.nix
+Date: Sun, 07 Jul 2024 23:04:19 +0000
+Message-ID: <325357.rc1667784136@nixpkgs.nixlore.dev>
+In-Reply-To: <325357.rc1667768639@nixpkgs.nixlore.dev>
+References: <325357@nixpkgs.nixlore.dev> <325357.rc1667768639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325370#issuecomment-2212606735
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325357#discussion_r1667784136
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  rust 1.79 has already hit master.
+> diff --git a/maintainers/categories-set.nix b/maintainers/categories-set.nix
 
-In mere two days??
+but this is not about maintainers, it's about packages. other stuff in meta like licenses, source provenance, etc live in `lib/`

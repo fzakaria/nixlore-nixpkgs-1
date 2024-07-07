@@ -1,65 +1,67 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] emacsPackages.helm-words: use melpaBuild
-Date: Sun, 07 Jul 2024 04:03:11 +0000
-Message-ID: <325168.patch.676868e8122d@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] emacsPackages.idris2-mode: use melpaBuild
+Date: Sun, 07 Jul 2024 04:03:12 +0000
+Message-ID: <325168.patch.0b364f0988ff@nixpkgs.nixlore.dev>
 In-Reply-To: <325168@nixpkgs.nixlore.dev>
 References: <325168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325168/commits/676868e8122ded94acdd19c450edc1ba521e9d2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325168/commits/0b364f0988ff839d48fd8935eeb41c756b159f79
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual-packages/helm-words/default.nix    | 26 ++++++++++---------
- 1 file changed, 14 insertions(+), 12 deletions(-)
+ .../manual-packages/idris2-mode/default.nix   | 27 +++++++++----------
+ 1 file changed, 12 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/helm-words/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/helm-words/default.nix
-index eb16701f3856..8e99b427cb44 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/helm-words/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/helm-words/default.nix
-@@ -1,28 +1,30 @@
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/idris2-mode/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/idris2-mode/default.nix
+index 59dd35bc3442..5148daad1903 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/idris2-mode/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/idris2-mode/default.nix
+@@ -1,32 +1,29 @@
 -{ lib
 -, trivialBuild
 -, fetchFromGitHub
--, dictionary
 -, emacs
--, helm
+-, prop-menu
 +{
 +  lib,
-+  dictionary,
 +  fetchFromGitHub,
-+  helm,
 +  melpaBuild,
++  prop-menu,
  }:
  
 -trivialBuild rec {
-+melpaBuild {
-   pname = "helm-words";
-   version = "0-unstable-2019-03-12";
++melpaBuild rec {
+   pname = "idris2-mode";
+   version = "1.1";
  
    src = fetchFromGitHub {
-     owner = "emacsmirror";
+     owner = "idris-community";
 -    repo = pname;
-+    repo = "helm-words";
-     rev = "e6387ece1940a06695b9d910de3d90252efb8d29";
-     hash = "sha256-rh8YKDLZZCUE6JnnRnFyDDyUjK+35+M2dkawR/+qwNM=";
++    repo = "idris2-mode";
+     rev = version;
+     hash = "sha256-rTeVjkAw44Q35vjaERs4uoZRJ6XR3FKplEUCVPHhY7Q=";
    };
  
--  packageRequires = [ helm dictionary ];
+-  buildInputs = propagatedUserEnvPkgs;
+-
+-  propagatedUserEnvPkgs = [
 +  packageRequires = [
-+    dictionary
-+    helm
-+  ];
+     prop-menu
+   ];
  
 -  meta = with lib; {
 +  meta = {
-     homepage = "https://github.com/emacsmirror/helm-words";
-     description = "Helm extension for looking up words in dictionaries and thesauri";
--    license = licenses.gpl3Plus;
+     homepage = "https://github.com/idris-community/idris2-mode";
+-    description = "This is an emacs mode for editing Idris 2 code";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ wuyoli ];
 -    inherit (emacs.meta) platforms;
-+    license = lib.licenses.gpl3Plus;
++    description = "Emacs mode for editing Idris 2 code";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ wuyoli ];
    };
  }

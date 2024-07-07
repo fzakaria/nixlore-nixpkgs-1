@@ -1,49 +1,137 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] yapesdl: 0.71.2 -> 0.80.1
-Date: Sun, 07 Jul 2024 20:55:17 +0000
-Message-ID: <325350@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] yapesdl: migrate to by-name
+Date: Sun, 07 Jul 2024 20:55:18 +0000
+Message-ID: <325350.patch.f0fd0d645852@nixpkgs.nixlore.dev>
+In-Reply-To: <325350@nixpkgs.nixlore.dev>
+References: <325350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325350/commits/f0fd0d645852e718b825a6b9f257480b78f04e34
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-"Closes" https://github.com/NixOS/nixpkgs/pull/325310
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../emulators/yapesdl/default.nix             | 45 -------------------
+ pkgs/by-name/ya/yapesdl/package.nix           | 45 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 45 insertions(+), 47 deletions(-)
+ delete mode 100644 pkgs/applications/emulators/yapesdl/default.nix
+ create mode 100644 pkgs/by-name/ya/yapesdl/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325350
-base-commit: 5f736f2ef1a98b48613910290e95c618589a1ca7
+diff --git a/pkgs/applications/emulators/yapesdl/default.nix b/pkgs/applications/emulators/yapesdl/default.nix
+deleted file mode 100644
+index 652b2cff3488..000000000000
+--- a/pkgs/applications/emulators/yapesdl/default.nix
++++ /dev/null
+@@ -1,45 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, pkg-config
+-, SDL2
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "yapesdl";
+-  version = "0.71.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "calmopyrin";
+-    repo = "yapesdl";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-QGF3aS/YSzdGxHONKyA/iTewEVYsjBAsKARVMXkFV2k=";
+-  };
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    SDL2
+-  ];
+-
+-  makeFlags = [ "CC=${stdenv.cc.targetPrefix}c++" ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-    install -Dm755 yapesdl -t $out/bin/
+-    install -Dm755 README.SDL -t $out/share/doc/yapesdl/
+-    runHook postInstall
+-  '';
+-
+-  meta = {
+-    homepage = "http://yape.plus4.net/";
+-    description = "Multiplatform Commodore 64 and 264 family emulator";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [ AndersonTorres ];
+-    platforms = lib.platforms.unix;
+-    broken = stdenv.isDarwin;
+-    mainProgram = "yapesdl";
+-  };
+-})
+diff --git a/pkgs/by-name/ya/yapesdl/package.nix b/pkgs/by-name/ya/yapesdl/package.nix
+new file mode 100644
+index 000000000000..652b2cff3488
+--- /dev/null
++++ b/pkgs/by-name/ya/yapesdl/package.nix
+@@ -0,0 +1,45 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, pkg-config
++, SDL2
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "yapesdl";
++  version = "0.71.2";
++
++  src = fetchFromGitHub {
++    owner = "calmopyrin";
++    repo = "yapesdl";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-QGF3aS/YSzdGxHONKyA/iTewEVYsjBAsKARVMXkFV2k=";
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    SDL2
++  ];
++
++  makeFlags = [ "CC=${stdenv.cc.targetPrefix}c++" ];
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm755 yapesdl -t $out/bin/
++    install -Dm755 README.SDL -t $out/share/doc/yapesdl/
++    runHook postInstall
++  '';
++
++  meta = {
++    homepage = "http://yape.plus4.net/";
++    description = "Multiplatform Commodore 64 and 264 family emulator";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++    platforms = lib.platforms.unix;
++    broken = stdenv.isDarwin;
++    mainProgram = "yapesdl";
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 04d66f9cb0f6..b6637d448765 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2771,8 +2771,6 @@ with pkgs;
+ 
+   xcpc = callPackage ../applications/emulators/xcpc { };
+ 
+-  yapesdl = callPackage ../applications/emulators/yapesdl { };
+-
+   zsnes = pkgsi686Linux.callPackage ../applications/emulators/zsnes { };
+   zsnes2 = pkgsi686Linux.callPackage ../applications/emulators/zsnes/2.x.nix { };
+ 

@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.bokeh: 3.4.1 -> 3.4.2
-Date: Sun, 07 Jul 2024 00:01:58 +0000
-Message-ID: <322983.closed.1720310518@nixpkgs.nixlore.dev>
-In-Reply-To: <322983@nixpkgs.nixlore.dev>
-References: <322983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wrangler: init at 3.62.0
+Date: Sun, 07 Jul 2024 07:26:14 +0000
+Message-ID: <322573.rc1667626984@nixpkgs.nixlore.dev>
+In-Reply-To: <322573.patch.5c5b65579976@nixpkgs.nixlore.dev>
+References: <322573@nixpkgs.nixlore.dev> <322573.patch.5c5b65579976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322983
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322573#discussion_r1667626984
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/wr/wrangler/package.nix b/pkgs/by-name/wr/wrangler/package.nix
+> @@ -0,0 +1,109 @@
+> [...]
+> +  postBuild = ''
+> +    rm -fr packages/vitest-pool-workers
+> +    NODE_ENV="production" pnpm --filter miniflare run build
+> +    NODE_ENV="production" pnpm --filter wrangler run build
+> +    # pnpm --offline deploy --frozen-lockfile  --ignore-script  --filter=bash-language-server server-deploy
+> +    '';
+> +
+> +  # this was taken from a previous script which was generated somehow
+
+Could you expand on that a little bit? Generated where?

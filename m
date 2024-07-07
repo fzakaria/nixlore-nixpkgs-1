@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.inquirer: fix minimum Python version
-Date: Sat, 06 Jul 2024 22:53:56 +0000
-Message-ID: <320045.merged.1720306436@nixpkgs.nixlore.dev>
-In-Reply-To: <320045@nixpkgs.nixlore.dev>
-References: <320045@nixpkgs.nixlore.dev>
+Subject: Re: The `turtle` pkg's nautilus integration does not work on NixOS inside a nix-shell
+Date: Sun, 07 Jul 2024 07:58:01 +0000
+Message-ID: <319958.closed.1720339081@nixpkgs.nixlore.dev>
+In-Reply-To: <319958@nixpkgs.nixlore.dev>
+References: <319958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320045
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319958
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3203320d75a3966e7fdd1b8fed3b942dc1583fe9.
+Closed.

@@ -1,47 +1,27 @@
-From: "novenary" <novenary@kwak.zip>
+From: "linyinfeng" <linyinfeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] zathuraPkgs: drop pkgs from callPackage input
-Date: Sun, 07 Jul 2024 10:10:24 +0000
-Message-ID: <325226.patch.94324a6d3c60@nixpkgs.nixlore.dev>
-In-Reply-To: <325226@nixpkgs.nixlore.dev>
-References: <325226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/utils: support JSON secret files in genJqSecretsReplacementSnippet
+Date: Sun, 07 Jul 2024 10:17:41 +0000
+Message-ID: <325217.rc1667661232@nixpkgs.nixlore.dev>
+In-Reply-To: <325217.rc1667658541@nixpkgs.nixlore.dev>
+References: <325217@nixpkgs.nixlore.dev> <325217.rc1667658541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325226/commits/94324a6d3c6035cd5520580240bbb3680792ac99
-X-GitHub-Login: 9ary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325217#discussion_r1667661232
+X-GitHub-Login: linyinfeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/zathura/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+> diff --git a/nixos/lib/utils.nix b/nixos/lib/utils.nix
+> @@ -206,14 +231,69 @@ utils = rec {
+> [...]
+> +           {
+> +             irrelevant = "not interesting";
+> +           }
+> +           {
+> +             ignored = "ignored attr";
+> +             relevant = {
+> +               secret = {
+> +                 _secret = "/path/to/secret";
 
-diff --git a/pkgs/applications/misc/zathura/default.nix b/pkgs/applications/misc/zathura/default.nix
-index 9bc301985d9e..88241856632d 100644
---- a/pkgs/applications/misc/zathura/default.nix
-+++ b/pkgs/applications/misc/zathura/default.nix
-@@ -1,11 +1,13 @@
- {
-   config,
--  pkgs,
-   lib,
-+  stdenv,
-+  newScope,
-+  gtk3,
-   useMupdf ? true,
- }:
- 
--lib.makeScope pkgs.newScope (
-+lib.makeScope newScope (
-   self:
-   let
-     callPackage = self.callPackage;
-@@ -13,7 +15,7 @@ lib.makeScope pkgs.newScope (
-   {
-     inherit useMupdf;
- 
--    gtk = pkgs.gtk3;
-+    gtk = gtk3;
- 
-     zathura_core = callPackage ./core { };
- 
+Oops, I forgot this, fixed.

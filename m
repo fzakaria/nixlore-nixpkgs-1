@@ -1,20 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tinymist: 0.11.13 -> 0.11.14
-Date: Sun, 07 Jul 2024 14:36:01 +0000
-Message-ID: <325275.c2212471616@nixpkgs.nixlore.dev>
-In-Reply-To: <325275@nixpkgs.nixlore.dev>
-References: <325275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: pin python311
+Date: Sun, 07 Jul 2024 14:36:23 +0000
+Message-ID: <325207.c2212471696@nixpkgs.nixlore.dev>
+In-Reply-To: <325207@nixpkgs.nixlore.dev>
+References: <325207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325275#issuecomment-2212471616
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325207#issuecomment-2212471696
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325275` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+There's something called "overriding interface".
 
-  2 packages built:
-
-- tinymist
-- vscode-extensions.myriad-dreamin.tinymist
+Also it can still be moved to `by-name` anyways.

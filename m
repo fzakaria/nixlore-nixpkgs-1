@@ -1,30 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] flaresolverr: init at 3.3.21 + nixos/flaresolverr: initial commit
-Date: Sun, 07 Jul 2024 12:58:45 +0000
-Message-ID: <324894.rc1667688975@nixpkgs.nixlore.dev>
-In-Reply-To: <324894.patch.859f3466f867@nixpkgs.nixlore.dev>
-References: <324894@nixpkgs.nixlore.dev> <324894.patch.859f3466f867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/miniflux: vendor & use upstream systemd service
+Date: Sun, 07 Jul 2024 12:59:14 +0000
+Message-ID: <325037.c2212441887@nixpkgs.nixlore.dev>
+In-Reply-To: <325037@nixpkgs.nixlore.dev>
+References: <325037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324894#discussion_r1667688975
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325037#issuecomment-2212441887
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/undetected-chromedriver/default.nix b/pkgs/development/python-modules/undetected-chromedriver/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  dependencies = with python3.pkgs; [
-> +    requests
-> +    selenium
-> +    websockets
-> +  ];
-> +
-> +  pythonImportsCheck = [ "undetected_chromedriver" ];
-> +
-
-```suggestion
-  # no tests
-  doCheck = false;
-```
+wow upstream has such a nice `systemd` service! why are we not directly using it via `systemd.packages`? let's fix that right here in this very PR!

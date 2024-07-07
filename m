@@ -1,21 +1,26 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] gradle: add setup hook
-Date: Sun, 07 Jul 2024 20:55:22 +0000
-Message-ID: <272380.r2161918933@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jul 2024 20:59:31 +0000
+Message-ID: <272380.c2212575034@nixpkgs.nixlore.dev>
 In-Reply-To: <272380@nixpkgs.nixlore.dev>
 References: <272380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#pullrequestreview-2161918933
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#issuecomment-2212575034
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Honestly, that sounds like goals for a v2.
 
-A couple of small improvements and questions. Also a few notes on some of the refactored packages.
+I don't see how the version is relevant.
+This adds a large chunk of functionality and it's unclear how other contributors can change it.
 
-All in all, this LGTM though and I do not consider any of these blocking.
+If the instructions are "We're sorry, but you'll have to find call sites yourself and build a few. We'd like to build a representative test suite; contributions welcome.", then that's better than nothing, because it acknowledges the problem and invites contributions.
 
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+> all the packages you converted are enough of a test for a v1.
+
+If you could gather a few builds in a `tests.nix` file or something, that already goes a long way.
+
+I'll leave it up to @chayleaf to decide what the other contributors should do to make sure that they don't regress existing functionality.

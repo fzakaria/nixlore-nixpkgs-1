@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restic: 0.16.4 -> 0.16.5
-Date: Sun, 07 Jul 2024 01:50:23 +0000
-Message-ID: <323910.c2212234558@nixpkgs.nixlore.dev>
-In-Reply-To: <323910@nixpkgs.nixlore.dev>
-References: <323910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: fix x86_64-darwin hydra
+Date: Sun, 07 Jul 2024 01:58:15 +0000
+Message-ID: <323607.r2161756194@nixpkgs.nixlore.dev>
+In-Reply-To: <323607@nixpkgs.nixlore.dev>
+References: <323607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323910#issuecomment-2212234558
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323607#pullrequestreview-2161756194
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #325156
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>

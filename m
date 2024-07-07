@@ -1,21 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.upcloud-api: 2.5.1 -> 2.6.0
-Date: Sun, 07 Jul 2024 07:41:07 +0000
-Message-ID: <316381.c2212356712@nixpkgs.nixlore.dev>
-In-Reply-To: <316381@nixpkgs.nixlore.dev>
-References: <316381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sozu: 0.15.19 -> 1.0.1
+Date: Sun, 07 Jul 2024 10:23:00 +0000
+Message-ID: <316331.c2212399541@nixpkgs.nixlore.dev>
+In-Reply-To: <316331@nixpkgs.nixlore.dev>
+References: <316331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316381#issuecomment-2212356712
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316331#issuecomment-2212399541
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 316381` at c6a0c017 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- home-assistant-component-tests.upcloud
-- python311Packages.upcloud-api
-- python312Packages.upcloud-api
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/318057

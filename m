@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages.prisma: 5.12.1 -> 5.16.1
-Date: Sun, 07 Jul 2024 14:47:04 +0000
-Message-ID: <324858.c2212474536@nixpkgs.nixlore.dev>
-In-Reply-To: <324858@nixpkgs.nixlore.dev>
-References: <324858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuspell: 5.1.5 -> 5.1.6
+Date: Sun, 07 Jul 2024 14:49:40 +0000
+Message-ID: <324973.r2161875448@nixpkgs.nixlore.dev>
+In-Reply-To: <324973@nixpkgs.nixlore.dev>
+References: <324973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324858#issuecomment-2212474536
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324973#pullrequestreview-2161875448
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please see #229475 to migrate packages out of nodePackages
+Approved.
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

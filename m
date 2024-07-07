@@ -1,39 +1,58 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cinnamon.cinnamon-common: 6.2.3 -> 6.2.4
-Date: Sun, 07 Jul 2024 12:10:05 +0000
-Message-ID: <325246.patch.65fa3de32485@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cinnamon.nemo: 6.2.2 -> 6.2.3
+Date: Sun, 07 Jul 2024 12:10:06 +0000
+Message-ID: <325246.patch.fb63a9b1e801@nixpkgs.nixlore.dev>
 In-Reply-To: <325246@nixpkgs.nixlore.dev>
 References: <325246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325246/commits/65fa3de3248516ea23629fdf4d71a139f4f65499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325246/commits/fb63a9b1e801d3d5d50f953d5bc552886d6f71b2
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/cinnamon/compare/6.2.3...6.2.4
+https://github.com/linuxmint/nemo/compare/6.2.2...6.2.3
 ---
- pkgs/desktops/cinnamon/cinnamon-common/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/cinnamon/nemo/default.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/cinnamon-common/default.nix b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-index a2592cb39a39..c8bac7d9a85a 100644
---- a/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-+++ b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-@@ -71,13 +71,13 @@ let
- in
+diff --git a/pkgs/desktops/cinnamon/nemo/default.nix b/pkgs/desktops/cinnamon/nemo/default.nix
+index 20c067b44ab5..a7e5e3c04272 100644
+--- a/pkgs/desktops/cinnamon/nemo/default.nix
++++ b/pkgs/desktops/cinnamon/nemo/default.nix
+@@ -1,5 +1,4 @@
+ { fetchFromGitHub
+-, fetchpatch
+ , glib
+ , gobject-introspection
+ , meson
+@@ -25,26 +24,19 @@
+ 
  stdenv.mkDerivation rec {
-   pname = "cinnamon-common";
--  version = "6.2.3";
-+  version = "6.2.4";
+   pname = "nemo";
+-  version = "6.2.2";
++  version = "6.2.3";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "cinnamon";
+     repo = pname;
      rev = version;
--    hash = "sha256-u5QsUFRXPVsk9T7tVmuOpTaAxdMIJs5yPVcWM1olXz8=";
-+    hash = "sha256-zWSz49ESzuftrE4caTxa+9Zvyz2rdmGgRz2hZO2OWtc=";
+-    sha256 = "sha256-afK+iJ/WUtcs8Upid4AkbAZAIs/wimHFlXm717U0LHc=";
++    sha256 = "sha256-wyz2pzwJGYMFKoKVqrhLnkJqXG8Qg2+BygpOm2yegpM=";
    };
  
    patches = [
+     # Load extensions from NEMO_EXTENSION_DIR environment variable
+     # https://github.com/NixOS/nixpkgs/issues/78327
+     ./load-extensions-from-env.patch
+-
+-    # Don't tie the interactive search box with the window's lifetime
+-    # https://github.com/linuxmint/nemo/issues/3423
+-    (fetchpatch {
+-      url = "https://github.com/linuxmint/nemo/commit/055b47af0e1a830e556989372f3689bbd36b639d.patch";
+-      hash = "sha256-cMtBz1uLGCV4nnrBITzXAV/SffI0nNcEdeujrHxAzQc=";
+-    })
+   ];
+ 
+   outputs = [ "out" "dev" ];

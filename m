@@ -1,25 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flake/nixosSystem: Deprecate unneeded arguments
-Date: Fri, 05 Jul 2024 12:01:23 +0000
-Message-ID: <305985.c2210751477@nixpkgs.nixlore.dev>
-In-Reply-To: <305985@nixpkgs.nixlore.dev>
-References: <305985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.unisim_archisec: 0.0.5 -> 0.0.8
+Date: Sun, 07 Jul 2024 00:57:51 +0000
+Message-ID: <305897.merged.1720313871@nixpkgs.nixlore.dev>
+In-Reply-To: <305897@nixpkgs.nixlore.dev>
+References: <305897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305985#issuecomment-2210751477
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305897
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased.
-
-```nix
-nix-repl> lib.nixosSystem { modules = [ ]; system = "x86_64-linux"; }                                             
-trace: warning: nixpkgs.lib.nixosSystem was called with argument 'system', which is deprecated. Define nixpkgs.hostPlatform = "x86_64-linux"; in your configuration instead, if nixos-generate-config didn't already put it in hardware-configuration.nix for you.
-{
-  _type = "configuration";
-  class = "nixos";
-  config =
-...
-```
+Merged into master as be44c5d411d5420b020ea4fe97b85eff20191a05.

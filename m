@@ -1,16 +1,25 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libreoffice, hyphen: Load hyphen dicts in LibreOffice, modularize hyphen dicts, add german hyphen dict
-Date: Sun, 07 Jul 2024 15:53:03 +0000
-Message-ID: <325290.c2212492002@nixpkgs.nixlore.dev>
-In-Reply-To: <325290@nixpkgs.nixlore.dev>
-References: <325290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] edk2: fix hash
+Date: Sun, 07 Jul 2024 15:53:18 +0000
+Message-ID: <325267.rc1667720164@nixpkgs.nixlore.dev>
+In-Reply-To: <325267.rc1667718495@nixpkgs.nixlore.dev>
+References: <325267@nixpkgs.nixlore.dev> <325267.rc1667718495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325290#issuecomment-2212492002
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325267#discussion_r1667720164
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Br1ght0ne for hyphen
-I'm not really sure who to tag for libreoffice, there is no GitHub user named "raskin"... @7c6f434c is that you? Sorry if not!
+> diff --git a/pkgs/by-name/ed/edk2/package.nix b/pkgs/by-name/ed/edk2/package.nix
+> @@ -51,7 +51,9 @@ edk2 = stdenv.mkDerivation {
+>      repo = "edk2";
+>      rev = "edk2-stable${edk2.version}";
+>      fetchSubmodules = true;
+> -    hash = "sha256-7vNodHocwqQiO0ZXtqo8lEOFyt8JkFHcAathEhrKWE0=";
+> +    # Note: Hash changes whenever OpenSSL package is upgraded,
+> +    #       whenever upgrading edk2 check for concurrent OpenSSL upgrades
+> +    hash = "sha256-4JDeA4QBa/FYqgHi5l6FT9EdcTtFvIbKzO+ywT1BsC8=";
+
+Going to push an improved version.

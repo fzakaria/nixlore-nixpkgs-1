@@ -1,17 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hello-cpp: init
-Date: Sun, 07 Jul 2024 12:14:56 +0000
-Message-ID: <324905.r2161848387@nixpkgs.nixlore.dev>
-In-Reply-To: <324905@nixpkgs.nixlore.dev>
-References: <324905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/locate: persist updatedb timer
+Date: Sun, 07 Jul 2024 12:28:31 +0000
+Message-ID: <324884.r2161850681@nixpkgs.nixlore.dev>
+In-Reply-To: <324884@nixpkgs.nixlore.dev>
+References: <324884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324905#pullrequestreview-2161848387
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324884#pullrequestreview-2161850681
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>

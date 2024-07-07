@@ -1,28 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.paho-mqtt_2: init at 2.1.0
-Date: Sun, 07 Jul 2024 15:19:32 +0000
-Message-ID: <325122.c2212483467@nixpkgs.nixlore.dev>
-In-Reply-To: <325122@nixpkgs.nixlore.dev>
-References: <325122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot: fix invalid escape sequences
+Date: Sun, 07 Jul 2024 15:23:40 +0000
+Message-ID: <325231.r2161880496@nixpkgs.nixlore.dev>
+In-Reply-To: <325231@nixpkgs.nixlore.dev>
+References: <325231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325122#issuecomment-2212483467
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325231#pullrequestreview-2161880496
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325122` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  10 packages built:
+LGTM
 
-- ospd-openvas
-- ospd-openvas.dist
-- python311Packages.paho-mqtt_1
-- python311Packages.paho-mqtt_1.dist
-- python311Packages.paho-mqtt_2
-- python311Packages.paho-mqtt_2.dist
-- python312Packages.paho-mqtt_1
-- python312Packages.paho-mqtt_1.dist
-- python312Packages.paho-mqtt_2
-- python312Packages.paho-mqtt_2.dist
+Reviewed-by: JulienMalka <JulienMalka@users.noreply.github.com>

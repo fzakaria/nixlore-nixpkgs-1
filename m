@@ -1,27 +1,29 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnu-cobol: 3.1.2 -> 3.2, rename, reformat, add NIST tests
-Date: Sun, 07 Jul 2024 19:43:45 +0000
-Message-ID: <325294.rc1667752905@nixpkgs.nixlore.dev>
-In-Reply-To: <325294.patch.0e197ffeae15@nixpkgs.nixlore.dev>
-References: <325294@nixpkgs.nixlore.dev> <325294.patch.0e197ffeae15@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blender: update to python3.12, fix build
+Date: Sun, 07 Jul 2024 19:45:30 +0000
+Message-ID: <325292.rc1667753110@nixpkgs.nixlore.dev>
+In-Reply-To: <325292.patch.4dbf1080fdf6@nixpkgs.nixlore.dev>
+References: <325292@nixpkgs.nixlore.dev> <325292.patch.4dbf1080fdf6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325294#discussion_r1667752905
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325292#discussion_r1667753110
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gn/gnucobol/package.nix b/pkgs/by-name/gn/gnucobol/package.nix
-> @@ -0,0 +1,141 @@
+> diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+> @@ -111,7 +112,14 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +
-> +    # Don't unpack the file. GnuCOBOL's `make test` will take care of it
-> +    dontUnpack = true;
-> +    installPhase = ''
-> +      mkdir $out
-> +      cp -v $src $out/newcob.val.tar.gz
-> +    '';
-> +  };
+>    };
+>  
+> -  patches = [ ./draco.patch ] ++ lib.optional stdenv.isDarwin ./darwin.patch;
+> +  patches = [
+> +    ./draco.patch
+> +    # https://projects.blender.org/blender/blender/pulls/121636
+> +    (fetchpatch {
+> +      url = " https://projects.blender.org/blender/blender/commit/ae35b5758791bebb21741f9b505b9fca347ae50e.patch";
 
-Wait, isn't this just `fetchurl`?
+```suggestion
+      url = "https://projects.blender.org/blender/blender/commit/ae35b5758791bebb21741f9b505b9fca347ae50e.patch";
+```

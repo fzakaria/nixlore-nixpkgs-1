@@ -1,39 +1,64 @@
 From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] miniupnpc: 2.2.7 -> 2.2.8
-Date: Sun, 07 Jul 2024 14:16:10 +0000
-Message-ID: <325273.patch.e154a13da5b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] miniupnpc: support pkgsStatic
+Date: Sun, 07 Jul 2024 14:16:11 +0000
+Message-ID: <325273.patch.b97cd22c4a83@nixpkgs.nixlore.dev>
 In-Reply-To: <325273@nixpkgs.nixlore.dev>
 References: <325273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325273/commits/e154a13da5b06aaadb7ddfbdd9767f8d1c5d14f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325273/commits/b97cd22c4a83274e32b71a71fef8510dd7ab5ba2
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/miniupnpc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/miniupnpc/default.nix | 28 ++++++++++-----------
+ 1 file changed, 13 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/tools/networking/miniupnpc/default.nix b/pkgs/tools/networking/miniupnpc/default.nix
-index b5d577d6139e..3dc4373551c5 100644
+index 3dc4373551c5..b643e472ea62 100644
 --- a/pkgs/tools/networking/miniupnpc/default.nix
 +++ b/pkgs/tools/networking/miniupnpc/default.nix
-@@ -6,13 +6,13 @@
+@@ -1,7 +1,8 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, cmake
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "miniupnpc";
--  version = "2.2.7";
-+  version = "2.2.8";
+@@ -19,20 +20,17 @@ stdenv.mkDerivation rec {
  
-   src = fetchFromGitHub {
-     owner = "miniupnp";
-     repo = "miniupnp";
--    rev = "miniupnpc_${lib.replaceStrings ["."] ["_"] version}";
--    hash = "sha256-cIijY1NcdF169tibfB13845UT9ZoJ/CZ+XLES9ctWTY=";
-+    rev = "miniupnpc_${lib.replaceStrings [ "." ] [ "_" ] version}";
-+    hash = "sha256-kPH5nr+rIcF3mxl+L0kN5dn+9xvQccVa8EduwhuYboY=";
-   };
+   nativeBuildInputs = [ cmake ];
  
-   sourceRoot = "${src.name}/miniupnpc";
+-  doCheck = !stdenv.isFreeBSD;
++  cmakeFlags = [
++    (lib.cmakeBool "UPNPC_BUILD_SHARED" (!stdenv.hostPlatform.isStatic))
++    (lib.cmakeBool "UPNPC_BUILD_STATIC" stdenv.hostPlatform.isStatic)
++  ];
+ 
+-  makeFlags = [ "PREFIX=$(out)" ];
++  doCheck = !stdenv.isFreeBSD;
+ 
+   postInstall = ''
+-    chmod +x $out/lib/libminiupnpc${stdenv.hostPlatform.extensions.sharedLibrary}
+-
+-    # for some reason cmake does not install binaries and manpages
+-    # https://github.com/miniupnp/miniupnp/issues/637
+-    mkdir -p $out/bin
+-    cp -a upnpc-static $out/bin/upnpc
+-    cp -a ../external-ip.sh $out/bin/external-ip
+-    mkdir -p $out/share/man
+-    cp -a ../man3 $out/share/man
++    mv $out/bin/upnpc-* $out/bin/upnpc
++    mv $out/bin/upnp-listdevices-* $out/bin/upnp-listdevices
++    mv $out/bin/external-ip.sh $out/bin/external-ip
+   '';
+ 
+   meta = with lib; {

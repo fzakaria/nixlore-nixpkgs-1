@@ -1,27 +1,25 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] postgresql: split -lib and -dev outputs cleanly
-Date: Sun, 07 Jul 2024 09:30:56 +0000
-Message-ID: <294504.rc1667652606@nixpkgs.nixlore.dev>
-In-Reply-To: <294504.rc1650520635@nixpkgs.nixlore.dev>
-References: <294504@nixpkgs.nixlore.dev> <294504.rc1650520635@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jul 2024 09:34:21 +0000
+Message-ID: <294504.rc1667654079@nixpkgs.nixlore.dev>
+In-Reply-To: <294504.rc1650563486@nixpkgs.nixlore.dev>
+References: <294504@nixpkgs.nixlore.dev> <294504.rc1650563486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#discussion_r1667652606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#discussion_r1667654079
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-> @@ -78,25 +107,37 @@ let
-> [...]
-> +      + lib.optionalString stdenv'.isDarwin " -fuse-ld=lld"
-> +      # Makes cross-compiling work when xml2-config can't be executed on the host.
-> +      # Fixed upstream in https://github.com/postgres/postgres/commit/0bc8cebdb889368abdf224aeac8bc197fe4c9ae6
-> +      + lib.optionalString (olderThan "13") " -I${libxml2.dev}/include/libxml2";
-> +
-> +    # This could be removed once the upstream issue is resolved:
-> +    # https://postgr.es/m/flat/427c7c25-e8e1-4fc5-a1fb-01ceff185e5b%40technowledgy.de
-> +    configureFlagsArray = lib.optionalString (stdenv'.isDarwin && atLeast "16") "LDFLAGS_EX_BE=-Wl,-export_dynamic";
+> @@ -266,36 +291,18 @@ let
+>        # resulting LLVM IR isn't platform-independent this doesn't give you much.
+>        # In fact, I tried to test the result in a VM-test, but as soon as JIT was used to optimize
+>        # a query, postgres would coredump with `Illegal instruction`.
+> -      broken = (jitSupport && stdenv.hostPlatform != stdenv.buildPlatform)
+> -        # Allmost all tests fail FATAL errors for v12 and v13
+> -        || (jitSupport && stdenv.hostPlatform.isMusl && olderThan "14");
+> +      broken = jitSupport && stdenv.hostPlatform != stdenv.buildPlatform;
 
-I double checked and indeed this seems to work fine when passing via `configureFlags`. It's probably a left-over from before, maybe even when I didn't use structuredAttrs, yet.
+Right, using `canExecute` is much better here, because it will not mark the package as broken for `pkgsStatic`. Currently, it is broken there, but not for the reason mentioned here - and I am working towards eventually making that work, so that would have to be excluded anyway.

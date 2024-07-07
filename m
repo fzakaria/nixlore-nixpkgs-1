@@ -1,66 +1,65 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] blender: fix build
+Subject: Build failure: libtorrent-rasterbar-1_2_x
 Date: Sun, 07 Jul 2024 15:51:26 +0000
-Message-ID: <325292.patch.46861969d7e5@nixpkgs.nixlore.dev>
-In-Reply-To: <325292@nixpkgs.nixlore.dev>
-References: <325292@nixpkgs.nixlore.dev>
+Message-ID: <325293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325292/commits/46861969d7e56eb98451d8a270b160c7cbbb37ea
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325293
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- fetch upstream patch
-- update to python3.12
+### Steps To Reproduce
 
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
+Steps to reproduce the behavior:
+1. build *libtorrent-rasterbar-1_2_x*
+
+### Build log
+```
+Checking for extra build files:
+checking whether example files should be built... no
+checking whether test files should be built... no
+checking whether python bindings should be built... yes
+checking for a Python interpreter with version >= 2.4... python
+checking for python... /nix/store/z7xxy35k7620hs6fn6la5fg2lgklv72l-python3-3.12.4/bin/python
+checking for python version... 3.12
+checking for python platform... linux
+checking for GNU default python prefix... ${prefix}
+checking for GNU default python exec_prefix... ${exec_prefix}
+checking for python script directory (pythondir)... ${PYTHON_PREFIX}/lib/python3.12/site-packages
+checking for python extension module directory (pyexecdir)... ${PYTHON_EXEC_PREFIX}/lib/python3.12/site-packages
+checking for python3.12... (cached) /nix/store/z7xxy35k7620hs6fn6la5fg2lgklv72l-python3-3.12.4/bin/python
+checking for a version of Python >= '2.1.0'... yes
+checking for a version of Python >= '2.4'... yes
+checking for the distutils Python package... no
+configure: error: cannot import Python module "distutils".
+Please check your Python installation. The error was:
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'distutils'
+```
+### Additional context
+
+Add any other context about the problem here.
+
+### Notify maintainers
+
+unmaintained
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
 ---
- pkgs/applications/misc/blender/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-index 0033d3e1bd2a..3cbab926ecd5 100644
---- a/pkgs/applications/misc/blender/default.nix
-+++ b/pkgs/applications/misc/blender/default.nix
-@@ -19,6 +19,7 @@
-   darwin,
-   dbus,
-   embree,
-+  fetchpatch,
-   fetchurl,
-   fetchzip,
-   ffmpeg,
-@@ -71,7 +72,7 @@
-   pkg-config,
-   potrace,
-   pugixml,
--  python311Packages, # must use instead of python3.pkgs, see https://github.com/NixOS/nixpkgs/issues/211340
-+  python3Packages, # must use instead of python3.pkgs, see https://github.com/NixOS/nixpkgs/issues/211340
-   rocmPackages, # comes with a significantly larger closure size
-   runCommand,
-   spaceNavSupport ? stdenv.isLinux,
-@@ -86,7 +87,6 @@
- }:
- 
- let
--  python3Packages = python311Packages;
-   python3 = python3Packages.python;
-   pyPkgsOpenusd = python3Packages.openusd.override { withOsl = false; };
- 
-@@ -111,7 +111,13 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-T7s69k0/hN9ccQN0hFQibBiFwawu1Tc9DOoegOgsCEg=";
-   };
- 
--  patches = [ ./draco.patch ] ++ lib.optional stdenv.isDarwin ./darwin.patch;
-+  patches = [
-+    ./draco.patch
-+    (fetchpatch {
-+      url = "https://projects.blender.org/blender/blender/commit/ae35b5758791bebb21741f9b505b9fca347ae50e.patch";
-+      hash = "sha256-xUi55+7aiwEjtjqOi8to1YxdPlsBUThCCkCa5T6LIQc=";
-+    })
-+    ] ++ lib.optional stdenv.isDarwin ./darwin.patch;
- 
-   postPatch =
-     (
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/325293

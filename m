@@ -1,42 +1,57 @@
 From: "tahanonu" <tochipreciousahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python312Packages.cpe: init at 1.2.1
-Date: Sun, 07 Jul 2024 06:54:10 +0000
-Message-ID: <325189.patch.0608d96fa904@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python312Packages.cpe: init at 1.2.1
+Date: Sun, 07 Jul 2024 06:54:11 +0000
+Message-ID: <325189.patch.9a071b8811ab@nixpkgs.nixlore.dev>
 In-Reply-To: <325189@nixpkgs.nixlore.dev>
 References: <325189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325189/commits/0608d96fa9046025bd4aff150cab51ae3085b907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325189/commits/9a071b8811ab1171b54da896a68b4936a753fa5d
 X-GitHub-Login: Tochiaha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cpe/default.nix | 2 +-
- pkgs/top-level/python-packages.nix              | 2 ++
- 2 files changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/cpe/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/cpe/default.nix b/pkgs/development/python-modules/cpe/default.nix
-index f5393c0ef0a7..51d81d6d3da9 100644
+index 51d81d6d3da9..692cf5b6b604 100644
 --- a/pkgs/development/python-modules/cpe/default.nix
 +++ b/pkgs/development/python-modules/cpe/default.nix
 @@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, buildPythonPackage, pytest, setuptools, sphinx }:
-+{ lib, fetchFromGitHub, buildPythonPackage, pytest, sphinx, setuptools }:
+-{ lib, fetchFromGitHub, buildPythonPackage, pytest, sphinx, setuptools }:
++{ lib, fetchFromGitHub, buildPythonPackage, sphinx, setuptools }:
  
  buildPythonPackage rec {
    pname = "cpe";
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5fab3b99fce5..ab19622f0eca 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2043,6 +2043,8 @@ self: super: with self; {
+@@ -8,25 +8,23 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "nilp0inter";
+     repo = "cpe";
+-    rev = "v${version}";
++    rev = "refs/tags/v${version}";
+     hash = "sha256-1hTOMbsL1089/yPZbAIs5OgjtEzCBlFv2hGi+u4hV/k=";
+   };
  
-   coqpit = callPackage ../development/python-modules/coqpit { };
+   build-system = [ setuptools ];
  
-+  cpe = callPackage ../development/python-modules/cpe { };
-+
-   cerberus = callPackage ../development/python-modules/cerberus { };
+-  dependencies = [ sphinx pytest ];
++  dependencies = [ sphinx ];
  
-   cert-chain-resolver = callPackage ../development/python-modules/cert-chain-resolver { };
+   pythonImportsCheck = [ "cpe" ];
+ 
+-  # no test
+   doCheck = false;
+ 
+   meta = {
+     description = "Common platform enumeration for python";
+     homepage = "https://github.com/nilp0inter/cpe";
+-    license = lib.licenses.gpl3;
++    license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ tochiaha ];
+-    platforms = lib.platforms.all;
+   };
+ }
+ 

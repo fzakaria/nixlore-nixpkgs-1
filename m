@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycastr: init at 0.9.18
-Date: Sun, 07 Jul 2024 16:28:06 +0000
-Message-ID: <323232.c2212501047@nixpkgs.nixlore.dev>
-In-Reply-To: <323232@nixpkgs.nixlore.dev>
-References: <323232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] systemd-boot-builder: modernize script and address linter issues
+Date: Sun, 07 Jul 2024 17:36:02 +0000
+Message-ID: <323421.r2161897818@nixpkgs.nixlore.dev>
+In-Reply-To: <323421@nixpkgs.nixlore.dev>
+References: <323421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323232#issuecomment-2212501047
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323421#pullrequestreview-2161897818
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #325303
+Approved.
+
+LGTM, ran the tests locally.
+
+Reviewed-by: JulienMalka <JulienMalka@users.noreply.github.com>

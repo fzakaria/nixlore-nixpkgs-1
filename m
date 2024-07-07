@@ -1,20 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.xenstore: drop cstruct dependency
-Date: Sun, 07 Jul 2024 08:35:58 +0000
-Message-ID: <324913.rc1667639088@nixpkgs.nixlore.dev>
-In-Reply-To: <324913.rc1667629887@nixpkgs.nixlore.dev>
-References: <324913@nixpkgs.nixlore.dev> <324913.rc1667629887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.push-notify-apn: unbreak
+Date: Sun, 07 Jul 2024 08:44:04 +0000
+Message-ID: <324634.c2212372935@nixpkgs.nixlore.dev>
+In-Reply-To: <324634@nixpkgs.nixlore.dev>
+References: <324634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324913#discussion_r1667639088
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324634#issuecomment-2212372935
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/xenstore/default.nix b/pkgs/development/ocaml-modules/xenstore/default.nix
-> @@ -9,21 +13,25 @@ buildDunePackage rec {
->    minimalOCamlVersion = "4.08";
->    duneVersion = "3";
-
-Removed on [b952554](https://github.com/NixOS/nixpkgs/commit/b952554a81d842392bbfdca2ddf0164b9b0794c4).
+Great, thanks!

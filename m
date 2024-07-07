@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-qt: 3.5.2 -> 3.5.4
-Date: Sun, 07 Jul 2024 21:21:14 +0000
-Message-ID: <321306.merged.1720387274@nixpkgs.nixlore.dev>
-In-Reply-To: <321306@nixpkgs.nixlore.dev>
-References: <321306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldb: 2.9.0 -> 2.9.1
+Date: Sun, 07 Jul 2024 21:27:33 +0000
+Message-ID: <321169.c2212582080@nixpkgs.nixlore.dev>
+In-Reply-To: <321169@nixpkgs.nixlore.dev>
+References: <321169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321169#issuecomment-2212582080
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 947b9166d4ae1f818c02726d23ca1303c0e74c84.
+@ofborg build samba samba.passthru.tests

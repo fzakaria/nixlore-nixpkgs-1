@@ -1,21 +1,19 @@
-From: "spiage" <spiage@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: system configuration with xserver (after system's python version bump to 3.12?)
-Date: Sun, 07 Jul 2024 16:47:35 +0000
-Message-ID: <325070.c2212505901@nixpkgs.nixlore.dev>
-In-Reply-To: <325070@nixpkgs.nixlore.dev>
-References: <325070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.graspologic: fix build; python312Packages.graspologic-native: init at 1.2.1
+Date: Sun, 07 Jul 2024 16:50:37 +0000
+Message-ID: <325268.r2161892298@nixpkgs.nixlore.dev>
+In-Reply-To: <325268@nixpkgs.nixlore.dev>
+References: <325268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325070#issuecomment-2212505901
-X-GitHub-Login: spiage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325268#pullrequestreview-2161892298
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I tried =)
->
-> Usually a query like `in:title <package>` will give the most relevant results: https://github.com/NixOS/nixpkgs/issues?q=in%3Atitle+afdko
->
-> I didn't filter on status since recently closed issues/PRs can be useful to know about too.
+Approved.
 
-Thank you! Today I found #325267 and did no duplicate
+nixpkgs-review happy, x86_64-Linux; consider adding `changelog` otherwise LGTM.
+
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>

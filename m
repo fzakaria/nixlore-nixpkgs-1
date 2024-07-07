@@ -1,15 +1,25 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Qyriad" <Qyriad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-autoshare: init at 1.0.0b6
-Date: Sat, 06 Jul 2024 23:52:18 +0000
-Message-ID: <310093.r2161680514@nixpkgs.nixlore.dev>
-In-Reply-To: <310093@nixpkgs.nixlore.dev>
-References: <310093@nixpkgs.nixlore.dev>
+Subject: Re: Superfluous use of `finalAttrs.{pname,version}` introducing overriding traps
+Date: Sun, 07 Jul 2024 04:49:08 +0000
+Message-ID: <310373.c2212321354@nixpkgs.nixlore.dev>
+In-Reply-To: <310373@nixpkgs.nixlore.dev>
+References: <310373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310093#pullrequestreview-2161680514
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310373#issuecomment-2212321354
+X-GitHub-Login: Qyriad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> > Well I am doing some experiments, and indeed it is way superior:
+> 
+> > 
+> 
+> > #322093 #321056
+> 
+> 
+> 
+> Be careful. You don't know when the gnome people will come up with a project naming "sources".
+
+In all seriousness a problem of this nature is a genuine possibility, but prefixing simply named non-package arguments with an underscore, e.g. `_src` or `_sources`, would probably be a sufficient guard.

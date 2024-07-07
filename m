@@ -1,17 +1,27 @@
-From: "kini" <kini@users.noreply.github.com>
+From: "Tochiaha" <Tochiaha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avdump3: init at 8293_stable
-Date: Sun, 07 Jul 2024 05:01:48 +0000
-Message-ID: <324183.c2212323416@nixpkgs.nixlore.dev>
-In-Reply-To: <324183@nixpkgs.nixlore.dev>
-References: <324183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] NOT FOR MERGE Ophcrack
+Date: Sun, 07 Jul 2024 05:18:55 +0000
+Message-ID: <324518.rc1667609562@nixpkgs.nixlore.dev>
+In-Reply-To: <324518.rc1665441103@nixpkgs.nixlore.dev>
+References: <324518@nixpkgs.nixlore.dev> <324518.rc1665441103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324183#issuecomment-2212323416
-X-GitHub-Login: kini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324518#discussion_r1667609562
+X-GitHub-Login: Tochiaha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you sure AUR doesn't copy everything? Maybe I'm misreading [the PKGBUILD](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=avdump3-bin) but it looks like they also copy all the files.
+> diff --git a/pkgs/by-name/op/ophcrack/package.nix b/pkgs/by-name/op/ophcrack/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +        ]
+> +      else
+> +        [ "--disable-gui" ]
+> +    );
+> +
+> +  postinstall = lib.optional enableGui ''
+> +    wrapProgram $out/bin/ophcrack \
+> +      --prefix PATH : "${libsForQt5.qtbase}/bin"
 
-I suppose it would likely be safe to at least delete the aarch64-specific files when building on x86_64... But I hesitate to wantonly delete files without understanding their purpose.
+i don't get any errors without the `postInstall` now.` postInstall` not needed.

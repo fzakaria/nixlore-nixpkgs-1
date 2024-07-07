@@ -1,33 +1,41 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] doc/stdenv/meta.chapter.md: document meta.categories
-Date: Sun, 07 Jul 2024 21:30:23 +0000
-Message-ID: <325357.patch.040eac2e5955@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] create base category `software`
+Date: Sun, 07 Jul 2024 21:30:24 +0000
+Message-ID: <325357.patch.b472a7c45de7@nixpkgs.nixlore.dev>
 In-Reply-To: <325357@nixpkgs.nixlore.dev>
 References: <325357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325357/commits/040eac2e5955e3d925d5aaf865264fd15ea7b76e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325357/commits/b472a7c45de706f7e95fee2155462d45ff85fdc4
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/stdenv/meta.chapter.md | 4 ++++
- 1 file changed, 4 insertions(+)
+ lib/categories.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
-index e6de030ff9c1..6bebe6d9638d 100644
---- a/doc/stdenv/meta.chapter.md
-+++ b/doc/stdenv/meta.chapter.md
-@@ -194,6 +194,10 @@ Unfree package that cannot be redistributed. You can build it yourself, but you
+diff --git a/lib/categories.nix b/lib/categories.nix
+index b21edc36fa39..7ae015f60886 100644
+--- a/lib/categories.nix
++++ b/lib/categories.nix
+@@ -46,6 +46,18 @@ let
  
- This package supplies unfree, redistributable firmware. This is a separate value from `unfree-redistributable` because not everybody cares whether firmware is free.
- 
-+## Categories {#sec-meta-categories}
+   # "Custom" list of categories for the use of Nixpkgs
+   nixpkgsAdditionalCategories = {
++    software = {
++      name = "Software";
++      description = ''
++        Any piece of software, here understood as a set of data, routines and
++        programs associated with the operation of a computer system.
 +
-+The `meta.categories` attribute of the package should contain a value from `lib.categories` set defined in [`nixpkgs/lib/categories-set.nix`](https://github.com/NixOS/nixpkgs/blob/master/lib/categories-set.nix).
-+
- ## Source provenance {#sec-meta-sourceProvenance}
++        This category is a catch-all placeholder for situations in which a more
++        specific category is not possible or desired - such as automatically
++        generated packages.
++      '';
++      relatedCategories = [ /* Always empty*/ ];
++    };
+   };
  
- The value of a package's `meta.sourceProvenance` attribute specifies the provenance of the package's derivation outputs.
+   allCategories = lib.foldl lib.recursiveUpdate {} [

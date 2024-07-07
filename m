@@ -1,40 +1,43 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python312Packages.ipykernel: 6.29.4 -> 6.29.5
-Date: Sun, 07 Jul 2024 08:20:09 +0000
-Message-ID: <325200.patch.0f1c82dff13c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python312Packages.jupyter-repo2docker: 2024.03.0 -> 2024.07.0
+Date: Sun, 07 Jul 2024 08:20:10 +0000
+Message-ID: <325200.patch.c9ccb3791e00@nixpkgs.nixlore.dev>
 In-Reply-To: <325200@nixpkgs.nixlore.dev>
 References: <325200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325200/commits/0f1c82dff13c0ff3c63f0eb63661ed10025ffccc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325200/commits/c9ccb3791e0084134000f218d47ee8bc31580aaa
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ipython/ipykernel/releases/tag/v6.29.5
+Diff: https://github.com/jupyterhub/repo2docker/compare/refs/tags/2024.03.0...2024.07.0
+
+Changelog: https://github.com/jupyterhub/repo2docker/blob/refs/tags/2024.07.0/docs/source/changelog.md
 ---
- pkgs/development/python-modules/ipykernel/default.nix | 4 ++--
+ .../python-modules/jupyter-repo2docker/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ipykernel/default.nix b/pkgs/development/python-modules/ipykernel/default.nix
-index 3ef98a9a8eb8..7fd770219301 100644
---- a/pkgs/development/python-modules/ipykernel/default.nix
-+++ b/pkgs/development/python-modules/ipykernel/default.nix
-@@ -26,14 +26,14 @@
+diff --git a/pkgs/development/python-modules/jupyter-repo2docker/default.nix b/pkgs/development/python-modules/jupyter-repo2docker/default.nix
+index 2a5f0a783e14..6341f29b85c1 100644
+--- a/pkgs/development/python-modules/jupyter-repo2docker/default.nix
++++ b/pkgs/development/python-modules/jupyter-repo2docker/default.nix
+@@ -21,7 +21,7 @@
  
  buildPythonPackage rec {
-   pname = "ipykernel";
--  version = "6.29.4";
-+  version = "6.29.5";
+   pname = "jupyter-repo2docker";
+-  version = "2024.03.0";
++  version = "2024.07.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-PUQHAGD5R1rCCSt2ASP63xBdLiSTwkhItmkafE9Cr1w=";
-+    hash = "sha256-8JOiLEpA+IKPjjMKnCl8uT3KsTvZZ43tbejlz4HFYhU=";
+   disabled = pythonOlder "3.6";
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+     owner = "jupyterhub";
+     repo = "repo2docker";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-D8sgeyfQjEkBYck/CikAVNZzUSl1R9uXSv75DTXT5U0=";
++    hash = "sha256-ZzZBuJBPDG4to1fSYn2xysupXbPS9Q6wqWr3Iq/Vds8=";
    };
  
-   # debugpy is optional, see https://github.com/ipython/ipykernel/pull/767
+   nativeBuildInputs = [ setuptools ];

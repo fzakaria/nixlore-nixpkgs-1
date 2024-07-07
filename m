@@ -1,19 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: frigate: fails when using /run/secrets
-Date: Sun, 07 Jul 2024 10:49:06 +0000
-Message-ID: <325228.c2212405877@nixpkgs.nixlore.dev>
-In-Reply-To: <325228@nixpkgs.nixlore.dev>
-References: <325228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaper: 7.17 -> 7.18
+Date: Sun, 07 Jul 2024 10:51:01 +0000
+Message-ID: <325169.r2161834613@nixpkgs.nixlore.dev>
+In-Reply-To: <325169@nixpkgs.nixlore.dev>
+References: <325169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325228#issuecomment-2212405877
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325169#pullrequestreview-2161834613
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This happens due to this code path.
+Approved.
 
-https://github.com/blakeblackshear/frigate/blob/188a7de467ca378136ecadc71cbcee2a7226a045/frigate/config.py#L61-L67
+Launches fine on x64, behaves the same as previous version. Didn't test much though. I've never used JACK.
 
-I doubt they'll want a patch for that, so I'm applying one downstream.
+Reviewed-by: JohnAZoidberg <JohnAZoidberg@users.noreply.github.com>

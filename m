@@ -1,43 +1,63 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "jtrees" <jtrees@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.diffusers: 0.29.0 -> 0.29.2
-Date: Sun, 07 Jul 2024 10:46:49 +0000
-Message-ID: <325232.patch.ed318ce7310b@nixpkgs.nixlore.dev>
-In-Reply-To: <325232@nixpkgs.nixlore.dev>
-References: <325232@nixpkgs.nixlore.dev>
+Subject: nixos-rebuild switch with --specialisation option doesn't set correct default boot entry
+Date: Sun, 07 Jul 2024 10:49:00 +0000
+Message-ID: <325233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325232/commits/ed318ce7310b3c4e22eb924c15677062fe6ecee6
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325233
+X-GitHub-Login: jtrees
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/huggingface/diffusers/compare/refs/tags/v0.29.0...v0.29.2
+### Describe the bug
+When running a `nixos-rebuild switch --specialisation foo` the default bootloader entry does not get updated.
 
-Changelog: https://github.com/huggingface/diffusers/releases/tag/refs/tags/v0.29.2
+### Steps To Reproduce
+Steps to reproduce the behavior:
+
+1. Create a nixos config with two specialisations: `foo` and `bar`
+2. Add this to the config: `boot.loader.systemd-boot.enable = true;`
+3. `sudo nixos-rebuild --flake /path/to/configuration.nix switch --specialisation foo`
+
+Observations:
+- The configuration for `foo` and `bar` and the non-specialised config are built (good)
+- The `foo` specialisation is activated (good)
+- New boot entries for each config (`foo`, `bar` and non-specialised) are created (good)
+- The default boot entry remains unchanged (bad)
+
+### Expected behavior
+
+#### (Opinionated) Optimal Behaviour
+
+The new boot entry for the specialisation `foo` should be the default (somewhat related: #146641).
+
+#### Still-Better-Than-Now Fixed Behaviour
+
+The new boot entry with no specialisation should be the default.
+
+### Additional context
+- I am using `systemd-boot`. I do not know if other bootloaders are affected (see #154949)
+- I am using flakes. I do not know if non-flake systems are affected.
+
+### Notify maintainers
+
+### Metadata
+```console
+[user@system:~]$ nix run "nixpkgs#nix-info" -- -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.36, NixOS, 24.05 (Uakari), 24.05.20240704.c0d0be0`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.4`
+ - nixpkgs: `not found`
+```
 ---
- pkgs/development/python-modules/diffusers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/diffusers/default.nix b/pkgs/development/python-modules/diffusers/default.nix
-index 3eb3f6137ab7..4ef707184fe3 100644
---- a/pkgs/development/python-modules/diffusers/default.nix
-+++ b/pkgs/development/python-modules/diffusers/default.nix
-@@ -40,7 +40,7 @@
- 
- buildPythonPackage rec {
-   pname = "diffusers";
--  version = "0.29.0";
-+  version = "0.29.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -49,7 +49,7 @@ buildPythonPackage rec {
-     owner = "huggingface";
-     repo = "diffusers";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-sC/vstc7347ofNWESiUnvRsfAu/sKzlNV3lTPTuqUkY=";
-+    hash = "sha256-RJQo+2lZ863nP9ZCQbntfuxDI+elB0RJ5E8zGs65E2A=";
-   };
- 
-   build-system = [ setuptools ];
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/325233

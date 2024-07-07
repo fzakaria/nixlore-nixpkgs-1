@@ -1,15 +1,27 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.cabal_3_12_0_0: fix build
-Date: Sun, 07 Jul 2024 08:42:49 +0000
-Message-ID: <324492.c2212372676@nixpkgs.nixlore.dev>
-In-Reply-To: <324492@nixpkgs.nixlore.dev>
-References: <324492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] NOT FOR MERGE Ophcrack
+Date: Sun, 07 Jul 2024 08:55:32 +0000
+Message-ID: <324518.rc1667642430@nixpkgs.nixlore.dev>
+In-Reply-To: <324518.rc1665441103@nixpkgs.nixlore.dev>
+References: <324518@nixpkgs.nixlore.dev> <324518.rc1665441103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324492#issuecomment-2212372676
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324518#discussion_r1667642430
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+> diff --git a/pkgs/by-name/op/ophcrack/package.nix b/pkgs/by-name/op/ophcrack/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +        ]
+> +      else
+> +        [ "--disable-gui" ]
+> +    );
+> +
+> +  postinstall = lib.optional enableGui ''
+> +    wrapProgram $out/bin/ophcrack \
+> +      --prefix PATH : "${libsForQt5.qtbase}/bin"
+
+if you don't have any questions, feel free to cherry pick this to your PR

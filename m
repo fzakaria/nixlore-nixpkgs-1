@@ -1,28 +1,47 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kinfocenter: hardcode paths for additional tools
-Date: Sun, 07 Jul 2024 09:18:10 +0000
-Message-ID: <324357.rc1667646279@nixpkgs.nixlore.dev>
-In-Reply-To: <324357.rc1667417393@nixpkgs.nixlore.dev>
-References: <324357@nixpkgs.nixlore.dev> <324357.rc1667417393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nv-codec-headers: recreate under by-name
+Date: Sun, 07 Jul 2024 11:51:49 +0000
+Message-ID: <324199.c2212422318@nixpkgs.nixlore.dev>
+In-Reply-To: <324199@nixpkgs.nixlore.dev>
+References: <324199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324357#discussion_r1667646279
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324199#issuecomment-2212422318
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/plasma/kinfocenter/default.nix b/pkgs/kde/plasma/kinfocenter/default.nix
-> @@ -1,30 +1,69 @@
-> [...]
-> -      xdpyinfo = lib.getExe xdpyinfo;
-> -    })
-> +    } // tools))
->    ];
->  
-> +  postPatch = ''
-> +    substituteInPlace kcms/firmware_security/fwupdmgr.sh \
-> +      --replace-fail " aha " " ${lib.getExe aha} "
+It looks like this broke eval:
 
-It's a one line script and I wanted to avoid drawing in fwupd as that is kinda useless without the module and doesn't work on every hardware.
-Also it depends on was to much gnome things it shouldn't really need.
+```
+error:
+       … while calling the 'head' builtin
+
+         at /nix/store/pps0ryglnbx1p277ghzv4ax1is1lsb3c-nixpkgs-src/lib/attrsets.nix:1575:11:
+
+         1574|         || pred here (elemAt values 1) (head values) then
+         1575|           head values
+             |           ^
+         1576|         else
+
+       … while evaluating the attribute 'value'
+
+         at /nix/store/pps0ryglnbx1p277ghzv4ax1is1lsb3c-nixpkgs-src/lib/modules.nix:821:9:
+
+          820|     in warnDeprecation opt //
+          821|       { value = addErrorContext "while evaluating the option `${showOption loc}':" value;
+             |         ^
+          822|         inherit (res.defsFinal') highestPrio;
+
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: attribute 'nv-codec-headers-12' missing
+
+       at /nix/store/pps0ryglnbx1p277ghzv4ax1is1lsb3c-nixpkgs-src/pkgs/by-name/nv/nv-codec-headers/package.nix:16:12:
+
+           15|     "11" = sources.nv-codec-headers-11;
+           16|     "12" = sources.nv-codec-headers-12;
+             |            ^
+           17|   }.${majorVersion};
+```

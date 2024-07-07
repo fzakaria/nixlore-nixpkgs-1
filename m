@@ -1,29 +1,19 @@
-From: "riking" <riking@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: shpool
-Date: Sun, 07 Jul 2024 07:47:50 +0000
-Message-ID: <325193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-top: init 0.3.0
+Date: Sun, 07 Jul 2024 07:48:04 +0000
+Message-ID: <325117.r2161804475@nixpkgs.nixlore.dev>
+In-Reply-To: <325117@nixpkgs.nixlore.dev>
+References: <325117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325193
-X-GitHub-Login: riking
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325117#pullrequestreview-2161804475
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Session persistence tool: "Think tmux, then aim... lower"
+Diff looking good with the suggestions applied. Tested on x86_64-linux.
 
-**Metadata**
-
-* homepage URL: https://github.com/shell-pool/shpool
-* source URL: [shell-pool/shpool/shpool](https://github.com/shell-pool/shpool/tree/master/shpool) (Cargo Rust)
-* license: Apache-2.0
-* platforms: linux
-
----
-
-note: primarily useful for nixos servers, not workstations!
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/325193
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>

@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocamlfuse: 2.7.1_cvs9 -> 2.7.1_cvs11
-Date: Sun, 07 Jul 2024 00:41:30 +0000
-Message-ID: <305657.merged.1720312890@nixpkgs.nixlore.dev>
-In-Reply-To: <305657@nixpkgs.nixlore.dev>
-References: <305657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lavanda-gtk-theme: init at 2023-10-22
+Date: Sun, 07 Jul 2024 20:38:10 +0000
+Message-ID: <305673.r2161919674@nixpkgs.nixlore.dev>
+In-Reply-To: <305673@nixpkgs.nixlore.dev>
+References: <305673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305657
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305673#pullrequestreview-2161919674
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28a0b69be55d4c699f8089c8252a04559f2d4535.
+Approved.
+
+LGTM
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>

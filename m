@@ -1,27 +1,19 @@
-From: "77377" <77377@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: GSTOOLS
-Date: Sun, 07 Jul 2024 20:20:11 +0000
-Message-ID: <325342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] portfolio: 0.69.0 -> 0.69.1
+Date: Sun, 07 Jul 2024 20:20:40 +0000
+Message-ID: <325330.c2212560183@nixpkgs.nixlore.dev>
+In-Reply-To: <325330@nixpkgs.nixlore.dev>
+References: <325330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325342
-X-GitHub-Login: 77377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325330#issuecomment-2212560183
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> And it looks like you intended to move `portfolio` to `pkgs/by-name/`, but the corresponding commit only reformats the file and doesn't actually move it.
 
-Add gstools please!
+oh yeah that is my bad, i selected the wrong commit message.... i wanted to migrate it first, but as top-level-packages applies overrides i dropped that idea... 
 
-**Metadata**
-
-* homepage URL: https://geostat-framework.readthedocs.io/projects/gstools/en/stable/contents.html#
-* source URL: https://github.com/GeoStat-Framework/GSTools
-* license: LGPLv3
-* platforms: unix, linux, darwin, ...
-
-This is becoming the new go-to library for some elements of geostatistical processing with python. Can we have it packaged?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/325342
+edit: nvm, i removed the override and use jdk17 as input there.

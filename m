@@ -1,27 +1,17 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] radicle-node: 1.0.0-rc.11 -> 1.0.0-rc.12
-Date: Sun, 07 Jul 2024 14:25:27 +0000
-Message-ID: <323862.rc1667705232@nixpkgs.nixlore.dev>
-In-Reply-To: <323862.rc1667501364@nixpkgs.nixlore.dev>
-References: <323862@nixpkgs.nixlore.dev> <323862.rc1667501364@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jul 2024 14:30:37 +0000
+Message-ID: <323862.r2161872102@nixpkgs.nixlore.dev>
+In-Reply-To: <323862@nixpkgs.nixlore.dev>
+References: <323862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323862#discussion_r1667705232
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323862#pullrequestreview-2161872102
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/radicle-node/package.nix b/pkgs/by-name/ra/radicle-node/package.nix
-> @@ -16,23 +16,24 @@
-> [...]
->    nativeCheckInputs = [ git ];
->    buildInputs = lib.optionals stdenv.buildPlatform.isDarwin [
->      darwin.apple_sdk.frameworks.Security
->    ];
->  
-> -  doCheck = stdenv.hostPlatform.isLinux;
-> +  # tests regularly time out on aarch64
-> +  doCheck = stdenv.buildPlatform.isx86;
+Approved.
 
-oh boy.. Thanks for the catch
+Reviewed-by: lorenzleutgeb <lorenzleutgeb@users.noreply.github.com>

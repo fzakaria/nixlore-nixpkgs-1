@@ -1,54 +1,65 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Donovan Glover" <donovan@dglover.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tuba: add webp support with webp-pixbuf-loader
-Date: Sun, 07 Jul 2024 22:34:45 +0000
-Message-ID: <325365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tuba: add webp support with webp-pixbuf-loader
+Date: Sun, 07 Jul 2024 22:34:46 +0000
+Message-ID: <325365.patch.5bd4984cd34d@nixpkgs.nixlore.dev>
+In-Reply-To: <325365@nixpkgs.nixlore.dev>
+References: <325365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325365/commits/5bd4984cd34d0aedf4891b65b2337702543c7b21
 X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes "Tuba-WARNING: Image.vala:68: Failed to download image at `https://example.com/avatar.webp`: Unrecognized image file format"
+Fixes "Tuba-WARNING: Image.vala:68: Failed to download image at
+"https://example.com/avatar.webp": Unrecognized image file format"
 
 Useful for Misskey instances using webp avatars by default.
 
 See: https://github.com/GeopJr/Tuba/issues/708
 And: https://github.com/NixOS/nixpkgs/issues/321983
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/tuba/default.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325365
-base-commit: bb1588c3045cfdc18154cb45a2f2186122cbbad8
+diff --git a/pkgs/applications/misc/tuba/default.nix b/pkgs/applications/misc/tuba/default.nix
+index a3033bcd07db..d9eed29ade23 100644
+--- a/pkgs/applications/misc/tuba/default.nix
++++ b/pkgs/applications/misc/tuba/default.nix
+@@ -13,14 +13,17 @@
+ , json-glib
+ , glib
+ , glib-networking
++, gnome
+ , gobject-introspection
+ , gtksourceview5
+ , libxml2
+ , libgee
++, librsvg
+ , libsoup_3
+ , libsecret
+ , libwebp
+ , libspelling
++, webp-pixbuf-loader
+ , icu
+ , gst_all_1
+ , clapper
+@@ -86,6 +89,17 @@ stdenv.mkDerivation rec {
+     updateScript = nix-update-script { };
+   };
+ 
++  # Pull in WebP support for avatars from Misskey instances.
++  # In postInstall to run before gappsWrapperArgsHook.
++  postInstall = ''
++    export GDK_PIXBUF_MODULE_FILE="${gnome._gdkPixbufCacheBuilder_DO_NOT_USE {
++      extraLoaders = [
++        librsvg
++        webp-pixbuf-loader
++      ];
++    }}"
++  '';
++
+   meta = {
+     description = "Browse the Fediverse";
+     homepage = "https://tuba.geopjr.dev/";

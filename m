@@ -1,49 +1,30 @@
-From: "Maren van Otterdijk" <maren.van.otterdijk@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swiProlog: 9.1.21 -> 9.2.5
-Date: Sun, 07 Jul 2024 14:36:29 +0000
-Message-ID: <325280.patch.f3851cb7814f@nixpkgs.nixlore.dev>
-In-Reply-To: <325280@nixpkgs.nixlore.dev>
-References: <325280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fprintd: 1.94.2 -> 1.94.3, python312Packages.pypamtest 1.1.3 -> 1.1.5, fix build issues
+Date: Sun, 07 Jul 2024 14:36:42 +0000
+Message-ID: <325196.rc1667707113@nixpkgs.nixlore.dev>
+In-Reply-To: <325196.patch.85bb7fba790d@nixpkgs.nixlore.dev>
+References: <325196@nixpkgs.nixlore.dev> <325196.patch.85bb7fba790d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325280/commits/f3851cb7814fd0429613f7640810b822bda4467d
-X-GitHub-Login: matko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325196#discussion_r1667707113
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/swi-prolog/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/libpam-wrapper/default.nix b/pkgs/development/libraries/libpam-wrapper/default.nix
+> @@ -1,23 +1,34 @@
+> [...]
+> +    hash = "sha256-AtfkiCUvCxUfll6lOlbMyy5AhS5R2BGF1+ecC1VuwzM=";
+>    };
+>  
+> +  patches = [
+> +    (substituteAll {
+> +      src = ./python.patch;
+> +      siteDir = if enablePython then "${python.sitePackages}" else "";
+> +      includeDir = if enablePython then "include/${lib.versions.major python.version}.${lib.versions.minor python.version}" else "";
 
-diff --git a/pkgs/development/compilers/swi-prolog/default.nix b/pkgs/development/compilers/swi-prolog/default.nix
-index 305c77fbdb8f..c9cb3a9fdeb6 100644
---- a/pkgs/development/compilers/swi-prolog/default.nix
-+++ b/pkgs/development/compilers/swi-prolog/default.nix
-@@ -34,7 +34,8 @@
- }:
- 
- let
--  version = "9.1.21";
-+  # minorVersion is even for stable, odd for unstable
-+  version = "9.2.5";
-   packInstall = swiplPath: pack:
-     ''${swiplPath}/bin/swipl -g "pack_install(${pack}, [package_directory(\"${swiplPath}/lib/swipl/pack\"), silent(true), interactive(false)])." -t "halt."
-     '';
-@@ -43,11 +44,14 @@ stdenv.mkDerivation {
-   pname = "swi-prolog";
-   inherit version;
- 
-+  # SWI-Prolog has two repositories: swipl and swipl-devel.
-+  # - `swipl`, which tracks stable releases and backports
-+  # - `swipl-devel` which tracks continuous development
-   src = fetchFromGitHub {
-     owner = "SWI-Prolog";
--    repo = "swipl-devel";
-+    repo = "swipl";
-     rev = "V${version}";
--    hash = "sha256-c4OSntnwIzo6lGhpyNVtNM4el5FGrn8kcz8WkDRfQhU=";
-+    hash = "sha256-WbpYu6b0WPfKoAOkBZduWK20vwOYuDUDpJuj19qzPtw=";
-     fetchSubmodules = true;
-   };
- 
+```suggestion
+      siteDir = lib.optionalString enablePython python.sitePackages;
+      includeDir = lib.optionalString enablePython "include/${python.libPrefix}";
+```

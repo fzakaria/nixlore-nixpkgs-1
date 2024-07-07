@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "robgssp" <robgssp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue: trivialBuild should retire in favor of melpaBuild
-Date: Sun, 07 Jul 2024 03:55:29 +0000
-Message-ID: <278925.c2212312201@nixpkgs.nixlore.dev>
-In-Reply-To: <278925@nixpkgs.nixlore.dev>
-References: <278925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sbclPackages.cl-autowrap: compile cl-autowrap/libffi
+Date: Sun, 07 Jul 2024 06:40:01 +0000
+Message-ID: <278663.c2212342895@nixpkgs.nixlore.dev>
+In-Reply-To: <278663@nixpkgs.nixlore.dev>
+References: <278663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278925#issuecomment-2212312201
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278663#issuecomment-2212342895
+X-GitHub-Login: robgssp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that it reached Master, we can restart!
+Added fixing the c2ffi path.

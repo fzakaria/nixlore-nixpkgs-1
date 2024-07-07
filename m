@@ -1,30 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bbolt: init at 1.3.8
-Date: Sun, 07 Jul 2024 07:44:41 +0000
-Message-ID: <288326.rc1667630255@nixpkgs.nixlore.dev>
-In-Reply-To: <288326.patch.e0138931b959@nixpkgs.nixlore.dev>
-References: <288326@nixpkgs.nixlore.dev> <288326.patch.e0138931b959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.paho-mqtt: 1.6.1 -> 2.0.0
+Date: Sun, 07 Jul 2024 16:05:03 +0000
+Message-ID: <288219.c2212495320@nixpkgs.nixlore.dev>
+In-Reply-To: <288219@nixpkgs.nixlore.dev>
+References: <288219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288326#discussion_r1667630255
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288219#issuecomment-2212495320
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bb/bbolt/package.nix b/pkgs/by-name/bb/bbolt/package.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +
-> +  vendorHash = "sha256-QZcNDGFmEDWivIxGcgM8K4DjpETJmhWpNT7oDlfV2pc=";
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/etcd-io/${pname}";
-> +    license = licenses.mit;
-
-```suggestion
-    license = licenses.mit;
-    mainProgram = "bbolt"; # Is that correct?
-```
+Superseded by #325122

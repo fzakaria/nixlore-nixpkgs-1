@@ -1,17 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-firmware: remove FOD
-Date: Sun, 07 Jul 2024 18:49:43 +0000
-Message-ID: <325301.c2212536974@nixpkgs.nixlore.dev>
-In-Reply-To: <325301@nixpkgs.nixlore.dev>
-References: <325301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch-bin: gpuChecks -> tests.tester-<name>.gpuCheck
+Date: Sun, 07 Jul 2024 18:50:14 +0000
+Message-ID: <325222.r2161907140@nixpkgs.nixlore.dev>
+In-Reply-To: <325222@nixpkgs.nixlore.dev>
+References: <325222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325301#issuecomment-2212536974
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325222#pullrequestreview-2161907140
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It being a FOD reduces the amount of rebuilds across arches somewhat significantly. We should be a little careful here.
+Approved.
 
-There are less than 10 rebuilds, though, so I think the change is fine.
+Fixed the eval for me. Thank you!
+
+Reviewed-by: trofi <trofi@users.noreply.github.com>

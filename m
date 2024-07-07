@@ -1,29 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brainflow: init at 5.12.1
-Date: Sun, 07 Jul 2024 08:19:28 +0000
-Message-ID: <324462.rc1667636314@nixpkgs.nixlore.dev>
-In-Reply-To: <324462.patch.78936724cd8a@nixpkgs.nixlore.dev>
-References: <324462@nixpkgs.nixlore.dev> <324462.patch.78936724cd8a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.cabal_3_12_0_0: fix build
+Date: Sun, 07 Jul 2024 08:42:41 +0000
+Message-ID: <324492.merged.1720341761@nixpkgs.nixlore.dev>
+In-Reply-To: <324492@nixpkgs.nixlore.dev>
+References: <324492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324462#discussion_r1667636314
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324492
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/brainflow/default.nix b/pkgs/development/python-modules/brainflow/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    mkdir -p "$out/${python.sitePackages}/brainflow/lib/"
-> +    cp -Tr "${brainflow}/lib" "$out/${python.sitePackages}/brainflow/lib/"
-> +  '';
-> +
-> +  pythonImportsCheck = [ "brainflow" ];
-> +
-> +  meta = {
-> +    description = "BrainFlow is a library intended to obtain, parse and analyze EEG, EMG, ECG and other kinds of data from biosensors.";
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes
-
-should not mention package name and end with period.
+Merged into haskell-updates as d22ea95734582bf5861cf1a53225765725a0418e.

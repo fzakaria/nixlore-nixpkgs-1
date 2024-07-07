@@ -1,17 +1,15 @@
-From: "Layer-09" <Layer-09@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nyx
-Date: Sun, 07 Jul 2024 20:13:34 +0000
-Message-ID: <318027.c2212558439@nixpkgs.nixlore.dev>
-In-Reply-To: <318027@nixpkgs.nixlore.dev>
-References: <318027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frei0r: 2.3.2 -> 2.3.3
+Date: Sun, 07 Jul 2024 21:09:55 +0000
+Message-ID: <318049.merged.1720386595@nixpkgs.nixlore.dev>
+In-Reply-To: <318049@nixpkgs.nixlore.dev>
+References: <318049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318027#issuecomment-2212558439
-X-GitHub-Login: Layer-09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318049
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The nyx project is deprecated, and the last commit was from two years ago. The original issue in their repo has not seen a solution and probably never will, @iblech.
-
-With that in mind, I suppose this would be the ideal time to ping somebody and request the removal of this broken package. Perhaps @dawidd6 or @offlinehacker are aware of the correct way to go about this.
+Merged into staging as 51091640ae77bdbc14341b9378c5e0288edfb466.

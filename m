@@ -1,40 +1,28 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "goproslowyo" <goproslowyo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yt-dlp: 2024.7.2 -> 2024.7.7
-Date: Sun, 07 Jul 2024 22:41:21 +0000
-Message-ID: <325367.patch.ff3d22a95f85@nixpkgs.nixlore.dev>
-In-Reply-To: <325367@nixpkgs.nixlore.dev>
-References: <325367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onlykey-agent: Add missing cython dependency
+Date: Sun, 07 Jul 2024 22:44:34 +0000
+Message-ID: <325182.rc1667779669@nixpkgs.nixlore.dev>
+In-Reply-To: <325182.rc1667634792@nixpkgs.nixlore.dev>
+References: <325182@nixpkgs.nixlore.dev> <325182.rc1667634792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325367/commits/ff3d22a95f853597ef4b3fcbe4f8d39d25b27ab5
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325182#discussion_r1667779669
+X-GitHub-Login: goproslowyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/yt-dlp/yt-dlp/releases/tag/2024.07.07
-https://github.com/yt-dlp/yt-dlp/security/advisories/GHSA-3v33-3wmw-3785
----
- pkgs/tools/misc/yt-dlp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/security/onlykey-agent/default.nix b/pkgs/tools/security/onlykey-agent/default.nix
+> @@ -52,7 +52,7 @@ python3Packages.buildPythonApplication rec {
+>      sha256 = "sha256-SbGb7CjcD7cFPvASZtip56B4uxRiFKZBvbsf6sb8fds=";
+>    };
+>  
+> -  propagatedBuildInputs = with python3Packages; [ lib-agent onlykey-cli setuptools ];
+> +  propagatedBuildInputs = with python3Packages; [ lib-agent onlykey-cli setuptools cython ];
 
-diff --git a/pkgs/tools/misc/yt-dlp/default.nix b/pkgs/tools/misc/yt-dlp/default.nix
-index ef14e8e11eab..66309af65bc9 100644
---- a/pkgs/tools/misc/yt-dlp/default.nix
-+++ b/pkgs/tools/misc/yt-dlp/default.nix
-@@ -25,13 +25,13 @@ buildPythonPackage rec {
-   # The websites yt-dlp deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2024.7.2";
-+  version = "2024.7.7";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "yt_dlp";
--    hash = "sha256-KwyGtXnUoETq88SwDj17JNgubiaGn6EcKI6kOVs4f0E=";
-+    hash = "sha256-Kg+JQj0l1H25SZJdtb0sb2UZYK6T279bPtYc86QHjOU=";
-   };
- 
-   build-system = [
+Hi @natsukium, adding `nativeBuildInputs = with python3Packages; [ cython ];` in either the lib-agent or onlykey-agent packages set sections fails to resolve the issue. 
+`nativeBuildInputs` doesn't seem to work to stop `onlykey-agent` from crashing from a missing `cython` dependency [(stacktrace here)](https://github.com/NixOS/nixpkgs/pull/325182#issue-2393901208).
+
+Either way, I think moving it to lib-agent's `propagatedBuildInputs` section makes more sense since based on the stack trace provided it would seem as if it's `libagent` that is depending on `cython` at runtime.
+
+I'll make that commit and push it up.

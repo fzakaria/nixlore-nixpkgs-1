@@ -1,31 +1,25 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goatcounter: init at 2.5.0
-Date: Sun, 07 Jul 2024 21:23:48 +0000
-Message-ID: <325118.rc1667767287@nixpkgs.nixlore.dev>
-In-Reply-To: <325118.patch.8c56982378b3@nixpkgs.nixlore.dev>
-References: <325118@nixpkgs.nixlore.dev> <325118.patch.8c56982378b3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garnet: 1.0.13 -> 1.0.15
+Date: Sun, 07 Jul 2024 21:24:01 +0000
+Message-ID: <325198.r2161926054@nixpkgs.nixlore.dev>
+In-Reply-To: <325198@nixpkgs.nixlore.dev>
+References: <325198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325118#discussion_r1667767287
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325198#pullrequestreview-2161926054
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/goatcounter/package.nix b/pkgs/by-name/go/goatcounter/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +    "-w"
-> +    "-X zgo.at/goatcounter/v2.Version=${src.rev}"
-> +  ];
-> +
-> +  passthru.tests.version = testers.testVersion {
-> +    package = goatcounter;
-> +    command = "goatcounter version";
-> +    version = src.rev;
+Approved.
 
-```suggestion
-    inherit version;
-```
+Result of `nixpkgs-review pr 325198` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-the r-ryantm bot is prone to change `rev` to `refs/tags/v${version}`
+  1 package built:
+
+- garnet
+
+Runs as expected, no major changes included here either
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

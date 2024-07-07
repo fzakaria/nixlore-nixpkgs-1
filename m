@@ -1,25 +1,21 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] edk2: fix hash
-Date: Sun, 07 Jul 2024 15:55:48 +0000
-Message-ID: <325267.rc1667720602@nixpkgs.nixlore.dev>
-In-Reply-To: <325267.rc1667718495@nixpkgs.nixlore.dev>
-References: <325267@nixpkgs.nixlore.dev> <325267.rc1667718495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar: fix `gcc-14` build by syncing `cava` version
+Date: Sun, 07 Jul 2024 15:59:08 +0000
+Message-ID: <325216.c2212493464@nixpkgs.nixlore.dev>
+In-Reply-To: <325216@nixpkgs.nixlore.dev>
+References: <325216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325267#discussion_r1667720602
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325216#issuecomment-2212493464
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ed/edk2/package.nix b/pkgs/by-name/ed/edk2/package.nix
-> @@ -51,7 +51,9 @@ edk2 = stdenv.mkDerivation {
->      repo = "edk2";
->      rev = "edk2-stable${edk2.version}";
->      fetchSubmodules = true;
-> -    hash = "sha256-7vNodHocwqQiO0ZXtqo8lEOFyt8JkFHcAathEhrKWE0=";
-> +    # Note: Hash changes whenever OpenSSL package is upgraded,
-> +    #       whenever upgrading edk2 check for concurrent OpenSSL upgrades
-> +    hash = "sha256-4JDeA4QBa/FYqgHi5l6FT9EdcTtFvIbKzO+ywT1BsC8=";
+> [karlstav/cava@0.10.1...0.10.2](https://github.com/karlstav/cava/compare/0.10.1...0.10.2)
 
-Fixed.
+It's slightly different repository: https://github.com/LukashonakV/cava/compare/0.10.1...0.10.2
+
+> I don't think it's very troublesome to bump it, but please leave a comment there.
+
+This is the `Waybar` upstream change: https://github.com/Alexays/Waybar/commit/60a613ae5106e215ce1b95268bb6f8cdbfc3a2d7 . I did not get where you would like me to put a comment to. Can you clarify?

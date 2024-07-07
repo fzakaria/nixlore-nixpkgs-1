@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "poperigby" <poperigby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gbenchmark: 1.8.3 -> 1.8.4
-Date: Sun, 07 Jul 2024 19:14:36 +0000
-Message-ID: <314055.merged.1720379676@nixpkgs.nixlore.dev>
-In-Reply-To: <314055@nixpkgs.nixlore.dev>
-References: <314055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mygui: 3.4.2 -> 3.4.3
+Date: Sun, 07 Jul 2024 20:27:55 +0000
+Message-ID: <314030.c2212562267@nixpkgs.nixlore.dev>
+In-Reply-To: <314030@nixpkgs.nixlore.dev>
+References: <314030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314055
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314030#issuecomment-2212562267
+X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 34a194080d47f266696d599942684be08a6f10ed.
+@JohnAZoidberg Weird, I got it to compile with this package definition: https://codeberg.org/PopeRigby/nixos/src/commit/dc6c2a9cc7efa28f6af096a3e70956d03de4c174/packages/openmw-nightly/package.nix#L45
+
+It doesn't actually launch though, because it complains about the OpenSceneGraph DAE plugin being missing.

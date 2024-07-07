@@ -1,49 +1,59 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] tribler: fix runtime failure
-Date: Sun, 07 Jul 2024 16:04:38 +0000
-Message-ID: <325297.patch.8d7f6c2e7136@nixpkgs.nixlore.dev>
-In-Reply-To: <325297@nixpkgs.nixlore.dev>
-References: <325297@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] codeberg-pages: 5.0 -> 5.1
+Date: Sun, 07 Jul 2024 16:05:12 +0000
+Message-ID: <325298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325297/commits/8d7f6c2e7136a9c3fc180dfaedc304d73c9257b6
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325298
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/tribler/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/tr/tribler/package.nix b/pkgs/by-name/tr/tribler/package.nix
-index db89a613d316..bdc4090c49af 100644
---- a/pkgs/by-name/tr/tribler/package.nix
-+++ b/pkgs/by-name/tr/tribler/package.nix
-@@ -3,7 +3,7 @@
-   stdenv,
-   fetchurl,
-   fetchPypi,
--  python3,
-+  python311,
-   makeWrapper,
-   libtorrent-rasterbar-1_2_x,
-   qt5,
-@@ -11,6 +11,8 @@
- }:
- 
- let
-+  # libtorrent-rasterbar-1_2_x requires python311
-+  python3 = python311;
-   libtorrent = (python3.pkgs.toPythonModule (libtorrent-rasterbar-1_2_x)).python;
- in
- stdenv.mkDerivation (finalAttrs: {
-@@ -75,7 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
-       # requirements.txt
-       pillow
-       pyqt5
--      #pyqt5-sip
-+      pyqt5-sip
-       pyqtgraph
-       pyqtwebengine
-     ]);
+Changelog: https://codeberg.org/Codeberg/pages-server/releases/tag/v5.1
+
+Also adds/fixes a few small improvements along the way:
+- `meta.mainProgram` binary name
+- add `meta.changelog`
+- add nix-update-script for automated updates
+
+@Laurent2916 Are you actually still interested in maintaining this or not?
+As v5.1 was released 6(!) months ago.
+
+If not, I'll happily take this over and maintain it actively.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325298
+base-commit: 5cc7a0fc70f6fb907e40b328c048d3aaabb3095b

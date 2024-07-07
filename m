@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swayr: 0.27.3 -> 0.27.4
-Date: Sun, 07 Jul 2024 12:34:07 +0000
-Message-ID: <325253.patch.66e3c4ea07b8@nixpkgs.nixlore.dev>
-In-Reply-To: <325253@nixpkgs.nixlore.dev>
-References: <325253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] asc-key-to-qr-code-gif: move to by-name; cleanup; update to 0-unstable-2019-01-27
+Date: Sun, 07 Jul 2024 12:40:48 +0000
+Message-ID: <325091.rc1667685821@nixpkgs.nixlore.dev>
+In-Reply-To: <325091.patch.5c7eddd332f8@nixpkgs.nixlore.dev>
+References: <325091@nixpkgs.nixlore.dev> <325091.patch.5c7eddd332f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325253/commits/66e3c4ea07b836d6d4ab9a7e928a3bdce2cb5e58
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325091#discussion_r1667685821
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/wayland/swayr/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/as/asc-key-to-qr-code-gif/package.nix b/pkgs/by-name/as/asc-key-to-qr-code-gif/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +
+> +  dontBuild = true;
+> +
+> +  postPatch =
+> +    let
+> +      substitutions =
+> +        [
+> +          ''--replace-fail "convert" "${lib.getExe imagemagick}"''
 
-diff --git a/pkgs/tools/wayland/swayr/default.nix b/pkgs/tools/wayland/swayr/default.nix
-index e72f44836c1b..7368aa60d04c 100644
---- a/pkgs/tools/wayland/swayr/default.nix
-+++ b/pkgs/tools/wayland/swayr/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "swayr";
--  version = "0.27.3";
-+  version = "0.27.4";
- 
-   src = fetchFromSourcehut {
-     owner = "~tsdh";
-     repo = "swayr";
-     rev = "swayr-${version}";
--    sha256 = "sha256-3M4/uk1E5Ly9pifjoDIUEhWf1IZxwRYUC3f3qOsMyRg=";
-+    sha256 = "sha256-dliRPKtCJ6mbBl87QoDsHJ2+iaI9nVsWWWwWAkQ1RqE=";
-   };
- 
--  cargoHash = "sha256-cjrt2jkcNbTabnhlu0P8mBIKbIpCE6L6BYlxi/fIwrg=";
-+  cargoHash = "sha256-6e4eJIGCrkOdoOTtbYvTLjNVA9FQBQUhgOyM/064/Sw=";
- 
-   patches = [
-     ./icon-paths.patch
+This works but I personally find it more confusing, because we rely on the fact that `magick` with no arguments calls `convert`.

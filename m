@@ -1,17 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.xnu: use unwrapped clang for MIGCC
-Date: Sun, 07 Jul 2024 17:41:28 +0000
-Message-ID: <324440.r2161898542@nixpkgs.nixlore.dev>
-In-Reply-To: <324440@nixpkgs.nixlore.dev>
-References: <324440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: change various flags to allow x64 darwin to default to sdk 11.0 when ready
+Date: Sun, 07 Jul 2024 17:44:21 +0000
+Message-ID: <324155.r2161898918@nixpkgs.nixlore.dev>
+In-Reply-To: <324155@nixpkgs.nixlore.dev>
+References: <324155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324440#pullrequestreview-2161898542
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324155#pullrequestreview-2161898918
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, I think this is what I asked for in one of my questions on the other PR. I'll run a build on x86_64-darwin to verify.
-
-`libunistring` was broken on staging for a bit, so still running the build.
+LGTM, however I would like to get #325175 in before we merge any other LLVM changes to minimize rebasing and conflicts.

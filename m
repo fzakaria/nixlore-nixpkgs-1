@@ -1,17 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] changeme: init at 1.2.3
-Date: Sun, 07 Jul 2024 09:13:50 +0000
-Message-ID: <325188.c2212381269@nixpkgs.nixlore.dev>
-In-Reply-To: <325188@nixpkgs.nixlore.dev>
-References: <325188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catfs: 0.9.0 -> 0.9.0-unstable-2023-10-09
+Date: Sun, 07 Jul 2024 09:14:01 +0000
+Message-ID: <325088.r2161818637@nixpkgs.nixlore.dev>
+In-Reply-To: <325088@nixpkgs.nixlore.dev>
+References: <325088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325188#issuecomment-2212381269
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325088#pullrequestreview-2161818637
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @fabaff any fixes for cerberus in this scenario.
+Approved.
 
-Sorry, i can't follow. Can you please be more specific?
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

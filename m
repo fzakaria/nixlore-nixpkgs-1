@@ -1,59 +1,75 @@
 From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python312Packages.pony: fix python3.12 compat
-Date: Sun, 07 Jul 2024 05:25:44 +0000
-Message-ID: <325181.patch.917a44a660da@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python312.flask-mailman: 1.1.0 -> 1.1.1
+Date: Sun, 07 Jul 2024 05:25:45 +0000
+Message-ID: <325181.patch.7bd190a07e95@nixpkgs.nixlore.dev>
 In-Reply-To: <325181@nixpkgs.nixlore.dev>
 References: <325181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325181/commits/917a44a660dabf875125df823be85f66d1a972e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325181/commits/7bd190a07e95539bab949c0202b73cb174003c69
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+fix build for python3.12
+
 Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 Co-authored-by: Robert Schütz <rschuetz17@gmail.com>
 ---
- pkgs/development/python-modules/pony/default.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ .../python-modules/flask-mailman/default.nix  | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pony/default.nix b/pkgs/development/python-modules/pony/default.nix
-index 20d39a3592b2..734da54c2545 100644
---- a/pkgs/development/python-modules/pony/default.nix
-+++ b/pkgs/development/python-modules/pony/default.nix
-@@ -4,8 +4,8 @@
+diff --git a/pkgs/development/python-modules/flask-mailman/default.nix b/pkgs/development/python-modules/flask-mailman/default.nix
+index 2403e436266e..e76561dc8ca1 100644
+--- a/pkgs/development/python-modules/flask-mailman/default.nix
++++ b/pkgs/development/python-modules/flask-mailman/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  aiosmtpd,
+   buildPythonPackage,
    fetchFromGitHub,
-   pytestCheckHook,
-   pythonOlder,
--  pythonAtLeast,
-   setuptools,
-+  fetchpatch,
- }:
+   poetry-core,
+@@ -11,30 +12,34 @@
  
  buildPythonPackage rec {
-@@ -13,7 +13,7 @@ buildPythonPackage rec {
-   version = "0.7.17";
-   pyproject = true;
+   pname = "flask-mailman";
+-  version = "1.1.0";
+-  format = "pyproject";
++  version = "1.1.1";
++  pyproject = true;
  
--  disabled = pythonOlder "3.8" || pythonAtLeast "3.12";
-+  disabled = pythonOlder "3.8";
+   disabled = pythonOlder "3.7";
  
    src = fetchFromGitHub {
-     owner = "ponyorm";
-@@ -22,6 +22,15 @@ buildPythonPackage rec {
-     hash = "sha256-wBqw+YHKlxYplgsYL1pbkusHyPfCaVPcH/Yku6WDYbE=";
+     owner = "waynerv";
+-    repo = pname;
++    repo = "flask-mailman";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-2ll5+D35dQN3r7gDpY1iSOuJBlqMorhjhFohPug8GK8=";
++    hash = "sha256-0kD3rxFDJ7FcmBLVju75z1nf6U/7XfjiLD/oM/VP4jQ=";
    };
  
-+  patches = [
-+    # https://github.com/ponyorm/pony/pull/713
-+    (fetchpatch {
-+      name = "py312-compat.patch";
-+      url = "https://github.com/ponyorm/pony/commit/5a37f6d59b6433d17d6d56b54f3726190e98c98f.patch";
-+      hash = "sha256-niOoANOYHqrcmEXRZEDew2BM8P/s7UFnn0qpgB8V0Mk=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ setuptools ];
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
  
-   nativeCheckInputs = [ pytestCheckHook ];
+-  propagatedBuildInputs = [
++  dependencies = [
+     flask
+     mkdocs-material-extensions
+   ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    aiosmtpd
++    pytestCheckHook
++  ];
+ 
+   pythonImportsCheck = [ "flask_mailman" ];
+ 
+   meta = with lib; {
++    changelog = "https://github.com/waynerv/flask-mailman/blob/${src.rev}/CHANGELOG.md";
+     homepage = "https://github.com/waynerv/flask-mailman";
+     description = "Flask extension providing simple email sending capabilities";
+     license = licenses.bsd3;

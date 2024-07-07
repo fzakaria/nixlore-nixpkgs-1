@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ed: a huge refactor
-Date: Sun, 07 Jul 2024 15:01:18 +0000
-Message-ID: <323718.rc1667711607@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jul 2024 15:09:57 +0000
+Message-ID: <323718.rc1667713047@nixpkgs.nixlore.dev>
 In-Reply-To: <323718.rc1661273124@nixpkgs.nixlore.dev>
 References: <323718@nixpkgs.nixlore.dev> <323718.rc1661273124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323718#discussion_r1667711607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323718#discussion_r1667713047
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +# should be included in the directory (or subdirectories) where this package file
 > +# belongs, given that ed now follows RFC 140.
 
-> > I preferred to be redundant.
-> 
-> Then should we also add these three lines of comments to all other packages in by-name?
-
-How many of them can't use `fetchPatch` because they are used to bootstrap the fetchers?
+Reworded to not cite RFC 140

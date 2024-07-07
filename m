@@ -1,27 +1,23 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hello-cpp: init
-Date: Sun, 07 Jul 2024 14:04:19 +0000
-Message-ID: <324905.rc1667701354@nixpkgs.nixlore.dev>
-In-Reply-To: <324905.patch.f2603c72fbdd@nixpkgs.nixlore.dev>
-References: <324905@nixpkgs.nixlore.dev> <324905.patch.f2603c72fbdd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] silice: unstable-2022-08-05 -> 0-unstable-2024-06-23, adopt
+Date: Sun, 07 Jul 2024 14:05:46 +0000
+Message-ID: <324608.rc1667701596@nixpkgs.nixlore.dev>
+In-Reply-To: <324608.rc1667188101@nixpkgs.nixlore.dev>
+References: <324608@nixpkgs.nixlore.dev> <324608.rc1667188101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324905#discussion_r1667701354
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324608#discussion_r1667701596
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/hello-cpp/package.nix b/pkgs/by-name/he/hello-cpp/package.nix
-> @@ -0,0 +1,11 @@
-> [...]
-> +  ninja,
-> +  stdenv,
-> +}:
-> +
-> +stdenv.mkDerivation {
-> +  name = "hello-cpp";
-> +  src = ./src;
-> +  nativeBuildInputs = [ cmake ninja ];
+> diff --git a/pkgs/development/compilers/silice/default.nix b/pkgs/development/compilers/silice/default.nix
+> @@ -1,32 +1,38 @@
+>  { stdenv, fetchFromGitHub, lib
+>  , cmake, pkg-config, openjdk
+>  , libuuid, python3
+> +, glfw
+>  , silice, yosys, nextpnr, verilator
 
-We may still want a meta attribute, see https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/he/hello/package.nix#L45 (at least `description`, `mainProgram`, `maintainers` and `platforms`)
+good catch, i originally had it in but lost it while rewriting git history

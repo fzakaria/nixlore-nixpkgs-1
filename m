@@ -1,56 +1,39 @@
 From: "Coutinho de Souza" <dev@onemoresuza.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] hareThirdParty.hare-toml: 0.1.1 -> 0.1.2
-Date: Sun, 07 Jul 2024 19:41:19 +0000
-Message-ID: <325334.patch.50a0e78011ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] hareThirdParty.hare-json: 0-unstable-2023-03-13 -> 0-unstable-2024-04-19
+Date: Sun, 07 Jul 2024 19:41:20 +0000
+Message-ID: <325334.patch.eb252446b5cd@nixpkgs.nixlore.dev>
 In-Reply-To: <325334@nixpkgs.nixlore.dev>
 References: <325334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325334/commits/50a0e78011ab94b221bae0c7b4d1d108895ff426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325334/commits/eb252446b5cd6a559bbe8fd70f9eb0e03162f36a
 X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../hare-third-party/hare-toml/default.nix          | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ pkgs/development/hare-third-party/hare-json/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/hare-third-party/hare-toml/default.nix b/pkgs/development/hare-third-party/hare-toml/default.nix
-index 9f2ab6f366f7..cce8f8f744ca 100644
---- a/pkgs/development/hare-third-party/hare-toml/default.nix
-+++ b/pkgs/development/hare-third-party/hare-toml/default.nix
-@@ -1,5 +1,6 @@
- {
-   fetchFromGitea,
-+  fetchpatch,
-   hareHook,
-   lib,
-   nix-update-script,
-@@ -8,16 +9,24 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hare-toml";
--  version = "0.1.1";
-+  version = "0.1.2";
+diff --git a/pkgs/development/hare-third-party/hare-json/default.nix b/pkgs/development/hare-third-party/hare-json/default.nix
+index d78b384cb94b..a96de33b914a 100644
+--- a/pkgs/development/hare-third-party/hare-json/default.nix
++++ b/pkgs/development/hare-third-party/hare-json/default.nix
+@@ -8,13 +8,13 @@
  
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "lunacb";
-     repo = "hare-toml";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-r8T7Gy9c5polP+R12q0QRy4075nfGssDnNPQ8ARx/0M=";
-+    hash = "sha256-MfflJElDMu15UBuewssqhCEsNtzmN/H421H4HV+JCWc=";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "hare-json";
+-  version = "0-unstable-2023-03-13";
++  version = "0-unstable-2024-04-19";
+ 
+   src = fetchFromSourcehut {
+     owner = "~sircmpwn";
+     repo = "hare-json";
+-    rev = "88256102a9fec62d494628e32cb406574e49e5e1";
+-    hash = "sha256-Sx+RBiLhR3ftP89AwinVlBg0u0HX4GVP7TLmuofgC9s=";
++    rev = "b6aeae96199607a1f3b4d437d5c99f821bd6a6b6";
++    hash = "sha256-mgUzHGXbaJdWm7qUn7mWdDUQBgbEjh42O+Lo0ok80Wo=";
    };
  
-+  patches = [
-+    # Update strconv module functions for 0.24.2
-+    (fetchpatch {
-+      url = "https://codeberg.org/lunacb/hare-toml/commit/9849908ba1fd3457abd6c708272ecb896954d2bc.patch";
-+      hash = "sha256-herJZXJ8uusTO2b7Ddby2chIvDRuAPDFOPEt+wotTA0=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     scdoc
-     hareHook
+   nativeBuildInputs = [ hareHook ];

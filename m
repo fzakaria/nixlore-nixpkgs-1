@@ -1,24 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shairport-sync: 4.3.3 -> 4.3.4
-Date: Sun, 07 Jul 2024 01:51:44 +0000
-Message-ID: <325027.c2212238413@nixpkgs.nixlore.dev>
-In-Reply-To: <325027@nixpkgs.nixlore.dev>
-References: <325027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geopard: 1.5.0 -> 1.6.0
+Date: Sun, 07 Jul 2024 02:05:03 +0000
+Message-ID: <324724.c2212265554@nixpkgs.nixlore.dev>
+In-Reply-To: <324724@nixpkgs.nixlore.dev>
+References: <324724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325027#issuecomment-2212238413
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324724#issuecomment-2212265554
+X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+Result of `nixpkgs-review pr 324724` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-325027-to-release-24.05 origin/release-24.05
-cd .worktree/backport-325027-to-release-24.05
-git switch --create backport-325027-to-release-24.05
-git cherry-pick -x 9f6126c3baa4bb81508ae3aeb72dcd7b97c3b1ca
-```
+  1 package built:
+
+- geopard

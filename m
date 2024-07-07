@@ -1,25 +1,17 @@
-From: "kurtkilpela" <kurtkilpela@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd-boot: add efiBootOptionDescription option
-Date: Sun, 07 Jul 2024 20:42:11 +0000
-Message-ID: <325347.rc1667761147@nixpkgs.nixlore.dev>
-In-Reply-To: <325347.rc1667760542@nixpkgs.nixlore.dev>
-References: <325347@nixpkgs.nixlore.dev> <325347.rc1667760542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312.tensorflow: remove distutils
+Date: Sun, 07 Jul 2024 20:42:49 +0000
+Message-ID: <325224.c2212567301@nixpkgs.nixlore.dev>
+In-Reply-To: <325224@nixpkgs.nixlore.dev>
+References: <325224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325347#discussion_r1667761147
-X-GitHub-Login: kurtkilpela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325224#issuecomment-2212567301
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-> @@ -38,7 +38,9 @@ let
->  
->      configurationLimit = if cfg.configurationLimit == null then 0 else cfg.configurationLimit;
->  
-> -    inherit (cfg) consoleMode graceful editor;
-> +    inherit (cfg) consoleMode graceful editor efiBootOptionDescription;
-> +
-> +    setEfiBootOptionDescription = cfg.efiBootOptionDescription != null;
+> Thanks for the quick feedback ! After the PR, I corrected the URL of the patch (not sure why it managed to compile with the wrong URL). All the tests are failing with the proper patch URL then ?
 
-I wasn't sure of how to do that reliably. If `efiBootOptionDescription` is `null`, the substitution logic will not change the value. I could recreate the `"@efiBootOptionDescription@"` string through string concatenation to do the comparison. It seemed a little odd, so I did it this way.
+No worry ! Let me check.

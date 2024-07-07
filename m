@@ -1,33 +1,31 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "AdriannaRaindrop" <AdriannaRaindrop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.lancedb: init at 0.9.0
-Date: Sun, 07 Jul 2024 03:45:16 +0000
-Message-ID: <325164.c2212310239@nixpkgs.nixlore.dev>
-In-Reply-To: <325164@nixpkgs.nixlore.dev>
-References: <325164@nixpkgs.nixlore.dev>
+Subject: Package request: vscode-extensions.stackbreak.comment-divider
+Date: Sun, 07 Jul 2024 03:48:34 +0000
+Message-ID: <325166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325164#issuecomment-2212310239
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325166
+X-GitHub-Login: AdriannaRaindrop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325164` at 1fdd41e8 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  4 packages built successfully:
+Visual Studio Code extension for dividing code by sections with styled separators.
 
-- python311Packages.lancedb
-- python311Packages.pylance
-- python312Packages.lancedb
-- python312Packages.pylance
+**Metadata**
 
---------
+* homepage URL: https://github.com/stackbreak/comment-divider
+* source URL: https://github.com/stackbreak/comment-divider
+* license: gpl3
+* platforms: vscode
+---
 
-Result of `nixpkgs-review pr 325164` at 1fdd41e8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Add a :+1: [reaction] to [issues you find important].
 
-  4 packages built successfully:
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
-- python311Packages.lancedb
-- python311Packages.pylance
-- python312Packages.lancedb
-- python312Packages.pylance
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/325166

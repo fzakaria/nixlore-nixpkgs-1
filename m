@@ -1,55 +1,51 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "AveryanAlex" <AveryanAlex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rye: 0.35.0 -> 0.36.0
-Date: Sun, 07 Jul 2024 21:20:06 +0000
-Message-ID: <325353.patch.4e6517496cae@nixpkgs.nixlore.dev>
-In-Reply-To: <325353@nixpkgs.nixlore.dev>
-References: <325353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] meilisearch: 1.8.3 -> 1.9.0
+Date: Sun, 07 Jul 2024 21:20:33 +0000
+Message-ID: <325354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325353/commits/4e6517496cae5e7c66e2b2f0a656e78b5e46a77f
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325354
+X-GitHub-Login: AveryanAlex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mitsuhiko/rye/compare/refs/tags/0.35.0...0.36.0
+## Description of changes
 
-Changelog: https://github.com/mitsuhiko/rye/releases/tag/0.36.0
+Update meilisearch to 1.9.0.
+https://github.com/meilisearch/meilisearch/releases/tag/v1.9.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+
 ---
- pkgs/development/tools/rye/Cargo.lock  | 2 +-
- pkgs/development/tools/rye/default.nix | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/rye/Cargo.lock b/pkgs/development/tools/rye/Cargo.lock
-index e2d27c9eade6..b47b73256b2c 100644
---- a/pkgs/development/tools/rye/Cargo.lock
-+++ b/pkgs/development/tools/rye/Cargo.lock
-@@ -1799,7 +1799,7 @@ dependencies = [
- 
- [[package]]
- name = "rye"
--version = "0.35.0"
-+version = "0.36.0"
- dependencies = [
-  "age",
-  "anyhow",
-diff --git a/pkgs/development/tools/rye/default.nix b/pkgs/development/tools/rye/default.nix
-index 8414cd5f59c0..1051561b0887 100644
---- a/pkgs/development/tools/rye/default.nix
-+++ b/pkgs/development/tools/rye/default.nix
-@@ -15,13 +15,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rye";
--  version = "0.35.0";
-+  version = "0.36.0";
- 
-   src = fetchFromGitHub {
-     owner = "mitsuhiko";
-     repo = "rye";
-     rev = "refs/tags/${version}";
--    hash = "sha256-mkBp9iFoN1LanJrcm4VdZ9k8cWNaRZIYl10ukT4Rfqc=";
-+    hash = "sha256-dQgiEvnf5LreHCNV5ZXXehONG2Btj1MbGL0dBABZIXE=";
-   };
- 
-   cargoLock = {
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325354
+base-commit: f8e7af4a1471c7a8dca3a1cdb4bc60cb3f6daa94

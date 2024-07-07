@@ -1,15 +1,17 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/xen: refactor dom0 configuration
-Date: Sun, 07 Jul 2024 14:03:19 +0000
-Message-ID: <324911.r2161867462@nixpkgs.nixlore.dev>
-In-Reply-To: <324911@nixpkgs.nixlore.dev>
-References: <324911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix runHook spelling mistakes
+Date: Sun, 07 Jul 2024 14:03:28 +0000
+Message-ID: <324603.r2161867498@nixpkgs.nixlore.dev>
+In-Reply-To: <324603@nixpkgs.nixlore.dev>
+References: <324603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324911#pullrequestreview-2161867462
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324603#pullrequestreview-2161867498
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This feels very intrusive to the `systemd-boot-builder` codebase to me, which will create maintenance burden. I've never worked with Xen, could you explain why this is necessary? Is it not possible to do the modification to the xen.cfg file at build time, like on the file passed to extraFiles?
+Approved.
+
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>

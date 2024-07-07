@@ -1,19 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: move to pkgs/by-name
-Date: Sun, 07 Jul 2024 08:52:26 +0000
-Message-ID: <324786.c2212374977@nixpkgs.nixlore.dev>
-In-Reply-To: <324786@nixpkgs.nixlore.dev>
-References: <324786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: remove __attrsFailEvaluation, buildHaskellPackages, and generateOptparseApplicativeCompletions special cases
+Date: Sun, 07 Jul 2024 09:06:50 +0000
+Message-ID: <324691.c2212379296@nixpkgs.nixlore.dev>
+In-Reply-To: <324691@nixpkgs.nixlore.dev>
+References: <324691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324786#issuecomment-2212374977
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324691#issuecomment-2212379296
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [aws/aws-cli#8342](https://github.com/aws/aws-cli/issues/8342) likely this. Looks like a royal mess of patches required for 3.12 support -- thoughts on just pinning this to 3.11 for now?
+This is all new to me, but I read up on it a bit. My impression is, that setting `__attrsFailEvaluation` is more or less equivalent to adding that attribute name to `excluded-attrnames-at-any-depth`. However am-joseph seemed to be mostly concerend about eval speed and adding attrnames to `excluded-attrnames-at-any-depth` must be `O(nixpkgs)`.
 
-sorry for noise on this PR
+For `buildHaskellPackages` it seems that putting it in `excluded-attrnames-at-any-depth` might be prudent, but why then keep the `__attrsFailEvaluation`?
 
-https://github.com/NixOS/nixpkgs/pull/325207
+For the optparse wrapper, your last snippet seems to suggest we can get away without disabling its eval at all?

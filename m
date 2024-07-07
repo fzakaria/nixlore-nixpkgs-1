@@ -1,15 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "meditans" <meditans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ceptre: move to by-name; add license field; cleanup; update to 0-unstable-2024-8-26
-Date: Sun, 07 Jul 2024 18:17:44 +0000
-Message-ID: <325113.c2212529311@nixpkgs.nixlore.dev>
-In-Reply-To: <325113@nixpkgs.nixlore.dev>
-References: <325113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiProlog: 9.1.21 -> 9.2.5
+Date: Sun, 07 Jul 2024 18:18:10 +0000
+Message-ID: <325280.c2212529416@nixpkgs.nixlore.dev>
+In-Reply-To: <325280@nixpkgs.nixlore.dev>
+References: <325280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325113#issuecomment-2212529311
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325280#issuecomment-2212529416
+X-GitHub-Login: meditans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should be easy to do, I'll handle that tomorrow.
+LGTM, but please tag the person who originally made the switch to `swipl-devel` (that you reverted) and see what was the reason for doing that

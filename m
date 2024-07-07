@@ -1,39 +1,38 @@
 From: "Coutinho de Souza" <dev@onemoresuza.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] hareThirdParty.hare-json: 0-unstable-2023-03-13 -> 0-unstable-2024-04-19
-Date: Sun, 07 Jul 2024 19:41:20 +0000
-Message-ID: <325334.patch.eb252446b5cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] himitsu: 0.7 -> 0.8
+Date: Sun, 07 Jul 2024 19:41:21 +0000
+Message-ID: <325334.patch.30aa4484c8a1@nixpkgs.nixlore.dev>
 In-Reply-To: <325334@nixpkgs.nixlore.dev>
 References: <325334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325334/commits/eb252446b5cd6a559bbe8fd70f9eb0e03162f36a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325334/commits/30aa4484c8a1527b1b3f2c21bae30e48627b99cc
 X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/hare-third-party/hare-json/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/himitsu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/hare-third-party/hare-json/default.nix b/pkgs/development/hare-third-party/hare-json/default.nix
-index d78b384cb94b..a96de33b914a 100644
---- a/pkgs/development/hare-third-party/hare-json/default.nix
-+++ b/pkgs/development/hare-third-party/hare-json/default.nix
+diff --git a/pkgs/tools/security/himitsu/default.nix b/pkgs/tools/security/himitsu/default.nix
+index d4d6dcb211e4..dd3e09a7797e 100644
+--- a/pkgs/tools/security/himitsu/default.nix
++++ b/pkgs/tools/security/himitsu/default.nix
 @@ -8,13 +8,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "hare-json";
--  version = "0-unstable-2023-03-13";
-+  version = "0-unstable-2024-04-19";
+   pname = "himitsu";
+-  version = "0.7";
++  version = "0.8";
  
    src = fetchFromSourcehut {
      owner = "~sircmpwn";
-     repo = "hare-json";
--    rev = "88256102a9fec62d494628e32cb406574e49e5e1";
--    hash = "sha256-Sx+RBiLhR3ftP89AwinVlBg0u0HX4GVP7TLmuofgC9s=";
-+    rev = "b6aeae96199607a1f3b4d437d5c99f821bd6a6b6";
-+    hash = "sha256-mgUzHGXbaJdWm7qUn7mWdDUQBgbEjh42O+Lo0ok80Wo=";
+     repo = "himitsu";
+     rev = finalAttrs.version;
+-    hash = "sha256-jDxQajc8Kyfihm8q3wCpA+WsbAkQEZerLckLQXNhTa8=";
++    hash = "sha256-+GQgRPJut+3zvzSyTGujTbbwJNNgHtFxAoEEwU0lbfU=";
    };
  
-   nativeBuildInputs = [ hareHook ];
+   nativeBuildInputs = [

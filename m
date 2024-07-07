@@ -1,15 +1,23 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minio: 2024-06-28T09-06-49Z -> 2024-07-04T14-25-45Z
-Date: Sun, 07 Jul 2024 20:03:22 +0000
-Message-ID: <325230.merged.1720382602@nixpkgs.nixlore.dev>
-In-Reply-To: <325230@nixpkgs.nixlore.dev>
-References: <325230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-firmware: remove FOD
+Date: Sun, 07 Jul 2024 20:07:11 +0000
+Message-ID: <325301.c2212556227@nixpkgs.nixlore.dev>
+In-Reply-To: <325301@nixpkgs.nixlore.dev>
+References: <325301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325230
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325301#issuecomment-2212556227
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f6b60b1a2ccd871fbd441f40a67d147c23f128c.
+So the saving would be 3 instead of 1 copy if we had the FOD in our binary cache.
+Uncompressed it's 
+
+```
+du -sh --apparent-size ./results/linux-firmware/
+1.1G    ./results/linux-firmware/
+```
+
+and compressed: `376M    ./archive.tar.xz`

@@ -1,22 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.dask-ml: disable failing tests
-Date: Sun, 07 Jul 2024 14:53:41 +0000
-Message-ID: <325278.c2212476269@nixpkgs.nixlore.dev>
-In-Reply-To: <325278@nixpkgs.nixlore.dev>
-References: <325278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: cleanup; move packages to `pkgs/by-name`; format via `nixfmt-rfc-style`
+Date: Sun, 07 Jul 2024 14:53:58 +0000
+Message-ID: <325128.c2212476332@nixpkgs.nixlore.dev>
+In-Reply-To: <325128@nixpkgs.nixlore.dev>
+References: <325128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325278#issuecomment-2212476269
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325128#issuecomment-2212476332
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325278` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python311Packages.dask-ml
-- python311Packages.dask-ml.dist
-- python312Packages.dask-ml
-- python312Packages.dask-ml.dist
+I was told in Matrix that such a PR would be discouraged not to step on others' toes.

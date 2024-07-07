@@ -1,15 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmaxminddb: 1.9.1 -> 1.10.0
-Date: Sun, 07 Jul 2024 17:01:41 +0000
-Message-ID: <318953.merged.1720371701@nixpkgs.nixlore.dev>
-In-Reply-To: <318953@nixpkgs.nixlore.dev>
-References: <318953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodiPackages.orftvthek: 0.12.12 -> 1.0.2+matrix.1
+Date: Sun, 07 Jul 2024 18:54:16 +0000
+Message-ID: <318669.c2212537910@nixpkgs.nixlore.dev>
+In-Reply-To: <318669@nixpkgs.nixlore.dev>
+References: <318669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318953
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318669#issuecomment-2212537910
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as eb34e1c063e922371bcee6ce5a20f5f3d56bc868.
+> but assumed it has to be done using Nix
+
+i assumed the exact opposite... your assumption leads to better results but takes more work
+
+how would it work to automate this? the links can exist in nix store?
+
+maybe we merge this the way it is but continue this conversation in another PR?
+
+what do you think?

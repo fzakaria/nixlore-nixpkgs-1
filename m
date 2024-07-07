@@ -1,45 +1,69 @@
-From: "jukremer" <jukremer@users.noreply.github.com>
+From: "Jan Kremer" <mail@jankremer.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] prettier-plugin-go-template: add package
-Date: Sun, 07 Jul 2024 16:42:09 +0000
-Message-ID: <325309@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] prettier-plugin-go-template: add package
+Date: Sun, 07 Jul 2024 16:42:10 +0000
+Message-ID: <325309.patch.175913d8fb9b@nixpkgs.nixlore.dev>
+In-Reply-To: <325309@nixpkgs.nixlore.dev>
+References: <325309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325309/commits/175913d8fb9b834f11da56e6493b4a92f6f000da
 X-GitHub-Login: jukremer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix               |  6 +++++
+ .../prettier-plugin-go-template/package.nix   | 26 +++++++++++++++++++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/pr/prettier-plugin-go-template/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325309
-base-commit: ab82a9612aa45284d4adf69ee81871a389669a9e
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1e3ee0931840..a92b1891d548 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10078,6 +10078,12 @@
+     githubId = 12773748;
+     matrix = "@j.r:chaos.jetzt";
+   };
++  jukremer = {
++    email = "nixpkgs@jankremer.eu";
++    github = "jukremer";
++    githubId = 79042825;
++    name = "Jan Kremer";
++  };
+   juliendehos = {
+     email = "dehos@lisic.univ-littoral.fr";
+     github = "juliendehos";
+diff --git a/pkgs/by-name/pr/prettier-plugin-go-template/package.nix b/pkgs/by-name/pr/prettier-plugin-go-template/package.nix
+new file mode 100644
+index 000000000000..eaef0bfba857
+--- /dev/null
++++ b/pkgs/by-name/pr/prettier-plugin-go-template/package.nix
+@@ -0,0 +1,26 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++}:
++
++buildNpmPackage {
++  pname = "prettier-plugin-go-template";
++
++  src = fetchFromGitHub {
++    owner = "NiklasPor";
++    repo = "prettier-plugin-go-template";
++    rev = "d91c82e1377b89592ea3365e7e5569688fbc7954";
++    hash = "sha256-3Tvh+OzqDTtzoaTp5dZpgEQiNA2Y2dbyq4SV9Od499A=";
++  };
++
++  npmDepsHash = "sha256-PpJnVZFRxpUHux2jIBDtyBS4qNo6IJY4kwTAq6stEVQ=";
++
++  meta = {
++    description = "Fixes prettier formatting for go templates";
++    homepage = "https://github.com/NiklasPor/prettier-plugin-go-template";
++    license = lib.licenses.mit;
++    mainProgram = "prettier-plugin-go-template";
++    maintainers = with lib.maintainers; [ jukremer ];
++  };
++}

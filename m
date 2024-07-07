@@ -1,27 +1,16 @@
-From: "linyinfeng" <linyinfeng@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/utils: support JSON secret files in genJqSecretsReplacementSnippet
-Date: Sun, 07 Jul 2024 10:17:41 +0000
-Message-ID: <325217.rc1667661232@nixpkgs.nixlore.dev>
-In-Reply-To: <325217.rc1667658541@nixpkgs.nixlore.dev>
-References: <325217@nixpkgs.nixlore.dev> <325217.rc1667658541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.plugins: add protocol-buffers plugin
+Date: Sun, 07 Jul 2024 10:18:36 +0000
+Message-ID: <325221.c2212398536@nixpkgs.nixlore.dev>
+In-Reply-To: <325221@nixpkgs.nixlore.dev>
+References: <325221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325217#discussion_r1667661232
-X-GitHub-Login: linyinfeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325221#issuecomment-2212398536
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/utils.nix b/nixos/lib/utils.nix
-> @@ -206,14 +231,69 @@ utils = rec {
-> [...]
-> +           {
-> +             irrelevant = "not interesting";
-> +           }
-> +           {
-> +             ignored = "ignored attr";
-> +             relevant = {
-> +               secret = {
-> +                 _secret = "/path/to/secret";
-
-Oops, I forgot this, fixed.
+Okay, I fixed this and it works now on my machine:
+![Screenshot from 2024-07-07 12-17-14](https://github.com/NixOS/nixpkgs/assets/1327662/3072a6a7-62de-4495-af2f-58babffbcbf4)

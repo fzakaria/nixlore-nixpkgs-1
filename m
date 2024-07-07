@@ -1,31 +1,37 @@
-From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
+From: =?utf-8?q?Marco_K=C3=B6pcke?= <marco.koepcke@tudock.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] hyphen: remove trailing whitespace
-Date: Sun, 07 Jul 2024 15:46:58 +0000
-Message-ID: <325290.patch.4205c0642c88@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] maintainers: add theCapypara
+Date: Sun, 07 Jul 2024 15:46:59 +0000
+Message-ID: <325290.patch.3d6cb1a5b03b@nixpkgs.nixlore.dev>
 In-Reply-To: <325290@nixpkgs.nixlore.dev>
 References: <325290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325290/commits/4205c0642c8879bc6f21fd44c277e446c9e2c5fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325290/commits/3d6cb1a5b03b714a8a45241a636ce470312142c4
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/hyphen/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ maintainers/maintainer-list.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/libraries/hyphen/default.nix b/pkgs/development/libraries/hyphen/default.nix
-index 23e31e41a8c1..85bee97a76d5 100644
---- a/pkgs/development/libraries/hyphen/default.nix
-+++ b/pkgs/development/libraries/hyphen/default.nix
-@@ -23,7 +23,7 @@ in stdenv.mkDerivation rec {
-     make install-libLTLIBRARIES
-     make install-binSCRIPTS
-     make install-includeHEADERS
--    
-+
-     # license
-     install -D -m644 COPYING "$out/share/licenses/${pname}/LICENSE"
-     runHook postInstall
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1e3ee0931840..245521bd561e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -19913,6 +19913,14 @@
+     githubId = 34945377;
+     name = "John Smith";
+   };
++  theCapypara = {
++    name = "Marco Köpcke";
++    email = "hello@capypara.de";
++    matrix = "@capypara:matrix.org";
++    github = "theCapypara";
++    githubId = 3512122;
++    keys = [ { fingerprint = "5F29 132D EFA8 5DA0 B598  5BF2 5941 754C 1CDE 33BB"; } ];
++  };
+   thedavidmeister = {
+     email = "thedavidmeister@gmail.com";
+     github = "thedavidmeister";

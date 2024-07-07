@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: fix x86_64-darwin hydra
-Date: Sun, 07 Jul 2024 07:29:16 +0000
-Message-ID: <323607.merged.1720337356@nixpkgs.nixlore.dev>
-In-Reply-To: <323607@nixpkgs.nixlore.dev>
-References: <323607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] gepetto-viewer: init at 5.1.0
+Date: Sun, 07 Jul 2024 07:32:16 +0000
+Message-ID: <324018.c2212354667@nixpkgs.nixlore.dev>
+In-Reply-To: <324018@nixpkgs.nixlore.dev>
+References: <324018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323607
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324018#issuecomment-2212354667
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 876c66ae259fff5e13e6f1abfc7c67fae9ed2116.
+thanks for the test, I'll investigate this week

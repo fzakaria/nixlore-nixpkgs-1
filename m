@@ -1,15 +1,17 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python312Packages.triton` build failure on x86_64-linux as of `80d43970`
-Date: Sun, 07 Jul 2024 01:53:10 +0000
-Message-ID: <325146.c2212241636@nixpkgs.nixlore.dev>
-In-Reply-To: <325146@nixpkgs.nixlore.dev>
-References: <325146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scripts/update: Set nix-update-script by default
+Date: Sun, 07 Jul 2024 02:09:32 +0000
+Message-ID: <325074.c2212273557@nixpkgs.nixlore.dev>
+In-Reply-To: <325074@nixpkgs.nixlore.dev>
+References: <325074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325146#issuecomment-2212241636
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325074#issuecomment-2212273557
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At first glance looks like https://github.com/pybind/pybind11/issues/5224.
+> nix-update repo also says it is better suited for interactive usage, not for massive updates.
+
+`nixpkgs-update` is, to my understanding, a minimal wrapper around `nix-update`

@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Laurent2916" <Laurent2916@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] imageworsener: modernize and fetch source from GitHub
-Date: Sun, 07 Jul 2024 10:35:59 +0000
-Message-ID: <325095.c2212402578@nixpkgs.nixlore.dev>
-In-Reply-To: <325095@nixpkgs.nixlore.dev>
-References: <325095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] vscode-extensions: update 12 extensions
+Date: Sun, 07 Jul 2024 10:36:05 +0000
+Message-ID: <325127.r2161832336@nixpkgs.nixlore.dev>
+In-Reply-To: <325127@nixpkgs.nixlore.dev>
+References: <325127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325095#issuecomment-2212402578
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325127#pullrequestreview-2161832336
+X-GitHub-Login: Laurent2916
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Need to review https://github.com/NixOS/nixpkgs/issues/277994 before I feel confident about merging this.
+Approved.
+
+Reviewed-by: Laurent2916 <Laurent2916@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "jukremer" <jukremer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages.prettier-plugin-go-template: add package
-Date: Sun, 07 Jul 2024 13:15:13 +0000
-Message-ID: <324782.c2212447099@nixpkgs.nixlore.dev>
-In-Reply-To: <324782@nixpkgs.nixlore.dev>
-References: <324782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mediawiki: check if LocalConfig.php is valid syntax
+Date: Sun, 07 Jul 2024 13:17:08 +0000
+Message-ID: <324924.merged.1720358228@nixpkgs.nixlore.dev>
+In-Reply-To: <324924@nixpkgs.nixlore.dev>
+References: <324924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324782#issuecomment-2212447099
-X-GitHub-Login: jukremer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324924
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Luflosi @wegank I probably need to remove the second commit, right?
+Merged into master as b2a1b6f50862e2a630b83ea087b3bc05d6edccf2.

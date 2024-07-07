@@ -1,19 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waybar: fix `gcc-14` build by syncing `cava` version
-Date: Sun, 07 Jul 2024 19:31:19 +0000
-Message-ID: <325216.r2161911663@nixpkgs.nixlore.dev>
-In-Reply-To: <325216@nixpkgs.nixlore.dev>
-References: <325216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nzbhydra2: 4.7.6 -> 7.2.3, add maintainer
+Date: Sun, 07 Jul 2024 19:31:56 +0000
+Message-ID: <325062.c2212546873@nixpkgs.nixlore.dev>
+In-Reply-To: <325062@nixpkgs.nixlore.dev>
+References: <325062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325216#pullrequestreview-2161911663
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325062#issuecomment-2212546873
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. matches upstream definition of libcava
-
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+@matteo-pacini sounds good! Thanks for taking over 😁

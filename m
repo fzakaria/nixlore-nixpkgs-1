@@ -1,49 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.dask-ml: disable failing tests
-Date: Sun, 07 Jul 2024 14:28:39 +0000
-Message-ID: <325278.patch.5316c9c01dbc@nixpkgs.nixlore.dev>
-In-Reply-To: <325278@nixpkgs.nixlore.dev>
-References: <325278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scripts/update: Set nix-update-script by default
+Date: Sun, 07 Jul 2024 14:29:44 +0000
+Message-ID: <325074.c2212469803@nixpkgs.nixlore.dev>
+In-Reply-To: <325074@nixpkgs.nixlore.dev>
+References: <325074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325278/commits/5316c9c01dbcf02a22d880955fbf6261923c7178
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325074#issuecomment-2212469803
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dask-ml/default.nix          | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/dask-ml/default.nix b/pkgs/development/python-modules/dask-ml/default.nix
-index 2f6ffeff4ecd..6b96c3d2199a 100644
---- a/pkgs/development/python-modules/dask-ml/default.nix
-+++ b/pkgs/development/python-modules/dask-ml/default.nix
-@@ -66,12 +66,23 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  disabledTestPaths = [
-+    # AttributeError: 'csr_matrix' object has no attribute 'A'
-+    # Fixed in https://github.com/dask/dask-ml/pull/996
-+    "tests/test_svd.py"
-+  ];
-+
-+  disabledTests = [
-+    # Flaky: `Arrays are not almost equal to 3 decimals` (although values do actually match)
-+    "test_whitening"
-+  ];
-+
-   __darwinAllowLocalNetworking = true;
- 
--  meta = with lib; {
-+  meta = {
-     description = "Scalable Machine Learn with Dask";
-     homepage = "https://github.com/dask/dask-ml";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ GaetanLepage ];
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-   };
- }
+You've made your point clear. I'll work on a treewide addition of updateScripts instead.

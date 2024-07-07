@@ -1,27 +1,49 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "karolchmist" <karolchmist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_{13,14,15,16,17,18,git}: commonify the default.nix
-Date: Sun, 07 Jul 2024 14:10:48 +0000
-Message-ID: <325175.rc1667702577@nixpkgs.nixlore.dev>
-In-Reply-To: <325175.rc1667669837@nixpkgs.nixlore.dev>
-References: <325175@nixpkgs.nixlore.dev> <325175.rc1667669837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sphinx-autoapi: 3.1.1 -> 3.1.2
+Date: Sun, 07 Jul 2024 14:12:16 +0000
+Message-ID: <325155.c2212464709@nixpkgs.nixlore.dev>
+In-Reply-To: <325155@nixpkgs.nixlore.dev>
+References: <325155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325175#discussion_r1667702577
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325155#issuecomment-2212464709
+X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
-> @@ -0,0 +1,101 @@
-> [...]
-> +      gitRelease = {
-> +        version = "19.0.0-git";
-> +        rev = "9b9405621bcc55b74d2177c960c21f62cc95e6fd";
-> +        rev-version = "19.0.0-unstable-2024-06-30";
-> +        sha256 = "sha256-Tlk+caav7e7H6bha8YQyOl+x2iNk9iH7xKpHQkWQyJ4=";
-> +      };
-> +    }
-> +  ];
+Result of `nixpkgs-review pr 325155` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Ok, I made it work with an attr set.
+  31 packages built:
+
+- dnf5
+- dnf5.man
+- khard
+- khard.dist
+- lbdb
+- python311Packages.sphinx-autoapi
+- python311Packages.sphinx-autoapi.dist
+- python311Packages.sphinx-hoverxref
+- python311Packages.sphinx-hoverxref.dist
+- python311Packages.sphinx-hoverxref.doc
+- python311Packages.sphinx-notfound-page
+- python311Packages.sphinx-notfound-page.dist
+- python311Packages.sphinx-notfound-page.doc
+- python311Packages.sphinx-version-warning
+- python311Packages.sphinx-version-warning.dist
+- python311Packages.sphinx-version-warning.doc
+- python312Packages.sphinx-autoapi
+- python312Packages.sphinx-autoapi.dist
+- python312Packages.sphinx-hoverxref
+- python312Packages.sphinx-hoverxref.dist
+- python312Packages.sphinx-hoverxref.doc
+- python312Packages.sphinx-notfound-page
+- python312Packages.sphinx-notfound-page.dist
+- python312Packages.sphinx-notfound-page.doc
+- python312Packages.sphinx-version-warning
+- python312Packages.sphinx-version-warning.dist
+- python312Packages.sphinx-version-warning.doc
+- rocmPackages.rocm-docs-core (rocmPackages_6.rocm-docs-core)
+- rocmPackages.rocm-docs-core.dist (rocmPackages_6.rocm-docs-core.dist)
+- rocmPackages_5.rocm-docs-core
+- rocmPackages_5.rocm-docs-core.dist

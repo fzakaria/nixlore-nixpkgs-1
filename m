@@ -1,15 +1,27 @@
-From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperlib: init at 3.1.6
-Date: Sun, 07 Jul 2024 12:18:36 +0000
-Message-ID: <323958.c2212431221@nixpkgs.nixlore.dev>
-In-Reply-To: <323958@nixpkgs.nixlore.dev>
-References: <323958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dohq-artifactory: init at 0.10.0
+Date: Sun, 07 Jul 2024 12:44:48 +0000
+Message-ID: <323846.rc1667686553@nixpkgs.nixlore.dev>
+In-Reply-To: <323846.patch.fbc274ec8097@nixpkgs.nixlore.dev>
+References: <323846@nixpkgs.nixlore.dev> <323846.patch.fbc274ec8097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323958#issuecomment-2212431221
-X-GitHub-Login: ByteSudoer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323846#discussion_r1667686553
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ShamrockLee, yes I will address them as soon as I can and I re-request your review. Sorry they completely flew over my head.
+> diff --git a/pkgs/development/python-modules/dohq-artifactory/default.nix b/pkgs/development/python-modules/dohq-artifactory/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +, pyjwt
+> +, nix-update-script
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "dohq-artifactory";
+> +  version = "0.10.0";
+> +
+
+Could you add `pyproject = true;` and `build-system = [ setuptools ];` to avoid a legacy build?

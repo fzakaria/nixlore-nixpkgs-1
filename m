@@ -1,20 +1,20 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312.tensorflow: remove distutils
-Date: Sun, 07 Jul 2024 11:41:23 +0000
-Message-ID: <325224.c2212419729@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jul 2024 11:41:44 +0000
+Message-ID: <325224.c2212419836@nixpkgs.nixlore.dev>
 In-Reply-To: <325224@nixpkgs.nixlore.dev>
 References: <325224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325224#issuecomment-2212419729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325224#issuecomment-2212419836
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325224` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 325224` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  231 packages marked as broken and skipped:
+  201 packages marked as broken and skipped:
 
 - frigate
 - libtensorflow
@@ -25,20 +25,10 @@ Result of `nixpkgs-review pr 325224` run on aarch64-darwin [1](https://github.co
 - python311Packages.baselines.dist
 - python311Packages.cleanlab
 - python311Packages.cleanlab.dist
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.distrax
-- python311Packages.distrax.dist
-- python311Packages.dm-haiku
-- python311Packages.dm-haiku.dist
 - python311Packages.edward
 - python311Packages.edward.dist
-- python311Packages.elegy
-- python311Packages.elegy.dist
 - python311Packages.fastai
 - python311Packages.fastai.dist
-- python311Packages.flax
-- python311Packages.flax.dist
 - python311Packages.gpt-2-simple
 - python311Packages.gpt-2-simple.dist
 - python311Packages.imgcat
@@ -137,8 +127,6 @@ Result of `nixpkgs-review pr 325224` run on aarch64-darwin [1](https://github.co
 - python311Packages.pytensor.dist
 - python311Packages.reikna
 - python311Packages.reikna.dist
-- python311Packages.rlax
-- python311Packages.rlax.dist
 - python311Packages.sasmodels
 - python311Packages.sasmodels.dist
 - python311Packages.skrl
@@ -169,12 +157,8 @@ Result of `nixpkgs-review pr 325224` run on aarch64-darwin [1](https://github.co
 - python311Packages.tf2onnx.dist
 - python311Packages.tflearn
 - python311Packages.tflearn.dist
-- python311Packages.treex
-- python311Packages.treex.dist
 - python311Packages.trfl
 - python311Packages.trfl.dist
-- python311Packages.vqgan-jax
-- python311Packages.vqgan-jax.dist
 - python311Packages.wandb
 - python311Packages.wandb.dist
 - python312Packages.bambi
@@ -183,16 +167,8 @@ Result of `nixpkgs-review pr 325224` run on aarch64-darwin [1](https://github.co
 - python312Packages.baselines.dist
 - python312Packages.cleanlab
 - python312Packages.cleanlab.dist
-- python312Packages.distrax
-- python312Packages.distrax.dist
-- python312Packages.dm-haiku
-- python312Packages.dm-haiku.dist
 - python312Packages.edward
 - python312Packages.edward.dist
-- python312Packages.elegy
-- python312Packages.elegy.dist
-- python312Packages.flax
-- python312Packages.flax.dist
 - python312Packages.gpt-2-simple
 - python312Packages.gpt-2-simple.dist
 - python312Packages.imgcat
@@ -219,8 +195,6 @@ Result of `nixpkgs-review pr 325224` run on aarch64-darwin [1](https://github.co
 - python312Packages.pytensor.dist
 - python312Packages.reikna
 - python312Packages.reikna.dist
-- python312Packages.rlax
-- python312Packages.rlax.dist
 - python312Packages.sasmodels
 - python312Packages.sasmodels.dist
 - python312Packages.tensorflow
@@ -237,12 +211,8 @@ Result of `nixpkgs-review pr 325224` run on aarch64-darwin [1](https://github.co
 - python312Packages.tf2onnx.dist
 - python312Packages.tflearn
 - python312Packages.tflearn.dist
-- python312Packages.treex
-- python312Packages.treex.dist
 - python312Packages.trfl
 - python312Packages.trfl.dist
-- python312Packages.vqgan-jax
-- python312Packages.vqgan-jax.dist
 - witnessme
 - witnessme.dist
 - wyoming-openwakeword

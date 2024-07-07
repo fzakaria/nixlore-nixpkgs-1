@@ -1,17 +1,15 @@
-From: "Laurent2916" <Laurent2916@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] codeberg-pages: 5.0 -> 5.1
-Date: Sun, 07 Jul 2024 16:23:31 +0000
-Message-ID: <325298.r2161888696@nixpkgs.nixlore.dev>
-In-Reply-To: <325298@nixpkgs.nixlore.dev>
-References: <325298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-firmware: remove FOD
+Date: Sun, 07 Jul 2024 16:26:25 +0000
+Message-ID: <325301.c2212500653@nixpkgs.nixlore.dev>
+In-Reply-To: <325301@nixpkgs.nixlore.dev>
+References: <325301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325298#pullrequestreview-2161888696
-X-GitHub-Login: Laurent2916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325301#issuecomment-2212500653
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Laurent2916 <Laurent2916@users.noreply.github.com>
+It being a FOD reduces the amount of rebuilds across arches somewhat significantly. We should be a little careful here.

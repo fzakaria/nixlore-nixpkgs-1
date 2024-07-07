@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package `nodePackages.rollup` failed to execute, NixOS 23.11
-Date: Wed, 03 Jul 2024 12:55:29 +0000
-Message-ID: <294183.c2206013746@nixpkgs.nixlore.dev>
-In-Reply-To: <294183@nixpkgs.nixlore.dev>
-References: <294183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] postgresql: split -lib and -dev outputs cleanly
+Date: Sun, 07 Jul 2024 09:30:56 +0000
+Message-ID: <294504.rc1667652606@nixpkgs.nixlore.dev>
+In-Reply-To: <294504.rc1650520635@nixpkgs.nixlore.dev>
+References: <294504@nixpkgs.nixlore.dev> <294504.rc1650520635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294183#issuecomment-2206013746
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#discussion_r1667652606
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please convert the package to use buildNpmPackage when fixing this.
+> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
+> @@ -78,25 +107,37 @@ let
+> [...]
+> +      + lib.optionalString stdenv'.isDarwin " -fuse-ld=lld"
+> +      # Makes cross-compiling work when xml2-config can't be executed on the host.
+> +      # Fixed upstream in https://github.com/postgres/postgres/commit/0bc8cebdb889368abdf224aeac8bc197fe4c9ae6
+> +      + lib.optionalString (olderThan "13") " -I${libxml2.dev}/include/libxml2";
+> +
+> +    # This could be removed once the upstream issue is resolved:
+> +    # https://postgr.es/m/flat/427c7c25-e8e1-4fc5-a1fb-01ceff185e5b%40technowledgy.de
+> +    configureFlagsArray = lib.optionalString (stdenv'.isDarwin && atLeast "16") "LDFLAGS_EX_BE=-Wl,-export_dynamic";
+
+I double checked and indeed this seems to work fine when passing via `configureFlags`. It's probably a left-over from before, maybe even when I didn't use structuredAttrs, yet.

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ntninja" <ntninja@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.greatfet: 2019.5.1.dev0 -> 2024.0.1
-Date: Sat, 06 Jul 2024 17:37:28 +0000
-Message-ID: <280931.closed.1720287448@nixpkgs.nixlore.dev>
-In-Reply-To: <280931@nixpkgs.nixlore.dev>
-References: <280931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] jitsi-meet: Default NAT harvester, Excalidraw Caddy, Prosody lockdown
+Date: Sun, 07 Jul 2024 12:57:49 +0000
+Message-ID: <280615.c2212441455@nixpkgs.nixlore.dev>
+In-Reply-To: <280615@nixpkgs.nixlore.dev>
+References: <280615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280931
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280615#issuecomment-2212441455
+X-GitHub-Login: ntninja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Rebased to latest unstable

@@ -1,31 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geo: init at 1.1
-Date: Sun, 07 Jul 2024 07:17:48 +0000
-Message-ID: <323744.rc1667625508@nixpkgs.nixlore.dev>
-In-Reply-To: <323744.patch.b9d66aa85282@nixpkgs.nixlore.dev>
-References: <323744@nixpkgs.nixlore.dev> <323744.patch.b9d66aa85282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: fix x86_64-darwin hydra
+Date: Sun, 07 Jul 2024 07:29:16 +0000
+Message-ID: <323607.merged.1720337356@nixpkgs.nixlore.dev>
+In-Reply-To: <323607@nixpkgs.nixlore.dev>
+References: <323607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323744#discussion_r1667625508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323607
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/geo/package.nix b/pkgs/by-name/ge/geo/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "MetaCubeX";
-> +    repo = "geo";
-> +    rev = "v${version}";
-> +    hash = "sha256-lwFBevf3iP90LgnfUqweCjPBJPr2vMFtRqQXXUC+cRA=";
-> +  };
-> +
-
-```nix
-  postPatch = ''
-    sed -iE 's/^[[:blank:]]*Version.*/Version = "${version}"/' constant.go
-  '';
-```
+Merged into master as 876c66ae259fff5e13e6f1abfc7c67fae9ed2116.

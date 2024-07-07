@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.imap-tools: 1.5.0 -> 1.6.0
-Date: Sat, 06 Jul 2024 12:04:36 +0000
-Message-ID: <301597.closed.1720267476@nixpkgs.nixlore.dev>
-In-Reply-To: <301597@nixpkgs.nixlore.dev>
-References: <301597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.jsonschema-spec: 0.2.4 -> 0.3.2
+Date: Sun, 07 Jul 2024 18:03:49 +0000
+Message-ID: <301563.r2161901175@nixpkgs.nixlore.dev>
+In-Reply-To: <301563@nixpkgs.nixlore.dev>
+References: <301563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301597
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301563#pullrequestreview-2161901175
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
+
+Breaks `python312Packages.openapi-core`.

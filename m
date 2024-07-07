@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.glueviz: 1.17.1 -> 1.21.0
-Date: Sat, 06 Jul 2024 17:46:34 +0000
-Message-ID: <303606.closed.1720287994@nixpkgs.nixlore.dev>
-In-Reply-To: <303606@nixpkgs.nixlore.dev>
-References: <303606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pkgs/top-level: make package sets composable
+Date: Sun, 07 Jul 2024 13:46:41 +0000
+Message-ID: <303849.c2212456780@nixpkgs.nixlore.dev>
+In-Reply-To: <303849@nixpkgs.nixlore.dev>
+References: <303849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303606
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303849#issuecomment-2212456780
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@Ericson2314 could you look at this once more?

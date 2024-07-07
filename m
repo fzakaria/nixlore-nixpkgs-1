@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Hezaki" <Hezaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-notify_push: filterAttrs for passthru.tests
-Date: Sun, 07 Jul 2024 11:19:58 +0000
-Message-ID: <325125.r2161839203@nixpkgs.nixlore.dev>
-In-Reply-To: <325125@nixpkgs.nixlore.dev>
-References: <325125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pollymc-unwrapped: init at 8.0
+Date: Sun, 07 Jul 2024 11:25:03 +0000
+Message-ID: <325215.r2161840005@nixpkgs.nixlore.dev>
+In-Reply-To: <325215@nixpkgs.nixlore.dev>
+References: <325215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325125#pullrequestreview-2161839203
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325215#pullrequestreview-2161840005
+X-GitHub-Login: Hezaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Reviewed-by: Hezaki <Hezaki@users.noreply.github.com>

@@ -1,24 +1,15 @@
-From: "matko" <matko@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiProlog: 9.1.21 -> 9.2.5
-Date: Sun, 07 Jul 2024 15:07:32 +0000
-Message-ID: <325280.rc1667712590@nixpkgs.nixlore.dev>
-In-Reply-To: <325280.rc1667711080@nixpkgs.nixlore.dev>
-References: <325280@nixpkgs.nixlore.dev> <325280.rc1667711080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: cleanup; move packages to `pkgs/by-name`; format via `nixfmt-rfc-style`
+Date: Sun, 07 Jul 2024 15:13:53 +0000
+Message-ID: <325128.c2212481948@nixpkgs.nixlore.dev>
+In-Reply-To: <325128@nixpkgs.nixlore.dev>
+References: <325128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325280#discussion_r1667712590
-X-GitHub-Login: matko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325128#issuecomment-2212481948
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/swi-prolog/default.nix b/pkgs/development/compilers/swi-prolog/default.nix
-> @@ -43,11 +44,14 @@ stdenv.mkDerivation {
->    pname = "swi-prolog";
->    inherit version;
->  
-> +  # SWI-Prolog has two repositories, swipl and swipl-devel.
-> +  # swipl is where stable is tracked, and where fixes are backported
-> +  # to. swipl-devel is where the latest development is taking place.
-
-I accepted both suggestions and squashed it back into the main commit
+I am happy to continue with this PR, but I would like to avoid roadblocks down the road stemming from a lack of consensus. If I can get a few more positive responses to this, I'll re-open and proceed.

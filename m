@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.manga-reader: 0-unstable-2024-03-17 -> 0-unstable-2024-07-05
-Date: Sun, 07 Jul 2024 18:07:59 +0000
-Message-ID: <325171.merged.1720375679@nixpkgs.nixlore.dev>
-In-Reply-To: <325171@nixpkgs.nixlore.dev>
-References: <325171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swayimg: 2.2 -> 2.3
+Date: Sun, 07 Jul 2024 18:09:06 +0000
+Message-ID: <325296.r2161901767@nixpkgs.nixlore.dev>
+In-Reply-To: <325296@nixpkgs.nixlore.dev>
+References: <325296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325171
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325296#pullrequestreview-2161901767
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a8b50fd0f281afa30022faa08219da43153ea39.
+Approved.
+
+Tested in a bare minimum specialisation, works like a charm
+
+Reviewed-by: Frontear <Frontear@users.noreply.github.com>

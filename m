@@ -1,55 +1,46 @@
-From: "apraga" <apraga@users.noreply.github.com>
+From: "Alexis Praga" <alexis.praga@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312.tensorflow: remove distutils
-Date: Sun, 07 Jul 2024 10:07:33 +0000
-Message-ID: <325224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.tensorflow: remove distutils
+Date: Sun, 07 Jul 2024 10:07:34 +0000
+Message-ID: <325224.patch.21ce0d2d77a9@nixpkgs.nixlore.dev>
+In-Reply-To: <325224@nixpkgs.nixlore.dev>
+References: <325224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325224/commits/21ce0d2d77a91d757103b691b51c5e932bfede47
 X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove distutils reference using an archlinux patches. Fixes #305827 while waiting for upstream fix.
-
-## Description of changes
-
-tensorflow does not build with python3.12 as it still dependens on dist utils. Archlinux folks got a fix for that.
-This build is RAM-expensive, I had to use a "beefy" machine to compile the derivation !
-So I could not get a proper nixpkgs-review.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Remove distutils reference using an archlinux patches.
+Fixes #305827 while waiting for upstream fix.
 ---
+ pkgs/development/python-modules/tensorflow/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-@GaetanLepage if you want to take a loot at it :)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325224
-base-commit: b9d0607ec182f6e20882af96b4062e0ca30a5c96
+diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+index 5f41420dffbc..e3c98337830a 100644
+--- a/pkgs/development/python-modules/tensorflow/default.nix
++++ b/pkgs/development/python-modules/tensorflow/default.nix
+@@ -233,6 +233,13 @@ let
+         url = "https://github.com/bazelbuild/rules_cc/commit/156497dc89100db8a3f57b23c63724759d431d05.diff";
+         hash = "sha256-NES1KeQmMiUJQVoV6dS4YGRxxkZEjOpFSCyOq9HZYO0=";
+       })
++
++      # https://github.com/tensorflow/tensorflow/issues/58073
++      (fetchpatch {
++        name = "tensorflow-python3.12-no-distutil";
++        url = "https://gitlab.archlinux.org/archlinux/packaging/packages/tensorflow/-/raw/fff04b07ca2bc6758f81505cc396c91f7466c08a/tensorflow-2.16.1-python-distutils-removal.patch";
++        hash = "sha256-t+vP8pwCn3D8W2s33QiPm8SjgKVjIxD6cg4kESh1dL4=";
++      })
+     ];
+     postPatch = "popd";
+ 
+@@ -612,7 +619,6 @@ let
+ in
+ buildPythonPackage {
+   inherit version pname;
+-  disabled = pythonAtLeast "3.12";
+ 
+   src = bazel-build.python;
+ 

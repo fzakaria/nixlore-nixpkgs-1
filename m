@@ -1,19 +1,15 @@
-From: "Petingoso" <Petingoso@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] olympus{,-unwrapped}: init at 25.04.20.01
-Date: Sun, 07 Jul 2024 17:19:39 +0000
-Message-ID: <309327.c2212514381@nixpkgs.nixlore.dev>
-In-Reply-To: <309327@nixpkgs.nixlore.dev>
-References: <309327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcsclite: 2.1.0 -> 2.2.3
+Date: Sun, 07 Jul 2024 17:21:44 +0000
+Message-ID: <309256.r2161895947@nixpkgs.nixlore.dev>
+In-Reply-To: <309256@nixpkgs.nixlore.dev>
+References: <309256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309327#issuecomment-2212514381
-X-GitHub-Login: Petingoso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309256#pullrequestreview-2161895947
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just tried this, and Lönn doesn't seem to be able to launch for me:
-> Expand for log
-
-I figured it out, when I removed the patch from nfd I was using "nfd" instead of lua51Packages.nfd, meaning I wasn't installing lua modules.
-I'll push the fix right now
+Doesn't build on aarch64-darwin, needs manual intervention.

@@ -1,17 +1,32 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "guttermonk" <guttermonk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.sphinx-autoapi: 3.1.1 -> 3.1.2
-Date: Sun, 07 Jul 2024 13:48:59 +0000
-Message-ID: <325155.r2161865074@nixpkgs.nixlore.dev>
-In-Reply-To: <325155@nixpkgs.nixlore.dev>
-References: <325155@nixpkgs.nixlore.dev>
+Subject: Package request: openbb
+Date: Sun, 07 Jul 2024 13:49:04 +0000
+Message-ID: <325265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325155#pullrequestreview-2161865074
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325265
+X-GitHub-Login: guttermonk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+The first financial Platform that is free and fully open source. Offers access to equity, options, crypto, forex, macro economy, fixed income, and more while also offering a broad range of extensions to enhance the user experience according to their needs.
+
+**Metadata**
+
+* homepage URL: https://github.com/OpenBB-finance/OpenBBTerminal
+* source URL: https://github.com/OpenBB-finance/OpenBBTerminal/archive/refs/tags/4.2.3.tar.gz
+* license: GNU Affero General Public License v3.0
+* platforms: linux, windows, osx
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/325265

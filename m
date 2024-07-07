@@ -1,27 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] immich: init at 1.115.0; nixos/immich: init module
-Date: Sun, 07 Jul 2024 21:05:29 +0000
-Message-ID: <324127.rc1667765050@nixpkgs.nixlore.dev>
-In-Reply-To: <324127.rc1667319700@nixpkgs.nixlore.dev>
-References: <324127@nixpkgs.nixlore.dev> <324127.rc1667319700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raffi: init at 0.4.0
+Date: Sun, 07 Jul 2024 21:42:52 +0000
+Message-ID: <324393.c2212585546@nixpkgs.nixlore.dev>
+In-Reply-To: <324393@nixpkgs.nixlore.dev>
+References: <324393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#discussion_r1667765050
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324393#issuecomment-2212585546
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
-> @@ -0,0 +1,246 @@
-> [...]
-> +      extraPlugins = mkIf cfg.database.setupPgvectors (ps: with ps; [ pgvecto-rs ]);
-> +      settings = mkIf cfg.database.setupPgvectors {
-> +        shared_preload_libraries = [ "vectors.so" ];
-> +        search_path = "\"$user\", public, vectors";
-> +      };
-> +    };
-> +    systemd.services.postgresql.serviceConfig.ExecStartPost = mkIf cfg.database.setupPgvectors [ ''
-> +      +${pkgs.bash}/bin/bash -c '${pkgs.sudo}/bin/sudo -i -u postgres psql -d "${cfg.user}" -c "CREATE EXTENSION IF NOT EXISTS vectors; CREATE EXTENSION IF NOT EXISTS earthdistance CASCADE; ALTER SCHEMA vectors OWNER TO ${cfg.database.user}; GRANT SELECT ON TABLE pg_vector_index_stat TO ${cfg.database.user};"'
+Result of `nixpkgs-review pr 324393` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I also don't see why we need `sudo` here. The postgresql.service is already running as that user.
+  1 package built:
+
+- raffi

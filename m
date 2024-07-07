@@ -1,15 +1,25 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] edk2: fix hash
-Date: Sun, 07 Jul 2024 15:55:40 +0000
-Message-ID: <325267.c2212492581@nixpkgs.nixlore.dev>
-In-Reply-To: <325267@nixpkgs.nixlore.dev>
-References: <325267@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jul 2024 15:55:48 +0000
+Message-ID: <325267.rc1667720602@nixpkgs.nixlore.dev>
+In-Reply-To: <325267.rc1667718495@nixpkgs.nixlore.dev>
+References: <325267@nixpkgs.nixlore.dev> <325267.rc1667718495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325267#issuecomment-2212492581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325267#discussion_r1667720602
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the reformat commit but the original formatting was not very readable with the missing indentation around the let.
+> diff --git a/pkgs/by-name/ed/edk2/package.nix b/pkgs/by-name/ed/edk2/package.nix
+> @@ -51,7 +51,9 @@ edk2 = stdenv.mkDerivation {
+>      repo = "edk2";
+>      rev = "edk2-stable${edk2.version}";
+>      fetchSubmodules = true;
+> -    hash = "sha256-7vNodHocwqQiO0ZXtqo8lEOFyt8JkFHcAathEhrKWE0=";
+> +    # Note: Hash changes whenever OpenSSL package is upgraded,
+> +    #       whenever upgrading edk2 check for concurrent OpenSSL upgrades
+> +    hash = "sha256-4JDeA4QBa/FYqgHi5l6FT9EdcTtFvIbKzO+ywT1BsC8=";
+
+Fixed.

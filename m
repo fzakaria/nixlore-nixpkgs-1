@@ -1,15 +1,15 @@
 From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] msieve: 1050 -> 1056
-Date: Sun, 07 Jul 2024 10:13:52 +0000
-Message-ID: <311732.c2212397283@nixpkgs.nixlore.dev>
+Date: Sun, 07 Jul 2024 10:18:13 +0000
+Message-ID: <311732.merged.1720347493@nixpkgs.nixlore.dev>
 In-Reply-To: <311732@nixpkgs.nixlore.dev>
 References: <311732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311732#issuecomment-2212397283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311732
 X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I helped you rebase and also updated it to the latest revision :)
+Merged into master as f0a074c874d13c2deafcb268e726c8973e331814.

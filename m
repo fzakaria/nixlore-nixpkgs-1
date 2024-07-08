@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.hatari: unstable-2023-09-29 -> unstable-2024-06-28
-Date: Mon, 08 Jul 2024 07:43:28 +0000
-Message-ID: <325454.patch.2c9ded6e2c94@nixpkgs.nixlore.dev>
-In-Reply-To: <325454@nixpkgs.nixlore.dev>
-References: <325454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.uv: 0.2.21 -> 0.2.22
+Date: Mon, 08 Jul 2024 07:43:33 +0000
+Message-ID: <325412.c2213263525@nixpkgs.nixlore.dev>
+In-Reply-To: <325412@nixpkgs.nixlore.dev>
+References: <325412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325454/commits/2c9ded6e2c9424222dc5e52d10f09e699aeae9fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325412#issuecomment-2213263525
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 325412` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 4ab69d9f0821..603131d52e36 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -398,10 +398,10 @@
-         "src": {
-             "owner": "libretro",
-             "repo": "hatari",
--            "rev": "a4c9eb0bb79e47a2870c12b04566c1f8d25e4bf3",
--            "hash": "sha256-mHz2nB9Vr/PVifd6w+kz7ZCH+N8igmcS8InvevZoSpE="
-+            "rev": "c10a21dbe99277b06ccf7de10eceb74f5d57e921",
-+            "hash": "sha256-R5N7EUVUKJ1GXQtnlCCE33DlDsxMzpPp6pYUHJJ/5Ig="
-         },
--        "version": "unstable-2023-09-29"
-+        "version": "unstable-2024-06-28"
-     },
-     "mame": {
-         "fetcher": "fetchFromGitHub",
+  2 packages failed to build:
+
+- hatch
+- hatch.dist
+
+  4 packages built:
+
+- python311Packages.uv
+- python311Packages.uv.dist
+- uv (python312Packages.uv)
+- uv.dist (python312Packages.uv.dist)

@@ -1,19 +1,17 @@
-From: "mbalatsko" <mbalatsko@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.types-aiobotocore-*: 2.12.0 -> 2.12.1
-Date: Mon, 08 Jul 2024 12:43:59 +0000
-Message-ID: <324989.r2163195935@nixpkgs.nixlore.dev>
-In-Reply-To: <324989@nixpkgs.nixlore.dev>
-References: <324989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpcs3: 0.0.32-16648-71524271e -> 0.0.32-16659-33851d51a
+Date: Mon, 08 Jul 2024 12:53:30 +0000
+Message-ID: <325021.r2163222462@nixpkgs.nixlore.dev>
+In-Reply-To: <325021@nixpkgs.nixlore.dev>
+References: <325021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324989#pullrequestreview-2163195935
-X-GitHub-Login: mbalatsko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325021#pullrequestreview-2163222462
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-lgtm
-
-Reviewed-by: mbalatsko <mbalatsko@users.noreply.github.com>
+Reviewed-by: vs49688 <vs49688@users.noreply.github.com>

@@ -1,19 +1,19 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: change various flags to allow x64 darwin to default to sdk 11.0 when ready
-Date: Mon, 08 Jul 2024 03:19:12 +0000
-Message-ID: <324155.c2212910055@nixpkgs.nixlore.dev>
-In-Reply-To: <324155@nixpkgs.nixlore.dev>
-References: <324155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] `buildPythonPackage` , `buildPythonApplication`: take `installCheck`-related attributes directly
+Date: Mon, 08 Jul 2024 03:33:35 +0000
+Message-ID: <324124.c2212926056@nixpkgs.nixlore.dev>
+In-Reply-To: <324124@nixpkgs.nixlore.dev>
+References: <324124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324155#issuecomment-2212910055
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324124#issuecomment-2212926056
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > so it is not ready.
-> 
-> The actual work is done, there's just CI roadblocks. I checked using nix-diff and rebuild count should be 0. It sounds like the CI issue it's having should be simpler enough and only affects Darwin.
+I get that `installCheckPhase` runs post-install and is more useful for the reasons mentioned.
 
-it only effects the builds which have a stdenv based on llvm. i am not sure how you think it is good etiquette to think that you should be able to open up a non-critical PR that creates merge conflicts with this one and then request that this not get merged so you don't have to resolve the merge conflicts with the files you deleted so I can deal with fixing them in this PR. And your PR doesn't even work yet. Fixing the merge conflicts is not really a big deal for me but your request is just rude.
+The frustrating thing here is, that we simplified the lingo to `build-system` and `dependencies`, only to move from `checkInputs` to `nativeCheckInputs`, and now to `nativeInstallCheckInputs`. I get that all of these bits and pieces have meaning, but we'll be dealing with the resulting churn for the next two releases at least.
+
+And then there is the matter of https://github.com/nix-community/nix-init/pull/419 :melting_face:

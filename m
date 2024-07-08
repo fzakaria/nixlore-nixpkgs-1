@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-timezone-field: 5.1 -> 7.0
-Date: Mon, 08 Jul 2024 21:04:40 +0000
-Message-ID: <325608.c2215305346@nixpkgs.nixlore.dev>
-In-Reply-To: <325608@nixpkgs.nixlore.dev>
-References: <325608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfga: 1.5.4 -> 1.5.5
+Date: Mon, 08 Jul 2024 21:05:18 +0000
+Message-ID: <325606.r2164419800@nixpkgs.nixlore.dev>
+In-Reply-To: <325606@nixpkgs.nixlore.dev>
+References: <325606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325608#issuecomment-2215305346
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325606#pullrequestreview-2164419800
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like we can go straight to 7.0.
+Approved.
+
+Reviewed-by: jlesquembre <jlesquembre@users.noreply.github.com>

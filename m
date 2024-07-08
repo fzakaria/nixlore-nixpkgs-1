@@ -1,51 +1,107 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: =?utf-8?q?Bastian_K=C3=B6cher?= <info@kchr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mesa: Bring back feature detection based on enabled drivers
-Date: Mon, 08 Jul 2024 07:10:01 +0000
-Message-ID: <325449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mesa: Bring back feature detection based on enabled drivers
+Date: Mon, 08 Jul 2024 07:10:02 +0000
+Message-ID: <325449.patch.ab4f9a7058b2@nixpkgs.nixlore.dev>
+In-Reply-To: <325449@nixpkgs.nixlore.dev>
+References: <325449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325449/commits/ab4f9a7058b2e359fc8ebf44b78edc3424a063df
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The drivers of mesa can still be controlled by passing in a custom list to `galliumDrivers`. However, the current implementation expects that all the default drivers are always enabled. This leads to compilation issues when you pass in a custom list of drivers. This is fixed by bringing back the conditinal enabling of certain parts of the package based on the detected drivers.
-
-CC @K900
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The drivers of mesa can still be controlled by passing in a custom list to `galliumDrivers`.
+However, the current implementation expects that all the default drivers are always enabled.
+This leads to compilation issues when you pass in a custom list of drivers. This is fixed by
+bringing back the conditinal enabling of certain parts of the package based on the detected drivers.
 ---
+ pkgs/development/libraries/mesa/default.nix | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325449
-base-commit: 1e814d335141532933814e5f93f0d45d0e9c9f5b
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index 43aa88034168..7d6ac0210482 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -40,6 +40,7 @@
+ , zstd
+ , enablePatentEncumberedCodecs ? true
+ 
++, enableGalliumNine ? true
+ , galliumDrivers ? [
+     "d3d12" # WSL emulated GPU (aka Dozen)
+     "iris" # new Intel (Broadwell+)
+@@ -97,6 +98,9 @@
+ # nix build .#mesa .#pkgsi686Linux.mesa .#pkgsCross.aarch64-multiplatform.mesa .#pkgsMusl.mesa
+ 
+ let
++  haveZink = lib.elem "zink" galliumDrivers;
++  haveDozen = (lib.elem "d3d12" galliumDrivers) || (lib.elem "microsoft-experimental" vulkanDrivers);
++
+   rustDeps = [
+     {
+       pname = "paste";
+@@ -158,6 +162,7 @@ in stdenv.mkDerivation {
+ 
+   outputs = [
+     "out" "dev" "drivers" "driversdev" "opencl" "teflon" "osmesa"
++  ] ++ lib.optionals haveDozen [
+     # the Dozen drivers depend on libspirv2dxil, but link it statically, and
+     # libspirv2dxil itself is pretty chonky, so relocate it to its own output in
+     # case anything wants to use it at some point
+@@ -197,7 +202,7 @@ in stdenv.mkDerivation {
+     # Enable glvnd for dynamic libGL dispatch
+     (lib.mesonEnable "glvnd" true)
+ 
+-    (lib.mesonBool "gallium-nine" true) # Direct3D in Wine
++    (lib.mesonBool "gallium-nine" enableGalliumNine) # Direct3D in Wine
+     (lib.mesonBool "osmesa" true) # used by wine
+     (lib.mesonBool "teflon" true) # TensorFlow frontend
+ 
+@@ -225,7 +230,6 @@ in stdenv.mkDerivation {
+   strictDeps = true;
+ 
+   buildInputs = with xorg; [
+-    directx-headers
+     elfutils
+     expat
+     glslang
+@@ -250,12 +254,15 @@ in stdenv.mkDerivation {
+     spirv-llvm-translator
+     udev
+     valgrind-light
+-    vulkan-loader
+     wayland
+     wayland-protocols
+     xcbutilkeysyms
+     xorgproto
+     zstd
++  ] ++ lib.optionals haveZink [
++    vulkan-loader
++  ] ++ lib.optionals haveDozen [
++    directx-headers
+   ];
+ 
+   depsBuildBuild = [
+@@ -327,9 +334,10 @@ in stdenv.mkDerivation {
+     moveToOutput lib/gallium-pipe $opencl
+     moveToOutput "lib/lib*OpenCL*" $opencl
+     moveToOutput "lib/libOSMesa*" $osmesa
++    moveToOutput lib/libteflon.so $teflon
++  '' + lib.optionalString haveDozen ''
+     moveToOutput bin/spirv2dxil $spirv2dxil
+     moveToOutput "lib/libspirv_to_dxil*" $spirv2dxil
+-    moveToOutput lib/libteflon.so $teflon
+   '';
+ 
+   postFixup = ''
+@@ -365,7 +373,7 @@ in stdenv.mkDerivation {
+         patchelf --set-rpath "$(patchelf --print-rpath $lib):$drivers/lib" "$lib"
+       fi
+     done
+-
++  '' + lib.optionalString haveZink ''
+     # add RPATH here so Zink can find libvulkan.so
+     patchelf --add-rpath ${vulkan-loader}/lib $drivers/lib/dri/zink_dri.so
+   '';

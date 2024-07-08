@@ -1,43 +1,68 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/46] python312Packages.xlwt: revert to nose, disable tests on 3.12
-Date: Mon, 08 Jul 2024 23:33:10 +0000
-Message-ID: <325669.patch.0cf8b76db9a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/46] python312Packages.annoy: migrate to pytest
+Date: Mon, 08 Jul 2024 23:33:11 +0000
+Message-ID: <325669.patch.ac1eeed1eb69@nixpkgs.nixlore.dev>
 In-Reply-To: <325669@nixpkgs.nixlore.dev>
 References: <325669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325669/commits/0cf8b76db9a5b4412a84fa8b96eaa93ed7435949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325669/commits/ac1eeed1eb692ebfd5f857dde84d51572c9880ae
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/xlwt/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../python-modules/annoy/default.nix          | 23 ++++++++++++++-----
+ 1 file changed, 17 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xlwt/default.nix b/pkgs/development/python-modules/xlwt/default.nix
-index b47a5c4e3cdd..12dfb75ce341 100644
---- a/pkgs/development/python-modules/xlwt/default.nix
-+++ b/pkgs/development/python-modules/xlwt/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/python-modules/annoy/default.nix b/pkgs/development/python-modules/annoy/default.nix
+index 255896d30982..f871df2fbced 100644
+--- a/pkgs/development/python-modules/annoy/default.nix
++++ b/pkgs/development/python-modules/annoy/default.nix
+@@ -1,10 +1,10 @@
+ {
    lib,
    buildPythonPackage,
-   fetchPypi,
+-  fetchPypi,
++  fetchFromGitHub,
+   h5py,
+   numpy,
 -  pynose,
-+  nose,
-   setuptools,
++  pytestCheckHook,
    pythonOlder,
+   setuptools,
  }:
-@@ -21,7 +21,10 @@ buildPythonPackage rec {
+@@ -16,9 +16,11 @@ buildPythonPackage rec {
  
-   build-system = [ setuptools ];
+   disabled = pythonOlder "3.7";
  
--  nativeCheckInputs = [ pynose ];
-+  # tests rely on nose, archived in 2020
-+  doCheck = pythonOlder "3.12";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-nL/r7+Cl+EPropxr5MhNYB9PQa1N7QSG8biMOwdznBU=";
++  src = fetchFromGitHub {
++    owner = "spotify";
++    repo = "annoy";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-oJHW4lULRun2in35pBGOKg44s5kgLH2BKiMOzVu4rf4=";
+   };
+ 
+   postPatch = ''
+@@ -32,7 +34,16 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     numpy
+-    pynose
++    pytestCheckHook
++  ];
 +
-+  nativeCheckInputs = [ nose ];
++  preCheck = ''
++    rm -rf annoy
++  '';
++
++  disabledTestPaths = [
++    # network access
++    "test/accuracy_test.py"
+   ];
  
-   checkPhase = ''
-     runHook preCheck
+   pythonImportsCheck = [ "annoy" ];

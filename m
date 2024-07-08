@@ -1,19 +1,47 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doc: lib.composeExtensions reference to overlays
-Date: Mon, 08 Jul 2024 10:16:00 +0000
-Message-ID: <325479.rc1668372803@nixpkgs.nixlore.dev>
-In-Reply-To: <325479.patch.b8c8cbbbdf66@nixpkgs.nixlore.dev>
-References: <325479@nixpkgs.nixlore.dev> <325479.patch.b8c8cbbbdf66@nixpkgs.nixlore.dev>
+Subject: Build failure: onionshare
+Date: Mon, 08 Jul 2024 10:17:40 +0000
+Message-ID: <325498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325479#discussion_r1668372803
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325498
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/fixed-points.nix b/lib/fixed-points.nix
-> @@ -341,13 +353,34 @@ rec {
->        in fApplied // g final prev';
+### Steps To Reproduce
 
-`prev'` could be `gPrev`, or it could be inlined, because the name doesn't really add anything, except an unnecessary pointer in the heap.
+Steps to reproduce the behavior:
+1. build onionshare
+
+### Build log
+
+https://hydra.nixos.org/build/265158708
+
+### Notify maintainers
+
+@bbjubjub2494
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.9.7, NixOS, 24.11 (Vicuna), 24.11.20240705.f252ef9`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.4`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/xvvcqrx38fxyr7rc5pcljdxcyjv8kb7z-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/325498

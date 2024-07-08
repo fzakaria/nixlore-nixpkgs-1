@@ -1,37 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.ppsspp: unstable-2024-06-29 -> unstable-2024-07-02
-Date: Mon, 08 Jul 2024 07:06:57 +0000
-Message-ID: <325447.patch.23ae5c6b216e@nixpkgs.nixlore.dev>
-In-Reply-To: <325447@nixpkgs.nixlore.dev>
-References: <325447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wmenu: 0.1.8 -> 0.1.9
+Date: Mon, 08 Jul 2024 07:07:09 +0000
+Message-ID: <325306.r2162447058@nixpkgs.nixlore.dev>
+In-Reply-To: <325306@nixpkgs.nixlore.dev>
+References: <325306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325447/commits/23ae5c6b216e785d759d4b707872b21a7d6cc554
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325306#pullrequestreview-2162447058
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 4ab69d9f0821..1e7e73a55a58 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -663,11 +663,11 @@
-         "src": {
-             "owner": "hrydgard",
-             "repo": "ppsspp",
--            "rev": "c737eca1a7a0628523bcf710e2fa0a4288c31352",
--            "hash": "sha256-RSPyxhw27qL7FMgNqoGLGRiVue+BPB/huA2SvMMES+w=",
-+            "rev": "0b76d443e2c6992107666111d6c0ab994a39451d",
-+            "hash": "sha256-PMt8zqDbGhVUeHIA2uvBvQAfsaCwZzVcnLT8fJ6Fexo=",
-             "fetchSubmodules": true
-         },
--        "version": "unstable-2024-06-29"
-+        "version": "unstable-2024-07-02"
-     },
-     "prboom": {
-         "fetcher": "fetchFromGitHub",
+Can confirm the migration, checked diff
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

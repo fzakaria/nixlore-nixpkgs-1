@@ -1,49 +1,89 @@
-From: "lonyelon" <lonyelon@users.noreply.github.com>
+From: =?utf-8?q?Sergio_Migu=C3=A9ns_Iglesias?= <sergio@lony.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dwlb: init at 0-unstable-2024-05-17
-Date: Mon, 08 Jul 2024 21:48:07 +0000
-Message-ID: <325656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dwlb: init at 0-unstable-2024-05-17
+Date: Mon, 08 Jul 2024 21:48:08 +0000
+Message-ID: <325656.patch.69df11a3d138@nixpkgs.nixlore.dev>
+In-Reply-To: <325656@nixpkgs.nixlore.dev>
+References: <325656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325656/commits/69df11a3d1387a43c7e61ad1e755b64b37ac6b0b
 X-GitHub-Login: lonyelon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-DWLB is a bar for DWL that tries to be as close a possible to it's X11 counterpart.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: DontEatOreo <57304299+DontEatOreo@users.noreply.github.com>
+Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
 ---
+ pkgs/by-name/dw/dwlb/package.nix | 62 ++++++++++++++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
+ create mode 100644 pkgs/by-name/dw/dwlb/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325656
-base-commit: 4ab6676aab57e5ac71c4fd4ee748609e14e0412a
+diff --git a/pkgs/by-name/dw/dwlb/package.nix b/pkgs/by-name/dw/dwlb/package.nix
+new file mode 100644
+index 000000000000..9afd5dc9850b
+--- /dev/null
++++ b/pkgs/by-name/dw/dwlb/package.nix
+@@ -0,0 +1,62 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  writeText,
++  pkg-config,
++  wayland,
++  wayland-protocols,
++  pixman,
++  fcft,
++  # Boolean flags
++  withCustomConfigH ? (configH != null),
++  # Configurable options
++  configH ? null,
++}:
++assert withCustomConfigH -> configH != null;
++stdenv.mkDerivation {
++  pname = "dwlb";
++  version = "0-unstable-2024-05-17";
++
++  src = fetchFromGitHub {
++    owner = "kolunmi";
++    repo = "dwlb";
++    rev = "0daa1c1fdd82c4d790e477bf171e23ca2fdfa0cb";
++    hash = "sha256-Bu20IqRwBP1WRBgbcEQU4Q2BZ2FBnVaySOTsCn0iSSE=";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [
++    wayland
++    wayland-protocols
++    pixman
++    fcft
++  ];
++
++  outputs = [
++    "out"
++    "man"
++  ];
++
++  # Allow alternative config.def.h usage. Taken from dwl.nix.
++  postPatch =
++    let
++      configFile =
++        if lib.isDerivation configH || builtins.isPath configH then
++          configH
++        else
++          writeText "config.h" configH;
++    in
++    lib.optionalString withCustomConfigH "cp ${configFile} config.h";
++
++  installFlags = [ "PREFIX=$(out)" ];
++
++  meta = {
++    description = "A fast, feature-complete bar for dwl";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ lonyelon ];
++    inherit (wayland.meta) platforms;
++    mainProgram = "dwlb";
++  };
++}

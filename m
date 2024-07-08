@@ -1,25 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "poperigby" <poperigby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpac: add support for darwin
-Date: Mon, 08 Jul 2024 20:33:47 +0000
-Message-ID: <325326.r2164353578@nixpkgs.nixlore.dev>
-In-Reply-To: <325326@nixpkgs.nixlore.dev>
-References: <325326@nixpkgs.nixlore.dev>
+Subject: Re: Can't restore Mealie backup
+Date: Mon, 08 Jul 2024 20:41:37 +0000
+Message-ID: <325391.c2215241376@nixpkgs.nixlore.dev>
+In-Reply-To: <325391@nixpkgs.nixlore.dev>
+References: <325391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325326#pullrequestreview-2164353578
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325391#issuecomment-2215241376
+X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 325326` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- gpac
-
-LGTM
-
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+@eclairevoyant where you able to reproduce after dealing with that issue? I don't have anything in my config that could be causing this, but I'll post it anyway: https://codeberg.org/PopeRigby/nixos/src/commit/706444f10ff494483954c3d6ef838da56e9201b4/systems/x86_64-linux/haddock/services/mealie.nix

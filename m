@@ -1,42 +1,26 @@
-From: "aleksana" <me@aleksana.moe>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paper-plane: add missing gstreamer plugins
-Date: Mon, 08 Jul 2024 05:40:25 +0000
-Message-ID: <325427.patch.82cb3ba29869@nixpkgs.nixlore.dev>
-In-Reply-To: <325427@nixpkgs.nixlore.dev>
-References: <325427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.vispy: unbreak
+Date: Mon, 08 Jul 2024 05:46:22 +0000
+Message-ID: <325366.rc1668024001@nixpkgs.nixlore.dev>
+In-Reply-To: <325366.rc1667970162@nixpkgs.nixlore.dev>
+References: <325366@nixpkgs.nixlore.dev> <325366.rc1667970162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325427/commits/82cb3ba298690dc7f2a8c112da1f76de61ed9299
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325366#discussion_r1668024001
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 468007ea5e60638d8f9f8e87a9caab0bfc449b3d)
----
- pkgs/by-name/pa/paper-plane/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/pkgs/development/python-modules/vispy/default.nix b/pkgs/development/python-modules/vispy/default.nix
+> @@ -31,6 +31,13 @@ buildPythonPackage rec {
+>      hash = "sha256-77u4R6kIuvfnFpq5vylhOKOTZPNn5ssKjsA61xaZ0x0=";
+>    };
+>  
+> +  postPatch = ''
+> +    # https://numpy.org/devdocs/dev/depending_on_numpy.html#numpy-2-0-specific-advice
+> +    # upstream enforce builds with numpy 2+, which is backward compat with 1.xx
+> +    substituteInPlace pyproject.toml \
+> +      --replace-warn "numpy>=2.0.0rc2" "numpy"
 
-diff --git a/pkgs/by-name/pa/paper-plane/package.nix b/pkgs/by-name/pa/paper-plane/package.nix
-index dcbee261c461..d308a9325425 100644
---- a/pkgs/by-name/pa/paper-plane/package.nix
-+++ b/pkgs/by-name/pa/paper-plane/package.nix
-@@ -16,6 +16,7 @@
- , blueprint-compiler
- , libxml2
- , libshumate
-+, gst_all_1
- , darwin
- }:
- 
-@@ -96,6 +97,10 @@ stdenv.mkDerivation {
-     libadwaita-paperplane
-     tdlib-paperplane
-     rlottie-paperplane
-+    gst_all_1.gstreamer
-+    gst_all_1.gst-libav
-+    gst_all_1.gst-plugins-base
-+    gst_all_1.gst-plugins-good
-   ] ++ lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.Foundation
-   ];
+gut feeling, changed it to `fail`

@@ -1,105 +1,73 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "pan93412" <pan93412@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] firefox-esr-128-unwrapped: init at 128.0esr
-Date: Mon, 08 Jul 2024 17:40:08 +0000
-Message-ID: <325594.patch.6d85f70d354a@nixpkgs.nixlore.dev>
-In-Reply-To: <325594@nixpkgs.nixlore.dev>
-References: <325594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] graalvm-ce: 22.0.0 -> 22.0.1
+Date: Mon, 08 Jul 2024 17:41:06 +0000
+Message-ID: <325595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325594/commits/6d85f70d354a36ed959d154c81854d38e62ef61c
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325595
+X-GitHub-Login: pan93412
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix                     |  1 +
- .../networking/browsers/firefox/packages.nix  | 29 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  9 +++++-
- 3 files changed, 38 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 7b506eb5f87c..b2810ceacf56 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -323,6 +323,7 @@ in {
-   firefox-devedition = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox-devedition; };
-   firefox-esr    = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox-esr; }; # used in `tested` job
-   firefox-esr-115 = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox-esr-115; };
-+  firefox-esr-128 = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox-esr-128; };
-   firefoxpwa = handleTest ./firefoxpwa.nix {};
-   firejail = handleTest ./firejail.nix {};
-   firewall = handleTest ./firewall.nix { nftables = false; };
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index a16b7e659595..cd8c2b00fda4 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -94,6 +94,35 @@
-     };
-   };
- 
-+  firefox-esr-128 = buildMozillaMach rec {
-+    pname = "firefox";
-+    version = "128.0esr";
-+    src = fetchurl {
-+      url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
-+      sha512 = "b65f28a530016fd0cf46bc5f55fdec2a0cc66bd9a71b606b8d6dace1f6ce1d8744b08298549cf9c338eca1d9331dd506874ed3244bd3b856c153bd765e6071be";
-+    };
-+
-+    meta = {
-+      changelog = "https://www.mozilla.org/en-US/firefox/${version}/releasenotes/";
-+      description = "Web browser built from Firefox source tree";
-+      homepage = "http://www.mozilla.com/en-US/firefox/";
-+      maintainers = with lib.maintainers; [ hexa ];
-+      platforms = lib.platforms.unix;
-+      badPlatforms = lib.platforms.darwin;
-+      broken = stdenv.buildPlatform.is32bit; # since Firefox 60, build on 32-bit platforms fails with "out of memory".
-+                                             # not in `badPlatforms` because cross-compilation on 64-bit machine might work.
-+      maxSilent = 14400; # 4h, double the default of 7200s (c.f. #129212, #129115)
-+      license = lib.licenses.mpl20;
-+      mainProgram = "firefox";
-+    };
-+    tests = [ nixosTests.firefox ];
-+    updateScript = callPackage ./update.nix {
-+      attrPath = "firefox-esr-128-unwrapped";
-+      versionPrefix = "128";
-+      versionSuffix = "esr";
-+    };
-+  };
-+
-   firefox-esr-115 = (buildMozillaMach rec {
-     pname = "firefox-esr-115";
-     version = "115.13.0esr";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7f72f3fa8987..29c1b8474eaa 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30770,6 +30770,7 @@ with pkgs;
-   firefox-beta-unwrapped = firefoxPackages.firefox-beta;
-   firefox-devedition-unwrapped = firefoxPackages.firefox-devedition;
-   firefox-esr-115-unwrapped = firefoxPackages.firefox-esr-115;
-+  firefox-esr-128-unwrapped = firefoxPackages.firefox-esr-128;
-   firefox-esr-unwrapped = firefoxPackages.firefox-esr-115;
- 
-   firefox = wrapFirefox firefox-unwrapped { };
-@@ -30788,13 +30789,19 @@ with pkgs;
- 
-   firefox-mobile = callPackage ../applications/networking/browsers/firefox/mobile-config.nix { };
- 
--  firefox-esr = firefox-esr-115;
-+  firefox-esr-128 = wrapFirefox firefox-esr-128-unwrapped {
-+    nameSuffix = "-esr";
-+    desktopName = "Firefox ESR";
-+    wmClass = "firefox-esr";
-+    icon = "firefox-esr";
-+  };
-   firefox-esr-115 = wrapFirefox firefox-esr-115-unwrapped {
-     nameSuffix = "-esr";
-     desktopName = "Firefox ESR";
-     wmClass = "firefox-esr";
-     icon = "firefox-esr";
-   };
-+  firefox-esr = firefox-esr-115;
- 
-   firefox-bin-unwrapped = callPackage ../applications/networking/browsers/firefox-bin {
-     channel = "release";
+Update `graalvm-ce` to 22.0.1, released on 16 Apr. 2024. <https://github.com/graalvm/graalvm-ce-builds/releases/tag/jdk-22.0.1>
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+    ```
+	error: builder for '/nix/store/vk3sjk2lgam2g3sghqn4prdx6xi9qbfl-scala-update-0.2.2.drv' failed with exit code 1;
+	       last 10 log lines:
+	       > ------------------------------------------------------------------------------------------------------------------------
+	       >                         1.0s (3.9% of total time) in 13 GCs | Peak RSS: 1.03GB | CPU load: 0.81
+	       > ========================================================================================================================
+	       > Failed generating 'scala-update' after 21.4s.
+	       > com.oracle.svm.driver.NativeImage$NativeImageError
+	       >     at org.graalvm.nativeimage.driver/com.oracle.svm.driver.NativeImage.showError(NativeImage.java:2258)
+	       >   at org.graalvm.nativeimage.driver/com.oracle.svm.driver.NativeImage.build(NativeImage.java:1871)
+	       >       at org.graalvm.nativeimage.driver/com.oracle.svm.driver.NativeImage.performBuild(NativeImage.java:1830)
+	       >        at org.graalvm.nativeimage.driver/com.oracle.svm.driver.NativeImage.main(NativeImage.java:1812)
+	       >        at java.base@22.0.1/java.lang.invoke.LambdaForm$DMH/sa346b79c.invokeStaticInit(LambdaForm$DMH)
+	       For full logs, run 'nix log /nix/store/vk3sjk2lgam2g3sghqn4prdx6xi9qbfl-scala-update-0.2.2.drv'.
+	error: 1 dependencies of derivation '/nix/store/9licii6ia372g5jwng16yxi62w96dkpp-review-shell.drv' failed to build
+	3 packages marked as broken and skipped:
+	dapl-native dbqn-native obb
+	
+	1 package failed to build:
+	scala-update
+	
+	14 packages built:
+	babashka babashka-unwrapped bbin certificate-ripper clj-kondo cljfmt clojure-lsp cq graalvm-ce jet neil vscode-extensions.betterthantomorrow.calva yamlscript zprint
+    ```
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325595
+base-commit: c030874db3ce4ff192aabf059988ed1be95d167a

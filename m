@@ -1,87 +1,103 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pyevtk: init at 1.2.0
-Date: Mon, 08 Jul 2024 19:03:32 +0000
-Message-ID: <325617.patch.b5d6c28116c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] gstools: init at 1.6.0
+Date: Mon, 08 Jul 2024 19:03:33 +0000
+Message-ID: <325617.patch.b7aa7ea4466f@nixpkgs.nixlore.dev>
 In-Reply-To: <325617@nixpkgs.nixlore.dev>
 References: <325617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325617/commits/b5d6c28116c3d915c35870d29c870482391f3386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325617/commits/b7aa7ea4466f69b3b76c1bea7fe42e7a0ca8f179
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pyevtk fix
-
-pyevtk
 ---
- .../python-modules/pyevtk/default.nix         | 45 +++++++++++++++++++
+ .../python-modules/gstools/default.nix        | 64 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyevtk/default.nix
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/development/python-modules/gstools/default.nix
 
-diff --git a/pkgs/development/python-modules/pyevtk/default.nix b/pkgs/development/python-modules/pyevtk/default.nix
+diff --git a/pkgs/development/python-modules/gstools/default.nix b/pkgs/development/python-modules/gstools/default.nix
 new file mode 100644
-index 000000000000..16081d1cc613
+index 000000000000..e11048953986
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyevtk/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/python-modules/gstools/default.nix
+@@ -0,0 +1,64 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
++  setuptools-scm,
 +  numpy,
++  cython,
++  extension-helpers,
++  hankel,
++  emcee,
++  meshio,
++  pyevtk,
++  scipy,
 +  pytestCheckHook,
-+  pytest-cov,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyevtk";
-+  version = "1.2.0";
++  pname = "gstools";
++  version = "1.6.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "pyscience-projects";
-+    repo = "pyevtk";
++    owner = "GeoStat-Framework";
++    repo = "GSTools";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-HrodoVxjREZiutgRJ3ZUrART29+gAZfpR9f4A4SRh4Q=";
++    hash = "sha256-QpdOARzcSRVFl/DbnE2JLBFZmTSh/fBOmzweuf+zfEs=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail 'setup_requires=["pytest-runner"],' 'setup_requires=[],'
-+  '';
-+
-+  build-system = [ setuptools ];
-+  dependencies = [ numpy ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-cov
++  build-system = [
++    setuptools
++    setuptools-scm
++    numpy
++    cython
++    extension-helpers
 +  ];
 +
-+  pythonImportsCheck = [ "pyevtk" ];
++  dependencies = [
++    emcee
++    hankel
++    meshio
++    numpy
++    pyevtk
++    scipy
++  ];
++
++  # scipy derivation dont support numpy_2 and is patched to use version 1
++  # Using numpy_2 in the derivation will cause a clojure duplicate error
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail 'numpy>=2.0.0rc1,' 'numpy' \
++  '';
++
++  pythonImportsCheck = [ "gstools" ];
++  nativeCheckInputs = [ pytestCheckHook ];
 +
 +  meta = {
-+    description = "Exports data to binary VTK files for visualization/analysis";
-+    homepage = "https://github.com/pyscience-projects/pyevtk";
-+    changelog = "https://github.com/pyscience-projects/pyevtk/blob/${src.rev}/CHANGES.txt";
-+    license = lib.licenses.bsd2;
++    description = "Geostatistical toolbox";
++    homepage = "https://github.com/GeoStat-Framework/GSTools";
++    changelog = "https://github.com/GeoStat-Framework/GSTools/blob/${src.rev}/CHANGELOG.md";
++    license = lib.licenses.lgpl3Only;
 +    maintainers = with lib.maintainers; [ sigmanificient ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 492a12b859bb..ffb1de422216 100644
+index ffb1de422216..09e0ba426b56 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11137,6 +11137,8 @@ self: super: with self; {
+@@ -5290,6 +5290,8 @@ self: super: with self; {
+     inherit (pkgs.buildPackages) meson;
+   };
  
-   pyevilgenius = callPackage ../development/python-modules/pyevilgenius { };
- 
-+  pyevtk = callPackage ../development/python-modules/pyevtk { };
++  gstools = callPackage ../development/python-modules/gstools { };
 +
-   pyexcel = callPackage ../development/python-modules/pyexcel { };
+   gtfs-realtime-bindings = callPackage ../development/python-modules/gtfs-realtime-bindings { };
  
-   pyexcel-io = callPackage ../development/python-modules/pyexcel-io { };
+   gto = callPackage ../development/python-modules/gto { };

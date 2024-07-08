@@ -1,26 +1,23 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.vispy: unbreak
-Date: Mon, 08 Jul 2024 05:46:22 +0000
-Message-ID: <325366.rc1668024001@nixpkgs.nixlore.dev>
-In-Reply-To: <325366.rc1667970162@nixpkgs.nixlore.dev>
-References: <325366@nixpkgs.nixlore.dev> <325366.rc1667970162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blender: update to python3.12, fix build
+Date: Mon, 08 Jul 2024 05:46:27 +0000
+Message-ID: <325292.rc1668024105@nixpkgs.nixlore.dev>
+In-Reply-To: <325292.rc1667893187@nixpkgs.nixlore.dev>
+References: <325292@nixpkgs.nixlore.dev> <325292.rc1667893187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325366#discussion_r1668024001
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325292#discussion_r1668024105
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/vispy/default.nix b/pkgs/development/python-modules/vispy/default.nix
-> @@ -31,6 +31,13 @@ buildPythonPackage rec {
->      hash = "sha256-77u4R6kIuvfnFpq5vylhOKOTZPNn5ssKjsA61xaZ0x0=";
->    };
->  
-> +  postPatch = ''
-> +    # https://numpy.org/devdocs/dev/depending_on_numpy.html#numpy-2-0-specific-advice
-> +    # upstream enforce builds with numpy 2+, which is backward compat with 1.xx
-> +    substituteInPlace pyproject.toml \
-> +      --replace-warn "numpy>=2.0.0rc2" "numpy"
+> diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+> @@ -71,7 +72,7 @@
+>    pkg-config,
+>    potrace,
+>    pugixml,
+> -  python311Packages, # must use instead of python3.pkgs, see https://github.com/NixOS/nixpkgs/issues/211340
+> +  python312Packages, # must use instead of python3.pkgs, see https://github.com/NixOS/nixpkgs/issues/211340
 
-gut feeling, changed it to `fail`
+the comment about "python3.pkgs" ? my comment is about `python3Packages`

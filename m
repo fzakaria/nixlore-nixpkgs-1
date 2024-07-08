@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veilid: 0.3.2 -> 0.3.3
-Date: Mon, 08 Jul 2024 13:14:56 +0000
-Message-ID: <325329.merged.1720444496@nixpkgs.nixlore.dev>
-In-Reply-To: <325329@nixpkgs.nixlore.dev>
-References: <325329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] koboldcpp: use python3, fix cuda linkage, patch out unused flags, streamline callPackage args
+Date: Mon, 08 Jul 2024 13:15:29 +0000
+Message-ID: <325540.c2214049279@nixpkgs.nixlore.dev>
+In-Reply-To: <325540@nixpkgs.nixlore.dev>
+References: <325540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325329
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325540#issuecomment-2214049279
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c82692dfeefa705366f29e514f706b6ac6172b0b.
+Result of `nixpkgs-review pr 325540` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- koboldcpp

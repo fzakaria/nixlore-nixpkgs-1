@@ -1,21 +1,16 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cue2pops: modernize derivation; add missing license & update to `0-unstable-2023-01-15`
-Date: Mon, 08 Jul 2024 16:39:31 +0000
-Message-ID: <325547.r2163850932@nixpkgs.nixlore.dev>
-In-Reply-To: <325547@nixpkgs.nixlore.dev>
-References: <325547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scripts/update: Set nix-update-script by default
+Date: Mon, 08 Jul 2024 16:46:23 +0000
+Message-ID: <325074.c2214674871@nixpkgs.nixlore.dev>
+In-Reply-To: <325074@nixpkgs.nixlore.dev>
+References: <325074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325547#pullrequestreview-2163850932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325074#issuecomment-2214674871
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-My apologies about the previous banzé over the previous PR.
-
-Besides, LGTM. Many thanks!
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+To be clear, sophistry is not always committed on bad faith, and I am not accusing people of having bad faith here and/or using sophistry on this conversation.
+Further I will hide the text in order to de-escalate.

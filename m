@@ -1,12 +1,12 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] vimPlugins.markview-nvim: init at 2024-06-28
-Date: Mon, 08 Jul 2024 12:45:21 +0000
-Message-ID: <325536.patch.ba5dce56b7aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] vimPlugins.precognition-nvim: init at 2024-06-25
+Date: Mon, 08 Jul 2024 12:45:22 +0000
+Message-ID: <325536.patch.10e742beb64c@nixpkgs.nixlore.dev>
 In-Reply-To: <325536@nixpkgs.nixlore.dev>
 References: <325536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325536/commits/ba5dce56b7aaf055783488fe052db45d41155086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325536/commits/10e742beb64c25a0d462b97dee27a3e3a305bffe
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 1a5d3f50044e..b4da052d6094 100644
+index 1a5d3f50044e..6ace4c75cb73 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -6011,6 +6011,18 @@ final: prev:
-     meta.homepage = "https://github.com/chentoast/marks.nvim/";
+@@ -9256,6 +9256,18 @@ final: prev:
+     meta.homepage = "https://github.com/nvim-lua/popup.nvim/";
    };
  
-+  markview-nvim = buildVimPlugin {
-+    pname = "markview.nvim";
-+    version = "2024-06-28";
++  precognition-nvim = buildVimPlugin {
++    pname = "precognition.nvim";
++    version = "2024-06-25";
 +    src = fetchFromGitHub {
-+      owner = "OXY2DEV";
-+      repo = "markview.nvim";
-+      rev = "f60219dce7283192d549f21847fcf8537bf6d260";
-+      sha256 = "E1lHSjbnOOIeieaFJ+INvxJHCbfVS3mwbQ6wrlKeGSQ=";
++      owner = "tris203";
++      repo = "precognition.nvim";
++      rev = "2a566f03eb06859298eff837f3a6686dfa5304a5";
++      sha256 = "XLcyRB4ow5nPoQ0S29bx0utV9Z/wogg7c3rozYSqlWE=";
 +    };
-+    meta.homepage = "https://github.com/OXY2DEV/markview.nvim";
++    meta.homepage = "https://github.com/tris203/precognition.nvim";
 +  };
 +
-   mason-lspconfig-nvim = buildVimPlugin {
-     pname = "mason-lspconfig.nvim";
-     version = "2024-06-12";
+   presence-nvim = buildVimPlugin {
+     pname = "presence.nvim";
+     version = "2023-01-29";
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index c31ea3ee4df1..b4861834382e 100644
+index c31ea3ee4df1..f91e51620f26 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -504,6 +504,7 @@ https://github.com/iamcco/markdown-preview.nvim/,,
- https://github.com/tadmccorkle/markdown.nvim/,HEAD,
- https://github.com/David-Kunz/markid/,HEAD,
- https://github.com/chentoast/marks.nvim/,,
-+https://github.com/OXY2DEV/markview.nvim/,HEAD,
- https://github.com/williamboman/mason-lspconfig.nvim/,HEAD,
- https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim/,HEAD,
- https://github.com/williamboman/mason.nvim/,HEAD,
+@@ -778,6 +778,7 @@ https://github.com/olivercederborg/poimandres.nvim/,HEAD,
+ https://github.com/dleonard0/pony-vim-syntax/,,
+ https://github.com/RishabhRD/popfix/,,
+ https://github.com/nvim-lua/popup.nvim/,,
++https://github.com/tris203/precognition.nvim/,HEAD,
+ https://github.com/andweeb/presence.nvim/,,
+ https://github.com/sotte/presenting.vim/,,
+ https://github.com/ewilazarus/preto/,HEAD,

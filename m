@@ -1,17 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "cfhammill" <cfhammill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pcsx2: rework
-Date: Mon, 08 Jul 2024 19:42:44 +0000
-Message-ID: <325562.c2215041210@nixpkgs.nixlore.dev>
-In-Reply-To: <325562@nixpkgs.nixlore.dev>
-References: <325562@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python311Packages.bitsandbytes
+Date: Mon, 08 Jul 2024 19:44:44 +0000
+Message-ID: <325609.c2215048661@nixpkgs.nixlore.dev>
+In-Reply-To: <325609@nixpkgs.nixlore.dev>
+References: <325609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325562#issuecomment-2215041210
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325609#issuecomment-2215048661
+X-GitHub-Login: cfhammill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for pinging me on this one, @AndersonTorres. Possibly my understanding of a package differs from what nixpkgs considers a package. In my mind a package is a piece of software that can be installed, regardless of whether from source or from binary.
+I suspect the above output is related to 530d5769d57e88bde975c5fefb9ecfcddba89742
 
-This PR seems to suggest that nixpkgs differentiates between source builds and binary installs. Can you please point me to documentation that outlines the reasons why such a distinction is made? I'm genuinely curious 🙂
+that commit modifies or creates the `triton.common.build` module referenced above. I'm rebuilding setting the `_build` to `None` and `cuda_include_dir` to `[]` to see if having dummy definitions solves the problem. Unfortunately it's slow going as it requires a full pytorch rebuild to see if it repaired bitsandbytes.

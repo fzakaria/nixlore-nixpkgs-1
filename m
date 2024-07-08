@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pygame-ce: 2.4.1 -> 2.5.0
-Date: Sun, 07 Jul 2024 22:39:48 +0000
-Message-ID: <319322.merged.1720391988@nixpkgs.nixlore.dev>
-In-Reply-To: <319322@nixpkgs.nixlore.dev>
-References: <319322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iw: 6.7 -> 6.9
+Date: Mon, 08 Jul 2024 18:52:08 +0000
+Message-ID: <319534.r2164116505@nixpkgs.nixlore.dev>
+In-Reply-To: <319534@nixpkgs.nixlore.dev>
+References: <319534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319322
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319534#pullrequestreview-2164116505
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf23b714f0074536ba205d27a1933f3350eef6b5.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

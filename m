@@ -1,48 +1,118 @@
-From: "justanotherariel" <justanotherariel@users.noreply.github.com>
+From: "justanotherariel" <ariel@ebersberger.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goldwarden: 0.2.13 -> 0.3.3
-Date: Mon, 08 Jul 2024 22:35:03 +0000
-Message-ID: <325664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goldwarden: 0.2.13 -> 0.3.3
+Date: Mon, 08 Jul 2024 22:35:04 +0000
+Message-ID: <325664.patch.3e0881726479@nixpkgs.nixlore.dev>
+In-Reply-To: <325664@nixpkgs.nixlore.dev>
+References: <325664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325664/commits/3e0881726479db21012b1c42e78b095dfc5b1b70
 X-GitHub-Login: justanotherariel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Update goldwarden to the latest version 0.3.3.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/go/goldwarden/package.nix | 50 ++++++++++++--------------
+ 1 file changed, 22 insertions(+), 28 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325664
-base-commit: 9acf20faa77cf467fd9a56bc959c0593b551fa5b
+diff --git a/pkgs/by-name/go/goldwarden/package.nix b/pkgs/by-name/go/goldwarden/package.nix
+index f9f862fe7cfb..264ea5268542 100644
+--- a/pkgs/by-name/go/goldwarden/package.nix
++++ b/pkgs/by-name/go/goldwarden/package.nix
+@@ -1,4 +1,5 @@
+ { lib
++, blueprint-compiler
+ , buildGoModule
+ , fetchFromGitHub
+ , fetchpatch
+@@ -13,46 +14,37 @@
+ 
+ buildGoModule rec {
+   pname = "goldwarden";
+-  version = "0.2.13-unstable-2024-03-14";
++  version = "0.3.3";
+ 
+   src = fetchFromGitHub {
+     owner = "quexten";
+     repo = "goldwarden";
+-    rev = "d6e1cd263365611e520a2ef6c7847c9da19362f1";
+-    hash = "sha256-IItKOmE0xHKO2u5jp7R20/T2eSvQ3QCxlzp6R4oiqf8=";
++    rev = "v${version}";
++    hash = "sha256-s00ZgRmp+0UTp4gpoQgZZqSJMRGsGuUxoX2DEryG+XM=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/quexten/goldwarden/pull/140/commits/c134a0e61d51079c44865f68ab65cfb3aea6f8f2.patch";
+-      hash = "sha256-nClC/FYq3muXMeYXln+VVGUhanqElEgJRosWeSTNlmM=";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/quexten/goldwarden/pull/140/commits/86d4f907fba241fd66d0fb3c109c0281a9766bb4.patch";
+-      hash = "sha256-A8PBzfyd2blFIjCeO4xOVJMQjnEPwtK4wTcRcfsjyDk=";
+-    })
+-  ];
+-
+   postPatch = ''
+-    substituteInPlace browserbiometrics/chrome-com.8bit.bitwarden.json browserbiometrics/mozilla-com.8bit.bitwarden.json \
+-      --replace-fail "@PATH@" "$out/bin/goldwarden"
++    substituteInPlace gui/src/{linux/main.py,linux/monitors/dbus_monitor.py,gui/settings.py} \
++      --replace-fail "python3" "${(python3.buildEnv.override { extraLibs = pythonPath; }).interpreter}"
+ 
+     substituteInPlace gui/com.quexten.Goldwarden.desktop \
+       --replace-fail "Exec=goldwarden_ui_main.py" "Exec=$out/bin/goldwarden-gui"
+-    substituteInPlace gui/src/gui/browserbiometrics.py \
+-      --replace-fail "flatpak run --filesystem=home --command=goldwarden com.quexten.Goldwarden" "goldwarden"
+-    substituteInPlace gui/src/gui/ssh.py \
++
++    substituteInPlace gui/src/gui/resources/commands.json \
++      --replace-fail "flatpak run --filesystem=home --command=goldwarden com.quexten.Goldwarden" "goldwarden" \
+       --replace-fail "flatpak run --command=goldwarden com.quexten.Goldwarden" "goldwarden" \
+       --replace-fail 'SSH_AUTH_SOCK=/home/$USER/.var/app/com.quexten.Goldwarden/data/ssh-auth-sock' 'SSH_AUTH_SOCK=/home/$USER/.goldwarden-ssh-agent.sock'
+-    substituteInPlace gui/src/{linux/main.py,linux/monitors/dbus_monitor.py,gui/settings.py} \
+-      --replace-fail "python3" "${(python3.buildEnv.override { extraLibs = pythonPath; }).interpreter}"
++
++    substituteInPlace cli/browserbiometrics/chrome-com.8bit.bitwarden.json cli/browserbiometrics/mozilla-com.8bit.bitwarden.json \
++      --replace-fail "@PATH@" "$out/bin/goldwarden"
+   '';
+ 
+-  vendorHash = "sha256-IH0p7t1qInA9rNYv6ekxDN/BT5Kguhh4cZfmL+iqwVU=";
++  vendorHash = "sha256-TSmYqLMeS/G1rYNxVfh3uIK9bQJhsd7mos50yIXQoT4=";
+ 
+   ldflags = [ "-s" "-w" ];
+ 
+   nativeBuildInputs = [
++    blueprint-compiler
+     gobject-introspection
+     python3.pkgs.wrapPython
+     wrapGAppsHook4
+@@ -72,21 +64,23 @@ buildGoModule rec {
+   ];
+ 
+   postInstall = ''
++    blueprint-compiler batch-compile gui/src/gui/.templates/ gui/src/gui/ gui/src/gui/*.blp
+     chmod +x gui/goldwarden_ui_main.py
+-    ln -s $out/share/goldwarden/goldwarden_ui_main.py $out/bin/goldwarden-gui
++
+     mkdir -p $out/share/goldwarden
+     cp -r gui/* $out/share/goldwarden/
++    ln -s $out/share/goldwarden/goldwarden_ui_main.py $out/bin/goldwarden-gui
+     rm $out/share/goldwarden/{com.quexten.Goldwarden.desktop,com.quexten.Goldwarden.metainfo.xml,goldwarden.svg,python3-requirements.json,requirements.txt}
+ 
+     install -D gui/com.quexten.Goldwarden.desktop -t $out/share/applications
+     install -D gui/goldwarden.svg -t $out/share/icons/hicolor/scalable/apps
+     install -Dm644 gui/com.quexten.Goldwarden.metainfo.xml -t $out/share/metainfo
+-    install -Dm644 resources/com.quexten.goldwarden.policy -t $out/share/polkit-1/actions
++    install -Dm644 cli/resources/com.quexten.goldwarden.policy -t $out/share/polkit-1/actions
+ 
+-    install -D browserbiometrics/chrome-com.8bit.bitwarden.json $out/etc/chrome/native-messaging-hosts/com.8bit.bitwarden.json
+-    install -D browserbiometrics/chrome-com.8bit.bitwarden.json $out/etc/chromium/native-messaging-hosts/com.8bit.bitwarden.json
+-    install -D browserbiometrics/chrome-com.8bit.bitwarden.json $out/etc/edge/native-messaging-hosts/com.8bit.bitwarden.json
+-    install -D browserbiometrics/mozilla-com.8bit.bitwarden.json $out/lib/mozilla/native-messaging-hosts/com.8bit.bitwarden.json
++    install -D cli/browserbiometrics/chrome-com.8bit.bitwarden.json $out/etc/chrome/native-messaging-hosts/com.8bit.bitwarden.json
++    install -D cli/browserbiometrics/chrome-com.8bit.bitwarden.json $out/etc/chromium/native-messaging-hosts/com.8bit.bitwarden.json
++    install -D cli/browserbiometrics/chrome-com.8bit.bitwarden.json $out/etc/edge/native-messaging-hosts/com.8bit.bitwarden.json
++    install -D cli/browserbiometrics/mozilla-com.8bit.bitwarden.json $out/lib/mozilla/native-messaging-hosts/com.8bit.bitwarden.json
+   '';
+ 
+   dontWrapGApps = true;

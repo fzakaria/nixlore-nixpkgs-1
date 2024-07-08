@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [wip] create categories.nix
-Date: Mon, 08 Jul 2024 12:50:12 +0000
-Message-ID: <325357.rc1668572800@nixpkgs.nixlore.dev>
-In-Reply-To: <325357.rc1668272585@nixpkgs.nixlore.dev>
-References: <325357@nixpkgs.nixlore.dev> <325357.rc1668272585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rio: 0.1.0 -> 0.1.1 + mark as broken on darwin
+Date: Mon, 08 Jul 2024 12:50:27 +0000
+Message-ID: <325469.c2213991238@nixpkgs.nixlore.dev>
+In-Reply-To: <325469@nixpkgs.nixlore.dev>
+References: <325469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325357#discussion_r1668572800
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325469#issuecomment-2213991238
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/categories.nix b/lib/categories.nix
-> @@ -0,0 +1,949 @@
-> [...]
-> +    };
-> +    ircClient = {
-> +      name = "ircClient";
-> +      description = ''
-> +      '';
-> +      relatedCategories = [];
-> +    };
-> +    java = {
-
-Maybe it was from a time Java applets were very typical. And, we know, backwards compatibility...
+I added `MetalKit` but still marked it as broken on `darwin` beacause of the failing test.

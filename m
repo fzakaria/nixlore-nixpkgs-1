@@ -1,13 +1,13 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [staging] libunistring: 1.1 -> 1.2
-Date: Mon, 08 Jul 2024 11:17:41 +0000
-Message-ID: <291282.rc1668447312@nixpkgs.nixlore.dev>
+Date: Mon, 08 Jul 2024 11:26:34 +0000
+Message-ID: <291282.rc1668457107@nixpkgs.nixlore.dev>
 In-Reply-To: <291282.rc1668442573@nixpkgs.nixlore.dev>
 References: <291282@nixpkgs.nixlore.dev> <291282.rc1668442573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291282#discussion_r1668447312
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291282#discussion_r1668457107
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    darwin.apple_sdk_11_0.frameworks.CoreServices
 > +  ];
 
-Good to know I thought that 11.0 SDK was preferred in all cases. Thanks a lot for the detailed explanation.
+Dealing with SDK versions should hopefully get better in the future, but right now it can be a pain. 😕
+
+As a rule of thumb, go with the unversioned references unless the SDK is missing symbols from a newer one. If it’s missing symbols, hope use the 11.0 SDK and hope that’s good enough. There are a few things that require the 12.0 SDK at least, which can’t be built right now.

@@ -1,58 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/46] python312Packages.svgutils: revert to nose, disable tests on 3.12
-Date: Mon, 08 Jul 2024 23:33:20 +0000
-Message-ID: <325669.patch.61bcf5240c61@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/46] python312Pacakges.bc-python-hcl2: drop (py)nose dependency
+Date: Mon, 08 Jul 2024 23:33:21 +0000
+Message-ID: <325669.patch.4749b5d70b59@nixpkgs.nixlore.dev>
 In-Reply-To: <325669@nixpkgs.nixlore.dev>
 References: <325669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325669/commits/61bcf5240c61997fa7b6335f0edc279c30d5cb45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325669/commits/4749b5d70b59c1d5055bed665e665eb497c211a0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/svgutils/default.nix           | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/bc-python-hcl2/default.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/svgutils/default.nix b/pkgs/development/python-modules/svgutils/default.nix
-index 0ed18cdf3cf8..307b6f689a74 100644
---- a/pkgs/development/python-modules/svgutils/default.nix
-+++ b/pkgs/development/python-modules/svgutils/default.nix
-@@ -2,11 +2,11 @@
-   lib,
+diff --git a/pkgs/development/python-modules/bc-python-hcl2/default.nix b/pkgs/development/python-modules/bc-python-hcl2/default.nix
+index 519a39c53bac..506352b25d32 100644
+--- a/pkgs/development/python-modules/bc-python-hcl2/default.nix
++++ b/pkgs/development/python-modules/bc-python-hcl2/default.nix
+@@ -3,7 +3,6 @@
    buildPythonPackage,
-   fetchFromGitHub,
-+  pythonOlder,
-   setuptools,
-   lxml,
--  matplotlib,
-   pytestCheckHook,
+   fetchPypi,
+   lark,
 -  pynose,
-+  nose,
+   pythonOlder,
+   setuptools,
  }:
- 
- buildPythonPackage rec {
-@@ -21,16 +21,15 @@ buildPythonPackage rec {
-     hash = "sha256-ITvZx+3HMbTyaRmCb7tR0LKqCxGjqDdV9/2taziUD0c=";
+@@ -20,11 +19,7 @@ buildPythonPackage rec {
+     hash = "sha256-rI/1n7m9Q36im4mn18UH/QoelXhFuumurGnyiSuNaB4=";
    };
  
--  nativeBuildInputs = [ setuptools ];
+-  # Nose is required during build process, so can not use `nativeCheckInputs`.
+-  buildInputs = [
+-    pynose
+-    setuptools
+-  ];
 +  build-system = [ setuptools ];
  
--  propagatedBuildInputs = [
--    lxml
--    matplotlib
--  ];
-+  dependencies = [ lxml ];
-+
-+  doCheck = pythonOlder "3.12";
+   dependencies = [ lark ];
  
-   nativeCheckInputs = [
-     pytestCheckHook
--    pynose
-+    nose
-   ];
- 
-   pythonImportsCheck = [ "svgutils" ];

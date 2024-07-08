@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] armadillo: 14.0.0 -> 14.0.3
+Subject: Re: [PATCH 0/5] koboldcpp: use python3, fix cuda linkage, patch out unused flags, streamline callPackage args
 Date: Mon, 08 Jul 2024 13:18:06 +0000
-Message-ID: <325416.c2214055646@nixpkgs.nixlore.dev>
-In-Reply-To: <325416@nixpkgs.nixlore.dev>
-References: <325416@nixpkgs.nixlore.dev>
+Message-ID: <325540.c2214055654@nixpkgs.nixlore.dev>
+In-Reply-To: <325540@nixpkgs.nixlore.dev>
+References: <325540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325416#issuecomment-2214055646
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325540#issuecomment-2214055654
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is indicated that 51 packages failed to build, though.
+Result of `nixpkgs-review pr 325540` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- koboldcpp

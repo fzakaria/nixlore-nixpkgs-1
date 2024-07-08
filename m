@@ -1,63 +1,77 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] python311Packages.apeye-core: init at 1.1.3
-Date: Mon, 08 Jul 2024 11:31:08 +0000
-Message-ID: <325516.patch.7f08d42e9b5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] python311Packages.apeye: init at 1.4.1
+Date: Mon, 08 Jul 2024 11:31:09 +0000
+Message-ID: <325516.patch.604da6dea62e@nixpkgs.nixlore.dev>
 In-Reply-To: <325516@nixpkgs.nixlore.dev>
 References: <325516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325516/commits/7f08d42e9b5a9f4767457427bedd6c198e220bda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325516/commits/604da6dea62e3f3d03effe125223df4a19889987
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/apeye-core/default.nix     | 49 +++++++++++++++++++
+ .../python-modules/apeye/default.nix          | 63 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/apeye-core/default.nix
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/development/python-modules/apeye/default.nix
 
-diff --git a/pkgs/development/python-modules/apeye-core/default.nix b/pkgs/development/python-modules/apeye-core/default.nix
+diff --git a/pkgs/development/python-modules/apeye/default.nix b/pkgs/development/python-modules/apeye/default.nix
 new file mode 100644
-index 000000000000..84b7ecc710ba
+index 000000000000..2581a536812d
 --- /dev/null
-+++ b/pkgs/development/python-modules/apeye-core/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/apeye/default.nix
+@@ -0,0 +1,63 @@
 +{ lib
 +, buildPythonPackage
 +, pythonOlder
 +, fetchFromGitHub
-+, hatch-requirements-txt
++, flit-core
++, apeye-core
 +, domdf-python-tools
-+, idna
++, platformdirs
++, requests
++, cachecontrol
++, lockfile
 +, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "apeye-core";
-+  version = "1.1.3";
++  pname = "apeye";
++  version = "1.4.1";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.6";
 +
 +  src = fetchFromGitHub {
 +    owner = "domdfcoding";
-+    repo = "apeye-core";
++    repo = "apeye";
 +    rev = "v${version}";
-+    hash = "sha256-qWuJAch0x7Mmf3f8tXdHnxVUXSHVA9PCZsSAkIpKIRQ=";
++    hash = "sha256-kxFVsGMqOrrelqiiRh7U/VdG/1WTY6MxCKI/keUjBTM=";
 +  };
 +
-+  build-system = [
-+    hatch-requirements-txt
++  nativeBuildInputs = [
++    flit-core
 +  ];
 +
-+  dependencies = [
++  propagatedBuildInputs = [
++    apeye-core
 +    domdf-python-tools
-+    idna
++    platformdirs
++    requests
 +  ];
 +
-+  pythonImportsCheck = [ "apeye_core" ];
++  passthru.optional-dependencies = {
++    all = lib.flatten (lib.attrValues (lib.filterAttrs (n: v: n != "all") passthru.optional-dependencies));
++    limiter = [
++      cachecontrol
++      lockfile
++    ];
++  };
++
++  pythonImportsCheck = [ "apeye" ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
@@ -67,22 +81,22 @@ index 000000000000..84b7ecc710ba
 +  doCheck = false;
 +
 +  meta = {
-+    description = "Core (offline) functionality for the apeye library";
-+    homepage = "https://github.com/domdfcoding/apeye-core";
-+    license = lib.licenses.bsd3;
++    description = "Handy tools for working with URLs and APIs";
++    homepage = "https://github.com/domdfcoding/apeye";
++    license = lib.licenses.lgpl3Plus;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 34b8b18ae152..9b7d7761a66c 100644
+index 9b7d7761a66c..fb5be0bc1adf 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -643,6 +643,8 @@ self: super: with self; {
  
    apcaccess = callPackage ../development/python-modules/apcaccess { };
  
-+  apeye-core = callPackage ../development/python-modules/apeye-core { };
++  apeye = callPackage ../development/python-modules/apeye { };
 +
-   apipkg = callPackage ../development/python-modules/apipkg { };
+   apeye-core = callPackage ../development/python-modules/apeye-core { };
  
-   apischema = callPackage ../development/python-modules/apischema { };
+   apipkg = callPackage ../development/python-modules/apipkg { };

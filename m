@@ -1,19 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] koboldcpp: use python3, fix cuda linkage, patch out unused flags, streamline callPackage args
-Date: Mon, 08 Jul 2024 13:15:29 +0000
-Message-ID: <325540.c2214049279@nixpkgs.nixlore.dev>
-In-Reply-To: <325540@nixpkgs.nixlore.dev>
-References: <325540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbt: 1.10.0 -> 1.10.1
+Date: Mon, 08 Jul 2024 13:15:50 +0000
+Message-ID: <325413.merged.1720444550@nixpkgs.nixlore.dev>
+In-Reply-To: <325413@nixpkgs.nixlore.dev>
+References: <325413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325540#issuecomment-2214049279
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325413
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325540` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- koboldcpp
+Merged into master as 4556ec7cc367497ad0be63738dc55977f1c24e48.

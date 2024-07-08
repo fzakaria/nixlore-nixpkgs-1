@@ -1,20 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] djlint: fix
-Date: Mon, 08 Jul 2024 21:45:48 +0000
-Message-ID: <325651.c2215402733@nixpkgs.nixlore.dev>
-In-Reply-To: <325651@nixpkgs.nixlore.dev>
-References: <325651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] onlykey-agent: Add missing cython dependency
+Date: Mon, 08 Jul 2024 21:46:34 +0000
+Message-ID: <325654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325651#issuecomment-2215402733
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325654
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325651` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-24.05`, triggered by a label in #325182.
 
-  2 packages built:
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- djlint
-- djlint.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325654
+base-commit: d7286c0a8a813510fc811ac4a82dbd651dceee80

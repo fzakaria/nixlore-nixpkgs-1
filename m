@@ -1,15 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "juliusrickert" <juliusrickert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc-8.10.7: use libffi-3.3
-Date: Mon, 08 Jul 2024 10:32:44 +0000
-Message-ID: <324386.closed.1720434764@nixpkgs.nixlore.dev>
-In-Reply-To: <324386@nixpkgs.nixlore.dev>
-References: <324386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nicstat: init at 0-unstable-2018-05-09
+Date: Mon, 08 Jul 2024 11:13:56 +0000
+Message-ID: <324417.r2162995367@nixpkgs.nixlore.dev>
+In-Reply-To: <324417@nixpkgs.nixlore.dev>
+References: <324417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324386
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324417#pullrequestreview-2162995367
+X-GitHub-Login: juliusrickert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+I successfully tested this on x86_64-linux.
+
+Reviewed-by: juliusrickert <juliusrickert@users.noreply.github.com>

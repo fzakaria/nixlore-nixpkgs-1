@@ -1,19 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-toolsai.jupyter: 2024.5.0 -> 2024.6.0
-Date: Mon, 08 Jul 2024 20:58:35 +0000
-Message-ID: <324135.r2164404485@nixpkgs.nixlore.dev>
-In-Reply-To: <324135@nixpkgs.nixlore.dev>
-References: <324135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: change various flags to allow x64 darwin to default to sdk 11.0 when ready
+Date: Mon, 08 Jul 2024 21:08:03 +0000
+Message-ID: <324155.c2215315211@nixpkgs.nixlore.dev>
+In-Reply-To: <324155@nixpkgs.nixlore.dev>
+References: <324155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324135#pullrequestreview-2164404485
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324155#issuecomment-2215315211
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > Fixing the merge conflicts is not really a big deal for me but your request is just rude.
+> 
+> Sorry, it wasn't my intention to be rude. I'll merge this one first if nobody has anything left to address.
 
-https://github.com/microsoft/vscode-jupyter/compare/v2024.5.0...v2024.6.0 looks good.
-
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+it doesn't really matter. i overreacted.

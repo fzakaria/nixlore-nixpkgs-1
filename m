@@ -1,24 +1,49 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Jackaed" <Jackaed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Firefox: 127.0.2 -> 128.0; 115.12.0esr -> 115.13.0esr; init 128.0esr
-Date: Mon, 08 Jul 2024 23:39:26 +0000
-Message-ID: <325594.c2215527549@nixpkgs.nixlore.dev>
-In-Reply-To: <325594@nixpkgs.nixlore.dev>
-References: <325594@nixpkgs.nixlore.dev>
+Subject: Build failure: fprintd and fprintd-tod
+Date: Mon, 08 Jul 2024 23:44:46 +0000
+Message-ID: <325671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325594#issuecomment-2215527549
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325671
+X-GitHub-Login: Jackaed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+### Steps To Reproduce
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-325594-to-release-24.05 origin/release-24.05
-cd .worktree/backport-325594-to-release-24.05
-git switch --create backport-325594-to-release-24.05
-git cherry-pick -x de3f527ee09300b92b60e16a6035c26ab83e5424 749e619f71306f24f6a383f35a1ca7eced4d28c4 7956e3ce0dad0d6e95f37aa03f490f73ab58a6c4 6d85f70d354a36ed959d154c81854d38e62ef61c
+Steps to reproduce the behavior:
+1. Build `fprintd` and/or `fprintd-tod`
+
+### [Build log](https://gist.github.com/Jackaed/62937ca46b6c3bc500186dc033bfa221)
+### Additional context
+
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@abbradar
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/yz7bhiif4qz46iv4za618903darbwqks-nix-info
+copying path '/nix/store/yz7bhiif4qz46iv4za618903darbwqks-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.9.7, NixOS, 24.11 (Vicuna), 24.11.20240705.4284c2b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.4`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/home/edward/.nix-defexpr/channels/nixpkgs`
 ```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/325671

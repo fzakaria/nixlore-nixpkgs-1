@@ -1,50 +1,89 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python312Packages.gstools: init at 1.5.2; python312Packages.hankel: init at 1.2.2; python312Packages.pyevtk: init at 1.2.0
-Date: Mon, 08 Jul 2024 19:03:30 +0000
-Message-ID: <325617@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] hankel: init at 1.2.2
+Date: Mon, 08 Jul 2024 19:03:31 +0000
+Message-ID: <325617.patch.d2391299f969@nixpkgs.nixlore.dev>
+In-Reply-To: <325617@nixpkgs.nixlore.dev>
+References: <325617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325617/commits/d2391299f969924d630478ab29de14bbbdec1f8e
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes:
-- #325342
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+hankel style fix
 ---
+ .../python-modules/hankel/default.nix         | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hankel/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325617
-base-commit: 6c96603696f5fb62492bfb0333833ab3b0ea922e
+diff --git a/pkgs/development/python-modules/hankel/default.nix b/pkgs/development/python-modules/hankel/default.nix
+new file mode 100644
+index 000000000000..ae04ed26f3c9
+--- /dev/null
++++ b/pkgs/development/python-modules/hankel/default.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  setuptools-scm,
++  mpmath,
++  numpy,
++  scipy,
++  pytestCheckHook,
++  pytest-xdist,
++}:
++
++buildPythonPackage rec {
++  pname = "hankel";
++  version = "1.2.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "steven-murray";
++    repo = "hankel";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-/5PvbH8zz2siLS1YJYRSrl/Cpi0WToBu1TJhlek8VEE=";
++  };
++
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++  dependencies = [
++    mpmath
++    numpy
++    scipy
++  ];
++
++  pythonImportsCheck = [ "hankel" ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-xdist
++  ];
++
++  meta = {
++    description = "Implementation of Ogata's (2005) method for Hankel transforms";
++    homepage = "https://github.com/steven-murray/hankel";
++    changelog = "https://github.com/steven-murray/hankel/${src.rev}/CHANGELOG.rst";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ sigmanificient ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 39b8b28be828..492a12b859bb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5380,6 +5380,8 @@ self: super: with self; {
+ 
+   handout = callPackage ../development/python-modules/handout { };
+ 
++  hankel = callPackage ../development/python-modules/hankel { };
++
+   hap-python = callPackage ../development/python-modules/hap-python { };
+ 
+   hass-nabucasa = callPackage ../development/python-modules/hass-nabucasa { };

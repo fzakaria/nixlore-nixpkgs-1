@@ -1,36 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] libretro.mame2000: unstable-2024-05-07 -> unstable-2024-07-01
-Date: Mon, 08 Jul 2024 12:45:55 +0000
-Message-ID: <325536.patch.a1fff4cbdb32@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] blender: fix build
+Date: Mon, 08 Jul 2024 12:45:56 +0000
+Message-ID: <325536.patch.46861969d7e5@nixpkgs.nixlore.dev>
 In-Reply-To: <325536@nixpkgs.nixlore.dev>
 References: <325536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325536/commits/a1fff4cbdb32b9fe11319dc2341394ef94c318e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325536/commits/46861969d7e56eb98451d8a270b160c7cbbb37ea
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- fetch upstream patch
+- update to python3.12
 
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 4ab69d9f0821..7149f51cee22 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -419,10 +419,10 @@
-         "src": {
-             "owner": "libretro",
-             "repo": "mame2000-libretro",
--            "rev": "905808fbcc3adf8c610c1c60f0e41ce4b35db1c5",
--            "hash": "sha256-2J3QGlSb4YhDZND4T0wmt9zzDjOuNiscsMxn9zA1TtI="
-+            "rev": "2ec60f6e1078cf9ba173e80432cc28fd4eea200f",
-+            "hash": "sha256-AYZj7bvO9oc7wmEBbj6DPRzpQFHl8diIcunSSpD4Vok="
-         },
--        "version": "unstable-2024-05-07"
-+        "version": "unstable-2024-07-01"
-     },
-     "mame2003": {
-         "fetcher": "fetchFromGitHub",
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
+---
+ pkgs/applications/misc/blender/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+index 0033d3e1bd2a..3cbab926ecd5 100644
+--- a/pkgs/applications/misc/blender/default.nix
++++ b/pkgs/applications/misc/blender/default.nix
+@@ -19,6 +19,7 @@
+   darwin,
+   dbus,
+   embree,
++  fetchpatch,
+   fetchurl,
+   fetchzip,
+   ffmpeg,
+@@ -71,7 +72,7 @@
+   pkg-config,
+   potrace,
+   pugixml,
+-  python311Packages, # must use instead of python3.pkgs, see https://github.com/NixOS/nixpkgs/issues/211340
++  python3Packages, # must use instead of python3.pkgs, see https://github.com/NixOS/nixpkgs/issues/211340
+   rocmPackages, # comes with a significantly larger closure size
+   runCommand,
+   spaceNavSupport ? stdenv.isLinux,
+@@ -86,7 +87,6 @@
+ }:
+ 
+ let
+-  python3Packages = python311Packages;
+   python3 = python3Packages.python;
+   pyPkgsOpenusd = python3Packages.openusd.override { withOsl = false; };
+ 
+@@ -111,7 +111,13 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-T7s69k0/hN9ccQN0hFQibBiFwawu1Tc9DOoegOgsCEg=";
+   };
+ 
+-  patches = [ ./draco.patch ] ++ lib.optional stdenv.isDarwin ./darwin.patch;
++  patches = [
++    ./draco.patch
++    (fetchpatch {
++      url = "https://projects.blender.org/blender/blender/commit/ae35b5758791bebb21741f9b505b9fca347ae50e.patch";
++      hash = "sha256-xUi55+7aiwEjtjqOi8to1YxdPlsBUThCCkCa5T6LIQc=";
++    })
++    ] ++ lib.optional stdenv.isDarwin ./darwin.patch;
+ 
+   postPatch =
+     (

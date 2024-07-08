@@ -1,20 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-policy-agent: fix build against go 1.22.5
-Date: Mon, 08 Jul 2024 14:39:29 +0000
-Message-ID: <325539.r2163550230@nixpkgs.nixlore.dev>
-In-Reply-To: <325539@nixpkgs.nixlore.dev>
-References: <325539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] weblate: init at 5.6.2, add module
+Date: Mon, 08 Jul 2024 14:39:36 +0000
+Message-ID: <325541.rc1668773130@nixpkgs.nixlore.dev>
+In-Reply-To: <325541@nixpkgs.nixlore.dev>
+References: <325541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325539#pullrequestreview-2163550230
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325541#discussion_r1668773130
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/django-timezone-field/default.nix b/pkgs/development/python-modules/django-timezone-field/default.nix
+> @@ -14,26 +14,25 @@
+> [...]
+>    propagatedBuildInputs = [
+>      django
+>      djangorestframework
+>      pytz
+>    ];
+>  
+> -  pythonImportsCheck = [ "timezone_field" ];
+> +  # pythonImportsCheck = [ "timezone_field" ];
 
-PR merged, commit matches.
-LGTM
-
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+Why is this commented?

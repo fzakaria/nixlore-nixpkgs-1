@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_050/100]_Merge_pull_request_#324584_from_r-ryantm/auto-u?= =?utf-8?q?pdate/buildkite-agent-=E2=80=A6?=
-Date: Mon, 08 Jul 2024 12:46:08 +0000
-Message-ID: <325536.patch.bdf8dbe1db88@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] Merge pull request #324390 from paveloom/mesonlsp
+Date: Mon, 08 Jul 2024 12:46:09 +0000
+Message-ID: <325536.patch.b08192f3a133@nixpkgs.nixlore.dev>
 In-Reply-To: <325536@nixpkgs.nixlore.dev>
 References: <325536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325536/commits/bdf8dbe1db8837fec80bac748617524111f50d62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325536/commits/b08192f3a1332973068003e91b49a7ea8578d3b9
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit bdf8dbe1db8837fec80bac748617524111f50d62 is a merge and has no patch of its own.]
+[nixlore: commit b08192f3a1332973068003e91b49a7ea8578d3b9 is a merge and has no patch of its own.]

@@ -1,33 +1,15 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installation-cd-base: add git & rsync
-Date: Mon, 08 Jul 2024 19:15:54 +0000
-Message-ID: <325511.c2214988450@nixpkgs.nixlore.dev>
-In-Reply-To: <325511@nixpkgs.nixlore.dev>
-References: <325511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatd: init at 1.1.2
+Date: Mon, 08 Jul 2024 19:24:26 +0000
+Message-ID: <325099.merged.1720466666@nixpkgs.nixlore.dev>
+In-Reply-To: <325099@nixpkgs.nixlore.dev>
+References: <325099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325511#issuecomment-2214988450
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325099
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on nixos-unstable like so:
-```
-cd nixos
-nix-build -A config.system.build.isoImage -I nixos-config=modules/installer/cd-dvd/installation-cd-minimal.nix default.nix
-du -h $(readlink ./result)
-```
-baseline: `1052810`
-
-git+rysnc: `1072462`
-gitMinimal+rsync: `1068182`
-git only: `1072098`
-rsync only: `1014754`
-
-ok so git vs gitMinimal does not make a significant difference
-
-I would also remove these lines in this PR
-
-<https://github.com/NixOS/nixpkgs/blob/67ab30a1aac28c793dc119a74ceab95643a330f8/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix#L59-L61>
-other than that looks good
+Merged into master as 5c1ffc0e066081a8276bc9bf86858a9d54ce7ee9.

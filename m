@@ -1,51 +1,56 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] djlint: fix
-Date: Mon, 08 Jul 2024 21:40:23 +0000
-Message-ID: <325651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] djlint: fix
+Date: Mon, 08 Jul 2024 21:40:24 +0000
+Message-ID: <325651.patch.0bac39ad0586@nixpkgs.nixlore.dev>
+In-Reply-To: <325651@nixpkgs.nixlore.dev>
+References: <325651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325651/commits/0bac39ad058699087a28639a49754126dc0fcf83
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I had to relax the [version constraint on `regex`](https://github.com/djlint/djLint/blob/v1.34.1/pyproject.toml#L33)... not sure is this can lead to issues with the package.
-
-cc @traxys
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/djlint/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325651
-base-commit: 20e10bbc9e7c5a7fff86b698db5cb93832e96a3b
+diff --git a/pkgs/development/tools/djlint/default.nix b/pkgs/development/tools/djlint/default.nix
+index 07af36e98cee..1929175c956a 100644
+--- a/pkgs/development/tools/djlint/default.nix
++++ b/pkgs/development/tools/djlint/default.nix
+@@ -15,15 +15,16 @@ python3.pkgs.buildPythonApplication rec {
+     hash = "sha256-p9RIzX9zoZxBrhiNaIeCX9OgfQm/lXNwYsh6IcsnIVk=";
+   };
+ 
+-  nativeBuildInputs = with python3.pkgs; [
++  build-system = with python3.pkgs; [
+     poetry-core
+   ];
+ 
+   pythonRelaxDeps = [
+     "pathspec"
++    "regex"
+   ];
+ 
+-  propagatedBuildInputs = with python3.pkgs; [
++  dependencies = with python3.pkgs; [
+     click
+     colorama
+     cssbeautifier
+@@ -40,11 +41,11 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   pythonImportsCheck = [ "djlint" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "HTML Template Linter and Formatter. Django - Jinja - Nunjucks - Handlebars - GoLang";
+     mainProgram = "djlint";
+     homepage = "https://github.com/Riverside-Healthcare/djlint";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ traxys ];
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ traxys ];
+   };
+ }

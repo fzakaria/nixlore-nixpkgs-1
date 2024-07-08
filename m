@@ -1,56 +1,51 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] octoprint: py12 compatibility
-Date: Mon, 08 Jul 2024 10:27:30 +0000
-Message-ID: <325502@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] octoprint: fix python3.12 compat
+Date: Mon, 08 Jul 2024 10:27:31 +0000
+Message-ID: <325502.patch.8e1727f6c3c2@nixpkgs.nixlore.dev>
+In-Reply-To: <325502@nixpkgs.nixlore.dev>
+References: <325502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325502/commits/8e1727f6c3c2fec8616e47d8596e62fa814db093
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fix octoprint to build with python3.12. Upstream still relies on `flask` <2.3 which causes all those overrides and disabled tests.
-
-When not using those, login will fail.
-
-Tested in a VM (x86_64-linux) and confirmed basic functionality.
-
-Please note: depends on #325445 to build. So that will have to merged, first.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-- [x] Tested in a VM
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
+ pkgs/applications/misc/octoprint/default.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325502
-base-commit: 81c768e223876ce8ff5120934c5d8f485731c6ed
+diff --git a/pkgs/applications/misc/octoprint/default.nix b/pkgs/applications/misc/octoprint/default.nix
+index 83dc79a0598a..1bf912766db0 100644
+--- a/pkgs/applications/misc/octoprint/default.nix
++++ b/pkgs/applications/misc/octoprint/default.nix
+@@ -38,6 +38,17 @@ let
+                 inherit version;
+                 hash = "sha256-7e6bCn/yZiG9WowQ/0hK4oc3okENmbC7mmhQx/uXeqA=";
+               };
++              doCheck = false;
++            });
++            flask-login = super.flask-login.overridePythonAttrs (oldAttrs: rec {
++              version = "0.6.3";
++              src = fetchPypi {
++                pname = "Flask-Login";
++                inherit version;
++                hash = "sha256-XiPRSmB+8SgGxplZC4nQ8ODWe67sWZ11lHv5wUczAzM=";
++              };
++              build-system = [ self.setuptools ];
++              doCheck = false; # DeprecationWarnings
+             });
+ 
+             netaddr = super.netaddr.overridePythonAttrs (oldAttrs: rec {
+@@ -244,6 +255,9 @@ let
+               ] ++ lib.optionals stdenv.isDarwin [
+                 "test_set_external_modification"
+               ];
++              disabledTestPaths = [
++                "tests/test_octoprint_setuptools.py" # fails due to distutils and python3.12
++              ];
+ 
+               passthru = {
+                 inherit (self) python;

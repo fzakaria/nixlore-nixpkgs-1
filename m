@@ -1,17 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rio: 0.1.0 -> 0.1.1 + mark as broken on darwin
-Date: Mon, 08 Jul 2024 15:06:12 +0000
-Message-ID: <325469.r2163626086@nixpkgs.nixlore.dev>
-In-Reply-To: <325469@nixpkgs.nixlore.dev>
-References: <325469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatd: init at 1.1.2
+Date: Mon, 08 Jul 2024 15:06:14 +0000
+Message-ID: <325099.rc1668818140@nixpkgs.nixlore.dev>
+In-Reply-To: <325099.patch.a7ef773882fa@nixpkgs.nixlore.dev>
+References: <325099@nixpkgs.nixlore.dev> <325099.patch.a7ef773882fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325469#pullrequestreview-2163626086
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325099#discussion_r1668818140
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ch/chatd/package.nix b/pkgs/by-name/ch/chatd/package.nix
+> @@ -0,0 +1,88 @@
+> +{ buildNpmPackage
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Use `nixfmt` (rfc)
+
+optional: order alphabetically

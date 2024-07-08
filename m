@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] xen: 4.15 -> {4.16,4.17,4.18,4.19}
-Date: Mon, 08 Jul 2024 14:01:15 +0000
-Message-ID: <324693.c2214162899@nixpkgs.nixlore.dev>
-In-Reply-To: <324693@nixpkgs.nixlore.dev>
-References: <324693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: move to pkgs/by-name
+Date: Mon, 08 Jul 2024 14:03:31 +0000
+Message-ID: <324786.merged.1720447411@nixpkgs.nixlore.dev>
+In-Reply-To: <324786@nixpkgs.nixlore.dev>
+References: <324786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324693#issuecomment-2214162899
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324786
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed my maintainer commit as it was already added in #324913.
+Merged into master as fcc86b5ad99598d836fd92f005a0b7b7aaaab5e4.

@@ -1,15 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "jackyliu16" <jackyliu16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/scion: make storing path database optional
-Date: Mon, 08 Jul 2024 11:26:30 +0000
-Message-ID: <324053.merged.1720437990@nixpkgs.nixlore.dev>
-In-Reply-To: <324053@nixpkgs.nixlore.dev>
-References: <324053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] realvnc-vnc-viewer: 7.5.1 -> 7.12.0 && move to by-name/
+Date: Mon, 08 Jul 2024 11:29:07 +0000
+Message-ID: <323949.c2213761748@nixpkgs.nixlore.dev>
+In-Reply-To: <323949@nixpkgs.nixlore.dev>
+References: <323949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324053
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323949#issuecomment-2213761748
+X-GitHub-Login: jackyliu16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c53e5201f49fa6f016b857f596ccbb0737ed7a1e.
+@NixOS/nixpkgs-merge-bot merge

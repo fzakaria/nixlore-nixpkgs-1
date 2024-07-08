@@ -1,27 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cue2pops: modernize derivation; add missing license & update to `0-unstable-2023-01-15`
-Date: Mon, 08 Jul 2024 16:51:00 +0000
-Message-ID: <325547.rc1668971083@nixpkgs.nixlore.dev>
-In-Reply-To: <325547.rc1668672447@nixpkgs.nixlore.dev>
-References: <325547@nixpkgs.nixlore.dev> <325547.rc1668672447@nixpkgs.nixlore.dev>
+Subject: Re: auto-cpufreq has runtime error.
+Date: Mon, 08 Jul 2024 16:52:44 +0000
+Message-ID: <325514.c2214687326@nixpkgs.nixlore.dev>
+In-Reply-To: <325514@nixpkgs.nixlore.dev>
+References: <325514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325547#discussion_r1668971083
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325514#issuecomment-2214687326
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/cd-dvd/cue2pops/default.nix b/pkgs/tools/cd-dvd/cue2pops/default.nix
-> @@ -5,29 +5,30 @@
-> [...]
->  
-> -  meta = with lib; {
-> +  meta = {
->      description = "Convert CUE to ISO suitable to POPStarter";
->      homepage = "https://github.com/makefu/cue2pops-linux";
-> -    maintainers = with maintainers; [ AndersonTorres ];
-> -    platforms = platforms.all;
-> +    license = lib.licenses.unfree;
+Closing #325571 upon digging into this deeper: it looks like this error is due to the removal of asyncore from python 3.12 which is effecting pyinotify. See: https://github.com/seb-m/pyinotify/issues/204 and https://peps.python.org/pep-0594/
 
-It seems like it’s passed down through random forum posts to multiple GitHub forks without any clear authorship or licence information. If anyone knows PlayStation community lore then maybe they could work on tracking down the original author and every contributor since and getting them to agree on a licence, but it seems impractical.
+This probably means anything running on python 3.12 with pyinotify is also broken. Ill make the fix there.

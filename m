@@ -1,47 +1,73 @@
-From: "Tochiaha" <Tochiaha@users.noreply.github.com>
+From: "tahanonu" <tochipreciousahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python312Packages.freeproxy: init at 1.1.1
-Date: Mon, 08 Jul 2024 19:31:35 +0000
-Message-ID: <325628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python312Packages.free-proxy: init at 1.1.1
+Date: Mon, 08 Jul 2024 19:31:36 +0000
+Message-ID: <325628.patch.7372f4b6f939@nixpkgs.nixlore.dev>
+In-Reply-To: <325628@nixpkgs.nixlore.dev>
+References: <325628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325628/commits/7372f4b6f939cf5bf4d2232de254484b0404bdf5
 X-GitHub-Login: Tochiaha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+python312Packages.free-proxy: init at 1.1.1
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+python312Packages.free-proxy: init at 1.1.1
 ---
+ .../python-modules/free-proxy/default.nix     | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/free-proxy/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325628
-base-commit: 4a2251195c36565bb6bfe04a9ce3109e8759d412
+diff --git a/pkgs/development/python-modules/free-proxy/default.nix b/pkgs/development/python-modules/free-proxy/default.nix
+new file mode 100644
+index 000000000000..5f0a4de4d2d2
+--- /dev/null
++++ b/pkgs/development/python-modules/free-proxy/default.nix
+@@ -0,0 +1,31 @@
++{ lib, fetchPypi, fetchFromGitHub, buildPythonPackage, setuptools,
++#pip-chill,
++lxml, requests, }:
++
++buildPythonPackage rec {
++  pname = "free-proxy";
++  version = "1.1.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "jundymerk";
++    repo = "free-proxy";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-1hTOMbsL1089/yPZbAIs5OgjtEzCBlFv2hGi+u4hV/k=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    #pip-chill
++    lxml
++    requests
++  ];
++
++  meta = {
++    description = "Free proxy scraper written in python";
++    homepage = "https://github.com/jundymek/free-proxy";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ tochiaha ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 39b8b28be828..c88e54d1db19 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4536,6 +4536,8 @@ self: super: with self; {
+ 
+   font-v = callPackage ../development/python-modules/font-v { };
+ 
++  free-proxy = callPackage ../development/python-modules/free-proxy { };
++
+   skia-pathops = callPackage ../development/python-modules/skia-pathops {
+     inherit (pkgs.darwin.apple_sdk.frameworks) ApplicationServices OpenGL;
+   };

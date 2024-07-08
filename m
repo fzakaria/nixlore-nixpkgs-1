@@ -1,42 +1,35 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] croc: 10.0.9 -> 10.0.10
-Date: Mon, 08 Jul 2024 12:45:49 +0000
-Message-ID: <325536.patch.9fc0b8080774@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] jitsi-meet-prosody: 1.0.7952 -> 1.0.8043
+Date: Mon, 08 Jul 2024 12:45:50 +0000
+Message-ID: <325536.patch.e7a4e19ed5ee@nixpkgs.nixlore.dev>
 In-Reply-To: <325536@nixpkgs.nixlore.dev>
 References: <325536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325536/commits/9fc0b8080774a68e8a4e1fe4a2634f7f2f2c1095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325536/commits/e7a4e19ed5eec44bdbd6f7b0d163e8474bf0dc0e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/croc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/misc/jitsi-meet-prosody/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/croc/default.nix b/pkgs/tools/networking/croc/default.nix
-index 4fdeac714a6c..4585c5234440 100644
---- a/pkgs/tools/networking/croc/default.nix
-+++ b/pkgs/tools/networking/croc/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/misc/jitsi-meet-prosody/default.nix b/pkgs/misc/jitsi-meet-prosody/default.nix
+index d9bcafca3eac..1dc5de3b1cd2 100644
+--- a/pkgs/misc/jitsi-meet-prosody/default.nix
++++ b/pkgs/misc/jitsi-meet-prosody/default.nix
+@@ -2,10 +2,10 @@
  
- buildGoModule rec {
-   pname = "croc";
--  version = "10.0.9";
-+  version = "10.0.10";
- 
-   src = fetchFromGitHub {
-     owner = "schollz";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-k45p4Y7Y6qle8F1y5sPavuMVem1lPQtNP2CJWq/OGvs=";
-+    hash = "sha256-Tlt5xoqjfWzUZR8hblXBZuzCuMVCWVub1tr1oN7bZJI=";
+ stdenv.mkDerivation rec {
+   pname = "jitsi-meet-prosody";
+-  version = "1.0.7952";
++  version = "1.0.8043";
+   src = fetchurl {
+     url = "https://download.jitsi.org/stable/${pname}_${version}-1_all.deb";
+-    sha256 = "YSRii+oj2dHRJdfUvRmKYwJc+2OiJAumcSjWZ7STZwE=";
++    sha256 = "aCrcsmEH3t294G2f5VzhdagzAFnWb5x1jn3htxlSXdE=";
    };
  
--  vendorHash = "sha256-QiuAZ7JXvUDlbwkJKZaL6WvOc/HzPOuMfYgA+NBSEMs=";
-+  vendorHash = "sha256-Uob+FmIyAYnAVOIb8iTfJCgWTRqTXcU0EMAOa/Mv7Fw=";
- 
-   subPackages = [ "." ];
- 
+   dontBuild = true;

@@ -1,15 +1,19 @@
-From: "poperigby" <poperigby@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mygui: 3.4.2 -> 3.4.3
-Date: Mon, 08 Jul 2024 01:36:16 +0000
-Message-ID: <314030.c2212765897@nixpkgs.nixlore.dev>
-In-Reply-To: <314030@nixpkgs.nixlore.dev>
-References: <314030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/suricata: init module
+Date: Mon, 08 Jul 2024 16:51:22 +0000
+Message-ID: <313671.c2214683476@nixpkgs.nixlore.dev>
+In-Reply-To: <313671@nixpkgs.nixlore.dev>
+References: <313671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314030#issuecomment-2212765897
-X-GitHub-Login: poperigby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313671#issuecomment-2214683476
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnAZoidberg I actually am using the new version. `mygui'` uses `inputs.mygui.legacyPackages.x86_64-linux.mygui` which is defined in my flake: https://codeberg.org/PopeRigby/nixos/src/commit/dc6c2a9cc7efa28f6af096a3e70956d03de4c174/flake.nix#L40
+~~Still having some trouble with the tests to add the rules before suricata starts... Need to look into this, `ids.copy_from_host` can't be used, because the service is being started on machine startup and crashes directly, which causes the test to fail...~~
+
+EDIT: I forgot that [tmpfiles](https://www.freedesktop.org/software/systemd/man/latest/tmpfiles.d.html) is able to create a file with content, which solves this problem
+
+For some reason I am not able to override the default network configuration of the nodes. I've tried disabling dhcp and setting static addresses, but that doesn't work. For now I have a test that uses dhcp, but I think it is not ideal. What do you think about this problem?

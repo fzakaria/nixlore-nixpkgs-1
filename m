@@ -1,34 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.uproot: 5.3.9 -> 5.3.10
-Date: Mon, 08 Jul 2024 06:24:55 +0000
-Message-ID: <325431.c2213129610@nixpkgs.nixlore.dev>
-In-Reply-To: <325431@nixpkgs.nixlore.dev>
-References: <325431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blender: update to python3.12, fix build
+Date: Mon, 08 Jul 2024 06:26:51 +0000
+Message-ID: <325292.rc1668058443@nixpkgs.nixlore.dev>
+In-Reply-To: <325292.rc1667893187@nixpkgs.nixlore.dev>
+References: <325292@nixpkgs.nixlore.dev> <325292.rc1667893187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325431#issuecomment-2213129610
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325292#discussion_r1668058443
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325431` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+> @@ -71,7 +72,7 @@
+>    pkg-config,
+>    potrace,
+>    pugixml,
+> -  python311Packages, # must use instead of python3.pkgs, see https://github.com/NixOS/nixpkgs/issues/211340
+> +  python312Packages, # must use instead of python3.pkgs, see https://github.com/NixOS/nixpkgs/issues/211340
 
-  16 packages built:
-
-- python311Packages.coffea
-- python311Packages.coffea.dist
-- python311Packages.dask-awkward
-- python311Packages.dask-awkward.dist
-- python311Packages.mplhep
-- python311Packages.mplhep.dist
-- python311Packages.uproot
-- python311Packages.uproot.dist
-- python312Packages.coffea
-- python312Packages.coffea.dist
-- python312Packages.dask-awkward
-- python312Packages.dask-awkward.dist
-- python312Packages.mplhep
-- python312Packages.mplhep.dist
-- python312Packages.uproot
-- python312Packages.uproot.dist
+ah, gotcha. Yes, good point.

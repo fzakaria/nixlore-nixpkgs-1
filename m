@@ -1,15 +1,17 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "syvb" <syvb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `warp-taskbar` from `pkgs.cloudflare-warp` expects `/usr/share/warp/images` to be a directory and crashes
-Date: Mon, 08 Jul 2024 18:54:39 +0000
-Message-ID: <325470.c2214944324@nixpkgs.nixlore.dev>
-In-Reply-To: <325470@nixpkgs.nixlore.dev>
-References: <325470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] imageworsener: modernize and fetch source from GitHub
+Date: Mon, 08 Jul 2024 19:01:21 +0000
+Message-ID: <325095.r2164137079@nixpkgs.nixlore.dev>
+In-Reply-To: <325095@nixpkgs.nixlore.dev>
+References: <325095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325470#issuecomment-2214944324
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325095#pullrequestreview-2164137079
+X-GitHub-Login: syvb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not maintaing any packages on nixpkgs. [Please check the maintainer list beforehand](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/networking/cloudflare-warp/default.nix#L95).
+Approved.
+
+Reviewed-by: syvb <syvb@users.noreply.github.com>

@@ -1,15 +1,20 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "tylerjl" <tylerjl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tomcat10: 10.1.23 -> 10.1.25, tomcat9: 9.0.88 -> 9.0.90
-Date: Sun, 07 Jul 2024 22:54:59 +0000
-Message-ID: <321224.merged.1720392899@nixpkgs.nixlore.dev>
-In-Reply-To: <321224@nixpkgs.nixlore.dev>
-References: <321224@nixpkgs.nixlore.dev>
+Subject: Re: nixos/geoclue2: not working because Mozilla Location Service is retiring
+Date: Mon, 08 Jul 2024 05:56:23 +0000
+Message-ID: <321121.c2213088585@nixpkgs.nixlore.dev>
+In-Reply-To: <321121@nixpkgs.nixlore.dev>
+References: <321121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321224
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321121#issuecomment-2213088585
+X-GitHub-Login: tylerjl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5f8ab2a628517e3281a2b8f922655e0943a82b7.
+Module update PR is up at #325430. Not ideal, but it should help lead users to solutions in broken installations.
+
+I'd argue that next steps here are:
+
+- [ ] Update the module to accept all available settings in case users need to customize it further to find resolution
+- [ ] Long term, find an alternative to default to. The recent announcement of https://beacondb.net/ might be the sort of thing we're looking for.

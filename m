@@ -1,15 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: cleanup; move packages to `pkgs/by-name`; format via `nixfmt-rfc-style`
-Date: Mon, 08 Jul 2024 13:17:54 +0000
-Message-ID: <325128.closed.1720444674@nixpkgs.nixlore.dev>
-In-Reply-To: <325128@nixpkgs.nixlore.dev>
-References: <325128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] armadillo: 14.0.0 -> 14.0.3
+Date: Mon, 08 Jul 2024 13:18:06 +0000
+Message-ID: <325416.c2214055646@nixpkgs.nixlore.dev>
+In-Reply-To: <325416@nixpkgs.nixlore.dev>
+References: <325416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325128
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325416#issuecomment-2214055646
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+It is indicated that 51 packages failed to build, though.

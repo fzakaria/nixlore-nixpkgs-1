@@ -1,63 +1,63 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] python311Packages.dom-toml: init at 0.6.1
-Date: Mon, 08 Jul 2024 11:31:10 +0000
-Message-ID: <325516.patch.f5528a01239d@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] python311Packages.deprecation-alias: init at 0.3.2
+Date: Mon, 08 Jul 2024 11:31:11 +0000
+Message-ID: <325516.patch.33075ca407e2@nixpkgs.nixlore.dev>
 In-Reply-To: <325516@nixpkgs.nixlore.dev>
 References: <325516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325516/commits/f5528a01239d5730adde512f44560aedb10cff68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325516/commits/33075ca407e222cf09072642c1c19e19afe14c78
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dom-toml/default.nix       | 49 +++++++++++++++++++
+ .../deprecation-alias/default.nix             | 49 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/dom-toml/default.nix
+ create mode 100644 pkgs/development/python-modules/deprecation-alias/default.nix
 
-diff --git a/pkgs/development/python-modules/dom-toml/default.nix b/pkgs/development/python-modules/dom-toml/default.nix
+diff --git a/pkgs/development/python-modules/deprecation-alias/default.nix b/pkgs/development/python-modules/deprecation-alias/default.nix
 new file mode 100644
-index 000000000000..8c0a58b8b8b8
+index 000000000000..a40c29c6a38d
 --- /dev/null
-+++ b/pkgs/development/python-modules/dom-toml/default.nix
++++ b/pkgs/development/python-modules/deprecation-alias/default.nix
 @@ -0,0 +1,49 @@
 +{ lib
 +, buildPythonPackage
 +, pythonOlder
 +, fetchFromGitHub
-+, flit-core
-+, domdf-python-tools
-+, toml
++, setuptools
++, deprecation
++, packaging
 +, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "dom-toml";
-+  version = "0.6.1";
++  pname = "deprecation-alias";
++  version = "0.3.2";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.6";
 +
 +  src = fetchFromGitHub {
 +    owner = "domdfcoding";
-+    repo = "dom_toml";
++    repo = "deprecation-alias";
 +    rev = "v${version}";
-+    hash = "sha256-1K/u/nmTG8e1PqwZnt4ttype/RqX13vk9ONvVWY+lnI=";
++    hash = "sha256-9kuTRjtlSwwnF8YT58Lo+hL/Y2g/IvvxrSImueVQOsk=";
 +  };
 +
 +  build-system = [
-+    flit-core
++    setuptools
 +  ];
 +
 +  dependencies = [
-+    domdf-python-tools
-+    toml
++    deprecation
++    packaging
 +  ];
 +
-+  pythonImportsCheck = [ "dom_toml" ];
++  pythonImportsCheck = [ "deprecation_alias" ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
@@ -67,22 +67,22 @@ index 000000000000..8c0a58b8b8b8
 +  doCheck = false;
 +
 +  meta = {
-+    description = "Dom's tools for Tom's Obvious, Minimal Language";
-+    homepage = "https://github.com/domdfcoding/dom_toml";
-+    license = lib.licenses.mit;
++    description = "A wrapper around 'deprecation' providing support for deprecated aliases";
++    homepage = "https://github.com/domdfcoding/deprecation-alias";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fb5be0bc1adf..290dd77b901f 100644
+index 290dd77b901f..4eff888f4997 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3448,6 +3448,8 @@ self: super: with self; {
+@@ -2898,6 +2898,8 @@ self: super: with self; {
  
-   dokuwiki = callPackage ../development/python-modules/dokuwiki { };
+   deprecation = callPackage ../development/python-modules/deprecation { };
  
-+  dom-toml = callPackage ../development/python-modules/dom-toml { };
++  deprecation-alias = callPackage ../development/python-modules/deprecation-alias { };
 +
-   domdf-python-tools = callPackage ../development/python-modules/domdf-python-tools { };
+   derpconf = callPackage ../development/python-modules/derpconf { };
  
-   domeneshop = callPackage ../development/python-modules/domeneshop { };
+   desktop-entry-lib = callPackage ../development/python-modules/desktop-entry-lib { };

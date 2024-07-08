@@ -1,51 +1,32 @@
-From: "wskeele" <wskeele@users.noreply.github.com>
+From: "wskeele" <wskeele@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] duplicity: Add dependency on 'invoke' python package
-Date: Mon, 08 Jul 2024 14:20:22 +0000
-Message-ID: <325556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] duplicity: Add paramiko optional dependency 'invoke' to pythonPath
+Date: Mon, 08 Jul 2024 14:20:23 +0000
+Message-ID: <325556.patch.c035424c74f7@nixpkgs.nixlore.dev>
+In-Reply-To: <325556@nixpkgs.nixlore.dev>
+References: <325556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325556/commits/c035424c74f744dfe36b652fcdb12ad4445ce9f0
 X-GitHub-Login: wskeele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes #325551
-
-## Description of changes
-
-Add 'python3.pkgs.invoke' to pythonpath in duplicity package
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/backup/duplicity/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325556
-base-commit: feb2849fdeb70028c70d73b848214b00d324a497
+diff --git a/pkgs/tools/backup/duplicity/default.nix b/pkgs/tools/backup/duplicity/default.nix
+index fd5c7c60f0c9..169b143fbe81 100644
+--- a/pkgs/tools/backup/duplicity/default.nix
++++ b/pkgs/tools/backup/duplicity/default.nix
+@@ -84,7 +84,7 @@ let self = python3.pkgs.buildPythonApplication rec {
+     pycrypto
+     pydrive2
+     future
+-  ];
++  ] ++ paramiko.optional-dependencies.invoke;
+ 
+   nativeCheckInputs = [
+     gnupg # Add 'gpg' to PATH.

@@ -1,43 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] opentelemetry-collector: 0.103.0 -> 0.109.0
-Date: Mon, 08 Jul 2024 10:59:44 +0000
-Message-ID: <325509.patch.3dffdb5ce3ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/opentelemetry-collector: fix tests
+Date: Mon, 08 Jul 2024 10:59:45 +0000
+Message-ID: <325509.patch.031eb8aa79df@nixpkgs.nixlore.dev>
 In-Reply-To: <325509@nixpkgs.nixlore.dev>
 References: <325509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325509/commits/3dffdb5ce3ea0a5e56fafb644c6c7eae8fe2e34e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325509/commits/031eb8aa79dfad9cb2bf661c685def51a63a4176
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/opentelemetry-collector/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/opentelemetry-collector.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/opentelemetry-collector/default.nix b/pkgs/tools/misc/opentelemetry-collector/default.nix
-index f372d705491f..f437590936e2 100644
---- a/pkgs/tools/misc/opentelemetry-collector/default.nix
-+++ b/pkgs/tools/misc/opentelemetry-collector/default.nix
-@@ -9,17 +9,17 @@
- 
- buildGoModule rec {
-   pname = "opentelemetry-collector";
--  version = "0.103.0";
-+  version = "0.109.0";
- 
-   src = fetchFromGitHub {
-     owner = "open-telemetry";
-     repo = "opentelemetry-collector";
-     rev = "v${version}";
--    hash = "sha256-xmsxr1A0/kyWXLNVZglZy8K7ieZT1GS4lGqsSrUkttI=";
-+    hash = "sha256-ShVUBohSnIoeq2aTWJ9IMXKt0CeRv3CZjlqpYHR9DhY=";
-   };
-   # there is a nested go.mod
-   sourceRoot = "${src.name}/cmd/otelcorecol";
--  vendorHash = "sha256-1NDGfzg/60VJNrWkMtGS2t3Cv1CXSguR1qLp4mqF1UM=";
-+  vendorHash = "sha256-rXC4lm2ZvO3k6h1ZiYB+FskhW0c2uJyPLZg6n125MZE=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+diff --git a/nixos/tests/opentelemetry-collector.nix b/nixos/tests/opentelemetry-collector.nix
+index 9a56a22ca47e..98e597cf807b 100644
+--- a/nixos/tests/opentelemetry-collector.nix
++++ b/nixos/tests/opentelemetry-collector.nix
+@@ -12,7 +12,9 @@ in {
+       enable = true;
+       settings = {
+         exporters.logging.verbosity = "detailed";
+-        receivers.otlp.protocols.http = {};
++        receivers.otlp.protocols = {
++          http.endpoint = "0.0.0.0:${toString port}";
++        };
+         service = {
+           pipelines.logs = {
+             receivers = [ "otlp" ];

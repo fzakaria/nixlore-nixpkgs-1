@@ -1,31 +1,109 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/drupal: init
-Date: Mon, 08 Jul 2024 15:24:14 +0000
-Message-ID: <323802.rc1668847342@nixpkgs.nixlore.dev>
-In-Reply-To: <323802.patch.ff410b6a5fc0@nixpkgs.nixlore.dev>
-References: <323802@nixpkgs.nixlore.dev> <323802.patch.ff410b6a5fc0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python311Packages.f3d: 2.4.0 -> 2.5.0
+Date: Mon, 08 Jul 2024 15:35:44 +0000
+Message-ID: <324022.c2214461542@nixpkgs.nixlore.dev>
+In-Reply-To: <324022@nixpkgs.nixlore.dev>
+References: <324022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323802#discussion_r1668847342
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324022#issuecomment-2214461542
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/drupal.nix b/nixos/modules/services/web-apps/drupal.nix
-> @@ -0,0 +1,157 @@
-> [...]
-> +    {
-> +      options = {
-> +        enable = mkEnableOption "Drupal web application";
-> +        package = mkPackageOption pkgs "drupal" { };
-> +
-> +        stateDir = mkOption {
-> +          type = types.path;
-> +          default = "/var/lib/drupal/${name}/data";
+Result of `nixpkgs-review pr 324022` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I believe this is the reason behind the ofborg failure.
-```suggestion
-          default = "/var/lib/drupal/${name}/data";
-          defaultText = "/var/lib/drupal/<name>/data";
-```
+  4 packages marked as broken and skipped:
+
+- ezminc
+- freecad
+- python312Packages.mayavi
+- python312Packages.mayavi.dist
+
+  6 packages failed to build:
+
+- python311Packages.mayavi
+- python311Packages.mayavi.dist
+- python311Packages.pydicom-seg
+- python311Packages.pydicom-seg.dist
+- python312Packages.pydicom-seg
+- python312Packages.pydicom-seg.dist
+
+  75 packages built:
+
+- ants
+- appcsxcad
+- c3d
+- cloudcompare
+- csxcad
+- elastix
+- elmerfem
+- exhibit
+- f3d
+- f3d.man
+- gdcm
+- itk (itk_5)
+- itk_5_2
+- libsForQt5.qcsxcad (plasma5Packages.qcsxcad)
+- libsForQt5.qcsxcad.dev (plasma5Packages.qcsxcad.dev)
+- mirtk
+- mrtrix
+- octavePackages.dicom
+- openems
+- pcl
+- python311Packages.dicom2nifti
+- python311Packages.dicom2nifti.dist
+- python311Packages.f3d
+- python311Packages.f3d.man
+- python311Packages.gdcm
+- python311Packages.intensity-normalization
+- python311Packages.intensity-normalization.dist
+- python311Packages.medpy
+- python311Packages.medpy.dist
+- python311Packages.pymedio
+- python311Packages.pymedio.dist
+- python311Packages.pyradiomics
+- python311Packages.pyradiomics.dist
+- python311Packages.python-csxcad
+- python311Packages.python-csxcad.dist
+- python311Packages.python-openems
+- python311Packages.python-openems.dist
+- python311Packages.pyvista
+- python311Packages.pyvista.dist
+- python311Packages.sfepy
+- python311Packages.sfepy.dist
+- python311Packages.simpleitk
+- python311Packages.simpleitk.dist
+- python311Packages.torchio
+- python311Packages.torchio.dist
+- python311Packages.vtk
+- python312Packages.dicom2nifti
+- python312Packages.dicom2nifti.dist
+- python312Packages.f3d
+- python312Packages.f3d.man
+- python312Packages.gdcm
+- python312Packages.medpy
+- python312Packages.medpy.dist
+- python312Packages.pymedio
+- python312Packages.pymedio.dist
+- python312Packages.pyradiomics
+- python312Packages.pyradiomics.dist
+- python312Packages.python-csxcad
+- python312Packages.python-csxcad.dist
+- python312Packages.python-openems
+- python312Packages.python-openems.dist
+- python312Packages.pyvista
+- python312Packages.pyvista.dist
+- python312Packages.sfepy
+- python312Packages.sfepy.dist
+- python312Packages.simpleitk
+- python312Packages.simpleitk.dist
+- python312Packages.torchio
+- python312Packages.torchio.dist
+- python312Packages.vtk
+- rtabmap
+- simpleitk
+- therion
+- vtk (vtk_9)
+- vtkWithQt5 (vtk_9_withQt5)

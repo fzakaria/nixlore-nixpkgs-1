@@ -1,36 +1,22 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cudaPackages.cuda_nvcc: nvvm/lib64/libnvvm.so belongs in .lib not in .bin
-Date: Mon, 08 Jul 2024 16:14:17 +0000
-Message-ID: <325577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flake: configure nix fmt
+Date: Mon, 08 Jul 2024 16:15:51 +0000
+Message-ID: <325575.c2214577940@nixpkgs.nixlore.dev>
+In-Reply-To: <325575@nixpkgs.nixlore.dev>
+References: <325575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325577
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325575#issuecomment-2214577940
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+While this makes sense. I wonder if this is going to be automatically invoked somewhere?
 
-Our multi-output logic is misbehaving again
+Remaining files to be formatted:
+![image](https://github.com/NixOS/nixpkgs/assets/5861043/86961d1e-729e-45ea-a1af-35a4fa83718d)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
+This can't be used effectively until nixpkgs gets formatted first.
 
-```
-❯ nix build --impure nixpkgs#cudaPackages.cudatoolkit
-❯ readlink -f result/nvvm/lib64/libnvvm.so.4.0.0
-/nix/store/fby2d6b4jgfb8awwjhzdrd13r8vx7ilw-cuda_nvcc-12.2.140-bin/nvvm/lib64/libnvvm.so.4.0.0
-```
-
-### Expected behavior
-
-`cuda_nvcc-12..-lib/nvvm/lib64/libnvvm.so`
-
-### Notify maintainers
-
-
-@NixOS/cuda-maintainers
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/325577
+My naive wish: A trusted contributor would nixfmt format nixpkgs fully (in a single PR). We would re-check nixfmt execution. Test in a separate branch in Hydra. If nothing is breaking, as method is working, apply it to all branches. Then, we are done with this annoyance of formatter in reviews. [Worst case it's a single PR revert.] Picture that.

@@ -1,49 +1,58 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/46] python312Packages.flask-assets: disable tests, add imports check
-Date: Mon, 08 Jul 2024 23:33:19 +0000
-Message-ID: <325669.patch.0b06e7731ddd@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/46] python312Packages.svgutils: revert to nose, disable tests on 3.12
+Date: Mon, 08 Jul 2024 23:33:20 +0000
+Message-ID: <325669.patch.61bcf5240c61@nixpkgs.nixlore.dev>
 In-Reply-To: <325669@nixpkgs.nixlore.dev>
 References: <325669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325669/commits/0b06e7731dddfeeea1756613828c2eda7b8a8818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325669/commits/61bcf5240c61997fa7b6335f0edc279c30d5cb45
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flask-assets/default.nix           | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ .../python-modules/svgutils/default.nix           | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flask-assets/default.nix b/pkgs/development/python-modules/flask-assets/default.nix
-index af92ff205418..46e225783493 100644
---- a/pkgs/development/python-modules/flask-assets/default.nix
-+++ b/pkgs/development/python-modules/flask-assets/default.nix
-@@ -5,8 +5,7 @@
+diff --git a/pkgs/development/python-modules/svgutils/default.nix b/pkgs/development/python-modules/svgutils/default.nix
+index 0ed18cdf3cf8..307b6f689a74 100644
+--- a/pkgs/development/python-modules/svgutils/default.nix
++++ b/pkgs/development/python-modules/svgutils/default.nix
+@@ -2,11 +2,11 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  pythonOlder,
    setuptools,
-   flask,
-   webassets,
--  flask-script,
+   lxml,
+-  matplotlib,
+   pytestCheckHook,
 -  pynose,
-+  pytestCheckHook,
++  nose,
  }:
  
  buildPythonPackage rec {
-@@ -31,10 +30,14 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [
-     flask
-     webassets
--    flask-script
+@@ -21,16 +21,15 @@ buildPythonPackage rec {
+     hash = "sha256-ITvZx+3HMbTyaRmCb7tR0LKqCxGjqDdV9/2taziUD0c=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
+-    lxml
+-    matplotlib
+-  ];
++  dependencies = [ lxml ];
++
++  doCheck = pythonOlder "3.12";
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
 -    pynose
++    nose
    ];
  
-+  doCheck = false; # tests are broken with webassets 2.0
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "flask_assets" ];
-+
-   meta = with lib; {
-     homepage = "https://github.com/miracle2k/flask-assets";
-     description = "Asset management for Flask, to compress and merge CSS and Javascript files";
+   pythonImportsCheck = [ "svgutils" ];

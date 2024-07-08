@@ -1,55 +1,270 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] lomiri.lomiri-camera-app: init at 4.0.6
-Date: Mon, 08 Jul 2024 20:17:01 +0000
-Message-ID: <325639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] lomiri.lomiri-camera-app: init at 4.0.6
+Date: Mon, 08 Jul 2024 20:17:02 +0000
+Message-ID: <325639.patch.83a38a5e7bae@nixpkgs.nixlore.dev>
+In-Reply-To: <325639@nixpkgs.nixlore.dev>
+References: <325639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325639/commits/83a38a5e7bae894e592b7d9cad565c4c2e6d9885
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Working towards #99090.
-
-[Lomiri Camera App](https://gitlab.com/ubports/development/apps/lomiri-camera-app). Duh.
-
-![image](https://github.com/user-attachments/assets/144bd3ce-23b5-4af6-bf9c-634c81ae15bc)
-
-(De-mirrored screencap, obviously)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../lomiri-camera-app/default.nix             | 232 ++++++++++++++++++
+ pkgs/desktops/lomiri/default.nix              |   1 +
+ 2 files changed, 233 insertions(+)
+ create mode 100644 pkgs/desktops/lomiri/applications/lomiri-camera-app/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325639
-base-commit: 42e81cc7a766798c9da9dcca50763daf3a198f67
+diff --git a/pkgs/desktops/lomiri/applications/lomiri-camera-app/default.nix b/pkgs/desktops/lomiri/applications/lomiri-camera-app/default.nix
+new file mode 100644
+index 000000000000..70672b67095a
+--- /dev/null
++++ b/pkgs/desktops/lomiri/applications/lomiri-camera-app/default.nix
+@@ -0,0 +1,232 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitLab,
++  fetchpatch,
++  gitUpdater,
++  cmake,
++  content-hub,
++  exiv2,
++  gettext,
++  gst_all_1,
++  libusermetrics,
++  lomiri-action-api,
++  lomiri-ui-toolkit,
++  lomiri-thumbnailer,
++  pkg-config,
++  qtbase,
++  qtdeclarative,
++  qtmultimedia,
++  qtpositioning,
++  qtquickcontrols2,
++  qtsensors,
++  qzxing,
++  wrapGAppsHook3,
++  wrapQtAppsHook,
++  xvfb-run,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "lomiri-camera-app";
++  version = "4.0.6";
++
++  src = fetchFromGitLab {
++    owner = "ubports";
++    repo = "development/apps/lomiri-camera-app";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-93skB614T9RcMhYfeCDjV+JLYoJocylk32uzdcQ4I8Q=";
++  };
++
++  patches = [
++    # Remove when version > 4.0.6
++    (fetchpatch {
++      name = "0001-lomiri-camera-app-Stop using qt5_use_modules.patch";
++      url = "https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/commit/567f983e59cc412c9e1951f78f0809c6faebd3a6.patch";
++      hash = "sha256-peP3c7XqpjGcdVG5zLKTcZPUPVz9Tu8tVBPaLVc5vWE=";
++    })
++
++    # Fix GNUInstallDirs usage
++    # Remove when https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/merge_requests/205 merged & in release
++    (fetchpatch {
++      name = "0002-lomiri-camera-app-GNUInstallDirs.patch";
++      url = "https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/commit/76fbccd627bdbf30e4f3a736d1821e25f1cf45a7.patch";
++      hash = "sha256-qz/2Df84e5+T8zQANb2Bl4dwoI10Z3blAlNI9ODavSw=";
++    })
++
++    # Call i18n.bindtextdomain with correct locale path
++    # Remove when https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/merge_requests/206 merged & in release
++    (fetchpatch {
++      name = "0003-lomiri-camera-app-bindtextdomain.patch";
++      url = "https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/commit/9250b79f85218b561dce07030a2920d5443ac4ba.patch";
++      hash = "sha256-vCE64sxpin68Ks/hu1LWuOT5eZWozPPKqYR2GcsriPg=";
++    })
++
++    # Fix doubled DESTINATION
++    # Remove when https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/merge_requests/207 merged & in release
++    (fetchpatch {
++      name = "0004-lomiri-camera-app-bindtextdomain.patch";
++      url = "https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/commit/4af85daccac0904cbb0cfb08e592d9ab1d745d6d.patch";
++      hash = "sha256-PCGwQ6rAyrBeAefTe1ciod+R4tbJk+D76g9fH4PoTlg=";
++    })
++
++    # Use pkg-config to find QZXing
++    # Remove when https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/merge_requests/208 merged & in release
++    (fetchpatch {
++      name = "0005-lomiri-camera-app-QZXing-pkg-config.patch";
++      url = "https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/commit/e79a10ca236ef5ed0af328786dbaef281e2c120b.patch";
++      hash = "sha256-dC6a6IjpPez+asKdTB885rAEN+mqtP7uYpicz/4hRSM=";
++    })
++
++    # Make testing optional
++    # Remove when https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/merge_requests/209 merged & in release
++    (fetchpatch {
++      name = "0006-lomiri-camera-app-BUILD_TESTING.patch";
++      url = "https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/commit/e3ec58327ffc25c565cf8c28d09adc09c4067b23.patch";
++      hash = "sha256-U5r3+218Cx4T0iF7nm2Mfhlr+4dn7ptPfgsxZrIUJHQ=";
++    })
++
++    # Fix translation of window title
++    # Remove when https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/merge_requests/211 merged & in release
++    (fetchpatch {
++      name = "0007-lomiri-camera-app-title-translation.patch";
++      url = "https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/commit/43f0018158f65fe81f50e7860d8af2e469785434.patch";
++      hash = "sha256-7qFqps488B2d1wp79kFyUDR1FzE1Q9QMIOFFa/astHU=";
++    })
++
++    # Make barcode reader's icons SVGs and fix icon installations
++    # Remove when https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/merge_requests/210 merged & in release
++    (fetchpatch {
++      name = "0011-lomiri-camera-app-camera-icon-installation-fix.patch";
++      url = "https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/commit/48ebaffc1f589569387127e953b0995451580cc1.patch";
++      hash = "sha256-nq5iCTHCUzEj/38hCIaqhzUX7ABVkSAeB5hEzZfIX7A=";
++    })
++    (fetchpatch {
++      name = "0012-lomiri-camera-app-splash-icon-location-fix.patch";
++      url = "https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/commit/6c96eade82d6d812aa605bc45a5ff06ed3a2aeff.patch";
++      hash = "sha256-8QusJPyNO8ADx3Ce1y/thQAaXQa8XnnMvPrxyzx8oRk=";
++    })
++    (fetchpatch {
++      name = "0013-lomiri-camera-app-Vectorise-barcode-icons.patch";
++      url = "https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/commit/d5232590a02b535d24d9765d24ce5a066cc57724.patch";
++      hash = "sha256-sfSdzFFLof1dN/7KnerZOBoarubGcTxp7h9Ab6rGoV0=";
++    })
++    (fetchpatch {
++      name = "0014-lomiri-camera-app-barcode-icon-installation-fix.patch";
++      url = "https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/commit/a8718d6621a34aaf19aaaaea5dd31f401a652953.patch";
++      hash = "sha256-eiBliqk71aDmIMY6cn1J5cxmzlHMTtiYKeQ0cJuCNYA=";
++    })
++  ];
++
++  # We don't want absolute paths in dekstop files
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail 'CAMERA_SPLASH ''${CAMERA_APP_DIR}/assets/lomiri-camera-app-splash.svg' 'CAMERA_SPLASH lomiri-app-launch/splash/lomiri-camera-app.svg' \
++      --replace-fail 'READER_SPLASH "''${CAMERA_APP_DIR}/assets/lomiri-barcode-reader-app-splash.svg"' 'READER_SPLASH lomiri-app-launch/splash/lomiri-barcode-reader-app.svg'
++  '';
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    cmake
++    gettext
++    pkg-config
++    wrapGAppsHook3
++    wrapQtAppsHook
++  ];
++
++  buildInputs =
++    [
++      exiv2
++      qtbase
++      qtdeclarative
++      qtmultimedia
++      qtquickcontrols2
++      qzxing
++
++      # QML
++      content-hub
++      libusermetrics
++      lomiri-action-api
++      lomiri-ui-toolkit
++      lomiri-thumbnailer
++      qtpositioning
++      qtsensors
++    ]
++    ++ (with gst_all_1; [
++      # cannot create camera service, the 'camerabin' plugin is missing for GStreamer
++      gstreamer
++      gst-plugins-base
++      gst-plugins-good
++      gst-plugins-bad
++      gst-plugins-ugly
++    ]);
++
++  nativeCheckInputs = [ xvfb-run ];
++
++  cmakeFlags = [
++    (lib.cmakeBool "INSTALL_TESTS" false)
++    (lib.cmakeBool "CLICK_MODE" false)
++    (lib.cmakeFeature "CMAKE_CTEST_ARGUMENTS" (
++      lib.concatStringsSep ";" [
++        # Exclude tests
++        "-E"
++        (lib.strings.escapeShellArg "(${
++          lib.concatStringsSep "|" [
++            # Don't care about linter failures
++            "^flake8"
++          ]
++        })")
++      ]
++    ))
++  ];
++
++  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++
++  preCheck =
++    let
++      listToQtVar = suffix: lib.makeSearchPathOutput "bin" suffix;
++    in
++    ''
++      export QT_PLUGIN_PATH=${listToQtVar qtbase.qtPluginPrefix [ qtbase ]}
++      export QML2_IMPORT_PATH=${
++        listToQtVar qtbase.qtQmlPrefix [
++          lomiri-ui-toolkit
++          content-hub
++          lomiri-thumbnailer
++        ]
++      }
++    '';
++
++  postInstall = ''
++    mkdir -p $out/share/lomiri-app-launch/splash
++    ln -s $out/share/lomiri-camera-app/assets/lomiri-camera-app-splash.svg $out/share/lomiri-app-launch/splash/lomiri-camera-app.svg
++    ln -s $out/share/lomiri-camera-app/assets/lomiri-barcode-reader-app-splash.svg $out/share/lomiri-app-launch/splash/lomiri-barcode-reader-app.svg
++
++    install -Dm644 ../camera-contenthub.json $out/share/content-hub/peers/lomiri-camera-app
++  '';
++
++  dontWrapGApps = true;
++
++  preFixup = ''
++    qtWrapperArgs+=(
++      "''${gappsWrapperArgs[@]}"
++    )
++  '';
++
++  passthru = {
++    updateScript = gitUpdater { rev-prefix = "v"; };
++  };
++
++  meta = {
++    description = "Camera application for Ubuntu Touch devices";
++    homepage = "https://gitlab.com/ubports/development/apps/lomiri-camera-app";
++    changelog = "https://gitlab.com/ubports/development/apps/lomiri-camera-app/-/blob/v${finalAttrs.version}/ChangeLog";
++    license = with lib.licenses; [
++      gpl3Only # code
++      cc-by-sa-30 # extra graphics
++    ];
++    mainProgram = "lomiri-camera-app";
++    maintainers = lib.teams.lomiri.members;
++    platforms = lib.platforms.linux;
++  };
++})
+diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
+index 98cfe068086b..59cd0d9d2d9c 100644
+--- a/pkgs/desktops/lomiri/default.nix
++++ b/pkgs/desktops/lomiri/default.nix
+@@ -10,6 +10,7 @@ let
+     #### Core Apps
+     lomiri = callPackage ./applications/lomiri { };
+     lomiri-calculator-app = callPackage ./applications/lomiri-calculator-app { };
++    lomiri-camera-app = callPackage ./applications/lomiri-camera-app { };
+     lomiri-clock-app = callPackage ./applications/lomiri-clock-app { };
+     lomiri-filemanager-app = callPackage ./applications/lomiri-filemanager-app { };
+     lomiri-system-settings-unwrapped = callPackage ./applications/lomiri-system-settings { };

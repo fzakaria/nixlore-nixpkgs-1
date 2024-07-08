@@ -1,27 +1,19 @@
-From: "Lucus16" <Lucus16@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghdl-gcc: init at 4.1.0
-Date: Mon, 08 Jul 2024 15:36:19 +0000
-Message-ID: <322259.rc1668869854@nixpkgs.nixlore.dev>
-In-Reply-To: <322259.patch.8dbbabec08ce@nixpkgs.nixlore.dev>
-References: <322259@nixpkgs.nixlore.dev> <322259.patch.8dbbabec08ce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Treewide Nix reformat pass 1 [skip treewide]
+Date: Mon, 08 Jul 2024 15:37:10 +0000
+Message-ID: <322537.c2214466166@nixpkgs.nixlore.dev>
+In-Reply-To: <322537@nixpkgs.nixlore.dev>
+References: <322537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322259#discussion_r1668869854
-X-GitHub-Login: Lucus16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322537#issuecomment-2214466166
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/ghdl/test-simple.nix b/pkgs/by-name/gh/ghdl/test-simple.nix
-> @@ -1,19 +1,22 @@
-> -{ stdenv, ghdl-llvm, ghdl-mcode, backend }:
-> +{ stdenv, lib, ghdl-llvm, ghdl-mcode, ghdl-gcc, backend }:
->  
->  let
-> -  ghdl = if backend == "llvm" then ghdl-llvm else ghdl-mcode;
-> +  ghdl = if backend == "llvm" then ghdl-llvm else (if backend == "gcc" then ghdl-gcc else ghdl-mcode);
+I’d like to recommend a `pre-push` hook instead of a `pre-commit` one. It would still check all the commits that are to be pushed. The advantage is that it is easier to slice and dice existing commits and make imperfect work‐in‐progress commits to clean up later without having the formatting step get in the way. It also prevents making committing any slower, whereas pushes are already slow. For me, the experience of using a `pre-commit` hook is like having to satisfy a pedantic spell‐checker while trying to get into a flow state writing a stream‐of‐consciousness draft.
 
-Nix' syntax is designed such that this will do the expected thing even without parentheses:
-```suggestion
-  ghdl = if backend == "llvm" then ghdl-llvm else if backend == "gcc" then ghdl-gcc else ghdl-mcode;
-```
+Another advantage is that tools like [`git-revise`](https://github.com/mystor/git-revise) cannot necessarily run hooks due to their in‐memory design, which wouldn’t affect a `pre-push` hook; it’s more reliable to do the checks at the actual publication bottleneck.
+
+If you need any help writing an efficient and correct Git hook for this, please ping me.

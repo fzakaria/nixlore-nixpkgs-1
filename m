@@ -1,19 +1,24 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cmake: add __structuredAttrs support to setup hooks
-Date: Sun, 07 Jul 2024 23:17:19 +0000
-Message-ID: <299622.c2212611474@nixpkgs.nixlore.dev>
-In-Reply-To: <299622@nixpkgs.nixlore.dev>
-References: <299622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.fints: 4.0.0 -> 4.1.0
+Date: Mon, 08 Jul 2024 17:33:24 +0000
+Message-ID: <299901.c2214788772@nixpkgs.nixlore.dev>
+In-Reply-To: <299901@nixpkgs.nixlore.dev>
+References: <299901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299622#issuecomment-2212611474
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299901#issuecomment-2214788772
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just rebased the changes onto the merge base of `origin/staging` and `origin/nixos-unstable` to make merging easier while trying to reduce the CI workload.
+Result of `nixpkgs-review pr 299901` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I also formatted the newly added `.nix` file with `nixfmt-rfc-style` to conform to Nix RFC 166.
+  6 packages built:
 
-Is there anything else I could do to push it forward?
+- banking
+- home-assistant-component-tests.fints
+- python311Packages.fints
+- python311Packages.fints.dist
+- python312Packages.fints
+- python312Packages.fints.dist

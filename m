@@ -1,23 +1,18 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.busted-htest: init at 1.0.0-1
-Date: Mon, 08 Jul 2024 20:20:07 +0000
-Message-ID: <325638.c2215196716@nixpkgs.nixlore.dev>
-In-Reply-To: <325638@nixpkgs.nixlore.dev>
-References: <325638@nixpkgs.nixlore.dev>
+Subject: Re: nixos/macos-builder: prevents other modules from depending on stateVersion
+Date: Mon, 08 Jul 2024 20:30:59 +0000
+Message-ID: <325610.c2215223190@nixpkgs.nixlore.dev>
+In-Reply-To: <325610@nixpkgs.nixlore.dev>
+References: <325610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325638#issuecomment-2215196716
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325610#issuecomment-2215223190
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325638` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This was added in #207958 
+@roberth, do you recall the rationale for making the macos builder *require* that there is no dependency on `stateVersion` ?  This is documented in neither the PR discussion, nor the commit message, as far as I can tell.
 
-  5 packages built:
-
-- lua51Packages.busted-htest
-- lua52Packages.busted-htest
-- lua53Packages.busted-htest
-- lua54Packages.busted-htest
-- luajitPackages.busted-htest
+Otherwise, I'll go forward and submit a PR removing this.

@@ -1,15 +1,29 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "seanrmurphy" <seanrmurphy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildkite-agent-metrics: 5.9.6 -> 5.9.7
-Date: Mon, 08 Jul 2024 07:15:30 +0000
-Message-ID: <324584.merged.1720422930@nixpkgs.nixlore.dev>
-In-Reply-To: <324584@nixpkgs.nixlore.dev>
-References: <324584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skypilot: init at 0.6.0
+Date: Mon, 08 Jul 2024 07:51:07 +0000
+Message-ID: <324602.rc1668153831@nixpkgs.nixlore.dev>
+In-Reply-To: <324602.rc1667794923@nixpkgs.nixlore.dev>
+References: <324602@nixpkgs.nixlore.dev> <324602.rc1667794923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324584
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324602#discussion_r1668153831
+X-GitHub-Login: seanrmurphy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdf8dbe1db8837fec80bac748617524111f50d62.
+> diff --git a/pkgs/by-name/sk/skypilot/package.nix b/pkgs/by-name/sk/skypilot/package.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +  lib,
+> +  pkgs,
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  python3Packages
+> +}:
+> +
+> +python3Packages.buildPythonPackage rec {
+
+Good point and thanks for the feedback @aos - in its current form, it really is an application.
+
+I will modify as you suggest.

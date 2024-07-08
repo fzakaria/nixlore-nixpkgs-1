@@ -1,71 +1,63 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] python311Packages.domdf-python-tools: init at 3.8.0.post2
-Date: Mon, 08 Jul 2024 11:31:07 +0000
-Message-ID: <325516.patch.ea4547e632b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] python311Packages.apeye-core: init at 1.1.3
+Date: Mon, 08 Jul 2024 11:31:08 +0000
+Message-ID: <325516.patch.7f08d42e9b5a@nixpkgs.nixlore.dev>
 In-Reply-To: <325516@nixpkgs.nixlore.dev>
 References: <325516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325516/commits/ea4547e632b4fea829c0ba6f812d56516cf92ce5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325516/commits/7f08d42e9b5a9f4767457427bedd6c198e220bda
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../domdf-python-tools/default.nix            | 57 +++++++++++++++++++
+ .../python-modules/apeye-core/default.nix     | 49 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/domdf-python-tools/default.nix
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/apeye-core/default.nix
 
-diff --git a/pkgs/development/python-modules/domdf-python-tools/default.nix b/pkgs/development/python-modules/domdf-python-tools/default.nix
+diff --git a/pkgs/development/python-modules/apeye-core/default.nix b/pkgs/development/python-modules/apeye-core/default.nix
 new file mode 100644
-index 000000000000..81ca507718c2
+index 000000000000..84b7ecc710ba
 --- /dev/null
-+++ b/pkgs/development/python-modules/domdf-python-tools/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/python-modules/apeye-core/default.nix
+@@ -0,0 +1,49 @@
 +{ lib
 +, buildPythonPackage
 +, pythonOlder
 +, fetchFromGitHub
-+, setuptools
-+, natsort
-+, typing-extensions
-+, pytz
++, hatch-requirements-txt
++, domdf-python-tools
++, idna
 +, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "domdf-python-tools";
-+  version = "3.8.0.post2";
++  pname = "apeye-core";
++  version = "1.1.3";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.6";
 +
 +  src = fetchFromGitHub {
 +    owner = "domdfcoding";
-+    repo = "domdf_python_tools";
++    repo = "apeye-core";
 +    rev = "v${version}";
-+    hash = "sha256-dghuxm7PCX7f2DAMH0SB5znbqKVD/I+GSWqrEeS6bRM=";
++    hash = "sha256-qWuJAch0x7Mmf3f8tXdHnxVUXSHVA9PCZsSAkIpKIRQ=";
 +  };
 +
-+  nativeBuildInputs = [
-+    setuptools
++  build-system = [
++    hatch-requirements-txt
 +  ];
 +
 +  dependencies = [
-+    natsort
-+    typing-extensions
++    domdf-python-tools
++    idna
 +  ];
 +
-+  passthru.optional-dependencies = {
-+    all = lib.flatten (lib.attrValues (lib.filterAttrs (n: v: n != "all") passthru.optional-dependencies));
-+    dates = [
-+      pytz
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "domdf_python_tools" ];
++  pythonImportsCheck = [ "apeye_core" ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
@@ -75,22 +67,22 @@ index 000000000000..81ca507718c2
 +  doCheck = false;
 +
 +  meta = {
-+    description = "Helpful functions for Python";
-+    homepage = "https://github.com/domdfcoding/domdf_python_tools";
-+    license = lib.licenses.mit;
++    description = "Core (offline) functionality for the apeye library";
++    homepage = "https://github.com/domdfcoding/apeye-core";
++    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b030a14a79b4..34b8b18ae152 100644
+index 34b8b18ae152..9b7d7761a66c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3444,6 +3444,8 @@ self: super: with self; {
+@@ -643,6 +643,8 @@ self: super: with self; {
  
-   dokuwiki = callPackage ../development/python-modules/dokuwiki { };
+   apcaccess = callPackage ../development/python-modules/apcaccess { };
  
-+  domdf-python-tools = callPackage ../development/python-modules/domdf-python-tools { };
++  apeye-core = callPackage ../development/python-modules/apeye-core { };
 +
-   domeneshop = callPackage ../development/python-modules/domeneshop { };
+   apipkg = callPackage ../development/python-modules/apipkg { };
  
-   dominate = callPackage ../development/python-modules/dominate { };
+   apischema = callPackage ../development/python-modules/apischema { };

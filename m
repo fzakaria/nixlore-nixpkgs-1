@@ -1,15 +1,15 @@
-From: "cch000" <cch000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: extraStructuredConfig seems to be ignored when using linuxManualConfig
-Date: Sun, 07 Jul 2024 17:25:43 +0000
-Message-ID: <307014.c2212515817@nixpkgs.nixlore.dev>
-In-Reply-To: <307014@nixpkgs.nixlore.dev>
-References: <307014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snes9x: register preliminary support for Qt and MacOS interfaces
+Date: Mon, 08 Jul 2024 00:56:37 +0000
+Message-ID: <306958.closed.1720400197@nixpkgs.nixlore.dev>
+In-Reply-To: <306958@nixpkgs.nixlore.dev>
+References: <306958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307014#issuecomment-2212515817
-X-GitHub-Login: cch000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306958
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any updates?
+Closed without merging.

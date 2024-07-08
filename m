@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temporal-cli: tctl-next: 0.13.0 -> 0.13.1
-Date: Sun, 07 Jul 2024 23:06:42 +0000
-Message-ID: <323704.merged.1720393602@nixpkgs.nixlore.dev>
-In-Reply-To: <323704@nixpkgs.nixlore.dev>
-References: <323704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dohq-artifactory: init at 0.10.0
+Date: Mon, 08 Jul 2024 01:21:02 +0000
+Message-ID: <323846.rc1667835876@nixpkgs.nixlore.dev>
+In-Reply-To: <323846.rc1667690185@nixpkgs.nixlore.dev>
+References: <323846@nixpkgs.nixlore.dev> <323846.rc1667690185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323704
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323846#discussion_r1667835876
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb56eeccc0f8d999a0f3a46bc1df75c2d5c66485.
+> diff --git a/pkgs/development/python-modules/dohq-artifactory/default.nix b/pkgs/development/python-modules/dohq-artifactory/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    requests
+> +    python-dateutil
+> +    pyjwt
+> +  ];
+> +
+> +  pythonImportsCheck = [ "artifactory" ];
+> +
+> +  pytestFlagsArray = [ "tests/unit" ];
+
+If we could get the source from github, please do so.

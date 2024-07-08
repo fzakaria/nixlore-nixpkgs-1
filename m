@@ -1,51 +1,64 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goxel: 0.14.0 -> 0.15.0
-Date: Mon, 08 Jul 2024 16:09:45 +0000
-Message-ID: <325576@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goxel: 0.14.0 -> 0.15.0
+Date: Mon, 08 Jul 2024 16:09:46 +0000
+Message-ID: <325576.patch.2f1aa8c36155@nixpkgs.nixlore.dev>
+In-Reply-To: <325576@nixpkgs.nixlore.dev>
+References: <325576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325576/commits/2f1aa8c361556dfb444a71f5c49d345c0f58953d
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
 https://github.com/guillaumechereau/goxel/releases/tag/v0.15.0
 Diff: https://github.com/guillaumechereau/goxel/compare/v0.14.0...v0.15.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/goxel/default.nix | 21 ++++++--------------
+ 1 file changed, 6 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325576
-base-commit: e08b520450b87022d78320e09ee1cf9057fd9cdc
+diff --git a/pkgs/applications/graphics/goxel/default.nix b/pkgs/applications/graphics/goxel/default.nix
+index 2ffa57280eaa..6b6a182542c1 100644
+--- a/pkgs/applications/graphics/goxel/default.nix
++++ b/pkgs/applications/graphics/goxel/default.nix
+@@ -3,33 +3,24 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "goxel";
+-  version = "0.14.0";
++  version = "0.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "guillaumechereau";
+     repo = "goxel";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-ueA0YW2n/DXd9AytDzfPtvtXbvuUm4VDwcdvHWObKxc=";
++    hash = "sha256-bJnIZwTmvHNHXYq3zsMwu0EORtX2o9lLi6LFNrolwe4=";
+   };
+ 
+   nativeBuildInputs = [ scons pkg-config wrapGAppsHook3 ];
+   buildInputs = [ glfw3 gtk3 libpng ];
+ 
+-  buildPhase = ''
+-    make release
+-  '';
++  dontUseSconsBuild = true;
++  dontUseSconsInstall = true;
+ 
+-  installPhase = ''
+-    install -D ./goxel $out/bin/goxel
++  makeFlags = [ "PREFIX=$(out)" ];
+ 
+-    for res in $(ls data/icons | sed -e 's/icon//g' -e 's/.png//g'); do
+-      install -Dm444 data/icons/icon$res.png $out/share/icons/hicolor/''${res}x''${res}/apps/goxel.png
+-    done
+-
+-    install -Dm444 snap/gui/goxel.desktop -t $out/share/applications
+-    substituteInPlace $out/share/applications/goxel.desktop \
+-      --replace 'Icon=''${SNAP}/icon.png' 'Icon=goxel'
+-  '';
++  buildFlags = [ "release" ];
+ 
+   meta = with lib; {
+     description = "Open Source 3D voxel editor";

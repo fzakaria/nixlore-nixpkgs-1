@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] py-spy: 0.3.14 -> 0.3.14-unstable-2024-02-27; fix build, pin python311
-Date: Mon, 08 Jul 2024 05:14:45 +0000
-Message-ID: <325422.c2213045438@nixpkgs.nixlore.dev>
-In-Reply-To: <325422@nixpkgs.nixlore.dev>
-References: <325422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-firmware: remove FOD
+Date: Mon, 08 Jul 2024 05:14:54 +0000
+Message-ID: <325301.merged.1720415694@nixpkgs.nixlore.dev>
+In-Reply-To: <325301@nixpkgs.nixlore.dev>
+References: <325301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325422#issuecomment-2213045438
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325301
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix kserve https://github.com/NixOS/nixpkgs/pull/325423
+Merged into master as 71eca75204b8f3164e31de3cddf089ea44ff4646.

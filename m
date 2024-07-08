@@ -1,27 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatd: init at 1.1.2
-Date: Mon, 08 Jul 2024 15:49:32 +0000
-Message-ID: <325099.rc1668890434@nixpkgs.nixlore.dev>
-In-Reply-To: <325099.rc1668816174@nixpkgs.nixlore.dev>
-References: <325099@nixpkgs.nixlore.dev> <325099.rc1668816174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.05] lomiri.lomiri-calculator-app: init at 4.0.2
+Date: Mon, 08 Jul 2024 15:51:02 +0000
+Message-ID: <325364.merged.1720453862@nixpkgs.nixlore.dev>
+In-Reply-To: <325364@nixpkgs.nixlore.dev>
+References: <325364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325099#discussion_r1668890434
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325364
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/chatd/package.nix b/pkgs/by-name/ch/chatd/package.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +    find $out/share/chatd/node_modules -name '*.pdb' -delete
-> +    find $out/share/chatd/node_modules -name '*.pdb' -delete
-> +    rm -rf ${lib.concatStringsSep " " ([]
-> +    ++ (lib.optional (!stdenv.isx86_64) "$out/share/chatd/node_modules/onnxruntime-node/bin/napi-v3/*/x64")
-> +    ++ (lib.optional (!stdenv.isAarch64) "$out/share/chatd/node_modules/onnxruntime-node/bin/napi-v3/*/arm64")
-> +    ++ (lib.optional (!stdenv.isDarwin) "$out/share/chatd/node_modules/onnxruntime-node/bin/napi-v3/darwin")
-> +    ++ (lib.optional (!stdenv.isLinux) "$out/share/chatd/node_modules/onnxruntime-node/bin/napi-v3/linux")
-> +    )}
-
-done, but the formatter changed this part
+Merged into release-24.05 as acbecbb607c70bddfc5938b61cedbff3cfb1fc39.

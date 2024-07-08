@@ -1,148 +1,48 @@
-From: "cig0" <cig0@users.noreply.github.com>
+From: "justanotherariel" <justanotherariel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: OpenUSD
-Date: Mon, 08 Jul 2024 22:33:55 +0000
-Message-ID: <325663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] goldwarden: 0.2.13 -> 0.3.3
+Date: Mon, 08 Jul 2024 22:35:03 +0000
+Message-ID: <325664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325663
-X-GitHub-Login: cig0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325664
+X-GitHub-Login: justanotherariel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
+## Description of changes
+Update goldwarden to the latest version 0.3.3.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Try to install the package `python3.11-openusd-24.05`
-This is a dependency of some other package, but I don't know which one.
+## Things done
 
-### Expected behavior
-The package should install as usual.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-```console
-error:
-       … while calling the 'head' builtin
-
-         at /nix/store/2nnisw4pxbifisbkg58hrnis9ycs5ah1-source/lib/attrsets.nix:1575:11:
-
-         1574|         || pred here (elemAt values 1) (head values) then
-         1575|           head values
-             |           ^
-         1576|         else
-
-       … while evaluating the attribute 'value'
-
-         at /nix/store/2nnisw4pxbifisbkg58hrnis9ycs5ah1-source/lib/modules.nix:809:9:
-
-          808|     in warnDeprecation opt //
-          809|       { value = builtins.addErrorContext "while evaluating the option `${showOption loc}':" value;
-             |         ^
-          810|         inherit (res.defsFinal') highestPrio;
-
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: Python version mismatch in 'python3.11-openusd-24.05':
-
-       The Python derivation 'python3.11-openusd-24.05' depends on a Python derivation
-       named 'python3.12-materialx-1.38.10', but the two derivations use different versions
-       of Python:
-
-               'python3.11-openusd-24.05' uses /nix/store/hyppxdhgqx7nbg394j97yhmi6vizl074-python3-3.11.9
-           'python3.12-materialx-1.38.10' uses /nix/store/z7xxy35k7620hs6fn6la5fg2lgklv72l-python3-3.12.4
-
-       Possible solutions:
-
-         * If 'python3.12-materialx-1.38.10' is a Python library, change the reference to 'python3.12-materialx-1.38.10'
-           in the buildInputs of 'python3.11-openusd-24.05' to use a 'python3.12-materialx-1.38.10' built from the same
-           version of Python
-
-         * If 'python3.12-materialx-1.38.10' is used as a tool during the build, move the reference to
-           'python3.12-materialx-1.38.10' in 'python3.11-openusd-24.05' from buildInputs to nativeBuildInputs
-
-         * If 'python3.12-materialx-1.38.10' provides executables that are called at run time, pass its
-           bin path to makeWrapperArgs:
-
-               makeWrapperArgs = [ "--prefix PATH : ${lib.makeBinPath [ materialx ] }" ];
-
-        at /nix/store/yzkx7gx2cn73dh3c7zg5rvgkp3yli1cd-source/pkgs/development/python-modules/openusd/default.nix:53:3
-┏━ 1 Errors: 
-┃ error:
-┃        … while calling the 'head' builtin
-┃ 
-┃          at /nix/store/2nnisw4pxbifisbkg58hrnis9ycs5ah1-source/lib/attrsets.nix:1575:11:
-┃ 
-┃          1574|         || pred here (elemAt values 1) (head values) then
-┃          1575|           head values
-┃              |           ^
-┃          1576|         else
-┃ 
-┃        … while evaluating the attribute 'value'
-┃ 
-┃          at /nix/store/2nnisw4pxbifisbkg58hrnis9ycs5ah1-source/lib/modules.nix:809:9:
-┃ 
-┃           808|     in warnDeprecation opt //
-┃           809|       { value = builtins.addErrorContext "while evaluating the option `${showOption loc}':" value;
-┃              |         ^
-┃           810|         inherit (res.defsFinal') highestPrio;
-┃ 
-┃        (stack trace truncated; use '--show-trace' to show the full trace)
-┃ 
-┃        error: Python version mismatch in 'python3.11-openusd-24.05':
-┃ 
-┃        The Python derivation 'python3.11-openusd-24.05' depends on a Python derivation
-┃        named 'python3.12-materialx-1.38.10', but the two derivations use different versions
-┃        of Python:
-┃ 
-┃                'python3.11-openusd-24.05' uses /nix/store/hyppxdhgqx7nbg394j97yhmi6vizl074-python3-3.11.9
-┃            'python3.12-materialx-1.38.10' uses /nix/store/z7xxy35k7620hs6fn6la5fg2lgklv72l-python3-3.12.4
-┃ 
-┃        Possible solutions:
-┃ 
-┃          * If 'python3.12-materialx-1.38.10' is a Python library, change the reference to 'python3.12-materialx-1.38.10'
-┃            in the buildInputs of 'python3.11-openusd-24.05' to use a 'python3.12-materialx-1.38.10' built from the same
-┃            version of Python
-┃ 
-┃          * If 'python3.12-materialx-1.38.10' is used as a tool during the build, move the reference to
-┃            'python3.12-materialx-1.38.10' in 'python3.11-openusd-24.05' from buildInputs to nativeBuildInputs
-┃ 
-┃          * If 'python3.12-materialx-1.38.10' provides executables that are called at run time, pass its
-┃            bin path to makeWrapperArgs:
-┃ 
-┃                makeWrapperArgs = [ "--prefix PATH : ${lib.makeBinPath [ materialx ] }" ];
-┃ 
-┃         at /nix/store/yzkx7gx2cn73dh3c7zg5rvgkp3yli1cd-source/pkgs/development/python-modules/openusd/default.nix:53:3
-┣━━━                                                             
-┗━ ∑ ⚠ Exited with 1 errors reported by nix at 19:15:24 after 20s
-```
-
-### Notify maintainers
-@ShaddyDC  
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.9.7-xanmod1, NixOS, 24.05 (Uakari), 24.05.20240706.49ee0e9`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.4`
- - nixpkgs: `/nix/store/as2lprmykdsqs41yijzdb19asn6iv4g9-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/325663
+GitHub: https://github.com/NixOS/nixpkgs/pull/325664
+base-commit: 9acf20faa77cf467fd9a56bc959c0593b551fa5b

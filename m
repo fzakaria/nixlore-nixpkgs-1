@@ -1,19 +1,15 @@
-From: "nicomem" <nicomem@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] authelia: 4.37.5 -> 4.38.9
-Date: Sun, 07 Jul 2024 22:18:41 +0000
-Message-ID: <299309.c2212595028@nixpkgs.nixlore.dev>
-In-Reply-To: <299309@nixpkgs.nixlore.dev>
-References: <299309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cglm: 0.9.2 -> 0.9.4
+Date: Mon, 08 Jul 2024 22:31:00 +0000
+Message-ID: <299382.merged.1720477860@nixpkgs.nixlore.dev>
+In-Reply-To: <299382@nixpkgs.nixlore.dev>
+References: <299382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299309#issuecomment-2212595028
-X-GitHub-Login: nicomem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299382
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry if my explanation was not clear, but in your config, you are setting the `log.file_path` to a file in the `/var/lib/authelia` directory whereas the systemd service uses `/var/lib/authelia-<name>` (which in your case would be `authelia-main`).
-
-Try setting `log.file_path` to `/var/lib/authelia-${autheliaInstance}/authelia.log`.
-
-If for some reason you still want/need to use the `/var/lib/authelia` directory, you will probably need to change the service's systemd settings to allow read-write access to it.
+Merged into master as 9acf20faa77cf467fd9a56bc959c0593b551fa5b.

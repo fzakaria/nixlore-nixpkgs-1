@@ -1,23 +1,23 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/by-name: document toplevel argument restrictions
-Date: Mon, 08 Jul 2024 05:31:45 +0000
-Message-ID: <325262.rc1668013650@nixpkgs.nixlore.dev>
-In-Reply-To: <325262.rc1667789690@nixpkgs.nixlore.dev>
-References: <325262@nixpkgs.nixlore.dev> <325262.rc1667789690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blender: update to python3.12, fix build
+Date: Mon, 08 Jul 2024 05:31:53 +0000
+Message-ID: <325292.rc1668013750@nixpkgs.nixlore.dev>
+In-Reply-To: <325292.rc1667893187@nixpkgs.nixlore.dev>
+References: <325292@nixpkgs.nixlore.dev> <325292.rc1667893187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325262#discussion_r1668013650
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325292#discussion_r1668013750
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/README.md b/pkgs/by-name/README.md
-> @@ -76,6 +76,17 @@ and override its value in [`pkgs/top-level/all-packages.nix`](../top-level/all-p
->  }
->  ```
->  
-> +### Toplevel argument restrictions
-> +The list of toplevel arguments should be restricted to packages defined in the
+> diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+> @@ -71,7 +72,7 @@
+>    pkg-config,
+>    potrace,
+>    pugixml,
+> -  python311Packages, # must use instead of python3.pkgs, see https://github.com/NixOS/nixpkgs/issues/211340
+> +  python312Packages, # must use instead of python3.pkgs, see https://github.com/NixOS/nixpkgs/issues/211340
 
-Doesn't have any "non-package args", so don't understand the question.
+Please see the comment right next to it

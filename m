@@ -1,24 +1,31 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia.withPackages: fix for overrides not in a registry
-Date: Mon, 08 Jul 2024 10:37:31 +0000
-Message-ID: <324004.c2213651919@nixpkgs.nixlore.dev>
-In-Reply-To: <324004@nixpkgs.nixlore.dev>
-References: <324004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/glance: init module
+Date: Mon, 08 Jul 2024 10:40:07 +0000
+Message-ID: <323743.rc1668401682@nixpkgs.nixlore.dev>
+In-Reply-To: <323743.rc1667982051@nixpkgs.nixlore.dev>
+References: <323743@nixpkgs.nixlore.dev> <323743.rc1667982051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324004#issuecomment-2213651919
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323743#discussion_r1668401682
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/nixos/modules/services/web-apps/glance.nix b/nixos/modules/services/web-apps/glance.nix
+> @@ -0,0 +1,135 @@
+> [...]
+> +    port = lib.mkOption {
+> +      description = "Glance port to listen on";
+> +      default = 8080;
+> +      type = types.port;
+> +    };
+> +
+> +    settings = mkOption {
+> +      type = settingsFormat.type;
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-324004-to-release-24.05 origin/release-24.05
-cd .worktree/backport-324004-to-release-24.05
-git switch --create backport-324004-to-release-24.05
-git cherry-pick -x 729e2822ffb2628cb7c2f5e4cabed0c70159c62e
-```
+I tried it out with this patch: https://gist.github.com/h7x4/caf28ce4eda95ef3b4aa3bd5f9349d3c
+
+I also edited the default `pages` value (with example) to exist within the submodule, so that it doesn't disappear the moment you set anything within `services.glance.settings`.
+
+Tested with `nix build .#nixosTests.glance` and verified that the options in the nixos manual (`nix build .#htmlDocs.nixosManual.x86_64-linux`) looks sane.

@@ -1,53 +1,45 @@
-From: "Ivan Trubach" <mr.trubach@icloud.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/16] nodejs_22: fix missing /bin/bash in tests
-Date: Mon, 08 Jul 2024 13:58:18 +0000
-Message-ID: <325550.patch.e53072dfe2f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/16] nodejs_22: 22.3.0 -> 22.4.0 (#323982)
+Date: Mon, 08 Jul 2024 13:58:19 +0000
+Message-ID: <325550.patch.05c5ffbbf8bb@nixpkgs.nixlore.dev>
 In-Reply-To: <325550@nixpkgs.nixlore.dev>
 References: <325550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325550/commits/e53072dfe2f84a33ae92497ba489a1e217d39463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325550/commits/05c5ffbbf8bbcc0aa6a4e4943552e8c977e1ebad
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1404cb5c7b9a0278f4e24575fda0e1c24e5ed8be)
+(cherry picked from commit 87327df1061ee068d2a1d1b2d8bd72a68e010cc5)
 ---
- .../web/nodejs/bin-sh-node-run-v22.patch           | 14 ++++++++++++++
- pkgs/development/web/nodejs/v22.nix                |  1 +
- 2 files changed, 15 insertions(+)
- create mode 100644 pkgs/development/web/nodejs/bin-sh-node-run-v22.patch
+ pkgs/development/web/nodejs/v22.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/bin-sh-node-run-v22.patch b/pkgs/development/web/nodejs/bin-sh-node-run-v22.patch
-new file mode 100644
-index 000000000000..3fd142a3e440
---- /dev/null
-+++ b/pkgs/development/web/nodejs/bin-sh-node-run-v22.patch
-@@ -0,0 +1,14 @@
-+Fixes test/parallel/test-node-run.js subtest.
-+
-+Note that this techinically depends on an impurity during build, see
-+also https://github.com/NixOS/nix/issues/6081. Currently stdenv allows
-+/bin/sh as an impure host dependency on Darwin, so we are guaranteed to
-+have it to certain degree, although it is very hacky.
-+
-+--- a/test/fixtures/run-script/node_modules/.bin/positional-args
-++++ b/test/fixtures/run-script/node_modules/.bin/positional-args
-+@@ -1,3 +1,3 @@
-+-#!/bin/bash
-++#!/bin/sh
-+ echo "Arguments: '$@'"
-+ echo "The total number of arguments are: $#"
 diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
-index 0970732d22cd..4bc7c46c15ba 100644
+index 4bc7c46c15ba..a849618e48bb 100644
 --- a/pkgs/development/web/nodejs/v22.nix
 +++ b/pkgs/development/web/nodejs/v22.nix
-@@ -15,6 +15,7 @@ buildNodejs {
+@@ -8,19 +8,13 @@ let
+ in
+ buildNodejs {
+   inherit enableNpm;
+-  version = "22.3.0";
+-  sha256 = "0k0h4s9s2y0ms3g6xhynsqsrkl9hz001dmj6j0gpc5x5vk8mpf5z";
++  version = "22.4.0";
++  sha256 = "sha256-KStDAITy8ykT3H2k6y+8iWklJ3Kp0b/ormxLSpjKOtM=";
+   patches = [
+     ./disable-darwin-v8-system-instrumentation-node19.patch
      ./bypass-darwin-xcrun-node16.patch
      ./node-npm-build-npm-package-logic.patch
      ./use-correct-env-in-tests.patch
-+    ./bin-sh-node-run-v22.patch
-     (fetchpatch2 {
-       # Fixes OpenSSL 3.0.14 compatibility in tests.
-       # See https://github.com/nodejs/node/pull/53373
+     ./bin-sh-node-run-v22.patch
+-    (fetchpatch2 {
+-      # Fixes OpenSSL 3.0.14 compatibility in tests.
+-      # See https://github.com/nodejs/node/pull/53373
+-      url = "https://github.com/nodejs/node/commit/14863e80584e579fd48c55f6373878c821c7ff7e.patch";
+-      hash = "sha256-I7Wjc7DE059a/ZyXAvAqEGvDudPjxQqtkBafckHCFzo=";
+-    })
+   ];
+ }

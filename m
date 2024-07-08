@@ -1,59 +1,66 @@
 From: "euxane" <euxane.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] mercurial: 6.7.4 -> 6.8
-Date: Mon, 08 Jul 2024 18:13:58 +0000
-Message-ID: <325603.patch.0ce32a5a5cc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] mercurial: add setuptools' distutils to test env
+Date: Mon, 08 Jul 2024 18:13:59 +0000
+Message-ID: <325603.patch.47f435dbbf02@nixpkgs.nixlore.dev>
 In-Reply-To: <325603@nixpkgs.nixlore.dev>
 References: <325603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325603/commits/0ce32a5a5cc966d88bf52551c52ac66621176c4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325603/commits/47f435dbbf023caa27bbd5b955d3286fb700c32a
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This release also fixes Rust support with Python 3.12,
-allowing us to re-enable rustSupport for that version of Python.
+The distutils module is required for the test suite to run.
 
-Changelog: https://wiki.mercurial-scm.org/Release6.8
+Upstream issue: https://bz.mercurial-scm.org/show_bug.cgi?id=6887
 ---
- .../version-management/mercurial/default.nix           | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ .../version-management/mercurial/default.nix        | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/version-management/mercurial/default.nix b/pkgs/applications/version-management/mercurial/default.nix
-index 5057e725010e..feb7a77a6af9 100644
+index feb7a77a6af9..7cdacd4c6f4f 100644
 --- a/pkgs/applications/version-management/mercurial/default.nix
 +++ b/pkgs/applications/version-management/mercurial/default.nix
-@@ -1,8 +1,6 @@
- { lib, stdenv, fetchurl, python3Packages, makeWrapper, gettext, installShellFiles
- , re2Support ? true
--# depends on rust-cpython which won't support python312
--# https://github.com/dgrunwald/rust-cpython/commit/e815555629e557be084813045ca1ddebc2f76ef9
--, rustSupport ? (stdenv.hostPlatform.isLinux && python3Packages.pythonOlder "3.12"), cargo, rustPlatform, rustc
-+, rustSupport ? stdenv.hostPlatform.isLinux, cargo, rustPlatform, rustc
- , fullBuild ? false
- , gitSupport ? fullBuild
- , guiSupport ? fullBuild, tk
-@@ -23,11 +21,11 @@ let
+@@ -17,7 +17,7 @@
+ }:
+ 
+ let
+-  inherit (python3Packages) docutils python fb-re2 pygit2 pygments;
++  inherit (python3Packages) docutils python fb-re2 pygit2 pygments setuptools;
  
    self = python3Packages.buildPythonApplication rec {
      pname = "mercurial${lib.optionalString fullBuild "-full"}";
--    version = "6.7.4";
-+    version = "6.8";
+@@ -43,7 +43,7 @@ let
+     propagatedBuildInputs = lib.optional re2Support fb-re2
+       ++ lib.optional gitSupport pygit2
+       ++ lib.optional highlightSupport pygments;
+-    nativeBuildInputs = [ makeWrapper gettext installShellFiles python3Packages.setuptools ]
++    nativeBuildInputs = [ makeWrapper gettext installShellFiles setuptools ]
+       ++ lib.optionals rustSupport [
+            rustPlatform.cargoSetupHook
+            cargo
+@@ -112,6 +112,9 @@ let
+       gnupg
+     ];
  
-     src = fetchurl {
-       url = "https://mercurial-scm.org/release/mercurial-${version}.tar.gz";
--      hash = "sha256-dHCPhzQFwSJy/sEWxt1Shi6O0RwQARx+V19eqBJj6l4=";
-+      hash = "sha256-COTQ5dqK8RMrUea8M1AYCtV63Nk18Je20LwRmiwsChA=";
-     };
++    # https://bz.mercurial-scm.org/show_bug.cgi?id=6887
++    propagatedBuildInputs = [ setuptools ];
++
+     postPatch = ''
+       patchShebangs .
  
-     format = "other";
-@@ -37,7 +35,7 @@ let
-     cargoDeps = if rustSupport then rustPlatform.fetchCargoTarball {
-       inherit src;
-       name = "mercurial-${version}";
--      hash = "sha256-FRa7frX2z9jQGFBXS2TpOUANs0+xwegNETUAQIU0S4o=";
-+      hash = "sha256-mP82UtASD0Fh8ilDDCB6ubY7/MGPoRP6hg6/xRwzwAw=";
-       sourceRoot = "mercurial-${version}/rust";
-     } else null;
-     cargoRoot = if rustSupport then "rust" else null;
+@@ -125,6 +128,12 @@ let
+           --replace '*/hg:' '*/*hg*:' \${/* paths emitted by our wrapped hg look like ..hg-wrapped-wrapped */""}
+           --replace '"$PYTHON" "$BINDIR"/hg' '"$BINDIR"/hg' ${/* 'hg' is a wrapper; don't run using python directly */""}
+       done
++
++      # https://bz.mercurial-scm.org/show_bug.cgi?id=6887
++      # Adding setuptools to the python path is not enough for the distutils
++      # module to be found, so we patch usage directly:
++      substituteInPlace tests/hghave.py \
++        --replace-fail "distutils" "setuptools._distutils"
+     '';
+ 
+     # This runs Mercurial _a lot_ of times.

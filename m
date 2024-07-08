@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Elinvention" <Elinvention@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-deluge-exporter: init at 2.4.0-unstable-2024-06-02
-Date: Mon, 08 Jul 2024 18:09:50 +0000
-Message-ID: <317107.merged.1720462190@nixpkgs.nixlore.dev>
-In-Reply-To: <317107@nixpkgs.nixlore.dev>
-References: <317107@nixpkgs.nixlore.dev>
+Subject: Re: Davis default configuration doesn't typecheck / nginx config can't be disabled
+Date: Mon, 08 Jul 2024 21:38:36 +0000
+Message-ID: <317303.c2215392767@nixpkgs.nixlore.dev>
+In-Reply-To: <317303@nixpkgs.nixlore.dev>
+References: <317303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317107
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317303#issuecomment-2215392767
+X-GitHub-Login: Elinvention
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed24a0baf3944dc0f0d9656608848d5d2c3e0e84.
+I also have another issue that I can't debug, because I can't see davis's logs. Can we get some logging?

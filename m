@@ -1,32 +1,65 @@
-From: "goproslowyo" <68455785+goproslowyo@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Add missing cython dependency
+Subject: [PATCH 1/6] python312Packages.igraph: 0.11.5 -> 0.11.6
 Date: Mon, 08 Jul 2024 21:46:35 +0000
-Message-ID: <325654.patch.204f06e53135@nixpkgs.nixlore.dev>
-In-Reply-To: <325654@nixpkgs.nixlore.dev>
-References: <325654@nixpkgs.nixlore.dev>
+Message-ID: <325655.patch.145d776259e3@nixpkgs.nixlore.dev>
+In-Reply-To: <325655@nixpkgs.nixlore.dev>
+References: <325655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325654/commits/204f06e531357f36bd454897cfcb6a6e3652daaf
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325655/commits/145d776259e3650adcaa3e20756a497d9a554467
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b90a3da8ab33a7fed6c84e339cde118696394856)
----
- pkgs/tools/security/onlykey-agent/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Diff: https://github.com/igraph/python-igraph/compare/refs/tags/0.11.5...0.11.6
 
-diff --git a/pkgs/tools/security/onlykey-agent/default.nix b/pkgs/tools/security/onlykey-agent/default.nix
-index 36a1cb284759..bdbf881396e9 100644
---- a/pkgs/tools/security/onlykey-agent/default.nix
-+++ b/pkgs/tools/security/onlykey-agent/default.nix
-@@ -52,7 +52,7 @@ python3Packages.buildPythonApplication rec {
-     sha256 = "sha256-SbGb7CjcD7cFPvASZtip56B4uxRiFKZBvbsf6sb8fds=";
+Changelog: https://github.com/igraph/python-igraph/blob/refs/tags/0.11.6/CHANGELOG.md
+---
+ .../python-modules/igraph/default.nix           | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/igraph/default.nix b/pkgs/development/python-modules/igraph/default.nix
+index 53bd1e526909..3f13cf77b729 100644
+--- a/pkgs/development/python-modules/igraph/default.nix
++++ b/pkgs/development/python-modules/igraph/default.nix
+@@ -15,7 +15,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "igraph";
+-  version = "0.11.5";
++  version = "0.11.6";
+ 
+   disabled = pythonOlder "3.8";
+ 
+@@ -25,21 +25,24 @@ buildPythonPackage rec {
+     owner = "igraph";
+     repo = "python-igraph";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-nfXCAjTKxtslVk17h60+v/JQusQTmaTRCPvvFG4/OPk=";
++    postFetch = ''
++      # export-subst prevents reproducability
++      rm $out/.git_archival.json
++    '';
++    hash = "sha256-DXYNFSvmKiulMnWL8w5l9lWGtS9Sff/Hn4x538nrvzo=";
    };
  
--  propagatedBuildInputs = with python3Packages; [ lib-agent onlykey-cli setuptools ];
-+  propagatedBuildInputs = with python3Packages; [ lib-agent onlykey-cli setuptools cython ];
+   postPatch = ''
+     rm -r vendor
+   '';
  
-   # move the python library into the sitePackages.
-   postInstall = ''
+-  nativeBuildInputs = [
+-    pkg-config
+-    setuptools
+-  ];
++  nativeBuildInputs = [ pkg-config ];
++
++  build-system = [ setuptools ];
+ 
+   buildInputs = [ igraph ];
+ 
+-  propagatedBuildInputs = [ texttable ];
++  dependencies = [ texttable ];
+ 
+   passthru.optional-dependencies = {
+     cairo = [ cairocffi ];

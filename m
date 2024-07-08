@@ -1,44 +1,45 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/46] python312Packages.lockfile: revert to nose, disable tests on 3.12
-Date: Mon, 08 Jul 2024 23:32:58 +0000
-Message-ID: <325669.patch.b12ff378fe57@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/46] python312Packages.envs: revert to nose, disable tests on 3.12
+Date: Mon, 08 Jul 2024 23:32:59 +0000
+Message-ID: <325669.patch.72a1b22d6831@nixpkgs.nixlore.dev>
 In-Reply-To: <325669@nixpkgs.nixlore.dev>
 References: <325669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325669/commits/b12ff378fe5795032b0f19bfbca0a48817fc0ebf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325669/commits/72a1b22d6831a18d1985ebc4af6081b30b332730
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/lockfile/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/envs/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lockfile/default.nix b/pkgs/development/python-modules/lockfile/default.nix
-index deb05ac31dac..0a0b906e9122 100644
---- a/pkgs/development/python-modules/lockfile/default.nix
-+++ b/pkgs/development/python-modules/lockfile/default.nix
-@@ -4,7 +4,8 @@
+diff --git a/pkgs/development/python-modules/envs/default.nix b/pkgs/development/python-modules/envs/default.nix
+index 3d113a4f2dfd..c64f607795ba 100644
+--- a/pkgs/development/python-modules/envs/default.nix
++++ b/pkgs/development/python-modules/envs/default.nix
+@@ -5,7 +5,7 @@
    fetchPypi,
-   setuptools,
-   pbr,
+   jinja2,
+   mock,
 -  pynose,
 +  nose,
-+  pythonOlder,
- }:
- 
- buildPythonPackage rec {
-@@ -22,7 +23,10 @@ buildPythonPackage rec {
-     setuptools
+   poetry-core,
+   pythonOlder,
+   terminaltables,
+@@ -31,9 +31,12 @@ buildPythonPackage rec {
+     terminaltables
    ];
  
--  nativeCheckInputs = [ pynose ];
-+  # tests rely on nose
++  # test rely on nose
 +  doCheck = pythonOlder "3.12";
 +
-+  nativeCheckInputs = [ nose ];
+   nativeCheckInputs = [
+     mock
+-    pynose
++    nose
+   ];
  
    checkPhase = ''
-     runHook preCheck

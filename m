@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "michaelglass" <michaelglass@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sngrep: 1.8.1 -> 1.8.2
-Date: Mon, 08 Jul 2024 16:22:05 +0000
-Message-ID: <325581.patch.46642aaba263@nixpkgs.nixlore.dev>
-In-Reply-To: <325581@nixpkgs.nixlore.dev>
-References: <325581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mydumper: 0.14.1-1 -> 0.16.9-1
+Date: Mon, 08 Jul 2024 16:22:06 +0000
+Message-ID: <325566.rc1668937461@nixpkgs.nixlore.dev>
+In-Reply-To: <325566@nixpkgs.nixlore.dev>
+References: <325566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325581/commits/46642aaba2634c1b34182da97c9053f33f1ec877
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325566#discussion_r1668937461
+X-GitHub-Login: michaelglass
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/sniffers/sngrep/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/backup/mydumper/default.nix b/pkgs/tools/backup/mydumper/default.nix
+> @@ -1,29 +1,39 @@
+> [...]
+>  
+>    buildInputs = [
+> -    glib pcre
+> -    libmysqlclient libressl
+> -    zlib zstd
+> +    glib
+> +    pcre
+> +    libmysqlclient
 
-diff --git a/pkgs/applications/networking/sniffers/sngrep/default.nix b/pkgs/applications/networking/sniffers/sngrep/default.nix
-index 2c2c47e92efb..f1661582549e 100644
---- a/pkgs/applications/networking/sniffers/sngrep/default.nix
-+++ b/pkgs/applications/networking/sniffers/sngrep/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sngrep";
--  version = "1.8.1";
-+  version = "1.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "irontec";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-EbB5Ok/8RUoNzkgoWIhHTRvlq9Vv2KVx6Hu8ejrLkMc=";
-+    sha256 = "sha256-nvuT//FWJAa6DzmjBsBW9s2p1M+6Zs4cVmpK4dVemnE=";
-   };
- 
-   nativeBuildInputs = [
+💭 this could be configurable so you can swap out mysql instead

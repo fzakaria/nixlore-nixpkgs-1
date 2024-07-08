@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.dosbox-pure: unstable-2024-06-29 -> unstable-2024-07-07
+Subject: [PATCH 1/1] libretro.flycast: unstable-2024-06-23 -> unstable-2024-07-05
 Date: Mon, 08 Jul 2024 09:08:06 +0000
-Message-ID: <325477.patch.95ac7d6782fe@nixpkgs.nixlore.dev>
-In-Reply-To: <325477@nixpkgs.nixlore.dev>
-References: <325477@nixpkgs.nixlore.dev>
+Message-ID: <325478.patch.a79bb6df2b4f@nixpkgs.nixlore.dev>
+In-Reply-To: <325478@nixpkgs.nixlore.dev>
+References: <325478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325477/commits/95ac7d6782fe68a35a8ec29d0ea9ed8a34c0b088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325478/commits/a79bb6df2b4f329661d73253c68629c87d40257f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 4ab69d9f0821..30d479b22571 100644
+index 4ab69d9f0821..08977b57e1eb 100644
 --- a/pkgs/applications/emulators/retroarch/hashes.json
 +++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -246,10 +246,10 @@
+@@ -307,11 +307,11 @@
          "src": {
-             "owner": "schellingb",
-             "repo": "dosbox-pure",
--            "rev": "00e3ed7e361afbab03363e493f5aa643e0bb2577",
--            "hash": "sha256-w57U5W4m8AZFujiY3L2uUFZQ7NsRzMU9NRPUerJk/9A="
-+            "rev": "bcb46c4a8803028d5f64935e80433338464dfc0f",
-+            "hash": "sha256-ce3QcKonKsuGolB2RhKlWYtHI2Et54/ITG27UkWgQn8="
+             "owner": "flyinghead",
+             "repo": "flycast",
+-            "rev": "7d645541f8f8b7f4550eabe9157d8fb82b43c1a7",
+-            "hash": "sha256-/RLh6FO3lk6L1yhTMGLt7sjY/vwlb1y2XxmtgO5+uOk=",
++            "rev": "c6f50fad9d4bb735f02444fddb14f53cfb6bacfc",
++            "hash": "sha256-okcCxM8lyaVAMAVzcuGEWAeQvwh9IqOqFpqQYJ6gReY=",
+             "fetchSubmodules": true
          },
--        "version": "unstable-2024-06-29"
-+        "version": "unstable-2024-07-07"
+-        "version": "unstable-2024-06-23"
++        "version": "unstable-2024-07-05"
      },
-     "easyrpg": {
+     "fmsx": {
          "fetcher": "fetchFromGitHub",

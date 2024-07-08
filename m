@@ -1,17 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doc: lib.composeExtensions reference to overlays
-Date: Mon, 08 Jul 2024 11:08:30 +0000
-Message-ID: <325479.c2213707224@nixpkgs.nixlore.dev>
-In-Reply-To: <325479@nixpkgs.nixlore.dev>
-References: <325479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.codesnap-nvim: 1.4.1 -> 1.5.1
+Date: Mon, 08 Jul 2024 11:09:05 +0000
+Message-ID: <325481.merged.1720436945@nixpkgs.nixlore.dev>
+In-Reply-To: <325481@nixpkgs.nixlore.dev>
+References: <325481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325479#issuecomment-2213707224
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325481
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Btw much respect for opening this.
-I aimed to keep my feedback minimal, but the documentation needed significant improvements also prior to your change and I couldn't find a suitable 'incremental' stopping point.
-I hope you don't mind, and on the flip side, it will be much better.
+Merged into master as 5f736f2ef1a98b48613910290e95c618589a1ca7.

@@ -1,51 +1,68 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/jitsi-meet: prefer 'serviceConfig' over 'chmod'/'chown'
-Date: Mon, 08 Jul 2024 20:11:36 +0000
-Message-ID: <325637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/jitsi-meet: prefer 'serviceConfig' over 'chmod'/'chown'
+Date: Mon, 08 Jul 2024 20:11:37 +0000
+Message-ID: <325637.patch.16eb9ced4ec5@nixpkgs.nixlore.dev>
+In-Reply-To: <325637@nixpkgs.nixlore.dev>
+References: <325637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325637/commits/16eb9ced4ec536e4afc681cd7a53db958e76d775
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-part of #121293
-
-tested by: `nix-build nixos/tests/jitsi-meet.nix`
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/web-apps/jitsi-meet.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325637
-base-commit: 831d77dc100eea36ce187a4ff1a4cff89a0f794b
+diff --git a/nixos/modules/services/web-apps/jitsi-meet.nix b/nixos/modules/services/web-apps/jitsi-meet.nix
+index 247b65c78663..39aa7379c0ed 100644
+--- a/nixos/modules/services/web-apps/jitsi-meet.nix
++++ b/nixos/modules/services/web-apps/jitsi-meet.nix
+@@ -398,30 +398,29 @@ in
+       before = [ "jicofo.service" "jitsi-videobridge2.service" ] ++ (optional cfg.prosody.enable "prosody.service") ++ (optional cfg.jigasi.enable "jigasi.service");
+       serviceConfig = {
+         Type = "oneshot";
++        UMask = "027";
++        User = "root";
++        Group = "jitsi-meet";
++        WorkingDirectory = "/var/lib/jitsi-meet";
+       };
+ 
+       script = let
+         secrets = [ "jicofo-component-secret" "jicofo-user-secret" "jibri-auth-secret" "jibri-recorder-secret" ] ++ (optionals cfg.jigasi.enable [ "jigasi-user-secret" "jigasi-component-secret" ]) ++ (optional (cfg.videobridge.passwordFile == null) "videobridge-secret");
+       in
+       ''
+-        cd /var/lib/jitsi-meet
+         ${concatMapStringsSep "\n" (s: ''
+           if [ ! -f ${s} ]; then
+             tr -dc a-zA-Z0-9 </dev/urandom | head -c 64 > ${s}
+-            chown root:jitsi-meet ${s}
+-            chmod 640 ${s}
+           fi
+         '') secrets}
+ 
+         # for easy access in prosody
+         echo "JICOFO_COMPONENT_SECRET=$(cat jicofo-component-secret)" > secrets-env
+         echo "JIGASI_COMPONENT_SECRET=$(cat jigasi-component-secret)" >> secrets-env
+-        chown root:jitsi-meet secrets-env
+-        chmod 640 secrets-env
+       ''
+       + optionalString cfg.prosody.enable ''
+         # generate self-signed certificates
+-        if [ ! -f /var/lib/jitsi-meet.crt ]; then
++        if [ ! -f /var/lib/jitsi-meet/jitsi-meet.crt ]; then
+           ${getBin pkgs.openssl}/bin/openssl req \
+             -x509 \
+             -newkey rsa:4096 \
+@@ -430,8 +429,7 @@ in
+             -days 36500 \
+             -nodes \
+             -subj '/CN=${cfg.hostName}/CN=auth.${cfg.hostName}'
+-          chmod 640 /var/lib/jitsi-meet/jitsi-meet.{crt,key}
+-          chown root:jitsi-meet /var/lib/jitsi-meet/jitsi-meet.{crt,key}
++          chmod 640 /var/lib/jitsi-meet/jitsi-meet.key
+         fi
+       '';
+     };

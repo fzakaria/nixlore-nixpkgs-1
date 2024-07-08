@@ -1,50 +1,23 @@
-From: "wskeele" <wskeele@users.noreply.github.com>
+From: "yash-garg" <yash-garg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: duplicity: Could not initialize backend: No module named 'invoke'
-Date: Mon, 08 Jul 2024 14:01:33 +0000
-Message-ID: <325551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnomeExtensions: auto-update, fix the patches
+Date: Mon, 08 Jul 2024 14:02:02 +0000
+Message-ID: <325257.c2214164821@nixpkgs.nixlore.dev>
+In-Reply-To: <325257@nixpkgs.nixlore.dev>
+References: <325257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325551
-X-GitHub-Login: wskeele
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325257#issuecomment-2214164821
+X-GitHub-Login: yash-garg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Duplicity service fails due to missing module
+> Hey, this is pretty cool, but the creator of the original Extension said [he'd prefer if we didn't package his Extension](https://github.com/domferr/tilingshell/issues/68#issuecomment-2212487614)
+> 
+> Btw: How did you manage to package it? I tried to understand how, but the readme.md isn't exactly a detailed how-to guide
+> 
+> How do I run buildGnomeExtension.nix and how do I "feed the correct arguments into it"?
 
-### Steps To Reproduce
-Enable duplicity with "services.duplicity.enable = true"
+@Neon-44 The data is being mapped from the `extensions.json` file below, it builds all the extensions provided a valid json accordingly.
 
-### Expected behavior
-Duplicity backups running
-
-### Screenshots
-From journalctl:
-```
-duplicity-start[1616592]: + /nix/store/srikxkvmhpy1qa5r02w8jbh993br8yb3-duplicity-2.2.3/bin/duplicity cleanup scp://<redacted> --force --archive-dir /var/lib/duplicity
-duplicity-start[1616600]: BackendException: Could not initialize backend: No module named 'invoke'
-```
-### Additional context
-About to submit a PR for this which just adds the invoke python module and seems to solve the issue
-
-### Notify maintainers
-@corngood
-
-### Metadata
-```bash
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.33, NixOS, 24.11 (Vicuna), 24.11.20240616.b60ebf5`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - nixpkgs: `/nix/store/5w7nhyvrgsa81h0kyifmbl6j97hvlzh5-source`
-```
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/325551
+https://github.com/NixOS/nixpkgs/blob/cfa2c8198e11a7d3a773a4863ae6fb8d8e8a2cd4/pkgs/desktops/gnome/extensions/default.nix#L6-L30

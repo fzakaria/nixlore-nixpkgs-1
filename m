@@ -1,20 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "GrumpyMeow" <GrumpyMeow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] djlint: fix
-Date: Mon, 08 Jul 2024 21:45:15 +0000
-Message-ID: <325651.c2215402071@nixpkgs.nixlore.dev>
-In-Reply-To: <325651@nixpkgs.nixlore.dev>
-References: <325651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_22: 22.4.0 -> 22.4.1
+Date: Mon, 08 Jul 2024 21:45:32 +0000
+Message-ID: <325621.r2164495374@nixpkgs.nixlore.dev>
+In-Reply-To: <325621@nixpkgs.nixlore.dev>
+References: <325621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325651#issuecomment-2215402071
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325621#pullrequestreview-2164495374
+X-GitHub-Login: GrumpyMeow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325651` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Looks fine to me..
 
-- djlint
-- djlint.dist
+Reviewed-by: GrumpyMeow <GrumpyMeow@users.noreply.github.com>

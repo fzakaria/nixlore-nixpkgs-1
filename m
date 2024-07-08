@@ -1,10 +1,12 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.django-timezone-field: 5.1 -> 7.0
-Date: Mon, 08 Jul 2024 18:21:33 +0000
-Message-ID: <325608@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.django-timezone-field: 5.1 -> 7.0
+Date: Mon, 08 Jul 2024 18:21:34 +0000
+Message-ID: <325608.patch.d0ae2b83ae6a@nixpkgs.nixlore.dev>
+In-Reply-To: <325608@nixpkgs.nixlore.dev>
+References: <325608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325608/commits/d0ae2b83ae6aa86c1288cad0cd4279616d433cc1
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,82 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/mfogel/django-timezone-field/blob/main/README.md#changelog
 
-Needed for https://github.com/NixOS/nixpkgs/pull/325541
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-Authored-By: Martin Weinelt <hexa@darmstadt.ccc.de>
 ---
+ .../django-timezone-field/default.nix         | 43 ++++++++-----------
+ 1 file changed, 19 insertions(+), 24 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325608
-base-commit: 9984f09bb1b658a282dda02ff160cf8ae90c8c9d
+diff --git a/pkgs/development/python-modules/django-timezone-field/default.nix b/pkgs/development/python-modules/django-timezone-field/default.nix
+index c111c4aff6d4..e53b0da04c4a 100644
+--- a/pkgs/development/python-modules/django-timezone-field/default.nix
++++ b/pkgs/development/python-modules/django-timezone-field/default.nix
+@@ -6,50 +6,45 @@
+   poetry-core,
+   django,
+   djangorestframework,
+-  pytz,
+-  pytest,
++  pytestCheckHook,
++  pytest-django,
+   pytest-lazy-fixture,
+-  python,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "django-timezone-field";
+-  version = "5.1";
+-  disabled = pythonOlder "3.5";
+-  format = "pyproject";
++  version = "7.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "mfogel";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-FAYO8OEE/h4rsbC4Oc57ylWV7TqQ6DOd6/2M+mb/AsM=";
++    hash = "sha256-q06TuYkBA4z6tJdT3an6Z8o1i/o85XbYa1JYZBHC8lI=";
+   };
+ 
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
+ 
+-  propagatedBuildInputs = [
+-    django
+-    djangorestframework
+-    pytz
+-  ];
++  dependencies = [ django ];
+ 
+-  pythonImportsCheck = [ "timezone_field" ];
+-
+-  # Uses pytest.lazy_fixture directly which is broken in pytest-lazy-fixture
+-  # https://github.com/TvoroG/pytest-lazy-fixture/issues/22
+-  doCheck = false;
++  pythonImportsCheck = [
++    # Requested setting USE_DEPRECATED_PYTZ, but settings are not configured.
++    #"timezone_field"
++  ];
+ 
+-  DJANGO_SETTINGS_MODULE = "tests.settings";
++  preCheck = ''
++    export DJANGO_SETTINGS_MODULE=tests.settings
++  '';
+ 
+   nativeCheckInputs = [
+-    pytest
++    djangorestframework
++    pytestCheckHook
++    pytest-django
+     pytest-lazy-fixture
+   ];
+ 
+-  checkPhase = ''
+-    ${python.interpreter} -m django test
+-  '';
+-
+   meta = with lib; {
+     description = "Django app providing database, form and serializer fields for pytz timezone objects";
+     homepage = "https://github.com/mfogel/django-timezone-field";

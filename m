@@ -1,17 +1,29 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] edk2: fix hash
-Date: Mon, 08 Jul 2024 00:59:28 +0000
-Message-ID: <325267.r2162006977@nixpkgs.nixlore.dev>
-In-Reply-To: <325267@nixpkgs.nixlore.dev>
-References: <325267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.jupysql: init at 0.10.11
+Date: Mon, 08 Jul 2024 00:59:37 +0000
+Message-ID: <325279.rc1667826534@nixpkgs.nixlore.dev>
+In-Reply-To: <325279.patch.8e0ac093067e@nixpkgs.nixlore.dev>
+References: <325279@nixpkgs.nixlore.dev> <325279.patch.8e0ac093067e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325267#pullrequestreview-2162006977
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325279#discussion_r1667826534
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/ploomber-extension/default.nix b/pkgs/development/python-modules/ploomber-extension/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    hatchling
+> +    hatch-jupyter-builder
+> +    hatch-nodejs-version
+> +    jupyterlab
+> +  ];
+> +
+> +  propagatedBuildInputs = [
 
-Changing review as this does not properly devendor OpenSSL for edk2.mkDerivation which is a requirement.
+```suggestion
+  dependencies = [
+```

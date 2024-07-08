@@ -1,38 +1,98 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] hexchat: removed nested with
-Date: Mon, 08 Jul 2024 21:20:20 +0000
-Message-ID: <325649.patch.f486e27db303@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] hexchat: order by alphabet
+Date: Mon, 08 Jul 2024 21:20:21 +0000
+Message-ID: <325649.patch.9f06069d5d88@nixpkgs.nixlore.dev>
 In-Reply-To: <325649@nixpkgs.nixlore.dev>
 References: <325649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325649/commits/f486e27db303bb3325114c2e86f9f492982832f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325649/commits/9f06069d5d884ae21cc86532d8a618175dcecb9b
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/irc/hexchat/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../networking/irc/hexchat/default.nix        | 48 +++++++++----------
+ 1 file changed, 24 insertions(+), 24 deletions(-)
 
 diff --git a/pkgs/applications/networking/irc/hexchat/default.nix b/pkgs/applications/networking/irc/hexchat/default.nix
-index 829f5285f6ad..841ee77e0224 100644
+index 841ee77e0224..67e8ed2b01b1 100644
 --- a/pkgs/applications/networking/irc/hexchat/default.nix
 +++ b/pkgs/applications/networking/irc/hexchat/default.nix
-@@ -80,11 +80,11 @@ stdenv.mkDerivation rec {
-     wrapProgram $out/bin/hexchat --prefix PYTHONPATH : "$PYTHONPATH"
-   '';
+@@ -1,24 +1,24 @@
+ {
+-  lib,
+-  stdenv,
++  dbus-glib,
++  desktop-file-utils,
++  enchant2,
+   fetchFromGitHub,
+-  pkg-config,
+   gtk2,
+-  lua,
+-  perl,
+-  python3Packages,
+-  pciutils,
+-  dbus-glib,
++  isocodes,
++  lib,
+   libcanberra-gtk2,
+-  libproxy,
+-  enchant2,
+   libnotify,
+-  openssl,
+-  isocodes,
+-  desktop-file-utils,
++  libproxy,
++  lua,
++  makeWrapper,
+   meson,
+   ninja,
+-  makeWrapper,
++  openssl,
++  pciutils,
++  perl,
++  pkg-config,
++  python3Packages,
++  stdenv,
+ }:
  
--  meta = with lib; {
-+  meta = {
-     description = "Popular and easy to use graphical IRC (chat) client";
-     homepage = "https://hexchat.github.io/";
--    license = licenses.gpl2;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ romildo ];
-+    license = lib.licenses.gpl2;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ romildo ];
+ stdenv.mkDerivation rec {
+@@ -33,26 +33,26 @@ stdenv.mkDerivation rec {
    };
- }
+ 
+   nativeBuildInputs = [
++    makeWrapper
+     meson
+     ninja
+     pkg-config
+-    makeWrapper
+   ];
+ 
+   buildInputs = [
+-    gtk2
+-    lua
+-    perl
+-    python3Packages.python
+-    python3Packages.cffi
+-    pciutils
+     dbus-glib
++    desktop-file-utils
++    gtk2
++    isocodes
+     libcanberra-gtk2
+-    libproxy
+     libnotify
++    libproxy
++    lua
+     openssl
+-    desktop-file-utils
+-    isocodes
++    pciutils
++    perl
++    python3Packages.cffi
++    python3Packages.python
+     python3Packages.setuptools
+   ];
+ 

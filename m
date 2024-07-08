@@ -1,19 +1,17 @@
-From: "rbreslow" <rbreslow@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dcm2niix: 1.0.20230411 -> 1.0.20240202
-Date: Mon, 08 Jul 2024 03:20:17 +0000
-Message-ID: <324595.c2212911379@nixpkgs.nixlore.dev>
-In-Reply-To: <324595@nixpkgs.nixlore.dev>
-References: <324595@nixpkgs.nixlore.dev>
+Subject: Re: The Mathemagix compiler and interpreter throw errors
+Date: Mon, 08 Jul 2024 04:11:55 +0000
+Message-ID: <324970.c2212989003@nixpkgs.nixlore.dev>
+In-Reply-To: <324970@nixpkgs.nixlore.dev>
+References: <324970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324595#issuecomment-2212911379
-X-GitHub-Login: rbreslow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324970#issuecomment-2212989003
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, upstream doesn't use cloudflare/zlib, they still use ningfei/zlib: https://github.com/rordenlab/dcm2niix/blob/aea081a97ba8c119e2ea1bdf49924a0088ec43fa/SuperBuild/External-CLOUDFLARE-ZLIB.cmake#L4
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Also, I don't see any example of `DZLIB_IMPLEMENTATION=System` in their repository https://github.com/search?q=repo%3Arordenlab%2Fdcm2niix%20DZLIB_IMPLEMENTATION&type=code so hesitant to add that here.
-
-Consider splitting the version upgrade into a separate PR so we can get that through quickly. Then we can look into the build system changes you're proposing in a separate PR.
+https://discourse.nixos.org/t/compiler-and-interpreter-in-mathemagix-nixpkg-throw-errors-when-run/48642/1

@@ -1,22 +1,17 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "NoelGisler" <NoelGisler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: pin python311
-Date: Mon, 08 Jul 2024 16:19:43 +0000
-Message-ID: <325207.c2214585386@nixpkgs.nixlore.dev>
-In-Reply-To: <325207@nixpkgs.nixlore.dev>
-References: <325207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnomeExtensions: auto-update, fix the patches
+Date: Mon, 08 Jul 2024 16:25:32 +0000
+Message-ID: <325257.c2214604684@nixpkgs.nixlore.dev>
+In-Reply-To: <325257@nixpkgs.nixlore.dev>
+References: <325257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325207#issuecomment-2214585386
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325257#issuecomment-2214604684
+X-GitHub-Login: NoelGisler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This hasn't made it to `nixos-unstable` or `nixpkgs-unstable` yet -- you can watch the progress of this PR to various channels [here](https://nixpk.gs/pr-tracker.html?pr=325207).
+wait, but the readme said that File was generated automatically and I wasn't supposed to touch that?
 
-In the meantime, you could override the python version with something like
-```
-pkgs.awscli2.override {
-  python3 = pkgs.python311;
-};
-```
+Whatever, got it. Will do that next time, thanks :)

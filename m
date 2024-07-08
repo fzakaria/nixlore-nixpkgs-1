@@ -1,38 +1,23 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] youtube-dl: mark as vulnerable
-Date: Mon, 08 Jul 2024 10:45:37 +0000
-Message-ID: <325506.patch.e02f6f1dd3f6@nixpkgs.nixlore.dev>
-In-Reply-To: <325506@nixpkgs.nixlore.dev>
-References: <325506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.05] Julia 1.10 fixes
+Date: Mon, 08 Jul 2024 10:46:33 +0000
+Message-ID: <325503.r2162940980@nixpkgs.nixlore.dev>
+In-Reply-To: <325503@nixpkgs.nixlore.dev>
+References: <325503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325506/commits/e02f6f1dd3f67af513493bea1a41941f09c2c0c5
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325503#pullrequestreview-2162940980
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-YouTube-dl has beeun maintained since late 2021, and given the security
-issues we've seen with yt-dlp¹ it prudent to make sure nixpkgs moves
-away from it.
+Approved.
 
-[1] https://github.com/yt-dlp/yt-dlp/security
+I opened this due to a request on #324654.
 
-(cherry picked from commit 9f82aef9b451e6ca6488a332ed407b98caf38129)
----
- pkgs/tools/misc/youtube-dl/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Hopefully this is valid to backport. Technically it might not be fully backwards-compatible, because it contains a bump of the Julia packages registry, which could conceivably cause some package that worked before to fail after this change. However, I run tests on these updates and we're currently above 99% pass rate for the top 1000 most popular packages, so I think such breakage, if it exists, will be minimal. I believe backporting this fixes more packages than it could possibly break (such as the package causing #324654).
 
-diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
-index 77a6eceb8a2f..5f2becdadaff 100644
---- a/pkgs/tools/misc/youtube-dl/default.nix
-+++ b/pkgs/tools/misc/youtube-dl/default.nix
-@@ -92,5 +92,8 @@ buildPythonPackage rec {
-     maintainers = with maintainers; [ bluescreen303 fpletz ];
-     platforms = with platforms; linux ++ darwin;
-     mainProgram = "youtube-dl";
-+    knownVulnerabilities = [
-+      "youtube-dl is unmaintained, migrate to yt-dlp, if possible"
-+    ];
-   };
- }
+This caveat only applies to commit [1c66ca5](https://github.com/NixOS/nixpkgs/pull/325503/commits/1c66ca59c9320a1b01e7e033408545573270f7f2); the other two are unambiguously good/neutral to backport.
+
+Reviewed-by: thomasjm <thomasjm@users.noreply.github.com>

@@ -1,19 +1,22 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatd: init at 1.1.2
-Date: Mon, 08 Jul 2024 16:19:21 +0000
-Message-ID: <325099.c2214584550@nixpkgs.nixlore.dev>
-In-Reply-To: <325099@nixpkgs.nixlore.dev>
-References: <325099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: pin python311
+Date: Mon, 08 Jul 2024 16:19:43 +0000
+Message-ID: <325207.c2214585386@nixpkgs.nixlore.dev>
+In-Reply-To: <325207@nixpkgs.nixlore.dev>
+References: <325207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325099#issuecomment-2214584550
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325207#issuecomment-2214585386
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git commit is missing release:
+This hasn't made it to `nixos-unstable` or `nixpkgs-unstable` yet -- you can watch the progress of this PR to various channels [here](https://nixpk.gs/pr-tracker.html?pr=325207).
 
-> Release: https://github.com/BruceMacD/chatd/releases/tag/v1.1.2
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions
+In the meantime, you could override the python version with something like
+```
+pkgs.awscli2.override {
+  python3 = pkgs.python311;
+};
+```

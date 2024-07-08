@@ -1,112 +1,235 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] python3Packages.translation-finder: init at 2.16
-Date: Mon, 08 Jul 2024 13:08:29 +0000
-Message-ID: <325541.patch.1bcf1661fc37@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] weblate: init at 5.6.2
+Date: Mon, 08 Jul 2024 13:08:30 +0000
+Message-ID: <325541.patch.bdc0e7deaa69@nixpkgs.nixlore.dev>
 In-Reply-To: <325541@nixpkgs.nixlore.dev>
 References: <325541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325541/commits/1bcf1661fc3754c073412b71a80c3bde04df02c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325541/commits/bdc0e7deaa6952f88041578fd2abe2dd5ccc4708
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../translation-finder/default.nix            | 40 +++++++++++++++++++
- .../translation-finder/fix_tests.patch        | 25 ++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 67 insertions(+)
- create mode 100644 pkgs/development/python-modules/translation-finder/default.nix
- create mode 100644 pkgs/development/python-modules/translation-finder/fix_tests.patch
+ pkgs/by-name/we/weblate/cache.lock.patch |  22 +++
+ pkgs/by-name/we/weblate/package.nix      | 180 +++++++++++++++++++++++
+ 2 files changed, 202 insertions(+)
+ create mode 100644 pkgs/by-name/we/weblate/cache.lock.patch
+ create mode 100644 pkgs/by-name/we/weblate/package.nix
 
-diff --git a/pkgs/development/python-modules/translation-finder/default.nix b/pkgs/development/python-modules/translation-finder/default.nix
+diff --git a/pkgs/by-name/we/weblate/cache.lock.patch b/pkgs/by-name/we/weblate/cache.lock.patch
 new file mode 100644
-index 000000000000..c31c76413646
+index 000000000000..dc5c50cdf77e
 --- /dev/null
-+++ b/pkgs/development/python-modules/translation-finder/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/by-name/we/weblate/cache.lock.patch
+@@ -0,0 +1,22 @@
++diff --git a/weblate/utils/lock.py b/weblate/utils/lock.py
++index 53c1486bc9..a0a5fc5a74 100644
++--- a/weblate/utils/lock.py
+++++ b/weblate/utils/lock.py
++@@ -43,8 +43,6 @@ class WeblateLock:
++             self._name = self._format_template(cache_template)
++             self._lock = cache.lock(
++                 key=self._name,
++-                expire=3600,
++-                auto_renewal=True,
++             )
++             self._enter_implementation = self._enter_redis
++         else:
++@@ -62,7 +60,7 @@ class WeblateLock:
++ 
++     def _enter_redis(self):
++         try:
++-            lock_result = self._lock.acquire(timeout=self._timeout)
+++            lock_result = self._lock.acquire()
++         except AlreadyAcquired:
++             return
++ 
+diff --git a/pkgs/by-name/we/weblate/package.nix b/pkgs/by-name/we/weblate/package.nix
+new file mode 100644
+index 000000000000..3b499ce31ada
+--- /dev/null
++++ b/pkgs/by-name/we/weblate/package.nix
+@@ -0,0 +1,180 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  charset-normalizer,
-+  ruamel-yaml,
-+  weblate-language-data,
-+  pytestCheckHook,
++  python3,
++  fetchFromGitHub,
++  pango,
++  harfbuzz,
++  librsvg,
++  gdk-pixbuf,
++  glib,
++  borgbackup,
++  writeText,
++  nixosTests,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "translation-finder";
-+  version = "2.16";
-+
-+  src = fetchPypi {
-+    pname = "translation-finder";
-+    inherit version;
-+    hash = "sha256-a1C+j4Zo0DJ9BWDn5Zsu4zAftcUixfPktAWdqiFJpiU=";
++let
++  python = python3.override {
++    packageOverrides = final: prev: {
++      django = prev.django_5.overridePythonAttrs (old: {
++        dependencies = old.dependencies ++ prev.django_5.optional-dependencies.argon2;
++      });
++      sentry-sdk = prev.sentry-sdk_2;
++      djangorestframework = prev.djangorestframework.overridePythonAttrs (old: {
++        # https://github.com/encode/django-rest-framework/discussions/9342
++        disabledTests = (old.disabledTests or [ ]) ++ [ "test_invalid_inputs" ];
++      });
++      celery = prev.celery.overridePythonAttrs (old: {
++        dependencies = old.dependencies ++ prev.celery.optional-dependencies.redis;
++      });
++      python-redis-lock = prev.python-redis-lock.overridePythonAttrs (old: {
++        dependencies = old.dependencies ++ prev.python-redis-lock.optional-dependencies.django;
++      });
++    };
 +  };
++in
++python.pkgs.buildPythonApplication rec {
++  pname = "weblate";
++  version = "5.6.2";
 +
-+  patches = [ ./fix_tests.patch ];
++  pyproject = true;
 +
-+  dependencies = [
-+    charset-normalizer
-+    ruamel-yaml
-+    weblate-language-data
++  outputs = [
++    "out"
++    "static"
 +  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "translation_finder" ];
-+
-+  meta = with lib; {
-+    description = "Translation file finder for Weblate";
-+    homepage = "https://github.com/WeblateOrg/translation-finder";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ erictapen ];
++  src = fetchFromGitHub {
++    owner = "WeblateOrg";
++    repo = "weblate";
++    rev = "weblate-${version}";
++    sha256 = "sha256-t/hnigsKjdWCkUd8acNWhYVFmZ7oGn74+12347MkFgM=";
 +  };
 +
-+}
-diff --git a/pkgs/development/python-modules/translation-finder/fix_tests.patch b/pkgs/development/python-modules/translation-finder/fix_tests.patch
-new file mode 100644
-index 000000000000..caf748a77130
---- /dev/null
-+++ b/pkgs/development/python-modules/translation-finder/fix_tests.patch
-@@ -0,0 +1,25 @@
-+diff --git a/translation_finder/test_api.py b/translation_finder/test_api.py
-+index c3b020c..9be070d 100644
-+--- a/translation_finder/test_api.py
-++++ b/translation_finder/test_api.py
-+@@ -173,6 +173,7 @@ class APITest(DiscoveryTestCase):
-+                     "filemask": "json/gotext-*.json",
-+                     "template": "json/gotext-en.json",
-+                 },
-++                {'filemask': 'linked/*.po', 'new_base': 'linked/messages.pot', 'file_format': 'po'},
-+             ],
-+         )
-+ 
-+diff --git a/translation_finder/test_discovery.py b/translation_finder/test_discovery.py
-+index 1a0ca40..14caa4f 100644
-+--- a/translation_finder/test_discovery.py
-++++ b/translation_finder/test_discovery.py
-+@@ -945,6 +945,9 @@ class JSONDiscoveryTest(DiscoveryTestCase):
-+                     "file_format": "json-nested",
-+                     "template": "src/app/[locale]/_translations/en.json",
-+                 },
-++                {'filemask': '*/app/[locale]/_translations/cs.json', 'file_format': 'json-nested'},
-++                {'filemask': '*/app/[locale]/_translations/de.json', 'file_format': 'json-nested'},
-++                {'filemask': '*/app/[locale]/_translations/en.json', 'file_format': 'json-nested'}
-+             ],
-+         )
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2bcb79d40939..a39e4ef742a6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15807,6 +15807,8 @@ self: super: with self; {
- 
-   translate-toolkit = callPackage ../development/python-modules/translate-toolkit { };
- 
-+  translation-finder = callPackage ../development/python-modules/translation-finder { };
++  patches = [
++    # FIXME This shouldn't be necessary and probably has to do with some dependency mismatch.
++    ./cache.lock.patch
++  ];
 +
-   trackpy = callPackage ../development/python-modules/trackpy { };
- 
-   trafilatura = callPackage ../development/python-modules/trafilatura { };
++  # Relax dependency constraints
++  # mistletoe: https://github.com/WeblateOrg/weblate/commit/50df46a25dda2b7b39de86d4c65ecd7a685f62e6
++  # borgbackup: https://github.com/WeblateOrg/weblate/commit/355c81c977c59948535a98a35a5c05d7e6909703
++  # django-crispy-forms: https://github.com/WeblateOrg/weblate/commit/7b341c523ed9b3b41ecfbc5c92dd6156992e4f32
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace '"mistletoe>=1.3.0,<1.4"' '"mistletoe>=1.3.0,<1.5"' \
++      --replace '"borgbackup>=1.2.5,<1.3"' '"borgbackup>=1.2.5,<1.5"' \
++      --replace '"django-crispy-forms>=2.1,<2.3"' '"django-crispy-forms>=2.1,<2.4"'
++  '';
++
++  build-system = with python.pkgs; [ setuptools ];
++
++  # Build static files into a separate output
++  postBuild =
++    let
++      staticSettings = writeText "static_settings.py" ''
++        STATIC_ROOT = os.environ["static"] + "/static"
++        COMPRESS_ENABLED = True
++        COMPRESS_OFFLINE = True
++        COMPRESS_ROOT = os.environ["static"] + "/compressor-cache"
++        # So we don't need postgres dependencies
++        DATABASES = {}
++      '';
++    in
++    ''
++      mkdir $static
++      cat weblate/settings_example.py ${staticSettings} > weblate/settings_static.py
++      export DJANGO_SETTINGS_MODULE="weblate.settings_static"
++      ${python.pythonOnBuildForHost.interpreter} manage.py collectstatic --no-input
++      ${python.pythonOnBuildForHost.interpreter} manage.py compress
++    '';
++
++  dependencies = with python.pkgs; [
++    aeidon
++    ahocorasick-rs
++    borgbackup
++    celery
++    certifi
++    charset-normalizer
++    django-crispy-bootstrap3
++    cryptography
++    cssselect
++    cython
++    diff-match-patch
++    django-appconf
++    django-celery-beat
++    django-compressor
++    django-cors-headers
++    django-crispy-forms
++    django-filter
++    django-redis
++    django
++    djangorestframework
++    filelock
++    fluent-syntax
++    gitpython
++    hiredis
++    html2text
++    iniparse
++    jsonschema
++    lxml
++    misaka
++    mistletoe
++    nh3
++    openpyxl
++    packaging
++    phply
++    pillow
++    pycairo
++    pygments
++    pygobject3
++    pyicumessageformat
++    pyparsing
++    python-dateutil
++    python-redis-lock
++    rapidfuzz
++    redis
++    requests
++    ruamel-yaml
++    sentry-sdk
++    siphashc
++    social-auth-app-django
++    social-auth-core
++    tesserocr
++    translate-toolkit
++    translation-finder
++    user-agents
++    weblate-language-data
++    weblate-schemas
++  ];
++
++  optional-dependencies = {
++    postgres = with python.pkgs; [ psycopg ];
++  };
++
++  # We don't just use wrapGAppsNoGuiHook because we need to expose GI_TYPELIB_PATH
++  GI_TYPELIB_PATH = lib.makeSearchPathOutput "out" "lib/girepository-1.0" [
++    pango
++    harfbuzz
++    librsvg
++    gdk-pixbuf
++    glib
++  ];
++  makeWrapperArgs = [ "--set GI_TYPELIB_PATH \"$GI_TYPELIB_PATH\"" ];
++
++  passthru = {
++    inherit python;
++    # We need to expose this so weblate can work outside of calling its bin output
++    inherit GI_TYPELIB_PATH;
++    tests = {
++      inherit (nixosTests) weblate;
++    };
++  };
++
++  meta = with lib; {
++    description = "Web based translation tool with tight version control integration";
++    homepage = "https://weblate.org/";
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ erictapen ];
++  };
++}

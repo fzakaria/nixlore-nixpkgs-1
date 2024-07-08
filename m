@@ -1,17 +1,27 @@
-From: "diegs" <diegs@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite-cli: 1.3.9 -> 1.3.10
-Date: Mon, 08 Jul 2024 17:35:22 +0000
-Message-ID: <325426.r2163969444@nixpkgs.nixlore.dev>
-In-Reply-To: <325426@nixpkgs.nixlore.dev>
-References: <325426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] weblate: init at 5.6.2, add module
+Date: Mon, 08 Jul 2024 17:36:57 +0000
+Message-ID: <325541.rc1669033361@nixpkgs.nixlore.dev>
+In-Reply-To: <325541.rc1668790353@nixpkgs.nixlore.dev>
+References: <325541@nixpkgs.nixlore.dev> <325541.rc1668790353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325426#pullrequestreview-2163969444
-X-GitHub-Login: diegs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325541#discussion_r1669033361
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/python-fluent/fluent-syntax.nix b/pkgs/development/python-modules/python-fluent/fluent-syntax.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    rev = tag;
+> +    hash = "sha256-nULngwBG/ebICRDi6HMHBdT+r/oq6tbDL7C1iMZpMsA=";
+> +  };
+> +in
+> +buildPythonPackage {
+> +  pname = "fluent-syntax";
+> +  inherit version;
+> +  format = "setuptools";
 
-Reviewed-by: diegs <diegs@users.noreply.github.com>
+Interesting, I'll update my PR in some time.

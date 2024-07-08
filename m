@@ -1,23 +1,29 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsx2: 1.7.5779 -> 1.7.5919
-Date: Mon, 08 Jul 2024 15:37:28 +0000
-Message-ID: <324113.rc1668871351@nixpkgs.nixlore.dev>
-In-Reply-To: <324113.rc1667382850@nixpkgs.nixlore.dev>
-References: <324113@nixpkgs.nixlore.dev> <324113.rc1667382850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] immich: init at 1.115.0; nixos/immich: init module
+Date: Mon, 08 Jul 2024 17:17:34 +0000
+Message-ID: <324127.rc1669009858@nixpkgs.nixlore.dev>
+In-Reply-To: <324127.patch.cedcd9f4f02c@nixpkgs.nixlore.dev>
+References: <324127@nixpkgs.nixlore.dev> <324127.patch.cedcd9f4f02c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324113#discussion_r1668871351
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#discussion_r1669009858
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pc/pcsx2/linux.nix b/pkgs/by-name/pc/pcsx2/linux.nix
-> @@ -55,23 +54,12 @@ llvmPackages_17.stdenv.mkDerivation (finalAttrs: {
->    src = fetchFromGitHub {
->      owner = "PCSX2";
->      repo = "pcsx2";
-> -    fetchSubmodules = true;
->      rev = "v${finalAttrs.version}";
+> diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
+> @@ -0,0 +1,247 @@
+> [...]
+> +    RestrictRealtime = true;
+> +    RestrictSUIDSGID = true;
+> +  };
+> +  inherit (lib) types mkIf mkOption mkEnableOption;
+> +in {
+> +  options.services.immich = {
+> +    enable = mkEnableOption "Immich";
+> +    package = lib.mkPackageOption pkgs "immich" {};
 
-What is the meaningful difference of adding `refs/tags/` here? (Since `v${version}` works.)
+```suggestion
+```
+I doubt there's a need for this.

@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "balintbarna" <balintbarna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] init compressDrv and compressDrvWeb
-Date: Mon, 08 Jul 2024 23:04:51 +0000
-Message-ID: <292324.c2215494678@nixpkgs.nixlore.dev>
-In-Reply-To: <292324@nixpkgs.nixlore.dev>
-References: <292324@nixpkgs.nixlore.dev>
+Subject: Re: Package request: OpenGamepadUI
+Date: Mon, 08 Jul 2024 23:32:40 +0000
+Message-ID: <292079.c2215521254@nixpkgs.nixlore.dev>
+In-Reply-To: <292079@nixpkgs.nixlore.dev>
+References: <292079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292324#issuecomment-2215494678
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292079#issuecomment-2215521254
+X-GitHub-Login: balintbarna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying to do `nix-build -A gitea.data-compressed` as a real-world test of this PR, and I get the following output. https://gist.github.com/philiptaron/efc3f8e17d423fe52b1b360493e4abb1
-
-This makes me think that this PR isn't ready. Am I missing something?
+I would be also interested in having OpenGamepadUI packaged in NixOS, also including PowerStation for TDP control and InputPlumber for controller mapping, and a gamescope session option for better performance.

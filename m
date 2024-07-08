@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openfga-cli: 0.4.1 -> 0.5.1
-Date: Mon, 08 Jul 2024 20:18:21 +0000
-Message-ID: <325612.merged.1720469901@nixpkgs.nixlore.dev>
-In-Reply-To: <325612@nixpkgs.nixlore.dev>
-References: <325612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qovery-cli: 0.94.17 -> 0.95.2
+Date: Mon, 08 Jul 2024 20:18:57 +0000
+Message-ID: <325607.r2164324272@nixpkgs.nixlore.dev>
+In-Reply-To: <325607@nixpkgs.nixlore.dev>
+References: <325607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325607#pullrequestreview-2164324272
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a5168a9b985cbd1ce9981b82bb892d119a97074.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

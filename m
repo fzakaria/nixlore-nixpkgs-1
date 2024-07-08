@@ -1,24 +1,15 @@
-From: "aos" <aos@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skypilot: init at 0.6.0
-Date: Mon, 08 Jul 2024 15:21:12 +0000
-Message-ID: <324602.r2163666220@nixpkgs.nixlore.dev>
-In-Reply-To: <324602@nixpkgs.nixlore.dev>
-References: <324602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: 2.17.0 -> 2.17.2
+Date: Mon, 08 Jul 2024 15:29:40 +0000
+Message-ID: <324806.c2214448393@nixpkgs.nixlore.dev>
+In-Reply-To: <324806@nixpkgs.nixlore.dev>
+References: <324806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324602#pullrequestreview-2163666220
-X-GitHub-Login: aos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324806#issuecomment-2214448393
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 324602` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- skypilot
-- skypilot.dist
-
-Reviewed-by: aos <aos@users.noreply.github.com>
+the comment should start with @NixOS/nixpkgs-merge-bot merge, otherwise the regex won't trigger :)

@@ -1,22 +1,23 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] immich: init at 1.115.0; nixos/immich: init module
-Date: Mon, 08 Jul 2024 18:43:42 +0000
-Message-ID: <324127.rc1669111405@nixpkgs.nixlore.dev>
-In-Reply-To: <324127.rc1669020400@nixpkgs.nixlore.dev>
-References: <324127@nixpkgs.nixlore.dev> <324127.rc1669020400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borgbackup: 1.2.8 -> 1.4.0
+Date: Mon, 08 Jul 2024 18:47:28 +0000
+Message-ID: <324323.c2214930328@nixpkgs.nixlore.dev>
+In-Reply-To: <324323@nixpkgs.nixlore.dev>
+References: <324323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#discussion_r1669111405
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324323#issuecomment-2214930328
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -610,6 +610,7 @@ mapAliases ({
->    imagemagick7 = imagemagick; # Added 2021-02-22
->    imagemagick7_light = imagemagick_light; # Added 2021-02-22
->    imlib = throw "imlib has been dropped due to the lack of maintenance from upstream since 2004"; # Added 2023-01-04
-> +  immich-cli = throw "the legacy immich cli has been dropped in favour of the new 'immich.cli'"; # Added 2024-07-06
+> > Is `BORG_EXIT_CODES=modern` helpful for the NixOS module?
+> 
+> [borgbackup/borg@`1.4.0`/docs/internals/frontends.rst#message-ids](https://github.com/borgbackup/borg/blob/1.4.0/docs/internals/frontends.rst?rgh-link-date=2024-07-05T11%3A39%3A19Z#message-ids) [freedesktop.org/software/systemd/man/latest/systemd.service.html](https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html#SuccessExitStatus=)
+> 
+> SuccessExitStatus=100 (FileChangedWarning)
 
-I asked for this since it's a breaking change.
+https://github.com/NixOS/nixpkgs/blob/9f4128e00b0ae8ec65918efeba59db998750ead6/nixos/modules/services/backup/borgbackup.nix#L36-L45
+
+I'd rather use the `100` in `borgWrapper` and treat it as everything as expected (just like the rc 1 for generic warnings).

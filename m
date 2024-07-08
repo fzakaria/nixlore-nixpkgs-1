@@ -1,43 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.tencentcloud-sdk-python: 3.0.1183 -> 3.0.1184
-Date: Mon, 08 Jul 2024 14:07:41 +0000
-Message-ID: <325555.patch.2679f6e69eec@nixpkgs.nixlore.dev>
-In-Reply-To: <325555@nixpkgs.nixlore.dev>
-References: <325555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages.lldb: combine `out` and `lib` outputs on Darwin
+Date: Mon, 08 Jul 2024 14:22:05 +0000
+Message-ID: <325525.r2163493783@nixpkgs.nixlore.dev>
+In-Reply-To: <325525@nixpkgs.nixlore.dev>
+References: <325525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325555/commits/2679f6e69eecefd464fac3e7d7ee66a7cbf0d69b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325525#pullrequestreview-2163493783
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/refs/tags/3.0.1183...3.0.1184
+Approved.
 
-Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.0.1184/CHANGELOG.md
----
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index edaa10babf94..2d0d762ab53e 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "tencentcloud-sdk-python";
--  version = "3.0.1183";
-+  version = "3.0.1184";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-XMKW8GELpO+gt+prHLArrCda/HxNSkd9AI7yzu8Hp0M=";
-+    hash = "sha256-TRZbIRygmva2hsOOgU1vF/hJdW3wGxykJMCIvg35r+Q=";
-   };
- 
-   build-system = [ setuptools ];
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>

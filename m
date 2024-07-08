@@ -1,29 +1,24 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] inko: init at 0.15.0 & ivm: init at 0.5.0
-Date: Mon, 08 Jul 2024 07:32:45 +0000
-Message-ID: <325089.rc1668131052@nixpkgs.nixlore.dev>
-In-Reply-To: <325089.patch.a38953fa13fc@nixpkgs.nixlore.dev>
-References: <325089@nixpkgs.nixlore.dev> <325089.patch.a38953fa13fc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.uv: 0.2.21 -> 0.2.22
+Date: Mon, 08 Jul 2024 07:37:57 +0000
+Message-ID: <325412.c2213253772@nixpkgs.nixlore.dev>
+In-Reply-To: <325412@nixpkgs.nixlore.dev>
+References: <325412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325089#discussion_r1668131052
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325412#issuecomment-2213253772
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/inko/package.nix b/pkgs/by-name/in/inko/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "A language for building concurrent software with confidence";
-> +    homepage = "https://inko-lang.org/";
-> +    license = lib.licenses.mpl20;
-> +    maintainers = [ lib.maintainers.feathecutie ];
-> +    platforms = lib.platforms.unix;
-> +    mainProgram = pname;
+Result of `nixpkgs-review pr 325412` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    mainProgram = "inko";
-```
+  6 packages built:
+
+- hatch
+- hatch.dist
+- python311Packages.uv
+- python311Packages.uv.dist
+- uv (python312Packages.uv)
+- uv.dist (python312Packages.uv.dist)

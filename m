@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mob: 5.0.0 -> 5.0.1
-Date: Mon, 08 Jul 2024 12:42:05 +0000
-Message-ID: <325535.patch.02b67e301d1c@nixpkgs.nixlore.dev>
-In-Reply-To: <325535@nixpkgs.nixlore.dev>
-References: <325535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: cleanup; move packages to `pkgs/by-name`; format via `nixfmt-rfc-style`
+Date: Mon, 08 Jul 2024 12:42:36 +0000
+Message-ID: <325128.c2213974634@nixpkgs.nixlore.dev>
+In-Reply-To: <325128@nixpkgs.nixlore.dev>
+References: <325128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325535/commits/02b67e301d1ccc46bf8be89d80535d568139c2e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325128#issuecomment-2213974634
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/mob/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ofborg called me to review this, since the package I maintain was touched by it.
 
-diff --git a/pkgs/applications/misc/mob/default.nix b/pkgs/applications/misc/mob/default.nix
-index 755cb735e737..b91ab51fff51 100644
---- a/pkgs/applications/misc/mob/default.nix
-+++ b/pkgs/applications/misc/mob/default.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "mob";
--  version = "5.0.0";
-+  version = "5.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "remotemobprogramming";
-     repo = "mob";
-     rev = "v${version}";
--    hash = "sha256-+pN+FGZCW5sPWpUNIYTFn26KBpHre+9PPBQwEcBNJWI=";
-+    hash = "sha256-CUD4gcQrLzYsD6zX6I4C59lHGKOaE5ggjbIVyznBNEg=";
-   };
- 
-   vendorHash = null;
+Let's go:
+
+1. Mere migration to by-name is OK to me. I would do this myself, however this was discouraged.
+2. Migration plus modernization (remove nested with) is OK too.
+3. `nixfmt-rfc-style` I am a bit reticent, since it can generate noisy patches.
+    Further, many people hate to review PRs with reformatting.
+
+> Some derivations also urgently need maintenance updates, which I'd rather get out of the way while I am already here.
+
+This should be made on a per package basis, not as part of a treewide PR.

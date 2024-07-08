@@ -1,40 +1,40 @@
 From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] charmcraft: use `setuptools.dist` rather than `distutils.util`
-Date: Mon, 08 Jul 2024 18:09:29 +0000
-Message-ID: <325601.patch.438d5c64ee57@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] python3Packages.launchpadlib: use `keyring_24` dependency to avoid clashes
+Date: Mon, 08 Jul 2024 18:09:30 +0000
+Message-ID: <325601.patch.f6ef3002177a@nixpkgs.nixlore.dev>
 In-Reply-To: <325601@nixpkgs.nixlore.dev>
 References: <325601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325601/commits/438d5c64ee577be8c3d4ffca4e79544385ed24fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325601/commits/f6ef3002177a83fe2268fcfcfcfecf1916acd393
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ch/charmcraft/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/python-modules/launchpadlib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ch/charmcraft/package.nix b/pkgs/by-name/ch/charmcraft/package.nix
-index 6c340102a502..471526aa603e 100644
---- a/pkgs/by-name/ch/charmcraft/package.nix
-+++ b/pkgs/by-name/ch/charmcraft/package.nix
-@@ -22,6 +22,9 @@ python3Packages.buildPythonApplication rec {
-   postPatch = ''
-     substituteInPlace setup.py \
-       --replace-fail 'version=determine_version()' 'version="${version}"'
-+
-+    substituteInPlace charmcraft/env.py \
-+      --replace-fail "distutils.util" "setuptools.dist"
-   '';
+diff --git a/pkgs/development/python-modules/launchpadlib/default.nix b/pkgs/development/python-modules/launchpadlib/default.nix
+index 7ac075625902..d9a6b3b1bd56 100644
+--- a/pkgs/development/python-modules/launchpadlib/default.nix
++++ b/pkgs/development/python-modules/launchpadlib/default.nix
+@@ -4,7 +4,7 @@
+   fetchPypi,
+   isPy3k,
+   httplib2,
+-  keyring,
++  keyring_24,
+   lazr-restfulclient,
+   lazr-uri,
+   setuptools,
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
  
-   propagatedBuildInputs = with python3Packages; [
-@@ -59,6 +62,7 @@ python3Packages.buildPythonApplication rec {
-     pytest-subprocess
-     pytestCheckHook
-     responses
-+    setuptools
-   ] ++ [ git ];
- 
-   preCheck = ''
+   propagatedBuildInputs = [
+     httplib2
+-    keyring
++    keyring_24
+     lazr-restfulclient
+     lazr-uri
+     setuptools

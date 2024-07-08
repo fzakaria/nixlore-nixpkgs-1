@@ -1,33 +1,41 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "jonocodes" <jonocodes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_22: 22.4.0 -> 22.4.1
-Date: Mon, 08 Jul 2024 19:06:00 +0000
-Message-ID: <325621.patch.e11b071dbc4a@nixpkgs.nixlore.dev>
-In-Reply-To: <325621@nixpkgs.nixlore.dev>
-References: <325621@nixpkgs.nixlore.dev>
+Subject: Update request: conda 4.11.0 -> 24.5.0
+Date: Mon, 08 Jul 2024 19:08:08 +0000
+Message-ID: <325622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325621/commits/e11b071dbc4aa5b59a94dabbb5f7379dc43e46aa
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325622
+X-GitHub-Login: jonocodes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v22.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
-index d2623844ae53..44737d2ba8ec 100644
---- a/pkgs/development/web/nodejs/v22.nix
-+++ b/pkgs/development/web/nodejs/v22.nix
-@@ -12,8 +12,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "22.4.0";
--  sha256 = "sha256-KStDAITy8ykT3H2k6y+8iWklJ3Kp0b/ormxLSpjKOtM=";
-+  version = "22.4.1";
-+  sha256 = "sha256-ZfyFf1qoJWqvyQCzRMARXJrq4loCVB/Vzg29Tf0cX7k=";
-   patches = [
-     ./disable-darwin-v8-system-instrumentation-node19.patch
-     ./bypass-darwin-xcrun-node16.patch
+The `conda` package is using conda 4.x
+https://github.com/NixOS/nixpkgs/blob/194846768975b7ad2c4988bdb82572c00222c0d7/pkgs/tools/package-management/conda/default.nix#L34
+
+But the [python311Packages.conda](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=conda) package is on 24.x
+
+https://github.com/NixOS/nixpkgs/blob/194846768975b7ad2c4988bdb82572c00222c0d7/pkgs/development/python-modules/conda/default.nix#L30
+
+**Metadata**
+
+Following the recommended `conda` use here:
+https://wiki.nixos.org/wiki/Python#Using_conda
+
+It says I should use the conda package. But I am getting warnings when using it, that it is out of date.
+
+**Maintainers**
+@jluttine
+@bhipple
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/325622

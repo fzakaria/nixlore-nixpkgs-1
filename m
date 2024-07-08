@@ -1,19 +1,30 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_mongocxx:_3.8.2_=E2=86=92_3.10.2?=
-Date: Mon, 08 Jul 2024 17:29:07 +0000
-Message-ID: <324374.c2214780011@nixpkgs.nixlore.dev>
-In-Reply-To: <324374@nixpkgs.nixlore.dev>
-References: <324374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] immich: init at 1.115.0; nixos/immich: init module
+Date: Mon, 08 Jul 2024 18:09:19 +0000
+Message-ID: <324127.rc1669068895@nixpkgs.nixlore.dev>
+In-Reply-To: <324127.rc1669009858@nixpkgs.nixlore.dev>
+References: <324127@nixpkgs.nixlore.dev> <324127.rc1669009858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324374#issuecomment-2214780011
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#discussion_r1669068895
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324374` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
+> @@ -0,0 +1,247 @@
+> [...]
+> +    RestrictRealtime = true;
+> +    RestrictSUIDSGID = true;
+> +  };
+> +  inherit (lib) types mkIf mkOption mkEnableOption;
+> +in {
+> +  options.services.immich = {
+> +    enable = mkEnableOption "Immich";
+> +    package = lib.mkPackageOption pkgs "immich" {};
 
-  1 package built:
+How so? Maybe not now, but in the future there might be people using the module from stable and the package from unstable. It's also possible that someone might want to apply a patch to the package.
+I know this can be done through overlays, but why remove the flexibility?
 
-- mongocxx
+(am I missing something?)

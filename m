@@ -1,13 +1,13 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] immich: init at 1.115.0; nixos/immich: init module
-Date: Mon, 08 Jul 2024 18:09:19 +0000
-Message-ID: <324127.rc1669068895@nixpkgs.nixlore.dev>
+Date: Mon, 08 Jul 2024 18:35:47 +0000
+Message-ID: <324127.rc1669102848@nixpkgs.nixlore.dev>
 In-Reply-To: <324127.rc1669009858@nixpkgs.nixlore.dev>
 References: <324127@nixpkgs.nixlore.dev> <324127.rc1669009858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#discussion_r1669068895
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#discussion_r1669102848
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    enable = mkEnableOption "Immich";
 > +    package = lib.mkPackageOption pkgs "immich" {};
 
-How so? Maybe not now, but in the future there might be people using the module from stable and the package from unstable. It's also possible that someone might want to apply a patch to the package.
-I know this can be done through overlays, but why remove the flexibility?
-
-(am I missing something?)
+++ for keeping it. I quite often make use of such capabilities.

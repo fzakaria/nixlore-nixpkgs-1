@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homepage-dashboard: 0.9.2 -> 0.9.3
-Date: Mon, 08 Jul 2024 11:31:35 +0000
-Message-ID: <325488.r2163028682@nixpkgs.nixlore.dev>
-In-Reply-To: <325488@nixpkgs.nixlore.dev>
-References: <325488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.ghc96.singletons-base: unbreak
+Date: Mon, 08 Jul 2024 11:34:47 +0000
+Message-ID: <325322.c2213771995@nixpkgs.nixlore.dev>
+In-Reply-To: <325322@nixpkgs.nixlore.dev>
+References: <325322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325488#pullrequestreview-2163028682
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325322#issuecomment-2213771995
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No `npmDepsHash` change?
+Why is this override in the 9.6 specific file? Wouldn’t it make more sense to do this override once in configuration-common.nix?
+
+> @maralorn why is hydra only running ghc 9.6. Can we also do CI runs with 9.8?
+
+Because build capacity is limited we only build and maintain the most essential packages on the non-default ghc versions (currently 9.6). We can opt-in to more jobs for some packages if there is a good reason.

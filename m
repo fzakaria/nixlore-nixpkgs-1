@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libiconv-darwin (static)
-Date: Mon, 08 Jul 2024 11:57:28 +0000
-Message-ID: <320448.c2213814702@nixpkgs.nixlore.dev>
-In-Reply-To: <320448@nixpkgs.nixlore.dev>
-References: <320448@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: commitmsgfmt
+Date: Mon, 08 Jul 2024 19:41:32 +0000
+Message-ID: <320294.c2215036090@nixpkgs.nixlore.dev>
+In-Reply-To: <320294@nixpkgs.nixlore.dev>
+References: <320294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320448#issuecomment-2213814702
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320294#issuecomment-2215036090
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It also depends on https://github.com/NixOS/nixpkgs/pull/322497, which hasn’t hit master yet.
+Hmm this is still failing to build since 3f7663c was reverted, not sure how to re-open this.

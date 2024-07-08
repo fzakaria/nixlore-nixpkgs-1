@@ -1,35 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jitsi-meet-prosody: 1.0.7952 -> 1.0.8043
-Date: Mon, 08 Jul 2024 05:12:36 +0000
-Message-ID: <325424.patch.e7a4e19ed5ee@nixpkgs.nixlore.dev>
-In-Reply-To: <325424@nixpkgs.nixlore.dev>
-References: <325424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] py-spy: 0.3.14 -> 0.3.14-unstable-2024-02-27; fix build, pin python311
+Date: Mon, 08 Jul 2024 05:14:45 +0000
+Message-ID: <325422.c2213045438@nixpkgs.nixlore.dev>
+In-Reply-To: <325422@nixpkgs.nixlore.dev>
+References: <325422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325424/commits/e7a4e19ed5eec44bdbd6f7b0d163e8474bf0dc0e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325422#issuecomment-2213045438
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/jitsi-meet-prosody/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/misc/jitsi-meet-prosody/default.nix b/pkgs/misc/jitsi-meet-prosody/default.nix
-index d9bcafca3eac..1dc5de3b1cd2 100644
---- a/pkgs/misc/jitsi-meet-prosody/default.nix
-+++ b/pkgs/misc/jitsi-meet-prosody/default.nix
-@@ -2,10 +2,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jitsi-meet-prosody";
--  version = "1.0.7952";
-+  version = "1.0.8043";
-   src = fetchurl {
-     url = "https://download.jitsi.org/stable/${pname}_${version}-1_all.deb";
--    sha256 = "YSRii+oj2dHRJdfUvRmKYwJc+2OiJAumcSjWZ7STZwE=";
-+    sha256 = "aCrcsmEH3t294G2f5VzhdagzAFnWb5x1jn3htxlSXdE=";
-   };
- 
-   dontBuild = true;
+fix kserve https://github.com/NixOS/nixpkgs/pull/325423

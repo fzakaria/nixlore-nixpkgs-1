@@ -1,36 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] mpich: 4.2.1 -> 4.2.2
-Date: Mon, 08 Jul 2024 12:45:28 +0000
-Message-ID: <325536.patch.6034df475f83@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] buildkite-agent-metrics: 5.9.6 -> 5.9.7
+Date: Mon, 08 Jul 2024 12:45:29 +0000
+Message-ID: <325536.patch.0219f65b3c2c@nixpkgs.nixlore.dev>
 In-Reply-To: <325536@nixpkgs.nixlore.dev>
 References: <325536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325536/commits/6034df475f83fbe291c2fb46b7c9bc42435c7425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325536/commits/0219f65b3c2c6c2db018119200fb933a51d59ac7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mpich/default.nix | 4 ++--
+ pkgs/servers/monitoring/buildkite-agent-metrics/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/mpich/default.nix b/pkgs/development/libraries/mpich/default.nix
-index bb7f9f5807d6..a4716a47bb1b 100644
---- a/pkgs/development/libraries/mpich/default.nix
-+++ b/pkgs/development/libraries/mpich/default.nix
-@@ -21,11 +21,11 @@ assert (ch4backend.pname == "ucx" || ch4backend.pname == "libfabric");
+diff --git a/pkgs/servers/monitoring/buildkite-agent-metrics/default.nix b/pkgs/servers/monitoring/buildkite-agent-metrics/default.nix
+index 45ad6daedacf..b3f5caa29da1 100644
+--- a/pkgs/servers/monitoring/buildkite-agent-metrics/default.nix
++++ b/pkgs/servers/monitoring/buildkite-agent-metrics/default.nix
+@@ -4,7 +4,7 @@
+ }:
+ buildGoModule rec {
+   pname = "buildkite-agent-metrics";
+-  version = "5.9.6";
++  version = "5.9.7";
  
- stdenv.mkDerivation  rec {
-   pname = "mpich";
--  version = "4.2.1";
-+  version = "4.2.2";
+   outputs = [ "out" "lambda" ];
  
-   src = fetchurl {
-     url = "https://www.mpich.org/static/downloads/${version}/mpich-${version}.tar.gz";
--    sha256 = "sha256-IzMbIpnyh8NBlyftwt+JItfnq7uf0Kx04DuZZvmtQtc=";
-+    sha256 = "sha256-iD9bs66r9ifLhJLKAqA7GR0Jg2u+D1mdhQg1EXl4HUE=";
+@@ -12,7 +12,7 @@ buildGoModule rec {
+     owner = "buildkite";
+     repo = "buildkite-agent-metrics";
+     rev = "v${version}";
+-    hash = "sha256-OrdU640gC14Y4SMtZZtW2Yz82JRwoQRtjY1KCL+vyEc=";
++    hash = "sha256-HHTPgrMNxaX2fbkf7oasrEopXg6ocMSwdymeNAIrckg=";
    };
  
-   outputs = [ "out" "doc" "man" ];
+   vendorHash = "sha256-i2+nefRE4BD93rG842oZj0/coamYVRMPxEHio80bdWk=";

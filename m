@@ -1,38 +1,17 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pypugjs: remove nose
-Date: Mon, 08 Jul 2024 08:40:37 +0000
-Message-ID: <325471.patch.9a7f4c47d2ab@nixpkgs.nixlore.dev>
-In-Reply-To: <325471@nixpkgs.nixlore.dev>
-References: <325471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.uproot: 5.3.9 -> 5.3.10
+Date: Mon, 08 Jul 2024 08:40:46 +0000
+Message-ID: <325431.r2162654469@nixpkgs.nixlore.dev>
+In-Reply-To: <325431@nixpkgs.nixlore.dev>
+References: <325431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325471/commits/9a7f4c47d2ab8f07442c3e67235a5a902d21e3a5
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325431#pullrequestreview-2162654469
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pypugjs/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pypugjs/default.nix b/pkgs/development/python-modules/pypugjs/default.nix
-index 32a93e89c57a..0ad48f55d931 100644
---- a/pkgs/development/python-modules/pypugjs/default.nix
-+++ b/pkgs/development/python-modules/pypugjs/default.nix
-@@ -6,7 +6,6 @@
-   fetchFromGitHub,
-   jinja2,
-   mako,
--  nose,
-   pyramid,
-   pyramid-mako,
-   pytestCheckHook,
-@@ -35,7 +34,6 @@ buildPythonPackage rec {
-     django
-     jinja2
-     mako
--    nose
-     tornado
-     pyramid
-     pyramid-mako
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

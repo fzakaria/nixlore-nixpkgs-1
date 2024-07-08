@@ -1,26 +1,26 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/by-name: document toplevel argument restrictions
-Date: Mon, 08 Jul 2024 03:43:03 +0000
-Message-ID: <325262.rc1667927340@nixpkgs.nixlore.dev>
-In-Reply-To: <325262.patch.7d3eb1763319@nixpkgs.nixlore.dev>
-References: <325262@nixpkgs.nixlore.dev> <325262.patch.7d3eb1763319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] python312Packages.pycrdt: 0.8.24 -> 0.8.31
+Date: Mon, 08 Jul 2024 03:53:29 +0000
+Message-ID: <325382.c2212954511@nixpkgs.nixlore.dev>
+In-Reply-To: <325382@nixpkgs.nixlore.dev>
+References: <325382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325262#discussion_r1667927340
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325382#issuecomment-2212954511
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/README.md b/pkgs/by-name/README.md
-> @@ -76,6 +76,17 @@ and override its value in [`pkgs/top-level/all-packages.nix`](../top-level/all-p
->  }
->  ```
->  
-> +### Toplevel argument restrictions
-> +The list of toplevel arguments should be restricted to packages defined in the
-> +common nixpkgs package set, and simple `enable*` boolean flags.
+Result of `nixpkgs-review pr 325382` at b8e2496c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Attributes of type string are employed to indicate options. Emacs expression accepts `toolkit` as "gtk", "motif", "athena"...
+  8 packages built successfully:
 
-And Emacs is outside `by-name`.
+- python311Packages.jupyter-collaboration
+- python311Packages.jupyter-ydoc
+- python311Packages.pycrdt
+- python311Packages.pycrdt-websocket
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-ydoc
+- python312Packages.pycrdt
+- python312Packages.pycrdt-websocket

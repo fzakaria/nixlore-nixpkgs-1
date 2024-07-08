@@ -1,31 +1,15 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nuget-to-nix: fix hash generation when resolving multiple sources
-Date: Mon, 08 Jul 2024 15:16:39 +0000
-Message-ID: <325563.patch.691bec7b0e62@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuget-to-nix: fix hash generation when resolving multiple sources
+Date: Mon, 08 Jul 2024 15:17:41 +0000
+Message-ID: <325563.c2214421754@nixpkgs.nixlore.dev>
 In-Reply-To: <325563@nixpkgs.nixlore.dev>
 References: <325563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325563/commits/691bec7b0e62f881cba1494e984db25b32e70bde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325563#issuecomment-2214421754
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: 2280d5c467ff7d95ce4e1233408eae8fe98ddff1
----
- pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh b/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
-index 8cfbf649ad96..92b0200ec034 100755
---- a/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
-+++ b/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
-@@ -70,6 +70,7 @@ for package in *; do
-         break
-       else
-         if hash=$(nix-prefetch-url "$url" 2>"$tmp"/error); then
-+          hash="$(nix-hash --to-sri --type sha256 "$hash")"
-           # If multiple remote sources are enabled, nuget will try them all
-           # concurrently and use the one that responds first. We always use the
-           # first source that has the package.
+FYI @Aleksanaa

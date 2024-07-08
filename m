@@ -1,63 +1,56 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] python311Packages.deprecation-alias: init at 0.3.2
-Date: Mon, 08 Jul 2024 11:31:11 +0000
-Message-ID: <325516.patch.33075ca407e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] python311Packages.handy-archives: init at 0.2.0
+Date: Mon, 08 Jul 2024 11:31:12 +0000
+Message-ID: <325516.patch.34f4886621eb@nixpkgs.nixlore.dev>
 In-Reply-To: <325516@nixpkgs.nixlore.dev>
 References: <325516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325516/commits/33075ca407e222cf09072642c1c19e19afe14c78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325516/commits/34f4886621eb1f9d550953da22a3ee193e677f4b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../deprecation-alias/default.nix             | 49 +++++++++++++++++++
+ .../python-modules/handy-archives/default.nix | 42 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/deprecation-alias/default.nix
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/handy-archives/default.nix
 
-diff --git a/pkgs/development/python-modules/deprecation-alias/default.nix b/pkgs/development/python-modules/deprecation-alias/default.nix
+diff --git a/pkgs/development/python-modules/handy-archives/default.nix b/pkgs/development/python-modules/handy-archives/default.nix
 new file mode 100644
-index 000000000000..a40c29c6a38d
+index 000000000000..b523685bc690
 --- /dev/null
-+++ b/pkgs/development/python-modules/deprecation-alias/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/handy-archives/default.nix
+@@ -0,0 +1,42 @@
 +{ lib
 +, buildPythonPackage
 +, pythonOlder
 +, fetchFromGitHub
-+, setuptools
-+, deprecation
-+, packaging
++, flit-core
 +, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "deprecation-alias";
-+  version = "0.3.2";
++  pname = "handy-archives";
++  version = "0.2.0";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.6";
 +
 +  src = fetchFromGitHub {
 +    owner = "domdfcoding";
-+    repo = "deprecation-alias";
++    repo = "handy-archives";
 +    rev = "v${version}";
-+    hash = "sha256-9kuTRjtlSwwnF8YT58Lo+hL/Y2g/IvvxrSImueVQOsk=";
++    hash = "sha256-HRbACvYpOZtfUCbt0efoHBbTO404UFKYluvVHSybGdI=";
 +  };
 +
 +  build-system = [
-+    setuptools
++    flit-core
 +  ];
 +
-+  dependencies = [
-+    deprecation
-+    packaging
-+  ];
-+
-+  pythonImportsCheck = [ "deprecation_alias" ];
++  pythonImportsCheck = [ "handy_archives" ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
@@ -67,22 +60,22 @@ index 000000000000..a40c29c6a38d
 +  doCheck = false;
 +
 +  meta = {
-+    description = "A wrapper around 'deprecation' providing support for deprecated aliases";
-+    homepage = "https://github.com/domdfcoding/deprecation-alias";
-+    license = lib.licenses.asl20;
++    description = "Some handy archive helpers for Python";
++    homepage = "https://github.com/domdfcoding/handy-archives";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 290dd77b901f..4eff888f4997 100644
+index 4eff888f4997..24987255b6cb 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2898,6 +2898,8 @@ self: super: with self; {
+@@ -5215,6 +5215,8 @@ self: super: with self; {
  
-   deprecation = callPackage ../development/python-modules/deprecation { };
+   handout = callPackage ../development/python-modules/handout { };
  
-+  deprecation-alias = callPackage ../development/python-modules/deprecation-alias { };
++  handy-archives = callPackage ../development/python-modules/handy-archives { };
 +
-   derpconf = callPackage ../development/python-modules/derpconf { };
+   hap-python = callPackage ../development/python-modules/hap-python { };
  
-   desktop-entry-lib = callPackage ../development/python-modules/desktop-entry-lib { };
+   hass-nabucasa = callPackage ../development/python-modules/hass-nabucasa { };

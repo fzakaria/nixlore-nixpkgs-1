@@ -1,53 +1,59 @@
-From: "cfhammill" <cfhammill@users.noreply.github.com>
+From: "cfhammill" <christopher.hammill@unityhealth.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dash-bootstrap-components: change src location
-Date: Mon, 08 Jul 2024 20:57:59 +0000
-Message-ID: <325647@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.dash-bootstrap-components: change src location
+Date: Mon, 08 Jul 2024 20:58:00 +0000
+Message-ID: <325647.patch.63cdc15d0b91@nixpkgs.nixlore.dev>
+In-Reply-To: <325647@nixpkgs.nixlore.dev>
+References: <325647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325647/commits/63cdc15d0b915be94f050c0970a8c6ab36358aa3
 X-GitHub-Login: cfhammill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-use pypi instead of github, the pypi release has generated files that are not in the github repo.
-Fixes #325633 CC @fabaff
-
-## Description of changes
-
-changes the src location and hash, re-enables the module import check. Pypi has generated files that aren't in the github
-repo (it may be possible to generate them, but why complicate the build).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+use pypi instead of github, the pypi release has generated files
+that are not in the github repo.
 ---
+ .../dash-bootstrap-components/default.nix          | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325647
-base-commit: 1d6a3c6891583eb0e7344e25e379ba806b19969d
+diff --git a/pkgs/development/python-modules/dash-bootstrap-components/default.nix b/pkgs/development/python-modules/dash-bootstrap-components/default.nix
+index 9e6cfa1daaea..ce39e11af1f5 100644
+--- a/pkgs/development/python-modules/dash-bootstrap-components/default.nix
++++ b/pkgs/development/python-modules/dash-bootstrap-components/default.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchFromGitHub,
++  fetchPypi,
+   dash,
+   setuptools,
+   pythonOlder,
+@@ -14,11 +14,10 @@ buildPythonPackage rec {
+ 
+   disabled = pythonOlder "3.8";
+ 
+-  src = fetchFromGitHub {
+-    owner = "facultyai";
+-    repo = "dash-bootstrap-components";
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-6tx7rOB5FVj44NbTznyZd1Q0HOc8QdxiZOhja5kgpAE=";
++  src = fetchPypi {
++    inherit version;
++    pname = "dash_bootstrap_components";
++    hash = "sha256-lgoeyTl1dHkvSagkECT6POzeD1kwyXGj/IHwFsvrEJU=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -28,8 +27,7 @@ buildPythonPackage rec {
+   # Tests a additional requirements
+   doCheck = false;
+ 
+-  # Circular import
+-  # pythonImportsCheck = [ "dash_bootstrap_components" ];
++  pythonImportsCheck = [ "dash_bootstrap_components" ];
+ 
+   meta = with lib; {
+     description = "Bootstrap components for Plotly Dash";

@@ -1,53 +1,59 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "euxane" <euxane.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mercurial: 6.7.4 -> 6.8
-Date: Mon, 08 Jul 2024 18:13:57 +0000
-Message-ID: <325603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mercurial: 6.7.4 -> 6.8
+Date: Mon, 08 Jul 2024 18:13:58 +0000
+Message-ID: <325603.patch.0ce32a5a5cc9@nixpkgs.nixlore.dev>
+In-Reply-To: <325603@nixpkgs.nixlore.dev>
+References: <325603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325603/commits/0ce32a5a5cc966d88bf52551c52ac66621176c4b
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 This release also fixes Rust support with Python 3.12,
 allowing us to re-enable rustSupport for that version of Python.
 
 Changelog: https://wiki.mercurial-scm.org/Release6.8
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../version-management/mercurial/default.nix           | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325603
-base-commit: ebf7d93e823162fadde8a923b3bff88e1ac80b80
+diff --git a/pkgs/applications/version-management/mercurial/default.nix b/pkgs/applications/version-management/mercurial/default.nix
+index 5057e725010e..feb7a77a6af9 100644
+--- a/pkgs/applications/version-management/mercurial/default.nix
++++ b/pkgs/applications/version-management/mercurial/default.nix
+@@ -1,8 +1,6 @@
+ { lib, stdenv, fetchurl, python3Packages, makeWrapper, gettext, installShellFiles
+ , re2Support ? true
+-# depends on rust-cpython which won't support python312
+-# https://github.com/dgrunwald/rust-cpython/commit/e815555629e557be084813045ca1ddebc2f76ef9
+-, rustSupport ? (stdenv.hostPlatform.isLinux && python3Packages.pythonOlder "3.12"), cargo, rustPlatform, rustc
++, rustSupport ? stdenv.hostPlatform.isLinux, cargo, rustPlatform, rustc
+ , fullBuild ? false
+ , gitSupport ? fullBuild
+ , guiSupport ? fullBuild, tk
+@@ -23,11 +21,11 @@ let
+ 
+   self = python3Packages.buildPythonApplication rec {
+     pname = "mercurial${lib.optionalString fullBuild "-full"}";
+-    version = "6.7.4";
++    version = "6.8";
+ 
+     src = fetchurl {
+       url = "https://mercurial-scm.org/release/mercurial-${version}.tar.gz";
+-      hash = "sha256-dHCPhzQFwSJy/sEWxt1Shi6O0RwQARx+V19eqBJj6l4=";
++      hash = "sha256-COTQ5dqK8RMrUea8M1AYCtV63Nk18Je20LwRmiwsChA=";
+     };
+ 
+     format = "other";
+@@ -37,7 +35,7 @@ let
+     cargoDeps = if rustSupport then rustPlatform.fetchCargoTarball {
+       inherit src;
+       name = "mercurial-${version}";
+-      hash = "sha256-FRa7frX2z9jQGFBXS2TpOUANs0+xwegNETUAQIU0S4o=";
++      hash = "sha256-mP82UtASD0Fh8ilDDCB6ubY7/MGPoRP6hg6/xRwzwAw=";
+       sourceRoot = "mercurial-${version}/rust";
+     } else null;
+     cargoRoot = if rustSupport then "rust" else null;

@@ -1,72 +1,21 @@
-From: "Matias Zwinger" <matias.zwinger@csc.fi>
+From: "lordpaijo" <lordpaijo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hypre: init at 2.31.0
-Date: Mon, 08 Jul 2024 10:14:00 +0000
-Message-ID: <325496.patch.4d4223abc265@nixpkgs.nixlore.dev>
-In-Reply-To: <325496@nixpkgs.nixlore.dev>
-References: <325496@nixpkgs.nixlore.dev>
+Subject: Missing gmenu and gtop library gnome extension problem
+Date: Mon, 08 Jul 2024 10:15:55 +0000
+Message-ID: <325497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325496/commits/4d4223abc26533cfe4a1f0d5eae056a519251727
-X-GitHub-Login: mk3z
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325497
+X-GitHub-Login: lordpaijo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hypre/package.nix | 47 +++++++++++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/hy/hypre/package.nix
+### the bug
+Hey everyone, I recently bumped into some magical errors within my gnome extensions manager. I tried to run tophat and arcmenu gnome but a bug prevent me to do so. I don't really know if it's a bug or not, but the error says that the library gmenu and gtop were missing... I don't know how to fix this but what I am sure is that this happens as both of my gtop and gmenu library went gone. Which is confusing because both of them should've been here in my machine after I installed nixos. And not only that, it also affects original extensions by gnome. Making extensions like applications goes off... I rebooted my machine nothing happen, I change the config and rebuild still nothing happen
 
-diff --git a/pkgs/by-name/hy/hypre/package.nix b/pkgs/by-name/hy/hypre/package.nix
-new file mode 100644
-index 000000000000..1b5c918bee45
---- /dev/null
-+++ b/pkgs/by-name/hy/hypre/package.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  mpi,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  name = "hypre";
-+  version = "2.31.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "hypre-space";
-+    repo = "hypre";
-+    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-eFOyM3IzQUNm7cSnORA3NrKYotEBmLKC8mi+fcwPMQA=";
-+  };
-+
-+  sourceRoot = "${finalAttrs.src.name}/src";
-+
-+  buildInputs = [ mpi ];
-+
-+  configureFlags = [
-+    "--enable-mpi"
-+    "--enable-shared"
-+  ];
-+
-+  preBuild = ''
-+    makeFlagsArray+=(AR="ar -rcu")
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/{include,lib}
-+    cp -r hypre/include/* $out/include
-+    cp -r hypre/lib/* $out/lib
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Parallel solvers for sparse linear systems featuring multigrid methods.";
-+    homepage = "https://computing.llnl.gov/projects/hypre-scalable-linear-solvers-multigrid-methods";
-+    platforms = platforms.unix;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ mkez ];
-+  };
-+})
+### screenshots
+![Screenshot from 2024-07-08 15-20-06](https://github.com/NixOS/nixpkgs/assets/174930090/400ca949-2226-41c2-9a19-a72e35ae2b96)
+![Screenshot from 2024-07-08 17-15-25](https://github.com/NixOS/nixpkgs/assets/174930090/513191d1-4bc3-4668-bb40-c544c290cd9e)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/325497

@@ -1,40 +1,44 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/46] python312Packages.apricot-select: replace pynose with nose
-Date: Mon, 08 Jul 2024 23:33:22 +0000
-Message-ID: <325669.patch.c886f78af3c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/46] python312Packages.hkdf: revert to nose, disable tests on 3.12
+Date: Mon, 08 Jul 2024 23:33:23 +0000
+Message-ID: <325669.patch.a9ceebaed6ef@nixpkgs.nixlore.dev>
 In-Reply-To: <325669@nixpkgs.nixlore.dev>
 References: <325669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325669/commits/c886f78af3c1d4e78765d24e412693da1d5c9b92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325669/commits/a9ceebaed6ef0e0ce97455df10b3afb958a72836
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/apricot-select/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/hkdf/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/apricot-select/default.nix b/pkgs/development/python-modules/apricot-select/default.nix
-index f05e9b8e5e95..254c14527c5a 100644
---- a/pkgs/development/python-modules/apricot-select/default.nix
-+++ b/pkgs/development/python-modules/apricot-select/default.nix
-@@ -5,7 +5,7 @@
-   apricot-select,
-   numba,
-   numpy,
+diff --git a/pkgs/development/python-modules/hkdf/default.nix b/pkgs/development/python-modules/hkdf/default.nix
+index c062f293c416..176322d93221 100644
+--- a/pkgs/development/python-modules/hkdf/default.nix
++++ b/pkgs/development/python-modules/hkdf/default.nix
+@@ -2,7 +2,8 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
 -  pynose,
++  pythonOlder,
 +  nose,
-   pytestCheckHook,
-   pythonOlder,
-   scikit-learn,
-@@ -45,7 +45,7 @@ buildPythonPackage rec {
-   ];
+   setuptools,
+ }:
  
-   nativeCheckInputs = [
--    pynose
-+    nose
-     pytestCheckHook
-   ];
+@@ -22,7 +23,10 @@ buildPythonPackage {
  
+   pythonImportsCheck = [ "hkdf" ];
+ 
+-  nativeCheckInputs = [ pynose ];
++  # tests rely on nose
++  doCheck = pythonOlder "3.12";
++
++  nativeCheckInputs = [ nose ];
+ 
+   checkPhase = ''
+     runHook preCheck

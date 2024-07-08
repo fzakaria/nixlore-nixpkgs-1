@@ -1,48 +1,51 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "michaelglass" <michaelglass@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python312Packages.check-manifest: missing runtime dependency on setuptools
-Date: Mon, 08 Jul 2024 15:40:35 +0000
-Message-ID: <325565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] mydumper: 0.14.1-1 -> 0.16.9-1
+Date: Mon, 08 Jul 2024 15:40:37 +0000
+Message-ID: <325566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325565
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325566
+X-GitHub-Login: michaelglass
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The Python package [check-manifest](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/python-modules/check-manifest/default.nix#L46) has a [runtime](https://github.com/mgedmin/check-manifest/blob/fc3424c47b3e5f37d5dbdd72eda98497b1ffb6ed/check_manifest.py#L43)-[dependency](https://github.com/mgedmin/check-manifest/blob/f5c7cdbfa56571446b23fa050ed5a67bb7c7a5b3/setup.py#L63) on setuptools that is not reflected in the nix expression.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install check-manifest
-2. Run code that invokes any of the methods that use `translate_pattern`
-```
-Traceback (most recent call last):
-  File "/nix/store/hv31qwd035iafm0xjc96dxf6qs91bf1r-devpi-client-7.0.2/bin/.devpi-wrapped", line 9, in <module>
-    sys.exit(main())
-             ^^^^^^
-  File "/nix/store/hv31qwd035iafm0xjc96dxf6qs91bf1r-devpi-client-7.0.2/lib/python3.11/site-packages/devpi/main.py", line 42, in main
-    hub, method = initmain(argv)
-                  ^^^^^^^^^^^^^^
-  File "/nix/store/hv31qwd035iafm0xjc96dxf6qs91bf1r-devpi-client-7.0.2/lib/python3.11/site-packages/devpi/main.py", line 54, in initmain
-    mod = __import__(mod, None, None, ["__doc__"])
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/hv31qwd035iafm0xjc96dxf6qs91bf1r-devpi-client-7.0.2/lib/python3.11/site-packages/devpi/upload.py", line 9, in <module>
-    import check_manifest
-  File "/nix/store/22rfm3zfgazv7zpdw8aylwd2p7iw4akp-python3.11-check-manifest-0.49/lib/python3.11/site-packages/check_manifest.py", line 43, in <module>
-    from setuptools.command.egg_info import translate_pattern
-ModuleNotFoundError: No module named 'setuptools'
-```
-### Notify maintainers
-@nlewo
+changelog is here: https://github.com/mydumper/mydumper/releases
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+... (I don't know what I'm doing! Any and all feedback is more than welcome). 🐶🧪🥼
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/325565
+GitHub: https://github.com/NixOS/nixpkgs/pull/325566
+base-commit: 837d7d1f7d0c6ba3c1432f592441bfc642af0dd7

@@ -1,115 +1,53 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pykalman: fix build
-Date: Mon, 08 Jul 2024 02:20:25 +0000
-Message-ID: <325402.patch.9d1e5be0e318@nixpkgs.nixlore.dev>
-In-Reply-To: <325402@nixpkgs.nixlore.dev>
-References: <325402@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [revert] edk2: 202405 -> 202402
+Date: Mon, 08 Jul 2024 02:23:50 +0000
+Message-ID: <325403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325402/commits/9d1e5be0e318e22a080658307c608cb3b482236f
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325403
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pykalman/default.nix       | 26 +++++++------------
- .../fix-masked-arrays-not-supported.patch     | 14 ----------
- .../pykalman/fix-p311-issues.patch            | 13 ----------
- 3 files changed, 10 insertions(+), 43 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pykalman/fix-masked-arrays-not-supported.patch
- delete mode 100644 pkgs/development/python-modules/pykalman/fix-p311-issues.patch
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/pykalman/default.nix b/pkgs/development/python-modules/pykalman/default.nix
-index 31eb43a15bd4..ce4e509174c8 100644
---- a/pkgs/development/python-modules/pykalman/default.nix
-+++ b/pkgs/development/python-modules/pykalman/default.nix
-@@ -1,39 +1,33 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   numpy,
-   scipy,
-   pytestCheckHook,
--  nose,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "pykalman";
-   version = "0.9.7";
--  format = "setuptools";
-+  pyproject = true;
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-E1d5IAOTxrNwIhmQ9zFnQEcvVBNG6SEdEWMOLC2PuKA=";
-+  src = fetchFromGitHub {
-+    owner = "pykalman";
-+    repo = "pykalman";
-+    rev = "aaf8c8574b0474b6f41b7b135a9a7f2dfbd0e86c"; # no tags
-+    hash = "sha256-++YqxGMsFGv5OxicDFO9Xz89e62NG8X+6oR6M9ePUcg=";
-   };
- 
--  patches = [
--    # https://github.com/pykalman/pykalman/issues/83
--    ./fix-masked-arrays-not-supported.patch
--    # python 3.11 issues fix: https://github.com/pykalman/pykalman/pull/101
--    ./fix-p311-issues.patch
--  ];
-+  build-system = [ setuptools ];
- 
-   propagatedBuildInputs = [
-     numpy
-     scipy
-   ];
- 
--  nativeCheckInputs = [
--    pytestCheckHook
--    nose
--  ];
-+  nativeCheckInputs = [ pytestCheckHook ];
-   pythonImportsCheck = [ "pykalman" ];
- 
-   meta = with lib; {
-diff --git a/pkgs/development/python-modules/pykalman/fix-masked-arrays-not-supported.patch b/pkgs/development/python-modules/pykalman/fix-masked-arrays-not-supported.patch
-deleted file mode 100644
-index f6dc6679cc54..000000000000
---- a/pkgs/development/python-modules/pykalman/fix-masked-arrays-not-supported.patch
-+++ /dev/null
-@@ -1,14 +0,0 @@
----- a/pykalman/utils.py
--+++ b/pykalman/utils.py
--@@ -70,7 +70,10 @@
--             cv_chol = linalg.cholesky(cv + min_covar * np.eye(n_dim),
--                                       lower=True)
--         cv_log_det = 2 * np.sum(np.log(np.diagonal(cv_chol)))
---        cv_sol = solve_triangular(cv_chol, (X - mu).T, lower=True).T
--+        try:
--+            cv_sol = solve_triangular(cv_chol, (X - mu).T, lower=True).T
--+        except ValueError:
--+            cv_sol = np.linalg.solve(cv_chol, (X - mu).T).T
--         log_prob[:, c] = - .5 * (np.sum(cv_sol ** 2, axis=1) + \
--                                      n_dim * np.log(2 * np.pi) + cv_log_det)
-- 
-diff --git a/pkgs/development/python-modules/pykalman/fix-p311-issues.patch b/pkgs/development/python-modules/pykalman/fix-p311-issues.patch
-deleted file mode 100644
-index 002c8b893aad..000000000000
---- a/pkgs/development/python-modules/pykalman/fix-p311-issues.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
----- a/pykalman/utils.py
--+++ b/pykalman/utils_copy.py
--@@ -40,6 +40,10 @@
-- from scipy import linalg
-- 
-- 
--+# monkey patch
--+if not hasattr(inspect, 'getargspec'):
--+    inspect.getargspec = inspect.getfullargspec
--+
-- def array1d(X, dtype=None, order=None):
--     """Returns at least 1-d array with data from X"""
--     return np.asarray(np.atleast_1d(X), dtype=dtype, order=order)
+Revert #321143 as nixos boot tests are hanging and timing out.
+
+Moving unvendor to postFetch added a dependency on openssl in the source fetching, meaning an openssl change causes a hash mismatch.
+
+Added test to catch channel blocking, and verified update script from @mjoerg
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325403
+base-commit: 498e1283c511b10d6bd33e8cf7a7aed1394127de

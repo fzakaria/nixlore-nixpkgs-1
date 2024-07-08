@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "juliendehos" <juliendehos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.snes9x2010: unstable-2023-02-20 -> unstable-2024-06-28
-Date: Mon, 08 Jul 2024 07:23:59 +0000
-Message-ID: <325451.patch.cec27065e739@nixpkgs.nixlore.dev>
-In-Reply-To: <325451@nixpkgs.nixlore.dev>
-References: <325451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] armadillo: 14.0.0 -> 14.0.3
+Date: Mon, 08 Jul 2024 07:24:32 +0000
+Message-ID: <325416.r2162481639@nixpkgs.nixlore.dev>
+In-Reply-To: <325416@nixpkgs.nixlore.dev>
+References: <325416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325451/commits/cec27065e7398c09b6952382e23462773ec627cb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325416#pullrequestreview-2162481639
+X-GitHub-Login: juliendehos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 4ab69d9f0821..e6a5563ffbc9 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -784,10 +784,10 @@
-         "src": {
-             "owner": "libretro",
-             "repo": "snes9x2010",
--            "rev": "d8b10c4cd7606ed58f9c562864c986bc960faaaf",
--            "hash": "sha256-7FmteYrAYr+pGNXGg9CBC4NFlijGRf7GdtJfiNjmonU="
-+            "rev": "84b963a2f627bbc41198e357430619f34bbebc8a",
-+            "hash": "sha256-s358pyMH4vIQt1f0Mgw1U5gwUW0aSqVtwyeyoL/4Ok8="
-         },
--        "version": "unstable-2023-02-20"
-+        "version": "unstable-2024-06-28"
-     },
-     "stella": {
-         "fetcher": "fetchFromGitHub",
+Reviewed-by: juliendehos <juliendehos@users.noreply.github.com>

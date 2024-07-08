@@ -1,23 +1,30 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blender: update to python3.12, fix build
-Date: Mon, 08 Jul 2024 05:46:27 +0000
-Message-ID: <325292.rc1668024105@nixpkgs.nixlore.dev>
-In-Reply-To: <325292.rc1667893187@nixpkgs.nixlore.dev>
-References: <325292@nixpkgs.nixlore.dev> <325292.rc1667893187@nixpkgs.nixlore.dev>
+Subject: Package request: electron_31
+Date: Mon, 08 Jul 2024 05:47:12 +0000
+Message-ID: <325428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325292#discussion_r1668024105
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325428
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-> @@ -71,7 +72,7 @@
->    pkg-config,
->    potrace,
->    pugixml,
-> -  python311Packages, # must use instead of python3.pkgs, see https://github.com/NixOS/nixpkgs/issues/211340
-> +  python312Packages, # must use instead of python3.pkgs, see https://github.com/NixOS/nixpkgs/issues/211340
+Cross platform desktop application shell
 
-the comment about "python3.pkgs" ? my comment is about `python3Packages`
+**Metadata**
+
+* homepage URL: https://electronjs.org/
+* source URL: https://github.com/electron/electron
+* license: MIT
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/325428

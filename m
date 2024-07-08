@@ -1,40 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] yt-dlp: 2024.7.2 -> 2024.7.7
-Date: Mon, 08 Jul 2024 12:45:43 +0000
-Message-ID: <325536.patch.ff3d22a95f85@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] youtube-dl: mark as vulnerable
+Date: Mon, 08 Jul 2024 12:45:44 +0000
+Message-ID: <325536.patch.9f82aef9b451@nixpkgs.nixlore.dev>
 In-Reply-To: <325536@nixpkgs.nixlore.dev>
 References: <325536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325536/commits/ff3d22a95f853597ef4b3fcbe4f8d39d25b27ab5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325536/commits/9f82aef9b451e6ca6488a332ed407b98caf38129
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/yt-dlp/yt-dlp/releases/tag/2024.07.07
-https://github.com/yt-dlp/yt-dlp/security/advisories/GHSA-3v33-3wmw-3785
----
- pkgs/tools/misc/yt-dlp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+YouTube-dl has beeun maintained since late 2021, and given the security
+issues we've seen with yt-dlp¹ it prudent to make sure nixpkgs moves
+away from it.
 
-diff --git a/pkgs/tools/misc/yt-dlp/default.nix b/pkgs/tools/misc/yt-dlp/default.nix
-index ef14e8e11eab..66309af65bc9 100644
---- a/pkgs/tools/misc/yt-dlp/default.nix
-+++ b/pkgs/tools/misc/yt-dlp/default.nix
-@@ -25,13 +25,13 @@ buildPythonPackage rec {
-   # The websites yt-dlp deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2024.7.2";
-+  version = "2024.7.7";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "yt_dlp";
--    hash = "sha256-KwyGtXnUoETq88SwDj17JNgubiaGn6EcKI6kOVs4f0E=";
-+    hash = "sha256-Kg+JQj0l1H25SZJdtb0sb2UZYK6T279bPtYc86QHjOU=";
+[1] https://github.com/yt-dlp/yt-dlp/security
+---
+ pkgs/tools/misc/youtube-dl/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
+index 77a6eceb8a2f..5f2becdadaff 100644
+--- a/pkgs/tools/misc/youtube-dl/default.nix
++++ b/pkgs/tools/misc/youtube-dl/default.nix
+@@ -92,5 +92,8 @@ buildPythonPackage rec {
+     maintainers = with maintainers; [ bluescreen303 fpletz ];
+     platforms = with platforms; linux ++ darwin;
+     mainProgram = "youtube-dl";
++    knownVulnerabilities = [
++      "youtube-dl is unmaintained, migrate to yt-dlp, if possible"
++    ];
    };
- 
-   build-system = [
+ }

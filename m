@@ -1,35 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] jitsi-meet-prosody: 1.0.7952 -> 1.0.8043
-Date: Mon, 08 Jul 2024 12:45:50 +0000
-Message-ID: <325536.patch.e7a4e19ed5ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] iosevka: 30.3.1 -> 30.3.2
+Date: Mon, 08 Jul 2024 12:45:51 +0000
+Message-ID: <325536.patch.90e9c4366ec2@nixpkgs.nixlore.dev>
 In-Reply-To: <325536@nixpkgs.nixlore.dev>
 References: <325536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325536/commits/e7a4e19ed5eec44bdbd6f7b0d163e8474bf0dc0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325536/commits/90e9c4366ec26f24387c39d3b503691f38f4a190
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/jitsi-meet-prosody/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/data/fonts/iosevka/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/misc/jitsi-meet-prosody/default.nix b/pkgs/misc/jitsi-meet-prosody/default.nix
-index d9bcafca3eac..1dc5de3b1cd2 100644
---- a/pkgs/misc/jitsi-meet-prosody/default.nix
-+++ b/pkgs/misc/jitsi-meet-prosody/default.nix
-@@ -2,10 +2,10 @@
+diff --git a/pkgs/data/fonts/iosevka/default.nix b/pkgs/data/fonts/iosevka/default.nix
+index 85011eaf4da7..b684843c34a2 100644
+--- a/pkgs/data/fonts/iosevka/default.nix
++++ b/pkgs/data/fonts/iosevka/default.nix
+@@ -55,16 +55,16 @@ assert (extraParameters != null) -> set != null;
  
- stdenv.mkDerivation rec {
-   pname = "jitsi-meet-prosody";
--  version = "1.0.7952";
-+  version = "1.0.8043";
-   src = fetchurl {
-     url = "https://download.jitsi.org/stable/${pname}_${version}-1_all.deb";
--    sha256 = "YSRii+oj2dHRJdfUvRmKYwJc+2OiJAumcSjWZ7STZwE=";
-+    sha256 = "aCrcsmEH3t294G2f5VzhdagzAFnWb5x1jn3htxlSXdE=";
+ buildNpmPackage rec {
+   pname = "Iosevka${toString set}";
+-  version = "30.3.1";
++  version = "30.3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "be5invis";
+     repo = "iosevka";
+     rev = "v${version}";
+-    hash = "sha256-qT7wk8xIGFC44T1W5En9fbebJnwq/3tnwoT87nkmMmY=";
++    hash = "sha256-Ksd1REqCe+42hpIwikIeKNYIYaHc5hqxuny8lYRuQcY=";
    };
  
-   dontBuild = true;
+-  npmDepsHash = "sha256-VguAsHX1eWivSd5UhkY0+Pvrh4xxqDn87PI2klC+Xfk=";
++  npmDepsHash = "sha256-8IyQK1eoVwq6E/HZkavLSRXiZst3LuyDIPc8D/yMD9E=";
+ 
+   nativeBuildInputs = [
+     remarshal

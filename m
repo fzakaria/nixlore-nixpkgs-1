@@ -1,45 +1,36 @@
-From: "S. Nordin Abouzahra" <NordinAbouzahra@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] rustdesk-flutter: explicitly use fuse3
-Date: Mon, 08 Jul 2024 12:46:24 +0000
-Message-ID: <325536.patch.b56eed9fc496@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] libretro.bluemsx: unstable-2024-05-20 -> unstable-2024-06-28
+Date: Mon, 08 Jul 2024 12:46:25 +0000
+Message-ID: <325536.patch.e089a4662bbb@nixpkgs.nixlore.dev>
 In-Reply-To: <325536@nixpkgs.nixlore.dev>
 References: <325536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325536/commits/b56eed9fc496164b02b201190d21ea14bdb97196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325536/commits/e089a4662bbb5ae527c4f7c2041fe8b3e980bb6c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`rustdesk-flutter` supports `fuse3` so there is no reason to rely on the older
-`fuse2`. This allows the package to be used on systems which have a filesystem
-that is not supported by the older `fuse2`.
-
-Note, `fuse` currently defaults to `fuse2`.
 ---
- pkgs/by-name/ru/rustdesk-flutter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ru/rustdesk-flutter/package.nix b/pkgs/by-name/ru/rustdesk-flutter/package.nix
-index 6dedaf3acf86..89d4ce79ee5d 100644
---- a/pkgs/by-name/ru/rustdesk-flutter/package.nix
-+++ b/pkgs/by-name/ru/rustdesk-flutter/package.nix
-@@ -5,7 +5,7 @@
- , fetchFromGitHub
- , flutter316
- , gst_all_1
--, fuse
-+, fuse3
- , libXtst
- , libaom
- , libopus
-@@ -127,7 +127,7 @@ in flutter316.buildFlutterApplication rec {
-   ];
- 
-   buildInputs = [
--    fuse
-+    fuse3
-     gst_all_1.gst-plugins-base
-     gst_all_1.gstreamer
-     libXtst
+diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
+index 4ab69d9f0821..6e8dea1469c7 100644
+--- a/pkgs/applications/emulators/retroarch/hashes.json
++++ b/pkgs/applications/emulators/retroarch/hashes.json
+@@ -155,10 +155,10 @@
+         "src": {
+             "owner": "libretro",
+             "repo": "bluemsx-libretro",
+-            "rev": "df29d437204af0a5158b6ecb2d6b68296f8d979a",
+-            "hash": "sha256-ULDnLHbEQ1+VR3axfbVaH4Kkuq/UDBA9JGuW9beraZ4="
++            "rev": "1f6b5b393df17e746bec118902b1d1f6ed3e4109",
++            "hash": "sha256-yndOlTf4OKUP98L1EN+LW4mwtl6LWQ95ILYo8Y+2Geg="
+         },
+-        "version": "unstable-2024-05-20"
++        "version": "unstable-2024-06-28"
+     },
+     "bsnes": {
+         "fetcher": "fetchFromGitHub",

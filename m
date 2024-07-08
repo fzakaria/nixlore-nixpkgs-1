@@ -1,20 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rio: 0.1.0 -> 0.1.1 + mark as broken on darwin
-Date: Mon, 08 Jul 2024 08:47:37 +0000
-Message-ID: <325469.c2213407616@nixpkgs.nixlore.dev>
-In-Reply-To: <325469@nixpkgs.nixlore.dev>
-References: <325469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk-flutter: explicitly use fuse3
+Date: Mon, 08 Jul 2024 08:47:58 +0000
+Message-ID: <325460.r2162678875@nixpkgs.nixlore.dev>
+In-Reply-To: <325460@nixpkgs.nixlore.dev>
+References: <325460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325469#issuecomment-2213407616
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325460#pullrequestreview-2162678875
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325469` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages failed to build:
-
-- rio
-- rio.terminfo
+Reviewed-by: dasJ <dasJ@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] croc: 10.0.9 -> 10.0.10
-Date: Mon, 08 Jul 2024 08:45:21 +0000
-Message-ID: <325408.merged.1720428321@nixpkgs.nixlore.dev>
-In-Reply-To: <325408@nixpkgs.nixlore.dev>
-References: <325408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rio: 0.1.0 -> 0.1.1 + mark as broken on darwin
+Date: Mon, 08 Jul 2024 08:46:38 +0000
+Message-ID: <325469.c2213402202@nixpkgs.nixlore.dev>
+In-Reply-To: <325469@nixpkgs.nixlore.dev>
+References: <325469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325408
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325469#issuecomment-2213402202
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad6368ff64d3c54621c25bc8a1cae18169e5d640.
+> Fails on `darwin` with:
+
+It is already the case for the currently packaged version (0.1.0), so let's mark it as broken.

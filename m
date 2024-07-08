@@ -1,19 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lorri: use cargoHash instead of cargoSha256
-Date: Mon, 08 Jul 2024 18:53:15 +0000
-Message-ID: <325597.c2214941821@nixpkgs.nixlore.dev>
+Date: Mon, 08 Jul 2024 18:55:14 +0000
+Message-ID: <325597.r2164123740@nixpkgs.nixlore.dev>
 In-Reply-To: <325597@nixpkgs.nixlore.dev>
 References: <325597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325597#issuecomment-2214941821
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325597#pullrequestreview-2164123740
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is just because the base branch is still broken
+Approved.
 
-Which ofc is fine - because this PR only has the fix for it.
+LGTM, I also needed this locally.
 
-So, I guess this can't pass ofborg-eval before this is merged.
+Reviewed-by: toonn <toonn@users.noreply.github.com>

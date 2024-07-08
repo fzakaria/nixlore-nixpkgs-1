@@ -1,32 +1,27 @@
-From: "thomasjm" <tom@codedown.io>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] julia.withPackages: don't precompile by default if setDefaultDepot=true
-Date: Mon, 08 Jul 2024 00:52:55 +0000
-Message-ID: <325385.patch.b6294de05dd5@nixpkgs.nixlore.dev>
-In-Reply-To: <325385@nixpkgs.nixlore.dev>
-References: <325385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.jupysql: init at 0.10.11
+Date: Mon, 08 Jul 2024 00:54:19 +0000
+Message-ID: <325279.rc1667824251@nixpkgs.nixlore.dev>
+In-Reply-To: <325279.rc1667706750@nixpkgs.nixlore.dev>
+References: <325279@nixpkgs.nixlore.dev> <325279.rc1667706750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325385/commits/b6294de05dd50f2fb3889623529e5dd8bc32d52f
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325279#discussion_r1667824251
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/julia-modules/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/jupysql/default.nix b/pkgs/development/python-modules/jupysql/default.nix
+> @@ -0,0 +1,118 @@
+> [...]
+> +    repo = "jupysql";
+> +    rev = "refs/tags/${version}";
+> +    hash = "sha256-A9zTjH+9RYKcgy4mI6uOMHOc46om06y1zK3IbxeVcWE=";
+> +  };
+> +
+> +  postPatch = ''
+> +    substituteInPlace setup.py \
+> +      --replace-fail '"sqlalchemy<2.0.29"' '"sqlalchemy"'
 
-diff --git a/pkgs/development/julia-modules/default.nix b/pkgs/development/julia-modules/default.nix
-index 10db44717864..7f650bdf76ef 100644
---- a/pkgs/development/julia-modules/default.nix
-+++ b/pkgs/development/julia-modules/default.nix
-@@ -23,8 +23,8 @@
- 
- # Other overridable arguments
- , extraLibs ? []
--, precompile ? true
- , setDefaultDepot ? true
-+, precompile ? !setDefaultDepot # There's no point precompiling if a separate depot is used
- , makeWrapperArgs ? ""
- , packageOverrides ? {}
- , makeTransitiveDependenciesImportable ? false # Used to support symbol indexing
+Could you use `pythonRelaxDeps` instead?

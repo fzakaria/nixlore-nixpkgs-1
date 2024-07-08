@@ -1,29 +1,19 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clash-verge-rev: build from source
-Date: Mon, 08 Jul 2024 03:11:06 +0000
-Message-ID: <324541.rc1667891867@nixpkgs.nixlore.dev>
-In-Reply-To: <324541.rc1665648203@nixpkgs.nixlore.dev>
-References: <324541@nixpkgs.nixlore.dev> <324541.rc1665648203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: change various flags to allow x64 darwin to default to sdk 11.0 when ready
+Date: Mon, 08 Jul 2024 03:19:12 +0000
+Message-ID: <324155.c2212910055@nixpkgs.nixlore.dev>
+In-Reply-To: <324155@nixpkgs.nixlore.dev>
+References: <324155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324541#discussion_r1667891867
-X-GitHub-Login: oluceps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324155#issuecomment-2212910055
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clash-verge-rev/package.nix b/pkgs/by-name/cl/clash-verge-rev/package.nix
-> @@ -1,19 +1,229 @@
-> [...]
-> +  unset_dns = fetchurl {
-> +    url = "https://github.com/clash-verge-rev/set-dns-script/releases/download/script/unset_dns.sh";
-> +    hash = "sha256-Nj0bYqUvtxxMVi1Kv5OydWrmO+fhJyMUkSeO8AnjWmo=";
-> +  };
-> +  country = fetchurl {
-> +    url = "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/country.mmdb";
-> +    hash = "sha256-eb5jeWzpP/nblMBGTMDsXSYh/rD5jxk/RWpDNFtyhTs=";
-> +  };
+> > so it is not ready.
+> 
+> The actual work is done, there's just CI roadblocks. I checked using nix-diff and rebuild count should be 0. It sounds like the CI issue it's having should be simpler enough and only affects Darwin.
 
-> Do they contain stable hashes?
-
-Seems ain't but there's no reproducible ways to get the dns set scripts.
+it only effects the builds which have a stdenv based on llvm. i am not sure how you think it is good etiquette to think that you should be able to open up a non-critical PR that creates merge conflicts with this one and then request that this not get merged so you don't have to resolve the merge conflicts with the files you deleted so I can deal with fixing them in this PR. And your PR doesn't even work yet. Fixing the merge conflicts is not really a big deal for me but your request is just rude.

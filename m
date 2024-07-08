@@ -1,19 +1,17 @@
 From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia vaapi drivers accessing wrong device
-Date: Mon, 08 Jul 2024 21:53:38 +0000
-Message-ID: <324553.c2215412796@nixpkgs.nixlore.dev>
-In-Reply-To: <324553@nixpkgs.nixlore.dev>
-References: <324553@nixpkgs.nixlore.dev>
+Subject: Re: Second monitor stops working after nvidia update
+Date: Mon, 08 Jul 2024 22:00:11 +0000
+Message-ID: <324252.c2215420827@nixpkgs.nixlore.dev>
+In-Reply-To: <324252@nixpkgs.nixlore.dev>
+References: <324252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324553#issuecomment-2215412796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324252#issuecomment-2215420827
 X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try running `nix-shell -p libva-utils --run 'NVD_LOG=1 NVD_MAX_INSTANCES=10 WAYLAND_DEBUG=1 vainfo'`
-
-Because I'm pretty sure the wrong DRM node is being provided by wayland and the nvidia driver can't really do anything about that if you force it to be loaded.
-
-Essentially the error is being forced by `libva info: User environment variable requested driver 'nvidia'`
+- What is the output of `ls -la /sys/class/drm`, this should list all outputs known by the drm subsystem.
+- Also `xrandr --query`  to see what your XServer knows about.
+- And finally `journalctl -b --grep "NVRM"` for logging from the kernel module.

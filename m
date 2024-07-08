@@ -1,17 +1,19 @@
-From: "cottand" <cottand@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nomad: change dropPrivileges default to false
-Date: Mon, 08 Jul 2024 07:26:35 +0000
-Message-ID: <308703.c2213233996@nixpkgs.nixlore.dev>
-In-Reply-To: <308703@nixpkgs.nixlore.dev>
-References: <308703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/ssh: disable `authorizedKeysInHomedir` by default
+Date: Mon, 08 Jul 2024 17:49:16 +0000
+Message-ID: <309025.c2214820586@nixpkgs.nixlore.dev>
+In-Reply-To: <309025@nixpkgs.nixlore.dev>
+References: <309025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308703#issuecomment-2213233996
-X-GitHub-Login: cottand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309025#issuecomment-2214820586
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am happy to issue a warning if both `services.nomad.enableDocker = true` and `services.nomad.dropPrivileges = false`. I could go either way on an assertion.
+> > apparently, the darwin builders' configuration pull in the OpenSSH NixOS module, but their configuration is also not supposed to depend on stateVersion (and a check enforces that)
+> 
+> Maybe this is something to be sorted out with the infra team? stateVersion is there for disruptive changes like this and this seems solvable to me.
 
-I would prefer not to rely on `client.enableDocker` because it is also possible to set this option outside of NixOS via [`services.nomad.extraSettingsPaths`](https://search.nixos.org/options?channel=unstable&show=services.nomad.enableDocker&from=0&size=50&sort=relevance&type=packages&query=nomad), making any warnings potential false positives.
+As I said before, I'd also prefer that solution, I've just not been able yet to dig into the whole darwin builder issue.  I guess I could open a new issue about that, though.

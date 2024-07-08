@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Migrate python packages from nose to pynose
-Date: Mon, 08 Jul 2024 20:31:49 +0000
-Message-ID: <311054.closed.1720470709@nixpkgs.nixlore.dev>
+Date: Mon, 08 Jul 2024 20:32:01 +0000
+Message-ID: <311054.c2215224871@nixpkgs.nixlore.dev>
 In-Reply-To: <311054@nixpkgs.nixlore.dev>
 References: <311054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311054#issuecomment-2215224871
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+I'm working on a treewide removal of pynose.

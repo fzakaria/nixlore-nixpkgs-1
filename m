@@ -1,20 +1,23 @@
-From: "tylerjl" <tylerjl@users.noreply.github.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/geoclue2: not working because Mozilla Location Service is retiring
-Date: Mon, 08 Jul 2024 05:56:23 +0000
-Message-ID: <321121.c2213088585@nixpkgs.nixlore.dev>
-In-Reply-To: <321121@nixpkgs.nixlore.dev>
-References: <321121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.spsdk 2.1.1 -> 2.2.0
+Date: Mon, 08 Jul 2024 09:13:14 +0000
+Message-ID: <321158.rc1668282674@nixpkgs.nixlore.dev>
+In-Reply-To: <321158.patch.719a79df78c1@nixpkgs.nixlore.dev>
+References: <321158@nixpkgs.nixlore.dev> <321158.patch.719a79df78c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321121#issuecomment-2213088585
-X-GitHub-Login: tylerjl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321158#discussion_r1668282674
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module update PR is up at #325430. Not ideal, but it should help lead users to solutions in broken installations.
+> diff --git a/pkgs/development/python-modules/spsdk/default.nix b/pkgs/development/python-modules/spsdk/default.nix
+> @@ -1,9 +1,9 @@
+>  {
+>    lib,
+>    buildPythonPackage,
+> +  pythonRelaxDepsHook,
 
-I'd argue that next steps here are:
-
-- [ ] Update the module to accept all available settings in case users need to customize it further to find resolution
-- [ ] Long term, find an alternative to default to. The recent announcement of https://beacondb.net/ might be the sort of thing we're looking for.
+```suggestion
+```

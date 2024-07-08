@@ -1,19 +1,19 @@
-From: "pan93412" <pan93412@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graalvm-ce: 22.0.0 -> 22.0.1
-Date: Mon, 08 Jul 2024 17:57:10 +0000
-Message-ID: <325595.c2214834811@nixpkgs.nixlore.dev>
-In-Reply-To: <325595@nixpkgs.nixlore.dev>
-References: <325595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lorri: use cargoHash instead of cargoSha256
+Date: Mon, 08 Jul 2024 17:58:28 +0000
+Message-ID: <325597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325595#issuecomment-2214834811
-X-GitHub-Login: pan93412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325597
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why does this package have an IFD in the `default.nix`? Suppose it's outside the scope of this PR though
+Evaluation is broken for `lorri`, because #323983 renamed `cargoSha256` to `cargoHash`, but #322749 updated `cargoSha256` at the same time.
 
-I think it is for making the generation more user-friendly? https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/graalvm/community-edition/update.sh
+Pinging @JohnRTitor and @SuperSandro2000 as those who merged the two PRs.
 
-I am not sure about it though. I update it with the script above.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325597
+base-commit: ebf7d93e823162fadde8a923b3bff88e1ac80b80

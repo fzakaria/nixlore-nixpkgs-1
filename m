@@ -1,19 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuget-to-nix: fix hash generation when resolving multiple sources
-Date: Mon, 08 Jul 2024 16:38:30 +0000
-Message-ID: <325563.c2214654750@nixpkgs.nixlore.dev>
-In-Reply-To: <325563@nixpkgs.nixlore.dev>
-References: <325563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprlandPlugins.hyprgrass: init at 0.7.0, wf-touch: init at 0-unstable-2021-03-19
+Date: Mon, 08 Jul 2024 16:46:17 +0000
+Message-ID: <325572.r2163862944@nixpkgs.nixlore.dev>
+In-Reply-To: <325572@nixpkgs.nixlore.dev>
+References: <325572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325563#issuecomment-2214654750
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325572#pullrequestreview-2163862944
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325563` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- nuget-to-nix
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>

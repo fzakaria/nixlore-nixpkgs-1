@@ -1,72 +1,72 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] python3Packages.pyicumessageformat: init at 1.0.0
-Date: Mon, 08 Jul 2024 13:08:25 +0000
-Message-ID: <325541.patch.e59da3448255@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] python3Packages.siphashc: init at 2.4.1
+Date: Mon, 08 Jul 2024 13:08:26 +0000
+Message-ID: <325541.patch.c30fa9a76ce2@nixpkgs.nixlore.dev>
 In-Reply-To: <325541@nixpkgs.nixlore.dev>
 References: <325541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325541/commits/e59da344825589daf8bed6d78a22359fbd6ffc6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325541/commits/c30fa9a76ce21a9e403c2065e09fadf26f994666
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Jan Tojnar <jtojnar@gmail.com>
 Co-authored-by: Taeer Bar-Yam <Radvendii@users.noreply.github.com>
 ---
- .../pyicumessageformat/default.nix            | 32 +++++++++++++++++++
+ .../python-modules/siphashc/default.nix       | 31 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyicumessageformat/default.nix
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/siphashc/default.nix
 
-diff --git a/pkgs/development/python-modules/pyicumessageformat/default.nix b/pkgs/development/python-modules/pyicumessageformat/default.nix
+diff --git a/pkgs/development/python-modules/siphashc/default.nix b/pkgs/development/python-modules/siphashc/default.nix
 new file mode 100644
-index 000000000000..efa0969006b8
+index 000000000000..76c9ea7ad5c0
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyicumessageformat/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/siphashc/default.nix
+@@ -0,0 +1,31 @@
 +{
 +  lib,
-+  buildPythonPackage,
 +  fetchPypi,
++  buildPythonPackage,
 +  setuptools,
 +  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyicumessageformat";
-+  version = "1.0.0";
++  pname = "siphashc";
++  version = "2.4.1";
 +  pyproject = true;
 +  build-system = [ setuptools ];
 +
 +  src = fetchPypi {
-+    pname = "pyicumessageformat";
++    pname = "siphashc";
 +    inherit version;
-+    hash = "sha256-s+l8DtEMKxA/DzpwGqZSlwDqCrZuDzsj3I5K7hgfyEA=";
++    sha256 = "sha256-ptNpy7VkUXHbjvdir6v+eYOmtQ/j8XPXq4lj7ceS/5s=";
 +  };
 +
 +  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  pythonImportsCheck = [ "pyicumessageformat" ];
++  pythonImportsCheck = [ "siphashc" ];
 +
 +  meta = with lib; {
-+    description = "Unopinionated Python3 parser for ICU MessageFormat";
-+    homepage = "https://github.com/SirStendec/pyicumessageformat/";
++    description = "Python c-module for siphash";
++    homepage = "https://github.com/WeblateOrg/siphashc";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ erictapen ];
 +  };
-+
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 396eeaee8e8a..2c55e691fae1 100644
+index 2c55e691fae1..1702b6855b99 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11545,6 +11545,8 @@ self: super: with self; {
+@@ -14411,6 +14411,8 @@ self: super: with self; {
  
-   pyicu = callPackage ../development/python-modules/pyicu { };
+   sip = callPackage ../development/python-modules/sip { };
  
-+  pyicumessageformat = callPackage ../development/python-modules/pyicumessageformat { };
++  siphashc = callPackage ../development/python-modules/siphashc { };
 +
-   pyimpfuzzy = callPackage ../development/python-modules/pyimpfuzzy {
-     inherit (pkgs) ssdeep;
-   };
+   sip4 = callPackage ../development/python-modules/sip/4.x.nix { };
+ 
+   sipyco = callPackage ../development/python-modules/sipyco { };

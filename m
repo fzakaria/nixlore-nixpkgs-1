@@ -1,15 +1,45 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "S. Nordin Abouzahra" <NordinAbouzahra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] Merge pull request #325108 from r-ryantm/auto-update/radicle-httpd
-Date: Mon, 08 Jul 2024 12:46:23 +0000
-Message-ID: <325536.patch.8f73cd84480d@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] rustdesk-flutter: explicitly use fuse3
+Date: Mon, 08 Jul 2024 12:46:24 +0000
+Message-ID: <325536.patch.b56eed9fc496@nixpkgs.nixlore.dev>
 In-Reply-To: <325536@nixpkgs.nixlore.dev>
 References: <325536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325536/commits/8f73cd84480daef9326ee7b1be8c391334211347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325536/commits/b56eed9fc496164b02b201190d21ea14bdb97196
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 8f73cd84480daef9326ee7b1be8c391334211347 is a merge and has no patch of its own.]
+`rustdesk-flutter` supports `fuse3` so there is no reason to rely on the older
+`fuse2`. This allows the package to be used on systems which have a filesystem
+that is not supported by the older `fuse2`.
+
+Note, `fuse` currently defaults to `fuse2`.
+---
+ pkgs/by-name/ru/rustdesk-flutter/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ru/rustdesk-flutter/package.nix b/pkgs/by-name/ru/rustdesk-flutter/package.nix
+index 6dedaf3acf86..89d4ce79ee5d 100644
+--- a/pkgs/by-name/ru/rustdesk-flutter/package.nix
++++ b/pkgs/by-name/ru/rustdesk-flutter/package.nix
+@@ -5,7 +5,7 @@
+ , fetchFromGitHub
+ , flutter316
+ , gst_all_1
+-, fuse
++, fuse3
+ , libXtst
+ , libaom
+ , libopus
+@@ -127,7 +127,7 @@ in flutter316.buildFlutterApplication rec {
+   ];
+ 
+   buildInputs = [
+-    fuse
++    fuse3
+     gst_all_1.gst-plugins-base
+     gst_all_1.gstreamer
+     libXtst

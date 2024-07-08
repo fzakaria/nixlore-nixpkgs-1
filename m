@@ -1,24 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.uv: 0.2.21 -> 0.2.22
-Date: Mon, 08 Jul 2024 07:37:57 +0000
-Message-ID: <325412.c2213253772@nixpkgs.nixlore.dev>
-In-Reply-To: <325412@nixpkgs.nixlore.dev>
-References: <325412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boulder: 2024-06-25 -> 2024-07-02
+Date: Mon, 08 Jul 2024 07:41:34 +0000
+Message-ID: <325185.merged.1720424494@nixpkgs.nixlore.dev>
+In-Reply-To: <325185@nixpkgs.nixlore.dev>
+References: <325185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325412#issuecomment-2213253772
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325185
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325412` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- hatch
-- hatch.dist
-- python311Packages.uv
-- python311Packages.uv.dist
-- uv (python312Packages.uv)
-- uv.dist (python312Packages.uv.dist)
+Merged into master as 1ec1f84a7d0c59f165da652ffade7aadcad21800.

@@ -1,53 +1,116 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [revert] edk2: 202405 -> 202402
-Date: Mon, 08 Jul 2024 02:23:50 +0000
-Message-ID: <325403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] edk2: 202405 -> 202402
+Date: Mon, 08 Jul 2024 02:23:51 +0000
+Message-ID: <325403.patch.30ef8b6ba927@nixpkgs.nixlore.dev>
+In-Reply-To: <325403@nixpkgs.nixlore.dev>
+References: <325403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325403/commits/30ef8b6ba927cbe5f68160e5ff6a9a307669acea
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Revert #321143 as nixos boot tests are hanging and timing out.
 
 Moving unvendor to postFetch added a dependency on openssl in the source fetching, meaning an openssl change causes a hash mismatch.
-
-Added test to catch channel blocking, and verified update script from @mjoerg
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ed/edk2/package.nix | 56 +++++++++++++++++++++-----------
+ 1 file changed, 37 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325403
-base-commit: 498e1283c511b10d6bd33e8cf7a7aed1394127de
+diff --git a/pkgs/by-name/ed/edk2/package.nix b/pkgs/by-name/ed/edk2/package.nix
+index a28108f985f9..6c2516d85ea9 100644
+--- a/pkgs/by-name/ed/edk2/package.nix
++++ b/pkgs/by-name/ed/edk2/package.nix
+@@ -5,7 +5,9 @@
+ , bc
+ , lib
+ , buildPackages
+-, nix-update-script
++, nixosTests
++, runCommand
++, writeScript
+ }:
+ 
+ let
+@@ -29,9 +31,9 @@ buildType = if stdenv.isDarwin then
+   else
+     "GCC5";
+ 
+-edk2 = stdenv.mkDerivation {
++edk2 = stdenv.mkDerivation rec {
+   pname = "edk2";
+-  version = "202405";
++  version = "202402";
+ 
+   patches = [
+     # pass targetPrefix as an env var
+@@ -46,27 +48,28 @@ edk2 = stdenv.mkDerivation {
+     })
+   ];
+ 
+-  src = fetchFromGitHub {
++  srcWithVendoring = fetchFromGitHub {
+     owner = "tianocore";
+     repo = "edk2";
+     rev = "edk2-stable${edk2.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-7vNodHocwqQiO0ZXtqo8lEOFyt8JkFHcAathEhrKWE0=";
+-
+-    # We don't want EDK2 to keep track of OpenSSL,
+-    # they're frankly bad at it.
+-    postFetch = ''
+-      rm -rf $out/CryptoPkg/Library/OpensslLib/openssl
+-      mkdir -p $out/CryptoPkg/Library/OpensslLib/openssl
+-      tar --strip-components=1 -xf ${buildPackages.openssl.src} -C $out/CryptoPkg/Library/OpensslLib/openssl
+-
+-      # Fix missing INT64_MAX include that edk2 explicitly does not provide
+-      # via it's own <stdint.h>. Let's pull in openssl's definition instead:
+-      sed -i $out/CryptoPkg/Library/OpensslLib/openssl/crypto/property/property_parse.c \
+-          -e '1i #include "internal/numbers.h"'
+-    '';
++    hash = "sha256-Nurm6QNKCyV6wvbj0ELdYAL7mbZ0yg/tTwnEJ+N18ng=";
+   };
+ 
++  # We don't want EDK2 to keep track of OpenSSL,
++  # they're frankly bad at it.
++  src = runCommand "edk2-unvendored-src" { } ''
++    cp --no-preserve=mode -r ${srcWithVendoring} $out
++    rm -rf $out/CryptoPkg/Library/OpensslLib/openssl
++    mkdir -p $out/CryptoPkg/Library/OpensslLib/openssl
++    tar --strip-components=1 -xf ${buildPackages.openssl.src} -C $out/CryptoPkg/Library/OpensslLib/openssl
++    chmod -R +w $out/
++    # Fix missing INT64_MAX include that edk2 explicitly does not provide
++    # via it's own <stdint.h>. Let's pull in openssl's definition instead:
++    sed -i $out/CryptoPkg/Library/OpensslLib/openssl/crypto/property/property_parse.c \
++        -e '1i #include "internal/numbers.h"'
++  '';
++
+   nativeBuildInputs = [ pythonEnv ];
+   depsBuildBuild = [ buildPackages.stdenv.cc buildPackages.bash ];
+   depsHostHost = [ libuuid ];
+@@ -105,7 +108,22 @@ edk2 = stdenv.mkDerivation {
+   };
+ 
+   passthru = {
+-    updateScript = nix-update-script { };
++    # exercise a channel blocker
++    tests.uefiUsb = nixosTests.boot.uefiCdrom;
++
++    updateScript = writeScript "update-edk2" ''
++      #!/usr/bin/env nix-shell
++      #!nix-shell -i bash -p common-updater-scripts coreutils gnused
++      set -eu -o pipefail
++      version="$(list-git-tags --url="${edk2.srcWithVendoring.url}" |
++                 sed -E --quiet 's/^edk2-stable([0-9]{6})$/\1/p' |
++                 sort --reverse --numeric-sort |
++                 head -n 1)"
++      if [[ "x$UPDATE_NIX_OLD_VERSION" != "x$version" ]]; then
++          update-source-version --source-key=srcWithVendoring \
++              "$UPDATE_NIX_ATTR_PATH" "$version"
++      fi
++    '';
+ 
+     mkDerivation = projectDscPath: attrsOrFun: stdenv.mkDerivation (finalAttrs:
+     let

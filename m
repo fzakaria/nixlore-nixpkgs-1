@@ -1,44 +1,34 @@
-From: "Ivan Trubach" <mr.trubach@icloud.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/16] nodejs: add testVersion to passthru.tests
-Date: Mon, 08 Jul 2024 13:58:22 +0000
-Message-ID: <325550.patch.b0b8bd7e7845@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/16] nodejs_20: 20.14.0 -> 20.15.0 (#321292)
+Date: Mon, 08 Jul 2024 13:58:23 +0000
+Message-ID: <325550.patch.a168fae292d5@nixpkgs.nixlore.dev>
 In-Reply-To: <325550@nixpkgs.nixlore.dev>
 References: <325550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325550/commits/b0b8bd7e7845de6986a62f6451fd4a78ecf29842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325550/commits/a168fae292d52dff1a6d96810ec4ef6985c030da
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 97240ea0ac7bfec5aed52b1899ce371b85436edc)
+(cherry picked from commit 92bc04eae7292d566b53453b00cb81de7e7c784a)
 ---
- pkgs/development/web/nodejs/nodejs.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/web/nodejs/v20.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-index 607453286537..7f6b41b791a6 100644
---- a/pkgs/development/web/nodejs/nodejs.nix
-+++ b/pkgs/development/web/nodejs/nodejs.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv, fetchurl, openssl, python, zlib, libuv, util-linux, http-parser, bash
- , pkg-config, which, buildPackages
-+, testers
- # for `.pkgs` attribute
- , callPackage
- # Updater dependencies
-@@ -259,6 +260,13 @@ let
-       EOF
-     '';
- 
-+    passthru.tests = {
-+      version = testers.testVersion {
-+        package = self;
-+        version = "v${version}";
-+      };
-+    };
-+
-     passthru.updateScript = import ./update.nix {
-       inherit writeScript coreutils gnugrep jq curl common-updater-scripts gnupg nix runtimeShell;
-       inherit lib;
+diff --git a/pkgs/development/web/nodejs/v20.nix b/pkgs/development/web/nodejs/v20.nix
+index 11eb5e9a7f33..fa9770f4a70e 100644
+--- a/pkgs/development/web/nodejs/v20.nix
++++ b/pkgs/development/web/nodejs/v20.nix
+@@ -12,8 +12,8 @@ let
+ in
+ buildNodejs {
+   inherit enableNpm;
+-  version = "20.14.0";
+-  sha256 = "sha256-CGVQKPDYQ26IFj+RhgRNY10/Nqhe5Sjza9BbbF5Gwbs=";
++  version = "20.15.0";
++  sha256 = "sha256-D0p6BRw12V65BejLKqQ8XUArExIDkI/mM+s8+gUO+Qc=";
+   patches = [
+     ./disable-darwin-v8-system-instrumentation-node19.patch
+     ./bypass-darwin-xcrun-node16.patch

@@ -1,19 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] koboldcpp: use python3, fix cuda linkage, patch out unused flags, streamline callPackage args
-Date: Mon, 08 Jul 2024 13:18:06 +0000
-Message-ID: <325540.c2214055654@nixpkgs.nixlore.dev>
-In-Reply-To: <325540@nixpkgs.nixlore.dev>
-References: <325540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: cleanup; move packages to `pkgs/by-name`; format via `nixfmt-rfc-style`
+Date: Mon, 08 Jul 2024 13:18:23 +0000
+Message-ID: <325128.c2214056243@nixpkgs.nixlore.dev>
+In-Reply-To: <325128@nixpkgs.nixlore.dev>
+References: <325128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325540#issuecomment-2214055654
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325128#issuecomment-2214056243
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325540` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- koboldcpp
+I think there is perhaps some confusion here because I believe “treewide:” in the PR is only meant to reflect that it touches multiple packages rather than an intent to touch every single package. But I don’t feel like I’m doing a good job at conveying the nuances of my position here, so I’ll bow out too.

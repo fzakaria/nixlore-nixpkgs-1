@@ -1,32 +1,27 @@
-From: "emilioziniades" <emilioziniades@users.noreply.github.com>
+From: "jackyliu16" <jackyliu16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: maelstrom
-Date: Mon, 08 Jul 2024 20:32:09 +0000
-Message-ID: <325640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] otb: init at 9.0.0
+Date: Mon, 08 Jul 2024 20:32:55 +0000
+Message-ID: <325630.rc1669273574@nixpkgs.nixlore.dev>
+In-Reply-To: <325630@nixpkgs.nixlore.dev>
+References: <325630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325640
-X-GitHub-Login: emilioziniades
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325630#discussion_r1669273574
+X-GitHub-Login: jackyliu16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/by-name/it/itk_4_13/package.nix b/pkgs/by-name/it/itk_4_13/package.nix
+> @@ -0,0 +1,157 @@
+> [...]
+> +      "-DITK_FORBID_DOWNLOADS=ON"
+> +      "-DITK_USE_SYSTEM_LIBRARIES=ON" # finds common libraries e.g. hdf5, libpng, libtiff, libjpeg, zlib etc
+> +#      "-DITK_USE_KWSTYLE=OFF"
+> +#      "-DITK_USE_SYSTEM_EIGEN=OFF"
+> +#      "-DITK_USE_SYSTEM_EXPAT=ON"
+> +#      "-DITK_USE_SYSTEM_ZLIB=ON"
+> +#      "-DITK_USE_SYSTEM_TIFF=ON"
+> +#      "-DITK_USE_SYSTEM_PNG=ON"
 
-Workbench for writing toy implementations of distributed system
-
-**Metadata**
-
-* homepage URL: https://github.com/jepsen-io/maelstrom
-* source URL: https://github.com/jepsen-io/maelstrom
-* license: mit, bsd, gpl2+ , Eclipse Public License 1
-* platforms: linux and darwin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/325640
+You may want to remove this unused line.

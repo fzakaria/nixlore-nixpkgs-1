@@ -1,54 +1,52 @@
-From: "Matias Zwinger" <matias.zwinger@csc.fi>
+From: "crabdancing" <crabdancing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nn: init at 2.0.8-unstable-2024-04-08
-Date: Mon, 08 Jul 2024 10:47:24 +0000
-Message-ID: <325507.patch.c19f4c52582c@nixpkgs.nixlore.dev>
-In-Reply-To: <325507@nixpkgs.nixlore.dev>
-References: <325507@nixpkgs.nixlore.dev>
+Subject: nixos-rebuild hangs under circumstances involving systemd-tty-ask-password
+Date: Mon, 08 Jul 2024 10:56:33 +0000
+Message-ID: <325508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325507/commits/c19f4c52582c3a29a81bf2919570d1646ab41552
-X-GitHub-Login: mk3z
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325508
+X-GitHub-Login: crabdancing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nn/nn/package.nix | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
- create mode 100644 pkgs/by-name/nn/nn/package.nix
+### Describe the bug
+A clear and concise description of what the bug is.
 
-diff --git a/pkgs/by-name/nn/nn/package.nix b/pkgs/by-name/nn/nn/package.nix
-new file mode 100644
-index 000000000000..6613dc365e0d
---- /dev/null
-+++ b/pkgs/by-name/nn/nn/package.nix
-@@ -0,0 +1,29 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  unstableGitUpdater,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  name = "nn";
-+  version = "2.0.8-unstable-2024-04-08";
-+
-+  src = fetchFromGitHub {
-+    owner = "sakov";
-+    repo = "nn-c";
-+    rev = "f8e880b6ae39ff4bb4d617f61db5f92311bd04b6";
-+    hash = "sha256-SzkLxR5ZkIlCoMlN18+uc1/xYWhHhXMdd2PpA1jvnFI=";
-+  };
-+
-+  sourceRoot = "${finalAttrs.src.name}/nn";
-+
-+  passthru.updateScript = unstableGitUpdater { };
-+
-+  meta = with lib; {
-+    description = "C code for Natural Neighbours interpolation of 2D scattered data";
-+    homepage = "https://github.com/sakov/nn-c/";
-+    platforms = platforms.unix;
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ mkez ];
-+  };
-+})
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Create a headless NixOS machine with a ZFS partition that is 1) encrypted, and 2) configured with `keylocation=prompt`.
+2. When you run `nixos-rebuild switch`, service restarts trigger the `systemd-tty-ask-password`
+3. Depending on your system configuration, it's very easy to end up in a situation where the password prompt does not appear. So it appears to hang for no reason.
+
+### Expected behavior
+The prompt should either be reliably visible from the terminal.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+As it stands, some executable from `systemd` is probably misbehaving when called from `nixos-rebuild switch`, resulting in the password query not showing up in the terminal.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.12, Dolomite, 24.05 (Uakari), 24.05.20240704.c0d0be0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.4`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/gwdrgcmnnxji8laxiv7zyhi8s1iijcgw-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/325508

@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libreoffice, hyphen: Load hyphen dicts in LibreOffice, modularize hyphen dicts, add german hyphen dict
-Date: Mon, 08 Jul 2024 19:55:17 +0000
-Message-ID: <325290.c2215079988@nixpkgs.nixlore.dev>
-In-Reply-To: <325290@nixpkgs.nixlore.dev>
-References: <325290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kuttl: 0.17.0 -> 0.18.0
+Date: Mon, 08 Jul 2024 20:01:23 +0000
+Message-ID: <325543.r2164277070@nixpkgs.nixlore.dev>
+In-Reply-To: <325543@nixpkgs.nixlore.dev>
+References: <325543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325290#issuecomment-2215079988
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325543#pullrequestreview-2164277070
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Typo revealed by ofBorg eval error
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

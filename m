@@ -1,15 +1,27 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "abustany" <abustany@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] petsc: Filter out more errors during tests
-Date: Mon, 08 Jul 2024 08:27:30 +0000
-Message-ID: <324261.merged.1720427250@nixpkgs.nixlore.dev>
-In-Reply-To: <324261@nixpkgs.nixlore.dev>
-References: <324261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjph: init at 0.14.2
+Date: Mon, 08 Jul 2024 08:34:12 +0000
+Message-ID: <324125.rc1668215656@nixpkgs.nixlore.dev>
+In-Reply-To: <324125.rc1667494838@nixpkgs.nixlore.dev>
+References: <324125@nixpkgs.nixlore.dev> <324125.rc1667494838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324261
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324125#discussion_r1668215656
+X-GitHub-Login: abustany
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7c2368d09adf1e93c84234454b8342f328abca7.
+> diff --git a/pkgs/by-name/op/openjph/package.nix b/pkgs/by-name/op/openjph/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  };
+> +
+> +  meta = {
+> +    description = "Open-source implementation of JPEG2000 Part-15 (or JPH or HTJ2K)";
+> +    homepage = "https://openjph.org/";
+> +    maintainers = with lib.maintainers; [ abustany ];
+> +    license = lib.licenses.bsd2;
+> +    platforms = lib.platforms.unix;
+
+thanks, fixed

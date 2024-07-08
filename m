@@ -1,57 +1,72 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] weblate: init at 5.6.2, add module
-Date: Mon, 08 Jul 2024 13:08:18 +0000
-Message-ID: <325541@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] python3Packages.phply: init at 1.2.6
+Date: Mon, 08 Jul 2024 13:08:19 +0000
+Message-ID: <325541.patch.569192ccf7a7@nixpkgs.nixlore.dev>
+In-Reply-To: <325541@nixpkgs.nixlore.dev>
+References: <325541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325541/commits/569192ccf7a716b8e9f1354e40b49529f3af54ac
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is (afaik) the third attempt to get Weblate into Nixpkgs (https://github.com/NixOS/nixpkgs/pull/48726, https://github.com/NixOS/nixpkgs/pull/169797) and is a combination of these efforts, plus my work on a separate flake https://github.com/ngi-nix/weblate which I did for Summer of Nix back then.
-
-Marked as a draft for now, as I might need to file some changes in here as a separate PR. Also the commit structure is kinda messy and is grown over time, I'd do a cleaner rebase once it's ready for review. The project builds though and the NixOS tests run successully.
-
-@jtojnar I included you as maintainer in a few packages you started in https://github.com/NixOS/nixpkgs/pull/48726, is that okay?
-
-Extra thanks to @summersamara, who helped me through some python madness :heart: .
-
-Thanks for Summer of Nix to fund this work!
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Jan Tojnar <jtojnar@gmail.com>
+Co-authored-by: Weijia Wang <9713184+wegank@users.noreply.github.com>
 ---
+ .../python-modules/phply/default.nix          | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/phply/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325541
-base-commit: bd17d739a8c525b80740db22abfc90ceb7ea1bc9
+diff --git a/pkgs/development/python-modules/phply/default.nix b/pkgs/development/python-modules/phply/default.nix
+new file mode 100644
+index 000000000000..5844e92d2807
+--- /dev/null
++++ b/pkgs/development/python-modules/phply/default.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  ply,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "phply";
++  version = "1.2.6";
++
++  src = fetchPypi {
++    pname = "phply";
++    inherit version;
++    sha256 = "sha256-Cyd3TShfUHo0RYBaBfj7KZj1bXCScPeLiSCLZbDYSRc=";
++  };
++
++  dependencies = [ ply ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "phply" ];
++
++  meta = with lib; {
++    description = "Lexer and parser for PHP source implemented using PLY";
++    homepage = "https://github.com/viraptor/phply";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ erictapen ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9abd47731678..3a8fc3bd65aa 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10006,6 +10006,8 @@ self: super: with self; {
+ 
+   phe = callPackage ../development/python-modules/phe { };
+ 
++  phply = callPackage ../development/python-modules/phply { };
++
+   phik = callPackage ../development/python-modules/phik { };
+ 
+   phone-modem = callPackage ../development/python-modules/phone-modem { };

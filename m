@@ -1,53 +1,79 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.licenses: refactor internal mkLicense to avoid future typo bugs
-Date: Mon, 08 Jul 2024 00:51:14 +0000
-Message-ID: <325384@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.licenses: refactor internal mkLicense to avoid future typo bugs
+Date: Mon, 08 Jul 2024 00:51:15 +0000
+Message-ID: <325384.patch.b85639c5890a@nixpkgs.nixlore.dev>
+In-Reply-To: <325384@nixpkgs.nixlore.dev>
+References: <325384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325384/commits/b85639c5890abf2eb3ab6757b036529a035b6235
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 This is a follow-up to https://github.com/NixOS/nixpkgs/pull/325380 where @emilazy discovered that we have some typos in field names.
 
 This refactoring wraps the implicit lib.licenses schema up in a factory function to ensure consistency.
 
-While a more proper type checker like the one we use for meta checks would be better I didn't want to depend on that in more places. In fact, we might want to make meta type checks more strict on the license field.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+While a more proper type checker like the one we use for meta checks would be better I didn't want to depend on that in more places.
+In fact, we might want to make meta type checks more strict on the license field.
 ---
+ lib/licenses.nix | 46 +++++++++++++++++++++++++---------------------
+ 1 file changed, 25 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325384
-base-commit: 3cad140b1ae7266c04034fea1c75e6f4d374dc99
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index c5d05437efc0..3a739783ea7d 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -1,25 +1,29 @@
+ { lib }:
+-
+-lib.mapAttrs (lname: lset: let
+-  defaultLicense = {
+-    shortName = lname;
+-    free = true; # Most of our licenses are Free, explicitly declare unfree additions as such!
+-    deprecated = false;
+-  };
+-
+-  mkLicense = licenseDeclaration: let
+-    applyDefaults = license: defaultLicense // license;
+-    applySpdx = license:
+-      if license ? spdxId
+-      then license // { url = "https://spdx.org/licenses/${license.spdxId}.html"; }
+-      else license;
+-    applyRedistributable = license: { redistributable = license.free; } // license;
+-  in lib.pipe licenseDeclaration [
+-    applyDefaults
+-    applySpdx
+-    applyRedistributable
+-  ];
+-in mkLicense lset) ({
++let
++  inherit (lib) optionalAttrs;
++
++  mkLicense = lname: {
++    shortName ? lname,
++    # Most of our licenses are Free, explicitly declare unfree additions as such!
++    free ? true,
++    deprecated ? false,
++    spdxId ? null,
++    url ? null,
++    fullName ? null,
++    redistributable ? free
++  }@attrs: {
++    inherit shortName free deprecated redistributable;
++  } // optionalAttrs (attrs ? spdxId) {
++    inherit spdxId;
++    url = "https://spdx.org/licenses/${spdxId}.html";
++  } // optionalAttrs (attrs ? url) {
++    inherit url;
++  } // optionalAttrs (attrs ? fullName) {
++    inherit fullName;
++  };
++
++in
++lib.mapAttrs mkLicense ({
+   /* License identifiers from spdx.org where possible.
+    * If you cannot find your license here, then look for a similar license or
+    * add it to this list. The URL mentioned above is a good source for inspiration.

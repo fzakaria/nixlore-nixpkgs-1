@@ -1,117 +1,51 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] pcsx2-bin: "init" at 1.7.5919
-Date: Mon, 08 Jul 2024 15:15:54 +0000
-Message-ID: <325562.patch.a47fc28cdc7d@nixpkgs.nixlore.dev>
-In-Reply-To: <325562@nixpkgs.nixlore.dev>
-References: <325562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nuget-to-nix: fix hash generation when resolving multiple sources
+Date: Mon, 08 Jul 2024 15:16:38 +0000
+Message-ID: <325563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325562/commits/a47fc28cdc7dfd94e40f49c6e4e16601186e79cb
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325563
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a repack of MacOS-only precompiled package from upstream.
+Fixes: 2280d5c467ff7d95ce4e1233408eae8fe98ddff1
 
-Basically it is a migration of the previous Darwin-only package for pcsx2.
+## Description of changes
 
-By request, matteo-pacini is set as the sole maintainer of this package.
+There's a rarely-hit path where hashes are generated when a package is available in multiple sources.  This wasn't covered in 2280d5c467ff7d95ce4e1233408eae8fe98ddff1.  This would cause non-SRI hashes to be written where SRI was expected, resulting in evaluation errors.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/pc/pcsx2-bin/package.nix | 47 +++++++++++++++++++++++++++
- pkgs/by-name/pc/pcsx2/darwin.nix      | 32 ------------------
- 2 files changed, 47 insertions(+), 32 deletions(-)
- create mode 100644 pkgs/by-name/pc/pcsx2-bin/package.nix
- delete mode 100644 pkgs/by-name/pc/pcsx2/darwin.nix
 
-diff --git a/pkgs/by-name/pc/pcsx2-bin/package.nix b/pkgs/by-name/pc/pcsx2-bin/package.nix
-new file mode 100644
-index 000000000000..a3c868de23bf
---- /dev/null
-+++ b/pkgs/by-name/pc/pcsx2-bin/package.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  makeWrapper,
-+  # To grab metadata
-+  pcsx2,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "pcsx2";
-+  version = "1.7.5919";
-+
-+  src = fetchurl {
-+    url = "https://github.com/PCSX2/pcsx2/releases/download/v${finalAttrs.version}/pcsx2-v${finalAttrs.version}-macos-Qt.tar.xz";
-+    hash = "sha256-NYgHsYXoIhI2pxqqiMgz5sKBAezEFf4AfEfu5S3diMg=";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  dontPatch = true;
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  sourceRoot = ".";
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/{bin,Applications}
-+    cp -r "PCSX2-v${finalAttrs.version}.app" $out/Applications/PCSX2.app
-+    makeWrapper $out/Applications/PCSX2.app/Contents/MacOS/PCSX2 $out/bin/pcsx2-qt
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    inherit (pcsx2.meta) homepage longDescription license changelog downloadPage;
-+    description = "Playstation 2 emulator; precompiled binary for MacOS, repacked from official website";
-+    maintainers = with lib.maintainers; [
-+      matteopacini
-+    ];
-+    mainProgram = "pcsx2-qt";
-+    platforms = lib.systems.inspect.patternLogicalAnd
-+      lib.systems.inspect.patterns.isDarwin
-+      lib.systems.inspect.patterns.isx86_64;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+  };
-+})
-diff --git a/pkgs/by-name/pc/pcsx2/darwin.nix b/pkgs/by-name/pc/pcsx2/darwin.nix
-deleted file mode 100644
-index c0655b7879af..000000000000
---- a/pkgs/by-name/pc/pcsx2/darwin.nix
-+++ /dev/null
-@@ -1,32 +0,0 @@
--{
--  stdenvNoCC,
--  fetchurl,
--  pname,
--  version,
--  meta,
--  makeWrapper,
--}:
--stdenvNoCC.mkDerivation (finalAttrs: {
--  inherit pname version meta;
--
--  src = fetchurl {
--    url = "https://github.com/PCSX2/pcsx2/releases/download/v${version}/pcsx2-v${version}-macos-Qt.tar.xz";
--    hash = "sha256-NYgHsYXoIhI2pxqqiMgz5sKBAezEFf4AfEfu5S3diMg=";
--  };
--
--  nativeBuildInputs = [ makeWrapper ];
--
--  dontPatch = true;
--  dontConfigure = true;
--  dontBuild = true;
--
--  sourceRoot = ".";
--
--  installPhase = ''
--    runHook preInstall
--    mkdir -p $out/{bin,Applications}
--    cp -r "PCSX2-v${finalAttrs.version}.app" $out/Applications/PCSX2.app
--    makeWrapper $out/Applications/PCSX2.app/Contents/MacOS/PCSX2 $out/bin/pcsx2-qt
--    runHook postInstall
--  '';
--})
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325563
+base-commit: f53f729ecda70580816532325a8370e81cf6be17

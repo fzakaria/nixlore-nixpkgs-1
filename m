@@ -1,36 +1,42 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] youtube-dl: mark as vulnerable
-Date: Mon, 08 Jul 2024 12:45:44 +0000
-Message-ID: <325536.patch.9f82aef9b451@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] mediamtx: 1.8.3 -> 1.8.4
+Date: Mon, 08 Jul 2024 12:45:45 +0000
+Message-ID: <325536.patch.aca07bd9d459@nixpkgs.nixlore.dev>
 In-Reply-To: <325536@nixpkgs.nixlore.dev>
 References: <325536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325536/commits/9f82aef9b451e6ca6488a332ed407b98caf38129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325536/commits/aca07bd9d45955e82b160791f364da670f2f8b8e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-YouTube-dl has beeun maintained since late 2021, and given the security
-issues we've seen with yt-dlp¹ it prudent to make sure nixpkgs moves
-away from it.
-
-[1] https://github.com/yt-dlp/yt-dlp/security
 ---
- pkgs/tools/misc/youtube-dl/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/servers/mediamtx/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
-index 77a6eceb8a2f..5f2becdadaff 100644
---- a/pkgs/tools/misc/youtube-dl/default.nix
-+++ b/pkgs/tools/misc/youtube-dl/default.nix
-@@ -92,5 +92,8 @@ buildPythonPackage rec {
-     maintainers = with maintainers; [ bluescreen303 fpletz ];
-     platforms = with platforms; linux ++ darwin;
-     mainProgram = "youtube-dl";
-+    knownVulnerabilities = [
-+      "youtube-dl is unmaintained, migrate to yt-dlp, if possible"
-+    ];
+diff --git a/pkgs/servers/mediamtx/default.nix b/pkgs/servers/mediamtx/default.nix
+index 35db7a9c6568..bff0152d7bd1 100644
+--- a/pkgs/servers/mediamtx/default.nix
++++ b/pkgs/servers/mediamtx/default.nix
+@@ -15,16 +15,16 @@ in
+ buildGoModule rec {
+   pname = "mediamtx";
+   # check for hls.js version updates in internal/servers/hls/hlsjsdownloader/VERSION
+-  version = "1.8.3";
++  version = "1.8.4";
+ 
+   src = fetchFromGitHub {
+     owner = "bluenviron";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-/r5N9RSlYH6xM+JyETuTQWu0YTvaShI6APi8ibpP7Zg=";
++    hash = "sha256-1VNmqMB0YiR+QmnOWDNp4UYTU7OYhg4TQP8V4pg5UgE=";
    };
- }
+ 
+-  vendorHash = "sha256-/TgSTXA6SOCfm/wtjJBtyIg4Fo0moJyC640zoIOQ4Fo=";
++  vendorHash = "sha256-tj752jPxDKfJQzb0rfCz5+/1c3DmKZGUVWJRWuzLJtg=";
+ 
+   postPatch = ''
+     cp ${hlsJs} internal/servers/hls/hls.min.js

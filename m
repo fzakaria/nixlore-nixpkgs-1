@@ -1,84 +1,47 @@
-From: "poperigby" <poperigby@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can't restore Mealie backup
-Date: Mon, 08 Jul 2024 01:30:03 +0000
-Message-ID: <325391@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/31] terraform-providers: update 2024-07-08
+Date: Mon, 08 Jul 2024 01:31:30 +0000
+Message-ID: <325392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325391
-X-GitHub-Login: poperigby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325392
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I'm attempting to restore a backup of Mealie using the built-in restore tool, but I'm running into an error:
+## Description of changes
 
-```console
-ERROR    2024-07-07T18:20:53 - Path doesn't exist: '/nix/store/c3z2jp21qqr97j2bssmz89d7x9krkjf9-python3.11-mealie-1.9.0/lib/python3.11/site-packages/alembic'.  Please use the 'init' command to create a new scripts folder.
-Traceback (most recent call last):
-  File "/nix/store/c3z2jp21qqr97j2bssmz89d7x9krkjf9-python3.11-mealie-1.9.0/lib/python3.11/site-packages/mealie/routes/admin/admin_backups.py", line 105, in import_one
-    backup.restore(file)
-  File "/nix/store/c3z2jp21qqr97j2bssmz89d7x9krkjf9-python3.11-mealie-1.9.0/lib/python3.11/site-packages/mealie/services/backups_v2/backup_v2.py", line 101, in restore
-    self.db_exporter.restore(database_json)
-  File "/nix/store/c3z2jp21qqr97j2bssmz89d7x9krkjf9-python3.11-mealie-1.9.0/lib/python3.11/site-packages/mealie/services/backups_v2/alchemy_exporter.py", line 158, in restore
-    command.upgrade(alembic_cfg, alembic_version)
-  File "/nix/store/7s0lpzck4khnaxbbvg5vj49cpwz5pkgr-python3.11-alembic-1.13.1/lib/python3.11/site-packages/alembic/command.py", line 383, in upgrade
-    script = ScriptDirectory.from_config(config)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/7s0lpzck4khnaxbbvg5vj49cpwz5pkgr-python3.11-alembic-1.13.1/lib/python3.11/site-packages/alembic/script/base.py", line 226, in from_config
-    return ScriptDirectory(
-           ^^^^^^^^^^^^^^^^
-  File "/nix/store/7s0lpzck4khnaxbbvg5vj49cpwz5pkgr-python3.11-alembic-1.13.1/lib/python3.11/site-packages/alembic/script/base.py", line 107, in __init__
-    raise util.CommandError(
-```
+## Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Use this Mealie configuration:
-
-```nix
-services.mealie = {
-  enable = true;
-  package = pkgs.mealie.overrideAttrs (o: {
-    patches = (o.patches or [ ]) ++ [
-      (pkgs.fetchpatch {
-        url = "https://github.com/mealie-recipes/mealie/commit/445754c5d844ccf098f3678bc4f3cc9642bdaad6.patch";
-        hash = "sha256-ZdATmSYxhGSjoyrni+b5b8a30xQPlUeyp3VAc8OBmDY=";
-        revert = true;
-      })
-    ];
-  });
-};
-```
-
-3. Sign in as an administrator
-4. Attempt to restore a backup
-
-### Expected behavior
-The restore succeeds
-
-### Notify maintainers
-
-@litchipi
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.34, NixOS, 24.11 (Vicuna), 24.11.20240703.9f4128e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.23.1`
- - nixpkgs: `/nix/store/dk2rpyb6ndvfbf19bkb2plcz5y3k8i5v-source`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/325391
+GitHub: https://github.com/NixOS/nixpkgs/pull/325392
+base-commit: ee8eb92f6be813b1ade668391cebd6e0123c058c

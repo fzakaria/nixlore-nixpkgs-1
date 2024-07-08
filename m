@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kacperwyczawski" <kacperwyczawski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjph: init at 0.14.2
-Date: Mon, 08 Jul 2024 09:02:01 +0000
-Message-ID: <324125.r2162712277@nixpkgs.nixlore.dev>
-In-Reply-To: <324125@nixpkgs.nixlore.dev>
-References: <324125@nixpkgs.nixlore.dev>
+Subject: Re: Package request: alphafill
+Date: Mon, 08 Jul 2024 09:30:43 +0000
+Message-ID: <324073.c2213515098@nixpkgs.nixlore.dev>
+In-Reply-To: <324073@nixpkgs.nixlore.dev>
+References: <324073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324125#pullrequestreview-2162712277
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324073#issuecomment-2213515098
+X-GitHub-Login: kacperwyczawski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+I think that https://github.com/mhekkel/libzeep would need to be packaged first

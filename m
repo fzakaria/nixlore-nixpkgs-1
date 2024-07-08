@@ -1,38 +1,34 @@
 From: "Yi-Jyun Pan" <pan93412@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] fail2ban: 1.0.2 -> 1.1.0
-Date: Mon, 08 Jul 2024 18:13:29 +0000
-Message-ID: <325602.patch.a32c043b7c28@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] fail2ban: remove fail2ban-2to3
+Date: Mon, 08 Jul 2024 18:13:30 +0000
+Message-ID: <325602.patch.f6328c067409@nixpkgs.nixlore.dev>
 In-Reply-To: <325602@nixpkgs.nixlore.dev>
 References: <325602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325602/commits/a32c043b7c2813c1a90d911d5d82f49e51f4b779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325602/commits/f6328c067409aef4022b4d6cffebe369733c6270
 X-GitHub-Login: pan93412
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The codebase has been migrated to Python 3 already:
+https://github.com/fail2ban/fail2ban/commit/03d7c92ae860dd29987e2090f4d6a24cc55c5b10
 ---
- pkgs/tools/security/fail2ban/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/fail2ban/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/tools/security/fail2ban/default.nix b/pkgs/tools/security/fail2ban/default.nix
-index 7526c21d6811..50b725187476 100644
+index 50b725187476..c96123966055 100644
 --- a/pkgs/tools/security/fail2ban/default.nix
 +++ b/pkgs/tools/security/fail2ban/default.nix
-@@ -5,13 +5,13 @@
+@@ -25,9 +25,6 @@ python3.pkgs.buildPythonApplication rec {
+     ];
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "fail2ban";
--  version = "1.0.2";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "fail2ban";
-     repo = "fail2ban";
-     rev = version;
--    hash = "sha256-Zd8zLkFlvXTbeInEkNFyHgcAiOsX4WwF6hf5juSQvbY=";
-+    hash = "sha256-0xPNhbu6/p/cbHOr5Y+PXbMbt5q/S13S5100ZZSdylE=";
-   };
- 
-   outputs = [ "out" "man" ];
+   preConfigure = ''
+-    patchShebangs fail2ban-2to3
+-    ./fail2ban-2to3
+-
+     for i in config/action.d/sendmail*.conf; do
+       substituteInPlace $i \
+         --replace /usr/sbin/sendmail sendmail

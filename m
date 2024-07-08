@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] libretro.mame2003-plus: unstable-2024-06-30 -> unstable-2024-07-08
-Date: Mon, 08 Jul 2024 12:46:02 +0000
-Message-ID: <325536.patch.f77cb685bf88@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] libretro.ppsspp: unstable-2024-06-29 -> unstable-2024-07-02
+Date: Mon, 08 Jul 2024 12:46:03 +0000
+Message-ID: <325536.patch.23ae5c6b216e@nixpkgs.nixlore.dev>
 In-Reply-To: <325536@nixpkgs.nixlore.dev>
 References: <325536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325536/commits/f77cb685bf8896761ee9b6bce9cb6e6f95c73824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325536/commits/23ae5c6b216e785d759d4b707872b21a7d6cc554
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 4ab69d9f0821..54237921092b 100644
+index 4ab69d9f0821..1e7e73a55a58 100644
 --- a/pkgs/applications/emulators/retroarch/hashes.json
 +++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -439,10 +439,10 @@
+@@ -663,11 +663,11 @@
          "src": {
-             "owner": "libretro",
-             "repo": "mame2003-plus-libretro",
--            "rev": "015fbd88bfd92c3847749fee01e8725f53c007ef",
--            "hash": "sha256-6wzi/r9bBKzxMmXQ4mHSzlnI5D9l87BuhHwM7HTvGr4="
-+            "rev": "85edcf558832f0e0e0fcf61ebe0b8d041ef6a0c1",
-+            "hash": "sha256-AlscqXw8sV3yrMNPOjtwW8BjBKhXtfNYaLpEMZexq5g="
+             "owner": "hrydgard",
+             "repo": "ppsspp",
+-            "rev": "c737eca1a7a0628523bcf710e2fa0a4288c31352",
+-            "hash": "sha256-RSPyxhw27qL7FMgNqoGLGRiVue+BPB/huA2SvMMES+w=",
++            "rev": "0b76d443e2c6992107666111d6c0ab994a39451d",
++            "hash": "sha256-PMt8zqDbGhVUeHIA2uvBvQAfsaCwZzVcnLT8fJ6Fexo=",
+             "fetchSubmodules": true
          },
--        "version": "unstable-2024-06-30"
-+        "version": "unstable-2024-07-08"
+-        "version": "unstable-2024-06-29"
++        "version": "unstable-2024-07-02"
      },
-     "mame2010": {
+     "prboom": {
          "fetcher": "fetchFromGitHub",

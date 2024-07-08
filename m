@@ -1,43 +1,24 @@
-From: "Sergey Volkov" <taranarmo@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pyspark: fix calling wrapped python script
-Date: Mon, 08 Jul 2024 07:44:35 +0000
-Message-ID: <325455.patch.eedf42eb37a6@nixpkgs.nixlore.dev>
-In-Reply-To: <325455@nixpkgs.nixlore.dev>
-References: <325455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.uv: 0.2.21 -> 0.2.22
+Date: Mon, 08 Jul 2024 07:46:01 +0000
+Message-ID: <325412.c2213267821@nixpkgs.nixlore.dev>
+In-Reply-To: <325412@nixpkgs.nixlore.dev>
+References: <325412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325455/commits/eedf42eb37a6a18d50ea32b57b558931700fc1ff
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325412#issuecomment-2213267821
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See NixOS#64358 for the details.
+Result of `nixpkgs-review pr 325412` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-(cherry picked from commit 9f50cb7e553fb7816d7eb01e67e8952a0c1e8a5a)
----
- pkgs/development/python-modules/pyspark/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+  6 packages built:
 
-diff --git a/pkgs/development/python-modules/pyspark/default.nix b/pkgs/development/python-modules/pyspark/default.nix
-index a5e35e698c99..7ffcf52bea8a 100644
---- a/pkgs/development/python-modules/pyspark/default.nix
-+++ b/pkgs/development/python-modules/pyspark/default.nix
-@@ -29,6 +29,17 @@ buildPythonPackage rec {
-       --replace py4j== 'py4j>='
-   '';
- 
-+  postFixup = ''
-+    # find_python_home.py has been wrapped as a shell script
-+    substituteInPlace $out/bin/find-spark-home \
-+        --replace 'export SPARK_HOME=$($PYSPARK_DRIVER_PYTHON "$FIND_SPARK_HOME_PYTHON_SCRIPT")' \
-+                  'export SPARK_HOME=$("$FIND_SPARK_HOME_PYTHON_SCRIPT")'
-+    # patch PYTHONPATH in pyspark so that it properly looks at SPARK_HOME
-+    substituteInPlace $out/bin/pyspark \
-+        --replace 'export PYTHONPATH="''${SPARK_HOME}/python/:$PYTHONPATH"' \
-+                  'export PYTHONPATH="''${SPARK_HOME}/..:''${SPARK_HOME}/python/:$PYTHONPATH"'
-+  '';
-+
-   propagatedBuildInputs = [ py4j ];
- 
-   passthru.optional-dependencies = {
+- hatch
+- hatch.dist
+- python311Packages.uv
+- python311Packages.uv.dist
+- uv (python312Packages.uv)
+- uv.dist (python312Packages.uv.dist)

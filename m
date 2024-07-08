@@ -1,49 +1,49 @@
-From: "Sirio Balmelli" <sirio@b-ad.ch>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocksdb: fix broken build
-Date: Mon, 08 Jul 2024 19:02:44 +0000
-Message-ID: <325615.patch.79bff9e876fc@nixpkgs.nixlore.dev>
-In-Reply-To: <325615@nixpkgs.nixlore.dev>
-References: <325615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs_20: 20.15.0 -> 20.15.1
+Date: Mon, 08 Jul 2024 19:03:17 +0000
+Message-ID: <325616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325615/commits/79bff9e876fc04840882c1c8955a07bd643a6f7a
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325616
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Correctly mark liburing dependency as linux-specific,
-fixes all builds on Darwin.
+## Description of changes
 
-Don't apply liburing patches before v6.29.3,
-fixes rocksdb_6_23
+Security release: https://github.com/nodejs/node/releases/tag/v20.15.1
 
-Signed-off-by: Sirio Balmelli <sirio@b-ad.ch>
-Co-authored-by: Austin Horstman <khaneliman12@gmail.com>
-Co-authored-by: Pavol Rusnak <pavol@rusnak.io>
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/rocksdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
-index 2c70046108da..14e4e29e0c6e 100644
---- a/pkgs/development/libraries/rocksdb/default.nix
-+++ b/pkgs/development/libraries/rocksdb/default.nix
-@@ -11,7 +11,7 @@
- , windows
- , enableJemalloc ? false
- , jemalloc
--, enableLiburing ? true
-+, enableLiburing ? stdenv.isLinux
- , liburing
- , enableShared ? !stdenv.hostPlatform.isStatic
- , sse42Support ? stdenv.hostPlatform.sse4_2Support
-@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-bTUzh7ch14TDcm6GkfhA5I/qUVmUm+RE5d2HMZ3zaNc=";
-   };
- 
--  patches = [ ./fix-findliburing.patch ];
-+  patches = lib.optional (lib.versionAtLeast finalAttrs.version "6.29.3" && enableLiburing) ./fix-findliburing.patch;
- 
-   nativeBuildInputs = [ cmake ninja ];
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325616
+base-commit: 7c34d1ddfe932bfd6d7716355501a0b212237c27

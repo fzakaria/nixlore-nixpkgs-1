@@ -1,56 +1,57 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/46] python312Packages.pygatt: revert to nose, disable tests on 3.12
-Date: Mon, 08 Jul 2024 23:33:08 +0000
-Message-ID: <325669.patch.a78d2e175ced@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/46] python312Packages.biopandas: revert to nose, disable tests on 3.12
+Date: Mon, 08 Jul 2024 23:33:09 +0000
+Message-ID: <325669.patch.f8214edc5b61@nixpkgs.nixlore.dev>
 In-Reply-To: <325669@nixpkgs.nixlore.dev>
 References: <325669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325669/commits/a78d2e175ced2634fccb1aa3d8cc03e037c2a911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325669/commits/f8214edc5b614e27ede77703ed8fd63e960ec6c1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/pygatt/default.nix | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/biopandas/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pygatt/default.nix b/pkgs/development/python-modules/pygatt/default.nix
-index fd9b7521e25e..bc77900c0270 100644
---- a/pkgs/development/python-modules/pygatt/default.nix
-+++ b/pkgs/development/python-modules/pygatt/default.nix
-@@ -3,7 +3,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   mock,
--  pynose,
+diff --git a/pkgs/development/python-modules/biopandas/default.nix b/pkgs/development/python-modules/biopandas/default.nix
+index 29e609b9b43c..be59f3638d91 100644
+--- a/pkgs/development/python-modules/biopandas/default.nix
++++ b/pkgs/development/python-modules/biopandas/default.nix
+@@ -5,10 +5,11 @@
+   setuptools,
+   looseversion,
+   mmtf-python,
 +  nose,
-   pexpect,
-   pyserial,
+   numpy,
+   pandas,
+-  pynose,
    pytestCheckHook,
-@@ -39,19 +39,16 @@ buildPythonPackage rec {
++  pythonOlder,
+ }:
  
-   dependencies = [ pyserial ];
+ buildPythonPackage rec {
+@@ -23,7 +24,6 @@ buildPythonPackage rec {
+     hash = "sha256-1c78baBBsDyvAWrNx5mZI/Q75wyXv0DAwAdWm3EwX/I=";
+   };
  
--  passthru.optional-dependencies.GATTTOOL = [ pexpect ];
-+  optional-dependencies.GATTTOOL = [ pexpect ];
+-
+   pythonRelaxDeps = [ "looseversion" ];
  
--  nativeBuildInputs = [
--    # For cross compilation the doCheck is false and therefor the
--    # nativeCheckInputs not included. We have to include nose here, since
--    # setup.py requires nose unconditionally.
--    pynose
--  ];
-+  # tests require nose
+   build-system = [ setuptools ];
+@@ -35,8 +35,12 @@ buildPythonPackage rec {
+     looseversion
+   ];
+ 
++  # tests rely on nose
++  # resolved in 0.5.1: https://github.com/BioPandas/biopandas/commit/67aa2f237c70c826cd9ab59d6ae114582da2112f
 +  doCheck = pythonOlder "3.12";
- 
++
    nativeCheckInputs = [
-     mock
+-    pynose
 +    nose
      pytestCheckHook
--  ] ++ passthru.optional-dependencies.GATTTOOL;
-+  ] ++ optional-dependencies.GATTTOOL;
- 
-   pythonImportsCheck = [ "pygatt" ];
+   ];
  

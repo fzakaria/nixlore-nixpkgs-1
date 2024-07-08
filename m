@@ -1,89 +1,87 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] hankel: init at 1.2.2
-Date: Mon, 08 Jul 2024 19:03:31 +0000
-Message-ID: <325617.patch.d2391299f969@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pyevtk: init at 1.2.0
+Date: Mon, 08 Jul 2024 19:03:32 +0000
+Message-ID: <325617.patch.b5d6c28116c3@nixpkgs.nixlore.dev>
 In-Reply-To: <325617@nixpkgs.nixlore.dev>
 References: <325617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325617/commits/d2391299f969924d630478ab29de14bbbdec1f8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325617/commits/b5d6c28116c3d915c35870d29c870482391f3386
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hankel style fix
----
- .../python-modules/hankel/default.nix         | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/hankel/default.nix
+pyevtk fix
 
-diff --git a/pkgs/development/python-modules/hankel/default.nix b/pkgs/development/python-modules/hankel/default.nix
+pyevtk
+---
+ .../python-modules/pyevtk/default.nix         | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyevtk/default.nix
+
+diff --git a/pkgs/development/python-modules/pyevtk/default.nix b/pkgs/development/python-modules/pyevtk/default.nix
 new file mode 100644
-index 000000000000..ae04ed26f3c9
+index 000000000000..16081d1cc613
 --- /dev/null
-+++ b/pkgs/development/python-modules/hankel/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/pyevtk/default.nix
+@@ -0,0 +1,45 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  setuptools-scm,
-+  mpmath,
 +  numpy,
-+  scipy,
 +  pytestCheckHook,
-+  pytest-xdist,
++  pytest-cov,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "hankel";
-+  version = "1.2.2";
++  pname = "pyevtk";
++  version = "1.2.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "steven-murray";
-+    repo = "hankel";
++    owner = "pyscience-projects";
++    repo = "pyevtk";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-/5PvbH8zz2siLS1YJYRSrl/Cpi0WToBu1TJhlek8VEE=";
++    hash = "sha256-HrodoVxjREZiutgRJ3ZUrART29+gAZfpR9f4A4SRh4Q=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+  dependencies = [
-+    mpmath
-+    numpy
-+    scipy
-+  ];
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail 'setup_requires=["pytest-runner"],' 'setup_requires=[],'
++  '';
 +
-+  pythonImportsCheck = [ "hankel" ];
++  build-system = [ setuptools ];
++  dependencies = [ numpy ];
++
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    pytest-xdist
++    pytest-cov
 +  ];
 +
++  pythonImportsCheck = [ "pyevtk" ];
++
 +  meta = {
-+    description = "Implementation of Ogata's (2005) method for Hankel transforms";
-+    homepage = "https://github.com/steven-murray/hankel";
-+    changelog = "https://github.com/steven-murray/hankel/${src.rev}/CHANGELOG.rst";
-+    license = lib.licenses.mit;
++    description = "Exports data to binary VTK files for visualization/analysis";
++    homepage = "https://github.com/pyscience-projects/pyevtk";
++    changelog = "https://github.com/pyscience-projects/pyevtk/blob/${src.rev}/CHANGES.txt";
++    license = lib.licenses.bsd2;
 +    maintainers = with lib.maintainers; [ sigmanificient ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 39b8b28be828..492a12b859bb 100644
+index 492a12b859bb..ffb1de422216 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5380,6 +5380,8 @@ self: super: with self; {
+@@ -11137,6 +11137,8 @@ self: super: with self; {
  
-   handout = callPackage ../development/python-modules/handout { };
+   pyevilgenius = callPackage ../development/python-modules/pyevilgenius { };
  
-+  hankel = callPackage ../development/python-modules/hankel { };
++  pyevtk = callPackage ../development/python-modules/pyevtk { };
 +
-   hap-python = callPackage ../development/python-modules/hap-python { };
+   pyexcel = callPackage ../development/python-modules/pyexcel { };
  
-   hass-nabucasa = callPackage ../development/python-modules/hass-nabucasa { };
+   pyexcel-io = callPackage ../development/python-modules/pyexcel-io { };

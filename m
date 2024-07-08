@@ -1,54 +1,34 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/16] nodejs: add bash shell completion
-Date: Mon, 08 Jul 2024 13:58:13 +0000
-Message-ID: <325550.patch.88b1d99cf73e@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/16] nodejs-slim_22: 22.2.0 -> 22.3.0
+Date: Mon, 08 Jul 2024 13:58:14 +0000
+Message-ID: <325550.patch.ecf529e88fea@nixpkgs.nixlore.dev>
 In-Reply-To: <325550@nixpkgs.nixlore.dev>
 References: <325550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325550/commits/88b1d99cf73e8bbd0e7613f71b52e73fb5b96bc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325550/commits/ecf529e88fea9eed50e0b8f4a6dd7309cf5de52f
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #316507
-
-(cherry picked from commit f8d01a8da313ac470d3871f158f0c9efd29b17df)
+(cherry picked from commit dd1ea8f3077098b09d0f57deb8b04b5a8f6e0838)
 ---
- pkgs/development/web/nodejs/nodejs.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/development/web/nodejs/v22.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-index 6f6fb4718c81..7f7f72c890e2 100644
---- a/pkgs/development/web/nodejs/nodejs.nix
-+++ b/pkgs/development/web/nodejs/nodejs.nix
-@@ -7,6 +7,7 @@
- , gnupg
- , darwin, xcbuild
- , procps, icu
-+, installShellFiles
- }:
- 
- { enableNpm ? true, version, sha256, patches ? [] } @args:
-@@ -69,7 +70,7 @@ let
-     buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ApplicationServices ]
-       ++ [ zlib libuv openssl http-parser icu bash ];
- 
--    nativeBuildInputs = [ which pkg-config python ]
-+    nativeBuildInputs = [ installShellFiles pkg-config python which ]
-       ++ lib.optionals stdenv.isDarwin [ xcbuild ];
- 
-     outputs = [ "out" "libv8" ];
-@@ -151,6 +152,11 @@ let
-     postInstall = ''
-       HOST_PATH=$out/bin patchShebangs --host $out
- 
-+      ${lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+        $out/bin/${self.meta.mainProgram} --completion-bash > ${self.meta.mainProgram}.bash
-+        installShellCompletion ${self.meta.mainProgram}.bash
-+      ''}
-+
-       ${lib.optionalString (enableNpm) ''
-         mkdir -p $out/share/bash-completion/completions
-         ln -s $out/lib/node_modules/npm/lib/utils/completion.sh \
+diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
+index 5a2dc68ad16e..a77c0987f0d9 100644
+--- a/pkgs/development/web/nodejs/v22.nix
++++ b/pkgs/development/web/nodejs/v22.nix
+@@ -8,8 +8,8 @@ let
+ in
+ buildNodejs {
+   inherit enableNpm;
+-  version = "22.2.0";
+-  sha256 = "sha256-iJkIqIKNFISRDX5lm2qlet6NUo/w45Dpp372WadihHQ=";
++  version = "22.3.0";
++  sha256 = "0k0h4s9s2y0ms3g6xhynsqsrkl9hz001dmj6j0gpc5x5vk8mpf5z";
+   patches = [
+     ./disable-darwin-v8-system-instrumentation-node19.patch
+     ./bypass-darwin-xcrun-node16.patch

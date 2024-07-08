@@ -1,60 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pykeepass: 4.0.7 -> 4.1.0
-Date: Mon, 08 Jul 2024 11:26:36 +0000
-Message-ID: <325515.patch.805943e5fa5e@nixpkgs.nixlore.dev>
-In-Reply-To: <325515@nixpkgs.nixlore.dev>
-References: <325515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: cleanup; move packages to `pkgs/by-name`; format via `nixfmt-rfc-style`
+Date: Mon, 08 Jul 2024 11:28:03 +0000
+Message-ID: <325128.c2213759845@nixpkgs.nixlore.dev>
+In-Reply-To: <325128@nixpkgs.nixlore.dev>
+References: <325128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325515/commits/805943e5fa5e0985ad01cc691327a4382a7f3d99
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325128#issuecomment-2213759845
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/libkeepass/pykeepass/compare/v4.0.7...v4.1.0
+> Btw, there is no such thing as exclusive ownership in nixpkgs; this is a collaborative project. What being a maintainer entails is that you are making yourself available to fix issues with the package, handle updates, approve PRs, etc. and that you ideally use the package and have some knowledge of whether any change will improve a package or cause a problem with it.
+> 
+> This does _not_ preclude making changes to packages you are not a maintainer for; many of our contributions come from non-maintainers.
 
-Changelog: https://github.com/libkeepass/pykeepass/blob/v4.1.0/CHANGELOG.rst
----
- .../python-modules/pykeepass/default.nix          | 15 ++++-----------
- 1 file changed, 4 insertions(+), 11 deletions(-)
+It was never about exclusive ownership. I'm arguing for respecting each other's responsibilities and _following the rules, guidelines, and plans we've agreed on_. These are both crucial parts of a collaborative project. I'm just accepting there's nuance around ignoring the plan for the things you're actively responsible for.
 
-diff --git a/pkgs/development/python-modules/pykeepass/default.nix b/pkgs/development/python-modules/pykeepass/default.nix
-index 73530902ee89..d21620696feb 100644
---- a/pkgs/development/python-modules/pykeepass/default.nix
-+++ b/pkgs/development/python-modules/pykeepass/default.nix
-@@ -13,30 +13,23 @@
- 
- buildPythonPackage rec {
-   pname = "pykeepass";
--  version = "4.0.7";
-+  version = "4.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "libkeepass";
-     repo = "pykeepass";
-     rev = "v${version}";
--    hash = "sha256-qUNMjnIhQpUSQY0kN9bA4IxQx8fiFIA6p8rPqNqdjNo=";
-+    hash = "sha256-33bpkj2ADpxSqiTOVcawE5aJdqWHfcY9WrlQJdg3vHY=";
-   };
- 
--  postPatch = ''
--    # https://github.com/libkeepass/pykeepass/pull/378
--    substituteInPlace pyproject.toml \
--      --replace-fail 'packages = ["pykeepass"]' 'packages = ["pykeepass", "pykeepass.kdbx_parsing"]'
--  '';
-+  build-system = [ setuptools ];
- 
--  nativeBuildInputs = [ setuptools ];
--
--  propagatedBuildInputs = [
-+  dependencies = [
-     argon2-cffi
-     construct
-     lxml
-     pycryptodomex
--    setuptools
-   ];
- 
-   propagatedNativeBuildInputs = [ argon2-cffi ];
+Misconstruing my sentiment to imply anything else is - how should I say this - Totally uncool.
+
+> Basically, every time I edit a Nix file in a PR, it should be totally valid and following the current best practices at the end of the PR.
+
+My own ethos is:
+Fix problems, keep the local style, make it easy to accept. _As if they wrote it_.
+Be non-controversial

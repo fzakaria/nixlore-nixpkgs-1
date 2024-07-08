@@ -1,20 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yapesdl: 0.71.2 -> 0.80.1
-Date: Mon, 08 Jul 2024 13:26:20 +0000
-Message-ID: <325350.c2214074590@nixpkgs.nixlore.dev>
-In-Reply-To: <325350@nixpkgs.nixlore.dev>
-References: <325350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.zope-testbrowser: modernize
+Date: Mon, 08 Jul 2024 13:26:59 +0000
+Message-ID: <325529.r2163311208@nixpkgs.nixlore.dev>
+In-Reply-To: <325529@nixpkgs.nixlore.dev>
+References: <325529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325350#issuecomment-2214074590
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325529#pullrequestreview-2163311208
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325350` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- yapesdl
-- yapesdl.doc
+Reviewed-by: wegank <wegank@users.noreply.github.com>

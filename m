@@ -1,40 +1,60 @@
-From: "goproslowyo" <68455785+goproslowyo@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Move cython to lib-agent's propagatedBuildInputs section
+Subject: [PATCH 2/6] python312Packages.gbulb: fix build
 Date: Mon, 08 Jul 2024 21:46:36 +0000
-Message-ID: <325654.patch.e8cf19dd4087@nixpkgs.nixlore.dev>
-In-Reply-To: <325654@nixpkgs.nixlore.dev>
-References: <325654@nixpkgs.nixlore.dev>
+Message-ID: <325655.patch.61cb0c52c9a2@nixpkgs.nixlore.dev>
+In-Reply-To: <325655@nixpkgs.nixlore.dev>
+References: <325655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325654/commits/e8cf19dd40873b6618af6a10d316cf3bf852f75d
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325655/commits/61cb0c52c9a2028ad841c740a453eb131f3ec3e9
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 48831f1b3c478eb6bd47872e9af725e93fa42491)
 ---
- pkgs/tools/security/onlykey-agent/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../python-modules/gbulb/default.nix            | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/security/onlykey-agent/default.nix b/pkgs/tools/security/onlykey-agent/default.nix
-index bdbf881396e9..f37073d602da 100644
---- a/pkgs/tools/security/onlykey-agent/default.nix
-+++ b/pkgs/tools/security/onlykey-agent/default.nix
-@@ -26,6 +26,7 @@ let
-     propagatedBuildInputs = oa.propagatedBuildInputs or [ ] ++ [
-       bech32
-       cryptography
-+      cython
-       docutils
-       pycryptodome
-       pynacl
-@@ -52,7 +53,7 @@ python3Packages.buildPythonApplication rec {
-     sha256 = "sha256-SbGb7CjcD7cFPvASZtip56B4uxRiFKZBvbsf6sb8fds=";
+diff --git a/pkgs/development/python-modules/gbulb/default.nix b/pkgs/development/python-modules/gbulb/default.nix
+index 4c192b43f666..8c4252e49029 100644
+--- a/pkgs/development/python-modules/gbulb/default.nix
++++ b/pkgs/development/python-modules/gbulb/default.nix
+@@ -3,6 +3,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  setuptools-scm,
+   pygobject3,
+   pytestCheckHook,
+   gtk3,
+@@ -12,7 +13,7 @@
+ buildPythonPackage rec {
+   pname = "gbulb";
+   version = "0.6.5";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "beeware";
+@@ -21,10 +22,16 @@ buildPythonPackage rec {
+     hash = "sha256-03Ott+V3Y4+Y72Llsug5coqG3C+pjAdLkPYbaY/6Uow=";
    };
  
--  propagatedBuildInputs = with python3Packages; [ lib-agent onlykey-cli setuptools cython ];
-+  propagatedBuildInputs = with python3Packages; [ lib-agent onlykey-cli setuptools ];
+-  propagatedBuildInputs = [
+-    pygobject3
+-    gtk3
+-  ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "==" ">="
++  '';
++
++  build-system = [ setuptools-scm ];
++
++  dependencies = [ pygobject3 ];
++
++  buildInputs = [ gtk3 ];
  
-   # move the python library into the sitePackages.
-   postInstall = ''
+   nativeCheckInputs = [
+     pytestCheckHook

@@ -1,58 +1,24 @@
-From: "leon-thomm" <leon-thomm@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pcloud broken
-Date: Mon, 08 Jul 2024 19:33:11 +0000
-Message-ID: <325629@nixpkgs.nixlore.dev>
+Subject: Re: pcloud broken
+Date: Mon, 08 Jul 2024 19:36:59 +0000
+Message-ID: <325629.c2215021980@nixpkgs.nixlore.dev>
+In-Reply-To: <325629@nixpkgs.nixlore.dev>
+References: <325629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325629
-X-GitHub-Login: leon-thomm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325629#issuecomment-2215021980
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Yes, it's a known issue: https://github.com/NixOS/nixpkgs/issues/226339.
 
-The `pcloud` package runs into a segmentation fault.
+Unfortunately, the underlying bug is not related to pcloud itself, but to patchelf (an application used internally by Nix) whose maintainers don't have enough time to review my patches at the moment.
 
-### Steps To Reproduce
+Fortunately, you can just apply the appropriate patch locally:
 
-```bash
-$ NIXPKGS_ALLOW_UNFREE=1 nix-shell -p pcloud -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/e89cf1c932006531f454de7d652163a9a5c86668.tar.gz
-[nix-shell:~]$ pcloud
-Segmentation fault (core dumped)
-```
+https://discourse.nixos.org/t/pcloud-gives-segmentation-fault/31330/5?u=patryk27    
+(https://gist.github.com/zarelit/c71518fe1272703788d3b5f570ef12e9)
 
-### Expected behavior
-
-application launches
-
-### Additional context
-
-I experience this issue since version 1.12.0. Version 1.11.0 seems to work fine.
-
-### Notify maintainers
-
-@Patryk27 
-
-### Metadata
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.36, NixOS, 24.11 (Vicuna), 24.11pre647193.9f4128e00b0a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.4`
- - channels(root): `"nixos, nixpkgs-24.05"`
- - nixpkgs: `/home/leon/.nix-defexpr/channels/nixpkgs`
-```
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/325629
+Since the problem is already tracked in https://github.com/NixOS/nixpkgs/issues/226339, I'll close this issue.

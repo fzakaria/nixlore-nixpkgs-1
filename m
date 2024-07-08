@@ -1,15 +1,16 @@
-From: "cfhammill" <cfhammill@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python311Packages.bitsandbytes
-Date: Mon, 08 Jul 2024 20:59:38 +0000
-Message-ID: <325609.c2215290345@nixpkgs.nixlore.dev>
-In-Reply-To: <325609@nixpkgs.nixlore.dev>
-References: <325609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-timezone-field: 5.1 -> 7.0
+Date: Mon, 08 Jul 2024 21:03:53 +0000
+Message-ID: <325608.c2215302965@nixpkgs.nixlore.dev>
+In-Reply-To: <325608@nixpkgs.nixlore.dev>
+References: <325608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325609#issuecomment-2215290345
-X-GitHub-Login: cfhammill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325608#issuecomment-2215302965
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the trivial fix proposed above appears to resolve the build. Not sure if this would have ramifications elsewhere in the tree. Happy to PR the change if others want to help kick the tires @samuela @SomeoneSerge @bcdarwin
+@ofborg build python311Packages.django-timezone-field
+@ofborg build python312Packages.django-timezone-field

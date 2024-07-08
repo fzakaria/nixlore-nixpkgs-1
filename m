@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdigger: 1.5.0 -> 1.5.1
-Date: Mon, 08 Jul 2024 12:57:50 +0000
-Message-ID: <325453.merged.1720443470@nixpkgs.nixlore.dev>
-In-Reply-To: <325453@nixpkgs.nixlore.dev>
-References: <325453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pytubefix: 5.6.3 -> 5.7.0
+Date: Mon, 08 Jul 2024 12:58:21 +0000
+Message-ID: <325437.r2163233757@nixpkgs.nixlore.dev>
+In-Reply-To: <325437@nixpkgs.nixlore.dev>
+References: <325437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325437#pullrequestreview-2163233757
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f908c0c700ad592aa5371d40e6aa14e4f04bbdb8.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

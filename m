@@ -1,35 +1,45 @@
-From: "Matteo Pacini" <matteo@codecraft.it>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cyberduck: format with nixfmt-rfc-style
-Date: Mon, 08 Jul 2024 21:41:41 +0000
-Message-ID: <325652.patch.42b38d628245@nixpkgs.nixlore.dev>
-In-Reply-To: <325652@nixpkgs.nixlore.dev>
-References: <325652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocksdb: fix broken darwin build
+Date: Mon, 08 Jul 2024 21:42:37 +0000
+Message-ID: <325615.c2215398656@nixpkgs.nixlore.dev>
+In-Reply-To: <325615@nixpkgs.nixlore.dev>
+References: <325615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325652/commits/42b38d6282450faa5e650d09e2dcaf9885133c36
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325615#issuecomment-2215398656
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cyberduck/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 325615` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cyberduck/default.nix b/pkgs/applications/networking/cyberduck/default.nix
-index 3de87119164b..cec9f93214df 100644
---- a/pkgs/applications/networking/cyberduck/default.nix
-+++ b/pkgs/applications/networking/cyberduck/default.nix
-@@ -1,7 +1,8 @@
--{ lib
--, stdenvNoCC
--, fetchurl
--, unzip
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  unzip,
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "cyberduck";
+  1 package marked as broken and skipped:
+
+- sortmerna
+
+  9 packages failed to build:
+
+- blockbook
+- electrs
+- matrix-conduit
+- polkadot
+- rocksdb_6_23
+- rocksdb_6_23.tools
+- solana-cli
+- solana-validator
+- stalwart-mail
+
+  11 packages built:
+
+- chickenPackages_5.chickenEggs.rocksdb
+- fulcrum
+- rocksdb
+- rocksdb.tools
+- rocksdb_7_10
+- rocksdb_7_10.tools
+- rocksdb_8_11
+- rocksdb_8_11.tools
+- rocksdb_8_3
+- rocksdb_8_3.tools
+- surrealdb

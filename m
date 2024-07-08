@@ -1,17 +1,17 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.hyprfocus: init at 0-unstable-2024-05-30
-Date: Mon, 08 Jul 2024 11:08:15 +0000
-Message-ID: <325387.r2162982586@nixpkgs.nixlore.dev>
-In-Reply-To: <325387@nixpkgs.nixlore.dev>
-References: <325387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] doc: lib.composeExtensions reference to overlays
+Date: Mon, 08 Jul 2024 11:08:30 +0000
+Message-ID: <325479.c2213707224@nixpkgs.nixlore.dev>
+In-Reply-To: <325479@nixpkgs.nixlore.dev>
+References: <325479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325387#pullrequestreview-2162982586
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325479#issuecomment-2213707224
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fufexan <fufexan@users.noreply.github.com>
+Btw much respect for opening this.
+I aimed to keep my feedback minimal, but the documentation needed significant improvements also prior to your change and I couldn't find a suitable 'incremental' stopping point.
+I hope you don't mind, and on the flip side, it will be much better.

@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenCL doesn't work with Nvidia
-Date: Mon, 08 Jul 2024 01:14:13 +0000
-Message-ID: <325378.c2212732797@nixpkgs.nixlore.dev>
-In-Reply-To: <325378@nixpkgs.nixlore.dev>
-References: <325378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] python312Packages.pycrdt: 0.8.24 -> 0.8.31
+Date: Mon, 08 Jul 2024 01:14:14 +0000
+Message-ID: <325382.r2162020141@nixpkgs.nixlore.dev>
+In-Reply-To: <325382@nixpkgs.nixlore.dev>
+References: <325382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325378#issuecomment-2212732797
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325382#pullrequestreview-2162020141
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you try disabling the GSP firmware as suggested in https://github.com/NixOS/nixpkgs/issues/324252#issuecomment-2205385051
+Approved.
+
+The cherry-pick test is failing, it seems to be unhappy that the source commit isn't present in the Nixpkgs repo. Otherwise LGTM.
+
+Reviewed-by: thomasjm <thomasjm@users.noreply.github.com>

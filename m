@@ -1,20 +1,35 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "installer" <installer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.05] linuxKernel.kernels.linux_zen: 6.9.7-zen1 -> 6.9.8-zen1 ; linuxKernel.kernels.linux_lqx: 6.9.7-lqx1 -> 6.9.8-lqx1
-Date: Mon, 08 Jul 2024 10:42:36 +0000
-Message-ID: <325504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linuxKernel.kernels.linux_zen: 6.9.7-zen1 -> 6.9.8-zen1
+Date: Mon, 08 Jul 2024 10:42:37 +0000
+Message-ID: <325504.patch.b6e8b44d5ec6@nixpkgs.nixlore.dev>
+In-Reply-To: <325504@nixpkgs.nixlore.dev>
+References: <325504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325504/commits/b6e8b44d5ec673bce1a0f6f68121d458c52af12c
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #325486.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 8b6a178b4739ae60bdad0129109d7ad7c25d35b3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/325504
-base-commit: ea6033ce4ddf2c0ede2ea147a450d4f880796128
+ pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+index 368b61c3f7e5..77af40ece5e0 100644
+--- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+@@ -4,9 +4,9 @@ let
+   # comments with variant added for update script
+   # ./update-zen.py zen
+   zenVariant = {
+-    version = "6.9.7"; #zen
++    version = "6.9.8"; #zen
+     suffix = "zen1"; #zen
+-    sha256 = "1hs238vpwna8fry65x2909npw97b8zyvbadigl1yqm6f4ibcmhkj"; #zen
++    sha256 = "1ixrdx2a6jp1x8kryjmxnrgl0fsrjg6fngg5c48vbl2574nizlbz"; #zen
+     isLqx = false;
+   };
+   # ./update-zen.py lqx

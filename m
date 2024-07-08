@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustdesk-flutter: explicitly use fuse3
-Date: Mon, 08 Jul 2024 09:12:23 +0000
-Message-ID: <325460.merged.1720429943@nixpkgs.nixlore.dev>
-In-Reply-To: <325460@nixpkgs.nixlore.dev>
-References: <325460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openasar: 0-unstable-2024-01-13 -> 0-unstable-2024-06-30
+Date: Mon, 08 Jul 2024 09:12:45 +0000
+Message-ID: <325461.r2162739901@nixpkgs.nixlore.dev>
+In-Reply-To: <325461@nixpkgs.nixlore.dev>
+References: <325461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325460
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325461#pullrequestreview-2162739901
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17d8d366e8c03ff32cc2f5c6f43ca1a47cff73c6.
+Approved.
+
+Upstream changes look good
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

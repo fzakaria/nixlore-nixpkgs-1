@@ -1,15 +1,17 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/networkmanager: split modemmanager into a separate module
-Date: Sun, 07 Jul 2024 18:47:42 +0000
-Message-ID: <316824.c2212536536@nixpkgs.nixlore.dev>
-In-Reply-To: <316824@nixpkgs.nixlore.dev>
-References: <316824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost: fix nix-update-script version-regex and webapp auto-update
+Date: Mon, 08 Jul 2024 01:19:08 +0000
+Message-ID: <316812.r2162023188@nixpkgs.nixlore.dev>
+In-Reply-To: <316812@nixpkgs.nixlore.dev>
+References: <316812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316824#issuecomment-2212536536
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316812#pullrequestreview-2162023188
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i've updated `meta.maintainers` to just be `lib.teams.freedesktop.members`. i'm willing to take on formal maintainership at least for modemmanager, or for networkmanager itself in a more limited role (i.e. testing) -- if the FDO team would want that.
+Approved.
+
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>

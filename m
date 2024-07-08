@@ -1,17 +1,15 @@
-From: "syvb" <syvb@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] imageworsener: modernize and fetch source from GitHub
-Date: Mon, 08 Jul 2024 19:01:21 +0000
-Message-ID: <325095.r2164137079@nixpkgs.nixlore.dev>
-In-Reply-To: <325095@nixpkgs.nixlore.dev>
-References: <325095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python313Packages.webob: fix build
+Date: Mon, 08 Jul 2024 19:01:42 +0000
+Message-ID: <325536.closed.1720465302@nixpkgs.nixlore.dev>
+In-Reply-To: <325536@nixpkgs.nixlore.dev>
+References: <325536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325095#pullrequestreview-2164137079
-X-GitHub-Login: syvb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325536
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: syvb <syvb@users.noreply.github.com>
+Closed without merging.

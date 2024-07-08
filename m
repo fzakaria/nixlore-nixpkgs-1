@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [revert] edk2: 202405 -> 202402
-Date: Mon, 08 Jul 2024 12:43:07 +0000
-Message-ID: <325403.c2213975813@nixpkgs.nixlore.dev>
-In-Reply-To: <325403@nixpkgs.nixlore.dev>
-References: <325403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lefthook: 1.6.18 -> 1.6.21
+Date: Mon, 08 Jul 2024 12:44:20 +0000
+Message-ID: <325534.c2213978878@nixpkgs.nixlore.dev>
+In-Reply-To: <325534@nixpkgs.nixlore.dev>
+References: <325534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325403#issuecomment-2213975813
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325534#issuecomment-2213978878
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah, sorry i should have split the test/update improvements into a separate commit. was just trying to get this (partially) reverted while also wanting to avoid this package being a blocker again.
+@NixOS/nixpkgs-merge-bot merge

@@ -1,12 +1,12 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/31] terraform-providers.vcd: 3.12.1 -> 3.13.0
-Date: Mon, 08 Jul 2024 01:31:58 +0000
-Message-ID: <325392.patch.341123cd329f@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/31] terraform-providers.vsphere: 2.8.1 -> 2.8.2
+Date: Mon, 08 Jul 2024 01:31:59 +0000
+Message-ID: <325392.patch.afe714f0c00a@nixpkgs.nixlore.dev>
 In-Reply-To: <325392@nixpkgs.nixlore.dev>
 References: <325392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325392/commits/341123cd329fb45d894ca7ac7e6f60aa4e7c5097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325392/commits/afe714f0c00aeb14a7eb81126968865394eedd6c
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 74afadb2624b..11ddfe0991d6 100644
+index 11ddfe0991d6..23da9c464320 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1301,13 +1301,13 @@
-     "vendorHash": "sha256-rS6tigtjTGG2c4FwSjn6dvblwqYtPQS/tl7qQ+P7uVM="
+@@ -1346,13 +1346,13 @@
+     "vendorHash": null
    },
-   "vcd": {
--    "hash": "sha256-f5uoRyf8uW/hJ9MAbi9KdViWh8CMR/FlQyJtAY5pEvI=",
-+    "hash": "sha256-4+7CblKeop9Uwpl7XxjmR33XE/mcmZfOuFJrJuqzZmw=",
-     "homepage": "https://registry.terraform.io/providers/vmware/vcd",
-     "owner": "vmware",
-     "repo": "terraform-provider-vcd",
--    "rev": "v3.12.1",
-+    "rev": "v3.13.0",
+   "vsphere": {
+-    "hash": "sha256-BCEUFIw47o7lFmOaQ/SBk2n1bPnvzAwdxeuuMNx4OgA=",
++    "hash": "sha256-rF7gtZUPse6ewcawmxlIfCmVRKKNJMUwqVVEBaLvLbE=",
+     "homepage": "https://registry.terraform.io/providers/hashicorp/vsphere",
+     "owner": "hashicorp",
+     "repo": "terraform-provider-vsphere",
+-    "rev": "v2.8.1",
++    "rev": "v2.8.2",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-vKfHRTmTRxwDijEA1l4IyjBHS5kZx9LcGfprUntVg5w="
-+    "vendorHash": "sha256-GKI3eXgXA92URJiwafcVchBcW7JQQ7hM14ThA6B6wKg="
+-    "vendorHash": "sha256-K7T4ZGz8Us/RRWoAmT5M++m6uJKl6tyPX7T+sS7NuLs="
++    "vendorHash": "sha256-TxaYIJtEIgy0Q56Gk1JXqIUuVyVJNVH0gKmdzzDWW/E="
    },
-   "venafi": {
-     "hash": "sha256-0ea6ael4NQDHFOrXsMKE/KRRpARKjrxPBFykB8Bk1JA=",
+   "vultr": {
+     "hash": "sha256-gQwLGnYmB9bwpGrLNdbw+zY0MlPPrY/37rJPtindT1Q=",

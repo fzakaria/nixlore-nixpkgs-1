@@ -1,24 +1,17 @@
-From: "jcaesar" <jcaesar@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colmap: 3.7 -> 3.9.1 + cuda build fix
-Date: Mon, 08 Jul 2024 02:19:14 +0000
-Message-ID: <308521.c2212855896@nixpkgs.nixlore.dev>
-In-Reply-To: <308521@nixpkgs.nixlore.dev>
-References: <308521@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: generating completion/manual by running compiled program breaks cross compilation
+Date: Mon, 08 Jul 2024 09:47:01 +0000
+Message-ID: <308283.c2213549309@nixpkgs.nixlore.dev>
+In-Reply-To: <308283@nixpkgs.nixlore.dev>
+References: <308283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308521#issuecomment-2212855896
-X-GitHub-Login: jcaesar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308283#issuecomment-2213549309
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems that's a new requirement. Stole [the fix from ollama](https://github.com/NixOS/nixpkgs/pull/303230/files#diff-2aca10752eb46d47032e0280daaa651aaccb63a72dd3fbbc48d6365ba4bcd26aR89) and rebased.
+Just found this issue while doing some random package fixups after https://github.com/NixOS/nixpkgs/pull/289517 : failing to generate non-empty completions will cause a build failure, so adding a guard for cross-compilation becomes more necessary.
 
----
-
-Result of `nixpkgs-review pr 308521 --extra-nixpkgs-config '{ allowInsecurePredicate = x: true; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- colmap
-- colmapWithCuda
+Some extra discussion about how to possibly handle this happened in https://github.com/NixOS/nixpkgs/pull/316749 .

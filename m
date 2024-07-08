@@ -1,41 +1,66 @@
-From: "jonocodes" <jonocodes@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update request: conda 4.11.0 -> 24.5.0
-Date: Mon, 08 Jul 2024 19:08:08 +0000
-Message-ID: <325622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] binwalk, diffoscope: update after Python 3.12
+Date: Mon, 08 Jul 2024 19:08:20 +0000
+Message-ID: <325623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325622
-X-GitHub-Login: jonocodes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325623
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+## Description of changes
 
-The `conda` package is using conda 4.x
-https://github.com/NixOS/nixpkgs/blob/194846768975b7ad2c4988bdb82572c00222c0d7/pkgs/tools/package-management/conda/default.nix#L34
+- [x] `binwalk` uses both `imp` and `nose` which are not supported on Python 3.12. See https://github.com/ReFirmLabs/binwalk/pull/668
+- [x] `diffoscope` unit test for binwalk now sees more cpio binaries in its test.
 
-But the [python311Packages.conda](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=conda) package is on 24.x
+related to https://github.com/NixOS/nixpkgs/issues/325657#issuecomment-2215424154
+cc @Mag1cByt3s
 
-https://github.com/NixOS/nixpkgs/blob/194846768975b7ad2c4988bdb82572c00222c0d7/pkgs/development/python-modules/conda/default.nix#L30
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Metadata**
+  15 packages built:
 
-Following the recommended `conda` use here:
-https://wiki.nixos.org/wiki/Python#Using_conda
+- binwalk (python312Packages.binwalk)
+- binwalk.dist (python312Packages.binwalk.dist)
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- diffoscopeMinimal
+- diffoscopeMinimal.dist
+- diffoscopeMinimal.man
+- ghidra-extensions.ghidraninja-ghidra-scripts
+- python311Packages.binwalk
+- python311Packages.binwalk-full
+- python311Packages.binwalk-full.dist
+- python311Packages.binwalk.dist
+- python312Packages.binwalk-full
+- python312Packages.binwalk-full.dist
 
-It says I should use the conda package. But I am getting warnings when using it, that it is out of date.
+## Things done
 
-**Maintainers**
-@jluttine
-@bhipple
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/325622
+GitHub: https://github.com/NixOS/nixpkgs/pull/325623
+base-commit: 67ab30a1aac28c793dc119a74ceab95643a330f8

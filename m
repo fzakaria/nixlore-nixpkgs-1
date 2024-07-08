@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mob: 5.0.0 -> 5.0.1
-Date: Mon, 08 Jul 2024 20:02:47 +0000
-Message-ID: <325535.merged.1720468967@nixpkgs.nixlore.dev>
-In-Reply-To: <325535@nixpkgs.nixlore.dev>
-References: <325535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kestrel: 1.0.1 -> 1.0.2
+Date: Mon, 08 Jul 2024 20:03:44 +0000
+Message-ID: <325532.r2164283506@nixpkgs.nixlore.dev>
+In-Reply-To: <325532@nixpkgs.nixlore.dev>
+References: <325532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325532#pullrequestreview-2164283506
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ec2bf9e2849debdb16503f39830a53ecf3bbdf2.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,17 +1,27 @@
-From: "TheMaxMur" <TheMaxMur@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] pollymc-unwrapped: init at 8.0
-Date: Mon, 08 Jul 2024 15:55:34 +0000
-Message-ID: <325495.r2163756689@nixpkgs.nixlore.dev>
-In-Reply-To: <325495@nixpkgs.nixlore.dev>
-References: <325495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatd: init at 1.1.2
+Date: Mon, 08 Jul 2024 16:06:54 +0000
+Message-ID: <325099.rc1668917668@nixpkgs.nixlore.dev>
+In-Reply-To: <325099.rc1668815248@nixpkgs.nixlore.dev>
+References: <325099@nixpkgs.nixlore.dev> <325099.rc1668815248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325495#pullrequestreview-2163756689
-X-GitHub-Login: TheMaxMur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325099#discussion_r1668917668
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ch/chatd/package.nix b/pkgs/by-name/ch/chatd/package.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +      --replace-fail "import fs from 'fs';" "import fs from 'fs';import os from 'os';" \
+> +      --replace-fail 'path.dirname(path.dirname(url.fileURLToPath(import.meta.url)))' 'path.join(os.homedir(), ".cache", "chatd")'
+> +
+> +    rm -rf $out/share/electron{,-winstaller} $(find $out -name 'win32')
+> +    find $out/share/chatd/node_modules -name '*.exe' -delete
+> +    find $out/share/chatd/node_modules -name '*.dll' -delete
+> +    find $out/share/chatd/node_modules -name '*.pdb' -delete
+> +    find $out/share/chatd/node_modules -name '*.pdb' -delete
 
-Reviewed-by: TheMaxMur <TheMaxMur@users.noreply.github.com>
+I think it was, but not anymore

@@ -1,17 +1,15 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tauon: 7.7.2 -> 7.8.0
-Date: Mon, 08 Jul 2024 14:43:18 +0000
-Message-ID: <325538.r2163560086@nixpkgs.nixlore.dev>
-In-Reply-To: <325538@nixpkgs.nixlore.dev>
-References: <325538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [release-24.05] nixfmt maintainers, team-list
+Date: Mon, 08 Jul 2024 14:43:21 +0000
+Message-ID: <325548.merged.1720449801@nixpkgs.nixlore.dev>
+In-Reply-To: <325548@nixpkgs.nixlore.dev>
+References: <325548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325538#pullrequestreview-2163560086
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325548
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
+Merged into release-24.05 as f714835413fc8ba306b8fa00bb050de307bed632.

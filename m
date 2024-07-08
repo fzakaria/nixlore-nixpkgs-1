@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rio: 0.1.0 -> 0.1.1 + mark as broken on darwin
-Date: Mon, 08 Jul 2024 09:13:22 +0000
-Message-ID: <325469.r2162740833@nixpkgs.nixlore.dev>
-In-Reply-To: <325469@nixpkgs.nixlore.dev>
-References: <325469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openasar: 0-unstable-2024-01-13 -> 0-unstable-2024-06-30
+Date: Mon, 08 Jul 2024 09:13:39 +0000
+Message-ID: <325461.c2213476131@nixpkgs.nixlore.dev>
+In-Reply-To: <325461@nixpkgs.nixlore.dev>
+References: <325461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325469#pullrequestreview-2162740833
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325461#issuecomment-2213476131
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also the version update commit has the wrong starting version, that should be 0.1.0
+@jopejoe1 go ahead and merge this with the merge bot after your review ^^

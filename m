@@ -1,147 +1,177 @@
 From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] doc: refactor documentation for lib.{composeExtensions,composeManyExtensions}
-Date: Mon, 08 Jul 2024 09:10:16 +0000
-Message-ID: <325479.patch.b24de4052b76@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] format: lib/fixed-points
+Date: Mon, 08 Jul 2024 09:10:17 +0000
+Message-ID: <325479.patch.dea395bbad72@nixpkgs.nixlore.dev>
 In-Reply-To: <325479@nixpkgs.nixlore.dev>
 References: <325479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325479/commits/b24de4052b76d01d3db49c2b5ca13d96359a09ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325479/commits/dea395bbad7239f25761b615fd24f0607c77f644
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/fixed-points.nix | 89 ++++++++++++++++++++++++++++++--------------
- 1 file changed, 62 insertions(+), 27 deletions(-)
+ lib/fixed-points.nix | 57 +++++++++++++++++++++++++-------------------
+ 1 file changed, 33 insertions(+), 24 deletions(-)
 
 diff --git a/lib/fixed-points.nix b/lib/fixed-points.nix
-index 2a31b44f27c1..5f97a3face49 100644
+index 5f97a3face49..429ea7720056 100644
 --- a/lib/fixed-points.nix
 +++ b/lib/fixed-points.nix
-@@ -311,44 +311,79 @@ rec {
-     );
+@@ -63,7 +63,6 @@ rec {
+     See [`extends`](#function-library-lib.fixedPoints.extends) for an example use case.
+     There `self` is also often called `final`.
  
-   /**
--    Compose two extending functions of the type expected by 'extends'
--    into one where changes made in the first are available in the
--    'super' of the second
-+    Compose two overlay functions and return a single overlay function that combines them.
-+    For more details see: [composeManyExtensions](#function-library-lib.fixedPoints.composeManyExtensions).
-+  */
-+  composeExtensions =
-+    f: g: final: prev:
-+      let fApplied = f final prev;
-+          prev' = prev // fApplied;
-+      in fApplied // g final prev';
-+
-+  /**
-+    Composes a list of [`overlays`](#chap-overlays) and returns a single overlay function that combines them.
- 
-+    :::{.note}
-+    The result is produced by using the update operator `//`.
-+    This means nested values of previous overlays are not merged recursively.
-+    In other words, previously defined attributes are replaced, ignoring the previous value, unless referenced by the overlay; for example `final: prev: { foo = final.foo + 1; }`.
-+    :::
- 
+-
      # Inputs
  
--    `f`
-+    `extensions`
+     `f`
+@@ -90,7 +89,12 @@ rec {
  
--    : 1\. Function argument
-+    : A list of overlay functions
-+      :::{.note}
-+      The order of the overlays in the list is important.
-+      :::
- 
--    `g`
-+    : Each overlay function takes two arguments, by convention `final` and `prev`, and returns an attribute set.
-+      - `final` is the result of the fixed-point function, with all overlays applied.
-+      - `prev` is the result of the previous overlay function.
- 
--    : 2\. Function argument
- 
--    `final`
-+    # Type
- 
--    : 3\. Function argument
-+    ```
-+    # Pseudo code
+     :::
+   */
+-  fix = f: let x = f x; in x;
++  fix =
++    f:
 +    let
-+      #               final      prev
-+      #                 ↓          ↓
-+      OverlayFn :: ( { ... } -> { ... } -> { ... } );
++      x = f x;
 +    in
-+      composeManyExtensions :: [ OverlayFn ] -> OverlayFn
-+    ```
++    x;
  
--    `prev`
-+    # Examples
-+    :::{.example}
-+    ## `lib.fixedPoints.composeManyExtensions` usage example
+   /**
+     A variant of `fix` that records the original recursive attribute set in the
+@@ -99,14 +103,20 @@ rec {
+     This is useful in combination with the `extends` function to
+     implement deep overriding.
  
--    : 4\. Function argument
--  */
--  composeExtensions =
--    f: g: final: prev:
+-
+     # Inputs
+ 
+     `f`
+ 
+     : 1\. Function argument
+   */
+-  fix' = f: let x = f x // { __unfix__ = f; }; in x;
++  fix' =
++    f:
++    let
++      x = f x // {
++        __unfix__ = f;
++      };
++    in
++    x;
+ 
+   /**
+     Return the fixpoint that `f` converges to when called iteratively, starting
+@@ -117,7 +127,6 @@ rec {
+     0
+     ```
+ 
+-
+     # Inputs
+ 
+     `f`
+@@ -134,13 +143,12 @@ rec {
+     (a -> a) -> a -> a
+     ```
+   */
+-  converge = f: x:
++  converge =
++    f: x:
+     let
+       x' = f x;
+     in
+-      if x' == x
+-      then x
+-      else converge f x';
++    if x' == x then x else converge f x';
+ 
+   /**
+     Extend a function using an overlay.
+@@ -149,7 +157,6 @@ rec {
+     A fixed-point function is a function which is intended to be evaluated by passing the result of itself as the argument.
+     This is possible due to Nix's lazy evaluation.
+ 
+-
+     A fixed-point function returning an attribute set has the form
+ 
+     ```nix
+@@ -257,7 +264,6 @@ rec {
+     ```
+     :::
+ 
+-
+     # Inputs
+ 
+     `overlay`
+@@ -299,8 +305,7 @@ rec {
+     :::
+   */
+   extends =
+-    overlay:
+-    f:
++    overlay: f:
+     # The result should be thought of as a function, the argument of that function is not an argument to `extends` itself
+     (
+       final:
+@@ -316,9 +321,11 @@ rec {
+   */
+   composeExtensions =
+     f: g: final: prev:
 -      let fApplied = f final prev;
 -          prev' = prev // fApplied;
 -      in fApplied // g final prev';
-+    ```nix
 +    let
-+      # The "original function" that is extended by the overlays.
-+      # Note that it doesn't have prev: as argument since it can be thought of as the first function.
-+      original = final: { a = 1; };
++      fApplied = f final prev;
++      prev' = prev // fApplied;
++    in
++    fApplied // g final prev';
  
--  /**
--    Compose several extending functions of the type expected by 'extends' into
--    one where changes made in preceding functions are made available to
--    subsequent ones.
-+      # Each overlay function has 'final' and 'prev' as arguments.
-+      overlayA = final: prev: { b = final.c; c = 3; };
-+      overlayB = final: prev: { c = 10; x = prev.c or 5; };
+   /**
+     Composes a list of [`overlays`](#chap-overlays) and returns a single overlay function that combines them.
+@@ -342,7 +349,6 @@ rec {
+       - `final` is the result of the fixed-point function, with all overlays applied.
+       - `prev` is the result of the previous overlay function.
  
-+      extensions = composeManyExtensions [ overlayA overlayB ];
-+
-+      # Caluculate the fixed point of all composed overlays.
-+      fixedpoint = lib.fix (lib.extends extensions original );
-+
-+    in fixedpoint
-+    =>
-+    {
-+      a = 1;
-+      b = 10;
-+      c = 10;
-+      x = 3;
-+    }
+-
+     # Type
+ 
      ```
--    composeManyExtensions : [packageSet -> packageSet -> packageSet] -> packageSet -> packageSet -> packageSet
--                              ^final        ^prev         ^overrides     ^final        ^prev         ^overrides
--    ```
-+    :::
+@@ -385,8 +391,7 @@ rec {
+     ```
+     :::
    */
-   composeManyExtensions =
-     lib.foldr (x: y: composeExtensions x y) (final: prev: {});
-@@ -357,17 +392,17 @@ rec {
+-  composeManyExtensions =
+-    lib.foldr (x: y: composeExtensions x y) (final: prev: {});
++  composeManyExtensions = lib.foldr (x: y: composeExtensions x y) (final: prev: { });
+ 
+   /**
      Create an overridable, recursive attribute set. For example:
+@@ -414,7 +419,6 @@ rec {
+     Same as `makeExtensible` but the name of the extending attribute is
+     customized.
  
-     ```
--    nix-repl> obj = makeExtensible (self: { })
-+    nix-repl> obj = makeExtensible (final: { })
+-
+     # Inputs
  
-     nix-repl> obj
-     { __unfix__ = «lambda»; extend = «lambda»; }
+     `extenderName`
+@@ -425,8 +429,13 @@ rec {
  
--    nix-repl> obj = obj.extend (self: super: { foo = "foo"; })
-+    nix-repl> obj = obj.extend (final: prev: { foo = "foo"; })
- 
-     nix-repl> obj
-     { __unfix__ = «lambda»; extend = «lambda»; foo = "foo"; }
- 
--    nix-repl> obj = obj.extend (self: super: { foo = super.foo + " + "; bar = "bar"; foobar = self.foo + self.bar; })
-+    nix-repl> obj = obj.extend (final: prev: { foo = prev.foo + " + "; bar = "bar"; foobar = final.foo + final.bar; })
- 
-     nix-repl> obj
-     { __unfix__ = «lambda»; bar = "bar"; extend = «lambda»; foo = "foo + "; foobar = "foo + bar"; }
+     : 2\. Function argument
+   */
+-  makeExtensibleWithCustomName = extenderName: rattrs:
+-    fix' (self: (rattrs self) // {
+-      ${extenderName} = f: makeExtensibleWithCustomName extenderName (extends f rattrs);
+-    });
++  makeExtensibleWithCustomName =
++    extenderName: rattrs:
++    fix' (
++      self:
++      (rattrs self)
++      // {
++        ${extenderName} = f: makeExtensibleWithCustomName extenderName (extends f rattrs);
++      }
++    );
+ }

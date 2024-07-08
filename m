@@ -1,17 +1,20 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mercurial: 6.7.4 -> 6.8
-Date: Mon, 08 Jul 2024 21:44:38 +0000
-Message-ID: <325603.r2164494361@nixpkgs.nixlore.dev>
-In-Reply-To: <325603@nixpkgs.nixlore.dev>
-References: <325603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] djlint: fix
+Date: Mon, 08 Jul 2024 21:45:15 +0000
+Message-ID: <325651.c2215402071@nixpkgs.nixlore.dev>
+In-Reply-To: <325651@nixpkgs.nixlore.dev>
+References: <325651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325603#pullrequestreview-2164494361
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325651#issuecomment-2215402071
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 325651` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: lukegb <lukegb@users.noreply.github.com>
+  2 packages built:
+
+- djlint
+- djlint.dist

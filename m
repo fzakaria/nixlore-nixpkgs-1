@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rio: 0.1.0 -> 0.1.1 + mark as broken on darwin
-Date: Mon, 08 Jul 2024 09:25:38 +0000
-Message-ID: <325469.rc1668300806@nixpkgs.nixlore.dev>
-In-Reply-To: <325469.rc1668282481@nixpkgs.nixlore.dev>
-References: <325469@nixpkgs.nixlore.dev> <325469.rc1668282481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediamtx: 1.8.3 -> 1.8.4
+Date: Mon, 08 Jul 2024 09:25:43 +0000
+Message-ID: <325401.merged.1720430743@nixpkgs.nixlore.dev>
+In-Reply-To: <325401@nixpkgs.nixlore.dev>
+References: <325401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325469#discussion_r1668300806
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325401
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/rio/default.nix b/pkgs/applications/terminal-emulators/rio/default.nix
-> @@ -26,6 +26,9 @@
-> [...]
->  , withWayland ? !stdenv.isDarwin
->  , wayland
-> +
-> +, testers
-> +, rio
->  }:
->  let
->    rlinkLibs = if stdenv.isDarwin then [
-
-Maybe it tries to access the GUI ?
+Merged into master as 7f470e29d2d43ad711b779036d59a6c5976737e9.

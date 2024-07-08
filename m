@@ -1,60 +1,23 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: azure-cli
-Date: Mon, 08 Jul 2024 12:03:47 +0000
-Message-ID: <325528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: cleanup; move packages to `pkgs/by-name`; format via `nixfmt-rfc-style`
+Date: Mon, 08 Jul 2024 12:08:02 +0000
+Message-ID: <325128.c2213856854@nixpkgs.nixlore.dev>
+In-Reply-To: <325128@nixpkgs.nixlore.dev>
+References: <325128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325528
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325128#issuecomment-2213856854
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+I think formatting files you touch is in the spirit of https://github.com/NixOS/nixpkgs/pull/322537, which will soon make it mandatory precisely to enable this kind of incremental transition; there’s clearly no question of ownership there and no real grounds to hold back on formatting any given leaf package that doesn’t have a ton of existing open PRs.
 
-Steps to reproduce the behavior:
-1. Run `nix build github:nixos/nixpkgs#azure-cli`
-2. Observe failure
+Moving into `pkgs/by-name` I can understand there being some maintainer discretion on; the story for doing that across the entire tree hasn’t been entirely worked out there, and CI ratchet checks means that there’s no easy way of undoing it in case some of the functionality that cannot be used with `pkgs/by-name` becomes required at a later date. Still, for simple leaf packages it also seems fine to me.
 
-### Build log
-```
-error: build of '/nix/store/xn363b7l2f0wzy80jbi2vgk71cfggjga-python3.12-azure-cli-core-2.61.0.drv' on 'ssh-ng://builder@192.168.0.135' failed: builder for '/nix/store/xn363b7l2f0wzy80jbi2vgk71cfggjga-python3.12-azure-cli-core-2.61.0.drv' failed with exit code 2;
-       last 10 log lines:
-       > =========================== short test summary info ============================
-       > ERROR azure/cli/core/tests/test_add_resourcegroup_transform.py
-       > ERROR azure/cli/core/tests/test_application.py
-       > ERROR azure/cli/core/tests/test_command_registration.py
-       > ERROR azure/cli/core/tests/test_help.py
-       > ERROR azure/cli/core/tests/test_help_loaders.py
-       > ERROR azure/cli/core/tests/test_parser.py
-       > ERROR azure/cli/core/tests/test_progress.py
-       > !!!!!!!!!!!!!!!!!!! Interrupted: 7 errors during collection !!!!!!!!!!!!!!!!!!!!
-       > ================= 2 deselected, 7 warnings, 7 errors in 0.98s ==================
-       For full logs, run 'nix log /nix/store/xn363b7l2f0wzy80jbi2vgk71cfggjga-python3.12-azure-cli-core-2.61.0.drv'.
-error: builder for '/nix/store/xn363b7l2f0wzy80jbi2vgk71cfggjga-python3.12-azure-cli-core-2.61.0.drv' failed with exit code 1
-error: 1 dependencies of derivation '/nix/store/xrwgapiiii3bacqj8b7xyphjdcm9kx3k-python3.12-azure-cli-2.61.0.drv' failed to build
-```
-### Additional context
+If a maintainer objects then of course their reasons should be taken into consideration, and I do think that those migrations should be in separate commits from any other changes to make reviewing the diffs easier. But, while I grant that there is some nuance here, I personally disagree with @dali99 about the extent to which there is any firm consensus or guideline against doing these clean‐ups, as long as you have another meaningful change to make to the packages anyway. The [documentation for `pkgs/by-name`](https://github.com/NixOS/nixpkgs/blob/fcf65eb2954fc78232b038ceef5d6a5390a734ec/pkgs/by-name/README.md#manual-migration-guidelines) states:
 
-The first failure I can reproduce is in https://github.com/NixOS/nixpkgs/pull/324398 with no failure being present in 324398
+> Manual migrations should only be lightly encouraged if the relevant code is being worked on anyways. For example with a package update or refactoring.
 
-### Notify maintainers
-
-@katexochen
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.9.7-xanmod1, NixOS, 24.11 (Vicuna), 24.11.20240703.53d644c`
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/325528
+…which, while hardly an urgent endorsement, certainly doesn’t advise *against* it.

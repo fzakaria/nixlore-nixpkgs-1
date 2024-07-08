@@ -1,60 +1,74 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.robotframework-pythonlibcore: 4.4.0 -> 4.4.1
-Date: Mon, 08 Jul 2024 10:43:30 +0000
-Message-ID: <325505.patch.0cbbd28a4ddf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python311Packages.robotframework-seleniumlibrary: 6.4.0 -> 6.5.0
+Date: Mon, 08 Jul 2024 10:43:31 +0000
+Message-ID: <325505.patch.0dc4e4ceb7e3@nixpkgs.nixlore.dev>
 In-Reply-To: <325505@nixpkgs.nixlore.dev>
 References: <325505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325505/commits/0cbbd28a4ddffadef0098d9d8c2fc87fd922374a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325505/commits/0dc4e4ceb7e3ddb65919b8f60750989da50f0f60
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/robotframework/PythonLibCore/compare/refs/tags/v4.4.0...v4.4.1
+Diff: https://github.com/robotframework/SeleniumLibrary/compare/refs/tags/v6.4.0...v6.5.0
 
-Changelog: https://github.com/robotframework/PythonLibCore/blob/refs/tags/v4.4.1/docs/PythonLibCore-4.4.1.rst
+Changelog: https://github.com/robotframework/SeleniumLibrary/blob/refs/tags/v6.5.0/docs/SeleniumLibrary-6.5.0.rst
 ---
- .../robotframework-pythonlibcore/default.nix         | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+ .../robotframework-seleniumlibrary/default.nix   | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/robotframework-pythonlibcore/default.nix b/pkgs/development/python-modules/robotframework-pythonlibcore/default.nix
-index 559e769f37ff..0a24bb1ca9df 100644
---- a/pkgs/development/python-modules/robotframework-pythonlibcore/default.nix
-+++ b/pkgs/development/python-modules/robotframework-pythonlibcore/default.nix
-@@ -3,7 +3,6 @@
+diff --git a/pkgs/development/python-modules/robotframework-seleniumlibrary/default.nix b/pkgs/development/python-modules/robotframework-seleniumlibrary/default.nix
+index f535055d3201..cfd0c71d38d4 100644
+--- a/pkgs/development/python-modules/robotframework-seleniumlibrary/default.nix
++++ b/pkgs/development/python-modules/robotframework-seleniumlibrary/default.nix
+@@ -3,6 +3,7 @@
    buildPythonPackage,
-   pythonOlder,
    fetchFromGitHub,
--  fetchpatch2,
    setuptools,
++  click,
    robotframework,
-   approvaltests,
-@@ -14,7 +13,7 @@
+   robotframework-pythonlibcore,
+   selenium,
+@@ -14,7 +15,7 @@
  
  buildPythonPackage rec {
-   pname = "robotframework-pythonlibcore";
--  version = "4.4.0";
-+  version = "4.4.1";
+   pname = "robotframework-seleniumlibrary";
+-  version = "6.4.0";
++  version = "6.5.0";
+   pyproject = true;
  
-   disabled = pythonOlder "3.8";
- 
-@@ -24,16 +23,9 @@ buildPythonPackage rec {
+   # no tests included in PyPI tarball
+@@ -22,12 +23,13 @@ buildPythonPackage rec {
      owner = "robotframework";
-     repo = "PythonLibCore";
+     repo = "SeleniumLibrary";
      rev = "refs/tags/v${version}";
--    hash = "sha256-282A4EW88z6ODSIEIIeBbN8YO491rwI4M7njI7kL3XQ=";
-+    hash = "sha256-5RUi65+DljCqWoB8vZxc0hyIefEFOWuKluplXrD0SkI=";
+-    sha256 = "sha256-Rjbdn1WXdXLn//HLtHwVrlLD+3vw9mgre/0wvMb+xbc=";
++    sha256 = "sha256-sB2lWFFpCGgF0XFes84fBBvR8GF+S8aWWJoih+xBmW8=";
    };
  
--  patches = [
--    (fetchpatch2 {
--      url = "https://github.com/robotframework/PythonLibCore/commit/8b756a4bd119d660109437023789bfada21bdc78.patch";
--      hash = "sha256-4NtgkGbIj9gH9Det6VNh1MpGSGroESxQ8X2ZTeoX/zU=";
--    })
--  ];
--
-   build-system = [ setuptools ];
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
  
-   dependencies = [ robotframework ];
+-  propagatedBuildInputs = [
++  dependencies = [
++    click
+     robotframework
+     robotframework-pythonlibcore
+     selenium
+@@ -44,11 +46,11 @@ buildPythonPackage rec {
+     mkdir utest/output_dir
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     changelog = "https://github.com/robotframework/SeleniumLibrary/blob/${src.rev}/docs/SeleniumLibrary-${version}.rst";
+     description = "Web testing library for Robot Framework";
+     homepage = "https://github.com/robotframework/SeleniumLibrary";
+-    license = licenses.asl20;
+-    maintainers = [ ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ dotlambda ];
+   };
+ }

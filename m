@@ -1,17 +1,24 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Another call for Darwin maintainers
-Date: Mon, 08 Jul 2024 19:33:06 +0000
-Message-ID: <323144.c2215015725@nixpkgs.nixlore.dev>
-In-Reply-To: <323144@nixpkgs.nixlore.dev>
-References: <323144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sageWithDoc: python 3.12 fixes
+Date: Mon, 08 Jul 2024 19:36:01 +0000
+Message-ID: <323426.rc1669186262@nixpkgs.nixlore.dev>
+In-Reply-To: <323426.patch.ff2707a8dc5e@nixpkgs.nixlore.dev>
+References: <323426@nixpkgs.nixlore.dev> <323426.patch.ff2707a8dc5e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323144#issuecomment-2215015725
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323426#discussion_r1669186262
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@21CSM and @Montmorency, I couldn't find any issues/PRs you've participated in. The requirements aren't very strict but I'd like to see some interactions. It's awesome if those interactions are related to Darwin but that's not even a necessity. Take your time to find a couple issues/PRs you can help with and then ping me again, see you soon : )
+> diff --git a/pkgs/applications/science/math/sage/sagelib.nix b/pkgs/applications/science/math/sage/sagelib.nix
+> @@ -171,6 +173,7 @@ buildPythonPackage rec {
+>      lrcalc-python
+>      matplotlib
+>      memory-allocator
+> +    meson-python
 
-@ofalvai, passing your name along to zimbatm, because you're not a member of the NixOS org *yet* ; )
+I think `numpy` should be propagating this because it is required to use `numpy.f2py` (see https://numpy.org/doc/stable/f2py/buildtools/distutils-to-meson.html), but in this case I think it should also make the `ninja` binary accessible. In the meantime, I will add `meson-python` here and `ninja` to Sage's runtime path.
+
+(cc @mweinelt)

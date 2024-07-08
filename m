@@ -1,119 +1,100 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] python311Packages.whey: init at 0.0.25
-Date: Mon, 08 Jul 2024 11:31:17 +0000
-Message-ID: <325516.patch.d7d8b0beca62@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] python311Packages.enum-tools: init at 0.11.0
+Date: Mon, 08 Jul 2024 11:31:18 +0000
+Message-ID: <325516.patch.800ed480cfb1@nixpkgs.nixlore.dev>
 In-Reply-To: <325516@nixpkgs.nixlore.dev>
 References: <325516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325516/commits/d7d8b0beca62abda057f6315932caee3093f19c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325516/commits/800ed480cfb1ae4724c375bb85d0313de6315351
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/whey/default.nix           | 80 +++++++++++++++++++
+ .../python-modules/enum-tools/default.nix     | 61 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 82 insertions(+)
- create mode 100644 pkgs/development/python-modules/whey/default.nix
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/development/python-modules/enum-tools/default.nix
 
-diff --git a/pkgs/development/python-modules/whey/default.nix b/pkgs/development/python-modules/whey/default.nix
+diff --git a/pkgs/development/python-modules/enum-tools/default.nix b/pkgs/development/python-modules/enum-tools/default.nix
 new file mode 100644
-index 000000000000..1473288c67a1
+index 000000000000..ca870bee924e
 --- /dev/null
-+++ b/pkgs/development/python-modules/whey/default.nix
-@@ -0,0 +1,80 @@
++++ b/pkgs/development/python-modules/enum-tools/default.nix
+@@ -0,0 +1,61 @@
 +{ lib
 +, buildPythonPackage
-+, pythonOlder
 +, fetchFromGitHub
-+, setuptools
-+, attrs
-+, click
-+, consolekit
-+, dist-meta
-+, dom-toml
-+, domdf-python-tools
-+, handy-archives
-+, natsort
-+, packaging
-+, pyproject-parser
-+, shippinglabel
-+, docutils
-+, editables
++, whey
++, pygments
++, typing-extensions
++, sphinx
++#, sphinx-jinja2-compat
++#, sphinx-toolbox
++, beautifulsoup4
 +, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "whey";
-+  version = "0.0.25";
++  pname = "enum-tools";
++  version = "0.11.0";
 +  pyproject = true;
 +
-+  disabled = pythonOlder "3.6";
-+
 +  src = fetchFromGitHub {
-+    owner = "repo-helper";
-+    repo = "whey";
++    owner = "domdfcoding";
++    repo = "enum_tools";
 +    rev = "v${version}";
-+    hash = "sha256-fJkqdhwdP0ewIyRGe7F+Ltk2njTds0sBJnBJT9QROqs=";
++    hash = "sha256-D5xMIcryOCtydfgNkEDFhsBSzbIuozGd5bZls9DAwaE=";
 +  };
 +
 +  build-system = [
-+    setuptools
++    whey
 +  ];
 +
 +  dependencies = [
-+    attrs
-+    click
-+    consolekit
-+    dist-meta
-+    dom-toml
-+    domdf-python-tools
-+    handy-archives
-+    natsort
-+    packaging
-+    pyproject-parser
-+    shippinglabel
++    pygments
++    typing-extensions
 +  ];
 +
 +  passthru.optional-dependencies = {
 +    all = lib.flatten (lib.attrValues (lib.filterAttrs (n: v: n != "all") passthru.optional-dependencies));
-+    editable = [
-+      editables
-+    ];
-+    readme = [
-+      docutils
-+      pyproject-parser
++    sphinx = [
++      sphinx
++      #sphinx-jinja2-compat
++      #sphinx-toolbox
 +    ];
 +  };
 +
-+  pythonImportsCheck = [ "whey" ];
++  pythonImportsCheck = [ "enum_tools" ];
 +
 +  nativeCheckInputs = [
++    beautifulsoup4
 +    pytestCheckHook
++    sphinx
 +  ];
 +
 +  # requires coincidence which hasn't been packaged yet
 +  doCheck = false;
 +
 +  meta = {
-+    description = "A simple Python wheel builder for simple projects";
-+    homepage = "https://github.com/repo-helper/whey";
-+    license = lib.licenses.mit;
++    description = "Tools to expand Python's enum module";
++    homepage = "https://github.com/domdfcoding/enum_tools";
++    license = lib.licenses.lgpl3Plus;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3be919bd28e8..d209c569698d 100644
+index d209c569698d..73ef4a43e569 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16648,6 +16648,8 @@ self: super: with self; {
+@@ -3795,6 +3795,8 @@ self: super: with self; {
  
-   whenever = callPackage ../development/python-modules/whenever { };
+   enum-compat = callPackage ../development/python-modules/enum-compat { };
  
-+  whey = callPackage ../development/python-modules/whey { };
++  enum-tools = callPackage ../development/python-modules/enum-tools { };
 +
-   whichcraft = callPackage ../development/python-modules/whichcraft { };
+   env-canada = callPackage ../development/python-modules/env-canada { };
  
-   whirlpool-sixth-sense = callPackage ../development/python-modules/whirlpool-sixth-sense { };
+   environmental-override = callPackage ../development/python-modules/environmental-override { };

@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "77377" <77377@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proto: 0.37.2 -> 0.38.0
-Date: Mon, 08 Jul 2024 05:59:34 +0000
-Message-ID: <325432.patch.7fd5211f29d6@nixpkgs.nixlore.dev>
-In-Reply-To: <325432@nixpkgs.nixlore.dev>
-References: <325432@nixpkgs.nixlore.dev>
+Subject: Package request: Shiny for Python
+Date: Mon, 08 Jul 2024 06:00:53 +0000
+Message-ID: <325433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325432/commits/7fd5211f29d62ff6c995d8d2323ebdd08eb71c07
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325433
+X-GitHub-Login: 77377
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/proto/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
 
-diff --git a/pkgs/by-name/pr/proto/package.nix b/pkgs/by-name/pr/proto/package.nix
-index d036124842ff..71e26e3d57b4 100644
---- a/pkgs/by-name/pr/proto/package.nix
-+++ b/pkgs/by-name/pr/proto/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "proto";
--  version = "0.37.2";
-+  version = "0.38.0";
- 
-   src = fetchFromGitHub {
-     owner = "moonrepo";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-tzDh8LMxIRYJszgUvAMEWWiSjasSnyz2cOrmNnmaLOg=";
-+    hash = "sha256-60PLC/5aouvUy33Qw/orEv+3/3j//3frUxZdh4chlMc=";
-   };
- 
--  cargoHash = "sha256-JxJlOcTqjQP5MA4em+8jArr0ewCbVibQvLjr+kzn7EM=";
-+  cargoHash = "sha256-l6BzvJI+DimykVKYl7Gow+7f3uwfDFajmHcXKoUwcUk=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.SystemConfiguration
+Shiny is a Python port of the famous R dashboard framework, that makes it easy to build interactive web applications (apps) straight from concise Python code. It offers full support for [CSS](https://shiny.posit.co/py/docs/ui-customize.html) and [JavaScript](https://shiny.posit.co/py/docs/custom-component-one-off.html) customization, enabling rich, interactive user experiences.
+
+**Metadata**
+
+* homepage URL: https://shiny.posit.co/py/
+* source URL: https://github.com/posit-dev/py-shiny
+* license: Creative Commons Attribution Share Alike 4.0 International
+* platforms: 
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/325433

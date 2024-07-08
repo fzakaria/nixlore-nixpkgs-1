@@ -1,81 +1,51 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] diffoscope: update binwalk test expectation for Python 3.12
-Date: Mon, 08 Jul 2024 19:08:22 +0000
-Message-ID: <325623.patch.a240aa07903e@nixpkgs.nixlore.dev>
-In-Reply-To: <325623@nixpkgs.nixlore.dev>
-References: <325623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.mayavi: unbreak, set mainProgram
+Date: Mon, 08 Jul 2024 19:08:31 +0000
+Message-ID: <325624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325623/commits/a240aa07903eb64bc493b8f20044e144f9f9c006
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325624
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/diffoscope/binwalk-python3.12.patch  | 41 +++++++++++++++++++
- pkgs/tools/misc/diffoscope/default.nix        |  3 ++
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/tools/misc/diffoscope/binwalk-python3.12.patch
+All removed patches have been merged and tagged in this release. Docs are no longer built by default as of 4.8.0
 
-diff --git a/pkgs/tools/misc/diffoscope/binwalk-python3.12.patch b/pkgs/tools/misc/diffoscope/binwalk-python3.12.patch
-new file mode 100644
-index 000000000000..70a6c1c77b84
---- /dev/null
-+++ b/pkgs/tools/misc/diffoscope/binwalk-python3.12.patch
-@@ -0,0 +1,41 @@
-+From e27965ac94a74d908213e37b6d529827cc1ee902 Mon Sep 17 00:00:00 2001
-+From: Philip Taron <philip.taron@gmail.com>
-+Date: Mon, 8 Jul 2024 11:58:15 -0700
-+Subject: [PATCH] tests/comparators/test_binwalk.py: binwalk on Python 3.12
-+ produces more output
-+
-+In particular, here is the difference array:
-+
-+```
-+[
-+  <Difference .cpio file embedded at offset 0 -- .cpio file embedded at offset 0 [<Difference file list -- file list []>, <Difference dir/link -- dir/link []>, <Difference dir/text -- dir/text []>]>,
-+  <Difference .cpio file embedded at offset 600 -- .cpio file embedded at offset 600 [<Difference file list -- file list []>, <Difference dir/link -- dir/link []>, <Difference dir/text -- dir/text []>]>,
-+  <Difference .cpio file embedded at offset 670 -- .cpio file embedded at offset 670 [<Difference file list -- file list []>, <Difference dir/link -- dir/link []>, <Difference dir/text -- dir/text []>]>,
-+  <Difference .cpio file embedded at offset 6E4 -- .cpio file embedded at offset 6E4 [<Difference file list -- file list []>, <Difference dir/link -- dir/link []>, <Difference dir/text -- dir/text []>]>,
-+  <Difference .cpio file embedded at offset 70 -- .cpio file embedded at offset 70 [<Difference file list -- file list []>, <Difference dir/link -- dir/link []>, <Difference dir/text -- dir/text []>]>,
-+  <Difference .cpio file embedded at offset E4 -- .cpio file embedded at offset E4 [<Difference file list -- file list []>, <Difference dir/link -- dir/link []>, <Difference dir/text -- dir/text []>]>,
-+  <Difference .cpio file embedded at offset 164 -- .cpio file embedded at offset 16C [<Difference file list -- file list []>, <Difference dir/text -- dir/text []>]>,
-+  <Difference .cpio file embedded at offset 39C -- .cpio file embedded at offset 484 []>,
-+  <Difference .cpio file embedded at offset 76C -- .cpio file embedded at offset 764 [<Difference file list -- file list []>, <Difference dir/text -- dir/text []>]>
-+]
-+```
-+---
-+ tests/comparators/test_binwalk.py | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/tests/comparators/test_binwalk.py b/tests/comparators/test_binwalk.py
-+index ba0b1bd4..c85b5934 100644
-+--- a/tests/comparators/test_binwalk.py
-++++ b/tests/comparators/test_binwalk.py
-+@@ -57,7 +57,7 @@ def comparison(binwalk1, binwalk2):
-+ @skip_unless_module_exists("binwalk")
-+ def test_listing(comparison):
-+     differences = comparison.details
-+-    assert comparison.comments == ["comprises of 2 embedded members"]
-++    assert comparison.comments == ["comprises of 10 embedded members"]
-+     assert differences[0].source1 == ".cpio file embedded at offset 0"
-+     assert differences[1].source2 == ".cpio file embedded at offset 600"
-+ 
-+-- 
-+2.45.1
-+
-diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
-index d2f3360180b4..617f17cc235b 100644
---- a/pkgs/tools/misc/diffoscope/default.nix
-+++ b/pkgs/tools/misc/diffoscope/default.nix
-@@ -111,6 +111,9 @@ python.pkgs.buildPythonApplication rec {
-   patches = [
-     ./ignore_links.patch
-     ./openssh-no-dsa.patch # https://salsa.debian.org/reproducible-builds/diffoscope/-/merge_requests/139
-+  ] ++ lib.optionals (python.pythonAtLeast "3.12") [
-+    # `binwalk` with Python 3.12 produces more output
-+    ./binwalk-python3.12.patch
-   ];
- 
-   postPatch = ''
+fixes https://hydra.nixos.org/build/265230400
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325624
+base-commit: 67ab30a1aac28c793dc119a74ceab95643a330f8

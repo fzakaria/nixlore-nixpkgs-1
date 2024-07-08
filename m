@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: 3.13.1 -> 3.13.2
-Date: Mon, 08 Jul 2024 08:44:38 +0000
-Message-ID: <325409.merged.1720428278@nixpkgs.nixlore.dev>
-In-Reply-To: <325409@nixpkgs.nixlore.dev>
-References: <325409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] croc: 10.0.9 -> 10.0.10
+Date: Mon, 08 Jul 2024 08:45:21 +0000
+Message-ID: <325408.merged.1720428321@nixpkgs.nixlore.dev>
+In-Reply-To: <325408@nixpkgs.nixlore.dev>
+References: <325408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325408
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ef006fce295be8aa73f2774db93fe4274c44725.
+Merged into master as ad6368ff64d3c54621c25bc8a1cae18169e5d640.

@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepassxc-go: only generate shell completions if possible
-Date: Mon, 08 Jul 2024 11:00:19 +0000
-Message-ID: <325487.c2213692323@nixpkgs.nixlore.dev>
-In-Reply-To: <325487@nixpkgs.nixlore.dev>
-References: <325487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pykalman: fix build
+Date: Mon, 08 Jul 2024 11:05:47 +0000
+Message-ID: <325402.merged.1720436747@nixpkgs.nixlore.dev>
+In-Reply-To: <325402@nixpkgs.nixlore.dev>
+References: <325402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325487#issuecomment-2213692323
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325402
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I quit nixpkgs #323901, so I won't do any further PR reviews
+Merged into master as bcac529695f3d345978e0c55e416693fa0178669.

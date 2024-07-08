@@ -1,47 +1,62 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bluesnarfer: init at 0.1
-Date: Mon, 08 Jul 2024 19:14:26 +0000
-Message-ID: <325626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bluesnarfer: init at 0.1
+Date: Mon, 08 Jul 2024 19:14:27 +0000
+Message-ID: <325626.patch.9dbce0c3b66c@nixpkgs.nixlore.dev>
+In-Reply-To: <325626@nixpkgs.nixlore.dev>
+References: <325626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325626/commits/9dbce0c3b66cf17348558712fc34136c2298f40e
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bl/bluesnarfer/package.nix | 37 +++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/bl/bluesnarfer/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325626
-base-commit: ea26f5ea4085da978d54959db9b67e623361c685
+diff --git a/pkgs/by-name/bl/bluesnarfer/package.nix b/pkgs/by-name/bl/bluesnarfer/package.nix
+new file mode 100644
+index 000000000000..ba3234e61511
+--- /dev/null
++++ b/pkgs/by-name/bl/bluesnarfer/package.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  stdenv,
++  fetchzip,
++  bluez,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "bluesnarfer";
++  version = "0.1";
++
++  src = fetchzip {
++    url = "http://www.alighieri.org/tools/bluesnarfer.tar.gz";
++    stripRoot = false;
++    hash = "sha256-HGdrJZohKIsOkLETBdHz80w6vxmG25aMEWXrQlpMgRw=";
++  };
++
++  sourceRoot = finalAttrs.src.name + "/bluesnarfer";
++
++  buildInputs = [ bluez ];
++
++  strictDeps = true;
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm755 bluesnarfer $out/bin/bluesnarfer
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Bluetooth bluesnarfing utility";
++    homepage = "http://www.alighieri.org/project.html";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ fgaz ];
++    platforms = lib.platforms.linux;
++  };
++})

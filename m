@@ -1,20 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Superfluous use of `finalAttrs.{pname,version}` introducing overriding traps
-Date: Mon, 08 Jul 2024 00:34:10 +0000
-Message-ID: <310373.c2212676213@nixpkgs.nixlore.dev>
-In-Reply-To: <310373@nixpkgs.nixlore.dev>
-References: <310373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-autoshare: init at 1.0.0b6
+Date: Mon, 08 Jul 2024 06:29:28 +0000
+Message-ID: <310093.c2213134930@nixpkgs.nixlore.dev>
+In-Reply-To: <310093@nixpkgs.nixlore.dev>
+References: <310093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310373#issuecomment-2212676213
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310093#issuecomment-2213134930
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Well I am doing some experiments, and indeed it is way superior:
-> > #322093 #321056
-> 
-> Be careful. You don't know when the gnome people will come up with a project naming "sources".
-
-Famous last words...
+Thanks for your careful reviews. All attended.

@@ -1,51 +1,74 @@
-From: "Daru-san" <Daru-san@users.noreply.github.com>
+From: "Daru" <mica.tui@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cmd-polkit: init at 0.3.0
-Date: Mon, 08 Jul 2024 11:36:39 +0000
-Message-ID: <325518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cmd-polkit: init at 0.3.0
+Date: Mon, 08 Jul 2024 11:36:40 +0000
+Message-ID: <325518.patch.9499694330db@nixpkgs.nixlore.dev>
+In-Reply-To: <325518@nixpkgs.nixlore.dev>
+References: <325518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325518/commits/9499694330dbe106123bbf255da99851db816681
 X-GitHub-Login: Daru-san
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds cmd-polkit, a program that lets users create polkit authentication agents by using commands
-Homepage: https://omarcastro.github.io/cmd-polkit/
-Source: https://github.com/OmarCastro/cmd-polkit
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cm/cmd-polkit/package.nix | 49 ++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/cm/cmd-polkit/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325518
-base-commit: 240a44d233b362ec02d9f020e6ca3eb1868d12ee
+diff --git a/pkgs/by-name/cm/cmd-polkit/package.nix b/pkgs/by-name/cm/cmd-polkit/package.nix
+new file mode 100644
+index 000000000000..0a0c813f919d
+--- /dev/null
++++ b/pkgs/by-name/cm/cmd-polkit/package.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  glib,
++  cmake,
++  json-glib,
++  polkit,
++  gtk3,
++  pkg-config,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "cmd-polkit";
++  version = "0.3.0";
++
++  src = fetchFromGitHub {
++    owner = "OmarCastro";
++    repo = "cmd-polkit";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-oQaGV/ROP9YFyL8owduKOZLjqyx9D35xH67gNKECduQ=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    cmake
++    pkg-config
++    ninja
++  ];
++
++  buildInputs = [
++    json-glib
++    glib
++    polkit
++    gtk3
++  ];
++
++  meta = with lib; {
++    description = "Easily create polkit authentication agents by using commands";
++    homepage = "https://github.com/OmarCastro/cmd-polkit";
++    changelog = "https://github.com/OmarCastro/cmd-polkit/blob/${finalAttrs.src.rev}/CHANGELOG";
++    license = licenses.lgpl21Only;
++    maintainers = with maintainers; [ daru-san ];
++    mainProgram = "cmd-polkit";
++    platforms = platforms.linux;
++  };
++})

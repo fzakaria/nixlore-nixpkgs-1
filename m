@@ -1,25 +1,19 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: kikit
-Date: Mon, 08 Jul 2024 15:44:45 +0000
-Message-ID: <325220.c2214482495@nixpkgs.nixlore.dev>
-In-Reply-To: <325220@nixpkgs.nixlore.dev>
-References: <325220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: cleanup; move packages to `pkgs/by-name`; format via `nixfmt-rfc-style`
+Date: Mon, 08 Jul 2024 15:46:32 +0000
+Message-ID: <325128.c2214486190@nixpkgs.nixlore.dev>
+In-Reply-To: <325128@nixpkgs.nixlore.dev>
+References: <325128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325220#issuecomment-2214482495
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325128#issuecomment-2214486190
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`shapely_1_8`:
-https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.python311Packages.shapely_1_8.x86_64-linux
+I'm not misunderstanding anything; you seem to believe that maintainership is a form of ownership of a package and they have the final say on every change that happens on the package and can even block improvements, even if they don't actually cause problems to the packaging. I cannot agree with that, nor have I seen that being put into practice.
 
-Seems like https://github.com/NixOS/nixpkgs/pull/317722 (minor bump to `geos_3_11` broke it).
-Confirmed on current master that reverting f4e79757df1a0822d41504e504857bb3e3548d90 passes that test and builds `shapely_1_8`.
-From reading it was already discovered before in previous attempt:
-https://github.com/NixOS/nixpkgs/pull/240229
-but now it shows up in `geos_3_11` minor version bump too.
-Linked upstream issue about it breaking test in fedora seems to have ended with just backporting fixes to tests:
-https://github.com/shapely/shapely/issues/1855
-cc @imincik maybe
+Especially when we have ratcheting checks that will eventually force the move and reformatting anyway, discouraging/bikeshedding someone that you refer to as a "new contributor" simply doing the sort of PR that has been done hundreds of times already seems unnecessarily hostile and capricious.
+
+Though I can see a good argument for breaking this up into multiple PRs instead of a treewide, as suggested above.

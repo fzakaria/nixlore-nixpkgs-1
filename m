@@ -1,15 +1,23 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php83: 8.3.8 -> 8.3.9
-Date: Mon, 08 Jul 2024 05:30:43 +0000
-Message-ID: <325340.merged.1720416643@nixpkgs.nixlore.dev>
-In-Reply-To: <325340@nixpkgs.nixlore.dev>
-References: <325340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/by-name: document toplevel argument restrictions
+Date: Mon, 08 Jul 2024 05:31:45 +0000
+Message-ID: <325262.rc1668013650@nixpkgs.nixlore.dev>
+In-Reply-To: <325262.rc1667789690@nixpkgs.nixlore.dev>
+References: <325262@nixpkgs.nixlore.dev> <325262.rc1667789690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325340
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325262#discussion_r1668013650
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b256bc004cb98f0ef6a1359a1602a5f0568f2ba.
+> diff --git a/pkgs/by-name/README.md b/pkgs/by-name/README.md
+> @@ -76,6 +76,17 @@ and override its value in [`pkgs/top-level/all-packages.nix`](../top-level/all-p
+>  }
+>  ```
+>  
+> +### Toplevel argument restrictions
+> +The list of toplevel arguments should be restricted to packages defined in the
+
+Doesn't have any "non-package args", so don't understand the question.

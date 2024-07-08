@@ -1,27 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miru: added passthru.updateScript
-Date: Mon, 08 Jul 2024 20:13:24 +0000
-Message-ID: <325352.rc1669245000@nixpkgs.nixlore.dev>
-In-Reply-To: <325352.rc1669090172@nixpkgs.nixlore.dev>
-References: <325352@nixpkgs.nixlore.dev> <325352.rc1669090172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.05] Julia 1.10 fixes
+Date: Mon, 08 Jul 2024 20:20:59 +0000
+Message-ID: <325503.merged.1720470059@nixpkgs.nixlore.dev>
+In-Reply-To: <325503@nixpkgs.nixlore.dev>
+References: <325503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325352#discussion_r1669245000
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325503
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/miru/update.sh b/pkgs/by-name/mi/miru/update.sh
-> @@ -0,0 +1,47 @@
-> [...]
-> +    exit 1
-> +fi
-> +
-> +PACKAGE_NIX="$ROOT/package.nix"
-> +LINUX_NIX="$ROOT/linux.nix"
-> +DARWIN_NIX="$ROOT/darwin.nix"
-> +
-> +MIRU_LATEST_VER=$(curl -s "https://api.github.com/repos/ThaUnknown/miru/releases/latest" | jq -r .tag_name | sed 's/v//')
-
-Keeping the readable one for now, will revisit if things change upstream
+Merged into release-24.05 as d69d9242d11c583083865db8535bb603ea26498f.

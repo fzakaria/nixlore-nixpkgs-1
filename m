@@ -1,28 +1,29 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] `buildPythonPackage` , `buildPythonApplication`: take `installCheck`-related attributes directly
-Date: Mon, 08 Jul 2024 02:57:21 +0000
-Message-ID: <324124.c2212884664@nixpkgs.nixlore.dev>
-In-Reply-To: <324124@nixpkgs.nixlore.dev>
-References: <324124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-verge-rev: build from source
+Date: Mon, 08 Jul 2024 03:02:23 +0000
+Message-ID: <324541.rc1667887676@nixpkgs.nixlore.dev>
+In-Reply-To: <324541.rc1665698930@nixpkgs.nixlore.dev>
+References: <324541@nixpkgs.nixlore.dev> <324541.rc1665698930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324124#issuecomment-2212884664
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324541#discussion_r1667887676
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The issue is that we are
->
-> - specifying the installCherkPhase attributes using the checkPhase arguments of buildPython* and
-> - pretending that we are using checkPhase in the corresponding section of the Nixpkgs Manual.
->
-> It is not about choosing between chcekPhase and installCheckPhase but about informing users of the build helpers about this choice.
+> diff --git a/pkgs/by-name/cl/clash-verge-rev/package.nix b/pkgs/by-name/cl/clash-verge-rev/package.nix
+> @@ -1,19 +1,229 @@
+> [...]
+> +    ln -s ${unset_dns} resources/unset_dns.sh
+> +    ln -s ${country} resources/Country.mmdb
+> +    ln -s ${v2ray-domain-list-community}/share/v2ray/geosite.dat resources/geosite.dat
+> +    ln -s ${v2ray-geoip}/share/v2ray/geoip.dat resources/geoip.dat
+> +
+> +    ln -s ${service_components}/bin/clash-verge-service resources/clash-verge-service
+> +    ln -s ${service_components}/bin/install-service resources/install-service
+> +    ln -s ${service_components}/bin/uninstall-service resources/uninstall-service
 
-The manual notes that checkPhase is used instead of installCheckPhase.
-However, I do not know why we adopted checkPhase and not installCheckPhase as it was.
-Perhaps because installCheckPhase was rarely used and unfamiliar to most people?
+> Does this work under NixOS?
 
-> The [checkPhase](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#ssec-check-phase) for python maps to the installCheckPhase on a normal derivation. This is due to many python packages not behaving well to the pre-installed version of the package. Version info, and natively compiled extensions generally only exist in the install directory, and thus can cause issues when a test suite asserts on that behavior.
-
-https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#testing-python-packages-testing-python-packages
+Not tested yet but I guess nope.

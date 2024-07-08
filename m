@@ -1,36 +1,53 @@
 From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/16] nodejs_22: fix build with openssl 3.0.14
-Date: Mon, 08 Jul 2024 13:58:17 +0000
-Message-ID: <325550.patch.2529baaaa752@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/16] nodejs_22: fix missing /bin/bash in tests
+Date: Mon, 08 Jul 2024 13:58:18 +0000
+Message-ID: <325550.patch.e53072dfe2f8@nixpkgs.nixlore.dev>
 In-Reply-To: <325550@nixpkgs.nixlore.dev>
 References: <325550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325550/commits/2529baaaa75201b04991fe0e8ea295575e7d5cc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325550/commits/e53072dfe2f84a33ae92497ba489a1e217d39463
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bb3a4880463e576975020e097fdc80c0187d48b6)
+(cherry picked from commit 1404cb5c7b9a0278f4e24575fda0e1c24e5ed8be)
 ---
- pkgs/development/web/nodejs/v22.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../web/nodejs/bin-sh-node-run-v22.patch           | 14 ++++++++++++++
+ pkgs/development/web/nodejs/v22.nix                |  1 +
+ 2 files changed, 15 insertions(+)
+ create mode 100644 pkgs/development/web/nodejs/bin-sh-node-run-v22.patch
 
+diff --git a/pkgs/development/web/nodejs/bin-sh-node-run-v22.patch b/pkgs/development/web/nodejs/bin-sh-node-run-v22.patch
+new file mode 100644
+index 000000000000..3fd142a3e440
+--- /dev/null
++++ b/pkgs/development/web/nodejs/bin-sh-node-run-v22.patch
+@@ -0,0 +1,14 @@
++Fixes test/parallel/test-node-run.js subtest.
++
++Note that this techinically depends on an impurity during build, see
++also https://github.com/NixOS/nix/issues/6081. Currently stdenv allows
++/bin/sh as an impure host dependency on Darwin, so we are guaranteed to
++have it to certain degree, although it is very hacky.
++
++--- a/test/fixtures/run-script/node_modules/.bin/positional-args
+++++ b/test/fixtures/run-script/node_modules/.bin/positional-args
++@@ -1,3 +1,3 @@
++-#!/bin/bash
+++#!/bin/sh
++ echo "Arguments: '$@'"
++ echo "The total number of arguments are: $#"
 diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
-index a77c0987f0d9..0970732d22cd 100644
+index 0970732d22cd..4bc7c46c15ba 100644
 --- a/pkgs/development/web/nodejs/v22.nix
 +++ b/pkgs/development/web/nodejs/v22.nix
-@@ -16,8 +16,10 @@ buildNodejs {
+@@ -15,6 +15,7 @@ buildNodejs {
+     ./bypass-darwin-xcrun-node16.patch
      ./node-npm-build-npm-package-logic.patch
      ./use-correct-env-in-tests.patch
++    ./bin-sh-node-run-v22.patch
      (fetchpatch2 {
--      url = "https://github.com/nodejs/node/commit/534c122de166cb6464b489f3e6a9a544ceb1c913.patch";
--      hash = "sha256-4q4LFsq4yU1xRwNsM1sJoNVphJCnxaVe2IyL6AeHJ/I=";
-+      # Fixes OpenSSL 3.0.14 compatibility in tests.
-+      # See https://github.com/nodejs/node/pull/53373
-+      url = "https://github.com/nodejs/node/commit/14863e80584e579fd48c55f6373878c821c7ff7e.patch";
-+      hash = "sha256-I7Wjc7DE059a/ZyXAvAqEGvDudPjxQqtkBafckHCFzo=";
-     })
-   ];
- }
+       # Fixes OpenSSL 3.0.14 compatibility in tests.
+       # See https://github.com/nodejs/node/pull/53373

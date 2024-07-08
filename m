@@ -1,29 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] weblate: init at 5.6.2, add module
-Date: Mon, 08 Jul 2024 15:41:24 +0000
-Message-ID: <325541.rc1668877689@nixpkgs.nixlore.dev>
-In-Reply-To: <325541.rc1668790353@nixpkgs.nixlore.dev>
-References: <325541@nixpkgs.nixlore.dev> <325541.rc1668790353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatd: init at 1.1.2
+Date: Mon, 08 Jul 2024 15:41:42 +0000
+Message-ID: <325099.rc1668878189@nixpkgs.nixlore.dev>
+In-Reply-To: <325099.rc1668818140@nixpkgs.nixlore.dev>
+References: <325099@nixpkgs.nixlore.dev> <325099.rc1668818140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325541#discussion_r1668877689
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325099#discussion_r1668878189
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-fluent/fluent-syntax.nix b/pkgs/development/python-modules/python-fluent/fluent-syntax.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    rev = tag;
-> +    hash = "sha256-nULngwBG/ebICRDi6HMHBdT+r/oq6tbDL7C1iMZpMsA=";
-> +  };
-> +in
-> +buildPythonPackage {
-> +  pname = "fluent-syntax";
-> +  inherit version;
-> +  format = "setuptools";
+> diff --git a/pkgs/by-name/ch/chatd/package.nix b/pkgs/by-name/ch/chatd/package.nix
+> @@ -0,0 +1,88 @@
+> +{ buildNpmPackage
 
-In that case, setting `pyproject = true` is actually OK:
-
-https://github.com/NixOS/nixpkgs/blob/d41a79d80befd2d5f57d4964f31a8e50171437df/doc/languages-frameworks/python.section.md?plain=1#L167-L169
+nixpkgs-fmt on the file is doing a no-op, so it seems it's right

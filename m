@@ -1,43 +1,44 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] SDL2_image: set strictDeps as true
-Date: Mon, 08 Jul 2024 15:51:23 +0000
-Message-ID: <325568.patch.7f084a8532ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] SDL2_image: nixfmt
+Date: Mon, 08 Jul 2024 15:51:24 +0000
+Message-ID: <325568.patch.1f8f3e7c402d@nixpkgs.nixlore.dev>
 In-Reply-To: <325568@nixpkgs.nixlore.dev>
 References: <325568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325568/commits/7f084a8532ffb264473b5f4bb3c3fd51efce5060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325568/commits/1f8f3e7c402d85ee6737d0ec5ff498873232354e
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sd/SDL2_image/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/by-name/sd/SDL2_image/package.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/sd/SDL2_image/package.nix b/pkgs/by-name/sd/SDL2_image/package.nix
-index 20eb05732f9c..73af43bffcfd 100644
+index 73af43bffcfd..3db69218078e 100644
 --- a/pkgs/by-name/sd/SDL2_image/package.nix
 +++ b/pkgs/by-name/sd/SDL2_image/package.nix
-@@ -29,7 +29,10 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-j0hrv7z4Rk3VjJ5dkzlKsCVc5otRxalmqRgkSCCnbdw=";
+@@ -43,10 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libtiff
+     libwebp
+     zlib
+-  ]
+-  ++ lib.optionals stdenv.isDarwin [
+-    Foundation
+-  ];
++  ] ++ lib.optionals stdenv.isDarwin [ Foundation ];
+ 
+   configureFlags = [
+     # Disable dynamically loaded dependencies
+@@ -70,8 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "SDL image library";
+     homepage = "https://github.com/libsdl-org/SDL_image";
+     license = lib.licenses.zlib;
+-    maintainers = lib.teams.sdl.members
+-                 ++ (with lib.maintainers; [ cpages ]);
++    maintainers = lib.teams.sdl.members ++ (with lib.maintainers; [ cpages ]);
+     platforms = lib.platforms.unix;
    };
- 
--  nativeBuildInputs = [ pkg-config ];
-+  nativeBuildInputs = [
-+    SDL2
-+    pkg-config
-+  ];
- 
-   buildInputs = [
-     SDL2
-@@ -59,6 +62,8 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.enableFeature false "imageio")
-   ];
- 
-+  strictDeps = true;
-+
-   enableParallelBuilding = true;
- 
-   meta = {
+ })

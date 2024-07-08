@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] weblate: init at 5.6.2, add module
-Date: Mon, 08 Jul 2024 17:11:53 +0000
-Message-ID: <325541.c2214742480@nixpkgs.nixlore.dev>
-In-Reply-To: <325541@nixpkgs.nixlore.dev>
-References: <325541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] ansible-cmdb: init at 1.31, python3Packages.jsonxs: init at 0.6
+Date: Mon, 08 Jul 2024 17:12:15 +0000
+Message-ID: <325081.merged.1720458735@nixpkgs.nixlore.dev>
+In-Reply-To: <325081@nixpkgs.nixlore.dev>
+References: <325081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325541#issuecomment-2214742480
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325081
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/2024-summer-of-nix-program-updates/46053/3
+Merged into release-24.05 as 2539810c5b504974830c8b940a912e73faf1ac85.

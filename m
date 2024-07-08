@@ -1,50 +1,66 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "Marc Jakobi" <marc.jakobi@tiko.energy>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luaPackages.busted-htest: init at 1.0.0-1
-Date: Mon, 08 Jul 2024 20:13:47 +0000
-Message-ID: <325638@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luaPackages.busted-htest: init at 1.0.0-1
+Date: Mon, 08 Jul 2024 20:13:48 +0000
+Message-ID: <325638.patch.eed9fc902ed3@nixpkgs.nixlore.dev>
+In-Reply-To: <325638@nixpkgs.nixlore.dev>
+References: <325638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325638/commits/eed9fc902ed39b45403608d64a5dbdf4f105c961
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Needed for luarocks development.
-cc @teto
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/scripts/luarocks-packages.csv     |  1 +
+ .../lua-modules/generated-packages.nix        | 24 +++++++++++++++++++
+ 2 files changed, 25 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325638
-base-commit: 7bdcdf88e4c76cf4e7017b13d2cd9ee8f9499a38
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index 2416080abab7..7359e4451ccf 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -6,6 +6,7 @@ argparse,,,,,,
+ basexx,,,,,,
+ binaryheap,,,,,,vcunat
+ busted,,,,,,
++busted-htest,,,,,,mrcjkb
+ cassowary,,,,,,alerque
+ cldr,,,,,,alerque
+ compat53,,,,,,vcunat
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index 6abc3b9c0fff..5a2498585da7 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -171,6 +171,30 @@ buildLuarocksPackage {
+   };
+ }) {};
+ 
++busted-htest = callPackage({ buildLuarocksPackage, fetchFromGitHub, fetchurl }:
++buildLuarocksPackage {
++  pname = "busted-htest";
++  version = "1.0.0-2";
++  knownRockspec = (fetchurl {
++    url    = "mirror://luarocks/busted-htest-1.0.0-2.rockspec";
++    sha256 = "10d2pbh2rfy4ygp40h8br4w5j1z5syq5pn6knd4bbnacmswnmcdl";
++  }).outPath;
++  src = fetchFromGitHub {
++    owner = "hishamhm";
++    repo = "busted-htest";
++    rev = "1.0.0";
++    hash = "sha256-tGAQUSeDt+OV/TBAJo/JFdyeBRRZaIQEJG+SKcCaQhs=";
++  };
++
++
++  meta = {
++    homepage = "https://github.com/hishamhm/busted-htest";
++    description = "A pretty output handler for Busted";
++    maintainers = with lib.maintainers; [ mrcjkb ];
++    license.fullName = "MIT";
++  };
++}) {};
++
+ cassowary = callPackage({ buildLuarocksPackage, fetchFromGitHub, fetchurl, luaOlder, penlight }:
+ buildLuarocksPackage {
+   pname = "cassowary";

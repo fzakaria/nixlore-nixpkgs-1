@@ -1,49 +1,79 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Donovan Glover" <donovan@dglover.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hyprlandPlugins.hyprscroller: init at 0-unstable-2024-07-04
-Date: Mon, 08 Jul 2024 01:22:18 +0000
-Message-ID: <325389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hyprlandPlugins.hyprscroller: init at 0-unstable-2024-07-04
+Date: Mon, 08 Jul 2024 01:22:19 +0000
+Message-ID: <325389.patch.50c66606e525@nixpkgs.nixlore.dev>
+In-Reply-To: <325389@nixpkgs.nixlore.dev>
+References: <325389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325389/commits/50c66606e525dc10808f4b7c64ea47011d26f983
 X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds https://github.com/dawsers/hyprscroller
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../hyprwm/hyprland-plugins/default.nix       |  1 +
+ .../hyprwm/hyprland-plugins/hyprscroller.nix  | 41 +++++++++++++++++++
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprscroller.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325389
-base-commit: 7e20bfef8d47318b12d7455d726c483c36f4cc9d
+diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
+index fefd5b57ae85..a41927484062 100644
+--- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
++++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
+@@ -28,6 +28,7 @@ let
+     { hy3 = import ./hy3.nix; }
+     { hypr-dynamic-cursors = import ./hypr-dynamic-cursors.nix; }
+     { hyprfocus = import ./hyprfocus.nix; }
++    { hyprscroller = import ./hyprscroller.nix; }
+     { hyprspace = import ./hyprspace.nix; }
+     (import ./hyprland-plugins.nix)
+   ];
+diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprscroller.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprscroller.nix
+new file mode 100644
+index 000000000000..f94da804d370
+--- /dev/null
++++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hyprscroller.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  mkHyprlandPlugin,
++  hyprland,
++  cmake,
++  fetchFromGitHub,
++  unstableGitUpdater,
++}:
++
++mkHyprlandPlugin hyprland {
++  pluginName = "hyprscroller";
++  version = "0-unstable-2024-07-04";
++
++  src = fetchFromGitHub {
++    owner = "dawsers";
++    repo = "hyprscroller";
++    rev = "bef840b3f0fd3d37b5c1c9f2704b2efb60173184";
++    hash = "sha256-vkpGSseA7n0/Y+83snbEe7Z++2akdDbvv7eZzM9V3wI=";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/lib
++    mv hyprscroller.so $out/lib/libhyprscroller.so
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = unstableGitUpdater { };
++
++  meta = {
++    homepage = "https://github.com/dawsers/hyprscroller";
++    description = "Hyprland layout plugin providing a scrolling layout like PaperWM";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ donovanglover ];
++    platforms = lib.platforms.linux;
++  };
++}

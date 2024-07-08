@@ -1,27 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.uv: 0.2.21 -> 0.2.22
-Date: Mon, 08 Jul 2024 07:43:33 +0000
-Message-ID: <325412.c2213263525@nixpkgs.nixlore.dev>
-In-Reply-To: <325412@nixpkgs.nixlore.dev>
-References: <325412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] pythonPackages.pyspark: fix calling wrapped python script
+Date: Mon, 08 Jul 2024 07:44:34 +0000
+Message-ID: <325455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325412#issuecomment-2213263525
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325455
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325412` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-24.05`, triggered by a label in #322826.
 
-  2 packages failed to build:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- hatch
-- hatch.dist
-
-  4 packages built:
-
-- python311Packages.uv
-- python311Packages.uv.dist
-- uv (python312Packages.uv)
-- uv.dist (python312Packages.uv.dist)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325455
+base-commit: 9676e9a6f867b236ede5f9ced87b047a8db323f0

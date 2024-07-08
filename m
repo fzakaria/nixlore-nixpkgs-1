@@ -1,104 +1,98 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] python311Packages.shippinglabel: init at 1.7.1
-Date: Mon, 08 Jul 2024 11:31:14 +0000
-Message-ID: <325516.patch.c5b18d93244e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] python311Packages.consolekit: init at 1.7.0
+Date: Mon, 08 Jul 2024 11:31:15 +0000
+Message-ID: <325516.patch.9201a5422886@nixpkgs.nixlore.dev>
 In-Reply-To: <325516@nixpkgs.nixlore.dev>
 References: <325516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325516/commits/c5b18d93244ea01994ebfdf606505a440257c445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325516/commits/9201a5422886eaeaaed50d1937fd1a3739c46a54
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/shippinglabel/default.nix  | 65 +++++++++++++++++++
+ .../python-modules/consolekit/default.nix     | 59 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 67 insertions(+)
- create mode 100644 pkgs/development/python-modules/shippinglabel/default.nix
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/consolekit/default.nix
 
-diff --git a/pkgs/development/python-modules/shippinglabel/default.nix b/pkgs/development/python-modules/shippinglabel/default.nix
+diff --git a/pkgs/development/python-modules/consolekit/default.nix b/pkgs/development/python-modules/consolekit/default.nix
 new file mode 100644
-index 000000000000..05b48f19af56
+index 000000000000..913126c42836
 --- /dev/null
-+++ b/pkgs/development/python-modules/shippinglabel/default.nix
-@@ -0,0 +1,65 @@
++++ b/pkgs/development/python-modules/consolekit/default.nix
+@@ -0,0 +1,59 @@
 +{ lib
 +, buildPythonPackage
-+, pythonOlder
 +, fetchFromGitHub
-+, setuptools
-+, apeye
++, flit-core
++, click
 +, deprecation-alias
-+, dist-meta
-+, dom-toml
 +, domdf-python-tools
-+, packaging
-+, platformdirs
++, mistletoe
 +, typing-extensions
-+, betamax
-+, pytest-regressions
++, psutil
 +, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "shippinglabel";
-+  version = "1.7.1";
++  pname = "consolekit";
++  version = "1.7.0";
 +  pyproject = true;
-+
-+  disabled = pythonOlder "3.6";
 +
 +  src = fetchFromGitHub {
 +    owner = "domdfcoding";
-+    repo = "shippinglabel";
++    repo = "consolekit";
 +    rev = "v${version}";
-+    hash = "sha256-vwOf5QWUsy4CaukRI0r3Ktfd/TSBR2eVUv8J9+HHMXE=";
++    hash = "sha256-vc8W3tf2jo8hhfnrmj0eKv8MuDCJcp2Dnz4dMyxRF8M=";
 +  };
 +
 +  nativeBuildInputs = [
-+    setuptools
++    flit-core
 +  ];
 +
 +  propagatedBuildInputs = [
-+    apeye
++    click
 +    deprecation-alias
-+    dist-meta
-+    dom-toml
 +    domdf-python-tools
-+    packaging
-+    platformdirs
++    mistletoe
 +    typing-extensions
 +  ];
 +
-+  pythonImportsCheck = [ "shippinglabel" ];
++  passthru.optional-dependencies = {
++    terminals = [
++      psutil
++    ];
++  };
++
++  pythonImportsCheck = [ "consolekit" ];
 +
 +  nativeCheckInputs = [
-+    betamax
-+    pytest-regressions
 +    pytestCheckHook
 +  ];
 +
 +  # requires coincidence which hasn't been packaged yet
 +  doCheck = false;
 +
-+  meta = with lib; {
-+    description = "Utilities for handling packages";
-+    homepage = "https://github.com/domdfcoding/shippinglabel";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ ];
++  meta = {
++    description = "Additional utilities for click";
++    homepage = "https://github.com/domdfcoding/consolekit";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9d3c1a1ba79c..3c3ebd6c092f 100644
+index 3c3ebd6c092f..b23afb1aea58 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13628,6 +13628,8 @@ self: super: with self; {
+@@ -2401,6 +2401,8 @@ self: super: with self; {
  
-   shippai = callPackage ../development/python-modules/shippai { };
+   cons = callPackage ../development/python-modules/cons { };
  
-+  shippinglabel = callPackage ../development/python-modules/shippinglabel { };
++  consolekit = callPackage ../development/python-modules/consolekit { };
 +
-   shiv = callPackage ../development/python-modules/shiv { };
+   consonance = callPackage ../development/python-modules/consonance { };
  
-   shodan = callPackage ../development/python-modules/shodan { };
+   constantly = callPackage ../development/python-modules/constantly { };

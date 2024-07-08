@@ -1,15 +1,29 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuget-to-nix: fix hash generation when resolving multiple sources
-Date: Mon, 08 Jul 2024 15:21:37 +0000
-Message-ID: <325563.c2214430752@nixpkgs.nixlore.dev>
-In-Reply-To: <325563@nixpkgs.nixlore.dev>
-References: <325563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pcsx2: rework
+Date: Mon, 08 Jul 2024 15:22:43 +0000
+Message-ID: <325562.rc1668845159@nixpkgs.nixlore.dev>
+In-Reply-To: <325562.patch.f27707080129@nixpkgs.nixlore.dev>
+References: <325562@nixpkgs.nixlore.dev> <325562.patch.f27707080129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325563#issuecomment-2214430752
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325562#discussion_r1668845159
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, didn’t understand that the result of this condition is acceptable
+> diff --git a/pkgs/by-name/pc/pcsx2/package.nix b/pkgs/by-name/pc/pcsx2/package.nix
+> @@ -1,39 +1,158 @@
+> [...]
+> -  meta = with lib; {
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "PCSX2";
+> +    repo = "pcsx2";
+> +    fetchSubmodules = true;
+> +    rev = "v${finalAttrs.version}";
+> +    sha256 = "sha256-WiwnP5yoBy8bRLUPuCZ7z4nhIzrY8P29KS5ZjErM/A4=";
+
+```suggestion
+    hash = "sha256-WiwnP5yoBy8bRLUPuCZ7z4nhIzrY8P29KS5ZjErM/A4=";
+```

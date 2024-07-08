@@ -1,53 +1,35 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ov: fix shell completions
-Date: Mon, 08 Jul 2024 09:15:03 +0000
-Message-ID: <325480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ov: fix shell completions
+Date: Mon, 08 Jul 2024 09:15:04 +0000
+Message-ID: <325480.patch.a0c8d18eb8d3@nixpkgs.nixlore.dev>
+In-Reply-To: <325480@nixpkgs.nixlore.dev>
+References: <325480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325480/commits/a0c8d18eb8d35e718dd4a2799ba3d27afa0bb8ee
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Failing to generate completions is a build failure after #289517.
-
-The provided completion generation commands were broken, and cannot be generated in cross.
-
-https://github.com/noborus/ov?tab=readme-ov-file#212-completion
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/text/ov/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325480
-base-commit: 17d8d366e8c03ff32cc2f5c6f43ca1a47cff73c6
+diff --git a/pkgs/tools/text/ov/default.nix b/pkgs/tools/text/ov/default.nix
+index c7801348c4e3..2099fd0eb877 100644
+--- a/pkgs/tools/text/ov/default.nix
++++ b/pkgs/tools/text/ov/default.nix
+@@ -40,9 +40,9 @@ buildGoModule rec {
+ 
+   postInstall = ''
+     installShellCompletion --cmd ov \
+-      --bash <($out/bin/ov completion bash) \
+-      --fish <($out/bin/ov completion fish) \
+-      --zsh <($out/bin/ov completion zsh)
++      --bash <($out/bin/ov --completion bash) \
++      --fish <($out/bin/ov --completion fish) \
++      --zsh <($out/bin/ov --completion zsh)
+ 
+     mkdir -p $out/share/$name
+     cp $src/ov-less.yaml $out/share/$name/less-config.yaml

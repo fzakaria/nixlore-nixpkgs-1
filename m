@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] libretro.beetle-psx-hw: unstable-2024-06-29 -> unstable-2024-07-05
-Date: Mon, 08 Jul 2024 12:45:59 +0000
-Message-ID: <325536.patch.db09cee7486a@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] libretro.snes9x: unstable-2024-06-18 -> unstable-2024-07-07
+Date: Mon, 08 Jul 2024 12:46:00 +0000
+Message-ID: <325536.patch.f918f71b83ec@nixpkgs.nixlore.dev>
 In-Reply-To: <325536@nixpkgs.nixlore.dev>
 References: <325536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325536/commits/db09cee7486a94860629d72ea1050096abc5bd23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325536/commits/f918f71b83ec5ba6f9d2f92d7bce4d60edc45d61
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 4ab69d9f0821..94b3c440c745 100644
+index 4ab69d9f0821..571863f7d68f 100644
 --- a/pkgs/applications/emulators/retroarch/hashes.json
 +++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -85,10 +85,10 @@
+@@ -754,10 +754,10 @@
          "src": {
-             "owner": "libretro",
-             "repo": "beetle-psx-libretro",
--            "rev": "6f0ef7be0a023842b98ab5a8e7c7b5e4b2c31573",
--            "hash": "sha256-5jYDNuW0XjWTHTEEUkxK0DnQgvH2dZLUot/lmix05hk="
-+            "rev": "a90ceba8339c73abc2f28ff20ec65fce16904816",
-+            "hash": "sha256-8e2Qw34+Y1cRxQWATj4F7+SzZEVlwk0Uoo9GHYOM8l4="
+             "owner": "snes9xgit",
+             "repo": "snes9x",
+-            "rev": "d514d135a7d3521e16e9ea599690e36e95c5c1aa",
+-            "hash": "sha256-qk73jA8J6QD9Fp1tjqEf3eDLhJxp206gsku42ICjqPY="
++            "rev": "921f9f7b83660eb44ad263022a57a4a029057c37",
++            "hash": "sha256-trKxGE1WDG7JM7qbhd4o9nvSW6noYobU7nZ/Nz2NeS8="
          },
--        "version": "unstable-2024-06-29"
-+        "version": "unstable-2024-07-05"
+-        "version": "unstable-2024-06-18"
++        "version": "unstable-2024-07-07"
      },
-     "beetle-saturn": {
+     "snes9x2002": {
          "fetcher": "fetchFromGitHub",

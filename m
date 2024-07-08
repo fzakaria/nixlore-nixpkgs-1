@@ -1,39 +1,36 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/31] terraform-providers.ns1: 2.3.0 -> 2.3.1
-Date: Mon, 08 Jul 2024 01:31:52 +0000
-Message-ID: <325392.patch.d907a63a1aaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/31] terraform-providers.pagerduty: 3.14.3 -> 3.14.5
+Date: Mon, 08 Jul 2024 01:31:53 +0000
+Message-ID: <325392.patch.0c40ddd0d932@nixpkgs.nixlore.dev>
 In-Reply-To: <325392@nixpkgs.nixlore.dev>
 References: <325392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325392/commits/d907a63a1aafde911f38e9cd24506019d640a05f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325392/commits/0c40ddd0d932aecb9c8b7959fea327ce386af788
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 35c6f4feea89..a20ee15c5796 100644
+index a20ee15c5796..a94c9ddd51e8 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -831,13 +831,13 @@
-     "vendorHash": "sha256-+4JU2z56W/uT+DW4+LRf1hwK0nLK9WARTY31bqMpHNM="
+@@ -940,11 +940,11 @@
+     "vendorHash": null
    },
-   "ns1": {
--    "hash": "sha256-KbtMwLgwCPHilzQ22oco99q6c5+0B/9OXoc0IZXLLVk=",
-+    "hash": "sha256-96q68P+d7K4UycCZ0Z5w3HWIcKwsC4/UD6WPU6yyC7M=",
-     "homepage": "https://registry.terraform.io/providers/ns1-terraform/ns1",
-     "owner": "ns1-terraform",
-     "repo": "terraform-provider-ns1",
--    "rev": "v2.3.0",
-+    "rev": "v2.3.1",
+   "pagerduty": {
+-    "hash": "sha256-GB2U+JBMAj+ePay7CYHWv/daLzVm+V+5YoADJ6uQp+E=",
++    "hash": "sha256-sXFRN05mn5hMIqxhwIvYWlMgkrUGZqi+J29Sq9GRS90=",
+     "homepage": "https://registry.terraform.io/providers/PagerDuty/pagerduty",
+     "owner": "PagerDuty",
+     "repo": "terraform-provider-pagerduty",
+-    "rev": "v3.14.3",
++    "rev": "v3.14.5",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-kQFlW6G20x1OJNywb+KfJC1A7XSdgHlif7/szUOBuhs="
-+    "vendorHash": "sha256-0RRZF7/NHo9y7SUKZbq8nNU+gFdCb0u4XJgsobNeWsk="
+     "vendorHash": null
    },
-   "null": {
-     "hash": "sha256-KOwJXGvMc9Xgq4Kbr72aW6RDwzldUrU1C3aDxpKO3qE=",

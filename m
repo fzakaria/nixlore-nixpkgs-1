@@ -1,100 +1,113 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] python3Packages.aeidon: init at 1.15
-Date: Mon, 08 Jul 2024 13:08:20 +0000
-Message-ID: <325541.patch.a41a5502744d@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] python3Packages.translate-toolkit: init at 3.13.2
+Date: Mon, 08 Jul 2024 13:08:21 +0000
+Message-ID: <325541.patch.a3645d08b40a@nixpkgs.nixlore.dev>
 In-Reply-To: <325541@nixpkgs.nixlore.dev>
 References: <325541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325541/commits/a41a5502744da988e3c169ae7f4c6057588093ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325541/commits/a3645d08b40a5e3de928c89ee2ebb0ffe8b0e85d
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Jan Tojnar <jtojnar@gmail.com>
+Co-authored-by: Weijia Wang <9713184+wegank@users.noreply.github.com>
 ---
- .../python-modules/aeidon/default.nix         | 61 +++++++++++++++++++
+ .../translate-toolkit/default.nix             | 72 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 63 insertions(+)
- create mode 100644 pkgs/development/python-modules/aeidon/default.nix
+ 2 files changed, 74 insertions(+)
+ create mode 100644 pkgs/development/python-modules/translate-toolkit/default.nix
 
-diff --git a/pkgs/development/python-modules/aeidon/default.nix b/pkgs/development/python-modules/aeidon/default.nix
+diff --git a/pkgs/development/python-modules/translate-toolkit/default.nix b/pkgs/development/python-modules/translate-toolkit/default.nix
 new file mode 100644
-index 000000000000..744ece58293f
+index 000000000000..0db2168149a6
 --- /dev/null
-+++ b/pkgs/development/python-modules/aeidon/default.nix
-@@ -0,0 +1,61 @@
++++ b/pkgs/development/python-modules/translate-toolkit/default.nix
+@@ -0,0 +1,72 @@
 +{
 +  lib,
-+  buildPythonPackage,
 +  fetchPypi,
-+  gettext,
-+  flake8,
-+  isocodes,
++  buildPythonPackage,
++  setuptools-scm,
++  lxml,
++  wcwidth,
 +  pytestCheckHook,
++  iniparse,
++  vobject,
++  mistletoe,
++  phply,
++  pyparsing,
++  ruamel-yaml,
++  cheroot,
++  fluent-syntax,
++  aeidon,
 +  charset-normalizer,
++  syrupy,
++  gettext,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "aeidon";
-+  version = "1.15";
++  pname = "translate-toolkit";
++  version = "3.13.2";
++
++  pyproject = true;
++  build-system = [ setuptools-scm ];
 +
 +  src = fetchPypi {
-+    pname = "aeidon";
++    pname = "translate_toolkit";
 +    inherit version;
-+    sha256 = "sha256-qGpGraRZFVaW1Jys24qvfPo5WDg7Q/fhvm44JH8ulVw=";
++    sha256 = "sha256-95zIAelFSNK5+f1GY8DUgHPDQBS5K+9ULjXaSaa0wWM=";
 +  };
 +
-+  nativeBuildInputs = [
-+    gettext
-+    flake8
++  dependencies = [
++    lxml
++    wcwidth
 +  ];
-+
-+  dependencies = [ isocodes ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    python setup.py --without-gaupol install --prefix=$out
-+    runHook postInstall
-+  '';
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
++    iniparse
++    vobject
++    mistletoe
++    phply
++    pyparsing
++    ruamel-yaml
++    cheroot
++    fluent-syntax
++    aeidon
 +    charset-normalizer
++    syrupy
++    gettext
 +  ];
-+
-+  # Aeidon is looking in the wrong subdirectory for data
-+  preCheck = ''
-+    cp -r data aeidon/
-+  '';
-+
-+  pytestFlagsArray = [ "aeidon/test" ];
 +
 +  disabledTests = [
-+    # requires gspell to work with gobject introspection
-+    "test_spell"
++    # Probably breaks because of nix sandbox
++    "test_timezones"
++    # Requires network
++    "test_xliff_conformance"
 +  ];
 +
-+  pythonImportsCheck = [ "aeidon" ];
++  pythonImportsCheck = [ "translate" ];
 +
 +  meta = with lib; {
-+    description = "Reading, writing and manipulationg text-based subtitle files";
-+    homepage = "https://github.com/otsaloma/gaupol";
-+    license = licenses.gpl3Only;
++    description = "Useful localization tools for building localization & translation systems";
++    homepage = "https://toolkit.translatehouse.org/";
++    license = licenses.gpl2Plus;
 +    maintainers = with maintainers; [ erictapen ];
 +  };
-+
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3a8fc3bd65aa..417d9ca31cc5 100644
+index 417d9ca31cc5..de494c89bc85 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -93,6 +93,8 @@ self: super: with self; {
+@@ -15797,6 +15797,8 @@ self: super: with self; {
  
-   advocate = callPackage ../development/python-modules/advocate { };
+   tracing = callPackage ../development/python-modules/tracing { };
  
-+  aeidon = callPackage ../development/python-modules/aeidon { };
++  translate-toolkit = callPackage ../development/python-modules/translate-toolkit { };
 +
-   aemet-opendata = callPackage ../development/python-modules/aemet-opendata { };
+   trackpy = callPackage ../development/python-modules/trackpy { };
  
-   aenum = callPackage ../development/python-modules/aenum { };
+   trafilatura = callPackage ../development/python-modules/trafilatura { };

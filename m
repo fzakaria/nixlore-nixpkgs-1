@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The Mathemagix compiler and interpreter throw errors
-Date: Mon, 08 Jul 2024 04:11:55 +0000
-Message-ID: <324970.c2212989003@nixpkgs.nixlore.dev>
-In-Reply-To: <324970@nixpkgs.nixlore.dev>
-References: <324970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poedit: 3.4.2 -> 3.4.4
+Date: Mon, 08 Jul 2024 05:12:10 +0000
+Message-ID: <325022.merged.1720415530@nixpkgs.nixlore.dev>
+In-Reply-To: <325022@nixpkgs.nixlore.dev>
+References: <325022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324970#issuecomment-2212989003
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325022
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/compiler-and-interpreter-in-mathemagix-nixpkg-throw-errors-when-run/48642/1
+Merged into master as 606a3e98258584e15ec8da4a844e641cd88df079.

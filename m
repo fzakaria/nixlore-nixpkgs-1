@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libunistring: fix sdk version
-Date: Mon, 08 Jul 2024 11:49:14 +0000
-Message-ID: <325520.merged.1720439354@nixpkgs.nixlore.dev>
-In-Reply-To: <325520@nixpkgs.nixlore.dev>
-References: <325520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: cleanup; move packages to `pkgs/by-name`; format via `nixfmt-rfc-style`
+Date: Mon, 08 Jul 2024 11:53:38 +0000
+Message-ID: <325128.c2213807523@nixpkgs.nixlore.dev>
+In-Reply-To: <325128@nixpkgs.nixlore.dev>
+References: <325128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325520
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325128#issuecomment-2213807523
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as fe1eb844dc444690d7255f910e115720f133dfbb.
+What rule is this PR violating, exactly?

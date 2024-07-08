@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asn: 0.76.1 -> 0.77.0
-Date: Mon, 08 Jul 2024 12:28:50 +0000
-Message-ID: <325531.patch.9891f68ac358@nixpkgs.nixlore.dev>
-In-Reply-To: <325531@nixpkgs.nixlore.dev>
-References: <325531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinnamon.mint-artwork: 1.8.3 -> 1.8.4
+Date: Mon, 08 Jul 2024 12:33:11 +0000
+Message-ID: <325109.merged.1720441991@nixpkgs.nixlore.dev>
+In-Reply-To: <325109@nixpkgs.nixlore.dev>
+References: <325109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325531/commits/9891f68ac358fbf11facaca26b16af8d653488df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325109
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/asn/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/as/asn/package.nix b/pkgs/by-name/as/asn/package.nix
-index 6a8ec939cb33..ea730ba62230 100644
---- a/pkgs/by-name/as/asn/package.nix
-+++ b/pkgs/by-name/as/asn/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "asn";
--  version = "0.76.1";
-+  version = "0.77.0";
- 
-   src = fetchFromGitHub {
-     owner = "nitefood";
-     repo = "asn";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-9UDd0tgRKEFC1V1+1s9Ghev0I48L8UR9/YbZKX3F1MU=";
-+    hash = "sha256-A2Z6xNoC6X6ZDL8jecRE3MkW7EmNQ6EHyCBIlNlBoxA=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 1f75fe0eb6c26dddc5b9c5c7cd4af4f86da1069b.

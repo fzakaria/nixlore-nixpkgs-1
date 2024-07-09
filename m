@@ -1,74 +1,55 @@
-From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
+From: "frogamic" <frogamic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] azure-cli: add tests for cli with extensions/with mutable config
-Date: Tue, 09 Jul 2024 06:19:25 +0000
-Message-ID: <325756.patch.ff22f97d32bd@nixpkgs.nixlore.dev>
-In-Reply-To: <325756@nixpkgs.nixlore.dev>
-References: <325756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix pynitrokey dependencies on Python 3.12
+Date: Tue, 09 Jul 2024 06:19:57 +0000
+Message-ID: <325757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325756/commits/ff22f97d32bdf2933cca34e6f40673b3ba6cad15
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325757
+X-GitHub-Login: frogamic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
----
- pkgs/tools/admin/azure-cli/default.nix | 37 ++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
+## Description of changes
+Several dependencies of pynitrokey use testing functions that have been removed on Python 3.12.
+* `pyocd`:
+    * Remove `capstone` dependency. Capstone is broken in Python 3.12 and doesn't seem to be referenced in pyocd code, only the requirements.
+    * Disable tests which call removed `not_called` function.
+    * Update `buildPythonPackage` args.
+* `pylink-square`:
+    * Disable tests that call removed `assertEquals` function.
+    * Update `buildPythonPackage` args.
 
-diff --git a/pkgs/tools/admin/azure-cli/default.nix b/pkgs/tools/admin/azure-cli/default.nix
-index 89bd83d23a1b..b813506074a0 100644
---- a/pkgs/tools/admin/azure-cli/default.nix
-+++ b/pkgs/tools/admin/azure-cli/default.nix
-@@ -4,6 +4,7 @@
- , stdenvNoCC
- , fetchurl
- , fetchFromGitHub
-+, runCommand
- , installShellFiles
- , python3
- 
-@@ -347,6 +348,42 @@ py.pkgs.toPythonApplication (py.pkgs.buildAzureCliPackage rec {
-   passthru = {
-     inherit extensions;
-     withExtensions = extensions: azure-cli.override { withExtensions = extensions; };
-+    tests = {
-+      # Test the package builds with some extensions configured, and the
-+      # wanted extensions are recognized by the CLI and listed in the output.
-+      azWithExtensions =
-+        let
-+          extensions = with azure-cli.extensions; [
-+            aks-preview
-+            azure-devops
-+            rdbms-connect
-+          ];
-+          extensionNames = map (ext: ext.pname) extensions;
-+          az = (azure-cli.withExtensions extensions);
-+        in
-+        runCommand "test-az-with-extensions" { } ''
-+          export HOME=$TMPDIR
-+          ${lib.getExe az} extension list > $out
-+          for ext in ${lib.concatStringsSep " " extensionNames}; do
-+            if ! grep -q $ext $out; then
-+              echo "Extension $ext not found in list"
-+              exit 1
-+            fi
-+          done
-+        '';
-+      # Test the package builds with mutable config.
-+      # TODO: Maybe we can install an extension from local python wheel to
-+      #       check mutable extension install still works.
-+      azWithMutableConfig =
-+        let
-+          az = azure-cli.override { withImmutableConfig = false; };
-+        in
-+        runCommand "test-az-with-immutable-config" { } ''
-+          export HOME=$TMPDIR
-+          ${lib.getExe az} --version || exit 1
-+          touch $out
-+        '';
-+    };
-   };
- 
-   meta = with lib; {
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325757
+base-commit: 5fbd57aebc90fbf0172e842ac23ab06d5308eb41

@@ -1,138 +1,128 @@
-From: "hand7s" <litvinovb0@gmail.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pollymc-unwrapped: init at 8.0
-Date: Tue, 09 Jul 2024 15:58:11 +0000
-Message-ID: <325889.patch.780f9a44e397@nixpkgs.nixlore.dev>
-In-Reply-To: <325889@nixpkgs.nixlore.dev>
-References: <325889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 550.90.07 -> 550.100
+Date: Tue, 09 Jul 2024 15:58:25 +0000
+Message-ID: <325881.c2218081986@nixpkgs.nixlore.dev>
+In-Reply-To: <325881@nixpkgs.nixlore.dev>
+References: <325881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325889/commits/780f9a44e397080968d85d4b45519150522be19c
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325881#issuecomment-2218081986
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/pollymc-unwrapped/package.nix | 113 ++++++++++++++++++
- 1 file changed, 113 insertions(+)
- create mode 100644 pkgs/by-name/po/pollymc-unwrapped/package.nix
+Result of `nixpkgs-review pr 325881` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/po/pollymc-unwrapped/package.nix b/pkgs/by-name/po/pollymc-unwrapped/package.nix
-new file mode 100644
-index 000000000000..bc3d1c2f9832
---- /dev/null
-+++ b/pkgs/by-name/po/pollymc-unwrapped/package.nix
-@@ -0,0 +1,113 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  cmark,
-+  darwin,
-+  extra-cmake-modules,
-+  gamemode,
-+  ghc_filesystem,
-+  jdk17,
-+  kdePackages,
-+  ninja,
-+  nix-update-script,
-+  stripJavaArchivesHook,
-+  tomlplusplus,
-+  zlib,
-+
-+  msaClientID ? null,
-+  gamemodeSupport ? stdenv.isLinux,
-+}:
-+
-+let
-+  libnbtplusplus = fetchFromGitHub {
-+    owner = "PrismLauncher";
-+    repo = "libnbtplusplus";
-+    rev = "a5e8fd52b8bf4ab5d5bcc042b2a247867589985f";
-+    hash = "sha256-A5kTgICnx+Qdq3Fir/bKTfdTt/T1NQP2SC+nhN1ENug=";
-+  };
-+in
-+
-+assert lib.assertMsg (
-+  gamemodeSupport -> stdenv.isLinux
-+) "gamemodeSupport is only available on Linux.";
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "pollymc-unwrapped";
-+  version = "8.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "fn2006";
-+    repo = "PollyMC";
-+    rev = finalAttrs.version;
-+    hash = "sha256-DF1lxQHetDKZEpRrRZ0HQWqqMDAGNiTZoCJUARdXFSk=";
-+  };
-+
-+  postUnpack = ''
-+    rm -rf source/libraries/libnbtplusplus
-+    ln -s ${libnbtplusplus} source/libraries/libnbtplusplus
-+  '';
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+    extra-cmake-modules
-+    jdk17
-+    stripJavaArchivesHook
-+  ];
-+
-+  buildInputs =
-+    [
-+      cmark
-+      ghc_filesystem
-+      kdePackages.qtbase
-+      kdePackages.quazip
-+      tomlplusplus
-+      zlib
-+    ]
-+    ++ lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Cocoa ]
-+    ++ lib.optional gamemodeSupport gamemode;
-+
-+  hardeningEnable = lib.optionals stdenv.isLinux [ "pie" ];
-+
-+  cmakeFlags =
-+    [
-+      # downstream branding
-+      (lib.cmakeFeature "Launcher_BUILD_PLATFORM" "nixpkgs")
-+    ]
-+    ++ lib.optionals (msaClientID != null) [
-+      (lib.cmakeFeature "Launcher_MSA_CLIENT_ID" (toString msaClientID))
-+    ]
-+    ++ lib.optionals (lib.versionOlder kdePackages.qtbase.version "6") [
-+      (lib.cmakeFeature "Launcher_QT_VERSION_MAJOR" "5")
-+    ]
-+    ++ lib.optionals stdenv.isDarwin [
-+      # they wrap our binary manually
-+      (lib.cmakeFeature "INSTALL_BUNDLE" "nodeps")
-+      # disable built-in updater
-+      (lib.cmakeFeature "MACOSX_SPARKLE_UPDATE_FEED_URL" "''")
-+      (lib.cmakeFeature "CMAKE_INSTALL_PREFIX" "${placeholder "out"}/Applications/")
-+    ];
-+
-+  dontWrapQtApps = true;
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Free, open source launcher for Minecraft";
-+    longDescription = ''
-+      Allows you to have multiple, separate instances of Minecraft (each with
-+      their own mods, texture packs, saves, etc) and helps you manage them and
-+      their associated options with a simple interface.
-+    '';
-+    homepage = "https://github.com/fn2006/PollyMC";
-+    changelog = "https://github.com/fn2006/PollyMC/releases/tag/${finalAttrs.src.rev}";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ s0me1newithhand7s ];
-+    mainProgram = "pollymc";
-+    platforms = lib.platforms.unix;
-+  };
-+})
+  110 packages built:
+
+- linuxKernel.packages.linux_4_19.nvidia_x11_production
+- linuxKernel.packages.linux_4_19.nvidia_x11_production.bin
+- linuxKernel.packages.linux_4_19.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_4_19.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_4_19.nvidia_x11_production_open
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_production
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_production.bin
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_production_open
+- linuxKernel.packages.linux_5_10.nvidia_x11_production
+- linuxKernel.packages.linux_5_10.nvidia_x11_production.bin
+- linuxKernel.packages.linux_5_10.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_5_10.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_5_10.nvidia_x11_production_open
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_production
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_production.bin
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_production_open
+- linuxKernel.packages.linux_5_15.nvidia_x11_production
+- linuxKernel.packages.linux_5_15.nvidia_x11_production.bin
+- linuxKernel.packages.linux_5_15.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_5_15.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_5_15.nvidia_x11_production_open
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_production
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_production.bin
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_production_open
+- linuxKernel.packages.linux_5_4.nvidia_x11_production
+- linuxKernel.packages.linux_5_4.nvidia_x11_production.bin
+- linuxKernel.packages.linux_5_4.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_5_4.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_5_4.nvidia_x11_production_open
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_production
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_production.bin
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_production_open
+- linuxKernel.packages.linux_6_1.nvidia_x11_production
+- linuxKernel.packages.linux_6_1.nvidia_x11_production.bin
+- linuxKernel.packages.linux_6_1.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_6_1.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_6_1.nvidia_x11_production_open
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_production
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_production.bin
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_production_open
+- linuxKernel.packages.linux_6_6.nvidia_x11_production
+- linuxKernel.packages.linux_6_6.nvidia_x11_production.bin
+- linuxKernel.packages.linux_6_6.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_6_6.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_6_6.nvidia_x11_production_open
+- linuxKernel.packages.linux_hardened.nvidia_x11_production (linuxKernel.packages.linux_6_6_hardened.nvidia_x11_production)
+- linuxKernel.packages.linux_hardened.nvidia_x11_production.bin (linuxKernel.packages.linux_6_6_hardened.nvidia_x11_production.bin)
+- linuxKernel.packages.linux_hardened.nvidia_x11_production.firmware (linuxKernel.packages.linux_6_6_hardened.nvidia_x11_production.firmware)
+- linuxKernel.packages.linux_hardened.nvidia_x11_production.lib32 (linuxKernel.packages.linux_6_6_hardened.nvidia_x11_production.lib32)
+- linuxKernel.packages.linux_hardened.nvidia_x11_production_open (linuxKernel.packages.linux_6_6_hardened.nvidia_x11_production_open)
+- linuxKernel.packages.linux_6_8.nvidia_x11_production
+- linuxKernel.packages.linux_6_8.nvidia_x11_production.bin
+- linuxKernel.packages.linux_6_8.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_6_8.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_6_8.nvidia_x11_production_open
+- linuxKernel.packages.linux_6_8_hardened.nvidia_x11_production
+- linuxKernel.packages.linux_6_8_hardened.nvidia_x11_production.bin
+- linuxKernel.packages.linux_6_8_hardened.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_6_8_hardened.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_6_8_hardened.nvidia_x11_production_open
+- linuxKernel.packages.linux_6_9.nvidia_x11_production
+- linuxKernel.packages.linux_6_9.nvidia_x11_production.bin
+- linuxKernel.packages.linux_6_9.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_6_9.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_6_9.nvidia_x11_production_open
+- linuxKernel.packages.linux_6_9_hardened.nvidia_x11_production
+- linuxKernel.packages.linux_6_9_hardened.nvidia_x11_production.bin
+- linuxKernel.packages.linux_6_9_hardened.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_6_9_hardened.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_6_9_hardened.nvidia_x11_production_open
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_production
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_production.bin
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_production_open
+- linuxKernel.packages.linux_libre.nvidia_x11_production
+- linuxKernel.packages.linux_libre.nvidia_x11_production.bin
+- linuxKernel.packages.linux_libre.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_libre.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_libre.nvidia_x11_production_open
+- linuxKernel.packages.linux_lqx.nvidia_x11_production
+- linuxKernel.packages.linux_lqx.nvidia_x11_production.bin
+- linuxKernel.packages.linux_lqx.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_lqx.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_lqx.nvidia_x11_production_open
+- linuxKernel.packages.linux_xanmod.nvidia_x11_production
+- linuxKernel.packages.linux_xanmod.nvidia_x11_production.bin
+- linuxKernel.packages.linux_xanmod.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_xanmod.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_xanmod.nvidia_x11_production_open
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_production (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_production)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_production.bin (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_production.bin)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_production.firmware (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_production.firmware)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_production.lib32 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_production.lib32)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_production_open (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_production_open)
+- linuxKernel.packages.linux_zen.nvidia_x11_production
+- linuxKernel.packages.linux_zen.nvidia_x11_production.bin
+- linuxKernel.packages.linux_zen.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_zen.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_zen.nvidia_x11_production_open

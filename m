@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xh: 0.22.0 -> 0.22.2
-Date: Tue, 09 Jul 2024 17:42:01 +0000
-Message-ID: <325691.merged.1720546921@nixpkgs.nixlore.dev>
-In-Reply-To: <325691@nixpkgs.nixlore.dev>
-References: <325691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] thefuck: fix build, modernise, reformat, move to by-name
+Date: Tue, 09 Jul 2024 17:42:18 +0000
+Message-ID: <325875.merged.1720546938@nixpkgs.nixlore.dev>
+In-Reply-To: <325875@nixpkgs.nixlore.dev>
+References: <325875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325691
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325875
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23bc281930e4f7d595cd430189758f4ded491bd4.
+Merged into master as a2a0d3fb072946ad11371bed6cf863b0e1e369a9.

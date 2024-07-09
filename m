@@ -1,29 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feedback wanted: Enable git by default
-Date: Tue, 09 Jul 2024 21:52:35 +0000
-Message-ID: <325924.c2218794132@nixpkgs.nixlore.dev>
-In-Reply-To: <325924@nixpkgs.nixlore.dev>
-References: <325924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffmpeg_4, ffmpeg_5: add patch for CVE-2023-51794
+Date: Tue, 09 Jul 2024 21:52:47 +0000
+Message-ID: <325662.r2167568579@nixpkgs.nixlore.dev>
+In-Reply-To: <325662@nixpkgs.nixlore.dev>
+References: <325662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325924#issuecomment-2218794132
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325662#pullrequestreview-2167568579
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not per-se against it but I don't see the value in doing it now globally - maybe planning it for the next stable release?
+Approved.
 
-I'd hardly expect a PR like this to be merged quickly :)
-
-Next stable would be optimistic.
-
-> Esp. now as there is nix and lix which could take different directions
-
-I haven't heard of lix. Mind sharing a link?
-
-> > Is this maybe about flakes requiring git? Than we could make this depended on settings.experimental containing flakes instead.
->
-> Agree, makes sense to me 👍🏻
-
-Since this is a smaller change that seems to be easier to agree on, I'll make a PR for that too.
+Reviewed-by: arthsmn <arthsmn@users.noreply.github.com>

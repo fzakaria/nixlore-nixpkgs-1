@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-containerregistry: 0.19.2 -> 0.20.0
-Date: Tue, 09 Jul 2024 20:35:52 +0000
-Message-ID: <325762.merged.1720557352@nixpkgs.nixlore.dev>
-In-Reply-To: <325762@nixpkgs.nixlore.dev>
-References: <325762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.capstone: enable, add distutils patch
+Date: Tue, 09 Jul 2024 20:36:07 +0000
+Message-ID: <325882.merged.1720557367@nixpkgs.nixlore.dev>
+In-Reply-To: <325882@nixpkgs.nixlore.dev>
+References: <325882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325762
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325882
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 552def30ea6903436fb0a79261459c3645d466ee.
+Merged into master as 0cd34d91e84e9bda6a16e86667aaae3ff0889e5a.

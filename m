@@ -1,27 +1,35 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsx2: 1.7.5779 -> 1.7.5919
-Date: Tue, 09 Jul 2024 17:05:59 +0000
-Message-ID: <324113.rc1670894348@nixpkgs.nixlore.dev>
-In-Reply-To: <324113.rc1667382814@nixpkgs.nixlore.dev>
-References: <324113@nixpkgs.nixlore.dev> <324113.rc1667382814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages_6: fix builds by using python311
+Date: Tue, 09 Jul 2024 17:22:08 +0000
+Message-ID: <324235.c2218273931@nixpkgs.nixlore.dev>
+In-Reply-To: <324235@nixpkgs.nixlore.dev>
+References: <324235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324113#discussion_r1670894348
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324235#issuecomment-2218273931
+X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pc/pcsx2/shaderc-patched.nix b/pkgs/by-name/pc/pcsx2/shaderc-patched.nix
-> @@ -1,20 +1,35 @@
-> [...]
-> +in
->  shaderc.overrideAttrs (old: {
-> +  inherit version;
->    pname = "shaderc-patched-for-pcsx2";
-> +  src = fetchFromGitHub {
-> +    owner = "google";
-> +    repo = "shaderc";
-> +    rev = "v${version}";
+Even with a custom scope like this:
 
-Upstream could also just force‐push a different tag pointer if they wanted to break things, right? Not objecting to the principle, just wondering if this has ever come up in practice.
+```nix
+nixpkgs.overlays = [
+  (self: super:
+    let
+      python311Scope = self.lib.makeScope self.newScope (scope: {
+        python3 = self.python311;
+        python3Packages = self.python311Packages;
+        sphinx = scope.python3Packages.toPythonApplication scope.python3Packages.sphinx;
+
+        rocmPackages = self.recurseIntoAttrs (scope.callPackage "${nixpkgsLocation}/pkgs/development/rocm-modules/6" { });
+      });
+    in
+    {
+      rocmPackages = python311Scope.rocmPackages;
+    })
+];
+```
+
+I'm also still getting complaints about `recommonmark` not being found. There seems to be something else going on here...

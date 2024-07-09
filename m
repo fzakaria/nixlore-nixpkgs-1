@@ -1,17 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: disable JS test suite on Darwin
-Date: Tue, 09 Jul 2024 14:37:53 +0000
-Message-ID: <325844.c2217907838@nixpkgs.nixlore.dev>
-In-Reply-To: <325844@nixpkgs.nixlore.dev>
-References: <325844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-firmware: 20240610 -> 20240709
+Date: Tue, 09 Jul 2024 14:38:27 +0000
+Message-ID: <325816.merged.1720535907@nixpkgs.nixlore.dev>
+In-Reply-To: <325816@nixpkgs.nixlore.dev>
+References: <325816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325844#issuecomment-2217907838
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325816
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I built `nodejs-slim` successfully on `x86_64-darwin` with these changes.
-
-I’ll leave it up to @vcunat what to do here in terms of target branch, etc.
+Merged into master as b3114e4c802a53479171ffd7714a6a58b90abb09.

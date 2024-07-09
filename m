@@ -1,128 +1,47 @@
-From: "Robert James Hernandez" <rob@sarcasticadmin.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pyinotify: patch to skip asyncore for python 3.12+
-Date: Tue, 09 Jul 2024 00:37:20 +0000
-Message-ID: <325685.patch.7ea81e03624a@nixpkgs.nixlore.dev>
-In-Reply-To: <325685@nixpkgs.nixlore.dev>
-References: <325685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs.pkgs.org-xlatex: 20230820 -> 20240707
+Date: Tue, 09 Jul 2024 00:38:04 +0000
+Message-ID: <325686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325685/commits/7ea81e03624a5d28ddab807d1c145de241762911
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325686
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-asyncore was removed from the python 3.12 standard library:
-https://peps.python.org/pep-0594/
+## Description of changes
 
-This patch was original sourced from:
-https://github.com/seb-m/pyinotify/pull/205
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/pyinotify/default.nix      |  2 +
- .../pyinotify/skip-asyncore-python-3.12.patch | 84 +++++++++++++++++++
- 2 files changed, 86 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyinotify/skip-asyncore-python-3.12.patch
 
-diff --git a/pkgs/development/python-modules/pyinotify/default.nix b/pkgs/development/python-modules/pyinotify/default.nix
-index 5d0b22bfe31f..8232ab456719 100644
---- a/pkgs/development/python-modules/pyinotify/default.nix
-+++ b/pkgs/development/python-modules/pyinotify/default.nix
-@@ -14,6 +14,8 @@ buildPythonPackage rec {
-     sha256 = "1x3i9wmzw33fpkis203alygfnrkcmq9w1aydcm887jh6frfqm6cw";
-   };
- 
-+  patches = [ ./skip-asyncore-python-3.12.patch ];
-+
-   # No tests distributed
-   doCheck = false;
- 
-diff --git a/pkgs/development/python-modules/pyinotify/skip-asyncore-python-3.12.patch b/pkgs/development/python-modules/pyinotify/skip-asyncore-python-3.12.patch
-new file mode 100644
-index 000000000000..6f8f65545b8c
---- /dev/null
-+++ b/pkgs/development/python-modules/pyinotify/skip-asyncore-python-3.12.patch
-@@ -0,0 +1,84 @@
-+From 478d595a7d086423733e9f5da5edfe9f1df48682 Mon Sep 17 00:00:00 2001
-+From: Troy Curtis Jr <troy@troycurtisjr.com>
-+Date: Thu, 10 Aug 2023 21:51:15 -0400
-+Subject: [PATCH] Make asyncore support optional for Python 3.
-+
-+Fixes #204.
-+---
-+ python3/pyinotify.py | 50 +++++++++++++++++++++++++-------------------
-+ 1 file changed, 28 insertions(+), 22 deletions(-)
-+
-+diff --git a/python3/pyinotify.py b/python3/pyinotify.py
-+index bc24313..f4a5a90 100755
-+--- a/python3/pyinotify.py
-++++ b/python3/pyinotify.py
-+@@ -68,7 +68,6 @@ def __init__(self, version):
-+ from datetime import datetime, timedelta
-+ import time
-+ import re
-+-import asyncore
-+ import glob
-+ import locale
-+ import subprocess
-+@@ -1494,33 +1493,40 @@ def run(self):
-+         self.loop()
-+ 
-+ 
-+-class AsyncNotifier(asyncore.file_dispatcher, Notifier):
-+-    """
-+-    This notifier inherits from asyncore.file_dispatcher in order to be able to
-+-    use pyinotify along with the asyncore framework.
-++try:
-++    import asyncore
-+ 
-+-    """
-+-    def __init__(self, watch_manager, default_proc_fun=None, read_freq=0,
-+-                 threshold=0, timeout=None, channel_map=None):
-++    class AsyncNotifier(asyncore.file_dispatcher, Notifier):
-+         """
-+-        Initializes the async notifier. The only additional parameter is
-+-        'channel_map' which is the optional asyncore private map. See
-+-        Notifier class for the meaning of the others parameters.
-++        This notifier inherits from asyncore.file_dispatcher in order to be able to
-++        use pyinotify along with the asyncore framework.
-+ 
-+         """
-+-        Notifier.__init__(self, watch_manager, default_proc_fun, read_freq,
-+-                          threshold, timeout)
-+-        asyncore.file_dispatcher.__init__(self, self._fd, channel_map)
-++        def __init__(self, watch_manager, default_proc_fun=None, read_freq=0,
-++                     threshold=0, timeout=None, channel_map=None):
-++            """
-++            Initializes the async notifier. The only additional parameter is
-++            'channel_map' which is the optional asyncore private map. See
-++            Notifier class for the meaning of the others parameters.
-+ 
-+-    def handle_read(self):
-+-        """
-+-        When asyncore tells us we can read from the fd, we proceed processing
-+-        events. This method can be overridden for handling a notification
-+-        differently.
-++            """
-++            Notifier.__init__(self, watch_manager, default_proc_fun, read_freq,
-++                              threshold, timeout)
-++            asyncore.file_dispatcher.__init__(self, self._fd, channel_map)
-+ 
-+-        """
-+-        self.read_events()
-+-        self.process_events()
-++        def handle_read(self):
-++            """
-++            When asyncore tells us we can read from the fd, we proceed processing
-++            events. This method can be overridden for handling a notification
-++            differently.
-++
-++            """
-++            self.read_events()
-++            self.process_events()
-++except ImportError:
-++    # asyncore was removed in Python 3.12, but try the import instead of a
-++    # version check in case the compatibility package is installed.
-++    pass
-+ 
-+ 
-+ class TornadoAsyncNotifier(Notifier):
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325686
+base-commit: 7a95a8948b9ae171337bbf2794459dbe167032ed

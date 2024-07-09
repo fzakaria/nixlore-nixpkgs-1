@@ -1,15 +1,15 @@
-From: "meator" <meator@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] j4-dmenu-desktop: mark as linux only
-Date: Tue, 09 Jul 2024 14:40:16 +0000
-Message-ID: <323548.c2217912993@nixpkgs.nixlore.dev>
-In-Reply-To: <323548@nixpkgs.nixlore.dev>
-References: <323548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ipython-genutils: remove nose test dependency
+Date: Tue, 09 Jul 2024 15:23:37 +0000
+Message-ID: <323410.c2218011078@nixpkgs.nixlore.dev>
+In-Reply-To: <323410@nixpkgs.nixlore.dev>
+References: <323410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323548#issuecomment-2217912993
-X-GitHub-Login: meator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323410#issuecomment-2218011078
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's wrong with j4-dmenu-desktop on darwin?
+Can you please rebase?

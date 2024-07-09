@@ -1,27 +1,22 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imsprog: init at 1.4.1
-Date: Tue, 09 Jul 2024 09:36:43 +0000
-Message-ID: <312900.rc1670138271@nixpkgs.nixlore.dev>
-In-Reply-To: <312900.rc1658856065@nixpkgs.nixlore.dev>
-References: <312900@nixpkgs.nixlore.dev> <312900.rc1658856065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] icoextract: use thumbnailer from upstream
+Date: Tue, 09 Jul 2024 09:37:54 +0000
+Message-ID: <312909.rc1670140241@nixpkgs.nixlore.dev>
+In-Reply-To: <312909@nixpkgs.nixlore.dev>
+References: <312909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312900#discussion_r1670138271
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312909#discussion_r1670140241
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/imsprog/package.nix b/pkgs/by-name/im/imsprog/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  '';
-> +
-> +  preFixup = ''
-> +    wrapProgram $out/bin/IMSProg_database_update \
-> +      --prefix PATH : "${lib.makeBinPath [ gnome.zenity wget ]}"
-> +  '';
-> +
-> +  meta = with lib; {
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -231,6 +231,7 @@ mapAliases ({
+>    htmllaundry = throw "htmllaundry has been removed because it is abandoned"; # added 2024-06-04
+>    HTSeq = htseq; # added 2023-02-19
+>    hyperkitty = throw "Please use pkgs.mailmanPackages.hyperkitty"; # added 2022-04-29
+> +  icoextract = throw "icoextract has been promoted to a top-level attribute name: `pkgs.icoextract`"; # added 2024-07-07
 
-Thanks for the pointer, fixed with https://github.com/NixOS/nixpkgs/commit/5ce8db90a86534f5dadfdeeee466dfe4c4e6619c
+Could this package be used as a python module?

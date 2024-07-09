@@ -1,23 +1,15 @@
-From: "kit-ty-kate" <kit-ty-kate@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opam: 2.1.5 -> 2.2.0
-Date: Tue, 09 Jul 2024 14:34:55 +0000
-Message-ID: <324381.rc1670642289@nixpkgs.nixlore.dev>
-In-Reply-To: <324381.rc1670619695@nixpkgs.nixlore.dev>
-References: <324381@nixpkgs.nixlore.dev> <324381.rc1670619695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcsx2: 1.7.5779 -> 1.7.5919
+Date: Tue, 09 Jul 2024 14:35:16 +0000
+Message-ID: <324113.merged.1720535716@nixpkgs.nixlore.dev>
+In-Reply-To: <324113@nixpkgs.nixlore.dev>
+References: <324113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324381#discussion_r1670642289
-X-GitHub-Login: kit-ty-kate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324113
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ocaml/opam/opam-shebangs.patch b/pkgs/development/tools/ocaml/opam/opam-shebangs.patch
-> @@ -128,4 +132,4 @@ index 00000000..3ea84e2d
->  +    stopNest
->  +}
->  +
-> -+patchShebangs .
-> ++patchShebangs .
-
-fixed
+Merged into master as 6cdec3898819cc5a418f53165480a93f71580c47.

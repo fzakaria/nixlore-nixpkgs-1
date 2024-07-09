@@ -1,71 +1,69 @@
 From: "John Chadwick" <john@jchw.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.pyexcel-xls: migrate to pynose, pep517 builder
-Date: Tue, 09 Jul 2024 12:16:49 +0000
-Message-ID: <325825.patch.f98470468578@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.pyexcel-ods: migrate to pynose, pep517 builder
+Date: Tue, 09 Jul 2024 12:16:50 +0000
+Message-ID: <325825.patch.1da011c7862b@nixpkgs.nixlore.dev>
 In-Reply-To: <325825@nixpkgs.nixlore.dev>
 References: <325825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325825/commits/f98470468578a72a6bb5e57655565ef89fb68a6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325825/commits/1da011c7862b2515bda36cb89e29b9c0905c14dd
 X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyexcel-xls/default.nix        | 15 +++++++++++----
+ .../python-modules/pyexcel-ods/default.nix        | 15 +++++++++++----
  1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyexcel-xls/default.nix b/pkgs/development/python-modules/pyexcel-xls/default.nix
-index 5ff87b2390eb..4e4b8319f37e 100644
---- a/pkgs/development/python-modules/pyexcel-xls/default.nix
-+++ b/pkgs/development/python-modules/pyexcel-xls/default.nix
-@@ -5,21 +5,24 @@
+diff --git a/pkgs/development/python-modules/pyexcel-ods/default.nix b/pkgs/development/python-modules/pyexcel-ods/default.nix
+index 646bd2e8adc7..b016e9ff19f4 100644
+--- a/pkgs/development/python-modules/pyexcel-ods/default.nix
++++ b/pkgs/development/python-modules/pyexcel-ods/default.nix
+@@ -4,35 +4,42 @@
+   fetchPypi,
    pyexcel-io,
-   xlrd,
-   xlwt,
+   odfpy,
 -  nose,
 +  pynose,
    pyexcel,
-   mock,
+   pyexcel-xls,
+   psutil,
 +  setuptools,
  }:
  
  buildPythonPackage rec {
-   pname = "pyexcel-xls";
-   version = "0.7.0";
+   pname = "pyexcel-ods";
+   version = "0.6.0";
 -  format = "setuptools";
 +  pyproject = true;
  
    src = fetchPypi {
      inherit pname version;
-     sha256 = "5ec606ef8667aafbb0c3fbd8242a7c23bf175ee7c10b08f70799b84fb2db84cb";
+     sha256 = "f61b56515fd4ccd4687f0a112422f74ce8535247ad2da49db90038d7e3ed397c";
    };
  
 +  build-system = [ setuptools ];
 +
    propagatedBuildInputs = [
      pyexcel-io
-     xlrd
-@@ -27,7 +30,7 @@ buildPythonPackage rec {
+     odfpy
    ];
  
    nativeCheckInputs = [
 -    nose
 +    pynose
      pyexcel
-     mock
+     pyexcel-xls
+     psutil
    ];
-@@ -36,7 +39,11 @@ buildPythonPackage rec {
-     substituteInPlace setup.py --replace "xlrd<2" "xlrd<3"
-   '';
  
--  checkPhase = "nosetests --exclude test_issue_151";
+-  checkPhase = "nosetests";
 +  checkPhase = ''
 +    runHook preCheck
-+    nosetests --exclude test_issue_151
++    nosetests
 +    runHook postCheck
 +  '';
  
    meta = {
-     description = "Wrapper library to read, manipulate and write data in xls using xlrd and xlwt";
+     description = "Plug-in to pyexcel providing the capbility to read, manipulate and write data in ods formats using odfpy";

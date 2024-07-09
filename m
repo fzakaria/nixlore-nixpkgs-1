@@ -1,13 +1,13 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Python package fixes
-Date: Tue, 09 Jul 2024 02:52:41 +0000
-Message-ID: <311156.rc1669585102@nixpkgs.nixlore.dev>
-In-Reply-To: <311156.patch.2275343ee11f@nixpkgs.nixlore.dev>
-References: <311156@nixpkgs.nixlore.dev> <311156.patch.2275343ee11f@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jul 2024 05:15:44 +0000
+Message-ID: <311156.rc1669729498@nixpkgs.nixlore.dev>
+In-Reply-To: <311156.rc1669585102@nixpkgs.nixlore.dev>
+References: <311156@nixpkgs.nixlore.dev> <311156.rc1669585102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311156#discussion_r1669585102
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311156#discussion_r1669729498
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,5 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  nose,
 > +  pynose,
 
-`pynose` violates the license and will be removed in https://github.com/NixOS/nixpkgs/pull/325669
-If you need `nose` for testing, please disable tests in 3.12.
+Will remove pynose and disable testing for all applicable packages.

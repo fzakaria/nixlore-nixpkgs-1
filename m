@@ -1,15 +1,45 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 82/92] Merge staging-next-23.11 into staging-23.11
-Date: Tue, 09 Jul 2024 07:28:54 +0000
-Message-ID: <325769.patch.dedb0970af2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 83/92] libndp: apply patch for CVE-2024-5564
+Date: Tue, 09 Jul 2024 07:28:55 +0000
+Message-ID: <325769.patch.7548e8fc0660@nixpkgs.nixlore.dev>
 In-Reply-To: <325769@nixpkgs.nixlore.dev>
 References: <325769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325769/commits/dedb0970af2d5e44b824517d722d3e5d21031c04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325769/commits/7548e8fc066053ebd45413cadae35ade8032c193
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit dedb0970af2d5e44b824517d722d3e5d21031c04 is a merge and has no patch of its own.]
+(cherry picked from commit e546e8ff516328a6500b68a7ebb72882f8ff4df7)
+---
+ pkgs/development/libraries/libndp/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libndp/default.nix b/pkgs/development/libraries/libndp/default.nix
+index 6109c48b036e..0a8984dc90aa 100644
+--- a/pkgs/development/libraries/libndp/default.nix
++++ b/pkgs/development/libraries/libndp/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, autoreconfHook }:
++{ lib, stdenv, fetchurl, fetchpatch, autoreconfHook }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libndp";
+@@ -9,6 +9,15 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-iP+2buLrUn8Ub1wC9cy8OLqX0rDVfrRr+6SIghqwwCs=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      # https://github.com/jpirko/libndp/issues/26
++      name = "CVE-2024-5564.patch";
++      url = "https://github.com/jpirko/libndp/commit/05e4ba7b0d126eea4c04387dcf40596059ee24af.patch";
++      hash = "sha256-O7AHjCqic7iUfMbKYLGgBAU+wdR9/MDWxBWJw+CFn/c=";
++    })
++  ];
++
+   nativeBuildInputs = [ autoreconfHook ];
+ 
+   meta = with lib; {

@@ -1,19 +1,17 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] python312Packages.nose: fix, use pep517 builder
-Date: Tue, 09 Jul 2024 21:16:29 +0000
-Message-ID: <325935.rc1671250086@nixpkgs.nixlore.dev>
-In-Reply-To: <325935.rc1671241625@nixpkgs.nixlore.dev>
-References: <325935@nixpkgs.nixlore.dev> <325935.rc1671241625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.macaroonbakery: unpin protobuf
+Date: Tue, 09 Jul 2024 21:17:24 +0000
+Message-ID: <325913.r2167516663@nixpkgs.nixlore.dev>
+In-Reply-To: <325913@nixpkgs.nixlore.dev>
+References: <325913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325935#discussion_r1671250086
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325913#pullrequestreview-2167516663
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nose/default.nix b/pkgs/development/python-modules/nose/default.nix
-> @@ -14,14 +13,16 @@ buildPythonPackage rec {
->    format = "setuptools";
+Approved.
 
-Oops, done.
+Reviewed-by: jnsgruk <jnsgruk@users.noreply.github.com>

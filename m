@@ -1,55 +1,32 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rocmPackages.llvm: add setuptools
-Date: Tue, 09 Jul 2024 18:41:18 +0000
-Message-ID: <325909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rocmPackages.llvm: add setuptools
+Date: Tue, 09 Jul 2024 18:41:19 +0000
+Message-ID: <325909.patch.af59eb84ca37@nixpkgs.nixlore.dev>
+In-Reply-To: <325909@nixpkgs.nixlore.dev>
+References: <325909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325909/commits/af59eb84ca37a24359ef7de12f69fc19f961039f
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 distutils removed in python 3.12, need to add setuptools.
-
-~EDIT: marked as draft because it still failed adding next to lit. even though https://docs.python.org/3.11/library/distutils.html#module-distutils says setuptools should resolve it. Not sure if it needs to be added somewhere else.~
-
-Added setuptools to python scope for rocmPackages.llvm.
-Added a few more tests to the list of excluded tests blocking libcxx.
-
-## Description of changes
-Resolves #325907 #324235
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/rocm-modules/6/llvm/base.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325909
-base-commit: 66bd3bd8d2a6c88a23701f5c3e37b2b90d2481c4
+diff --git a/pkgs/development/rocm-modules/6/llvm/base.nix b/pkgs/development/rocm-modules/6/llvm/base.nix
+index caa2ebe42823..1bbf16447549 100644
+--- a/pkgs/development/rocm-modules/6/llvm/base.nix
++++ b/pkgs/development/rocm-modules/6/llvm/base.nix
+@@ -86,7 +86,7 @@ in stdenv.mkDerivation (finalAttrs: {
+     cmake
+     ninja
+     git
+-    python3Packages.python
++    (python3Packages.python.withPackages (p: [ p.setuptools ]))
+   ] ++ lib.optionals (buildDocs || buildMan) [
+     doxygen
+     sphinx

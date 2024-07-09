@@ -1,15 +1,42 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/92] Merge staging-next-23.11 into staging-23.11
-Date: Tue, 09 Jul 2024 07:28:12 +0000
-Message-ID: <325769.patch.f46d1d67ef6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/92] cacert: 3.98 -> 3.101
+Date: Tue, 09 Jul 2024 07:28:13 +0000
+Message-ID: <325769.patch.574b4ea80423@nixpkgs.nixlore.dev>
 In-Reply-To: <325769@nixpkgs.nixlore.dev>
 References: <325769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325769/commits/f46d1d67ef6fefe1cf71fc4e19ac3e3a0ad19075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325769/commits/574b4ea804239aa98127466b1fae05c4d40e7a10
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f46d1d67ef6fefe1cf71fc4e19ac3e3a0ad19075 is a merge and has no patch of its own.]
+https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_101.rst
+(cherry picked from commit 48af3a05ae6f16f0484557d77499303b9d4b2c93)
+---
+ pkgs/data/misc/cacert/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/misc/cacert/default.nix b/pkgs/data/misc/cacert/default.nix
+index 4b103f7f3289..517e1d87273b 100644
+--- a/pkgs/data/misc/cacert/default.nix
++++ b/pkgs/data/misc/cacert/default.nix
+@@ -20,7 +20,7 @@ let
+   blocklist = writeText "cacert-blocklist.txt" (lib.concatStringsSep "\n" blacklist);
+   extraCertificatesBundle = writeText "cacert-extra-certificates-bundle.crt" (lib.concatStringsSep "\n\n" extraCertificateStrings);
+ 
+-  srcVersion = "3.98";
++  srcVersion = "3.101";
+   version = if nssOverride != null then nssOverride.version else srcVersion;
+   meta = with lib; {
+     homepage = "https://curl.haxx.se/docs/caextract.html";
+@@ -37,7 +37,7 @@ let
+       owner = "nss-dev";
+       repo = "nss";
+       rev = "NSS_${lib.replaceStrings ["."] ["_"] version}_RTM";
+-      hash = "sha256-0p1HzspxyzhzX46O7ax8tmYiaFEBeqEqEvman4NIiQc=";
++      hash = "sha256-lO+81zYBBFwqcjh4cd/fpiznHZ9rTJpfDW/yF8phYts=";
+     };
+ 
+     dontBuild = true;

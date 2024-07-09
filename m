@@ -1,77 +1,39 @@
-From: "piegames" <git@piegames.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] Revert "[Backport release 24.05] nixos/snapper: add snapper opts"
-Date: Tue, 09 Jul 2024 11:18:22 +0000
-Message-ID: <325812.patch.ce05c27abc16@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python311Packages.yt-dlp-light: 2024.5.27 -> 2024.7.1
+Date: Tue, 09 Jul 2024 11:18:23 +0000
+Message-ID: <325812.patch.1123f4e8d4b4@nixpkgs.nixlore.dev>
 In-Reply-To: <325812@nixpkgs.nixlore.dev>
 References: <325812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325812/commits/ce05c27abc168116ceaea76bcde976528375cb64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325812/commits/1123f4e8d4b438a18353b2a1c18ea2055efb0793
 X-GitHub-Login: trsteel88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 4ca0dc4cd12e927cc4b079fba98643bb0076f611)
 ---
- nixos/modules/services/misc/snapper.nix | 48 -------------------------
- 1 file changed, 48 deletions(-)
+ pkgs/tools/misc/yt-dlp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/misc/snapper.nix b/nixos/modules/services/misc/snapper.nix
-index 24ffc41aedaa..a42fca5b6028 100644
---- a/nixos/modules/services/misc/snapper.nix
-+++ b/nixos/modules/services/misc/snapper.nix
-@@ -78,54 +78,6 @@ let
-         Defines whether hourly snapshots should be created.
-       '';
-     };
--
--    TIMELINE_LIMIT_HOURLY = mkOption {
--      type = types.str;
--      default = "10";
--      description = ''
--        Limits for timeline cleanup.
--      '';
--    };
--
--    TIMELINE_LIMIT_DAILY = mkOption {
--      type = types.str;
--      default = "10";
--      description = ''
--        Limits for timeline cleanup.
--      '';
--    };
--
--    TIMELINE_LIMIT_WEEKLY = mkOption {
--      type = types.str;
--      default = "0";
--      description = ''
--        Limits for timeline cleanup.
--      '';
--    };
--
--    TIMELINE_LIMIT_MONTHLY = mkOption {
--      type = types.str;
--      default = "10";
--      description = ''
--        Limits for timeline cleanup.
--      '';
--    };
--
--    TIMELINE_LIMIT_QUARTERLY = mkOption {
--      type = types.str;
--      default = "0";
--      description = ''
--        Limits for timeline cleanup.
--      '';
--    };
--
--    TIMELINE_LIMIT_YEARLY = mkOption {
--      type = types.str;
--      default = "10";
--      description = ''
--        Limits for timeline cleanup.
--      '';
--    };
-   };
- in
+diff --git a/pkgs/tools/misc/yt-dlp/default.nix b/pkgs/tools/misc/yt-dlp/default.nix
+index d4e1f6df6dc4..151e9c575185 100644
+--- a/pkgs/tools/misc/yt-dlp/default.nix
++++ b/pkgs/tools/misc/yt-dlp/default.nix
+@@ -25,13 +25,13 @@ buildPythonPackage rec {
+   # The websites yt-dlp deals with are a very moving target. That means that
+   # downloads break constantly. Because of that, updates should always be backported
+   # to the latest stable release.
+-  version = "2024.5.27";
++  version = "2024.7.1";
+   pyproject = true;
  
+   src = fetchPypi {
+     inherit version;
+     pname = "yt_dlp";
+-    hash = "sha256-NWbA3iQNDNPRwihc5lX3LKON/GGNY01GgYsA2J1SiL4=";
++    hash = "sha256-6wAZR0/95peTeMB1VfoBFzz1W96QsXKgGBtXFnk6rvI=";
+   };
+ 
+   build-system = [

@@ -1,15 +1,15 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "StarGate01" <StarGate01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_graphite-cli_1.3.9_=E2=86=92_1.3.10?=
-Date: Tue, 09 Jul 2024 10:03:52 +0000
-Message-ID: <325797.closed.1720519432@nixpkgs.nixlore.dev>
-In-Reply-To: <325797@nixpkgs.nixlore.dev>
-References: <325797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.xlib: disable tests for python 3.12
+Date: Tue, 09 Jul 2024 10:04:52 +0000
+Message-ID: <325676.c2217225085@nixpkgs.nixlore.dev>
+In-Reply-To: <325676@nixpkgs.nixlore.dev>
+References: <325676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325797
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325676#issuecomment-2217225085
+X-GitHub-Login: StarGate01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks for the heads-up @natsukium , I have modified the PR as you suggested. Also did the same to #325680 .

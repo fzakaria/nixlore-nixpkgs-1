@@ -1,15 +1,32 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "uttarayan21" <uttarayan21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/46] python312Packages.pynose: drop due to licensing issues
-Date: Tue, 09 Jul 2024 20:26:59 +0000
-Message-ID: <325669.c2218670774@nixpkgs.nixlore.dev>
-In-Reply-To: <325669@nixpkgs.nixlore.dev>
-References: <325669@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: fprintd
+Date: Tue, 09 Jul 2024 20:32:15 +0000
+Message-ID: <325836.c2218678265@nixpkgs.nixlore.dev>
+In-Reply-To: <325836@nixpkgs.nixlore.dev>
+References: <325836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325669#issuecomment-2218670774
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325836#issuecomment-2218678265
+X-GitHub-Login: uttarayan21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI: The license of `pynose` has been adapted to LGPL-2: https://github.com/mdmintz/pynose/commit/c3aa7424cf49b095c9faac00a36f7643f5a3cdbc.
+```nix
+    fprintd = prev.fprintd.overrideAttrs (oldAttrs: rec {
+      version = "1.94.3";
+      src = final.fetchFromGitLab {
+        domain = "gitlab.freedesktop.org";
+        owner = "libfprint";
+        repo = "fprintd";
+        rev = "v${version}";
+        sha256 = "sha256-shH+ctQAx4fpTMWTmo3wB45ZS38Jf8RknryPabfZ6QE=";
+      };
+      patches = [];
+      mesonCheckFlags = [
+        "--no-suite" "fprintd:PAM"
+        "--no-suite" "fprintd:TestPamFprintd"
+      ];
+    });
+```
+This works with the above overlay.

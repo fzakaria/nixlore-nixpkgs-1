@@ -1,15 +1,15 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiobookshelf: 2.10.1 -> 2.11.0
-Date: Tue, 09 Jul 2024 18:19:23 +0000
-Message-ID: <325856.c2218364993@nixpkgs.nixlore.dev>
-In-Reply-To: <325856@nixpkgs.nixlore.dev>
-References: <325856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.05] lomiri.*: Revert GLib workarounds
+Date: Tue, 09 Jul 2024 18:26:19 +0000
+Message-ID: <325886.c2218376454@nixpkgs.nixlore.dev>
+In-Reply-To: <325886@nixpkgs.nixlore.dev>
+References: <325886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325856#issuecomment-2218364993
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325886#issuecomment-2218376454
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please also remove `tone`, this update fully switched to ffmpeg
+@ofborg build nixosTests.lomiri

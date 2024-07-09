@@ -1,19 +1,15 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] adif-multitool: init at 0.1.12-rc1
-Date: Tue, 09 Jul 2024 04:16:49 +0000
-Message-ID: <315959.r2164936940@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jul 2024 04:16:56 +0000
+Message-ID: <315959.merged.1720498616@nixpkgs.nixlore.dev>
 In-Reply-To: <315959@nixpkgs.nixlore.dev>
 References: <315959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315959#pullrequestreview-2164936940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315959
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+Merged into master as 937aae9b739c9d36cdb31b1da0cb268cb37a9bdd.

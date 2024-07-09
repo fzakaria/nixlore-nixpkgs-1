@@ -1,25 +1,27 @@
-From: "emberdart" <emberdart@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fail2ban no longer starting after python 3.12 upgrade (unstable)
-Date: Tue, 09 Jul 2024 10:54:41 +0000
-Message-ID: <325803.c2217322289@nixpkgs.nixlore.dev>
-In-Reply-To: <325803@nixpkgs.nixlore.dev>
-References: <325803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python312Packages.pip-chill: init at 1.0.3
+Date: Tue, 09 Jul 2024 10:57:12 +0000
+Message-ID: <325625.rc1670286750@nixpkgs.nixlore.dev>
+In-Reply-To: <325625@nixpkgs.nixlore.dev>
+References: <325625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325803#issuecomment-2217322289
-X-GitHub-Login: emberdart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325625#discussion_r1670286750
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just did it the old way but yeah:
+> diff --git a/pkgs/development/python-modules/pip-chill/default.nix b/pkgs/development/python-modules/pip-chill/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "A more relaxed `pip freeze`";
+> +    homepage = ";https://github.com/rbanffy/pip-chill";
+> +    license = lib.licenses.gpl3Plus;
+> +    maintainers = with lib.maintainers; [ tochiaha ];
+> +    mainProgram = "pip-chill";
+> +    platforms = lib.platforms.all;
 
-```nix
-let pkgsPan = import (builtins.fetchTarball 
-    "https://github.com/pan93412/nixpkgs/archive/refs/heads/fail2ban-update.tar.gz"
-  ) {};
-in {
------snip-----
-services. fail2ban.package = pkgsPan.fail2ban;
------blah-----
-```
+I think `platforms` is uneeded

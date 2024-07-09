@@ -1,24 +1,19 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "trsteel88" <trsteel88@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grass: pin to python 3.11
-Date: Tue, 09 Jul 2024 11:15:53 +0000
-Message-ID: <325731.r2166017503@nixpkgs.nixlore.dev>
-In-Reply-To: <325731@nixpkgs.nixlore.dev>
-References: <325731@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] platformsh: 5.0.13 -> 5.0.15
+Date: Tue, 09 Jul 2024 11:17:22 +0000
+Message-ID: <325812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325731#pullrequestreview-2166017503
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325812
+X-GitHub-Login: trsteel88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325731` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  1 package failed to build:
+https://github.com/platformsh/cli/releases/tag/5.0.15
 
-- qgis-ltr
-
-  2 packages built:
-
-- grass
-- qgis
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325812
+base-commit: 6ed8c0b0656a3919a0b46f35a54d7ec7e19dd311

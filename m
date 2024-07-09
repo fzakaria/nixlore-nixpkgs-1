@@ -1,46 +1,47 @@
 From: "Yomi Ikuru" <captyomjnr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] spotify: 1.2.17.834.g26ee1129 -> 1.2.38.720.ga4a70a0e
-Date: Tue, 09 Jul 2024 11:18:01 +0000
-Message-ID: <325812.patch.8000afcfb389@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] spotify: 1.2.38.720.ga4a70a0e -> 1.2.40.599.g606b7f29
+Date: Tue, 09 Jul 2024 11:18:02 +0000
+Message-ID: <325812.patch.047a4e292b58@nixpkgs.nixlore.dev>
 In-Reply-To: <325812@nixpkgs.nixlore.dev>
 References: <325812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325812/commits/8000afcfb389ede3e4712cdf8a5dd4470e56b46d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325812/commits/047a4e292b580e1912026a6a6c21e5c1cf21382c
 X-GitHub-Login: trsteel88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 22427857b82e39f0793e1c51cbfb5ee7b125532a)
+Co-authored-by: Martin Joerg <martin.joerg@gmail.com>
+(cherry picked from commit 2309b354bf7811cd1e0b92295c23aa7095899a69)
 ---
  pkgs/applications/audio/spotify/darwin.nix | 10 +++++-----
  1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/audio/spotify/darwin.nix b/pkgs/applications/audio/spotify/darwin.nix
-index 25899ad16783..70bcce6db83e 100644
+index 70bcce6db83e..e3066cc36dd1 100644
 --- a/pkgs/applications/audio/spotify/darwin.nix
 +++ b/pkgs/applications/audio/spotify/darwin.nix
 @@ -9,17 +9,17 @@
  stdenv.mkDerivation {
    inherit pname;
  
--  version = "1.2.17.834.g26ee1129";
-+  version = "1.2.38.720.ga4a70a0e";
+-  version = "1.2.38.720.ga4a70a0e";
++  version = "1.2.40.599.g606b7f29";
  
    src = if stdenv.isAarch64 then (
      fetchurl {
--      url = "https://web.archive.org/web/20230808124344/https://download.scdn.co/SpotifyARM64.dmg";
--      sha256 = "sha256-u22hIffuCT6DwN668TdZXYedY9PSE7ZnL+ITK78H7FI=";
-+      url = "https://web.archive.org/web/20240601115919/https://download.scdn.co/SpotifyARM64.dmg";
-+      sha256 = "sha256-jQt5lmquxHU6jw1vtEoTsbwryv/6XBZQ2IT7KobKYvk=";
+-      url = "https://web.archive.org/web/20240601115919/https://download.scdn.co/SpotifyARM64.dmg";
+-      sha256 = "sha256-jQt5lmquxHU6jw1vtEoTsbwryv/6XBZQ2IT7KobKYvk=";
++      url = "https://web.archive.org/web/20240622065234/https://download.scdn.co/SpotifyARM64.dmg";
++      hash = "sha256-mmjxKYmsX0rFlIU19JOfPbNgOhlcZs5slLUhDhlON1c=";
      })
    else (
      fetchurl {
--      url = "https://web.archive.org/web/20230808124637/https://download.scdn.co/Spotify.dmg";
--      sha256 = "sha256-aaYMbZpa2LvyBeXmEAjrRYfYqbudhJHR/hvCNTsNQmw=";
-+      url = "https://web.archive.org/web/20240601115919/https://download.scdn.co/Spotify.dmg";
-+      sha256 = "sha256-1IVIZpwlwlIjl/UeSyYOQOrQk7sMxrHCQsCkcVMqcfo=";
+-      url = "https://web.archive.org/web/20240601115919/https://download.scdn.co/Spotify.dmg";
+-      sha256 = "sha256-1IVIZpwlwlIjl/UeSyYOQOrQk7sMxrHCQsCkcVMqcfo=";
++      url = "https://web.archive.org/web/20240622065548/https://download.scdn.co/Spotify.dmg";
++      hash = "sha256-hvS0xnmJQoQfNJRFsLBQk8AJjDOzDy+OGwNOq5Ms/O0=";
      });
  
    nativeBuildInputs = [ undmg ];

@@ -1,15 +1,15 @@
-From: "chairbender" <chairbender@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Logseq, search index error
-Date: Mon, 08 Jul 2024 19:21:30 +0000
-Message-ID: <264885.c2214997707@nixpkgs.nixlore.dev>
-In-Reply-To: <264885@nixpkgs.nixlore.dev>
-References: <264885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/socketActivation: init
+Date: Tue, 09 Jul 2024 20:55:21 +0000
+Message-ID: <264900.c2218715401@nixpkgs.nixlore.dev>
+In-Reply-To: <264900@nixpkgs.nixlore.dev>
+References: <264900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264885#issuecomment-2214997707
-X-GitHub-Login: chairbender
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264900#issuecomment-2218715401
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, corresponding issue in logseq: https://github.com/logseq/logseq/issues/10851
+Sorry about that review request, I misclicked

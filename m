@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.89.1 -> 1.90.0
-Date: Tue, 09 Jul 2024 11:34:39 +0000
-Message-ID: <317569.c2217413980@nixpkgs.nixlore.dev>
-In-Reply-To: <317569@nixpkgs.nixlore.dev>
-References: <317569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] Create yarnBuildHook and yarnConfigHook
+Date: Tue, 09 Jul 2024 14:02:18 +0000
+Message-ID: <318015.c2217829805@nixpkgs.nixlore.dev>
+In-Reply-To: <318015@nixpkgs.nixlore.dev>
+References: <318015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317569#issuecomment-2217413980
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318015#issuecomment-2217829805
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #325814
+LGTM! I created [a package](https://github.com/NixOS/nixpkgs/pull/325824) using these new hooks and it works as expected. Currently there is a small merge-conflict, when that is resolved I can run a nixpkgs-review build of this PR

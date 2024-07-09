@@ -1,19 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome.mutter:_46.3_=E2=86=92_46.3.1?=
-Date: Tue, 09 Jul 2024 14:16:33 +0000
-Message-ID: <325848.r2166463264@nixpkgs.nixlore.dev>
-In-Reply-To: <325848@nixpkgs.nixlore.dev>
-References: <325848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] nixos/deconz: treat SIGTERM exit status as success
+Date: Tue, 09 Jul 2024 14:17:44 +0000
+Message-ID: <325835.merged.1720534664@nixpkgs.nixlore.dev>
+In-Reply-To: <325835@nixpkgs.nixlore.dev>
+References: <325835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325848#pullrequestreview-2166463264
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325835
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Merged into release-24.05 as 0dead68c009156678dbcb05448a2cb14ea7c6d04.

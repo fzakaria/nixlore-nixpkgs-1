@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grass: pin to python 3.11
-Date: Tue, 09 Jul 2024 12:10:42 +0000
-Message-ID: <325731.c2217479211@nixpkgs.nixlore.dev>
-In-Reply-To: <325731@nixpkgs.nixlore.dev>
-References: <325731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-timezone-field: 5.1 -> 7.0
+Date: Tue, 09 Jul 2024 12:12:09 +0000
+Message-ID: <325608.r2166136629@nixpkgs.nixlore.dev>
+In-Reply-To: <325608@nixpkgs.nixlore.dev>
+References: <325608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325731#issuecomment-2217479211
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325608#pullrequestreview-2166136629
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, fixed qgis-ltr.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

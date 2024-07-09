@@ -1,27 +1,15 @@
-From: "abysssol" <abysssol@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.05] nixos/ollama: make overrides compatible with unstable package
-Date: Tue, 09 Jul 2024 10:06:00 +0000
-Message-ID: <325791.rc1670190127@nixpkgs.nixlore.dev>
-In-Reply-To: <325791.rc1670129370@nixpkgs.nixlore.dev>
-References: <325791@nixpkgs.nixlore.dev> <325791.rc1670129370@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: thefuck 3.32
+Date: Tue, 09 Jul 2024 10:08:38 +0000
+Message-ID: <325799.c2217233703@nixpkgs.nixlore.dev>
+In-Reply-To: <325799@nixpkgs.nixlore.dev>
+References: <325799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325791#discussion_r1670190127
-X-GitHub-Login: abysssol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325799#issuecomment-2217233703
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
-> @@ -3,12 +3,19 @@ let
-> [...]
->      inherit (cfg) acceleration;
->      linuxPackages = config.boot.kernelPackages // {
->        nvidia_x11 = config.hardware.nvidia.package;
->      };
->    };
-> +  unstableOverrides = {
-> +    inherit (cfg) acceleration;
-> +  };
-
-As far as I can tell this wouldn't work at all because the problem comes from using the unstable package in the stable module, which "expects" the stable package that does still use `linuxPackages`. The `linuxPackages` override is useful for the stable package, but breaks the unstable package. Therefore, whether to include `linuxPackages` in the override needs to be dynamic based on whether the package used is stable or unstable, or more specifically whether it does or does not have `linuxPackages` as an input.
+Seems fixable by moving to an unstable rev https://github.com/nvbn/thefuck/commit/0420442e778dd7bc53bdbdb50278eea2c207dc74

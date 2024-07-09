@@ -1,15 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/check-nix-format: add python modules
-Date: Tue, 09 Jul 2024 19:02:23 +0000
-Message-ID: <324367.c2218437395@nixpkgs.nixlore.dev>
-In-Reply-To: <324367@nixpkgs.nixlore.dev>
-References: <324367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql-workbench: 8.0.36 -> 8.0.38
+Date: Tue, 09 Jul 2024 20:23:03 +0000
+Message-ID: <324172.c2218664489@nixpkgs.nixlore.dev>
+In-Reply-To: <324172@nixpkgs.nixlore.dev>
+References: <324172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324367#issuecomment-2218437395
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324172#issuecomment-2218664489
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying to focus on https://github.com/NixOS/nixpkgs/pull/322537 right now, so that we have a generic solution for all parts of Nixpkgs, would be great to support that :D
+Result of `nixpkgs-review pr 324172` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- mysql-workbench

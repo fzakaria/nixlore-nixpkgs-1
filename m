@@ -1,15 +1,24 @@
-From: "cfhammill" <cfhammill@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.cupy: 13.0->13.2, patch to find libcudart-static
-Date: Tue, 09 Jul 2024 16:55:48 +0000
-Message-ID: <324672.c2218230413@nixpkgs.nixlore.dev>
-In-Reply-To: <324672@nixpkgs.nixlore.dev>
-References: <324672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ollama: smaller cuda plus minor simplifications
+Date: Tue, 09 Jul 2024 17:05:57 +0000
+Message-ID: <324659.rc1670894308@nixpkgs.nixlore.dev>
+In-Reply-To: <324659.rc1670596585@nixpkgs.nixlore.dev>
+References: <324659@nixpkgs.nixlore.dev> <324659.rc1670596585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324672#issuecomment-2218230413
-X-GitHub-Login: cfhammill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324659#discussion_r1670894308
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if I cherry-pick this commit onto 92e8eb20a490772790ddebe3cac2535810bea40f it builds successfully. So something changed in the past 6 days that broke this.
+> diff --git a/nixos/tests/ollama.nix b/nixos/tests/ollama.nix
+> @@ -32,6 +32,7 @@ in
+>      };
+>  
+>      cuda = { ... }: {
+> +      nixpkgs.config.allowUnfree = true;
+
+I overlook the fact that this file is actually a test :facepalm: 
+
+But in the main module that would be a problem. In my config, for example, I instantiate a outer pkgs then pass to all my machines and home-manager. Easier to add stuff that cascades into the machines.

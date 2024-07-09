@@ -1,15 +1,15 @@
-From: "meator" <meator@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] j4-dmenu-desktop: mark as linux only
-Date: Tue, 09 Jul 2024 17:13:51 +0000
-Message-ID: <323548.c2218259774@nixpkgs.nixlore.dev>
-In-Reply-To: <323548@nixpkgs.nixlore.dev>
-References: <323548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] batik: refactor, modernize
+Date: Tue, 09 Jul 2024 17:17:00 +0000
+Message-ID: <323099.c2218265679@nixpkgs.nixlore.dev>
+In-Reply-To: <323099@nixpkgs.nixlore.dev>
+References: <323099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323548#issuecomment-2218259774
-X-GitHub-Login: meator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323099#issuecomment-2218265679
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, thanks. The build error should be fixable by passing `-DUSE_KQUEUE=ON`. I have never used macOS, so I don't know whether it uses `.desktop` files or not. The Meson buildsystem has better auto-detection of inotify/kqueue, I believe it could pick it up automatically without overriding anything.
+Thanks for chiming in on this, @fpletz, that's helpful 🙂

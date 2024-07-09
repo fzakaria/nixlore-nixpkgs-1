@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.xlib: don't use nose
-Date: Tue, 09 Jul 2024 14:50:09 +0000
-Message-ID: <325872.c2217933892@nixpkgs.nixlore.dev>
-In-Reply-To: <325872@nixpkgs.nixlore.dev>
-References: <325872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/46] python312Packages.pynose: drop due to licensing issues
+Date: Tue, 09 Jul 2024 14:50:20 +0000
+Message-ID: <325669.c2217934270@nixpkgs.nixlore.dev>
+In-Reply-To: <325669@nixpkgs.nixlore.dev>
+References: <325669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325872#issuecomment-2217933892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325669#issuecomment-2217934270
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,4 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/error-nose-1-3-7-not-supported-for-interpreter-python3-12/48703/9
+https://discourse.nixos.org/t/distrusting-upstream-packages-from-mdmintz/48745/1

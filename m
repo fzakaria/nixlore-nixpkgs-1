@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mslxl" <mslxl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.google-cloud-appengine-logging: 1.4.3 -> 1.4.4
-Date: Tue, 09 Jul 2024 03:48:12 +0000
-Message-ID: <325724.patch.3c21cb305b03@nixpkgs.nixlore.dev>
-In-Reply-To: <325724@nixpkgs.nixlore.dev>
-References: <325724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cpeditor: file desktop exec path
+Date: Tue, 09 Jul 2024 03:55:22 +0000
+Message-ID: <325725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325724/commits/3c21cb305b033a7ff8c94f826dd9d7daec0ef71d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325725
+X-GitHub-Login: mslxl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-appengine-logging/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix b/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix
-index 08770d71976d..c6ef79d8ad36 100644
---- a/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-appengine-logging/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-appengine-logging";
--  version = "1.4.3";
-+  version = "1.4.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-+1BOYZn+jehbqp0xzs9ndod4Uf5Yhn3mAzF+x8xzmYc=";
-+    hash = "sha256-i0Qn8G+6ZpqVn9VMjaY1YP9M8vjiwVjCDVR5sIiQR5U=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+The original path `/usr/bin/cpeditor` is not exists under nix, it was placed in `$out/bin/` folder. The change remove absolute path according to #308324
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325725
+base-commit: 4495fc33866ebf69e9bd42f760a83be5e4a96e72

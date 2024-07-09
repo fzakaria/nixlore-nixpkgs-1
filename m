@@ -1,23 +1,27 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] python312Packages.nose: fix, use pep517 builder
-Date: Tue, 09 Jul 2024 21:41:39 +0000
-Message-ID: <325935.c2218778519@nixpkgs.nixlore.dev>
-In-Reply-To: <325935@nixpkgs.nixlore.dev>
-References: <325935@nixpkgs.nixlore.dev>
+Subject: Re: Feedback wanted: Enable git by default
+Date: Tue, 09 Jul 2024 21:43:45 +0000
+Message-ID: <325924.c2218781123@nixpkgs.nixlore.dev>
+In-Reply-To: <325924@nixpkgs.nixlore.dev>
+References: <325924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325935#issuecomment-2218778519
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325924#issuecomment-2218781123
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, that's a good question. The answer is unfortunately unclear.
+> It increases the default closure size about 300+MB
 
-It turns out the GitHub repository for aports is just a mirror, so I probably need to switch the fetchpatch2 URLs again. But that said, the license situation for aports is unclear.
+Is git really 300+M? Yikes! How much of that is documentation? I guess I could also change the default git package to `gitMinimal`.
 
-https://gitlab.alpinelinux.org/alpine/aports/-/issues/9074
+EDIT: `gitMinimal` is `49M` on my system. That's more than I expected, but nonetheless 6x smaller.
 
-So maybe we can't use Alpine Linux's patches :/
+> Whats your motivation? Why not having a profile in your config to enable it by default for your systems?
 
-That said, the patches are fairly trivial. I was working on my own version of this before I pulled in the Alpine patches. I guess I'd better switch back to doing that?
+When using flakes to manage systems, `git` is required, as `nixos-rebuld --flake` and other flake stuff ignores files not tracked in `git`. Since NixOS seems to be trending towards a more flake-centric model, it makes sense to include this de-facto dependency by default.
+
+> (From https://github.com/NixOS/nixpkgs/pull/325925#issuecomment-2218762603) Is this maybe about flakes requiring git? Than we could make this depended on settings.experimental containing flakes instead.
+
+We could, but what happens when they stop being an experimental feature?

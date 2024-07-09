@@ -1,44 +1,24 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aaaaxy: 1.5.139 -> 1.5.173
-Date: Tue, 09 Jul 2024 21:47:45 +0000
-Message-ID: <325944.patch.3c315d6e916e@nixpkgs.nixlore.dev>
-In-Reply-To: <325944@nixpkgs.nixlore.dev>
-References: <325944@nixpkgs.nixlore.dev>
+Subject: Re: Feedback wanted: Enable git by default
+Date: Tue, 09 Jul 2024 21:48:06 +0000
+Message-ID: <325924.c2218788532@nixpkgs.nixlore.dev>
+In-Reply-To: <325924@nixpkgs.nixlore.dev>
+References: <325924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325944/commits/3c315d6e916e56e2ef9a7c8152239d4b804eb8e8
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325924#issuecomment-2218788532
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/divVerent/aaaaxy/releases/tag/v1.5.173
----
- pkgs/by-name/aa/aaaaxy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Agree, gitMinimal seems better a bit above 100M:
+```
+/nix/store/miy96yw5s98h469yj9ycq3wsad4v5imi-git-minimal-2.45.2	 116.9M
+```
 
-diff --git a/pkgs/by-name/aa/aaaaxy/package.nix b/pkgs/by-name/aa/aaaaxy/package.nix
-index 4cbe5f393202..f3766dbc7d2b 100644
---- a/pkgs/by-name/aa/aaaaxy/package.nix
-+++ b/pkgs/by-name/aa/aaaaxy/package.nix
-@@ -20,17 +20,17 @@
- 
- buildGoModule rec {
-   pname = "aaaaxy";
--  version = "1.5.139";
-+  version = "1.5.173";
- 
-   src = fetchFromGitHub {
-     owner = "divVerent";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-j8BpLN0PhMqUQXhF1L7uEW2KLaVq5cfckXnWrkltCgM=";
-+    hash = "sha256-tCA4mmNbRCn48lN5U+x4mnHEsLbMf5jBDOU/jnRFkvE=";
-     fetchSubmodules = true;
-   };
- 
--  vendorHash = "sha256-a6nfGP6Lwjwr4wXXRUrCyV9+BCyHOSKczk5rjZdFnlA=";
-+  vendorHash = "sha256-4zQJUw0CQci/BPfo8V2LzuFc6MDQMXf06RCrqxg1G/c=";
- 
-   buildInputs = [
-     alsa-lib
+> Since NixOS seems to be trending towards a more flake-centric model, it makes sense to include this de-facto dependency by default.
+
+As much as I hope it's getting the new standard/stable (maybe I missed something recently) I don't see a reason that will change soonTM compared to the previous years? Esp. now as there is nix and lix which could take different directions
+
+I'm not per-se against it but I don't see the value in doing it now globally - maybe planning it for the next stable release?

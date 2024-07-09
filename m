@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dae: Fix fzero-call-used-regs build error
-Date: Tue, 09 Jul 2024 20:50:16 +0000
-Message-ID: <325702.merged.1720558216@nixpkgs.nixlore.dev>
-In-Reply-To: <325702@nixpkgs.nixlore.dev>
-References: <325702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffmpeg_4, ffmpeg_5: add patch for CVE-2023-51794
+Date: Tue, 09 Jul 2024 20:50:34 +0000
+Message-ID: <325662.r2167477583@nixpkgs.nixlore.dev>
+In-Reply-To: <325662@nixpkgs.nixlore.dev>
+References: <325662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325702
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325662#pullrequestreview-2167477583
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 788a0334bc2443075041b4db57000f96a424ffee.
+Approved.
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

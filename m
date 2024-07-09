@@ -1,34 +1,52 @@
 From: "jigglycrumb" <1476865+jigglycrumb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add jigglycrumb
-Date: Tue, 09 Jul 2024 18:46:47 +0000
-Message-ID: <325911.patch.b036cf99ad13@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rana: init at 0.5.4
+Date: Tue, 09 Jul 2024 18:46:48 +0000
+Message-ID: <325911.patch.0d6250a604ec@nixpkgs.nixlore.dev>
 In-Reply-To: <325911@nixpkgs.nixlore.dev>
 References: <325911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325911/commits/b036cf99ad13ba47c89760dbf4faf08a3e5ca946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325911/commits/0d6250a604ecbb0637c4d1d8e3b90a489af73899
 X-GitHub-Login: jigglycrumb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/ra/rana/package.nix | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 pkgs/by-name/ra/rana/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index fdf349202415..400bb1fffd53 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9396,6 +9396,11 @@
-     githubId = 1061229;
-     name = "Jiehong Ma";
-   };
-+  jigglycrumb = {
-+    github = "jigglycrumb";
-+    githubId = 1476865;
-+    name = "jigglycrumb";
+diff --git a/pkgs/by-name/ra/rana/package.nix b/pkgs/by-name/ra/rana/package.nix
+new file mode 100644
+index 000000000000..2fa2df8272b7
+--- /dev/null
++++ b/pkgs/by-name/ra/rana/package.nix
+@@ -0,0 +1,27 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "rana";
++  version = "0.5.4";
++
++  src = fetchFromGitHub {
++    owner = "grunch";
++    repo = "rana";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-NgbWRuwD+nfNbB6WRbDjUPJneysb85z5eqXmU31U6Mo=";
 +  };
-   jirkamarsik = {
-     email = "jiri.marsik89@gmail.com";
-     github = "jirkamarsik";
++
++  cargoHash = "sha256-FMJisCR1bomswFHjIIu/24ywvQn1pv/7QHiEmaBV4a8=";
++
++  meta = {
++    description = "Nostr public key mining tool";
++    homepage = "https://github.com/grunch/rana";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ jigglycrumb ];
++    mainProgram = "rana";
++  };
++}

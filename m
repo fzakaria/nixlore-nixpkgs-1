@@ -1,51 +1,71 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "John Chadwick" <john@jchw.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.pyexcel-ods, pythonPackages.pyexcel-xls: migrate to pynose, pep517 builder
-Date: Tue, 09 Jul 2024 12:16:48 +0000
-Message-ID: <325825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.pyexcel-xls: migrate to pynose, pep517 builder
+Date: Tue, 09 Jul 2024 12:16:49 +0000
+Message-ID: <325825.patch.f98470468578@nixpkgs.nixlore.dev>
+In-Reply-To: <325825@nixpkgs.nixlore.dev>
+References: <325825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325825/commits/f98470468578a72a6bb5e57655565ef89fb68a6e
 X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This should fix the build issues with pyexcel.
-
-Couldn't really find a whole lot to test here, but at least the checks do pass.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pyexcel-xls/default.nix        | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325825
-base-commit: 9984f09bb1b658a282dda02ff160cf8ae90c8c9d
+diff --git a/pkgs/development/python-modules/pyexcel-xls/default.nix b/pkgs/development/python-modules/pyexcel-xls/default.nix
+index 5ff87b2390eb..4e4b8319f37e 100644
+--- a/pkgs/development/python-modules/pyexcel-xls/default.nix
++++ b/pkgs/development/python-modules/pyexcel-xls/default.nix
+@@ -5,21 +5,24 @@
+   pyexcel-io,
+   xlrd,
+   xlwt,
+-  nose,
++  pynose,
+   pyexcel,
+   mock,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pyexcel-xls";
+   version = "0.7.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "5ec606ef8667aafbb0c3fbd8242a7c23bf175ee7c10b08f70799b84fb2db84cb";
+   };
+ 
++  build-system = [ setuptools ];
++
+   propagatedBuildInputs = [
+     pyexcel-io
+     xlrd
+@@ -27,7 +30,7 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
+-    nose
++    pynose
+     pyexcel
+     mock
+   ];
+@@ -36,7 +39,11 @@ buildPythonPackage rec {
+     substituteInPlace setup.py --replace "xlrd<2" "xlrd<3"
+   '';
+ 
+-  checkPhase = "nosetests --exclude test_issue_151";
++  checkPhase = ''
++    runHook preCheck
++    nosetests --exclude test_issue_151
++    runHook postCheck
++  '';
+ 
+   meta = {
+     description = "Wrapper library to read, manipulate and write data in xls using xlrd and xlwt";

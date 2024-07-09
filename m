@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: disable JS test suite on Darwin
-Date: Tue, 09 Jul 2024 18:08:46 +0000
-Message-ID: <325844.c2218345471@nixpkgs.nixlore.dev>
-In-Reply-To: <325844@nixpkgs.nixlore.dev>
-References: <325844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vaultwarden: 1.30.5 -> 1.31.0
+Date: Tue, 09 Jul 2024 18:11:04 +0000
+Message-ID: <325711.c2218349259@nixpkgs.nixlore.dev>
+In-Reply-To: <325711@nixpkgs.nixlore.dev>
+References: <325711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325844#issuecomment-2218345471
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325711#issuecomment-2218349259
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently it’s flaky on other platforms too, but going by Hydra it seems like it’s worse on macOS for whatever reason. Just wanted to scope the patch to the observed breakage (and avoid generating even more builds on `master`).
+> In my case the test succeeded on master but showed the same error you mentioned. The test was just faulty IMO
+
+The test succeeds on master for me too, but fails when I check out 1b8364eb8cfa.

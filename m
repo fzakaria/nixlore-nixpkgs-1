@@ -1,27 +1,27 @@
 From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] cctools: 973.0.1 -> 1010.6
-Date: Tue, 09 Jul 2024 01:08:36 +0000
-Message-ID: <307880.rc1669507888@nixpkgs.nixlore.dev>
-In-Reply-To: <307880.patch.3a545f673ecb@nixpkgs.nixlore.dev>
-References: <307880@nixpkgs.nixlore.dev> <307880.patch.3a545f673ecb@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jul 2024 01:32:56 +0000
+Message-ID: <307880.rc1669523428@nixpkgs.nixlore.dev>
+In-Reply-To: <307880.patch.cdf968c68d60@nixpkgs.nixlore.dev>
+References: <307880@nixpkgs.nixlore.dev> <307880.patch.cdf968c68d60@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307880#discussion_r1669507888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307880#discussion_r1669523428
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-source-releases/AvailabilityVersions/0001-Support-setting-an-upper-bound-on-versions.patch b/pkgs/os-specific/darwin/apple-source-releases/AvailabilityVersions/0001-Support-setting-an-upper-bound-on-versions.patch
-> @@ -0,0 +1,249 @@
+> diff --git a/pkgs/by-name/li/libtapi/package.nix b/pkgs/by-name/li/libtapi/package.nix
+> @@ -0,0 +1,178 @@
 > [...]
-> +@@ -104,12 +131,15 @@ class VersionSetDSL:
-> +                 self.availability_deprecation_define_name = optionals["availability_deprecation_define_name"]
-> +             if "version_define_name" in optionals:
-> +                 self.availability_define_prefix = f"__{optionals['version_define_name']}_"
-> +-        def add_version(self, version): return self.versions.append(version);
-> ++        def add_version(self, version, threshold):
-> ++            if version_older_or_equal(version, threshold):
-> ++                return self.versions.append(version);
+> +    (fetchFromGitHub {
+> +      name = "tapi-src";
+> +      owner = "apple-oss-distributions";
+> +      repo = "tapi";
+> +      rev = "tapi-${finalAttrs.version}";
+> +      hash = "sha256-YeaA2OeSY1fXYJHPJJ0TrVC1brspSvutBtPMPGX6Y1o=";
+> +    })
+> +    # Don’t pull down the entire repo when only a few projects are needed.
 
-is this missing a return when the expr in the if evaluates to false?
+this doesn't pull down the whole repo?

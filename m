@@ -1,24 +1,62 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feedback wanted: Enable git by default
-Date: Tue, 09 Jul 2024 21:48:06 +0000
-Message-ID: <325924.c2218788532@nixpkgs.nixlore.dev>
-In-Reply-To: <325924@nixpkgs.nixlore.dev>
-References: <325924@nixpkgs.nixlore.dev>
+Subject: Build failure: fava
+Date: Tue, 09 Jul 2024 21:49:04 +0000
+Message-ID: <325945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325924#issuecomment-2218788532
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325945
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agree, gitMinimal seems better a bit above 100M:
+### Steps To Reproduce
+
+Steps to reproduce the behavior:
+1. build fava
+
+### Build log
 ```
-/nix/store/miy96yw5s98h469yj9ycq3wsad4v5imi-git-minimal-2.45.2	 116.9M
+error: builder for '/nix/store/v7fvpx477mapij2p71pivvyh2bjblfml-fava-1.27.3.drv' failed with exit code 1;
+       last 10 log lines:
+       > adding 'fava-1.27.3.dist-info/top_level.txt'
+       > adding 'fava-1.27.3.dist-info/RECORD'
+       > removing build/bdist.linux-x86_64/wheel
+       > Successfully built fava-1.27.3-py3-none-any.whl
+       > Finished creating a wheel...
+       > Finished executing pypaBuildPhase
+       > Running phase: pythonRuntimeDepsCheckHook
+       > Executing pythonRuntimeDepsCheck
+       > Checking runtime dependencies for fava-1.27.3-py3-none-any.whl
+       >   - beancount<3,>=2.3.5 not satisfied by version 3.0.0
+       For full logs, run 'nix log /nix/store/v7fvpx477mapij2p71pivvyh2bjblfml-fava-1.27.3.drv'.
 ```
+### Additional context
 
-> Since NixOS seems to be trending towards a more flake-centric model, it makes sense to include this de-facto dependency by default.
+There is a newer upstream release tag but it seems to still require beancount 2.3.6
 
-As much as I hope it's getting the new standard/stable (maybe I missed something recently) I don't see a reason that will change soonTM compared to the previous years? Esp. now as there is nix and lix which could take different directions
+### Notify maintainers
 
-I'm not per-se against it but I don't see the value in doing it now globally - maybe planning it for the next stable release?
+@bhipple
+
+### Metadata
+
+NixOS Unstable via flakes.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.9.7, NixOS, 24.11 (Vicuna), 24.11.20240703.9f4128e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.4`
+ - nixpkgs: `/nix/store/dk2rpyb6ndvfbf19bkb2plcz5y3k8i5v-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/325945

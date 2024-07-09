@@ -1,19 +1,15 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightworks: 2023.2-146240 -> 2023.2-146752
-Date: Tue, 09 Jul 2024 07:22:00 +0000
-Message-ID: <325764.c2216798430@nixpkgs.nixlore.dev>
-In-Reply-To: <325764@nixpkgs.nixlore.dev>
-References: <325764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gajim: 1.9.0 -> 1.9.1, nbxmpp: 5.0.0 - > 5.0.1
+Date: Tue, 09 Jul 2024 07:22:48 +0000
+Message-ID: <325578.merged.1720509768@nixpkgs.nixlore.dev>
+In-Reply-To: <325578@nixpkgs.nixlore.dev>
+References: <325578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325764#issuecomment-2216798430
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325578
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325764` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- lightworks
+Merged into master as 3c54022a3522c83f1d05780aecded34422d29287.

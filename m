@@ -1,26 +1,15 @@
-From: "JerrySM64" <JerrySM64@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installation-cd-base: add git & rsync
-Date: Tue, 09 Jul 2024 23:16:41 +0000
-Message-ID: <325511.rc1671344124@nixpkgs.nixlore.dev>
-In-Reply-To: <325511.rc1671056862@nixpkgs.nixlore.dev>
-References: <325511@nixpkgs.nixlore.dev> <325511.rc1671056862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] libreoffice, hyphen: Load hyphen dicts in LibreOffice, modularize hyphen dicts, add german hyphen dict
+Date: Tue, 09 Jul 2024 23:20:18 +0000
+Message-ID: <325290.merged.1720567218@nixpkgs.nixlore.dev>
+In-Reply-To: <325290@nixpkgs.nixlore.dev>
+References: <325290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325511#discussion_r1671344124
-X-GitHub-Login: JerrySM64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325290
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/cd-dvd/installation-cd-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-base.nix
-> @@ -46,5 +46,11 @@ with lib;
->      done
->    '';
->  
-> +  environment.defaultPackages = with pkgs; [
-> +    # Include some version control tools.
-> +    git
-> +    rsync
-> +  ];
-
-Updated it.
+Merged into master as ddbd789fe566f13e8376f3f45421c95bfb3cc098.

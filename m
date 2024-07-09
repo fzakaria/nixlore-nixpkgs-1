@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_mesa_24.1.1_=E2=86=92_24.1.3?=
-Date: Tue, 09 Jul 2024 15:27:32 +0000
-Message-ID: <325129.closed.1720538852@nixpkgs.nixlore.dev>
-In-Reply-To: <325129@nixpkgs.nixlore.dev>
-References: <325129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treefmt2: 2.0.2 -> 2.0.3
+Date: Tue, 09 Jul 2024 15:30:01 +0000
+Message-ID: <325465.r2166673225@nixpkgs.nixlore.dev>
+In-Reply-To: <325465@nixpkgs.nixlore.dev>
+References: <325465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325129
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325465#pullrequestreview-2166673225
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

@@ -1,15 +1,19 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_`dbeaver-bin`_24.1.1_=E2=86=92_24.1.2?=
-Date: Tue, 09 Jul 2024 21:25:53 +0000
-Message-ID: <325705.closed.1720560353@nixpkgs.nixlore.dev>
-In-Reply-To: <325705@nixpkgs.nixlore.dev>
-References: <325705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: warn against zero-byte or missing shell completion files
+Date: Tue, 09 Jul 2024 21:26:12 +0000
+Message-ID: <325591.rc1671258804@nixpkgs.nixlore.dev>
+In-Reply-To: <325591.rc1669035959@nixpkgs.nixlore.dev>
+References: <325591@nixpkgs.nixlore.dev> <325591.rc1669035959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325705
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325591#discussion_r1671258804
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/doc/hooks/installShellFiles.section.md b/doc/hooks/installShellFiles.section.md
+> @@ -25,3 +25,17 @@ The `installShellCompletion` function takes one or more paths to shell completio
+>    '';
+
+Yeah, makes sense. Removed the duplicated code and moved the line about fifo/named fd closer to its actual example.

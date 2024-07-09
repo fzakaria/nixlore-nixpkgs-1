@@ -1,19 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "spk" <spk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oboete: 0.1.3 -> 0.1.4
-Date: Tue, 09 Jul 2024 13:33:00 +0000
-Message-ID: <325842.c2217759843@nixpkgs.nixlore.dev>
-In-Reply-To: <325842@nixpkgs.nixlore.dev>
-References: <325842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] platformsh: 5.0.13 -> 5.0.15
+Date: Tue, 09 Jul 2024 13:33:02 +0000
+Message-ID: <325818.r2166341069@nixpkgs.nixlore.dev>
+In-Reply-To: <325818@nixpkgs.nixlore.dev>
+References: <325818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325842#issuecomment-2217759843
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325818#pullrequestreview-2166341069
+X-GitHub-Login: spk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325842` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- oboete
+Reviewed-by: spk <spk@users.noreply.github.com>

@@ -1,21 +1,27 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: deprecate sha256 attribute in fetchers in favor of hash = "<SRI hash>"
-Date: Tue, 09 Jul 2024 17:40:27 +0000
-Message-ID: <325892.c2218302132@nixpkgs.nixlore.dev>
-In-Reply-To: <325892@nixpkgs.nixlore.dev>
-References: <325892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xh: 0.22.0 -> 0.22.2
+Date: Tue, 09 Jul 2024 17:41:53 +0000
+Message-ID: <325691.r2166990084@nixpkgs.nixlore.dev>
+In-Reply-To: <325691@nixpkgs.nixlore.dev>
+References: <325691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325892#issuecomment-2218302132
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325691#pullrequestreview-2166990084
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes, otherwise ofBorg will fail?
+Approved.
 
-I didn't know borgo fails on warnings. But anyway I meant, keeping the 0-rebuild treewide in a _separate PR_ would make it easier to avoid merge conflicts and mixing of logical changes.
+nixpkgs-review and OfBorg are happy, upstream changes look good too.
 
-> I'm adding one more grep like `grep -rl "fetchFromBitbucket" . | xargs grep -r 'sha256 = ' | while IFS= read -r line; do`
+https://github.com/ducaale/xh/compare/v0.22.0...v0.22.2
 
-Some packages have multiple fetcher or people doing some custom constructs in the same file, which is why I'll try to avoid grep in this way if possible.
+Result of `nixpkgs-review pr 325691` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- xh
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

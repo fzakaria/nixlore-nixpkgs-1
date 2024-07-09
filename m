@@ -1,71 +1,41 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] grass: pin to python 3.11
-Date: Tue, 09 Jul 2024 04:24:06 +0000
-Message-ID: <325731.patch.1e0e33c132db@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] qgis: pin to python 3.11
+Date: Tue, 09 Jul 2024 04:24:07 +0000
+Message-ID: <325731.patch.bf6402fcc365@nixpkgs.nixlore.dev>
 In-Reply-To: <325731@nixpkgs.nixlore.dev>
 References: <325731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325731/commits/1e0e33c132dbc1ddb852a3bcb6a6429087060321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325731/commits/bf6402fcc3657b814d9f9431449d134a59a4c7e2
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pin to Python 3.11 since wxpython is not yet compatible to Python 3.12.
-
-Co-authored-by: Ivan Mincik <ivan.mincik@gmail.com>
+Grass depends on Python 3.11 as wxwidgets doesn't support Python 3.12.
 ---
- pkgs/applications/gis/grass/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/applications/gis/qgis/unwrapped.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/gis/grass/default.nix b/pkgs/applications/gis/grass/default.nix
-index 4eb10a34d2e2..41d560a4ebd5 100644
---- a/pkgs/applications/gis/grass/default.nix
-+++ b/pkgs/applications/gis/grass/default.nix
-@@ -23,7 +23,7 @@
- , pkg-config
+diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
+index 3efce9160d05..dfee6b06b598 100644
+--- a/pkgs/applications/gis/qgis/unwrapped.nix
++++ b/pkgs/applications/gis/qgis/unwrapped.nix
+@@ -29,7 +29,7 @@
  , postgresql
  , proj
--, python3Packages
-+, python311Packages
- , readline
- , sqlite
- , wxGTK32
-@@ -31,6 +31,9 @@
- , zstd
+ , protobuf
+-, python3
++, python311
+ , qca-qt5
+ , qscintilla
+ , qt3d
+@@ -48,7 +48,7 @@
  }:
  
-+let
-+  pyPackages = python311Packages;
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "grass";
-   version = "8.3.2";
-@@ -53,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libmysqlclient # for `mysql_config`
-     netcdf # for `nc-config`
-     pkg-config
--  ] ++ (with python3Packages; [ python-dateutil numpy wxpython ]);
-+  ] ++ (with pyPackages; [ python-dateutil numpy wxpython ]);
- 
-   buildInputs = [
-     blas
-@@ -86,7 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   # Correct mysql_config query
-   postPatch = ''
--      substituteInPlace configure --replace "--libmysqld-libs" "--libs"
-+    substituteInPlace configure --replace "--libmysqld-libs" "--libs"
-   '';
- 
-   configureFlags = [
-@@ -127,7 +130,7 @@ stdenv.mkDerivation (finalAttrs: {
-   postInstall = ''
-     wrapProgram $out/bin/grass \
-     --set PYTHONPATH $PYTHONPATH \
--    --set GRASS_PYTHON ${python3Packages.python.interpreter} \
-+    --set GRASS_PYTHON ${pyPackages.python.interpreter} \
-     --suffix LD_LIBRARY_PATH ':' '${gdal}/lib'
-     ln -s $out/grass*/lib $out/lib
-     ln -s $out/grass*/include $out/include
+ let
+-  py = python3.override {
++  py = python311.override {
+     packageOverrides = self: super: {
+       pyqt5 = super.pyqt5.override {
+         withLocation = true;

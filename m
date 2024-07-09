@@ -1,15 +1,17 @@
-From: "9ary" <9ary@users.noreply.github.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zathuraPkgs: turn into scope, and other small cleanups
-Date: Tue, 09 Jul 2024 09:19:52 +0000
-Message-ID: <325226.c2217132474@nixpkgs.nixlore.dev>
-In-Reply-To: <325226@nixpkgs.nixlore.dev>
-References: <325226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nali: fix cross compilaton and shell completion generation
+Date: Tue, 09 Jul 2024 09:32:16 +0000
+Message-ID: <325406.r2165676009@nixpkgs.nixlore.dev>
+In-Reply-To: <325406@nixpkgs.nixlore.dev>
+References: <325406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325226#issuecomment-2217132474
-X-GitHub-Login: 9ary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325406#pullrequestreview-2165676009
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @globin, since the bot didn't pick it up.
+Approved.
+
+Reviewed-by: XYenon <XYenon@users.noreply.github.com>

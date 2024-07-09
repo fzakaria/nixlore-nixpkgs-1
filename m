@@ -1,27 +1,20 @@
-From: "ijaketak" <ijaketak@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-hglib: 2.6.2 -> 2.6.2-unstable-2024-06-17
-Date: Tue, 09 Jul 2024 23:15:32 +0000
-Message-ID: <325681.rc1671343414@nixpkgs.nixlore.dev>
-In-Reply-To: <325681.rc1670385251@nixpkgs.nixlore.dev>
-References: <325681@nixpkgs.nixlore.dev> <325681.rc1670385251@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] cfdyndns: 0.2.0 -> 0.2.1
+Date: Tue, 09 Jul 2024 23:15:37 +0000
+Message-ID: <325965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325681#discussion_r1671343414
-X-GitHub-Login: ijaketak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325965
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-hglib/default.nix b/pkgs/development/python-modules/python-hglib/default.nix
-> @@ -1,24 +1,28 @@
-> [...]
->    mercurial,
-> -  nose,
->  }:
->  
->  buildPythonPackage rec {
->    pname = "python-hglib";
-> -  version = "2.6.2";
-> +  version = "2.6.2+nixpkgs.1";
+Bot-based backport to `release-24.05`, triggered by a label in #323855.
 
-Applied your suggestion.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325965
+base-commit: 9bfcce95031db7914b976ff089e5da9ad34d641d

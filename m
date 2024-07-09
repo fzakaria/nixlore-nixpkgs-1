@@ -1,33 +1,27 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/git: Install git by default
-Date: Tue, 09 Jul 2024 19:44:22 +0000
-Message-ID: <325925.patch.edca36c84e15@nixpkgs.nixlore.dev>
-In-Reply-To: <325925@nixpkgs.nixlore.dev>
-References: <325925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.capstone: enable, add distutils patch
+Date: Tue, 09 Jul 2024 19:44:23 +0000
+Message-ID: <325882.rc1671099440@nixpkgs.nixlore.dev>
+In-Reply-To: <325882.patch.a01707e1a431@nixpkgs.nixlore.dev>
+References: <325882@nixpkgs.nixlore.dev> <325882.patch.a01707e1a431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325925/commits/edca36c84e1516037bc64ad502339224934a9812
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325882#discussion_r1671099440
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/git.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/capstone/default.nix b/pkgs/development/python-modules/capstone/default.nix
+> @@ -4,18 +4,23 @@
+> [...]
+> -  disabled = pythonAtLeast "3.12";
+>  
+>    src = capstone.src;
+> +  patches = [
+> +    # this patch will be included in the 5.0.2 release
+> +    (fetchpatch {
+> +      name = "drop-distutils-in-python-binding.patch";
+> +      url = "https://github.com/capstone-engine/capstone/commit/a67fa1fed374215734174353418b6a466d522726.patch";
 
-diff --git a/nixos/modules/programs/git.nix b/nixos/modules/programs/git.nix
-index e4f6ce937f04..02bbd32b5303 100644
---- a/nixos/modules/programs/git.nix
-+++ b/nixos/modules/programs/git.nix
-@@ -7,7 +7,9 @@ in
- {
-   options = {
-     programs.git = {
--      enable = lib.mkEnableOption "git, a distributed version control system";
-+      enable = lib.mkEnableOption "git, a distributed version control system" // {
-+        default = true;
-+      };
- 
-       package = lib.mkPackageOption pkgs "git" {
-         example = "gitFull";
+This commit isn't in an upstream branch - perhaps it was taken from a PR that got rebase-merged? I'm guessing the commit you want is https://github.com/capstone-engine/capstone/commit/d63211e3acb64fceb8b1c4a0d804b4b027f4ef71

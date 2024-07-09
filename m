@@ -1,50 +1,30 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/miniflux: vendor & use upstream systemd service
-Date: Tue, 09 Jul 2024 15:51:54 +0000
-Message-ID: <325037.c2218068789@nixpkgs.nixlore.dev>
-In-Reply-To: <325037@nixpkgs.nixlore.dev>
-References: <325037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ollama: smaller cuda plus minor simplifications
+Date: Tue, 09 Jul 2024 15:52:43 +0000
+Message-ID: <324659.rc1670774989@nixpkgs.nixlore.dev>
+In-Reply-To: <324659.rc1670596585@nixpkgs.nixlore.dev>
+References: <324659@nixpkgs.nixlore.dev> <324659.rc1670596585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325037#issuecomment-2218068789
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324659#discussion_r1670774989
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This regresses hardening of the systemd unit in quite a few places:
-> 
-> * Removes the `SystemCallFilter`, `UMask` and `RestrictAddressFamilies`
-> * Introduces `AmbientCapabilities=CAP_NET_BIND_SERVICE` and removes `CapabilityBoundingSet`
-> 
-> and downgrades our `systemd-analyze security` "exposure level" from 1.2 to 5.5 🫠
-> 
-> Details here: https://gist.github.com/mweinelt/479e7e2cf80eb5218eb55fbe1e17d8fa
+> diff --git a/nixos/tests/ollama.nix b/nixos/tests/ollama.nix
+> @@ -32,6 +32,7 @@ in
+>      };
+>  
+>      cuda = { ... }: {
+> +      nixpkgs.config.allowUnfree = true;
 
-sorry! i absolutely did not intend to give bad advice! when i looked at the upstream unit it was pretty good... i didn't go through in detail, though
+I don't understand why this is a problem. Can you explain in more detail how `lib.nixosSystem` would fail because a test vm enabled `allowUnfree`?
 
-> I'd suggest upstreaming our hardening to upstream
+> There is an assert in that module that fails in this case.
 
-given how excellent the upstream unit is i'm sure they will be happy to receive such a PR
+What assert in what module?
 
-> but overall I'm skeptical using vendor systemd units is a good idea
+Also, why pass `pkgs` to `lib.nixosSystem`? I don't see what the purpose of that is, or what that might accomplish.
 
-skepticism is fine, but when upstream provides quality units we shouldn't ignore them - we should embrace them --- and if someone decides there is room for improvement then work together with upstream
-
-> I would appreciate a change like #271605 instead.
-
-@mweinelt your stance seems like the right thing to do when upstream doesn't care about `systemd` units, security, or is generally uncooperative... but in the rare case that we find an upstream that aligns with our ideas i really suggest we don't ignore them and instead work together - can you see my point of view here?
-
----
-
-> If I understand correctly, we can override the service options provided by upstream .service file, so why not re-add the ones missing?
-
-exactly! this seems like a big win to me
-
-and i'm sorry this turned out to be way more laborious than what you signed up for here @NotAShelf :sweat: ...hopefully my input has at least familiarized yourself with an interesting set of options NixOS has!
-
----
-
-> But I would like a clear consensus on what is the better approach.
-
-@mweinelt what do you think about the proposal from @NotAShelf that i fully support?
+This line was added to allow ofborg to directly run ollama's nixos test (ie `@ofborg test ollama`) since it previously failed to evaluate it, complaining about the unfree cuda dependencies. Do you know any way to solve this problem without causing errors when passing `pkgs` to `lib.nixosSystem`?

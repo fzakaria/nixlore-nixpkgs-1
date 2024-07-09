@@ -1,53 +1,74 @@
-From: "mibmo" <mibmo@users.noreply.github.com>
+From: "mib" <mib@kanp.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/clamav: add package option
-Date: Tue, 09 Jul 2024 22:48:13 +0000
-Message-ID: <325957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/clamav: add package option
+Date: Tue, 09 Jul 2024 22:48:14 +0000
+Message-ID: <325957.patch.8eac96631066@nixpkgs.nixlore.dev>
+In-Reply-To: <325957@nixpkgs.nixlore.dev>
+References: <325957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325957/commits/8eac9663106626a20323e29cf8b10dc01f29c9a6
 X-GitHub-Login: mibmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add the option of changing the `clamav` package used, so that e.g. a version from a different release could be used when the default isn't building (my exact use-case).
-
-Super simple change but I did test on 3 different nixos servers.
-
-Do let me know if I'm missing something, this is my first nixos/module contribution! :)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](`https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests`) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/security/clamav.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325957
-base-commit: 12a3f8bb88c26d8845a8eda5eb28cf6aaba1e96c
+diff --git a/nixos/modules/services/security/clamav.nix b/nixos/modules/services/security/clamav.nix
+index b3598606d8be..a23c19f685d2 100644
+--- a/nixos/modules/services/security/clamav.nix
++++ b/nixos/modules/services/security/clamav.nix
+@@ -5,7 +5,6 @@ let
+   stateDir = "/var/lib/clamav";
+   clamavGroup = clamavUser;
+   cfg = config.services.clamav;
+-  pkg = pkgs.clamav;
+ 
+   toKeyValue = generators.toKeyValue {
+     mkKeyValue = generators.mkKeyValueDefault { } " ";
+@@ -27,6 +26,7 @@ in
+ 
+   options = {
+     services.clamav = {
++      package = mkPackageOption pkgs "clamav" { };
+       daemon = {
+         enable = mkEnableOption "ClamAV clamd daemon";
+ 
+@@ -125,7 +125,7 @@ in
+   };
+ 
+   config = mkIf (cfg.updater.enable || cfg.daemon.enable) {
+-    environment.systemPackages = [ pkg ];
++    environment.systemPackages = [ cfg.package ];
+ 
+     users.users.${clamavUser} = {
+       uid = config.ids.uids.clamav;
+@@ -172,7 +172,7 @@ in
+       restartTriggers = [ clamdConfigFile ];
+ 
+       serviceConfig = {
+-        ExecStart = "${pkg}/bin/clamd";
++        ExecStart = "${cfg.package}/bin/clamd";
+         ExecReload = "${pkgs.coreutils}/bin/kill -USR2 $MAINPID";
+         User = clamavUser;
+         Group = clamavGroup;
+@@ -201,7 +201,7 @@ in
+ 
+       serviceConfig = {
+         Type = "oneshot";
+-        ExecStart = "${pkg}/bin/freshclam";
++        ExecStart = "${cfg.package}/bin/freshclam";
+         SuccessExitStatus = "1"; # if databases are up to date
+         StateDirectory = "clamav";
+         User = clamavUser;
+@@ -274,7 +274,7 @@ in
+ 
+       serviceConfig = {
+         Type = "oneshot";
+-        ExecStart = "${pkg}/bin/clamdscan --multiscan --fdpass --infected --allmatch ${lib.concatStringsSep " " cfg.scanner.scanDirectories}";
++        ExecStart = "${cfg.package}/bin/clamdscan --multiscan --fdpass --infected --allmatch ${lib.concatStringsSep " " cfg.scanner.scanDirectories}";
+       };
+     };
+   };

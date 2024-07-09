@@ -1,57 +1,44 @@
-From: "wrmilling" <wrmilling@users.noreply.github.com>
+From: "Winston R. Milling" <Winston@Milli.ng>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] k3s: 1.30.1+k3s1 -> 1.30.2+k3s2
-Date: Tue, 09 Jul 2024 16:33:44 +0000
-Message-ID: <325894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] k3s: 1.30.1+k3s1 -> 1.30.2+k3s2
+Date: Tue, 09 Jul 2024 16:33:45 +0000
+Message-ID: <325894.patch.010313f8d833@nixpkgs.nixlore.dev>
+In-Reply-To: <325894@nixpkgs.nixlore.dev>
+References: <325894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325894/commits/010313f8d833369ad4266e1195c61bb53d8f3b37
 X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updating k3s (k3s_1_30) to 1.30.2+k3s2
-
-Changelog: https://github.com/k3s-io/k3s/releases/tag/v1.30.2%2Bk3s2
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- k3s
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Release: https://github.com/k3s-io/k3s/releases/tag/v1.30.2%2Bk3s1
 ---
+ .../networking/cluster/k3s/1_30/versions.nix         | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325894
-base-commit: feb2849fdeb70028c70d73b848214b00d324a497
+diff --git a/pkgs/applications/networking/cluster/k3s/1_30/versions.nix b/pkgs/applications/networking/cluster/k3s/1_30/versions.nix
+index 23a302187575..0db569674389 100644
+--- a/pkgs/applications/networking/cluster/k3s/1_30/versions.nix
++++ b/pkgs/applications/networking/cluster/k3s/1_30/versions.nix
+@@ -1,14 +1,14 @@
+ {
+-  k3sVersion = "1.30.1+k3s1";
+-  k3sCommit = "80978b5b9a97908c5520c5ee51984e544e168859";
+-  k3sRepoSha256 = "085dmq49iwvlxpj9c528nfrvd67snkgpm5drj8ahfjv1nkjp0yy1";
+-  k3sVendorHash = "sha256-XtTahFaWnuHzKDI/U4d/j4C4gRxH163MCGEEM4hu/WM=";
++  k3sVersion = "1.30.2+k3s2";
++  k3sCommit = "faeaf1b01b2a708a46cae2a67c1b4d381ee1ba6b";
++  k3sRepoSha256 = "0hy0f44hj5n5nscr0p52dbklvj2ki2vs7k0cgh1r8xlg4p6fn1b0";
++  k3sVendorHash = "sha256-Mj9Q3TgqZoJluG4/nyuw2WHnB3OJ+/mlV7duzWt1B1A=";
+   chartVersions = import ./chart-versions.nix;
+   k3sRootVersion = "0.13.0";
+   k3sRootSha256 = "1jq5f0lm08abx5ikarf92z56fvx4kjpy2nmzaazblb34lajw87vj";
+   k3sCNIVersion = "1.4.0-k3s2";
+   k3sCNISha256 = "17dg6jgjx18nrlyfmkv14dhzxsljz4774zgwz5dchxcf38bvarqa";
+-  containerdVersion = "1.7.15-k3s1";
+-  containerdSha256 = "18hlj4ixjk7wvamfd66xyc0cax2hs9s7yjvlx52afxdc73194y0f";
++  containerdVersion = "1.7.17-k3s1";
++  containerdSha256 = "1j61mbgx346ydvnjd8b07wf7nmvvplx28wi5jjdzi1k688r2hxpf";
+   criCtlVersion = "1.29.0-k3s1";
+ }

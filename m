@@ -1,65 +1,40 @@
 From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python311Packages.python-secp256k1-cardano: fix build
-Date: Tue, 09 Jul 2024 23:05:56 +0000
-Message-ID: <325963.patch.19d8a7800f9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python311Packages.tabcmd: use correct interpreter version
+Date: Tue, 09 Jul 2024 23:05:57 +0000
+Message-ID: <325963.patch.3c7638a736c7@nixpkgs.nixlore.dev>
 In-Reply-To: <325963@nixpkgs.nixlore.dev>
 References: <325963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325963/commits/19d8a7800f9b628b572d9276c52fe59e3b1d47e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325963/commits/3c7638a736c76dc2eb10752afe9f4de32b3d8020
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-secp256k1-cardano/default.nix        | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/tabcmd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-secp256k1-cardano/default.nix b/pkgs/development/python-modules/python-secp256k1-cardano/default.nix
-index 1328dc98ae35..ca14b00ea525 100644
---- a/pkgs/development/python-modules/python-secp256k1-cardano/default.nix
-+++ b/pkgs/development/python-modules/python-secp256k1-cardano/default.nix
-@@ -1,11 +1,14 @@
- {
-   lib,
-   fetchFromGitHub,
+diff --git a/pkgs/development/python-modules/tabcmd/default.nix b/pkgs/development/python-modules/tabcmd/default.nix
+index 7638e67378ae..6d38e8e3fe77 100644
+--- a/pkgs/development/python-modules/tabcmd/default.nix
++++ b/pkgs/development/python-modules/tabcmd/default.nix
+@@ -10,7 +10,7 @@
+   pyinstaller-versionfile,
+   pytest-order,
+   pytestCheckHook,
 -  python3,
-+  buildPythonPackage,
-   pkg-config,
-+  cffi,
-+  secp256k1,
-+  pytestCheckHook,
- }:
++  python,
+   pythonOlder,
+   requests,
+   setuptools,
+@@ -79,7 +79,7 @@ buildPythonPackage rec {
+     cp -r build/lib/tabcmd/__main__.py $out/bin/
  
--python3.pkgs.buildPythonPackage {
-+buildPythonPackage {
-   pname = "python-secp256k1-cardano";
-   version = "0.2.3";
+     # Create a 'tabcmd' script with python3 shebang
+-    echo "#!${python3}/bin/python3" > $out/bin/tabcmd
++    echo "#!${python.interpreter}" > $out/bin/tabcmd
  
-@@ -20,20 +23,20 @@ python3.pkgs.buildPythonPackage {
- 
-   nativeBuildInputs = [ pkg-config ];
- 
--  propagatedBuildInputs = with python3.pkgs; [
-+  propagatedBuildInputs = [
-     cffi
-     secp256k1
-   ];
- 
--  nativeCheckInputs = [ python3.pkgs.pytestCheckHook ];
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
-   # Tests expect .so files and are failing
-   doCheck = false;
- 
-   preConfigure = ''
--    cp -r ${python3.pkgs.secp256k1.src} libsecp256k1
--    export INCLUDE_DIR=${python3.pkgs.secp256k1}/include
--    export LIB_DIR=${python3.pkgs.secp256k1}/lib
-+    cp -r ${secp256k1.src} libsecp256k1
-+    export INCLUDE_DIR=${secp256k1}/include
-+    export LIB_DIR=${secp256k1}/lib
-   '';
- 
-   meta = {
+     # Append __main__.py contents
+     cat $out/bin/__main__.py >> $out/bin/tabcmd

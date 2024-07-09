@@ -1,19 +1,16 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "twitchy0" <twitchy0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nspawn: cgroupsv2 by default
-Date: Mon, 08 Jul 2024 22:49:00 +0000
-Message-ID: <321935.c2215478979@nixpkgs.nixlore.dev>
-In-Reply-To: <321935@nixpkgs.nixlore.dev>
-References: <321935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Nyxt bundled dependencies
+Date: Tue, 09 Jul 2024 02:00:14 +0000
+Message-ID: <321845.c2216206342@nixpkgs.nixlore.dev>
+In-Reply-To: <321845@nixpkgs.nixlore.dev>
+References: <321845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321935#issuecomment-2215478979
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321845#issuecomment-2216206342
+X-GitHub-Login: twitchy0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arianvp 
-
-> Can we run the activation script outside of the container before we invoke nspawn? Just like we do with systemd stage1/stage2?
-
-Well, the issue there is that the activation script creates the `/run/current-system` symlink, but I'm guessing `/run` is going to be mounted over with tmpfs when the container starts, clearing anything activation had put there.
+I'm able to execute remote commands on nyxt when building with these changes. The issue in master is suspected to be a bug in the underlying library alexandria. Nyxt avoids the bug by pinning their version of alexandria.
+https://github.com/atlas-engineer/nyxt/issues/3388

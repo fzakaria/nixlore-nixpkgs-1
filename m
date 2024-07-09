@@ -1,17 +1,37 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "emilioziniades" <emilioziniades@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pyexcel-ods, pythonPackages.pyexcel-xls: migrate to pynose, pep517 builder
-Date: Tue, 09 Jul 2024 12:19:09 +0000
-Message-ID: <325825.c2217501048@nixpkgs.nixlore.dev>
-In-Reply-To: <325825@nixpkgs.nixlore.dev>
-References: <325825@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: bitwarden-desktop-2024-6.4
+Date: Tue, 09 Jul 2024 12:19:46 +0000
+Message-ID: <325742.c2217503384@nixpkgs.nixlore.dev>
+In-Reply-To: <325742@nixpkgs.nixlore.dev>
+References: <325742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325825#issuecomment-2217501048
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325742#issuecomment-2217503384
+X-GitHub-Login: emilioziniades
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> yep, same error on my machine, as well as in [hydra](https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.bitwarden-desktop.x86_64-linux) I guess `_logHook` should be exported:
+> 
+> ```diff
+> diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
+> index aeced48e70f3..1e237c32aa63 100644
+> --- a/pkgs/by-name/bi/bitwarden-desktop/package.nix
+> +++ b/pkgs/by-name/bi/bitwarden-desktop/package.nix
+> @@ -139,7 +139,7 @@ in buildNpmPackage rec {
+>  
+>      pushd ${cargoRoot}
+>      export HOME=$(mktemp -d)
+> -    export -f cargoCheckHook runHook _eval _callImplicitHook
+> +    export -f cargoCheckHook runHook _eval _callImplicitHook _logHook
+>      export cargoCheckType=release
+>      dbus-run-session \
+>        --config-file=${dbus}/share/dbus-1/session.conf \
+> ```
 
-https://discourse.nixos.org/t/issue-building-nixos-due-to-sip-package/48702/6
+I tried this, but failed with a different error
+
+```
+/nix/store/d3dzfy4amjl826fb8j00qp1d9887h7hm-stdenv-linux/setup: line 1583: export: _logHook: not a function
+```

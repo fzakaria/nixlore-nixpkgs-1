@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.webob: fix build
-Date: Tue, 09 Jul 2024 23:33:57 +0000
-Message-ID: <325618.merged.1720568037@nixpkgs.nixlore.dev>
-In-Reply-To: <325618@nixpkgs.nixlore.dev>
-References: <325618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] python312Packages.nose: fix, use pep517 builder
+Date: Tue, 09 Jul 2024 23:44:21 +0000
+Message-ID: <325935.c2219018629@nixpkgs.nixlore.dev>
+In-Reply-To: <325935@nixpkgs.nixlore.dev>
+References: <325935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325935#issuecomment-2219018629
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 15d0cc50a31d136ba212c332ed5a2802db1ec9d3.
+We can assume the published patches to be derivative works of nose, and as such they would have to be published under (L)GPL. I think we can continue with this assumption.

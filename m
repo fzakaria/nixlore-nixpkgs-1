@@ -1,54 +1,103 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/vaultwarden: assert valid backupDir path
-Date: Tue, 09 Jul 2024 14:21:13 +0000
-Message-ID: <325861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/vaultwarden: assert valid backupDir path
+Date: Tue, 09 Jul 2024 14:21:14 +0000
+Message-ID: <325861.patch.1d5188b3b452@nixpkgs.nixlore.dev>
+In-Reply-To: <325861@nixpkgs.nixlore.dev>
+References: <325861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325861/commits/1d5188b3b4521bffef875fb185003602923cb815
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Since `stateVersion` 24.11 the data path of vaultwarden was changed to `/var/lib/vaultwarden` which breaks the backup test.
-This PR adds an assertion to prevent this issue and fixes the backup test.
-
-Introduced by https://github.com/NixOS/nixpkgs/pull/318933
-
-See https://github.com/NixOS/nixpkgs/pull/325711#pullrequestreview-2165441208
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
+ .../services/security/vaultwarden/default.nix | 20 +++++++++++++------
+ nixos/tests/vaultwarden.nix                   | 12 +++++------
+ 2 files changed, 20 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325861
-base-commit: b64e7d22665dc9ffa079fc6a52282509fa657618
+diff --git a/nixos/modules/services/security/vaultwarden/default.nix b/nixos/modules/services/security/vaultwarden/default.nix
+index 41f7de5d80fa..d95a19a5fac7 100644
+--- a/nixos/modules/services/security/vaultwarden/default.nix
++++ b/nixos/modules/services/security/vaultwarden/default.nix
+@@ -7,6 +7,8 @@ let
+ 
+   StateDirectory = if lib.versionOlder config.system.stateVersion "24.11" then "bitwarden_rs" else "vaultwarden";
+ 
++  dataDir = "/var/lib/${StateDirectory}";
++
+   # Convert name from camel case (e.g. disable2FARemember) to upper case snake case (e.g. DISABLE_2FA_REMEMBER).
+   nameToEnvVar = name:
+     let
+@@ -25,7 +27,7 @@ let
+       configEnv = lib.concatMapAttrs (name: value: lib.optionalAttrs (value != null) {
+         ${nameToEnvVar name} = if lib.isBool value then lib.boolToString value else toString value;
+       }) cfg.config;
+-    in { DATA_FOLDER = "/var/lib/${StateDirectory}"; } // lib.optionalAttrs (!(configEnv ? WEB_VAULT_ENABLED) || configEnv.WEB_VAULT_ENABLED == "true") {
++    in { DATA_FOLDER = dataDir; } // lib.optionalAttrs (!(configEnv ? WEB_VAULT_ENABLED) || configEnv.WEB_VAULT_ENABLED == "true") {
+       WEB_VAULT_FOLDER = "${cfg.webVaultPackage}/share/vaultwarden/vault";
+     } // configEnv;
+ 
+@@ -160,10 +162,16 @@ in {
+   };
+ 
+   config = lib.mkIf cfg.enable {
+-    assertions = [ {
+-      assertion = cfg.backupDir != null -> cfg.dbBackend == "sqlite";
+-      message = "Backups for database backends other than sqlite will need customization";
+-    } ];
++    assertions = [
++      {
++        assertion = cfg.backupDir != null -> cfg.dbBackend == "sqlite";
++        message = "Backups for database backends other than sqlite will need customization";
++      }
++      {
++        assertion = !(lib.hasPrefix dataDir cfg.backupDir);
++        message = "Backup directory can not be in ${dataDir}";
++      }
++    ];
+ 
+     users.users.vaultwarden = {
+       inherit group;
+@@ -224,7 +232,7 @@ in {
+     systemd.services.backup-vaultwarden = lib.mkIf (cfg.backupDir != null) {
+       description = "Backup vaultwarden";
+       environment = {
+-        DATA_FOLDER = "/var/lib/${StateDirectory}";
++        DATA_FOLDER = dataDir;
+         BACKUP_FOLDER = cfg.backupDir;
+       };
+       path = with pkgs; [ sqlite ];
+diff --git a/nixos/tests/vaultwarden.nix b/nixos/tests/vaultwarden.nix
+index a011afee6017..aa646ef85c9f 100644
+--- a/nixos/tests/vaultwarden.nix
++++ b/nixos/tests/vaultwarden.nix
+@@ -122,7 +122,7 @@ let
+           };
+ 
+           sqlite = {
+-            services.vaultwarden.backupDir = "/var/lib/vaultwarden/backups";
++            services.vaultwarden.backupDir = "/srv/backups/vaultwarden";
+ 
+             environment.systemPackages = [ pkgs.sqlite ];
+           };
+@@ -205,12 +205,12 @@ builtins.mapAttrs (k: v: makeVaultwardenTest k v) {
+           server.start_job("backup-vaultwarden.service")
+ 
+       with subtest("Check that backup exists"):
+-          server.succeed('[ -d "/var/lib/vaultwarden/backups" ]')
+-          server.succeed('[ -f "/var/lib/vaultwarden/backups/db.sqlite3" ]')
+-          server.succeed('[ -d "/var/lib/vaultwarden/backups/attachments" ]')
+-          server.succeed('[ -f "/var/lib/vaultwarden/backups/rsa_key.pem" ]')
++          server.succeed('[ -d "/srv/backups/vaultwarden" ]')
++          server.succeed('[ -f "/srv/backups/vaultwarden/db.sqlite3" ]')
++          server.succeed('[ -d "/srv/backups/vaultwarden/attachments" ]')
++          server.succeed('[ -f "/srv/backups/vaultwarden/rsa_key.pem" ]')
+           # Ensure only the db backed up with the backup command exists and not the other db files.
+-          server.succeed('[ ! -f "/var/lib/vaultwarden/backups/db.sqlite3-shm" ]')
++          server.succeed('[ ! -f "/srv/backups/vaultwarden/db.sqlite3-shm" ]')
+     '';
+   };
+ }

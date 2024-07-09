@@ -1,15 +1,29 @@
 From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] podman: drop slirp4netns which has been replaced by passt
-Date: Tue, 09 Jul 2024 22:12:36 +0000
-Message-ID: <313670.c2218819139@nixpkgs.nixlore.dev>
-In-Reply-To: <313670@nixpkgs.nixlore.dev>
-References: <313670@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jul 2024 22:14:15 +0000
+Message-ID: <313670.rc1671301793@nixpkgs.nixlore.dev>
+In-Reply-To: <313670.patch.56e8106538ca@nixpkgs.nixlore.dev>
+References: <313670@nixpkgs.nixlore.dev> <313670.patch.56e8106538ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313670#issuecomment-2218819139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313670#discussion_r1671301793
 X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 you agree?
+> diff --git a/nixos/modules/virtualisation/podman/default.nix b/nixos/modules/virtualisation/podman/default.nix
+> @@ -5,12 +5,16 @@ let
+> [...]
+> -  podmanPackage = (pkgs.podman.override {
+> +  podmanPackage = pkgs.podman.override {
+>      extraPackages = cfg.extraPackages
+>        # setuid shadow
+>        ++ [ "/run/wrappers" ]
+>        ++ lib.optional (config.boot.supportedFilesystems.zfs or false) config.boot.zfs.package;
+> -  });
+> +    extraRuntimes = [ pkgs.runc ]
+
+```suggestion
+    extraRuntimes = [ pkgs.runc ]
+```

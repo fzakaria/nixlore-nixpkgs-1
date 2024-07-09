@@ -1,57 +1,24 @@
-From: "John Chadwick" <john@jchw.io>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hplip: fix
-Date: Tue, 09 Jul 2024 00:31:57 +0000
-Message-ID: <325682.patch.fc8576c06299@nixpkgs.nixlore.dev>
-In-Reply-To: <325682@nixpkgs.nixlore.dev>
-References: <325682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/macos-builder.nix: Explain why and how to keep it stateless
+Date: Tue, 09 Jul 2024 00:33:30 +0000
+Message-ID: <325674.c2215772388@nixpkgs.nixlore.dev>
+In-Reply-To: <325674@nixpkgs.nixlore.dev>
+References: <325674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325682/commits/fc8576c06299d613a8b79ff86d264fb5698a0237
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325674#issuecomment-2215772388
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/drivers/hplip/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+That's a solution [I mentioned](https://github.com/NixOS/nixpkgs/pull/309025#issuecomment-2215442447) in the PR I ran into the error, but it doesn't clarify *why* this particular profile must not depend on `stateVersion`.
 
-diff --git a/pkgs/misc/drivers/hplip/default.nix b/pkgs/misc/drivers/hplip/default.nix
-index ad98f3fa768f..7da63bcd5eb4 100644
---- a/pkgs/misc/drivers/hplip/default.nix
-+++ b/pkgs/misc/drivers/hplip/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchurl, substituteAll
- , pkg-config, autoreconfHook
--, cups, zlib, libjpeg, libusb1, python3Packages, sane-backends
-+, cups, zlib, libjpeg, libusb1, python311Packages, sane-backends
- , dbus, file, ghostscript, usbutils
- , net-snmp, openssl, perl, nettools, avahi
- , bash, util-linux
-@@ -49,7 +49,7 @@ in
- assert withPlugin -> builtins.elem hplipArch pluginArches
-   || throw "HPLIP plugin not supported on ${stdenv.hostPlatform.system}";
- 
--python3Packages.buildPythonApplication {
-+python311Packages.buildPythonApplication {
-   inherit pname version src;
-   format = "other";
- 
-@@ -76,7 +76,7 @@ python3Packages.buildPythonApplication {
-     autoreconfHook
-   ] ++ lib.optional withQt5 qt5.wrapQtAppsHook;
- 
--  pythonPath = with python3Packages; [
-+  pythonPath = with python311Packages; [
-     dbus
-     pillow
-     pygobject3
-@@ -272,7 +272,7 @@ python3Packages.buildPythonApplication {
- 
-   # There are some binaries there, which reference gcc-unwrapped otherwise.
-   stripDebugList = [
--    "share/hplip" "lib/cups/backend" "lib/cups/filter" python3Packages.python.sitePackages "lib/sane"
-+    "share/hplip" "lib/cups/backend" "lib/cups/filter" python311Packages.python.sitePackages "lib/sane"
-   ];
- 
-   meta = with lib; {
+As I mentioned there, I see 2 issues with just shoving a higher-priority “default” into `macos-builder`
+1. this creates a second place where a (slightly different) default value is defined; worse, that “new” default is not exposed in the documentation or in search.nixos.org, so users might have more trouble finding where it comes from
+2. this still creates more of a barrier to depending on `stateVersion` (at least for modules which are enabled by default or in that profile)
+
+Plus, this seems like a worse option as well for you, and everyone else maintaining that profile:
+if means in every such case, cruft gets added to the profile, and over time it will become unclear what's actual related to the profile vs. what's there to work around `stateVersion` being ⊥
+
+PS: to be clear, if there's an overriding reason why `macos-builder` *cannot* be dependant on `stateVersion`, then I guess we have no choice other than doing this... but it would still be better to document *why*

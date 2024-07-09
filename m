@@ -1,17 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add electron-chromedriver
-Date: Mon, 08 Jul 2024 09:01:22 +0000
-Message-ID: <309387.r2162664912@nixpkgs.nixlore.dev>
-In-Reply-To: <309387@nixpkgs.nixlore.dev>
-References: <309387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] dotnet: fix aot compilation
+Date: Tue, 09 Jul 2024 13:57:20 +0000
+Message-ID: <309409.merged.1720533440@nixpkgs.nixlore.dev>
+In-Reply-To: <309409@nixpkgs.nixlore.dev>
+References: <309409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309387#pullrequestreview-2162664912
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309409
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for keeping this PR updated and sorry that I did not find the energy to review it sooner. :(
-
-If you don't mind, I would like to push another commit to extend the functionality of electron's `update.py` script to support updating `electron-chromedriver` as well.
+Merged into master as 363fc3ca89b2987f1b20dd902ab2c1d654a4d260.

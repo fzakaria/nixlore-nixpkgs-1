@@ -1,15 +1,23 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] googleearth-pro: 7.3.4.8248 -> 7.3.6.9796
-Date: Tue, 09 Jul 2024 22:04:31 +0000
-Message-ID: <323544.merged.1720562671@nixpkgs.nixlore.dev>
-In-Reply-To: <323544@nixpkgs.nixlore.dev>
-References: <323544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [Backport release-24.05] keycloak: 24.0.5 -> 25.0.6
+Date: Tue, 09 Jul 2024 23:14:38 +0000
+Message-ID: <323480.rc1671342800@nixpkgs.nixlore.dev>
+In-Reply-To: <323480.rc1671004886@nixpkgs.nixlore.dev>
+References: <323480@nixpkgs.nixlore.dev> <323480.rc1671004886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323544
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323480#discussion_r1671342800
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6154ebbd10d92135695b9f9a37a52fa661fa27df.
+> diff --git a/pkgs/servers/keycloak/default.nix b/pkgs/servers/keycloak/default.nix
+> @@ -7,7 +7,7 @@
+>  , callPackage
+>  , confFile ? null
+>  , plugins ? [ ]
+> -, extraFeatures ? [ ]
+> +, extraFeatures ? [ "hostname:v1" ]
+
+This fails even earlier, at the build time.

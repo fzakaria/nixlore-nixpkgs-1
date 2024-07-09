@@ -1,19 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-desktop: export _logHook for sub-shell
-Date: Tue, 09 Jul 2024 13:32:53 +0000
-Message-ID: <325840.c2217759578@nixpkgs.nixlore.dev>
-In-Reply-To: <325840@nixpkgs.nixlore.dev>
-References: <325840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oboete: 0.1.3 -> 0.1.4
+Date: Tue, 09 Jul 2024 13:33:00 +0000
+Message-ID: <325842.c2217759843@nixpkgs.nixlore.dev>
+In-Reply-To: <325842@nixpkgs.nixlore.dev>
+References: <325842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325840#issuecomment-2217759578
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325842#issuecomment-2217759843
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325840` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 325842` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- bitwarden-desktop
+- oboete

@@ -1,29 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vaultwarden: 1.30.5 -> 1.31.0
-Date: Tue, 09 Jul 2024 08:19:51 +0000
-Message-ID: <325711.rc1669978411@nixpkgs.nixlore.dev>
-In-Reply-To: <325711.patch.4d8ce0754f49@nixpkgs.nixlore.dev>
-References: <325711@nixpkgs.nixlore.dev> <325711.patch.4d8ce0754f49@nixpkgs.nixlore.dev>
+Subject: Re: Build failure with nose python 3.12
+Date: Tue, 09 Jul 2024 08:25:31 +0000
+Message-ID: <325657.c2216926816@nixpkgs.nixlore.dev>
+In-Reply-To: <325657@nixpkgs.nixlore.dev>
+References: <325657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325711#discussion_r1669978411
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325657#issuecomment-2216926816
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/vaultwarden/default.nix b/pkgs/tools/security/vaultwarden/default.nix
-> @@ -9,16 +9,16 @@ in
-> [...]
->  rustPlatform.buildRustPackage rec {
->    pname = "vaultwarden";
-> -  version = "1.30.5";
-> +  version = "1.31.0";
->  
->    src = fetchFromGitHub {
->      owner = "dani-garcia";
->      repo = pname;
-
-```suggestion
-    repo = "vaultwarden";
-```
+`1766c845a88dd9d4f303b8c1f639e9f2ac2aa4a2` seems to be the latest working commit (one before https://github.com/NixOS/nixpkgs/commit/737b5cd4f2f0113727312a12b4dfceee877a88c3)

@@ -1,56 +1,78 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] mysql80: 8.0.36 -> 8.0.37
-Date: Tue, 09 Jul 2024 11:17:49 +0000
-Message-ID: <325812.patch.e41d35a14452@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] nixos/smartd: add systembus-notify notifications
+Date: Tue, 09 Jul 2024 11:17:50 +0000
+Message-ID: <325812.patch.bff4a7e9d04b@nixpkgs.nixlore.dev>
 In-Reply-To: <325812@nixpkgs.nixlore.dev>
 References: <325812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325812/commits/e41d35a14452939ebc1dddec28726e8ef5b27477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325812/commits/bff4a7e9d04b03739f3fa26995fcfeaa4f092799
 X-GitHub-Login: trsteel88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-https://dev.mysql.com/doc/relnotes/mysql/8.0/en/news-8-0-37.html
-
-Fixes:
-* CVE-2024-21047
-* CVE-2024-21069
-* CVE-2024-21060
-* CVE-2024-21087
-* CVE-2024-20998
-* CVE-2024-21009
-* CVE-2024-21054
-* CVE-2024-21062
-* CVE-2024-21102
-* CVE-2024-21096
-* CVE-2024-21008
-* CVE-2024-21013
-* CVE-2024-21000
-
-https://www.oracle.com/security-alerts/cpuapr2024.html#AppendixMSQL
-(cherry picked from commit 9b648599eaff67fd4d7045e22fa85f7656777eff)
+(cherry picked from commit 20a73ab51d8652b7c5c2ea3683baf981d94e501d)
 ---
- pkgs/servers/sql/mysql/8.0.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/monitoring/smartd.nix | 27 ++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
-diff --git a/pkgs/servers/sql/mysql/8.0.x.nix b/pkgs/servers/sql/mysql/8.0.x.nix
-index 521e748198a3..2d784ce7450a 100644
---- a/pkgs/servers/sql/mysql/8.0.x.nix
-+++ b/pkgs/servers/sql/mysql/8.0.x.nix
-@@ -5,11 +5,11 @@
+diff --git a/nixos/modules/services/monitoring/smartd.nix b/nixos/modules/services/monitoring/smartd.nix
+index 2c05eaad25ac..6fd3b5707ab6 100644
+--- a/nixos/modules/services/monitoring/smartd.nix
++++ b/nixos/modules/services/monitoring/smartd.nix
+@@ -10,6 +10,7 @@ let
+   opt = options.services.smartd;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mysql";
--  version = "8.0.36";
-+  version = "8.0.37";
+   nm = cfg.notifications.mail;
++  ns = cfg.notifications.systembus-notify;
+   nw = cfg.notifications.wall;
+   nx = cfg.notifications.x11;
  
-   src = fetchurl {
-     url = "https://dev.mysql.com/get/Downloads/MySQL-${lib.versions.majorMinor finalAttrs.version}/mysql-${finalAttrs.version}.tar.gz";
--    hash = "sha256-9PJwa5WKinOA72yVjdlyMHvb7qRR76/DQuTEbim36d0=";
-+    hash = "sha256-4GOgkazZ7EC7BfLATfZPiZan5OJuiDu2UChJ1fa0pho=";
+@@ -28,6 +29,12 @@ let
+       ${pkgs.smartmontools}/sbin/smartctl -a -d "$SMARTD_DEVICETYPE" "$SMARTD_DEVICE"
+       } | ${nm.mailer} -i "${nm.recipient}"
+     ''}
++    ${optionalString ns.enable ''
++      ${pkgs.dbus}/bin/dbus-send --system \
++        / net.nuetzlich.SystemNotifications.Notify \
++        "string:Problem detected with disk: $SMARTD_DEVICESTRING" \
++        "string:Warning message from smartd is: $SMARTD_MESSAGE"
++    ''}
+     ${optionalString nw.enable ''
+       {
+       ${pkgs.coreutils}/bin/cat << EOF
+@@ -159,6 +166,24 @@ in
+           };
+         };
+ 
++        systembus-notify = {
++          enable = mkOption {
++            default = false;
++            type = types.bool;
++            description = ''
++              Whenever to send systembus-notify notifications.
++
++              WARNING: enabling this option (while convenient) should *not* be done on a
++              machine where you do not trust the other users as it allows any other
++              local user to DoS your session by spamming notifications.
++
++              To actually see the notifications in your GUI session, you need to have
++              `systembus-notify` running as your user, which this
++              option handles by enabling {option}`services.systembus-notify`.
++            '';
++          };
++        };
++
+         wall = {
+           enable = mkOption {
+             default = true;
+@@ -247,6 +272,8 @@ in
+       serviceConfig.ExecStart = "${pkgs.smartmontools}/sbin/smartd ${lib.concatStringsSep " " cfg.extraOptions} --no-fork --configfile=${smartdConf}";
+     };
+ 
++    services.systembus-notify.enable = mkDefault ns.enable;
++
    };
  
-   nativeBuildInputs = [ bison cmake pkg-config ]
+ }

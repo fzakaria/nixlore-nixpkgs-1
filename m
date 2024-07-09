@@ -1,31 +1,29 @@
 From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] authelia: 4.37.5 -> 4.38.9
-Date: Tue, 09 Jul 2024 12:04:02 +0000
-Message-ID: <299309.rc1670403057@nixpkgs.nixlore.dev>
-In-Reply-To: <299309.rc1659037690@nixpkgs.nixlore.dev>
-References: <299309@nixpkgs.nixlore.dev> <299309.rc1659037690@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jul 2024 12:04:36 +0000
+Message-ID: <299309.rc1670403937@nixpkgs.nixlore.dev>
+In-Reply-To: <299309.patch.4f81a570b282@nixpkgs.nixlore.dev>
+References: <299309@nixpkgs.nixlore.dev> <299309.patch.4f81a570b282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299309#discussion_r1670403057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299309#discussion_r1670403937
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/security/authelia.nix b/nixos/modules/services/security/authelia.nix
-> @@ -156,18 +155,12 @@ let
-> [...]
+> @@ -8,7 +8,6 @@ let
+>    cfg = config.services.authelia;
 >  
->              server = {
-> -              host = mkOption {
-> +              address = mkOption {
->                  type = types.str;
-> -                default = "localhost";
-> -                example = "0.0.0.0";
-> +                default = "tcp://:9091/";
+>    format = pkgs.formats.yaml { };
+> -  configFile = format.generate "config.yml" cfg.settings;
+>  
+>    autheliaOpts = with lib; { name, ... }: {
 
-Hm, yeah, I think the infinite recursion comes from `builtins.elemAt` and/or `builtins.attrValues` being eager.
+```suggestion
+  autheliaOpts = with lib; { name, config, ... }: {
+```
+This `config` will be scoped to per-instance, because `autheliaOpts` is passed to `types.submodule`.
 
-Also it seems like that snippet would set the default for each authelia instance, based on the setting of the (arbitrary) first one. I don't think, that's what we want to be doing.
-
-Try taking a `config` argument in the function for `autheliaOpts`, see comment below.
+That way, it should be possible to do warnings per affected instance.

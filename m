@@ -1,21 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.cupy: 13.0->13.2, patch to find libcudart-static
-Date: Tue, 09 Jul 2024 21:50:13 +0000
-Message-ID: <324672.rc1671280755@nixpkgs.nixlore.dev>
-In-Reply-To: <324672.rc1670934326@nixpkgs.nixlore.dev>
-References: <324672@nixpkgs.nixlore.dev> <324672.rc1670934326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Set home directory parent tree permissions to 0755
+Date: Tue, 09 Jul 2024 21:54:08 +0000
+Message-ID: <324618.c2218796449@nixpkgs.nixlore.dev>
+In-Reply-To: <324618@nixpkgs.nixlore.dev>
+References: <324618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324672#discussion_r1671280755
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324618#issuecomment-2218796449
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cupy/default.nix b/pkgs/development/python-modules/cupy/default.nix
-> @@ -77,7 +89,6 @@ buildPythonPackage rec {
->  
->    NVCC = "${lib.getExe cudaPackages.cuda_nvcc}"; # FIXME: splicing/buildPackages
->    CUDA_PATH = "${cudatoolkit-joined}";
-
-Note that with the .static outputs the closure size will be _huge_ because symlinkJoin forces references to unused outputs
+As far as I understand, if `/home/` exists already and has good permissions, nothing is done, so the option won't provide e.g. rollbacks anyway (and then its benefits over `chmod` are reduced)

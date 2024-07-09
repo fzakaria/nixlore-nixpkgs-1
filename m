@@ -1,19 +1,15 @@
-From: "appsforartists" <appsforartists@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handheld-daemon: 2.7.2 -> 3.1.1
-Date: Tue, 09 Jul 2024 15:09:07 +0000
-Message-ID: <325805.r2166608213@nixpkgs.nixlore.dev>
-In-Reply-To: <325805@nixpkgs.nixlore.dev>
-References: <325805@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nose-1.3.7 not supported for interpreter python3.12
+Date: Tue, 09 Jul 2024 15:09:10 +0000
+Message-ID: <325754.c2217979915@nixpkgs.nixlore.dev>
+In-Reply-To: <325754@nixpkgs.nixlore.dev>
+References: <325754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325805#pullrequestreview-2166608213
-X-GitHub-Login: appsforartists
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325754#issuecomment-2217979915
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.  Wanna write a release note entry?
-
-Reviewed-by: appsforartists <appsforartists@users.noreply.github.com>
+@sjau You didn't state which package, that uses nose, fails to build. Nose won't become compatible with Python 3.12.

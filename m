@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Remove .envrc
-Date: Tue, 09 Jul 2024 13:07:09 +0000
-Message-ID: <325793.r2166274253@nixpkgs.nixlore.dev>
-In-Reply-To: <325793@nixpkgs.nixlore.dev>
-References: <325793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] nixos/deconz: treat SIGTERM exit status as success
+Date: Tue, 09 Jul 2024 13:08:08 +0000
+Message-ID: <325835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325793#pullrequestreview-2166274253
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325835
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same as https://github.com/NixOS/nixfmt/pull/178.
+Bot-based backport to `release-24.05`, triggered by a label in #325286.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325835
+base-commit: 8dae8d6f532e2011b9bd68bd27fde3fa20ac7e7b

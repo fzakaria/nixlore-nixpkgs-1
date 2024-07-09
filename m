@@ -1,34 +1,15 @@
-From: "mroi" <mroi@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcode-wrapper: allow xcodebuild to fail in version check
-Date: Tue, 09 Jul 2024 07:40:20 +0000
-Message-ID: <322641.c2216836959@nixpkgs.nixlore.dev>
-In-Reply-To: <322641@nixpkgs.nixlore.dev>
-References: <322641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux: enable CONFIG_SND_HDA_CODEC_CS8409
+Date: Tue, 09 Jul 2024 08:55:02 +0000
+Message-ID: <322968.merged.1720515302@nixpkgs.nixlore.dev>
+In-Reply-To: <322968@nixpkgs.nixlore.dev>
+References: <322968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322641#issuecomment-2216836959
-X-GitHub-Login: mroi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322968
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the script. With the Xcode beta, I can even demonstrate it’s racy:
-```
-Michael@carpo:~/Desktop > cat test.sh 
-#!/usr/bin/env bash
-set -ee
-set -o pipefail
-xcodebuild -version | head -n1
-
-Michael@carpo:~/Desktop > ./test.sh 
-Xcode 16.0
-
-Michael@carpo:~/Desktop > echo $?
-0
-
-Michael@carpo:~/Desktop > ./test.sh 
-Xcode 16.0
-
-Michael@carpo:~/Desktop > echo $?
-141
-```
+Merged into staging as 5952c36d59d5048f6257bc3e1a9679e83e2a8a95.

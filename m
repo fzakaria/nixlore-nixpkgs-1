@@ -1,19 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver-bin: 24.1.1 -> 24.1.2
-Date: Tue, 09 Jul 2024 05:53:49 +0000
-Message-ID: <325718.r2165109134@nixpkgs.nixlore.dev>
-In-Reply-To: <325718@nixpkgs.nixlore.dev>
-References: <325718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: remove Enzime
+Date: Tue, 09 Jul 2024 06:00:59 +0000
+Message-ID: <325738.merged.1720504859@nixpkgs.nixlore.dev>
+In-Reply-To: <325738@nixpkgs.nixlore.dev>
+References: <325738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325718#pullrequestreview-2165109134
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325738
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, I'm glad I could help you!
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Merged into master as 5fbd57aebc90fbf0172e842ac23ab06d5308eb41.

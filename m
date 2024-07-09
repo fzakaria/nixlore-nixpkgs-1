@@ -1,24 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.xlib: don't use nose
-Date: Tue, 09 Jul 2024 19:38:55 +0000
-Message-ID: <325872.c2218504908@nixpkgs.nixlore.dev>
-In-Reply-To: <325872@nixpkgs.nixlore.dev>
-References: <325872@nixpkgs.nixlore.dev>
+Subject: Re: Open WebUI: Web Search use Google PSE causes core dump
+Date: Tue, 09 Jul 2024 19:39:03 +0000
+Message-ID: <325673.c2218505316@nixpkgs.nixlore.dev>
+In-Reply-To: <325673@nixpkgs.nixlore.dev>
+References: <325673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325872#issuecomment-2218504908
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325673#issuecomment-2218505316
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+Can you please run `coredumpctl` and do `coredumpctl info` on the relevant pid?, then paste the dump here?
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-325872-to-release-24.05 origin/release-24.05
-cd .worktree/backport-325872-to-release-24.05
-git switch --create backport-325872-to-release-24.05
-git cherry-pick -x 6c82ba40136f0191f53a31d69def74c4a3b0a8ce 78f943535f499c87972213eb44943c915a5b31fe
-```
+Look at the commands I run in here https://github.com/OpenMathLib/OpenBLAS/issues/4766#issuecomment-2196506212 and try to do the same?

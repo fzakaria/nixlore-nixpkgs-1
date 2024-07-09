@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keymapp: 1.2.1 -> 1.3.0
-Date: Tue, 09 Jul 2024 21:56:26 +0000
-Message-ID: <325903.merged.1720562186@nixpkgs.nixlore.dev>
-In-Reply-To: <325903@nixpkgs.nixlore.dev>
-References: <325903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atop: 2.8.1 -> 2.10.0
+Date: Tue, 09 Jul 2024 21:57:53 +0000
+Message-ID: <325704.rc1671288584@nixpkgs.nixlore.dev>
+In-Reply-To: <325704.patch.c200802d6589@nixpkgs.nixlore.dev>
+References: <325704@nixpkgs.nixlore.dev> <325704.patch.c200802d6589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325903
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325704#discussion_r1671288584
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2be45fc181d208d8967316782027d713a2a94817.
+> diff --git a/pkgs/os-specific/linux/atop/atop.service.patch b/pkgs/os-specific/linux/atop/atop.service.patch
+> @@ -1,10 +1,17 @@
+> [...]
+> - Environment=LOGPATH=/var/log/atop
+> +@@ -8,10 +8,11 @@ Environment="LOGOPTS="
+> + Environment="LOGINTERVAL=600"
+> + Environment="LOGGENERATIONS=28"
+> + Environment="LOGPATH=/var/log/atop"
+>  -EnvironmentFile=/etc/default/atop
+>  +EnvironmentFile=-/etc/default/atop
+> + ExecStartPre=/bin/sh -c 'test -d "${LOGPATH}" || mkdir -p "${LOGPATH}"'
+
+Doesn't `mkdir -p` silently succeed if the target exists already (so no need to test)? Line 14 in this patch suggests that the same directory is being ensured already.

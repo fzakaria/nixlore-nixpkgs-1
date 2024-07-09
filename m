@@ -1,53 +1,59 @@
-From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
+From: "~noodlez1232" <contact@nathanielbarragan.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kicad: fix
-Date: Tue, 09 Jul 2024 22:32:18 +0000
-Message-ID: <325954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kicad: fix
+Date: Tue, 09 Jul 2024 22:32:19 +0000
+Message-ID: <325954.patch.3392a08c3317@nixpkgs.nixlore.dev>
+In-Reply-To: <325954@nixpkgs.nixlore.dev>
+References: <325954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325954/commits/3392a08c3317c2e7bcd16bae8c5e38f546418404
 X-GitHub-Login: Noodlez1232
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+wxWidgets requires Python 3.11, which kicad relies on. The safest bet
+here is to pin it to 3.11 until a new release of wxWidgets happens, in
+which case we can probably move back to 3.12.
 
-wxWidgets requires Python 3.11, which kicad relies on. The safest bet here is to pin it to 3.11 until a new release of wxWidgets happens, in which case we can probably move back to 3.12.
-
-This commit also contains some misc cleanup to make it easier to change the python version used.
-
-Fixes #325952
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This commit also contains some misc cleanup to make it easier to change
+the python version used.
 ---
+ pkgs/applications/science/electronics/kicad/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325954
-base-commit: 6befe6d3c462aff83db7c0a4d9350affbbd33a4b
+diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
+index 4dd8fa743121..feb91b7fb96a 100644
+--- a/pkgs/applications/science/electronics/kicad/default.nix
++++ b/pkgs/applications/science/electronics/kicad/default.nix
+@@ -25,7 +25,7 @@
+ , withNgspice ? !stdenv.isDarwin
+ , libngspice
+ , withScripting ? true
+-, python3
++, python311
+ , addons ? [ ]
+ , debug ? false
+ , sanitizeAddress ? false
+@@ -122,10 +122,10 @@ let
+     else versionsImport.${baseName}.libVersion.version;
+ 
+   wxGTK = wxGTK32;
+-  python = python3;
++  python = python311;
+   wxPython = python.pkgs.wxpython;
+   addonPath = "addon.zip";
+-  addonsDrvs = map (pkg: pkg.override { inherit addonPath python3; }) addons;
++  addonsDrvs = map (pkg: pkg.override { inherit addonPath python; }) addons;
+ 
+   addonsJoined =
+     runCommand "addonsJoined"
+@@ -157,7 +157,7 @@ stdenv.mkDerivation rec {
+ 
+   # Common libraries, referenced during runtime, via the wrapper.
+   passthru.libraries = callPackages ./libraries.nix { inherit libSrc; };
+-  passthru.callPackage = newScope { inherit addonPath python3; };
++  passthru.callPackage = newScope { inherit addonPath python; };
+   base = callPackage ./base.nix {
+     inherit stable testing baseName;
+     inherit kicadSrc kicadVersion;

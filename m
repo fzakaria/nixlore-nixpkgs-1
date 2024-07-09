@@ -1,56 +1,51 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] defaultCrateOverrides: add extraLinkFlags to zlib
-Date: Tue, 09 Jul 2024 15:22:54 +0000
-Message-ID: <325876.patch.9e3825de8dbe@nixpkgs.nixlore.dev>
-In-Reply-To: <325876@nixpkgs.nixlore.dev>
-References: <325876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] azure-cli: 2.61.0 -> 2.62.0
+Date: Tue, 09 Jul 2024 15:23:25 +0000
+Message-ID: <325772.c2218010709@nixpkgs.nixlore.dev>
+In-Reply-To: <325772@nixpkgs.nixlore.dev>
+References: <325772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325876/commits/9e3825de8dbe84ae96c09000bc73ea1b82e7529b
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325772#issuecomment-2218010709
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These libraries need zlib, and otherwise cause a linker error when
-linking the final crate of a tauri/wry project.
----
- pkgs/build-support/rust/default-crate-overrides.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Thanks for the upgrade. I have an interest in this package.  But I don't fully understand it.
 
-diff --git a/pkgs/build-support/rust/default-crate-overrides.nix b/pkgs/build-support/rust/default-crate-overrides.nix
-index f974ff3adc33..1aebfe60a8d2 100644
---- a/pkgs/build-support/rust/default-crate-overrides.nix
-+++ b/pkgs/build-support/rust/default-crate-overrides.nix
-@@ -62,6 +62,7 @@ in
-   cairo-sys-rs = attrs: {
-     nativeBuildInputs = [ pkg-config ];
-     buildInputs = [ cairo ];
-+    extraLinkFlags = [ "-L${zlib.out}/lib" ];
-   };
- 
-   capnp-rpc = attrs: {
-@@ -134,6 +135,7 @@ in
-   glib-sys = attrs: {
-     nativeBuildInputs = [ pkg-config ];
-     buildInputs = [ glib ];
-+    extraLinkFlags = [ "-L${zlib.out}/lib" ];
-   };
- 
-   gobject-sys = attrs: {
-@@ -328,6 +330,7 @@ in
-   soup3-sys = attrs: {
-     nativeBuildInputs = [ pkg-config ];
-     buildInputs = [ libsoup_3 ];
-+    extraLinkFlags = [ "-L${zlib.out}/lib" ];
-   };
- 
-   thrussh-libsodium = attrs: {
-@@ -342,6 +345,7 @@ in
-   webkit2gtk-sys = attrs: {
-     nativeBuildInputs = [ pkg-config ];
-     buildInputs = [ webkitgtk_4_1 ];
-+    extraLinkFlags = [ "-L${zlib.out}/lib" ];
-   };
- 
-   xcb = attrs: {
+I wonder why dependencies are locked in such way. I have looked into these dependencies and many of them are outdated and nixpkgs has a newer version of it. Albeit with small differences in requirements (which should be corrected still).
+If some dependencies are commented, it builds, but then I don't know if something has broken.
+
+The list of locked dependencies I found to be unnecessary are:
+
+- azure-keyvault-keys
+- azure-mgmt-applicationinsights
+- azure-mgmt-batch
+- azure-mgmt-botservice
+- azure-mgmt-compute
+- azure-mgmt-core
+- azure-mgmt-datalake-store
+- azure-mgmt-dns
+- azure-mgmt-eventhub
+- azure-mgmt-extendedlocation
+- azure-mgmt-iotcentral
+- azure-mgmt-maps
+- azure-mgmt-monitor
+- azure-mgmt-netapp
+- azure-mgmt-policyinsights
+- azure-mgmt-privatedns
+- azure-mgmt-recoveryservicesbackup
+- azure-mgmt-redis
+- azure-mgmt-search
+- azure-mgmt-security
+- azure-mgmt-servicefabric
+- azure-mgmt-servicelinker
+- azure-mgmt-storage
+- azure-mgmt-trafficmanager
+- azure-storage-common
+- azure-synapse-accesscontrol
+- azure-synapse-spark
+
+But then, I wonder, if this locked for the sake of being locked?
+If not, I believe these pins should be removed. And any error in dependency (like missing package) should be corrected.

@@ -1,34 +1,18 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doc: lib.composeExtensions reference to overlays
-Date: Tue, 09 Jul 2024 06:22:06 +0000
-Message-ID: <325479.c2216681838@nixpkgs.nixlore.dev>
-In-Reply-To: <325479@nixpkgs.nixlore.dev>
-References: <325479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] pollymc-unwrapped: init at 8.0
+Date: Tue, 09 Jul 2024 06:41:11 +0000
+Message-ID: <325495.c2216707175@nixpkgs.nixlore.dev>
+In-Reply-To: <325495@nixpkgs.nixlore.dev>
+References: <325495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325479#issuecomment-2216681838
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325495#issuecomment-2216707175
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I also realized that understanding overlays is pretty much impossible on their own without also understanding fix ( and later extends). 
+Not sure if it's a good idea to risk DMCA abuse against nixpkgs, you could just override prismlauncher with relevant patches if you really need this.
+Upstream also seems inactive, stuck on 8.0 while Prism is on 8.4 already.
 
-I just had this idea of a learning path when explaining the concept:
-(Initially it is not necessary to understand `extends`, which makes it easier to understand)
-
-Imagine to use overlays like this. (Which is much simpler to understand before bringing in `extends`)
-
-`fix (flip extensions { /*Initial Prev Set*/ } )`
-
-If your initial doesn't  depend on `final:`
-
-Otherwise we could write 
-
-`fix (final: extensions final { /*Initial Prev Set*/ } )`
-
-Which is equivalent to
-
-`lib.fix ( lib.extends extensions original  );`
-where 
-`original = final: { /*Initial*/ }`
+\+ this package is literally a "crack" for Minecraft, Prism already allows you to launch offline mode on a different username if you have bought the game

@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Refactor postPatch in handheld-daemon and hidapi
-Date: Tue, 09 Jul 2024 14:17:18 +0000
-Message-ID: <309530.c2217863194@nixpkgs.nixlore.dev>
-In-Reply-To: <309530@nixpkgs.nixlore.dev>
-References: <309530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcsclite: 2.1.0 -> 2.2.3
+Date: Tue, 09 Jul 2024 20:23:35 +0000
+Message-ID: <309256.merged.1720556615@nixpkgs.nixlore.dev>
+In-Reply-To: <309256@nixpkgs.nixlore.dev>
+References: <309256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309530#issuecomment-2217863194
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309256
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@toast003 can you rebase this PR?
+Merged into staging as 19e54db25745327a860b54833058aeb9bd9fa655.

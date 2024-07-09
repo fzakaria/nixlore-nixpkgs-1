@@ -1,15 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 550.90.07 -> 550.100
-Date: Tue, 09 Jul 2024 20:45:53 +0000
-Message-ID: <325881.merged.1720557953@nixpkgs.nixlore.dev>
-In-Reply-To: <325881@nixpkgs.nixlore.dev>
-References: <325881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] grass: pin to python 3.11
+Date: Tue, 09 Jul 2024 20:46:19 +0000
+Message-ID: <325731.rc1671217986@nixpkgs.nixlore.dev>
+In-Reply-To: <325731.patch.5bdcce69a625@nixpkgs.nixlore.dev>
+References: <325731@nixpkgs.nixlore.dev> <325731.patch.5bdcce69a625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325881
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325731#discussion_r1671217986
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 818274d2e16a49944f1143994bd543853a26a57b.
+> diff --git a/pkgs/applications/gis/qgis/unwrapped-ltr.nix b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
+> @@ -29,7 +29,7 @@
+>  , postgresql
+>  , proj
+>  , protobuf
+> -, python3
+> +, python311
+
+I am not really sure if we need to pin python in QGIS. [QGIS is building successfully](https://hydra.nixos.org/job/nixpkgs/trunk/qgis.x86_64-linux/all) even without this PR on Hydra.

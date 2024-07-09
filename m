@@ -1,15 +1,27 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Open WebUI: Web Search use Google PSE causes core dump
-Date: Tue, 09 Jul 2024 06:13:50 +0000
-Message-ID: <325673.c2216664175@nixpkgs.nixlore.dev>
-In-Reply-To: <325673@nixpkgs.nixlore.dev>
-References: <325673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php.packages.phpspy: Add dependency needed for tracing & install flamegraph helper
+Date: Tue, 09 Jul 2024 06:14:35 +0000
+Message-ID: <325755.rc1669797581@nixpkgs.nixlore.dev>
+In-Reply-To: <325755.patch.7f5a1170d009@nixpkgs.nixlore.dev>
+References: <325755@nixpkgs.nixlore.dev> <325755.patch.7f5a1170d009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325673#issuecomment-2216664175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325755#discussion_r1669797581
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's weird... can you copy the dump in here?
+> diff --git a/pkgs/development/php-packages/phpspy/default.nix b/pkgs/development/php-packages/phpspy/default.nix
+> @@ -19,19 +22,31 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    env.USE_ZEND = 1;
+>  
+>    installPhase = ''
+>      runHook preInstall
+>  
+>      mkdir -p $out/bin
+> -    cp phpspy $out/bin
+> +    cp phpspy stackcollapse-phpspy.pl $out/bin
+
+Shouldn't we use `install` instead?

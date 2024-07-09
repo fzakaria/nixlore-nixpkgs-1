@@ -1,17 +1,15 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feedback wanted: Enable git by default
-Date: Tue, 09 Jul 2024 21:54:24 +0000
-Message-ID: <325924.c2218796832@nixpkgs.nixlore.dev>
-In-Reply-To: <325924@nixpkgs.nixlore.dev>
-References: <325924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keymapp: 1.2.1 -> 1.3.0
+Date: Tue, 09 Jul 2024 21:56:26 +0000
+Message-ID: <325903.merged.1720562186@nixpkgs.nixlore.dev>
+In-Reply-To: <325903@nixpkgs.nixlore.dev>
+References: <325903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325924#issuecomment-2218796832
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325903
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I haven't heard of lix. Mind sharing a link?
-
-Sure :) https://lix.systems/about/
+Merged into master as 2be45fc181d208d8967316782027d713a2a94817.

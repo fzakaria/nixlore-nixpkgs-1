@@ -1,275 +1,49 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] flexget: migrate to by-name
-Date: Tue, 09 Jul 2024 21:11:46 +0000
-Message-ID: <325938.patch.9d0712a7b350@nixpkgs.nixlore.dev>
-In-Reply-To: <325938@nixpkgs.nixlore.dev>
-References: <325938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.trimesh: 4.4.1 -> 4.4.2
+Date: Tue, 09 Jul 2024 21:12:03 +0000
+Message-ID: <325939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325938/commits/9d0712a7b35004493452ca95a4e5581c4a2bfc9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325939
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/flexget/default.nix            | 114 ------------------
- pkgs/by-name/fl/flexget/package.nix           | 114 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 -
- 3 files changed, 114 insertions(+), 116 deletions(-)
- delete mode 100644 pkgs/applications/networking/flexget/default.nix
- create mode 100644 pkgs/by-name/fl/flexget/package.nix
+Changelog: https://github.com/mikedh/trimesh/releases/tag/4.4.2
 
-diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-deleted file mode 100644
-index 26ea275144a7..000000000000
---- a/pkgs/applications/networking/flexget/default.nix
-+++ /dev/null
-@@ -1,114 +0,0 @@
--{ lib
--, python3
--, python311
--, fetchFromGitHub
--}:
--
--let
--  python = if (builtins.tryEval python3.pkgs.nose.outPath).success
--    then python3
--    else python311;
--in
--
--python.pkgs.buildPythonApplication rec {
--  pname = "flexget";
--  version = "3.11.41";
--  pyproject = true;
--
--  # Fetch from GitHub in order to use `requirements.in`
--  src = fetchFromGitHub {
--    owner = "Flexget";
--    repo = "Flexget";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-ZSqkD53fdDnKulVPgM9NWXVFXDR0sZ94mRyV1iKS87o=";
--  };
--
--  postPatch = ''
--    # remove dependency constraints but keep environment constraints
--    sed 's/[~<>=][^;]*//' -i requirements.txt
--  '';
--
--  build-system = with python.pkgs; [
--    setuptools
--    wheel
--  ];
--
--  dependencies = with python.pkgs; [
--    # See https://github.com/Flexget/Flexget/blob/master/pyproject.toml
--    apscheduler
--    beautifulsoup4
--    colorama
--    feedparser
--    guessit
--    html5lib
--    jinja2
--    jsonschema
--    loguru
--    psutil
--    pynzb
--    pyrss2gen
--    python-dateutil
--    pyyaml
--    rebulk
--    requests
--    rich
--    rpyc
--    sqlalchemy
--
--    # WebUI requirements
--    cherrypy
--    flask-compress
--    flask-cors
--    flask-login
--    flask-restx
--    flask
--    packaging
--    pyparsing
--    werkzeug
--    zxcvbn
--    pendulum
--
--    # Plugins requirements
--    transmission-rpc
--    qbittorrent-api
--    deluge-client
--    cloudscraper
--    python-telegram-bot
--  ];
--
--  pythonImportsCheck = [
--    "flexget"
--    "flexget.api.core.authentication"
--    "flexget.api.core.database"
--    "flexget.api.core.plugins"
--    "flexget.api.core.schema"
--    "flexget.api.core.server"
--    "flexget.api.core.tasks"
--    "flexget.api.core.user"
--    "flexget.components.thetvdb.api"
--    "flexget.components.tmdb.api"
--    "flexget.components.trakt.api"
--    "flexget.components.tvmaze.api"
--    "flexget.plugins.clients.aria2"
--    "flexget.plugins.clients.deluge"
--    "flexget.plugins.clients.nzbget"
--    "flexget.plugins.clients.pyload"
--    "flexget.plugins.clients.qbittorrent"
--    "flexget.plugins.clients.rtorrent"
--    "flexget.plugins.clients.transmission"
--    "flexget.plugins.services.kodi_library"
--    "flexget.plugins.services.myepisodes"
--    "flexget.plugins.services.pogcal_acquired"
--  ];
--
--  # ~400 failures
--  doCheck = false;
--
--  meta = with lib; {
--    homepage = "https://flexget.com/";
--    changelog = "https://github.com/Flexget/Flexget/releases/tag/v${version}";
--    description = "Multipurpose automation tool for all of your media";
--    license = licenses.mit;
--    maintainers = with maintainers; [ pbsds ];
--  };
--}
-diff --git a/pkgs/by-name/fl/flexget/package.nix b/pkgs/by-name/fl/flexget/package.nix
-new file mode 100644
-index 000000000000..26ea275144a7
---- /dev/null
-+++ b/pkgs/by-name/fl/flexget/package.nix
-@@ -0,0 +1,114 @@
-+{ lib
-+, python3
-+, python311
-+, fetchFromGitHub
-+}:
-+
-+let
-+  python = if (builtins.tryEval python3.pkgs.nose.outPath).success
-+    then python3
-+    else python311;
-+in
-+
-+python.pkgs.buildPythonApplication rec {
-+  pname = "flexget";
-+  version = "3.11.41";
-+  pyproject = true;
-+
-+  # Fetch from GitHub in order to use `requirements.in`
-+  src = fetchFromGitHub {
-+    owner = "Flexget";
-+    repo = "Flexget";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-ZSqkD53fdDnKulVPgM9NWXVFXDR0sZ94mRyV1iKS87o=";
-+  };
-+
-+  postPatch = ''
-+    # remove dependency constraints but keep environment constraints
-+    sed 's/[~<>=][^;]*//' -i requirements.txt
-+  '';
-+
-+  build-system = with python.pkgs; [
-+    setuptools
-+    wheel
-+  ];
-+
-+  dependencies = with python.pkgs; [
-+    # See https://github.com/Flexget/Flexget/blob/master/pyproject.toml
-+    apscheduler
-+    beautifulsoup4
-+    colorama
-+    feedparser
-+    guessit
-+    html5lib
-+    jinja2
-+    jsonschema
-+    loguru
-+    psutil
-+    pynzb
-+    pyrss2gen
-+    python-dateutil
-+    pyyaml
-+    rebulk
-+    requests
-+    rich
-+    rpyc
-+    sqlalchemy
-+
-+    # WebUI requirements
-+    cherrypy
-+    flask-compress
-+    flask-cors
-+    flask-login
-+    flask-restx
-+    flask
-+    packaging
-+    pyparsing
-+    werkzeug
-+    zxcvbn
-+    pendulum
-+
-+    # Plugins requirements
-+    transmission-rpc
-+    qbittorrent-api
-+    deluge-client
-+    cloudscraper
-+    python-telegram-bot
-+  ];
-+
-+  pythonImportsCheck = [
-+    "flexget"
-+    "flexget.api.core.authentication"
-+    "flexget.api.core.database"
-+    "flexget.api.core.plugins"
-+    "flexget.api.core.schema"
-+    "flexget.api.core.server"
-+    "flexget.api.core.tasks"
-+    "flexget.api.core.user"
-+    "flexget.components.thetvdb.api"
-+    "flexget.components.tmdb.api"
-+    "flexget.components.trakt.api"
-+    "flexget.components.tvmaze.api"
-+    "flexget.plugins.clients.aria2"
-+    "flexget.plugins.clients.deluge"
-+    "flexget.plugins.clients.nzbget"
-+    "flexget.plugins.clients.pyload"
-+    "flexget.plugins.clients.qbittorrent"
-+    "flexget.plugins.clients.rtorrent"
-+    "flexget.plugins.clients.transmission"
-+    "flexget.plugins.services.kodi_library"
-+    "flexget.plugins.services.myepisodes"
-+    "flexget.plugins.services.pogcal_acquired"
-+  ];
-+
-+  # ~400 failures
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    homepage = "https://flexget.com/";
-+    changelog = "https://github.com/Flexget/Flexget/releases/tag/v${version}";
-+    description = "Multipurpose automation tool for all of your media";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ pbsds ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f6876296c4f9..0d2695e0d2bf 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30306,8 +30306,6 @@ with pkgs;
- 
-   flamp = callPackage ../applications/radio/flamp { };
- 
--  flexget = callPackage ../applications/networking/flexget { };
--
-   fldigi = callPackage ../applications/radio/fldigi {
-     hamlib = hamlib_4;
-   };
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325939
+base-commit: 625598b06e34ed9fc22e98f9dfd92f70cd4e949b

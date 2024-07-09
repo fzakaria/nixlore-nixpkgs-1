@@ -1,33 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.05] nixos/ollama: make overrides compatible with unstable package
-Date: Tue, 09 Jul 2024 13:54:26 +0000
-Message-ID: <325791.rc1670575774@nixpkgs.nixlore.dev>
-In-Reply-To: <325791.rc1670489638@nixpkgs.nixlore.dev>
-References: <325791@nixpkgs.nixlore.dev> <325791.rc1670489638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wcurl: init at 2024.07.10
+Date: Tue, 09 Jul 2024 13:55:32 +0000
+Message-ID: <325779.rc1670578008@nixpkgs.nixlore.dev>
+In-Reply-To: <325779.rc1670521010@nixpkgs.nixlore.dev>
+References: <325779@nixpkgs.nixlore.dev> <325779.rc1670521010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325791#discussion_r1670575774
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325779#discussion_r1670578008
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
-> @@ -3,12 +3,19 @@ let
+> diff --git a/pkgs/by-name/wc/wcurl/package.nix b/pkgs/by-name/wc/wcurl/package.nix
+> @@ -0,0 +1,42 @@
 > [...]
->      };
->    };
-> +  unstableOverrides = {
-> +    inherit (cfg) acceleration;
-> +  };
+> +  nativeBuildInputs = [ makeWrapper ];
 > +
-> +  ollamaPackage = cfg.package.override (prev:
-> +    if prev ? linuxPackages then stableOverrides else unstableOverrides);
+> +  dontBuild = true;
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    install -D wcurl $out/bin/wcurl
 
-> So did you not realize that prev ? linuxPackages was referring to the previous package arguments? If so, it seems the solution is to change the name to make it more obvious.
-
-No, in the current version that is quite clear
-
-> I found it documented [here](https://ryantm.github.io/nixpkgs/using/overrides/), which seems to imply that it's intended to be used as such.
-
-👍🏻
+As far as I can tell, 755 is the default for `install`, but whether I specify it or not, the file ends up as r-xr-xr-x, so something must be removing the write bit. So I've changed it to use -t, but have left off the permissions for now, as there are plenty of examples that leave this off.

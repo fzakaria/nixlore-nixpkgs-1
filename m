@@ -1,15 +1,25 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "chuangzhu" <chuangzhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.cpython: pin to python 3.11
-Date: Tue, 09 Jul 2024 20:35:26 +0000
-Message-ID: <325499.merged.1720557326@nixpkgs.nixlore.dev>
-In-Reply-To: <325499@nixpkgs.nixlore.dev>
-References: <325499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tuba: add webp support with webp-pixbuf-loader
+Date: Tue, 09 Jul 2024 21:07:24 +0000
+Message-ID: <325365.r2167501982@nixpkgs.nixlore.dev>
+In-Reply-To: <325365@nixpkgs.nixlore.dev>
+References: <325365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325499
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325365#pullrequestreview-2167501982
+X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as cc1feff09f04710685ee800f60aa27fc0d8cfd40.
+Approved.
+
+Confirmed it works, thanks!
+
+Result of `nixpkgs-review pr 325365` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- tuba
+
+Reviewed-by: chuangzhu <chuangzhu@users.noreply.github.com>

@@ -1,29 +1,27 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] python312Packages.nose: fix, use pep517 builder
-Date: Tue, 09 Jul 2024 21:19:15 +0000
-Message-ID: <325935.rc1671252829@nixpkgs.nixlore.dev>
-In-Reply-To: <325935.rc1671241260@nixpkgs.nixlore.dev>
-References: <325935@nixpkgs.nixlore.dev> <325935.rc1671241260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/qgroundcontrol: init module
+Date: Tue, 09 Jul 2024 21:21:06 +0000
+Message-ID: <325880.rc1671254424@nixpkgs.nixlore.dev>
+In-Reply-To: <325880.rc1671185252@nixpkgs.nixlore.dev>
+References: <325880@nixpkgs.nixlore.dev> <325880.rc1671185252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325935#discussion_r1671252829
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325880#discussion_r1671254424
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nose/default.nix b/pkgs/development/python-modules/nose/default.nix
-> @@ -14,14 +13,16 @@ buildPythonPackage rec {
+> diff --git a/nixos/modules/programs/qgroundcontrol.nix b/nixos/modules/programs/qgroundcontrol.nix
+> @@ -0,0 +1,55 @@
 > [...]
->    src = fetchPypi {
->      inherit pname version;
->      sha256 = "f1bffef9cbc82628f6e7d7b40d7e255aefaa1adb6a1b1d26c69a8b79e6208a98";
->    };
->  
-> +  patches = [
-> +    ./python-nose-py311.patch
-> +    ./python-nose-py312.patch
+> +            udev rules for qgroundcontrol to access serial ports.
+> +
+> +            These are quite permissive and may not be suitable for systems with untrusted users.
+> +            In that case, you may want to adjust these rules to only allow access to specific devices.
+> +          '';
+> +          type = lib.types.string;
+> +          default = ''
+> +            SUBSYSTEM=="tty", MODE="0666"
 
-Yes of course, good point.
-
-Not sure if using `raw.githubusercontent.com` is the best way to pull a patch from Github, but it seems to work.
+Done

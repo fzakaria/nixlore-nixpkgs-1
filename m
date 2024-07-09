@@ -1,96 +1,49 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] font-manager: 0.8.9 -> 0.9.0
-Date: Tue, 09 Jul 2024 13:25:35 +0000
-Message-ID: <325841.patch.d3bba1d575a3@nixpkgs.nixlore.dev>
-In-Reply-To: <325841@nixpkgs.nixlore.dev>
-References: <325841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oboete: 0.1.3 -> 0.1.4
+Date: Tue, 09 Jul 2024 13:28:13 +0000
+Message-ID: <325842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325841/commits/d3bba1d575a3b84b389235b59bf854def28a95f6
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325842
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/font-manager/package.nix | 17 ++++++-----------
- pkgs/top-level/all-packages.nix          |  2 +-
- 2 files changed, 7 insertions(+), 12 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/fo/font-manager/package.nix b/pkgs/by-name/fo/font-manager/package.nix
-index 83fba770c113..aff880f06d2d 100644
---- a/pkgs/by-name/fo/font-manager/package.nix
-+++ b/pkgs/by-name/fo/font-manager/package.nix
-@@ -13,11 +13,11 @@
- , yelp-tools
- , vala
- , gsettings-desktop-schemas
--, gtk3
-+, gtk4
- , adwaita-icon-theme
- , desktop-file-utils
- , nix-update-script
--, wrapGAppsHook3
-+, wrapGAppsHook4
- , gobject-introspection
- # withWebkit enables the "webkit" feature, also known as Google Fonts
- , withWebkit ? true, glib-networking, libsoup, webkitgtk
-@@ -25,13 +25,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "font-manager";
--  version = "0.8.9";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "FontManager";
-     repo = "font-manager";
-     rev = version;
--    hash = "sha256-LsQry6CjvVcJFRutKOaqA4lLP7Ek09Q/D/TPnSvx59Q=";
-+    hash = "sha256-nUFxjqUiL8zLfPJrLM1aQ/SZ2x6CYFKFJI1W/eXlrV8=";
-   };
- 
-   nativeBuildInputs = [
-@@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
-     desktop-file-utils
-     vala
-     yelp-tools
--    wrapGAppsHook3
-+    wrapGAppsHook4
-     # For https://github.com/FontManager/master/blob/master/lib/unicode/meson.build
-     gobject-introspection
-   ];
-@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
-     json-glib
-     sqlite
-     gsettings-desktop-schemas # for font settings
--    gtk3
-+    gtk4
-     adwaita-icon-theme
-   ] ++ lib.optionals withWebkit [
-     glib-networking # for SSL so that Google Fonts can load
-@@ -67,11 +67,6 @@ stdenv.mkDerivation rec {
-     (lib.mesonBool "webkit" withWebkit)
-   ];
- 
--  postPatch = ''
--    chmod +x meson_post_install.py
--    patchShebangs meson_post_install.py
--  '';
--
-   passthru.updateScript = nix-update-script { };
- 
-   meta = with lib; {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d48e0156367b..003eab711b90 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30433,7 +30433,7 @@ with pkgs;
- 
-   font-manager = callPackage ../by-name/fo/font-manager/package.nix {
-     libsoup = libsoup_3;
--    webkitgtk = webkitgtk_4_1;
-+    webkitgtk = webkitgtk_6_0;
-   };
- 
-   fontfinder = callPackage ../applications/misc/fontfinder { };
+Changelog: https://github.com/mariinkys/oboete/releases/tag/0.1.4
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325842
+base-commit: 87386a74f1e8ee154e9c29c9a174c9b1e3d5ccdb

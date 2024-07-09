@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libaom: 3.9.0 -> 3.9.1
-Date: Tue, 09 Jul 2024 14:14:57 +0000
-Message-ID: <318991.c2217857400@nixpkgs.nixlore.dev>
-In-Reply-To: <318991@nixpkgs.nixlore.dev>
-References: <318991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.finetuning-scheduler: init at 2.3.3
+Date: Tue, 09 Jul 2024 18:37:31 +0000
+Message-ID: <318695.c2218396915@nixpkgs.nixlore.dev>
+In-Reply-To: <318695@nixpkgs.nixlore.dev>
+References: <318695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318991#issuecomment-2217857400
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318695#issuecomment-2218396915
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+~Marking draft until pytorch-lightning gets bumped.~

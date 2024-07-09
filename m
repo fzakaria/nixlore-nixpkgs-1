@@ -1,44 +1,17 @@
-From: "Naxdy" <naxdy@naxdy.org>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt6packages.qtwayland: pull pending upstream fix for popup parents
-Date: Tue, 09 Jul 2024 09:36:46 +0000
-Message-ID: <325794.patch.c9dfa5fc25c3@nixpkgs.nixlore.dev>
-In-Reply-To: <325794@nixpkgs.nixlore.dev>
-References: <325794@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_josm:_19096_=E2=86=92_19128?=
+Date: Tue, 09 Jul 2024 09:38:11 +0000
+Message-ID: <325781.r2165693419@nixpkgs.nixlore.dev>
+In-Reply-To: <325781@nixpkgs.nixlore.dev>
+References: <325781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325794/commits/c9dfa5fc25c3104f938b86888778c6aa759dc0bc
-X-GitHub-Login: Naxdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325781#pullrequestreview-2165693419
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qt-6/modules/qtwayland.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtwayland.nix b/pkgs/development/libraries/qt-6/modules/qtwayland.nix
-index b5f1c71fdd75..82b683d53463 100644
---- a/pkgs/development/libraries/qt-6/modules/qtwayland.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtwayland.nix
-@@ -4,6 +4,7 @@
- , wayland
- , pkg-config
- , libdrm
-+, fetchpatch
- }:
- 
- qtModule {
-@@ -11,4 +12,13 @@ qtModule {
-   propagatedBuildInputs = [ qtbase qtdeclarative ];
-   buildInputs = [ wayland libdrm ];
-   nativeBuildInputs = [ pkg-config ];
-+
-+  patches = [
-+    # Included in qtwayland 6.7.3
-+    # Fixes https://bugs.kde.org/show_bug.cgi?id=489259
-+    (fetchpatch {
-+      url = "https://invent.kde.org/qt/qt/qtwayland/-/commit/92bcb8f6b7a852c7a5d662fc34de561692a7a454.diff";
-+      sha256 = "sha256-XgGO8VnmQHLhUxTGf9CniwkCr5FsFiuUbnVP0NLNekI=";
-+    })
-+  ];
- }
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

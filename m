@@ -1,55 +1,123 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] flexget: 3.11.39 -> 3.11.41
-Date: Tue, 09 Jul 2024 21:11:42 +0000
-Message-ID: <325938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] flexget: 3.11.39 -> 3.11.40
+Date: Tue, 09 Jul 2024 21:11:43 +0000
+Message-ID: <325938.patch.77c6cd5d3596@nixpkgs.nixlore.dev>
+In-Reply-To: <325938@nixpkgs.nixlore.dev>
+References: <325938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325938/commits/77c6cd5d35965539def1d9ccd96e6b9bb0797bed
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Flexget/Flexget/compare/refs/tags/v3.11.39...v3.11.41
+Diff: https://github.com/Flexget/Flexget/compare/refs/tags/v3.11.39...v3.11.40
 
-Changelog:
-https://github.com/Flexget/Flexget/releases/tag/v3.11.40
-https://github.com/Flexget/Flexget/releases/tag/v3.11.41
-
-closes #327906 #328136
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/Flexget/Flexget/releases/tag/v3.11.40
 ---
+ .../networking/flexget/default.nix            | 40 ++++++++++++++-----
+ 1 file changed, 29 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325938
-base-commit: aa70ff8e117ded446fc388491ed0e319a7fe8a2e
+diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
+index 5bdda1c1f4ef..dcf34e8da05d 100644
+--- a/pkgs/applications/networking/flexget/default.nix
++++ b/pkgs/applications/networking/flexget/default.nix
+@@ -5,7 +5,7 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "flexget";
+-  version = "3.11.39";
++  version = "3.11.40";
+   pyproject = true;
+ 
+   # Fetch from GitHub in order to use `requirements.in`
+@@ -13,7 +13,7 @@ python3.pkgs.buildPythonApplication rec {
+     owner = "Flexget";
+     repo = "Flexget";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-saNxs+Xdf6OTRRcMTceU8/ITcYzwtP8VqRKxsWyas+o=";
++    hash = "sha256-96f6NrU928BhhHZmA2vHIhOrczL6AifKvKcdxoV3ihI=";
+   };
+ 
+   postPatch = ''
+@@ -27,24 +27,18 @@ python3.pkgs.buildPythonApplication rec {
+   ];
+ 
+   dependencies = with python3.pkgs; [
+-    # See https://github.com/Flexget/Flexget/blob/master/requirements.txt
++    # See https://github.com/Flexget/Flexget/blob/master/pyproject.toml
+     apscheduler
+     beautifulsoup4
+-    click
+     colorama
+-    commonmark
+     feedparser
+     guessit
+     html5lib
+     jinja2
+     jsonschema
+     loguru
+-    more-itertools
+-    packaging
+-    pendulum
+     psutil
+     pynzb
+-    pyrsistent
+     pyrss2gen
+     python-dateutil
+     pyyaml
+@@ -53,27 +47,51 @@ python3.pkgs.buildPythonApplication rec {
+     rich
+     rpyc
+     sqlalchemy
+-    typing-extensions
+ 
+     # WebUI requirements
+     cherrypy
+     flask-compress
+     flask-cors
+     flask-login
+-    flask-restful
+     flask-restx
+     flask
++    packaging
+     pyparsing
+     werkzeug
+     zxcvbn
++    pendulum
+ 
+     # Plugins requirements
+     transmission-rpc
++    qbittorrent-api
++    deluge-client
++    cloudscraper
++    python-telegram-bot
+   ];
+ 
+   pythonImportsCheck = [
+     "flexget"
++    "flexget.api.core.authentication"
++    "flexget.api.core.database"
++    "flexget.api.core.plugins"
++    "flexget.api.core.schema"
++    "flexget.api.core.server"
++    "flexget.api.core.tasks"
++    "flexget.api.core.user"
++    "flexget.components.thetvdb.api"
++    "flexget.components.tmdb.api"
++    "flexget.components.trakt.api"
++    "flexget.components.tvmaze.api"
++    "flexget.plugins.clients.aria2"
++    "flexget.plugins.clients.deluge"
++    "flexget.plugins.clients.nzbget"
++    "flexget.plugins.clients.pyload"
++    "flexget.plugins.clients.qbittorrent"
++    "flexget.plugins.clients.rtorrent"
+     "flexget.plugins.clients.transmission"
++    "flexget.plugins.services.kodi_library"
++    "flexget.plugins.services.myepisodes"
++    "flexget.plugins.services.pogcal_acquired"
+   ];
+ 
+   # ~400 failures

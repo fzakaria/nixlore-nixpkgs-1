@@ -1,20 +1,17 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad: pin to python 3.11
-Date: Tue, 09 Jul 2024 07:47:04 +0000
-Message-ID: <325726.r2165357097@nixpkgs.nixlore.dev>
-In-Reply-To: <325726@nixpkgs.nixlore.dev>
-References: <325726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python312Packages.craft-providers: 1.24.0 -> 1.24.1
+Date: Tue, 09 Jul 2024 07:51:53 +0000
+Message-ID: <325601.c2216858187@nixpkgs.nixlore.dev>
+In-Reply-To: <325601@nixpkgs.nixlore.dev>
+References: <325601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325726#pullrequestreview-2165357097
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325601#issuecomment-2216858187
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Pinning to python 3.11 sounds like the right thing to do.
+This should be held until I can iron out the issues in snapcraft/rockcraft etc.
 
-A couple of notes:
-
-1. Your PR description is great, but the commit message is too terse.
-2. I like to write this so there's a single place where we're switching from python3 to python311. Idea: add a `python3 = python311`in the let block at the too of this file. Also a a quick code comment linking to the upstream issue you mentioned: https://github.com/wxWidgets/Phoenix/issues/2104
+I'll try to get to it over the next few days.

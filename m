@@ -1,54 +1,62 @@
-From: "frogamic" <frogamic@users.noreply.github.com>
+From: "Thomas Watson" <twatson52@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix pynitrokey dependencies on Python 3.12
-Date: Tue, 09 Jul 2024 07:27:36 +0000
-Message-ID: <325770@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/92] setup-hooks/strip: uniqify files by inode number before stripping
+Date: Tue, 09 Jul 2024 07:27:37 +0000
+Message-ID: <325769.patch.ae0f88a96029@nixpkgs.nixlore.dev>
+In-Reply-To: <325769@nixpkgs.nixlore.dev>
+References: <325769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325770
-X-GitHub-Login: frogamic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325769/commits/ae0f88a9602943b57370fce1132d2cfd58ab5841
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Several dependencies of pynitrokey use testing functions that have been removed on Python 3.12.
-* `pyocd`:
-    * Disable tests which call removed `not_called` function.
-    * Update `buildPythonPackage` args.
-* `pylink-square`:
-    * Disable tests that call removed `assertEquals` function.
-    * Update `buildPythonPackage` args.
+https://github.com/NixOS/nixpkgs/pull/246164 but for hardlinks.
 
-## Things done
+Mesa, among other packages, has binaries that are linked together and
+can end up corrupted when the same binary is stripped through two
+different names.
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+To resolve this, print out the device and inode number before each file
+name, sort/uniq based on that, then cut it back out before stripping.
 
+The symlink resolution logic is removed as the same file accessed
+through two different links in `$paths` will necessarily have the same
+numbers. File/directory within the paths listed in `$paths` are
+correctly not (and were never) processed due to the `-type f` predicate
+and (implied) `-P` option to `find`.
+
+(cherry picked from commit 4d6d293fad1a84b953e6decb32959425fb9d2043)
 ---
+ pkgs/build-support/setup-hooks/strip.sh | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325770
-base-commit: 0cb73db09216e6fdb4ae71378ac3ee001fd7493c
+diff --git a/pkgs/build-support/setup-hooks/strip.sh b/pkgs/build-support/setup-hooks/strip.sh
+index ce41e6ea0562..49a350af1fa5 100644
+--- a/pkgs/build-support/setup-hooks/strip.sh
++++ b/pkgs/build-support/setup-hooks/strip.sh
+@@ -74,13 +74,17 @@ stripDirs() {
+         echo "stripping (with command $cmd and flags $stripFlags) in $paths"
+         local striperr
+         striperr="$(mktemp --tmpdir="$TMPDIR" 'striperr.XXXXXX')"
+-        # Do not strip lib/debug. This is a directory used by setup-hooks/separate-debug-info.sh.
+-        find $paths -type f "${excludeFlags[@]}" -a '!' -path "$prefix/lib/debug/*" -print0 |
+-            # Make sure we process files under symlinks only once. Otherwise
+-            # 'strip` can corrupt files when writes to them in parallel:
+-            #   https://github.com/NixOS/nixpkgs/issues/246147#issuecomment-1657072039
+-            xargs -r -0 -n1 -- realpath -z | sort -u -z |
++        # Make sure we process files only once. `strip`ping the same file through different
++        # links in parallel can corrupt it:
++        #   https://github.com/NixOS/nixpkgs/issues/246147#issuecomment-1657072039
+ 
++        # Do not strip lib/debug. This is a directory used by setup-hooks/separate-debug-info.sh.
++        # Print out each file's device and inode (which will be the same if two files are hardlinked
++        # or are the same file found through different symlinks), followed by its path...
++        find $paths -type f "${excludeFlags[@]}" -a '!' -path "$prefix/lib/debug/*" -printf '%D-%i,%p\0' |
++            # ... sort/uniq by device/inode, then cut them out and keep the path, ...
++            sort -t, -k1,1 -u -z | cut -d, -f2- -z |
++            # and finally strip each unique path in parallel.
+             xargs -r -0 -n1 -P "$NIX_BUILD_CORES" -- $cmd $stripFlags 2>"$striperr" || exit_code=$?
+         # xargs exits with status code 123 if some but not all of the
+         # processes fail. We don't care if some of the files couldn't

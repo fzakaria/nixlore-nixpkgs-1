@@ -1,29 +1,27 @@
-From: "cfhammill" <cfhammill@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.cupy: 13.0->13.2, patch to find libcudart-static
-Date: Tue, 09 Jul 2024 16:19:57 +0000
-Message-ID: <324672.c2218126122@nixpkgs.nixlore.dev>
-In-Reply-To: <324672@nixpkgs.nixlore.dev>
-References: <324672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] algia: init at 0.0.74
+Date: Tue, 09 Jul 2024 16:29:19 +0000
+Message-ID: <324971.rc1670845121@nixpkgs.nixlore.dev>
+In-Reply-To: <324971.rc1667700678@nixpkgs.nixlore.dev>
+References: <324971@nixpkgs.nixlore.dev> <324971.rc1667700678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324672#issuecomment-2218126122
-X-GitHub-Login: cfhammill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324971#discussion_r1670845121
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cupy failing to build is not surprising, as noted above, this depends on the new version of cutensor https://github.com/NixOS/nixpkgs/pull/324674. Although I notice in the gist it appears to be failing due to CUDA misconfiguration, not sure how to interpret these failures. Does
-```
-nix-shell -p '(import <nixpkgs> {
-          inherit system;
-          config.allowUnfree = true;
-          config.cudaSupport = true;
-          config.cudaCapabilities = [
-            "7.5"
-            "8.0"
-            ## "8.6" ## if you need it 
-          ];}).python311Packages.cupy'
-```
-build?
+> diff --git a/pkgs/by-name/al/algia/package.nix b/pkgs/by-name/al/algia/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    repo = "algia";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-t6XDw40FTa7QkZmOkgAufWV1aFjQrLWmycp+zcVYQWs=";
+> +  };
+> +
+> +  vendorHash = "sha256-fko9WC/Rh5fmoypqBuFKiuIuIJYMbKV+1uQKf5tFil0=";
+> +
+> +  meta = with lib; {
 
-EDIT: it shouldn't but it should fail with lots of cutensor related output
+yes, that looks good to me

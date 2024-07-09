@@ -1,54 +1,51 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ruby-modules: runtests.sh and other test infra doesn't work
-Date: Tue, 09 Jul 2024 03:35:09 +0000
-Message-ID: <325719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pixi: 0.24.2 -> 0.26.1
+Date: Tue, 09 Jul 2024 03:41:21 +0000
+Message-ID: <325720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325719
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325720
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-I recently encountered a regression in `rubyPackages.solargraph` on the `release-24.05` branch, where the executable fails to start with a gem dependency issue. It's fixed now in `master`, but I'm interested in adding a smoke test to make sure it doesn't happen again. Just running the executable and ensuring the exit code is 0 would be sufficient. I imagine the same could be done for other executable gems.
+https://github.com/prefix-dev/pixi/releases/tag/v0.25.0
 
-I started looking into the tests in the `pkgs/development/ruby-modules` dir. I first tried running `runtests.sh`, but this crashes with the error below.
+https://github.com/prefix-dev/pixi/releases/tag/v0.26.0
 
-I also tried running an individual test with `cd with-packages; nix-build test.nix`. This looked more promising for building all the gems, but also failed (with 72 dependencies failed to build).
+## Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `cd <nixpkgs>/pkgs/development/ruby-modules/`
-2. `./runtests.sh`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Output: https://gist.github.com/thomasjm/53c9211714f9c034c8f52a9f7257cb43
-
-### Expected behavior
-The Ruby test infrastructure should run and tests should pass, so we can use and extend it to ensure Ruby packages work. I think it would be good if it ran routinely, perhaps as a NixOS test?
-
-### Notify maintainers
-
-@marsam
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.37, NixOS, 24.05 (Uakari), 24.05pre-git`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.4`
- - nixpkgs: `/home/tom/tools/nixpkgs_other`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/325719
+GitHub: https://github.com/NixOS/nixpkgs/pull/325720
+base-commit: 0ad09cf8b3b18d828d57545e478877f9b60afc79

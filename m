@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "21CSM" <21CSM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-cloud-vpc-access: 1.10.3 -> 1.10.4
-Date: Tue, 09 Jul 2024 04:54:56 +0000
-Message-ID: <325722.merged.1720500896@nixpkgs.nixlore.dev>
-In-Reply-To: <325722@nixpkgs.nixlore.dev>
-References: <325722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver-bin: 24.1.1 -> 24.1.2
+Date: Tue, 09 Jul 2024 04:55:02 +0000
+Message-ID: <325718.c2216518818@nixpkgs.nixlore.dev>
+In-Reply-To: <325718@nixpkgs.nixlore.dev>
+References: <325718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325722
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325718#issuecomment-2216518818
+X-GitHub-Login: 21CSM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ce75ed931c61341768b4361c824a732e826cbe0.
+@gepbird  Thank you so much for this helpful feedback on my first contribution! I've applied the changes you suggested.

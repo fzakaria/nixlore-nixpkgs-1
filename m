@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xh: 0.22.0 -> 0.22.2
-Date: Tue, 09 Jul 2024 17:42:40 +0000
-Message-ID: <325691.c2218305206@nixpkgs.nixlore.dev>
-In-Reply-To: <325691@nixpkgs.nixlore.dev>
-References: <325691@nixpkgs.nixlore.dev>
+Subject: Re: fail2ban module seems broken due to Python 3.12 use
+Date: Tue, 09 Jul 2024 17:42:54 +0000
+Message-ID: <325884.c2218305540@nixpkgs.nixlore.dev>
+In-Reply-To: <325884@nixpkgs.nixlore.dev>
+References: <325884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325691#issuecomment-2218305206
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325884#issuecomment-2218305540
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #325900
+see also #325803 as ref as the other is closed, ill also close this. The other issue also  contains workarounds until the mentioned pr hits unstable.

@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "returnofblank" <returnofblank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opensnitch-ui: set updateScript, 1.6.5.1 -> 1.6.6
-Date: Tue, 09 Jul 2024 08:03:12 +0000
-Message-ID: <325703.c2216880965@nixpkgs.nixlore.dev>
-In-Reply-To: <325703@nixpkgs.nixlore.dev>
-References: <325703@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: OpenUSD
+Date: Tue, 09 Jul 2024 08:03:44 +0000
+Message-ID: <325663.c2216882095@nixpkgs.nixlore.dev>
+In-Reply-To: <325663@nixpkgs.nixlore.dev>
+References: <325663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325703#issuecomment-2216880965
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325663#issuecomment-2216882095
+X-GitHub-Login: returnofblank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Digressing a little bit, but my earlier error message with sip-4.19.25 was caused by the `cura` package. Worth opening a new issue for?

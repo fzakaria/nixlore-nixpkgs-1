@@ -1,30 +1,37 @@
-From: "Victor Nawothnig" <Victor.Nawothnig+git@icloud.com>
+From: "lukas-mertens" <lukas-mertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openldap-exporter: Set persistent user
-Date: Tue, 09 Jul 2024 09:49:12 +0000
-Message-ID: <325796.patch.c5fc35732a44@nixpkgs.nixlore.dev>
-In-Reply-To: <325796@nixpkgs.nixlore.dev>
-References: <325796@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_graphite-cli_1.3.9_=E2=86=92_1.3.10?=
+Date: Tue, 09 Jul 2024 09:49:44 +0000
+Message-ID: <325797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325796/commits/c5fc35732a4467badd8f94a59143d7aa308f91ac
-X-GitHub-Login: dminuoso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325797
+X-GitHub-Login: lukas-mertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/monitoring/prometheus/exporters/openldap.nix        | 1 +
- 1 file changed, 1 insertion(+)
+- Package name: graphite-cli
+- Latest released version: 1.3.10
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/openldap.nix b/nixos/modules/services/monitoring/prometheus/exporters/openldap.nix
-index bb65bd270933..a447e618bfdf 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters/openldap.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/openldap.nix
-@@ -53,6 +53,7 @@ in {
-     };
-   };
-   serviceOpts.serviceConfig = {
-+    DynamicUser = false;
-     ExecStart = ''
-       ${pkgs.prometheus-openldap-exporter}/bin/openldap_exporter \
-         --promAddr ${cfg.listenAddress}:${toString cfg.port} \
+- Current version on the unstable channel: 1.3.9
+- Current version on the stable/release channel: 1.3.4
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@diegs
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/325797

@@ -1,22 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.aiogram:_3.8.0_=E2=86=92_3.10.0?=
-Date: Tue, 09 Jul 2024 15:18:48 +0000
-Message-ID: <325660.c2218000608@nixpkgs.nixlore.dev>
-In-Reply-To: <325660@nixpkgs.nixlore.dev>
-References: <325660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.jaconv: don't use nose
+Date: Tue, 09 Jul 2024 15:19:07 +0000
+Message-ID: <325847.r2166639178@nixpkgs.nixlore.dev>
+In-Reply-To: <325847@nixpkgs.nixlore.dev>
+References: <325847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325660#issuecomment-2218000608
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325847#pullrequestreview-2166639178
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325660` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- python311Packages.aiogram
-- python311Packages.aiogram.dist
-- python312Packages.aiogram
-- python312Packages.aiogram.dist
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>

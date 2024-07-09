@@ -1,35 +1,31 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "nicomem" <nicomem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] authelia: 4.37.5 -> 4.38.9
-Date: Tue, 09 Jul 2024 12:13:38 +0000
-Message-ID: <299309.rc1670419911@nixpkgs.nixlore.dev>
-In-Reply-To: <299309.rc1659022308@nixpkgs.nixlore.dev>
-References: <299309@nixpkgs.nixlore.dev> <299309.rc1659022308@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jul 2024 17:04:28 +0000
+Message-ID: <299309.rc1670892713@nixpkgs.nixlore.dev>
+In-Reply-To: <299309.rc1670403937@nixpkgs.nixlore.dev>
+References: <299309@nixpkgs.nixlore.dev> <299309.rc1670403937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299309#discussion_r1670419911
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299309#discussion_r1670892713
+X-GitHub-Login: nicomem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/security/authelia.nix b/nixos/modules/services/security/authelia.nix
-> @@ -156,18 +155,12 @@ let
-> [...]
->              server = {
-> -              host = mkOption {
-> +              address = mkOption {
->                  type = types.str;
-> -                default = "localhost";
-> -                example = "0.0.0.0";
-> +                default = "tcp://:9091/";
-> +                example = "unix:///var/run/authelia.sock";
+> @@ -8,7 +8,6 @@ let
+>    cfg = config.services.authelia;
+>  
+>    format = pkgs.formats.yaml { };
+> -  configFile = format.generate "config.yml" cfg.settings;
+>  
+>    autheliaOpts = with lib; { name, ... }: {
 
-I'll reply in this thread, in order to avoid spamming the main thread more ...
+Using `config` here allows for accessing the instance configuration (thank you for the tip), however I still get the infinite recursion :/
 
-```
-I can obviously write in the file using sudo -u authelia echo test > /var/log/authelia/authelia.log and read it in the same way.
-```
+I think that it is because I try to lazily define `settings` (i.e. the `address` option of the submodule `settings`) while trying to access the "final state" of `settings` (i.e. the `host`/`port`/`path`).
 
-I think the usual way to do this within a nixos module is `systemd.tmpfiles.rules`.
+When I set the condition to something outside `settings` (e.g. `config.enable`), it works.
+It is when I try to use something in `settings` that it breaks.
 
-If that still doesn't work let's take this elsewhere and let's try to keep this PR focussed on the out-of-box config + stuff that was verified to work before, please.
+Also, when using eager functions (e.g. `lib.optionalString`), it compiles, but the key is still defined in the YAML configuration file (`address: ''`), and Authelia yells about defining both old and new keys.

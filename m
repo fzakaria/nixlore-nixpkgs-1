@@ -1,17 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/46] python312Packages.pynose: drop due to licensing issues
-Date: Tue, 09 Jul 2024 14:41:27 +0000
-Message-ID: <325669.c2217915548@nixpkgs.nixlore.dev>
-In-Reply-To: <325669@nixpkgs.nixlore.dev>
-References: <325669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] linux-firmware: 20240610 -> 20240709
+Date: Tue, 09 Jul 2024 14:41:35 +0000
+Message-ID: <325869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325669#issuecomment-2217915548
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325869
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For reference, this PR took a bit different approach: #323410
+Bot-based backport to `release-24.05`, triggered by a label in #325816.
 
-So do https://github.com/NixOS/nixpkgs/pull/325847 and https://github.com/NixOS/nixpkgs/pull/325865.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325869
+base-commit: dba447bb022688f75e9f7dc13b7f923eda3567b4

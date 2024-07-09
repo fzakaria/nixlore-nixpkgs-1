@@ -1,30 +1,33 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "Mrmaxmeier" <Mrmaxmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/macos-builder.nix: Explain why and how to keep it stateless
-Date: Tue, 09 Jul 2024 16:30:06 +0000
-Message-ID: <325674.c2218144065@nixpkgs.nixlore.dev>
-In-Reply-To: <325674@nixpkgs.nixlore.dev>
-References: <325674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pyqt5: 5.15.9 -> 5.15.10
+Date: Tue, 09 Jul 2024 16:30:55 +0000
+Message-ID: <325893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325674#issuecomment-2218144065
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325893
+X-GitHub-Login: Mrmaxmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > 2. this still creates more of a barrier to depending on `stateVersion` (at least for modules which are enabled by default or in that profile)
->
-> I don't see this as a bad thing.
+The release announcement mentions that Python 3.12 is now supported:
+https://www.riverbankcomputing.com/pipermail/pyqt/2023-October/045542.html
 
-Sorry to insist, but _why_?  It's not clear to me what's the intent (and it does not seem to be documented) beyond “make people not use `stateVersion`.”
+Without this update I'm seeing a segfault when trying to import PyQt5 on Python 3.12.
 
-> > what's there to work around `stateVersion` being ⊥
->
-> I don't think they're workarounds, but a record of compatibility decisions.
-> Only the `swraid` one feels a bit like a workaround, but that's ok.
+Resolves #325804, resolves #326048, resolves #325946
 
-I'm not sure I follow.  Looking at the specific example of OpenSSH, the profile adds `/var/keys/%u_ed25519.pub` to `services.openssh.authorizedKeysFiles`, so that's (presumably?) where the appliance stores SSH keys used to access the builder.
+## Things done
 
-In that case, the value of `services.openssh.authorizedKeysInHomedir` is entirely irrelevant, and setting it to either `true` or `false` in the profile does not convey meaningful information. (in both cases the appliance works the same way)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+  - "3726 packages updated". I'll let OfBorg chew through these...
+- [x] Tested basic functionality: tested and built the `git-cola` GUI while submitting this PR
 
-More generally, I'm having trouble following the logic in making NixOS module maintainers make compatibility decisions about the macos-builder appliance.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325893
+base-commit: 149c046f4d6772bf6148ceaa30659d3d67986158

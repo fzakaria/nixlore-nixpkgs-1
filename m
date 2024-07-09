@@ -1,17 +1,17 @@
-From: "TheMaxMur" <TheMaxMur@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] pollymc-unwrapped: init at 8.0
-Date: Tue, 09 Jul 2024 13:51:08 +0000
-Message-ID: <325495.r2166392000@nixpkgs.nixlore.dev>
-In-Reply-To: <325495@nixpkgs.nixlore.dev>
-References: <325495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] codeberg-pages: 5.0 -> 5.1
+Date: Tue, 09 Jul 2024 13:51:46 +0000
+Message-ID: <325298.r2166393738@nixpkgs.nixlore.dev>
+In-Reply-To: <325298@nixpkgs.nixlore.dev>
+References: <325298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325495#pullrequestreview-2166392000
-X-GitHub-Login: TheMaxMur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325298#pullrequestreview-2166393738
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: TheMaxMur <TheMaxMur@users.noreply.github.com>
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

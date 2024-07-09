@@ -1,39 +1,19 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openconnect: enable Yubikey support
-Date: Tue, 09 Jul 2024 22:33:05 +0000
-Message-ID: <325955.patch.9e622dcae1eb@nixpkgs.nixlore.dev>
-In-Reply-To: <325955@nixpkgs.nixlore.dev>
-References: <325955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] xh: 0.22.0 -> 0.22.2
+Date: Tue, 09 Jul 2024 22:33:26 +0000
+Message-ID: <325900.r2167620513@nixpkgs.nixlore.dev>
+In-Reply-To: <325900@nixpkgs.nixlore.dev>
+References: <325900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325955/commits/9e622dcae1eb21026566240c20447cb3dfb9e0a8
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325900#pullrequestreview-2167620513
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/openconnect/common.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/tools/networking/openconnect/common.nix b/pkgs/tools/networking/openconnect/common.nix
-index fa54eecb89e1..42a8851d25aa 100644
---- a/pkgs/tools/networking/openconnect/common.nix
-+++ b/pkgs/tools/networking/openconnect/common.nix
-@@ -13,6 +13,7 @@
- , libxml2
- , stoken
- , zlib
-+, pcsclite
- , vpnc-scripts
- , PCSC
- , useDefaultExternalBrowser ? stdenv.isLinux && stdenv.buildPlatform == stdenv.hostPlatform # xdg-utils doesn't cross-compile
-@@ -32,7 +33,7 @@ stdenv.mkDerivation rec {
-     "--without-openssl-version-check"
-   ];
- 
--  buildInputs = [ gmp libxml2 stoken zlib (if useOpenSSL then openssl else gnutls) ]
-+  buildInputs = [ gmp libxml2 stoken zlib pcsclite (if useOpenSSL then openssl else gnutls) ]
-     ++ lib.optional stdenv.isDarwin PCSC
-     ++ lib.optional stdenv.isLinux p11-kit
-     ++ lib.optional useDefaultExternalBrowser xdg-utils;
+Builds & runs, macos 12 x86_64 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

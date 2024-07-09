@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: commitmsgfmt
-Date: Mon, 08 Jul 2024 19:51:20 +0000
-Message-ID: <320294.reopened.1720468280@nixpkgs.nixlore.dev>
-In-Reply-To: <320294@nixpkgs.nixlore.dev>
-References: <320294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fish-lsp: init at 1.0.7
+Date: Tue, 09 Jul 2024 01:15:42 +0000
+Message-ID: <320463.c2215979676@nixpkgs.nixlore.dev>
+In-Reply-To: <320463@nixpkgs.nixlore.dev>
+References: <320463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320294
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320463#issuecomment-2215979676
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@petertriho thanks for the config, that helped a bunch! I directed the log to /tmp as others have done in this thread. I tested on aarch64-macos and x86_64-linux with lspconfig and neovim. Works great.

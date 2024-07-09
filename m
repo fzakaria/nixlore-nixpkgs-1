@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure with nose python 3.12
-Date: Tue, 09 Jul 2024 01:33:12 +0000
-Message-ID: <325657.c2216070412@nixpkgs.nixlore.dev>
-In-Reply-To: <325657@nixpkgs.nixlore.dev>
-References: <325657@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: hplipWithPlugin
+Date: Tue, 09 Jul 2024 01:40:53 +0000
+Message-ID: <325668.c2216107184@nixpkgs.nixlore.dev>
+In-Reply-To: <325668@nixpkgs.nixlore.dev>
+References: <325668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325657#issuecomment-2216070412
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325668#issuecomment-2216107184
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/error-nose-1-3-7-not-supported-for-interpreter-python3-12/48703/2
+Duplicate of #325677

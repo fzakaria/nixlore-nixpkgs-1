@@ -1,15 +1,19 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nn: init at 2.0.8-unstable-2024-04-08
-Date: Tue, 09 Jul 2024 14:36:57 +0000
-Message-ID: <325507.merged.1720535817@nixpkgs.nixlore.dev>
-In-Reply-To: <325507@nixpkgs.nixlore.dev>
-References: <325507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmd-polkit: init at 0.3.0
+Date: Tue, 09 Jul 2024 14:38:22 +0000
+Message-ID: <325518.r2166521601@nixpkgs.nixlore.dev>
+In-Reply-To: <325518@nixpkgs.nixlore.dev>
+References: <325518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325518#pullrequestreview-2166521601
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f478d2d55d84bed6ed1b6b7366d6a7240f2aec05.
+Approved.
+
+LGTM
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

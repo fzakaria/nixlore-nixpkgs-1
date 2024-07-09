@@ -1,35 +1,20 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_git: 19.0.0-git-2024-06-30 -> 19.0.0-git-2024-07-08
-Date: Tue, 09 Jul 2024 05:08:04 +0000
-Message-ID: <325743.patch.5c8f1f933e35@nixpkgs.nixlore.dev>
-In-Reply-To: <325743@nixpkgs.nixlore.dev>
-References: <325743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver-bin: 24.1.1 -> 24.1.2
+Date: Tue, 09 Jul 2024 05:09:13 +0000
+Message-ID: <325718.r2165028984@nixpkgs.nixlore.dev>
+In-Reply-To: <325718@nixpkgs.nixlore.dev>
+References: <325718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325743/commits/5c8f1f933e358422023a6e5c22d333b8817ab95d
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325718#pullrequestreview-2165028984
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
-index b19f2e643e20..fa6008e807b0 100644
---- a/pkgs/development/compilers/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/default.nix
-@@ -23,9 +23,9 @@ let
-     "17.0.6".officialRelease.sha256 = "sha256-8MEDLLhocshmxoEBRSKlJ/GzJ8nfuzQ8qn0X/vLA+ag=";
-     "18.1.8".officialRelease.sha256 = "sha256-iiZKMRo/WxJaBXct9GdAcAT3cz9d9pnAcO1mmR6oPNE=";
-     "19.0.0-git".gitRelease = {
--      rev = "9b9405621bcc55b74d2177c960c21f62cc95e6fd";
--      rev-version = "19.0.0-unstable-2024-06-30";
--      sha256 = "sha256-Tlk+caav7e7H6bha8YQyOl+x2iNk9iH7xKpHQkWQyJ4=";
-+      rev = "3f83a69bcb2c6b5fa3efbc41d1822e6fa69a6620";
-+      rev-version = "19.0.0-unstable-2024-07-08";
-+      sha256 = "sha256-nAKAm2sQrwOT+IKnKTv53O8QBm0iNF/j257OVRwjVXU=";
-     };
-   } // llvmVersions;
- 
+Awesome, tested on x86_64-linux, works as expected.
+
+Just a minor nit with git: please squash your commit so there's a single commit that updates the version and the hashes with the first commit message (*dbeaver-bin: 24.1.1 -> 24.1.2*).
+You can do this by changing the last 2 commits with rebase: `git rebase --interactive HEAD~2`. It will open a file where you can modify commits, change `pick 1a5f4ebd65eb dbeaver-bin: 24.1.1 -> 24.1.2` to `squash 1a5f4ebd65eb dbeaver-bin: 24.1.1 -> 24.1.2` then save and exit the file. A new file will open, change the commit message accordingly, save and exit. Now you can check if you did it right with `git log`, you should see only 1 commit related to dbeaver. You can `git push --force` to upload the commits.

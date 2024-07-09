@@ -1,23 +1,16 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openbsd: Add static linking support
-Date: Tue, 09 Jul 2024 22:19:20 +0000
-Message-ID: <323608.rc1671306603@nixpkgs.nixlore.dev>
-In-Reply-To: <323608.rc1660204660@nixpkgs.nixlore.dev>
-References: <323608@nixpkgs.nixlore.dev> <323608.rc1660204660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfdyndns: 0.2.0 -> 0.2.1
+Date: Tue, 09 Jul 2024 23:15:38 +0000
+Message-ID: <323855.c2218932064@nixpkgs.nixlore.dev>
+In-Reply-To: <323855@nixpkgs.nixlore.dev>
+References: <323855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323608#discussion_r1671306603
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323855#issuecomment-2218932064
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/csu.nix b/pkgs/os-specific/bsd/openbsd/pkgs/csu.nix
-> @@ -11,6 +12,13 @@
->  mkDerivation {
->    noLibc = true;
->    path = "lib/csu";
-> +  patches = [
-> +    (fetchpatch {
-
-Done
+Successfully created backport PR for `release-24.05`:
+- #325965

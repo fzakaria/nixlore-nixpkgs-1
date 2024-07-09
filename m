@@ -1,37 +1,27 @@
-From: "minego" <minego@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: fprintd
-Date: Tue, 09 Jul 2024 21:07:31 +0000
-Message-ID: <325836.c2218732296@nixpkgs.nixlore.dev>
-In-Reply-To: <325836@nixpkgs.nixlore.dev>
-References: <325836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] python312Packages.nose: fix, use pep517 builder
+Date: Tue, 09 Jul 2024 21:07:36 +0000
+Message-ID: <325935.rc1671241260@nixpkgs.nixlore.dev>
+In-Reply-To: <325935.patch.8cddfc18c0be@nixpkgs.nixlore.dev>
+References: <325935@nixpkgs.nixlore.dev> <325935.patch.8cddfc18c0be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325836#issuecomment-2218732296
-X-GitHub-Login: minego
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325935#discussion_r1671241260
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```nix
->     fprintd = prev.fprintd.overrideAttrs (oldAttrs: rec {
->       version = "1.94.3";
->       src = final.fetchFromGitLab {
->         domain = "gitlab.freedesktop.org";
->         owner = "libfprint";
->         repo = "fprintd";
->         rev = "v${version}";
->         sha256 = "sha256-shH+ctQAx4fpTMWTmo3wB45ZS38Jf8RknryPabfZ6QE=";
->       };
->       patches = [];
->       mesonCheckFlags = [
->         "--no-suite" "fprintd:PAM"
->         "--no-suite" "fprintd:TestPamFprintd"
->       ];
->     });
-> ```
-> 
-> This works with the above overlay.
+> diff --git a/pkgs/development/python-modules/nose/default.nix b/pkgs/development/python-modules/nose/default.nix
+> @@ -14,14 +13,16 @@ buildPythonPackage rec {
+> [...]
+>    src = fetchPypi {
+>      inherit pname version;
+>      sha256 = "f1bffef9cbc82628f6e7d7b40d7e255aefaa1adb6a1b1d26c69a8b79e6208a98";
+>    };
+>  
+> +  patches = [
+> +    ./python-nose-py311.patch
+> +    ./python-nose-py312.patch
 
-Thank you! That got me past the `fprintd` failure.
-
-Unfortunately I'm now failing on an unrelated python issue. *sigh* Seems like a big mess today...
+Can't we use `fetchpatch2`?

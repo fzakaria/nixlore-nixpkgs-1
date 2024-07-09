@@ -1,49 +1,87 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.phylogenetics:_0.2.0_=E2=86=92_0.3.0?=
-Date: Tue, 09 Jul 2024 04:31:35 +0000
-Message-ID: <325736@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.phylogenetics:_0.2.0_=E2=86=92_0.3.0?=
+Date: Tue, 09 Jul 2024 04:31:36 +0000
+Message-ID: <325736.patch.94366fe3365c@nixpkgs.nixlore.dev>
+In-Reply-To: <325736@nixpkgs.nixlore.dev>
+References: <325736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325736/commits/94366fe3365cdff363c8b1bf9c3478a64de4c34e
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/biocaml/phylogenetics/releases/tag/v0.3.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ocaml-modules/phylogenetics/default.nix | 8 ++------
+ pkgs/top-level/ocaml-packages.nix                        | 9 +--------
+ 2 files changed, 3 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325736
-base-commit: c12f3d79a17afe4f134318f25e6660a871a51a76
+diff --git a/pkgs/development/ocaml-modules/phylogenetics/default.nix b/pkgs/development/ocaml-modules/phylogenetics/default.nix
+index 76856024c09a..dd99947db1f5 100644
+--- a/pkgs/development/ocaml-modules/phylogenetics/default.nix
++++ b/pkgs/development/ocaml-modules/phylogenetics/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , buildDunePackage
+ , fetchurl
+-, ppx_deriving
+ , bppsuite
+ , alcotest
+ , angstrom-unix
+@@ -12,16 +11,15 @@
+ , menhir
+ , menhirLib
+ , printbox-text
+-, yojson
+ }:
+ 
+ buildDunePackage rec {
+   pname = "phylogenetics";
+-  version = "0.2.0";
++  version = "0.3.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/biocaml/phylogenetics/releases/download/v${version}/phylogenetics-${version}.tbz";
+-    hash = "sha256-JFpYp3pyW7PrBjqCwwDZxkJPA84dp6Qs8rOPvHPY92o=";
++    hash = "sha256-3oZ9fMAXqOQ02rQ+8W8PZJWXOJLNe2qERrGOeTk3BKg=";
+   };
+ 
+   minimalOCamlVersion = "4.08";
+@@ -36,9 +34,7 @@ buildDunePackage rec {
+     gsl
+     lacaml
+     menhirLib
+-    ppx_deriving
+     printbox-text
+-    yojson
+   ];
+ 
+   checkPhase = ''
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index f3bf787003c1..d516da1b12e0 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -840,13 +840,6 @@ let
+         cfstream = self.cfstream.override { inherit core_kernel; };
+       };
+ 
+-      phylogenetics = let
+-        angstrom = self.angstrom.override { inherit ppx_let; };
+-      in callPackage ../development/ocaml-modules/phylogenetics {
+-        ppx_deriving = self.ppx_deriving.override { inherit (jsDeps) ppxlib; };
+-        angstrom-unix = self.angstrom-unix.override { inherit angstrom; };
+-      };
+-
+       ppx_bap = callPackage ../development/ocaml-modules/ppx_bap { };
+     })).overrideScope liftJaneStreet;
+ 
+@@ -1457,7 +1450,7 @@ let
+ 
+     pgsolver = callPackage ../development/ocaml-modules/pgsolver { };
+ 
+-    phylogenetics = janeStreet_0_15.phylogenetics;
++    phylogenetics = callPackage ../development/ocaml-modules/phylogenetics { };
+ 
+     piaf = callPackage ../development/ocaml-modules/piaf { };
+ 

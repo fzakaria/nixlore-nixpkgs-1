@@ -1,17 +1,30 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.05] opentelemetry-collector: apply patch for CVE-2024-36129
-Date: Tue, 09 Jul 2024 12:20:40 +0000
-Message-ID: <325082.r2166156657@nixpkgs.nixlore.dev>
-In-Reply-To: <325082@nixpkgs.nixlore.dev>
-References: <325082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] pollymc-unwrapped: init at 8.0
+Date: Tue, 09 Jul 2024 12:27:24 +0000
+Message-ID: <325495.rc1670440890@nixpkgs.nixlore.dev>
+In-Reply-To: <325495@nixpkgs.nixlore.dev>
+References: <325495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325082#pullrequestreview-2166156657
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325495#discussion_r1670440890
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/po/pollymc-unwrapped/package.nix b/pkgs/by-name/po/pollymc-unwrapped/package.nix
+> @@ -0,0 +1,119 @@
+> [...]
+> +    homepage = "https://github.com/fn2006/PollyMC";
+> +    changelog = "https://github.com/fn2006/PollyMC/releases/tag/${finalAttrs.src.rev}";
+> +    license = lib.licenses.gpl3Only;
+> +    maintainers = with lib.maintainers; [
+> +        s0me1newithhand7s
+> +    ];
+> +    mainProgram = "pollymc";
+> +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
 
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+```suggestion
+    platforms = lib.platforms.unix;
+```
+`unix` means both `linux` and `darwin`.

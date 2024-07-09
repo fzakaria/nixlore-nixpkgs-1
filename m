@@ -1,61 +1,135 @@
 From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python311Packages.magic-wormhole-transit-relay: add setuptools as dependency
-Date: Tue, 09 Jul 2024 22:25:34 +0000
-Message-ID: <325951.patch.a147c86f2e07@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python312Packages.magic-wormhole: make usable with Python 3.12
+Date: Tue, 09 Jul 2024 22:25:35 +0000
+Message-ID: <325951.patch.9a039035ce0a@nixpkgs.nixlore.dev>
 In-Reply-To: <325951@nixpkgs.nixlore.dev>
 References: <325951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325951/commits/a147c86f2e07bc272497356d126c820f9aed7406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325951/commits/9a039035ce0af64e601e83bf2f81fcbc0f4772a0
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pkg_resources from setuptools is referenced at runtime.
-Use meta.broken instead of disabled in order to make magic-wormhole usable with Python 3.12.
----
- .../magic-wormhole-transit-relay/default.nix          | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+Test dependencies magic-wormhole-mailbox-server and magic-wormhole-transit-relay are not yet supported with Python 3.12.
+When using Python 3.12, these dependencies and the related tests are removed.
 
-diff --git a/pkgs/development/python-modules/magic-wormhole-transit-relay/default.nix b/pkgs/development/python-modules/magic-wormhole-transit-relay/default.nix
-index 39b7d93ce0f2..bf8b990fe0d9 100644
---- a/pkgs/development/python-modules/magic-wormhole-transit-relay/default.nix
-+++ b/pkgs/development/python-modules/magic-wormhole-transit-relay/default.nix
-@@ -16,17 +16,16 @@ buildPythonPackage rec {
-   version = "0.2.1";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7" || pythonAtLeast "3.12";
--
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-y0gBtGiQ6v+XKG4OP+xi0dUv/jF9FACDtjNqH7To+l4=";
+fixes #325854
+---
+ .../python-modules/magic-wormhole/default.nix | 86 ++++++++++---------
+ 1 file changed, 44 insertions(+), 42 deletions(-)
+
+diff --git a/pkgs/development/python-modules/magic-wormhole/default.nix b/pkgs/development/python-modules/magic-wormhole/default.nix
+index 528b71063274..90fc7a9a2cbd 100644
+--- a/pkgs/development/python-modules/magic-wormhole/default.nix
++++ b/pkgs/development/python-modules/magic-wormhole/default.nix
+@@ -44,20 +44,32 @@ buildPythonPackage rec {
+     hash = "sha256-AG0jn4i/98N7wu/2CgBOJj+vklj3J5GS0Gugyc7WsIA=";
    };
  
 -  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
++  postPatch =
++    # enable tests by fixing the location of the wormhole binary
++    ''
++      substituteInPlace src/wormhole/test/test_cli.py --replace-fail \
++        'locations = procutils.which("wormhole")' \
++        'return "${placeholder "out"}/bin/wormhole"'
++    ''
++    # fix the location of the ifconfig binary
++    + lib.optionalString stdenv.isLinux ''
++      sed -i -e "s|'ifconfig'|'${nettools}/bin/ifconfig'|" src/wormhole/ipaddrs.py
++    '';
  
 -  propagatedBuildInputs = [
-+  dependencies = [
-     autobahn
-+    setuptools # pkg_resources is referenced at runtime
-     twisted
-   ];
- 
-@@ -38,11 +37,15 @@ buildPythonPackage rec {
-     twisted
-   ];
- 
-+  __darwinAllowLocalNetworking = true;
+-    spake2
+-    pynacl
+-    six
++  build-system = [ setuptools ];
 +
-   meta = {
-     description = "Transit Relay server for Magic-Wormhole";
-     homepage = "https://github.com/magic-wormhole/magic-wormhole-transit-relay";
-     changelog = "https://github.com/magic-wormhole/magic-wormhole-transit-relay/blob/${version}/NEWS.md";
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.mjoerg ];
-+    # Python 3.12 support: https://github.com/magic-wormhole/magic-wormhole-transit-relay/issues/35
-+    broken = pythonOlder "3.7" || pythonAtLeast "3.12";
++  dependencies = [
+     attrs
+-    twisted
+     autobahn
+     automat
+-    tqdm
+     click
+     humanize
+     iterable-io
++    pynacl
++    six
++    spake2
++    tqdm
++    twisted
+     txtorcon
+     zipstream-ng
+   ] ++ autobahn.optional-dependencies.twisted ++ twisted.optional-dependencies.tls;
+@@ -66,43 +78,33 @@ buildPythonPackage rec {
+     dilation = [ noiseprotocol ];
    };
- }
+ 
+-  nativeCheckInputs = [
+-    mock
+-    magic-wormhole-transit-relay
+-    magic-wormhole-mailbox-server
+-    pytestCheckHook
+-  ] ++ passthru.optional-dependencies.dilation ++ lib.optionals stdenv.isDarwin [ unixtools.locale ];
+-
+-  disabledTests = lib.optionals stdenv.isDarwin [
+-    # These tests doesn't work within Darwin's sandbox
+-    "test_version"
+-    "test_text"
+-    "test_receiver"
+-    "test_sender"
+-    "test_sender_allocation"
+-    "test_text_wrong_password"
+-    "test_override"
+-    "test_allocate_port"
+-    "test_allocate_port_no_reuseaddr"
+-    "test_ignore_localhost_hint"
+-    "test_ignore_localhost_hint_orig"
+-    "test_keep_only_localhost_hint"
+-    "test_get_direct_hints"
+-    "test_listener"
+-    "test_success_direct"
+-    "test_direct"
+-    "test_relay"
+-  ];
++  nativeCheckInputs =
++    # For Python 3.12, remove magic-wormhole-mailbox-server and magic-wormhole-transit-relay from test dependencies,
++    # which are not yet supported with this version.
++    lib.optionals (!magic-wormhole-mailbox-server.meta.broken) [ magic-wormhole-mailbox-server ]
++    ++ lib.optionals (!magic-wormhole-transit-relay.meta.broken) [ magic-wormhole-transit-relay ]
++    ++ [
++      mock
++      pytestCheckHook
++    ]
++    ++ passthru.optional-dependencies.dilation
++    ++ lib.optionals stdenv.isDarwin [ unixtools.locale ];
+ 
+-  disabledTestPaths = lib.optionals stdenv.isDarwin [
+-    # These tests doesn't work within Darwin's sandbox
+-    "src/wormhole/test/test_xfer_util.py"
+-    "src/wormhole/test/test_wormhole.py"
+-  ];
++  __darwinAllowLocalNetworking = true;
+ 
+-  postPatch = lib.optionalString stdenv.isLinux ''
+-    sed -i -e "s|'ifconfig'|'${nettools}/bin/ifconfig'|" src/wormhole/ipaddrs.py
+-  '';
++  disabledTestPaths =
++    # For Python 3.12, remove the tests depending on magic-wormhole-mailbox-server and magic-wormhole-transit-relay,
++    # which are not yet supported with this version.
++    lib.optionals
++      (magic-wormhole-mailbox-server.meta.broken || magic-wormhole-transit-relay.meta.broken)
++      [
++        "src/wormhole/test/dilate/test_full.py"
++        "src/wormhole/test/test_args.py"
++        "src/wormhole/test/test_cli.py"
++        "src/wormhole/test/test_wormhole.py"
++        "src/wormhole/test/test_xfer_util.py"
++      ]
++    ++ lib.optionals magic-wormhole-transit-relay.meta.broken [ "src/wormhole/test/test_transit.py" ];
+ 
+   postInstall = ''
+     install -Dm644 docs/wormhole.1 $out/share/man/man1/wormhole.1

@@ -1,33 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Alexander Sieg" <alex@xanderio.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] signal-desktop-beta: 7.14.0-beta.1 -> 7.15.0-beta.1
-Date: Tue, 09 Jul 2024 11:18:27 +0000
-Message-ID: <325812.patch.c133b51c7c02@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] ovn: fix ovn trying to create socket in nix store
+Date: Tue, 09 Jul 2024 11:18:28 +0000
+Message-ID: <325812.patch.05bf0573f2d1@nixpkgs.nixlore.dev>
 In-Reply-To: <325812@nixpkgs.nixlore.dev>
 References: <325812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325812/commits/c133b51c7c02588586614de883ce2fe149404663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325812/commits/05bf0573f2d184757e238f1df7dcbdf8c3b39974
 X-GitHub-Login: trsteel88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6a4da10b0b7d6924fd7a5bc973c7af628a8a5a7d)
+(cherry picked from commit 35cea338a5959a6aa9af183407826d59e0d5cd96)
 ---
- .../instant-messengers/signal-desktop/signal-desktop-beta.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ov/ovn/generic.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-beta.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-beta.nix
-index 8621aaf1b3ea..d6a543b77adb 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-beta.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-beta.nix
-@@ -2,7 +2,7 @@
- callPackage ./generic.nix { } rec {
-   pname = "signal-desktop-beta";
-   dir = "Signal Beta";
--  version = "7.14.0-beta.1";
-+  version = "7.15.0-beta.1";
-   url = "https://updates.signal.org/desktop/apt/pool/s/signal-desktop-beta/signal-desktop-beta_${version}_amd64.deb";
--  hash = "sha256-SC7CCqylPkc/qmlSYlXJcVWGi1+hvRQ9qBGR6wqo6sk=";
-+  hash = "sha256-RnaYRd7hKTazh0dEX3wv0fFsdbYv0aqNJtswv8/f+YU=";
- }
+diff --git a/pkgs/by-name/ov/ovn/generic.nix b/pkgs/by-name/ov/ovn/generic.nix
+index a584a9ce15f3..c3dbb8f145d9 100644
+--- a/pkgs/by-name/ov/ovn/generic.nix
++++ b/pkgs/by-name/ov/ovn/generic.nix
+@@ -58,6 +58,10 @@ stdenv.mkDerivation rec {
+     popd
+   '';
+ 
++  configureFlags = [
++    "--localstatedir=/var"
++  ];
++
+   enableParallelBuilding = true;
+ 
+   # disable tests due to networking issues and because individual tests can't be skipped easily

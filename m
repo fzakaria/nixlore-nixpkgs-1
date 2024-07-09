@@ -1,17 +1,38 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Remove .envrc
-Date: Tue, 09 Jul 2024 14:43:32 +0000
-Message-ID: <325793.c2217919930@nixpkgs.nixlore.dev>
-In-Reply-To: <325793@nixpkgs.nixlore.dev>
-References: <325793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.optax: 0.2.2 -> 0.2.3
+Date: Tue, 09 Jul 2024 14:43:39 +0000
+Message-ID: <325867.c2217920168@nixpkgs.nixlore.dev>
+In-Reply-To: <325867@nixpkgs.nixlore.dev>
+References: <325867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325793#issuecomment-2217919930
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325867#issuecomment-2217920168
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, Lix has implemented a similar workaround: https://git.lix.systems/lix-project/lix/src/branch/main/.envrc
+Result of `nixpkgs-review pr 325867` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-However, I'd argue that this should primarily be fixed upstream, i.e. in direnv itself.
+  20 packages marked as broken and skipped:
+
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.blackjax
+- python311Packages.blackjax.dist
+- python311Packages.equinox
+- python311Packages.equinox.dist
+- python311Packages.jaxopt
+- python311Packages.jaxopt.dist
+- python311Packages.optax
+- python311Packages.optax.dist
+- python311Packages.optax.testsout
+- python312Packages.blackjax
+- python312Packages.blackjax.dist
+- python312Packages.equinox
+- python312Packages.equinox.dist
+- python312Packages.jaxopt
+- python312Packages.jaxopt.dist
+- python312Packages.optax
+- python312Packages.optax.dist
+- python312Packages.optax.testsout

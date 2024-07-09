@@ -1,46 +1,49 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aegisub: fix build on darwin
-Date: Tue, 09 Jul 2024 08:29:45 +0000
-Message-ID: <325778.patch.636b92ebfb4f@nixpkgs.nixlore.dev>
-In-Reply-To: <325778@nixpkgs.nixlore.dev>
-References: <325778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wcurl: init at 2024.07.10
+Date: Tue, 09 Jul 2024 08:34:26 +0000
+Message-ID: <325779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325778/commits/636b92ebfb4f5f64a53bfeb04a958e467d49df84
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325779
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3b34473ea88160d6fcea40368dc9bca48a62f50b)
----
- pkgs/by-name/ae/aegisub/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/ae/aegisub/package.nix b/pkgs/by-name/ae/aegisub/package.nix
-index cdec1259fd08..aa15f116028a 100644
---- a/pkgs/by-name/ae/aegisub/package.nix
-+++ b/pkgs/by-name/ae/aegisub/package.nix
-@@ -7,6 +7,7 @@
-   darwin,
-   expat,
-   fetchFromGitHub,
-+  fetchpatch,
-   ffmpeg,
-   ffms,
-   fftw,
-@@ -120,7 +121,13 @@ stdenv.mkDerivation (finalAttrs: {
-     "relro"
-   ];
- 
--  patches = lib.optionals (!useBundledLuaJIT) [
-+  patches = [
-+    (fetchpatch {
-+      name = "move-iconv-include-to-charset_conv.h.patch";
-+      url = "https://github.com/arch1t3cht/Aegisub/commit/b8f4c98c4cbc698e4adbba302c2dc328fe193435.patch";
-+      hash = "sha256-dCm/VG+8yK7qWKWF4Ew/M2hbbAC/d3hiuRglR9BvWtw=";
-+    })
-+  ] ++ lib.optionals (!useBundledLuaJIT) [
-     ./000-remove-bundled-luajit.patch
-   ];
- 
+Add new package wcurl, a simple wrapper around curl for downloading files (homepage: https://salsa.debian.org/debian/wcurl , announcement: https://samueloph.dev/blog/announcing-wcurl-a-curl-wrapper-to-download-files/).
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325779
+base-commit: c2ed3fdd4a418f1333fb2d34295fc781851cb52d

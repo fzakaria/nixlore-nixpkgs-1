@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 78/92] Merge staging-next-23.11 into staging-23.11
-Date: Tue, 09 Jul 2024 07:28:50 +0000
-Message-ID: <325769.patch.e217f08f92d5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_79/92]_Merge_pull_request_#318322_from_thillux/mtheil/23?= =?utf-8?q?.11-openssl-update-2=E2=80=A6?=
+Date: Tue, 09 Jul 2024 07:28:51 +0000
+Message-ID: <325769.patch.004b2fd7d682@nixpkgs.nixlore.dev>
 In-Reply-To: <325769@nixpkgs.nixlore.dev>
 References: <325769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325769/commits/e217f08f92d5b3119fcaa1de4664df0c74c7cedf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325769/commits/004b2fd7d682412872de50cc0fb812074ee792e1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e217f08f92d5b3119fcaa1de4664df0c74c7cedf is a merge and has no patch of its own.]
+[nixlore: commit 004b2fd7d682412872de50cc0fb812074ee792e1 is a merge and has no patch of its own.]

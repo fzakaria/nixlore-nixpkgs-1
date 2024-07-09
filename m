@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lomiri.*: Revert GLib workarounds
-Date: Tue, 09 Jul 2024 15:52:23 +0000
-Message-ID: <325247.c2218069846@nixpkgs.nixlore.dev>
-In-Reply-To: <325247@nixpkgs.nixlore.dev>
-References: <325247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] youtube-dl: mark as vulnerable
+Date: Tue, 09 Jul 2024 15:53:51 +0000
+Message-ID: <325506.r2166764651@nixpkgs.nixlore.dev>
+In-Reply-To: <325506@nixpkgs.nixlore.dev>
+References: <325506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325247#issuecomment-2218069846
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325506#pullrequestreview-2166764651
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #325886
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

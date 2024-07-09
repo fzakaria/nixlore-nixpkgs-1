@@ -1,11 +1,11 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "HippieMitch" <HippieMitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: rocmPackages.llvm.compiler-rt-6.0.2
-Date: Tue, 09 Jul 2024 18:37:21 +0000
-Message-ID: <325907@nixpkgs.nixlore.dev>
+Subject: Build failure: ananicy-cpp
+Date: Tue, 09 Jul 2024 18:37:47 +0000
+Message-ID: <325908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325907
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325908
+X-GitHub-Login: HippieMitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -13,49 +13,37 @@ Content-Transfer-Encoding: 8bit
 ### Steps To Reproduce
 
 Steps to reproduce the behavior:
-1. build rocmPackages.llvm.compiler-rt
+1. Update flake.lock and perform a nixos-rebuild.
 
 ### Build log
-```bash
-@nix { "action": "setPhase", "phase": "checkPhase" }
-Running phase: checkPhase
-check flags: -j24 check-runtimes
-[0/1] Running runtimes regression tests
-/build/source/compiler-rt/test/lit.common.cfg.py:639: SyntaxWarning: invalid escape sequence '\$'
-  config.substitutions.append( ("%ld_flags_rpath_exe" + postfix, "-Wl,-z,origin -Wl,-rpath,\$ORIGIN -L%T -l%xdynamiclib_namespec" + postfix) )
-/build/source/compiler-rt/test/lit.common.cfg.py:642: SyntaxWarning: invalid escape sequence '\$'
-  config.substitutions.append( ("%ld_flags_rpath_exe" + postfix, "-Wl,-rpath,\$ORIGIN -L%T -l%xdynamiclib_namespec" + postfix) )
-/build/source/compiler-rt/test/lit.common.cfg.py:645: SyntaxWarning: invalid escape sequence '\$'
-  config.substitutions.append( ("%ld_flags_rpath_exe" + postfix, "-Wl,-R\$ORIGIN -L%T -l%xdynamiclib_namespec" + postfix) )
-lit: /build/source/compiler-rt/test/lit.common.cfg.py:148: warning: Compiler lib dir != compiler-rt lib dir
-Compiler libdir:     "/nix/store/kjav83vr3vhq96hj4wr95fbkxdgwcbqg-rocm-llvm-runtimes-6.0.2/lib/linux"
-compiler-rt libdir:  "/build/source/runtimes/build/compiler-rt/lib/linux"
-lit: /build/source/compiler-rt/test/lit.common.cfg.py:158: warning: COMPILER_RT_TEST_STANDALONE_BUILD_LIBS=ON, but this test suite does not support testing the just-built runtime libraries when the test compiler is configured to use different runtime libraries. Either modify this test suite to support this test configuration, or set COMPILER_RT_TEST_STANDALONE_BUILD_LIBS=OFF to test the runtime libraries included in the compiler instead.
-lit: /build/source/compiler-rt/test/lit.common.cfg.py:169: note: Testing using libraries in "/build/source/runtimes/build/compiler-rt/lib/linux"
-lit: /nix/store/yz7yczcfpipg2gdbs5xm9pxxl84h1pq7-python3.12-lit-18.1.7/lib/python3.12/site-packages/lit/TestingConfig.py:152: fatal: unable to parse config file '/build/source/compiler-rt/test/lit.common.cfg.py', traceback: Traceback (most recent call last):
-  File "/nix/store/yz7yczcfpipg2gdbs5xm9pxxl84h1pq7-python3.12-lit-18.1.7/lib/python3.12/site-packages/lit/TestingConfig.py", line 140, in load_from_path
-    exec(compile(data, path, "exec"), cfg_globals, None)
-  File "/build/source/compiler-rt/test/lit.common.cfg.py", line 519, in <module>
-    from distutils.version import LooseVersion
-ModuleNotFoundError: No module named 'distutils'
-
-FAILED: CMakeFiles/check-runtimes /build/source/runtimes/build/CMakeFiles/check-runtimes
-cd /build/source/runtimes/build && /nix/store/z7xxy35k7620hs6fn6la5fg2lgklv72l-python3-3.12.4/bin/python3.12 /nix/store/yz7yczcfpipg2gdbs5xm9pxxl84h1pq7-python3.12-lit-18.1.7/bin/.lit-wrapped -sv --show-xfail --show-unsupported /build/source/runtimes/build/compiler-rt/test/builtins/TestCases /build/source/runtimes/build/compiler-rt/test/builtins/Unit/X86_64LinuxConfig
-ninja: build stopped: subcommand failed.
 ```
-### Additional context
 
-distutils module was removed in python 3.12
+> [  4%] [clang] Building BPF object: ananicy_cpp
+> clang: error: unsupported option '-fzero-call-used-regs=used-gpr' for target 'bpf'
+> make[2]: *** [libananicycpp_bpf/CMakeFiles/ananicy_cpp_bpf_c.dir/build.make:78: libananicycpp_bpf/an…
+> make[1]: *** [CMakeFiles/Makefile2:125: libananicycpp_bpf/CMakeFiles/ananicy_cpp_bpf_c.dir/all] Erro…
+> make: *** [Makefile:136: all] Error 2
+
+```
+Full Log:
+[ananicy-cpp-build-error.log](https://github.com/user-attachments/files/16147901/ananicy-cpp-build-error.log)
+
+### Additional context
+This is a clang build error related to the unsupported option '-fzero-call-used-regs=used-gpr'.
 
 ### Notify maintainers
-@acowley @lovesegfault
 
 ### Metadata
 
 Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 ```console
 [user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.9.7-zen1, NixOS, 24.11 (Vicuna), 24.11.20240708.655a58a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.4`
+ - nixpkgs: `/nix/store/yzkx7gx2cn73dh3c7zg5rvgkp3yli1cd-source`
 ```
 ---
 
@@ -65,4 +53,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/325907
+GitHub: https://github.com/NixOS/nixpkgs/issues/325908

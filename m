@@ -1,17 +1,15 @@
-From: "DADA30000" <DADA30000@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-wallpaperengine: drop
-Date: Tue, 09 Jul 2024 12:22:27 +0000
-Message-ID: <323821.c2217513388@nixpkgs.nixlore.dev>
-In-Reply-To: <323821@nixpkgs.nixlore.dev>
-References: <323821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] darling-dmg: 1.0.4+git20200427 -> 1.0.4-unstable-2023-07-26
+Date: Tue, 09 Jul 2024 14:27:02 +0000
+Message-ID: <323877.c2217884577@nixpkgs.nixlore.dev>
+In-Reply-To: <323877@nixpkgs.nixlore.dev>
+References: <323877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323821#issuecomment-2217513388
-X-GitHub-Login: DADA30000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323877#issuecomment-2217884577
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any particular reason for targeting a 2023 commit?
-
-I think that's because latest commit doesn't build and maybe he wants to find faulty commit
+@NixOS/darwin-maintainers could you give a review?

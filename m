@@ -1,17 +1,31 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "John Chadwick" <john@jchw.io>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] realm-studio: init at 15.2.1
+Subject: [PATCH 12/17] python312Packages.pypass: re-enable tests
 Date: Tue, 09 Jul 2024 23:46:18 +0000
-Message-ID: <325967.r2167694996@nixpkgs.nixlore.dev>
-In-Reply-To: <325967@nixpkgs.nixlore.dev>
-References: <325967@nixpkgs.nixlore.dev>
+Message-ID: <325968.patch.b43e2adfd56f@nixpkgs.nixlore.dev>
+In-Reply-To: <325968@nixpkgs.nixlore.dev>
+References: <325968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325967#pullrequestreview-2167694996
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325968/commits/b43e2adfd56ff631c2b9ad9cc92ffa0e20780af0
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+---
+ pkgs/development/python-modules/pypass/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-Reviewed-by: 4evy <4evy@users.noreply.github.com>
+diff --git a/pkgs/development/python-modules/pypass/default.nix b/pkgs/development/python-modules/pypass/default.nix
+index 3a2fc269ceda..a13d4ea19720 100644
+--- a/pkgs/development/python-modules/pypass/default.nix
++++ b/pkgs/development/python-modules/pypass/default.nix
+@@ -55,8 +55,6 @@ buildPythonPackage rec {
+     pexpect
+   ];
+ 
+-  doCheck = pythonOlder "3.12";
+-
+   nativeCheckInputs = [ nose ];
+ 
+   # Configuration so that the tests work

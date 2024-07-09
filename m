@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.mohawk: refactor and remove nose
-Date: Tue, 09 Jul 2024 02:46:25 +0000
-Message-ID: <324732.closed.1720493185@nixpkgs.nixlore.dev>
-In-Reply-To: <324732@nixpkgs.nixlore.dev>
-References: <324732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] media-downloader: drop extension package support
+Date: Tue, 09 Jul 2024 03:24:25 +0000
+Message-ID: <324745.c2216340252@nixpkgs.nixlore.dev>
+In-Reply-To: <324745@nixpkgs.nixlore.dev>
+References: <324745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324732
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324745#issuecomment-2216340252
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@zendo (You are not in the community?)

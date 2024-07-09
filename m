@@ -1,15 +1,15 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msieve: 1050 -> 1056
-Date: Sun, 07 Jul 2024 13:43:35 +0000
-Message-ID: <311732.c2212455777@nixpkgs.nixlore.dev>
-In-Reply-To: <311732@nixpkgs.nixlore.dev>
-References: <311732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binlore: migrate override lore to package passthru
+Date: Tue, 09 Jul 2024 22:02:23 +0000
+Message-ID: <311811.merged.1720562543@nixpkgs.nixlore.dev>
+In-Reply-To: <311811@nixpkgs.nixlore.dev>
+References: <311811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311732#issuecomment-2212455777
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311811
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah sorry, because j just amended the original commit, I didn't notice the beginning part was wrong
+Merged into staging as c62ade3aed6402ee4febe7233c2416bdfc2c2403.

@@ -1,57 +1,37 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.jaconv: modernize
-Date: Tue, 09 Jul 2024 13:48:48 +0000
-Message-ID: <325847.patch.75bc8aa03a38@nixpkgs.nixlore.dev>
-In-Reply-To: <325847@nixpkgs.nixlore.dev>
-References: <325847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwlb: init at 0-unstable-2024-05-17
+Date: Tue, 09 Jul 2024 13:49:49 +0000
+Message-ID: <325656.rc1670568369@nixpkgs.nixlore.dev>
+In-Reply-To: <325656.patch.69df11a3d138@nixpkgs.nixlore.dev>
+References: <325656@nixpkgs.nixlore.dev> <325656.patch.69df11a3d138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325847/commits/75bc8aa03a38155457c72c6d80f8fcb9c25c9b4d
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325656#discussion_r1670568369
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jaconv/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/by-name/dw/dwlb/package.nix b/pkgs/by-name/dw/dwlb/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +
+> +  installPhase = "make PREFIX=$out install";
+> +
+> +  meta = with lib; {
+> +    description = "A fast, feature-complete bar for dwl";
+> +    license = licenses.gpl3;
+> +    maintainers = [ maintainers.lonyelon ];
+> +    platforms = platforms.linux;
 
-diff --git a/pkgs/development/python-modules/jaconv/default.nix b/pkgs/development/python-modules/jaconv/default.nix
-index e78b14e2abdc..d56e02f9d674 100644
---- a/pkgs/development/python-modules/jaconv/default.nix
-+++ b/pkgs/development/python-modules/jaconv/default.nix
-@@ -3,28 +3,29 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   pythonOlder,
-+  setuptools,
-   pytestCheckHook,
- }:
- 
- buildPythonPackage rec {
-   pname = "jaconv";
-   version = "0.3.4";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "ikegami-yukino";
--    repo = pname;
-+    repo = "jaconv";
-     rev = "refs/tags/v${version}";
-     hash = "sha256-9ruhOLaYNESeKOwJs3IN6ct66fSq7My9DOyA7/cH3d0=";
-   };
- 
-   patches = [ ./use-pytest.patch ];
- 
--  nativeCheckInputs = [
--    pytestCheckHook
--  ];
-+  build-system = [ setuptools ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
-   pythonImportsCheck = [ "jaconv" ];
- 
+```suggestion
+  meta = {
+    description = "A fast, feature-complete bar for dwl";
+    license = lib.licenses.gpl3;
+    maintainers = with lib.maintainers; [ lonyelon ];
+    platforms = platforms.linux;
+```
+
+This is a nit on my side but `with lib;` is discouraged on `meta`.
+
+Also please add `mainProgram` field in your case it should be `mainProgram = "dwlb";`

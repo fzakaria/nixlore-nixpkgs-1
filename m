@@ -1,15 +1,17 @@
-From: "emberdart" <emberdart@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fail2ban no longer starting after python 3.12 upgrade (unstable)
-Date: Tue, 09 Jul 2024 10:53:07 +0000
-Message-ID: <325803.closed.1720522387@nixpkgs.nixlore.dev>
-In-Reply-To: <325803@nixpkgs.nixlore.dev>
-References: <325803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffmpeg_4, ffmpeg_5: add patch for CVE-2023-51794
+Date: Tue, 09 Jul 2024 10:54:25 +0000
+Message-ID: <325662.r2165949864@nixpkgs.nixlore.dev>
+In-Reply-To: <325662@nixpkgs.nixlore.dev>
+References: <325662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325803
-X-GitHub-Login: emberdart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325662#pullrequestreview-2165949864
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: arthsmn <arthsmn@users.noreply.github.com>

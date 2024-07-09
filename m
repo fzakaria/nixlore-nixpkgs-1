@@ -1,55 +1,75 @@
-From: "frogamic" <frogamic@users.noreply.github.com>
+From: "Dominic Shelton" <frogamic@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix pynitrokey dependencies on Python 3.12
-Date: Tue, 09 Jul 2024 06:19:57 +0000
-Message-ID: <325757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pyocd: python 3.12 fixes
+Date: Tue, 09 Jul 2024 06:19:58 +0000
+Message-ID: <325757.patch.f119f12e86cc@nixpkgs.nixlore.dev>
+In-Reply-To: <325757@nixpkgs.nixlore.dev>
+References: <325757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325757/commits/f119f12e86cc9e68fe9cbf39b2d377abbdcfc454
 X-GitHub-Login: frogamic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Several dependencies of pynitrokey use testing functions that have been removed on Python 3.12.
-* `pyocd`:
-    * Remove `capstone` dependency. Capstone is broken in Python 3.12 and doesn't seem to be referenced in pyocd code, only the requirements.
-    * Disable tests which call removed `not_called` function.
-    * Update `buildPythonPackage` args.
-* `pylink-square`:
-    * Disable tests that call removed `assertEquals` function.
-    * Update `buildPythonPackage` args.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pyocd/default.nix          | 21 ++++++++++---------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325757
-base-commit: 5fbd57aebc90fbf0172e842ac23ab06d5308eb41
+diff --git a/pkgs/development/python-modules/pyocd/default.nix b/pkgs/development/python-modules/pyocd/default.nix
+index 7f7f8d2465a3..e67746d2cd49 100644
+--- a/pkgs/development/python-modules/pyocd/default.nix
++++ b/pkgs/development/python-modules/pyocd/default.nix
+@@ -3,7 +3,6 @@
+   buildPythonPackage,
+   fetchPypi,
+   fetchpatch,
+-  capstone_4,
+   cmsis-pack-manager,
+   colorama,
+   importlib-metadata,
+@@ -17,7 +16,6 @@
+   pylink-square,
+   pyusb,
+   pyyaml,
+-  setuptools,
+   setuptools-scm,
+   typing-extensions,
+   stdenv,
+@@ -44,18 +42,16 @@ buildPythonPackage rec {
+     })
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace setup.cfg \
+-      --replace "libusb-package>=1.0,<2.0" ""
+-  '';
++  pythonRemoveDeps = [
++    "libusb-package"
++    "capstone"
++  ];
+ 
+-  nativeBuildInputs = [
+-    setuptools
++  build-system = [
+     setuptools-scm
+   ];
+ 
+-  propagatedBuildInputs = [
+-    capstone_4
++  dependencies = [
+     cmsis-pack-manager
+     colorama
+     importlib-metadata
+@@ -74,6 +70,11 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "pyocd" ];
+ 
++  disabledTests = [
++    # AttributeError: 'not_called' is not a valid assertion
++    "test_transfer_err_not_flushed"
++  ];
++
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+   meta = with lib; {

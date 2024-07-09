@@ -1,48 +1,65 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "dminuoso" <dminuoso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ansible-lint: 24.2.2 -> 24.7.0
-Date: Tue, 09 Jul 2024 09:45:09 +0000
-Message-ID: <325795.patch.e1e2481e8ba2@nixpkgs.nixlore.dev>
-In-Reply-To: <325795@nixpkgs.nixlore.dev>
-References: <325795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openldap-exporter: Set persistent user
+Date: Tue, 09 Jul 2024 09:49:11 +0000
+Message-ID: <325796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325795/commits/e1e2481e8ba27b86c92f290e953c27a830de761b
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325796
+X-GitHub-Login: dminuoso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ansible/ansible-lint/compare/v24.2.2...v24.7.0
----
- pkgs/tools/admin/ansible/lint.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/admin/ansible/lint.nix b/pkgs/tools/admin/ansible/lint.nix
-index e3ff67eda963..c73acccbb08c 100644
---- a/pkgs/tools/admin/ansible/lint.nix
-+++ b/pkgs/tools/admin/ansible/lint.nix
-@@ -6,12 +6,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "ansible-lint";
--  version = "24.2.2";
-+  version = "24.7.0";
-   format = "pyproject";
- 
-   src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-6ElHbhUC435aRsJijJkyYM5GS995dRljc13MtoMFGX4=";
-+    inherit version;
-+    pname = "ansible_lint";
-+    hash = "sha256-yi7cfk6AzxnfSyjL9MEY92HObN1qXvnIVh5FTtevWiQ=";
-   };
- 
-   postPatch = ''
-@@ -36,6 +37,7 @@ python3.pkgs.buildPythonApplication rec {
-     ansible-compat
-     black
-     filelock
-+    importlib-metadata
-     jsonschema
-     packaging
-     pyyaml
+@Ma27 Can you review this quickly?
+
+Setting DynamicUser=false makes using services.prometheus.exporters.openldap.ldapCredentialFile with declarative secret management like sops possible:
+```nix
+{ config, ... }:
+{
+  config = {
+    sops.secrets."ldap-credential-file" = {
+      owner = "prometheus-openldap-exporter";
+      restartUnits = [ "prometheus-openldap-exporter" ];
+    };
+
+    services.prometheus.exporters.openldap.ldapCredentialFile = config.sops.secrets."ldap-credential-file".path;
+  };
+}
+```
+Without DynamicUser=false, sops fails to evaluate as it directly refers to `users.${config.owner}.group;`
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325796
+base-commit: 2f5751b78de9e237e3142fb4a12f2724c187639c

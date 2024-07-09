@@ -1,39 +1,35 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] flyctl: 0.2.75 -> 0.2.79
-Date: Tue, 09 Jul 2024 11:19:00 +0000
-Message-ID: <325812.patch.1a6886d44a41@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] docker_27: 27.0.2 -> 27.0.3
+Date: Tue, 09 Jul 2024 11:19:01 +0000
+Message-ID: <325812.patch.b0bab788e109@nixpkgs.nixlore.dev>
 In-Reply-To: <325812@nixpkgs.nixlore.dev>
 References: <325812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325812/commits/1a6886d44a41fee312974a364811d7289507b1b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325812/commits/b0bab788e1094b73cbef77a834269972dc2af9a3
 X-GitHub-Login: trsteel88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 30e90f2230bedf2ae7e4d63c419c4a0a9498bd6d)
+(cherry picked from commit cfd26b1370b5c8b85b12a49bcef5dffd3757852f)
 ---
- pkgs/development/web/flyctl/default.nix | 4 ++--
+ pkgs/applications/virtualization/docker/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
-index a635dd913300..cde017c71e5d 100644
---- a/pkgs/development/web/flyctl/default.nix
-+++ b/pkgs/development/web/flyctl/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.2.75";
-+  version = "0.2.79";
- 
-   src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
-     rev = "v${version}";
--    hash = "sha256-7qJDlMy2LmrUMxeacH6n/JP8Zg4ln12iC1BGysejMws=";
-+    hash = "sha256-mnLBSTzeDcxmKNile4Kfe0AABoLgK3EL9HU8r8OPsuc=";
+diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+index 62104605e353..94a5eaa0d801 100644
+--- a/pkgs/applications/virtualization/docker/default.nix
++++ b/pkgs/applications/virtualization/docker/default.nix
+@@ -322,9 +322,9 @@ rec {
    };
  
-   vendorHash = "sha256-RSLwEOtZsYfTgBdkZIxccxehz8lbozWJV5UdKiMeoLU=";
+   docker_27 = callPackage dockerGen rec {
+-    version = "27.0.2";
++    version = "27.0.3";
+     cliRev = "v${version}";
+-    cliHash = "sha256-6Occc3jZNS5N76bxLA+WBJuIzF8GJeaXWOMHfFjikIM=";
++    cliHash = "sha256-fpjSnUq3T6WZO/FLeT377FWxwevbULob9dPiSBxZdHI=";
+     mobyRev = "v${version}";
+     mobyHash = "sha256-v5uhFQPbBIpfnKtAkmbq4w+TbaG01tqTSWNBE3NvPKU=";
+     runcRev = "v1.1.13";

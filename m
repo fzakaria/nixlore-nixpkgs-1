@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vaultwarden: assert valid backupDir path
-Date: Tue, 09 Jul 2024 16:28:40 +0000
-Message-ID: <325861.r2166854291@nixpkgs.nixlore.dev>
-In-Reply-To: <325861@nixpkgs.nixlore.dev>
-References: <325861@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: git-cola
+Date: Tue, 09 Jul 2024 16:29:27 +0000
+Message-ID: <325804.c2218142978@nixpkgs.nixlore.dev>
+In-Reply-To: <325804@nixpkgs.nixlore.dev>
+References: <325804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325861#pullrequestreview-2166854291
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325804#issuecomment-2218142978
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I'm not at a laptop for the coming weeks, so I'm not able to look into it.
 
-Actually we can make this way simpler by just excluding the backup directory at https://github.com/NixOS/nixpkgs/blob/28c8c6747769044be065bb266e834ab0e36e0c77/nixos/modules/services/security/vaultwarden/backup.sh#L21
+A segfault inside pytest doesn't sound like something git-cola specific, but not sure. If someone else wants to take a look in the meantime, that would be much appreciated 👍👍

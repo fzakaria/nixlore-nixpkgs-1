@@ -1,17 +1,17 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.xnu: use unwrapped clang for MIGCC
-Date: Tue, 09 Jul 2024 01:23:27 +0000
-Message-ID: <324440.c2216016895@nixpkgs.nixlore.dev>
-In-Reply-To: <324440@nixpkgs.nixlore.dev>
-References: <324440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] castxml: 0.6.6 -> 0.6.8
+Date: Tue, 09 Jul 2024 03:11:09 +0000
+Message-ID: <324211.r2164849109@nixpkgs.nixlore.dev>
+In-Reply-To: <324211@nixpkgs.nixlore.dev>
+References: <324211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324440#issuecomment-2216016895
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324211#pullrequestreview-2164849109
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/324155#discussion_r1663244263 merged. marking this as draft till it makes it to staging so i can rebase and fix the merge conflict i created
+Approved.
 
-[edit] rebased and resolved.
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

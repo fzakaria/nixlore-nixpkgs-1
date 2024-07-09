@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vaultwarden: 1.30.5 -> 1.31.0
-Date: Tue, 09 Jul 2024 21:06:34 +0000
-Message-ID: <325711.c2218731034@nixpkgs.nixlore.dev>
-In-Reply-To: <325711@nixpkgs.nixlore.dev>
-References: <325711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] maintainers/team-list: add stridtech team
+Date: Tue, 09 Jul 2024 21:06:49 +0000
+Message-ID: <325937.r2167500825@nixpkgs.nixlore.dev>
+In-Reply-To: <325937@nixpkgs.nixlore.dev>
+References: <325937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325711#issuecomment-2218731034
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325937#pullrequestreview-2167500825
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it possible that this file doesn't exist anymore?
+Approved.
 
-Indeed: https://github.com/dani-garcia/vaultwarden/pull/4085
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>

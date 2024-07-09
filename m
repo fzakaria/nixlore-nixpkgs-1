@@ -1,15 +1,17 @@
-From: "dunxen" <dunxen@users.noreply.github.com>
+From: "DADA30000" <DADA30000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lianad: init at 6.0
-Date: Tue, 09 Jul 2024 11:03:28 +0000
-Message-ID: <323696.c2217341805@nixpkgs.nixlore.dev>
-In-Reply-To: <323696@nixpkgs.nixlore.dev>
-References: <323696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-wallpaperengine: drop
+Date: Tue, 09 Jul 2024 12:22:27 +0000
+Message-ID: <323821.c2217513388@nixpkgs.nixlore.dev>
+In-Reply-To: <323821@nixpkgs.nixlore.dev>
+References: <323821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323696#issuecomment-2217341805
-X-GitHub-Login: dunxen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323821#issuecomment-2217513388
+X-GitHub-Login: DADA30000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Once this goes in, we can handle the v6.0 update <3
+> Any particular reason for targeting a 2023 commit?
+
+I think that's because latest commit doesn't build and maybe he wants to find faulty commit

@@ -1,22 +1,19 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] maintainers: remove Enzime
-Date: Tue, 09 Jul 2024 04:44:54 +0000
-Message-ID: <325738.rc1669689865@nixpkgs.nixlore.dev>
-In-Reply-To: <325738.rc1669686917@nixpkgs.nixlore.dev>
-References: <325738@nixpkgs.nixlore.dev> <325738.rc1669686917@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jul 2024 04:46:24 +0000
+Message-ID: <325738.r2164980882@nixpkgs.nixlore.dev>
+In-Reply-To: <325738@nixpkgs.nixlore.dev>
+References: <325738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325738#discussion_r1669689865
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325738#pullrequestreview-2164980882
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-> @@ -97,7 +97,7 @@ in
->        homepage = "https://code.visualstudio.com/";
->        downloadPage = "https://code.visualstudio.com/Updates";
->        license = licenses.unfree;
-> -      maintainers = with maintainers; [ eadwu synthetica bobby285271 Enzime ];
+Approved.
 
-Done 👍
+LGTM
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

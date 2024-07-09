@@ -1,13 +1,13 @@
-From: "Naxdy" <Naxdy@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] easyeffects: 7.1.6 -> 7.1.7; adopt; refactor
-Date: Tue, 09 Jul 2024 11:30:45 +0000
-Message-ID: <322534.rc1670347753@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jul 2024 19:47:11 +0000
+Message-ID: <322534.rc1671111283@nixpkgs.nixlore.dev>
 In-Reply-To: <322534.rc1670148156@nixpkgs.nixlore.dev>
 References: <322534@nixpkgs.nixlore.dev> <322534.rc1670148156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322534#discussion_r1670347753
-X-GitHub-Login: Naxdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322534#discussion_r1671111283
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,16 +24,6 @@ Content-Transfer-Encoding: 8bit
 >  
 >  stdenv.mkDerivation rec {
 
-If you don't want to use `finalAttrs`, you can also do something like:
+this is again, a cosmetic change. given how simple (and few) attributes are at the top-level, this will be a non-issue
 
-```nix
-let
-  version = "7.1.7";
-in
-stdenv.mkDerivation {
-  pname = "easyeffects";
-  inherit version;
-  # ...
-```
-
-if you want to reuse that later for the changelog. My point is just that `rec` over an entire `stdenv.mkDerivation`'s attributes makes it easy to lose track of what is already defined.
+discussion about this would also probably be left in https://github.com/NixOS/nixpkgs/issues/315337. until there some real community consensus, nitpicks like this feel a bit silly 🫠

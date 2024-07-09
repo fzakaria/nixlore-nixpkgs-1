@@ -1,15 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obelisk: 0.6.0 -> 0.7.0
-Date: Tue, 09 Jul 2024 16:31:57 +0000
-Message-ID: <324198.merged.1720542717@nixpkgs.nixlore.dev>
-In-Reply-To: <324198@nixpkgs.nixlore.dev>
-References: <324198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcsx2: 1.7.5779 -> 1.7.5919
+Date: Tue, 09 Jul 2024 16:59:43 +0000
+Message-ID: <324113.rc1670887524@nixpkgs.nixlore.dev>
+In-Reply-To: <324113.rc1667382814@nixpkgs.nixlore.dev>
+References: <324113@nixpkgs.nixlore.dev> <324113.rc1667382814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324198
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324113#discussion_r1670887524
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 916d2a4983b2f20a80023a67023d80143ce03fc4.
+> diff --git a/pkgs/by-name/pc/pcsx2/shaderc-patched.nix b/pkgs/by-name/pc/pcsx2/shaderc-patched.nix
+> @@ -1,20 +1,35 @@
+> [...]
+> +in
+>  shaderc.overrideAttrs (old: {
+> +  inherit version;
+>    pname = "shaderc-patched-for-pcsx2";
+> +  src = fetchFromGitHub {
+> +    owner = "google";
+> +    repo = "shaderc";
+> +    rev = "v${version}";
+
+No, but `"v${version}"` could refer to a branch if one were created with that name.

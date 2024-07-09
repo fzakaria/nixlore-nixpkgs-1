@@ -1,47 +1,83 @@
-From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongodb: pin scons to python311
-Date: Tue, 09 Jul 2024 22:56:01 +0000
-Message-ID: <325961.patch.6c879c9e5e20@nixpkgs.nixlore.dev>
-In-Reply-To: <325961@nixpkgs.nixlore.dev>
-References: <325961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf: 0.53.0 -> 0.54.0
+Date: Tue, 09 Jul 2024 22:57:10 +0000
+Message-ID: <325956.c2218873237@nixpkgs.nixlore.dev>
+In-Reply-To: <325956@nixpkgs.nixlore.dev>
+References: <325956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325961/commits/6c879c9e5e207201408f163322e7ec6b0b2de4c3
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325956#issuecomment-2218873237
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building mongodb with python312 fails:
+Result of `nixpkgs-review pr 325956` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-ModuleNotFoundError: No module named 'imp':
-  File "/build/source/SConstruct", line 46:
-    from buildscripts import moduleconfig
-  File "/build/source/buildscripts/moduleconfig.py", line 30:
-    import imp
----
- pkgs/servers/nosql/mongodb/mongodb.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  5 packages marked as broken and skipped:
 
-diff --git a/pkgs/servers/nosql/mongodb/mongodb.nix b/pkgs/servers/nosql/mongodb/mongodb.nix
-index 2b304aa212ee..3d0bf072ff04 100644
---- a/pkgs/servers/nosql/mongodb/mongodb.nix
-+++ b/pkgs/servers/nosql/mongodb/mongodb.nix
-@@ -13,7 +13,7 @@
- , openldap
- , openssl
- , libpcap
--, python3
-+, python311
- , curl
- , Security
- , CoreFoundation
-@@ -33,7 +33,7 @@ with lib;
- }:
- 
- let
--  scons = buildPackages.scons;
-+  scons = buildPackages.scons.override{ python3 = python311; };
-   python = scons.python.withPackages (ps: with ps; [
-     pyyaml
-     cheetah3
+- ani-cli
+- dra-cla
+- mov-cli
+- mov-cli.dist
+- ytfzf
+
+  9 packages failed to build:
+
+- ocamlPackages.magic-trace
+- python311Packages.iterfzf
+- python311Packages.iterfzf.dist
+- python311Packages.typer-shell
+- python311Packages.typer-shell.dist
+- python312Packages.iterfzf
+- python312Packages.iterfzf.dist
+- python312Packages.typer-shell
+- python312Packages.typer-shell.dist
+
+  45 packages built:
+
+- arsenal
+- arsenal.dist
+- catcli
+- catcli.dist
+- felix-fm
+- fishPlugins.fzf-fish
+- fzf
+- fzf-git-sh
+- fzf-zsh
+- fzf.man
+- gh-f
+- gh-notify
+- git-toolbelt
+- jq-zsh-plugin
+- kakounePlugins.fzf-kak
+- kns
+- license-cli
+- lunarvim
+- navi
+- ocamlPackages.fzf
+- python311Packages.pyfzf
+- python311Packages.pyfzf.dist
+- python312Packages.pyfzf
+- python312Packages.pyfzf.dist
+- ripgrep-all
+- spacevim
+- sysz
+- tmuxPlugins.extrakto
+- tmuxPlugins.fuzzback
+- tmuxPlugins.session-wizard
+- tmuxPlugins.t-smart-tmux-session-manager
+- tmuxPlugins.tmux-fzf
+- unipicker
+- vimPlugins.fzf-hoogle-vim
+- vimPlugins.fzf-lua
+- vimPlugins.fzf-vim
+- vimPlugins.fzfWrapper
+- vimPlugins.telescope-zoxide
+- vimPlugins.vim-fzf-coauthorship
+- vimPlugins.vim-zettel
+- vimPlugins.zoxide-vim
+- xmloscopy
+- yazi
+- zoxide
+- zsh-forgit

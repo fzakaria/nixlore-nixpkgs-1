@@ -1,22 +1,22 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] maintainers: remove Enzime
-Date: Tue, 09 Jul 2024 04:41:13 +0000
-Message-ID: <325738.rc1669686917@nixpkgs.nixlore.dev>
-In-Reply-To: <325738.patch.11e6e900884e@nixpkgs.nixlore.dev>
-References: <325738@nixpkgs.nixlore.dev> <325738.patch.11e6e900884e@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jul 2024 04:44:47 +0000
+Message-ID: <325738.rc1669689773@nixpkgs.nixlore.dev>
+In-Reply-To: <325738.rc1669686662@nixpkgs.nixlore.dev>
+References: <325738@nixpkgs.nixlore.dev> <325738.rc1669686662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325738#discussion_r1669686917
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325738#discussion_r1669689773
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-> @@ -97,7 +97,7 @@ in
->        homepage = "https://code.visualstudio.com/";
->        downloadPage = "https://code.visualstudio.com/Updates";
->        license = licenses.unfree;
-> -      maintainers = with maintainers; [ eadwu synthetica bobby285271 Enzime ];
+> diff --git a/pkgs/by-name/wa/warp-terminal/package.nix b/pkgs/by-name/wa/warp-terminal/package.nix
+> @@ -99,7 +99,7 @@ meta = with lib; {
+>    homepage = "https://www.warp.dev";
+>    license = licenses.unfree;
+>    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+> -  maintainers = with maintainers; [ emilytrau Enzime imadnyc donteatoreo ];
 
-Here as well.
+Done :+1:

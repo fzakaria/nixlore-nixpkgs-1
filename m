@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openocd: allow building for Windows
-Date: Tue, 09 Jul 2024 14:09:48 +0000
-Message-ID: <325820.r2166444563@nixpkgs.nixlore.dev>
-In-Reply-To: <325820@nixpkgs.nixlore.dev>
-References: <325820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwlb: init at 0-unstable-2024-05-17
+Date: Tue, 09 Jul 2024 14:10:51 +0000
+Message-ID: <325656.c2217848530@nixpkgs.nixlore.dev>
+In-Reply-To: <325656@nixpkgs.nixlore.dev>
+References: <325656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325820#pullrequestreview-2166444563
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325656#issuecomment-2217848530
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+You'll to squash this commit (66e971b3430a7abafbc2aad4a90f881f00eccf28) into first one and force push

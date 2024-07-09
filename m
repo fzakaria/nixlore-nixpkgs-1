@@ -1,24 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] castxml: 0.6.6 -> 0.6.8
-Date: Tue, 09 Jul 2024 14:31:11 +0000
-Message-ID: <324211.c2217893634@nixpkgs.nixlore.dev>
-In-Reply-To: <324211@nixpkgs.nixlore.dev>
-References: <324211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcsx2: 1.7.5779 -> 1.7.5919
+Date: Tue, 09 Jul 2024 14:34:30 +0000
+Message-ID: <324113.rc1670641681@nixpkgs.nixlore.dev>
+In-Reply-To: <324113.rc1667382850@nixpkgs.nixlore.dev>
+References: <324113@nixpkgs.nixlore.dev> <324113.rc1667382850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324211#issuecomment-2217893634
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324113#discussion_r1670641681
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324211` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/pc/pcsx2/linux.nix b/pkgs/by-name/pc/pcsx2/linux.nix
+> @@ -55,23 +54,12 @@ llvmPackages_17.stdenv.mkDerivation (finalAttrs: {
+>    src = fetchFromGitHub {
+>      owner = "PCSX2";
+>      repo = "pcsx2";
+> -    fetchSubmodules = true;
+>      rev = "v${finalAttrs.version}";
 
-  6 packages built:
-
-- castxml
-- ns-3
-- python311Packages.pygccxml
-- python311Packages.pygccxml.dist
-- python312Packages.pygccxml
-- python312Packages.pygccxml.dist
+That refs/tags/ is not ambiguous, just using v${version} could also mean a branch.

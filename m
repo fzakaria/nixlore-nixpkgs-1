@@ -1,15 +1,17 @@
-From: "returnofblank" <returnofblank@users.noreply.github.com>
+From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: OpenUSD
-Date: Tue, 09 Jul 2024 08:03:44 +0000
-Message-ID: <325663.c2216882095@nixpkgs.nixlore.dev>
-In-Reply-To: <325663@nixpkgs.nixlore.dev>
-References: <325663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update maintainer-list.nix
+Date: Tue, 09 Jul 2024 08:04:51 +0000
+Message-ID: <325758.c2216884451@nixpkgs.nixlore.dev>
+In-Reply-To: <325758@nixpkgs.nixlore.dev>
+References: <325758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325663#issuecomment-2216882095
-X-GitHub-Login: returnofblank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325758#issuecomment-2216884451
+X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Digressing a little bit, but my earlier error message with sip-4.19.25 was caused by the `cura` package. Worth opening a new issue for?
+> I think it would be better if you made this change as its own commit in #325495
+
+you mean i *can* add myself in maintainers *and* add package?

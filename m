@@ -1,95 +1,52 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: fprintd
-Date: Tue, 09 Jul 2024 13:10:42 +0000
-Message-ID: <325836@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pnpm_9: 9.4.0 -> 9.6.0, pnpm_8: 8.15.8 -> 8.15.9
+Date: Tue, 09 Jul 2024 13:12:06 +0000
+Message-ID: <325837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325836
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325837
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. build *fprintd*
+Releases:
+- https://github.com/pnpm/pnpm/releases/tag/v9.5.0
+- https://github.com/pnpm/pnpm/releases/tag/v9.6.0
+- https://github.com/pnpm/pnpm/releases/tag/v8.15.9
 
-Tried unstable, unstable - with recent update from master cherry-picked, unstable - with update from master and libfprint (https://github.com/NixOS/nixpkgs/pull/290242/) update.
+## Things done
 
-I was able to disable the test for now with:
-```
-  mesonCheckFlags = [
-    # PAM related checks are timing out
-    "--no-suite" "fprintd:PAM" 
-    "--no-suite" "fprintd:TestPamFprintd"
-  ];
-```
-### Build log
-```
-[513/514] 🌔 fprintd:PAM / test_pam_fprintd                                                >
->>> MALLOC_CHECK_=2 LD_PRELOAD=/nix/store/mxwpyr3r263kvpxssjahspx1k8ch8599-libpam-wrapper-1>
- ✀
-stderr:
-PWRAP_DEBUG[<unknown> (8398)] - pwrap_init: Initialize pam_wrapper
-PWRAP_DEBUG[<unknown> (8398)] - copy_confdir: Copy config files from /build/source/build/te>
-PWRAP_DEBUG[<unknown> (8398)] - pwrap_init: Successfully initialized pam_wrapper
-Traceback (most recent call last):
-  File "/build/source/tests/pam/test_pam_fprintd.py", line 24, in <module>
-    import pypamtest
-ModuleNotFoundError: No module named 'pypamtest'
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-
-[514/514] 🌕 fprintd:dist / check-translations                                             >
-
-Summary of Failures:
-
-513/514 fprintd:PAM / test_pam_fprintd                                                     >
-
-Ok:                 513
-Expected Fail:      0
-Fail:               1
-Unexpected Pass:    0
-Skipped:            0
-Timeout:            0
-
-Full log written to /build/source/build/meson-logs/testlog.txt
-```
-### Additional context
-
-Add any other context about the problem here.
-
-### Notify maintainers
-
-@abbradar
-@NickCao
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.9.7, NixOS, 24.11 (Vicuna), 24.11.20240708.3293c18`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.91.0-dev-pre20240707-d461cc1
-System type: x86_64-linux
-Additional system types: aarch64-linux, i686-linux
-Features: gc, signed-caches
-System configuration file: /etc/nix/nix.conf
-User configuration files: /home/sebtm/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/sebtm/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/sebtm/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/sebtm/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf:/nix/store/2jryjyb31ysbbgjbb9fbzw6gr43i7n20-gnome-settings-daemon-46.0/etc/xdg/nix/nix.conf
-Store directory: /nix/store
-State directory: /nix/var/nix
-Data directory: /nix/store/zxbyj8dw7wdxin0dpgiaxhqz00zm2krn-lix-2.91.0-dev-pre20240707-d461cc1/share`
- - nixpkgs: `/nix/store/4c8njin247c5dxnvr2ky6b216cxci05j-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/325836
+GitHub: https://github.com/NixOS/nixpkgs/pull/325837
+base-commit: e2ee34b493452c6f30524a15ea1effe10c923933

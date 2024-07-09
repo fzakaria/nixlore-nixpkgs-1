@@ -1,19 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.uncertainties: 3.2.1 -> 3.2.2
-Date: Tue, 09 Jul 2024 19:18:38 +0000
-Message-ID: <325789.r2167174782@nixpkgs.nixlore.dev>
-In-Reply-To: <325789@nixpkgs.nixlore.dev>
-References: <325789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] signal-desktop: 7.14.0 -> 7.15.0
+Date: Tue, 09 Jul 2024 19:20:17 +0000
+Message-ID: <325914.merged.1720552817@nixpkgs.nixlore.dev>
+In-Reply-To: <325914@nixpkgs.nixlore.dev>
+References: <325914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325789#pullrequestreview-2167174782
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325914
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I've done some basic testing, looks good.
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+Merged into release-24.05 as 997f5058e079a755c81424960879b72d6e0bd8f6.

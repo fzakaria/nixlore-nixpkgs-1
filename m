@@ -1,60 +1,50 @@
 From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/17] nixos/logstash: remove with lib;
-Date: Tue, 09 Jul 2024 21:02:44 +0000
-Message-ID: <325936.patch.c163db339b59@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/17] nixos/promtail: remove with lib;
+Date: Tue, 09 Jul 2024 21:02:45 +0000
+Message-ID: <325936.patch.51edb5bb9ffb@nixpkgs.nixlore.dev>
 In-Reply-To: <325936@nixpkgs.nixlore.dev>
 References: <325936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325936/commits/c163db339b59987f21ca8e3648a4e83f21248d1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325936/commits/51edb5bb9ffb0b97e1915e3d4b959fd2b85ad71b
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/logging/logstash.nix | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ nixos/modules/services/logging/promtail.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/logging/logstash.nix b/nixos/modules/services/logging/logstash.nix
-index 53e2e91d6212..3caa6db1d8d1 100644
---- a/nixos/modules/services/logging/logstash.nix
-+++ b/nixos/modules/services/logging/logstash.nix
-@@ -1,8 +1,17 @@
- { config, lib, pkgs, ... }:
- 
--with lib;
--
+diff --git a/nixos/modules/services/logging/promtail.nix b/nixos/modules/services/logging/promtail.nix
+index 9eccd34cef23..9c0dc5e2f819 100644
+--- a/nixos/modules/services/logging/promtail.nix
++++ b/nixos/modules/services/logging/promtail.nix
+@@ -1,5 +1,8 @@
+-{ config, lib, pkgs, ... }: with lib;
++{ config, lib, pkgs, ... }:
  let
-+  inherit (lib)
-+    concatMapStringsSep
-+    concatStringsSep
-+    filter
-+    mkIf
-+    mkOption
-+    mkPackageOption
-+    mkRemovedOptionModule
-+    mkRenamedOptionModule
-+    stringLength
-+    types;
-   cfg = config.services.logstash;
-   ops = lib.optionalString;
-   verbosityFlag = "--log.level " + cfg.logLevel;
-@@ -59,7 +68,7 @@ in
-       plugins = mkOption {
-         type = types.listOf types.path;
-         default = [ ];
--        example = literalExpression "[ pkgs.logstash-contrib ]";
-+        example = lib.literalExpression "[ pkgs.logstash-contrib ]";
-         description = "The paths to find other logstash plugins in.";
-       };
++
++  inherit (lib) types mkOption mkEnableOption mkIf mkDefault escapeShellArgs optionalAttrs;
++
+   cfg = config.services.promtail;
  
-@@ -100,7 +109,7 @@ in
-         type = types.lines;
-         default = "generator { }";
-         description = "Logstash input configuration.";
--        example = literalExpression ''
-+        example = lib.literalExpression ''
-           '''
-             # Read from journal
-             pipe {
+   prettyJSON = conf: pkgs.runCommandLocal "promtail-config.json" {} ''
+@@ -11,7 +14,7 @@ let
+   allowPositionsFile = !lib.hasPrefix "/var/cache/promtail" positionsFile;
+   positionsFile = cfg.configuration.positions.filename;
+ in {
+-  options.services.promtail = with types; {
++  options.services.promtail = {
+     enable = mkEnableOption "the Promtail ingresser";
+ 
+ 
+@@ -23,7 +26,7 @@ in {
+     };
+ 
+     extraFlags = mkOption {
+-      type = listOf str;
++      type = types.listOf types.str;
+       default = [];
+       example = [ "--server.http-listen-port=3101" ];
+       description = ''

@@ -1,23 +1,21 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fprintd: 1.94.2 -> 1.94.3, python312Packages.pypamtest 1.1.3 -> 1.1.5, fix build issues
-Date: Tue, 09 Jul 2024 05:07:13 +0000
-Message-ID: <325196.c2216534385@nixpkgs.nixlore.dev>
-In-Reply-To: <325196@nixpkgs.nixlore.dev>
-References: <325196@nixpkgs.nixlore.dev>
+Subject: Re: linux-rpi: 6.6 kernel causes boot loop on Raspberry Pi 4
+Date: Tue, 09 Jul 2024 05:47:53 +0000
+Message-ID: <325473.c2216628885@nixpkgs.nixlore.dev>
+In-Reply-To: <325473@nixpkgs.nixlore.dev>
+References: <325473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325196#issuecomment-2216534385
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325473#issuecomment-2216628885
+X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So when can I build my system again and how can I get this to bypass? I removed all of everything relating to fprintd from my config but it still wont build because of this. Can I force it to build from this commit even if the hydra will take another month to fix itself?
+Well... this is unfortunate.
 
-Can you paste your build/error log?
+I tested kernel upgrades by applying it first on my RPi 4 running NixOS 23.05. The kernel is built with NixOS 23.05 kernel config and toolchain, and it does run fine.
 
-How do you build your system? `configuration.nix` or `flake.nix`?
-Do you use unstable?
+However, NixOS's default kernel config has changed since then, and then there's toolchain differences, so it's difficult to test without a spare RPi with NixOS unstable installed. Unfortunately I don't have one, and I can't upgrade my RPi 4 to NixOS unstable (its running a task in my home), so I won't be able to help.
 
-You could use an overlay with an override of the fix, or (if you use flakes) add an input of the commit and use that as an overlay.
-Also, I don't believe it will take that long to reach the unstable channel
+Do you have a UART serial connector? It should be able to give you kernel debug info even if the DRM system is broken.

@@ -1,17 +1,22 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: disable JS test suite on Darwin
-Date: Tue, 09 Jul 2024 17:45:49 +0000
-Message-ID: <325844.c2218309849@nixpkgs.nixlore.dev>
-In-Reply-To: <325844@nixpkgs.nixlore.dev>
-References: <325844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/macos-builder.nix: Explain why and how to keep it stateless
+Date: Tue, 09 Jul 2024 17:46:19 +0000
+Message-ID: <325674.c2218310545@nixpkgs.nixlore.dev>
+In-Reply-To: <325674@nixpkgs.nixlore.dev>
+References: <325674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325844#issuecomment-2218309849
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325674#issuecomment-2218310545
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow, I didn’t pick up on that at all. That’s cursed. There are other weird flaky test failures too, although if the `out/Release/node` thing was mitigated it’d probably be easier to fix them whack‐a‐mole style.
+> but _why_?
 
-Seems best to unblock Darwin builds for now and try to address this more properly during a later `staging` cycle?
+Dealing with state is a liability. `stateVersion` makes users deal with more state. So `stateVersion` is a liability for users, and it's not even necessary.
+I'll add that. EDIT: not sure; it's already huge, and talking about liabilities is not all that relevant to the problem at hand.
+
+> More generally, I'm having trouble following the logic in making NixOS module maintainers make compatibility decisions about the macos-builder appliance.
+
+It's not actually all that macOS-specific, and it could easily be ported to, say, NixBSD, or even to NixOS itself, as a more robust/pure alternative to binfmt qemu-user emulation.

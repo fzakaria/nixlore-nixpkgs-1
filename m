@@ -1,18 +1,15 @@
-From: "jfroche" <jfroche@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: Fix regression in builder script
-Date: Tue, 09 Jul 2024 00:02:17 +0000
-Message-ID: <323962.c2215601905@nixpkgs.nixlore.dev>
-In-Reply-To: <323962@nixpkgs.nixlore.dev>
-References: <323962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/glance: init module
+Date: Tue, 09 Jul 2024 01:56:37 +0000
+Message-ID: <323743.c2216187594@nixpkgs.nixlore.dev>
+In-Reply-To: <323743@nixpkgs.nixlore.dev>
+References: <323743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323962#issuecomment-2215601905
-X-GitHub-Login: jfroche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323743#issuecomment-2216187594
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I get this error when applying the patch:
-> 
-
-My bad, I thought I tried it correctly here. It should be fixed now, can you try again ? Thank you !
+@drupol looks great -- adjusted my test configuration to the new pattern, worked well including configuration of a page with some widgets on a non-standard port and host.

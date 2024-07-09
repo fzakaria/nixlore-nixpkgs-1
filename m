@@ -1,15 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome.mutter:_46.3_=E2=86=92_46.3.1?=
-Date: Tue, 09 Jul 2024 21:10:27 +0000
-Message-ID: <325848.merged.1720559427@nixpkgs.nixlore.dev>
+Date: Tue, 09 Jul 2024 21:11:05 +0000
+Message-ID: <325848.c2218736751@nixpkgs.nixlore.dev>
 In-Reply-To: <325848@nixpkgs.nixlore.dev>
 References: <325848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325848
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325848#issuecomment-2218736751
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 625598b06e34ed9fc22e98f9dfd92f70cd4e949b.
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-325848-to-release-24.05 origin/release-24.05
+cd .worktree/backport-325848-to-release-24.05
+git switch --create backport-325848-to-release-24.05
+git cherry-pick -x cb877ca423033c0471e20c575ab39343a0c7a537
+```

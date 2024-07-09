@@ -1,29 +1,27 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/qgroundcontrol: init module
-Date: Tue, 09 Jul 2024 22:02:19 +0000
-Message-ID: <325880.rc1671292113@nixpkgs.nixlore.dev>
-In-Reply-To: <325880.rc1671271980@nixpkgs.nixlore.dev>
-References: <325880@nixpkgs.nixlore.dev> <325880.rc1671271980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hut: 0.5.0 -> 0.6.0
+Date: Tue, 09 Jul 2024 22:02:27 +0000
+Message-ID: <325927.rc1671292243@nixpkgs.nixlore.dev>
+In-Reply-To: <325927.patch.b2ed19fdbc21@nixpkgs.nixlore.dev>
+References: <325927@nixpkgs.nixlore.dev> <325927.patch.b2ed19fdbc21@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325880#discussion_r1671292113
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325927#discussion_r1671292243
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/qgroundcontrol.nix b/nixos/modules/programs/qgroundcontrol.nix
-> @@ -0,0 +1,39 @@
+> diff --git a/pkgs/applications/version-management/hut/default.nix b/pkgs/applications/version-management/hut/default.nix
+> @@ -6,16 +6,16 @@
 > [...]
-> +  };
-> +
-> +  config = lib.mkIf cfg.enable {
-> +    environment.systemPackages = [ cfg.package ];
-> +
-> +    # ModemManager is known to interfere with serial connections;
-> +    # qgroundcontrol recommends disabling it
-> +    systemd.services.ModemManager.enable = lib.mkDefault false;
+> +    sha256 = "sha256-wfnuGnO1aiK0D8P5nMCqD38DJ3RpcsK//02KaE5SkZE=";
+>    };
+>  
+> -  vendorHash = "sha256-OYXRQEP4ACkypXmrorf2ew18819DB38SsYOM0u0steg=";
+> +  vendorHash = "sha256-6dIqcjtacxlmadnPzRlOJYoyOaO4zdjzrjO64KS2Bq0=";
+>  
+>    nativeBuildInputs = [
+>      scdoc
 
-The only use case I can think of where ModemManager and QGroundControl might be used simultaneously would be using a SIM card + data plan to have a portable ground control laptop.
-
-I figured out you can tell ModemManager to ignore devices using udev rules. I'll replace this with a udev rule.
+Please also update the homepage

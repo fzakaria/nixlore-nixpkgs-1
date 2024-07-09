@@ -1,19 +1,36 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-desktop: export _logHook for sub-shell
-Date: Tue, 09 Jul 2024 14:04:29 +0000
-Message-ID: <325840.r2166430605@nixpkgs.nixlore.dev>
-In-Reply-To: <325840@nixpkgs.nixlore.dev>
-References: <325840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] nixos/ollama: make overrides compatible with unstable package
+Date: Tue, 09 Jul 2024 14:04:49 +0000
+Message-ID: <325791.rc1670593410@nixpkgs.nixlore.dev>
+In-Reply-To: <325791.patch.f95457b3e891@nixpkgs.nixlore.dev>
+References: <325791@nixpkgs.nixlore.dev> <325791.patch.f95457b3e891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325840#pullrequestreview-2166430605
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325791#discussion_r1670593410
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
+> @@ -3,12 +3,19 @@ let
+>    inherit (lib) types;
+>  
+>    cfg = config.services.ollama;
+> -  ollamaPackage = cfg.package.override {
+> +
+> +  stableOverrides = {
 
-Built on x86_64-linux, confirmed broken without and fixed with this patch. Seems to have been broken by 7acc35660635c5fb4dadb50383ab1e3457cc3f0f. Thanks!
+I'd still have preferred `optionalAttrs` over independent branches, something like
 
-Reviewed-by: amarshall <amarshall@users.noreply.github.com>
+```
+let
+  newArgs = prevArgs: {
+    # ...
+  } // lib.optionalArgs (prevArgs ? linuxPackages) {
+    # ...
+  }
+in cfg.package.override newArgs
+```
+
+...but that's your call

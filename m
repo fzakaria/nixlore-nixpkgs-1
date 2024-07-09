@@ -1,70 +1,66 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.enocean: don't use nose
-Date: Tue, 09 Jul 2024 15:49:22 +0000
-Message-ID: <325885.patch.d7d625e3860e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.enocean: modernize
+Date: Tue, 09 Jul 2024 15:49:23 +0000
+Message-ID: <325885.patch.b3f5f3f61f08@nixpkgs.nixlore.dev>
 In-Reply-To: <325885@nixpkgs.nixlore.dev>
 References: <325885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325885/commits/d7d625e3860edc152702f085db9295901ec18738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325885/commits/b3f5f3f61f083c46406a99c316c20627f41e8c81
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/enocean/default.nix        | 25 ++++++++-----------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+ pkgs/development/python-modules/enocean/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/enocean/default.nix b/pkgs/development/python-modules/enocean/default.nix
-index fd3eedb863a0..7a691d4d61ef 100644
+index 7a691d4d61ef..eeef7703dd92 100644
 --- a/pkgs/development/python-modules/enocean/default.nix
 +++ b/pkgs/development/python-modules/enocean/default.nix
-@@ -2,11 +2,11 @@
-   lib,
+@@ -3,6 +3,7 @@
    buildPythonPackage,
    fetchFromGitHub,
-+  fetchpatch2,
+   fetchpatch2,
++  setuptools,
    beautifulsoup4,
    enum-compat,
    pyserial,
--  nose,
--  pythonOlder,
-+  pytestCheckHook,
- }:
- 
+@@ -12,13 +13,13 @@
  buildPythonPackage rec {
-@@ -21,24 +21,21 @@ buildPythonPackage rec {
-     sha256 = "0cbcvvy3qaqv8925z608qmkc1l914crzw79krwrz2vpm2fyribab";
+   pname = "enocean";
+   version = "0.60.1";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "kipe";
+     repo = "enocean";
+-    rev = version;
+-    sha256 = "0cbcvvy3qaqv8925z608qmkc1l914crzw79krwrz2vpm2fyribab";
++    rev = "refs/tags/${version}";
++    hash = "sha256-S62YvRP1bvEzzzMd/jMjIdHAZsUImF9EQhsrPPzebDE=";
    };
  
-+  patches = [
-+    (fetchpatch2 {
-+      name = "replace-nose-with-pytest.patch";
-+      url = "https://github.com/kipe/enocean/commit/e5ca3b70f0920f129219c980ad549d7f3a4576de.patch";
-+      hash = "sha256-cDBvI0I4W5YkGTpg+rKy08TUAmKlhKa/5+Muou9iArs=";
-+    })
-+  ];
+   patches = [
+@@ -29,7 +30,9 @@ buildPythonPackage rec {
+     })
+   ];
+ 
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
 +
-   propagatedBuildInputs = [
++  dependencies = [
      beautifulsoup4
      enum-compat
      pyserial
+@@ -44,6 +47,7 @@ buildPythonPackage rec {
    ];
  
--  # tests rely on nose
--  doCheck = pythonOlder "3.12";
--
--  nativeCheckInputs = [ nose ];
--
--  checkPhase = ''
--    runHook preCheck
--
--    nosetests
--
--    runHook postCheck
--  '';
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
-   pythonImportsCheck = [
-     "enocean.communicators"
+   meta = with lib; {
++    changelog = "https://github.com/kipe/enocean/releases/tag/${version}";
+     description = "EnOcean serial protocol implementation";
+     mainProgram = "enocean_example.py";
+     homepage = "https://github.com/kipe/enocean";

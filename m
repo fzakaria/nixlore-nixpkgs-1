@@ -1,17 +1,28 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tuba: add webp support with webp-pixbuf-loader
-Date: Tue, 09 Jul 2024 03:30:16 +0000
-Message-ID: <325365.r2164879932@nixpkgs.nixlore.dev>
-In-Reply-To: <325365@nixpkgs.nixlore.dev>
-References: <325365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] pollymc-unwrapped: init at 8.0
+Date: Tue, 09 Jul 2024 03:30:59 +0000
+Message-ID: <325495.rc1669624144@nixpkgs.nixlore.dev>
+In-Reply-To: <325495@nixpkgs.nixlore.dev>
+References: <325495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325365#pullrequestreview-2164879932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325495#discussion_r1669624144
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/po/pollymc-unwrapped/package.nix b/pkgs/by-name/po/pollymc-unwrapped/package.nix
+> @@ -0,0 +1,118 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "pollymc-unwrapped";
+> +  version = "8.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "fn2006";
+> +    repo = "PollyMC";
+> +    url = "https://github.com/fn2006/PollyMC/releases/download/8.0/PollyMC-8.0.tar.gz";
 
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+```suggestion
+```

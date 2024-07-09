@@ -1,27 +1,25 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "mvillafuertem" <mvillafuertem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] pollymc-unwrapped: init at 8.0
-Date: Tue, 09 Jul 2024 08:28:10 +0000
-Message-ID: <325495.rc1669994366@nixpkgs.nixlore.dev>
-In-Reply-To: <325495.rc1669627414@nixpkgs.nixlore.dev>
-References: <325495@nixpkgs.nixlore.dev> <325495.rc1669627414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: pin python311
+Date: Tue, 09 Jul 2024 09:19:51 +0000
+Message-ID: <325207.c2217132425@nixpkgs.nixlore.dev>
+In-Reply-To: <325207@nixpkgs.nixlore.dev>
+References: <325207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325495#discussion_r1669994366
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325207#issuecomment-2217132425
+X-GitHub-Login: mvillafuertem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/pollymc-unwrapped/package.nix b/pkgs/by-name/po/pollymc-unwrapped/package.nix
-> @@ -0,0 +1,118 @@
-> [...]
-> +  gamemodeSupport ? stdenv.isLinux,
-> +}:
-> +
-> +let
-> +  libnbtplusplus = fetchFromGitHub {
-> +    owner = "PrismLauncher";
-> +    repo = "libnbtplusplus";
-> +    rev = "a5e8fd52b8bf4ab5d5bcc042b2a247867589985f";
+> This hasn't made it to `nixos-unstable` or `nixpkgs-unstable` yet -- you can watch the progress of this PR to various channels [here](https://nixpk.gs/pr-tracker.html?pr=325207).
+> 
+> In the meantime, you could override the python version with something like
+> 
+> ```
+> pkgs.awscli2.override {
+>   python3 = pkgs.python311;
+> };
+> ```
 
-i'll leave it like this, bc after two more test builds with `PolyMC/libnbtplusplus` and `MultiMC/libnbtplusplus` nothing changed, binary builded and worked just fine
+I tried this but it didn't work, good thing it is now on unstable. Thanks

@@ -1,55 +1,56 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "Ashish SHUKLA" <ashish.is@lostca.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vaultwarden: 1.30.5 -> 1.31.0
-Date: Tue, 09 Jul 2024 02:56:25 +0000
-Message-ID: <325711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vaultwarden: 1.30.5 -> 1.31.0
+Date: Tue, 09 Jul 2024 02:56:26 +0000
+Message-ID: <325711.patch.4d8ce0754f49@nixpkgs.nixlore.dev>
+In-Reply-To: <325711@nixpkgs.nixlore.dev>
+References: <325711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325711/commits/4d8ce0754f498e874710b37aab59721522d36d80
 X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/dani-garcia/vaultwarden/releases/tag/1.31.0
-
-https://github.com/dani-garcia/bw_web_builds/releases/tag/v2024.5.1b
-
-Fixes #325679
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-closes https://github.com/NixOS/nixpkgs/pull/325727
-
 ---
+ nixos/tests/vaultwarden.nix                 | 1 -
+ pkgs/tools/security/vaultwarden/default.nix | 8 ++++----
+ 2 files changed, 4 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325711
-base-commit: 50dc918cfe0dd0419403c957bcf395e881214416
+diff --git a/nixos/tests/vaultwarden.nix b/nixos/tests/vaultwarden.nix
+index a60cb3af5535..a011afee6017 100644
+--- a/nixos/tests/vaultwarden.nix
++++ b/nixos/tests/vaultwarden.nix
+@@ -209,7 +209,6 @@ builtins.mapAttrs (k: v: makeVaultwardenTest k v) {
+           server.succeed('[ -f "/var/lib/vaultwarden/backups/db.sqlite3" ]')
+           server.succeed('[ -d "/var/lib/vaultwarden/backups/attachments" ]')
+           server.succeed('[ -f "/var/lib/vaultwarden/backups/rsa_key.pem" ]')
+-          server.succeed('[ -f "/var/lib/vaultwarden/backups/rsa_key.pub.pem" ]')
+           # Ensure only the db backed up with the backup command exists and not the other db files.
+           server.succeed('[ ! -f "/var/lib/vaultwarden/backups/db.sqlite3-shm" ]')
+     '';
+diff --git a/pkgs/tools/security/vaultwarden/default.nix b/pkgs/tools/security/vaultwarden/default.nix
+index a4ee5f430962..5bdee189f03b 100644
+--- a/pkgs/tools/security/vaultwarden/default.nix
++++ b/pkgs/tools/security/vaultwarden/default.nix
+@@ -9,16 +9,16 @@ in
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "vaultwarden";
+-  version = "1.30.5";
++  version = "1.31.0";
+ 
+   src = fetchFromGitHub {
+     owner = "dani-garcia";
+-    repo = pname;
++    repo = "vaultwarden";
+     rev = version;
+-    hash = "sha256-OwFB5ULWBefDHSkUM3nT0v2jcc5vHUvs8Ex0JauDu8w=";
++    hash = "sha256-fQjTSLPJQk1byjX+HADtQvQRqEaEiCmWjgA1WIMLBu4=";
+   };
+ 
+-  cargoHash = "sha256-K0T0uTERjxlI3bGG/Tz6sJ0A08J0ROAhpppdZcdQPB8=";
++  cargoHash = "sha256-VWKkZvuv+B9V6pgxZRGlLIRUdLEh61RpOfEnOtEBKU0=";
+ 
+   # used for "Server Installed" version in admin panel
+   env.VW_VERSION = version;

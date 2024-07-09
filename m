@@ -1,47 +1,127 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qnial: 6.3 -> 6.3_1
-Date: Tue, 09 Jul 2024 14:45:17 +0000
-Message-ID: <325870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qnial: migrate to by-name
+Date: Tue, 09 Jul 2024 14:45:18 +0000
+Message-ID: <325870.patch.35644e53d7a0@nixpkgs.nixlore.dev>
+In-Reply-To: <325870@nixpkgs.nixlore.dev>
+References: <325870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325870/commits/35644e53d7a0b486ea69bc84b98ad20853e64a0a
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/qn/qnial/package.nix             | 40 +++++++++++++++++++
+ .../interpreters/qnial/default.nix            | 40 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 40 insertions(+), 42 deletions(-)
+ create mode 100644 pkgs/by-name/qn/qnial/package.nix
+ delete mode 100644 pkgs/development/interpreters/qnial/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325870
-base-commit: 56d6da9252d433938ad9ae53b7c50f8bab10482e
+diff --git a/pkgs/by-name/qn/qnial/package.nix b/pkgs/by-name/qn/qnial/package.nix
+new file mode 100644
+index 000000000000..a23f1665e5cc
+--- /dev/null
++++ b/pkgs/by-name/qn/qnial/package.nix
+@@ -0,0 +1,40 @@
++{ lib, stdenv, fetchFromGitHub, unzip, pkg-config, makeWrapper, ncurses, libxcrypt }:
++
++stdenv.mkDerivation {
++  pname = "qnial";
++  version = "6.3";
++
++  src = fetchFromGitHub {
++    sha256 = "0426hb8w0wpkisvmf3danj656j6g7rc6v91gqbgzkcj485qjaliw";
++    rev = "cfe8720a4577d6413034faa2878295431bfe39f8";
++    repo = "qnial";
++    owner = "vrthra";
++  };
++
++  nativeBuildInputs = [ makeWrapper unzip pkg-config ];
++
++  preConfigure = ''
++    cd build;
++  '';
++
++  installPhase = ''
++    cd ..
++    mkdir -p $out/bin $out/lib
++    cp build/nial $out/bin/
++    cp -r niallib $out/lib/
++  '';
++
++  buildInputs = [
++     ncurses
++     libxcrypt
++  ];
++
++  meta = {
++    description = "Array language from Nial Systems";
++    mainProgram = "nial";
++    homepage = "https://github.com/vrthra/qnial";
++    license = lib.licenses.artistic1;
++    maintainers = [ ];
++    platforms = lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/development/interpreters/qnial/default.nix b/pkgs/development/interpreters/qnial/default.nix
+deleted file mode 100644
+index a23f1665e5cc..000000000000
+--- a/pkgs/development/interpreters/qnial/default.nix
++++ /dev/null
+@@ -1,40 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, unzip, pkg-config, makeWrapper, ncurses, libxcrypt }:
+-
+-stdenv.mkDerivation {
+-  pname = "qnial";
+-  version = "6.3";
+-
+-  src = fetchFromGitHub {
+-    sha256 = "0426hb8w0wpkisvmf3danj656j6g7rc6v91gqbgzkcj485qjaliw";
+-    rev = "cfe8720a4577d6413034faa2878295431bfe39f8";
+-    repo = "qnial";
+-    owner = "vrthra";
+-  };
+-
+-  nativeBuildInputs = [ makeWrapper unzip pkg-config ];
+-
+-  preConfigure = ''
+-    cd build;
+-  '';
+-
+-  installPhase = ''
+-    cd ..
+-    mkdir -p $out/bin $out/lib
+-    cp build/nial $out/bin/
+-    cp -r niallib $out/lib/
+-  '';
+-
+-  buildInputs = [
+-     ncurses
+-     libxcrypt
+-  ];
+-
+-  meta = {
+-    description = "Array language from Nial Systems";
+-    mainProgram = "nial";
+-    homepage = "https://github.com/vrthra/qnial";
+-    license = lib.licenses.artistic1;
+-    maintainers = [ ];
+-    platforms = lib.platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8e1c0e799088..268f9453682a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12044,8 +12044,6 @@ with pkgs;
+ 
+   qlog = qt6Packages.callPackage ../applications/radio/qlog { };
+ 
+-  qnial = callPackage ../development/interpreters/qnial { };
+-
+   quickbms = pkgsi686Linux.callPackage ../tools/archivers/quickbms { };
+ 
+   q-text-as-data = callPackage ../tools/misc/q-text-as-data { };

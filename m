@@ -1,45 +1,19 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mysql-workbench: pin to python311
-Date: Tue, 09 Jul 2024 13:58:07 +0000
-Message-ID: <325851.patch.85994d0579f4@nixpkgs.nixlore.dev>
-In-Reply-To: <325851@nixpkgs.nixlore.dev>
-References: <325851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] profiles/qemu_guest: add virtio_gpu to initrd
+Date: Tue, 09 Jul 2024 13:58:20 +0000
+Message-ID: <325852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325851/commits/85994d0579f441c32c50d27d89bd2218faab251f
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325852
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-token.h removed in python 3.12
----
- pkgs/applications/misc/mysql-workbench/default.nix | 2 ++
- pkgs/top-level/all-packages.nix                    | 1 +
- 2 files changed, 3 insertions(+)
+(cherry picked from commit 66b896630df0a79149aea3fe6fae16cee3dd646f)
 
-diff --git a/pkgs/applications/misc/mysql-workbench/default.nix b/pkgs/applications/misc/mysql-workbench/default.nix
-index caecc46d5432..95c32d1b3152 100644
---- a/pkgs/applications/misc/mysql-workbench/default.nix
-+++ b/pkgs/applications/misc/mysql-workbench/default.nix
-@@ -148,6 +148,8 @@ stdenv.mkDerivation (finalAttrs: {
-   env.NIX_CFLAGS_COMPILE = toString ([
-     # error: 'OGRErr OGRSpatialReference::importFromWkt(char**)' is deprecated
-     "-Wno-error=deprecated-declarations"
-+    # error: missing initializer for member '_typeobject::tp_watched'
-+    "-Wno-error=missing-field-initializers"
-   ] ++ lib.optionals stdenv.isAarch64 [
-     # error: narrowing conversion of '-1' from 'int' to 'char'
-     "-Wno-error=narrowing"
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d48e0156367b..872971364918 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -39429,6 +39429,7 @@ with pkgs;
-     };
-     mysql = mysql;
-     pcre = pcre-cpp;
-+    python3 = python311;
-   });
- 
-   r128gain = callPackage ../applications/audio/r128gain { };
+Manual backport of #325377.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325852
+base-commit: f044096e1af8ec36205c1ce989b8c8e0b59e6b84

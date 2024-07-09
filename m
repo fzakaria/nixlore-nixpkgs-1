@@ -1,27 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] koboldcpp: use python3, fix cuda linkage, patch out unused flags, streamline callPackage args
-Date: Tue, 09 Jul 2024 14:36:44 +0000
-Message-ID: <325540.rc1670645283@nixpkgs.nixlore.dev>
-In-Reply-To: <325540.rc1669890582@nixpkgs.nixlore.dev>
-References: <325540@nixpkgs.nixlore.dev> <325540.rc1669890582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nn: init at 2.0.8-unstable-2024-04-08
+Date: Tue, 09 Jul 2024 14:36:57 +0000
+Message-ID: <325507.merged.1720535817@nixpkgs.nixlore.dev>
+In-Reply-To: <325507@nixpkgs.nixlore.dev>
+References: <325507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325540#discussion_r1670645283
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325507
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
-> @@ -28,6 +29,9 @@
->  
->    metalSupport ? stdenv.isDarwin && stdenv.isAarch64,
->  
-> +  # You can find a full list here: https://arnon.dk/matching-sm-architectures-arch-and-gencode-for-various-nvidia-cards/
-> +  nvidiaArch ? "",
-
-> Similarly, the march/mtune could be configured using stdenv.hostPlatform 
-
-Good catch, I added logic to determine which march to use at eval time, thus it's not needed to be passed manually by the user anymore.
-
-I also did a bit of research and turns out `mtune` is not used on Apple Silicon but rather it `-mcpu=native` is used instead.
+Merged into master as f478d2d55d84bed6ed1b6b7366d6a7240f2aec05.

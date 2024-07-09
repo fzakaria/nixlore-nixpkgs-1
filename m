@@ -1,22 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "cameronfyfe" <cameronfyfe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/macos-builder.nix: Explain why and how to keep it stateless
-Date: Tue, 09 Jul 2024 17:46:19 +0000
-Message-ID: <325674.c2218310545@nixpkgs.nixlore.dev>
-In-Reply-To: <325674@nixpkgs.nixlore.dev>
-References: <325674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iroh: 0.19.0 -> 0.20.0
+Date: Tue, 09 Jul 2024 17:46:21 +0000
+Message-ID: <325879.r2166997249@nixpkgs.nixlore.dev>
+In-Reply-To: <325879@nixpkgs.nixlore.dev>
+References: <325879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325674#issuecomment-2218310545
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325879#pullrequestreview-2166997249
+X-GitHub-Login: cameronfyfe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but _why_?
+Approved.
 
-Dealing with state is a liability. `stateVersion` makes users deal with more state. So `stateVersion` is a liability for users, and it's not even necessary.
-I'll add that. EDIT: not sure; it's already huge, and talking about liabilities is not all that relevant to the problem at hand.
+:+1: works for me on `x86-linux`
 
-> More generally, I'm having trouble following the logic in making NixOS module maintainers make compatibility decisions about the macos-builder appliance.
-
-It's not actually all that macOS-specific, and it could easily be ported to, say, NixBSD, or even to NixOS itself, as a more robust/pure alternative to binfmt qemu-user emulation.
+Reviewed-by: cameronfyfe <cameronfyfe@users.noreply.github.com>

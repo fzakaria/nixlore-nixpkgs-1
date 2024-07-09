@@ -1,54 +1,56 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libtorch-bin: move cudaSupport logic to package
-Date: Tue, 09 Jul 2024 13:00:49 +0000
-Message-ID: <325834.patch.da07f98d58bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pytorch-metric-learning: move cudaSupport logic to package
+Date: Tue, 09 Jul 2024 13:00:50 +0000
+Message-ID: <325834.patch.c6424f784ccd@nixpkgs.nixlore.dev>
 In-Reply-To: <325834@nixpkgs.nixlore.dev>
 References: <325834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325834/commits/da07f98d58bcdd8d7a6657cae3d3eb01d061a5c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325834/commits/c6424f784ccd5cc1f75a63bf119060ef7e64c403
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow the same pattern as the majority of packages using cuda
+Use the same pattern as all the majority of packages using cuda
 ---
- pkgs/development/libraries/science/math/libtorch/bin.nix | 3 ++-
- pkgs/top-level/all-packages.nix                          | 4 +---
+ .../python-modules/pytorch-metric-learning/default.nix        | 3 ++-
+ pkgs/top-level/python-packages.nix                            | 4 +---
  2 files changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/math/libtorch/bin.nix b/pkgs/development/libraries/science/math/libtorch/bin.nix
-index 5b08cfa7dcf0..8e77ac25dd72 100644
---- a/pkgs/development/libraries/science/math/libtorch/bin.nix
-+++ b/pkgs/development/libraries/science/math/libtorch/bin.nix
-@@ -4,12 +4,13 @@
- , lib
- , libcxx
- , llvmPackages
-+, config
+diff --git a/pkgs/development/python-modules/pytorch-metric-learning/default.nix b/pkgs/development/python-modules/pytorch-metric-learning/default.nix
+index e667590bf1b7..049064754937 100644
+--- a/pkgs/development/python-modules/pytorch-metric-learning/default.nix
++++ b/pkgs/development/python-modules/pytorch-metric-learning/default.nix
+@@ -4,6 +4,7 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   isPy27,
++  config,
  
- , addOpenGLRunpath
- , patchelf
- , fixDarwinDylibNames
+   # build-system
+   setuptools,
+@@ -19,7 +20,7 @@
+   tensorboard,
  
--, cudaSupport
-+, cudaSupport ? config.cudaSupport
+   # tests
+-  cudaSupport,
++  cudaSupport ? config.cudaSupport,
+   pytestCheckHook,
+   torchvision
  }:
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7adddc2da501..366d3dac2814 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12812,9 +12812,7 @@ self: super: with self; {
  
- let
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d48e0156367b..93ca8817c5bf 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4256,9 +4256,7 @@ with pkgs;
+   pytorch-lightning = callPackage ../development/python-modules/pytorch-lightning { };
  
-   libtensorflow = python3.pkgs.tensorflow.libtensorflow;
- 
--  libtorch-bin = callPackage ../development/libraries/science/math/libtorch/bin.nix {
--    inherit (config) cudaSupport;
+-  pytorch-metric-learning = callPackage ../development/python-modules/pytorch-metric-learning {
+-    inherit (pkgs.config) cudaSupport;
 -  };
-+  libtorch-bin = callPackage ../development/libraries/science/math/libtorch/bin.nix { };
++  pytorch-metric-learning = callPackage ../development/python-modules/pytorch-metric-learning { };
  
-   tensorflow-lite = callPackage ../development/libraries/science/math/tensorflow-lite { };
+   pytorch-msssim = callPackage ../development/python-modules/pytorch-msssim { };
  

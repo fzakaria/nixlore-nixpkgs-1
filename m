@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "lordcirth" <lordcirth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magnetic-catppuccin-gtk: init at 0-unstable-2024-06-27
-Date: Tue, 09 Jul 2024 15:50:49 +0000
-Message-ID: <323898.merged.1720540249@nixpkgs.nixlore.dev>
-In-Reply-To: <323898@nixpkgs.nixlore.dev>
-References: <323898@nixpkgs.nixlore.dev>
+Subject: Re: nixUnstable deprecation
+Date: Tue, 09 Jul 2024 16:30:02 +0000
+Message-ID: <323711.c2218143964@nixpkgs.nixlore.dev>
+In-Reply-To: <323711@nixpkgs.nixlore.dev>
+References: <323711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323898
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323711#issuecomment-2218143964
+X-GitHub-Login: lordcirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c37dbac014689818f909fabcb10c624bb93dade.
+This error was confusing because I was using `nix.package = pkgs.nixUnstable` which was not found by grepping for "nixVersions.unstable". Removing this alias or replacing it with an error would result in clearer messages.

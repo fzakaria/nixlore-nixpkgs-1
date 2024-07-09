@@ -1,49 +1,106 @@
-From: "alapshin" <alapshin@users.noreply.github.com>
+From: "Andrei Lapshin" <alapshin@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.beanquery: init at 0.1.0
-Date: Tue, 09 Jul 2024 19:29:12 +0000
-Message-ID: <325917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] beanquery: init at 0.1.0
+Date: Tue, 09 Jul 2024 19:29:13 +0000
+Message-ID: <325917.patch.ea3e2b7b8332@nixpkgs.nixlore.dev>
+In-Reply-To: <325917@nixpkgs.nixlore.dev>
+References: <325917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325917/commits/ea3e2b7b833243fc9f7df7dc10b8a9f21c3ac1c7
 X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-With release of beancount 3.0 beanprice was moved to a separate project. This PR addresses that.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/beanquery/default.nix      | 53 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/beanquery/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325917
-base-commit: cbba67d309432e65213ac7bf6bf7bddfd44ec58c
+diff --git a/pkgs/development/python-modules/beanquery/default.nix b/pkgs/development/python-modules/beanquery/default.nix
+new file mode 100644
+index 000000000000..726e6e220d88
+--- /dev/null
++++ b/pkgs/development/python-modules/beanquery/default.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  beancount,
++  click,
++  buildPythonPackage,
++  fetchFromGitHub,
++  python-dateutil,
++  pytestCheckHook,
++  setuptools,
++  tatsu,
++}:
++buildPythonPackage rec {
++  pname = "beanquery";
++  version = "0.1.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "beancount";
++    repo = "beanquery";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-1+KTUvnqPceRbzY1OZwOSQdK7f78K9kSwtQfI1SUIa8=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    beancount
++    click
++    python-dateutil
++    tatsu
++  ];
++
++  pythonRelaxDeps = [ "tatsu" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [
++    "beancount"
++    "beanquery"
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/beancount/beanquery";
++    description = "Beancount Query Language";
++    longDescription = ''
++      A customizable light-weight SQL query tool that works on tabular data,
++      including Beancount.
++    '';
++    license = licenses.gpl2Only;
++    maintainers = with maintainers; [ alapshin ];
++    mainProgram = "bean-query";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fb7d56216dbf..2668597060bc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16525,6 +16525,8 @@ with pkgs;
+ 
+   bean-add = callPackage ../applications/office/beancount/bean-add.nix { };
+ 
++  beanquery = with python3.pkgs; toPythonApplication beanquery;
++
+   bench =
+     # TODO: Erroneous references to GHC on aarch64-darwin: https://github.com/NixOS/nixpkgs/issues/318013
+     (if stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64 then lib.id else haskell.lib.compose.justStaticExecutables)
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e97f3474650c..f7121fcc9e19 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1567,6 +1567,8 @@ self: super: with self; {
+ 
+   beanhub-import = callPackage ../development/python-modules/beanhub-import { };
+ 
++  beanquery = callPackage ../development/python-modules/beanquery { };
++
+   beanstalkc = callPackage ../development/python-modules/beanstalkc { };
+ 
+   beartype = callPackage ../development/python-modules/beartype { };

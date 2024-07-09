@@ -1,15 +1,19 @@
-From: "lavafroth" <lavafroth@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seagoat: init at 0.50.1
-Date: Tue, 09 Jul 2024 12:53:27 +0000
-Message-ID: <325545.c2217652127@nixpkgs.nixlore.dev>
-In-Reply-To: <325545@nixpkgs.nixlore.dev>
-References: <325545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installation-cd-base: add git & rsync
+Date: Tue, 09 Jul 2024 12:54:00 +0000
+Message-ID: <325511.r2166237277@nixpkgs.nixlore.dev>
+In-Reply-To: <325511@nixpkgs.nixlore.dev>
+References: <325511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325545#issuecomment-2217652127
-X-GitHub-Login: lavafroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325511#pullrequestreview-2166237277
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed code for manually patching `pyproject.toml` since `setuptools=^70.0.0` and `psutil=^6.0.0` are now available in nixpkgs.
+Approved.
+
+LGTM
+
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>

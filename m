@@ -1,52 +1,116 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "Austin Butler" <austinabutler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lightworks: 2023.2-146240 -> 2023.2-146752
-Date: Tue, 09 Jul 2024 07:15:47 +0000
-Message-ID: <325764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lightworks: 2023.2-146240 -> 2023.2-146752
+Date: Tue, 09 Jul 2024 07:15:48 +0000
+Message-ID: <325764.patch.39fba22f3e8f@nixpkgs.nixlore.dev>
+In-Reply-To: <325764@nixpkgs.nixlore.dev>
+References: <325764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325764/commits/39fba22f3e8f0c6fadfcb51049d2dfcffd0056cc
 X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Upgrades to [latest version](https://forum.lwks.com/threads/updated-lightworks-2023-2-release-installers-now-available-to-download.251492)
-- Adds missing libraries
-  - Came about because audio was silent or just pops following https://github.com/NixOS/nixpkgs/pull/315206
-  - Found these two missing libraries in the Lightworks error logs, once added sound returned
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../applications/video/lightworks/default.nix | 56 ++++++++++++++-----
+ 1 file changed, 43 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325764
-base-commit: 8e3eab28d876d770f7103c26f3d995588202862c
+diff --git a/pkgs/applications/video/lightworks/default.nix b/pkgs/applications/video/lightworks/default.nix
+index ea2f0bde5e33..c803e906e2d8 100644
+--- a/pkgs/applications/video/lightworks/default.nix
++++ b/pkgs/applications/video/lightworks/default.nix
+@@ -1,7 +1,30 @@
+-{ lib, stdenv, fetchurl, dpkg, makeWrapper, buildFHSEnv
+-, gtk3, gdk-pixbuf, cairo, libjpeg_original, glib, pango, libGLU
+-, libGL, nvidia_cg_toolkit, zlib, openssl, libuuid
+-, alsa-lib, udev, libjack2, freetype, libva, libvdpau
++{
++  lib,
++  stdenv,
++  fetchurl,
++  dpkg,
++  makeWrapper,
++  buildFHSEnv,
++  gtk3,
++  gdk-pixbuf,
++  cairo,
++  libjpeg_original,
++  glib,
++  pango,
++  libGLU,
++  libGL,
++  nvidia_cg_toolkit,
++  zlib,
++  openssl,
++  libuuid,
++  alsa-lib,
++  udev,
++  libjack2,
++  freetype,
++  libva,
++  libvdpau,
++  twolame,
++  gmp,
+ }:
+ let
+   fullPath = lib.makeLibraryPath [
+@@ -24,20 +47,23 @@ let
+     freetype
+     libva
+     libvdpau
++    twolame
++    gmp
+   ];
+ 
+   lightworks = stdenv.mkDerivation rec {
+     version = "2023.2";
+-    rev = "146240";
++    rev = "146752";
+     pname = "lightworks";
+ 
+     src =
+       if stdenv.hostPlatform.system == "x86_64-linux" then
+         fetchurl {
+           url = "https://cdn.lwks.com/releases/${version}/lightworks_${version}_r${rev}.deb";
+-          sha256 = "sha256-sVEDCZZsY5OwuWebrhatzZiws89/tEKIdgY54PN0Ddo=";
++          sha256 = "sha256-Xjcqdhe85YdPX8AHpKmo/K77AURg0JvtqIvilQOV2ek=";
+         }
+-      else throw "${pname}-${version} is not supported on ${stdenv.hostPlatform.system}";
++      else
++        throw "${pname}-${version} is not supported on ${stdenv.hostPlatform.system}";
+ 
+     nativeBuildInputs = [ makeWrapper ];
+     buildInputs = [ dpkg ];
+@@ -76,13 +102,12 @@ let
+     dontPatchELF = true;
+   };
+ 
++in
+ # Lightworks expects some files in /usr/share/lightworks
+-in buildFHSEnv {
+-  name = lightworks.name;
++buildFHSEnv {
++  inherit (lightworks) pname version;
+ 
+-  targetPkgs = pkgs: [
+-      lightworks
+-  ];
++  targetPkgs = pkgs: [ lightworks ];
+ 
+   runScript = "lightworks";
+ 
+@@ -91,7 +116,12 @@ in buildFHSEnv {
+     homepage = "https://www.lwks.com/";
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     license = lib.licenses.unfree;
+-    maintainers = with lib.maintainers; [ antonxy vojta001 kashw2 ];
++    mainProgram = "lightworks";
++    maintainers = with lib.maintainers; [
++      antonxy
++      vojta001
++      kashw2
++    ];
+     platforms = [ "x86_64-linux" ];
+   };
+ }

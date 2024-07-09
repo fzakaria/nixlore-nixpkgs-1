@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "hlad" <hlad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtractor: 0.9.39 -> 1.0.0
-Date: Mon, 08 Jul 2024 22:30:02 +0000
-Message-ID: <308167.merged.1720477802@nixpkgs.nixlore.dev>
-In-Reply-To: <308167@nixpkgs.nixlore.dev>
-References: <308167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] errbot: 6.1.9 -> 6.2.0
+Date: Tue, 09 Jul 2024 10:38:02 +0000
+Message-ID: <308272.closed.1720521482@nixpkgs.nixlore.dev>
+In-Reply-To: <308272@nixpkgs.nixlore.dev>
+References: <308272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308167
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308272
+X-GitHub-Login: hlad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 817cd63f8f9ea33a16cd06e400a35a2e00b4310b.
+Closed without merging.

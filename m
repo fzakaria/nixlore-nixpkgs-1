@@ -1,40 +1,15 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.macaroonbakery: unpin protobuf
-Date: Tue, 09 Jul 2024 19:08:07 +0000
-Message-ID: <325913.patch.27b8d38bd2ae@nixpkgs.nixlore.dev>
-In-Reply-To: <325913@nixpkgs.nixlore.dev>
-References: <325913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rana: init at 0.5.4
+Date: Tue, 09 Jul 2024 19:10:20 +0000
+Message-ID: <325911.c2218450815@nixpkgs.nixlore.dev>
+In-Reply-To: <325911@nixpkgs.nixlore.dev>
+References: <325911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325913/commits/27b8d38bd2ae99a20405373c764db78f74d1a046
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325911#issuecomment-2218450815
+X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/macaroonbakery/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/macaroonbakery/default.nix b/pkgs/development/python-modules/macaroonbakery/default.nix
-index ed94e0261f9e..e9eb35783996 100644
---- a/pkgs/development/python-modules/macaroonbakery/default.nix
-+++ b/pkgs/development/python-modules/macaroonbakery/default.nix
-@@ -3,7 +3,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   nix-update-script,
--  protobuf3,
-+  protobuf,
-   pymacaroons,
-   pynacl,
-   pyrfc3339,
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-   nativeBuildInputs = [ setuptools ];
- 
-   propagatedBuildInputs = [
--    protobuf3
-+    protobuf
-     pymacaroons
-     pynacl
-     pyrfc3339
+Not needed to callPackage if use by-name, remove it.

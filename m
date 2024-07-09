@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.xlib: don't use nose
-Date: Tue, 09 Jul 2024 15:16:17 +0000
-Message-ID: <325872.c2217995212@nixpkgs.nixlore.dev>
-In-Reply-To: <325872@nixpkgs.nixlore.dev>
-References: <325872@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.aiogram:_3.8.0_=E2=86=92_3.10.0?=
+Date: Tue, 09 Jul 2024 15:18:48 +0000
+Message-ID: <325660.c2218000608@nixpkgs.nixlore.dev>
+In-Reply-To: <325660@nixpkgs.nixlore.dev>
+References: <325660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325872#issuecomment-2217995212
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325660#issuecomment-2218000608
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 325660` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/error-nose-1-3-7-not-supported-for-interpreter-python3-12/48703/14
+  4 packages built:
+
+- python311Packages.aiogram
+- python311Packages.aiogram.dist
+- python312Packages.aiogram
+- python312Packages.aiogram.dist

@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jcelerier" <jcelerier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-cors-headers: 3.13.0 -> 4.4.0
-Date: Tue, 09 Jul 2024 11:53:08 +0000
-Message-ID: <325598.merged.1720525988@nixpkgs.nixlore.dev>
-In-Reply-To: <325598@nixpkgs.nixlore.dev>
-References: <325598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ossia-score: 3.2.3-3 -> 3.2.4
+Date: Tue, 09 Jul 2024 11:53:20 +0000
+Message-ID: <325700.c2217445414@nixpkgs.nixlore.dev>
+In-Reply-To: <325700@nixpkgs.nixlore.dev>
+References: <325700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325598
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325700#issuecomment-2217445414
+X-GitHub-Login: jcelerier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a630e7a8476e51b116f1ca7444dbad20701823d7.
+superseded by https://github.com/NixOS/nixpkgs/pull/325819

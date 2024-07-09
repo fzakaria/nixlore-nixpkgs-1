@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jackyliu16" <jackyliu16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.google-cloud-translate: 3.15.3 -> 3.15.4
-Date: Tue, 09 Jul 2024 03:15:13 +0000
-Message-ID: <325716.patch.66745b04a836@nixpkgs.nixlore.dev>
-In-Reply-To: <325716@nixpkgs.nixlore.dev>
-References: <325716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atop: 2.8.1 -> 2.10.0
+Date: Tue, 09 Jul 2024 03:20:27 +0000
+Message-ID: <325704.rc1669612776@nixpkgs.nixlore.dev>
+In-Reply-To: <325704.patch.c200802d6589@nixpkgs.nixlore.dev>
+References: <325704@nixpkgs.nixlore.dev> <325704.patch.c200802d6589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325716/commits/66745b04a83602f35da90401da74beb1e06bfbae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325704#discussion_r1669612776
+X-GitHub-Login: jackyliu16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-translate/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/atop/default.nix b/pkgs/os-specific/linux/atop/default.nix
+> @@ -12,20 +14,22 @@
+> [...]
+>    pname = "atop";
+> -  version = "2.8.1";
+> +  version = "2.10.0";
+>  
+>    src = fetchurl {
+>      url = "https://www.atoptool.nl/download/atop-${version}.tar.gz";
+> -    sha256 = "sha256-lwBYoZt5w0RPlx+FRXKg5jiR3C1fcDf/g3VwhUzg2h4=";
+> +    sha256 = "sha256-56ZzzyyCV4592C7LDeyD/Z7LMIKLJWHCip+lqvddX5M=";
 
-diff --git a/pkgs/development/python-modules/google-cloud-translate/default.nix b/pkgs/development/python-modules/google-cloud-translate/default.nix
-index 919a21471a8b..e25cf74a493e 100644
---- a/pkgs/development/python-modules/google-cloud-translate/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-translate/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-translate";
--  version = "3.15.3";
-+  version = "3.15.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-7Vh6HmDPhHw7Gt1rKCVuLRci+nOkKFM09excqTPmFvI=";
-+    hash = "sha256-nZ3YzyJe+fsGdahvkuecrDKVoo0JpEeeEj7wy+VHSWs=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+Consider to replace sha256 with hash, currently is not recommanded to use sha256 as a param of fetcher.
+```suggestion
+    hash = "sha256-56ZzzyyCV4592C7LDeyD/Z7LMIKLJWHCip+lqvddX5M=";
+```

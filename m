@@ -1,15 +1,25 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: thefuck 3.32
-Date: Tue, 09 Jul 2024 12:34:37 +0000
-Message-ID: <325799.c2217566785@nixpkgs.nixlore.dev>
-In-Reply-To: <325799@nixpkgs.nixlore.dev>
-References: <325799@nixpkgs.nixlore.dev>
+Subject: Package request: LiquidLauncher
+Date: Tue, 09 Jul 2024 12:36:14 +0000
+Message-ID: <325826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325799#issuecomment-2217566785
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325826
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm currently on vacation, so a bit limited time.  I guess our options are either pinning it to python11 until there's a release, moving to unstable or adding that commit as a patch.
+**Project description**
+
+The official launcher for LiquidBounce. LiquidBounce is a free and open-source mixin-based injection hacked client using the Fabric API for Minecraft.
+
+**Metadata**
+
+* homepage URL: https://liquidbounce.net
+* source URL: https://github.com/CCBlueX/LiquidLauncher
+* license: gpl3
+* platforms: linux, darwin, windows
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/325826

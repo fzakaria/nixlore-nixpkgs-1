@@ -1,54 +1,68 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] php.packages.phpspy: Add dependency needed for tracing & install flamegraph helper
-Date: Tue, 09 Jul 2024 06:12:09 +0000
-Message-ID: <325755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] php.packages.phpspy: Add dependency needed for tracing & install flamegraph helper
+Date: Tue, 09 Jul 2024 06:12:10 +0000
+Message-ID: <325755.patch.7f5a1170d009@nixpkgs.nixlore.dev>
+In-Reply-To: <325755@nixpkgs.nixlore.dev>
+References: <325755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325755/commits/7f5a1170d009071fe3ac0a4f475c508d7d56703c
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-With this, tracing works as follows:
-```
-nix shell nixpkgs#phpPackages.phpspy -c sudo phpspy --pgrep '-u reader php-fpm' > traces
-nix shell nixpkgs#phpPackages.phpspy -c stackcollapse-phpspy.pl <traces | nix shell nixpkgs#flamegraph -c flamegraph.pl >flame.svg
-```
-Follow up to https://github.com/NixOS/nixpkgs/pull/270861
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../php-packages/phpspy/default.nix           | 22 ++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325755
-base-commit: 5fbd57aebc90fbf0172e842ac23ab06d5308eb41
+diff --git a/pkgs/development/php-packages/phpspy/default.nix b/pkgs/development/php-packages/phpspy/default.nix
+index 5cc936a63dd8..7bb3009bb17e 100644
+--- a/pkgs/development/php-packages/phpspy/default.nix
++++ b/pkgs/development/php-packages/phpspy/default.nix
+@@ -2,6 +2,9 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  gnugrep,
++  binutils,
++  makeBinaryWrapper,
+   php,
+   testers,
+   phpPackages,
+@@ -19,19 +22,32 @@ stdenv.mkDerivation (finalAttrs: {
+     fetchSubmodules = true;
+   };
+ 
+-  nativeBuildInputs = [ php.unwrapped ];
++  nativeBuildInputs = [
++    makeBinaryWrapper
++    php.unwrapped
++  ];
+ 
+   env.USE_ZEND = 1;
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out/bin
+-    cp phpspy $out/bin
++    install -Dt "$out/bin" phpspy stackcollapse-phpspy.pl
+ 
+     runHook postInstall
+   '';
+ 
++  postFixup = ''
++    wrapProgram "$out/bin/phpspy" \
++      --prefix PATH : "${
++        lib.makeBinPath [
++          gnugrep
++          # for objdump
++          binutils
++        ]
++      }"
++  '';
++
+   passthru.tests.version = testers.testVersion {
+     version = "v${finalAttrs.version}";
+     package = phpPackages.phpspy;

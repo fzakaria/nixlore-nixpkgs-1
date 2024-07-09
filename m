@@ -1,19 +1,20 @@
-From: "0x61nas" <0x61nas@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustmission: 0.3.3 -> 0.4.3
-Date: Tue, 09 Jul 2024 07:43:11 +0000
-Message-ID: <325721.r2165346785@nixpkgs.nixlore.dev>
-In-Reply-To: <325721@nixpkgs.nixlore.dev>
-References: <325721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: pin to python 3.11
+Date: Tue, 09 Jul 2024 07:47:04 +0000
+Message-ID: <325726.r2165357097@nixpkgs.nixlore.dev>
+In-Reply-To: <325726@nixpkgs.nixlore.dev>
+References: <325726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325721#pullrequestreview-2165346785
-X-GitHub-Login: 0x61nas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325726#pullrequestreview-2165357097
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks! Pinning to python 3.11 sounds like the right thing to do.
 
-basic functionality tested
+A couple of notes:
 
-Reviewed-by: 0x61nas <0x61nas@users.noreply.github.com>
+1. Your PR description is great, but the commit message is too terse.
+2. I like to write this so there's a single place where we're switching from python3 to python311. Idea: add a `python3 = python311`in the let block at the too of this file. Also a a quick code comment linking to the upstream issue you mentioned: https://github.com/wxWidgets/Phoenix/issues/2104

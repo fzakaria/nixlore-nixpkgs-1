@@ -1,27 +1,26 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] immich: init at 1.115.0; nixos/immich: init module
-Date: Tue, 09 Jul 2024 09:33:41 +0000
-Message-ID: <324127.rc1670133021@nixpkgs.nixlore.dev>
-In-Reply-To: <324127.rc1669012119@nixpkgs.nixlore.dev>
-References: <324127@nixpkgs.nixlore.dev> <324127.rc1669012119@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_mongocxx:_3.8.2_=E2=86=92_3.10.2?=
+Date: Tue, 09 Jul 2024 09:42:07 +0000
+Message-ID: <324374.rc1670147101@nixpkgs.nixlore.dev>
+In-Reply-To: <324374.patch.f21d4e7004ae@nixpkgs.nixlore.dev>
+References: <324374@nixpkgs.nixlore.dev> <324374.patch.f21d4e7004ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#discussion_r1670133021
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324374#discussion_r1670147101
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
-> @@ -0,0 +1,247 @@
-> [...]
-> +  options.services.immich = {
-> +    enable = mkEnableOption "Immich";
-> +    package = lib.mkPackageOption pkgs "immich" {};
-> +
-> +    mediaLocation = mkOption {
-> +      type = types.path;
-> +      default = "/var/lib/immich";
-> +      description = "Directory used to store media files. If this directory already exists the immich user has to be able to read and write to it.";
+> diff --git a/pkgs/development/libraries/mongocxx/default.nix b/pkgs/development/libraries/mongocxx/default.nix
+> @@ -49,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      description = "Official C++ client library for MongoDB";
+>      homepage = "http://mongocxx.org";
+>      license = licenses.asl20;
+> -    maintainers = with maintainers; [ adriandole ];
+> +    maintainers = with maintainers; [ adriandole vcele ];
+>      pkgConfigModules = [ "libmongocxx" "libbsoncxx" ];
+>      platforms = platforms.all;
+>      badPlatforms = [ "x86_64-darwin" ]; # needs sdk >= 10.14
 
-I'd even say using `systemd.tmpfiles.settings` in the module would be more fool-proof.
+You can override in top-level: `stdenv = darwin.apple_sdk_11_0.stdenv`

@@ -1,15 +1,43 @@
-From: "trsteel88" <trsteel88@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] Merge pull request #319155 from NixOS/backport-317630-to-release-24.05
-Date: Tue, 09 Jul 2024 11:17:27 +0000
-Message-ID: <325812.patch.067ecc418d62@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] vivaldi: 6.7.3329.41 -> 6.8.3381.46
+Date: Tue, 09 Jul 2024 11:17:28 +0000
+Message-ID: <325812.patch.1e85f84d7b6a@nixpkgs.nixlore.dev>
 In-Reply-To: <325812@nixpkgs.nixlore.dev>
 References: <325812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325812/commits/067ecc418d62ccb7640800de8f16b2d71b0525ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325812/commits/1e85f84d7b6ace043bd5f6a87ad99bb030baba05
 X-GitHub-Login: trsteel88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 067ecc418d62ccb7640800de8f16b2d71b0525ce is a merge and has no patch of its own.]
+(cherry picked from commit 8f69fba3fe0b54ee1f66a9991861bce98d0d9b8a)
+---
+ pkgs/applications/networking/browsers/vivaldi/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
+index 71922775ff6b..cff20d281a63 100644
+--- a/pkgs/applications/networking/browsers/vivaldi/default.nix
++++ b/pkgs/applications/networking/browsers/vivaldi/default.nix
+@@ -24,7 +24,7 @@ let
+   vivaldiName = if isSnapshot then "vivaldi-snapshot" else "vivaldi";
+ in stdenv.mkDerivation rec {
+   pname = "vivaldi";
+-  version = "6.7.3329.41";
++  version = "6.8.3381.46";
+ 
+   suffix = {
+     aarch64-linux = "arm64";
+@@ -34,8 +34,8 @@ in stdenv.mkDerivation rec {
+   src = fetchurl {
+     url = "https://downloads.vivaldi.com/${branch}/vivaldi-${branch}_${version}-1_${suffix}.deb";
+     hash = {
+-      aarch64-linux = "sha256-jDAairYILLLiMssBvct+hZ1D2sqTsvV43IxF1UdlwpQ=";
+-      x86_64-linux = "sha256-nipvNDc+iHIupUdl2kQIDJhUyVP/dFAUJiAN5jBY38M=";
++      aarch64-linux = "sha256-OR79+Y2z9b8aE5WecIlbJsJx6wdMDnlWjCE9HYmOfn0=";
++      x86_64-linux = "sha256-F8HibI1fWI0nPWaXDNgrSHcp2iTuC9LZhble877zrMg=";
+     }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+   };
+ 

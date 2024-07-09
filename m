@@ -1,36 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dminuoso" <dminuoso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metabase: 0.50.8 -> 0.50.10
-Date: Tue, 09 Jul 2024 10:10:39 +0000
-Message-ID: <325801.patch.e7fde6907843@nixpkgs.nixlore.dev>
-In-Reply-To: <325801@nixpkgs.nixlore.dev>
-References: <325801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openldap-exporter: Set persistent user
+Date: Tue, 09 Jul 2024 10:13:52 +0000
+Message-ID: <325796.c2217244688@nixpkgs.nixlore.dev>
+In-Reply-To: <325796@nixpkgs.nixlore.dev>
+References: <325796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325801/commits/e7fde69078434e06d28cf14321c938ba6ea7a171
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325796#issuecomment-2217244688
+X-GitHub-Login: dminuoso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/metabase/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The exporters.nix code will automatically generate persistent users if DynamicUser=false that automatically default to `users.users."${name}-exporter"` and use those, so this would not run as root.
 
-diff --git a/pkgs/servers/metabase/default.nix b/pkgs/servers/metabase/default.nix
-index 908fc87537aa..eb2fc8282141 100644
---- a/pkgs/servers/metabase/default.nix
-+++ b/pkgs/servers/metabase/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "metabase";
--  version = "0.50.8";
-+  version = "0.50.10";
- 
-   src = fetchurl {
-     url = "https://downloads.metabase.com/v${version}/metabase.jar";
--    hash = "sha256-Z0xvU8ZT9aXe0NKUhh302XrWwROlkIRHWgcjwzLMr8Q=";
-+    hash = "sha256-bdnD7lIo3q8jIo0m6Ox0HWsDyYtpfOnNqhPbakd3X5g=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+See https://github.com/NixOS/nixpkgs/blob/2f5751b78de9e237e3142fb4a12f2724c187639c/nixos/modules/services/monitoring/prometheus/exporters.nix#L233-L253
+
+SupplementaryGroups would also be an option, but you would have to also conjure a group and refer to a systemd.service whose name is an implementation detail.

@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yutto: 2.0.0-beta.37 -> 2.0.0-beta.40
-Date: Tue, 09 Jul 2024 14:18:50 +0000
-Message-ID: <316622.merged.1720534730@nixpkgs.nixlore.dev>
-In-Reply-To: <316622@nixpkgs.nixlore.dev>
-References: <316622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wivrn: init at 0.19
+Date: Tue, 09 Jul 2024 17:02:43 +0000
+Message-ID: <316975.c2218241778@nixpkgs.nixlore.dev>
+In-Reply-To: <316975@nixpkgs.nixlore.dev>
+References: <316975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316622
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975#issuecomment-2218241778
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a95c43ea6053bcda981386542a2bd20514f29796.
+> Should I add an option for starting by default through "wantedBy = [ "multi-user.target" ];"? I would think it makes sense for it to be started by automatically.
+
+Since it's a user service, shouldn't it be `wantedBy = [ "default.target" ];`?

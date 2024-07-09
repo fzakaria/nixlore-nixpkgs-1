@@ -1,17 +1,15 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "kr-nn" <kr-nn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goldwarden: 0.2.13 -> 0.3.3
-Date: Tue, 09 Jul 2024 00:50:51 +0000
-Message-ID: <325664.r2164692319@nixpkgs.nixlore.dev>
-In-Reply-To: <325664@nixpkgs.nixlore.dev>
-References: <325664@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_vaultwarden_1.30.5_=E2=86=92_1.31.0?=
+Date: Tue, 09 Jul 2024 00:51:13 +0000
+Message-ID: <325679.c2215863367@nixpkgs.nixlore.dev>
+In-Reply-To: <325679@nixpkgs.nixlore.dev>
+References: <325679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325664#pullrequestreview-2164692319
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325679#issuecomment-2215863367
+X-GitHub-Login: kr-nn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: arthsmn <arthsmn@users.noreply.github.com>
+Damn someone beat me to it lol

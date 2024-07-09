@@ -1,21 +1,26 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] db4: fix pthread configure detection
-Date: Tue, 09 Jul 2024 22:11:21 +0000
-Message-ID: <324471.c2218817750@nixpkgs.nixlore.dev>
-In-Reply-To: <324471@nixpkgs.nixlore.dev>
-References: <324471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] `buildPythonPackage` , `buildPythonApplication`: take `installCheck`-related attributes directly
+Date: Tue, 09 Jul 2024 23:22:06 +0000
+Message-ID: <324124.rc1671346978@nixpkgs.nixlore.dev>
+In-Reply-To: <324124.patch.3f04cf3fd140@nixpkgs.nixlore.dev>
+References: <324124@nixpkgs.nixlore.dev> <324124.patch.3f04cf3fd140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324471#issuecomment-2218817750
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324124#discussion_r1671346978
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW this is also needed to fix compiling with gcc14.
+> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+> @@ -193,6 +193,10 @@
+>  
+>  - The `stackclashprotection` hardening flag has been added, though disabled by default.
+>  
+> +- `buildPythonPackage` and `buildPythonApplication` now take `doCheck`-related attributes (`doInstallCheck`, `installCheckPhase`, `installCheckInputs`, `nativeInstallCheckInputs`) directly, which precedes the old approach of specifying them via the `check`-related arguments (`doCheck`, `checkPhase`, `checkInputs`, `nativeCheckInputs`).
+> +
+> +    Existing Python packages and applications will stay unchanged as long as they don't specify `doCheck` and `doInstallCheck` differently. Such specification is irrelevent both before and after this change, but the effect would be different.
 
+```suggestion
+- The `buildPythonPackage` and `buildPythonApplication` functions now consume the `installCheckPhase` attributes (`doInstallCheck`, `installCheckPhase`, `installCheckInputs`, `nativeInstallCheckInputs`) directly. `checkPhase` attributes (`doCheck`, `checkPhase`, `checkInputs`, `nativeCheckInputs`) have been aliases to their `installCheckPhase` counterparts since at least 2016 and their usage is now deprecated.
 ```
-nix-build -E 'with import ./.{}; db4.override { stdenv = gcc14Stdenv; }'
-```
-
-fails the same way as if using `clangStdenv`

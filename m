@@ -1,15 +1,20 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vaultwarden: 1.30.5 -> 1.31.0
-Date: Tue, 09 Jul 2024 14:21:34 +0000
-Message-ID: <325711.c2217873017@nixpkgs.nixlore.dev>
-In-Reply-To: <325711@nixpkgs.nixlore.dev>
-References: <325711@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] chatd: init at 1.1.2
+Date: Tue, 09 Jul 2024 14:23:13 +0000
+Message-ID: <325862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325711#issuecomment-2217873017
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325862
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #325861 for the backup script issue
+Bot-based backport to `release-24.05`, triggered by a label in #325099.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325862
+base-commit: 0dead68c009156678dbcb05448a2cb14ea7c6d04

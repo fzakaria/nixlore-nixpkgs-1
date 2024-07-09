@@ -1,26 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.yalexs: 6.4.1 -> 6.4.2
-Date: Tue, 09 Jul 2024 20:19:32 +0000
-Message-ID: <325552.c2218659220@nixpkgs.nixlore.dev>
-In-Reply-To: <325552@nixpkgs.nixlore.dev>
-References: <325552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installation-cd-base: add git & rsync
+Date: Tue, 09 Jul 2024 20:20:33 +0000
+Message-ID: <325511.rc1671192077@nixpkgs.nixlore.dev>
+In-Reply-To: <325511.rc1671056862@nixpkgs.nixlore.dev>
+References: <325511@nixpkgs.nixlore.dev> <325511.rc1671056862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325552#issuecomment-2218659220
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325511#discussion_r1671192077
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325552` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/installer/cd-dvd/installation-cd-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-base.nix
+> @@ -46,5 +46,11 @@ with lib;
+>      done
+>    '';
+>  
+> +  environment.defaultPackages = with pkgs; [
+> +    # Include some version control tools.
+> +    git
+> +    rsync
+> +  ];
 
-  1 package failed to build:
+> fair points, but if you're doing that it should probably mkDefault'd
 
-- home-assistant-component-tests.august
-
-  4 packages built:
-
-- python311Packages.yalexs
-- python311Packages.yalexs.dist
-- python312Packages.yalexs
-- python312Packages.yalexs.dist
+Updated

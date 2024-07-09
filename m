@@ -1,73 +1,65 @@
 From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python311Packages.llm: fix build
-Date: Tue, 09 Jul 2024 23:05:55 +0000
-Message-ID: <325963.patch.beaea78be5bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python311Packages.python-secp256k1-cardano: fix build
+Date: Tue, 09 Jul 2024 23:05:56 +0000
+Message-ID: <325963.patch.19d8a7800f9b@nixpkgs.nixlore.dev>
 In-Reply-To: <325963@nixpkgs.nixlore.dev>
 References: <325963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325963/commits/beaea78be5bb9964b4854f54e1d76e53df6dc3eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325963/commits/19d8a7800f9b628b572d9276c52fe59e3b1d47e4
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/llm/default.nix            | 20 +++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+ .../python-secp256k1-cardano/default.nix        | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llm/default.nix b/pkgs/development/python-modules/llm/default.nix
-index 899a95ab3b26..388077b38944 100644
---- a/pkgs/development/python-modules/llm/default.nix
-+++ b/pkgs/development/python-modules/llm/default.nix
-@@ -5,10 +5,22 @@
+diff --git a/pkgs/development/python-modules/python-secp256k1-cardano/default.nix b/pkgs/development/python-modules/python-secp256k1-cardano/default.nix
+index 1328dc98ae35..ca14b00ea525 100644
+--- a/pkgs/development/python-modules/python-secp256k1-cardano/default.nix
++++ b/pkgs/development/python-modules/python-secp256k1-cardano/default.nix
+@@ -1,11 +1,14 @@
+ {
+   lib,
    fetchFromGitHub,
-   makeWrapper,
-   pytestCheckHook,
 -  python3,
-+  python,
-   pythonOlder,
-   ruff,
-   setuptools,
-+  click-default-group,
-+  numpy,
-+  openai,
-+  pip,
-+  pluggy,
-+  pydantic,
-+  python-ulid,
-+  pyyaml,
-+  sqlite-migrate,
-+  cogapp,
-+  pytest-httpx,
-+  sqlite-utils,
++  buildPythonPackage,
+   pkg-config,
++  cffi,
++  secp256k1,
++  pytestCheckHook,
  }:
- let
-   llm = buildPythonPackage rec {
-@@ -29,7 +41,7 @@ let
  
-     nativeBuildInputs = [ setuptools ];
+-python3.pkgs.buildPythonPackage {
++buildPythonPackage {
+   pname = "python-secp256k1-cardano";
+   version = "0.2.3";
  
--    propagatedBuildInputs = with python3.pkgs; [
-+    propagatedBuildInputs = [
-       click-default-group
-       numpy
-       openai
-@@ -43,7 +55,7 @@ let
-       sqlite-utils
-     ];
+@@ -20,20 +23,20 @@ python3.pkgs.buildPythonPackage {
  
--    nativeCheckInputs = with python3.pkgs; [
-+    nativeCheckInputs = [
-       cogapp
-       numpy
-       pytest-httpx
-@@ -89,7 +101,7 @@ let
+   nativeBuildInputs = [ pkg-config ];
  
-       installPhase = ''
-         makeWrapper ${llm}/bin/llm $out/bin/llm \
--          --prefix PYTHONPATH : "${llm}/${python3.sitePackages}:$PYTHONPATH"
-+          --prefix PYTHONPATH : "${llm}/${python.sitePackages}:$PYTHONPATH"
-         ln -sfv ${llm}/lib $out/lib
-       '';
+-  propagatedBuildInputs = with python3.pkgs; [
++  propagatedBuildInputs = [
+     cffi
+     secp256k1
+   ];
  
+-  nativeCheckInputs = [ python3.pkgs.pytestCheckHook ];
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
+   # Tests expect .so files and are failing
+   doCheck = false;
+ 
+   preConfigure = ''
+-    cp -r ${python3.pkgs.secp256k1.src} libsecp256k1
+-    export INCLUDE_DIR=${python3.pkgs.secp256k1}/include
+-    export LIB_DIR=${python3.pkgs.secp256k1}/lib
++    cp -r ${secp256k1.src} libsecp256k1
++    export INCLUDE_DIR=${secp256k1}/include
++    export LIB_DIR=${secp256k1}/lib
+   '';
+ 
+   meta = {

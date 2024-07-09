@@ -1,52 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.optax: 0.2.2 -> 0.2.3
-Date: Tue, 09 Jul 2024 14:43:18 +0000
-Message-ID: <325867.c2217919444@nixpkgs.nixlore.dev>
-In-Reply-To: <325867@nixpkgs.nixlore.dev>
-References: <325867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Remove .envrc
+Date: Tue, 09 Jul 2024 14:43:32 +0000
+Message-ID: <325793.c2217919930@nixpkgs.nixlore.dev>
+In-Reply-To: <325793@nixpkgs.nixlore.dev>
+References: <325793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325867#issuecomment-2217919444
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325793#issuecomment-2217919930
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325867` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+FWIW, Lix has implemented a similar workaround: https://git.lix.systems/lix-project/lix/src/branch/main/.envrc
 
-  34 packages marked as broken and skipped:
-
-- python311Packages.bambi
-- python311Packages.bambi.dist
-- python311Packages.blackjax
-- python311Packages.blackjax.dist
-- python311Packages.distrax
-- python311Packages.distrax.dist
-- python311Packages.dm-haiku
-- python311Packages.dm-haiku.dist
-- python311Packages.elegy
-- python311Packages.elegy.dist
-- python311Packages.equinox
-- python311Packages.equinox.dist
-- python311Packages.flax
-- python311Packages.flax.dist
-- python311Packages.jaxopt
-- python311Packages.jaxopt.dist
-- python311Packages.optax
-- python311Packages.optax.dist
-- python311Packages.optax.testsout
-- python311Packages.rlax
-- python311Packages.rlax.dist
-- python311Packages.treex
-- python311Packages.treex.dist
-- python311Packages.vqgan-jax
-- python311Packages.vqgan-jax.dist
-- python312Packages.blackjax
-- python312Packages.blackjax.dist
-- python312Packages.equinox
-- python312Packages.equinox.dist
-- python312Packages.jaxopt
-- python312Packages.jaxopt.dist
-- python312Packages.optax
-- python312Packages.optax.dist
-- python312Packages.optax.testsout
+However, I'd argue that this should primarily be fixed upstream, i.e. in direnv itself.

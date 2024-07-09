@@ -1,63 +1,47 @@
-From: "Martin Joerg" <martin.joerg@gmail.com>
+From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/magic-wormhole-mailbox-server: use Python 3.11, adopt
-Date: Tue, 09 Jul 2024 22:25:37 +0000
-Message-ID: <325951.patch.a85c31488245@nixpkgs.nixlore.dev>
-In-Reply-To: <325951@nixpkgs.nixlore.dev>
-References: <325951@nixpkgs.nixlore.dev>
+Subject: Build failure: kicad
+Date: Tue, 09 Jul 2024 22:26:31 +0000
+Message-ID: <325952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325951/commits/a85c31488245e22f42cb499c6d647e9f579a55ac
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325952
+X-GitHub-Login: Noodlez1232
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-magic-wormhole-mailbox-server is not yet supported with Python 3.12.
-https://github.com/magic-wormhole/magic-wormhole-mailbox-server/issues/41
----
- .../magic-wormhole-mailbox-server.nix         | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+### Steps To Reproduce
 
-diff --git a/nixos/modules/services/networking/magic-wormhole-mailbox-server.nix b/nixos/modules/services/networking/magic-wormhole-mailbox-server.nix
-index 2edd81045dde..5b700269037c 100644
---- a/nixos/modules/services/networking/magic-wormhole-mailbox-server.nix
-+++ b/nixos/modules/services/networking/magic-wormhole-mailbox-server.nix
-@@ -5,22 +5,23 @@
-   ...
- }:
- 
--with lib;
--
- let
-   cfg = config.services.magic-wormhole-mailbox-server;
-+  # keep semicolon in dataDir for backward compatibility
-   dataDir = "/var/lib/magic-wormhole-mailbox-server;";
--  python = pkgs.python3.withPackages (py: [
--    py.magic-wormhole-mailbox-server
--    py.twisted
--  ]);
-+  python = pkgs.python311.withPackages (
-+    py: with py; [
-+      magic-wormhole-mailbox-server
-+      twisted
-+    ]
-+  );
- in
- {
-   options.services.magic-wormhole-mailbox-server = {
--    enable = mkEnableOption "Magic Wormhole Mailbox Server";
-+    enable = lib.mkEnableOption "Magic Wormhole Mailbox Server";
-   };
- 
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
-     systemd.services.magic-wormhole-mailbox-server = {
-       after = [ "network.target" ];
-       wantedBy = [ "multi-user.target" ];
-@@ -32,4 +33,6 @@ in
-       };
-     };
-   };
-+
-+  meta.maintainers = [ lib.maintainers.mjoerg ];
- }
+Steps to reproduce the behavior:
+1. build kicad
+
+### Build log
+
+```
+wxWidgets is incompatible with python 3.12
+```
+
+### Additional context
+I'm already working on a fix. I'm just adding it here for bookkeeping in case you guys do this.
+
+### Notify maintainers
+@evils 
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/325952

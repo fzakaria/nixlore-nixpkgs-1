@@ -1,17 +1,15 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] python312Packages.jaconv: disable tests for python 3.12
-Date: Tue, 09 Jul 2024 19:44:32 +0000
-Message-ID: <325919.c2218527158@nixpkgs.nixlore.dev>
-In-Reply-To: <325919@nixpkgs.nixlore.dev>
-References: <325919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rana: init at 0.5.4
+Date: Tue, 09 Jul 2024 19:45:29 +0000
+Message-ID: <325911.c2218531056@nixpkgs.nixlore.dev>
+In-Reply-To: <325911@nixpkgs.nixlore.dev>
+References: <325911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325919#issuecomment-2218527158
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325911#issuecomment-2218531056
+X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @D3vil0p3r I don't see a reason to backport this.
-
-I'm not sure if the issue could affect also 24.05... Probably not?
+It's okay. I'm glad to help you. Be assured to use force push.

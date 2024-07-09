@@ -1,15 +1,19 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: hplipWithPlugin
-Date: Tue, 09 Jul 2024 01:40:53 +0000
-Message-ID: <325668.c2216107184@nixpkgs.nixlore.dev>
-In-Reply-To: <325668@nixpkgs.nixlore.dev>
-References: <325668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] hexchat: fix build
+Date: Tue, 09 Jul 2024 01:45:47 +0000
+Message-ID: <325649.r2164741894@nixpkgs.nixlore.dev>
+In-Reply-To: <325649@nixpkgs.nixlore.dev>
+References: <325649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325668#issuecomment-2216107184
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325649#pullrequestreview-2164741894
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #325677
+Approved.
+
+LGTM
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>

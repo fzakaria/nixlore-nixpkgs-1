@@ -1,38 +1,76 @@
-From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] application-title-bar: 0.6.5 -> 0.6.7
-Date: Tue, 09 Jul 2024 20:44:54 +0000
-Message-ID: <325932.patch.2a9c879c3fd4@nixpkgs.nixlore.dev>
-In-Reply-To: <325932@nixpkgs.nixlore.dev>
-References: <325932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] grass: pin to python 3.11
+Date: Tue, 09 Jul 2024 20:45:09 +0000
+Message-ID: <325731.rc1671216816@nixpkgs.nixlore.dev>
+In-Reply-To: <325731.patch.1e0e33c132db@nixpkgs.nixlore.dev>
+References: <325731@nixpkgs.nixlore.dev> <325731.patch.1e0e33c132db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325932/commits/2a9c879c3fd4da209bbc1990ac4ac4389fa887aa
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325731#discussion_r1671216816
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/application-title-bar/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/gis/grass/default.nix b/pkgs/applications/gis/grass/default.nix
+> @@ -23,7 +23,7 @@
+>  , pkg-config
+>  , postgresql
+>  , proj
+> -, python3Packages
 
-diff --git a/pkgs/by-name/ap/application-title-bar/package.nix b/pkgs/by-name/ap/application-title-bar/package.nix
-index e603beb56331..1b37d55560c0 100644
---- a/pkgs/by-name/ap/application-title-bar/package.nix
-+++ b/pkgs/by-name/ap/application-title-bar/package.nix
-@@ -6,13 +6,13 @@
- 
+May I suggest to set python packages in let binding so we are not repeating python version multiple times ?
+
+```diff
+diff --git a/pkgs/applications/gis/grass/default.nix b/pkgs/applications/gis/grass/default.nix
+index 4eb10a34d2e2..e6037c4674e6 100644
+--- a/pkgs/applications/gis/grass/default.nix
++++ b/pkgs/applications/gis/grass/default.nix
+@@ -23,7 +23,7 @@
+ , pkg-config
+ , postgresql
+ , proj
+-, python3Packages
++, python311Packages
+ , readline
+ , sqlite
+ , wxGTK32
+@@ -31,6 +31,10 @@
+ , zstd
+ }:
+
++let
++  pyPackages = python311Packages;
++
++in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "application-title-bar";
--  version = "0.6.5";
-+  version = "0.6.7";
- 
-   src = fetchFromGitHub {
-     owner = "antroids";
-     repo = "application-title-bar";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-hA8aK2rd53VyYQnR0SG4KfwycCqT1EYB7iAJvkDGvYs=";
-+    hash = "sha256-6k8bVVrCzrUno7m9NJWlFpwHsWLNRWudhw5mhpsMxRU=";
-   };
- 
-   propagatedUserEnvPkgs = with kdePackages; [ kconfig ];
+   pname = "grass";
+   version = "8.3.2";
+@@ -53,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libmysqlclient # for `mysql_config`
+     netcdf # for `nc-config`
+     pkg-config
+-  ] ++ (with python3Packages; [ python-dateutil numpy wxpython ]);
++  ] ++ (with pyPackages; [ python-dateutil numpy wxpython ]);
+
+   buildInputs = [
+     blas
+@@ -86,7 +90,7 @@ stdenv.mkDerivation (finalAttrs: {
+
+   # Correct mysql_config query
+   postPatch = ''
+-      substituteInPlace configure --replace "--libmysqld-libs" "--libs"
++    substituteInPlace configure --replace "--libmysqld-libs" "--libs"
+   '';
+
+   configureFlags = [
+@@ -127,7 +131,7 @@ stdenv.mkDerivation (finalAttrs: {
+   postInstall = ''
+     wrapProgram $out/bin/grass \
+     --set PYTHONPATH $PYTHONPATH \
+-    --set GRASS_PYTHON ${python3Packages.python.interpreter} \
++    --set GRASS_PYTHON ${pyPackages.python.interpreter} \
+     --suffix LD_LIBRARY_PATH ':' '${gdal}/lib'
+     ln -s $out/grass*/lib $out/lib
+     ln -s $out/grass*/include $out/include
+```

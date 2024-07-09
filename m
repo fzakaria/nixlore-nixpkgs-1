@@ -1,29 +1,52 @@
-From: "Mrmaxmeier" <Mrmaxmeier@users.noreply.github.com>
+From: "Mrmaxmeier" <Mrmaxmeier@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.capstone: enable, add distutils patch
-Date: Tue, 09 Jul 2024 15:35:57 +0000
-Message-ID: <325882@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.capstone: enable, add distutils patch
+Date: Tue, 09 Jul 2024 15:35:58 +0000
+Message-ID: <325882.patch.a01707e1a431@nixpkgs.nixlore.dev>
+In-Reply-To: <325882@nixpkgs.nixlore.dev>
+References: <325882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325882/commits/a01707e1a431e7413b93a8bb9ed9a171e8217cea
 X-GitHub-Login: Mrmaxmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the python bindings for `capstone` on python 3.12 by pulling in a merged but not yet released patch from upstream (https://github.com/capstone-engine/capstone/pull/2271).
-
-Note: `nixpkgs-review` is not happy because multiple dependants rely on `unicorn` which is broken on python 3.12 for similar reasons. (=> https://github.com/NixOS/nixpkgs/pull/325888)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`) <- smoke-tested python312 and python311 module functionality
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/325882
-base-commit: 3842f57cf40d9fb4998a1431a162a15b77ed545e
+ .../python-modules/capstone/default.nix           | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/capstone/default.nix b/pkgs/development/python-modules/capstone/default.nix
+index ce7063adcd51..74035c9bef30 100644
+--- a/pkgs/development/python-modules/capstone/default.nix
++++ b/pkgs/development/python-modules/capstone/default.nix
+@@ -4,19 +4,24 @@
+   capstone,
+   stdenv,
+   setuptools,
+-  pythonAtLeast,
++  fetchpatch,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "capstone";
+   version = lib.getVersion capstone;
+-  format = "setuptools";
+-
+-  # distutils usage
+-  disabled = pythonAtLeast "3.12";
+ 
+   src = capstone.src;
+   sourceRoot = "${src.name}/bindings/python";
++  patches = [
++    # Drop distutils in python binding (PR 2271)
++    (fetchpatch {
++      name = "drop-distutils-in-python-binding.patch";
++      url = "https://github.com/capstone-engine/capstone/commit/d63211e3acb64fceb8b1c4a0d804b4b027f4ef71.patch";
++      hash = "sha256-zUGeFmm3xH5dzfPJE8nnHwqwFBrsZ7w8LBJAy20/3RI=";
++      stripLen = 2;
++    })
++  ];
+ 
+   # libcapstone.a is not built with BUILD_SHARED_LIBS. For some reason setup.py
+   # checks if it exists but it is not really needed. Most likely a bug in setup.py.

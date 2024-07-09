@@ -1,22 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "frogamic" <frogamic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rust: make pkgsCross.wasi32.rustPlatform.buildRustPackage work
-Date: Tue, 09 Jul 2024 09:33:15 +0000
-Message-ID: <323161.rc1670132201@nixpkgs.nixlore.dev>
-In-Reply-To: <323161.rc1665311077@nixpkgs.nixlore.dev>
-References: <323161@nixpkgs.nixlore.dev> <323161.rc1665311077@nixpkgs.nixlore.dev>
+Subject: Re: Another call for Darwin maintainers
+Date: Tue, 09 Jul 2024 10:42:45 +0000
+Message-ID: <323144.c2217300770@nixpkgs.nixlore.dev>
+In-Reply-To: <323144@nixpkgs.nixlore.dev>
+References: <323144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323161#discussion_r1670132201
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323144#issuecomment-2217300770
+X-GitHub-Login: frogamic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-> @@ -353,6 +353,7 @@ rec {
->  
->    wasi32 = {
->      config = "wasm32-unknown-wasi";
-> +    rustc.config = "wasm32-wasi";
-
-… and 1.78 on master
+I would be interested in being part of the team, I have unbroken a couple of packages on Darwin in the past and actively use nix-darwin on 2 Macbooks.

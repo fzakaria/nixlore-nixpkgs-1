@@ -1,16 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mopidy-youtube: replace youtube-dl with yt-dlp
-Date: Tue, 09 Jul 2024 15:53:28 +0000
-Message-ID: <325678.c2218072114@nixpkgs.nixlore.dev>
-In-Reply-To: <325678@nixpkgs.nixlore.dev>
-References: <325678@nixpkgs.nixlore.dev>
+Subject: Re: Build failure with nose python 3.12
+Date: Tue, 09 Jul 2024 15:54:11 +0000
+Message-ID: <325657.c2218073512@nixpkgs.nixlore.dev>
+In-Reply-To: <325657@nixpkgs.nixlore.dev>
+References: <325657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325678#issuecomment-2218072114
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325657#issuecomment-2218073512
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #325887
+> Binwalk is also having this issue
+
+see https://github.com/NixOS/nixpkgs/pull/325623 and https://github.com/NixOS/nixpkgs/pull/325865
+
+
+
+> Same issue with `keyd`
+
+fixed by https://github.com/NixOS/nixpkgs/pull/325872

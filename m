@@ -1,27 +1,26 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tokyonight-gtk-theme: unstable-2023-05-31 -> 0-unstable-2024-06-27
-Date: Tue, 09 Jul 2024 17:40:38 +0000
-Message-ID: <323506.c2218302379@nixpkgs.nixlore.dev>
-In-Reply-To: <323506@nixpkgs.nixlore.dev>
-References: <323506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [Backport release-24.05] keycloak: 24.0.5 -> 25.0.6
+Date: Tue, 09 Jul 2024 18:44:56 +0000
+Message-ID: <323480.rc1671004886@nixpkgs.nixlore.dev>
+In-Reply-To: <323480.patch.1c550f14bd04@nixpkgs.nixlore.dev>
+References: <323480@nixpkgs.nixlore.dev> <323480.patch.1c550f14bd04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323506#issuecomment-2218302379
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323480#discussion_r1671004886
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
-> 
-> Please cherry-pick the changes locally and resolve any conflicts.
-> 
-> ```shell
-> git fetch origin release-24.05
-> git worktree add -d .worktree/backport-323506-to-release-24.05 origin/release-24.05
-> cd .worktree/backport-323506-to-release-24.05
-> git switch --create backport-323506-to-release-24.05
-> git cherry-pick -x 5be87108880900c85f3ce454ea5ebb40c4fcc1f7
-> ```
+> diff --git a/pkgs/servers/keycloak/default.nix b/pkgs/servers/keycloak/default.nix
+> @@ -7,7 +7,7 @@
+>  , callPackage
+>  , confFile ? null
+>  , plugins ? [ ]
+> -, extraFeatures ? [ ]
+> +, extraFeatures ? [ "hostname:v1" ]
 
-@kirillrdy when you have free time, can you give a look to it?
+Looks like this needs to be 
+```suggestion
+, extraFeatures ? [ "hostname-v1" ]
+```

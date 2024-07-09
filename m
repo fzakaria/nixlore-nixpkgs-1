@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: deprecate sha256 attribute in fetchers in favor of hash = "<SRI hash>"
-Date: Tue, 09 Jul 2024 17:00:25 +0000
-Message-ID: <325892.c2218237994@nixpkgs.nixlore.dev>
-In-Reply-To: <325892@nixpkgs.nixlore.dev>
-References: <325892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lorri: use cargoHash instead of cargoSha256
+Date: Tue, 09 Jul 2024 17:01:20 +0000
+Message-ID: <325597.c2218239457@nixpkgs.nixlore.dev>
+In-Reply-To: <325597@nixpkgs.nixlore.dev>
+References: <325597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325892#issuecomment-2218237994
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325597#issuecomment-2218239457
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Taking the opportunity to plug the related `lib.fakeHash`, which maybe only I use, because it lets you avoid remembering how many `A`s you need.)
+I don't understand how this happened either. Looking at the commits, I can't see where it was changed back to `cargoSha256`. Really odd, but solved.

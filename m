@@ -1,15 +1,21 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pyexcel-ods, pythonPackages.pyexcel-xls: migrate to pynose, pep517 builder
-Date: Tue, 09 Jul 2024 21:05:33 +0000
-Message-ID: <325825.c2218729209@nixpkgs.nixlore.dev>
-In-Reply-To: <325825@nixpkgs.nixlore.dev>
-References: <325825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] maintainers/team-list: add stridtech team
+Date: Tue, 09 Jul 2024 21:05:49 +0000
+Message-ID: <325937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325825#issuecomment-2218729209
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325937
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing any strong consensus, I went ahead and made #325935. Personally, it seems to me that it's the best thing for Nixpkgs right now. If people feel strongly enough that it is the wrong way to go, I'll concede, but it really does seem a lot simpler to me.
+maintainers/team-list: add stridtech team
+
+Co-authored-by: @ulrikstrid
+
+Add upkeep for packages: bicep, nginx, openssl, azure-cli
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325937
+base-commit: 64e065bd4bcb3199e969831f3e913891dd4a04de

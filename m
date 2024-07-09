@@ -1,31 +1,30 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] bicep: add stridtech team as maintainer
-Date: Tue, 09 Jul 2024 21:05:51 +0000
-Message-ID: <325937.patch.42b6632fe496@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nginx: add stridtech team as maintainer
+Date: Tue, 09 Jul 2024 21:05:52 +0000
+Message-ID: <325937.patch.c4775507ece1@nixpkgs.nixlore.dev>
 In-Reply-To: <325937@nixpkgs.nixlore.dev>
 References: <325937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325937/commits/42b6632fe496000b79dee8948856bf97324eacb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325937/commits/c4775507ece1ab4d1ac847fc9a60d1864d22d7f2
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bi/bicep/package.nix | 2 +-
+ pkgs/servers/http/nginx/generic.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/bi/bicep/package.nix b/pkgs/by-name/bi/bicep/package.nix
-index 52120d8bcffc..20763b9524b6 100644
---- a/pkgs/by-name/bi/bicep/package.nix
-+++ b/pkgs/by-name/bi/bicep/package.nix
-@@ -43,7 +43,7 @@ buildDotnetModule rec {
-     homepage = "https://github.com/Azure/bicep/";
-     changelog = "https://github.com/Azure/bicep/releases/tag/v${version}";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ khaneliman ];
-+    maintainers = with lib.maintainers; [ khaneliman ] ++ lib.teams.stridtech.members;
-     mainProgram = "bicep";
+diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
+index 5757b3255b8f..9369259ff65e 100644
+--- a/pkgs/servers/http/nginx/generic.nix
++++ b/pkgs/servers/http/nginx/generic.nix
+@@ -211,6 +211,6 @@ stdenv.mkDerivation {
+     license     = [ licenses.bsd2 ]
+       ++ concatMap (m: m.meta.license) modules;
+     platforms   = platforms.all;
+-    maintainers = with maintainers; [ fpletz raitobezarius ] ++ teams.helsinki-systems.members;
++    maintainers = with maintainers; [ fpletz raitobezarius ] ++ teams.helsinki-systems.members ++ teams.stridtech.members;
    };
  }

@@ -1,83 +1,51 @@
-From: "linsui" <linsui@inbox.lv>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.tlslite-ng: 0.7.6 -> 0.8.0b1-unstable-2024-06-24
-Date: Tue, 09 Jul 2024 14:54:35 +0000
-Message-ID: <325873.patch.ba5d08be2b00@nixpkgs.nixlore.dev>
-In-Reply-To: <325873@nixpkgs.nixlore.dev>
-References: <325873@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] displaycal: pin to python311
+Date: Tue, 09 Jul 2024 14:54:52 +0000
+Message-ID: <325874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325873/commits/ba5d08be2b00fe3af88d894cc2fe7bebfbb00695
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325874
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Martin Weinelt <hexa@darmstadt.ccc.de>
----
- .../python-modules/tlslite-ng/default.nix     | 43 +++++++++++++------
- 1 file changed, 29 insertions(+), 14 deletions(-)
+A newer version  of wxPython has yet to be released. Upstream moved on to 3.12 which causes DisplayCAL @ python3 to now be broken.
 
-diff --git a/pkgs/development/python-modules/tlslite-ng/default.nix b/pkgs/development/python-modules/tlslite-ng/default.nix
-index 450f40234378..1d715c6758f7 100644
---- a/pkgs/development/python-modules/tlslite-ng/default.nix
-+++ b/pkgs/development/python-modules/tlslite-ng/default.nix
-@@ -1,30 +1,45 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
--  pythonAtLeast,
-+  fetchFromGitHub,
-+  setuptools,
-   ecdsa,
-+  hypothesis,
-+  pythonAtLeast,
-+  pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage {
-   pname = "tlslite-ng";
--  version = "0.7.6";
--  format = "setuptools";
--
--  # https://github.com/tlsfuzzer/tlslite-ng/issues/501
--  disabled = pythonAtLeast "3.12";
-+  version = "0.8.0b1-unstable-2024-06-24";
-+  pyproject = true;
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "6ab56f0e9629ce3d807eb528c9112defa9f2e00af2b2961254e8429ca5c1ff00";
-+  src = fetchFromGitHub {
-+    owner = "tlsfuzzer";
-+    repo = "tlslite-ng";
-+    rev = "4d2c6b8fc8d14bb5c90c8360bdb6f617e8e38591";
-+    hash = "sha256-VCQjxZIs4rzlFrIakXI7YeLz7Ws9WRf8zGPcSryO9Ko=";
-   };
- 
--  buildInputs = [ ecdsa ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ ecdsa ];
-+
-+  nativeCheckInputs = [
-+    hypothesis
-+    pytestCheckHook
-+  ];
-+
-+  # This file imports asyncore which is removed in 3.12
-+  disabledTestPaths = lib.optionals (pythonAtLeast "3.12") [
-+    "tlslite/integration/tlsasyncdispatchermixin.py"
-+  ];
- 
-   meta = with lib; {
-+    changelog = "https://github.com/tlsfuzzer/tlslite-ng/releases/tag/v${version}";
-     description = "Pure python implementation of SSL and TLS";
--    homepage = "https://pypi.python.org/pypi/tlslite-ng";
--    license = licenses.lgpl2;
-+    homepage = "https://github.com/tlsfuzzer/tlslite-ng";
-+    license = licenses.lgpl21Only;
-     maintainers = [ ];
-   };
- }
+I don’t know a better solution for the time being.
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325874
+base-commit: b9db8b7c16c9c44388a59f33db7f6d1dc817c804

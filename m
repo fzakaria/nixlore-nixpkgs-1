@@ -1,15 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] xh: 0.22.0 -> 0.22.2
-Date: Tue, 09 Jul 2024 22:33:40 +0000
-Message-ID: <325900.merged.1720564420@nixpkgs.nixlore.dev>
-In-Reply-To: <325900@nixpkgs.nixlore.dev>
-References: <325900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/qgroundcontrol: init module
+Date: Tue, 09 Jul 2024 22:40:31 +0000
+Message-ID: <325880.r2167630050@nixpkgs.nixlore.dev>
+In-Reply-To: <325880@nixpkgs.nixlore.dev>
+References: <325880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325900
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325880#pullrequestreview-2167630050
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 9bfcce95031db7914b976ff089e5da9ad34d641d.
+Approved.
+
+I haven't tested it, but I think the diff looks fine. Nice :+1:
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

@@ -1,21 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vaultwarden: 1.30.5 -> 1.31.0
-Date: Tue, 09 Jul 2024 20:56:22 +0000
-Message-ID: <325711.c2218716814@nixpkgs.nixlore.dev>
-In-Reply-To: <325711@nixpkgs.nixlore.dev>
-References: <325711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] profiles/qemu_guest: add virtio_gpu to initrd
+Date: Tue, 09 Jul 2024 20:56:33 +0000
+Message-ID: <325852.r2167486024@nixpkgs.nixlore.dev>
+In-Reply-To: <325852@nixpkgs.nixlore.dev>
+References: <325852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325711#issuecomment-2218716814
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325852#pullrequestreview-2167486024
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test fails in this PR with this output:
+Approved.
 
-```
-Test "Check that backup exists" failed with error: "command `[ -f "/var/lib/vaultwarden/backups/rsa_key.pub.pem" ]` failed (exit code 1)"
-```
-
-Is it possible that this file doesn't exist anymore?
+Reviewed-by: hughobrien <hughobrien@users.noreply.github.com>

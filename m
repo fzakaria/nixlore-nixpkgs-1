@@ -1,24 +1,27 @@
-From: "cfhammill" <cfhammill@users.noreply.github.com>
+From: "hlad" <hlad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dash-bootstrap-components: change src location
-Date: Tue, 09 Jul 2024 13:42:16 +0000
-Message-ID: <325647.rc1670556275@nixpkgs.nixlore.dev>
-In-Reply-To: <325647.rc1670162213@nixpkgs.nixlore.dev>
-References: <325647@nixpkgs.nixlore.dev> <325647.rc1670162213@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] errbot: 6.1.9 -> 6.2.0
+Date: Tue, 09 Jul 2024 13:42:17 +0000
+Message-ID: <325846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325647#discussion_r1670556275
-X-GitHub-Login: cfhammill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325846
+X-GitHub-Login: hlad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dash-bootstrap-components/default.nix b/pkgs/development/python-modules/dash-bootstrap-components/default.nix
-> @@ -28,8 +27,7 @@ buildPythonPackage rec {
->    # Tests a additional requirements
->    doCheck = false;
->  
-> -  # Circular import
-> -  # pythonImportsCheck = [ "dash_bootstrap_components" ];
-> +  pythonImportsCheck = [ "dash_bootstrap_components" ];
+## Description of changes
 
-thanks for reviewing! I don't think adding the extra import check is necessary, the `dash_bootstrap_components` import on its own was failing without this change, but had been commented out for some reason.
+[https://github.com/errbotio/errbot/blob/6.2.0/CHANGES.rst](https://github.com/errbotio/errbot/blob/6.2.0/CHANGES.rst)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325846
+base-commit: 9eb6c8059b64dfaa3edae6862dd17593d927bf52

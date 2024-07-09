@@ -1,17 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Open WebUI: Web Search use Google PSE causes core dump
-Date: Tue, 09 Jul 2024 19:39:03 +0000
-Message-ID: <325673.c2218505316@nixpkgs.nixlore.dev>
-In-Reply-To: <325673@nixpkgs.nixlore.dev>
-References: <325673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] python312Packages.xlib: change nose to pynose
+Date: Tue, 09 Jul 2024 19:39:13 +0000
+Message-ID: <325923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325673#issuecomment-2218505316
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325923
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you please run `coredumpctl` and do `coredumpctl info` on the relevant pid?, then paste the dump here?
+Bot-based backport to `release-24.05`, triggered by a label in #325179.
 
-Look at the commands I run in here https://github.com/OpenMathLib/OpenBLAS/issues/4766#issuecomment-2196506212 and try to do the same?
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325923
+base-commit: 249fbde2a178a2ea2638b65b9ecebd531b338cf9

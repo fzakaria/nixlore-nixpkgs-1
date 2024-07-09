@@ -1,15 +1,22 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "jcelerier" <jcelerier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] segger-jlink: 796k -> 796s
-Date: Tue, 09 Jul 2024 22:19:06 +0000
-Message-ID: <325675.merged.1720563546@nixpkgs.nixlore.dev>
-In-Reply-To: <325675@nixpkgs.nixlore.dev>
-References: <325675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ossia-score: 3.2.3-3 -> 3.2.4
+Date: Tue, 09 Jul 2024 22:20:48 +0000
+Message-ID: <325819.rc1671307751@nixpkgs.nixlore.dev>
+In-Reply-To: <325819.rc1671197540@nixpkgs.nixlore.dev>
+References: <325819@nixpkgs.nixlore.dev> <325819.rc1671197540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325675
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325819#discussion_r1671307751
+X-GitHub-Login: jcelerier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6befe6d3c462aff83db7c0a4d9350affbbd33a4b.
+> diff --git a/pkgs/by-name/os/ossia-score/package.nix b/pkgs/by-name/os/ossia-score/package.nix
+> @@ -42,15 +42,15 @@
+>  # TODO: figure out LLVM jit
+>  # assert lib.versionAtLeast llvm.version "15";
+>  
+> -stdenv.mkDerivation (finalAttrs: {
+
+done

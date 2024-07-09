@@ -1,28 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beanprice: init at 20240619
-Date: Tue, 09 Jul 2024 21:32:18 +0000
-Message-ID: <325901.rc1671264967@nixpkgs.nixlore.dev>
-In-Reply-To: <325901@nixpkgs.nixlore.dev>
-References: <325901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] python312Packages.nose: fix, use pep517 builder
+Date: Tue, 09 Jul 2024 21:32:31 +0000
+Message-ID: <325935.rc1671265195@nixpkgs.nixlore.dev>
+In-Reply-To: <325935.rc1671255334@nixpkgs.nixlore.dev>
+References: <325935@nixpkgs.nixlore.dev> <325935.rc1671255334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325901#discussion_r1671264967
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325935#discussion_r1671265195
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/beanprice/default.nix b/pkgs/development/python-modules/beanprice/default.nix
-> @@ -0,0 +1,39 @@
-> +{ lib
-> +, python3
-> +, fetchFromGitHub
-> +, buildPythonPackage
-> +}:
-> +buildPythonPackage rec {
-> +  pname = "beanprice";
-> +  version = "20240619";
+> diff --git a/pkgs/development/python-modules/nose/default.nix b/pkgs/development/python-modules/nose/default.nix
+> @@ -5,23 +5,36 @@
+> [...]
+>    };
+>  
+> +  build-system = [ setuptools ];
+> +
+> +  patches = [
+> +    (fetchpatch2 {
+> +      name = "python-nose-py311.patch";
+> +      url = "https://raw.githubusercontent.com/alpinelinux/aports/71a773b0618ce60d276a3df74ed69e6bd6d13237/community/py3-nose/python-nose-py311.patch";
 
-```suggestion
-  version = "0-unstable-2024-06-19";
-```
+Fixed, thanks.

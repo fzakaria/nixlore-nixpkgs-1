@@ -1,63 +1,45 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.django_5: 5.0.5 -> 5.0.7
-Date: Tue, 09 Jul 2024 17:20:50 +0000
-Message-ID: <325895@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.django_5: 5.0.5 -> 5.0.7
+Date: Tue, 09 Jul 2024 17:20:51 +0000
+Message-ID: <325895.patch.ce1f24e587df@nixpkgs.nixlore.dev>
+In-Reply-To: <325895@nixpkgs.nixlore.dev>
+References: <325895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325895/commits/ce1f24e587dff22dcb0f5fe1ae2d2ba081bb5441
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
 
 Fixes CVE-2024-38875, CVE-2024-39329, CVE-2024-39330 and CVE-2024-39614.
 
 Changes:
 https://docs.djangoproject.com/en/5.0/releases/5.0.7/
 https://docs.djangoproject.com/en/5.0/releases/5.0.6/ (not relevant for us)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review pr 325895` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- healthchecks
-- python311Packages.django_5
-- python311Packages.django_5.dist
-- python312Packages.django_5
-- python312Packages.django_5.dist
-
 ---
+ pkgs/development/python-modules/django/5.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325895
-base-commit: feb2849fdeb70028c70d73b848214b00d324a497
+diff --git a/pkgs/development/python-modules/django/5.nix b/pkgs/development/python-modules/django/5.nix
+index 6bb8432f149d..2c5cd89b5cb4 100644
+--- a/pkgs/development/python-modules/django/5.nix
++++ b/pkgs/development/python-modules/django/5.nix
+@@ -44,7 +44,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "django";
+-  version = "5.0.5";
++  version = "5.0.7";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.10";
+@@ -53,7 +53,7 @@ buildPythonPackage rec {
+     owner = "django";
+     repo = "django";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-0/AbPmTl38E9BpHVKs0r79fISjEa1d4XO/se1pA7zxg=";
++    hash = "sha256-g2Y8kcfYUjykZ7Y6JEsNW/jw6chMLLYpQlgdTFt7HmM=";
+   };
+ 
+   patches =

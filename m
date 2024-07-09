@@ -1,42 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/92] cacert: 3.98 -> 3.101
-Date: Tue, 09 Jul 2024 07:28:13 +0000
-Message-ID: <325769.patch.574b4ea80423@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/92] Merge pull request #318801 from NixOS/backport-318219-to-staging-23.11
+Date: Tue, 09 Jul 2024 07:28:14 +0000
+Message-ID: <325769.patch.e9cc945061e7@nixpkgs.nixlore.dev>
 In-Reply-To: <325769@nixpkgs.nixlore.dev>
 References: <325769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325769/commits/574b4ea804239aa98127466b1fae05c4d40e7a10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325769/commits/e9cc945061e7e94075deffd464b260ea5ff60382
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nss-dev/nss/blob/master/doc/rst/releases/nss_3_101.rst
-(cherry picked from commit 48af3a05ae6f16f0484557d77499303b9d4b2c93)
----
- pkgs/data/misc/cacert/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/data/misc/cacert/default.nix b/pkgs/data/misc/cacert/default.nix
-index 4b103f7f3289..517e1d87273b 100644
---- a/pkgs/data/misc/cacert/default.nix
-+++ b/pkgs/data/misc/cacert/default.nix
-@@ -20,7 +20,7 @@ let
-   blocklist = writeText "cacert-blocklist.txt" (lib.concatStringsSep "\n" blacklist);
-   extraCertificatesBundle = writeText "cacert-extra-certificates-bundle.crt" (lib.concatStringsSep "\n\n" extraCertificateStrings);
- 
--  srcVersion = "3.98";
-+  srcVersion = "3.101";
-   version = if nssOverride != null then nssOverride.version else srcVersion;
-   meta = with lib; {
-     homepage = "https://curl.haxx.se/docs/caextract.html";
-@@ -37,7 +37,7 @@ let
-       owner = "nss-dev";
-       repo = "nss";
-       rev = "NSS_${lib.replaceStrings ["."] ["_"] version}_RTM";
--      hash = "sha256-0p1HzspxyzhzX46O7ax8tmYiaFEBeqEqEvman4NIiQc=";
-+      hash = "sha256-lO+81zYBBFwqcjh4cd/fpiznHZ9rTJpfDW/yF8phYts=";
-     };
- 
-     dontBuild = true;
+[nixlore: commit e9cc945061e7e94075deffd464b260ea5ff60382 is a merge and has no patch of its own.]

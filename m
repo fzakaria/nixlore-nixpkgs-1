@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "jmath3912" <jmath3912@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] terraform-providers: update 2024-07-08
-Date: Tue, 09 Jul 2024 00:49:18 +0000
-Message-ID: <325392.merged.1720486158@nixpkgs.nixlore.dev>
-In-Reply-To: <325392@nixpkgs.nixlore.dev>
-References: <325392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goofcord: 1.4.3 -> 1.5.0
+Date: Tue, 09 Jul 2024 00:59:18 +0000
+Message-ID: <325418.c2215901466@nixpkgs.nixlore.dev>
+In-Reply-To: <325418@nixpkgs.nixlore.dev>
+References: <325418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325392
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325418#issuecomment-2215901466
+X-GitHub-Login: jmath3912
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5219e205c6b1102eaa05fb2007e6898eac3087a1.
+this was silly. apologies. i'll be switching it back to master.

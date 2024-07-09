@@ -1,17 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wrangler: init at 3.62.0
-Date: Tue, 09 Jul 2024 09:05:12 +0000
-Message-ID: <322573.r2165594697@nixpkgs.nixlore.dev>
-In-Reply-To: <322573@nixpkgs.nixlore.dev>
-References: <322573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcanberra: enable systemd support
+Date: Tue, 09 Jul 2024 15:20:51 +0000
+Message-ID: <322776.r2166643213@nixpkgs.nixlore.dev>
+In-Reply-To: <322776@nixpkgs.nixlore.dev>
+References: <322776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322573#pullrequestreview-2165594697
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322776#pullrequestreview-2166643213
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Looks almost perfect! Well done :).
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

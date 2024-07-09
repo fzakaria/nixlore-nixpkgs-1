@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nali: fix cross compilaton and shell completion generation
-Date: Tue, 09 Jul 2024 23:24:49 +0000
-Message-ID: <325406.merged.1720567489@nixpkgs.nixlore.dev>
-In-Reply-To: <325406@nixpkgs.nixlore.dev>
-References: <325406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installation-cd-base: add git & rsync
+Date: Tue, 09 Jul 2024 23:26:43 +0000
+Message-ID: <325511.r2167674812@nixpkgs.nixlore.dev>
+In-Reply-To: <325511@nixpkgs.nixlore.dev>
+References: <325511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325406
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325511#pullrequestreview-2167674812
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1fc92b008433aaac72c89e311fe6f005536d699.
+Approved.
+
+Reviewed-by: Gerg-L <Gerg-L@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wivrn: init at 0.19
-Date: Tue, 09 Jul 2024 03:33:19 +0000
-Message-ID: <316975.c2216356733@nixpkgs.nixlore.dev>
-In-Reply-To: <316975@nixpkgs.nixlore.dev>
-References: <316975@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: haskellPackages.ghcup
+Date: Tue, 09 Jul 2024 07:58:32 +0000
+Message-ID: <316585.c2216871449@nixpkgs.nixlore.dev>
+In-Reply-To: <316585@nixpkgs.nixlore.dev>
+References: <316585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975#issuecomment-2216356733
-X-GitHub-Login: PassiveLemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316585#issuecomment-2216871449
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should I add an option for starting by default through "wantedBy = [ "multi-user.target" ];"? I would think it makes sense for it to be started by automatically.
+Correct.
+
+ghcup does not distribute a ghc variant which works under nixpkgs. Nixos users should install ghc via Nix. Users of other distros should use the standard ghcup installer, imo.

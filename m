@@ -1,56 +1,45 @@
-From: "Ali Afsharzadeh" <afsharzadeh8@gmail.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] docker_27: init at 27.0.2
-Date: Tue, 09 Jul 2024 11:17:45 +0000
-Message-ID: <325812.patch.77d07181c140@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python3Packages.pdoc: 14.5.0 -> 14.5.1
+Date: Tue, 09 Jul 2024 11:17:46 +0000
+Message-ID: <325812.patch.f033f9e64e8f@nixpkgs.nixlore.dev>
 In-Reply-To: <325812@nixpkgs.nixlore.dev>
 References: <325812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325812/commits/77d07181c140dff1b1fc194f80678d0dcaeea303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325812/commits/f033f9e64e8fc37751313bdd0935ba4ddaa13ca8
 X-GitHub-Login: trsteel88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cd2550ea1b2b3a202128d2a9abcbb8fbcecd5892)
----
- .../applications/virtualization/docker/default.nix | 14 ++++++++++++++
- pkgs/top-level/all-packages.nix                    |  2 +-
- 2 files changed, 15 insertions(+), 1 deletion(-)
+Fixes CVE-2024-38256.
 
-diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index 4b30025d92d8..62104605e353 100644
---- a/pkgs/applications/virtualization/docker/default.nix
-+++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -321,4 +321,18 @@ rec {
-     tiniHash = "sha256-ZDKu/8yE5G0RYFJdhgmCdN3obJNyRWv6K/Gd17zc1sI=";
+Changelog:
+https://github.com/mitmproxy/pdoc/blob/v14.5.1/CHANGELOG.md
+(cherry picked from commit 0c72e18a0c6a4abeb0fcd1abdbfbc8a757d47ad8)
+---
+ pkgs/development/python-modules/pdoc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pdoc/default.nix b/pkgs/development/python-modules/pdoc/default.nix
+index 43ef11bebd58..c1657025e0a6 100644
+--- a/pkgs/development/python-modules/pdoc/default.nix
++++ b/pkgs/development/python-modules/pdoc/default.nix
+@@ -15,7 +15,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pdoc";
+-  version = "14.5.0";
++  version = "14.5.1";
+   disabled = pythonOlder "3.8";
+ 
+   pyproject = true;
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "mitmproxy";
+     repo = "pdoc";
+     rev = "v${version}";
+-    hash = "sha256-lie+lPUVWVgbSGC09gMmy4Z2BdC2CHFYQ60isExvhSk=";
++    hash = "sha256-YtoY/Sp9r6yIviXFKPYc+N8PjfKX+cZxtCZmR6fr1Tc=";
    };
  
-+  docker_27 = callPackage dockerGen rec {
-+    version = "27.0.2";
-+    cliRev = "v${version}";
-+    cliHash = "sha256-6Occc3jZNS5N76bxLA+WBJuIzF8GJeaXWOMHfFjikIM=";
-+    mobyRev = "v${version}";
-+    mobyHash = "sha256-v5uhFQPbBIpfnKtAkmbq4w+TbaG01tqTSWNBE3NvPKU=";
-+    runcRev = "v1.1.13";
-+    runcHash = "sha256-RQsM8Q7HogDVGbNpen3wxXNGR9lfqmNhkXTRoC+LBk8=";
-+    containerdRev = "v1.7.18";
-+    containerdHash = "sha256-IlK5IwniaBhqMgxQzV8btQcbdJkNEQeUMoh6aOsBOHQ=";
-+    tiniRev = "v0.19.0";
-+    tiniHash = "sha256-ZDKu/8yE5G0RYFJdhgmCdN3obJNyRWv6K/Gd17zc1sI=";
-+  };
-+
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c4379a48ea0d..6c96eef29fd9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30309,7 +30309,7 @@ with pkgs;
-   dnglab = callPackage ../tools/graphics/dnglab { };
- 
-   inherit (callPackage ../applications/virtualization/docker {})
--    docker_24 docker_25 docker_26;
-+    docker_24 docker_25 docker_26 docker_27;
- 
-   docker = docker_24;
-   docker-client = docker.override { clientOnly = true; };
+   nativeBuildInputs = [ setuptools ];

@@ -1,16 +1,16 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "Elliot Cameron" <nixpkgs-commits@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] krb5: merge krb5 and libkrb5 with krb5.lib output
-Date: Tue, 09 Jul 2024 19:49:31 +0000
-Message-ID: <325926@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] krb5: merge krb5 and libkrb5 with krb5.lib output
+Date: Tue, 09 Jul 2024 19:49:32 +0000
+Message-ID: <325926.patch.311277204d03@nixpkgs.nixlore.dev>
+In-Reply-To: <325926@nixpkgs.nixlore.dev>
+References: <325926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325926/commits/311277204d035558b2eb965a5fd58113d905e4aa
 X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
 
 krb5 and libkrb5 are two separate derivations that can easily end up
 in the same closure. They both provide the same shared libraries and
@@ -35,38 +35,208 @@ This change also adds a "lib" output to krb5 so that packages depending
 on krb5 can still benefit from a smaller runtime closure if they only
 need the shared libraries.
 
-cc @trofi @rhelmot @SuperSandro2000 @nessdoor @Ericson2314
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+A future change will include a tree-wide refactor to switch uses of
+libkrb5 to krb5.
 ---
+ pkgs/development/libraries/kerberos/krb5.nix | 89 ++++++++++----------
+ pkgs/top-level/aliases.nix                   |  2 +-
+ pkgs/top-level/all-packages.nix              |  6 +-
+ 3 files changed, 51 insertions(+), 46 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/325926
-base-commit: 3a112c9ba5d0c829b049e8812a18cb71ecae5465
+diff --git a/pkgs/development/libraries/kerberos/krb5.nix b/pkgs/development/libraries/kerberos/krb5.nix
+index 7a51d454cf14..f48a2136ad11 100644
+--- a/pkgs/development/libraries/kerberos/krb5.nix
++++ b/pkgs/development/libraries/kerberos/krb5.nix
+@@ -1,5 +1,13 @@
+-{ lib, stdenv, fetchurl, pkg-config, perl, bison, bootstrap_cmds
+-, openssl, openldap, libedit, keyutils, libverto, darwin
++{ lib
++, stdenv
++, fetchurl
++, bootstrap_cmds
++, byacc # can also use bison, but byacc has fewer dependencies
++, darwin
++, keyutils
++, openssl
++, perl
++, pkg-config
+ 
+ # for passthru.tests
+ , bind
+@@ -10,27 +18,17 @@
+ , python3
+ 
+ # Extra Arguments
+-, type ? ""
++, withLdap ? false, openldap
++, withLibedit ? true, libedit
++, withVerto ? false, libverto
++
+ # This is called "staticOnly" because krb5 does not support
+ # builting both static and shared, see below.
+ , staticOnly ? false
+-, withLdap ? false
+-, withVerto ? false
+ }:
+ 
+-# Note: this package is used for bootstrapping fetchurl, and thus
+-# cannot use fetchpatch! All mutable patches (generated by GitHub or
+-# cgit) that are needed here should be included directly in Nixpkgs as
+-# files.
+-
+-let
+-  libOnly = type == "lib";
+-in
+-
+-assert withLdap -> !libOnly;
+-
+ stdenv.mkDerivation rec {
+-  pname = "${type}krb5";
++  pname = "krb5";
+   version = "1.21.3";
+ 
+   src = fetchurl {
+@@ -38,14 +36,22 @@ stdenv.mkDerivation rec {
+     hash = "sha256-t6TNXq1n+wi5gLIavRUP9yF+heoyDJ7QxtrdMEhArTU=";
+   };
+ 
+-  outputs = [ "out" "dev" ];
++  outputs = [ "out" "lib" "dev" ];
++
++  # While "out" acts as the bin output, most packages only care about the lib output.
++  # We set prefix such that all the pkg-config configuration stays inside the dev and lib outputs.
++  # stdenv will take care of overriding bindir, sbindir, etc. such that "out" contains the binaries.
++  prefix = builtins.placeholder "lib";
+ 
+-  configureFlags = [ "--localstatedir=/var/lib" ]
++  configureFlags = [
++      "--localstatedir=/var/lib"
++      (lib.withFeature withLdap "ldap")
++      (lib.withFeature withLibedit "libedit")
++      (lib.withFeature withVerto "system-verto")
++    ]
+     # krb5's ./configure does not allow passing --enable-shared and --enable-static at the same time.
+     # See https://bbs.archlinux.org/viewtopic.php?pid=1576737#p1576737
+     ++ lib.optionals staticOnly [ "--enable-static" "--disable-shared" ]
+-    ++ lib.optional withLdap "--with-ldap"
+-    ++ lib.optional withVerto "--with-system-verto"
+     ++ lib.optional stdenv.isFreeBSD ''WARN_CFLAGS=''
+     ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform)
+        [ "krb5_cv_attr_constructor_destructor=yes,yes"
+@@ -53,15 +59,14 @@ stdenv.mkDerivation rec {
+          "ac_cv_printf_positional=yes"
+        ];
+ 
+-  nativeBuildInputs = [ pkg-config perl ]
+-    ++ lib.optional (!libOnly) bison
++  nativeBuildInputs = [ byacc perl pkg-config ]
+     # Provides the mig command used by the build scripts
+     ++ lib.optional stdenv.isDarwin bootstrap_cmds;
+ 
+   buildInputs = [ openssl ]
+     ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.libc != "bionic" && !(stdenv.hostPlatform.useLLVM or false)) [ keyutils ]
+-    ++ lib.optionals (!libOnly) [ libedit ]
+     ++ lib.optionals withLdap [ openldap ]
++    ++ lib.optionals withLibedit [ libedit ]
+     ++ lib.optionals withVerto [ libverto ];
+ 
+   propagatedBuildInputs = lib.optionals stdenv.isDarwin (with darwin.apple_sdk; [
+@@ -73,7 +78,7 @@ stdenv.mkDerivation rec {
+ 
+   postPatch = ''
+     substituteInPlace config/shlib.conf \
+-        --replace "'ld " "'${stdenv.cc.targetPrefix}ld "
++      --replace "'ld " "'${stdenv.cc.targetPrefix}ld "
+   ''
+   # this could be accomplished by updateAutotoolsGnuConfigScriptsHook, but that causes infinite recursion
+   # necessary for FreeBSD code path in configure
+@@ -83,27 +88,17 @@ stdenv.mkDerivation rec {
+ 
+   libFolders = [ "util" "include" "lib" "build-tools" ];
+ 
+-  buildPhase = lib.optionalString libOnly ''
+-    runHook preBuild
+-
+-    MAKE="make -j $NIX_BUILD_CORES"
+-    for folder in $libFolders; do
+-      $MAKE -C $folder
++  # To avoid cyclic outputs, we can't let lib depend on out in any way. Unfortunately, the configure
++  # options don't give us enough granularity to specify that, so we have to override the generated
++  # Makefiles manually.
++  postConfigure = ''
++    find $libFolders -type f -name Makefile -print0 | while IFS= read -rd "" f; do
++      substituteInPlace "$f" --replace-fail "$out" "$lib"
+     done
+-
+-    runHook postBuild
+   '';
+ 
+-  installPhase = lib.optionalString libOnly ''
+-    runHook preInstall
+-
+-    mkdir -p "$out"/{bin,sbin,lib/pkgconfig,share/{et,man/man1}} \
+-      "$dev"/include/{gssapi,gssrpc,kadm5,krb5}
+-    for folder in $libFolders; do
+-      $MAKE -C $folder install
+-    done
+-
+-    runHook postInstall
++  preInstall = ''
++    mkdir -p "$lib"/{bin,sbin,lib/pkgconfig,share/{et,man/man1}}
+   '';
+ 
+   # not via outputBin, due to reference from libkrb5.so
+@@ -111,6 +106,14 @@ stdenv.mkDerivation rec {
+     moveToOutput bin/krb5-config "$dev"
+   '';
+ 
++  # Disable _multioutDocs in stdenv by overriding it to be a no-op.
++  # We do this because $lib has its own docs and we don't want to squash them into $out.
++  preFixup = ''
++    _multioutDocs() {
++      echo Skipping multioutDocs
++    }
++  '';
++
+   enableParallelBuilding = true;
+   doCheck = false; # fails with "No suitable file for testing purposes"
+ 
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 8b15f42c3fa9..007ca15cda24 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -718,7 +718,7 @@ mapAliases ({
+   keepassx = throw "KeePassX is no longer actively developed. Please consider KeePassXC as a maintained alternative."; # Added 2023-02-17
+   keepassx2 = throw "KeePassX is no longer actively developed. Please consider KeePassXC as a maintained alternative."; # Added 2023-02-17
+   keepkey_agent = keepkey-agent; # added 2024-01-06
+-  kerberos = libkrb5; # moved from top-level 2021-03-14
++  kerberos = krb5; # moved from top-level 2021-03-14
+   kexectools = kexec-tools; # Added 2021-09-03
+   keysmith = libsForQt5.kdeGear.keysmith; # Added 2021-07-14
+   kfctl = throw "kfctl is broken and has been archived by upstream"; # Added 2023-08-21
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 00afc7a54b0a..634d2fccc14b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1143,9 +1143,11 @@ with pkgs;
+           if stdenv.isDarwin || stdenv.hostPlatform.isWindows
+             then false
+             else old.gssSupport or true; # `? true` is the default
+-        libkrb5 = buildPackages.libkrb5.override {
++        libkrb5 = buildPackages.krb5.override {
+           fetchurl = stdenv.fetchurlBoot;
+           inherit pkg-config perl openssl;
++          withLibedit = false;
++          byacc = buildPackages.byacc.override { fetchurl = stdenv.fetchurlBoot; };
+           keyutils = buildPackages.keyutils.override { fetchurl = stdenv.fetchurlBoot; };
+         };
+         nghttp2 = buildPackages.nghttp2.override {
+@@ -21079,7 +21081,7 @@ with pkgs;
+   krb5 = callPackage ../development/libraries/kerberos/krb5.nix {
+     inherit (buildPackages.darwin) bootstrap_cmds;
+   };
+-  libkrb5 = krb5.override { type = "lib"; };
++  libkrb5 = krb5; # TODO(de11n) Try to make krb5 reuse libkrb5 as a dependency
+ 
+   kronosnet = callPackage ../development/libraries/kronosnet { };
+ 

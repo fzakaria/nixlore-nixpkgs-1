@@ -1,53 +1,31 @@
-From: "pan93412" <pan93412@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fail2ban no longer starting after python 3.12 upgrade (unstable)
-Date: Tue, 09 Jul 2024 10:48:25 +0000
-Message-ID: <325803.c2217311213@nixpkgs.nixlore.dev>
-In-Reply-To: <325803@nixpkgs.nixlore.dev>
-References: <325803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python312Packages.pip-chill: init at 1.0.3
+Date: Tue, 09 Jul 2024 10:49:17 +0000
+Message-ID: <325625.rc1670273911@nixpkgs.nixlore.dev>
+In-Reply-To: <325625.r2165909856@nixpkgs.nixlore.dev>
+References: <325625@nixpkgs.nixlore.dev> <325625.r2165909856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325803#issuecomment-2217311213
-X-GitHub-Login: pan93412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325625#discussion_r1670273911
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ah, thanks - I only looked in issues! I'm sure that'll do it.
+> diff --git a/pkgs/development/python-modules/pip-chill/default.nix b/pkgs/development/python-modules/pip-chill/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    nose
+> +    pytest
+> +    sphinx
+> +    #ssort
+> +    tox
+> +    twine
+> +    watchdog
+> +  ] ++ [ bump2version ];
 
-For reference, this is my patched Nix system configuration flake:
+Many of the packages you set as dependencies are tools dev-dependencies, and are not related to the package itself. `pytest` is also provided in check phase by the `pytestCheckHook`, so it shouldnt be listed too.
 
-```nix
-{
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    nixpkgs-fail2ban.url = "github:pan93412/nixpkgs/fail2ban-update";
-  };
-
-  outputs = { self, nixpkgs, nixpkgs-fail2ban, ... }:
-  let
-    nixpkgs-fail2ban-pkgs = import nixpkgs-fail2ban { system = "x86_64-linux"; };
-  in
-  {
-    nixosConfigurations."hostname" = nixpkgs.lib.nixosSystem {
-      specialArgs = {
-        nixpkgs-fail2ban = nixpkgs-fail2ban-pkgs;
-      };
-
-      system = "x86_64-linux";
-      modules = [
-        ./machine/linux.nix
-      ];
-    };
-  };
-}
+```suggestion
+  dependencies = [ pip ];
 ```
-
-```nix
-{ pkgs, nixpkgs-fail2ban, ... }:
-{
-  services.fail2ban.enable = true;
-  services.fail2ban.package = nixpkgs-fail2ban.fail2ban;
-}
-```
-
-Not sure if this is a good practice. At least it works on my machine.

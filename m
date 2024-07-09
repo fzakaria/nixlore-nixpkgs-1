@@ -1,41 +1,42 @@
 From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/nginx-sso: use 'pkgs.formats'
-Date: Tue, 09 Jul 2024 13:18:17 +0000
-Message-ID: <325838.patch.873d6a92d693@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/nginx-sso: use 'lib.getExe'
+Date: Tue, 09 Jul 2024 13:18:18 +0000
+Message-ID: <325838.patch.cf2b6c4eb271@nixpkgs.nixlore.dev>
 In-Reply-To: <325838@nixpkgs.nixlore.dev>
 References: <325838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325838/commits/873d6a92d6932d378d2bc11dd9699d7fdd9d6114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325838/commits/cf2b6c4eb271c7e3b42696bc03956b3a184a422c
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/security/nginx-sso.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ nixos/modules/services/security/nginx-sso.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/nixos/modules/services/security/nginx-sso.nix b/nixos/modules/services/security/nginx-sso.nix
-index 11c5c5dd8e78..c8d11c02d071 100644
+index c8d11c02d071..10341b32ccf7 100644
 --- a/nixos/modules/services/security/nginx-sso.nix
 +++ b/nixos/modules/services/security/nginx-sso.nix
-@@ -5,7 +5,8 @@ with lib;
+@@ -4,7 +4,6 @@ with lib;
+ 
  let
    cfg = config.services.nginx.sso;
-   pkg = getBin cfg.package;
--  configYml = pkgs.writeText "nginx-sso.yml" (builtins.toJSON cfg.configuration);
-+  format = pkgs.formats.yaml { };
-+  configYml = format.generate "nginx-sso.yml" cfg.configuration;
+-  pkg = getBin cfg.package;
+   format = pkgs.formats.yaml { };
+   configYml = format.generate "nginx-sso.yml" cfg.configuration;
  in {
-   options.services.nginx.sso = {
-     enable = mkEnableOption "nginx-sso service";
-@@ -13,7 +14,7 @@ in {
-     package = mkPackageOption pkgs "nginx-sso" { };
- 
-     configuration = mkOption {
--      type = types.attrsOf types.unspecified;
-+      type = format.type;
-       default = {};
-       example = literalExpression ''
-         {
+@@ -49,9 +48,9 @@ in {
+       wantedBy = [ "multi-user.target" ];
+       serviceConfig = {
+         ExecStart = ''
+-          ${pkg}/bin/nginx-sso \
++          ${lib.getExe cfg.package} \
+             --config ${configYml} \
+-            --frontend-dir ${pkg}/share/frontend
++            --frontend-dir ${lib.getBin cfg.package}/share/frontend
+         '';
+         Restart = "always";
+         DynamicUser = true;

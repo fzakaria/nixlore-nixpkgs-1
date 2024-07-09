@@ -1,15 +1,19 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] keycastr: init at 0.9.18
-Date: Tue, 09 Jul 2024 10:48:24 +0000
-Message-ID: <325303.merged.1720522104@nixpkgs.nixlore.dev>
-In-Reply-To: <325303@nixpkgs.nixlore.dev>
-References: <325303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hypre: init at 2.31.0
+Date: Tue, 09 Jul 2024 11:23:09 +0000
+Message-ID: <325496.r2166031652@nixpkgs.nixlore.dev>
+In-Reply-To: <325496@nixpkgs.nixlore.dev>
+References: <325496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325303
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325496#pullrequestreview-2166031652
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 8dae8d6f532e2011b9bd68bd27fde3fa20ac7e7b.
+Approved.
+
+LGTM
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

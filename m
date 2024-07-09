@@ -1,38 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.optax: 0.2.2 -> 0.2.3
-Date: Tue, 09 Jul 2024 14:43:39 +0000
-Message-ID: <325867.c2217920168@nixpkgs.nixlore.dev>
-In-Reply-To: <325867@nixpkgs.nixlore.dev>
-References: <325867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tesserocr: 2.6.3 -> 2.7.0
+Date: Tue, 09 Jul 2024 14:44:30 +0000
+Message-ID: <325839.c2217921870@nixpkgs.nixlore.dev>
+In-Reply-To: <325839@nixpkgs.nixlore.dev>
+References: <325839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325867#issuecomment-2217920168
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325839#issuecomment-2217921870
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325867` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+No idea, it was reverted because the substitution did not longer apply. I fixed that and here we are.
 
-  20 packages marked as broken and skipped:
-
-- python311Packages.bambi
-- python311Packages.bambi.dist
-- python311Packages.blackjax
-- python311Packages.blackjax.dist
-- python311Packages.equinox
-- python311Packages.equinox.dist
-- python311Packages.jaxopt
-- python311Packages.jaxopt.dist
-- python311Packages.optax
-- python311Packages.optax.dist
-- python311Packages.optax.testsout
-- python312Packages.blackjax
-- python312Packages.blackjax.dist
-- python312Packages.equinox
-- python312Packages.equinox.dist
-- python312Packages.jaxopt
-- python312Packages.jaxopt.dist
-- python312Packages.optax
-- python312Packages.optax.dist
-- python312Packages.optax.testsout
+If an apps needs an older version it can always use `packageOverrides` fwiw.

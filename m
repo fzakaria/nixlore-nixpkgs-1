@@ -1,15 +1,19 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rana: init at 0.5.4
-Date: Tue, 09 Jul 2024 19:18:12 +0000
-Message-ID: <325911.c2218463147@nixpkgs.nixlore.dev>
-In-Reply-To: <325911@nixpkgs.nixlore.dev>
-References: <325911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.uncertainties: 3.2.1 -> 3.2.2
+Date: Tue, 09 Jul 2024 19:18:38 +0000
+Message-ID: <325789.r2167174782@nixpkgs.nixlore.dev>
+In-Reply-To: <325789@nixpkgs.nixlore.dev>
+References: <325789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325911#issuecomment-2218463147
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325789#pullrequestreview-2167174782
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And don't forget to remove useless commits, only need `add maintainer` and `init`.
+Approved.
+
+I've done some basic testing, looks good.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>

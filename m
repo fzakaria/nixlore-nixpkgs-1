@@ -1,98 +1,53 @@
-From: "returnofblank" <returnofblank@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: cura
-Date: Tue, 09 Jul 2024 17:20:58 +0000
-Message-ID: <325896@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.django_4: 4.2.12 -> 4.2.14
+Date: Tue, 09 Jul 2024 17:28:57 +0000
+Message-ID: <325897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325896
-X-GitHub-Login: returnofblank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325897
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. build pkgs.cura from nixos-unstable
-2. pkgs.curaengine also has this problem
+Fixes CVE-2024-38875, CVE-2024-39329, CVE-2024-39330 and CVE-2024-39614.
 
-### Build log
+Changes:
+https://docs.djangoproject.com/en/dev/releases/4.2.14/
+https://docs.djangoproject.com/en/dev/releases/4.2.13/ (not relevant for us)
 
-```
-error:
-       … while calling the 'derivationStrict' builtin
+## Things done
 
-         at /builtin/derivation.nix:9:12: (source not available)
-
-       … while evaluating derivation 'cura-4.13.1'
-         whose name attribute is located at /nix/store/yzkx7gx2cn73dh3c7zg5rvgkp3yli1cd-source/pkgs/stdenv/generic/make-derivation.nix:332:7
-
-       … while evaluating attribute 'postPatch' of derivation 'cura-4.13.1'
-
-         at /nix/store/yzkx7gx2cn73dh3c7zg5rvgkp3yli1cd-source/pkgs/applications/misc/cura/default.nix:39:3:
-
-           38|
-           39|   postPatch = ''
-             |   ^
-           40|     sed -i 's,/python''${PYTHON_VERSION_MAJOR}/dist-packages,/python''${PYTHON_VERSION_MAJOR}.''${PYTHON_VERSION_MINOR}/site-packages,g' CMakeLists.txt
-
-       … while evaluating derivation 'curaengine-4.13.1'
-         whose name attribute is located at /nix/store/yzkx7gx2cn73dh3c7zg5rvgkp3yli1cd-source/pkgs/stdenv/generic/make-derivation.nix:332:7
-
-       … while evaluating attribute 'buildInputs' of derivation 'curaengine-4.13.1'
-
-         at /nix/store/yzkx7gx2cn73dh3c7zg5rvgkp3yli1cd-source/pkgs/stdenv/generic/make-derivation.nix:379:7:
-
-          378|       depsHostHost                = elemAt (elemAt dependencies 1) 0;
-          379|       buildInputs                 = elemAt (elemAt dependencies 1) 1;
-             |       ^
-          380|       depsTargetTarget            = elemAt (elemAt dependencies 2) 0;
-
-       … while evaluating derivation 'python3.12-libarcus-4.12.0'
-         whose name attribute is located at /nix/store/yzkx7gx2cn73dh3c7zg5rvgkp3yli1cd-source/pkgs/stdenv/generic/make-derivation.nix:332:7
-
-       … while evaluating attribute 'propagatedBuildInputs' of derivation 'python3.12-libarcus-4.12.0'
-
-         at /nix/store/yzkx7gx2cn73dh3c7zg5rvgkp3yli1cd-source/pkgs/stdenv/generic/make-derivation.nix:386:7:
-
-          385|       depsHostHostPropagated      = elemAt (elemAt propagatedDependencies 1) 0;
-          386|       propagatedBuildInputs       = elemAt (elemAt propagatedDependencies 1) 1;
-             |       ^
-          387|       depsTargetTargetPropagated  = elemAt (elemAt propagatedDependencies 2) 0;
-
-       error: sip-4.19.25 not supported for interpreter python3.12
-
-```
-
-### Additional context
-
-Related to other build errors we've been seeing from other issues due to Python 3.12
-
-### Notify maintainers
-
-@abbradar 
-@gebner 
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.9.7-zen1, NixOS, 24.11 (Vicuna), 24.11.20240708.655a58a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.4`
- - channels(root): `""`
- - nixpkgs: `/etc/nixPath`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/325896
+GitHub: https://github.com/NixOS/nixpkgs/pull/325897
+base-commit: 9c3bc789f1d8438537938a4fba49ce418118fcbc

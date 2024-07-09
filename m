@@ -1,15 +1,50 @@
-From: "trsteel88" <trsteel88@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] Merge pull request #323024 from NixOS/backport-322661-to-release-24.05
-Date: Tue, 09 Jul 2024 11:17:39 +0000
-Message-ID: <325812.patch.2c704bcbd868@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] microsoft-edge: 125.0.2535.92 -> 126.0.2592.68
+Date: Tue, 09 Jul 2024 11:17:40 +0000
+Message-ID: <325812.patch.846bbb537a5e@nixpkgs.nixlore.dev>
 In-Reply-To: <325812@nixpkgs.nixlore.dev>
 References: <325812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325812/commits/2c704bcbd868471abe107334839afe20e1d2f865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325812/commits/846bbb537a5e8c19e894ee5526a4f7e8f020c1f7
 X-GitHub-Login: trsteel88
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 2c704bcbd868471abe107334839afe20e1d2f865 is a merge and has no patch of its own.]
+(cherry picked from commit 4c5935d62c276d6784121b1221b32e4914aa9e74)
+---
+ .../networking/browsers/microsoft-edge/default.nix   | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/microsoft-edge/default.nix b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
+index c52cb3f44fad..2d7fcfecbd09 100644
+--- a/pkgs/applications/networking/browsers/microsoft-edge/default.nix
++++ b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
+@@ -1,20 +1,20 @@
+ {
+   beta = import ./browser.nix {
+     channel = "beta";
+-    version = "126.0.2592.53";
++    version = "126.0.2592.68";
+     revision = "1";
+-    hash = "sha256-d1zqZUhk5C/jrdZngQQlGplrSssE/LUR3/AybStNavE=";
++    hash = "sha256-ThWtnWF7iL0OEq7+yA7vCowGZrjeiLx+d+Nff4Bwl4s=";
+   };
+   dev = import ./browser.nix {
+     channel = "dev";
+-    version = "127.0.2638.2";
++    version = "127.0.2651.2";
+     revision = "1";
+-    hash = "sha256-Bv0X30ilcNBI9pblnrO1QA7ElTPMO5/JmIZIjhldO7Y=";
++    hash = "sha256-eYCxGMIjclqFxOy6AyLKN5DJnplq/Vf3ClYbYWV3HAw=";
+   };
+   stable = import ./browser.nix {
+     channel = "stable";
+-    version = "125.0.2535.92";
++    version = "126.0.2592.68";
+     revision = "1";
+-    hash = "sha256-DuVz6+BzGTWZJ4smizIK2dV1OTmv0uTIQpD+yclHDN8=";
++    hash = "sha256-btpUMmgZ9SQL4WGKynGA/dL/8Ve9hdjoDNsBNxG531Y=";
+   };
+ }

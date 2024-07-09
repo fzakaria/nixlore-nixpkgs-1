@@ -1,37 +1,31 @@
-From: "lukas-mertens" <lukas-mertens@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_graphite-cli_1.3.9_=E2=86=92_1.3.10?=
-Date: Tue, 09 Jul 2024 09:49:44 +0000
-Message-ID: <325797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dash-bootstrap-components: change src location
+Date: Tue, 09 Jul 2024 09:50:33 +0000
+Message-ID: <325647.rc1670162213@nixpkgs.nixlore.dev>
+In-Reply-To: <325647.patch.63cdc15d0b91@nixpkgs.nixlore.dev>
+References: <325647@nixpkgs.nixlore.dev> <325647.patch.63cdc15d0b91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325797
-X-GitHub-Login: lukas-mertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325647#discussion_r1670162213
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: graphite-cli
-- Latest released version: 1.3.10
+> diff --git a/pkgs/development/python-modules/dash-bootstrap-components/default.nix b/pkgs/development/python-modules/dash-bootstrap-components/default.nix
+> @@ -28,8 +27,7 @@ buildPythonPackage rec {
+>    # Tests a additional requirements
+>    doCheck = false;
+>  
+> -  # Circular import
+> -  # pythonImportsCheck = [ "dash_bootstrap_components" ];
+> +  pythonImportsCheck = [ "dash_bootstrap_components" ];
 
-- Current version on the unstable channel: 1.3.9
-- Current version on the stable/release channel: 1.3.4
+```suggestion
+  pythonImportsCheck = [
+    "dash_bootstrap_components"
+    "dash_bootstrap_components._components"
+  ];
+```
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@diegs
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/325797
+This catches the issue. Tested locally.

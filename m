@@ -1,24 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jigglycrumb" <jigglycrumb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.jaconv: don't use nose
-Date: Tue, 09 Jul 2024 19:39:18 +0000
-Message-ID: <325847.c2218506119@nixpkgs.nixlore.dev>
-In-Reply-To: <325847@nixpkgs.nixlore.dev>
-References: <325847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rana: init at 0.5.4
+Date: Tue, 09 Jul 2024 19:42:24 +0000
+Message-ID: <325911.c2218519247@nixpkgs.nixlore.dev>
+In-Reply-To: <325911@nixpkgs.nixlore.dev>
+References: <325911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325847#issuecomment-2218506119
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325911#issuecomment-2218519247
+X-GitHub-Login: jigglycrumb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+@ocfox Thank you for your help so far, this was a great first experience with this repo! I will remove the useless commits tomorrow - I have to jump out now for today, and I need some peer help to actually do it (not experienced with rebase and scared to break things :sweat_smile:)
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-325847-to-release-24.05 origin/release-24.05
-cd .worktree/backport-325847-to-release-24.05
-git switch --create backport-325847-to-release-24.05
-git cherry-pick -x c97a3ace23de27a80012cb95db5a55d29ae55fb0 195215f7e048f44b79e8b7dad33cf790dc019af1 75bc8aa03a38155457c72c6d80f8fcb9c25c9b4d
-```
+Looking forward to get this merged :grin:

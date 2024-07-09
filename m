@@ -1,15 +1,22 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure with nose python 3.12
-Date: Tue, 09 Jul 2024 08:25:31 +0000
-Message-ID: <325657.c2216926816@nixpkgs.nixlore.dev>
-In-Reply-To: <325657@nixpkgs.nixlore.dev>
-References: <325657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/limesurvey: switch to nginx
+Date: Tue, 09 Jul 2024 08:26:09 +0000
+Message-ID: <325665.rc1669989403@nixpkgs.nixlore.dev>
+In-Reply-To: <325665.rc1669423388@nixpkgs.nixlore.dev>
+References: <325665@nixpkgs.nixlore.dev> <325665.rc1669423388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325657#issuecomment-2216926816
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325665#discussion_r1669989403
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`1766c845a88dd9d4f303b8c1f639e9f2ac2aa4a2` seems to be the latest working commit (one before https://github.com/NixOS/nixpkgs/commit/737b5cd4f2f0113727312a12b4dfceee877a88c3)
+> diff --git a/nixos/modules/services/web-apps/limesurvey.nix b/nixos/modules/services/web-apps/limesurvey.nix
+> @@ -27,6 +27,7 @@ let
+>            ]
+>          ]
+>        );
+> +      return json_decode('${builtins.toJSON cfg.config}', true);
+
+Yeah the diff was messed up, thanks for catching it

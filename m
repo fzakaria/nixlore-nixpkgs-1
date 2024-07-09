@@ -1,27 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.optax: 0.2.2 -> 0.2.3
-Date: Tue, 09 Jul 2024 21:41:31 +0000
-Message-ID: <325867.rc1671273479@nixpkgs.nixlore.dev>
-In-Reply-To: <325867.patch.091f91d06153@nixpkgs.nixlore.dev>
-References: <325867@nixpkgs.nixlore.dev> <325867.patch.091f91d06153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] python312Packages.nose: fix, use pep517 builder
+Date: Tue, 09 Jul 2024 21:41:39 +0000
+Message-ID: <325935.c2218778519@nixpkgs.nixlore.dev>
+In-Reply-To: <325935@nixpkgs.nixlore.dev>
+References: <325935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325867#discussion_r1671273479
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325935#issuecomment-2218778519
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/optax/default.nix b/pkgs/development/python-modules/optax/default.nix
-> @@ -22,23 +30,26 @@ buildPythonPackage rec {
-> [...]
->      "testsout"
->    ];
->  
-> -  nativeBuildInputs = [ flit-core ];
-> +  build-system = [ flit-core ];
->  
-> -  buildInputs = [ jaxlib ];
-> +  # buildInputs = [ jaxlib ];
+Oh, that's a good question. The answer is unfortunately unclear.
 
-What's up with this line?
+It turns out the GitHub repository for aports is just a mirror, so I probably need to switch the fetchpatch2 URLs again. But that said, the license situation for aports is unclear.
+
+https://gitlab.alpinelinux.org/alpine/aports/-/issues/9074
+
+So maybe we can't use Alpine Linux's patches :/
+
+That said, the patches are fairly trivial. I was working on my own version of this before I pulled in the Alpine patches. I guess I'd better switch back to doing that?

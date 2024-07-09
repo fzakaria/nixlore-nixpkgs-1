@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grass: pin to python 3.11
-Date: Tue, 09 Jul 2024 12:33:24 +0000
-Message-ID: <325731.c2217561652@nixpkgs.nixlore.dev>
-In-Reply-To: <325731@nixpkgs.nixlore.dev>
-References: <325731@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: thefuck 3.32
+Date: Tue, 09 Jul 2024 12:34:37 +0000
+Message-ID: <325799.c2217566785@nixpkgs.nixlore.dev>
+In-Reply-To: <325799@nixpkgs.nixlore.dev>
+References: <325799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325731#issuecomment-2217561652
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325799#issuecomment-2217566785
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qgis-ltr still fails. But this is not due to the update of the python version but the update of gqgis-ltr to 3.34.8: https://hydra.nixos.org/job/nixpkgs/trunk/qgis-ltr.x86_64-linux. Thus unrelated to this PR.
+I'm currently on vacation, so a bit limited time.  I guess our options are either pinning it to python11 until there's a release, moving to unstable or adding that commit as a patch.

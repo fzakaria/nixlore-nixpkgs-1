@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kinfocenter: hardcode paths for additional tools
-Date: Tue, 09 Jul 2024 07:47:53 +0000
-Message-ID: <324357.merged.1720511273@nixpkgs.nixlore.dev>
-In-Reply-To: <324357@nixpkgs.nixlore.dev>
-References: <324357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borgbackup: 1.2.8 -> 1.4.0
+Date: Tue, 09 Jul 2024 08:07:00 +0000
+Message-ID: <324323.c2216889377@nixpkgs.nixlore.dev>
+In-Reply-To: <324323@nixpkgs.nixlore.dev>
+References: <324323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324357
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324323#issuecomment-2216889377
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6185da5c1f7c28ce8365ff2dc6225ff90c25a45d.
+Since `BORG_EXIT_CODES=modern` is opt-in, I suggest we merge this PR and have a follow-up PR for the NixOS side of things.

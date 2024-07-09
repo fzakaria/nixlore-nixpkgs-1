@@ -1,17 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ffmpeg_4, ffmpeg_5: add patch for CVE-2023-51794
-Date: Tue, 09 Jul 2024 04:55:31 +0000
-Message-ID: <325662.r2165000982@nixpkgs.nixlore.dev>
-In-Reply-To: <325662@nixpkgs.nixlore.dev>
-References: <325662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-automl: 2.13.3 -> 2.13.4
+Date: Tue, 09 Jul 2024 04:55:32 +0000
+Message-ID: <325713.merged.1720500932@nixpkgs.nixlore.dev>
+In-Reply-To: <325713@nixpkgs.nixlore.dev>
+References: <325713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325662#pullrequestreview-2165000982
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325713
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+Merged into master as 60caab9e9ea2790cfd7ce226c75aa40a2ef68124.

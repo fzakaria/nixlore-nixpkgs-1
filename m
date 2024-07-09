@@ -1,15 +1,27 @@
-From: "fd" <fd@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shopify-cli: v2.34.0 -> v3.63.2
-Date: Tue, 09 Jul 2024 09:43:45 +0000
-Message-ID: <324811.c2217180803@nixpkgs.nixlore.dev>
-In-Reply-To: <324811@nixpkgs.nixlore.dev>
-References: <324811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Package.ssort: init at 0.13.0
+Date: Tue, 09 Jul 2024 10:27:44 +0000
+Message-ID: <324722.rc1670229899@nixpkgs.nixlore.dev>
+In-Reply-To: <324722.patch.df414b912eca@nixpkgs.nixlore.dev>
+References: <324722@nixpkgs.nixlore.dev> <324722.patch.df414b912eca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324811#issuecomment-2217180803
-X-GitHub-Login: fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324722#discussion_r1670229899
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@onny Sure!, I moved the package to `pkgs/by-name` and removed the `callPackage` from `all-packages.nix`.
+> diff --git a/pkgs/development/python-modules/ssort/default.nix b/pkgs/development/python-modules/ssort/default.nix
+> @@ -0,0 +1,32 @@
+> +{ lib, fetchFromGitHub, buildPythonPackage, setuptools, pathspec, }:
+
+```suggestion
+{
+  lib,
+  fetchFromGitHub,
+  buildPythonPackage,
+  setuptools,
+  pathspec,
+}:
+```

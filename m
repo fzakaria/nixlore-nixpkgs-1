@@ -1,40 +1,31 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] maintainers/team-list: add stridtech team
-Date: Tue, 09 Jul 2024 21:05:50 +0000
-Message-ID: <325937.patch.96dd9f90d9ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] bicep: add stridtech team as maintainer
+Date: Tue, 09 Jul 2024 21:05:51 +0000
+Message-ID: <325937.patch.42b6632fe496@nixpkgs.nixlore.dev>
 In-Reply-To: <325937@nixpkgs.nixlore.dev>
 References: <325937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325937/commits/96dd9f90d9ea4981b9e2279bb3d003d33482f3b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325937/commits/42b6632fe496000b79dee8948856bf97324eacb7
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: @ulrikstrid
 ---
- maintainers/team-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/bi/bicep/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index d5c7a218b4b5..f54d0f435249 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -922,6 +922,16 @@ with lib.maintainers;
-     shortName = "Steam";
+diff --git a/pkgs/by-name/bi/bicep/package.nix b/pkgs/by-name/bi/bicep/package.nix
+index 52120d8bcffc..20763b9524b6 100644
+--- a/pkgs/by-name/bi/bicep/package.nix
++++ b/pkgs/by-name/bi/bicep/package.nix
+@@ -43,7 +43,7 @@ buildDotnetModule rec {
+     homepage = "https://github.com/Azure/bicep/";
+     changelog = "https://github.com/Azure/bicep/releases/tag/v${version}";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ khaneliman ];
++    maintainers = with lib.maintainers; [ khaneliman ] ++ lib.teams.stridtech.members;
+     mainProgram = "bicep";
    };
- 
-+  stridtech = {
-+    # Verify additions by approval of an already existing member of the team
-+    members = [
-+      superherointj
-+      ulrikstrid
-+    ];
-+    scope = "Group registration for Strid Tech AB team members who collectively maintain packages";
-+    shortName = "StridTech";
-+  };
-+
-   systemd = {
-     members = [ ];
-     githubTeams = [ "systemd" ];
+ }

@@ -1,29 +1,29 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.corner: init at 2.2.2
-Date: Wed, 10 Jul 2024 15:54:05 +0000
-Message-ID: <326141.patch.caccd8a8b2cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.evosax: init at 0.1.6
+Date: Wed, 10 Jul 2024 15:54:06 +0000
+Message-ID: <326141.patch.ab43e16f7d45@nixpkgs.nixlore.dev>
 In-Reply-To: <326141@nixpkgs.nixlore.dev>
 References: <326141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326141/commits/caccd8a8b2cd1fae2a2e5445af6112e5874c81da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326141/commits/ab43e16f7d45ce0e3a3c71a9b4ff05d1a4d4e3e3
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/corner/default.nix         | 106 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 108 insertions(+)
- create mode 100644 pkgs/development/python-modules/corner/default.nix
+ .../python-modules/evosax/default.nix         | 84 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 86 insertions(+)
+ create mode 100644 pkgs/development/python-modules/evosax/default.nix
 
-diff --git a/pkgs/development/python-modules/corner/default.nix b/pkgs/development/python-modules/corner/default.nix
+diff --git a/pkgs/development/python-modules/evosax/default.nix b/pkgs/development/python-modules/evosax/default.nix
 new file mode 100644
-index 000000000000..c69bf902d556
+index 000000000000..08771810c948
 --- /dev/null
-+++ b/pkgs/development/python-modules/corner/default.nix
-@@ -0,0 +1,106 @@
++++ b/pkgs/development/python-modules/evosax/default.nix
+@@ -0,0 +1,84 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -32,114 +32,92 @@ index 000000000000..c69bf902d556
 +
 +  # build-system
 +  setuptools,
-+  setuptools-scm,
 +
 +  # dependencies
++  chex,
++  dotmap,
++  flax,
++  jax,
++  jaxlib,
 +  matplotlib,
-+
-+  # optional-dependencies
-+  arviz,
-+  ipython,
-+  myst-nb,
-+  pandoc,
-+  sphinx,
-+  sphinx-book-theme,
-+  pytest,
-+  scipy,
++  numpy,
++  pyyaml,
 +
 +  # checks
++  # brax, (unpackaged)
++  # gymnax, (unpackaged)
 +  pytestCheckHook,
-+  corner,
++  torch,
++  torchvision,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "corner";
-+  version = "2.2.2";
++  pname = "evosax";
++  version = "0.1.6";
 +  pyproject = true;
 +
-+  disable = pythonOlder "3.9";
++  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "dfm";
-+    repo = "corner.py";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-MYos01YCSUwivymSE2hbjV7eKXfaMqG89koD2CWZjcQ=";
++    owner = "RobertTLange";
++    repo = "evosax";
++    rev = "refs/tags/v.${version}";
++    hash = "sha256-v8wRiWZlJPF9pIXocQ6/caHl1W4QBNjkmuImJ6MAueo=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+    setuptools-scm
++  build-system = [ setuptools ];
++
++  dependencies = [
++    chex
++    dotmap
++    flax
++    jax
++    jaxlib
++    matplotlib
++    numpy
++    pyyaml
 +  ];
 +
-+  dependencies = [ matplotlib ];
++  pythonImportsCheck = [ "evosax" ];
 +
-+  optional-dependencies = {
-+    arviz = [ arviz ];
-+    docs = [
-+      arviz
-+      ipython
-+      myst-nb
-+      pandoc
-+      sphinx
-+      sphinx-book-theme
-+    ];
-+    test = [
-+      arviz
-+      pytest
-+      scipy
-+    ];
-+  };
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
 +
-+  pythonImportsCheck = [ "corner" ];
++  nativeCheckInputs = [
++    # brax
++    # gymnax
++    pytestCheckHook
++    torch
++    torchvision
++  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ] ++ corner.passthru.optional-dependencies.test;
-+
-+  # matplotlib.testing.exceptions.ImageComparisonFailure: images not close
 +  disabledTests = [
-+    "test_arviz"
-+    "test_basic"
-+    "test_bins"
-+    "test_bins_log"
-+    "test_color"
-+    "test_color_filled"
-+    "test_extended_overplotting"
-+    "test_hist_bin_factor"
-+    "test_labels"
-+    "test_lowNfilled"
-+    "test_no_fill_contours"
-+    "test_overplot_log"
-+    "test_pandas"
-+    "test_quantiles"
-+    "test_range_fig_arg"
-+    "test_reverse_overplotting"
-+    "test_tight"
-+    "test_title_quantiles"
-+    "test_title_quantiles_default"
-+    "test_title_quantiles_raises"
-+    "test_titles1"
-+    "test_titles2"
-+    "test_top_ticks"
-+    "test_truths"
++    # Requires unpackaged gymnax
++    "test_env_ffw_rollout"
++
++    # Tries to download a data set from the internet
++    "test_vision_fitness"
 +  ];
 +
 +  meta = {
-+    description = "Make some beautiful corner plots";
-+    homepage = "https://github.com/dfm/corner.py";
-+    changelog = "https://github.com/dfm/corner.py/releases/tag/v${version}";
-+    license = lib.licenses.bsd2;
++    description = "Evolution Strategies in JAX";
++    homepage = "https://github.com/RobertTLange/evosax";
++    changelog = "https://github.com/RobertTLange/evosax/blob/${src.rev}/CHANGELOG.md";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ GaetanLepage ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d4b56d1be53f..24f4b1736449 100644
+index 24f4b1736449..c487c884cb3d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2515,6 +2515,8 @@ self: super: with self; {
+@@ -4014,6 +4014,8 @@ self: super: with self; {
  
-   coreschema = callPackage ../development/python-modules/coreschema { };
+   evohome-async = callPackage ../development/python-modules/evohome-async { };
  
-+  corner = callPackage ../development/python-modules/corner { };
++  evosax = callPackage ../development/python-modules/evosax { };
 +
-   cornice = callPackage ../development/python-modules/cornice { };
+   evtx = callPackage ../development/python-modules/evtx { };
  
-   corsair-scan = callPackage ../development/python-modules/corsair-scan { };
+   ewmh = callPackage ../development/python-modules/ewmh { };

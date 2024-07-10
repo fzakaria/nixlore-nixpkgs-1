@@ -1,15 +1,17 @@
-From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocksdb: fix broken darwin build
-Date: Wed, 10 Jul 2024 13:26:18 +0000
-Message-ID: <325615.c2220508790@nixpkgs.nixlore.dev>
-In-Reply-To: <325615@nixpkgs.nixlore.dev>
-References: <325615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocmPackages.llvm: add setuptools
+Date: Wed, 10 Jul 2024 13:28:20 +0000
+Message-ID: <325909.c2220513540@nixpkgs.nixlore.dev>
+In-Reply-To: <325909@nixpkgs.nixlore.dev>
+References: <325909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325615#issuecomment-2220508790
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325909#issuecomment-2220513540
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My bad, I'm tracking now. Respun.
+> This is currently limited in scope to the _6 packages that were failing. Did we want to include the change to _5 or break them up?
+
+Up to you.

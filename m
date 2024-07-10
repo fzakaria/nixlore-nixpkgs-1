@@ -1,15 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.trimesh: 4.4.1 -> 4.4.2
-Date: Wed, 10 Jul 2024 17:05:38 +0000
-Message-ID: <325998.closed.1720631138@nixpkgs.nixlore.dev>
-In-Reply-To: <325998@nixpkgs.nixlore.dev>
-References: <325998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix: Install git if flake support is enabled
+Date: Wed, 10 Jul 2024 17:10:22 +0000
+Message-ID: <326020.rc1672682040@nixpkgs.nixlore.dev>
+In-Reply-To: <326020.rc1671617145@nixpkgs.nixlore.dev>
+References: <326020@nixpkgs.nixlore.dev> <326020.rc1671617145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325998
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326020#discussion_r1672682040
+X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/config/nix.nix b/nixos/modules/config/nix.nix
+> @@ -386,5 +386,11 @@ in
+>          )
+>        );
+>      };
+> +
+> +    # Enable git if flake support is enabled
+> +    programs.git = mkIf (builtins.match ".*flakes.*" != null) {
+> +      enable = true;
+> +      package = lib.mkDefault pkgs.gitMinimal;
+
+> It is, files that aren't tracked in git are not part of flakes.
+
+Even though flakes are typically used with Git, it doesn't mean that flakes cannot be used without Git.
+In short, I don't really agree with this change.

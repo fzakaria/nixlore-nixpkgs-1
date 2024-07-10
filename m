@@ -1,8 +1,8 @@
 From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: rust-lldb finds wrong source map (from build directory)
-Date: Wed, 10 Jul 2024 22:57:07 +0000
-Message-ID: <282900.closed.1720652227@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jul 2024 22:57:09 +0000
+Message-ID: <282900.reopened.1720652229@nixpkgs.nixlore.dev>
 In-Reply-To: <282900@nixpkgs.nixlore.dev>
 References: <282900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.

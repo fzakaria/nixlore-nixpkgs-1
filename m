@@ -1,12 +1,12 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ente-web: init at 0.9.5
-Date: Wed, 10 Jul 2024 06:50:11 +0000
-Message-ID: <325824.rc1671711195@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jul 2024 06:50:32 +0000
+Message-ID: <325824.rc1671711824@nixpkgs.nixlore.dev>
 In-Reply-To: <325824.patch.c0d4dcc6fdb1@nixpkgs.nixlore.dev>
 References: <325824@nixpkgs.nixlore.dev> <325824.patch.c0d4dcc6fdb1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325824#discussion_r1671711195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325824#discussion_r1671711824
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/en/ente-web/package.nix b/pkgs/by-name/en/ente-web/package.nix
 > @@ -0,0 +1,51 @@
 > [...]
-> +, fetchYarnDeps
-> +, nodejs
-> +, yarnConfigHook
-> +, yarnBuildHook
 > +
-> +}: stdenv.mkDerivation (finalAttrs: rec {
-> +
-> +
+> +  meta = with lib; {
+> +    description = "Web client for Ente Photos";
+> +    homepage = "https://ente.io/";
+> +    license = licenses.agpl3Only;
+> +    maintainers = with maintainers; [ surfaceflinger pinpox ];
+> +    mainProgram = "web";
+> +    platforms = platforms.linux;
 
-Remove empty lines.
+Upstream explicitly states this?

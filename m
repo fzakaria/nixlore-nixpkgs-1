@@ -1,15 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs.pkgs.color-theme-solarized: convert to melpaBuild
-Date: Sun, 07 Jul 2024 04:05:48 +0000
-Message-ID: <279472.closed.1720325148@nixpkgs.nixlore.dev>
-In-Reply-To: <279472@nixpkgs.nixlore.dev>
-References: <279472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mailman: increase nginx proxy timeout
+Date: Wed, 10 Jul 2024 12:05:58 +0000
+Message-ID: <279408.r2168891966@nixpkgs.nixlore.dev>
+In-Reply-To: <279408@nixpkgs.nixlore.dev>
+References: <279408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279472
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279408#pullrequestreview-2168891966
+X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Changes are painless and reduce errors. LGTM
+
+Reviewed-by: ocfox <ocfox@users.noreply.github.com>

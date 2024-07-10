@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tokyonight-gtk-theme: unstable-2023-05-31 -> 0-unstable-2024-06-27
-Date: Wed, 10 Jul 2024 11:46:22 +0000
-Message-ID: <323506.c2220305375@nixpkgs.nixlore.dev>
-In-Reply-To: <323506@nixpkgs.nixlore.dev>
-References: <323506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plex-desktop: init at 1.96.0
+Date: Wed, 10 Jul 2024 14:05:30 +0000
+Message-ID: <323397.c2220605440@nixpkgs.nixlore.dev>
+In-Reply-To: <323397@nixpkgs.nixlore.dev>
+References: <323397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323506#issuecomment-2220305375
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323397#issuecomment-2220605440
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR removed the ~~multiple outputs~~ split packages version of the package and doesn't install the icons at all. :crying_cat_face:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4222

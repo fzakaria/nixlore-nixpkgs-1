@@ -1,53 +1,54 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] skypeforlinux, spotify: remove snap.yaml file
-Date: Wed, 10 Jul 2024 14:18:53 +0000
-Message-ID: <326128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] skypeforlinux, spotify: remove snap.yaml file
+Date: Wed, 10 Jul 2024 14:18:54 +0000
+Message-ID: <326128.patch.d993f55ca63a@nixpkgs.nixlore.dev>
+In-Reply-To: <326128@nixpkgs.nixlore.dev>
+References: <326128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326128/commits/d993f55ca63a614aa0ecf2d7f44e35c4bc245ff6
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Using home-manager it's impossible to install these two packages because there is a conflict when setting up the path since both packages will provide a `snap.yaml` file at the same location.
-```
-home-manager-path> error: collision between `/nix/store/x42s25yqd19z1qlx3b95znszi7ldr0w4-spotify-1.2.37.701.ge66eb7bc/snap.yaml' and `/nix/store/g49q40sbd00y1hpbrz29hqqdgzy13kdd-skypeforlinux-8.119.0.201/snap.yaml'
-```
-For a nixos user this file is useless as far as I can tell, and other snap-based packages that I have checked don't seem to include it either.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/spotify/linux.nix | 2 --
+ pkgs/by-name/sk/skypeforlinux/package.nix | 4 ++--
+ 2 files changed, 2 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326128
-base-commit: 6c4182b0c23e96f6f2f1051edce0c51a34040346
+diff --git a/pkgs/applications/audio/spotify/linux.nix b/pkgs/applications/audio/spotify/linux.nix
+index 43b4ae243540..6d3dde38de9a 100644
+--- a/pkgs/applications/audio/spotify/linux.nix
++++ b/pkgs/applications/audio/spotify/linux.nix
+@@ -133,8 +133,6 @@ stdenv.mkDerivation {
+       mkdir -p $libdir
+       mv ./usr/* $out/
+ 
+-      cp meta/snap.yaml $out
+-
+       # Work around Spotify referring to a specific minor version of
+       # OpenSSL.
+ 
+diff --git a/pkgs/by-name/sk/skypeforlinux/package.nix b/pkgs/by-name/sk/skypeforlinux/package.nix
+index 1182b835cd18..e898a4b63df7 100644
+--- a/pkgs/by-name/sk/skypeforlinux/package.nix
++++ b/pkgs/by-name/sk/skypeforlinux/package.nix
+@@ -127,7 +127,7 @@ stdenv.mkDerivation {
+   unpackPhase = ''
+     runHook preUnpack
+ 
+-    unsquashfs "$src" /meta/{'gui/*.desktop',snap.yaml} \
++    unsquashfs "$src" '/meta/gui/*.desktop' \
+         /usr/share/{doc/skypeforlinux,'icons/hicolor/*/apps/skypeforlinux.png',kservices5,pixmaps,skypeforlinux}
+     sourceRoot=squashfs-root
+ 
+@@ -139,7 +139,7 @@ stdenv.mkDerivation {
+ 
+     mkdir -p "$out/bin"
+     mv meta/gui usr/share/applications
+-    mv meta/snap.yaml usr/share "$out"
++    mv usr/share "$out"
+     ln -s "$out/share/skypeforlinux/skypeforlinux" "$out/bin"
+ 
+     runHook postInstall

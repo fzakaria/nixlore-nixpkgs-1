@@ -1,26 +1,22 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python311Packages.flowmc: init at 0.3.4
-Date: Wed, 10 Jul 2024 15:59:20 +0000
-Message-ID: <326141.c2220909074@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jul 2024 16:02:13 +0000
+Message-ID: <326141.c2220915682@nixpkgs.nixlore.dev>
 In-Reply-To: <326141@nixpkgs.nixlore.dev>
 References: <326141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326141#issuecomment-2220909074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326141#issuecomment-2220915682
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 326141` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 326141` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  8 packages built:
+  4 packages failed to build:
 
 - python311Packages.corner
 - python311Packages.corner.dist
-- python311Packages.evosax
-- python311Packages.evosax.dist
-- python311Packages.flowmc
-- python311Packages.flowmc.dist
 - python312Packages.corner
 - python312Packages.corner.dist

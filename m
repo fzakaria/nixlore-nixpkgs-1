@@ -1,117 +1,51 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.lsp:_1.17.0_=E2=86=92_1.18.0?=
-Date: Wed, 10 Jul 2024 20:49:49 +0000
-Message-ID: <326180.patch.5bb8a7f64550@nixpkgs.nixlore.dev>
-In-Reply-To: <326180@nixpkgs.nixlore.dev>
-References: <326180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.vehicle: 2.2.1 -> 2.2.2
+Date: Wed, 10 Jul 2024 20:56:08 +0000
+Message-ID: <326181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326180/commits/5bb8a7f64550a1784ea1a18bd29a0124b3cf55e7
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326181
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/ocaml-lsp/default.nix         | 17 +++++++++++++++--
- .../ocaml-modules/ocaml-lsp/jsonrpc.nix         |  8 ++++++--
- .../development/ocaml-modules/ocaml-lsp/lsp.nix |  3 +--
- 3 files changed, 22 insertions(+), 6 deletions(-)
+Diff: https://github.com/frenck/python-vehicle/compare/refs/tags/v2.2.1...v2.2.2
 
-diff --git a/pkgs/development/ocaml-modules/ocaml-lsp/default.nix b/pkgs/development/ocaml-modules/ocaml-lsp/default.nix
-index a8178c6ef717..9e512e35f304 100644
---- a/pkgs/development/ocaml-modules/ocaml-lsp/default.nix
-+++ b/pkgs/development/ocaml-modules/ocaml-lsp/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, ocaml
- , buildDunePackage
- , lsp
- , xdg
-@@ -11,18 +12,30 @@
- , merlin-lib
- , astring
- , camlp-streams
-+, base
- }:
- 
-+# Freeze ocaml-lsp-version at 1.17.0 for OCaml 5.0
-+#  for which merlin 4.16 is not available
-+let lsp_v =
-+  if lib.versions.majorMinor ocaml.version == "5.0"
-+  then lsp.override { version = "1.17.0"; }
-+  else lsp
-+; in
-+
-+let lsp = lsp_v; in
-+
- buildDunePackage rec {
-   pname = "ocaml-lsp-server";
-   inherit (lsp) version src preBuild;
--  duneVersion = "3";
- 
-   buildInputs = lsp.buildInputs ++ [ lsp re ]
-   ++ lib.optional (lib.versionAtLeast version "1.9") spawn
-   ++ lib.optionals (lib.versionAtLeast version "1.10") [ fiber xdg ]
-   ++ lib.optional (lib.versionAtLeast version "1.14.2") ocamlc-loc
--  ++ lib.optionals (lib.versionAtLeast version "1.17.0") [ astring camlp-streams merlin-lib ];
-+  ++ lib.optionals (lib.versionAtLeast version "1.17.0") [ astring camlp-streams merlin-lib ]
-+  ++ lib.optional (lib.versionAtLeast version "1.18.0") base
-+  ;
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
-diff --git a/pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix b/pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix
-index aee22a26bd18..f2b650137e79 100644
---- a/pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix
-+++ b/pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix
-@@ -9,7 +9,7 @@
- , ocaml
- , version ?
-     if lib.versionAtLeast ocaml.version "4.14" then
--      "1.17.0"
-+      "1.18.0"
-     else if lib.versionAtLeast ocaml.version "4.13" then
-       "1.10.5"
-     else if lib.versionAtLeast ocaml.version "4.12" then
-@@ -19,6 +19,11 @@
- }:
- 
- let params = {
-+  "1.18.0" = {
-+    name = "lsp";
-+    minimalOCamlVersion = "4.14";
-+    sha256 = "sha256-tZ2kPM/S/9J3yeX2laDjnHLA144b8svy9iwae32nXwM=";
-+  };
-   "1.17.0" = {
-     name = "lsp";
-     minimalOCamlVersion = "4.14";
-@@ -54,7 +59,6 @@ buildDunePackage rec {
-     inherit (params) sha256;
-   };
- 
--  duneVersion = "3";
-   inherit (params) minimalOCamlVersion;
- 
-   buildInputs =
-diff --git a/pkgs/development/ocaml-modules/ocaml-lsp/lsp.nix b/pkgs/development/ocaml-modules/ocaml-lsp/lsp.nix
-index 49a6db7a118e..510ec728f13b 100644
---- a/pkgs/development/ocaml-modules/ocaml-lsp/lsp.nix
-+++ b/pkgs/development/ocaml-modules/ocaml-lsp/lsp.nix
-@@ -24,7 +24,7 @@
- , ocaml
- , version ?
-     if lib.versionAtLeast ocaml.version "4.14" then
--      "1.17.0"
-+      "1.18.0"
-     else if lib.versionAtLeast ocaml.version "4.13" then
-       "1.10.5"
-     else if lib.versionAtLeast ocaml.version "4.12" then
-@@ -39,7 +39,6 @@ let jsonrpc_v = jsonrpc.override {
- buildDunePackage rec {
-   pname = "lsp";
-   inherit (jsonrpc_v) version src;
--  duneVersion = "3";
-   minimalOCamlVersion =
-     if lib.versionAtLeast version "1.7.0" then
-       "4.12"
+Changelog: https://github.com/frenck/python-vehicle/releases/tag/v2.2.2
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326181
+base-commit: 7c7c6db8e655ecd496e7ea10081f47dfad21aad8

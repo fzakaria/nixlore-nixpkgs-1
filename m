@@ -1,15 +1,27 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/46] python312Packages.pynose: drop due to licensing issues
-Date: Wed, 10 Jul 2024 10:59:25 +0000
-Message-ID: <325669.c2220204297@nixpkgs.nixlore.dev>
-In-Reply-To: <325669@nixpkgs.nixlore.dev>
-References: <325669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-redis-lock: fix tests for django support
+Date: Wed, 10 Jul 2024 11:00:58 +0000
+Message-ID: <325600.rc1672066923@nixpkgs.nixlore.dev>
+In-Reply-To: <325600.rc1672038588@nixpkgs.nixlore.dev>
+References: <325600@nixpkgs.nixlore.dev> <325600.rc1672038588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325669#issuecomment-2220204297
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325600#discussion_r1672066923
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One more "thank you @mweinelt" for the prompt response. The upstream response to the licensing issue is simply atrocious.
+> diff --git a/pkgs/development/python-modules/python-redis-lock/default.nix b/pkgs/development/python-modules/python-redis-lock/default.nix
+> @@ -12,16 +12,18 @@
+> [...]
+>    django-redis,
+>  }:
+>  
+> -buildPythonPackage rec {
+> +let
+>    pname = "python-redis-lock";
+>    version = "4.0.0";
+> +  optional-dependencies.django = [ django-redis ];
+
+It has become a full-blown attribute in b9138b7c072f55dcfd7b8c0747c3c4291bd0b28e

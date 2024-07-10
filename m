@@ -1,27 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atop: 2.8.1 -> 2.10.0
-Date: Wed, 10 Jul 2024 20:34:56 +0000
-Message-ID: <325704.rc1672944068@nixpkgs.nixlore.dev>
-In-Reply-To: <325704.rc1671288584@nixpkgs.nixlore.dev>
-References: <325704@nixpkgs.nixlore.dev> <325704.rc1671288584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] element-desktop: 1.11.69 -> 1.11.70
+Date: Wed, 10 Jul 2024 20:35:10 +0000
+Message-ID: <325949.merged.1720643710@nixpkgs.nixlore.dev>
+In-Reply-To: <325949@nixpkgs.nixlore.dev>
+References: <325949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325704#discussion_r1672944068
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325949
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/atop/atop.service.patch b/pkgs/os-specific/linux/atop/atop.service.patch
-> @@ -1,10 +1,17 @@
-> [...]
-> - Environment=LOGPATH=/var/log/atop
-> +@@ -8,10 +8,11 @@ Environment="LOGOPTS="
-> + Environment="LOGINTERVAL=600"
-> + Environment="LOGGENERATIONS=28"
-> + Environment="LOGPATH=/var/log/atop"
->  -EnvironmentFile=/etc/default/atop
->  +EnvironmentFile=-/etc/default/atop
-> + ExecStartPre=/bin/sh -c 'test -d "${LOGPATH}" || mkdir -p "${LOGPATH}"'
-
-Ah in this case we should probably drop the local addition of the same thing below, if we are changing the patch anyway
+Merged into release-24.05 as ac59b40dfad12217a8499e08030c8453a3625b16.

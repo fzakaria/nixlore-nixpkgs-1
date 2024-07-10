@@ -1,24 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "detroyejr" <detroyejr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rust: make pkgsCross.wasi32.rustPlatform.buildRustPackage work
-Date: Wed, 10 Jul 2024 02:59:17 +0000
-Message-ID: <323161.rc1671547127@nixpkgs.nixlore.dev>
-In-Reply-To: <323161.rc1665249437@nixpkgs.nixlore.dev>
-References: <323161@nixpkgs.nixlore.dev> <323161.rc1665249437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plex-desktop: init at 1.96.0
+Date: Wed, 10 Jul 2024 03:08:59 +0000
+Message-ID: <323397.c2219457222@nixpkgs.nixlore.dev>
+In-Reply-To: <323397@nixpkgs.nixlore.dev>
+References: <323397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323161#discussion_r1671547127
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323397#issuecomment-2219457222
+X-GitHub-Login: detroyejr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/lib/default.nix b/pkgs/build-support/rust/lib/default.nix
-> @@ -23,7 +23,9 @@ rec {
->  
->      ccForHost = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc";
->      cxxForHost = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}c++";
-> -    linkerForHost = if shouldUseLLD stdenv.targetPlatform
-> +    linkerForHost = if stdenv.targetPlatform.isWasi
-> +      then "${pkgsBuildHost.llvmPackages.bintools-unwrapped}/bin/${stdenv.cc.targetPrefix}wasm-ld"
-
-I would at least leave a comment why we are doing this for now, potentially combined with the error message.
+While testing 4k/HD content, I found Plex wasn't using my integrated intel GPU. Thanks to NixGL, I was able to narrow down the problem to the version of `libglvdn`. It needs this library to work properly, but the newest version in unstable isn't compatible with the libraries that ship in the snap distribution. Pinning this to a previous version seems to have done the trick. This also solved the stability issues I was experiencing on system no. 3 so hopefully everything is a little more stable.

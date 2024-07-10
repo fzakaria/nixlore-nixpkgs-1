@@ -1,15 +1,19 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] wavebox: 10.124.17-2 -> 10.127.10-2
-Date: Wed, 10 Jul 2024 12:40:10 +0000
-Message-ID: <324822.c2220410081@nixpkgs.nixlore.dev>
-In-Reply-To: <324822@nixpkgs.nixlore.dev>
-References: <324822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.cupy: 13.0->13.2, patch to find libcudart-static
+Date: Wed, 10 Jul 2024 12:54:16 +0000
+Message-ID: <324672.rc1672216673@nixpkgs.nixlore.dev>
+In-Reply-To: <324672.patch.eb06541057f6@nixpkgs.nixlore.dev>
+References: <324672@nixpkgs.nixlore.dev> <324672.patch.eb06541057f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324822#issuecomment-2220410081
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324672#discussion_r1672216673
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry I was late to this, I just saw it come up after SuperSandro's review. Might be worth adding a commit at the end that reformats using `nixfmt-rfc-style` while we're here.
+> diff --git a/pkgs/development/python-modules/cupy/default.nix b/pkgs/development/python-modules/cupy/default.nix
+
+> EDIT: even after relaxing deps nvcc complains about the gcc being too new when building vllm.
+
+If you wish to fix this, pass `stdenv = if cudaSupport then cudaPackages.backendStdenv else stdenv` to `buildPythonPackage` in the vllm expression

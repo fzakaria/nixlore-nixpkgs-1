@@ -1,27 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.flowmc: init at 0.3.4
-Date: Wed, 10 Jul 2024 16:17:04 +0000
-Message-ID: <326141.rc1672608175@nixpkgs.nixlore.dev>
-In-Reply-To: <326141.patch.e0ce73daf070@nixpkgs.nixlore.dev>
-References: <326141@nixpkgs.nixlore.dev> <326141.patch.e0ce73daf070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orchard: 0.21.0 -> 0.22.0
+Date: Wed, 10 Jul 2024 16:28:08 +0000
+Message-ID: <326077.r2169696284@nixpkgs.nixlore.dev>
+In-Reply-To: <326077@nixpkgs.nixlore.dev>
+References: <326077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326141#discussion_r1672608175
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326077#pullrequestreview-2169696284
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/flowmc/default.nix b/pkgs/development/python-modules/flowmc/default.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +    tqdm
-> +  ];
-> +
-> +  pythonImportsCheck = [ "flowMC" ];
-> +
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +  ];
+Approved.
 
-Please format with `nixfmt-rfc-style`.
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>

@@ -1,27 +1,20 @@
-From: "phozzy" <phozzy@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Feat/add syslog capabilities 4 opentelemetry collector
-Date: Wed, 10 Jul 2024 21:34:44 +0000
-Message-ID: <326068.rc1673063371@nixpkgs.nixlore.dev>
-In-Reply-To: <326068.rc1673049542@nixpkgs.nixlore.dev>
-References: <326068@nixpkgs.nixlore.dev> <326068.rc1673049542@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-24.05] python312Packages.django_4: 4.2.12 -> 4.2.14
+Date: Wed, 10 Jul 2024 21:40:44 +0000
+Message-ID: <326195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326068#discussion_r1673063371
-X-GitHub-Login: phozzy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326195
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/opentelemetry-collector.nix b/nixos/modules/services/monitoring/opentelemetry-collector.nix
-> @@ -48,21 +49,27 @@ in {
-> [...]
-> +        {
-> +          ExecStart = "${getExe opentelemetry-collector} --config=file:${conf}";
-> +          DynamicUser = true;
-> +          Restart = "always";
-> +          ProtectSystem = "full";
-> +          DevicePolicy = "closed";
-> +          NoNewPrivileges = true;
-> +          WorkingDirectory = "/var/lib/opentelemetry-collector";
+Bot-based backport to `staging-24.05`, triggered by a label in #325899.
 
-It used to be on a separate commit, but I was not sure how to keep it according to the contribution guide. So, I squashed it to a single commit.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326195
+base-commit: 53cabe07ba4e1e5a26e7a346cc42da4da2ffab11

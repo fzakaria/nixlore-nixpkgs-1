@@ -1,25 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.jupysql: init at 0.10.11
-Date: Wed, 10 Jul 2024 15:22:54 +0000
-Message-ID: <325279.c2220811807@nixpkgs.nixlore.dev>
-In-Reply-To: <325279@nixpkgs.nixlore.dev>
-References: <325279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] [Backport release-24.05] nodejs recent updates
+Date: Wed, 10 Jul 2024 15:32:10 +0000
+Message-ID: <325550.c2220835698@nixpkgs.nixlore.dev>
+In-Reply-To: <325550@nixpkgs.nixlore.dev>
+References: <325550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325279#issuecomment-2220811807
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325550#issuecomment-2220835698
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325279` at 24fe501e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> nodejs: run JS test suite as part of the checks
 
-  7 packages built successfully:
+Well, this one turned out problematic, as seen in PR  #325844
 
-- python311Packages.jupysql
-- python311Packages.jupysql-plugin
-- python311Packages.ploomber-core
-- python311Packages.ploomber-extension
-- python312Packages.jupysql-plugin
-- python312Packages.ploomber-core
-- python312Packages.ploomber-extension
+Perhaps this backporting was choosing too much overall?

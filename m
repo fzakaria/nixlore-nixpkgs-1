@@ -1,49 +1,15 @@
-From: "Bintang Adiputra Pratama" <bintangadiputra@proton.me>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ols: include `odinfmt` in derivation
-Date: Wed, 10 Jul 2024 06:23:03 +0000
-Message-ID: <326036.patch.29577a69a157@nixpkgs.nixlore.dev>
-In-Reply-To: <326036@nixpkgs.nixlore.dev>
-References: <326036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.uncertainties: 3.2.1 -> 3.2.2
+Date: Wed, 10 Jul 2024 06:23:45 +0000
+Message-ID: <325789.merged.1720592625@nixpkgs.nixlore.dev>
+In-Reply-To: <325789@nixpkgs.nixlore.dev>
+References: <325789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326036/commits/29577a69a157fb2bffce57c07e27f5e72d733ece
-X-GitHub-Login: spitulax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325789
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ol/ols/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ol/ols/package.nix b/pkgs/by-name/ol/ols/package.nix
-index e4782d6b3bcf..d5830f962e0e 100644
---- a/pkgs/by-name/ol/ols/package.nix
-+++ b/pkgs/by-name/ol/ols/package.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation {
-   };
- 
-   postPatch = ''
--    patchShebangs build.sh
-+    patchShebangs build.sh odinfmt.sh
-   '';
- 
-   nativeBuildInputs = [ makeBinaryWrapper ];
-@@ -29,7 +29,7 @@ stdenv.mkDerivation {
-   buildPhase = ''
-     runHook preBuild
- 
--    ./build.sh
-+    ./build.sh && ./odinfmt.sh
- 
-     runHook postBuild
-   '';
-@@ -37,7 +37,7 @@ stdenv.mkDerivation {
-   installPhase = ''
-     runHook preInstall
- 
--    install -Dm755 ols -t $out/bin/
-+    install -Dm755 ols odinfmt -t $out/bin/
-     wrapProgram $out/bin/ols --set-default ODIN_ROOT ${odin}/share
- 
-     runHook postInstall
+Merged into master as e691f848a29bb0e156f08450d7b2604971b91f92.

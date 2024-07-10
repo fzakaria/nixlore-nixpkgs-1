@@ -1,15 +1,27 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "davisrichard437" <davisrichard437@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Python package fixes
-Date: Tue, 09 Jul 2024 05:24:42 +0000
-Message-ID: <311156.c2216575193@nixpkgs.nixlore.dev>
-In-Reply-To: <311156@nixpkgs.nixlore.dev>
-References: <311156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.abjad: fix build
+Date: Wed, 10 Jul 2024 15:51:11 +0000
+Message-ID: <311252.rc1672558651@nixpkgs.nixlore.dev>
+In-Reply-To: <311252.rc1661593680@nixpkgs.nixlore.dev>
+References: <311252@nixpkgs.nixlore.dev> <311252.rc1661593680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311156#issuecomment-2216575193
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311252#discussion_r1672558651
+X-GitHub-Login: davisrichard437
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This previously had changes related to Capstone's Python bindings. Those have been dropped as out-of-scope for this PR, and can be resubmitted later once upstream fully drops distutils in a later release.
+> diff --git a/pkgs/development/python-modules/abjad/default.nix b/pkgs/development/python-modules/abjad/default.nix
+> @@ -1,13 +1,13 @@
+> [...]
+> +, fetchPypi
+> +, ply
+> +, roman
+> +, uqbar
+> +, pythonOlder
+> +, pytestCheckHook
+> +, lilypond
+> +, typing-extensions
+
+@natsukium reverted!

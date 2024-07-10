@@ -1,20 +1,25 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clever-tools: missing argument for autocomplete scripts
-Date: Wed, 10 Jul 2024 07:50:43 +0000
-Message-ID: <326039.rc1671796467@nixpkgs.nixlore.dev>
-In-Reply-To: <326039.patch.99bdaf23c529@nixpkgs.nixlore.dev>
-References: <326039@nixpkgs.nixlore.dev> <326039.patch.99bdaf23c529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blender: use correct Python version
+Date: Wed, 10 Jul 2024 07:51:38 +0000
+Message-ID: <326044.rc1671797745@nixpkgs.nixlore.dev>
+In-Reply-To: <326044.rc1671738300@nixpkgs.nixlore.dev>
+References: <326044@nixpkgs.nixlore.dev> <326044.rc1671738300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326039#discussion_r1671796467
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326044#discussion_r1671797745
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clever-tools/package.nix b/pkgs/by-name/cl/clever-tools/package.nix
-> @@ -27,8 +27,8 @@ buildNpmPackage rec {
->  
->    postInstall = ''
+> diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+> @@ -71,7 +71,7 @@
+>    pkg-config,
+>    potrace,
+>    pugixml,
+> -  python3Packages, # must use instead of python3.pkgs, see https://github.com/NixOS/nixpkgs/issues/211340
+> +  python311Packages, # must use instead of python3.pkgs, see https://github.com/NixOS/nixpkgs/issues/211340
 
-This will probably break for cross-compilation; could you add `lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform)` (the preferred solution may change https://github.com/NixOS/nixpkgs/issues/308283, but this is the most common pattern for now)?
+> Blender runs fine on `python3.12`
+
+As pointed out, that doesn't mean addons do.

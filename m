@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/21] azure-cli-extensions.databricks: 0.10.2 -> 1.0.0
-Date: Wed, 10 Jul 2024 05:49:42 +0000
-Message-ID: <326031.patch.e66373c511b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/21] azure-cli-extensions.dataprotection: 1.5.0 -> 1.5.1
+Date: Wed, 10 Jul 2024 05:49:43 +0000
+Message-ID: <326031.patch.85995e317079@nixpkgs.nixlore.dev>
 In-Reply-To: <326031@nixpkgs.nixlore.dev>
 References: <326031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326031/commits/e66373c511b100b921ed790045a7e17d96f315f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326031/commits/85995e31707967b14a32a0de24aff2983d64322e
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,18 +18,18 @@ Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/admin/azure-cli/extensions-generated.nix b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-index 8a8b1953f8df..d2e2384c564a 100644
+index d2e2384c564a..55c004b62216 100644
 --- a/pkgs/tools/admin/azure-cli/extensions-generated.nix
 +++ b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-@@ -288,9 +288,9 @@
+@@ -316,9 +316,9 @@
    };
-   databricks = mkAzExtension rec {
-     pname = "databricks";
--    version = "0.10.2";
-+    version = "1.0.0";
-     url = "https://azcliprod.blob.core.windows.net/cli-extensions/databricks-${version}-py3-none-any.whl";
--    sha256 = "7db0b97b497512671343c472fad2ca7a0987ac2cddc0ae0ceab227e3d017718f";
-+    sha256 = "a23ded367e80240eea828a3234801d4d989539ae4a5ecf246bfc6acb054a2544";
-     description = "Microsoft Azure Command-Line Tools DatabricksClient Extension";
+   dataprotection = mkAzExtension rec {
+     pname = "dataprotection";
+-    version = "1.5.0";
++    version = "1.5.1";
+     url = "https://azcliprod.blob.core.windows.net/cli-extensions/dataprotection-${version}-py3-none-any.whl";
+-    sha256 = "5d756d16607364bb98325d2f63580f115a9f8a6bf9c9a74d55c2af2d9a485833";
++    sha256 = "2089e0c5ce213e0d79148cc2724c28679d93dc70a1e7290ee2ec99e5e0eed513";
+     description = "Microsoft Azure Command-Line Tools DataProtectionClient Extension";
    };
-   datadog = mkAzExtension rec {
+   datashare = mkAzExtension rec {

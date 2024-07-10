@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/21] azure-cli-extensions.mdp: 1.0.0b1 -> 1.0.0b2
-Date: Wed, 10 Jul 2024 05:49:46 +0000
-Message-ID: <326031.patch.e01357eefbfa@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/21] azure-cli-extensions.monitor-control-service: 1.0.2 -> 1.1.0
+Date: Wed, 10 Jul 2024 05:49:47 +0000
+Message-ID: <326031.patch.3a3f50d498fd@nixpkgs.nixlore.dev>
 In-Reply-To: <326031@nixpkgs.nixlore.dev>
 References: <326031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326031/commits/e01357eefbfa2f87af1c60e39a63e107594f0ffc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326031/commits/3a3f50d498fdae24fd275000b31e01337cc9b030
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,18 +18,18 @@ Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/admin/azure-cli/extensions-generated.nix b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-index c6aa44a3d05d..307f7c86b5a1 100644
+index 307f7c86b5a1..63467d263315 100644
 --- a/pkgs/tools/admin/azure-cli/extensions-generated.nix
 +++ b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-@@ -652,9 +652,9 @@
+@@ -673,9 +673,9 @@
    };
-   mdp = mkAzExtension rec {
-     pname = "mdp";
--    version = "1.0.0b1";
-+    version = "1.0.0b2";
-     url = "https://azcliprod.blob.core.windows.net/cli-extensions/mdp-${version}-py3-none-any.whl";
--    sha256 = "7875607d84eaf835afe73b9eee9280a5169c5b0b1dd1b66a6eff593fe292a4de";
-+    sha256 = "062ad026d9eaf791b5928c4fb793148d40c6c297cee32f175cd3a155eb24d93f";
-     description = "Microsoft Azure Command-Line Tools Mdp Extension";
+   monitor-control-service = mkAzExtension rec {
+     pname = "monitor-control-service";
+-    version = "1.0.2";
++    version = "1.1.0";
+     url = "https://azcliprod.blob.core.windows.net/cli-extensions/monitor_control_service-${version}-py3-none-any.whl";
+-    sha256 = "e0a271c65997120e0022baf51e63c2feec4df3235258a6243a60ff069315b84a";
++    sha256 = "d155c671cd3ba0799c7ecba590804c557e832f3714f7ce247fc1e34fa61f2225";
+     description = "Microsoft Azure Command-Line Tools MonitorClient Extension";
    };
-   mixed-reality = mkAzExtension rec {
+   network-analytics = mkAzExtension rec {

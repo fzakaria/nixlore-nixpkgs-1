@@ -1,36 +1,69 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python312Packages.freud: fix numpy version check
-Date: Wed, 10 Jul 2024 10:01:27 +0000
-Message-ID: <326081.patch.157eb0e4eb8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python312Packages.freud: use pytestCheckHook
+Date: Wed, 10 Jul 2024 10:01:28 +0000
+Message-ID: <326081.patch.732c65bc8348@nixpkgs.nixlore.dev>
 In-Reply-To: <326081@nixpkgs.nixlore.dev>
 References: <326081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326081/commits/157eb0e4eb8e6a370b0542f57c4d626daa7d6f66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326081/commits/732c65bc8348473cf71bc1468b4f25d2b9f8c516
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/freud/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../python-modules/freud/default.nix          | 28 +++++++++----------
+ 1 file changed, 13 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/development/python-modules/freud/default.nix b/pkgs/development/python-modules/freud/default.nix
-index 49a25ed500e3..e6bfd2af341b 100644
+index e6bfd2af341b..10ddbedfb320 100644
 --- a/pkgs/development/python-modules/freud/default.nix
 +++ b/pkgs/development/python-modules/freud/default.nix
-@@ -39,6 +39,13 @@ buildPythonPackage rec {
-     touch extern/{voro++,fsph,Eigen}/.git
-   '';
+@@ -11,7 +11,8 @@
+ , numpy
+ , rowan
+ , scipy
+-, pytest
++, pytestCheckHook
++, python
+ , gsd
+ , matplotlib
+ , sympy
+@@ -65,25 +66,22 @@ buildPythonPackage rec {
+   ];
  
-+  # Scipy still depends on numpy 1, and so we'd get 'package duplicates in
-+  # closure' error if we'd use numpy_2
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'numpy>=2.0.0rc1' 'numpy' \
-+  '';
-+
-   nativeBuildInputs = [
-     cmake
-     cython
+   nativeCheckInputs = [
+-    # Encountering circular ImportError issues with pytestCheckHook, see also:
+-    # https://github.com/NixOS/nixpkgs/issues/255262
+-    pytest
++    pytestCheckHook
+     gsd
+     matplotlib
+     sympy
+   ];
+-  checkPhase = ''
+-    runHook preCheck
+-
+-    pytest
+-
+-    runHook postCheck
++  disabledTests = [
++  ] ++ lib.optionals stdenv.isAarch64 [
++    # https://github.com/glotzerlab/freud/issues/961
++    "test_docstring"
++  ];
++  # On top of cd $out due to https://github.com/NixOS/nixpkgs/issues/255262 ,
++  # we need to also copy the tests because otherwise pytest won't find them.
++  preCheck = ''
++    cp -R tests $out/${python.sitePackages}/freud/tests
++    cd $out
+   '';
+-  # Some tests fail on aarch64. If we could have used pytestCheckHook, we would
+-  # have disabled only the tests that fail with the disabledTests attribute.
+-  # But that is not possible unfortunately. See upstream report for the
+-  # failure: https://github.com/glotzerlab/freud/issues/961
+-  doCheck = !stdenv.isAarch64;
+ 
+   pythonImportsCheck = [ "freud" ];
+ 

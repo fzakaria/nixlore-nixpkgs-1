@@ -1,29 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python312Packages.pip-chill: init at 1.0.3
-Date: Wed, 10 Jul 2024 20:15:11 +0000
-Message-ID: <325625.rc1672903473@nixpkgs.nixlore.dev>
-In-Reply-To: <325625@nixpkgs.nixlore.dev>
-References: <325625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] krb5: merge krb5 and libkrb5 with krb5.lib output
+Date: Wed, 10 Jul 2024 20:17:14 +0000
+Message-ID: <325926.c2221361596@nixpkgs.nixlore.dev>
+In-Reply-To: <325926@nixpkgs.nixlore.dev>
+References: <325926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325625#discussion_r1672903473
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325926#issuecomment-2221361596
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pip-chill/default.nix b/pkgs/development/python-modules/pip-chill/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  dependencies = lib.optionals (pythonAtLeast "3.12") [ setuptools ];
-> +
-> +  nativeCheckInputs = [
-> +    pip
-> +    pytestCheckHook
-> +  ];
-> +
-> +  pythonImportsCheck = [ "pip_chill" ];
-
-The order of parameter mostly follow the [phases order](https://nixos.org/manual/nixpkgs/stable/#sec-stdenv-phases). Which is the order in which hooks are executed. Errors usually also follow this order.
-
-I would put `pythonImportsCheck` into `installCheck` phase. Meaning, just before meta, in this case.
+@de11n Yeah I should make clear I am kinda just spit-balling nice to haves --- I always dream of making derivations more fine-grained. I think what you have done as is as fine, and all this is just sort ideal "why do packages be this way" thinking :).

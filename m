@@ -1,51 +1,54 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nix: Install git if flake support is enabled
-Date: Wed, 10 Jul 2024 04:17:00 +0000
-Message-ID: <326020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nix: Install git if flake support is enabled
+Date: Wed, 10 Jul 2024 04:17:01 +0000
+Message-ID: <326020.patch.7162e2283f45@nixpkgs.nixlore.dev>
+In-Reply-To: <326020@nixpkgs.nixlore.dev>
+References: <326020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326020/commits/7162e2283f45ee019ad1d731f88d81722b6d89c2
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Enables `programs.git` and sets it to the minimal package if flake support is enabled.
-
-See https://github.com/NixOS/nixpkgs/issues/325924, https://github.com/NixOS/nixpkgs/issues/325170
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/config/nix.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326020
-base-commit: 5955103284a98d5a21f4360754b16c539e799022
+diff --git a/nixos/modules/config/nix.nix b/nixos/modules/config/nix.nix
+index b5fe0a3bd1ce..60bbde05d3e7 100644
+--- a/nixos/modules/config/nix.nix
++++ b/nixos/modules/config/nix.nix
+@@ -7,7 +7,7 @@
+    - ./nix-remote-build.nix
+    - nixos/modules/services/system/nix-daemon.nix
+  */
+-{ config, lib, pkgs, ... }:
++{ config, options, lib, pkgs, ... }:
+ 
+ let
+   inherit (lib)
+@@ -30,6 +30,7 @@ let
+     mkDefault
+     mkIf
+     mkOption
++    mkOverride
+     mkRenamedOptionModuleWith
+     optionalString
+     optionals
+@@ -386,5 +387,14 @@ in
+         )
+       );
+     };
++
++    # Enable git if flake support is enabled
++    programs.git = let
++      hasFlakes = lib.elem "flakes" cfg.settings.experimental-features || lib.elem "flakes" cfg.settings.extra-experimental-features || config.nixpkgs.flake.source != null;
++    in mkIf hasFlakes ({
++      enable = mkOverride 1400 true; # mkOptionDefault is 1500, mkDefault is 1000
++    } // mkIf (options.programs.git.enable.highestPrio == 1400) {
++      package = pkgs.gitMinimal;
++    });
+   };
+ }

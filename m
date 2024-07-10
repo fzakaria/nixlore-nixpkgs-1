@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nessdoor" <nessdoor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yyjson: 0.9.0 -> 0.10.0
-Date: Wed, 10 Jul 2024 01:44:11 +0000
-Message-ID: <325982.patch.214bb1956c68@nixpkgs.nixlore.dev>
-In-Reply-To: <325982@nixpkgs.nixlore.dev>
-References: <325982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] krb5: merge krb5 and libkrb5 with krb5.lib output
+Date: Wed, 10 Jul 2024 01:46:37 +0000
+Message-ID: <325926.r2167778410@nixpkgs.nixlore.dev>
+In-Reply-To: <325926@nixpkgs.nixlore.dev>
+References: <325926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325982/commits/214bb1956c68856207b9e69ac785365b80468ddc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325926#pullrequestreview-2167778410
+X-GitHub-Login: nessdoor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/yyjson/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I see no obvious problems, I just need some clarification around certain changes.
 
-diff --git a/pkgs/development/libraries/yyjson/default.nix b/pkgs/development/libraries/yyjson/default.nix
-index 96e075c02f4b..f60329028ead 100644
---- a/pkgs/development/libraries/yyjson/default.nix
-+++ b/pkgs/development/libraries/yyjson/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "yyjson";
--  version = "0.9.0";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "ibireme";
-     repo = "yyjson";
-     rev = finalAttrs.version;
--    hash = "sha256-iRMjiaVnsTclcdzHjlFOTmJvX3VP4omJLC8AWA/EOZk=";
-+    hash = "sha256-mp9Oz08qTyhj3P6F1d81SX96vamUY/JWpD2DTYR+v04=";
-   };
- 
-   nativeBuildInputs = [
+Due to the lack of computing power, I cannot currently compile any of these outputs, until the build farm does its job.
+
+The only place of concern that I would like to test is the correct functioning of the LDAP extension, but I am entirely to blame for not having provided an automated test in time (as I had promised a long time ago in https://github.com/NixOS/nixpkgs/pull/286043#issuecomment-1928444665).
+This is not a stopper, though, as any malfunctioning can be corrected in a future PR and the amount of people who depend on this functionality seems rather small.

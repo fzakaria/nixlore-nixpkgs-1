@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cfdyndns: 0.2.0 -> 0.2.1
-Date: Tue, 09 Jul 2024 23:15:38 +0000
-Message-ID: <323855.c2218932064@nixpkgs.nixlore.dev>
-In-Reply-To: <323855@nixpkgs.nixlore.dev>
-References: <323855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cpuinfo: init at 0-unstable-2024-06-02
+Date: Wed, 10 Jul 2024 00:26:28 +0000
+Message-ID: <323890.r2167735583@nixpkgs.nixlore.dev>
+In-Reply-To: <323890@nixpkgs.nixlore.dev>
+References: <323890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323855#issuecomment-2218932064
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323890#pullrequestreview-2167735583
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #325965
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>

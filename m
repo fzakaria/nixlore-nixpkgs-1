@@ -1,25 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.nix_2_23: 2.23.2 -> 2.23.3
-Date: Wed, 10 Jul 2024 20:30:21 +0000
-Message-ID: <326163.c2221387568@nixpkgs.nixlore.dev>
-In-Reply-To: <326163@nixpkgs.nixlore.dev>
-References: <326163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnspec: 11.11.0 -> 11.12.1
+Date: Wed, 10 Jul 2024 20:41:39 +0000
+Message-ID: <326071.r2170245184@nixpkgs.nixlore.dev>
+In-Reply-To: <326071@nixpkgs.nixlore.dev>
+References: <326071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326163#issuecomment-2221387568
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326071#pullrequestreview-2170245184
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 326163` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  7 packages built:
+Change looks good to me.
 
-- nil
-- nix-unit
-- nixVersions.latest
-- nixVersions.latest.debug
-- nixVersions.latest.dev
-- nixVersions.latest.doc
-- nixVersions.latest.man
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

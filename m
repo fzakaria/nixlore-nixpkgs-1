@@ -1,17 +1,25 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages.lldb: combine `out` and `lib` outputs on Darwin
-Date: Wed, 10 Jul 2024 14:38:12 +0000
-Message-ID: <325525.c2220695389@nixpkgs.nixlore.dev>
-In-Reply-To: <325525@nixpkgs.nixlore.dev>
-References: <325525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.jupysql: init at 0.10.11
+Date: Wed, 10 Jul 2024 15:22:54 +0000
+Message-ID: <325279.c2220811807@nixpkgs.nixlore.dev>
+In-Reply-To: <325279@nixpkgs.nixlore.dev>
+References: <325279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325525#issuecomment-2220695389
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325279#issuecomment-2220811807
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I rather have LLDB just _not_ do this.
+Result of `nixpkgs-review pr 325279` at 24fe501e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Oh yeah, that's probably preferable. I hope we can get the fix into LLVM 19 (probably not the initial release but a patch release).
+  7 packages built successfully:
+
+- python311Packages.jupysql
+- python311Packages.jupysql-plugin
+- python311Packages.ploomber-core
+- python311Packages.ploomber-extension
+- python312Packages.jupysql-plugin
+- python312Packages.ploomber-core
+- python312Packages.ploomber-extension

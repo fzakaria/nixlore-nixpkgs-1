@@ -1,239 +1,220 @@
 From: "Zebreus" <zebreus@zebre.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] Start investigation how to integrate buildDenoApplication into nixpkgs
-Date: Wed, 10 Jul 2024 02:53:44 +0000
-Message-ID: <326003.patch.16fa7c181a20@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] Add fetchDenoDeps hook
+Date: Wed, 10 Jul 2024 02:53:45 +0000
+Message-ID: <326003.patch.2e19e6770ca1@nixpkgs.nixlore.dev>
 In-Reply-To: <326003@nixpkgs.nixlore.dev>
 References: <326003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326003/commits/16fa7c181a202d93297c04870f42e7b8bf58c8ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326003/commits/2e19e6770ca1e0986d75fa9a2edfb7417be66c33
 X-GitHub-Login: zebreus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../deno/buildDenoApplication.nix             | 214 ++++++++++++++++++
- 1 file changed, 214 insertions(+)
- create mode 100644 pkgs/build-support/deno/buildDenoApplication.nix
+ .../deno/buildDenoApplication.nix             |   2 +-
+ pkgs/build-support/deno/fetchDenoDeps.nix     | 181 ++++++++++++++++++
+ 2 files changed, 182 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/build-support/deno/fetchDenoDeps.nix
 
 diff --git a/pkgs/build-support/deno/buildDenoApplication.nix b/pkgs/build-support/deno/buildDenoApplication.nix
-new file mode 100644
-index 000000000000..34e837b74503
---- /dev/null
+index 34e837b74503..2b03197005f7 100644
+--- a/pkgs/build-support/deno/buildDenoApplication.nix
 +++ b/pkgs/build-support/deno/buildDenoApplication.nix
-@@ -0,0 +1,214 @@
+@@ -23,7 +23,7 @@
+         postPatch
+         ;
+       name = denoDepsName;
+-      hash = denoDepsHash;
++      outputHash = denoDepsHash;
+     }
+   ),
+   # Hash of the vendored dependencies. Leave empty if you dont know it yet
+diff --git a/pkgs/build-support/deno/fetchDenoDeps.nix b/pkgs/build-support/deno/fetchDenoDeps.nix
+new file mode 100644
+index 000000000000..b483e7fb092d
+--- /dev/null
++++ b/pkgs/build-support/deno/fetchDenoDeps.nix
+@@ -0,0 +1,181 @@
 +{
-+  lib,
 +  stdenvNoCC,
-+  fetchDenoDeps,
++  deno,
++  jq,
++  gnused,
++  coreutils,
 +}@topLevelArgs:
 +{
-+  # Name of the package
-+  name ? "${args.pname}-${args.version}",
 +  # Use this deno binary
 +  deno ? topLevelArgs.deno,
 +
-+  # Name for the vendored dependencies tarball
-+  denoDepsName ? "${name}-deno-deps",
-+  # The vendored dependencies. The output structure of that derivation is still tbd
-+  denoDeps ? (
-+    fetchDenoDeps {
-+      inherit
-+        src
-+        srcs
-+        sourceRoot
-+        prePatch
-+        patches
-+        postPatch
-+        ;
-+      name = denoDepsName;
-+      hash = denoDepsHash;
-+    }
-+  ),
 +  # Hash of the vendored dependencies. Leave empty if you dont know it yet
-+  denoDepsHash ? "",
++  outputHash,
 +
 +  # Configuration for finding the main script and the config file 
-+  # The main script you would run with `deno run`
++  # The main script. Used with `deno cache` to fetch dependencies.
 +  script,
-+  # The deno.json config file. 
-+  # TODO: Add support for deno.jsonc and allow for projects without deno.json
-+  denoJson ? "deno.json",
-+  # Customize the deno lockfile location
++  # The deno.json config file. Leave unset to use denos default behavior (search for deno.json and deno.jsonc next to the script)
++  denoJson ? null,
++  # Customize the deno lockfile location.  Leave unset to use denos default behavior (search for deno.lock next to the script)
 +  denoLock ? null,
-+  # TODO: Allow projects with custom vendored dependencies
-+
-+  # Configuration for how the application should be run
-+  # Create a temporary directory, where deno can cache some things. Stops deno from whining about not being able to write to the deno directory.
-+  # Not used if compile is true.
-+  writableDenoDirectory ? true,
-+  # Just produce a single binary, instead of a whole directory.
-+  compile ? false,
-+  # Add some flags by default, when executing your application. Like `--allow-net` or `-A`
-+  runtimeFlags ? [ ],
-+
-+  # Idk if I actually need to specify these explitly
-+  # Both npm and rust explicity specify src, srcs, and sourceRoot
-+  src ? null,
-+  srcs ? null,
-+  sourceRoot ? null,
-+  nativeBuildInputs ? [ ],
-+  passthru ? { },
-+  patches ? [ ],
-+  meta ? { },
-+  prePatch ? "",
-+  postPatch ? "",
-+  buildInputs ? [ ],
-+  preUnpack ? null,
-+  unpackPhase ? null,
-+  postUnpack ? null,
-+  # We want parallel builds by default
-+  # TODO: idk if deno even supports something like parallel building
-+  enableParallelBuilding ? false,
-+
-+  # References used:
-+  # pkgs/build-support/rust/build-rust-package/default.nix
-+  # pkgs/build-support/node/build-npm-package/default.nix
-+  # pkgs/build-support/go/module.nix
-+  # 
-+  # Looked at and didnt understand:
-+  # pkgs/development/compilers/nim/build-nim-package.nix
-+
-+  # # Go specific things
-+  # # TODO: Find out if there are any clever ideas here
-+  # # A function to override the goModules derivation
-+  # overrideModAttrs ? (_oldAttrs: { }),
-+  # # path to go.mod and go.sum directory
-+  # modRoot ? "./",
-+  # # vendorHash is the SRI hash of the vendored dependencies
-+  # #
-+  # # if vendorHash is null, then we won't fetch any dependencies and
-+  # # rely on the vendor folder within the source.
-+  # # TODO: We need something like this
-+  # vendorHash ? throw (
-+  #   if args' ? vendorSha256 then
-+  #     "buildGoModule: Expect vendorHash instead of vendorSha256"
-+  #   else
-+  #     "buildGoModule: vendorHash is missing"
-+  # ),
-+  # # Whether to delete the vendor folder supplied with the source.
-+  # # TODO: We could do that too, to allow vendored dependencies
-+  # deleteVendor ? false,
-+  # # Whether to fetch (go mod download) and proxy the vendor directory.
-+  # # This is useful if your code depends on c code and go mod tidy does not
-+  # # include the needed sources to build or if any dependency has case-insensitive
-+  # # conflicts which will produce platform dependant `vendorHash` checksums.
-+  # # TODO: Figure out what this does
-+  # proxyVendor ? false,
-+  # # We want parallel builds by default
-+  # # TODO: idk if deno even supports something like parallel building
-+  # enableParallelBuilding ? true,
-+  # # Do not enable this without good reason
-+  # # IE: programs coupled with the compiler
-+  # allowGoReference ? false,
-+  # CGO_ENABLED ? go.CGO_ENABLED,
-+  # # Not needed with buildGoModule
-+  # # TODO: Figure out what this does
-+  # goPackagePath ? "",
-+  # # TODO: I dont think these apply to us. But maybe something similar for deno flags
-+  # ldflags ? [ ],
-+  # GOFLAGS ? [ ],
-+  # # needed for buildFlags{,Array} warning
-+  # buildFlags ? "",
-+  # buildFlagsArray ? "",
-+
-+  # # Node specific things
-+  # # TODO: Find out if there are any clever ideas here
-+
-+  # # The output hash of the dependencies for this project.
-+  # # Can be calculated in advance with prefetch-npm-deps.
-+  # # TODO: We need something like this
-+  # npmDepsHash ? "",
-+  # # Whether to force the usage of Git dependencies that have install scripts, but not a lockfile.
-+  # # Use with care.
-+  # # TODO: Is this reproducible
-+  # forceGitDeps ? false,
-+  # # Whether to force allow an empty dependency cache.
-+  # # This can be enabled if there are truly no remote dependencies, but generally an empty cache indicates something is wrong.
-+  # # TODO: Figure out if what this does
-+  # forceEmptyCache ? false,
-+  # # Whether to make the cache writable prior to installing dependencies.
-+  # # Don't set this unless npm tries to write to the cache directory, as it can slow down the build.
-+  # # TODO: Probably not the same thing as our build deno dir thing
-+  # makeCacheWritable ? false,
-+  # # The script to run to build the project.
-+  # # TODO: Maybe add support for deno scripts. But I think that is a bad idea
-+  # npmBuildScript ? "build",
-+  # # Flags to pass to all npm commands.
-+  # # TODO: We also need something like this to customize the deno build
-+  # npmFlags ? [ ],
-+  # # Flags to pass to `npm ci`.
-+  # npmInstallFlags ? [ ],
-+  # # Flags to pass to `npm rebuild`.
-+  # npmRebuildFlags ? [ ],
-+  # # Flags to pass to `npm run ${npmBuildScript}`.
-+  # npmBuildFlags ? [ ],
-+  # # Flags to pass to `npm pack`.
-+  # npmPackFlags ? [ ],
-+  # # Flags to pass to `npm prune`.
-+  # npmPruneFlags ? npmInstallFlags,
-+  # # Value for npm `--workspace` flag and directory in which the files to be installed are found.
-+  # # TODO: Does deno even have workspaces?
-+  # npmWorkspace ? null,
-+  # # TODO: Figure out what these hooks do
-+  # # Custom npmConfigHook
-+  # npmConfigHook ? null,
-+  # # Custom npmBuildHook
-+  # npmBuildHook ? null,
-+  # # Custom npmInstallHook
-+  # npmInstallHook ? null,
-+
-+  # # Rust specific things
-+  # # TODO: Find out if there are any clever ideas here
-+
-+  # # TODO: I dont think deno has a way of patching deps. We could however overwrite paths
-+  # cargoPatches ? [ ],
-+  # # TODO: Figure out what loglevel is set here
-+  # logLevel ? "",
-+  # # TODO: Figure out where these hook
-+  # cargoUpdateHook ? "",
-+  # cargoDepsHook ? "",
-+  # # TODO: Does deno have different build types?
-+  # buildType ? "release",
-+  # # TODO: Locking in cargo is done here
-+  # cargoLock ? null,
-+  # # TODO: Figure out what the vendor dir does
-+  # cargoVendorDir ? null,
-+  # # TODO: ???
-+  # checkType ? buildType,
-+  # buildNoDefaultFeatures ? false,
-+  # checkNoDefaultFeatures ? buildNoDefaultFeatures,
-+  # # TODO: Does deno provide a way of configuring features?
-+  # buildFeatures ? [ ],
-+  # checkFeatures ? buildFeatures,
-+  # # TODO: Does deno have a way of running tests? Are rust tests enabled by default?
-+  # useNextest ? false,
-+  # # TODO: What does auditable mean in this context? Is it reproducibility?
-+  # # Enable except on aarch64 pkgsStatic, where we use lld for reasons
-+  # # auditable ?
-+  # #   !cargo-auditable.meta.broken
-+  # #   && !(
-+  # #     stdenv.hostPlatform.isStatic && stdenv.hostPlatform.isAarch64 && !stdenv.hostPlatform.isDarwin
-+  # #   ),
-+  # # TODO: Figure out what this does
-+  # depsExtraArgs ? { },
-+
-+  # # Toggles whether a custom sysroot is created when the target is a .json file.
-+  # # TODO: Figure out what this does
-+  # __internal_dontAddSysroot ? false,
-+
-+  # # Needed to `pushd`/`popd` into a subdir of a tarball if this subdir
-+  # # contains a Cargo.toml, but isn't part of a workspace (which is e.g. the
-+  # # case for `rustfmt`/etc from the `rust-sources).
-+  # # Otherwise, everything from the tarball would've been built/tested.
-+  # # Figure out what this does
-+  # buildAndTestSubdir ? null,
 +  ...
 +}@args:
-+stdenvNoCC.mkDerivation { }
++stdenvNoCC.mkDerivation (
++  finalAttrs:
++  (
++    args
++    // {
++      denoJsonFlag = if denoJson then "-c ${denoJson}" else "";
++      denoLockFlag = if denoLock then "-c ${denoLock}" else "";
++      nativeBuildInputs = [
++        deno
++        jq
++        gnused
++        coreutils
++      ];
++
++      # run the same build as our main derivation to ensure we capture the correct set of dependencies
++      buildPhase = ''
++        ERROR_OCCURRED=false
++
++        export DENO_DIR="$(mktemp -d)"
++        export DENO_NO_UPDATE_CHECK=true
++        export DENO_NO_PACKAGE_JSON=true
++        export DENO_JOBS=1
++
++        if test -z '${script}' ; then
++          echo "error: You need to specify a script. It is probably something like 'main.ts'"
++          echo "fix: Adjust you nix code to pass a main file."
++          exit 1
++        fi
++
++        if ! test -f '${script}' ; then
++          echo "error: The script '${script}' for your application does not exist."
++          echo "fix: Run 'echo \"console.log(\\\"Hello world!\\\")\" > ${script}' to create it."
++          ERROR_OCCURRED=true
++        fi
++
++        if ! test -f "${denoJson}" ; then
++          if test "${denoJson}" = "deno.json" ; then
++            echo "error: There is no deno config file in your project. For now we need every project to have a config file."
++            echo "fix: Run 'deno init' to create it."
++          else
++            echo "error: The deno config file at '${denoJson}' you specified does not exist."
++            echo "fix: Create '${denoJson}'."
++          fi
++          ERROR_OCCURRED=true
++        fi
++
++        LOCKFILE="$((jq -r '.lock' '${denoJson}' || true) | sed -E 's/^(null)?$/deno.lock/')"
++        if test -z "$LOCKFILE" ; then
++          LOCKFILE="deno.lock"
++        fi
++        mkdir node_modules
++        mkdir vendor
++        mkdir deno
++
++        if ! test -f "$LOCKFILE" ; then
++          echo "error: Your lockfile '$LOCKFILE' does not seem to exist."
++          echo "fix: Run 'deno run --reload ${script}' to create it."
++          ERROR_OCCURRED=true
++        fi
++
++        if test "$ERROR_OCCURRED" = "true" ; then
++          exit 1
++        fi
++
++        export LOCKFILE_HASH=$(sha256sum "$LOCKFILE" | cut -d' ' -f1)
++
++        # This fun dance, makes the cache command run twice, because the DENO_DIR is not reproducible otherwise
++        deno cache ${finalAttrs.denoJsonFlag} --lock deno.lock --vendor=true --node-modules-dir=true ${script}
++        rm -rf deno
++        mkdir deno
++        deno cache -c ${denoJson} --lock deno.lock --vendor=true --node-modules-dir=true ${script}
++
++        # These two files are not always reproducible and also not required
++        rm node_modules/.deno/.deno.lock.poll
++        rm node_modules/.deno/.deno.lock
++
++        # This one is different on every build. There is a open PR to fix this
++        # https://github.com/denoland/deno/issues/24479
++        # rm node_modules/.deno/.setup-cache.bin
++
++        # Make the symlinks in node_modules relative
++        for link in $(find node_modules -type l | sort) ; do
++          ln --force --symbolic --no-dereference --relative "$(readlink --canonicalize "$link")" "$link"
++        done
++
++        # Filter the files in DENO_DIR that we actually need
++        OLD_DENO_DIR="$DENO_DIR"
++        export DENO_DIR="$(mktemp -d)"
++        # We do this weird dance with jq to make sure the content of the files is sorted, because by default they are not. 
++        for file in $(find $OLD_DENO_DIR/npm -type f -name 'registry.json' | sed "s|^$OLD_DENO_DIR||g" | sort) ; do
++          target_file="$DENO_DIR/$file"
++          mkdir -p "$(dirname "$target_file")"
++          # There should only be registry.json files here
++          # echo '###############################################################################'
++          echo $file
++          # cat $file
++
++          jq -Sc '.' "$OLD_DENO_DIR/$file" > "$target_file"
++          # jq -S '.versions = ( .versions | with_entries( select(.key == ("5.1.0", "other")) ) )'
++        done
++
++
++        LOCKFILE_HASH_AFTER=$(sha256sum "$LOCKFILE" | cut -d' ' -f1)
++
++        if test "$LOCKFILE_HASH" != "$LOCKFILE_HASH_AFTER" ; then
++          echo "error: Your lockfile changed while running 'deno cache ${script}'. We cant do reproducible builds this way. You probably have unlocked imports somewhere in your code. To fix this run 'deno cache ${script}' and commit the changed lockfile." >&2
++          echo "fix: Run 'deno cache ${script}' and commit the changed lockfile." >&2
++          ERROR_OCCURRED=true
++        fi
++
++        if test -f vendor/manifest.json ; then
++          for import in $(cat vendor/manifest.json | jq -r '.modules | keys[]') ; do
++            warning="$(cat vendor/manifest.json | jq -r '.modules["'"$import"'"].headers["x-deno-warning"]' || true)"
++            echo "error: Import of '$import' produced a warning. This usually means, that your import is not locked. While this does not always affect reproducibility, it significantly increases the chance of weird errors if we allowed this. You don't like weird bugs, do you? For this reason I am now aborting your build and forcing you to fix it." >&2
++            echo "reference: $warning" >&2
++            echo "fix: Add the import to your '"'${denoJson}'"' file and lock it by running 'deno add \"$import\"'" >&2
++            ERROR_OCCURRED=true
++          done
++        fi
++
++        if test "$ERROR_OCCURRED" = "true" ; then
++          exit 1
++        fi
++      '';
++
++      installPhase = ''
++        mkdir -p $out
++
++        # Place vendored https modules in out
++        mv vendor $out
++
++        # Place node_modules in out
++        mv node_modules $out/node_modules
++
++        # Place lockfile hash in out
++        echo "$LOCKFILE_HASH" | cut -d' ' -f1 > $out/lockfile.hash
++
++        # Place the deno version in out
++        echo "${deno.version}" > $out/deno.version
++
++        # Place the denodir in out 
++        mv $DENO_DIR $out/deno_dir
++      '';
++
++      # specify the content hash of this derivations output
++      outputHashMode = "nar";
++    }
++    // (
++      if outputHash != "" then
++        { outputHash = outputHash; }
++      else
++        {
++          outputHash = "";
++          outputHashAlgo = "sha256";
++        }
++    )
++  )
++)

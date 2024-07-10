@@ -1,15 +1,38 @@
-From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad: pin to python 3.11
-Date: Wed, 10 Jul 2024 15:54:08 +0000
-Message-ID: <325726.c2220898191@nixpkgs.nixlore.dev>
-In-Reply-To: <325726@nixpkgs.nixlore.dev>
-References: <325726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocksdb: fix broken darwin build
+Date: Wed, 10 Jul 2024 15:54:12 +0000
+Message-ID: <325615.c2220898331@nixpkgs.nixlore.dev>
+In-Reply-To: <325615@nixpkgs.nixlore.dev>
+References: <325615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325726#issuecomment-2220898191
-X-GitHub-Login: Noodlez1232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325615#issuecomment-2220898331
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also prefer this commit. I'll go ahead and close mine. Great work!
+Result of `nixpkgs-review pr 325615` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  20 packages built:
+
+- blockbook
+- chickenPackages_5.chickenEggs.rocksdb
+- electrs
+- fulcrum
+- matrix-conduit
+- polkadot
+- rocksdb
+- rocksdb.tools
+- rocksdb_6_23
+- rocksdb_6_23.tools
+- rocksdb_7_10
+- rocksdb_7_10.tools
+- rocksdb_8_11
+- rocksdb_8_11.tools
+- rocksdb_8_3
+- rocksdb_8_3.tools
+- solana-cli
+- solana-validator
+- stalwart-mail
+- surrealdb

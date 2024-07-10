@@ -1,23 +1,33 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bruno: fix css issue with patch file
-Date: Wed, 10 Jul 2024 00:14:27 +0000
-Message-ID: <324697.c2219110750@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jul 2024 01:04:47 +0000
+Message-ID: <324697.c2219277345@nixpkgs.nixlore.dev>
 In-Reply-To: <324697@nixpkgs.nixlore.dev>
 References: <324697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324697#issuecomment-2219110750
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324697#issuecomment-2219277345
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It seems like refreshing the branch on my fork was not a good idea, it pulled all changes from master, while there are no conflicts not sure if that would be a good idea.
+The following process should be applicable as far as all the git stuff goes:
 
-What do you mean by "refreshing"? Just pulling your fix-bruno-tabs branch shouldn't create extra merge commits.
+When trying to bring in latest changes:
+`git rebase upstream/master` This assumes that upstream is the remote name for the nixpkgs repo owned by the NixOS org. You can check this by running `git remote -v`. It should print out something similar to mine:
 
-> So I am thinking to start over and create a new branch to make the changes (and remember to not make any refresh of the branch with master), does that sound like a better plan? I just don't want to cause any issues with that might be some mistakes from my limited experience with git.
+```
+origin	git@github.com:kashw2/nixpkgs.git (fetch)
+origin	git@github.com:kashw2/nixpkgs.git (push)
+upstream	git@github.com:NixOS/nixpkgs.git (fetch)
+upstream	git@github.com:NixOS/nixpkgs.git (push)
+```
 
-Yes, creating a new branch, recreating the changes and opening a new PR can work. Make sure to create the branch from master (or nixos-unstable to avoid potential mass rebuilds).
+Following that you should be able to perform a force push to the current branch via `git push origin $(git branch --show-current) --force`.
 
-I think `git checkout fix-bruno-tabs` and `git reset --hard d6c9297e46493e307005ff313c63528994c32cdf` would fix your issue, but as a novice git user I'd go with starting from scratch too.
+This also assumes your local remote is called `origin`.
+
+To fix the current merge commits in this PR. You can use an interactive rebase by running `git rebase -i HEAD~4`. This will provide you an interface with the commits in the branch.
+
+You can either drop the commits you don't want by specifying `drop` instead of `pick` at the start of each commit, or you can squash them into the first commit (which would bring this PR up to date) making sure to remove the extra body of the commit when you do so it reads only: `bruno: fix css with patch file`

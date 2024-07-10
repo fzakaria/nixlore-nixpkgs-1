@@ -1,18 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "cfhammill" <cfhammill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hydrus: 580 -> 581
-Date: Wed, 10 Jul 2024 14:52:05 +0000
-Message-ID: <324686.c2220727686@nixpkgs.nixlore.dev>
-In-Reply-To: <324686@nixpkgs.nixlore.dev>
-References: <324686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.cupy: 13.0->13.2, patch to find libcudart-static
+Date: Wed, 10 Jul 2024 15:34:09 +0000
+Message-ID: <324672.rc1672526825@nixpkgs.nixlore.dev>
+In-Reply-To: <324672.rc1672216673@nixpkgs.nixlore.dev>
+References: <324672@nixpkgs.nixlore.dev> <324672.rc1672216673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324686#issuecomment-2220727686
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324672#discussion_r1672526825
+X-GitHub-Login: cfhammill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/325669
-https://discourse.nixos.org/t/distrusting-upstream-packages-from-mdmintz/48745
+> diff --git a/pkgs/development/python-modules/cupy/default.nix b/pkgs/development/python-modules/cupy/default.nix
 
-edit: resulted in https://github.com/NixOS/nixpkgs/pull/325669/commits/fae12c5929ec2d53fb599e4146f83f741f8eb571
+thanks! That worked, I got vllm to build. Will issue a PR shortly

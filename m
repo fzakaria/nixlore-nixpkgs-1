@@ -1,18 +1,128 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-hglib: 2.6.2 -> 2.6.2-unstable-2024-06-17
-Date: Wed, 10 Jul 2024 01:03:22 +0000
-Message-ID: <325681.c2219273030@nixpkgs.nixlore.dev>
-In-Reply-To: <325681@nixpkgs.nixlore.dev>
-References: <325681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocmPackages.llvm: add setuptools
+Date: Wed, 10 Jul 2024 01:04:18 +0000
+Message-ID: <325909.c2219275862@nixpkgs.nixlore.dev>
+In-Reply-To: <325909@nixpkgs.nixlore.dev>
+References: <325909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325681#issuecomment-2219273030
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325909#issuecomment-2219275862
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me. two packages failing is due to `python3Packages.glean-sdk` failed to build.
-just squash two commits into one
+Le sad.
 
-`python3Packages.python-hglib: 2.6.2 -> 2.6.2-unstable-2024-06-17`
+Result of `nixpkgs-review pr 325909` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  11 packages marked as broken and skipped:
+
+- rocmPackages.llvm.flang
+- rocmPackages.llvm.flang.doc
+- rocmPackages.llvm.flang.info
+- rocmPackages.llvm.flang.man
+- rocmPackages.llvm.libclc
+- rocmPackages.migraphx
+- rocmPackages.mivisionx
+- rocmPackages.mivisionx-cpu
+- rocmPackages.mivisionx-hip
+- rocmPackages.rdc
+- rocmPackages.rdc.doc
+
+  74 packages failed to build:
+
+- blender-hip
+- ollama-rocm
+- rocmPackages.clang-ocl
+- rocmPackages.clr
+- rocmPackages.clr.icd
+- rocmPackages.composable_kernel
+- rocmPackages.half
+- rocmPackages.hip-common
+- rocmPackages.hipblas
+- rocmPackages.hipcc
+- rocmPackages.hipcub
+- rocmPackages.hipfft
+- rocmPackages.hipfort
+- rocmPackages.hipify
+- rocmPackages.hiprand
+- rocmPackages.hipsolver
+- rocmPackages.hipsparse
+- rocmPackages.hsa-amd-aqlprofile-bin
+- rocmPackages.llvm.clang
+- rocmPackages.llvm.clang-tools-extra
+- rocmPackages.llvm.clang-tools-extra.doc
+- rocmPackages.llvm.clang-tools-extra.info
+- rocmPackages.llvm.clang-tools-extra.man
+- rocmPackages.llvm.libcxx
+- rocmPackages.llvm.libcxx.doc
+- rocmPackages.llvm.lldb
+- rocmPackages.llvm.lldb.doc
+- rocmPackages.llvm.lldb.info
+- rocmPackages.llvm.lldb.man
+- rocmPackages.llvm.mlir
+- rocmPackages.llvm.openmp
+- rocmPackages.llvm.openmp.doc
+- rocmPackages.llvm.openmp.info
+- rocmPackages.llvm.openmp.man
+- rocmPackages.llvm.polly
+- rocmPackages.llvm.polly.doc
+- rocmPackages.llvm.polly.info
+- rocmPackages.llvm.polly.man
+- rocmPackages.llvm.pstl
+- rocmPackages.llvm.rocmClangStdenv
+- rocmPackages.miopen
+- rocmPackages.rccl
+- rocmPackages.rocalution
+- rocmPackages.rocblas
+- rocmPackages.rocdbgapi
+- rocmPackages.rocdbgapi.doc
+- rocmPackages.rocfft
+- rocmPackages.rocgdb
+- rocmPackages.rocm-cmake
+- rocmPackages.rocm-comgr
+- rocmPackages.rocm-core
+- rocmPackages.rocm-device-libs
+- rocmPackages.rocm-runtime
+- rocmPackages.rocm-smi
+- rocmPackages.rocm-thunk
+- rocmPackages.rocminfo
+- rocmPackages.rocmlir
+- rocmPackages.rocmlir-rock
+- rocmPackages.rocmlir.external
+- rocmPackages.rocprim
+- rocmPackages.rocprofiler
+- rocmPackages.rocr-debug-agent
+- rocmPackages.rocrand
+- rocmPackages.rocsolver
+- rocmPackages.rocsparse
+- rocmPackages.rocthrust
+- rocmPackages.roctracer
+- rocmPackages.rocwmma
+- rocmPackages.rpp (rocmPackages.rpp-hip)
+- rocmPackages.rpp-cpu
+- rocmPackages.rpp-opencl
+- rocmPackages.tensile
+- rocmPackages.tensile.dist
+- zluda
+
+  17 packages built:
+
+- rocmPackages.llvm.bintools
+- rocmPackages.llvm.clang-unwrapped
+- rocmPackages.llvm.clang-unwrapped.doc
+- rocmPackages.llvm.clang-unwrapped.info
+- rocmPackages.llvm.clang-unwrapped.man
+- rocmPackages.llvm.compiler-rt
+- rocmPackages.llvm.libc
+- rocmPackages.llvm.libc.doc
+- rocmPackages.llvm.libcxxabi
+- rocmPackages.llvm.libunwind
+- rocmPackages.llvm.libunwind.doc
+- rocmPackages.llvm.lld
+- rocmPackages.llvm.lld.doc
+- rocmPackages.llvm.llvm
+- rocmPackages.llvm.llvm.doc
+- rocmPackages.llvm.llvm.info
+- rocmPackages.llvm.llvm.man

@@ -1,65 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.homeconnect: 0.7.4 -> 0.8.0
-Date: Wed, 10 Jul 2024 21:53:46 +0000
-Message-ID: <326200.patch.953ace525dfd@nixpkgs.nixlore.dev>
-In-Reply-To: <326200@nixpkgs.nixlore.dev>
-References: <326200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dendropy: 4.5.1 -> 5.0.2
+Date: Wed, 10 Jul 2024 21:56:14 +0000
+Message-ID: <326199.rc1673097686@nixpkgs.nixlore.dev>
+In-Reply-To: <326199.patch.0c288176f849@nixpkgs.nixlore.dev>
+References: <326199@nixpkgs.nixlore.dev> <326199.patch.0c288176f849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326200/commits/953ace525dfdbb9a9349defb49626b654d4e257e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326199#discussion_r1673097686
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/DavidMStraub/homeconnect/releases/tag/v0.8.0
----
- .../python-modules/homeconnect/default.nix         | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/development/python-modules/dendropy/default.nix b/pkgs/development/python-modules/dendropy/default.nix
+> @@ -4,42 +4,39 @@
+> [...]
+>    pname = "dendropy";
+> -  version = "4.5.1";
+> -  format = "setuptools";
+> +  version = "5.0.1";
+>  
+> -  disabled = pythonOlder "3.7";
+> +  pyproject = true;
+> +  build-system = [ setuptools ];
 
-diff --git a/pkgs/development/python-modules/homeconnect/default.nix b/pkgs/development/python-modules/homeconnect/default.nix
-index aa2629ff2d80..ad1ce2a29102 100644
---- a/pkgs/development/python-modules/homeconnect/default.nix
-+++ b/pkgs/development/python-modules/homeconnect/default.nix
-@@ -6,27 +6,25 @@
-   requests-oauthlib,
-   pythonOlder,
-   setuptools,
--  six,
- }:
- 
- buildPythonPackage rec {
-   pname = "homeconnect";
--  version = "0.7.4";
--  format = "pyproject";
-+  version = "0.8.0";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-lkal6Dy4cRRZ893I3/jyQ3+sDZMrHN0UMGff0ab4pvk=";
-+    hash = "sha256-W475a+TlGiKRR1EDYiFVmApmQfmft85iBQLRnbEmcuA=";
-   };
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     requests
-     requests-oauthlib
--    six
-   ];
- 
-   # Project has no tests
-@@ -38,7 +36,7 @@ buildPythonPackage rec {
-     description = "Python client for the BSH Home Connect REST API";
-     homepage = "https://github.com/DavidMStraub/homeconnect";
-     changelog = "https://github.com/DavidMStraub/homeconnect/releases/tag/v${version}";
--    license = with licenses; [ mit ];
-+    license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-   };
- }
+This is preferred over the old `format = "setuptools";`-type builder

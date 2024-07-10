@@ -1,15 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] python312Packages.nose: fix build
-Date: Wed, 10 Jul 2024 22:07:05 +0000
-Message-ID: <325968.c2221609843@nixpkgs.nixlore.dev>
-In-Reply-To: <325968@nixpkgs.nixlore.dev>
-References: <325968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs/installShellFiles: document how to not break cross-compilation
+Date: Wed, 10 Jul 2024 22:08:16 +0000
+Message-ID: <326016.rc1673107127@nixpkgs.nixlore.dev>
+In-Reply-To: <326016.rc1671696821@nixpkgs.nixlore.dev>
+References: <326016@nixpkgs.nixlore.dev> <326016.rc1671696821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325968#issuecomment-2221609843
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326016#discussion_r1673107127
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess we can use the time it’ll take this to get through staging to hunt down unnecessary uses of `nose` throughout the tree.
+> diff --git a/doc/hooks/installShellFiles.section.md b/doc/hooks/installShellFiles.section.md
+> @@ -17,11 +17,38 @@ The `installShellCompletion` function takes one or more paths to shell completio
+> [...]
+>      installShellCompletion --cmd foobar \
+>        --bash <($out/bin/foobar --bash-completion) \
+>        --fish <($out/bin/foobar --fish-completion) \
+>        --zsh <($out/bin/foobar --zsh-completion)
+>    '';
+>  }
+>  ```
+> +
+
+I cannot quite follow the reasoning in this thread though. Qemu is not that bad to have in your build closure. It should be already compiled anyway. But I think it's harder to test, so I personally prefer if contributor at least remove this completion for cross compilation.

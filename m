@@ -1,21 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pgadmin: fix build
-Date: Wed, 10 Jul 2024 12:59:31 +0000
-Message-ID: <326096.c2220450086@nixpkgs.nixlore.dev>
-In-Reply-To: <326096@nixpkgs.nixlore.dev>
-References: <326096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basedpyright: 1.13.2 -> 1.13.3
+Date: Wed, 10 Jul 2024 12:59:33 +0000
+Message-ID: <326117.c2220450128@nixpkgs.nixlore.dev>
+In-Reply-To: <326117@nixpkgs.nixlore.dev>
+References: <326117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326096#issuecomment-2220450086
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326117#issuecomment-2220450128
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please see #325181 (already fixed there)
+Result of `nixpkgs-review pr 326117` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-As the changes aren't exactly equal.
+  1 package built:
 
-gador, can you integrate dotlambda changes, and add him as co-author (for those changes)?
-
-dotlambda, is that good for you? [On yes, please review gador PR once he is done.]
+- basedpyright

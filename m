@@ -1,17 +1,21 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: transmission
-Date: Wed, 10 Jul 2024 16:15:23 +0000
-Message-ID: <326140.c2220945467@nixpkgs.nixlore.dev>
-In-Reply-To: <326140@nixpkgs.nixlore.dev>
-References: <326140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] river: 0.3.3 -> 0.3.4
+Date: Wed, 10 Jul 2024 16:15:24 +0000
+Message-ID: <326113.c2220945498@nixpkgs.nixlore.dev>
+In-Reply-To: <326113@nixpkgs.nixlore.dev>
+References: <326113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326140#issuecomment-2220945467
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326113#issuecomment-2220945498
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't repro on `master` (0bd7ea1ab5f3bf35acf37f4c82d812aed86746d5) or `nixos-unstable` (655a58a72a6601292512670343087c2d75d859c1)
+Result of `nixpkgs-review pr 326113` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Also the log doesn't have an error, so it couldn't be diagnosed anyway
+  3 packages built:
+
+- river
+- river.man
+- rivercarro

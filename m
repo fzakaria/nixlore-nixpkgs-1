@@ -1,17 +1,17 @@
-From: "Hezaki" <Hezaki@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ananicy-cpp: fix failing build
-Date: Wed, 10 Jul 2024 20:00:07 +0000
-Message-ID: <326166.r2170116968@nixpkgs.nixlore.dev>
-In-Reply-To: <326166@nixpkgs.nixlore.dev>
-References: <326166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] Fix `nix flake show --all-systems` from failing
+Date: Wed, 10 Jul 2024 20:02:11 +0000
+Message-ID: <326161.r2170122945@nixpkgs.nixlore.dev>
+In-Reply-To: <326161@nixpkgs.nixlore.dev>
+References: <326161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326166#pullrequestreview-2170116968
-X-GitHub-Login: Hezaki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326161#pullrequestreview-2170122945
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Hezaki <Hezaki@users.noreply.github.com>
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>

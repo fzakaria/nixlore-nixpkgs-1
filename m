@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtg: don't use nose
-Date: Wed, 10 Jul 2024 19:07:23 +0000
-Message-ID: <326164.c2221237320@nixpkgs.nixlore.dev>
-In-Reply-To: <326164@nixpkgs.nixlore.dev>
-References: <326164@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] coredns: 1.11.1 -> 1.11.3
+Date: Wed, 10 Jul 2024 19:07:28 +0000
+Message-ID: <326165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326164#issuecomment-2221237320
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326165
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Bot-based backport to `release-24.05`, triggered by a label in #325373.
 
-https://discourse.nixos.org/t/error-nose-1-3-7-not-supported-for-interpreter-python3-12/48703/22
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326165
+base-commit: 27659202e4c9cdf6cd54b4b5143e4d69d1f7c63d

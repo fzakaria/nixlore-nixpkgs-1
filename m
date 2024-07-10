@@ -1,51 +1,47 @@
-From: "Colin Putney" <colin.putney@vannevarlabs.com>
+From: "jakuzure" <jakuzure@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Unwrap python scripts when building an environment
-Date: Wed, 10 Jul 2024 10:42:54 +0000
-Message-ID: <326094.patch.74fd490acc8d@nixpkgs.nixlore.dev>
-In-Reply-To: <326094@nixpkgs.nixlore.dev>
-References: <326094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glasskube: 0.11.0 -> 0.13.0
+Date: Wed, 10 Jul 2024 10:46:39 +0000
+Message-ID: <326095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326094/commits/74fd490acc8d557d5bf209a38eda7974999c171e
-X-GitHub-Login: mcdonc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326095
+X-GitHub-Login: jakuzure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When building a python environment's bin directory, we now detect
-wrapped python scripts from installed packages, and generate unwrapped
-copies with the environment's python executable as the interpreter.
+## Description of changes
 
-(cherry picked from commit 96118850f323f41c163f1f5a8231128879fb2f2e)
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/interpreters/python/wrapper.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/python/wrapper.nix b/pkgs/development/interpreters/python/wrapper.nix
-index f5f9b03e0fd3..aa568a01b1b0 100644
---- a/pkgs/development/interpreters/python/wrapper.nix
-+++ b/pkgs/development/interpreters/python/wrapper.nix
-@@ -35,6 +35,8 @@ let
-       fi
-       mkdir -p "$out/bin"
- 
-+      rm -f $out/bin/.*-wrapped
-+
-       for path in ${lib.concatStringsSep " " paths}; do
-         if [ -d "$path/bin" ]; then
-           cd "$path/bin"
-@@ -42,7 +44,13 @@ let
-             if [ -f "$prg" ]; then
-               rm -f "$out/bin/$prg"
-               if [ -x "$prg" ]; then
--                makeWrapper "$path/bin/$prg" "$out/bin/$prg" --set NIX_PYTHONPREFIX "$out" --set NIX_PYTHONEXECUTABLE ${pythonExecutable} --set NIX_PYTHONPATH ${pythonPath} ${lib.optionalString (!permitUserSite) ''--set PYTHONNOUSERSITE "true"''} ${lib.concatStringsSep " " makeWrapperArgs}
-+                if [ -f ".$prg-wrapped" ]; then
-+                  echo "#!${pythonExecutable}" > "$out/bin/$prg"
-+                  sed -e '1d' -e '3d' ".$prg-wrapped" >> "$out/bin/$prg"
-+                  chmod +x "$out/bin/$prg"
-+                else
-+                  makeWrapper "$path/bin/$prg" "$out/bin/$prg" --inherit-argv0 --resolve-argv0 ${lib.optionalString (!permitUserSite) ''--set PYTHONNOUSERSITE "true"''} ${lib.concatStringsSep " " makeWrapperArgs}
-+                fi
-               fi
-             fi
-           done
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326095
+base-commit: 573159d9814d0b91d132743ab887251aa714a93a

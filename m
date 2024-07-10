@@ -1,49 +1,49 @@
-From: "spitulax" <spitulax@users.noreply.github.com>
+From: "Bintang Adiputra Pratama" <bintangadiputra@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ols: include `odinfmt` in derivation
-Date: Wed, 10 Jul 2024 06:23:02 +0000
-Message-ID: <326036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ols: include `odinfmt` in derivation
+Date: Wed, 10 Jul 2024 06:23:03 +0000
+Message-ID: <326036.patch.29577a69a157@nixpkgs.nixlore.dev>
+In-Reply-To: <326036@nixpkgs.nixlore.dev>
+References: <326036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326036/commits/29577a69a157fb2bffce57c07e27f5e72d733ece
 X-GitHub-Login: spitulax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`odinfmt` is a part of [`ols`](https://github.com/DanielGavin/ols) but it was not included in the `ols` derivation.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ol/ols/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326036
-base-commit: 11dbf85aad9fa3aefd4857a18143659fed03d5cb
+diff --git a/pkgs/by-name/ol/ols/package.nix b/pkgs/by-name/ol/ols/package.nix
+index e4782d6b3bcf..d5830f962e0e 100644
+--- a/pkgs/by-name/ol/ols/package.nix
++++ b/pkgs/by-name/ol/ols/package.nix
+@@ -19,7 +19,7 @@ stdenv.mkDerivation {
+   };
+ 
+   postPatch = ''
+-    patchShebangs build.sh
++    patchShebangs build.sh odinfmt.sh
+   '';
+ 
+   nativeBuildInputs = [ makeBinaryWrapper ];
+@@ -29,7 +29,7 @@ stdenv.mkDerivation {
+   buildPhase = ''
+     runHook preBuild
+ 
+-    ./build.sh
++    ./build.sh && ./odinfmt.sh
+ 
+     runHook postBuild
+   '';
+@@ -37,7 +37,7 @@ stdenv.mkDerivation {
+   installPhase = ''
+     runHook preInstall
+ 
+-    install -Dm755 ols -t $out/bin/
++    install -Dm755 ols odinfmt -t $out/bin/
+     wrapProgram $out/bin/ols --set-default ODIN_ROOT ${odin}/share
+ 
+     runHook postInstall

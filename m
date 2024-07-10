@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.zha: 0.0.15 -> 0.0.16
-Date: Wed, 10 Jul 2024 22:20:36 +0000
-Message-ID: <325002.c2221624982@nixpkgs.nixlore.dev>
-In-Reply-To: <325002@nixpkgs.nixlore.dev>
-References: <325002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwdata: 0.383 -> 0.384
+Date: Wed, 10 Jul 2024 22:46:13 +0000
+Message-ID: <324975.merged.1720651573@nixpkgs.nixlore.dev>
+In-Reply-To: <324975@nixpkgs.nixlore.dev>
+References: <324975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325002#issuecomment-2221624982
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324975
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325002` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python312Packages.zha
-- python312Packages.zha.dist
+Merged into staging as f5e6cf0e6eac08d25365d7be503224e2491f6d62.

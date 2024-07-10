@@ -1,122 +1,51 @@
-From: "Sebastian Sellmeier" <mail@sebastian-sellmeier.de>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] protonmail-desktop: nixfmt (rfc-style)
-Date: Wed, 10 Jul 2024 17:26:20 +0000
-Message-ID: <326152.patch.dffdc50d9926@nixpkgs.nixlore.dev>
-In-Reply-To: <326152@nixpkgs.nixlore.dev>
-References: <326152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixVersions.nix_{2_19,2_20,2_21,2_22}: update
+Date: Wed, 10 Jul 2024 17:32:31 +0000
+Message-ID: <326153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326152/commits/dffdc50d992686f5cd5f43498f9cef30d8cf691f
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326153
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../by-name/pr/protonmail-desktop/package.nix | 70 +++++++++++--------
- 1 file changed, 39 insertions(+), 31 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/pr/protonmail-desktop/package.nix b/pkgs/by-name/pr/protonmail-desktop/package.nix
-index 590abd423381..815b0dc8fe8e 100644
---- a/pkgs/by-name/pr/protonmail-desktop/package.nix
-+++ b/pkgs/by-name/pr/protonmail-desktop/package.nix
-@@ -17,21 +17,25 @@ let
-     x86_64-linux = "sha256-En5vkTHYtwN6GMgbtyhzsPqknOPRO9KlTqZfbBFaIFQ=";
-   };
- 
--in stdenv.mkDerivation rec {
-+in
-+stdenv.mkDerivation rec {
-   pname = "protonmail-desktop";
-   # Upstream info: "v"-prefix got dropped
-   version = "1.0.5";
- 
-   src = fetchurl {
--    url = if stdenv.isDarwin then
--      "https://github.com/ProtonMail/inbox-desktop/releases/download/${version}/Proton.Mail-darwin-universal-${version}.zip"
--    else
--      "https://github.com/ProtonMail/inbox-desktop/releases/download/${version}/proton-mail_${version}_amd64.deb";
--    sha256 = {
--      x86_64-linux = srcHashes.x86_64-linux;
--      x86_64-darwin = srcHashes.universal-darwin;
--      aarch64-darwin = srcHashes.universal-darwin;
--    }.${stdenv.hostPlatform.system} or (throw "unsupported system ${stdenv.hostPlatform.system}");
-+    url =
-+      if stdenv.isDarwin then
-+        "https://github.com/ProtonMail/inbox-desktop/releases/download/${version}/Proton.Mail-darwin-universal-${version}.zip"
-+      else
-+        "https://github.com/ProtonMail/inbox-desktop/releases/download/${version}/proton-mail_${version}_amd64.deb";
-+    sha256 =
-+      {
-+        x86_64-linux = srcHashes.x86_64-linux;
-+        x86_64-darwin = srcHashes.universal-darwin;
-+        aarch64-darwin = srcHashes.universal-darwin;
-+      }
-+      .${stdenv.hostPlatform.system} or (throw "unsupported system ${stdenv.hostPlatform.system}");
-   };
- 
-   sourceRoot = lib.optionalString stdenv.isDarwin ".";
-@@ -41,30 +45,30 @@ in stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [
-     makeWrapper
--  ]
--  ++ lib.optional stdenv.isLinux dpkg
--  ++ lib.optional stdenv.isDarwin unzip;
-+  ] ++ lib.optional stdenv.isLinux dpkg ++ lib.optional stdenv.isDarwin unzip;
- 
--  installPhase = let
--    darwin = ''
--      mkdir -p $out/{Applications,bin}
--      cp -r "Proton Mail.app" $out/Applications/
--      makeWrapper $out/Applications/"Proton Mail.app"/Contents/MacOS/Proton\ Mail $out/bin/protonmail-desktop
--    '';
--    linux = ''
--      runHook preInstall
--      mkdir -p $out
--      cp -r usr/share/ $out/
--      cp -r usr/lib/proton-mail/resources/app.asar $out/share/
--    '';
-+  installPhase =
-+    let
-+      darwin = ''
-+        mkdir -p $out/{Applications,bin}
-+        cp -r "Proton Mail.app" $out/Applications/
-+        makeWrapper $out/Applications/"Proton Mail.app"/Contents/MacOS/Proton\ Mail $out/bin/protonmail-desktop
-+      '';
-+      linux = ''
-+        runHook preInstall
-+        mkdir -p $out
-+        cp -r usr/share/ $out/
-+        cp -r usr/lib/proton-mail/resources/app.asar $out/share/
-+      '';
- 
--  in ''
--    runHook preInstall
-+    in
-+    ''
-+      runHook preInstall
- 
--    ${if stdenv.isDarwin then darwin else linux}
-+      ${if stdenv.isDarwin then darwin else linux}
- 
--    runHook postInstall
--  '';
-+      runHook postInstall
-+    '';
- 
-   preFixup = lib.optionalString stdenv.isLinux ''
-     makeWrapper ${lib.getExe electron} $out/bin/${mainProgram} \
-@@ -86,7 +90,11 @@ in stdenv.mkDerivation rec {
-       sebtm
-       matteopacini
-     ];
--    platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" ];
-+    platforms = [
-+      "x86_64-linux"
-+      "x86_64-darwin"
-+      "aarch64-darwin"
-+    ];
-     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-     inherit mainProgram;
-   };
+These incorporate the fix for the Darwin sandbox. Updates performed with `nix-update`.
+
+See also: https://github.com/NixOS/nixpkgs/pull/325929, https://github.com/NixOS/nixpkgs/pull/324958
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326153
+base-commit: 447ca95585284f1c5f088c1a8086aa565896519a

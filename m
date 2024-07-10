@@ -1,37 +1,30 @@
-From: "cowlingjosh" <cowlingjosh@users.noreply.github.com>
+From: "rcmlz" <rcmlz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_turbo_1.13.2_=E2=86=92_2.0.6?=
-Date: Wed, 10 Jul 2024 16:34:22 +0000
-Message-ID: <326146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filius: init at 2.6.1
+Date: Wed, 10 Jul 2024 16:34:40 +0000
+Message-ID: <326102.c2220981880@nixpkgs.nixlore.dev>
+In-Reply-To: <326102@nixpkgs.nixlore.dev>
+References: <326102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326146
-X-GitHub-Login: cowlingjosh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326102#issuecomment-2220981880
+X-GitHub-Login: rcmlz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: turbo
-- Latest released version:
-2.0.6
-- Current version on the unstable channel: 1.13.2
-- Current version on the stable/release channel: 1.13.2
+> i think we don't need
+> 
+>     * `/java/Filius.exe`
+> 
+>     * `/java/Filius.command`
+> 
+>     * `/java/filius.sh`
+> 
+>     * `/java/Readme.md`
+> 
+>     * `/java/Einfuehrung_Filius.*`
+> 
+>     * `/java/Introduction_Filius.*`
+>       …in the output unless these are used within the program. Not sure about the license files.
 
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@dlip 
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/326146
+Do you think that saving 5MB of disk space is worth the effort to cherry pick files from the .zip archive? In case folder names change, that has to be maintained. The current approach of "putting everything into $out/share/java/" is less sensitive to changes by upstream.

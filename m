@@ -1,15 +1,16 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yosys: 0.42 -> 0.43
-Date: Wed, 10 Jul 2024 08:59:44 +0000
-Message-ID: <326018.c2219949825@nixpkgs.nixlore.dev>
-In-Reply-To: <326018@nixpkgs.nixlore.dev>
-References: <326018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6packages.qtwayland: pull pending upstream fix for popup parents
+Date: Wed, 10 Jul 2024 09:07:01 +0000
+Message-ID: <325794.c2219964525@nixpkgs.nixlore.dev>
+In-Reply-To: <325794@nixpkgs.nixlore.dev>
+References: <325794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326018#issuecomment-2219949825
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325794#issuecomment-2219964525
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A patch needs to be updated, otherwise it fails to compile on macOS. This is done in #326061.
+Successfully created backport PR for `release-24.05`:
+- #326065

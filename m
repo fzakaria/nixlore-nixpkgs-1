@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] humioctl: 0.34.1 -> 0.35.0
-Date: Wed, 10 Jul 2024 20:47:07 +0000
-Message-ID: <325995.merged.1720644427@nixpkgs.nixlore.dev>
-In-Reply-To: <325995@nixpkgs.nixlore.dev>
-References: <325995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-shell: 1.9.3 -> 1.9.4
+Date: Wed, 10 Jul 2024 20:47:25 +0000
+Message-ID: <325689.merged.1720644445@nixpkgs.nixlore.dev>
+In-Reply-To: <325689@nixpkgs.nixlore.dev>
+References: <325689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325995
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325689
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05aaa894e49a11bc94a310c965d6ae63c3e522b9.
+Merged into master as fc616c018bcf2d3ca8d22aa243f733534e68a22c.

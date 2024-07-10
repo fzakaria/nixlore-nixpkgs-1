@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-extensions-cli: 0.10.1 -> 0.10.2
-Date: Wed, 10 Jul 2024 22:56:51 +0000
-Message-ID: <325203.merged.1720652211@nixpkgs.nixlore.dev>
-In-Reply-To: <325203@nixpkgs.nixlore.dev>
-References: <325203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdk-sdk: 0.27.0 -> 0.29.0
+Date: Wed, 10 Jul 2024 22:57:29 +0000
+Message-ID: <325174.merged.1720652249@nixpkgs.nixlore.dev>
+In-Reply-To: <325174@nixpkgs.nixlore.dev>
+References: <325174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325174
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b50e7a07d16611c0a6c1b841c67b0958a1623fc1.
+Merged into master as 4ebf9a77f32a8ceea410a18cf594496f3d59b5a2.

@@ -1,22 +1,16 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "andreacoradi" <andreacoradi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.pony: fix python3.12 compat, fix flask-mailman, fix flask-security-too
-Date: Wed, 10 Jul 2024 21:55:46 +0000
-Message-ID: <325181.c2221596415@nixpkgs.nixlore.dev>
-In-Reply-To: <325181@nixpkgs.nixlore.dev>
-References: <325181@nixpkgs.nixlore.dev>
+Subject: Re: Jellyseerr 1.9.2 crashes complaining about uv_os_homedir
+Date: Wed, 10 Jul 2024 21:59:19 +0000
+Message-ID: <325343.c2221600380@nixpkgs.nixlore.dev>
+In-Reply-To: <325343@nixpkgs.nixlore.dev>
+References: <325343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325181#issuecomment-2221596415
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325343#issuecomment-2221600380
+X-GitHub-Login: andreacoradi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > python = python3Packages.python.withPackages (p: [ p.setuptools ]);
-> > 
-> > 
-> > Cool. But doesn't tribler use a special `libtorrent-rasterbar-1_2_x` version?
-> 
-> Yeah. I can mark it broken if you don't want.
-
-Done
+I updated to the latest nixos-unstable, and now I don't see this problem anymore.
+I am not sure what happened, but I think we can close this one. Sorry for bothering

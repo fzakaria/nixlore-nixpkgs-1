@@ -1,24 +1,53 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnet: 8.0.6 -> 8.0.7
-Date: Wed, 10 Jul 2024 14:16:04 +0000
-Message-ID: <326100.rc1672366198@nixpkgs.nixlore.dev>
-In-Reply-To: <326100.rc1672284266@nixpkgs.nixlore.dev>
-References: <326100@nixpkgs.nixlore.dev> <326100.rc1672284266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skypeforlinux, spotify: remove snap.yaml file
+Date: Wed, 10 Jul 2024 14:18:53 +0000
+Message-ID: <326128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326100#discussion_r1672366198
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326128
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/fsautocomplete/default.nix b/pkgs/development/tools/fsautocomplete/default.nix
-> @@ -20,8 +27,8 @@ buildDotnetModule rec {
->        --replace TargetFrameworks TargetFramework \
->    '';
->  
-> -  dotnet-sdk = with dotnetCorePackages; combinePackages [ sdk_6_0 sdk_7_0 sdk_8_0_2xx ];
-> -  dotnet-runtime = dotnetCorePackages.sdk_8_0_2xx;
-> +  dotnet-sdk = with dotnetCorePackages; combinePackages [ sdk_6_0 sdk_7_0 sdk_8_0_3xx ];
+## Description of changes
 
-alright, changed back to `sdk_8_0` now and builds fine. the patch is also required on 1xx anyway, so it doesn't really matter either way.
+Using home-manager it's impossible to install these two packages because there is a conflict when setting up the path since both packages will provide a `snap.yaml` file at the same location.
+```
+home-manager-path> error: collision between `/nix/store/x42s25yqd19z1qlx3b95znszi7ldr0w4-spotify-1.2.37.701.ge66eb7bc/snap.yaml' and `/nix/store/g49q40sbd00y1hpbrz29hqqdgzy13kdd-skypeforlinux-8.119.0.201/snap.yaml'
+```
+For a nixos user this file is useless as far as I can tell, and other snap-based packages that I have checked don't seem to include it either.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326128
+base-commit: 6c4182b0c23e96f6f2f1051edce0c51a34040346

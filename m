@@ -1,27 +1,25 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python312Packages.pip-chill: init at 1.0.3
-Date: Wed, 10 Jul 2024 20:42:44 +0000
-Message-ID: <325625.rc1672959153@nixpkgs.nixlore.dev>
-In-Reply-To: <325625.rc1672897991@nixpkgs.nixlore.dev>
-References: <325625@nixpkgs.nixlore.dev> <325625.rc1672897991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix: Install git if flake support is enabled
+Date: Wed, 10 Jul 2024 20:44:46 +0000
+Message-ID: <326020.rc1672962551@nixpkgs.nixlore.dev>
+In-Reply-To: <326020.rc1672727841@nixpkgs.nixlore.dev>
+References: <326020@nixpkgs.nixlore.dev> <326020.rc1672727841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325625#discussion_r1672959153
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326020#discussion_r1672962551
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pip-chill/default.nix b/pkgs/development/python-modules/pip-chill/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  ];
+> diff --git a/nixos/modules/config/nix.nix b/nixos/modules/config/nix.nix
+> @@ -386,5 +387,12 @@ in
+>          )
+>        );
+>      };
 > +
-> +  pythonImportsCheck = [ "pip_chill" ];
-> +
-> +  preCheck = ''
-> +    substituteInPlace tests/test_pip_chill.py \
-> +      --replace-fail "pip_chill/cli.py" "${placeholder "out"}/bin/pip-chill"
-> +  '';
+> +    # Enable git if flake support is enabled
+> +    programs.git = mkIf (builtins.match ".*flakes.*" cfg.extraOptions != null) ({
+> +      enable = mkOverride 1400 true; # mkOptionDefault is 1500, mkDefault is 1000
 
-Yeah, I didn't thought of this
+It is indeed because of the closure size difference

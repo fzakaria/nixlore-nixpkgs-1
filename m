@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.11] segger-jlink: init at 794a, nrfconnect: init at 4.3.0, nrf-command-line-tools: init at 10.23.2
-Date: Sun, 30 Jun 2024 20:40:57 +0000
-Message-ID: <286801.closed.1719780057@nixpkgs.nixlore.dev>
-In-Reply-To: <286801@nixpkgs.nixlore.dev>
-References: <286801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mpvc: 1.3 -> 1.4-unstable-2024-07-09
+Date: Wed, 10 Jul 2024 14:31:33 +0000
+Message-ID: <286590.c2220677725@nixpkgs.nixlore.dev>
+In-Reply-To: <286590@nixpkgs.nixlore.dev>
+References: <286590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286801
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286590#issuecomment-2220677725
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+please rebase on master

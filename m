@@ -1,30 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.pony: fix python3.12 compat, fix flask-mailman, fix flask-security-too
-Date: Wed, 10 Jul 2024 13:58:14 +0000
-Message-ID: <325181.rc1672325089@nixpkgs.nixlore.dev>
-In-Reply-To: <325181.patch.917a44a660da@nixpkgs.nixlore.dev>
-References: <325181@nixpkgs.nixlore.dev> <325181.patch.917a44a660da@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages.lldb: combine `out` and `lib` outputs on Darwin
+Date: Wed, 10 Jul 2024 13:59:38 +0000
+Message-ID: <325525.merged.1720619978@nixpkgs.nixlore.dev>
+In-Reply-To: <325525@nixpkgs.nixlore.dev>
+References: <325525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325181#discussion_r1672325089
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325525
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pony/default.nix b/pkgs/development/python-modules/pony/default.nix
-> @@ -4,23 +4,31 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "ponyorm";
->      repo = "pony";
->      rev = "refs/tags/v${version}";
->      hash = "sha256-wBqw+YHKlxYplgsYL1pbkusHyPfCaVPcH/Yku6WDYbE=";
->    };
-> +  patches = [
-
-```suggestion
-
-  patches = [
-```
+Merged into master as 94e2edea560ba06657354bd9d417912a180b6120.

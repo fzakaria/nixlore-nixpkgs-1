@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocksdb: fix broken darwin build
-Date: Wed, 10 Jul 2024 13:46:26 +0000
-Message-ID: <325615.c2220553647@nixpkgs.nixlore.dev>
-In-Reply-To: <325615@nixpkgs.nixlore.dev>
-References: <325615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pollymc-unwrapped: init at 8.0
+Date: Wed, 10 Jul 2024 13:53:57 +0000
+Message-ID: <325889.c2220570763@nixpkgs.nixlore.dev>
+In-Reply-To: <325889@nixpkgs.nixlore.dev>
+References: <325889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325615#issuecomment-2220553647
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325889#issuecomment-2220570763
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-File was introduced in https://github.com/facebook/rocksdb/blob/v6.29.3/cmake/modules/Finduring.cmake
+All the EULA/licensing concerns aside, as @getchoo already mentioned multiple times, this is unmaintained software and as such should not be packaged if there are maintained alternatives.

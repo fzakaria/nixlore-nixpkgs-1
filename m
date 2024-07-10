@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sendme: 0.10.0 -> 0.11.0
-Date: Wed, 10 Jul 2024 20:56:43 +0000
-Message-ID: <326013.merged.1720645003@nixpkgs.nixlore.dev>
-In-Reply-To: <326013@nixpkgs.nixlore.dev>
-References: <326013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-zigbuild: 0.19.0 -> 0.19.1
+Date: Wed, 10 Jul 2024 20:57:24 +0000
+Message-ID: <326010.r2170297634@nixpkgs.nixlore.dev>
+In-Reply-To: <326010@nixpkgs.nixlore.dev>
+References: <326010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326010#pullrequestreview-2170297634
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e427e5edcb8b5da6e019a198c9219926a3c2f750.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

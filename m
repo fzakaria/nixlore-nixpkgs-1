@@ -1,27 +1,26 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "Darwhe" <Darwhe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-web: init at 0.9.5
-Date: Wed, 10 Jul 2024 07:35:10 +0000
-Message-ID: <325824.rc1671775331@nixpkgs.nixlore.dev>
-In-Reply-To: <325824.rc1671711824@nixpkgs.nixlore.dev>
-References: <325824@nixpkgs.nixlore.dev> <325824.rc1671711824@nixpkgs.nixlore.dev>
+Subject: Package request: Kubernetes Dashboard
+Date: Wed, 10 Jul 2024 07:35:16 +0000
+Message-ID: <326050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325824#discussion_r1671775331
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326050
+X-GitHub-Login: Darwhe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/en/ente-web/package.nix b/pkgs/by-name/en/ente-web/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "Web client for Ente Photos";
-> +    homepage = "https://ente.io/";
-> +    license = licenses.agpl3Only;
-> +    maintainers = with maintainers; [ surfaceflinger pinpox ];
-> +    mainProgram = "web";
-> +    platforms = platforms.linux;
+**Project description**
 
-Oh, good point. I guess it works on any platform since it's just html+js. Fixed.
+Kubernetes Dashboard is a general purpose, web-based UI for Kubernetes clusters. It allows users to manage applications running in the cluster and troubleshoot them, as well as manage the cluster itself.
+https://github.com/NixOS/nixpkgs/assets/175192776/ae30caf5-8f98-468e-ad92-11e9344f452f
+
+**Metadata**
+
+* [homepage URL](https://kubernetes.io/docs/tasks/access-application-cluster/web-ui-dashboard)
+* [source URL](https://github.com/kubernetes/dashboard)
+* license: apache2.0
+* platforms: unix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/326050

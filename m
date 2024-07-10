@@ -1,23 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doppler: fix build failure with shell completion
-Date: Wed, 10 Jul 2024 04:39:39 +0000
-Message-ID: <326008.c2219536270@nixpkgs.nixlore.dev>
-In-Reply-To: <326008@nixpkgs.nixlore.dev>
-References: <326008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] python312Packages.nose: fix, use pep517 builder
+Date: Wed, 10 Jul 2024 04:40:40 +0000
+Message-ID: <325935.c2219537222@nixpkgs.nixlore.dev>
+In-Reply-To: <325935@nixpkgs.nixlore.dev>
+References: <325935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326008#issuecomment-2219536270
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325935#issuecomment-2219537222
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get the same builder error as ofborg on aarch64 but on x86_64:
+The 3.12 patch is the one authored by the pynose maintainer (or at least the metadata claims that authorship, which isn’t necessarily proof positive). So, uh, I guess at least we have confirmation that that one is intended to be LGPL now. The 3.11 one seems too trivial and mechanical to be eligible for copyright protection anyway.
 
-```
-Unable to create config directory /build/tmp.NDEvKOalOj/.doppler
-Unable to create config directory /build/tmp.NDEvKOalOj/.doppler
-Doppler Error: mkdir /build/tmp.NDEvKOalOj/.doppler: file exists
-Doppler Error: mkdir /build/tmp.NDEvKOalOj/.doppler: file exists
-installShellCompletion: error: installed shell completion file `/nix/store/fvh2c26zkfxrbx366hrd1mj6qbk63myq-doppler-3.69.0/share/bash-completion/completions/doppler.bash' does not exist or has zero size
-```
+I do think that this seems like a better approach than pulling in further updates from the pynose upstream.

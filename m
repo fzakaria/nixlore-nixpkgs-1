@@ -1,27 +1,25 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] immich: init at 1.115.0; nixos/immich: init module
-Date: Wed, 10 Jul 2024 07:56:53 +0000
-Message-ID: <324127.rc1671805191@nixpkgs.nixlore.dev>
-In-Reply-To: <324127.rc1669012119@nixpkgs.nixlore.dev>
-References: <324127@nixpkgs.nixlore.dev> <324127.rc1669012119@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jul 2024 08:03:49 +0000
+Message-ID: <324127.c2219823181@nixpkgs.nixlore.dev>
+In-Reply-To: <324127@nixpkgs.nixlore.dev>
+References: <324127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#discussion_r1671805191
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#issuecomment-2219823181
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
-> @@ -0,0 +1,247 @@
-> [...]
-> +  options.services.immich = {
-> +    enable = mkEnableOption "Immich";
-> +    package = lib.mkPackageOption pkgs "immich" {};
-> +
-> +    mediaLocation = mkOption {
-> +      type = types.path;
-> +      default = "/var/lib/immich";
-> +      description = "Directory used to store media files. If this directory already exists the immich user has to be able to read and write to it.";
+We get this error in the Immich logs while indexing photos:
+```
+Jul 09 23:26:18 server2 server[1740]: [Nest] 1740  - 07/09/2024, 11:26:18 PM   ERROR [Microservices:JobService] Unable to run job handler (faceDetection/face-detection): Error: Machine learning request to "http://immich-machine-learning:3003" failed with ConnectTimeoutError: Connect Timeout Error
+```
+Setting 
+```
+services.immich.environment.IMMICH_MACHINE_LEARNING_URL = "http://localhost:3003";
+```
+fixes the issue. Maybe we should have a default like `IMMICH_MACHINE_LEARNING_URL = "${cfg.host}:3003";` or something.
 
-And that's where state belongs. I'd argue any directory other than the default should be created manually rather than having the module do so.
+Also would it be possible to rename the `environment` option to `settings`?

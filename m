@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rocmPackages.llvm.compiler-rt-6.0.2
-Date: Wed, 10 Jul 2024 15:00:02 +0000
-Message-ID: <325907.closed.1720623602@nixpkgs.nixlore.dev>
-In-Reply-To: <325907@nixpkgs.nixlore.dev>
-References: <325907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {libtorch-bin,python3Packages.pytorch-metric-learning}: unified cudaSupport logic
+Date: Wed, 10 Jul 2024 15:14:27 +0000
+Message-ID: <325834.merged.1720624467@nixpkgs.nixlore.dev>
+In-Reply-To: <325834@nixpkgs.nixlore.dev>
+References: <325834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325907
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325834
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 1391bde057e38db080c795764c428e44f7b35af4.

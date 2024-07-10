@@ -1,15 +1,26 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] river: 0.3.3 -> 0.3.4
+Subject: Re: [PATCH 0/1] anki: disable test_create_open
 Date: Wed, 10 Jul 2024 16:15:34 +0000
-Message-ID: <326113.merged.1720628134@nixpkgs.nixlore.dev>
-In-Reply-To: <326113@nixpkgs.nixlore.dev>
-References: <326113@nixpkgs.nixlore.dev>
+Message-ID: <326143.c2220945781@nixpkgs.nixlore.dev>
+In-Reply-To: <326143@nixpkgs.nixlore.dev>
+References: <326143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326113
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326143#issuecomment-2220945781
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f877ef1ffc277c06c3aafd7324b81c1f14183f86.
+Result of `nixpkgs-review pr 326143` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- anki
+- anki.dist
+- anki.doc
+- anki.man
+- ki
+- ki.dist
+- mnemosyne
+- mnemosyne.dist

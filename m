@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nessdoor" <nessdoor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.bumps: 0.9.2 -> 0.9.3
-Date: Wed, 10 Jul 2024 01:13:10 +0000
-Message-ID: <325975.patch.e2fba2bb02f4@nixpkgs.nixlore.dev>
-In-Reply-To: <325975@nixpkgs.nixlore.dev>
-References: <325975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] krb5: merge krb5 and libkrb5 with krb5.lib output
+Date: Wed, 10 Jul 2024 01:17:39 +0000
+Message-ID: <325926.rc1671428614@nixpkgs.nixlore.dev>
+In-Reply-To: <325926.patch.311277204d03@nixpkgs.nixlore.dev>
+References: <325926@nixpkgs.nixlore.dev> <325926.patch.311277204d03@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325975/commits/e2fba2bb02f46e3373ca351da3796229c537c3c8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325926#discussion_r1671428614
+X-GitHub-Login: nessdoor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bumps/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/kerberos/krb5.nix b/pkgs/development/libraries/kerberos/krb5.nix
+> @@ -83,34 +83,32 @@ stdenv.mkDerivation rec {
+> [...]
+> -    for folder in $libFolders; do
+> -      $MAKE -C $folder install
+> -    done
+> -
+> -    runHook postInstall
+> +  preInstall = ''
+> +    mkdir -p "$lib"/{bin,sbin,lib/pkgconfig,share/{et,man/man1}}
+>    '';
 
-diff --git a/pkgs/development/python-modules/bumps/default.nix b/pkgs/development/python-modules/bumps/default.nix
-index 23e14d3eada9..0070effd7a0a 100644
---- a/pkgs/development/python-modules/bumps/default.nix
-+++ b/pkgs/development/python-modules/bumps/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "bumps";
--  version = "0.9.2";
-+  version = "0.9.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-PhoxjnkeLGL8vgEp7UubXKlS8p44TUkJ3c4SqRjKFJA=";
-+    hash = "sha256-MpUpj3/hsjkrsv+Ix6Cuadd6dpivWAqBVwBSygW6Uw8=";
-   };
- 
-   # Module has no tests
+So basically the original derivation was forcibly overriding a bunch of standard steps to avoid compiling certain parts that would have resulted in a circular dependency, right?

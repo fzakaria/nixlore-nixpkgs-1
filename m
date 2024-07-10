@@ -1,19 +1,16 @@
-From: "HannesGitH" <HannesGitH@users.noreply.github.com>
+From: "supermomme" <supermomme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: cura
-Date: Wed, 10 Jul 2024 12:50:02 +0000
-Message-ID: <325896.c2220430973@nixpkgs.nixlore.dev>
-In-Reply-To: <325896@nixpkgs.nixlore.dev>
-References: <325896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ente-web: init at 0.9.5
+Date: Wed, 10 Jul 2024 12:51:05 +0000
+Message-ID: <325824.c2220433010@nixpkgs.nixlore.dev>
+In-Reply-To: <325824@nixpkgs.nixlore.dev>
+References: <325824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325896#issuecomment-2220430973
-X-GitHub-Login: HannesGitH
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325824#issuecomment-2220433010
+X-GitHub-Login: supermomme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Some related discussion is in #186570 Sip4 has explicitly disabled python 3.12, as it needs distutils which were removed in that version: [544c197](https://github.com/NixOS/nixpkgs/commit/544c197eb80505155ceea67aac87af9f217f7310)
-> 
-> Both cura and sip4 are really old currently.
-
-I would suggest replacing the current cura package with a simple wrap off its appImage similar to https://github.com/NixOS/nixpkgs/issues/186570#issuecomment-1627797219 until someone figures out the conan build to build from source?
+Hey folks,
+in the [self-hosting guide](https://help.ente.io/self-hosting/) from ente.io. The api-endpoint is set as an environment variable during `yarn dev` and thus during build time. I haven't seen the environment-variable in your PR. Do you set the api-endpoint after build-time?

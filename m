@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/21] azure-cli-extensions.workloads: 1.1.0b1 -> 1.1.0b2
-Date: Wed, 10 Jul 2024 05:49:55 +0000
-Message-ID: <326031.patch.854d1e4987d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/21] azure-cli-extensions.azure-devops: 1.0.0 -> 1.0.1
+Date: Wed, 10 Jul 2024 05:49:56 +0000
+Message-ID: <326031.patch.e5429d97b63f@nixpkgs.nixlore.dev>
 In-Reply-To: <326031@nixpkgs.nixlore.dev>
 References: <326031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326031/commits/854d1e4987d0c188bbc2c2e9f7e254bc827b1d42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326031/commits/e5429d97b63f95c0b190b29bc92f6c1978b9208b
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,23 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
- pkgs/tools/admin/azure-cli/extensions-generated.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/tools/admin/azure-cli/extensions-manual.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/admin/azure-cli/extensions-generated.nix b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-index 699ebaea60be..eea00148bc8f 100644
---- a/pkgs/tools/admin/azure-cli/extensions-generated.nix
-+++ b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-@@ -1030,9 +1030,10 @@
-   };
-   workloads = mkAzExtension rec {
-     pname = "workloads";
--    version = "1.1.0b1";
-+    version = "1.1.0b2";
-     url = "https://azcliprod.blob.core.windows.net/cli-extensions/workloads-${version}-py3-none-any.whl";
--    sha256 = "262c41b08b831d689802634bb1a0fea0add38c3611f27b2036576d45232a1ff5";
-+    sha256 = "716ec3db6d1d637da3d0255e83406aed3acd26b83405bbcadc4d30e1110beea3";
-     description = "Microsoft Azure Command-Line Tools Workloads Extension";
-   };
-+
- }
+diff --git a/pkgs/tools/admin/azure-cli/extensions-manual.nix b/pkgs/tools/admin/azure-cli/extensions-manual.nix
+index 8d4a7f642b02..8e5a9be8fbb2 100644
+--- a/pkgs/tools/admin/azure-cli/extensions-manual.nix
++++ b/pkgs/tools/admin/azure-cli/extensions-manual.nix
+@@ -12,7 +12,7 @@
+ {
+   azure-devops = mkAzExtension rec {
+     pname = "azure-devops";
+-    version = "1.0.0";
++    version = "1.0.1";
+     url = "https://github.com/Azure/azure-devops-cli-extension/releases/download/20240206.1/azure_devops-${version}-py2.py3-none-any.whl";
+     sha256 = "658a2854d8c80f874f9382d421fa45abf6a38d00334737dda006f8dec64cf70a";
+     description = "Tools for managing Azure DevOps";

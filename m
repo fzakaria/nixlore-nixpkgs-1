@@ -1,15 +1,31 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_nanomq:_0.20.8_=E2=86=92_0.21.8?=
-Date: Tue, 09 Jul 2024 16:26:29 +0000
-Message-ID: <284345.closed.1720542389@nixpkgs.nixlore.dev>
-In-Reply-To: <284345@nixpkgs.nixlore.dev>
-References: <284345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/realm: init
+Date: Wed, 10 Jul 2024 14:18:25 +0000
+Message-ID: <284419.rc1672370871@nixpkgs.nixlore.dev>
+In-Reply-To: <284419.patch.76b5481df72d@nixpkgs.nixlore.dev>
+References: <284419@nixpkgs.nixlore.dev> <284419.patch.76b5481df72d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284345
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284419#discussion_r1672370871
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/re/realm/package.nix b/pkgs/by-name/re/realm/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +
+> +  passthru = {
+> +    updateScript = nix-update-script { };
+> +    tests = { inherit (nixosTests) realm; };
+> +  };
+> +
+> +
+> +  meta = with lib; {
+
+```suggestion
+  };
+
+  meta = with lib; {
+```

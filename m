@@ -1,15 +1,27 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jitsi-meet: prefer 'serviceConfig' over 'chmod'/'chown'
+Subject: Re: [PATCH 0/1] ente-web: init at 0.9.5
 Date: Wed, 10 Jul 2024 07:57:18 +0000
-Message-ID: <325637.merged.1720598238@nixpkgs.nixlore.dev>
-In-Reply-To: <325637@nixpkgs.nixlore.dev>
-References: <325637@nixpkgs.nixlore.dev>
+Message-ID: <325824.rc1671805762@nixpkgs.nixlore.dev>
+In-Reply-To: <325824.rc1671710621@nixpkgs.nixlore.dev>
+References: <325824@nixpkgs.nixlore.dev> <325824.rc1671710621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325637
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325824#discussion_r1671805762
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11dbf85aad9fa3aefd4857a18143659fed03d5cb.
+> diff --git a/pkgs/by-name/en/ente-web/package.nix b/pkgs/by-name/en/ente-web/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +, yarnConfigHook
+> +, yarnBuildHook
+> +
+> +}: stdenv.mkDerivation (finalAttrs: rec {
+> +
+> +
+> +  pname = "ente-web";
+> +  version = "photos-v0.9.5";
+
+Will do after rebasing when the hooks are merged. This branch doesn't include museum yet.

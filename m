@@ -1,29 +1,51 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Feat/add syslog capabilities 4 opentelemetry collector
-Date: Wed, 10 Jul 2024 21:51:13 +0000
-Message-ID: <326068.rc1673094125@nixpkgs.nixlore.dev>
-In-Reply-To: <326068.rc1673049542@nixpkgs.nixlore.dev>
-References: <326068@nixpkgs.nixlore.dev> <326068.rc1673049542@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.dendropy: 4.5.1 -> 5.0.2
+Date: Wed, 10 Jul 2024 21:53:14 +0000
+Message-ID: <326199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326068#discussion_r1673094125
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326199
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/opentelemetry-collector.nix b/nixos/modules/services/monitoring/opentelemetry-collector.nix
-> @@ -48,21 +49,27 @@ in {
-> [...]
-> +        {
-> +          ExecStart = "${getExe opentelemetry-collector} --config=file:${conf}";
-> +          DynamicUser = true;
-> +          Restart = "always";
-> +          ProtectSystem = "full";
-> +          DevicePolicy = "closed";
-> +          NoNewPrivileges = true;
-> +          WorkingDirectory = "/var/lib/opentelemetry-collector";
+## Description of changes
 
-i'm not sure i follow... it is difficult to spot your change now
+Updates `dendropy` to the latest version, revamps the derivation, and adds myself as maintainer.
 
-i think you should either drop the formatting or put in separate commit - what part of contributing guidelines are you referencing?
+Please see my comments for explanation about some of the changes I made.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326199
+base-commit: e5c0cd1969e6a8073116fad9961c0b0a56bae05c

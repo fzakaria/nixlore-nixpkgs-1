@@ -1,26 +1,24 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix: Install git if flake support is enabled
-Date: Wed, 10 Jul 2024 18:22:32 +0000
-Message-ID: <326020.rc1672760695@nixpkgs.nixlore.dev>
-In-Reply-To: <326020.rc1672725972@nixpkgs.nixlore.dev>
-References: <326020@nixpkgs.nixlore.dev> <326020.rc1672725972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python312Packages.pip-chill: init at 1.0.3
+Date: Wed, 10 Jul 2024 18:24:13 +0000
+Message-ID: <325625.c2221167927@nixpkgs.nixlore.dev>
+In-Reply-To: <325625@nixpkgs.nixlore.dev>
+References: <325625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326020#discussion_r1672760695
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325625#issuecomment-2221167927
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/nix.nix b/nixos/modules/config/nix.nix
-> @@ -386,5 +387,12 @@ in
->          )
->        );
->      };
-> +
-> +    # Enable git if flake support is enabled
-> +    programs.git = mkIf (builtins.match ".*flakes.*" cfg.extraOptions != null) ({
+Please **only** add to the body of commit message:
 
-`nix.settings` is a free‐form option, which means it accepts arbitrary Nix options that may not necessarily be defined in NixOS.
+> Release: https://github.com/rbanffy/pip-chill/releases/tag/v1.0.3
 
-You do need `or []` in the references in that check, though.
+Yes, the URL, not actual contents of upstream changelog.
+You could mention other things you did as well, but not from the upstream POV, but from Nix package POV, things done to the package.
+
+Please understand, this is a simple detail, and it is annoying for you to receive such a tiny feedback, and for me to give you such a tiny feedback, and you might wonder why I'm insisting on such detail, it is to establish a pattern to be followed in all of your PRs. It's in the [documentation](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions). This facilitates review, since reviewers and users (you also) can just click on link and go to upstream and check things as necessary.
+
+Thanks for your understanding.

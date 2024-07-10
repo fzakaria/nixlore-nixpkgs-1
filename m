@@ -1,17 +1,17 @@
-From: "appsforartists" <appsforartists@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handheld-daemon: 2.7.2 -> 3.1.1
-Date: Wed, 10 Jul 2024 16:18:06 +0000
-Message-ID: <325805.c2220950815@nixpkgs.nixlore.dev>
-In-Reply-To: <325805@nixpkgs.nixlore.dev>
-References: <325805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/envision: Add udev rules
+Date: Wed, 10 Jul 2024 16:19:21 +0000
+Message-ID: <325697.r2169677629@nixpkgs.nixlore.dev>
+In-Reply-To: <325697@nixpkgs.nixlore.dev>
+References: <325697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325805#issuecomment-2220950815
-X-GitHub-Login: appsforartists
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325697#pullrequestreview-2169677629
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know the conventions on what justifies a release note.
+Approved.
 
-FWIW, 24.05 was the initial release of hhd, so we were technically already in the release notes.
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

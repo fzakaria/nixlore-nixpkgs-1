@@ -1,17 +1,19 @@
-From: "Mrmaxmeier" <Mrmaxmeier@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyqt5: 5.15.9 -> 5.15.10
-Date: Wed, 10 Jul 2024 13:20:47 +0000
-Message-ID: <325893.c2220496104@nixpkgs.nixlore.dev>
-In-Reply-To: <325893@nixpkgs.nixlore.dev>
-References: <325893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] grass: pin to python 3.11
+Date: Wed, 10 Jul 2024 13:22:09 +0000
+Message-ID: <325731.c2220499097@nixpkgs.nixlore.dev>
+In-Reply-To: <325731@nixpkgs.nixlore.dev>
+References: <325731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325893#issuecomment-2220496104
-X-GitHub-Login: Mrmaxmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325731#issuecomment-2220499097
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @NickCao @K900 who did the last PyQt (6) update :slightly_smiling_face: 
+>  but the changes are necessary until wxpython supports python 3.12.
 
-Note: It might be useful to backport this update since it'll also affect users on the stable channels who explicitly choose Python 3.12 for their applications.
+I am not able to investigate now, but we have [python312Packages.wxpython](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=python312Packages.wxpython).
+
+Will have a look ASAP.

@@ -1,33 +1,51 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Feat/add syslog capabilities 4 opentelemetry collector
-Date: Wed, 10 Jul 2024 21:28:37 +0000
-Message-ID: <326068.rc1673049542@nixpkgs.nixlore.dev>
-In-Reply-To: <326068.patch.4e3c5fb7137f@nixpkgs.nixlore.dev>
-References: <326068@nixpkgs.nixlore.dev> <326068.patch.4e3c5fb7137f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.garminconnect: 0.2.18 -> 0.2.19
+Date: Wed, 10 Jul 2024 21:29:35 +0000
+Message-ID: <326192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326068#discussion_r1673049542
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326192
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/opentelemetry-collector.nix b/nixos/modules/services/monitoring/opentelemetry-collector.nix
-> @@ -48,21 +49,27 @@ in {
-> [...]
-> +        {
-> +          ExecStart = "${getExe opentelemetry-collector} --config=file:${conf}";
-> +          DynamicUser = true;
-> +          Restart = "always";
-> +          ProtectSystem = "full";
-> +          DevicePolicy = "closed";
-> +          NoNewPrivileges = true;
-> +          WorkingDirectory = "/var/lib/opentelemetry-collector";
+Diff: https://github.com/cyberjunky/python-garminconnect/compare/refs/tags/0.2.18...0.2.19
 
-not related to this PR at all but shouldn't that be
+Changelog: https://github.com/cyberjunky/python-garminconnect/releases/tag/0.2.19
 
-```suggestion
-          WorkingDirectory = "%S/opentelemetry-collector";
-```
+## Description of changes
 
-instead?
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326192
+base-commit: 6c4182b0c23e96f6f2f1051edce0c51a34040346

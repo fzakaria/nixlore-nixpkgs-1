@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.middleclass: build from lua package; vimPlugins.{animation,windows}-nvim: fix deps
-Date: Wed, 10 Jul 2024 12:21:19 +0000
-Message-ID: <312311.c2220371961@nixpkgs.nixlore.dev>
-In-Reply-To: <312311@nixpkgs.nixlore.dev>
-References: <312311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sentry-sdk: 1.45.0 -> 2.2.0
+Date: Wed, 10 Jul 2024 22:01:13 +0000
+Message-ID: <312470.c2221602661@nixpkgs.nixlore.dev>
+In-Reply-To: <312470@nixpkgs.nixlore.dev>
+References: <312470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312311#issuecomment-2220371961
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312470#issuecomment-2221602661
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto I rebased to nixos-unstable where #319325 exists, but unfortunately putting `luaPackages.middleclass` to the dependencies of `windows-nvim` and `animation-nvim` doesn't fix the issue. The reason for this is the original `middleclass` lua package has a different folder structure than what nvim expects, that's why the creator of `windows.nvim` [forked middleclass](https://github.com/anuvyklack/middleclass?tab=readme-ov-file#notes-about-this-fork). I think this PR is fine as it is now.
+Outdated and obsolete. For apps we now have `sentry-sdk_2`, while libraries still consume `sentry-sdk_1`.

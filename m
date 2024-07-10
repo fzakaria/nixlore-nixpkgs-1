@@ -1,15 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] marwaita-teal: 20.2-unstable-2024-07-01 -> 20.3
-Date: Wed, 10 Jul 2024 10:27:00 +0000
-Message-ID: <325573.merged.1720607220@nixpkgs.nixlore.dev>
-In-Reply-To: <325573@nixpkgs.nixlore.dev>
-References: <325573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] font-manager: 0.8.9 -> 0.9.0
+Date: Wed, 10 Jul 2024 10:28:23 +0000
+Message-ID: <325841.c2220133131@nixpkgs.nixlore.dev>
+In-Reply-To: <325841@nixpkgs.nixlore.dev>
+References: <325841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325573
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325841#issuecomment-2220133131
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 536a72e583b506964cf78ec738ee97fde9d81bb3.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4219

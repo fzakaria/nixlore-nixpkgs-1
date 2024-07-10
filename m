@@ -1,15 +1,17 @@
-From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
+From: "ViZiD" <ViZiD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad: fix
-Date: Wed, 10 Jul 2024 15:54:56 +0000
-Message-ID: <325954.closed.1720626896@nixpkgs.nixlore.dev>
-In-Reply-To: <325954@nixpkgs.nixlore.dev>
-References: <325954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] treewide: remove uses of `python3` within the python package set
+Date: Wed, 10 Jul 2024 15:59:14 +0000
+Message-ID: <325963.r2169618977@nixpkgs.nixlore.dev>
+In-Reply-To: <325963@nixpkgs.nixlore.dev>
+References: <325963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325954
-X-GitHub-Login: Noodlez1232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325963#pullrequestreview-2169618977
+X-GitHub-Login: ViZiD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: ViZiD <ViZiD@users.noreply.github.com>

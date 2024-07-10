@@ -1,19 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atop: 2.8.1 -> 2.10.0
-Date: Wed, 10 Jul 2024 21:03:52 +0000
-Message-ID: <325704.r2170319003@nixpkgs.nixlore.dev>
-In-Reply-To: <325704@nixpkgs.nixlore.dev>
-References: <325704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] krb5: merge krb5 and libkrb5 with krb5.lib output
+Date: Wed, 10 Jul 2024 21:08:03 +0000
+Message-ID: <325926.c2221474323@nixpkgs.nixlore.dev>
+In-Reply-To: <325926@nixpkgs.nixlore.dev>
+References: <325926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325704#pullrequestreview-2170319003
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325926#issuecomment-2221474323
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good. Will obviously wait for CI.
-
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+Yeah I think the lib stuff will need the `dev` output. And I do prefer packages to use `pkg-config` if they can.

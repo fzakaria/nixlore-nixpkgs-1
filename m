@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] blender: use correct Python version
-Date: Wed, 10 Jul 2024 07:51:38 +0000
-Message-ID: <326044.rc1671797745@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jul 2024 07:52:07 +0000
+Message-ID: <326044.rc1671798397@nixpkgs.nixlore.dev>
 In-Reply-To: <326044.rc1671738300@nixpkgs.nixlore.dev>
 References: <326044@nixpkgs.nixlore.dev> <326044.rc1671738300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326044#discussion_r1671797745
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326044#discussion_r1671798397
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  python3Packages, # must use instead of python3.pkgs, see https://github.com/NixOS/nixpkgs/issues/211340
 > +  python311Packages, # must use instead of python3.pkgs, see https://github.com/NixOS/nixpkgs/issues/211340
 
-> Blender runs fine on `python3.12`
-
-As pointed out, that doesn't mean addons do.
+See the comment by @kirillrdy (https://github.com/NixOS/nixpkgs/pull/325292#discussion_r1667893187)

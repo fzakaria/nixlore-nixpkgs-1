@@ -1,22 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm: simplify `mkPackage` helper
-Date: Wed, 10 Jul 2024 14:58:48 +0000
-Message-ID: <326138.rc1672456604@nixpkgs.nixlore.dev>
-In-Reply-To: <326138.rc1672450016@nixpkgs.nixlore.dev>
-References: <326138@nixpkgs.nixlore.dev> <326138.rc1672450016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bloop: 1.5.18 -> 1.6.0
+Date: Wed, 10 Jul 2024 14:59:43 +0000
+Message-ID: <326115.r2169451741@nixpkgs.nixlore.dev>
+In-Reply-To: <326115@nixpkgs.nixlore.dev>
+References: <326115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326138#discussion_r1672456604
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326115#pullrequestreview-2169451741
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
-> @@ -38,17 +38,10 @@ let
->        version ? null,
->      }@args:
->      let
-> -      args' = {
+Approved.
 
-Have you tested this change? When I was working on the PR which implements this, I got an eval failure about attributes not being set. Adding this line fixed it.
+Reviewed-by: kubukoz <kubukoz@users.noreply.github.com>

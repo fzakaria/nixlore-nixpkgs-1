@@ -1,17 +1,19 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dotnet: July 2024 releases
-Date: Wed, 10 Jul 2024 16:10:55 +0000
-Message-ID: <326130.c2220936492@nixpkgs.nixlore.dev>
-In-Reply-To: <326130@nixpkgs.nixlore.dev>
-References: <326130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] river: 0.3.3 -> 0.3.4
+Date: Wed, 10 Jul 2024 16:15:12 +0000
+Message-ID: <326113.r2169669069@nixpkgs.nixlore.dev>
+In-Reply-To: <326113@nixpkgs.nixlore.dev>
+References: <326113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326130#issuecomment-2220936492
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326113#pullrequestreview-2169669069
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-.NET 7 went EOL on 14th May[^1]. It should probably be marked as deprecated.
+Approved.
 
-[^1]: https://endoflife.date/dotnet
+LGTM, thanks you fixed the update script!
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

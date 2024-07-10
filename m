@@ -1,15 +1,15 @@
-From: "Mastermindaxe" <Mastermindaxe@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi: 3.99.0 -> 3.122.0
-Date: Wed, 10 Jul 2024 08:50:34 +0000
-Message-ID: <325527.c2219931534@nixpkgs.nixlore.dev>
-In-Reply-To: <325527@nixpkgs.nixlore.dev>
-References: <325527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] miniupnpc: 2.2.7 -> 2.2.8 , support static build
+Date: Wed, 10 Jul 2024 09:04:03 +0000
+Message-ID: <325273.c2219958540@nixpkgs.nixlore.dev>
+In-Reply-To: <325273@nixpkgs.nixlore.dev>
+References: <325273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325527#issuecomment-2219931534
-X-GitHub-Login: Mastermindaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325273#issuecomment-2219958540
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't build this on `aarch64-darwin`. Not sure if this is some sort of rate-limiting thing though bc I get timeouts on the checks with 600 seconds and then on a retry I get rate-limited. I'll try and test a bit to see if it's fine or if it's broken. Just a heads-up
+I would be interested in triaging and patching stuff here, including sending stuff upstream. Going by https://github.com/transmission/transmission/pull/6907/files#diff-5631965d253feb0720bcea80f285ac7e3fb20818fe46fc846706b3dba8e9b32c, it’s just a matter of adding `NULL, 0` to the argument list. A shame that upstream doesn’t seem to priority API stability even for a trivial case like this, though.

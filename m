@@ -1,45 +1,51 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] coredns: add nixosTests.kubernetes dns tests to passthru.tests
-Date: Wed, 10 Jul 2024 19:07:30 +0000
-Message-ID: <326165.patch.c23dba8fcf32@nixpkgs.nixlore.dev>
-In-Reply-To: <326165@nixpkgs.nixlore.dev>
-References: <326165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ananicy-cpp: fix failing build
+Date: Wed, 10 Jul 2024 19:08:44 +0000
+Message-ID: <326166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326165/commits/c23dba8fcf323852be9b733b2a7cf3b9c04b9c57
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326166
+X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-these tests appear to use coredns
+## Description of changes
 
-(cherry picked from commit ceeb0dc940d12944721e6d3ffe7cc214be100f41)
+added `"zerocallusedregs"` to `hardeningDisable `.
+
+Fixes #325908
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/servers/dns/coredns/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/servers/dns/coredns/default.nix b/pkgs/servers/dns/coredns/default.nix
-index fc99dd9078e1..e7e4136fe3af 100644
---- a/pkgs/servers/dns/coredns/default.nix
-+++ b/pkgs/servers/dns/coredns/default.nix
-@@ -3,6 +3,7 @@
- , buildGoModule
- , fetchFromGitHub
- , installShellFiles
-+, nixosTests
- , externalPlugins ? []
- , vendorHash ? "sha256-mp+0/DQTNsgAZTnLqcQq1HVLAfKr5vUGYSZlIvM7KpE="
- }:
-@@ -74,6 +75,11 @@ in buildGoModule rec {
-     installManPage man/*
-   '';
- 
-+  passthru.tests = {
-+    kubernetes-single-node = nixosTests.kubernetes.dns-single-node;
-+    kubernetes-multi-node = nixosTests.kubernetes.dns-multi-node;
-+  };
-+
-   meta = with lib; {
-     homepage = "https://coredns.io";
-     description = "A DNS server that runs middleware";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326166
+base-commit: ba6e3dc802f4035a3346fc747c2436198ecfa9e9

@@ -1,15 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-ai-generativelanguage: 0.6.6 -> 0.6.7
-Date: Wed, 10 Jul 2024 20:42:13 +0000
-Message-ID: <326062.merged.1720644133@nixpkgs.nixlore.dev>
-In-Reply-To: <326062@nixpkgs.nixlore.dev>
-References: <326062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.git: pre20240627_b44909ac -> pre20240709_142e566a
+Date: Wed, 10 Jul 2024 20:43:56 +0000
+Message-ID: <326172.c2221416616@nixpkgs.nixlore.dev>
+In-Reply-To: <326172@nixpkgs.nixlore.dev>
+References: <326172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326062
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326172#issuecomment-2221416616
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d405e32b8f622a3f7ce61801617a5484a71cb5ec.
+Result of `nixpkgs-review pr 326172` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- nixVersions.git
+- nixVersions.git.debug
+- nixVersions.git.dev
+- nixVersions.git.doc
+- nixVersions.git.man

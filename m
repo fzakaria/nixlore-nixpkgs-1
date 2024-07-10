@@ -1,38 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] box64: 0.2.8 -> 0.3.0
-Date: Wed, 10 Jul 2024 06:12:45 +0000
-Message-ID: <326034.patch.b9906ed5c6ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rkboot: switch to qemu-x86_64
+Date: Wed, 10 Jul 2024 06:12:46 +0000
+Message-ID: <326034.patch.cae9a627ca2b@nixpkgs.nixlore.dev>
 In-Reply-To: <326034@nixpkgs.nixlore.dev>
 References: <326034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326034/commits/b9906ed5c6ec88323f40505d9484c968a3470d17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326034/commits/cae9a627ca2b18ea8b59af0c64c2a1f498defe22
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/emulators/box64/default.nix | 4 ++--
+ pkgs/by-name/rk/rkboot/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/emulators/box64/default.nix b/pkgs/applications/emulators/box64/default.nix
-index 5a6e87b0644a..7a9c22999b3e 100644
---- a/pkgs/applications/emulators/box64/default.nix
-+++ b/pkgs/applications/emulators/box64/default.nix
-@@ -21,13 +21,13 @@ assert
+diff --git a/pkgs/by-name/rk/rkboot/package.nix b/pkgs/by-name/rk/rkboot/package.nix
+index 5e71406967a6..5cf424a43c3a 100644
+--- a/pkgs/by-name/rk/rkboot/package.nix
++++ b/pkgs/by-name/rk/rkboot/package.nix
+@@ -1,7 +1,7 @@
+ { stdenv
+ , lib
+ , rkbin
+-, box64
++, qemu
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "box64";
--  version = "0.2.8";
-+  version = "0.3.0";
+ stdenv.mkDerivation {
+@@ -19,7 +19,7 @@ stdenv.mkDerivation {
+     do
+       # The proprietary, statically linked binaries to perform boot_merge are
+       # x86_64 only. Though we use box64 to emulate if building on aarch64-linux
+-      ${lib.optionalString stdenv.isAarch64 "${lib.getExe box64}"} ./tools/boot_merger "$i" || true
++      ${lib.optionalString stdenv.isAarch64 "${qemu}/bin/qemu-x86_64"} ./tools/boot_merger "$i" || true
+     done
+   '';
  
-   src = fetchFromGitHub {
-     owner = "ptitSeb";
-     repo = "box64";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-P+m+JS3THh3LWMZYW6BQ7QyNWlBuL+hMcUtUbpMHzis=";
-+    hash = "sha256-8PpTN7lUjpmSowbaRsfSRWJQRDZICFhVvn05tQYC4PQ=";
-   };
- 
-   nativeBuildInputs = [

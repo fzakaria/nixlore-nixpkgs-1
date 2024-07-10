@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.keyring: 24.3.1 -> 25.0.0
-Date: Sat, 06 Jul 2024 17:44:01 +0000
-Message-ID: <298705.closed.1720287841@nixpkgs.nixlore.dev>
-In-Reply-To: <298705@nixpkgs.nixlore.dev>
-References: <298705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] use botan3 in more places
+Date: Wed, 10 Jul 2024 14:46:27 +0000
+Message-ID: <298670.r2169404663@nixpkgs.nixlore.dev>
+In-Reply-To: <298670@nixpkgs.nixlore.dev>
+References: <298670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298705
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298670#pullrequestreview-2169404663
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

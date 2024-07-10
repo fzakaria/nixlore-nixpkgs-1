@@ -1,20 +1,55 @@
-From: "nessdoor" <nessdoor@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] krb5: merge krb5 and libkrb5 with krb5.lib output
-Date: Wed, 10 Jul 2024 01:46:37 +0000
-Message-ID: <325926.r2167778410@nixpkgs.nixlore.dev>
-In-Reply-To: <325926@nixpkgs.nixlore.dev>
-References: <325926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bottles: 51.11 -> 51.13
+Date: Wed, 10 Jul 2024 01:48:50 +0000
+Message-ID: <325983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325926#pullrequestreview-2167778410
-X-GitHub-Login: nessdoor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325983
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see no obvious problems, I just need some clarification around certain changes.
+## Description of changes
 
-Due to the lack of computing power, I cannot currently compile any of these outputs, until the build farm does its job.
+Release: https://github.com/bottlesdevs/Bottles/releases/tag/51.12
+Hotfix: https://github.com/bottlesdevs/Bottles/releases/tag/51.13
+Compare: https://github.com/bottlesdevs/Bottles/compare/51.11...51.13
 
-The only place of concern that I would like to test is the correct functioning of the LDAP extension, but I am entirely to blame for not having provided an automated test in time (as I had promised a long time ago in https://github.com/NixOS/nixpkgs/pull/286043#issuecomment-1928444665).
-This is not a stopper, though, as any malfunctioning can be corrected in a future PR and the amount of people who depend on this functionality seems rather small.
+* Bump to 51.13
+* Fix vulkan_icd.patch to accommodate for changes upstream
+* Run through `nixfmt-rfc-style`
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/325983
+base-commit: 12f8b4b1e6bb87f2cd544331446cf1ad1e970744

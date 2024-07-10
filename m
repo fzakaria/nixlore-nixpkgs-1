@@ -1,25 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: AeroSandbox
-Date: Wed, 10 Jul 2024 13:24:32 +0000
-Message-ID: <326122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/repart-image: fix amend script
+Date: Wed, 10 Jul 2024 13:26:03 +0000
+Message-ID: <326075.r2169093703@nixpkgs.nixlore.dev>
+In-Reply-To: <326075@nixpkgs.nixlore.dev>
+References: <326075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326122
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326075#pullrequestreview-2169093703
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-AeroSandbox is a Python package that helps in the design and optimization of aircraft and other engineered systems.
-
-**Metadata**
-
-* homepage URL: https://peterdsharpe.github.io/AeroSandbox/
-* source URL: https://github.com/peterdsharpe/AeroSandbox
-* license: mit
-* platforms: linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/326122
+Reviewed-by: nikstur <nikstur@users.noreply.github.com>

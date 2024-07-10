@@ -1,41 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.typer-shell: 0.1.9 -> 0.1.10
-Date: Wed, 10 Jul 2024 21:25:34 +0000
-Message-ID: <326191.patch.65d7032a6c03@nixpkgs.nixlore.dev>
-In-Reply-To: <326191@nixpkgs.nixlore.dev>
-References: <326191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vllm: relax deps, add cuda stdenv
+Date: Wed, 10 Jul 2024 21:28:17 +0000
+Message-ID: <326145.c2221527873@nixpkgs.nixlore.dev>
+In-Reply-To: <326145@nixpkgs.nixlore.dev>
+References: <326145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326191/commits/65d7032a6c033b233717bebf64db6640a4b5e5b9
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326145#issuecomment-2221527873
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/FergusFettes/typer-shell/compare/refs/tags/v0.1.9...v0.1.10
----
- pkgs/development/python-modules/typer-shell/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+~~Huh, did you manage to get it to work without updating triton?
+https://github.com/NixOS/nixpkgs/pull/292996~~
 
-diff --git a/pkgs/development/python-modules/typer-shell/default.nix b/pkgs/development/python-modules/typer-shell/default.nix
-index b54ad8d256f6..e38822f9039a 100644
---- a/pkgs/development/python-modules/typer-shell/default.nix
-+++ b/pkgs/development/python-modules/typer-shell/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "typer-shell";
--  version = "0.1.9";
-+  version = "0.1.10";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "FergusFettes";
-     repo = "typer-shell";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-y66Je9E0IWDuGrHtd1D8zP7E0EVfvrF3KOlA2dRFU+s=";
-+    hash = "sha256-Yr+TLEgIRy5hOAYWv9CnDVT3qm36Pzwsj60yFrzaXIQ=";
-   };
- 
-   pythonRelaxDeps = [
+Ah, sorry, didn't recognize this is update of an old version, new version (>0.3.3) requires updated yet not released on github triton, and it is a PITA.
+
+> at least one back-end has to be enabled
+
+Version 0.3.3 doesn't build on CPU.

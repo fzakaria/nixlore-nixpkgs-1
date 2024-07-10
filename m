@@ -1,19 +1,17 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grass: pin to python 3.11
-Date: Wed, 10 Jul 2024 13:59:41 +0000
-Message-ID: <325731.r2169199843@nixpkgs.nixlore.dev>
-In-Reply-To: <325731@nixpkgs.nixlore.dev>
-References: <325731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blender: use correct Python version
+Date: Wed, 10 Jul 2024 14:00:24 +0000
+Message-ID: <326044.r2169202691@nixpkgs.nixlore.dev>
+In-Reply-To: <326044@nixpkgs.nixlore.dev>
+References: <326044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325731#pullrequestreview-2169199843
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326044#pullrequestreview-2169202691
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-The pins can be removed again when wxpython supports python 3.12. This is the logical solution for the time being.
-
-Reviewed-by: globin <globin@users.noreply.github.com>
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>

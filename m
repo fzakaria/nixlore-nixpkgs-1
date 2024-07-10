@@ -1,51 +1,75 @@
-From: "jpts" <jpts@users.noreply.github.com>
+From: "jpts" <james@cleverley-prance.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform: 1.8.5 -> 1.9.2
-Date: Wed, 10 Jul 2024 18:22:50 +0000
-Message-ID: <326158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform: 1.8.5 -> 1.9.2
+Date: Wed, 10 Jul 2024 18:22:51 +0000
+Message-ID: <326158.patch.dcc8aef2c623@nixpkgs.nixlore.dev>
+In-Reply-To: <326158@nixpkgs.nixlore.dev>
+References: <326158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326158/commits/dcc8aef2c6235e4e42f7fabe5b6c7b858927f322
 X-GitHub-Login: jpts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update terraform to 1.9.2 release, including changes from 1.9.0 & 1.9.1 https://github.com/hashicorp/terraform/releases
-
-Patch also updated to work with new release
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/cluster/terraform/default.nix  |  6 ++---
+ .../terraform/provider-path-0_15.patch        | 22 +++++++++----------
+ 2 files changed, 14 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326158
-base-commit: 54bc082f5a7219d122e74fe52c021cf59fed9d6f
+diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+index 14bd84533894..84a740fb71de 100644
+--- a/pkgs/applications/networking/cluster/terraform/default.nix
++++ b/pkgs/applications/networking/cluster/terraform/default.nix
+@@ -165,9 +165,9 @@ rec {
+   mkTerraform = attrs: pluggable (generic attrs);
+ 
+   terraform_1 = mkTerraform {
+-    version = "1.8.5";
+-    hash = "sha256-5PzP0LUJPpOQQ8YqwBFyEFcsHF2O1uDD8Yh8wB3uJ8s=";
+-    vendorHash = "sha256-PXA2AWq1IFmnqhhU92S9UaIYTUAAn5lsg3S7h5hBOQE=";
++    version = "1.9.2";
++    hash = "sha256-g1CsDWjwjBVfSNFZ9PRGlPlJOrqXP2eMYk1P+ohtYNU=";
++    vendorHash = "sha256-cPWJtrGad8VsvyjJHQwpfDitsJY/Q0iCtp1MRyzGT+U=";
+     patches = [ ./provider-path-0_15.patch ];
+     passthru = {
+       inherit plugins;
+diff --git a/pkgs/applications/networking/cluster/terraform/provider-path-0_15.patch b/pkgs/applications/networking/cluster/terraform/provider-path-0_15.patch
+index 318df9ab69a8..9e46eebd1b4b 100644
+--- a/pkgs/applications/networking/cluster/terraform/provider-path-0_15.patch
++++ b/pkgs/applications/networking/cluster/terraform/provider-path-0_15.patch
+@@ -1,23 +1,23 @@
+ diff -Naur terraform.old/internal/command/init.go terraform.new/internal/command/init.go
+ --- terraform.old/internal/command/init.go
+ +++ terraform.new/internal/command/init.go
+-@@ -3,6 +3,7 @@
+- import (
++@@ -7,6 +7,7 @@
+  	"context"
++ 	"errors"
+  	"fmt"
+ +	"os"
+  	"log"
+- 	"strings"
+- 
+-@@ -55,6 +56,11 @@
+- 
+- 	var diags tfdiags.Diagnostics
+- 
++ 	"reflect"
++ 	"sort"
++@@ -79,6 +80,11 @@
++ 		c.migrateState = true
++ 	}
++
+ +	val, ok := os.LookupEnv("NIX_TERRAFORM_PLUGIN_DIR")
+ +	if ok {
+-+		flagPluginPath = append(flagPluginPath, val)
+++		initArgs.PluginPath = append(initArgs.PluginPath, val)
+ +	}
+ +
+- 	if len(flagPluginPath) > 0 {
+- 		c.pluginPath = flagPluginPath
++ 	if len(initArgs.PluginPath) > 0 {
++ 		c.pluginPath = initArgs.PluginPath
+  	}

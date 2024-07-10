@@ -1,49 +1,54 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "Wulfsta" <wulfstawulfsta@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gerbonara: 1.2.0 -> 1.4.0
-Date: Wed, 10 Jul 2024 22:30:09 +0000
-Message-ID: <326208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gerbonara: 1.2.0 -> 1.4.0
+Date: Wed, 10 Jul 2024 22:30:10 +0000
+Message-ID: <326208.patch.ca79f2d6530b@nixpkgs.nixlore.dev>
+In-Reply-To: <326208@nixpkgs.nixlore.dev>
+References: <326208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326208/commits/ca79f2d6530b6a9d83e08a5224f14b98504d2c63
 X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bump to [latest release](https://github.com/jaseg/gerbonara/tags) and add updater script.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/gerbonara/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326208
-base-commit: da58abcd8134d037ae48aded4742d8a7a1f76e2f
+diff --git a/pkgs/development/python-modules/gerbonara/default.nix b/pkgs/development/python-modules/gerbonara/default.nix
+index 480a7dc23928..0aba56617e82 100644
+--- a/pkgs/development/python-modules/gerbonara/default.nix
++++ b/pkgs/development/python-modules/gerbonara/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  gitUpdater,
+   setuptools,
+   pytest,
+   click,
+@@ -12,12 +13,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "gerbonara";
+-  version = "1.2.0";
++  version = "1.4.0";
+   src = fetchFromGitHub {
+     owner = "jaseg";
+     repo = "gerbonara";
+     rev = "v${version}";
+-    hash = "sha256-VU4Of90YUPoLuiUpIDwSUfxQOoKChNbZE0klHkHEmaY=";
++    hash = "sha256-SwXoCA9ru5VgH4geKUDgdcPrgEYgNoVwNb5YUBAcXlo=";
+   };
+ 
+   format = "setuptools";
+@@ -43,6 +44,8 @@ buildPythonPackage rec {
+   # Test environment is exceptionally tricky to get set up, so skip for now.
+   doCheck = false;
+ 
++  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
++
+   meta = with lib; {
+     description = "Pythonic library for reading/modifying/writing Gerber/Excellon/IPC-356 files";
+     mainProgram = "gerbonara";

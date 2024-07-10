@@ -1,17 +1,61 @@
 From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild --target-host fails over ssh with --use-remote-sudo and `RequestTTY=force` in NIX_SSHOPTS
-Date: Tue, 09 Jul 2024 22:30:25 +0000
-Message-ID: <282856.c2218840034@nixpkgs.nixlore.dev>
-In-Reply-To: <282856@nixpkgs.nixlore.dev>
-References: <282856@nixpkgs.nixlore.dev>
+Subject: Re: rust-lldb finds wrong source map (from build directory)
+Date: Wed, 10 Jul 2024 19:56:37 +0000
+Message-ID: <282900.c2221317548@nixpkgs.nixlore.dev>
+In-Reply-To: <282900@nixpkgs.nixlore.dev>
+References: <282900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282856#issuecomment-2218840034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282900#issuecomment-2221317548
 X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I briefly had `nixos-rebuild switch --target-host` working, but now it just hangs indefinitely. No luck with `NIX_SSHOPTS="-o RequestTTY=force"` and/or [`NIXOS_SWITCH_USE_DIRTY_ENV=1`](https://discourse.nixos.org/t/which-commands-are-required-for-remote-switch/17936/8?u=n8henrie).
+demo: https://github.com/n8henrie/nix-rust-debug-info
 
-EDIT: Apparently my issue may have been that the target was running out of space; no error message was presented, so it took a while to figure this out, but after freeing up some space I was able to complete the remote build.
+TLDR: a function that extracts the proper source directory and wraps rust-lldb:
+
+```bash
+#!/usr/bin/env bash
+
+set -Eeuf -o pipefail
+
+errexit() {
+  echo "$*" >&2
+  exit 1
+}
+
+main() {
+  local binary=$1
+  local builddir=$(
+    local plat=$(uname -s)
+    case "${plat}" in
+      Linux)
+        readelf --debug-dump=info "${binary}" |
+          awk '/DW_AT_comp_dir/ { print $NF; exit }'
+        ;;
+      Darwin)
+        dsymutil --symtab "${binary}" |
+          awk -F"'" '
+            /N_OSO/ {
+              buildfile=$(NF-1)
+              gsub("/target/.*", "", buildfile);
+              print buildfile
+              exit
+            }
+          '
+        ;;
+      *)
+        errexit "unknown platform: ${plat}"
+        ;;
+    esac
+  )
+
+  [[ -z "${builddir}" ]] && errexit "could not find builddir"
+
+  rust-lldb -o "settings set target.source-map ${builddir} ." "${binary}"
+}
+
+main "$@"
+```

@@ -1,15 +1,17 @@
-From: "alienman5k" <alienman5k@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bruno: fix css issue with patch file
-Date: Wed, 10 Jul 2024 01:46:11 +0000
-Message-ID: <324697.c2219315932@nixpkgs.nixlore.dev>
-In-Reply-To: <324697@nixpkgs.nixlore.dev>
-References: <324697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: remove __attrsFailEvaluation, buildHaskellPackages, and generateOptparseApplicativeCompletions special cases
+Date: Wed, 10 Jul 2024 03:10:22 +0000
+Message-ID: <324691.c2219458322@nixpkgs.nixlore.dev>
+In-Reply-To: <324691@nixpkgs.nixlore.dev>
+References: <324691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324697#issuecomment-2219315932
-X-GitHub-Login: alienman5k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324691#issuecomment-2219458322
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tried rebase but it seems I messed up, so will start from new branch instead. But will do in a couple of hours
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/discourse-via-email/29/12

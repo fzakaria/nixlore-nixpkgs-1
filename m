@@ -1,22 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.flowmc: init at 0.3.4
-Date: Wed, 10 Jul 2024 16:02:13 +0000
-Message-ID: <326141.c2220915682@nixpkgs.nixlore.dev>
-In-Reply-To: <326141@nixpkgs.nixlore.dev>
-References: <326141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] rustdesk-flutter: explicitly use fuse3
+Date: Wed, 10 Jul 2024 16:04:34 +0000
+Message-ID: <326144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326141#issuecomment-2220915682
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326144
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 326141` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-24.05`, triggered by a label in #325460.
 
-  4 packages failed to build:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- python311Packages.corner
-- python311Packages.corner.dist
-- python312Packages.corner
-- python312Packages.corner.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326144
+base-commit: 27659202e4c9cdf6cd54b4b5143e4d69d1f7c63d

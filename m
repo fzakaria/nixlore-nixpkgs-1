@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pytorch-lightning: 2.2.5 -> 2.3.3
-Date: Wed, 10 Jul 2024 19:02:57 +0000
-Message-ID: <325921.merged.1720638177@nixpkgs.nixlore.dev>
-In-Reply-To: <325921@nixpkgs.nixlore.dev>
-References: <325921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] binwalk, diffoscope: update after Python 3.12
+Date: Wed, 10 Jul 2024 19:07:24 +0000
+Message-ID: <325623.c2221237340@nixpkgs.nixlore.dev>
+In-Reply-To: <325623@nixpkgs.nixlore.dev>
+References: <325623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325921
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325623#issuecomment-2221237340
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5398106cdb14fc51e652a5e980d2e9dacbc8451.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/error-nose-1-3-7-not-supported-for-interpreter-python3-12/48703/22

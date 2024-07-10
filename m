@@ -1,29 +1,23 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-web: init at 0.9.5
-Date: Wed, 10 Jul 2024 07:43:35 +0000
-Message-ID: <325824.rc1671785971@nixpkgs.nixlore.dev>
-In-Reply-To: <325824.rc1671710621@nixpkgs.nixlore.dev>
-References: <325824@nixpkgs.nixlore.dev> <325824.rc1671710621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blender: use correct Python version
+Date: Wed, 10 Jul 2024 07:45:19 +0000
+Message-ID: <326044.rc1671788384@nixpkgs.nixlore.dev>
+In-Reply-To: <326044.rc1671738300@nixpkgs.nixlore.dev>
+References: <326044@nixpkgs.nixlore.dev> <326044.rc1671738300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325824#discussion_r1671785971
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326044#discussion_r1671788384
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/en/ente-web/package.nix b/pkgs/by-name/en/ente-web/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +, yarnConfigHook
-> +, yarnBuildHook
-> +
-> +}: stdenv.mkDerivation (finalAttrs: rec {
-> +
-> +
-> +  pname = "ente-web";
-> +  version = "photos-v0.9.5";
+> diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+> @@ -71,7 +71,7 @@
+>    pkg-config,
+>    potrace,
+>    pugixml,
+> -  python3Packages, # must use instead of python3.pkgs, see https://github.com/NixOS/nixpkgs/issues/211340
+> +  python311Packages, # must use instead of python3.pkgs, see https://github.com/NixOS/nixpkgs/issues/211340
 
-> They have multiple apps in the same monorepo, the tags are for the specific software+version if I'm not mistaken. I'm not affiliated with the developers in any way though, so I can just infer that from past public releases.
-
-That's what I thought as well, but what confuses me is that you used the same tag for both the `museum` package and for this package...
+Blender runs fine on `python3.12` This was changed in #325292, too. If we don't follow `python3Packages` we introduce errors between the python versions (The ones actually fixed by that PR)

@@ -1,15 +1,22 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/qgroundcontrol: init module
-Date: Wed, 10 Jul 2024 07:13:27 +0000
-Message-ID: <325880.merged.1720595607@nixpkgs.nixlore.dev>
-In-Reply-To: <325880@nixpkgs.nixlore.dev>
-References: <325880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blender: use correct Python version
+Date: Wed, 10 Jul 2024 07:14:23 +0000
+Message-ID: <326044.rc1671740389@nixpkgs.nixlore.dev>
+In-Reply-To: <326044.rc1671734505@nixpkgs.nixlore.dev>
+References: <326044@nixpkgs.nixlore.dev> <326044.rc1671734505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325880
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326044#discussion_r1671740389
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 290b315748794cb1e79627c8a12b3248751c5753.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -865,6 +865,7 @@ mapAliases ({
+>    markmind = throw "markmind has been removed from nixpkgs, because it depended on an old version of electron"; # Added 2023-09-12
+>    marwaita-manjaro = lib.warn "marwaita-manjaro has been renamed to marwaita-darkcyan" marwaita-darkcyan; # Added 2024-07-01
+>    marwaita-peppermint = lib.warn "marwaita-peppermint has been renamed to marwaita-red" marwaita-red; # Added 2024-07-01
+> +  materialx = python3Packages.materialx; # Added 2024-07-09
+
+I’ll get to this tomorrow (and do a bit more validation).

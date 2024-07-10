@@ -1,15 +1,25 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] generateLuarocksConfig: dont generate rocks_subdir by default
-Date: Wed, 10 Jul 2024 21:08:40 +0000
-Message-ID: <324812.merged.1720645720@nixpkgs.nixlore.dev>
-In-Reply-To: <324812@nixpkgs.nixlore.dev>
-References: <324812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.5.0 -> 0.5.1
+Date: Wed, 10 Jul 2024 21:22:41 +0000
+Message-ID: <324823.c2221510166@nixpkgs.nixlore.dev>
+In-Reply-To: <324823@nixpkgs.nixlore.dev>
+References: <324823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324812
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324823#issuecomment-2221510166
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 29cc0b4a6b63b3b89df2d2bb1e9f6d6219e53285.
+As discussed in the [upstream PR](https://github.com/astral-sh/ruff/pull/12275#issuecomment-2221245280), It should be enough to patch the package with:
+
+```nix
+  # Fix compatibility with cargo-auditable
+  # See: https://github.com/astral-sh/ruff/pull/12275#issuecomment-2221245280
+  preBuild = ''
+    sed -i 's/dep:schemars/schemars/' crates/ruff_python_ast/Cargo.toml
+  '';
+```
+
+This is necessary at least for now until compatibility with cargo-auditable is fixed upstream.

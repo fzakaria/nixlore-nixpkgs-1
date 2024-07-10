@@ -1,43 +1,47 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "andersrh" <andersrh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] Fix `nix flake show --all-systems` from failing
-Date: Wed, 10 Jul 2024 19:17:53 +0000
-Message-ID: <326161.c2221253426@nixpkgs.nixlore.dev>
-In-Reply-To: <326161@nixpkgs.nixlore.dev>
-References: <326161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] github-desktop: 3.3.12 -> 3.4.2
+Date: Wed, 10 Jul 2024 19:21:03 +0000
+Message-ID: <326168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326161#issuecomment-2221253426
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326168
+X-GitHub-Login: andersrh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, the exact same bootstrap error:
+## Description of changes
 
-```
-evaluating 'checks.armv5tel-linux.nixosSystemAcceptsLib'...
-      error:
-             … while calling the 'head' builtin
-               at /nix/store/i9syjxw0famqkabw2d01n723m3sc7vdn-source/lib/attrsets.nix:1575:11:
-               1574|         || pred here (elemAt values 1) (head values) then
-               1575|           head values
-                   |           ^
-               1576|         else
+## Things done
 
-             … while evaluating the attribute 'value'
-               at /nix/store/i9syjxw0famqkabw2d01n[72](https://github.com/DeterminateSystems/flakehub-mirror/actions/runs/9880125171/job/27287937454#step:7:74)3m3sc7vdn-source/lib/modules.nix:809:9:
-                808|     in warnDeprecation opt //
-                809|       { value = builtins.addErrorContext "while evaluating the option `${showOption loc}':" value;
-                   |         ^
-                810|         inherit (res.defsFinal') highestPrio;
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-             … while evaluating the option `system.build.toplevel':
+---
 
-             … while evaluating definitions from `/nix/store/i9syjxw0famqkabw2d01n723m3sc7vdn-source/nixos/modules/system/activation/top-level.nix':
+Add a :+1: [reaction] to [pull requests you find important].
 
-             (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-             error: missing bootstrap url for platform armv5te-unknown-linux-gnueabi
-```
-
-...which I think makes sense, because the PR which fixed it in master never was backported to stable. Right?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326168
+base-commit: ba6e3dc802f4035a3346fc747c2436198ecfa9e9

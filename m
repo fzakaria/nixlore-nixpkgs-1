@@ -1,18 +1,15 @@
-From: "supermomme" <supermomme@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-web: init at 0.9.5
-Date: Wed, 10 Jul 2024 13:01:07 +0000
-Message-ID: <325824.c2220453669@nixpkgs.nixlore.dev>
-In-Reply-To: <325824@nixpkgs.nixlore.dev>
-References: <325824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zpaqfranz: 60.1 -> 60.3
+Date: Wed, 10 Jul 2024 13:07:51 +0000
+Message-ID: <325806.c2220467905@nixpkgs.nixlore.dev>
+In-Reply-To: <325806@nixpkgs.nixlore.dev>
+References: <325806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325824#issuecomment-2220453669
-X-GitHub-Login: supermomme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325806#issuecomment-2220467905
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You can set the endpoint you want to use in the frontend manually by clicking 7 times on the login image (unlocks the setting). But you are right, it would be nice to be able to set it at build time, I just don't know what the best way would be of making that configurable. Maybe let it default to `localhost:8080` and add an override if the user want's to set it?
-
-I think localhost wouldn't work for public access.
-I am not quite good in nix, but maybe some form of [override](https://nixos.org/manual/nixpkgs/stable/#chap-overrides) would work here?
+@NixOS/nixpkgs-merge-bot merge

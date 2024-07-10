@@ -1,17 +1,15 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installation-cd-base: add git & rsync
-Date: Tue, 09 Jul 2024 23:26:43 +0000
-Message-ID: <325511.r2167674812@nixpkgs.nixlore.dev>
-In-Reply-To: <325511@nixpkgs.nixlore.dev>
-References: <325511@nixpkgs.nixlore.dev>
+Subject: Re: minimal iso does not include git
+Date: Wed, 10 Jul 2024 00:30:02 +0000
+Message-ID: <325170.c2219163238@nixpkgs.nixlore.dev>
+In-Reply-To: <325170@nixpkgs.nixlore.dev>
+References: <325170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325511#pullrequestreview-2167674812
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325170#issuecomment-2219163238
+X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Gerg-L <Gerg-L@users.noreply.github.com>
+nixos-install works with flakes out of the box, nothing else does. I'm not really sure why, but I ain't complaining :P

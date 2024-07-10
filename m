@@ -1,31 +1,47 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pcsx2: rework
-Date: Wed, 10 Jul 2024 05:46:29 +0000
-Message-ID: <325562.c2219612077@nixpkgs.nixlore.dev>
-In-Reply-To: <325562@nixpkgs.nixlore.dev>
-References: <325562@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/21] azure-cli-extensions: update for azure-cli 2.62.0
+Date: Wed, 10 Jul 2024 05:49:35 +0000
+Message-ID: <326031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325562#issuecomment-2219612077
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326031
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possibly I'm misguided by my own misconceptions of nixpkgs or general preconceptions or even both 😅 
+## Description of changes
 
-First and foremost as written words can easily misread in their tone:
-The mindset in which the following was written was friendly, appreciative, cooperative, and constructive. If it is perceived it otherwise for whatever reasons I kindly ask you, esteemed reader, to re-read this comment in the intended spirit and would appreciate feedback where the wording was misunderstood or ill-chosen 🙂 
+## Things done
 
-I think separating packages by platform or installation method, i.e. from source or pre-built binary is heading into the right direction, yet there are several things that don't feel right to me about this as it is currently.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-1. I find that a `-bin` or `-src` suffix makes discovering the package harder than it needs to be.
-1. The `-bin` or `-src` suffix in this PR seem to be bound to the platform that the package is being installed on. What if in the future nixpkgs would like to offer a upstream-built binary for linux of pcsx2? Where would that reside in the nixpkgs (repo) tree?
-1. As a user of a platform—in this case darwin—it does not matter to me whether the package is going to be installed from source or a pre-built binary and I would find it confusing if the package were named differently, in this case `pcsx2-bin` especially if the reason for this is a technical issue, possibly even a limitation of the current state of nixpkgs.
-1. As a maintainer or contributor I'd prefer all related Nix code to reside under a single directory (or as much as possible)
+---
 
-I'm very much in favor of the `pkgs/by-name` direction that nixpkgs is heading in (especially with [NixOS/rfc#146](https://github.com/NixOS/rfcs/pull/146) and #325357 being actively worked on 👏) yet I do see value in a os-specific tree. Would it be possible and improve this PR by `git mv pkgs/by-name/pc/pcsx2-bin/package.nix pkgs/by-name/pc/pcsx2/darwin.nix` and adding `pcsx2 = ../pkgs/by-name/pc/pcsx2/darwin.nix { };` to `pkgs/top-level/darwin-packages.nix`?
+Add a :+1: [reaction] to [pull requests you find important].
 
-Another approach could be to `pcsx2 = pkgs.pcsx2-bin;` in pkgs/top-level/darwin-aliases.nix and somehow inform darwin users who are trying to install `pcsx2` that the package is available on their platforms as `darwin.pcsx2` and/or `pcsx2-bin`.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-I don't think I properly understand what you mean by "green-alias", @AndersonTorres, could you provide more context and an example, please?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326031
+base-commit: 0ca2f1e383a59007733868a651072b008aed2a6d

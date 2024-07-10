@@ -1,15 +1,15 @@
-From: "pjlover95" <pjlover95@users.noreply.github.com>
+From: "ser" <ser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nose-1.3.7 not supported for interpreter python3.12
-Date: Wed, 10 Jul 2024 08:23:53 +0000
-Message-ID: <325754.c2219868408@nixpkgs.nixlore.dev>
-In-Reply-To: <325754@nixpkgs.nixlore.dev>
-References: <325754@nixpkgs.nixlore.dev>
+Subject: Re: Knot-dns backup gives error: (unknown system error)
+Date: Wed, 10 Jul 2024 08:24:32 +0000
+Message-ID: <325996.c2219870053@nixpkgs.nixlore.dev>
+In-Reply-To: <325996@nixpkgs.nixlore.dev>
+References: <325996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325754#issuecomment-2219868408
-X-GitHub-Login: pjlover95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325996#issuecomment-2219870053
+X-GitHub-Login: ser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda One package that triggered this for me: tremc
+As far as I can understand `knotc` is a client to `knotd` only, and that error message comes from `knotd` process - and I have no idea how to strace a server process in Nix :)

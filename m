@@ -1,19 +1,17 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skia: init at 124-unstable-2024-05-22
-Date: Wed, 10 Jul 2024 13:55:47 +0000
-Message-ID: <325871.c2220575172@nixpkgs.nixlore.dev>
-In-Reply-To: <325871@nixpkgs.nixlore.dev>
-References: <325871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocmPackages.llvm: add setuptools
+Date: Wed, 10 Jul 2024 13:58:33 +0000
+Message-ID: <325909.c2220583628@nixpkgs.nixlore.dev>
+In-Reply-To: <325909@nixpkgs.nixlore.dev>
+References: <325909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325871#issuecomment-2220575172
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325909#issuecomment-2220583628
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325871` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> While trying to fix this I noticed the sources could use an update, perhaps you'd like to check them while at it.
 
-  1 package built:
-
-- skia
+@doronbehar  Do you mean an actual version update from 6.0.2 to a new 6.1.2 or something?

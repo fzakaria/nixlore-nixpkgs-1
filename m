@@ -1,15 +1,19 @@
-From: "toast003" <toast003@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handheld-daemon: 2.7.2 -> 3.1.1
-Date: Wed, 10 Jul 2024 11:23:16 +0000
-Message-ID: <325805.c2220260058@nixpkgs.nixlore.dev>
-In-Reply-To: <325805@nixpkgs.nixlore.dev>
-References: <325805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protolint: 0.50.1 -> 0.50.3
+Date: Wed, 10 Jul 2024 11:26:32 +0000
+Message-ID: <326026.r2168815514@nixpkgs.nixlore.dev>
+In-Reply-To: <326026@nixpkgs.nixlore.dev>
+References: <326026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325805#issuecomment-2220260058
-X-GitHub-Login: toast003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326026#pullrequestreview-2168815514
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We didn't write one for https://github.com/NixOS/nixpkgs/pull/303846 and imo that was a bigger update than this is, so I don't think it's needed
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: vs49688 <vs49688@users.noreply.github.com>

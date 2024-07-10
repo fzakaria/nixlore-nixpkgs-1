@@ -1,23 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Tochiaha" <Tochiaha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocksdb: fix broken darwin build
-Date: Wed, 10 Jul 2024 20:22:57 +0000
-Message-ID: <325615.rc1672917825@nixpkgs.nixlore.dev>
-In-Reply-To: <325615.rc1672512939@nixpkgs.nixlore.dev>
-References: <325615@nixpkgs.nixlore.dev> <325615.rc1672512939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python312Packages.pip-chill: init at 1.0.3
+Date: Wed, 10 Jul 2024 20:26:30 +0000
+Message-ID: <325625.rc1672924482@nixpkgs.nixlore.dev>
+In-Reply-To: <325625.rc1672897991@nixpkgs.nixlore.dev>
+References: <325625@nixpkgs.nixlore.dev> <325625.rc1672897991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325615#discussion_r1672917825
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325625#discussion_r1672924482
+X-GitHub-Login: Tochiaha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
-> @@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-bTUzh7ch14TDcm6GkfhA5I/qUVmUm+RE5d2HMZ3zaNc=";
->    };
->  
-> -  patches = [ ./fix-findliburing.patch ];
-> +  patches = lib.optional (lib.versionAtLeast "6.29.3" finalAttrs.version && enableLiburing) ./fix-findliburing.patch;
+> diff --git a/pkgs/development/python-modules/pip-chill/default.nix b/pkgs/development/python-modules/pip-chill/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  ];
+> +
+> +  pythonImportsCheck = [ "pip_chill" ];
+> +
+> +  preCheck = ''
+> +    substituteInPlace tests/test_pip_chill.py \
+> +      --replace-fail "pip_chill/cli.py" "${placeholder "out"}/bin/pip-chill"
+> +  '';
 
-Forgot to push?
+Yes it works

@@ -1,27 +1,19 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wcurl: init at 2024.07.10
-Date: Wed, 10 Jul 2024 22:49:21 +0000
-Message-ID: <325779.rc1673141987@nixpkgs.nixlore.dev>
-In-Reply-To: <325779.patch.206d68e865a6@nixpkgs.nixlore.dev>
-References: <325779@nixpkgs.nixlore.dev> <325779.patch.206d68e865a6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix: Install git if flake support is enabled
+Date: Wed, 10 Jul 2024 22:50:59 +0000
+Message-ID: <326020.c2221656823@nixpkgs.nixlore.dev>
+In-Reply-To: <326020@nixpkgs.nixlore.dev>
+References: <326020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325779#discussion_r1673141987
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326020#issuecomment-2221656823
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wc/wcurl/package.nix b/pkgs/by-name/wc/wcurl/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  curl,
-> +  fetchFromGitHub,
-> +  makeWrapper,
-> +}:
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "wcurl";
-> +  version = "2024-07-07";
+I feel like this PR may be trying to do too much at once. The original idea of git enabled if flakes enabled was fine, but now messing with git.package (although with good intent), is subject to a lot of potential problems down the line. In my opinion, these two could be two separate PRs.
 
-Date versions are normally separated by a point, the [latest release](https://salsa.debian.org/debian/wcurl/-/tags/2024.07.10) uses this format
+The change from git -> gitMinimal has to be done carefully because it would be ideal to not introduce any regressions, hence why I feel a separate PR might be a better approach.
+
+Overall I like the PR, I can bet that the majority of flake users also probably have git enabled along their system, so this is a relatively sane default to take.

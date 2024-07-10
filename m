@@ -1,30 +1,34 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "corpix" <corpix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] `buildPythonPackage` , `buildPythonApplication`: take `installCheck`-related attributes directly
-Date: Tue, 09 Jul 2024 23:25:51 +0000
-Message-ID: <324124.rc1671349174@nixpkgs.nixlore.dev>
-In-Reply-To: <324124@nixpkgs.nixlore.dev>
-References: <324124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages_6: fix builds by using python311
+Date: Wed, 10 Jul 2024 00:54:33 +0000
+Message-ID: <324235.c2219244059@nixpkgs.nixlore.dev>
+In-Reply-To: <324235@nixpkgs.nixlore.dev>
+References: <324235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324124#discussion_r1671349174
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324235#issuecomment-2219244059
+X-GitHub-Login: corpix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/python2/mk-python-derivation.nix b/pkgs/development/interpreters/python/python2/mk-python-derivation.nix
-> @@ -209,15 +209,15 @@ let
-> [...]
->        # Longer-term we should get rid of this and require
->        # users of this function to set the `installCheckPhase` or
->        # pass in a hook that sets it.
->        setuptoolsCheckHook
-> -    ] ++ nativeCheckInputs;
-> -    installCheckInputs = checkInputs;
-> +    ] ++ nativeInstallCheckInputs;
-> +    inherit installCheckInputs;
+@doronbehar I've fixed error you mentioned https://github.com/NixOS/nixpkgs/pull/324235#issuecomment-2205602781 with following patch:
 
-```suggestion
-
-    inherit installCheckInputs;
+```patch
+diff --git pkgs/development/rocm-modules/6/default.nix pkgs/development/rocm-modules/6/default.nix
+index 8badd3990d57..203883bbd8f7 100644
+--- pkgs/development/rocm-modules/6/default.nix
++++ pkgs/development/rocm-modules/6/default.nix
+@@ -17,7 +17,10 @@ let
+   rocmUpdateScript = callPackage ./update.nix { };
+ in rec {
+   ## ROCm ##
+-  llvm = recurseIntoAttrs (callPackage ./llvm/default.nix { inherit rocmUpdateScript rocm-device-libs rocm-runtime rocm-thunk clr; });
++  llvm = recurseIntoAttrs (callPackage ./llvm/default.nix {
++    inherit rocmUpdateScript rocm-device-libs rocm-runtime rocm-thunk clr;
++    inherit (python311Packages) callPackage;
++  });
+ 
+   rocm-core = callPackage ./rocm-core {
+     inherit rocmUpdateScript;
 ```

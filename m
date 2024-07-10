@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.django_5: 5.0.5 -> 5.0.7
-Date: Wed, 10 Jul 2024 22:05:45 +0000
-Message-ID: <325898.c2221608071@nixpkgs.nixlore.dev>
-In-Reply-To: <325898@nixpkgs.nixlore.dev>
-References: <325898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] python312Packages.nose: fix build
+Date: Wed, 10 Jul 2024 22:07:05 +0000
+Message-ID: <325968.c2221609843@nixpkgs.nixlore.dev>
+In-Reply-To: <325968@nixpkgs.nixlore.dev>
+References: <325968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325898#issuecomment-2221608071
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325968#issuecomment-2221609843
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #326201
+I guess we can use the time it’ll take this to get through staging to hunt down unnecessary uses of `nose` throughout the tree.

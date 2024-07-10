@@ -1,17 +1,15 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpactor: fix build
-Date: Wed, 10 Jul 2024 12:12:52 +0000
-Message-ID: <326091.r2168906157@nixpkgs.nixlore.dev>
-In-Reply-To: <326091@nixpkgs.nixlore.dev>
-References: <326091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] river: 0.3.3 -> 0.3.4
+Date: Wed, 10 Jul 2024 12:18:15 +0000
+Message-ID: <326113.c2220362483@nixpkgs.nixlore.dev>
+In-Reply-To: <326113@nixpkgs.nixlore.dev>
+References: <326113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326091#pullrequestreview-2168906157
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326113#issuecomment-2220362483
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
+I enhanced the update script a little bit.

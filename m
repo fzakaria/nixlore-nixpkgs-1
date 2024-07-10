@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kuma-experimental: 2.8.0 -> 2.8.1
-Date: Wed, 10 Jul 2024 11:48:29 +0000
-Message-ID: <326107.patch.5613d6d743b4@nixpkgs.nixlore.dev>
-In-Reply-To: <326107@nixpkgs.nixlore.dev>
-References: <326107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pgadmin: fix build
+Date: Wed, 10 Jul 2024 11:55:28 +0000
+Message-ID: <326096.c2220321024@nixpkgs.nixlore.dev>
+In-Reply-To: <326096@nixpkgs.nixlore.dev>
+References: <326096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326107/commits/5613d6d743b4710ced1c2c3455a56e82b9edc827
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326096#issuecomment-2220321024
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kuma/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 326096` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/kuma/default.nix b/pkgs/applications/networking/cluster/kuma/default.nix
-index f41bef6e88de..633c7df45c8c 100644
---- a/pkgs/applications/networking/cluster/kuma/default.nix
-+++ b/pkgs/applications/networking/cluster/kuma/default.nix
-@@ -15,14 +15,14 @@
- 
- buildGoModule rec {
-   inherit pname;
--  version = "2.8.0";
-+  version = "2.8.1";
-   tags = lib.optionals enableGateway [ "gateway" ];
- 
-   src = fetchFromGitHub {
-     owner = "kumahq";
-     repo = "kuma";
-     rev = version;
--    hash = "sha256-RMgokVN/VTri7LiPwHX/elR2oEal9pzEkzSy0tUJMsU=";
-+    hash = "sha256-k4XqFwpHlm6BmFORqc1IFGqbfLYqtHwLM2eSF3JV+0M=";
-   };
- 
-   vendorHash = "sha256-FEdDOpz6C89OlzU3Pl4Uu6P0WgM4QsuccQ9vAHnb4xI=";
+  12 packages built:
+
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist
+- python311Packages.flask-mailman
+- python311Packages.flask-mailman.dist
+- python311Packages.flask-security-too
+- python311Packages.flask-security-too.dist
+- python312Packages.flask-mailman
+- python312Packages.flask-mailman.dist
+- python312Packages.flask-security-too
+- python312Packages.flask-security-too.dist

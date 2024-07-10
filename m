@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/21] azure-cli-extensions.cosmosdb-preview: 1.0.0 -> 1.0.1
-Date: Wed, 10 Jul 2024 05:49:41 +0000
-Message-ID: <326031.patch.cd5527a0f3f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/21] azure-cli-extensions.databricks: 0.10.2 -> 1.0.0
+Date: Wed, 10 Jul 2024 05:49:42 +0000
+Message-ID: <326031.patch.e66373c511b1@nixpkgs.nixlore.dev>
 In-Reply-To: <326031@nixpkgs.nixlore.dev>
 References: <326031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326031/commits/cd5527a0f3f50d23301803e55596e8aeac0d25fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326031/commits/e66373c511b100b921ed790045a7e17d96f315f1
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,18 +18,18 @@ Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/admin/azure-cli/extensions-generated.nix b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-index 6185c501ddcc..8a8b1953f8df 100644
+index 8a8b1953f8df..d2e2384c564a 100644
 --- a/pkgs/tools/admin/azure-cli/extensions-generated.nix
 +++ b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-@@ -246,9 +246,9 @@
+@@ -288,9 +288,9 @@
    };
-   cosmosdb-preview = mkAzExtension rec {
-     pname = "cosmosdb-preview";
--    version = "1.0.0";
-+    version = "1.0.1";
-     url = "https://azcliprod.blob.core.windows.net/cli-extensions/cosmosdb_preview-${version}-py2.py3-none-any.whl";
--    sha256 = "3a5910873138adf747ba8baed7be180981a74569c86c927ea6f1ae39d3de53bf";
-+    sha256 = "c540018bc5da1252ec3e3e564552650d6af08f349f3ff339be398a7983caf2a9";
-     description = "Microsoft Azure Command-Line Tools Cosmosdb-preview Extension";
+   databricks = mkAzExtension rec {
+     pname = "databricks";
+-    version = "0.10.2";
++    version = "1.0.0";
+     url = "https://azcliprod.blob.core.windows.net/cli-extensions/databricks-${version}-py3-none-any.whl";
+-    sha256 = "7db0b97b497512671343c472fad2ca7a0987ac2cddc0ae0ceab227e3d017718f";
++    sha256 = "a23ded367e80240eea828a3234801d4d989539ae4a5ecf246bfc6acb054a2544";
+     description = "Microsoft Azure Command-Line Tools DatabricksClient Extension";
    };
-   costmanagement = mkAzExtension rec {
+   datadog = mkAzExtension rec {

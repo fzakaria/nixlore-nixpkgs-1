@@ -1,27 +1,15 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.dmt-core: init at 2.1.0
-Date: Wed, 10 Jul 2024 11:46:59 +0000
-Message-ID: <320189.rc1672124928@nixpkgs.nixlore.dev>
-In-Reply-To: <320189.patch.132205e87903@nixpkgs.nixlore.dev>
-References: <320189@nixpkgs.nixlore.dev> <320189.patch.132205e87903@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jul 2024 11:49:58 +0000
+Message-ID: <320189.r2168842541@nixpkgs.nixlore.dev>
+In-Reply-To: <320189@nixpkgs.nixlore.dev>
+References: <320189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320189#discussion_r1672124928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320189#pullrequestreview-2168842541
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/verilogae/default.nix b/pkgs/development/python-modules/verilogae/default.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +
-> +buildPythonPackage rec {
-> +  pname = "verilogae";
-> +  version = "1.0.0";
-> +  src = fetchurl {
-> +    url =
-> +      "https://files.pythonhosted.org/packages/aa/a6/9daea00745844faba44c2917c66838adfc315269f38518ecca49e6eb5fb5/verilogae-1.0.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl";
-> +    sha256 = "QsEVq/4c44xCkovOhXOj8Zh6rp4Ipq+NGjbTW25Fd6E=";
-
-SRI hash
+Also, I would encourage to use the specific version of nixfmt enforced by CI. The easiest way to do so is run `nix-shell` in your local clone, and then `nixfmt` should be available in your shell.

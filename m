@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotify-desktop: 1.3.6 -> 1.3.7
-Date: Wed, 10 Jul 2024 20:53:12 +0000
-Message-ID: <325978.merged.1720644792@nixpkgs.nixlore.dev>
-In-Reply-To: <325978@nixpkgs.nixlore.dev>
-References: <325978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.bumps: 0.9.2 -> 0.9.3
+Date: Wed, 10 Jul 2024 20:53:48 +0000
+Message-ID: <325975.r2170284208@nixpkgs.nixlore.dev>
+In-Reply-To: <325975@nixpkgs.nixlore.dev>
+References: <325975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325975#pullrequestreview-2170284208
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c291998542524978f8703e55f23b19ec9cf4add9.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

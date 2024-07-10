@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libimagequant: 4.3.0 -> 4.3.1
-Date: Tue, 09 Jul 2024 14:31:58 +0000
-Message-ID: <312305.merged.1720535518@nixpkgs.nixlore.dev>
-In-Reply-To: <312305@nixpkgs.nixlore.dev>
-References: <312305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.middleclass: build from lua package; vimPlugins.{animation,windows}-nvim: fix deps
+Date: Wed, 10 Jul 2024 12:21:19 +0000
+Message-ID: <312311.c2220371961@nixpkgs.nixlore.dev>
+In-Reply-To: <312311@nixpkgs.nixlore.dev>
+References: <312311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312305
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312311#issuecomment-2220371961
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as efd3ed388ed537e298351254b008c55adab057be.
+@teto I rebased to nixos-unstable where #319325 exists, but unfortunately putting `luaPackages.middleclass` to the dependencies of `windows-nvim` and `animation-nvim` doesn't fix the issue. The reason for this is the original `middleclass` lua package has a different folder structure than what nvim expects, that's why the creator of `windows.nvim` [forked middleclass](https://github.com/anuvyklack/middleclass?tab=readme-ov-file#notes-about-this-fork). I think this PR is fine as it is now.

@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport 24.05] openbsd: Add static linking support
-Date: Wed, 10 Jul 2024 14:23:19 +0000
-Message-ID: <326127.c2220654733@nixpkgs.nixlore.dev>
-In-Reply-To: <326127@nixpkgs.nixlore.dev>
-References: <326127@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libvpx (when cross-compiling for RISCV)
+Date: Wed, 10 Jul 2024 14:24:32 +0000
+Message-ID: <326129.c2220657934@nixpkgs.nixlore.dev>
+In-Reply-To: <326129@nixpkgs.nixlore.dev>
+References: <326129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326127#issuecomment-2220654733
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326129#issuecomment-2220657934
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops! Fixed now. Thanks.
+Fixed by #321361

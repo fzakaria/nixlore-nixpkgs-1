@@ -1,15 +1,15 @@
-From: "rollschild" <rollschild@users.noreply.github.com>
+From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpplint: 1.5.5 -> 1.6.1
-Date: Wed, 10 Jul 2024 15:46:12 +0000
-Message-ID: <325646.c2220878854@nixpkgs.nixlore.dev>
-In-Reply-To: <325646@nixpkgs.nixlore.dev>
-References: <325646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: pin to python 3.11
+Date: Wed, 10 Jul 2024 15:54:08 +0000
+Message-ID: <325726.c2220898191@nixpkgs.nixlore.dev>
+In-Reply-To: <325726@nixpkgs.nixlore.dev>
+References: <325726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325646#issuecomment-2220878854
-X-GitHub-Login: rollschild
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325726#issuecomment-2220898191
+X-GitHub-Login: Noodlez1232
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! Just wanted to check on this PR. Anything blocking this PR from being approved/merged? It's currently failing my nixos build. Thanks!
+I also prefer this commit. I'll go ahead and close mine. Great work!

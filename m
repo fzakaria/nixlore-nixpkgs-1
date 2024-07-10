@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jackyliu16" <jackyliu16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] binaryen: 117 -> 118
-Date: Wed, 10 Jul 2024 05:00:48 +0000
-Message-ID: <326024.patch.a161a029a3d5@nixpkgs.nixlore.dev>
-In-Reply-To: <326024@nixpkgs.nixlore.dev>
-References: <326024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] otb: init at 9.0.0
+Date: Wed, 10 Jul 2024 05:05:56 +0000
+Message-ID: <325630.rc1671621027@nixpkgs.nixlore.dev>
+In-Reply-To: <325630.rc1669276297@nixpkgs.nixlore.dev>
+References: <325630@nixpkgs.nixlore.dev> <325630.rc1669276297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326024/commits/a161a029a3d506942856947a987808f4edb689ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325630#discussion_r1671621027
+X-GitHub-Login: jackyliu16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/binaryen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ot/otb/package.nix b/pkgs/by-name/ot/otb/package.nix
+> @@ -0,0 +1,109 @@
+> [...]
+> +      libsvm
+> +      libgeotiff
+> +      muparser
+> +      muparserx
+> +      opencv
+> +      perl
+> +      python3
+> +      python3.pkgs.numpy
 
-diff --git a/pkgs/development/compilers/binaryen/default.nix b/pkgs/development/compilers/binaryen/default.nix
-index 8542fd52d04f..c74a5b135de3 100644
---- a/pkgs/development/compilers/binaryen/default.nix
-+++ b/pkgs/development/compilers/binaryen/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "binaryen";
--  version = "117";
-+  version = "118";
- 
-   src = fetchFromGitHub {
-     owner = "WebAssembly";
-     repo = "binaryen";
-     rev = "version_${version}";
--    hash = "sha256-QYJkrvwcUWbFV5oQdP11JuVmfOTYaFWGQGksboQ1d58=";
-+    hash = "sha256-akMW3S2/qUyLK8F77EtnaXPDXvIMpkGfNB2jOD6hQho=";
-   };
- 
-   nativeBuildInputs = [ cmake python3 ];
+@daspk04 To be honest, I'm not an expert on Python packaging.
+What I say is base on searching of other existing packages. 
+I searched carefully just now and **found that most of them actually use operations similar to yours** directly,
+but `pkgs/by-name/op/openscad-unstable/package.nix` or `tools/text/gpt2tc/default.nix`, etc ... filter by `rg numpy $(rg -l mkDerivation)` provide a different soluition in basically the same situation as you, which use mkDerivation instead of buildPythonPackages or buildPythonApplication to packing python package and use python library.

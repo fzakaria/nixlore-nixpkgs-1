@@ -1,23 +1,35 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] snowsql: Add support for darwin platforms
-Date: Wed, 10 Jul 2024 03:03:10 +0000
-Message-ID: <320328.c2219452214@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jul 2024 05:58:39 +0000
+Message-ID: <320328.c2219624783@nixpkgs.nixlore.dev>
 In-Reply-To: <320328@nixpkgs.nixlore.dev>
 References: <320328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320328#issuecomment-2219452214
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320328#issuecomment-2219624783
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, this is an unfree, binary-only package, and some of observations I did before for vlc and pcsx2 do not apply.
+>There is few to no benefit on "factoring the common terms" since the common term is too small.
 
-However, I believe it is not really interesting to "merge" both codes in a same expressions, because they are different. There is few to no benefit on "factoring the common terms"  since the common term is too small.
+I find this 👆 very helpful as a general guidance, thanks @AndersonTorres.
 
-Further, it falls on the previous problem: the Linux and MacOS binaries follow distinct paths, and the maintainers of one have no interest in maintain the other (in a legal sense, something like "I have the tools to test and approve a PR").
+Regarding maintainers, would setting the maintainers by platforms be useful? E.g.:
 
-Yes, I have noticed the maintainers are the same in this case, but the general principle still applies.
+```nix
+meta {
+  # …
+  maintainers = with lib.maintainers; [
+    ] ++ lib.optionals stdenv.isDarwin [
+      afh
+    ] ++ lib.optionals stdenv.isLinux [
+      AndersonTorres
+    ];
+}
+```
 
-Suppose that a a third person wants to contribute by sending a PR updating only the Apple package, since theey has no Linux to test it. It would be counterproductive to block such a PR.
+I'm not sure I completely understand your example of a third person wanting to contribute to the Apple package. Let me rephrase in my own words to see if I did:
+If a single package that needs to be written very differently per platform, due to the installation method on the platform, it is possible that an update to the Apple part could break the Linux part, yet the Apple contributors/maintainers may not be able to check the Linux part and the Linux contributors/maintainers may not be able to check the Apple part, creating a situation where there are unnecessary complications to move forward with the proposed changes?
+Did I get that right?

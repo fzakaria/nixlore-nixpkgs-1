@@ -1,74 +1,52 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.flask-mailman: 1.1.0 -> 1.1.1
-Date: Wed, 10 Jul 2024 10:50:20 +0000
-Message-ID: <326096.patch.bce3f6d72064@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.flask-security-too: fix build
+Date: Wed, 10 Jul 2024 10:50:21 +0000
+Message-ID: <326096.patch.f442c0757fdd@nixpkgs.nixlore.dev>
 In-Reply-To: <326096@nixpkgs.nixlore.dev>
 References: <326096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326096/commits/bce3f6d720643022ca4281d539c7362382b52426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326096/commits/f442c0757fdd4bf7fb72e12f4cafd80436c03818
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/waynerv/flask-mailman/compare/refs/tags/v1.1.0...v1.1.1
-
-Changelog: https://github.com/waynerv/flask-mailman/blob/v1.1.1/CHANGELOG.md
 ---
- .../python-modules/flask-mailman/default.nix  | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+ .../python-modules/flask-security-too/default.nix         | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flask-mailman/default.nix b/pkgs/development/python-modules/flask-mailman/default.nix
-index 2403e436266e..b7ac2c5225b8 100644
---- a/pkgs/development/python-modules/flask-mailman/default.nix
-+++ b/pkgs/development/python-modules/flask-mailman/default.nix
-@@ -5,36 +5,41 @@
-   poetry-core,
-   mkdocs-material-extensions,
-   flask,
-+  aiosmtpd,
+diff --git a/pkgs/development/python-modules/flask-security-too/default.nix b/pkgs/development/python-modules/flask-security-too/default.nix
+index e02bb99626df..516fe99314f7 100644
+--- a/pkgs/development/python-modules/flask-security-too/default.nix
++++ b/pkgs/development/python-modules/flask-security-too/default.nix
+@@ -41,7 +41,6 @@
+   mongoengine,
+   mongomock,
+   peewee,
+-  pony,
    pytestCheckHook,
-   pythonOlder,
+   zxcvbn,
  }:
- 
- buildPythonPackage rec {
-   pname = "flask-mailman";
--  version = "1.1.0";
--  format = "pyproject";
-+  version = "1.1.1";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "waynerv";
--    repo = pname;
-+    repo = "flask-mailman";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-2ll5+D35dQN3r7gDpY1iSOuJBlqMorhjhFohPug8GK8=";
-+    hash = "sha256-0kD3rxFDJ7FcmBLVju75z1nf6U/7XfjiLD/oM/VP4jQ=";
+@@ -59,9 +58,11 @@ buildPythonPackage rec {
+     hash = "sha256-YrGTl+jXGo1MuNwNRAnMehSXmCVJAwOWlgruUYdV5YM=";
    };
  
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
  
 -  propagatedBuildInputs = [
++  pythonRelaxDeps = [ "flask-login" ];
++
 +  dependencies = [
+     email-validator
      flask
-     mkdocs-material-extensions
-   ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    aiosmtpd
-+    pytestCheckHook
-+  ];
- 
-   pythonImportsCheck = [ "flask_mailman" ];
- 
-   meta = with lib; {
-+    changelog = "https://github.com/waynerv/flask-mailman/blob/${src.rev}/CHANGELOG.md";
-     homepage = "https://github.com/waynerv/flask-mailman";
-     description = "Flask extension providing simple email sending capabilities";
-     license = licenses.bsd3;
+     flask-login
+@@ -102,7 +103,6 @@ buildPythonPackage rec {
+       mongoengine
+       mongomock
+       peewee
+-      pony
+       pytestCheckHook
+       zxcvbn
+       freezegun

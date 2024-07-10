@@ -1,17 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocmPackages.llvm: add setuptools
-Date: Wed, 10 Jul 2024 13:58:33 +0000
-Message-ID: <325909.c2220583628@nixpkgs.nixlore.dev>
-In-Reply-To: <325909@nixpkgs.nixlore.dev>
-References: <325909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] grass: pin to python 3.11
+Date: Wed, 10 Jul 2024 13:59:41 +0000
+Message-ID: <325731.r2169199843@nixpkgs.nixlore.dev>
+In-Reply-To: <325731@nixpkgs.nixlore.dev>
+References: <325731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325909#issuecomment-2220583628
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325731#pullrequestreview-2169199843
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> While trying to fix this I noticed the sources could use an update, perhaps you'd like to check them while at it.
+Approved.
 
-@doronbehar  Do you mean an actual version update from 6.0.2 to a new 6.1.2 or something?
+The pins can be removed again when wxpython supports python 3.12. This is the logical solution for the time being.
+
+Reviewed-by: globin <globin@users.noreply.github.com>

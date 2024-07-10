@@ -1,12 +1,12 @@
 From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nix: Install git if flake support is enabled
-Date: Wed, 10 Jul 2024 04:57:11 +0000
-Message-ID: <326020.rc1671615045@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jul 2024 04:59:41 +0000
+Message-ID: <326020.rc1671617145@nixpkgs.nixlore.dev>
 In-Reply-To: <326020.patch.7162e2283f45@nixpkgs.nixlore.dev>
 References: <326020@nixpkgs.nixlore.dev> <326020.patch.7162e2283f45@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326020#discussion_r1671615045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326020#discussion_r1671617145
 X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,5 +20,7 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    # Enable git if flake support is enabled
 > +    programs.git = mkIf (builtins.match ".*flakes.*" != null) {
+> +      enable = true;
+> +      package = lib.mkDefault pkgs.gitMinimal;
 
-I don't know how this work. This is a syntax error.
+Will this change the behavior of manually enabling `programs.git.enable`?

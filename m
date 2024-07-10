@@ -1,30 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.flowmc: init at 0.3.4
+Subject: Re: nodejs_20 fails to install some native npm packages on darwin
 Date: Wed, 10 Jul 2024 22:12:40 +0000
-Message-ID: <326141.rc1673110507@nixpkgs.nixlore.dev>
-In-Reply-To: <326141.rc1672606611@nixpkgs.nixlore.dev>
-References: <326141@nixpkgs.nixlore.dev> <326141.rc1672606611@nixpkgs.nixlore.dev>
+Message-ID: <326173.c2221616066@nixpkgs.nixlore.dev>
+In-Reply-To: <326173@nixpkgs.nixlore.dev>
+References: <326173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326141#discussion_r1673110507
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326173#issuecomment-2221616066
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/evosax/default.nix b/pkgs/development/python-modules/evosax/default.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +    "test_vision_fitness"
-> +  ];
-> +
-> +  meta = {
-> +    description = "Evolution Strategies in JAX";
-> +    homepage = "https://github.com/RobertTLange/evosax";
-> +    changelog = "https://github.com/RobertTLange/evosax/blob/${src.rev}/CHANGELOG.md";
-> +    license = lib.licenses.asl20;
+Hmm..
 
-I think that this project is licensed under Apache 2.0.
-This MIT mention looks like a `setup.py` copy-paste to me...
+```bash
+ nix shell 'nixpkgs#nodejs_20' -c npm install node-rdkafka
 
-@RobertTLange, could you please confirm what is the license of `evosax` ?
+added 4 packages in 53s
+npm notice
+npm notice New minor version of npm available! 10.5.0 -> 10.8.2
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v10.8.2
+npm notice Run npm install -g npm@10.8.2 to update!
+npm notice
+```

@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "cfhammill" <cfhammill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.types-aiobotocore-*: 2.12.0 -> 2.12.1
-Date: Wed, 10 Jul 2024 20:52:46 +0000
-Message-ID: <324989.merged.1720644766@nixpkgs.nixlore.dev>
-In-Reply-To: <324989@nixpkgs.nixlore.dev>
-References: <324989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages.cutensor: 1.7.0 -> 2.0.2.4
+Date: Wed, 10 Jul 2024 21:00:36 +0000
+Message-ID: <324674.c2221457118@nixpkgs.nixlore.dev>
+In-Reply-To: <324674@nixpkgs.nixlore.dev>
+References: <324674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324989
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324674#issuecomment-2221457118
+X-GitHub-Login: cfhammill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d377422ca3c3e40a2ba7834d02edb8aa533700fb.
+hmm, ok, so I think we need to disable this for cuda < 11, the other builds are to be expected, cupy is a dep but broken anyway, cupy being broken means vllm and chainer can't build. So the only unexpected fails are for the old cuda.

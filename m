@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] powerdevil: build with ddcutil support
-Date: Wed, 10 Jul 2024 05:56:18 +0000
-Message-ID: <325966.c2219622357@nixpkgs.nixlore.dev>
-In-Reply-To: <325966@nixpkgs.nixlore.dev>
-References: <325966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.optax: 0.2.2 -> 0.2.3
+Date: Wed, 10 Jul 2024 05:57:51 +0000
+Message-ID: <325867.rc1671661727@nixpkgs.nixlore.dev>
+In-Reply-To: <325867.rc1671273479@nixpkgs.nixlore.dev>
+References: <325867@nixpkgs.nixlore.dev> <325867.rc1671273479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325966#issuecomment-2219622357
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325867#discussion_r1671661727
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, that's not the issue. The issue is that ddcutil, and DDC/CI in general, provides no way to enumerate devices, and has to blindly poke I2C buses and hope the right thing is on the other end, which can severely confuse other I2C hardware.
+> diff --git a/pkgs/development/python-modules/optax/default.nix b/pkgs/development/python-modules/optax/default.nix
+> @@ -22,23 +30,26 @@ buildPythonPackage rec {
+> [...]
+>      "testsout"
+>    ];
+>  
+> -  nativeBuildInputs = [ flit-core ];
+> +  build-system = [ flit-core ];
+>  
+> -  buildInputs = [ jaxlib ];
+> +  # buildInputs = [ jaxlib ];
+
+It should have been removed. Now done.

@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quarkus: 3.12.0 -> 3.12.1
-Date: Wed, 10 Jul 2024 10:14:33 +0000
-Message-ID: <325809.merged.1720606473@nixpkgs.nixlore.dev>
-In-Reply-To: <325809@nixpkgs.nixlore.dev>
-References: <325809@nixpkgs.nixlore.dev>
+Subject: Re: Build failure with nose python 3.12
+Date: Wed, 10 Jul 2024 10:15:10 +0000
+Message-ID: <325657.c2220101387@nixpkgs.nixlore.dev>
+In-Reply-To: <325657@nixpkgs.nixlore.dev>
+References: <325657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325809
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325657#issuecomment-2220101387
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5968b880532578e5e5b833548d2d665216af8f5e.
+Please open separate issues for all packages that haven't been fixed on master yet. This issue was about spotdl.
+Btw, nose will work on Python 3.12 once https://github.com/NixOS/nixpkgs/pull/325935 or https://github.com/NixOS/nixpkgs/pull/325968 is merged.

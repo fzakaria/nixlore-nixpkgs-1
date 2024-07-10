@@ -1,52 +1,214 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] materialx: move to python3Packages
-Date: Wed, 10 Jul 2024 06:40:01 +0000
-Message-ID: <326041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] materialx: move to python3Packages
+Date: Wed, 10 Jul 2024 06:40:02 +0000
+Message-ID: <326041.patch.aea9ae5e59c3@nixpkgs.nixlore.dev>
+In-Reply-To: <326041@nixpkgs.nixlore.dev>
+References: <326041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326041/commits/aea9ae5e59c35c6e7282bbf529f0af929beb77b6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-fixes https://discourse.nixos.org/t/cant-rebuild-my-system-since-last-flake-update-thanks-to-python/48789
-cc @radek-stasta
-
-fixes https://github.com/NixOS/nixpkgs/issues/325663
-cc @cig0 @Anifyuli @returnofblank
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ma/materialx/package.nix         | 76 ------------------
+ .../python-modules/materialx/default.nix      | 77 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ pkgs/top-level/python-packages.nix            |  2 +
+ 4 files changed, 81 insertions(+), 76 deletions(-)
+ delete mode 100644 pkgs/by-name/ma/materialx/package.nix
+ create mode 100644 pkgs/development/python-modules/materialx/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326041
-base-commit: c5c781e79567ccffd3020c76eaf16f37795c4a74
+diff --git a/pkgs/by-name/ma/materialx/package.nix b/pkgs/by-name/ma/materialx/package.nix
+deleted file mode 100644
+index cac615eaecbb..000000000000
+--- a/pkgs/by-name/ma/materialx/package.nix
++++ /dev/null
+@@ -1,76 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  cmake,
+-  darwin,
+-  libX11,
+-  libXt,
+-  libGL,
+-  openimageio,
+-  imath,
+-  python3Packages,
+-  python3
+-}:
+-
+-python3Packages.buildPythonPackage rec {
+-  pname = "materialx";
+-  version = "1.38.10";
+-
+-  src = fetchFromGitHub {
+-    owner = "AcademySoftwareFoundation";
+-    repo = "MaterialX";
+-    rev = "v${version}";
+-    sha256 = "sha256-/kMHmW2dptZNtjuhE5s+jvPRIdtY+FRiVtMU+tiBgQo=";
+-  };
+-
+-  format = "other";
+-
+-  nativeBuildInputs = [
+-    cmake
+-    python3Packages.setuptools
+-  ];
+-
+-  buildInputs =
+-    [
+-      openimageio
+-      imath
+-    ]
+-    ++ lib.optionals stdenv.isDarwin (
+-      with darwin.apple_sdk.frameworks;
+-      [
+-        OpenGL
+-        Cocoa
+-      ]
+-    )
+-    ++ lib.optionals (!stdenv.isDarwin) [
+-      libX11
+-      libXt
+-      libGL
+-    ];
+-
+-  cmakeFlags = [
+-    (lib.cmakeBool "MATERIALX_BUILD_OIIO" true)
+-    (lib.cmakeBool "MATERIALX_BUILD_PYTHON" true)
+-    # don't build MSL shader back-end on x86_x64-darwin, as it requires a newer SDK with metal support
+-    (lib.cmakeBool "MATERIALX_BUILD_GEN_MSL" (stdenv.isLinux || (stdenv.isAarch64 && stdenv.isDarwin)))
+-  ];
+-
+-  pythonImportsCheck = [ "MaterialX" ];
+-
+-  postInstall = ''
+-    # Make python lib properly accessible
+-    target_dir=$out/${python3.sitePackages}
+-    mkdir -p $(dirname $target_dir)
+-    # required for cmake to find the bindings, when included in other projects
+-    ln -s $out/python $target_dir
+-  '';
+-
+-  meta = {
+-    description = "Open standard for representing rich material and look-development content in computer graphics";
+-    homepage = "https://materialx.org";
+-    maintainers = [ lib.maintainers.gador ];
+-    platforms = lib.platforms.unix;
+-    license = lib.licenses.mpl20;
+-  };
+-}
+diff --git a/pkgs/development/python-modules/materialx/default.nix b/pkgs/development/python-modules/materialx/default.nix
+new file mode 100644
+index 000000000000..410178d1f0f2
+--- /dev/null
++++ b/pkgs/development/python-modules/materialx/default.nix
+@@ -0,0 +1,77 @@
++{
++  lib,
++  stdenv,
++  buildPythonPackage,
++  fetchFromGitHub,
++  cmake,
++  setuptools,
++  darwin,
++  libX11,
++  libXt,
++  libGL,
++  openimageio,
++  imath,
++  python,
++}:
++
++buildPythonPackage rec {
++  pname = "materialx";
++  version = "1.38.10";
++
++  src = fetchFromGitHub {
++    owner = "AcademySoftwareFoundation";
++    repo = "MaterialX";
++    rev = "v${version}";
++    sha256 = "sha256-/kMHmW2dptZNtjuhE5s+jvPRIdtY+FRiVtMU+tiBgQo=";
++  };
++
++  format = "other";
++
++  nativeBuildInputs = [
++    cmake
++    setuptools
++  ];
++
++  buildInputs =
++    [
++      openimageio
++      imath
++    ]
++    ++ lib.optionals stdenv.isDarwin (
++      with darwin.apple_sdk.frameworks;
++      [
++        OpenGL
++        Cocoa
++      ]
++    )
++    ++ lib.optionals (!stdenv.isDarwin) [
++      libX11
++      libXt
++      libGL
++    ];
++
++  cmakeFlags = [
++    (lib.cmakeBool "MATERIALX_BUILD_OIIO" true)
++    (lib.cmakeBool "MATERIALX_BUILD_PYTHON" true)
++    # don't build MSL shader back-end on x86_x64-darwin, as it requires a newer SDK with metal support
++    (lib.cmakeBool "MATERIALX_BUILD_GEN_MSL" (stdenv.isLinux || (stdenv.isAarch64 && stdenv.isDarwin)))
++  ];
++
++  pythonImportsCheck = [ "MaterialX" ];
++
++  postInstall = ''
++    # Make python lib properly accessible
++    target_dir=$out/${python.sitePackages}
++    mkdir -p $(dirname $target_dir)
++    # required for cmake to find the bindings, when included in other projects
++    ln -s $out/python $target_dir
++  '';
++
++  meta = {
++    description = "Open standard for representing rich material and look-development content in computer graphics";
++    homepage = "https://materialx.org";
++    maintainers = [ lib.maintainers.gador ];
++    platforms = lib.platforms.unix;
++    license = lib.licenses.mpl20;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 12c48c9586da..7d3aba938577 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5735,6 +5735,8 @@ with pkgs;
+ 
+   mat2 = with python3.pkgs; toPythonApplication mat2;
+ 
++  materialx = with python3Packages; toPythonApplication materialx;
++
+   maxcso = callPackage ../tools/archivers/maxcso { };
+ 
+   measureme = callPackage ../development/tools/rust/measureme { };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d4b56d1be53f..80d4447be1ac 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7344,6 +7344,8 @@ self: super: with self; {
+ 
+   material-color-utilities = callPackage ../development/python-modules/material-color-utilities { };
+ 
++  materialx = callPackage ../development/python-modules/materialx { };
++
+   matchpy = callPackage ../development/python-modules/matchpy { };
+ 
+   mathlibtools = callPackage ../development/python-modules/mathlibtools { };

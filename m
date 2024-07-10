@@ -1,49 +1,94 @@
-From: "phozzy" <phozzy@users.noreply.github.com>
+From: "Artur Faizullin" <artur.faizullin@aimms.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Feat/add syslog capabilities 4 opentelemetry collector
-Date: Wed, 10 Jul 2024 09:17:31 +0000
-Message-ID: <326068@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/opentelemetry-collector: Accept changes from linter Follow the boyscout rule.
+Date: Wed, 10 Jul 2024 09:17:32 +0000
+Message-ID: <326068.patch.e304e2ee5954@nixpkgs.nixlore.dev>
+In-Reply-To: <326068@nixpkgs.nixlore.dev>
+References: <326068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326068/commits/e304e2ee59542db44de9c9f0be803e22eb58d3bc
 X-GitHub-Login: phozzy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Solves #326067
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../monitoring/opentelemetry-collector.nix    | 43 ++++++++++---------
+ 1 file changed, 23 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326068
-base-commit: 979143ef3e294c6c7fc895839a1ae5b159f3de3d
+diff --git a/nixos/modules/services/monitoring/opentelemetry-collector.nix b/nixos/modules/services/monitoring/opentelemetry-collector.nix
+index 459cc8532490..4a10a9f9361b 100644
+--- a/nixos/modules/services/monitoring/opentelemetry-collector.nix
++++ b/nixos/modules/services/monitoring/opentelemetry-collector.nix
+@@ -6,8 +6,9 @@ let
+   cfg = config.services.opentelemetry-collector;
+   opentelemetry-collector = cfg.package;
+ 
+-  settingsFormat = pkgs.formats.yaml {};
+-in {
++  settingsFormat = pkgs.formats.yaml { };
++in
++{
+   options.services.opentelemetry-collector = {
+     enable = mkEnableOption "Opentelemetry Collector";
+ 
+@@ -15,7 +16,7 @@ in {
+ 
+     settings = mkOption {
+       type = settingsFormat.type;
+-      default = {};
++      default = { };
+       description = ''
+         Specify the configuration for Opentelemetry Collector in Nix.
+ 
+@@ -35,9 +36,9 @@ in {
+   config = mkIf cfg.enable {
+     assertions = [{
+       assertion = (
+-        (cfg.settings == {}) != (cfg.configFile == null)
++        (cfg.settings == { }) != (cfg.configFile == null)
+       );
+-      message  = ''
++      message = ''
+         Please specify a configuration for Opentelemetry Collector with either
+         'services.opentelemetry-collector.settings' or
+         'services.opentelemetry-collector.configFile'.
+@@ -48,21 +49,23 @@ in {
+       description = "Opentelemetry Collector Service Daemon";
+       wantedBy = [ "multi-user.target" ];
+ 
+-      serviceConfig = let
+-        conf = if cfg.configFile == null
+-               then settingsFormat.generate "config.yaml" cfg.settings
+-               else cfg.configFile;
+-      in
+-      {
+-        ExecStart = "${getExe opentelemetry-collector} --config=file:${conf}";
+-        DynamicUser = true;
+-        Restart = "always";
+-        ProtectSystem = "full";
+-        DevicePolicy = "closed";
+-        NoNewPrivileges = true;
+-        WorkingDirectory = "/var/lib/opentelemetry-collector";
+-        StateDirectory = "opentelemetry-collector";
+-      };
++      serviceConfig =
++        let
++          conf =
++            if cfg.configFile == null
++            then settingsFormat.generate "config.yaml" cfg.settings
++            else cfg.configFile;
++        in
++        {
++          ExecStart = "${getExe opentelemetry-collector} --config=file:${conf}";
++          DynamicUser = true;
++          Restart = "always";
++          ProtectSystem = "full";
++          DevicePolicy = "closed";
++          NoNewPrivileges = true;
++          WorkingDirectory = "/var/lib/opentelemetry-collector";
++          StateDirectory = "opentelemetry-collector";
++        };
+     };
+   };
+ }

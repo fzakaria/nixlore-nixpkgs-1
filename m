@@ -1,19 +1,38 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python312Packages.pip-chill: init at 1.0.3
-Date: Wed, 10 Jul 2024 14:35:24 +0000
-Message-ID: <325625.rc1672408351@nixpkgs.nixlore.dev>
-In-Reply-To: <325625@nixpkgs.nixlore.dev>
-References: <325625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocksdb: fix broken darwin build
+Date: Wed, 10 Jul 2024 14:36:28 +0000
+Message-ID: <325615.c2220691012@nixpkgs.nixlore.dev>
+In-Reply-To: <325615@nixpkgs.nixlore.dev>
+References: <325615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325625#discussion_r1672408351
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325615#issuecomment-2220691012
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pip-chill/default.nix b/pkgs/development/python-modules/pip-chill/default.nix
-> @@ -0,0 +1,37 @@
-> +{ lib, fetchFromGitHub, buildPythonPackage, bump2version, setuptools, pip
+Result of `nixpkgs-review pr 325615` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Please use `nixfmt` (rfc).
+  20 packages built:
+
+- blockbook
+- chickenPackages_5.chickenEggs.rocksdb
+- electrs
+- fulcrum
+- matrix-conduit
+- polkadot
+- rocksdb
+- rocksdb.tools
+- rocksdb_6_23
+- rocksdb_6_23.tools
+- rocksdb_7_10
+- rocksdb_7_10.tools
+- rocksdb_8_11
+- rocksdb_8_11.tools
+- rocksdb_8_3
+- rocksdb_8_3.tools
+- solana-cli
+- solana-validator
+- stalwart-mail
+- surrealdb

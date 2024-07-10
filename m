@@ -2,14 +2,14 @@ From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] python312Packages.nose: fix, use pep517 builder
 Date: Wed, 10 Jul 2024 21:50:00 +0000
-Message-ID: <325935.c2221589865@nixpkgs.nixlore.dev>
+Message-ID: <325935.closed.1720648200@nixpkgs.nixlore.dev>
 In-Reply-To: <325935@nixpkgs.nixlore.dev>
 References: <325935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325935#issuecomment-2221589865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325935
 X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing in favor of #325968.
+Closed without merging.

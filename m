@@ -1,149 +1,20 @@
-From: "Taha YASSINE" <yassinetaha1997@gmail.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] posting: init at 1.10.0
-Date: Wed, 10 Jul 2024 00:05:30 +0000
-Message-ID: <325971.patch.450aab327215@nixpkgs.nixlore.dev>
-In-Reply-To: <325971@nixpkgs.nixlore.dev>
-References: <325971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocmPackages.llvm: add setuptools
+Date: Wed, 10 Jul 2024 00:19:10 +0000
+Message-ID: <325909.c2219125825@nixpkgs.nixlore.dev>
+In-Reply-To: <325909@nixpkgs.nixlore.dev>
+References: <325909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325971/commits/450aab327215d57826375e18fab5f6a9530ced9d
-X-GitHub-Login: taha-yassine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325909#issuecomment-2219125825
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/posting/package.nix           | 63 +++++++++++++++++++
- .../textual-autocomplete/default.nix          | 39 ++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 104 insertions(+)
- create mode 100644 pkgs/by-name/po/posting/package.nix
- create mode 100644 pkgs/development/python-modules/textual-autocomplete/default.nix
+@superherointj This way seems to build it for me. But, it looks like it'll be a bigger rebuild... I'll try running a nixpkgs-review on it to see how it goes. Unless someone has a more clever way of attaching the `.withPackages (p: [ p.setuptools ]))` only to the compiler-rt derivation that gets passed to base.
 
-diff --git a/pkgs/by-name/po/posting/package.nix b/pkgs/by-name/po/posting/package.nix
-new file mode 100644
-index 000000000000..ae26e67b9d30
---- /dev/null
-+++ b/pkgs/by-name/po/posting/package.nix
-@@ -0,0 +1,63 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "posting";
-+  version = "1.10.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "darrenburns";
-+    repo = "posting";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-g8SlW7YLz/H5euZZIaNbB+mUqM630HSzVHUoIIZI/1g=";
-+  };
-+
-+  build-system = [ python3Packages.hatchling ];
-+
-+  dependencies =
-+    with python3Packages;
-+    [
-+      click
-+      click-default-group
-+      httpx
-+      pydantic
-+      pydantic-settings
-+      pyperclip
-+      python-dotenv
-+      pyyaml
-+      textual
-+      textual-autocomplete
-+      xdg-base-dirs
-+    ]
-+    ++ httpx.optional-dependencies.brotli
-+    ++ textual.optional-dependencies.syntax;
-+
-+  pythonRelaxDeps = true;
-+
-+  # Fix tests by preventing them from writing to /homeless-shelter.
-+  preCheck = "export HOME=$(mktemp -d)";
-+
-+  nativeCheckInputs = with python3Packages; [
-+    pytestCheckHook
-+    textual-dev
-+    jinja2
-+    syrupy
-+    pytest-xdist
-+    pytest-cov
-+    pytest-textual-snapshot
-+  ];
-+
-+  pythonImportsCheck = [ "posting" ];
-+
-+  meta = {
-+    description = "Modern API client that lives in your terminal";
-+    homepage = "https://github.com/darrenburns/posting";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ taha-yassine ];
-+    mainProgram = "posting";
-+  };
-+}
-diff --git a/pkgs/development/python-modules/textual-autocomplete/default.nix b/pkgs/development/python-modules/textual-autocomplete/default.nix
-new file mode 100644
-index 000000000000..e354f043e86f
---- /dev/null
-+++ b/pkgs/development/python-modules/textual-autocomplete/default.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  poetry-core,
-+  textual,
-+  typing-extensions,
-+}:
-+
-+buildPythonPackage {
-+  pname = "textual-autocomplete";
-+  version = "3.0.0a9";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "darrenburns";
-+    repo = "textual-autocomplete";
-+    rev = "bbacfa91bfd9ff006dab8930a8a3fe4ba46853ab"; # targets `version-two` branch
-+    hash = "sha256-m2ATH2BNoVCoEzKb5xxe4KPvUlfrwfE+widRIdApkL8=";
-+  };
-+
-+  build-system = [ poetry-core ];
-+
-+  dependencies = [
-+    textual
-+    typing-extensions
-+  ];
-+
-+  pythonImportsCheck = [ "textual_autocomplete" ];
-+
-+  doCheck = false; # no tests
-+
-+  meta = {
-+    description = "Easily add autocomplete dropdowns to your Textual apps";
-+    homepage = "https://github.com/darrenburns/textual-autocomplete";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ taha-yassine ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 39b8b28be828..bc95f432af73 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15223,6 +15223,8 @@ self: super: with self; {
- 
-   textual = callPackage ../development/python-modules/textual { };
- 
-+  textual-autocomplete = callPackage ../development/python-modules/textual-autocomplete { };
-+
-   textual-dev = callPackage ../development/python-modules/textual-dev { };
- 
-   textual-universal-directorytree = callPackage ../development/python-modules/textual-universal-directorytree { };
+```
+73 packages updated:
+blender clang-ocl clr composable_kernel half hip-common hipblas hipcc hipcub hipfft hipfort hipify hiprand hipsolver hipsparse hsa-amd-aqlprofile-bin migraphx miopen mivisionx-cpu mivisionx-hip mivisionx-hip ollama python3.12-tensile rccl rdc rocalution rocblas rocdbgapi rocfft rocgdb rocm-cmake rocm-comgr rocm-core rocm-device-libs rocm-llvm-binutils-wrapper rocm-llvm-clang-tools-extra rocm-llvm-clang-unwrapped rocm-llvm-clang-wrapper rocm-llvm-compiler-rt rocm-llvm-flang rocm-llvm-libc rocm-llvm-libclc rocm-llvm-libcxx rocm-llvm-libcxxabi rocm-llvm-libunwind rocm-llvm-lld rocm-llvm-lldb rocm-llvm-llvm rocm-llvm-mlir rocm-llvm-openmp rocm-llvm-polly rocm-llvm-pstl rocm-runtime rocm-smi rocm-thunk rocminfo rocmlir rocmlir-rock rocprim rocprofiler rocr-debug-agent rocrand rocsolver rocsparse rocthrust roctracer rocwmma rpp-cpu rpp-cpu rpp-hip rpp-hip stdenv-linux zluda
+```

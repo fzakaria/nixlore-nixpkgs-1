@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/21] azure-cli-extensions.connectedvmware: 1.1.0 -> 1.1.1
-Date: Wed, 10 Jul 2024 05:49:40 +0000
-Message-ID: <326031.patch.fc8ce8dbb1d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/21] azure-cli-extensions.cosmosdb-preview: 1.0.0 -> 1.0.1
+Date: Wed, 10 Jul 2024 05:49:41 +0000
+Message-ID: <326031.patch.cd5527a0f3f5@nixpkgs.nixlore.dev>
 In-Reply-To: <326031@nixpkgs.nixlore.dev>
 References: <326031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326031/commits/fc8ce8dbb1d8c647c49a76a92bdfca688727e238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326031/commits/cd5527a0f3f50d23301803e55596e8aeac0d25fd
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,18 +18,18 @@ Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/admin/azure-cli/extensions-generated.nix b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-index 038ea9894e79..6185c501ddcc 100644
+index 6185c501ddcc..8a8b1953f8df 100644
 --- a/pkgs/tools/admin/azure-cli/extensions-generated.nix
 +++ b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-@@ -232,9 +232,9 @@
+@@ -246,9 +246,9 @@
    };
-   connectedvmware = mkAzExtension rec {
-     pname = "connectedvmware";
--    version = "1.1.0";
-+    version = "1.1.1";
-     url = "https://azcliprod.blob.core.windows.net/cli-extensions/connectedvmware-${version}-py2.py3-none-any.whl";
--    sha256 = "d2122c64426853a4b3b766160f6291f29aed66d9aa266585c73d63305ed4d22b";
-+    sha256 = "28ef4a31c805d52aa16e749ec1382591b3089e970d8741deaf401a86c4e5e6ad";
-     description = "Microsoft Azure Command-Line Tools Connectedvmware Extension";
+   cosmosdb-preview = mkAzExtension rec {
+     pname = "cosmosdb-preview";
+-    version = "1.0.0";
++    version = "1.0.1";
+     url = "https://azcliprod.blob.core.windows.net/cli-extensions/cosmosdb_preview-${version}-py2.py3-none-any.whl";
+-    sha256 = "3a5910873138adf747ba8baed7be180981a74569c86c927ea6f1ae39d3de53bf";
++    sha256 = "c540018bc5da1252ec3e3e564552650d6af08f349f3ff339be398a7983caf2a9";
+     description = "Microsoft Azure Command-Line Tools Cosmosdb-preview Extension";
    };
-   connection-monitor-preview = mkAzExtension rec {
+   costmanagement = mkAzExtension rec {

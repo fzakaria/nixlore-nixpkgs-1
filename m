@@ -1,30 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] pythonPackages: Add OpenStack Octavia client and Neutron bindings
-Date: Wed, 10 Jul 2024 14:10:00 +0000
-Message-ID: <322593.rc1672352081@nixpkgs.nixlore.dev>
-In-Reply-To: <322593.patch.3730b2575bc3@nixpkgs.nixlore.dev>
-References: <322593@nixpkgs.nixlore.dev> <322593.patch.3730b2575bc3@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jul 2024 14:11:02 +0000
+Message-ID: <322593.c2220621796@nixpkgs.nixlore.dev>
+In-Reply-To: <322593@nixpkgs.nixlore.dev>
+References: <322593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322593#discussion_r1672352081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322593#issuecomment-2220621796
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-octaviaclient/default.nix b/pkgs/development/python-modules/python-octaviaclient/default.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    hash = "sha256-wAGxByeRBOwdWZg2DwVpt1yGi5er3KQ/qhyRVAwaKe4=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    installShellFiles
-> +    openstackdocstheme
+> I saw that OpenCtack client use the entrypoint mecanism to discover and load extension.
 
-```suggestion
-    openstackdocstheme
-    setuptools
-```
+I haven't worry about that yet.
+
+> I have a lot to learn about Python packaging so, I do not know if I can but as your the the last member of the OpenStack team,
+
+We could probably add a top-level entry similar to swift.

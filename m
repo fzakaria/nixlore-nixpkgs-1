@@ -1,23 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocmPackages.llvm: add setuptools
-Date: Wed, 10 Jul 2024 13:40:11 +0000
-Message-ID: <325909.rc1672290221@nixpkgs.nixlore.dev>
-In-Reply-To: <325909.rc1672287556@nixpkgs.nixlore.dev>
-References: <325909@nixpkgs.nixlore.dev> <325909.rc1672287556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-option: fix self inclusive src (move src)
+Date: Wed, 10 Jul 2024 13:40:15 +0000
+Message-ID: <325614.merged.1720618815@nixpkgs.nixlore.dev>
+In-Reply-To: <325614@nixpkgs.nixlore.dev>
+References: <325614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325909#discussion_r1672290221
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325614
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/6/llvm/base.nix b/pkgs/development/rocm-modules/6/llvm/base.nix
-> @@ -86,7 +86,7 @@ in stdenv.mkDerivation (finalAttrs: {
->      cmake
->      ninja
->      git
-> -    python3Packages.python
-> +    (python3Packages.python.withPackages (p: [ p.setuptools ]))
-
-Yeah, the first iteration of the PR was including it similar to that package, I dont understand why this works and that didn't...
+Merged into master as 9eec214c4bf133ae418152b034c2b8a4f3c81813.

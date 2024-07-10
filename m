@@ -1,29 +1,52 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Jakob Klepp" <jakob.klepp@moonvision.io>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lldap-cli: init at 0-unstable-2024-02-24
+Subject: [PATCH 1/1] pre-commit: add setuptools to virtualenv
 Date: Wed, 10 Jul 2024 14:50:47 +0000
-Message-ID: <326131.rc1672440434@nixpkgs.nixlore.dev>
-In-Reply-To: <326131.patch.63f25148f477@nixpkgs.nixlore.dev>
-References: <326131@nixpkgs.nixlore.dev> <326131.patch.63f25148f477@nixpkgs.nixlore.dev>
+Message-ID: <326136.patch.7c4ee90ed7de@nixpkgs.nixlore.dev>
+In-Reply-To: <326136@nixpkgs.nixlore.dev>
+References: <326136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326131#discussion_r1672440434
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326136/commits/7c4ee90ed7de64ad993965e19ec806876dcf3995
+X-GitHub-Login: truh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ll/lldap-cli/package.nix b/pkgs/by-name/ll/lldap-cli/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "Zepmann";
-> +    repo = "lldap-cli";
-> +    rev = "d1fe50006c4a3a1796d4fb2d73d8c8dcfc875fd5";
-> +    hash = "sha256-ZKRTYdgtOfV7TgpaVKLhYrCttYvB/bUexMshmmF8NyY=";
-> +  };
-> +
-> +  buildInputs = [ bash coreutils gnugrep gnused jq curl ];
+Add setuptools to virtualenv dependency of pre-commit.
+Adding pre-commit as a propagatedBuildInput of pre-commit
+directly doesn't work since propagation is disabled for
+pre-commit https://github.com/NixOS/nixpkgs/pull/235123
 
-```suggestion
-```
-these don't do anything as you're manually wrapping, and there's no hook here AFAICT that would use this attr
+Python3.12 no longer ships with distutils. Setuptools
+package continues to provide distutils.
+https://docs.python.org/3/whatsnew/3.12.html
+Many pre-commit jobs require distutils to function.
+---
+ pkgs/tools/misc/pre-commit/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/pre-commit/default.nix b/pkgs/tools/misc/pre-commit/default.nix
+index 0afa9180a47d..8491460dcf90 100644
+--- a/pkgs/tools/misc/pre-commit/default.nix
++++ b/pkgs/tools/misc/pre-commit/default.nix
+@@ -16,6 +16,11 @@
+ }:
+ 
+ with python3Packages;
++let
++  virtualenv-with-setuptools = virtualenv.overrideAttrs (prev: {
++    propagatedBuildInputs = prev.propagatedBuildInputs ++ [setuptools];
++  });
++in
+ buildPythonApplication rec {
+   pname = "pre-commit";
+   version = "3.7.1";
+@@ -42,7 +47,7 @@ buildPythonApplication rec {
+     nodeenv
+     pyyaml
+     toml
+-    virtualenv
++    virtualenv-with-setuptools
+   ];
+ 
+   nativeCheckInputs = [

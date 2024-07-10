@@ -1,99 +1,57 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.flowmc: init at 0.3.4
-Date: Wed, 10 Jul 2024 15:54:07 +0000
-Message-ID: <326141.patch.e0ce73daf070@nixpkgs.nixlore.dev>
-In-Reply-To: <326141@nixpkgs.nixlore.dev>
-References: <326141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.wxpython: fix build
+Date: Wed, 10 Jul 2024 15:54:47 +0000
+Message-ID: <326142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326141/commits/e0ce73daf0709756f22b1953a4fca67e43a11486
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326142
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/flowmc/default.nix         | 60 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/development/python-modules/flowmc/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/flowmc/default.nix b/pkgs/development/python-modules/flowmc/default.nix
-new file mode 100644
-index 000000000000..27127b93b578
---- /dev/null
-+++ b/pkgs/development/python-modules/flowmc/default.nix
-@@ -0,0 +1,60 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  pythonOlder,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  corner,
-+  equinox,
-+  evosax,
-+  jax,
-+  jaxlib,
-+  optax,
-+  tqdm,
-+
-+  # checks
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "flowmc";
-+  version = "0.3.4";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.10";
-+
-+  src = fetchFromGitHub {
-+    owner = "kazewong";
-+    repo = "flowMC";
-+    rev = "refs/tags/flowMC-${version}";
-+    hash = "sha256-unvbNs0AOzW4OI+9y6KxoBC5yEjEz+q0PZblQLXCC/Y=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    corner
-+    equinox
-+    evosax
-+    jax
-+    jaxlib
-+    optax
-+    tqdm
-+  ];
-+
-+  pythonImportsCheck = [ "flowMC" ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  meta = {
-+    description = "Normalizing-flow enhanced sampling package for probabilistic inference in Jax";
-+    homepage = "https://github.com/kazewong/flowMC";
-+    changelog = "https://github.com/kazewong/flowMC/releases/tag/flowMC-${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c487c884cb3d..0cbfab24e99f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4491,6 +4491,8 @@ self: super: with self; {
- 
-   flowlogs-reader = callPackage ../development/python-modules/flowlogs-reader { };
- 
-+  flowmc = callPackage ../development/python-modules/flowmc { };
-+
-   fluent-logger = callPackage ../development/python-modules/fluent-logger { };
- 
-   flufl-bounce = callPackage ../development/python-modules/flufl/bounce.nix { };
+ngi-nix/ngipkgs#311 and #325726 both pin Python to version 3.11 for certain packages, as `python312Packages.wxpython` is disabled in Nixpkgs, whose reason is probably that wxPython depends on distutils.
+
+What confuses me is that there are wheels for Python 3.12 on PyPI (see https://pypi.org/project/wxPython/#files), and there are no active issues about Python 3.12 support or the use of distutils in the wxPython issue tracker.
+
+So there should be a way to build `python312Packages.wxpython`, right?
+
+https://github.com/NixOS/nixpkgs/assets/9713184/5aed403e-d9d4-474e-9e0b-64eed5a2e4a6
+
+Fixes #326764
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326142
+base-commit: ff99b73fc845b25cf7cd25ac7a1f660802cc8053

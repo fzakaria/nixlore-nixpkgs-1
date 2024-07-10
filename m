@@ -1,159 +1,50 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dotnet: July 2024 releases
-Date: Wed, 10 Jul 2024 23:01:32 +0000
-Message-ID: <326130.c2221666176@nixpkgs.nixlore.dev>
-In-Reply-To: <326130@nixpkgs.nixlore.dev>
-References: <326130@nixpkgs.nixlore.dev>
+Subject: Build failure: openshot-qt
+Date: Wed, 10 Jul 2024 23:18:03 +0000
+Message-ID: <326210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326130#issuecomment-2221666176
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326210
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 326130` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Steps To Reproduce
 
-  4 packages marked as broken and skipped:
+Steps to reproduce the behavior:
+1. build *openshot-qt* on nixos-unstable (655a58a72a6601292512670343087c2d75d859c1)
 
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
+### Build log
+```
+error: sip-4.19.25 not supported for interpreter python3.12
+```
+### Additional context
 
-  17 packages failed to build:
+Recently the default python was changed from 3.11 to 3.12, reverting to 3.11 works. Additionally on 3.11 sip can be upgraded from `sip4` to `sip` (version 6) and it builds and runs, but using sip 6 with python 3.12 will result in a segfault.
 
-- beatsabermodmanager
-- dotnetCorePackages.dotnet_9.aspnetcore
-- dotnetCorePackages.dotnet_9.runtime
-- dotnetCorePackages.dotnet_9.sdk
-- dotnetCorePackages.dotnet_9.sdk.artifacts
-- dotnetCorePackages.dotnet_9.sdk.packages
-- dotnetCorePackages.dotnet_9.vmr
-- garnet
-- godot3-mono
-- godot3-mono-debug-server
-- godot3-mono-export-templates
-- godot3-mono-headless
-- godot3-mono-headless.dev
-- godot3-mono-headless.man
-- godot3-mono-server
-- godot3-mono.dev
-- godot3-mono.man
+### Notify maintainers
 
-  114 packages built:
+@AndersonTorres
 
-- ArchiSteamFarm
-- alttpr-opentracker
-- am2rlauncher
-- avalonia-ilspy
-- azure-functions-core-tools
-- bicep
-- bililiverecorder
-- boogie (dotnetPackages.Boogie)
-- btcpayserver
-- btcpayserver-altcoins
-- cavalier
-- celeste64
-- csharp-ls
-- csharpier
-- csharprepl
-- cyclonedx-cli
-- dafny
-- denaro
-- depotdownloader
-- discordchatexporter-cli
-- dotnet-aspnetcore (dotnet-aspnetcore_6 ,dotnetCorePackages.aspnetcore_6_0)
-- dotnet-aspnetcore_8 (dotnetCorePackages.aspnetcore_8_0)
-- dotnet-outdated
-- dotnet-runtime (dotnet-runtime_6 ,dotnetCorePackages.runtime_6_0)
-- dotnet-runtime_8 (dotnetCorePackages.runtime_8_0)
-- dotnet-sdk (dotnet-sdk_6 ,dotnetCorePackages.sdk_6_0 ,dotnetCorePackages.sdk_6_0_4xx)
-- dotnet-sdk_8 (dotnetCorePackages.sdk_8_0 ,dotnetCorePackages.sdk_8_0_3xx)
-- dotnetCorePackages.aspnetcore_9_0
-- dotnetCorePackages.dotnet_8.aspnetcore
-- dotnetCorePackages.dotnet_8.runtime
-- dotnetCorePackages.dotnet_8.sdk
-- dotnetCorePackages.dotnet_8.sdk.artifacts
-- dotnetCorePackages.dotnet_8.sdk.packages
-- dotnetCorePackages.dotnet_8.vmr
-- dotnetCorePackages.runtime_9_0
-- dotnetCorePackages.sdk_6_0_1xx
-- dotnetCorePackages.sdk_8_0_1xx
-- dotnetCorePackages.sdk_9_0 (dotnetCorePackages.sdk_9_0_1xx)
-- eventstore
-- fable
-- fantomas
-- formula
-- fsautocomplete
-- galaxy-buds-client
-- gh-gei
-- git-credential-manager
-- github-runner
-- gitversion
-- ilspycmd
-- inklecate
-- jackett
-- jellyfin
-- kavita
-- knossosnet
-- libation
-- lidarr
-- lubelogger
-- lumafly
-- marksman
-- mqttmultimeter
-- msbuild
-- naps2
-- nbxplorer
-- netcoredbg
-- networkminer
-- nexusmods-app
-- nexusmods-app-unfree
-- nuget-to-nix
-- omnisharp-roslyn
-- openra
-- opentabletdriver
-- osu-lazer
-- parabolic
-- pbm
-- pre-commit
-- pre-commit.dist
-- prowlarr
-- ps3-disc-dumper
-- python311Packages.asteroid-filterbanks
-- python311Packages.asteroid-filterbanks.dist
-- python311Packages.clr-loader
-- python311Packages.clr-loader.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.pythonnet
-- python311Packages.pythonnet.dist
-- python312Packages.asteroid-filterbanks
-- python312Packages.asteroid-filterbanks.dist
-- python312Packages.clr-loader
-- python312Packages.clr-loader.dist
-- python312Packages.pythonnet
-- python312Packages.pythonnet.dist
-- radarr
-- readarr
-- roslyn
-- roslyn-ls
-- ryujinx
-- scarab
-- slskd
-- sonarr
-- space-station-14-launcher
-- technitium-dns-server
-- tests.dotnet.project-references
-- tests.dotnet.structured-attrs.check-output
-- tests.dotnet.structured-attrs.no-structured-attrs
-- tests.dotnet.use-dotnet-from-env.fallback
-- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
-- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
-- tests.dotnet.use-dotnet-from-env.without-fallback
-- tests.writers.simple.fsharp
-- tests.writers.simple.fsharpNoNugetDeps
-- tone
-- torrentstream
-- xivlauncher
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.36, NixOS, 24.11 (Vicuna), 24.11.20240710.dirty`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.4`
+ - nixpkgs: `/nix/store/3k6sqgkjs7zhy5ysl6g9x12x1w1ky4yy-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/326210

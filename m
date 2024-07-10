@@ -1,23 +1,28 @@
-From: "midischwarz12" <midischwarz12@users.noreply.github.com>
+From: "nwhirschfeld" <nwhirschfeld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enhancement: NixOS options to create Samba share path if do not exist
-Date: Wed, 10 Jul 2024 15:16:00 +0000
-Message-ID: <326121.c2220783350@nixpkgs.nixlore.dev>
-In-Reply-To: <326121@nixpkgs.nixlore.dev>
-References: <326121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lldap-cli: init at 0-unstable-2024-02-24
+Date: Wed, 10 Jul 2024 15:22:20 +0000
+Message-ID: <326131.rc1672506748@nixpkgs.nixlore.dev>
+In-Reply-To: <326131.rc1672440434@nixpkgs.nixlore.dev>
+References: <326131@nixpkgs.nixlore.dev> <326131.rc1672440434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326121#issuecomment-2220783350
-X-GitHub-Login: midischwarz12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326131#discussion_r1672506748
+X-GitHub-Login: nwhirschfeld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there something I need to clarify? I can try rewording it maybe if you quote it.
+> diff --git a/pkgs/by-name/ll/lldap-cli/package.nix b/pkgs/by-name/ll/lldap-cli/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "Zepmann";
+> +    repo = "lldap-cli";
+> +    rev = "d1fe50006c4a3a1796d4fb2d73d8c8dcfc875fd5";
+> +    hash = "sha256-ZKRTYdgtOfV7TgpaVKLhYrCttYvB/bUexMshmmF8NyY=";
+> +  };
+> +
+> +  buildInputs = [ bash coreutils gnugrep gnused jq curl ];
 
-
-Regarding the second statement, there's a number of reasons:
-1. `systemd-tmpfiles` is invoked *after* the NFS and Samba shares are created. This means that the NFS and Samba share options will error out without building correctly. If the directory paths are created ahead of time, the NFS and Samba services will correctly bind to the export path.
-2. Any configuration should be reproducible in NixOS without external factors. If it is not possible in the current state, this should probably be fixed.
-
-
-If this was possible with `tmpfiles`, I would agree with you that this is up to user configuration instead of the responsibility of NixOS. But in the current state, this is not true. I can see where you're coming from though.
+Thanks a lot for your feedback. I'm new to this ecosystem and I'm very happy to improve my contributions over time.
+This issue appeared, as I blindly followed the example for shell scripts in the wiki over [here](https://nixos.wiki/wiki/Shell_Scripts#Packaging).

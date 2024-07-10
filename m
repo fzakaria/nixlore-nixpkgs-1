@@ -1,27 +1,17 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-web: init at 0.9.5
-Date: Wed, 10 Jul 2024 07:10:28 +0000
-Message-ID: <325824.rc1671735612@nixpkgs.nixlore.dev>
-In-Reply-To: <325824.rc1671717337@nixpkgs.nixlore.dev>
-References: <325824@nixpkgs.nixlore.dev> <325824.rc1671717337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: fix css issue with patch file
+Date: Wed, 10 Jul 2024 07:11:33 +0000
+Message-ID: <326040.r2168222548@nixpkgs.nixlore.dev>
+In-Reply-To: <326040@nixpkgs.nixlore.dev>
+References: <326040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325824#discussion_r1671735612
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326040#pullrequestreview-2168222548
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/en/ente-web/package.nix b/pkgs/by-name/en/ente-web/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +, stdenv
-> +, fetchFromGitHub
-> +, fetchYarnDeps
-> +, nodejs
-> +, yarnConfigHook
-> +, yarnBuildHook
-> +
-> +}: stdenv.mkDerivation (finalAttrs: rec {
+Approved.
 
-done.
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

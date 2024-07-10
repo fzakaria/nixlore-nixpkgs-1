@@ -1,33 +1,27 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "cfhammill" <cfhammill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] flake.nix: remove power64 from from nixos check due to broken package
-Date: Wed, 10 Jul 2024 18:54:24 +0000
-Message-ID: <326161.patch.366e74c75e82@nixpkgs.nixlore.dev>
-In-Reply-To: <326161@nixpkgs.nixlore.dev>
-References: <326161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vllm: relax deps, add cuda stdenv
+Date: Wed, 10 Jul 2024 18:54:33 +0000
+Message-ID: <326145.rc1672795111@nixpkgs.nixlore.dev>
+In-Reply-To: <326145.rc1672786573@nixpkgs.nixlore.dev>
+References: <326145@nixpkgs.nixlore.dev> <326145.rc1672786573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326161/commits/366e74c75e827b7794e91226b5082123f2e13a81
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326145#discussion_r1672795111
+X-GitHub-Login: cfhammill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4bf6540ad360be112b33c06502f06ef061a26a00)
----
- flake.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
+> @@ -52,25 +52,24 @@ buildPythonPackage rec {
+> [...]
+> -        --replace "torch==2.1.2" "torch == 2.2.1"
+> +        --replace "torch==2.1.2" "torch"
+>        substituteInPlace pyproject.toml \
+> -        --replace "torch == 2.1.2" "torch == 2.2.1"
+> +        --replace "torch == 2.1.2" "torch"
+>        substituteInPlace requirements.txt \
+> -        --replace "torch == 2.1.2" "torch == 2.2.1"
+> +        --replace "torch == 2.1.2" "torch"
 
-diff --git a/flake.nix b/flake.nix
-index 43c9f00dea30..768387565bb5 100644
---- a/flake.nix
-+++ b/flake.nix
-@@ -46,7 +46,8 @@
- 
-       checks = forAllSystems (system: {
-         tarball = jobs.${system}.tarball;
--      } // lib.optionalAttrs (self.legacyPackages.${system}.stdenv.isLinux) {
-+        # Exclude power64 due to "libressl is not available on the requested hostPlatform" with hostPlatform being power64
-+      } // lib.optionalAttrs (self.legacyPackages.${system}.stdenv.isLinux && !self.legacyPackages.${system}.targetPlatform.isPower64) {
-         # Test that ensures that the nixosSystem function can accept a lib argument
-         # Note: prefer not to extend or modify `lib`, especially if you want to share reusable modules
-         #       alternatives include: `import` a file, or put a custom library in an option or in `_module.args.<libname>`
+oh good point, I meant when the packages are updated on the nixpkgs side, but would still need to update whenever vllm itself bumps the versions. Yeah I have no idea why `pythonRelaxDeps` fails :/ - I'd favour leaving this as is for now and trying to track down why relaxdeps fails.

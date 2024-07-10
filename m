@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-zigbuild: 0.19.0 -> 0.19.1
-Date: Wed, 10 Jul 2024 20:57:28 +0000
-Message-ID: <326010.merged.1720645048@nixpkgs.nixlore.dev>
-In-Reply-To: <326010@nixpkgs.nixlore.dev>
-References: <326010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atop: 2.8.1 -> 2.10.0
+Date: Wed, 10 Jul 2024 21:03:52 +0000
+Message-ID: <325704.r2170319003@nixpkgs.nixlore.dev>
+In-Reply-To: <325704@nixpkgs.nixlore.dev>
+References: <325704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326010
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325704#pullrequestreview-2170319003
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13a30e95dcccd9185ce199725dbb72b2215b756c.
+Approved.
+
+Looks good. Will obviously wait for CI.
+
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>

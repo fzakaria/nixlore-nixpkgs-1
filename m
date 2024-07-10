@@ -1,40 +1,20 @@
-From: "jopejoe1" <johannes@joens.email>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] pkgsCross.aarch64-darwin.discord-development: 0.0.43 -> 0.0.44
-Date: Wed, 10 Jul 2024 21:22:34 +0000
-Message-ID: <326186.patch.d78001dab728@nixpkgs.nixlore.dev>
-In-Reply-To: <326186@nixpkgs.nixlore.dev>
-References: <326186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sploitscan: 0.10.1 -> 0.10.3
+Date: Wed, 10 Jul 2024 21:24:32 +0000
+Message-ID: <326183.c2221516056@nixpkgs.nixlore.dev>
+In-Reply-To: <326183@nixpkgs.nixlore.dev>
+References: <326183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326186/commits/d78001dab728c8741eb73b57c29e34927dda0c39
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326183#issuecomment-2221516056
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 326183` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 7d05d1614353..c4b9e90613e7 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -10,7 +10,7 @@ let
-       stable = "0.0.310";
-       ptb = "0.0.122";
-       canary = "0.0.559";
--      development = "0.0.43";
-+      development = "0.0.44";
-     };
-   version = versions.${branch};
-   srcs = rec {
-@@ -47,7 +47,7 @@ let
-       };
-       development = fetchurl {
-         url = "https://dl-development.discordapp.net/apps/osx/${version}/DiscordDevelopment.dmg";
--        hash = "sha256-PZS7LHJExi+fb7G4CnIFk4KQx9/cL4ALXwzOcLx4sWU=";
-+        hash = "sha256-Ryk43s8peXIvifcrxeot2nIGpqOfpgWKmVEYQkuX4I0=";
-       };
-     };
-     aarch64-darwin = x86_64-darwin;
+  2 packages built:
+
+- sploitscan
+- sploitscan.dist

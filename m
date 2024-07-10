@@ -1,16 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.pony: fix python3.12 compat, fix flask-mailman, fix flask-security-too
-Date: Wed, 10 Jul 2024 13:41:18 +0000
-Message-ID: <325181.c2220541946@nixpkgs.nixlore.dev>
-In-Reply-To: <325181@nixpkgs.nixlore.dev>
-References: <325181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] portfolio: 0.69.0 -> 0.69.1
+Date: Wed, 10 Jul 2024 13:47:59 +0000
+Message-ID: <325330.merged.1720619279@nixpkgs.nixlore.dev>
+In-Reply-To: <325330@nixpkgs.nixlore.dev>
+References: <325330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325181#issuecomment-2220541946
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325330
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda I integrated your changes from  #326096
-Could you have a look? Thanks
+Merged into master as 3796ea665daf13f065959db537388a8a1a1a85c1.

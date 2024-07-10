@@ -1,12 +1,12 @@
 From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nix: Install git if flake support is enabled
-Date: Wed, 10 Jul 2024 18:00:15 +0000
-Message-ID: <326020.rc1672737150@nixpkgs.nixlore.dev>
-In-Reply-To: <326020.rc1672725972@nixpkgs.nixlore.dev>
-References: <326020@nixpkgs.nixlore.dev> <326020.rc1672725972@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jul 2024 18:05:02 +0000
+Message-ID: <326020.rc1672742125@nixpkgs.nixlore.dev>
+In-Reply-To: <326020.rc1672727841@nixpkgs.nixlore.dev>
+References: <326020@nixpkgs.nixlore.dev> <326020.rc1672727841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326020#discussion_r1672737150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326020#discussion_r1672742125
 X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    # Enable git if flake support is enabled
 > +    programs.git = mkIf (builtins.match ".*flakes.*" cfg.extraOptions != null) ({
+> +      enable = mkOverride 1400 true; # mkOptionDefault is 1500, mkDefault is 1000
 
-`nix.settings` directly maps to `/etc/nix/nix.conf` settings. Those settings can be viewed at `man 5 nix.conf`, which contains an entry about `experimental_features`.
-
-Also that's a fair point, prefer checking if `nix.settings.experimental_features` contains "flakes" in its list.
+Right but I'm asking why you feel that this change should also change the default git provided.

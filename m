@@ -1,12 +1,12 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mouse_m908: init at 3.4
-Date: Wed, 10 Jul 2024 13:53:55 +0000
-Message-ID: <326060.rc1672313622@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jul 2024 13:54:12 +0000
+Message-ID: <326060.rc1672314352@nixpkgs.nixlore.dev>
 In-Reply-To: <326060@nixpkgs.nixlore.dev>
 References: <326060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326060#discussion_r1672313622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326060#discussion_r1672314352
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,19 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/os-specific/linux/mouse_m908/default.nix b/pkgs/os-specific/linux/mouse_m908/default.nix
 > @@ -0,0 +1,45 @@
 > [...]
-> +  version = "3.4";
+> +    cp mouse_m908.rules $out/lib/udev/rules.d && \
+> +    cp examples/* $out/share/doc/mouse_m908 && \
+> +    cp README.md $out/share/doc/mouse_m908 && \
+> +    cp keymap.md $out/share/doc/mouse_m908 && \
+> +    cp mouse_m908.1 $out/share/man/man1
+> +  '';
 > +
-> +  nativeBuildInputs = [ pkg-config ];
-> +
-> +  buildInputs = [ libusb.dev ];
-> +
-> +  # Uses proper nix directories rather than the ones specified in the makefile
-> +  installPhase = ''
+> +  src = fetchFromGitHub {
 
-```
-runHook preInstall
-
-# your code
-
-runHook postInstall
-```
+Better to put src above installPhase

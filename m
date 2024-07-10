@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open62541: 1.4.1 -> 1.4.2
-Date: Wed, 10 Jul 2024 10:00:53 +0000
-Message-ID: <324981.c2220073063@nixpkgs.nixlore.dev>
-In-Reply-To: <324981@nixpkgs.nixlore.dev>
-References: <324981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sticky-notes: init at 0.2.5
+Date: Wed, 10 Jul 2024 10:05:19 +0000
+Message-ID: <324949.c2220082013@nixpkgs.nixlore.dev>
+In-Reply-To: <324949@nixpkgs.nixlore.dev>
+References: <324949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324981#issuecomment-2220073063
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324949#issuecomment-2220082013
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #326080
+> You may notice that `about` dialog will falsely report its version as `0.2.1`. This is expected. The source code is actually based upon [v0.2.5](https://github.com/vixalien/sticky/releases/tag/v0.2.5) tag.
+
+You need this:
+
+https://github.com/NixOS/nixpkgs/blob/655a58a72a6601292512670343087c2d75d859c1/pkgs/applications/editors/marker/default.nix#L44-L46

@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/fcgiwrap: refactor to fix permissions
-Date: Wed, 10 Jul 2024 15:17:29 +0000
-Message-ID: <318599.c2220789211@nixpkgs.nixlore.dev>
-In-Reply-To: <318599@nixpkgs.nixlore.dev>
-References: <318599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.materialyoucolor: init at 2.0.9
+Date: Wed, 10 Jul 2024 16:26:39 +0000
+Message-ID: <318929.c2220967100@nixpkgs.nixlore.dev>
+In-Reply-To: <318929@nixpkgs.nixlore.dev>
+References: <318929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318599#issuecomment-2220789211
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318929#issuecomment-2220967100
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 318929` at 4b19fe22 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/can-we-please-stop-breaking-stuff-willy-nilly/48496/51
+  2 packages built successfully:
+
+- python311Packages.materialyoucolor
+- python312Packages.materialyoucolor

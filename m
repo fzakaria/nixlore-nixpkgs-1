@@ -1,27 +1,32 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.dmt-core: init at 2.1.0
-Date: Wed, 10 Jul 2024 16:05:08 +0000
-Message-ID: <320189.rc1672589771@nixpkgs.nixlore.dev>
-In-Reply-To: <320189.patch.132205e87903@nixpkgs.nixlore.dev>
-References: <320189@nixpkgs.nixlore.dev> <320189.patch.132205e87903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tsm-client: update and migrate to by-name and finalAttrs
+Date: Wed, 10 Jul 2024 16:59:54 +0000
+Message-ID: <320277.c2221026915@nixpkgs.nixlore.dev>
+In-Reply-To: <320277@nixpkgs.nixlore.dev>
+References: <320277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320189#discussion_r1672589771
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320277#issuecomment-2221026915
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/verilogae/default.nix b/pkgs/development/python-modules/verilogae/default.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +  src = fetchurl {
-> +    url =
-> +      "https://files.pythonhosted.org/packages/aa/a6/9daea00745844faba44c2917c66838adfc315269f38518ecca49e6eb5fb5/verilogae-1.0.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl";
-> +    sha256 = "QsEVq/4c44xCkovOhXOj8Zh6rp4Ipq+NGjbTW25Fd6E=";
-> +  };
-> +  format = "wheel";
-> +
-> +  meta = {
+Result of `nixpkgs-review pr 320277` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please add `meta.homepage`.
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  2 packages built:
+
+- tsm-client
+- tsm-client-withGui
+
+`passthru.test` also builds
+
+---
+> Your PR will be mire likely to be merged if commits are squashed.
+
+Depends on the committer, I however do prefer the separate commits. Committers also have the option to squash to a single commit in the github ui during merge

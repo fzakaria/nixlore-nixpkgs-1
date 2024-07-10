@@ -1,19 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] gruvbox-gtk-theme: 0-unstable-2023-05-28 -> 0-unstable-2024-06-27
-Date: Wed, 10 Jul 2024 07:30:30 +0000
-Message-ID: <325201.c2219763164@nixpkgs.nixlore.dev>
-In-Reply-To: <325201@nixpkgs.nixlore.dev>
-References: <325201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redmine: 5.1.2 -> 5.1.3
+Date: Wed, 10 Jul 2024 07:35:38 +0000
+Message-ID: <325349.c2219772472@nixpkgs.nixlore.dev>
+In-Reply-To: <325349@nixpkgs.nixlore.dev>
+References: <325349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325201#issuecomment-2219763164
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325349#issuecomment-2219772472
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325201` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- gruvbox-gtk-theme
+@GrahamcOfBorg test redmine

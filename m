@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trytond: 7.2.4 -> 7.2.5
-Date: Wed, 10 Jul 2024 10:19:17 +0000
-Message-ID: <324599.merged.1720606757@nixpkgs.nixlore.dev>
-In-Reply-To: <324599@nixpkgs.nixlore.dev>
-References: <324599@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: service.ollama
+Date: Wed, 10 Jul 2024 10:39:39 +0000
+Message-ID: <324960.closed.1720607979@nixpkgs.nixlore.dev>
+In-Reply-To: <324960@nixpkgs.nixlore.dev>
+References: <324960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324599
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324960
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac4bb86d613dff5b4b5976ea4119db7a521fd6f4.
+Closed.

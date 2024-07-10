@@ -1,43 +1,48 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python312Packages.msgraph-core: 1.1.0 -> 1.1.1
-Date: Wed, 10 Jul 2024 18:18:32 +0000
-Message-ID: <326157.patch.4ea0150b7e98@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python312Packages.expiringdict: modernize
+Date: Wed, 10 Jul 2024 18:18:33 +0000
+Message-ID: <326157.patch.2aef9e0b3a72@nixpkgs.nixlore.dev>
 In-Reply-To: <326157@nixpkgs.nixlore.dev>
 References: <326157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326157/commits/4ea0150b7e9860b9aaea7bc04ca56c442c7d3ddb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326157/commits/2aef9e0b3a7256eef43ab56b66393455feeb110d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/microsoftgraph/msgraph-sdk-python-core/compare/refs/tags/v1.1.0...v1.1.1
-
-Changelog: https://github.com/microsoftgraph/msgraph-sdk-python-core/releases/tag/v1.1.1
 ---
- pkgs/development/python-modules/msgraph-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/expiringdict/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/msgraph-core/default.nix b/pkgs/development/python-modules/msgraph-core/default.nix
-index 8bc1b7489301..9b8dad37c766 100644
---- a/pkgs/development/python-modules/msgraph-core/default.nix
-+++ b/pkgs/development/python-modules/msgraph-core/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/python-modules/expiringdict/default.nix b/pkgs/development/python-modules/expiringdict/default.nix
+index e4904230a497..4b5591d05525 100644
+--- a/pkgs/development/python-modules/expiringdict/default.nix
++++ b/pkgs/development/python-modules/expiringdict/default.nix
+@@ -6,7 +6,7 @@
+   dill,
+   mock,
+   pytestCheckHook,
+-  setuptools
++  setuptools,
+ }:
  
  buildPythonPackage rec {
-   pname = "msgraph-core";
--  version = "1.1.0";
-+  version = "1.1.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "microsoftgraph";
-     repo = "msgraph-sdk-python-core";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+   # the package is not included into the PyPI tarball
+   src = fetchFromGitHub {
+     owner = "mailgun";
+-    repo = pname;
++    repo = "expiringdict";
      rev = "refs/tags/v${version}";
--    hash = "sha256-bQW1piSypfj3YAfzuEk/AkrB1x0lrHoIDyZv+KeCYgE=";
-+    hash = "sha256-MrZGlp0rvKBNrIOYCWJfnRmD983/OjuQv1DoRVNngKU=";
+     hash = "sha256-vRhJSHIqc51I+s/wndtfANM44CKW3QS1iajqyoSBf0I=";
    };
+@@ -48,6 +48,7 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "expiringdict" ];
  
-   build-system = [ setuptools ];
+   meta = with lib; {
++    changelog = "https://github.com/mailgun/expiringdict/blob/${src.rev}/CHANGELOG.rst";
+     description = "Dictionary with auto-expiring values for caching purposes";
+     homepage = "https://github.com/mailgun/expiringdict";
+     license = licenses.asl20;

@@ -1,19 +1,17 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cudaPackages.cutensor: 1.7.0 -> 2.0.2.4
-Date: Wed, 10 Jul 2024 19:09:20 +0000
-Message-ID: <324674.rc1672811276@nixpkgs.nixlore.dev>
-In-Reply-To: <324674.rc1672810290@nixpkgs.nixlore.dev>
-References: <324674@nixpkgs.nixlore.dev> <324674.rc1672810290@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jul 2024 19:10:39 +0000
+Message-ID: <324674.c2221242283@nixpkgs.nixlore.dev>
+In-Reply-To: <324674@nixpkgs.nixlore.dev>
+References: <324674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324674#discussion_r1672811276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324674#issuecomment-2221242283
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/cutensor/manifests/redistrib_2.0.2.json b/pkgs/development/cuda-modules/cutensor/manifests/redistrib_2.0.2.json
+> This was done by copying the manifest files from the previous version and modifying the paths and the hash for the x86_64-linux version.
 
-> correct md5, size, and hash for all other versions
-
-We don't (unless by accident) use md5, but are you saying that the upstream manifests report incorrect sizes and hashes?
+Oh. I should've replied earlier. Upstream publishes the manifests at https://developer.download.nvidia.com/compute/cutensor/redist/ (similar for cuda, etc)

@@ -1,25 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python312Packages.pip-chill: init at 1.0.3
-Date: Wed, 10 Jul 2024 15:19:44 +0000
-Message-ID: <325625.rc1672502308@nixpkgs.nixlore.dev>
-In-Reply-To: <325625@nixpkgs.nixlore.dev>
-References: <325625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyqt5: 5.15.9 -> 5.15.10
+Date: Wed, 10 Jul 2024 15:20:38 +0000
+Message-ID: <325893.c2220802535@nixpkgs.nixlore.dev>
+In-Reply-To: <325893@nixpkgs.nixlore.dev>
+References: <325893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325625#discussion_r1672502308
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325893#issuecomment-2220802535
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pip-chill/default.nix b/pkgs/development/python-modules/pip-chill/default.nix
-> @@ -0,0 +1,45 @@
-> +{
-> +  lib,
-> +  fetchFromGitHub,
-> +  buildPythonPackage,
-> +  bump2version,
-
-```suggestion
-```
-unused
+Needs to be retargeted to staging (make sure to draft the PR while you do that to avoid mass pings), otherwise LGTM.

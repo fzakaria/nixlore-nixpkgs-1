@@ -1,15 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Package.ssort: init at 0.13.0
-Date: Wed, 10 Jul 2024 23:14:49 +0000
-Message-ID: <324722.merged.1720653289@nixpkgs.nixlore.dev>
-In-Reply-To: <324722@nixpkgs.nixlore.dev>
-References: <324722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gpu-screen-recorder{,-gtk}: Update to unstable-2024-07-05 (+ systemd unit and capabilities)
+Date: Wed, 10 Jul 2024 23:59:49 +0000
+Message-ID: <324585.c2221734251@nixpkgs.nixlore.dev>
+In-Reply-To: <324585@nixpkgs.nixlore.dev>
+References: <324585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324722
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324585#issuecomment-2221734251
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f83c98d09ad73702fdd94357615a70278aa5ea3b.
+Looks great. Thanks for making this! I've been meaning to make something for this but never got around to it.
+
+Could this work well with the [unstable updater](https://github.com/NixOS/nixpkgs/blob/master/pkgs/common-updater/unstable-updater.nix)? gpu-screen-recorder in the past has been lacking updates in nixpkgs.

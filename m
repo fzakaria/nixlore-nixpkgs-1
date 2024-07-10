@@ -1,17 +1,30 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] font-manager: 0.8.9 -> 0.9.0
-Date: Wed, 10 Jul 2024 10:28:23 +0000
-Message-ID: <325841.c2220133131@nixpkgs.nixlore.dev>
-In-Reply-To: <325841@nixpkgs.nixlore.dev>
-References: <325841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Posting: init at 1.10.0
+Date: Wed, 10 Jul 2024 10:29:23 +0000
+Message-ID: <325971.rc1672027605@nixpkgs.nixlore.dev>
+In-Reply-To: <325971.patch.450aab327215@nixpkgs.nixlore.dev>
+References: <325971@nixpkgs.nixlore.dev> <325971.patch.450aab327215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325841#issuecomment-2220133131
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325971#discussion_r1672027605
+X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/textual-autocomplete/default.nix b/pkgs/development/python-modules/textual-autocomplete/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +, poetry-core
+> +, textual
+> +, typing-extensions
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "textual-autocomplete";
+> +  version = "bbacfa9"; # v3.0.0a9
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4219
+```suggestion
+  version = "3.0.0-unstable-2024-07-10";
+```
+rev = "bbacfa9"

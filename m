@@ -1,26 +1,15 @@
-From: "amozeo" <amozeo@users.noreply.github.com>
+From: "t4ccer" <t4ccer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix: Install git if flake support is enabled
-Date: Wed, 10 Jul 2024 18:28:36 +0000
-Message-ID: <326020.rc1672767030@nixpkgs.nixlore.dev>
-In-Reply-To: <326020.rc1672727841@nixpkgs.nixlore.dev>
-References: <326020@nixpkgs.nixlore.dev> <326020.rc1672727841@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: bpftune
+Date: Wed, 10 Jul 2024 18:33:43 +0000
+Message-ID: <325910.c2221182541@nixpkgs.nixlore.dev>
+In-Reply-To: <325910@nixpkgs.nixlore.dev>
+References: <325910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326020#discussion_r1672767030
-X-GitHub-Login: amozeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325910#issuecomment-2221182541
+X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/nix.nix b/nixos/modules/config/nix.nix
-> @@ -386,5 +387,12 @@ in
->          )
->        );
->      };
-> +
-> +    # Enable git if flake support is enabled
-> +    programs.git = mkIf (builtins.match ".*flakes.*" cfg.extraOptions != null) ({
-> +      enable = mkOverride 1400 true; # mkOptionDefault is 1500, mkDefault is 1000
-
-I'm sure it's because of closure size difference, 300MB vs 50MB, see https://github.com/NixOS/nixpkgs/issues/325924#issuecomment-2218781123
-@Frontear
+Builds on master (54bc082f5a7219d122e74fe52c021cf59fed9d6f) for me as well

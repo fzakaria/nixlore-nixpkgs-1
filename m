@@ -1,28 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsx2: 1.7.5779 -> 1.7.5919
-Date: Wed, 10 Jul 2024 01:38:27 +0000
-Message-ID: <324113.rc1671440197@nixpkgs.nixlore.dev>
-In-Reply-To: <324113.rc1667382814@nixpkgs.nixlore.dev>
-References: <324113@nixpkgs.nixlore.dev> <324113.rc1667382814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] immich: init at 1.115.0; nixos/immich: init module
+Date: Wed, 10 Jul 2024 07:56:53 +0000
+Message-ID: <324127.rc1671805191@nixpkgs.nixlore.dev>
+In-Reply-To: <324127.rc1669012119@nixpkgs.nixlore.dev>
+References: <324127@nixpkgs.nixlore.dev> <324127.rc1669012119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324113#discussion_r1671440197
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#discussion_r1671805191
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pc/pcsx2/shaderc-patched.nix b/pkgs/by-name/pc/pcsx2/shaderc-patched.nix
-> @@ -1,20 +1,35 @@
+> diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
+> @@ -0,0 +1,247 @@
 > [...]
-> +in
->  shaderc.overrideAttrs (old: {
-> +  inherit version;
->    pname = "shaderc-patched-for-pcsx2";
-> +  src = fetchFromGitHub {
-> +    owner = "google";
-> +    repo = "shaderc";
-> +    rev = "v${version}";
+> +  options.services.immich = {
+> +    enable = mkEnableOption "Immich";
+> +    package = lib.mkPackageOption pkgs "immich" {};
+> +
+> +    mediaLocation = mkOption {
+> +      type = types.path;
+> +      default = "/var/lib/immich";
+> +      description = "Directory used to store media files. If this directory already exists the immich user has to be able to read and write to it.";
 
-I remember this happening a long time ago with nickel.
-But I think we should not be overzealous with this.
+And that's where state belongs. I'd argue any directory other than the default should be created manually rather than having the module do so.

@@ -1,18 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Knot-dns backup gives error: (unknown system error)
-Date: Wed, 10 Jul 2024 08:36:38 +0000
-Message-ID: <325996.c2219902014@nixpkgs.nixlore.dev>
-In-Reply-To: <325996@nixpkgs.nixlore.dev>
-References: <325996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-machete: 3.26.1 -> 3.26.2
+Date: Wed, 10 Jul 2024 08:41:13 +0000
+Message-ID: <326055.r2168439093@nixpkgs.nixlore.dev>
+In-Reply-To: <326055@nixpkgs.nixlore.dev>
+References: <326055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325996#issuecomment-2219902014
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326055#pullrequestreview-2168439093
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-strace can attach to any process that's running already, if you have sufficient permissions
-```bash
-sudo strace -p "$(pidof knotd)"
-```
+Approved.
+
+Reviewed-by: blitz <blitz@users.noreply.github.com>

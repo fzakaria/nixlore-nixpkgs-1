@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/eintopf: init; eintopf: init at 0.13.16
-Date: Fri, 05 Jul 2024 11:19:45 +0000
-Message-ID: <293210.c2210696755@nixpkgs.nixlore.dev>
-In-Reply-To: <293210@nixpkgs.nixlore.dev>
-References: <293210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] darwin: installBinaryPackage init and refactoring of darwin apps
+Date: Wed, 10 Jul 2024 08:13:21 +0000
+Message-ID: <293498.c2219843919@nixpkgs.nixlore.dev>
+In-Reply-To: <293498@nixpkgs.nixlore.dev>
+References: <293498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293210#issuecomment-2210696755
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293498#issuecomment-2219843919
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you both!
+Kindly requesting review from @spease to compare the approaches taken here and in #147567

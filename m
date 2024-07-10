@@ -1,22 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.flowmc: init at 0.3.4
-Date: Wed, 10 Jul 2024 16:08:31 +0000
-Message-ID: <326141.c2220930821@nixpkgs.nixlore.dev>
-In-Reply-To: <326141@nixpkgs.nixlore.dev>
-References: <326141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dotnet: July 2024 releases
+Date: Wed, 10 Jul 2024 16:10:55 +0000
+Message-ID: <326130.c2220936492@nixpkgs.nixlore.dev>
+In-Reply-To: <326130@nixpkgs.nixlore.dev>
+References: <326130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326141#issuecomment-2220930821
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326130#issuecomment-2220936492
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 326141` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+.NET 7 went EOL on 14th May[^1]. It should probably be marked as deprecated.
 
-  4 packages failed to build:
-
-- python311Packages.corner
-- python311Packages.corner.dist
-- python312Packages.corner
-- python312Packages.corner.dist
+[^1]: https://endoflife.date/dotnet

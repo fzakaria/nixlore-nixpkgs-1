@@ -1,39 +1,83 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.materialx: modernize
-Date: Wed, 10 Jul 2024 06:40:03 +0000
-Message-ID: <326041.patch.49048e6378ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] blender: use materialx with correct Python version
+Date: Wed, 10 Jul 2024 06:40:04 +0000
+Message-ID: <326041.patch.c47cca363406@nixpkgs.nixlore.dev>
 In-Reply-To: <326041@nixpkgs.nixlore.dev>
 References: <326041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326041/commits/49048e6378ae55afe6e74a2ad20b3bb64b5ecd8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326041/commits/c47cca36340653f548c7824ae76d5f2ebc3609e7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The top-level materialx is with the default `python3`, we want to use
+the version matching the Python we are using here.
 ---
- pkgs/development/python-modules/materialx/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/applications/misc/blender/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/materialx/default.nix b/pkgs/development/python-modules/materialx/default.nix
-index 410178d1f0f2..b1e11ba6de23 100644
---- a/pkgs/development/python-modules/materialx/default.nix
-+++ b/pkgs/development/python-modules/materialx/default.nix
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "AcademySoftwareFoundation";
-     repo = "MaterialX";
-     rev = "v${version}";
--    sha256 = "sha256-/kMHmW2dptZNtjuhE5s+jvPRIdtY+FRiVtMU+tiBgQo=";
-+    hash = "sha256-/kMHmW2dptZNtjuhE5s+jvPRIdtY+FRiVtMU+tiBgQo=";
-   };
- 
-   format = "other";
-@@ -68,6 +68,7 @@ buildPythonPackage rec {
-   '';
- 
-   meta = {
-+    changelog = "https://github.com/AcademySoftwareFoundation/MaterialX/blob/${src.rev}/CHANGELOG.md";
-     description = "Open standard for representing rich material and look-development content in computer graphics";
-     homepage = "https://materialx.org";
-     maintainers = [ lib.maintainers.gador ];
+diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+index 2e1294a4080c..bb5a0b660086 100644
+--- a/pkgs/applications/misc/blender/default.nix
++++ b/pkgs/applications/misc/blender/default.nix
+@@ -16,7 +16,6 @@
+   config,
+   cudaPackages,
+   cudaSupport ? config.cudaSupport,
+-  darwin,
+   dbus,
+   embree,
+   fetchpatch,
+@@ -55,7 +54,6 @@
+   libxkbcommon,
+   llvmPackages,
+   makeWrapper,
+-  materialx,
+   mesa,
+   ocl-icd,
+   openal,
+@@ -127,7 +125,7 @@ stdenv.mkDerivation (finalAttrs: {
+           substituteInPlace source/creator/CMakeLists.txt \
+             --replace-fail '${"$"}{LIBDIR}/python' \
+                       '${python3}' \
+-            --replace-fail '${"$"}{LIBDIR}/materialx/' '${materialx}/'
++            --replace-fail '${"$"}{LIBDIR}/materialx/' '${python3Packages.materialx}/'
+           substituteInPlace build_files/cmake/platform/platform_apple.cmake \
+             --replace-fail '${"$"}{LIBDIR}/brotli/lib/libbrotlicommon-static.a' \
+                       '${lib.getLib brotli}/lib/libbrotlicommon.dylib' \
+@@ -160,7 +158,7 @@ stdenv.mkDerivation (finalAttrs: {
+       "-DWITH_FFTW3=ON"
+       "-DWITH_IMAGE_OPENJPEG=ON"
+       "-DWITH_INSTALL_PORTABLE=OFF"
+-      "-DMaterialX_DIR=${materialx}/lib/cmake/MaterialX"
++      "-DMaterialX_DIR=${python3Packages.materialx}/lib/cmake/MaterialX"
+       "-DWITH_MOD_OCEANSIM=ON"
+       "-DWITH_OPENCOLLADA=${if colladaSupport then "ON" else "OFF"}"
+       "-DWITH_OPENCOLORIO=ON"
+@@ -233,7 +231,6 @@ stdenv.mkDerivation (finalAttrs: {
+       libsndfile
+       libtiff
+       libwebp
+-      materialx
+       opencolorio
+       openexr
+       openimageio
+@@ -244,6 +241,7 @@ stdenv.mkDerivation (finalAttrs: {
+       potrace
+       pugixml
+       python3
++      python3Packages.materialx
+       tbb
+       zlib
+       zstd
+@@ -299,7 +297,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ps = python3Packages;
+     in
+     [
+-      materialx
++      ps.materialx
+       ps.numpy
+       ps.requests
+       ps.zstandard

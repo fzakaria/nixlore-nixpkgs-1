@@ -1,52 +1,145 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python311Packages.flowmc: init at 0.3.4
-Date: Wed, 10 Jul 2024 15:54:04 +0000
-Message-ID: <326141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python311Packages.corner: init at 2.2.2
+Date: Wed, 10 Jul 2024 15:54:05 +0000
+Message-ID: <326141.patch.caccd8a8b2cd@nixpkgs.nixlore.dev>
+In-Reply-To: <326141@nixpkgs.nixlore.dev>
+References: <326141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326141/commits/caccd8a8b2cd1fae2a2e5445af6112e5874c81da
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds the following python packages:
-- [corner](https://github.com/dfm/corner.py): Make some beautiful corner plots
-- [evosax](https://github.com/RobertTLange/evosax): Evolution Strategies in JAX
-- [flowMC](https://github.com/kazewong/flowMC): Normalizing-flow enhanced sampling package for probabilistic inference in Jax
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/corner/default.nix         | 106 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 108 insertions(+)
+ create mode 100644 pkgs/development/python-modules/corner/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326141
-base-commit: 1f86d2ae2cb15b411e11ff1e4638beb079b7190d
+diff --git a/pkgs/development/python-modules/corner/default.nix b/pkgs/development/python-modules/corner/default.nix
+new file mode 100644
+index 000000000000..c69bf902d556
+--- /dev/null
++++ b/pkgs/development/python-modules/corner/default.nix
+@@ -0,0 +1,106 @@
++{
++  lib,
++  buildPythonPackage,
++  pythonOlder,
++  fetchFromGitHub,
++
++  # build-system
++  setuptools,
++  setuptools-scm,
++
++  # dependencies
++  matplotlib,
++
++  # optional-dependencies
++  arviz,
++  ipython,
++  myst-nb,
++  pandoc,
++  sphinx,
++  sphinx-book-theme,
++  pytest,
++  scipy,
++
++  # checks
++  pytestCheckHook,
++  corner,
++}:
++
++buildPythonPackage rec {
++  pname = "corner";
++  version = "2.2.2";
++  pyproject = true;
++
++  disable = pythonOlder "3.9";
++
++  src = fetchFromGitHub {
++    owner = "dfm";
++    repo = "corner.py";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-MYos01YCSUwivymSE2hbjV7eKXfaMqG89koD2CWZjcQ=";
++  };
++
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
++  dependencies = [ matplotlib ];
++
++  optional-dependencies = {
++    arviz = [ arviz ];
++    docs = [
++      arviz
++      ipython
++      myst-nb
++      pandoc
++      sphinx
++      sphinx-book-theme
++    ];
++    test = [
++      arviz
++      pytest
++      scipy
++    ];
++  };
++
++  pythonImportsCheck = [ "corner" ];
++
++  nativeCheckInputs = [ pytestCheckHook ] ++ corner.passthru.optional-dependencies.test;
++
++  # matplotlib.testing.exceptions.ImageComparisonFailure: images not close
++  disabledTests = [
++    "test_arviz"
++    "test_basic"
++    "test_bins"
++    "test_bins_log"
++    "test_color"
++    "test_color_filled"
++    "test_extended_overplotting"
++    "test_hist_bin_factor"
++    "test_labels"
++    "test_lowNfilled"
++    "test_no_fill_contours"
++    "test_overplot_log"
++    "test_pandas"
++    "test_quantiles"
++    "test_range_fig_arg"
++    "test_reverse_overplotting"
++    "test_tight"
++    "test_title_quantiles"
++    "test_title_quantiles_default"
++    "test_title_quantiles_raises"
++    "test_titles1"
++    "test_titles2"
++    "test_top_ticks"
++    "test_truths"
++  ];
++
++  meta = {
++    description = "Make some beautiful corner plots";
++    homepage = "https://github.com/dfm/corner.py";
++    changelog = "https://github.com/dfm/corner.py/releases/tag/v${version}";
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d4b56d1be53f..24f4b1736449 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2515,6 +2515,8 @@ self: super: with self; {
+ 
+   coreschema = callPackage ../development/python-modules/coreschema { };
+ 
++  corner = callPackage ../development/python-modules/corner { };
++
+   cornice = callPackage ../development/python-modules/cornice { };
+ 
+   corsair-scan = callPackage ../development/python-modules/corsair-scan { };

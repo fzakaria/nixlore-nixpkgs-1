@@ -1,31 +1,19 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "mcdonc" <mcdonc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud-client: fix hash after retagging upstream
-Date: Wed, 10 Jul 2024 10:41:57 +0000
-Message-ID: <326093.patch.326cc969a9a8@nixpkgs.nixlore.dev>
-In-Reply-To: <326093@nixpkgs.nixlore.dev>
-References: <326093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix Python venv creation
+Date: Wed, 10 Jul 2024 10:42:52 +0000
+Message-ID: <326094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326093/commits/326cc969a9a89082de549bf7a2c5a2def90249fb
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326094
+X-GitHub-Login: mcdonc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/nextcloud-client/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This is a reapplication of commits by @cwp from https://github.com/NixOS/nixpkgs/pull/297628, which aimed to fix Python virtualhost creation on top of a newer master. The original PR was closed after it caused regressions. The related Discourse discussion is at https://discourse.nixos.org/t/how-to-build-python-virtualenv-with-packages-provided-by-python3-withpackages/24766
 
-diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
-index e43622914395..88e53389598a 100644
---- a/pkgs/applications/networking/nextcloud-client/default.nix
-+++ b/pkgs/applications/networking/nextcloud-client/default.nix
-@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
-     owner = "nextcloud";
-     repo = "desktop";
-     rev = "v${version}";
--    hash = "sha256-z4yxWClbs05ZCT8CPJpPY2BWMSXxfJ09Lq3Oottx7dQ=";
-+    hash = "sha256-hZjmAdh9QQ2bAIYL3K7scl59kz9Wxnv9f6rKMeuKb7U=";
-   };
- 
-   patches = [
+https://hydra.nixos.org/jobset/nixpkgs/python-env-venv#tabs-evaluations
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326094
+base-commit: 14e4b47792bbf41bf3a612b45cef871c19c2cc98

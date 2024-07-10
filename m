@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepassxc-go: only generate shell completions if possible
-Date: Wed, 10 Jul 2024 11:48:30 +0000
-Message-ID: <325487.merged.1720612110@nixpkgs.nixlore.dev>
-In-Reply-To: <325487@nixpkgs.nixlore.dev>
-References: <325487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hplip: 3.23.8 -> 3.24.4, fix dependencies
+Date: Wed, 10 Jul 2024 12:05:52 +0000
+Message-ID: <325178.merged.1720613152@nixpkgs.nixlore.dev>
+In-Reply-To: <325178@nixpkgs.nixlore.dev>
+References: <325178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325178
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 468e214dbbc9a421c08ae8f5dab24bcdd8c71515.
+Merged into master as eec72fd9d15243e45e96fc5bc79b8edf927410d0.

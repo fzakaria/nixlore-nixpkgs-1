@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.google-cloud-securitycenter: 1.32.0 -> 1.33.0
-Date: Wed, 10 Jul 2024 01:23:26 +0000
-Message-ID: <325976.patch.b558938d57c8@nixpkgs.nixlore.dev>
-In-Reply-To: <325976@nixpkgs.nixlore.dev>
-References: <325976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] [treewide] unpin buildGoModule
+Date: Wed, 10 Jul 2024 01:23:41 +0000
+Message-ID: <325973.c2219294986@nixpkgs.nixlore.dev>
+In-Reply-To: <325973@nixpkgs.nixlore.dev>
+References: <325973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325976/commits/b558938d57c8e661ccd289586889a7a8cca3b6d5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325973#issuecomment-2219294986
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-securitycenter/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+nixpkgs-review pr 325973
+$ git -c fetch.prune=false fetch --no-tags --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0 pull/325973/head:refs/nixpkgs-review/1
+From https://github.com/NixOS/nixpkgs
+   3a8792223f65..7d89e414f806  refs/pull/325973/head -> refs/nixpkgs-review/1
+$ git worktree add /home/kirillvr/.cache/nixpkgs-review/pr-325973-1/nixpkgs 16e401f01842c5bb2499e78c1fe227f939c0c474
+Preparing worktree (detached HEAD 16e401f01842)
+Updating files: 100% (42144/42144), done.
+HEAD is now at 16e401f01842 Merge pull request #325933 from NickCao/opentofu
+$ nix-env --extra-experimental-features no-url-literals --option system x86_64-linux -f <nixpkgs> --nix-path nixpkgs=/home/kirillvr/.cache/nixpkgs-review/pr-325973-1/nixpkgs nixpkgs-overlays=/tmp/tmp_fw06qvg -qaP --xml --out-path --show-trace --no-allow-import-from-derivation
+$ git merge --no-commit --no-ff 7d89e414f80649be01b4b7c308718031f46278de
+Automatic merge went well; stopped before committing as requested
+$ nix-env --extra-experimental-features no-url-literals --option system x86_64-linux -f <nixpkgs> --nix-path nixpkgs=/home/kirillvr/.cache/nixpkgs-review/pr-325973-1/nixpkgs nixpkgs-overlays=/tmp/tmp_fw06qvg -qaP --xml --out-path --show-trace --no-allow-import-from-derivation --meta
+Nothing to be built.
 
-diff --git a/pkgs/development/python-modules/google-cloud-securitycenter/default.nix b/pkgs/development/python-modules/google-cloud-securitycenter/default.nix
-index 79071c30d32e..772cef5957af 100644
---- a/pkgs/development/python-modules/google-cloud-securitycenter/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-securitycenter/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-securitycenter";
--  version = "1.32.0";
-+  version = "1.33.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-EQ3KkE+5mxaFrJ6+zfGFQKI013dY4TyrxxzvDE/KuME=";
-+    hash = "sha256-/BsKTEMKyj+dTRIutNMu3JP/DHgHBNgvJvp+ehb58nk=";
-   };
- 
-   build-system = [ setuptools ];
+```

@@ -1,34 +1,65 @@
-From: "Emily" <vcs@emily.moe>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixVersions.nix_2_22: 2.22.2 -> 2.22.3
-Date: Wed, 10 Jul 2024 17:32:35 +0000
-Message-ID: <326153.patch.993ef543734f@nixpkgs.nixlore.dev>
-In-Reply-To: <326153@nixpkgs.nixlore.dev>
-References: <326153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet: 8.0.6 -> 8.0.7
+Date: Wed, 10 Jul 2024 17:34:43 +0000
+Message-ID: <326100.c2221088496@nixpkgs.nixlore.dev>
+In-Reply-To: <326100@nixpkgs.nixlore.dev>
+References: <326100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326153/commits/993ef543734f7bdb6b2103a3fdad3b7e8dfac045
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326100#issuecomment-2221088496
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/NixOS/nix/compare/2.22.2...2.22.3
----
- pkgs/tools/package-management/nix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 326100` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index b36e82e0a17d..18858207a00a 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -171,8 +171,8 @@ in lib.makeExtensible (self: ({
-   };
- 
-   nix_2_22 = common {
--    version = "2.22.2";
--    hash = "sha256-/ABtOUnfN6od/MtLxO5cJX90Ags/vOBQav6MyhKy4r4=";
-+    version = "2.22.3";
-+    hash = "sha256-l04csH5rTWsK7eXPWVxJBUVRPMZXllFoSkYFTq/i8WU=";
-     self_attribute_name = "nix_2_22";
-   };
- 
+  25 packages failed to build:
+
+- ArchiSteamFarm
+- bicep
+- btcpayserver
+- btcpayserver-altcoins
+- celeste64
+- dotnet-outdated
+- fsautocomplete
+- garnet
+- git-credential-manager
+- jellyfin
+- kavita
+- lubelogger
+- marksman
+- mqttmultimeter
+- naps2
+- nbxplorer
+- nexusmods-app
+- nexusmods-app-unfree
+- omnisharp-roslyn
+- osu-lazer
+- roslyn-ls
+- ryujinx
+- slskd
+- space-station-14-launcher
+- xivlauncher
+
+  19 packages built:
+
+- cavalier
+- csharp-ls
+- csharprepl
+- denaro
+- discordchatexporter-cli
+- dotnet-aspnetcore_8 (dotnetCorePackages.aspnetcore_8_0)
+- dotnet-runtime_8 (dotnetCorePackages.runtime_8_0)
+- dotnet-sdk_8 (dotnetCorePackages.sdk_8_0 ,dotnetCorePackages.sdk_8_0_3xx)
+- dotnetCorePackages.dotnet_8.aspnetcore
+- dotnetCorePackages.dotnet_8.runtime
+- dotnetCorePackages.dotnet_8.sdk
+- dotnetCorePackages.dotnet_8.sdk.artifacts
+- dotnetCorePackages.dotnet_8.sdk.packages
+- dotnetCorePackages.dotnet_8.vmr
+- dotnetCorePackages.sdk_8_0_1xx
+- libation
+- parabolic
+- technitium-dns-server
+- torrentstream

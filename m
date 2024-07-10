@@ -1,29 +1,29 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.evosax: init at 0.1.6
-Date: Wed, 10 Jul 2024 15:54:06 +0000
-Message-ID: <326141.patch.ab43e16f7d45@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python311Packages.flowmc: init at 0.3.4
+Date: Wed, 10 Jul 2024 15:54:07 +0000
+Message-ID: <326141.patch.e0ce73daf070@nixpkgs.nixlore.dev>
 In-Reply-To: <326141@nixpkgs.nixlore.dev>
 References: <326141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326141/commits/ab43e16f7d45ce0e3a3c71a9b4ff05d1a4d4e3e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326141/commits/e0ce73daf0709756f22b1953a4fca67e43a11486
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/evosax/default.nix         | 84 +++++++++++++++++++
+ .../python-modules/flowmc/default.nix         | 60 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 86 insertions(+)
- create mode 100644 pkgs/development/python-modules/evosax/default.nix
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flowmc/default.nix
 
-diff --git a/pkgs/development/python-modules/evosax/default.nix b/pkgs/development/python-modules/evosax/default.nix
+diff --git a/pkgs/development/python-modules/flowmc/default.nix b/pkgs/development/python-modules/flowmc/default.nix
 new file mode 100644
-index 000000000000..08771810c948
+index 000000000000..27127b93b578
 --- /dev/null
-+++ b/pkgs/development/python-modules/evosax/default.nix
-@@ -0,0 +1,84 @@
++++ b/pkgs/development/python-modules/flowmc/default.nix
+@@ -0,0 +1,60 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -34,90 +34,66 @@ index 000000000000..08771810c948
 +  setuptools,
 +
 +  # dependencies
-+  chex,
-+  dotmap,
-+  flax,
++  corner,
++  equinox,
++  evosax,
 +  jax,
 +  jaxlib,
-+  matplotlib,
-+  numpy,
-+  pyyaml,
++  optax,
++  tqdm,
 +
 +  # checks
-+  # brax, (unpackaged)
-+  # gymnax, (unpackaged)
 +  pytestCheckHook,
-+  torch,
-+  torchvision,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "evosax";
-+  version = "0.1.6";
++  pname = "flowmc";
++  version = "0.3.4";
 +  pyproject = true;
 +
-+  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.10";
 +
 +  src = fetchFromGitHub {
-+    owner = "RobertTLange";
-+    repo = "evosax";
-+    rev = "refs/tags/v.${version}";
-+    hash = "sha256-v8wRiWZlJPF9pIXocQ6/caHl1W4QBNjkmuImJ6MAueo=";
++    owner = "kazewong";
++    repo = "flowMC";
++    rev = "refs/tags/flowMC-${version}";
++    hash = "sha256-unvbNs0AOzW4OI+9y6KxoBC5yEjEz+q0PZblQLXCC/Y=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    chex
-+    dotmap
-+    flax
++    corner
++    equinox
++    evosax
 +    jax
 +    jaxlib
-+    matplotlib
-+    numpy
-+    pyyaml
++    optax
++    tqdm
 +  ];
 +
-+  pythonImportsCheck = [ "evosax" ];
++  pythonImportsCheck = [ "flowMC" ];
 +
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
-+  '';
-+
-+  nativeCheckInputs = [
-+    # brax
-+    # gymnax
-+    pytestCheckHook
-+    torch
-+    torchvision
-+  ];
-+
-+  disabledTests = [
-+    # Requires unpackaged gymnax
-+    "test_env_ffw_rollout"
-+
-+    # Tries to download a data set from the internet
-+    "test_vision_fitness"
-+  ];
++  nativeCheckInputs = [ pytestCheckHook ];
 +
 +  meta = {
-+    description = "Evolution Strategies in JAX";
-+    homepage = "https://github.com/RobertTLange/evosax";
-+    changelog = "https://github.com/RobertTLange/evosax/blob/${src.rev}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
++    description = "Normalizing-flow enhanced sampling package for probabilistic inference in Jax";
++    homepage = "https://github.com/kazewong/flowMC";
++    changelog = "https://github.com/kazewong/flowMC/releases/tag/flowMC-${version}";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ GaetanLepage ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 24f4b1736449..c487c884cb3d 100644
+index c487c884cb3d..0cbfab24e99f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4014,6 +4014,8 @@ self: super: with self; {
+@@ -4491,6 +4491,8 @@ self: super: with self; {
  
-   evohome-async = callPackage ../development/python-modules/evohome-async { };
+   flowlogs-reader = callPackage ../development/python-modules/flowlogs-reader { };
  
-+  evosax = callPackage ../development/python-modules/evosax { };
++  flowmc = callPackage ../development/python-modules/flowmc { };
 +
-   evtx = callPackage ../development/python-modules/evtx { };
+   fluent-logger = callPackage ../development/python-modules/fluent-logger { };
  
-   ewmh = callPackage ../development/python-modules/ewmh { };
+   flufl-bounce = callPackage ../development/python-modules/flufl/bounce.nix { };

@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Another call for Darwin maintainers
-Date: Wed, 10 Jul 2024 03:28:51 +0000
-Message-ID: <323144.c2219473603@nixpkgs.nixlore.dev>
-In-Reply-To: <323144@nixpkgs.nixlore.dev>
-References: <323144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tokyonight-gtk-theme: unstable-2023-05-31 -> 0-unstable-2024-06-27
+Date: Wed, 10 Jul 2024 11:46:22 +0000
+Message-ID: <323506.c2220305375@nixpkgs.nixlore.dev>
+In-Reply-To: <323506@nixpkgs.nixlore.dev>
+References: <323506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323144#issuecomment-2219473603
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323506#issuecomment-2220305375
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will happily help and have both x86 and Apple Silicon hardware.
+This PR removed the ~~multiple outputs~~ split packages version of the package and doesn't install the icons at all. :crying_cat_face:

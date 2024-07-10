@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maelstrom-clj: init at 0.2.3
-Date: Wed, 10 Jul 2024 14:14:29 +0000
-Message-ID: <325642.rc1672361757@nixpkgs.nixlore.dev>
-In-Reply-To: <325642.patch.7f3e7bcf4eb1@nixpkgs.nixlore.dev>
-References: <325642@nixpkgs.nixlore.dev> <325642.patch.7f3e7bcf4eb1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pollymc-unwrapped: init at 8.0
+Date: Wed, 10 Jul 2024 14:15:21 +0000
+Message-ID: <325889.c2220633188@nixpkgs.nixlore.dev>
+In-Reply-To: <325889@nixpkgs.nixlore.dev>
+References: <325889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325642#discussion_r1672361757
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325889#issuecomment-2220633188
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/maelstrom-clj/package.nix b/pkgs/by-name/ma/maelstrom-clj/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +  };
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/bin
-> +    cp maelstrom $out/bin/maelstrom-unwrapped
-> +    cp -R lib $out/bin
+@getchoo already highlighted a previous PR where a package for the maintained fork of PollyMC was being proposed: https://github.com/NixOS/nixpkgs/pull/313011
 
-lib shouldn't be inside bin. Please place it at $out/lib
+So there already *is* a maintained fork of this software.

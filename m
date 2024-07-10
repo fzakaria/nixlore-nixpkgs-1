@@ -1,31 +1,27 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "mibmo" <mibmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/27] kubernetes-helmPlugins.helm-diff: unpin buildGoModule
-Date: Wed, 10 Jul 2024 00:32:32 +0000
-Message-ID: <325973.patch.7d89e414f806@nixpkgs.nixlore.dev>
-In-Reply-To: <325973@nixpkgs.nixlore.dev>
-References: <325973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avbroot: init at 3.4.0
+Date: Wed, 10 Jul 2024 00:42:00 +0000
+Message-ID: <325931.rc1671404330@nixpkgs.nixlore.dev>
+In-Reply-To: <325931.rc1671232375@nixpkgs.nixlore.dev>
+References: <325931@nixpkgs.nixlore.dev> <325931.rc1671232375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325973/commits/7d89e414f80649be01b4b7c308718031f46278de
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325931#discussion_r1671404330
+X-GitHub-Login: mibmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/helm/plugins/helm-diff.nix             | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/av/avbroot/package.nix b/pkgs/by-name/av/avbroot/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
+> +
+> +  meta = with lib; {
+> +    description = "Sign (and root) Android A/B OTAs with custom keys while preserving Android Verified Boot";
+> +    homepage = "https://github.com/chenxiaolong/avbroot";
+> +    changelog = "https://github.com/chenxiaolong/avbroot/blob/${src.rev}/CHANGELOG.md";
+> +    license = with licenses; gpl3;
 
-diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-diff.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-diff.nix
-index 0b97512e59c1..b405f9423fef 100644
---- a/pkgs/applications/networking/cluster/helm/plugins/helm-diff.nix
-+++ b/pkgs/applications/networking/cluster/helm/plugins/helm-diff.nix
-@@ -1,6 +1,6 @@
--{ buildGo122Module, fetchFromGitHub, lib }:
-+{ buildGoModule, fetchFromGitHub, lib }:
- 
--buildGo122Module rec {
-+buildGoModule rec {
-   pname = "helm-diff";
-   version = "3.9.8";
- 
+i like this pattern in metadata because it's easier to e.g. add more licenses and adds absolutely no confusion — as `with` often does — since it'll never be more complicated than _at most_ a list. i'd prefer to keep it like this, but i also don't care enough to not have this merged because of this. :)

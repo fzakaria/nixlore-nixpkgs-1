@@ -1,19 +1,33 @@
-From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitkraken: 10.0.2 -> 10.1.0
-Date: Wed, 10 Jul 2024 08:00:24 +0000
-Message-ID: <326052.c2219816544@nixpkgs.nixlore.dev>
-In-Reply-To: <326052@nixpkgs.nixlore.dev>
-References: <326052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quodlibet: pin python311
+Date: Wed, 10 Jul 2024 08:01:26 +0000
+Message-ID: <326051.c2219818507@nixpkgs.nixlore.dev>
+In-Reply-To: <326051@nixpkgs.nixlore.dev>
+References: <326051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326052#issuecomment-2219816544
-X-GitHub-Login: nicolas-goudry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326051#issuecomment-2219818507
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 326052` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 326051` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  15 packages built:
 
-- gitkraken
+- quodlibet
+- quodlibet-full
+- quodlibet-full.dist
+- quodlibet-full.doc
+- quodlibet-without-gst-plugins
+- quodlibet-without-gst-plugins.dist
+- quodlibet-without-gst-plugins.doc
+- quodlibet-xine
+- quodlibet-xine-full
+- quodlibet-xine-full.dist
+- quodlibet-xine-full.doc
+- quodlibet-xine.dist
+- quodlibet-xine.doc
+- quodlibet.dist
+- quodlibet.doc

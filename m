@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "ser" <ser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.vscode-pylance: 2024.6.1 -> 2024.7.1
-Date: Wed, 10 Jul 2024 10:35:46 +0000
-Message-ID: <325760.merged.1720607746@nixpkgs.nixlore.dev>
-In-Reply-To: <325760@nixpkgs.nixlore.dev>
-References: <325760@nixpkgs.nixlore.dev>
+Subject: Re: Knot-dns backup gives error: (unknown system error)
+Date: Wed, 10 Jul 2024 10:37:46 +0000
+Message-ID: <325996.c2220155829@nixpkgs.nixlore.dev>
+In-Reply-To: <325996@nixpkgs.nixlore.dev>
+References: <325996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325760
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325996#issuecomment-2220155829
+X-GitHub-Login: ser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a37aeab7aabb68ad507186df5732649074b0c940.
+I'm sorry, I don't understand the second part. According to https://www.knot-dns.cz/docs/3.3/html/operation.html#online-backup a user can specify an empty directory when he want to create a backup. As far as I can understand, some nixos policies are preventing the `knotd` process from writing into the directory which user specifies at his will. Do I understand it incorrectly?

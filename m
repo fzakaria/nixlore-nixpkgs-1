@@ -1,23 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.homeconnect: 0.7.4 -> 0.8.0
-Date: Wed, 10 Jul 2024 22:07:29 +0000
-Message-ID: <326200.c2221610264@nixpkgs.nixlore.dev>
-In-Reply-To: <326200@nixpkgs.nixlore.dev>
-References: <326200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] meson: 1.4.0 -> 1.4.1
+Date: Wed, 10 Jul 2024 22:08:55 +0000
+Message-ID: <326178.c2221611802@nixpkgs.nixlore.dev>
+In-Reply-To: <326178@nixpkgs.nixlore.dev>
+References: <326178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326200#issuecomment-2221610264
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326178#issuecomment-2221611802
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 326200` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- home-assistant-component-tests.home_connect
-- python311Packages.homeconnect
-- python311Packages.homeconnect.dist
-- python312Packages.homeconnect
-- python312Packages.homeconnect.dist
+The cherry-picks check can be ignored?

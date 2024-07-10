@@ -1,24 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix: Install git if flake support is enabled
-Date: Wed, 10 Jul 2024 20:51:00 +0000
-Message-ID: <326020.rc1672977464@nixpkgs.nixlore.dev>
-In-Reply-To: <326020.rc1672725972@nixpkgs.nixlore.dev>
-References: <326020@nixpkgs.nixlore.dev> <326020.rc1672725972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] misconfig-mapper: 1.5.0 -> 1.6.0
+Date: Wed, 10 Jul 2024 20:51:35 +0000
+Message-ID: <326001.r2170276236@nixpkgs.nixlore.dev>
+In-Reply-To: <326001@nixpkgs.nixlore.dev>
+References: <326001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326020#discussion_r1672977464
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326001#pullrequestreview-2170276236
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/nix.nix b/nixos/modules/config/nix.nix
-> @@ -386,5 +387,12 @@ in
->          )
->        );
->      };
-> +
-> +    # Enable git if flake support is enabled
-> +    programs.git = mkIf (builtins.match ".*flakes.*" cfg.extraOptions != null) ({
+Approved.
 
-We can’t process people’s configuration properly if they opt out of the structured configuration mechanism. Running regexes on generated text configuration files worries me, especially for a minor convenience like this.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

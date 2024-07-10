@@ -1,17 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] materialx: move to python3Packages
-Date: Wed, 10 Jul 2024 06:52:26 +0000
-Message-ID: <326041.c2219698725@nixpkgs.nixlore.dev>
-In-Reply-To: <326041@nixpkgs.nixlore.dev>
-References: <326041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ente-web: init at 0.9.5
+Date: Wed, 10 Jul 2024 06:54:35 +0000
+Message-ID: <325824.rc1671716667@nixpkgs.nixlore.dev>
+In-Reply-To: <325824.patch.c0d4dcc6fdb1@nixpkgs.nixlore.dev>
+References: <325824@nixpkgs.nixlore.dev> <325824.patch.c0d4dcc6fdb1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326041#issuecomment-2219698725
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325824#discussion_r1671716667
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does materialx have a Python API?
+> diff --git a/pkgs/by-name/en/ente-web/package.nix b/pkgs/by-name/en/ente-web/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Web client for Ente Photos";
+> +    homepage = "https://ente.io/";
+> +    license = licenses.agpl3Only;
+> +    maintainers = with maintainers; [ surfaceflinger pinpox ];
+> +    mainProgram = "web";
 
-It does: https://github.com/AcademySoftwareFoundation/MaterialX/tree/main/python/Scripts
+I habven't built this locally, but I will notify you later how to adjust the `installPhase` to improve this situation. I also guess that the resulting `$out` has a weird directory layout structure. You may also want to consider using `npmHooks.npmInstallHook`.

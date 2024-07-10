@@ -1,30 +1,22 @@
-From: "Naxdy" <naxdy@naxdy.org>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neothesia: install icon
-Date: Wed, 10 Jul 2024 07:49:44 +0000
-Message-ID: <326053.patch.a5c328c16855@nixpkgs.nixlore.dev>
-In-Reply-To: <326053@nixpkgs.nixlore.dev>
-References: <326053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] materialx: move to python3Packages
+Date: Wed, 10 Jul 2024 07:50:07 +0000
+Message-ID: <326041.rc1671795289@nixpkgs.nixlore.dev>
+In-Reply-To: <326041.rc1671784139@nixpkgs.nixlore.dev>
+References: <326041@nixpkgs.nixlore.dev> <326041.rc1671784139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326053/commits/a5c328c16855dde6a4ba73c887cad6fda89743e2
-X-GitHub-Login: Naxdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326041#discussion_r1671795289
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/neothesia/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+> @@ -72,7 +72,7 @@
+>    pkg-config,
+>    potrace,
+>    pugixml,
+> -  python3Packages, # must use instead of python3.pkgs, see https://github.com/NixOS/nixpkgs/issues/211340
 
-diff --git a/pkgs/by-name/ne/neothesia/package.nix b/pkgs/by-name/ne/neothesia/package.nix
-index 9169d9cabaf2..fbf3624ee0f6 100644
---- a/pkgs/by-name/ne/neothesia/package.nix
-+++ b/pkgs/by-name/ne/neothesia/package.nix
-@@ -51,6 +51,7 @@ rustPlatform.buildRustPackage {
-   postInstall = ''
-     wrapProgram $out/bin/neothesia --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ wayland libxkbcommon vulkan-loader xorg.libX11 xorg.libXcursor xorg.libXi xorg.libXrender ]}"
-     install -Dm 644 flatpak/com.github.polymeilex.neothesia.desktop $out/share/applications/com.github.polymeilex.neothesia.desktop
-+    install -Dm 644 flatpak/com.github.polymeilex.neothesia.png $out/share/icons/hicolor/256x256/apps/com.github.polymeilex.neothesia.png
-   '';
- 
-   env = {
+I removed the change that makes Blender use Python 3.11. You can discuss that with @amarshall in https://github.com/NixOS/nixpkgs/pull/326044.

@@ -1,56 +1,29 @@
-From: "truh" <truh@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pre-commit: add setuptools to virtualenv
-Date: Wed, 10 Jul 2024 14:50:46 +0000
-Message-ID: <326136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lldap-cli: init at 0-unstable-2024-02-24
+Date: Wed, 10 Jul 2024 14:50:47 +0000
+Message-ID: <326131.rc1672440434@nixpkgs.nixlore.dev>
+In-Reply-To: <326131.patch.63f25148f477@nixpkgs.nixlore.dev>
+References: <326131@nixpkgs.nixlore.dev> <326131.patch.63f25148f477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326136
-X-GitHub-Login: truh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326131#discussion_r1672440434
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I encountered a problem with the pre-commit package that when run with python3.12 some of the tasks, in particular autoflakes would crash with `ModuleNotFoundError: No module named 'distutils'`.
+> diff --git a/pkgs/by-name/ll/lldap-cli/package.nix b/pkgs/by-name/ll/lldap-cli/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "Zepmann";
+> +    repo = "lldap-cli";
+> +    rev = "d1fe50006c4a3a1796d4fb2d73d8c8dcfc875fd5";
+> +    hash = "sha256-ZKRTYdgtOfV7TgpaVKLhYrCttYvB/bUexMshmmF8NyY=";
+> +  };
+> +
+> +  buildInputs = [ bash coreutils gnugrep gnused jq curl ];
 
-![Screenshot 2024-07-10 at 12 49 51](https://github.com/NixOS/nixpkgs/assets/1183303/17a36de1-3c7c-4c63-8393-07dbf5f778dc)
-
-## Description of changes
-Add setuptools to virtualenv dependency of pre-commit. Adding pre-commit as a propagatedBuildInput of pre-commit directly doesn't work since propagation is disabled for pre-commit https://github.com/NixOS/nixpkgs/pull/235123
-
-Python3.12 no longer ships with distutils. Setuptools package continues to provide distutils.
-https://docs.python.org/3/whatsnew/3.12.html
-Many pre-commit jobs require distutils to function.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326136
-base-commit: 96b59d07fb5836fe6c8bdc279f482fe193bc4d1f
+```suggestion
+```
+these don't do anything as you're manually wrapping, and there's no hook here AFAICT that would use this attr

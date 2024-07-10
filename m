@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] realm-studio: init at 15.2.1
-Date: Wed, 10 Jul 2024 06:43:58 +0000
-Message-ID: <325967.c2219685296@nixpkgs.nixlore.dev>
-In-Reply-To: <325967@nixpkgs.nixlore.dev>
-References: <325967@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: fprintd
+Date: Wed, 10 Jul 2024 06:44:33 +0000
+Message-ID: <325836.c2219686157@nixpkgs.nixlore.dev>
+In-Reply-To: <325836@nixpkgs.nixlore.dev>
+References: <325836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325967#issuecomment-2219685296
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325836#issuecomment-2219686157
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1810
+https://github.com/NixOS/nixpkgs/pull/325196

@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "victorhooi" <victorhooi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_prometheus:_2.52.0_=E2=86=92_2.53.0?=
-Date: Wed, 10 Jul 2024 22:29:20 +0000
-Message-ID: <321003.c2221634202@nixpkgs.nixlore.dev>
-In-Reply-To: <321003@nixpkgs.nixlore.dev>
-References: <321003@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: swift-5.8
+Date: Wed, 10 Jul 2024 23:25:05 +0000
+Message-ID: <320900.c2221696225@nixpkgs.nixlore.dev>
+In-Reply-To: <320900@nixpkgs.nixlore.dev>
+References: <320900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321003#issuecomment-2221634202
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320900#issuecomment-2221696225
+X-GitHub-Login: victorhooi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #326207
+Stupid question - but is there any workaround for this issue right now?
+
+As a Nix newbie - this is stopping me from making any changes to my Nix configuration (on my macOS machine), or installing any new packages. But I'm assuming for somebody familiar with Nix, there may be some temporary workaround, or way to get their box going? (e.g. reverting to an older version?)

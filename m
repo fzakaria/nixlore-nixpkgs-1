@@ -1,15 +1,15 @@
-From: "abustany" <abustany@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjph: init at 0.14.2
-Date: Wed, 10 Jul 2024 09:31:21 +0000
-Message-ID: <324125.c2220014117@nixpkgs.nixlore.dev>
-In-Reply-To: <324125@nixpkgs.nixlore.dev>
-References: <324125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-release: 0.10.0 -> 0.10.1-unstable-2024-06-25
+Date: Wed, 10 Jul 2024 09:47:17 +0000
+Message-ID: <324257.merged.1720604837@nixpkgs.nixlore.dev>
+In-Reply-To: <324257@nixpkgs.nixlore.dev>
+References: <324257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324125#issuecomment-2220014117
-X-GitHub-Login: abustany
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324257
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 @getchoo thanks for the reviews! Anything special I need to do to get this PR merged?
+Merged into master as 4a2de4ca413ca2c31c82bf47cd016eba44b65f8e.

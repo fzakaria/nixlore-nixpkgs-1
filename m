@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-component: 0.13.2 -> 0.14.0
-Date: Wed, 10 Jul 2024 23:13:25 +0000
-Message-ID: <326000.merged.1720653205@nixpkgs.nixlore.dev>
-In-Reply-To: <326000@nixpkgs.nixlore.dev>
-References: <326000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] do-agent: 3.16.9 -> 3.16.11
+Date: Wed, 10 Jul 2024 23:14:24 +0000
+Message-ID: <325989.r2170535063@nixpkgs.nixlore.dev>
+In-Reply-To: <325989@nixpkgs.nixlore.dev>
+References: <325989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325989#pullrequestreview-2170535063
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa9963bc22d64eb9cb0bb6629808a0b1e210800e.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

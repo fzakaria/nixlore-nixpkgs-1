@@ -1,15 +1,29 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] portfolio: 0.69.0 -> 0.69.1
-Date: Wed, 10 Jul 2024 13:47:59 +0000
-Message-ID: <325330.merged.1720619279@nixpkgs.nixlore.dev>
-In-Reply-To: <325330@nixpkgs.nixlore.dev>
-References: <325330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.pony: fix python3.12 compat, fix flask-mailman, fix flask-security-too
+Date: Wed, 10 Jul 2024 13:57:52 +0000
+Message-ID: <325181.rc1672323956@nixpkgs.nixlore.dev>
+In-Reply-To: <325181.patch.917a44a660da@nixpkgs.nixlore.dev>
+References: <325181@nixpkgs.nixlore.dev> <325181.patch.917a44a660da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325330
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325181#discussion_r1672323956
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3796ea665daf13f065959db537388a8a1a1a85c1.
+> diff --git a/pkgs/development/python-modules/pony/default.nix b/pkgs/development/python-modules/pony/default.nix
+> @@ -4,23 +4,31 @@
+> [...]
+>      repo = "pony";
+>      rev = "refs/tags/v${version}";
+>      hash = "sha256-wBqw+YHKlxYplgsYL1pbkusHyPfCaVPcH/Yku6WDYbE=";
+>    };
+> +  patches = [
+> +    # https://github.com/ponyorm/pony/pull/713
+> +    (fetchpatch {
+> +      name = "py12-compat.patch";
+
+```suggestion
+      name = "py312-compat.patch";
+```

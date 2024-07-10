@@ -1,53 +1,20 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixVersions.nix_{2_19,2_20,2_21,2_22}: update
-Date: Wed, 10 Jul 2024 18:53:00 +0000
-Message-ID: <326153.c2221212156@nixpkgs.nixlore.dev>
-In-Reply-To: <326153@nixpkgs.nixlore.dev>
-References: <326153@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] Fix `nix flake show --all-systems` from failing
+Date: Wed, 10 Jul 2024 18:54:22 +0000
+Message-ID: <326161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326153#issuecomment-2221212156
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326161
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 326153` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-24.05`, triggered by a label in #320639.
 
-  35 packages built:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- cachix (cachix.bin ,cachix.doc)
-- colmena
-- devenv
-- harmonia
-- hci
-- hercules-ci-agent
-- hercules-ci-agent.data
-- hydra_unstable
-- nix-eval-jobs
-- nix-fast-build
-- nix-fast-build.dist
-- nix-inspect
-- nixVersions.nix_2_19
-- nixVersions.nix_2_19.debug
-- nixVersions.nix_2_19.dev
-- nixVersions.nix_2_19.doc
-- nixVersions.nix_2_19.man
-- nixVersions.nix_2_20
-- nixVersions.nix_2_20.debug
-- nixVersions.nix_2_20.dev
-- nixVersions.nix_2_20.doc
-- nixVersions.nix_2_20.man
-- nixVersions.nix_2_21
-- nixVersions.nix_2_21.debug
-- nixVersions.nix_2_21.dev
-- nixVersions.nix_2_21.doc
-- nixVersions.nix_2_21.man
-- nixVersions.nix_2_22
-- nixVersions.nix_2_22.debug
-- nixVersions.nix_2_22.dev
-- nixVersions.nix_2_22.doc
-- nixVersions.nix_2_22.man
-- nixd
-- nixt
-- nixt.dev
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326161
+base-commit: 27659202e4c9cdf6cd54b4b5143e4d69d1f7c63d

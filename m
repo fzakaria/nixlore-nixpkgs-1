@@ -1,27 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-redis-lock: fix tests for django support
-Date: Wed, 10 Jul 2024 11:39:33 +0000
-Message-ID: <325600.rc1672115362@nixpkgs.nixlore.dev>
-In-Reply-To: <325600.rc1672038588@nixpkgs.nixlore.dev>
-References: <325600@nixpkgs.nixlore.dev> <325600.rc1672038588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] azure-cli: move to by-name, nixfmt
+Date: Wed, 10 Jul 2024 11:44:06 +0000
+Message-ID: <325950.merged.1720611846@nixpkgs.nixlore.dev>
+In-Reply-To: <325950@nixpkgs.nixlore.dev>
+References: <325950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325600#discussion_r1672115362
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325950
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-redis-lock/default.nix b/pkgs/development/python-modules/python-redis-lock/default.nix
-> @@ -12,16 +12,18 @@
-> [...]
->    django-redis,
->  }:
->  
-> -buildPythonPackage rec {
-> +let
->    pname = "python-redis-lock";
->    version = "4.0.0";
-> +  optional-dependencies.django = [ django-redis ];
-
-Is it okay like this then?
+Merged into master as 91e135a3ce575eec01388aee09c5cc7262350ea4.

@@ -1,17 +1,26 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "amozeo" <amozeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] treewide: remove uses of `python3` within the python package set
-Date: Wed, 10 Jul 2024 18:27:59 +0000
-Message-ID: <325963.r2169931215@nixpkgs.nixlore.dev>
-In-Reply-To: <325963@nixpkgs.nixlore.dev>
-References: <325963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix: Install git if flake support is enabled
+Date: Wed, 10 Jul 2024 18:28:36 +0000
+Message-ID: <326020.rc1672767030@nixpkgs.nixlore.dev>
+In-Reply-To: <326020.rc1672727841@nixpkgs.nixlore.dev>
+References: <326020@nixpkgs.nixlore.dev> <326020.rc1672727841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325963#pullrequestreview-2169931215
-X-GitHub-Login: t4ccer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326020#discussion_r1672767030
+X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/config/nix.nix b/nixos/modules/config/nix.nix
+> @@ -386,5 +387,12 @@ in
+>          )
+>        );
+>      };
+> +
+> +    # Enable git if flake support is enabled
+> +    programs.git = mkIf (builtins.match ".*flakes.*" cfg.extraOptions != null) ({
+> +      enable = mkOverride 1400 true; # mkOptionDefault is 1500, mkDefault is 1000
 
-Reviewed-by: t4ccer <t4ccer@users.noreply.github.com>
+I'm sure it's because of closure size difference, 300MB vs 50MB, see https://github.com/NixOS/nixpkgs/issues/325924#issuecomment-2218781123
+@Frontear

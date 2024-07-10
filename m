@@ -1,23 +1,18 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "supermomme" <supermomme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grass: pin to python 3.11
-Date: Wed, 10 Jul 2024 12:59:39 +0000
-Message-ID: <325731.c2220450340@nixpkgs.nixlore.dev>
-In-Reply-To: <325731@nixpkgs.nixlore.dev>
-References: <325731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ente-web: init at 0.9.5
+Date: Wed, 10 Jul 2024 13:01:07 +0000
+Message-ID: <325824.c2220453669@nixpkgs.nixlore.dev>
+In-Reply-To: <325824@nixpkgs.nixlore.dev>
+References: <325824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325731#issuecomment-2220450340
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325824#issuecomment-2220453669
+X-GitHub-Login: supermomme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The be more precise: Without this PR, `qgis` fails to evaluate:
+> You can set the endpoint you want to use in the frontend manually by clicking 7 times on the login image (unlocks the setting). But you are right, it would be nice to be able to set it at build time, I just don't know what the best way would be of making that configurable. Maybe let it default to `localhost:8080` and add an override if the user want's to set it?
 
-```
-error: wxpython-4.2.1 not supported for interpreter python3.12
-```
-
-With the grass changes `qgis` builds but fails to start.
-
-With the grass and qgis changes from this PR, `qgis` works. `qgis-ltr` fails in the same way with or without the changes in this PR but the changes _are_ necessary until wxpython supports python 3.12.
+I think localhost wouldn't work for public access.
+I am not quite good in nix, but maybe some form of [override](https://nixos.org/manual/nixpkgs/stable/#chap-overrides) would work here?

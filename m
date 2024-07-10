@@ -1,22 +1,18 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python312Packages.pony: fix python3.12 compat, fix flask-mailman, fix flask-security-too
-Date: Wed, 10 Jul 2024 22:05:05 +0000
-Message-ID: <325181.c2221607266@nixpkgs.nixlore.dev>
+Date: Wed, 10 Jul 2024 22:06:27 +0000
+Message-ID: <325181.c2221608983@nixpkgs.nixlore.dev>
 In-Reply-To: <325181@nixpkgs.nixlore.dev>
 References: <325181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325181#issuecomment-2221607266
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325181#issuecomment-2221608983
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325181` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- tribler
+Result of `nixpkgs-review pr 325181` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   22 packages built:
 

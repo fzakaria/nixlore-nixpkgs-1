@@ -1,27 +1,28 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] open62541: 1.4.1 -> 1.4.2
-Date: Wed, 10 Jul 2024 19:44:55 +0000
-Message-ID: <326080.r2170067678@nixpkgs.nixlore.dev>
-In-Reply-To: <326080@nixpkgs.nixlore.dev>
-References: <326080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libarchive: Fix pkg-config file
+Date: Wed, 10 Jul 2024 19:46:20 +0000
+Message-ID: <326156.rc1672848472@nixpkgs.nixlore.dev>
+In-Reply-To: <326156.patch.b16ed17b6efa@nixpkgs.nixlore.dev>
+References: <326156@nixpkgs.nixlore.dev> <326156.patch.b16ed17b6efa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326080#pullrequestreview-2170067678
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326156#discussion_r1672848472
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/libarchive/default.nix b/pkgs/development/libraries/libarchive/default.nix
+> @@ -39,6 +40,15 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    outputs = [ "out" "lib" "dev" ];
+>  
+> +  patches = [
+> +    # https://github.com/libarchive/libarchive/pull/2268
+> +    (fetchpatch {
+> +      name = "fix-pkg-config.patch";
 
-Result of `nixpkgs-review pr 326080` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- open62541
-
-ofborg also successfully built the passthru.tests.
-
-Justification for backport: patch release
-
-Reviewed-by: panicgh <panicgh@users.noreply.github.com>
+```suggestion
+      name = "libarchive-fix-pkg-config.patch";
+```
+So the store path gives you the right idea.

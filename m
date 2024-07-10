@@ -1,19 +1,27 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openconnect: enable Yubikey support
-Date: Wed, 10 Jul 2024 06:58:42 +0000
-Message-ID: <325955.r2168196483@nixpkgs.nixlore.dev>
-In-Reply-To: <325955@nixpkgs.nixlore.dev>
-References: <325955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ente-web: init at 0.9.5
+Date: Wed, 10 Jul 2024 07:00:36 +0000
+Message-ID: <325824.rc1671723375@nixpkgs.nixlore.dev>
+In-Reply-To: <325824.rc1671710621@nixpkgs.nixlore.dev>
+References: <325824@nixpkgs.nixlore.dev> <325824.rc1671710621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325955#pullrequestreview-2168196483
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325824#discussion_r1671723375
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/en/ente-web/package.nix b/pkgs/by-name/en/ente-web/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +, yarnConfigHook
+> +, yarnBuildHook
+> +
+> +}: stdenv.mkDerivation (finalAttrs: rec {
+> +
+> +
+> +  pname = "ente-web";
+> +  version = "photos-v0.9.5";
 
-Tested it and it works for me, thanks! :)
-
-Reviewed-by: cyclic-pentane <cyclic-pentane@users.noreply.github.com>
+I used the same version/rev for the API client, should I change both then? https://github.com/NixOS/nixpkgs/pull/325659

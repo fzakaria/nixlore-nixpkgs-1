@@ -1,53 +1,74 @@
-From: "somasis" <somasis@users.noreply.github.com>
+From: "Kylie McClain" <kylie@somas.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kodiPackages.screensaver-asteroids: init at 20.2.0
-Date: Wed, 10 Jul 2024 06:52:17 +0000
-Message-ID: <326043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kodiPackages.screensaver-asteroids: init at 22.0.2
+Date: Wed, 10 Jul 2024 06:52:18 +0000
+Message-ID: <326043.patch.449fb183592b@nixpkgs.nixlore.dev>
+In-Reply-To: <326043@nixpkgs.nixlore.dev>
+References: <326043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326043/commits/449fb183592bb2734f4f3bb6f65ce8a823bf5631
 X-GitHub-Login: somasis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-A screensaver which plays Asteroids automatically.
-
-Packaged it because it wasn't available in the Kodi repositories for whatever reason.
-
-https://github.com/xbmc/screensaver.asteroids
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../addons/screensaver-asteroids/default.nix  | 35 +++++++++++++++++++
+ pkgs/top-level/kodi-packages.nix              |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/applications/video/kodi/addons/screensaver-asteroids/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326043
-base-commit: 95d71a415b2ecd4a61eb1b4d7f46bedeb8793ee5
+diff --git a/pkgs/applications/video/kodi/addons/screensaver-asteroids/default.nix b/pkgs/applications/video/kodi/addons/screensaver-asteroids/default.nix
+new file mode 100644
+index 000000000000..4b0b976b8415
+--- /dev/null
++++ b/pkgs/applications/video/kodi/addons/screensaver-asteroids/default.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  rel,
++  buildKodiBinaryAddon,
++  fetchFromGitHub,
++  pkg-config,
++  glm,
++  libGL,
++}:
++buildKodiBinaryAddon rec {
++  pname = "screensaver-asteroids";
++  namespace = "screensaver.asteroids";
++  version = "22.0.2";
++
++  src = fetchFromGitHub {
++    owner = "xbmc";
++    repo = namespace;
++    rev = "${version}-${rel}";
++    hash = "sha256-Ri9dgdhJbHybdUkZeRE7X7SQMaV2JZCm7znAyDEa470=";
++  };
++
++  extraNativeBuildInputs = [ pkg-config ];
++  extraBuildInputs = [
++    glm
++    libGL
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/xbmc/screensaver.asteroids";
++    description = "A screensaver that plays Asteroids";
++    license = licenses.gpl2Plus;
++    platforms = platforms.all;
++    teams = [ teams.kodi ];
++  };
++}
+diff --git a/pkgs/top-level/kodi-packages.nix b/pkgs/top-level/kodi-packages.nix
+index daf7ac4a8ca0..a6ea94c70478 100644
+--- a/pkgs/top-level/kodi-packages.nix
++++ b/pkgs/top-level/kodi-packages.nix
+@@ -137,6 +137,8 @@ let
+ 
+     robotocjksc = callPackage ../applications/video/kodi/addons/robotocjksc { };
+ 
++    screensaver-asteroids = callPackage ../applications/video/kodi/addons/screensaver-asteroids { };
++
+     skyvideoitalia = callPackage ../applications/video/kodi/addons/skyvideoitalia { };
+ 
+     svtplay = callPackage ../applications/video/kodi/addons/svtplay { };

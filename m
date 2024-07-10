@@ -1,27 +1,25 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-web: init at 0.9.5
-Date: Wed, 10 Jul 2024 06:54:35 +0000
-Message-ID: <325824.rc1671716667@nixpkgs.nixlore.dev>
-In-Reply-To: <325824.patch.c0d4dcc6fdb1@nixpkgs.nixlore.dev>
-References: <325824@nixpkgs.nixlore.dev> <325824.patch.c0d4dcc6fdb1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fulcio: 1.4.5 -> 1.5.0
+Date: Wed, 10 Jul 2024 06:55:07 +0000
+Message-ID: <325980.r2168190205@nixpkgs.nixlore.dev>
+In-Reply-To: <325980@nixpkgs.nixlore.dev>
+References: <325980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325824#discussion_r1671716667
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325980#pullrequestreview-2168190205
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/en/ente-web/package.nix b/pkgs/by-name/en/ente-web/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Web client for Ente Photos";
-> +    homepage = "https://ente.io/";
-> +    license = licenses.agpl3Only;
-> +    maintainers = with maintainers; [ surfaceflinger pinpox ];
-> +    mainProgram = "web";
+Approved.
 
-I habven't built this locally, but I will notify you later how to adjust the `installPhase` to improve this situation. I also guess that the resulting `$out` has a weird directory layout structure. You may also want to consider using `npmHooks.npmInstallHook`.
+Change is OK and the binary starts as expected.
+
+Result of `nixpkgs-review pr 325980` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- fulcio
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

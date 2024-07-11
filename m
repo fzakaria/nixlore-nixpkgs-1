@@ -1,23 +1,15 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb: pin scons to python311
-Date: Thu, 11 Jul 2024 17:17:17 +0000
-Message-ID: <325961.rc1674386355@nixpkgs.nixlore.dev>
-In-Reply-To: <325961.patch.6c879c9e5e20@nixpkgs.nixlore.dev>
-References: <325961@nixpkgs.nixlore.dev> <325961.patch.6c879c9e5e20@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.check-manifest: missing setuptools dependency
+Date: Thu, 11 Jul 2024 17:36:18 +0000
+Message-ID: <325567.merged.1720719378@nixpkgs.nixlore.dev>
+In-Reply-To: <325567@nixpkgs.nixlore.dev>
+References: <325567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325961#discussion_r1674386355
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325567
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nosql/mongodb/mongodb.nix b/pkgs/servers/nosql/mongodb/mongodb.nix
-> @@ -33,7 +33,7 @@ with lib;
->  }:
->  
->  let
-> -  scons = buildPackages.scons;
-> +  scons = buildPackages.scons.override{ python3 = python311; };
-
-this likely needs to override using `buildPackages.python311`, and the top-level python3 argument isn't even used otherwise.
+Merged into master as 9e694d8b87544788185acb434b3c53df2c425090.

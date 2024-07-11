@@ -1,23 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "rayanamal" <rayanamal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] `buildPythonPackage` , `buildPythonApplication`: take `installCheck`-related attributes directly
-Date: Thu, 11 Jul 2024 10:40:38 +0000
-Message-ID: <324124.c2222600010@nixpkgs.nixlore.dev>
-In-Reply-To: <324124@nixpkgs.nixlore.dev>
-References: <324124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.141.3 -> 0.144.4
+Date: Thu, 11 Jul 2024 13:12:10 +0000
+Message-ID: <324549.c2222907089@nixpkgs.nixlore.dev>
+In-Reply-To: <324549@nixpkgs.nixlore.dev>
+References: <324549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324124#issuecomment-2222600010
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324549#issuecomment-2222907089
+X-GitHub-Login: rayanamal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After some thought, I'm personally against the migration to `installCheckPhase` for now.
-It has been over six months since we started the switch to `build-system/dependencies`, and this migration is painful.
-
-Indeed, this change is correct and should be done to ensure consistency with the phase definition.
-However, it will be more difficult to encourage contributors to migrate just for that reason, even if it is backwards compatible.
-
-Regarding `installCheckPhase`, I feel that many of its functions have delegated `passthru.tests`, such as `tester.testVersion`.
-It is no exception in python, where https://github.com/NixOS/nixpkgs/pull/272177 tries to separate build and test.
-I don't know how it will finally be implemented, but it seems that it would be less burdensome if this PR change were adopted at the same time as the separation.
+Thank y'all so much, I'm so excited to finally try it out!

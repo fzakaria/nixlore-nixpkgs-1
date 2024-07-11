@@ -1,15 +1,17 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wcurl: init at 2024.07.10
-Date: Thu, 11 Jul 2024 07:34:25 +0000
-Message-ID: <325779.c2222240410@nixpkgs.nixlore.dev>
-In-Reply-To: <325779@nixpkgs.nixlore.dev>
-References: <325779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] friture: 0.49 -> 0.49-unstable-2024-06-02
+Date: Thu, 11 Jul 2024 07:37:16 +0000
+Message-ID: <325822.r2171146278@nixpkgs.nixlore.dev>
+In-Reply-To: <325822@nixpkgs.nixlore.dev>
+References: <325822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325779#issuecomment-2222240410
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325822#pullrequestreview-2171146278
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

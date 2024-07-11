@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2024-07-02 -> 2024-07-05
-Date: Thu, 11 Jul 2024 12:09:44 +0000
-Message-ID: <326286.c2222766304@nixpkgs.nixlore.dev>
-In-Reply-To: <326286@nixpkgs.nixlore.dev>
-References: <326286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Feat/add syslog capabilities 4 opentelemetry collector
+Date: Thu, 11 Jul 2024 12:10:43 +0000
+Message-ID: <326068.merged.1720699843@nixpkgs.nixlore.dev>
+In-Reply-To: <326068@nixpkgs.nixlore.dev>
+References: <326068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326286#issuecomment-2222766304
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326068
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 326286` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- exploitdb
+Merged into master as a307e5d76b001aed3e53d417c217d63efabb9b1e.

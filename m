@@ -1,48 +1,74 @@
-From: "sdaqo" <sdaqo@users.noreply.github.com>
+From: "sdaqo" <sdaqo.dev@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpv-subs-popout: init at 0.5.2
-Date: Thu, 11 Jul 2024 14:21:27 +0000
-Message-ID: <326326@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpv-subs-popout: init at 0.5.2
+Date: Thu, 11 Jul 2024 14:21:28 +0000
+Message-ID: <326326.patch.89f3f084d043@nixpkgs.nixlore.dev>
+In-Reply-To: <326326@nixpkgs.nixlore.dev>
+References: <326326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326326/commits/89f3f084d04346eb9afe5f0fc4705e2798bc1339
 X-GitHub-Login: sdaqo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Adds: https://github.com/sdaqo/mpv-subs-popout, a little application that makes it possible to display mpv's subs anywhere you want, including translation features.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix             |  6 ++++
+ pkgs/by-name/mp/mpv-subs-popout/package.nix | 31 +++++++++++++++++++++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/mp/mpv-subs-popout/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326326
-base-commit: 8be9f941d6e3c55457288654420fe062b27ad1b7
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 01211d6d7be8..97c3e187b495 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18059,6 +18059,12 @@
+     githubId = 11587657;
+     keys = [ { fingerprint = "E173 237A C782 296D 98F5  ADAC E13D FD4B 4712 7951"; } ];
+   };
++  sdaqo = {
++    name = "sdaqo";
++    email = "sdaqo.dev@protonmail.com";
++    github = "sdaqo";
++    githubId = 63876564;
++  };
+   sdht0 = {
+     email = "nixpkgs@sdht.in";
+     github = "sdht0";
+diff --git a/pkgs/by-name/mp/mpv-subs-popout/package.nix b/pkgs/by-name/mp/mpv-subs-popout/package.nix
+new file mode 100644
+index 000000000000..8da60cb88a28
+--- /dev/null
++++ b/pkgs/by-name/mp/mpv-subs-popout/package.nix
+@@ -0,0 +1,31 @@
++{ lib
++, fetchFromGitHub
++, rustPlatform
++, wrapGAppsHook3
++, pkg-config
++, openssl
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "mpv-subs-popout";
++  version = "0.5.2";
++
++  src = fetchFromGitHub {
++    owner = "sdaqo";
++    repo = "mpv-subs-popout";
++    rev = "v${version}";
++    hash = "sha256-Z8IWiYKitkbEFdjca5G6P0I6j4Fg2fIHco6fD90UoBw=";
++  };
++
++  cargoHash = "sha256-vWDrbT1qZVU/N+V24Egq4cAoqysfX1hjQc+D9M5ViEE=";
++
++  nativeBuildInputs = [ pkg-config wrapGAppsHook3 ];
++  buildInputs = [ openssl ];
++
++  meta = {
++    description = "A little application that makes it possible to display mpv's subs anywhere you want. With translation features";
++    homepage = "https://github.com/sdaqo/mpv-subs-popout";
++    license = lib.licenses.gpl3;
++    maintainers = [ lib.maintainers.sdaqo ];
++    platforms = lib.platforms.linux;
++  };
++}

@@ -1,17 +1,22 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg_4: fix build issue introduced by texinfo 7.1 update
-Date: Thu, 11 Jul 2024 06:37:07 +0000
-Message-ID: <326249.c2222145942@nixpkgs.nixlore.dev>
-In-Reply-To: <326249@nixpkgs.nixlore.dev>
-References: <326249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.garminconnect: 0.2.18 -> 0.2.19
+Date: Thu, 11 Jul 2024 06:37:56 +0000
+Message-ID: <326192.c2222147059@nixpkgs.nixlore.dev>
+In-Reply-To: <326192@nixpkgs.nixlore.dev>
+References: <326192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326249#issuecomment-2222145942
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326192#issuecomment-2222147059
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ffmpeg_4 btw to get of ofBorg to work.
+Result of `nixpkgs-review pr 326192` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@ofBorg build ffmpeg_4
+  4 packages built:
+
+- python311Packages.garminconnect
+- python311Packages.garminconnect.dist
+- python312Packages.garminconnect
+- python312Packages.garminconnect.dist

@@ -1,27 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.kup: init at 0.10.0
-Date: Thu, 11 Jul 2024 08:15:35 +0000
-Message-ID: <326205.rc1673601070@nixpkgs.nixlore.dev>
-In-Reply-To: <326205.patch.035f0e6936ac@nixpkgs.nixlore.dev>
-References: <326205@nixpkgs.nixlore.dev> <326205.patch.035f0e6936ac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pom: 0-unstable-2024-04-29 -> 0.1.0-unstable-2024-05-17
+Date: Thu, 11 Jul 2024 08:18:44 +0000
+Message-ID: <326227.rc1673605514@nixpkgs.nixlore.dev>
+In-Reply-To: <326227.patch.3f8e3846c6d0@nixpkgs.nixlore.dev>
+References: <326227@nixpkgs.nixlore.dev> <326227.patch.3f8e3846c6d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326205#discussion_r1673601070
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326227#discussion_r1673605514
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/misc/kup/default.nix b/pkgs/kde/misc/kup/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +    domain = "invent.kde.org";
-> +    owner = "system";
-> +    repo = "kup";
-> +    rev = "130face33a7500b6f881cf8dc7114a2ba2ea1081";
-> +    hash = "sha256-G/GXmcQI1OBnCE7saPHeHDAMeL2WR6nVttMlKV2e01I=";
-> +  };
-> +
-> +  buildInputs = [ libgit2 ];
+> diff --git a/pkgs/by-name/po/pom/package.nix b/pkgs/by-name/po/pom/package.nix
+> @@ -2,16 +2,16 @@
+>  
+>  buildGoModule rec {
+>    pname = "pom";
+> -  version = "0-unstable-2024-04-29";
+> +  version = "0.1.0";
 
-Probably want `extraBuildInputs` here, so it pulls the rest from the metadata
+```suggestion
+  version = "0.1.0-unstable-2024-05-17";
+```
+
+https://github.com/maaslalani/pom/releases/tag/v0.1.0 refers to a8a2da7043f222b9c849d1ea93726433980469c0.

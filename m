@@ -1,32 +1,20 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud-client: only update after official release
-Date: Thu, 11 Jul 2024 17:25:55 +0000
-Message-ID: <326355.patch.61be8d2f6491@nixpkgs.nixlore.dev>
-In-Reply-To: <326355@nixpkgs.nixlore.dev>
-References: <326355@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-24.05] openssl: fix CVE-2024-5535
+Date: Thu, 11 Jul 2024 17:26:04 +0000
+Message-ID: <326356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326355/commits/61be8d2f64919f8f7c05122d5ecf1c59b0c305f4
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326356
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/nextcloud-client/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `staging-24.05`, triggered by a label in #325094.
 
-diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
-index 88e53389598a..5c0cdf4455a8 100644
---- a/pkgs/applications/networking/nextcloud-client/default.nix
-+++ b/pkgs/applications/networking/nextcloud-client/default.nix
-@@ -26,6 +26,9 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nextcloud-client";
-+  # make sure an official release has been published on
-+  # https://github.com/nextcloud-releases/desktop/releases and re-check the
-+  # hash afterwards
-   version = "3.13.2";
- 
-   outputs = [ "out" "dev" ];
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326356
+base-commit: 08be66e099a655e23b3c3dfc22eccd70fac7efff

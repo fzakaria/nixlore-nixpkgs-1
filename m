@@ -1,29 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "abdennourzahaf" <abdennourzahaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopeed: init at 1.5.7
-Date: Wed, 10 Jul 2024 22:12:36 +0000
-Message-ID: <322431.rc1673110469@nixpkgs.nixlore.dev>
-In-Reply-To: <322431.patch.522265e23713@nixpkgs.nixlore.dev>
-References: <322431@nixpkgs.nixlore.dev> <322431.patch.522265e23713@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_hubstaff_1.6.13-269829b4_=E2=86=92_1.6.23-5?= =?utf-8?q?c646160?=
+Date: Thu, 11 Jul 2024 18:32:18 +0000
+Message-ID: <322533.c2223629589@nixpkgs.nixlore.dev>
+In-Reply-To: <322533@nixpkgs.nixlore.dev>
+References: <322533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322431#discussion_r1673110469
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322533#issuecomment-2223629589
+X-GitHub-Login: abdennourzahaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gopeed/package.nix b/pkgs/by-name/go/gopeed/package.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  fixupPhase = ''
-> +    runHook preFixup
-> +    makeWrapper $out/opt/gopeed/gopeed $out/bin/gopeed \
-> +      --prefix PATH : ${lib.makeBinPath [ gnome.zenity ]}
-
-```suggestion
-      --prefix PATH : ${lib.makeBinPath [ zenity ]}
-```
+https://github.com/NixOS/nixpkgs/pull/325417

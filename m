@@ -1,24 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.latest: 2.23.1 -> 2.23.2
-Date: Thu, 11 Jul 2024 12:23:56 +0000
-Message-ID: <324958.c2222797383@nixpkgs.nixlore.dev>
-In-Reply-To: <324958@nixpkgs.nixlore.dev>
-References: <324958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.cupy: 13.0->13.2, patch to find libcudart-static
+Date: Thu, 11 Jul 2024 12:26:43 +0000
+Message-ID: <324672.merged.1720700803@nixpkgs.nixlore.dev>
+In-Reply-To: <324672@nixpkgs.nixlore.dev>
+References: <324672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324958#issuecomment-2222797383
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324672
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-324958-to-release-24.05 origin/release-24.05
-cd .worktree/backport-324958-to-release-24.05
-git switch --create backport-324958-to-release-24.05
-git cherry-pick -x 43a005415485050f258cf2f552304551984b8327
-```
+Merged into master as 7b73c860483e1d11ed7229ea70acd0a7c53d65c0.

@@ -1,27 +1,31 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-redis-lock: fix tests for django support
-Date: Thu, 11 Jul 2024 11:25:25 +0000
-Message-ID: <325600.rc1673851597@nixpkgs.nixlore.dev>
-In-Reply-To: <325600.rc1672038588@nixpkgs.nixlore.dev>
-References: <325600@nixpkgs.nixlore.dev> <325600.rc1672038588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omekasy: init at 1.2.3
+Date: Thu, 11 Jul 2024 11:42:15 +0000
+Message-ID: <325744.rc1673870542@nixpkgs.nixlore.dev>
+In-Reply-To: <325744.patch.2d227405686e@nixpkgs.nixlore.dev>
+References: <325744@nixpkgs.nixlore.dev> <325744.patch.2d227405686e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325600#discussion_r1673851597
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325744#discussion_r1673870542
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-redis-lock/default.nix b/pkgs/development/python-modules/python-redis-lock/default.nix
-> @@ -12,16 +12,18 @@
+> diff --git a/pkgs/by-name/om/omekasy/package.nix b/pkgs/by-name/om/omekasy/package.nix
+> @@ -0,0 +1,26 @@
 > [...]
->    django-redis,
->  }:
->  
-> -buildPythonPackage rec {
-> +let
->    pname = "python-redis-lock";
->    version = "4.0.0";
-> +  optional-dependencies.django = [ django-redis ];
+> +  src = fetchFromGitHub {
+> +    owner = "ikanago";
+> +    repo = "omekasy";
+> +    rev = "v${version}";
+> +    hash = "sha256-oPhO+gRWrwgABc+gGXnIC519F5XVvewUHo2y54RoE4U=";
+> +  };
+> +
+> +  cargoSha256 = "sha256-6GjNn7FAcAihqNhPD18sUFe40ZQwXmFEQmoZNZL2trQ=";
 
-I reintroduced the `rec`
+```suggestion
+  cargoHash = "sha256-6GjNn7FAcAihqNhPD18sUFe40ZQwXmFEQmoZNZL2trQ=";
+```
+
+I'm blocking it in staging https://github.com/NixOS/nixpkgs/pull/323983

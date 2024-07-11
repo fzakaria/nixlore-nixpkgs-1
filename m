@@ -1,19 +1,15 @@
-From: "Samuel Ainsworth" <skainsworth@gmail.com>
+From: "midischwarz12" <midischwarz12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/55] Merge pull request #325706 from r-ryantm/auto-update/python312Packages.google-cloud-artifact-registry
-Date: Thu, 11 Jul 2024 15:08:26 +0000
-Message-ID: <326331.patch.50d78c053426@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_37/55]_Merge_#326371:_Revert_"mypy:_1.10.0_=E2=86=92_1.1?= =?utf-8?q?0.1"?=
+Date: Thu, 11 Jul 2024 15:08:27 +0000
+Message-ID: <326331.patch.b00eaf890bb9@nixpkgs.nixlore.dev>
 In-Reply-To: <326331@nixpkgs.nixlore.dev>
 References: <326331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326331/commits/50d78c05342682b1039b5e0415d40e95c3c76b0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326331/commits/b00eaf890bb958db5ea1d718990eee04d42e4640
 X-GitHub-Login: midischwarz12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python312Packages.google-cloud-artifact-registry: 1.11.3 -> 1.11.4
----
-[nixlore: this commit changes 42177 files, too many to show as a patch.]
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/50d78c05342682b1039b5e0415d40e95c3c76b0f.patch
+[nixlore: commit b00eaf890bb958db5ea1d718990eee04d42e4640 is a merge and has no patch of its own.]

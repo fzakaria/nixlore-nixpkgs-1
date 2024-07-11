@@ -1,26 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.flowmc: init at 0.3.4
-Date: Thu, 11 Jul 2024 07:11:44 +0000
-Message-ID: <326141.c2222201628@nixpkgs.nixlore.dev>
-In-Reply-To: <326141@nixpkgs.nixlore.dev>
-References: <326141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basedpyright: 1.13.2 -> 1.13.3
+Date: Thu, 11 Jul 2024 07:16:23 +0000
+Message-ID: <326117.merged.1720682183@nixpkgs.nixlore.dev>
+In-Reply-To: <326117@nixpkgs.nixlore.dev>
+References: <326117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326141#issuecomment-2222201628
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326117
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 326141` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages built:
-
-- python311Packages.corner
-- python311Packages.corner.dist
-- python311Packages.evosax
-- python311Packages.evosax.dist
-- python311Packages.flowmc
-- python311Packages.flowmc.dist
-- python312Packages.corner
-- python312Packages.corner.dist
+Merged into master as b9c4df8bbee07a6a2c5858c818826a24a4f32517.

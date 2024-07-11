@@ -1,32 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "hacklschorsch" <hacklschorsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] key-rack: init at 0.4.0
-Date: Thu, 11 Jul 2024 11:47:37 +0000
-Message-ID: <321743.rc1673876725@nixpkgs.nixlore.dev>
-In-Reply-To: <321743.patch.94b35a21e342@nixpkgs.nixlore.dev>
-References: <321743@nixpkgs.nixlore.dev> <321743.patch.94b35a21e342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [24.05] gitlab-runner: 16.11.1 -> 17.1.0
+Date: Thu, 11 Jul 2024 12:15:55 +0000
+Message-ID: <321783.c2222779731@nixpkgs.nixlore.dev>
+In-Reply-To: <321783@nixpkgs.nixlore.dev>
+References: <321783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321743#discussion_r1673876725
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321783#issuecomment-2222779731
+X-GitHub-Login: hacklschorsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ke/key-rack/package.nix b/pkgs/by-name/ke/key-rack/package.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +  };
-> +
-> +  meta = {
-> +    description = "View and edit your apps’ keys";
-> +    homepage = "https://gitlab.gnome.org/sophie-h/key-rack";
-> +    license = lib.licenses.gpl3Plus;
-> +    maintainers = with lib.maintainers; [ getchoo ];
-> +    mainProgram = "key-rack";
+Hem.
 
-```suggestion
-    mainProgram = "key-rack";
-    platforms = lib.platforms.linux;
+My #324042 and #324066 have landed in `master`, but I don't love changing our 'stable' nixpkgs all the time.
+
+Simplest workaround I found to fix our setup was changing to this:
+
+```nix
+registrationFlags = [ "--pre-get-sources-script=${preCloneScript}" ];
 ```
-
-Depends on `DesktopAppInfo` in `gio`.

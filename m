@@ -1,35 +1,64 @@
 From: "midirhee12" <midirhee@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/55] maintainers: added midirhee12
-Date: Thu, 11 Jul 2024 15:08:44 +0000
-Message-ID: <326331.patch.4d09808b0d5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/55] inter-nerdfont: init at 4.0
+Date: Thu, 11 Jul 2024 15:08:45 +0000
+Message-ID: <326331.patch.45d14085614f@nixpkgs.nixlore.dev>
 In-Reply-To: <326331@nixpkgs.nixlore.dev>
 References: <326331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326331/commits/4d09808b0d5aecdadd4ee29bafcbc3b173e82886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326331/commits/45d14085614f80a08ab594733e629c15754b8543
 X-GitHub-Login: midischwarz12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/in/inter-nerdfont/package.nix | 39 ++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/in/inter-nerdfont/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 01211d6d7be8..7a95714433e1 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -13142,6 +13142,12 @@
-     name = "midchildan";
-     keys = [ { fingerprint = "FEF0 AE2D 5449 3482 5F06  40AA 186A 1EDA C5C6 3F83"; } ];
-   };
-+  midirhee12 = {
-+    email = "midirhee@proton.me";
-+    github = "midirhee12";
-+    githubId = 38054771;
-+    name = "midirhee12";
+diff --git a/pkgs/by-name/in/inter-nerdfont/package.nix b/pkgs/by-name/in/inter-nerdfont/package.nix
+new file mode 100644
+index 000000000000..8658825201a6
+--- /dev/null
++++ b/pkgs/by-name/in/inter-nerdfont/package.nix
+@@ -0,0 +1,39 @@
++{ lib, fontforge, nerd-font-patcher, stdenvNoCC, fetchzip }:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "inter-nerdfont";
++  version = "4.0";
++
++  src = fetchzip {
++    url = "https://github.com/rsms/inter/releases/download/v${finalAttrs.version}/Inter-${finalAttrs.version}.zip";
++    stripRoot = false;
++    hash = "sha256-hFK7xFJt69n+98+juWgMvt+zeB9nDkc8nsR8vohrFIc=";
 +  };
-   mig4ng = {
-     email = "mig4ng@gmail.com";
-     github = "mig4ng";
++
++  buildPhase = ''
++    runHook preBuild
++
++    nerd-font-patcher Inter.ttc
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm444 'Inter Nerd Font.ttc' $out/share/fonts/truetype/InterNerdFont.ttc
++    cp *.ttf $out/share/fonts/truetype
++
++    runHook postInstall
++  '';
++
++  buildInputs = [ fontforge nerd-font-patcher ];
++
++  meta = {
++    homepage = "https://gitlab.com/mid_os/inter-nerdfont";
++    description = "NerdFont patch of the Inter font";
++    license = lib.licenses.ofl;
++    platforms = lib.platforms.all;
++    maintainers = [ lib.maintainers.cvoges12 ];
++  };
++})

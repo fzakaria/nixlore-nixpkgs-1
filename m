@@ -1,15 +1,21 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "malt3" <malt3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klassy: init at 6.4.breeze6.4.0
-Date: Wed, 10 Jul 2024 21:04:02 +0000
-Message-ID: <318772.c2221464898@nixpkgs.nixlore.dev>
-In-Reply-To: <318772@nixpkgs.nixlore.dev>
-References: <318772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ssm-session-manager-plugin: migrate to buildGoModule
+Date: Thu, 11 Jul 2024 11:25:18 +0000
+Message-ID: <318850.c2222679573@nixpkgs.nixlore.dev>
+In-Reply-To: <318850@nixpkgs.nixlore.dev>
+References: <318850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318772#issuecomment-2221464898
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318850#issuecomment-2222679573
+X-GitHub-Login: malt3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works on my machine, NixOS 24.05, wayland.
+Result of `nixpkgs-review pr 318850` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- aws-gate
+- aws-gate.dist
+- ssm-session-manager-plugin

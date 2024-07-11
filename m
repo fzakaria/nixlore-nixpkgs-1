@@ -1,15 +1,16 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "undefined-moe" <undefined-moe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetube: 0.21.0 -> 0.21.1
-Date: Thu, 11 Jul 2024 10:02:49 +0000
-Message-ID: <326234.merged.1720692169@nixpkgs.nixlore.dev>
-In-Reply-To: <326234@nixpkgs.nixlore.dev>
-References: <326234@nixpkgs.nixlore.dev>
+Subject: Re: esbuild update broke rust-analyzer vs code plugin
+Date: Thu, 11 Jul 2024 10:07:59 +0000
+Message-ID: <326264.c2222540142@nixpkgs.nixlore.dev>
+In-Reply-To: <326264@nixpkgs.nixlore.dev>
+References: <326264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326234
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326264#issuecomment-2222540142
+X-GitHub-Login: undefined-moe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d4483ac80110ae1098a89bb36661fefe90a7a3d.
+Confirmed it's related to esbuild's different bundling behavior in 0.22 (https://github.com/evanw/esbuild/blob/main/CHANGELOG.md#0220)
+While 0.23 reverts this change, i think bumping version for esbuild are likely going to solve this issue.

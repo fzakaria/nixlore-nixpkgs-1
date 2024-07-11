@@ -1,22 +1,23 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gleam: 1.3.0 -> 1.3.2
-Date: Thu, 11 Jul 2024 18:28:13 +0000
-Message-ID: <326341.c2223619779@nixpkgs.nixlore.dev>
-In-Reply-To: <326341@nixpkgs.nixlore.dev>
-References: <326341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] separateDebugInfo: tell rustc not to strip
+Date: Thu, 11 Jul 2024 18:33:21 +0000
+Message-ID: <326346.rc1674498684@nixpkgs.nixlore.dev>
+In-Reply-To: <326346.rc1674390051@nixpkgs.nixlore.dev>
+References: <326346@nixpkgs.nixlore.dev> <326346.rc1674390051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326341#issuecomment-2223619779
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326346#discussion_r1674498684
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Or maybe you're saying I don't need to amend the commit at all, but just take this advice (of including the release link and changelog/compare link in the commit body) for future PRs only, but not this PR?
+> diff --git a/pkgs/build-support/setup-hooks/separate-debug-info.sh b/pkgs/build-support/setup-hooks/separate-debug-info.sh
+> @@ -1,7 +1,7 @@
+>  export NIX_SET_BUILD_ID=1
+>  export NIX_LDFLAGS+=" --compress-debug-sections=zlib"
+>  export NIX_CFLAGS_COMPILE+=" -ggdb -Wa,--compress-debug-sections"
+> -export NIX_RUSTFLAGS+=" -g"
+> +export NIX_RUSTFLAGS+=" -g -C strip=none"
 
-Yes, you need to alter the commit. This advice is based on the guidelines:
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions
-
-The release is also the changelog (most times). Anyway, the point is adding the URL there. If you do that, that's fine.
-
-I'm sorry for calling the comparison `changelog`, it should have been `diff`. Now I see the issue. The important part is having the two links. You could just link them also.
+Isn't it pretty obvious that if you strip there won't be debug info?

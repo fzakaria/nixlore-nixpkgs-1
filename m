@@ -1,35 +1,84 @@
 From: "Aaron Kaiser" <a_kaiser@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add rixxc
-Date: Thu, 11 Jul 2024 20:06:10 +0000
-Message-ID: <326373.patch.64575c36c182@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] oqs-provider: init at 0.6.1
+Date: Thu, 11 Jul 2024 20:06:11 +0000
+Message-ID: <326373.patch.c6c5e5cd67bf@nixpkgs.nixlore.dev>
 In-Reply-To: <326373@nixpkgs.nixlore.dev>
 References: <326373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326373/commits/64575c36c1822e8791f4807abcfdd82fb4c54cf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326373/commits/c6c5e5cd67bf448c7cb70777ba6f18302f8f75fd
 X-GitHub-Login: Rixxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/oq/oqs-provider/package.nix | 59 ++++++++++++++++++++++++
+ 1 file changed, 59 insertions(+)
+ create mode 100644 pkgs/by-name/oq/oqs-provider/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 01211d6d7be8..886fdb1a98f9 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -17163,6 +17163,12 @@
-     githubId = 449990;
-     name = "Cedric Cellier";
-   };
-+  rixxc = {
-+    email = "a_kaiser+nixpkgs@posteo.de";
-+    github = "Rixxc";
-+    githubId = 30271441;
-+    name = "Aaron Kaiser";
+diff --git a/pkgs/by-name/oq/oqs-provider/package.nix b/pkgs/by-name/oq/oqs-provider/package.nix
+new file mode 100644
+index 000000000000..84ffce3f8f5c
+--- /dev/null
++++ b/pkgs/by-name/oq/oqs-provider/package.nix
+@@ -0,0 +1,59 @@
++{ stdenv
++, fetchFromGitHub
++, cmake
++, openssl
++, liboqs
++, lib
++, nix-update-script
++}:
++stdenv.mkDerivation (finalAttrs: {
++  name = "oqs-provider";
++  version = "0.6.1";
++
++  src = fetchFromGitHub {
++    owner = "open-quantum-safe";
++    repo  = "oqs-provider";
++    rev = finalAttrs.version;
++    hash = "sha256-AW0rOszXm9Hy55b2fQ2mpZulhXjYwvztwL6DIFgIzjA=";
 +  };
-   rizary = {
-     email = "andika@numtide.com";
-     github = "Rizary";
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  buildInputs = [
++    openssl
++    liboqs
++  ];
++
++  nativeCheckInputs = [ openssl.bin ];
++
++  configureFlags = [ "--with-modulesdir=$$out/lib/ossl-modules" ];
++
++  postPatch = ''
++    echo ${finalAttrs.version} > VERSION
++  '';
++
++  preInstall = ''
++    mkdir -p "$out"
++    for dir in "$out" "${openssl.out}"; do
++      mkdir -p .install/"$(dirname -- "$dir")"
++      ln -s "$out" ".install/$dir"
++    done
++    export DESTDIR="$(realpath .install)"
++  '';
++
++  enableParallelInstalling = false;
++
++  doCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = with lib; {
++    homepage = "https://github.com/open-quantum-safe/oqs-provider";
++    description = "Open Quantum Safe provider for OpenSSL (3.x)";
++    license = licenses.mit;
++    maintainers = with maintainers; [ rixxc ];
++    platforms = platforms.all;
++  };
++})

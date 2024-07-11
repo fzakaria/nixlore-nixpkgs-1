@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] py-spy: 0.3.14 -> 0.3.14-unstable-2024-02-27; fix build, pin python311
-Date: Thu, 11 Jul 2024 11:59:46 +0000
-Message-ID: <325422.r2171693369@nixpkgs.nixlore.dev>
-In-Reply-To: <325422@nixpkgs.nixlore.dev>
-References: <325422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] miniupnpc: 2.2.7 -> 2.2.8 , support static build
+Date: Thu, 11 Jul 2024 13:07:54 +0000
+Message-ID: <325273.c2222897011@nixpkgs.nixlore.dev>
+In-Reply-To: <325273@nixpkgs.nixlore.dev>
+References: <325273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325422#pullrequestreview-2171693369
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325273#issuecomment-2222897011
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+I’ve started on this.

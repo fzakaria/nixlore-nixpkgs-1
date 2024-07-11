@@ -1,30 +1,39 @@
 From: "x123" <x123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] narsil: add changelog
-Date: Thu, 11 Jul 2024 17:11:12 +0000
-Message-ID: <326350.patch.3695eebfd4cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] narsil: set updateScript
+Date: Thu, 11 Jul 2024 17:11:13 +0000
+Message-ID: <326350.patch.504308e42763@nixpkgs.nixlore.dev>
 In-Reply-To: <326350@nixpkgs.nixlore.dev>
 References: <326350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326350/commits/3695eebfd4cbfab1f58f4d0ee12e317cc33fe938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326350/commits/504308e427630aa14e2fb434f4e135561131b1c7
 X-GitHub-Login: x123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/na/narsil/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/na/narsil/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/na/narsil/package.nix b/pkgs/by-name/na/narsil/package.nix
-index 465766da6fb2..d5214dbfd751 100644
+index d5214dbfd751..e9f6b84063a3 100644
 --- a/pkgs/by-name/na/narsil/package.nix
 +++ b/pkgs/by-name/na/narsil/package.nix
-@@ -43,6 +43,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/NickMcConnell/NarSil/";
-     description = "Unofficial rewrite of Sil, a roguelike influenced by Angband";
-     mainProgram = "narsil";
-+    changelog = "https://github.com/NickMcConnell/NarSil/releases/tag/${version}";
-     longDescription = ''
-       NarSil attempts to be an almost-faithful recreation of Sil 1.3.0,
-       but based on the codebase of modern Angband.
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   autoreconfHook,
++  nix-update-script,
+   ncurses,
+   enableSdl2 ? true,
+   SDL2,
+@@ -22,6 +23,8 @@ stdenv.mkDerivation rec {
+     hash = "sha256-lVGG4mppsnDmjMFO8YWsLEJEhI3T+QO3z/pCebe0Ai8=";
+   };
+ 
++  passthru.updateScript = nix-update-script { };
++
+   nativeBuildInputs = [ autoreconfHook ];
+   buildInputs =
+     [ ncurses ]

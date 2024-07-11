@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php83Extensions.phalcon: 5.7.0 -> 5.8.0
-Date: Thu, 11 Jul 2024 08:37:56 +0000
-Message-ID: <325994.merged.1720687076@nixpkgs.nixlore.dev>
-In-Reply-To: <325994@nixpkgs.nixlore.dev>
-References: <325994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: pin to python311
+Date: Thu, 11 Jul 2024 08:41:26 +0000
+Message-ID: <325773.c2222362720@nixpkgs.nixlore.dev>
+In-Reply-To: <325773@nixpkgs.nixlore.dev>
+References: <325773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325994
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325773#issuecomment-2222362720
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ee9ed703cafde83d88b4a0ba6c55737af8a0ab2.
+Thanks for your reply! My worry is more general. At some point, we will forget to check upstream developments and we should automate this process. I know this is extremely difficult. How can we inform the derivation particular upstream changes like `distutils` being added back?

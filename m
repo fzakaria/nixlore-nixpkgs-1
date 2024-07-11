@@ -1,19 +1,19 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.openai-triton: unbreak cuda
-Date: Thu, 11 Jul 2024 18:50:52 +0000
-Message-ID: <326228.c2223664408@nixpkgs.nixlore.dev>
-In-Reply-To: <326228@nixpkgs.nixlore.dev>
-References: <326228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gleam: 1.3.0 -> 1.3.2
+Date: Thu, 11 Jul 2024 18:52:06 +0000
+Message-ID: <326341.c2223666346@nixpkgs.nixlore.dev>
+In-Reply-To: <326341@nixpkgs.nixlore.dev>
+References: <326341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326228#issuecomment-2223664408
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326341#issuecomment-2223666346
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> does this fix https://github.com/NixOS/nixpkgs/issues/325146 by any chance?
+> > meta.changelog is missing. Would you mind to add it?
+> 
+> I don't mind at all. Looks like they just started publishing a changelog as of a few days ago, so seems reasonable. Should I amend this commit or open a separate PR?
 
-> At first glance looks like https://github.com/pybind/pybind11/issues/5224.
-
-Yeah seems like the one, if "ignore the upstream error" count as a "fix"
+Please, in this PR. Do not open a new one. We should check and improve everything here, as necessary.

@@ -1,44 +1,32 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Tom Sydney Kerckhove" <syd@cs-syd.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python3Packages.pymysql: 1.1.0 -> 1.1.1
-Date: Thu, 11 Jul 2024 17:46:48 +0000
-Message-ID: <326357.patch.a509d3ba249a@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] ncurses: Build standard terminfo dirs into static ncurses
+Date: Thu, 11 Jul 2024 17:46:49 +0000
+Message-ID: <326357.patch.5e7255709e7d@nixpkgs.nixlore.dev>
 In-Reply-To: <326357@nixpkgs.nixlore.dev>
 References: <326357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326357/commits/a509d3ba249acb67c64369ca561f0ba3c631e1b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326357/commits/5e7255709e7d9b36d1f3b5bec8d1fba56afbfd03
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2024-36039.
-
-Changes:
-https://github.com/PyMySQL/PyMySQL/releases/tag/v1.1.1
-(cherry picked from commit 31cfac475b385ee2c4ae01f713b3ec8f05670669)
+(cherry picked from commit eb7fd13a93f04e89405eb72dc8b6ddee44996bb3)
 ---
- pkgs/development/python-modules/pymysql/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/ncurses/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pymysql/default.nix b/pkgs/development/python-modules/pymysql/default.nix
-index 7e9fdcfeb48b..be019c73f185 100644
---- a/pkgs/development/python-modules/pymysql/default.nix
-+++ b/pkgs/development/python-modules/pymysql/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "pymysql";
--  version = "1.1.0";
-+  version = "1.1.1";
-   pyproject = true;
- 
-   src = fetchPypi {
--    pname = "PyMySQL";
-+    pname = "pymysql";
-     inherit version;
--    hash = "sha256-TxOn34vzalHoHdnzYF/t5FpIeP4C+SNjSf2Co/BhL5Y=";
-+    hash = "sha256-4SdhGq8rQXQDxgv03FcBJK60pX9fN7jpWuOZpC+QTNA=";
-   };
- 
-   build-system = [ setuptools ];
+diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
+index adf310cef2b7..7ce9e362790a 100644
+--- a/pkgs/development/libraries/ncurses/default.nix
++++ b/pkgs/development/libraries/ncurses/default.nix
+@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ++ lib.optionals stdenv.hostPlatform.isWindows [
+       "--enable-sp-funcs"
+       "--enable-term-driver"
+-  ] ++ lib.optionals (stdenv.hostPlatform.isUnix && stdenv.hostPlatform.isStatic) [
++  ] ++ lib.optionals (stdenv.hostPlatform.isUnix && enableStatic) [
+       # For static binaries, the point is to have a standalone binary with
+       # minimum dependencies. So here we make sure that binaries using this
+       # package won't depend on a terminfo database located in the Nix store.

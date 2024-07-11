@@ -1,17 +1,27 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: (staging) Build failure: ffmpeg_4
-Date: Thu, 11 Jul 2024 06:10:00 +0000
-Message-ID: <326231.c2222111233@nixpkgs.nixlore.dev>
-In-Reply-To: <326231@nixpkgs.nixlore.dev>
-References: <326231@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/vim:_add_enable_option_and_link_`/share/v?= =?utf-8?q?im-plugins`_only_when_=E2=80=A6?=
+Date: Thu, 11 Jul 2024 06:10:09 +0000
+Message-ID: <326162.rc1673455970@nixpkgs.nixlore.dev>
+In-Reply-To: <326162.rc1673383953@nixpkgs.nixlore.dev>
+References: <326162@nixpkgs.nixlore.dev> <326162.rc1673383953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326231#issuecomment-2222111233
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326162#discussion_r1673455970
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @trofi, I was thinking about the same approach and have put up #326249 for review, since I'm uncertain whether finding a "better" solution to build the rather old `ffmpeg4` is a good use of people's time.
+> diff --git a/nixos/modules/programs/vim.nix b/nixos/modules/programs/vim.nix
+> @@ -4,22 +4,20 @@ let
+> [...]
+>        example = "vim-full";
+>      };
+>    };
+>  
+> -  config = lib.mkIf cfg.defaultEditor {
+> -    environment.systemPackages = [ cfg.package ];
+> -    environment.variables = { EDITOR = lib.mkOverride 900 "vim"; };
+> +  config = lib.mkIf cfg.enable {
 
-Thanks, @Atemu, for looking into this too.
+Switched over to using `config.warnings` as `lib.warnIf`gave an infinity recursive error.

@@ -1,49 +1,100 @@
-From: "itsnebulalol" <itsnebulalol@users.noreply.github.com>
+From: "Nebula" <me@itsnebula.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] figma: init at 124.1.16
-Date: Thu, 11 Jul 2024 22:32:42 +0000
-Message-ID: <326393@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] figma: init at 124.1.16
+Date: Thu, 11 Jul 2024 22:32:43 +0000
+Message-ID: <326393.patch.5ae928ad48ca@nixpkgs.nixlore.dev>
+In-Reply-To: <326393@nixpkgs.nixlore.dev>
+References: <326393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326393/commits/5ae928ad48ca525ad2d42fcd569029a6bec809e1
 X-GitHub-Login: itsnebulalol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add [Figma](https://figma.com) desktop app for macOS.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix   |  7 ++++
+ pkgs/by-name/fi/figma/package.nix | 56 +++++++++++++++++++++++++++++++
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/by-name/fi/figma/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326393
-base-commit: 6bf4ef3fafa1746608e08a21709e3f77f0790e8c
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index d7bbd2146bf9..dc7663bbc8d7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14151,6 +14151,13 @@
+     githubId = 2287221;
+     name = "Andreas Zweili";
+   };
++  nebula = {
++    name = "Dominic Frye";
++    email = "me@itsnebula.net";
++    matrix = "@nebula:itsnebula.net";
++    github = "itsnebulalol";
++    githubId = 18669106;
++  };
+   Necior = {
+     email = "adrian@sadlocha.eu";
+     github = "Necior";
+diff --git a/pkgs/by-name/fi/figma/package.nix b/pkgs/by-name/fi/figma/package.nix
+new file mode 100644
+index 000000000000..7a16aa99a3e4
+--- /dev/null
++++ b/pkgs/by-name/fi/figma/package.nix
+@@ -0,0 +1,56 @@
++{ lib
++, unzip
++, fetchurl
++, stdenvNoCC
++}:
++
++let
++  appName = "Figma.app";
++  dist = {
++    aarch64-darwin = {
++      arch = "mac-arm";
++      sha256 = "sha256-HZwZ0CJx7iez0l8BAxY+NVIJhdVt0zYk42PQsuabWHg=";
++    };
++
++    x86_64-darwin = {
++      arch = "mac";
++      sha256 = "sha256-PccA+PJCdyXpB229nZd89P8vsycuUquxezMahe+roFU=";
++    };
++  }.${stdenvNoCC.hostPlatform.system} or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
++
++in
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "figma";
++  version = "124.1.16";
++
++  src = fetchurl {
++    url = "https://desktop.figma.com/${dist.arch}/Figma-${finalAttrs.version}.zip";
++    inherit (dist) sha256;
++  };
++
++  nativeBuildInputs = [ unzip ];
++
++  dontFixup = true;
++
++  sourceRoot = appName;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/Applications/${appName}
++    cp -r . $out/Applications/${appName}
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Collaborative application for interface design";
++    homepage = "https://figma.com/";
++    license = licenses.unfree;
++    platforms = platforms.darwin;
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    maintainers = with maintainers; [ nebula ];
++  };
++})
++

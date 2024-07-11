@@ -1,46 +1,24 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.cupy: 13.0->13.2, patch to find libcudart-static
-Date: Thu, 11 Jul 2024 12:19:48 +0000
-Message-ID: <324672.c2222788359@nixpkgs.nixlore.dev>
-In-Reply-To: <324672@nixpkgs.nixlore.dev>
-References: <324672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.latest: 2.23.1 -> 2.23.2
+Date: Thu, 11 Jul 2024 12:23:56 +0000
+Message-ID: <324958.c2222797383@nixpkgs.nixlore.dev>
+In-Reply-To: <324958@nixpkgs.nixlore.dev>
+References: <324958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324672#issuecomment-2222788359
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324958#issuecomment-2222797383
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324672 --extra-nixpkgs-config '{
-  cudaSupport = true;
-  cudaCapabilities = [
-    "7.0"
-    "8.0"
-    "8.6"
-  ];
-  cudaEnableForwardCompat = false;
-  allowUnfreePredicate =
-    p:
-    builtins.all (
-      license:
-      license.free
-      || builtins.elem license.shortName [
-        "CUDA EULA"
-        "cuDNN EULA"
-        "cuTENSOR EULA"
-        "NVidia OptiX EULA"
-      ]
-    ) (if builtins.isList p.meta.license then p.meta.license else [ p.meta.license ]);
-  permittedInsecurePackages = [
-    "electron-24.8.6"
-    "zotero-6.0.27"
-  ];
-}'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
 
-  4 packages built:
-
-- python311Packages.cupy
-- python311Packages.cupy.dist
-- python312Packages.cupy
-- python312Packages.cupy.dist
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-324958-to-release-24.05 origin/release-24.05
+cd .worktree/backport-324958-to-release-24.05
+git switch --create backport-324958-to-release-24.05
+git cherry-pick -x 43a005415485050f258cf2f552304551984b8327
+```

@@ -1,29 +1,24 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: flycast
-Date: Thu, 11 Jul 2024 11:50:22 +0000
-Message-ID: <326260.c2222724947@nixpkgs.nixlore.dev>
-In-Reply-To: <326260@nixpkgs.nixlore.dev>
-References: <326260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.devito: 4.8.8 -> 4.8.9
+Date: Thu, 11 Jul 2024 11:56:15 +0000
+Message-ID: <326125.rc1673886834@nixpkgs.nixlore.dev>
+In-Reply-To: <326125.rc1673704881@nixpkgs.nixlore.dev>
+References: <326125@nixpkgs.nixlore.dev> <326125.rc1673704881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326260#issuecomment-2222724947
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326125#discussion_r1673886834
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-actual error:
+> diff --git a/pkgs/development/python-modules/devito/default.nix b/pkgs/development/python-modules/devito/default.nix
+> @@ -25,7 +25,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "devito";
+> -  version = "4.8.8";
+> +  version = "4.8.9";
+>    format = "setuptools";
 
-```
-/build/source/core/network/miniupnp.cpp:46:33: error: too few arguments to function 'int UPNP_GetValidIGD(UPNPDev*, UPNPUrls*, IGDdatas*, char*, int, char*, int)'
-   46 |         error = UPNP_GetValidIGD(devlist, &urls, &data, lanAddress, sizeof(lanAddress));
-      |                 ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-In file included from /build/source/core/network/miniupnp.cpp:21:
-/nix/store/vmzxminj8mwfw81whay2524c4b6w321q-miniupnpc-2.2.8/include/miniupnpc/miniupnpc.h:122:1: note: declared here
-  122 | UPNP_GetValidIGD(struct UPNPDev * devlist,
-      | ^~~~~~~~~~~~~~~~
-make[2]: *** [CMakeFiles/flycast.dir/build.make:2582: CMakeFiles/flycast.dir/core/network/miniupnp.cpp.o] Error 1
-make[2]: *** Waiting for unfinished jobs....
-```
-
-can you retest with #326057 applied? (e.g. as an overlay)
+Oh, sorry. I think we had the same conversation in the previous update.

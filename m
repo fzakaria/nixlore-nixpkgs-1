@@ -1,17 +1,17 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installation-cd-base: add git & rsync
-Date: Thu, 11 Jul 2024 22:32:51 +0000
-Message-ID: <325511.r2173195363@nixpkgs.nixlore.dev>
-In-Reply-To: <325511@nixpkgs.nixlore.dev>
-References: <325511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi: 3.99.0 -> 3.122.0
+Date: Thu, 11 Jul 2024 22:59:28 +0000
+Message-ID: <325527.c2224088836@nixpkgs.nixlore.dev>
+In-Reply-To: <325527@nixpkgs.nixlore.dev>
+References: <325527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325511#pullrequestreview-2173195363
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325527#issuecomment-2224088836
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Nix builds operate in a pristine environment, I think you won't be able to set `GITHUB_TOKEN` here.
 
-Reviewed-by: Frontear <Frontear@users.noreply.github.com>
+Are you able to post the logs of the failed build?

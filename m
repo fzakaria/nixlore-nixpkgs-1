@@ -1,15 +1,15 @@
-From: "wskeele" <wskeele@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: duplicity: "--include-filelist" option cannot be used with current module
-Date: Thu, 11 Jul 2024 11:40:33 +0000
-Message-ID: <323622.closed.1720698033@nixpkgs.nixlore.dev>
-In-Reply-To: <323622@nixpkgs.nixlore.dev>
-References: <323622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensbi: 1.4 -> 1.5
+Date: Thu, 11 Jul 2024 12:59:38 +0000
+Message-ID: <323609.merged.1720702778@nixpkgs.nixlore.dev>
+In-Reply-To: <323609@nixpkgs.nixlore.dev>
+References: <323609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323622
-X-GitHub-Login: wskeele
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323609
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 9c7fcf487f66525a527701e13336337c2f2b1ca1.

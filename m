@@ -1,15 +1,22 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "StridBot" <StridBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "miniupnpc: 2.2.7 -> 2.2.8 , support static build"
-Date: Thu, 11 Jul 2024 23:26:02 +0000
-Message-ID: <326057.c2224111549@nixpkgs.nixlore.dev>
-In-Reply-To: <326057@nixpkgs.nixlore.dev>
-References: <326057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pip-chill: init at 1.0.3
+Date: Thu, 11 Jul 2024 23:28:11 +0000
+Message-ID: <326399.c2224113159@nixpkgs.nixlore.dev>
+In-Reply-To: <326399@nixpkgs.nixlore.dev>
+References: <326399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326057#issuecomment-2224111549
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326399#issuecomment-2224113159
+X-GitHub-Login: StridBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/326402 reverts this.
+Result of `nixpkgs-review pr 326399` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.pip-chill
+- python311Packages.pip-chill.dist
+- python312Packages.pip-chill
+- python312Packages.pip-chill.dist

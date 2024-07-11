@@ -1,19 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wivrn: init at 0.19
-Date: Thu, 11 Jul 2024 01:52:42 +0000
-Message-ID: <316975.c2221837877@nixpkgs.nixlore.dev>
-In-Reply-To: <316975@nixpkgs.nixlore.dev>
-References: <316975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomad, nomad_1_7, nomad_1_8: build with buildGo122Module
+Date: Thu, 11 Jul 2024 07:15:57 +0000
+Message-ID: <316635.r2171104095@nixpkgs.nixlore.dev>
+In-Reply-To: <316635@nixpkgs.nixlore.dev>
+References: <316635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975#issuecomment-2221837877
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316635#pullrequestreview-2171104095
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/316975#discussion_r1661525091 and https://github.com/NixOS/nixpkgs/pull/316975#discussion_r1660421243 are unresolved nits.
+Approved.
 
-https://github.com/NixOS/nixpkgs/pull/316975#discussion_r1665704811 is also an unresolved nit. The code it's pointing to is outdated. It refers to these updated lines:
-
-https://github.com/NixOS/nixpkgs/blob/7fa26b141fd611e22acd96b5cb5a442282f83488/nixos/modules/services/video/wivrn.nix#L11-L15
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>

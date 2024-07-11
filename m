@@ -1,27 +1,24 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] postgresql: split -lib and -dev outputs cleanly
-Date: Sun, 07 Jul 2024 13:03:48 +0000
-Message-ID: <294504.rc1667689795@nixpkgs.nixlore.dev>
-In-Reply-To: <294504.patch.73cb40366df1@nixpkgs.nixlore.dev>
-References: <294504@nixpkgs.nixlore.dev> <294504.patch.73cb40366df1@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jul 2024 17:30:14 +0000
+Message-ID: <294504.c2223502122@nixpkgs.nixlore.dev>
+In-Reply-To: <294504@nixpkgs.nixlore.dev>
+References: <294504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#discussion_r1667689795
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#issuecomment-2223502122
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-> @@ -53,10 +65,34 @@ let
-> [...]
-> +    outputChecks.out = {
-> +      disallowedReferences = [ "dev" "doc" "man" ];
-> +      disallowedRequisites = [
-> +        stdenv'.cc
-> +      ] ++ lib.optionals (!jitSupport) [
-> +        # TODO: Can this and all the other -dev references for build inputs
-> +        # safely be removed from all the -out/lib/bitcode/**/*.bc files?
-> +        zlib.dev
+Eh sorry, I'm not sure if I read about this PR being unblocked and forgot or if I just missed it. Anyways, apologies! But hey, this has been a pleasant surprise at least ;-)
 
-The non-JIT build now does not retain any references to `-dev` outputs of build inputs anymore. But the JIT build still has some in `.bc` files. IIRC, @Ma27 you added the JIT-stuff and removed the dependency on clang-wrapper from those files explicitly. Did you also try to remove those other references to -dev outputs, e.g. zlib, icu, etc...? AFAICT they all reference some header files, similar to the clang-wrapper case, but I have no idea whether those are actually used during JIT compilation?
+> I left this change as a fixup commit in 02e2ecd for you to have a look at. @Ma27 @tie WDYT about this approach?
+
+I'm a little torn on this. On one hand I like it (and it solves the output issue!), OTOH this seems a little... unexpected?
+But given that I'm not aware of any actual use for this, I'm willing to accept that change as long as it's well-documented in both the manual and the release-notes.
+
+> IIRC, @Ma27 you added the JIT-stuff and removed the dependency on clang-wrapper from those files explicitly
+
+I can try it out. I mean, the jit test should explode already if that's the case (but to be sure, I can probably dogfood the change on one of my private systems as soon as I've reviewed it).

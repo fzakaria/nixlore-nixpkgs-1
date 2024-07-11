@@ -1,16 +1,15 @@
-From: "kr-nn" <kr-nn@users.noreply.github.com>
+From: "MartinNikov" <MartinNikov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature request: vaultwarden: add DATA_FOLDER config variable
-Date: Sun, 07 Jul 2024 17:28:39 +0000
-Message-ID: <289473.c2212516447@nixpkgs.nixlore.dev>
-In-Reply-To: <289473@nixpkgs.nixlore.dev>
-References: <289473@nixpkgs.nixlore.dev>
+Subject: Re: github-runner: workDir doesn't work
+Date: Thu, 11 Jul 2024 18:02:06 +0000
+Message-ID: <289422.c2223556584@nixpkgs.nixlore.dev>
+In-Reply-To: <289422@nixpkgs.nixlore.dev>
+References: <289422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289473#issuecomment-2212516447
-X-GitHub-Login: kr-nn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289422#issuecomment-2223556584
+X-GitHub-Login: MartinNikov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be a bigger problem.
-The assertion for non-sqlite database backends prevents us from being able to use anything besides sqlite. We're effectively softlocked into sqlite because we can't state that a data folder exists.
+I experienced the same issues as @colemickens, but I could eliminate them by examining @veehaitch's solution. The problem is that `workDir` and the default state directory are incompatible. The fix is to create a new state directory and set `workDir` to point to it.

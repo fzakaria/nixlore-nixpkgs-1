@@ -1,55 +1,34 @@
-From: "BeiyanYunyi" <BeiyanYunyi@users.noreply.github.com>
+From: "BeiyanYunyi" <14120445+BeiyanYunyi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] hiddify: init at 1.5.2
-Date: Thu, 11 Jul 2024 18:41:31 +0000
-Message-ID: <326367@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] maintainers: add BeiyanYunyi
+Date: Thu, 11 Jul 2024 18:41:32 +0000
+Message-ID: <326367.patch.0bab99aa8c3a@nixpkgs.nixlore.dev>
+In-Reply-To: <326367@nixpkgs.nixlore.dev>
+References: <326367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326367/commits/0bab99aa8c3aa3c90dc62498e8f73846b1d7febf
 X-GitHub-Login: BeiyanYunyi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Init hiddify at 1.5.2
-- Adds source builder for `sqlite3_flutter_libs` flutter dependency as needed
-- Add `BeiyanYunyi` to `maintainer-list.nix`
-
-Closed #303085 as duplicate (that pr also ships with an older version, and uses AppImage while this compiles from source)
-
-Fix https://github.com/NixOS/nixpkgs/issues/285375, related to https://github.com/NixOS/nixpkgs/issues/287770
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326367
-base-commit: 3d7db28279ec06c25864531b1e1e13c0834d91e3
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 63d63dd631d1..14f7955db82c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2398,6 +2398,11 @@
+     github = "beezow";
+     githubId = 42082156;
+   };
++  BeiyanYunyi = {
++    name = "Beiyan Yunyi";
++    github = "BeiyanYunyi";
++    githubId = 14120445;
++  };
+   bendlas = {
+     email = "herwig@bendlas.net";
+     matrix = "@bendlas:matrix.org";

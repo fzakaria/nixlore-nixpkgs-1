@@ -1,56 +1,36 @@
-From: =?utf-8?q?Jean-Fran=C3=A7ois_Roche?= <jfroche@pyxel.be>
+From: "Robert Hensing" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixVersions.nix_2_18: 2.18.4 -> 2.18.5
-Date: Thu, 11 Jul 2024 12:30:32 +0000
-Message-ID: <326302.patch.d05d904cec93@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Update nixos/modules/installer/tools/nix-fallback-paths.nix
+Date: Thu, 11 Jul 2024 12:30:33 +0000
+Message-ID: <326302.patch.77df3f1792ac@nixpkgs.nixlore.dev>
 In-Reply-To: <326302@nixpkgs.nixlore.dev>
 References: <326302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326302/commits/d05d904cec930abd003efb7b28e5ec6a0fc8597c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326302/commits/77df3f1792acebc267398c91666af8597fb7a135
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix sandbox on macos.
-
-More details here: https://github.com/NixOS/nix/compare/2.18.4...2.18.5
-
-(cherry picked from commit c08c79536c594b33776f66ae76259338096081cb)
+Co-authored-by: Emily <vcs@emily.moe>
 ---
  nixos/modules/installer/tools/nix-fallback-paths.nix | 10 +++++-----
- pkgs/tools/package-management/nix/default.nix        |  4 ++--
- 2 files changed, 7 insertions(+), 7 deletions(-)
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/nixos/modules/installer/tools/nix-fallback-paths.nix b/nixos/modules/installer/tools/nix-fallback-paths.nix
-index 54d3a107d627..f9ea7eb39597 100644
+index f9ea7eb39597..67508cf32eef 100644
 --- a/nixos/modules/installer/tools/nix-fallback-paths.nix
 +++ b/nixos/modules/installer/tools/nix-fallback-paths.nix
 @@ -1,7 +1,7 @@
  {
--  x86_64-linux = "/nix/store/1w4b47zhp33md29wjhgg549pc281vv02-nix-2.18.4";
--  i686-linux = "/nix/store/hz02kn0ffn3wdi2xs7lndpr88v4v4fp2-nix-2.18.4";
--  aarch64-linux = "/nix/store/90zwqa9z2fgldc7ki1p5gfvglchjh9r6-nix-2.18.4";
--  x86_64-darwin = "/nix/store/bd1ix5mj9lj2yh7bqnmdjc24zlg5jivk-nix-2.18.4";
--  aarch64-darwin = "/nix/store/5hvsmklhqiay5i4q5vdkg60p8qpc69rz-nix-2.18.4";
-+  x86_64-linux = "/nix/store/f409bhlpp0xkzvdz95qr2yvfjfi8r9jc-nix-2.18.5";
-+  i686-linux = "/nix/store/ra39jzrxq3bcpf55aahwv5037akvylf5-nix-2.18.5";
-+  aarch64-linux = "/nix/store/xiw8a4jbnw18svgdb04hyqzg5bsjspqf-nix-2.18.5";
-+  x86_64-darwin = "/nix/store/k2gzx7i90x3h2c8g6xdi1jkwbl6ic895-nix-2.18.5";
-+  aarch64-darwin = "/nix/store/rqwymbndaqxma6p8s5brcl9k32n5xx54-nix-2.18.5";
+-  x86_64-linux = "/nix/store/f409bhlpp0xkzvdz95qr2yvfjfi8r9jc-nix-2.18.5";
+-  i686-linux = "/nix/store/ra39jzrxq3bcpf55aahwv5037akvylf5-nix-2.18.5";
+-  aarch64-linux = "/nix/store/xiw8a4jbnw18svgdb04hyqzg5bsjspqf-nix-2.18.5";
+-  x86_64-darwin = "/nix/store/k2gzx7i90x3h2c8g6xdi1jkwbl6ic895-nix-2.18.5";
+-  aarch64-darwin = "/nix/store/rqwymbndaqxma6p8s5brcl9k32n5xx54-nix-2.18.5";
++  x86_64-linux = "/nix/store/4rs65bbl7x7ba8xi65x3j9zfc219vp8j-nix-2.18.5";
++  i686-linux = "/nix/store/qfzjbq958jnscjl1k8wr6gmpi5876dw6-nix-2.18.5";
++  aarch64-linux = "/nix/store/ns0ir4zmhn4bj55h3vvjcx1y3h5f6gy5-nix-2.18.5";
++  x86_64-darwin = "/nix/store/h8pgzxglir6jdpv07plxz01z9ak7m9md-nix-2.18.5";
++  aarch64-darwin = "/nix/store/8grhqqmsmpsvn7d4m30g3jgwn5ik9i7k-nix-2.18.5";
  }
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 0715d39dad4d..33b5b4a87737 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -147,8 +147,8 @@ in lib.makeExtensible (self: ({
-   };
- 
-   nix_2_18 = common {
--    version = "2.18.4";
--    hash = "sha256-tebjp83ABKrBW3d/6n/Irr1+xhtw8qIkqHZHJOoJaLk=";
-+    version = "2.18.5";
-+    hash = "sha256-xEcYQuJz6DjdYfS6GxIYcn8U+3Hgopne3CvqrNoGguQ=";
-     self_attribute_name = "nix_2_18";
-   };
- 

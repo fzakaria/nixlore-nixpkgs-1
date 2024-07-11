@@ -1,52 +1,140 @@
-From: "zazedd" <zazedd@users.noreply.github.com>
+From: "zazedd" <leomendesantos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.get-activity: init at 2.0.1
-Date: Thu, 11 Jul 2024 09:19:27 +0000
-Message-ID: <326265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.get-activity: init at 2.0.1
+Date: Thu, 11 Jul 2024 09:19:28 +0000
+Message-ID: <326265.patch.68422079e1cb@nixpkgs.nixlore.dev>
+In-Reply-To: <326265@nixpkgs.nixlore.dev>
+References: <326265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326265/commits/68422079e1cb64040e56464ac61a8d339c05d0a0
 X-GitHub-Login: zazedd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/tarides/get-activity/releases/tag/2.0.1
-
-## Description of changes
-
-### Fixed
-- Filter out null elements that are sometimes in the nodes list (https://github.com/tarides/get-activity/pull/39, @gpetiot)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ocaml-modules/get-activity/default.nix    | 38 ++++++++++++++
+ .../ocaml-modules/get-activity/lib.nix        | 52 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  4 ++
+ 3 files changed, 94 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/get-activity/default.nix
+ create mode 100644 pkgs/development/ocaml-modules/get-activity/lib.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326265
-base-commit: 027684ff00fd940130522fb14b4e92262f2d7f0b
+diff --git a/pkgs/development/ocaml-modules/get-activity/default.nix b/pkgs/development/ocaml-modules/get-activity/default.nix
+new file mode 100644
+index 000000000000..dbd585f57800
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/get-activity/default.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  buildDunePackage,
++  get-activity-lib,
++  ppx_expect,
++  cmdliner,
++  dune-build-info,
++  fmt,
++  logs,
++  alcotest
++}:
++
++buildDunePackage rec {
++  pname = "get-activity";
++  inherit (get-activity-lib) version src;
++
++  minimalOCamlVersion = "4.08";
++
++  buildInputs = [
++    get-activity-lib
++    cmdliner
++    dune-build-info
++    fmt
++    logs
++  ];
++
++  checkInputs = [ ppx_expect alcotest ];
++
++  doCheck = true;
++
++  meta = {
++    homepage = "https://github.com/tarides/get-activity";
++    description = "Collect activity and format as markdown for a journal";
++    license = lib.licenses.mit;
++    changelog = "https://github.com/tarides/get-activity/releases/tag/${version}";
++    maintainers = with lib.maintainers; [ zazedd ];
++  };
++}
+diff --git a/pkgs/development/ocaml-modules/get-activity/lib.nix b/pkgs/development/ocaml-modules/get-activity/lib.nix
+new file mode 100644
+index 000000000000..7f3fe161a6d2
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/get-activity/lib.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  buildDunePackage,
++  fetchFromGitHub,
++  ppx_expect,
++  astring,
++  curly,
++  fmt,
++  logs,
++  ppx_yojson_conv,
++  ppx_yojson_conv_lib,
++  yojson,
++  alcotest
++}:
++
++buildDunePackage rec {
++  pname = "get-activity-lib";
++  version = "2.0.1";
++
++  src = fetchFromGitHub {
++    owner = "tarides";
++    repo = "get-activity";
++    rev = version;
++    hash = "sha256-QU/LPIxcem5nFvSxcNApOuBu6UHqLHIXVSOJ2UT0eKA=";
++  };
++
++  minimalOCamlVersion = "4.08";
++
++  buildInputs = [ ppx_yojson_conv ];
++
++  propagatedBuildInputs = [
++    astring
++    curly
++    fmt
++    logs
++    ppx_yojson_conv_lib
++    yojson
++  ];
++
++  checkInputs = [ ppx_expect alcotest ];
++
++  doCheck = true;
++
++  meta = {
++    homepage = "https://github.com/tarides/get-activity";
++    description = "Collect activity and format as markdown for a journal (lib)";
++    license = lib.licenses.mit;
++    changelog = "https://github.com/tarides/get-activity/releases/tag/${version}";
++    maintainers = with lib.maintainers; [ zazedd ];
++  };
++}
++
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index d516da1b12e0..0939db097e0b 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -585,6 +585,10 @@ let
+ 
+     genspio = callPackage ../development/ocaml-modules/genspio { };
+ 
++    get-activity = callPackage ../development/ocaml-modules/get-activity { };
++
++    get-activity-lib = callPackage ../development/ocaml-modules/get-activity/lib.nix { };
++
+     getopt = callPackage ../development/ocaml-modules/getopt { };
+ 
+     gettext-camomile = callPackage ../development/ocaml-modules/ocaml-gettext/camomile.nix { };

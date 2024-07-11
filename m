@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] viceroy: 0.9.7 -> 0.10.0
-Date: Thu, 11 Jul 2024 23:54:40 +0000
-Message-ID: <326007.c2224133237@nixpkgs.nixlore.dev>
-In-Reply-To: <326007@nixpkgs.nixlore.dev>
-References: <326007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudfoundry-cli: 8.7.10 -> 8.7.11
+Date: Thu, 11 Jul 2024 23:56:41 +0000
+Message-ID: <325985.merged.1720742201@nixpkgs.nixlore.dev>
+In-Reply-To: <325985@nixpkgs.nixlore.dev>
+References: <325985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326007#issuecomment-2224133237
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325985
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #326404
+Merged into master as f44d73e24e8397fc9031856400e296e99eef05a7.

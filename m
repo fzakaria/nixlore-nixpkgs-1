@@ -1,31 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "amesgen" <amesgen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chirp: 0.4.0-unstable-2024-05-24 -> 0.4.0-unstable-2024-07-05, python311Packages.suds: init at 1.1.2
-Date: Thu, 11 Jul 2024 17:37:14 +0000
-Message-ID: <326171.rc1674409873@nixpkgs.nixlore.dev>
-In-Reply-To: <326171.patch.a445123f0c8c@nixpkgs.nixlore.dev>
-References: <326171@nixpkgs.nixlore.dev> <326171.patch.a445123f0c8c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazecor: 1.3.11 -> 1.4.0
+Date: Thu, 11 Jul 2024 17:40:13 +0000
+Message-ID: <326347.r2172572299@nixpkgs.nixlore.dev>
+In-Reply-To: <326347@nixpkgs.nixlore.dev>
+References: <326347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326171#discussion_r1674409873
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326347#pullrequestreview-2172572299
+X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/chirp/default.nix b/pkgs/applications/radio/chirp/default.nix
-> @@ -10,13 +10,13 @@
-> [...]
->    src = fetchFromGitHub {
->      owner = "kk7ds";
->      repo = "chirp";
-> -    rev = "e17c021ba4fc39eea8a2a1de37ef04a0d1253090";
-> -    hash = "sha256-YvIRo7g9fxnlf8og5CM2JLf8DeADVkcHdvb4ppS1veE=";
-> +    rev = "f28814fff0566dcf6f93ac5b7a79d6d594202757";
-> +    hash = "sha256-SQ0j9DGJc48TsaUaesixJT/pMBm9NGw22qapSokj9r8=";
->    };
+Approved.
 
-```suggestion
-  };
+Thanks, tested this with my Raise :+1:
 
-  build-system = [ setuptools ];
-```
+ - I have confirmed that the udev rules haven't changed since they were last updated
+ - The udev rule workaround has been correctly updated :+1:
+
+We *could* also try to patch out the new prompt which offers auto-updates; but given that it is a one time thing (after declining), this doesn't seem too important.
+
+Reviewed-by: amesgen <amesgen@users.noreply.github.com>

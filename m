@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.git: pre20240627_b44909ac -> pre20240709_142e566a
-Date: Thu, 11 Jul 2024 12:12:46 +0000
-Message-ID: <326172.merged.1720699966@nixpkgs.nixlore.dev>
-In-Reply-To: <326172@nixpkgs.nixlore.dev>
-References: <326172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sssd: fallback to python 3.11 to fix build
+Date: Thu, 11 Jul 2024 12:12:53 +0000
+Message-ID: <326297.c2222773194@nixpkgs.nixlore.dev>
+In-Reply-To: <326297@nixpkgs.nixlore.dev>
+References: <326297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326172
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326297#issuecomment-2222773194
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ff97ddbc49e5e27ccfb01818a3955ed96019216.
+Result of `nixpkgs-review pr 326297` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)

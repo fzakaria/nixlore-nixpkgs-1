@@ -1,66 +1,75 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] budgie{Packages,Plugins}: refactor & modernize
-Date: Thu, 11 Jul 2024 18:34:12 +0000
-Message-ID: <326366@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] budgie: use `makeScopeWithSplicing'`
+Date: Thu, 11 Jul 2024 18:34:13 +0000
+Message-ID: <326366.patch.de1c6be082cc@nixpkgs.nixlore.dev>
+In-Reply-To: <326366@nixpkgs.nixlore.dev>
+References: <326366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326366/commits/de1c6be082cca23406024bf361b7e002db539e4e
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The biggest changes here include
-
-- Renaming `budgie` to `budgiePackages`
-  - Puts us more inline with other scopes such as `kdePackages` and `python3Packages`
-- Moving from `lib.makeScope` to `pkgs.makeScopeWithSplicing'`
-  - Reduce boilerplate in our expressions and allows for a better experience in cross compiling
-- (More) package tests have been added
-  - Mainly via `testers.testVersion` and `testers.hasPkgConfigModules` where applicable
-- `passthru.updateScript` tree-wide
-  - This and the above should give us an easier time in maintiaing these packages
-
-I know some of this may be fairly subjective (specifically the scope rename) so feel free to request for some things to be dropped. Most of this is based on [pkgs/kde](https://github.com/NixOS/nixpkgs/tree/3f35c2c40fbadf5cba8b45bbeec19879e144262c/pkgs/kde), which I just found to be quite well structured
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/budgie/default.nix | 38 +++++++++++++++++++-------------
+ pkgs/top-level/all-packages.nix  |  2 +-
+ 2 files changed, 24 insertions(+), 16 deletions(-)
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 test built:
-
-- nixosTests.budgie
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326366
-base-commit: 6c12901eb4ccb5befc24543a110dc0865d72b62b
+diff --git a/pkgs/desktops/budgie/default.nix b/pkgs/desktops/budgie/default.nix
+index 52f47d00bdeb..c96b79bf6130 100644
+--- a/pkgs/desktops/budgie/default.nix
++++ b/pkgs/desktops/budgie/default.nix
+@@ -1,15 +1,23 @@
+-{ lib, newScope }:
+-
+-lib.makeScope newScope (self: let
+-  inherit (self) callPackage;
+-in {
+-  budgie-backgrounds = callPackage ./budgie-backgrounds { };
+-  budgie-control-center = callPackage ./budgie-control-center { };
+-  budgie-desktop = callPackage ./budgie-desktop { };
+-  budgie-desktop-view = callPackage ./budgie-desktop-view { };
+-  budgie-desktop-with-plugins = callPackage ./budgie-desktop/wrapper.nix { };
+-  budgie-gsettings-overrides = callPackage ./budgie-gsettings-overrides { };
+-  budgie-screensaver = callPackage ./budgie-screensaver { };
+-  budgie-session = callPackage ./budgie-session { };
+-  magpie = callPackage ./magpie { };
+-})
++{ generateSplicesForMkScope, makeScopeWithSplicing' }:
++let
++  budgiePackages =
++    self:
++    let
++      inherit (self) callPackage;
++    in
++    {
++      budgie-backgrounds = callPackage ./budgie-backgrounds { };
++      budgie-control-center = callPackage ./budgie-control-center { };
++      budgie-desktop = callPackage ./budgie-desktop { };
++      budgie-desktop-view = callPackage ./budgie-desktop-view { };
++      budgie-desktop-with-plugins = callPackage ./budgie-desktop/wrapper.nix { };
++      budgie-gsettings-overrides = callPackage ./budgie-gsettings-overrides { };
++      budgie-screensaver = callPackage ./budgie-screensaver { };
++      budgie-session = callPackage ./budgie-session { };
++      magpie = callPackage ./magpie { };
++    };
++in
++makeScopeWithSplicing' {
++  otherSplices = generateSplicesForMkScope "budgie";
++  f = budgiePackages;
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a3b00aebac9d..701eb3972faa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37210,7 +37210,7 @@ with pkgs;
+     appls = [ prio ];
+   };
+ 
+-  budgie = recurseIntoAttrs (callPackage ../desktops/budgie { });
++  budgie = callPackage ../desktops/budgie { };
+   budgiePlugins = recurseIntoAttrs (callPackage ../desktops/budgie/plugins { });
+ 
+   cdesktopenv = callPackage ../desktops/cdesktopenv { };

@@ -1,17 +1,27 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gpu-screen-recorder{,-gtk}: Update to unstable-2024-07-05 (+ systemd unit and capabilities)
-Date: Wed, 10 Jul 2024 23:59:49 +0000
-Message-ID: <324585.c2221734251@nixpkgs.nixlore.dev>
-In-Reply-To: <324585@nixpkgs.nixlore.dev>
-References: <324585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages.cutensor: 1.7.0 -> 2.0.2.4
+Date: Thu, 11 Jul 2024 00:00:42 +0000
+Message-ID: <324674.rc1673218733@nixpkgs.nixlore.dev>
+In-Reply-To: <324674.patch.0b108d35d1a0@nixpkgs.nixlore.dev>
+References: <324674@nixpkgs.nixlore.dev> <324674.patch.0b108d35d1a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324585#issuecomment-2221734251
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324674#discussion_r1673218733
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks great. Thanks for making this! I've been meaning to make something for this but never got around to it.
+> diff --git a/pkgs/development/cuda-modules/cutensor/extension.nix b/pkgs/development/cuda-modules/cutensor/extension.nix
+> @@ -96,11 +97,14 @@ let
+> [...]
+>      (attrsets.attrByPath [
+>        pname
+>        redistArch
+> -    ] null feature) != null;
+> +    ] null feature) != null
+> +
+> +    # NOTE: This is an ad hoc hack; manifest schemas do not support version constraints yet
+> +    && !(lib.versionOlder cudaVersion "11.0" && lib.versionAtLeast redistrib.${pname}.version "2.0.2");
 
-Could this work well with the [unstable updater](https://github.com/NixOS/nixpkgs/blob/master/pkgs/common-updater/unstable-updater.nix)? gpu-screen-recorder in the past has been lacking updates in nixpkgs.
+@ConnorBaker I don't suppose it's worth the effort trying to accommodate this generically until after we've refactored cuda to have only one evalModules call

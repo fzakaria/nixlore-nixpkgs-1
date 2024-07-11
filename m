@@ -1,15 +1,24 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform: 1.8.5 -> 1.9.2
-Date: Thu, 11 Jul 2024 09:55:24 +0000
-Message-ID: <326158.merged.1720691724@nixpkgs.nixlore.dev>
-In-Reply-To: <326158@nixpkgs.nixlore.dev>
-References: <326158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pt2-clone: fix NixOS test failure due to whitespace in icon name
+Date: Thu, 11 Jul 2024 09:55:56 +0000
+Message-ID: <326267.c2222515662@nixpkgs.nixlore.dev>
+In-Reply-To: <326267@nixpkgs.nixlore.dev>
+References: <326267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326158
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326267#issuecomment-2222515662
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 199a76eaf7e5d157e14f77094a74394bb5ec88d3.
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-326267-to-release-24.05 origin/release-24.05
+cd .worktree/backport-326267-to-release-24.05
+git switch --create backport-326267-to-release-24.05
+git cherry-pick -x 6ac1f552bae09bbf4c19eccf47583a58cc2738bd
+```

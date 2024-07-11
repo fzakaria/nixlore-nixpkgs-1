@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensbi: 1.4 -> 1.5
-Date: Thu, 11 Jul 2024 12:59:38 +0000
-Message-ID: <323609.merged.1720702778@nixpkgs.nixlore.dev>
-In-Reply-To: <323609@nixpkgs.nixlore.dev>
-References: <323609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperlib: init at 3.1.6
+Date: Thu, 11 Jul 2024 14:18:01 +0000
+Message-ID: <323958.r2172040824@nixpkgs.nixlore.dev>
+In-Reply-To: <323958@nixpkgs.nixlore.dev>
+References: <323958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323609
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323958#pullrequestreview-2172040824
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c7fcf487f66525a527701e13336337c2f2b1ca1.
+Approved.
+
+Reviewed-by: nevivurn <nevivurn@users.noreply.github.com>

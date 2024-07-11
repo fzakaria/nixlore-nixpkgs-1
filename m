@@ -1,22 +1,30 @@
-From: "midischwarz12" <midischwarz12@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/55] inter-nerdfont: init at 4.0
-Date: Thu, 11 Jul 2024 16:31:32 +0000
-Message-ID: <326331.c2223384704@nixpkgs.nixlore.dev>
-In-Reply-To: <326331@nixpkgs.nixlore.dev>
-References: <326331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv-subs-popout: init at 0.5.2
+Date: Thu, 11 Jul 2024 16:31:47 +0000
+Message-ID: <326326.rc1674328680@nixpkgs.nixlore.dev>
+In-Reply-To: <326326.patch.89f3f084d043@nixpkgs.nixlore.dev>
+References: <326326@nixpkgs.nixlore.dev> <326326.patch.89f3f084d043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326331#issuecomment-2223384704
-X-GitHub-Login: midischwarz12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326326#discussion_r1674328680
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for the contribution! I have some additional feedback below.
-> 
-> Also, please rebase + squash into two commits:
-> 
-> * `maintainers: add cvoges12`
-> * `inter-nerdfont: init at 4.0`
+> diff --git a/pkgs/by-name/mp/mpv-subs-popout/package.nix b/pkgs/by-name/mp/mpv-subs-popout/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +}:
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "mpv-subs-popout";
+> +  version = "0.5.2";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "sdaqo";
+> +    repo = pname;
 
-Wouldn't I need to send in a new PR for this? @eclairevoyant
+Avoid `repo = pname` pattern
+```suggestion
+    repo = "mpv-subs-popout";
+```

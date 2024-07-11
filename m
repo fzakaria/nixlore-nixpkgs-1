@@ -1,85 +1,107 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/39] pshs: 0.3.4 -> 0.4.3
-Date: Thu, 11 Jul 2024 23:21:00 +0000
-Message-ID: <326402.patch.f67cebe1cf6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/39] qodem: move to `pkgs/by-name`
+Date: Thu, 11 Jul 2024 23:21:01 +0000
+Message-ID: <326402.patch.953b05c022cc@nixpkgs.nixlore.dev>
 In-Reply-To: <326402@nixpkgs.nixlore.dev>
 References: <326402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326402/commits/f67cebe1cf6cba5beb5b4d3a0bc7b81c321519c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326402/commits/953b05c022ccef49d1f9fce1086cc91354bc1dfd
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Includes a fix for miniupnpc 2.2.8.
 ---
- pkgs/by-name/ps/pshs/package.nix | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ pkgs/by-name/qo/qodem/package.nix       | 30 +++++++++++++++++++++++++
+ pkgs/tools/networking/qodem/default.nix | 30 -------------------------
+ pkgs/top-level/all-packages.nix         |  2 --
+ 3 files changed, 30 insertions(+), 32 deletions(-)
+ create mode 100644 pkgs/by-name/qo/qodem/package.nix
+ delete mode 100644 pkgs/tools/networking/qodem/default.nix
 
-diff --git a/pkgs/by-name/ps/pshs/package.nix b/pkgs/by-name/ps/pshs/package.nix
-index 72414aca0a7d..a51d8bf90774 100644
---- a/pkgs/by-name/ps/pshs/package.nix
-+++ b/pkgs/by-name/ps/pshs/package.nix
-@@ -2,28 +2,31 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  autoreconfHook,
-+  meson,
-+  ninja,
-   pkg-config,
-   libevent,
-   file,
-   qrencode,
-+  openssl,
-   miniupnpc,
-   nix-update-script,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pshs";
--  version = "0.3.4";
-+  version = "0.4.3";
- 
-   src = fetchFromGitHub {
--    owner = "mgorny";
-+    owner = "projg2";
-     repo = "pshs";
-     rev = "v${finalAttrs.version}";
--    sha256 = "1j8j4r0vsmp6226q6jdgf9bzhx3qk7vdliwaw7f8kcsrkndkg6p4";
-+    hash = "sha256-sfhhxeQa0rmBerfAemuHou0N001Zq5Hh7s7utxLQHOI=";
-   };
- 
-   nativeBuildInputs = [
--    autoreconfHook
-+    meson
-+    ninja
-     pkg-config
-   ];
- 
-@@ -31,14 +34,12 @@ stdenv.mkDerivation (finalAttrs: {
-     libevent
-     file
-     qrencode
-+    openssl
-     miniupnpc
-   ];
- 
-   strictDeps = true;
- 
--  # SSL requires libevent at 2.1 with ssl support
--  configureFlags = [ "--disable-ssl" ];
+diff --git a/pkgs/by-name/qo/qodem/package.nix b/pkgs/by-name/qo/qodem/package.nix
+new file mode 100644
+index 000000000000..6451a7d8d316
+--- /dev/null
++++ b/pkgs/by-name/qo/qodem/package.nix
+@@ -0,0 +1,30 @@
++{ lib, stdenv, fetchFromGitHub, autoconf, automake, ncurses, SDL, gpm, miniupnpc }:
++
++stdenv.mkDerivation rec {
++  pname = "qodem";
++  version = "1.0.1";
++
++  src = fetchFromGitHub {
++    owner = "klamonte";
++    repo = "qodem";
++    rev = "v${version}";
++    sha256 = "NAdcTVmNrDa3rbsbxJxFoI7sz5NK5Uw+TbP+a1CdB+Q=";
++  };
++
++  nativeBuildInputs = [ autoconf automake ];
++  buildInputs = [ ncurses SDL gpm miniupnpc ];
++
++  meta = with lib; {
++    homepage = "https://qodem.sourceforge.net/";
++    description = "Re-implementation of the DOS-era Qmodem serial communications package";
++    longDescription = ''
++      Qodem is a from-scratch clone implementation of the Qmodem
++      communications program made popular in the days when Bulletin Board
++      Systems ruled the night. Qodem emulates the dialing directory and the
++      terminal screen features of Qmodem over both modem and Internet
++      connections.
++    '';
++    maintainers = with maintainers; [ embr ];
++    license = licenses.publicDomain;
++  };
++}
+diff --git a/pkgs/tools/networking/qodem/default.nix b/pkgs/tools/networking/qodem/default.nix
+deleted file mode 100644
+index 6451a7d8d316..000000000000
+--- a/pkgs/tools/networking/qodem/default.nix
++++ /dev/null
+@@ -1,30 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, autoconf, automake, ncurses, SDL, gpm, miniupnpc }:
 -
-   __structuredAttrs = true;
+-stdenv.mkDerivation rec {
+-  pname = "qodem";
+-  version = "1.0.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "klamonte";
+-    repo = "qodem";
+-    rev = "v${version}";
+-    sha256 = "NAdcTVmNrDa3rbsbxJxFoI7sz5NK5Uw+TbP+a1CdB+Q=";
+-  };
+-
+-  nativeBuildInputs = [ autoconf automake ];
+-  buildInputs = [ ncurses SDL gpm miniupnpc ];
+-
+-  meta = with lib; {
+-    homepage = "https://qodem.sourceforge.net/";
+-    description = "Re-implementation of the DOS-era Qmodem serial communications package";
+-    longDescription = ''
+-      Qodem is a from-scratch clone implementation of the Qmodem
+-      communications program made popular in the days when Bulletin Board
+-      Systems ruled the night. Qodem emulates the dialing directory and the
+-      terminal screen features of Qmodem over both modem and Internet
+-      connections.
+-    '';
+-    maintainers = with maintainers; [ embr ];
+-    license = licenses.publicDomain;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bfca35acc65e..0076e722e11a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12091,8 +12091,6 @@ with pkgs;
  
-   passthru.updateScript = nix-update-script { };
-@@ -48,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "pshs";
-     homepage = "https://github.com/mgorny/pshs";
-     sourceProvenance = [ lib.sourceTypes.fromSource ];
--    license = lib.licenses.bsd3;
-+    license = lib.licenses.gpl2Plus;
-     platforms = lib.platforms.unix;
-   };
- })
+   qmarkdowntextedit = libsForQt5.callPackage  ../development/libraries/qmarkdowntextedit { };
+ 
+-  qodem = callPackage ../tools/networking/qodem { };
+-
+   qosmic = libsForQt5.callPackage ../applications/graphics/qosmic { };
+ 
+   qovery-cli = callPackage ../tools/admin/qovery-cli { };

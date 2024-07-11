@@ -1,19 +1,26 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform: 1.8.5 -> 1.9.2
-Date: Thu, 11 Jul 2024 07:06:01 +0000
-Message-ID: <326158.c2222192029@nixpkgs.nixlore.dev>
-In-Reply-To: <326158@nixpkgs.nixlore.dev>
-References: <326158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.flowmc: init at 0.3.4
+Date: Thu, 11 Jul 2024 07:08:42 +0000
+Message-ID: <326141.c2222196252@nixpkgs.nixlore.dev>
+In-Reply-To: <326141@nixpkgs.nixlore.dev>
+References: <326141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326158#issuecomment-2222192029
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326141#issuecomment-2222196252
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 326158` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 326141` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  8 packages marked as broken and skipped:
 
-- terraform (terraform_1)
+- python311Packages.corner
+- python311Packages.corner.dist
+- python311Packages.evosax
+- python311Packages.evosax.dist
+- python311Packages.flowmc
+- python311Packages.flowmc.dist
+- python312Packages.corner
+- python312Packages.corner.dist

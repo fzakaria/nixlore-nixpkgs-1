@@ -1,42 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] python312Packages.django-storages: 1.14.2 -> 1.14.4
-Date: Thu, 11 Jul 2024 17:47:53 +0000
-Message-ID: <326357.patch.2ff8b3f6a989@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] Merge release-24.05 into staging-next-24.05
+Date: Thu, 11 Jul 2024 17:47:54 +0000
+Message-ID: <326357.patch.7b77d662d6cc@nixpkgs.nixlore.dev>
 In-Reply-To: <326357@nixpkgs.nixlore.dev>
 References: <326357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326357/commits/2ff8b3f6a989d30adeb1dd4dd0989be2de2388cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326357/commits/7b77d662d6cc01219d0462801922bf7ebd5d7c8a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jschneier/django-storages/blob/1.14.4/CHANGELOG.rst
-(cherry picked from commit eb8d90ecec8363f67b1531a9b0813e5f51e0c8d8)
----
- pkgs/development/python-modules/django-storages/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/django-storages/default.nix b/pkgs/development/python-modules/django-storages/default.nix
-index f7524810f4a1..84378ee311a8 100644
---- a/pkgs/development/python-modules/django-storages/default.nix
-+++ b/pkgs/development/python-modules/django-storages/default.nix
-@@ -19,7 +19,7 @@
- 
- buildPythonPackage rec {
-   pname = "django-storages";
--  version = "1.14.2";
-+  version = "1.14.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "jschneier";
-     repo = "django-storages";
-     rev = "refs/tags/${version}";
--    hash = "sha256-V0uFZvnBi0B31b/j/u3Co6dd9XcdVefiSkl3XmCTJG4=";
-+    hash = "sha256-nlM/XPot3auLzNsnHCVtog2WmiaibDRgbPOw9A5F9QI=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+[nixlore: commit 7b77d662d6cc01219d0462801922bf7ebd5d7c8a is a merge and has no patch of its own.]

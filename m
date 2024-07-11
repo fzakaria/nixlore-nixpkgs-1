@@ -1,12 +1,12 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/39] elements: add patch for miniupnpc 2.2.8
-Date: Thu, 11 Jul 2024 23:20:53 +0000
-Message-ID: <326402.patch.9511ce956657@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/39] particl-core: add patch for miniupnpc 2.2.8
+Date: Thu, 11 Jul 2024 23:20:54 +0000
+Message-ID: <326402.patch.fcf6c25a63fd@nixpkgs.nixlore.dev>
 In-Reply-To: <326402@nixpkgs.nixlore.dev>
 References: <326402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326402/commits/9511ce9566579adb53b24c61dbbae6cdd8b0c54c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326402/commits/fcf6c25a63fd49d3d49c5551ed315b7fdcce7ee0
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,23 +15,23 @@ Content-Transfer-Encoding: 8bit
 Upstream seems to regularly merge in upstream Bitcoin changes, so I
 haven’t bothered sending this there.
 ---
- pkgs/applications/blockchains/elements/default.nix | 9 +++++++++
+ pkgs/applications/blockchains/particl-core/default.nix | 9 +++++++++
  1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/applications/blockchains/elements/default.nix b/pkgs/applications/blockchains/elements/default.nix
-index 68dfa2be0579..90bc9195f9b5 100644
---- a/pkgs/applications/blockchains/elements/default.nix
-+++ b/pkgs/applications/blockchains/elements/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
+diff --git a/pkgs/applications/blockchains/particl-core/default.nix b/pkgs/applications/blockchains/particl-core/default.nix
+index dcd9f107b926..cacb8f5f4619 100644
+--- a/pkgs/applications/blockchains/particl-core/default.nix
++++ b/pkgs/applications/blockchains/particl-core/default.nix
+@@ -4,6 +4,7 @@
+ , boost
+ , db48
  , fetchFromGitHub
 +, fetchpatch2
- , autoreconfHook
- , pkg-config
- , util-linux
-@@ -33,6 +34,14 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-qHtSgfZGZ4Beu5fsJAOZm8ejj7wfHBbOS6WAjOrCuw4=";
+ , libevent
+ , miniupnpc
+ , openssl
+@@ -25,6 +26,14 @@ stdenv.mkDerivation rec {
+     hash = "sha256-RxkLt+7u+r5jNwEWiArTUpZ8ykYwWtvIDFXTSKhGN/w=";
    };
  
 +  patches = [
@@ -42,6 +42,6 @@ index 68dfa2be0579..90bc9195f9b5 100644
 +    })
 +  ];
 +
-   nativeBuildInputs =
-     [ autoreconfHook pkg-config ]
-     ++ lib.optionals stdenv.isLinux [ util-linux ]
+   nativeBuildInputs = [ pkg-config autoreconfHook ];
+   buildInputs = [ openssl db48 boost zlib miniupnpc libevent zeromq unixtools.hexdump python3 ];
+ 

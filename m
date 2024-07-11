@@ -1,45 +1,150 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libtorrent-rasterbar-1_2_x: partial fix and update error message
-Date: Thu, 11 Jul 2024 00:12:05 +0000
-Message-ID: <326219.patch.925edca3b12f@nixpkgs.nixlore.dev>
-In-Reply-To: <326219@nixpkgs.nixlore.dev>
-References: <326219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dotnet: July 2024 releases
+Date: Thu, 11 Jul 2024 00:12:38 +0000
+Message-ID: <326130.c2221748155@nixpkgs.nixlore.dev>
+In-Reply-To: <326130@nixpkgs.nixlore.dev>
+References: <326130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326219/commits/925edca3b12fbf091ed097a30540e901fb53f80e
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326130#issuecomment-2221748155
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libtorrent-rasterbar/1.2.nix | 2 +-
- pkgs/top-level/all-packages.nix                         | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 326130` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/libtorrent-rasterbar/1.2.nix b/pkgs/development/libraries/libtorrent-rasterbar/1.2.nix
-index d1cc52592215..db697b889e6c 100644
---- a/pkgs/development/libraries/libtorrent-rasterbar/1.2.nix
-+++ b/pkgs/development/libraries/libtorrent-rasterbar/1.2.nix
-@@ -48,7 +48,7 @@ in stdenv.mkDerivation {
-     description = "C++ BitTorrent implementation focusing on efficiency and scalability";
-     license = licenses.bsd3;
-     maintainers = [ ];
--    broken = true; # ModuleNotFoundError: No module named 'distutils'
-     platforms = platforms.unix;
-+    broken = true; # At 2024-07-10. Errors as: ‘PyUnicode_AS_DATA’ was not declared in this scope
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1df710a06c01..484a2fae7c2e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22632,7 +22632,7 @@ with pkgs;
- 
-   libtorrent-rasterbar-1_2_x = callPackage ../development/libraries/libtorrent-rasterbar/1.2.nix {
-     inherit (darwin.apple_sdk.frameworks) SystemConfiguration;
--    python = python3;
-+    python = python3Packages.python.withPackages (p: [ p.setuptools ]);
-   };
- 
-   libtorrent-rasterbar = libtorrent-rasterbar-2_0_x;
+  4 packages marked as broken and skipped:
+
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+
+  11 packages failed to build:
+
+- beatsabermodmanager
+- garnet
+- godot3-mono
+- godot3-mono-debug-server
+- godot3-mono-export-templates
+- godot3-mono-headless
+- godot3-mono-headless.dev
+- godot3-mono-headless.man
+- godot3-mono-server
+- godot3-mono.dev
+- godot3-mono.man
+
+  111 packages built:
+
+- ArchiSteamFarm
+- alttpr-opentracker
+- am2rlauncher
+- avalonia-ilspy
+- azure-functions-core-tools
+- bicep
+- bililiverecorder
+- boogie
+- btcpayserver
+- btcpayserver-altcoins
+- cavalier
+- celeste64
+- csharp-ls
+- csharpier
+- csharprepl
+- cyclonedx-cli
+- dafny
+- denaro
+- depotdownloader
+- discordchatexporter-cli
+- dotnet-aspnetcore
+- dotnet-aspnetcore_8
+- dotnet-outdated
+- dotnet-runtime
+- dotnet-runtime_8
+- dotnet-sdk
+- dotnet-sdk_8
+- dotnetCorePackages.aspnetcore_9_0
+- dotnetCorePackages.dotnet_8.aspnetcore
+- dotnetCorePackages.dotnet_8.runtime
+- dotnetCorePackages.dotnet_8.sdk
+- dotnetCorePackages.dotnet_8.sdk.artifacts
+- dotnetCorePackages.dotnet_8.sdk.packages
+- dotnetCorePackages.dotnet_8.vmr
+- dotnetCorePackages.dotnet_9.aspnetcore
+- dotnetCorePackages.dotnet_9.runtime
+- dotnetCorePackages.dotnet_9.sdk
+- dotnetCorePackages.dotnet_9.sdk.artifacts
+- dotnetCorePackages.dotnet_9.sdk.packages
+- dotnetCorePackages.dotnet_9.vmr
+- dotnetCorePackages.runtime_9_0
+- dotnetCorePackages.sdk_6_0_1xx
+- dotnetCorePackages.sdk_8_0_1xx
+- dotnetCorePackages.sdk_9_0
+- eventstore
+- fable
+- fantomas
+- formula
+- fsautocomplete
+- galaxy-buds-client
+- gh-gei
+- git-credential-manager
+- github-runner
+- gitversion
+- ilspycmd
+- inklecate
+- jackett
+- jellyfin
+- kavita
+- knossosnet
+- libation
+- lidarr
+- lubelogger
+- lumafly
+- marksman
+- mqttmultimeter
+- msbuild
+- naps2
+- nbxplorer
+- netcoredbg
+- networkminer
+- nexusmods-app
+- nexusmods-app-unfree
+- nuget-to-nix
+- omnisharp-roslyn
+- openra
+- opentabletdriver
+- osu-lazer
+- parabolic
+- pbm
+- pre-commit
+- pre-commit.dist
+- prowlarr
+- ps3-disc-dumper
+- python311Packages.asteroid-filterbanks
+- python311Packages.asteroid-filterbanks.dist
+- python311Packages.clr-loader
+- python311Packages.clr-loader.dist
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python311Packages.pythonnet
+- python311Packages.pythonnet.dist
+- python312Packages.asteroid-filterbanks
+- python312Packages.asteroid-filterbanks.dist
+- python312Packages.clr-loader
+- python312Packages.clr-loader.dist
+- python312Packages.pythonnet
+- python312Packages.pythonnet.dist
+- radarr
+- readarr
+- roslyn
+- roslyn-ls
+- ryujinx
+- scarab
+- slskd
+- sonarr
+- space-station-14-launcher
+- technitium-dns-server
+- tone
+- torrentstream
+- xivlauncher

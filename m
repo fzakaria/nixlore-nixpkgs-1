@@ -1,40 +1,40 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ruff: 0.5.0 -> 0.5.1
-Date: Thu, 11 Jul 2024 07:37:50 +0000
-Message-ID: <324823.c2222245963@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jul 2024 07:50:18 +0000
+Message-ID: <324823.c2222267082@nixpkgs.nixlore.dev>
 In-Reply-To: <324823@nixpkgs.nixlore.dev>
 References: <324823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324823#issuecomment-2222245963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324823#issuecomment-2222267082
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324823` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 324823` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  6 packages marked as broken and skipped:
+  10 packages marked as broken and skipped:
 
 - khoj
 - khoj.dist
 - open-webui
 - open-webui.dist
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
 - python312Packages.langchain-community
 - python312Packages.langchain-community.dist
 
-  12 packages failed to build:
+  8 packages failed to build:
 
 - nbqa
 - nbqa.dist
-- python311Packages.langchain-chroma
-- python311Packages.langchain-chroma.dist
 - python311Packages.pyhanko
 - python311Packages.pyhanko.dist
 - python311Packages.xhtml2pdf
 - python311Packages.xhtml2pdf.dist
-- python312Packages.langchain-chroma
-- python312Packages.langchain-chroma.dist
 - vunnel
 - vunnel.dist
 

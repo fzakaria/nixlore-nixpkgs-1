@@ -1,23 +1,27 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "sdaqo" <sdaqo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lief: 0.13.2 -> 0.14.1
+Subject: Re: [PATCH 0/1] mpv-subs-popout: init at 0.5.2
 Date: Thu, 11 Jul 2024 16:38:30 +0000
-Message-ID: <326322.c2223402545@nixpkgs.nixlore.dev>
-In-Reply-To: <326322@nixpkgs.nixlore.dev>
-References: <326322@nixpkgs.nixlore.dev>
+Message-ID: <326326.rc1674336740@nixpkgs.nixlore.dev>
+In-Reply-To: <326326.rc1674328680@nixpkgs.nixlore.dev>
+References: <326326@nixpkgs.nixlore.dev> <326326.rc1674328680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326322#issuecomment-2223402545
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326326#discussion_r1674336740
+X-GitHub-Login: sdaqo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 326322` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/mp/mpv-subs-popout/package.nix b/pkgs/by-name/mp/mpv-subs-popout/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +}:
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "mpv-subs-popout";
+> +  version = "0.5.2";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "sdaqo";
+> +    repo = pname;
 
-  5 packages built:
-
-- lief
-- lief.py (python312Packages.lief ,python312Packages.lief.py)
-- python311Packages.lief (python311Packages.lief.py)
-- trueseeing
-- trueseeing.dist
+oops

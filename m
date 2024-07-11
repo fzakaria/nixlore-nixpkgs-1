@@ -1,30 +1,22 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/55] inter-nerdfont: init at 4.0
-Date: Thu, 11 Jul 2024 15:25:02 +0000
-Message-ID: <326331.rc1674220723@nixpkgs.nixlore.dev>
-In-Reply-To: <326331.patch.45d14085614f@nixpkgs.nixlore.dev>
-References: <326331@nixpkgs.nixlore.dev> <326331.patch.45d14085614f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm: simplify `mkPackage` helper
+Date: Thu, 11 Jul 2024 15:25:18 +0000
+Message-ID: <326138.rc1674221133@nixpkgs.nixlore.dev>
+In-Reply-To: <326138.rc1672450016@nixpkgs.nixlore.dev>
+References: <326138@nixpkgs.nixlore.dev> <326138.rc1672450016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326331#discussion_r1674220723
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326138#discussion_r1674221133
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/inter-nerdfont/package.nix b/pkgs/by-name/in/inter-nerdfont/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    runHook postInstall
-> +  '';
-> +
-> +  buildInputs = builtins.attrValues {
-> +    inherit (pkgs)
-> +      fontforge
-> +      nerd-font-patcher;
-> +  };
+> diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
+> @@ -38,17 +38,10 @@ let
+>        version ? null,
+>      }@args:
+>      let
+> -      args' = {
 
-Can you import dependencies directly as arguments?
-```suggestion
-  buildInputs = [ fontforge nerd-font-patcher ];
-```
+Yes I did.  As mentioned in the PR description, I confirmed with `nixpkgs-review` that this did not change anything in the LLVM derivations (as evaluated), nor in any drv using LLVM

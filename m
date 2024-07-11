@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Smaug123" <Smaug123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk: enable Clang-based builds of jdk{11,17,19,20,21,22}
-Date: Thu, 11 Jul 2024 17:11:21 +0000
-Message-ID: <316300.merged.1720717881@nixpkgs.nixlore.dev>
-In-Reply-To: <316300@nixpkgs.nixlore.dev>
-References: <316300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildDotnetModule: split fetch-deps script to new file
+Date: Thu, 11 Jul 2024 17:48:27 +0000
+Message-ID: <316362.c2223532170@nixpkgs.nixlore.dev>
+In-Reply-To: <316362@nixpkgs.nixlore.dev>
+References: <316362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316300
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316362#issuecomment-2223532170
+X-GitHub-Login: Smaug123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a773e50715ac051c77ee6e6cef90494e3b1b4ec2.
+Yep, so the remaining question is: how best to get the correct hashbang into the file? Before my change, we had `#!/nix/store/spyn2n8l9ca1pkqn20l40l424xmqwda4-bash-5.2p26/bin/bash`.

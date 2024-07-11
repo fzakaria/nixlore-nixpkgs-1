@@ -1,15 +1,22 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some Python 3.12 packages segfault on import PyQt5
-Date: Thu, 11 Jul 2024 15:59:43 +0000
-Message-ID: <326333.c2223316870@nixpkgs.nixlore.dev>
-In-Reply-To: <326333@nixpkgs.nixlore.dev>
-References: <326333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mxisd: remove module
+Date: Thu, 11 Jul 2024 16:02:11 +0000
+Message-ID: <326149.rc1674286453@nixpkgs.nixlore.dev>
+In-Reply-To: <326149.rc1673248356@nixpkgs.nixlore.dev>
+References: <326149@nixpkgs.nixlore.dev> <326149.rc1673248356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326333#issuecomment-2223316870
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326149#discussion_r1674286453
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then you can switch to Python 3.11 .
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -9662,8 +9662,6 @@ with pkgs;
+>  
+>    kzipmix = pkgsi686Linux.callPackage ../tools/compression/kzipmix { };
+>  
+> -  ma1sd = callPackage ../servers/ma1sd { };
+
+Done

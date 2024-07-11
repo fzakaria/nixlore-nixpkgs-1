@@ -1,13 +1,13 @@
-From: "appsforartists" <appsforartists@users.noreply.github.com>
+From: "toast003" <toast003@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] handheld-daemon-ui: init at 3.2.3
-Date: Wed, 10 Jul 2024 16:16:23 +0000
-Message-ID: <305027.rc1672607382@nixpkgs.nixlore.dev>
-In-Reply-To: <305027.patch.ac8bb4e8ba11@nixpkgs.nixlore.dev>
-References: <305027@nixpkgs.nixlore.dev> <305027.patch.ac8bb4e8ba11@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jul 2024 09:59:14 +0000
+Message-ID: <305027.rc1673751747@nixpkgs.nixlore.dev>
+In-Reply-To: <305027.rc1672607382@nixpkgs.nixlore.dev>
+References: <305027@nixpkgs.nixlore.dev> <305027.rc1672607382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305027#discussion_r1672607382
-X-GitHub-Login: appsforartists
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305027#discussion_r1673751747
+X-GitHub-Login: toast003
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    ui = {
 > +      enable = mkEnableOption "Handheld Daemon UI";
 
-Can we have this default to use the same value as `handheld-daemon.enable`?
+Sure thing

@@ -1,15 +1,17 @@
-From: "konst-aa" <konst-aa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] akku: Add akkuPackages, introduce deps.toml
-Date: Mon, 08 Jul 2024 14:50:24 +0000
-Message-ID: <288691.c2214313346@nixpkgs.nixlore.dev>
-In-Reply-To: <288691@nixpkgs.nixlore.dev>
-References: <288691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ZLUDA: init at 3
+Date: Thu, 11 Jul 2024 23:15:49 +0000
+Message-ID: <288644.c2224103645@nixpkgs.nixlore.dev>
+In-Reply-To: <288644@nixpkgs.nixlore.dev>
+References: <288644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288691#issuecomment-2214313346
-X-GitHub-Login: konst-aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288644#issuecomment-2224103645
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! I'm sorry it took this long. Any recruiters that may look at this in the following years, I apologize to you as well.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/testing-gpu-compute-on-amd-apu-nixos/47060/4

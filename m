@@ -1,38 +1,15 @@
-From: "Lin Jian" <me@linj.tech>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] emacs: 29.3 -> 29.4
-Date: Thu, 11 Jul 2024 17:46:44 +0000
-Message-ID: <326357.patch.77d1f9eabed1@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] Merge pull request #321921 from NixOS/backport-321870-to-staging-24.05
+Date: Thu, 11 Jul 2024 17:46:45 +0000
+Message-ID: <326357.patch.dcf03dd66ea0@nixpkgs.nixlore.dev>
 In-Reply-To: <326357@nixpkgs.nixlore.dev>
 References: <326357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326357/commits/77d1f9eabed16320747a5a80f66dcca8161f581e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326357/commits/dcf03dd66ea0ae0b310b924653b99a3c34559e40
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://mail.gnu.org/archive/html/emacs-devel/2024-06/msg00695.html
-(cherry picked from commit 25bc4a5a200c75bc5fdc75e0687e48a6bac5a49b)
----
- pkgs/applications/editors/emacs/sources.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
-index c8f80ef9fe6c..a42e5a96810d 100644
---- a/pkgs/applications/editors/emacs/sources.nix
-+++ b/pkgs/applications/editors/emacs/sources.nix
-@@ -98,10 +98,10 @@ in
- 
-   emacs29 = import ./make-emacs.nix (mkArgs {
-     pname = "emacs";
--    version = "29.3";
-+    version = "29.4";
-     variant = "mainline";
--    rev = "29.3";
--    hash = "sha256-4yN81djeKb9Hlr6MvaDdXqf4XOl0oolXEYGqkA+KUO0=";
-+    rev = "29.4";
-+    hash = "sha256-FCP6ySkN9mAdp2T09n6foS2OciqZXc/54guRZ0B4Z2s=";
-   });
- 
-   emacs28-macport = import ./make-emacs.nix (mkArgs {
+[nixlore: commit dcf03dd66ea0ae0b310b924653b99a3c34559e40 is a merge and has no patch of its own.]

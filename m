@@ -1,17 +1,31 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Open WebUI: Web Search use Google PSE causes core dump
-Date: Thu, 11 Jul 2024 08:20:22 +0000
-Message-ID: <325673.c2222322734@nixpkgs.nixlore.dev>
-In-Reply-To: <325673@nixpkgs.nixlore.dev>
-References: <325673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Init deno language support
+Date: Thu, 11 Jul 2024 08:23:46 +0000
+Message-ID: <326003.rc1673612431@nixpkgs.nixlore.dev>
+In-Reply-To: <326003.patch.39816c719637@nixpkgs.nixlore.dev>
+References: <326003@nixpkgs.nixlore.dev> <326003.patch.39816c719637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325673#issuecomment-2222322734
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326003#discussion_r1673612431
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you want, you can use [that project](https://github.com/drupol/wip-services-flake-llm) to get everything (ollama, open-webui, searxng, tika) setup with one single command: `nix run git+https://github.com/drupol/wip-services-flake-llm`. I share that project with some of my colleagues already.
+> diff --git a/pkgs/build-support/deno/buildDenoApplication.nix b/pkgs/build-support/deno/buildDenoApplication.nix
+> @@ -0,0 +1,474 @@
+> [...]
+> +
+> +  # References used:
+> +  # pkgs/build-support/rust/build-rust-package/default.nix
+> +  # pkgs/build-support/node/build-npm-package/default.nix
+> +  # pkgs/build-support/go/module.nix
+> +  # 
+> +  # Looked at and didnt understand:
+> +  # pkgs/development/compilers/nim/build-nim-package.nix
 
-If you want to tweak some env. variables, just clone the project and edit them in the file `flake.nix`, then run again `nix run .` inside the repository directory.
+`build-nim-package.nix` is convoluted and hard to understand because it uses fixed-point style right off, it does lockfile processing, and it has a function for overriding the lockfile.
+
+The solution might be too much of a hack to be a good example but think the Nim problem is conceptually similar to Dino in that the Nim package description format and lockfiles are not reproducible by Nix standards. The current Nim solution is to use a tool to create a Nix specific lockfile when manually updating packages and commit the lockfile into Nixpkgs. There isn't anything so show that this will scale well into the future.
+
+The solution that I've been working on is to [reuse](https://git.sr.ht/~ehmry/nim_lk#nimble-to-cyclonedx-sbom) an independent software-bill-of-materials standard and add some Nix annotations but nothing has been merged to Nixpkgs. This comes with an alternative implementation of `build-nim-package.nix` - [build-nim-sbom.nix](https://git.sr.ht/~ehmry/nim_lk/tree/trunk/build-nim-sbom.nix).

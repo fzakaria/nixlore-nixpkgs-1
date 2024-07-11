@@ -1,15 +1,22 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gns3-gui-2.2.47
-Date: Thu, 11 Jul 2024 09:03:21 +0000
-Message-ID: <326245.c2222405775@nixpkgs.nixlore.dev>
-In-Reply-To: <326245@nixpkgs.nixlore.dev>
-References: <326245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.nodriver: init at 0.34
+Date: Thu, 11 Jul 2024 09:03:49 +0000
+Message-ID: <326242.c2222406747@nixpkgs.nixlore.dev>
+In-Reply-To: <326242@nixpkgs.nixlore.dev>
+References: <326242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326245#issuecomment-2222405775
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326242#issuecomment-2222406747
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @anthonyroussel
+Result of `nixpkgs-review pr 326242` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.nodriver
+- python311Packages.nodriver.dist
+- python312Packages.nodriver
+- python312Packages.nodriver.dist

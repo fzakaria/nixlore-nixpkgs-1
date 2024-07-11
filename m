@@ -1,15 +1,23 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/installation-cd-base: add git & rsync
-Date: Thu, 11 Jul 2024 22:19:23 +0000
-Message-ID: <325511.c2224047047@nixpkgs.nixlore.dev>
-In-Reply-To: <325511@nixpkgs.nixlore.dev>
-References: <325511@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jul 2024 22:32:46 +0000
+Message-ID: <325511.rc1674787022@nixpkgs.nixlore.dev>
+In-Reply-To: <325511.patch.e9a119ead427@nixpkgs.nixlore.dev>
+References: <325511@nixpkgs.nixlore.dev> <325511.patch.e9a119ead427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325511#issuecomment-2224047047
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325511#discussion_r1674787022
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will probably be merged whenever someone with merged access glaces at it
+> diff --git a/nixos/modules/installer/cd-dvd/installation-cd-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-base.nix
+> @@ -46,5 +46,12 @@ with lib;
+>      done
+>    '';
+>  
+> +  environment.defaultPackages = with pkgs; [
+> +    # Include some version control tools.
+
+very much a nitpick but remove that comment, otherwise lgtm

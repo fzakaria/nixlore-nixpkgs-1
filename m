@@ -1,12 +1,12 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rsshub: init at 0-unstable-2024-07-08
-Date: Thu, 11 Jul 2024 07:24:29 +0000
-Message-ID: <325798.rc1673535725@nixpkgs.nixlore.dev>
+Date: Thu, 11 Jul 2024 07:25:21 +0000
+Message-ID: <325798.rc1673536935@nixpkgs.nixlore.dev>
 In-Reply-To: <325798.patch.4c07a740f431@nixpkgs.nixlore.dev>
 References: <325798@nixpkgs.nixlore.dev> <325798.patch.4c07a740f431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325798#discussion_r1673535725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325798#discussion_r1673536935
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/rs/rsshub/package.nix b/pkgs/by-name/rs/rsshub/package.nix
 > @@ -0,0 +1,83 @@
 > [...]
-> +    owner = "DIYgod";
-> +    repo = "RSSHub";
-> +    rev = "6a29ca395191e745f991b9a0643a2fa9a66c8730";
-> +    hash = "sha256-K7qNPF1vdqhNEjWcysnj20Qaltu3rnhi1bVnIEOTiuk=";
-> +  };
+> +  meta = {
+> +    description = "RSS feed generator";
+> +    longDescription = ''
+> +      RSSHub is an open source, easy to use, and extensible RSS feed generator. It's capable of generating RSS feeds from pretty much everything.
 > +
-> +  patches = [
-> +    (substitute {
+> +      RSSHub delivers millions of contents aggregated from all kinds of sources, our vibrant open source community is ensuring the deliver of RSSHub's new routes, new features and bug fixes.
+> +    '';
+> +    homepage = "https://github.com/DIYgod/RSSHub";
 
-Use `substituteAll` like
-
-https://github.com/NixOS/nixpkgs/blob/feb2849fdeb70028c70d73b848214b00d324a497/pkgs/by-name/li/librum/package.nix#L27-L31
-
-This seems not in documentation, I'll update it later
+```suggestion
+    homepage = "https://docs.rsshub.app";
+```

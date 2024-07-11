@@ -1,15 +1,16 @@
-From: "abdennourzahaf" <abdennourzahaf@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_hubstaff_1.6.13-269829b4_=E2=86=92_1.6.23-5?= =?utf-8?q?c646160?=
-Date: Thu, 11 Jul 2024 18:32:18 +0000
-Message-ID: <322533.closed.1720722738@nixpkgs.nixlore.dev>
-In-Reply-To: <322533@nixpkgs.nixlore.dev>
-References: <322533@nixpkgs.nixlore.dev>
+Subject: Re: Package request: stremio-shell
+Date: Thu, 11 Jul 2024 21:28:58 +0000
+Message-ID: <322065.c2223970001@nixpkgs.nixlore.dev>
+In-Reply-To: <322065@nixpkgs.nixlore.dev>
+References: <322065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322533
-X-GitHub-Login: abdennourzahaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322065#issuecomment-2223970001
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+stremio-shell is already packaged in nixos under the name: stremio
+https://search.nixos.org/packages?channel=unstable&show=stremio

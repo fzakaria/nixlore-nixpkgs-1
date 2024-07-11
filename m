@@ -1,129 +1,49 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grass: sync packaging with upstream
-Date: Thu, 11 Jul 2024 11:39:52 +0000
-Message-ID: <326291.patch.71b28e353ce9@nixpkgs.nixlore.dev>
-In-Reply-To: <326291@nixpkgs.nixlore.dev>
-References: <326291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Reapply "miniupnpc: 2.2.7 -> 2.2.8 , support static build"
+Date: Thu, 11 Jul 2024 11:40:13 +0000
+Message-ID: <326292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326291/commits/71b28e353ce926683b6b176568afd63373d6c480
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326292
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/gis/grass/default.nix | 44 ++++++++++++++++---------
- 1 file changed, 28 insertions(+), 16 deletions(-)
+Reapply the miniupnpc update that caused a few issues (with transmission_4) for example. I intend to run a nixpkgs-review to see how much breakage does it create, and perhaps fix each one of the issues with patches.
 
-diff --git a/pkgs/applications/gis/grass/default.nix b/pkgs/applications/gis/grass/default.nix
-index 41d560a4ebd5..03e2e24b2978 100644
---- a/pkgs/applications/gis/grass/default.nix
-+++ b/pkgs/applications/gis/grass/default.nix
-@@ -5,17 +5,22 @@
- , makeWrapper
- , wrapGAppsHook3
- 
-+, withOpenGL ? true
-+
- , bison
- , blas
- , cairo
- , ffmpeg
- , fftw
- , flex
-+, freetype
- , gdal
- , geos
-+, lapack
-+, libGLU
- , libiconv
--, libmysqlclient
- , libpng
-+, libsvm
- , libtiff
- , libxml2
- , netcdf
-@@ -33,6 +38,7 @@
- 
- let
-   pyPackages = python311Packages;
-+
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "grass";
-@@ -53,7 +59,6 @@ stdenv.mkDerivation (finalAttrs: {
-     flex
-     gdal # for `gdal-config`
-     geos # for `geos-config`
--    libmysqlclient # for `mysql_config`
-     netcdf # for `nc-config`
-     pkg-config
-   ] ++ (with pyPackages; [ python-dateutil numpy wxpython ]);
-@@ -63,10 +68,12 @@ stdenv.mkDerivation (finalAttrs: {
-     cairo
-     ffmpeg
-     fftw
-+    freetype
-     gdal
-     geos
--    libmysqlclient
-+    lapack
-     libpng
-+    libsvm
-     libtiff
-     libxml2
-     netcdf
-@@ -78,7 +85,8 @@ stdenv.mkDerivation (finalAttrs: {
-     wxGTK32
-     zlib
-     zstd
--  ] ++ lib.optionals stdenv.isDarwin [ libiconv ];
-+  ] ++ lib.optionals withOpenGL [ libGLU ]
-+  ++ lib.optionals stdenv.isDarwin [ libiconv ];
- 
-   strictDeps = true;
- 
-@@ -87,26 +95,30 @@ stdenv.mkDerivation (finalAttrs: {
-     ./clang-integer-conversion.patch
-   ];
- 
--  # Correct mysql_config query
--  postPatch = ''
--    substituteInPlace configure --replace "--libmysqld-libs" "--libs"
--  '';
--
-   configureFlags = [
-     "--with-blas"
-+    "--with-cairo-ldflags=-lfontconfig"
-+    "--with-cxx"
-+    "--with-fftw"
-+    "--with-freetype"
-     "--with-geos"
--    # It complains about missing libmysqld but doesn't really seem to need it
--    "--with-mysql"
--    "--with-mysql-includes=${lib.getDev libmysqlclient}/include/mysql"
--    "--with-mysql-libs=${libmysqlclient}/lib/mysql"
--    "--with-netcdf"
-+    "--with-gdal"
-+    "--with-lapack"
-+    "--with-libsvm"
-+    "--with-nls"
-+    "--with-openmp"
-+    "--with-pdal"
-     "--with-postgres"
-     "--with-postgres-libs=${postgresql.lib}/lib/"
-     "--with-proj-includes=${proj.dev}/include"
-     "--with-proj-libs=${proj}/lib"
-     "--with-proj-share=${proj}/share/proj"
--    "--with-pthread"
--    "--with-readline"
-+    "--with-sqlite"
-+    "--with-zstd"
-+    "--without-bzlib"
-+    "--without-mysql"
-+    "--without-odbc"
-+  ] ++ lib.optionals (! withOpenGL) [
-     "--without-opengl"
-   ] ++ lib.optionals stdenv.isDarwin [
-     "--without-cairo"
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326292
+base-commit: 870dee25191906192cba64a031da23dd035568fd

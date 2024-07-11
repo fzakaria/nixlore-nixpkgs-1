@@ -1,19 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-24.05] python312Packages.django_4: 4.2.12 -> 4.2.14
-Date: Thu, 11 Jul 2024 00:17:28 +0000
-Message-ID: <326195.r2170638751@nixpkgs.nixlore.dev>
-In-Reply-To: <326195@nixpkgs.nixlore.dev>
-References: <326195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-universal-prefetch: init at 0.4.0
+Date: Thu, 11 Jul 2024 00:17:37 +0000
+Message-ID: <326215.c2221752786@nixpkgs.nixlore.dev>
+In-Reply-To: <326215@nixpkgs.nixlore.dev>
+References: <326215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326195#pullrequestreview-2170638751
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326215#issuecomment-2221752786
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Cherry-picked to release-24.05 for testing, built all `.*django.*` packages with no new failures, macos 12 x86_64 & nixos x86_64
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+I'd like some community feedback before this gets merged, hopefully some people stop by and comment their opinion.

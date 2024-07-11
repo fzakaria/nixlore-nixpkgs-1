@@ -1,18 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gleam: 1.3.0 -> 1.3.2
-Date: Thu, 11 Jul 2024 18:37:17 +0000
-Message-ID: <326341.c2223640822@nixpkgs.nixlore.dev>
-In-Reply-To: <326341@nixpkgs.nixlore.dev>
-References: <326341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yosys: 0.42 -> 0.43
+Date: Thu, 11 Jul 2024 18:39:53 +0000
+Message-ID: <326061.r2172753721@nixpkgs.nixlore.dev>
+In-Reply-To: <326061@nixpkgs.nixlore.dev>
+References: <326061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326341#issuecomment-2223640822
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326061#pullrequestreview-2172753721
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`meta.changelog` is missing. Would you mind to add it?
+Approved.
 
-Like such:
-> changelog = "https://github.com/gleam-lang/gleam/blob/v${version}/CHANGELOG.md";
+Darwin tests are taking forever, but LGTM.
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>

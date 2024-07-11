@@ -1,61 +1,47 @@
 From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/19] nixos/piped: more robust externalUrl handling
-Date: Thu, 11 Jul 2024 02:34:22 +0000
-Message-ID: <326238.patch.b676acc6314f@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/19] nixos/piped: fix test
+Date: Thu, 11 Jul 2024 02:34:23 +0000
+Message-ID: <326238.patch.4142dd505709@nixpkgs.nixlore.dev>
 In-Reply-To: <326238@nixpkgs.nixlore.dev>
 References: <326238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326238/commits/b676acc6314fbb46e792f327d3e0c557ba59168a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326238/commits/4142dd505709ffe5f8363a91976fb6b46662c725
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/piped.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ nixos/tests/piped.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/piped.nix b/nixos/modules/services/web-apps/piped.nix
-index 9ca2f8557b99..1216ae4e0c33 100644
---- a/nixos/modules/services/web-apps/piped.nix
-+++ b/nixos/modules/services/web-apps/piped.nix
-@@ -5,6 +5,7 @@
-   ...
- }: let
-   cfg = config.services.piped;
-+  https = domain: if lib.hasSuffix ".localhost" domain then "http://${domain}" else "https://${domain}";
- in {
-   options.services.piped = {
-     # TODO split into 3 separate modules?
-@@ -24,7 +25,7 @@ in {
-       externalUrl = lib.mkOption {
-         type = lib.types.str;
-         example = "https://piped.example.com";
--        default = "https://${cfg.frontend.domain}";
-+        default = https cfg.frontend.domain;
-         defaultText = "The {option}`domain`";
-         description = ''
-           The external URL of Piped Frontend.
-@@ -110,8 +111,8 @@ in {
-       externalUrl = lib.mkOption {
-         type = lib.types.str;
-         example = "https://pipedapi.example.com";
--        default = "https://${cfg.backend.nginx.domain}";
--        defaultText = "The {option}`domain`";
-+        default = https cfg.backend.nginx.domain;
-+        defaultText = "The {option}`nginx.domain`";
-         description = ''
-           The external URL of Piped Backend.
-         '';
-@@ -171,8 +172,8 @@ in {
-       externalUrl = lib.mkOption {
-         type = lib.types.str;
-         example = "https://pipedproxy.example.com";
--        default = "https://${cfg.proxy.nginx.domain}";
--        defaultText = "The {option}`domain`";
-+        default = https cfg.proxy.nginx.domain;
-+        defaultText = "The {option}`nginx.domain`";
-         description = ''
-           The external URL of Piped Proxy.
-         '';
+diff --git a/nixos/tests/piped.nix b/nixos/tests/piped.nix
+index 4a30dbb6258c..5537149cbb52 100644
+--- a/nixos/tests/piped.nix
++++ b/nixos/tests/piped.nix
+@@ -2,14 +2,11 @@ import ./make-test-python.nix ({pkgs, ...}: {
+   name = "piped";
+ 
+   meta = {
+-    maintainers = with pkgs.lib.maintainers; [defelo];
++    maintainers = with pkgs.lib.maintainers; [ defelo atemu ];
+   };
+ 
+   nodes = {
+     machine = {
+-      config,
+-      lib,
+-      pkgs,
+       ...
+     }: {
+       services.piped = {
+@@ -61,7 +58,7 @@ import ./make-test-python.nix ({pkgs, ...}: {
+     machine.succeed("curl -s http://piped.example.com/ | grep '<title>Piped</title>'")
+ 
+     asset = next(
+-      x for x in Path("${pkgs.piped}/assets").iterdir()
++      x for x in Path("${pkgs.piped-frontend}/assets").iterdir()
+       if re.match(r"index-[a-zA-Z0-9_]+\.js", x.name)
+       and "pipedapi.kavin.rocks" in x.read_text()
+     )

@@ -1,56 +1,58 @@
-From: "scotttrinh" <scotttrinh@users.noreply.github.com>
+From: "Scott Trinh" <scott@scotttrinh.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gleam: 1.3.0 -> 1.3.2
-Date: Thu, 11 Jul 2024 16:10:55 +0000
-Message-ID: <326341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gleam: 1.3.0 -> 1.3.2
+Date: Thu, 11 Jul 2024 16:10:56 +0000
+Message-ID: <326341.patch.da4cefba503e@nixpkgs.nixlore.dev>
+In-Reply-To: <326341@nixpkgs.nixlore.dev>
+References: <326341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326341/commits/da4cefba503e145d0871716c72eb5d94daa55264
 X-GitHub-Login: scotttrinh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Notable changes:
-- https://github.com/gleam-lang/gleam/pull/3378
-- https://github.com/gleam-lang/gleam/pull/3372
-- https://github.com/gleam-lang/gleam/pull/3381
-- Fix JS compiled output with single-pattern case statements: https://github.com/gleam-lang/gleam/commit/9ed96e301bb41305c880f4f36f0cb606a4e058a4
-
-Full list of changes:
-- https://github.com/gleam-lang/gleam/compare/v1.3.0...v1.3.2
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Release: https://github.com/gleam-lang/gleam/releases/tag/v1.3.2
+Changelog: https://github.com/gleam-lang/gleam/blob/v1.3.2/CHANGELOG.md
+Diff: https://github.com/gleam-lang/gleam/compare/v1.3.0...v1.3.2
 ---
+ pkgs/development/compilers/gleam/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326341
-base-commit: c20399ea2eb952e0fe67a22e2c0988f82ab1b734
+diff --git a/pkgs/development/compilers/gleam/default.nix b/pkgs/development/compilers/gleam/default.nix
+index 94ed718e2a84..234bc86ba318 100644
+--- a/pkgs/development/compilers/gleam/default.nix
++++ b/pkgs/development/compilers/gleam/default.nix
+@@ -12,13 +12,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "gleam";
+-  version = "1.3.0";
++  version = "1.3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "gleam-lang";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-pwcvRj/ENbjLogMxk9AO+X2lqwMY+RjHUrBG/8RXLeo=";
++    hash = "sha256-ncb95NjBH/Nk4XP2QIq66TgY1F7UaOaRIEvZchdo5Kw=";
+   };
+ 
+   nativeBuildInputs = [ git pkg-config ];
+@@ -26,7 +26,7 @@ rustPlatform.buildRustPackage rec {
+   buildInputs = [ openssl ] ++
+     lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
+ 
+-  cargoHash = "sha256-e8Fo0LDo3zXT8wsWhDlnV8i8pRdaTlcSRiuAJvdZ4RI=";
++  cargoHash = "sha256-6fbQOvmXWsU+6QiEHMNsbwuaIH9j0wzp0sNR7W8sBAE=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
+@@ -34,6 +34,7 @@ rustPlatform.buildRustPackage rec {
+     description = "Statically typed language for the Erlang VM";
+     mainProgram = "gleam";
+     homepage = "https://gleam.run/";
++    changelog = "https://github.com/gleam-lang/gleam/blob/v${version}/CHANGELOG.md";
+     license = licenses.asl20;
+     maintainers = teams.beam.members ++ [ lib.maintainers.philtaken ];
+   };

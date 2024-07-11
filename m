@@ -1,17 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages_5.llvm: python 3.12 fix
-Date: Thu, 11 Jul 2024 11:46:16 +0000
-Message-ID: <326124.c2222717802@nixpkgs.nixlore.dev>
-In-Reply-To: <326124@nixpkgs.nixlore.dev>
-References: <326124@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: magic-wormhole-transit-relay-0.2.1
+Date: Thu, 11 Jul 2024 11:47:19 +0000
+Message-ID: <326278.closed.1720698439@nixpkgs.nixlore.dev>
+In-Reply-To: <326278@nixpkgs.nixlore.dev>
+References: <326278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326124#issuecomment-2222717802
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326278
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can I merge this?
-
-Report LGTM. Profiler usually fails on mass rebuild from timeouts
+Closed.

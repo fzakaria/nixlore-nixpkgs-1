@@ -1,32 +1,19 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sssd: fallback to python 3.11 to fix build
-Date: Thu, 11 Jul 2024 12:08:25 +0000
-Message-ID: <326297.patch.90380269a1ca@nixpkgs.nixlore.dev>
-In-Reply-To: <326297@nixpkgs.nixlore.dev>
-References: <326297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2024-07-02 -> 2024-07-05
+Date: Thu, 11 Jul 2024 12:09:44 +0000
+Message-ID: <326286.c2222766304@nixpkgs.nixlore.dev>
+In-Reply-To: <326286@nixpkgs.nixlore.dev>
+References: <326286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326297/commits/90380269a1ca811c8e1bbc13346cf0753644bc49
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326286#issuecomment-2222766304
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Result of `nixpkgs-review pr 326286` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a3c750a4121a..6fd1fa986a61 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14014,6 +14014,9 @@ with pkgs;
- 
-   sssd = callPackage ../os-specific/linux/sssd {
-     inherit (perlPackages) Po4a;
-+    # python312Packages.python-ldap is broken
-+    # https://github.com/NixOS/nixpkgs/issues/326296
-+    python3 = python311;
-   };
- 
-   sentry-cli = callPackage ../development/tools/sentry-cli {
+  1 package built:
+
+- exploitdb

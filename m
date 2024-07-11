@@ -1,34 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] nodejs-slim_22: 22.2.0 -> 22.3.0
-Date: Thu, 11 Jul 2024 17:47:35 +0000
-Message-ID: <326357.patch.ecf529e88fea@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] nodejs_20: 20.12.2 -> 20.14.0 (#316258)
+Date: Thu, 11 Jul 2024 17:47:36 +0000
+Message-ID: <326357.patch.d8dde74fd087@nixpkgs.nixlore.dev>
 In-Reply-To: <326357@nixpkgs.nixlore.dev>
 References: <326357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326357/commits/ecf529e88fea9eed50e0b8f4a6dd7309cf5de52f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326357/commits/d8dde74fd0876e266ecf8d974549476c20d17089
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dd1ea8f3077098b09d0f57deb8b04b5a8f6e0838)
+(cherry picked from commit 892f509d6ccb040eb6b63e63577f47e00bd12455)
 ---
- pkgs/development/web/nodejs/v22.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/web/nodejs/v20.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
-index 5a2dc68ad16e..a77c0987f0d9 100644
---- a/pkgs/development/web/nodejs/v22.nix
-+++ b/pkgs/development/web/nodejs/v22.nix
-@@ -8,8 +8,8 @@ let
+diff --git a/pkgs/development/web/nodejs/v20.nix b/pkgs/development/web/nodejs/v20.nix
+index b72018290a07..21da25aaab93 100644
+--- a/pkgs/development/web/nodejs/v20.nix
++++ b/pkgs/development/web/nodejs/v20.nix
+@@ -8,10 +8,9 @@ let
  in
  buildNodejs {
    inherit enableNpm;
--  version = "22.2.0";
--  sha256 = "sha256-iJkIqIKNFISRDX5lm2qlet6NUo/w45Dpp372WadihHQ=";
-+  version = "22.3.0";
-+  sha256 = "0k0h4s9s2y0ms3g6xhynsqsrkl9hz001dmj6j0gpc5x5vk8mpf5z";
+-  version = "20.12.2";
+-  sha256 = "sha256-18vMX7+zHpAB8/AVC77aWavl3XE3qqYnOVjNWc41ztc=";
++  version = "20.14.0";
++  sha256 = "sha256-CGVQKPDYQ26IFj+RhgRNY10/Nqhe5Sjza9BbbF5Gwbs=";
    patches = [
+-    ./revert-arm64-pointer-auth.patch
      ./disable-darwin-v8-system-instrumentation-node19.patch
      ./bypass-darwin-xcrun-node16.patch
+     ./node-npm-build-npm-package-logic.patch

@@ -1,17 +1,21 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomacs: 3.17.2295 -> 3.19.0
-Date: Thu, 11 Jul 2024 14:27:50 +0000
-Message-ID: <325977.r2172067187@nixpkgs.nixlore.dev>
-In-Reply-To: <325977@nixpkgs.nixlore.dev>
-References: <325977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix: Install git if flake support is enabled
+Date: Thu, 11 Jul 2024 15:06:31 +0000
+Message-ID: <326020.c2223183704@nixpkgs.nixlore.dev>
+In-Reply-To: <326020@nixpkgs.nixlore.dev>
+References: <326020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325977#pullrequestreview-2172067187
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326020#issuecomment-2223183704
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> It's rare to encounter users who enable flakes but don't use git at any other time.
 
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+Agreed, which is why I felt that it made sense to enable git *all* the time, but others disagreed.
+
+> We shouldn't be doing so much for users here.
+
+As someone that prioritizes UX, I have to disagree.

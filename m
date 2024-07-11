@@ -1,30 +1,20 @@
-From: "euxane" <euxane.trangirard@pacien.net>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/zoneminder: set fcgiwrap socket owner
-Date: Thu, 11 Jul 2024 13:45:06 +0000
-Message-ID: <326315.patch.895f2255dfd5@nixpkgs.nixlore.dev>
-In-Reply-To: <326315@nixpkgs.nixlore.dev>
-References: <326315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fcgiwrap: fix doc for socket owner defaults
+Date: Thu, 11 Jul 2024 13:46:36 +0000
+Message-ID: <326298.c2222986414@nixpkgs.nixlore.dev>
+In-Reply-To: <326298@nixpkgs.nixlore.dev>
+References: <326298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326315/commits/895f2255dfd5b9bda55048bf1fabb153af7b928e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326298#issuecomment-2222986414
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/zoneminder.nix | 1 +
- 1 file changed, 1 insertion(+)
+> ~I don't think this is a great default.~.
+> 
+> Nvm, this is just kinda a maximally restrcited socket ownership.
 
-diff --git a/nixos/modules/services/misc/zoneminder.nix b/nixos/modules/services/misc/zoneminder.nix
-index 8db63d538633..928077ced0d2 100644
---- a/nixos/modules/services/misc/zoneminder.nix
-+++ b/nixos/modules/services/misc/zoneminder.nix
-@@ -206,6 +206,7 @@ in {
-         process.prefork = cfg.cameras;
-         process.user = user;
-         process.group = group;
-+        socket = { inherit (config.services.nginx) user group; };
-       };
- 
-       mysql = lib.mkIf cfg.database.createLocally {
+Yes it's completely locked by default.
+But I think we can go further and require a value to be explicitly configured: https://github.com/NixOS/nixpkgs/pull/326315

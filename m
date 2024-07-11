@@ -1,17 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "wskeele" <wskeele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python311Packages.f3d: 2.4.0 -> 2.5.0
-Date: Wed, 10 Jul 2024 23:44:58 +0000
-Message-ID: <324022.r2170584307@nixpkgs.nixlore.dev>
-In-Reply-To: <324022@nixpkgs.nixlore.dev>
-References: <324022@nixpkgs.nixlore.dev>
+Subject: Re: duplicity: "--include-filelist" option cannot be used with current module
+Date: Thu, 11 Jul 2024 11:40:33 +0000
+Message-ID: <323622.closed.1720698033@nixpkgs.nixlore.dev>
+In-Reply-To: <323622@nixpkgs.nixlore.dev>
+References: <323622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324022#pullrequestreview-2170584307
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323622
+X-GitHub-Login: wskeele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+Closed.

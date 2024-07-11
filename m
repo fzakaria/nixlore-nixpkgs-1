@@ -1,23 +1,24 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] separateDebugInfo: tell rustc not to strip
-Date: Thu, 11 Jul 2024 18:33:21 +0000
-Message-ID: <326346.rc1674498684@nixpkgs.nixlore.dev>
-In-Reply-To: <326346.rc1674390051@nixpkgs.nixlore.dev>
-References: <326346@nixpkgs.nixlore.dev> <326346.rc1674390051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gleam: 1.3.0 -> 1.3.2
+Date: Thu, 11 Jul 2024 18:33:22 +0000
+Message-ID: <326341.c2223632019@nixpkgs.nixlore.dev>
+In-Reply-To: <326341@nixpkgs.nixlore.dev>
+References: <326341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326346#discussion_r1674498684
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326341#issuecomment-2223632019
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/separate-debug-info.sh b/pkgs/build-support/setup-hooks/separate-debug-info.sh
-> @@ -1,7 +1,7 @@
->  export NIX_SET_BUILD_ID=1
->  export NIX_LDFLAGS+=" --compress-debug-sections=zlib"
->  export NIX_CFLAGS_COMPILE+=" -ggdb -Wa,--compress-debug-sections"
-> -export NIX_RUSTFLAGS+=" -g"
-> +export NIX_RUSTFLAGS+=" -g -C strip=none"
+Now I understood what you meant.
 
-Isn't it pretty obvious that if you strip there won't be debug info?
+> Release: https://github.com/gleam-lang/gleam/releases/tag/v1.3.2
+>
+> Changelog: https://github.com/gleam-lang/gleam/blob/v1.3.2/CHANGELOG.md
+>
+> Diff: https://github.com/gleam-lang/gleam/compare/v1.3.0...v1.3.2
+
+Word `diff` is better. Still. Won't be a big issue if you leave as that.
+The important part is adding a link to the release.

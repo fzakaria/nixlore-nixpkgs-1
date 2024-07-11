@@ -1,27 +1,33 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "StarGate01" <StarGate01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xeus-cling broken
-Date: Thu, 11 Jul 2024 11:07:35 +0000
-Message-ID: <306782.c2222647957@nixpkgs.nixlore.dev>
-In-Reply-To: <306782@nixpkgs.nixlore.dev>
-References: <306782@nixpkgs.nixlore.dev>
+Subject: Re: ida-free fails to launch
+Date: Thu, 11 Jul 2024 11:57:17 +0000
+Message-ID: <306602.c2222738259@nixpkgs.nixlore.dev>
+In-Reply-To: <306602@nixpkgs.nixlore.dev>
+References: <306602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306782#issuecomment-2222647957
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306602#issuecomment-2222738259
+X-GitHub-Login: StarGate01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It'd be good to start shipping them, too...
+I am experiencing the same problem, on NixOS unstable:
 
-Okay, I'll take a look at packaging those.
+```
+Got keys from plugin meta data ("xcb")
+QFactoryLoader::QFactoryLoader() checking directory path "/nix/store/rdv8is127viw7jd6vfbdrz4zj0s656d5-ida-free-8.4.240320/opt/platforms" ...
+Cannot load library /nix/store/gwdppzlzl74561fg1n07516s3wp8na6s-qtwayland-5.15.14-bin/lib/qt-5.15.14/plugins/platforms/libqwayland-generic.so: (/nix/store/gwdppzlzl74561fg1n07516s3wp8na6s-qtwayland-5.15.14-bin/lib/qt-5.15.14/plugins/platforms/../../../../../9wba9diw8b199hfzcv8w99wzma66dzm1-qtbase-5.15.14/lib/libQt5DBus.so.5: undefined symbol: _ZTI7QObject, version Qt_5)
+QLibraryPrivate::loadPlugin failed on "/nix/store/gwdppzlzl74561fg1n07516s3wp8na6s-qtwayland-5.15.14-bin/lib/qt-5.15.14/plugins/platforms/libqwayland-generic.so" : "Cannot load library /nix/store/gwdppzlzl74561fg1n07516s3wp8na6s-qtwayland-5.15.14-bin/lib/qt-5.15.14/plugins/platforms/libqwayland-generic.so: (/nix/store/gwdppzlzl74561fg1n07516s3wp8na6s-qtwayland-5.15.14-bin/lib/qt-5.15.14/plugins/platforms/../../../../../9wba9diw8b199hfzcv8w99wzma66dzm1-qtbase-5.15.14/lib/libQt5DBus.so.5: undefined symbol: _ZTI7QObject, version Qt_5)"
+qt.qpa.plugin: Could not load the Qt platform plugin "wayland" in "" even though it was found.
+Cannot load library /nix/store/hjspqdvym6v553582mxp2a3f84p4aqyr-qtbase-5.15.14-bin/lib/qt-5.15.14/plugins/platforms/libqxcb.so: (/nix/store/hjspqdvym6v553582mxp2a3f84p4aqyr-qtbase-5.15.14-bin/lib/qt-5.15.14/plugins/platforms/../../../../../9wba9diw8b199hfzcv8w99wzma66dzm1-qtbase-5.15.14/lib/libQt5DBus.so.5: undefined symbol: _ZTI7QObject, version Qt_5)
+QLibraryPrivate::loadPlugin failed on "/nix/store/hjspqdvym6v553582mxp2a3f84p4aqyr-qtbase-5.15.14-bin/lib/qt-5.15.14/plugins/platforms/libqxcb.so" : "Cannot load library /nix/store/hjspqdvym6v553582mxp2a3f84p4aqyr-qtbase-5.15.14-bin/lib/qt-5.15.14/plugins/platforms/libqxcb.so: (/nix/store/hjspqdvym6v553582mxp2a3f84p4aqyr-qtbase-5.15.14-bin/lib/qt-5.15.14/plugins/platforms/../../../../../9wba9diw8b199hfzcv8w99wzma66dzm1-qtbase-5.15.14/lib/libQt5DBus.so.5: undefined symbol: _ZTI7QObject, version Qt_5)"
+qt.qpa.plugin: Could not load the Qt platform plugin "xcb" in "" even though it was found.
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
 
-> It looks like we are hitting a similar issue to the issue in https://github.com/conda-forge/cppyy-cling-feedstock/pull/56.
+Available platform plugins are: wayland-egl, wayland, wayland-xcomposite-egl, wayland-xcomposite-glx, eglfs, linuxfb, minimal, minimalegl, offscreen, vnc, xcb.
 
-Thanks for the pointers! I've looked this over but I could definitely use some advice on how to proceed before I start trying to adapt one of these solutions.
+[1]    330705 IOT instruction (core dumped)  QT_DEBUG_PLUGINS=1 ida64
+```
 
-Here's what I've gathered: `cling`/`libcling.so` are built with some parts of LLVM statically linked in (see [here](https://github.com/conda-forge/clangdev-feedstock/pull/134#discussion_r614334133)). But when we build `xeus-cling`, we end up dynamically linking to a `libLLVM-13.so`, which causes the problem.
-
-Conceptually I'm not even sure how to resolve this, because `xeus-cling` actually #includes LLVM stuff in a few places, so it may need to link against LLVM itself. I tried sticking `-DLLVM_LINK_LLVM_DYLIB=OFF` in the cmake flags for `xeus-cling`, but no luck.
-
-Do I need to build Cling itself differently? Or is there some way to fix this by only touching `xeus-cling`?
+I am running KDE. Anecdotally I saw these kind of errors on Gnome.

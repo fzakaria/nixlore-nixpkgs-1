@@ -1,55 +1,152 @@
-From: "likeon" <likeon@users.noreply.github.com>
+From: =?utf-8?q?Simon_=C5=BDlender?= <pub.git@zlender.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tilt: 0.33.10 -> 0.33.17
-Date: Thu, 11 Jul 2024 17:59:06 +0000
-Message-ID: <326362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tilt: 0.33.10 -> 0.33.13
+Date: Thu, 11 Jul 2024 17:59:07 +0000
+Message-ID: <326362.patch.4d12a2d7177f@nixpkgs.nixlore.dev>
+In-Reply-To: <326362@nixpkgs.nixlore.dev>
+References: <326362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326362/commits/4d12a2d7177f9126b8d1be9ec494b6c6c47f03c7
 X-GitHub-Login: likeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-* Updates Tilt to [v0.33.17](https://github.com/tilt-dev/tilt/releases/tag/v0.33.17) ([diff](https://github.com/tilt-dev/tilt/compare/v0.33.10...v0.33.17))
-* Includes a workaround for yarn-berry which no longer works with fetchYarnDeps (https://github.com/NixOS/nixpkgs/issues/254369)
-
-The PR is based upon and includes the changes from #307432 that wasn't merged by @szlend.
-
-I tested the build on x86_64-linux in a real project and found no issues.
-
-cc @szlend @anton-dessiatov
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/cluster/tilt/assets.nix        | 84 ++++++++++++++-----
+ .../networking/cluster/tilt/default.nix       |  4 +-
+ 2 files changed, 64 insertions(+), 24 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326362
-base-commit: c0689af84b3f5007dbc2f3ccded94f3afa3238c0
+diff --git a/pkgs/applications/networking/cluster/tilt/assets.nix b/pkgs/applications/networking/cluster/tilt/assets.nix
+index 8fafcf666d8d..a77db6f1574d 100644
+--- a/pkgs/applications/networking/cluster/tilt/assets.nix
++++ b/pkgs/applications/networking/cluster/tilt/assets.nix
+@@ -1,46 +1,86 @@
+ { lib
+ , stdenvNoCC
+-, version, src
+-, fetchYarnDeps
+-, fixup-yarn-lock, yarn, nodejs
++, nodejs
++, yarn-berry
++, cacert
++, version
++, src
+ }:
+ 
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation {
+   pname = "tilt-assets";
++  src = "${src}/web";
++  inherit version;
+ 
+-  inherit src version;
++  nativeBuildInputs = [ nodejs yarn-berry ];
+ 
+-  nativeBuildInputs = [ fixup-yarn-lock yarn nodejs ];
++  yarnOfflineCache = stdenvNoCC.mkDerivation {
++    name = "tilt-assets-deps";
++    src = "${src}/web";
+ 
+-  yarnOfflineCache = fetchYarnDeps {
+-    yarnLock = "${src}/web/yarn.lock";
+-    hash = "sha256-0JpoAQKRmU7P1bzYNR/vqtPjOOSw8wSlNjXl2f6uBrw=";
++    nativeBuildInputs = [ yarn-berry ];
++
++    supportedArchitectures = builtins.toJSON {
++      os = [ "darwin" "linux" ];
++      cpu = [ "arm" "arm64" "ia32" "x64" ];
++      libc = [ "glibc" "musl" ];
++    };
++
++    NODE_EXTRA_CA_CERTS = "${cacert}/etc/ssl/certs/ca-bundle.crt";
++
++    configurePhase = ''
++      runHook preConfigure
++
++      export HOME="$NIX_BUILD_TOP"
++      export YARN_ENABLE_TELEMETRY=0
++
++      yarn config set enableGlobalCache false
++      yarn config set cacheFolder $out
++      yarn config set supportedArchitectures --json "$supportedArchitectures"
++
++      runHook postConfigure
++    '';
++
++    buildPhase = ''
++      runHook preBuild
++
++      mkdir -p $out
++      yarn install --immutable --mode skip-build
++
++      runHook postBuild
++    '';
++
++    dontInstall = true;
++
++    outputHashAlgo = "sha256";
++    outputHash = "sha256-UpKWpwKUouW4BHZAQNvg4PeQ3bd28mrbv547GyN/drI=";
++    outputHashMode = "recursive";
+   };
+ 
+   configurePhase = ''
+-    export HOME=$(mktemp -d)/yarn_home
++    runHook preConfigure
++
++    export HOME="$NIX_BUILD_TOP"
++    export YARN_ENABLE_TELEMETRY=0
++
++    yarn config set enableGlobalCache false
++    yarn config set cacheFolder $yarnOfflineCache
++
++    runHook postConfigure
+   '';
+ 
+   buildPhase = ''
+     runHook preBuild
+ 
+-    yarn config --offline set yarn-offline-mirror $yarnOfflineCache
+-
+-    cd web
+-    fixup-yarn-lock yarn.lock
+-    yarn install --offline --frozen-lockfile --ignore-engines
+-    patchShebangs node_modules
+-    export PATH=$PWD/node_modules/.bin:$PATH
+-    ./node_modules/.bin/react-scripts build
+-
+-    mkdir -p $out
+-    cd ..
++    yarn install --immutable --immutable-cache
++    yarn build
+ 
+     runHook postBuild
+   '';
+ 
+   installPhase = ''
+-    cp -r web/build/* $out
++    mkdir -p $out
++    cp -r build/. $out/
+   '';
+ 
+   meta = with lib; {
+diff --git a/pkgs/applications/networking/cluster/tilt/default.nix b/pkgs/applications/networking/cluster/tilt/default.nix
+index 819d3dbc5095..af3f171d3c1e 100644
+--- a/pkgs/applications/networking/cluster/tilt/default.nix
++++ b/pkgs/applications/networking/cluster/tilt/default.nix
+@@ -5,13 +5,13 @@ let args = rec {
+       /* Do not use "dev" as a version. If you do, Tilt will consider itself
+         running in development environment and try to serve assets from the
+         source tree, which is not there once build completes.  */
+-      version = "0.33.10";
++      version = "0.33.13";
+ 
+       src = fetchFromGitHub {
+         owner = "tilt-dev";
+         repo = "tilt";
+         rev = "v${version}";
+-        hash = "sha256-LPb2tC3xIGhjiLYkTU+NBIUoqiicO2ORM6Nt1eTnwQs=";
++        hash = "sha256-B1kau6G56Iz6Yso2KpJCPE18yznhKCmq+Pabi2sxSmI=";
+       };
+     };
+ 

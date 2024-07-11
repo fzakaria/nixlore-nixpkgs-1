@@ -1,19 +1,15 @@
-From: "seth" <getchoo@tuta.io>
+From: "midischwarz12" <midischwarz12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/55] key-rack: init at 0.4.0
-Date: Thu, 11 Jul 2024 15:08:16 +0000
-Message-ID: <326331.patch.07c77908135d@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/55] Merge pull request #326216 from thiagokokada/linux-zen-sync-config
+Date: Thu, 11 Jul 2024 15:08:17 +0000
+Message-ID: <326331.patch.726734e10fb5@nixpkgs.nixlore.dev>
 In-Reply-To: <326331@nixpkgs.nixlore.dev>
 References: <326331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326331/commits/07c77908135d3a33d291d08c12e5b1a2e011c4b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326331/commits/726734e10fb5c80b2e5afe32525d4e2748c7f733
 X-GitHub-Login: midischwarz12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
----
-[nixlore: this commit changes 41751 files, too many to show as a patch.]
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/07c77908135d3a33d291d08c12e5b1a2e011c4b0.patch
+[nixlore: commit 726734e10fb5c80b2e5afe32525d4e2748c7f733 is a merge and has no patch of its own.]

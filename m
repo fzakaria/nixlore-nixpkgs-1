@@ -1,25 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.openai-triton: unbreak cuda
-Date: Thu, 11 Jul 2024 18:49:30 +0000
-Message-ID: <326228.rc1674521164@nixpkgs.nixlore.dev>
-In-Reply-To: <326228.rc1673950644@nixpkgs.nixlore.dev>
-References: <326228@nixpkgs.nixlore.dev> <326228.rc1673950644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] python312Packages.django_5: 5.0.5 -> 5.0.7
+Date: Thu, 11 Jul 2024 18:49:39 +0000
+Message-ID: <326201.merged.1720723779@nixpkgs.nixlore.dev>
+In-Reply-To: <326201@nixpkgs.nixlore.dev>
+References: <326201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326228#discussion_r1674521164
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326201
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/openai-triton/default.nix b/pkgs/development/python-modules/openai-triton/default.nix
-> @@ -48,9 +48,12 @@ buildPythonPackage rec {
->          url = "https://github.com/openai/triton/commit/52c146f66b79b6079bcd28c55312fc6ea1852519.patch";
->          hash = "sha256-098/TCQrzvrBAbQiaVGCMaF3o5Yc3yWDxzwSkzIuAtY=";
->        })
-> +
-> +      # Upstream startded pinning CUDA version and falling back to downloading from Conda
-> +      # in https://github.com/triton-lang/triton/pull/1574/files#diff-eb8b42d9346d0a5d371facf21a8bfa2d16fb49e213ae7c21f03863accebe0fcfR120-R123
-> +      ./0000-dont-download-ptxas.patch
-
-It was already there, just guarded by `!cudaSupport`
+Merged into release-24.05 as b5f78e3ffc051f9fea34e22f3cc5ffa39ad3f8e5.

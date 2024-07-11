@@ -1,108 +1,51 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "volesen" <volesen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: 1.4.1 -> 1.5.0
-Date: Thu, 11 Jul 2024 11:42:40 +0000
-Message-ID: <326187.c2222711143@nixpkgs.nixlore.dev>
-In-Reply-To: <326187@nixpkgs.nixlore.dev>
-References: <326187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nim: 2.0.4 -> 2.0.8
+Date: Thu, 11 Jul 2024 11:44:37 +0000
+Message-ID: <326293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326187#issuecomment-2222711143
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326293
+X-GitHub-Login: volesen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are also two other tests failing:
+## Description of changes
 
-1. I don't know about this one, not informative enough
+Update nim from 2.0.4 to 2.0.8.
 
-`ld: symbol(s) not found for architecture arm64`
-```
-Undefined symbols for architecture arm64:
-  "_main", referenced from:
-     implicit entry/start for main executable
-ld: symbol(s) not found for architecture arm64
-clang-16: error: linker command failed with exit code 1 (use -v to see invocation)
-```
-2. Missing OpenMP in native check inputs?
+As proposed in #321092 we skip directly to 2.0.8 instead of 2.0.6.
 
-`test cases/common/184 openmp/meson.build:20:9: ERROR: Dependency "openmp" not found, tried system`
-```
------
-Running test binary command:  '/private/tmp/nix-build-meson-1.5.0.drv-1/source/b f39169dfee/meson-private/sanitycheckc.exe'
-C compiler for the build machine: clang (clang 16.0.6 "clang version 16.0.6")
-C linker for the build machine: clang ld64 609
------------
-Detecting archiver via: `ar --version` -> 0
-stdout:
-LLVM (http://llvm.org/):
-  LLVM version 16.0.6
-  Optimized build.
------------
-Build machine cpu family: aarch64
-Build machine cpu: aarch64
-Host machine cpu family: aarch64
-Host machine cpu: aarch64
-Target machine cpu family: aarch64
-Target machine cpu: aarch64
-Running compile:
-Working directory:  /private/tmp/nix-build-meson-1.5.0.drv-1/tmp_02wcrz0
-Code:
+## Things done
 
-        
-        #ifndef _OPENMP
-        # define _OPENMP "MESON_GET_DEFINE_UNDEFINED_SENTINEL"
-        #endif
-        "MESON_GET_DEFINE_DELIMITER_START"
-_OPENMP
-"MESON_GET_DEFINE_DELIMITER_END"
------------
-Command line: `clang /private/tmp/nix-build-meson-1.5.0.drv-1/tmp_02wcrz0/testfile.c -E -P -fopenmp -P -O0 -Werror=implicit-function-declaration` -> 0
-stdout:
-"MESON_GET_DEFINE_DELIMITER_START"
-201811
-"MESON_GET_DEFINE_DELIMITER_END"
------------
-Running compile:
-Working directory:  /private/tmp/nix-build-meson-1.5.0.drv-1/source/b f39169dfee/meson-private/tmphgkdcel4
-Code:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-        #ifdef __has_include
-         #if !__has_include("omp.h")
-          #error "Header 'omp.h' could not be found"
-         #endif
-        #else
-         #include <omp.h>
-        #endif
------------
-Command line: `clang '/private/tmp/nix-build-meson-1.5.0.drv-1/source/b f39169dfee/meson-private/tmphgkdcel4/testfile.c' -E -P -fopenmp -P -O0 -Werror=implicit-function-declaration` -> 1
-stderr:
-/private/tmp/nix-build-meson-1.5.0.drv-1/source/b f39169dfee/meson-private/tmphgkdcel4/testfile.c:4:12: error: "Header 'omp.h' could not be found"
-          #error "Header 'omp.h' could not be found"
-           ^
-1 error generated.
------------
-Running compile:
-Working directory:  /private/tmp/nix-build-meson-1.5.0.drv-1/source/b f39169dfee/meson-private/tmpk_v2ne4d
-Code:
+---
 
-        #ifdef __has_include
-         #if !__has_include("omp_lib.h")
-          #error "Header 'omp_lib.h' could not be found"
-         #endif
-        #else
-         #include <omp_lib.h>
-        #endif
------------
-Command line: `clang '/private/tmp/nix-build-meson-1.5.0.drv-1/source/b f39169dfee/meson-private/tmpk_v2ne4d/testfile.c' -E -P -fopenmp -P -O0 -Werror=implicit-function-declaration` -> 1
-stderr:
-/private/tmp/nix-build-meson-1.5.0.drv-1/source/b f39169dfee/meson-private/tmpk_v2ne4d/testfile.c:4:12: error: "Header 'omp_lib.h' could not be found"
-          #error "Header 'omp_lib.h' could not be found"
-           ^
-1 error generated.
------------
-WARNING: OpenMP found but omp.h missing.
-Run-time dependency OpenMP found: NO (tried system)
+Add a :+1: [reaction] to [pull requests you find important].
 
-test cases/common/184 openmp/meson.build:20:9: ERROR: Dependency "openmp" not found, tried system
-```
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326293
+base-commit: 870dee25191906192cba64a031da23dd035568fd

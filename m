@@ -1,27 +1,32 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] just: 1.29.1 -> 1.30.1
-Date: Thu, 11 Jul 2024 20:12:23 +0000
-Message-ID: <326241.c2223840922@nixpkgs.nixlore.dev>
-In-Reply-To: <326241@nixpkgs.nixlore.dev>
-References: <326241@nixpkgs.nixlore.dev>
+Subject: Package request: vscode-extensions.ronnidc.nunjucks
+Date: Thu, 11 Jul 2024 20:12:51 +0000
+Message-ID: <326376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326241#issuecomment-2223840922
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326376
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 326241` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  9 packages built:
+Nunjucks template syntax definition with snippets for Microsoft Visual Studio Code.
 
-- aba
-- celeste
-- dogdns
-- dogdns.man
-- just
-- just.doc
-- just.man
-- ssh-openpgp-auth
-- sshd-openpgp-auth
+**Metadata**
+
+* homepage URL: https://marketplace.visualstudio.com/items?itemName=ronnidc.nunjucks
+* source URL: https://github.com/ronnidc/vscode-nunjucks
+* license: not specified
+* platforms: vscode
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/326376

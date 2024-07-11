@@ -1,25 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cobang: add support for aarch64-linux
-Date: Thu, 11 Jul 2024 22:03:18 +0000
-Message-ID: <326368.rc1674757660@nixpkgs.nixlore.dev>
-In-Reply-To: <326368.patch.c8510e5cf20b@nixpkgs.nixlore.dev>
-References: <326368@nixpkgs.nixlore.dev> <326368.patch.c8510e5cf20b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] binwalk: migrate to fork, 2.4.1
+Date: Thu, 11 Jul 2024 22:03:25 +0000
+Message-ID: <326295.c2224018415@nixpkgs.nixlore.dev>
+In-Reply-To: <326295@nixpkgs.nixlore.dev>
+References: <326295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326368#discussion_r1674757660
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326295#issuecomment-2224018415
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/cobang/default.nix b/pkgs/applications/misc/cobang/default.nix
-> @@ -99,6 +99,6 @@ buildPythonApplication rec {
->      license = licenses.gpl3Only;
->      maintainers = [ ];
->      mainProgram = "cobang";
-> -    platforms = [ "x86_64-linux" ];
-> +    platforms = [ "x86_64-linux" "aarch64-linux" ];
-
-```suggestion
-    platforms = lib.platforms.linux;
-```
+I don’t think the 3.12 switch is on 24.05…?

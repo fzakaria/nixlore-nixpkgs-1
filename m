@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "30350n" <30350n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] python312Packages.nose: fix build
-Date: Thu, 11 Jul 2024 10:05:25 +0000
-Message-ID: <325968.r2171477096@nixpkgs.nixlore.dev>
-In-Reply-To: <325968@nixpkgs.nixlore.dev>
-References: <325968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prusa-slicer: 2.7.4 -> 2.8.0
+Date: Thu, 11 Jul 2024 10:06:52 +0000
+Message-ID: <325590.c2222537912@nixpkgs.nixlore.dev>
+In-Reply-To: <325590@nixpkgs.nixlore.dev>
+References: <325590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325968#pullrequestreview-2171477096
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325590#issuecomment-2222537912
+X-GitHub-Login: 30350n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Sounds like it's this: [PrusaSlicer #12884](https://github.com/prusa3d/PrusaSlicer/issues/12884)
 
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+Also, this would fix #322910.

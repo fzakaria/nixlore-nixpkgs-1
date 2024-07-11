@@ -1,15 +1,27 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] python312Packages.nose: fix build
-Date: Thu, 11 Jul 2024 11:23:23 +0000
-Message-ID: <325968.c2222676061@nixpkgs.nixlore.dev>
-In-Reply-To: <325968@nixpkgs.nixlore.dev>
-References: <325968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-redis-lock: fix tests for django support
+Date: Thu, 11 Jul 2024 11:25:25 +0000
+Message-ID: <325600.rc1673851597@nixpkgs.nixlore.dev>
+In-Reply-To: <325600.rc1672038588@nixpkgs.nixlore.dev>
+References: <325600@nixpkgs.nixlore.dev> <325600.rc1672038588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325968#issuecomment-2222676061
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325600#discussion_r1673851597
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for all of the help everybody! I had no ideal what an ordeal I was in for when I set out to try to fix this. Fingers crossed, but hopefully we can close the book on this one for now.
+> diff --git a/pkgs/development/python-modules/python-redis-lock/default.nix b/pkgs/development/python-modules/python-redis-lock/default.nix
+> @@ -12,16 +12,18 @@
+> [...]
+>    django-redis,
+>  }:
+>  
+> -buildPythonPackage rec {
+> +let
+>    pname = "python-redis-lock";
+>    version = "4.0.0";
+> +  optional-dependencies.django = [ django-redis ];
+
+I reintroduced the `rec`

@@ -1,17 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "redyf" <redyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] binwalk: migrate to fork, 2.4.1
-Date: Thu, 11 Jul 2024 21:48:11 +0000
-Message-ID: <326295.r2173120751@nixpkgs.nixlore.dev>
-In-Reply-To: <326295@nixpkgs.nixlore.dev>
-References: <326295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tilt: 0.33.10 -> 0.33.17
+Date: Thu, 11 Jul 2024 21:48:17 +0000
+Message-ID: <326362.c2223999110@nixpkgs.nixlore.dev>
+In-Reply-To: <326362@nixpkgs.nixlore.dev>
+References: <326362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326295#pullrequestreview-2173120751
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326362#issuecomment-2223999110
+X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 326362` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+  1 package built:
+
+- tilt

@@ -1,29 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix: Install git if flake support is enabled
-Date: Thu, 11 Jul 2024 03:57:33 +0000
-Message-ID: <326020.rc1673366850@nixpkgs.nixlore.dev>
-In-Reply-To: <326020.patch.7162e2283f45@nixpkgs.nixlore.dev>
-References: <326020@nixpkgs.nixlore.dev> <326020.patch.7162e2283f45@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] maintainers/team-list: add stridtech team
+Date: Thu, 11 Jul 2024 04:03:17 +0000
+Message-ID: <325937.r2170866721@nixpkgs.nixlore.dev>
+In-Reply-To: <325937@nixpkgs.nixlore.dev>
+References: <325937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326020#discussion_r1673366850
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325937#pullrequestreview-2170866721
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/nix.nix b/nixos/modules/config/nix.nix
-> @@ -386,5 +387,12 @@ in
-> [...]
->        );
->      };
-> +
-> +    # Enable git if flake support is enabled
-> +    programs.git = mkIf (builtins.match ".*flakes.*" cfg.extraOptions != null) ({
-> +      enable = mkOverride 1400 true; # mkOptionDefault is 1500, mkDefault is 1000
-> +    } // mkIf (options.programs.git.enable.highestPrio == 1400) {
-> +      package = "gitMinimal";
+Approved.
 
-```suggestion
-      package = pkgs.gitMinimal;
-```
+Diff looking good to me.
+
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>

@@ -1,114 +1,171 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "chayleaf" <chayleaf-git@pavluk.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/19] nixos/postgresql: add ensureUsers.*.passwordFile option
-Date: Thu, 11 Jul 2024 02:34:07 +0000
-Message-ID: <326238.patch.d66c5616f14c@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/19] mitm-cache: init at 0.1.1
+Date: Thu, 11 Jul 2024 02:34:08 +0000
+Message-ID: <326238.patch.c2b46f2106f6@nixpkgs.nixlore.dev>
 In-Reply-To: <326238@nixpkgs.nixlore.dev>
 References: <326238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326238/commits/d66c5616f14c8874f993e98850e69a2c9e45b0a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326238/commits/c2b46f2106f676d7ee46ca922298affe36fd1714
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously you had to roll your own systemd service that runs some SQL and risk
-inadvertently exposing your password to the Nix store by doing it wrong.
-
-This provides a standard method to set up user passwords via password files
-which can safely be deployed via secrets management solutions for those who care
-about security or alternatively also simply generated for those who don't.
-
-Adapted from https://discourse.nixos.org/t/assign-password-to-postgres-user-declaratively/9726/3
 ---
- .../modules/services/databases/postgresql.nix | 27 +++++++++++++++++++
- nixos/tests/postgresql.nix                    | 17 ++++++++++++
- 2 files changed, 44 insertions(+)
+ pkgs/build-support/mitm-cache/default.nix   | 44 ++++++++++++++++++
+ pkgs/build-support/mitm-cache/fetch.nix     | 49 +++++++++++++++++++++
+ pkgs/build-support/mitm-cache/setup-hook.sh | 21 +++++++++
+ pkgs/top-level/all-packages.nix             |  4 ++
+ 4 files changed, 118 insertions(+)
+ create mode 100644 pkgs/build-support/mitm-cache/default.nix
+ create mode 100644 pkgs/build-support/mitm-cache/fetch.nix
+ create mode 100644 pkgs/build-support/mitm-cache/setup-hook.sh
 
-diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-index 8a9d8c210b34..a383a757bcf6 100644
---- a/nixos/modules/services/databases/postgresql.nix
-+++ b/nixos/modules/services/databases/postgresql.nix
-@@ -189,6 +189,19 @@ in
-               '';
-             };
- 
-+            passwordFile = mkOption {
-+              type = with lib.types; nullOr path;
-+              example = "/run/keys/db_user_pw";
-+              default = null;
-+              description = ''
-+                The path to a file containing a password that is to be set as the user's PASSWORD field.
+diff --git a/pkgs/build-support/mitm-cache/default.nix b/pkgs/build-support/mitm-cache/default.nix
+new file mode 100644
+index 000000000000..dd44a7ddca9a
+--- /dev/null
++++ b/pkgs/build-support/mitm-cache/default.nix
+@@ -0,0 +1,44 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, callPackage
++, rustPlatform
++, substituteAll
++, openssl
++, Security
++, python3Packages
++}:
 +
-+                A path must be given because Nix strings would be exposed in Nix store through the .drv files.
++rustPlatform.buildRustPackage rec {
++  pname = "mitm-cache";
++  version = "0.1.1";
 +
-+                Note that the contents of this file are stripped of newlines and that surrounding whitespace is trimmed.
-+              '';
-+            };
++  src = fetchFromGitHub {
++    owner = "chayleaf";
++    repo = "mitm-cache";
++    rev = "v${version}";
++    hash = "sha256-l9dnyA4Zo4jlbiCMRzUqW3NkiploVpmvxz9i896JkXU=";
++  };
 +
-             ensureClauses = mkOption {
-               description = ''
-                 An attrset of clauses to grant to the user. Under the hood this uses the
-@@ -586,6 +599,19 @@ in
-                     user.ensureDBOwnership
-                     ''$PSQL -tAc 'ALTER DATABASE "${user.name}" OWNER TO "${user.name}";' '';
- 
-+                  setPW =
-+                    pkgs.writeText
-+                    "set-pw.sql"
-+                    # You can't use prepared statements for ALTER ROLE, we must wrap it in a procedure
-+                    ''
-+                      DO $$
-+                      DECLARE password TEXT;
-+                      BEGIN
-+                        password := trim(both from replace(pg_read_file('${user.passwordFile}'), E'\n', '''));
-+                        EXECUTE 'ALTER ROLE "${user.name}" WITH PASSWORD' || quote_literal(password);
-+                      END $$;
-+                    '';
++  buildInputs = lib.optionals stdenv.isDarwin [
++    Security
++  ];
 +
-                   filteredClauses = filterAttrs (name: value: value != null) user.ensureClauses;
- 
-                   clauseSqlStatements = attrValues (mapAttrs (n: v: if v then n else "no${n}") filteredClauses);
-@@ -593,6 +619,7 @@ in
-                   userClauses = ''$PSQL -tAc 'ALTER ROLE "${user.name}" ${concatStringsSep " " clauseSqlStatements}' '';
-                 in ''
-                   $PSQL -tAc "SELECT 1 FROM pg_roles WHERE rolname='${user.name}'" | grep -q 1 || $PSQL -tAc 'CREATE USER "${user.name}"'
-+                  ${lib.optionalString (user.passwordFile != null) "$PSQL -tAf ${setPW}"}
-                   ${userClauses}
- 
-                   ${dbOwnershipStmt}
-diff --git a/nixos/tests/postgresql.nix b/nixos/tests/postgresql.nix
-index c0dd24cf6ad2..1aff4b76d2a4 100644
---- a/nixos/tests/postgresql.nix
-+++ b/nixos/tests/postgresql.nix
-@@ -32,6 +32,15 @@ let
-         services.postgresql = {
-           enable = true;
-           package = postgresql-package;
-+          enableTCPIP = true;
-+          ensureDatabases = [ "pw-user" ];
-+          ensureUsers = [
-+            {
-+              name = "pw-user";
-+              passwordFile = pkgs.writeText "password" "password";
-+              ensureDBOwnership = true;
-+            }
-+          ];
-         };
- 
-         services.postgresqlBackup = {
-@@ -71,6 +80,14 @@ let
-       machine.fail(check_count("SELECT * FROM sth;", 4))
-       machine.succeed(check_count("SELECT xpath('/test/text()', doc) FROM xmltest;", 1))
- 
-+      with subtest("Connection with user password works correctly"):
-+          machine.succeed(
-+              "sudo -u postgres PGPASSWORD=password psql -h localhost -U pw-user -tc '\c'"
-+          )
-+          machine.fail(
-+              "sudo -u postgres PGPASSWORD=wrong-password psql -h localhost -U pw-user -tc '\c'"
-+          )
++  cargoHash = "sha256-6eYOSSlswJGR2IrFo17qVnwI+h2FkyTjLFvwf62nG2c=";
 +
-       with subtest("Backup service works"):
-           machine.succeed(
-               "systemctl start ${backupService}.service",
++  setupHook = substituteAll {
++    src = ./setup-hook.sh;
++    inherit openssl;
++    ephemeral_port_reserve = python3Packages.ephemeral-port-reserve;
++  };
++
++  passthru.fetch = callPackage ./fetch.nix { };
++
++  meta = with lib; {
++    description = "A MITM caching proxy for use in nixpkgs";
++    homepage = "https://github.com/chayleaf/mitm-cache#readme";
++    license = licenses.mit;
++    maintainers = with maintainers; [ chayleaf ];
++    mainProgram = "mitm-cache";
++  };
++}
+diff --git a/pkgs/build-support/mitm-cache/fetch.nix b/pkgs/build-support/mitm-cache/fetch.nix
+new file mode 100644
+index 000000000000..4e1f24ae7d7b
+--- /dev/null
++++ b/pkgs/build-support/mitm-cache/fetch.nix
+@@ -0,0 +1,49 @@
++{ lib
++, fetchurl
++, runCommand
++, writeText
++}:
++
++{ name ? "deps"
++, data
++, dontFixup ? true
++, ...
++}
++@ attrs:
++
++let
++  data' = builtins.removeAttrs
++    (if builtins.isPath data then lib.importJSON data else data)
++    [ "!version" ];
++
++  urlToPath = url:
++    if lib.hasPrefix "https://" url then (
++      let
++        url' = lib.drop 2 (lib.splitString "/" url);
++      in "https/${builtins.concatStringsSep "/" url'}"
++    )
++    else builtins.replaceStrings ["://"] ["/"] url;
++  code = ''
++    mkdir -p "$out"
++    cd "$out"
++  '' + builtins.concatStringsSep "" (lib.mapAttrsToList (url: info:
++  let
++    key = builtins.head (builtins.attrNames info);
++    val = info.${key};
++    path = urlToPath url;
++    name = baseNameOf path;
++    source = {
++      redirect = "$out/${urlToPath val}";
++      hash = fetchurl { inherit url; hash = val; };
++      text = writeText name val;
++    }.${key} or (throw "Unknown key: ${url}");
++  in ''
++    mkdir -p "${dirOf path}"
++    ln -s "${source}" "${path}"
++  '') data');
++in
++  runCommand name (builtins.removeAttrs attrs [ "name" "data" ] // {
++    passthru = (attrs.passthru or {}) // {
++      data = writeText "deps.json" (builtins.toJSON data);
++    };
++  }) code
+diff --git a/pkgs/build-support/mitm-cache/setup-hook.sh b/pkgs/build-support/mitm-cache/setup-hook.sh
+new file mode 100644
+index 000000000000..219674eb9ea4
+--- /dev/null
++++ b/pkgs/build-support/mitm-cache/setup-hook.sh
+@@ -0,0 +1,21 @@
++mitmCacheConfigureHook() {
++    if [ -d "$mitmCache" ] && [ -z "$MITM_CACHE_CERT_DIR" ]; then
++        MITM_CACHE_CERT_DIR="$(mktemp -d)"
++        pushd "$MITM_CACHE_CERT_DIR"
++        MITM_CACHE_CA="$MITM_CACHE_CERT_DIR/ca.cer"
++        @openssl@/bin/openssl genrsa -out ca.key 2048
++        @openssl@/bin/openssl req -x509 -new -nodes -key ca.key -sha256 -days 1 -out ca.cer -subj "/C=AL/ST=a/L=a/O=a/OU=a/CN=example.org"
++        MITM_CACHE_HOST="127.0.0.1"
++        MITM_CACHE_PORT="${mitmCachePort:-$(@ephemeral_port_reserve@/bin/ephemeral-port-reserve "$MITM_CACHE_HOST")}"
++        MITM_CACHE_ADDRESS="$MITM_CACHE_HOST:$MITM_CACHE_PORT"
++        export http_proxy="$MITM_CACHE_ADDRESS"
++        export https_proxy="$MITM_CACHE_ADDRESS"
++        export SSL_CERT_FILE="$MITM_CACHE_CA"
++        export NIX_SSL_CERT_FILE="$MITM_CACHE_CA"
++        mitm-cache -l"$MITM_CACHE_ADDRESS" replay "$mitmCache" >/dev/null 2>/dev/null &
++        popd
++    fi
++}
++
++# prepend it so any other configure hooks can use the generated root CA
++preConfigureHooks=(mitmCacheConfigureHook "${preConfigureHooks[@]}")
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 717b793fcc15..13771ddbeed1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1403,6 +1403,10 @@ with pkgs;
+ 
+   makeHardcodeGsettingsPatch = callPackage ../build-support/make-hardcode-gsettings-patch { };
+ 
++  mitm-cache = callPackage ../build-support/mitm-cache {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
++
+   # intended to be used like nix-build -E 'with import <nixpkgs> { }; enableDebugging fooPackage'
+   enableDebugging = pkg: pkg.override { stdenv = stdenvAdapters.keepDebugInfo pkg.stdenv; };
+ 

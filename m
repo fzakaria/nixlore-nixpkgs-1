@@ -1,21 +1,27 @@
-From: "Vinetos" <Vinetos@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.doc8: fix build by pinning docutils to 0.20.x
-Date: Thu, 11 Jul 2024 12:04:49 +0000
-Message-ID: <326279.c2222755769@nixpkgs.nixlore.dev>
-In-Reply-To: <326279@nixpkgs.nixlore.dev>
-References: <326279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot3-mono: use python311 in scons
+Date: Thu, 11 Jul 2024 12:05:01 +0000
+Message-ID: <326233.c2222756144@nixpkgs.nixlore.dev>
+In-Reply-To: <326233@nixpkgs.nixlore.dev>
+References: <326233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326279#issuecomment-2222755769
-X-GitHub-Login: Vinetos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326233#issuecomment-2222756144
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We cannot allow such a versioned package to be propagated because it will cause a conflict.
+Result of `nixpkgs-review pr 326233` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-What could be the correct way to make doc8 build ? Should I do an overlay in doc8 until the upstream is updated ?  Import the package from a specific revision of nixpkgs ?  
+  9 packages built:
 
-I do not have found a similar cases on python packages :/
-
-What is the correct way to deal with upper constraints on python package ?
+- godot3-mono
+- godot3-mono-debug-server
+- godot3-mono-export-templates
+- godot3-mono-headless
+- godot3-mono-headless.dev
+- godot3-mono-headless.man
+- godot3-mono-server
+- godot3-mono.dev
+- godot3-mono.man

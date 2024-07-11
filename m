@@ -1,36 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_r2modman_3.1.48_=E2=86=92_3.1.49?=
-Date: Thu, 11 Jul 2024 23:15:51 +0000
-Message-ID: <326401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniflux: 2.1.3 -> 2.1.4
+Date: Thu, 11 Jul 2024 23:17:51 +0000
+Message-ID: <326381.r2173240203@nixpkgs.nixlore.dev>
+In-Reply-To: <326381@nixpkgs.nixlore.dev>
+References: <326381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326401
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326381#pullrequestreview-2173240203
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: r2modman
-- Latest released version: 3.1.49
+Approved.
 
-- Current version on the unstable channel: 3.1.48
-- Current version on the stable/release channel: 3.1.48
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@aidalgol @huantianad
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/326401
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>

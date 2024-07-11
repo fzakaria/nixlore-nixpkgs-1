@@ -1,17 +1,26 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aliases/mesa_drivers: convert to throw
-Date: Thu, 11 Jul 2024 17:44:55 +0000
-Message-ID: <326351.r2172581932@nixpkgs.nixlore.dev>
-In-Reply-To: <326351@nixpkgs.nixlore.dev>
-References: <326351@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next-24.05 iteration 2 - 2024-07-11
+Date: Thu, 11 Jul 2024 17:46:19 +0000
+Message-ID: <326357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326351#pullrequestreview-2172581932
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326357
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-24.05/unstable#tabs-constituents
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next-24.05
+  https://hydra.nixos.org/jobset/nixos/staging-next-24.05-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next-24.05 PR: https://github.com/NixOS/nixpkgs/pull/319254
+- - - 
+##### Significant breakages
+(will be edited based on progress)
 
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326357
+base-commit: 7ab91ba9a4d6596c12ba5ad646afecbc2afd3f88

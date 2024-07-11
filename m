@@ -1,47 +1,71 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] distribution: 3.0.0-alpha.1 -> 3.0.0-beta.1
-Date: Thu, 11 Jul 2024 09:11:06 +0000
-Message-ID: <326263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] distribution: 3.0.0-alpha.1 -> 3.0.0-beta.1
+Date: Thu, 11 Jul 2024 09:11:07 +0000
+Message-ID: <326263.patch.aacbcb197d20@nixpkgs.nixlore.dev>
+In-Reply-To: <326263@nixpkgs.nixlore.dev>
+References: <326263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326263/commits/aacbcb197d2047ed86208e64692e86a6c05b59cd
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
+ pkgs/by-name/di/distribution/package.nix | 33 +++++++-----------------
+ 1 file changed, 9 insertions(+), 24 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326263
-base-commit: f917955188bd3e4ef1b09566bb8f91fde0a1c2e1
+diff --git a/pkgs/by-name/di/distribution/package.nix b/pkgs/by-name/di/distribution/package.nix
+index 9da917b51218..7f2e4c5407b7 100644
+--- a/pkgs/by-name/di/distribution/package.nix
++++ b/pkgs/by-name/di/distribution/package.nix
+@@ -1,38 +1,23 @@
+-{ lib
+-, buildGoModule
+-, fetchFromGitHub
+-, fetchpatch
+-, nix-update-script
+-, testers
+-, distribution
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++  testers,
++  distribution,
+ }:
+ 
+ buildGoModule rec {
+   pname = "distribution";
+-  version = "3.0.0-alpha.1";
++  version = "3.0.0-beta.1";
+ 
+   src = fetchFromGitHub {
+     owner = "distribution";
+     repo = "distribution";
+     rev = "v${version}";
+-    hash = "sha256-reguAtBkEC9OMUTdCtFY6l0fkk28VoA0IlPcQ0sz84I=";
++    hash = "sha256-tiTwrcRtOEIs1sCkzHXY1TPYw0TOdDvM2Y8YdgQjEmI=";
+   };
+ 
+-  patches = [
+-    # fix: load gcs credentials and client inside DriverConstructor
+-    # Needed to pass the tests. Remove with next update.
+-    (fetchpatch {
+-      url = "https://github.com/distribution/distribution/commit/14366a2dff6a8f595e39d258085381731b43cec6.diff";
+-      hash = "sha256-0ns9JuIeLBzRLMVxY6uaWTIYcRRbuwQ+n9tmK+Pvf4U=";
+-    })
+-    # fix: add missing skip in s3 driver test
+-    # Needed to pass the tests. Remove with next update.
+-    (fetchpatch {
+-      url = "https://github.com/distribution/distribution/commit/6908e0d5facd31ed32046df03a09040c964be0b3.patch";
+-      hash = "sha256-ww+BwBGw+dkZ2FhVzynehR+sNYCgq8/KkPDP9ac6NWg=";
+-    })
+-  ];
+-
+   vendorHash = null;
+ 
+   checkFlags = [

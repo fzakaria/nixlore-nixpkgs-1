@@ -1,17 +1,27 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mautrix-signal: 0.6.1 -> 0.6.2
-Date: Thu, 11 Jul 2024 08:03:52 +0000
-Message-ID: <326179.c2222291737@nixpkgs.nixlore.dev>
-In-Reply-To: <326179@nixpkgs.nixlore.dev>
-References: <326179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.kup: init at 0.10.0
+Date: Thu, 11 Jul 2024 08:14:41 +0000
+Message-ID: <326205.rc1673599910@nixpkgs.nixlore.dev>
+In-Reply-To: <326205.patch.035f0e6936ac@nixpkgs.nixlore.dev>
+References: <326205@nixpkgs.nixlore.dev> <326205.patch.035f0e6936ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326179#issuecomment-2222291737
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326205#discussion_r1673599910
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> These were skipped on purpose because of the warning in https://github.com/mautrix/signal/releases/tag/v0.6.2.
+> diff --git a/pkgs/kde/misc/kup/default.nix b/pkgs/kde/misc/kup/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +mkKdeDerivation {
+> +  pname = "kup";
+> +  version = "0.10.0";
+> +  src = fetchFromGitLab {
+> +    domain = "invent.kde.org";
+> +    owner = "system";
+> +    repo = "kup";
+> +    rev = "130face33a7500b6f881cf8dc7114a2ba2ea1081";
 
-Missed that as it wasn't in the changelog, thanks!
+Do they not have tags?

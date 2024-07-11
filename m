@@ -1,58 +1,17 @@
-From: "Scott Trinh" <scott@scotttrinh.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gleam: 1.3.0 -> 1.3.2
-Date: Thu, 11 Jul 2024 16:10:56 +0000
-Message-ID: <326341.patch.da4cefba503e@nixpkgs.nixlore.dev>
-In-Reply-To: <326341@nixpkgs.nixlore.dev>
-References: <326341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kryptor: init at 4.1.0
+Date: Thu, 11 Jul 2024 16:11:09 +0000
+Message-ID: <326334.c2223339519@nixpkgs.nixlore.dev>
+In-Reply-To: <326334@nixpkgs.nixlore.dev>
+References: <326334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326341/commits/da4cefba503e145d0871716c72eb5d94daa55264
-X-GitHub-Login: scotttrinh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326334#issuecomment-2223339519
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/gleam-lang/gleam/releases/tag/v1.3.2
-Changelog: https://github.com/gleam-lang/gleam/blob/v1.3.2/CHANGELOG.md
-Diff: https://github.com/gleam-lang/gleam/compare/v1.3.0...v1.3.2
----
- pkgs/development/compilers/gleam/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+> The patch might only be needed with `packNupkg = true`. Why does that need to be enabled?
 
-diff --git a/pkgs/development/compilers/gleam/default.nix b/pkgs/development/compilers/gleam/default.nix
-index 94ed718e2a84..234bc86ba318 100644
---- a/pkgs/development/compilers/gleam/default.nix
-+++ b/pkgs/development/compilers/gleam/default.nix
-@@ -12,13 +12,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gleam";
--  version = "1.3.0";
-+  version = "1.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "gleam-lang";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-pwcvRj/ENbjLogMxk9AO+X2lqwMY+RjHUrBG/8RXLeo=";
-+    hash = "sha256-ncb95NjBH/Nk4XP2QIq66TgY1F7UaOaRIEvZchdo5Kw=";
-   };
- 
-   nativeBuildInputs = [ git pkg-config ];
-@@ -26,7 +26,7 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = [ openssl ] ++
-     lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
- 
--  cargoHash = "sha256-e8Fo0LDo3zXT8wsWhDlnV8i8pRdaTlcSRiuAJvdZ4RI=";
-+  cargoHash = "sha256-6fbQOvmXWsU+6QiEHMNsbwuaIH9j0wzp0sNR7W8sBAE=";
- 
-   passthru.updateScript = nix-update-script { };
- 
-@@ -34,6 +34,7 @@ rustPlatform.buildRustPackage rec {
-     description = "Statically typed language for the Erlang VM";
-     mainProgram = "gleam";
-     homepage = "https://gleam.run/";
-+    changelog = "https://github.com/gleam-lang/gleam/blob/v${version}/CHANGELOG.md";
-     license = licenses.asl20;
-     maintainers = teams.beam.members ++ [ lib.maintainers.philtaken ];
-   };
+I thought someone might want to use this package as a dependency for another one, but I don't have any problem in disabling this. Thanks for the info!

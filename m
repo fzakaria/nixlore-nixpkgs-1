@@ -1,25 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] koboldcpp: use python3, fix cuda linkage, patch out unused flags, streamline callPackage args
-Date: Thu, 11 Jul 2024 18:57:00 +0000
-Message-ID: <325540.rc1674528961@nixpkgs.nixlore.dev>
-In-Reply-To: <325540.rc1669890582@nixpkgs.nixlore.dev>
-References: <325540@nixpkgs.nixlore.dev> <325540.rc1669890582@nixpkgs.nixlore.dev>
+Subject: Re: `python312Packages.triton` build failure on x86_64-linux as of `80d43970`
+Date: Thu, 11 Jul 2024 19:33:20 +0000
+Message-ID: <325146.c2223728393@nixpkgs.nixlore.dev>
+In-Reply-To: <325146@nixpkgs.nixlore.dev>
+References: <325146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325540#discussion_r1674528961
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325146#issuecomment-2223728393
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
-> @@ -28,6 +29,9 @@
->  
->    metalSupport ? stdenv.isDarwin && stdenv.isAarch64,
->  
-> +  # You can find a full list here: https://arnon.dk/matching-sm-architectures-arch-and-gencode-for-various-nvidia-cards/
-> +  nvidiaArch ? "",
+> I think in Nixpkgs torch is still the main user of triton, and I'm not aware of anyone consuming our openai-triton as a leaf node... so maybe synchronization isn't such a bad idea, idk
 
-> I guess until that becomes a thing, I could use a hack to expect an array with one string in it 
-
-Yeah that's not what usually happens; what we do in other derivations that enforce using a single gencode is we take `buitlins.head cudaCapabilites` and hope that includes PTX
+iiuc we already keep the `triton` version within whatever constraints the current `torch` requires. are the version numbers between the triton and pytorch projects linked in some way? perhaps i'm missing something?

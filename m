@@ -1,15 +1,17 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "nthorne" <nthorne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python312Packages.powerline
-Date: Thu, 11 Jul 2024 07:47:16 +0000
-Message-ID: <326151.c2222261891@nixpkgs.nixlore.dev>
-In-Reply-To: <326151@nixpkgs.nixlore.dev>
-References: <326151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uftrace: add optional dependencies
+Date: Thu, 11 Jul 2024 07:48:22 +0000
+Message-ID: <326176.r2171168636@nixpkgs.nixlore.dev>
+In-Reply-To: <326176@nixpkgs.nixlore.dev>
+References: <326176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326151#issuecomment-2222261891
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326176#pullrequestreview-2171168636
+X-GitHub-Login: nthorne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same problem with `ledger-autosync`.
+Approved.
+
+Reviewed-by: nthorne <nthorne@users.noreply.github.com>

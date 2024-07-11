@@ -1,15 +1,15 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: pin to python311
-Date: Thu, 11 Jul 2024 08:41:26 +0000
-Message-ID: <325773.c2222362720@nixpkgs.nixlore.dev>
-In-Reply-To: <325773@nixpkgs.nixlore.dev>
-References: <325773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python312Packages.craft-providers: 1.24.0 -> 1.24.1
+Date: Thu, 11 Jul 2024 08:49:10 +0000
+Message-ID: <325601.merged.1720687750@nixpkgs.nixlore.dev>
+In-Reply-To: <325601@nixpkgs.nixlore.dev>
+References: <325601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325773#issuecomment-2222362720
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325601
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your reply! My worry is more general. At some point, we will forget to check upstream developments and we should automate this process. I know this is extremely difficult. How can we inform the derivation particular upstream changes like `distutils` being added back?
+Merged into master as 6af55cb91ca2005516b9562f707bb99c8f79bf77.

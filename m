@@ -1,217 +1,45 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/39] dante: add patch for miniupnpc 2.2.8
-Date: Thu, 11 Jul 2024 23:20:51 +0000
-Message-ID: <326402.patch.c5ff20436ef4@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/39] chiaki4deck: add patch for miniupnpc 2.2.8
+Date: Thu, 11 Jul 2024 23:20:52 +0000
+Message-ID: <326402.patch.ca39d29fca2b@nixpkgs.nixlore.dev>
 In-Reply-To: <326402@nixpkgs.nixlore.dev>
 References: <326402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326402/commits/c5ff20436ef4483e4bf903ff51bff16e82c09560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326402/commits/ca39d29fca2b0ccb22142a1947b229acdc3e5930
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’ve emailed this patch to the maintainers, but I’m not sure they
-accept outside contributions.
 ---
- .../dante/dante-1.4.3-miniupnpc-2.2.8.patch   | 176 ++++++++++++++++++
- pkgs/servers/dante/default.nix                |   2 +
- 2 files changed, 178 insertions(+)
- create mode 100644 pkgs/servers/dante/dante-1.4.3-miniupnpc-2.2.8.patch
+ pkgs/games/chiaki4deck/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/servers/dante/dante-1.4.3-miniupnpc-2.2.8.patch b/pkgs/servers/dante/dante-1.4.3-miniupnpc-2.2.8.patch
-new file mode 100644
-index 000000000000..6f55c141acd5
---- /dev/null
-+++ b/pkgs/servers/dante/dante-1.4.3-miniupnpc-2.2.8.patch
-@@ -0,0 +1,176 @@
-+diff --git a/include/autoconf.h.in b/include/autoconf.h.in
-+index bab2fcfa6c...22bc9202ca 100644
-+--- a/include/autoconf.h.in
-++++ b/include/autoconf.h.in
-+@@ -797,6 +797,9 @@
-+ /* UPNP support library 1.7 */
-+ #undef HAVE_LIBMINIUPNP17
-+ 
-++/* UPNP support library 2.2.8 */
-++#undef HAVE_LIBMINIUPNP228
-++
-+ /* Define to 1 if you have the `prldap60' library (-lprldap60). */
-+ #undef HAVE_LIBPRLDAP60
-+ 
-+diff --git a/include/common.h b/include/common.h
-+index 137f5ec51f...2c24759b52 100755
-+--- a/include/common.h
-++++ b/include/common.h
-+@@ -1404,8 +1404,14 @@
-+ /* return codes from UPNP_GetValidIGD(). */
-+ #define UPNP_NO_IGD           (0)
-+ #define UPNP_CONNECTED_IGD    (1)
-++#if HAVE_LIBMINIUPNP228
-++#define UPNP_RESERVED_IGD     (2)
-++#define UPNP_DISCONNECTED_IGD (3)
-++#define UPNP_UNKNOWN_DEVICE   (4)
-++#else /* !HAVE_LIBMINIUPNP_228 */
-+ #define UPNP_DISCONNECTED_IGD (2)
-+ #define UPNP_UNKNOWN_DEVICE   (3)
-++#endif /* !HAVE_LIBMINIUPNP_228 */
-+ 
-+ #define UPNP_SUCCESS          (1)
-+ #define UPNP_FAILURE          (2)
-+diff --git a/lib/upnp.c b/lib/upnp.c
-+index d9535ca03c...dc99d53c06 100644
-+--- a/lib/upnp.c
-++++ b/lib/upnp.c
-+@@ -154,7 +154,7 @@
-+                            addrstring,
-+                            NULL,
-+                            0
-+-#if HAVE_LIBMINIUPNP17
-++#if HAVE_LIBMINIUPNP17 || HAVE_LIBMINIUPNP228
-+                           ,0,
-+ 
-+ #if MINIUPNPC_API_VERSION >= 14
-+@@ -162,7 +162,7 @@
-+ #endif /* MINIUPNPC_API_VERSION >= 14 */
-+ 
-+                           &rc
-+-#endif /* HAVE_LIBMINIUPNP17 */
-++#endif /* HAVE_LIBMINIUPNP17 || HAVE_LIBMINIUPNP228 */
-+                          );
-+ 
-+ #if SOCKS_CLIENT && SOCKSLIBRARY_DYNAMIC
-+@@ -208,7 +208,12 @@
-+          socks_autoadd_directroute(&commands, &protocols, &saddr, &smask);
-+       }
-+ 
-++#if HAVE_LIBMINIUPNP228
-++      devtype = UPNP_GetValidIGD(dev, &url, &data, myaddr, sizeof(myaddr),
-++                                 NULL, 0);
-++#else /* !HAVE_LIBMINIUPNP228 */
-+       devtype = UPNP_GetValidIGD(dev, &url, &data, myaddr, sizeof(myaddr));
-++#endif /* !HAVE_LIBMINIUPNP228 */
-+       switch (devtype) {
-+          case UPNP_NO_IGD:
-+             snprintf(emsg, emsglen, "no UPNP IGD discovered on local network");
-+@@ -226,9 +231,10 @@
-+             rc = 0;
-+             break;
-+ 
-+-         case UPNP_DISCONNECTED_IGD:
-++#if HAVE_LIBMINIUPNP228
-++         case UPNP_RESERVED_IGD:
-+             snprintf(emsg, emsglen,
-+-                    "UPNP IGD discovered at url %s, but it is not connected",
-++                    "UPNP IGD discovered at url %s, but its IP is reserved",
-+                     str2vis(url.controlURL,
-+                            strlen(url.controlURL),
-+                             vbuf,
-+@@ -236,6 +242,18 @@
-+ 
-+             swarnx("%s: %s", function, emsg);
-+             rc = -1;
-++#endif /* HAVE_LIBMINIUPNP228 */
-++
-++         case UPNP_DISCONNECTED_IGD:
-++            snprintf(emsg, emsglen,
-++                    "UPNP IGD discovered at url %s, but it is not connected",
-++                    str2vis(url.controlURL,
-++                           strlen(url.controlURL),
-++                            vbuf,
-++                            sizeof(vbuf)));
-++
-++            swarnx("%s: %s", function, emsg);
-++            rc = -1;
-+             break;
-+ 
-+          case UPNP_UNKNOWN_DEVICE:
-+@@ -273,12 +291,12 @@
-+ #if HAVE_LIBMINIUPNP13
-+       STRCPY_ASSERTLEN(gw->state.data.upnp.servicetype, data.servicetype);
-+ 
-+-#elif HAVE_LIBMINIUPNP14 || HAVE_LIBMINIUPNP17
-++#elif HAVE_LIBMINIUPNP14 || HAVE_LIBMINIUPNP17 || HAVE_LIBMINIUPNP228
-+       STRCPY_ASSERTLEN(gw->state.data.upnp.servicetype, data.CIF.servicetype);
-+ 
-+ #else
-+ #  error "unexpected miniupnp version"
-+-#endif /* HAVE_LIBMINIUPNP17 */
-++#endif /* HAVE_LIBMINIUPNP14 || HAVE_LIBMINIUPNP17 || HAVE_LIBMINIUPNP228 */
-+ 
-+       slog(LOG_NEGOTIATE, "%s: inited ok.  controlurl: %s, servicetype: %s",
-+            function,
-+@@ -756,9 +774,9 @@
-+                                        buf,
-+                                        protocol,
-+                                        NULL
-+-#if HAVE_LIBMINIUPNP17
-++#if HAVE_LIBMINIUPNP17 || HAVE_LIBMINIUPNP228
-+                                        ,0
-+-#endif /* HAVE_LIBMINIUPNP17 */
-++#endif /* HAVE_LIBMINIUPNP17 || HAVE_LIBMINIUPNP228 */
-+                                        )) != UPNPCOMMAND_SUCCESS) {
-+                snprintf(emsg, emsglen,
-+                        "UPNP_AddPortMapping() failed: %s", strupnperror(rc));
-+diff --git a/miniupnpc.m4 b/miniupnpc.m4
-+index 85086d4917...ebb8875763 100644
-+--- a/miniupnpc.m4
-++++ b/miniupnpc.m4
-+@@ -20,7 +20,7 @@
-+ 	LIBS=$oLIBS
-+     fi
-+     if test x"${have_libminiupnp}" = xt; then
-+-        AC_MSG_CHECKING([for miniupnpc version >= 1.7])
-++        AC_MSG_CHECKING([for miniupnpc version >= 2.2.8])
-+ 	AC_TRY_COMPILE([
-+             #include <stdio.h>
-+             #include <miniupnpc/miniupnpc.h>
-+@@ -30,12 +30,34 @@
-+             #ifndef MINIUPNPC_API_VERSION
-+ 	    #error "no api version define"
-+             #else
-+-            # if MINIUPNPC_API_VERSION < 8
-++            # if MINIUPNPC_API_VERSION < 18
-+             #error "api version too low"
-+             # endif
-+             #endif],
-+          [AC_MSG_RESULT(yes)
-+           AC_DEFINE(HAVE_LIBMINIUPNP, 1, [UPNP support library])
-++          AC_DEFINE(HAVE_LIBMINIUPNP228, 1, [UPNP support library 2.2.8])
-++          unset no_upnp
-++	  SOCKDDEPS="${SOCKDDEPS}${SOCKDDEPS:+ }$UPNPLIB"
-++	  DLIBDEPS="${DLIBDEPS}${DLIBDEPS:+ }$UPNPLIB"],
-++         [AC_MSG_RESULT(no)])
-++
-++        AC_MSG_CHECKING([for miniupnpc version >= 1.7])
-++	AC_TRY_COMPILE([
-++            #include <stdio.h>
-++            #include <miniupnpc/miniupnpc.h>
-++            #include <miniupnpc/upnpcommands.h>
-++            #include <miniupnpc/upnperrors.h>], [
-++
-++            #ifndef MINIUPNPC_API_VERSION
-++	    #error "no api version define"
-++            #else
-++            # if MINIUPNPC_API_VERSION < 8 || MINIUPNPC_API_VERSION > 17
-++            #error "api version too low or high"
-++            # endif
-++            #endif],
-++         [AC_MSG_RESULT(yes)
-++          AC_DEFINE(HAVE_LIBMINIUPNP, 1, [UPNP support library])
-+           AC_DEFINE(HAVE_LIBMINIUPNP17, 1, [UPNP support library 1.7])
-+           unset no_upnp
-+ 	  SOCKDDEPS="${SOCKDDEPS}${SOCKDDEPS:+ }$UPNPLIB"
-diff --git a/pkgs/servers/dante/default.nix b/pkgs/servers/dante/default.nix
-index 99eaa5c46458..278c518a8106 100644
---- a/pkgs/servers/dante/default.nix
-+++ b/pkgs/servers/dante/default.nix
-@@ -26,6 +26,8 @@ stdenv.mkDerivation rec {
-     # Fixes several issues with `osint.m4` that causes incorrect check failures when using newer
-     # versions of clang: missing `stdint.h` for `uint8_t` and unused `sa_len_ptr`.
-     ./clang-osint-m4.patch
-+    # Fixes build with miniupnpc 2.2.8.
-+    ./dante-1.4.3-miniupnpc-2.2.8.patch
-   ] ++ lib.optionals remove_getaddrinfo_checks [
-     (fetchpatch {
-       name = "0002-osdep-m4-Remove-getaddrinfo-too-low-checks.patch";
+diff --git a/pkgs/games/chiaki4deck/default.nix b/pkgs/games/chiaki4deck/default.nix
+index 817ce111d009..7ea0159236ac 100644
+--- a/pkgs/games/chiaki4deck/default.nix
++++ b/pkgs/games/chiaki4deck/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , fetchFromGitHub
++, fetchpatch2
+ , stdenv
+ , cmake
+ , pkg-config
+@@ -45,6 +46,15 @@ stdenv.mkDerivation rec {
+     fetchSubmodules = true;
+   };
+ 
++  patches = [
++    # Fix build with miniupnpc 2.2.8
++    # https://github.com/streetpea/chiaki4deck/pull/355
++    (fetchpatch2 {
++      url = "https://github.com/streetpea/chiaki4deck/commit/e5806ae39cc6e8632d0f8cccefb5b7ddd458951a.patch?full_index=1";
++      hash = "sha256-0oGhymCZkhckJkvP64WNc4aaEzXlXYI84S7Blq7WgVw=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config

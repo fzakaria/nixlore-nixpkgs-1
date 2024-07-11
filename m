@@ -1,15 +1,85 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudcompare: 2.13.1 -> 2.13.2
-Date: Thu, 11 Jul 2024 07:36:05 +0000
-Message-ID: <324706.merged.1720683365@nixpkgs.nixlore.dev>
-In-Reply-To: <324706@nixpkgs.nixlore.dev>
-References: <324706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.5.0 -> 0.5.1
+Date: Thu, 11 Jul 2024 07:37:50 +0000
+Message-ID: <324823.c2222245963@nixpkgs.nixlore.dev>
+In-Reply-To: <324823@nixpkgs.nixlore.dev>
+References: <324823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324706
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324823#issuecomment-2222245963
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c1f45f393efef24efd19df65cd3edb0e34948b4.
+Result of `nixpkgs-review pr 324823` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+- open-webui
+- open-webui.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+
+  12 packages failed to build:
+
+- nbqa
+- nbqa.dist
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- vunnel
+- vunnel.dist
+
+  43 packages built:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.instructor
+- python311Packages.instructor.dist
+- python311Packages.langchain
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.xsdata
+- python311Packages.xsdata.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.langchain
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist
+- shell-gpt
+- shell-gpt.dist

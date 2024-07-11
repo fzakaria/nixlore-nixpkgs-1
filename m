@@ -1,27 +1,22 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Init deno language support
-Date: Thu, 11 Jul 2024 08:02:16 +0000
-Message-ID: <326003.rc1673583475@nixpkgs.nixlore.dev>
-In-Reply-To: <326003.patch.39816c719637@nixpkgs.nixlore.dev>
-References: <326003@nixpkgs.nixlore.dev> <326003.patch.39816c719637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-secret-manager: 2.20.0 -> 2.20.1
+Date: Thu, 11 Jul 2024 08:04:48 +0000
+Message-ID: <325733.c2222293523@nixpkgs.nixlore.dev>
+In-Reply-To: <325733@nixpkgs.nixlore.dev>
+References: <325733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326003#discussion_r1673583475
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325733#issuecomment-2222293523
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/deno/buildDenoApplication.nix b/pkgs/build-support/deno/buildDenoApplication.nix
-> @@ -0,0 +1,474 @@
-> [...]
-> +      inherit
-> +        src
-> +        srcs
-> +        sourceRoot
-> +        prePatch
-> +        patches
-> +        postPatch
-> +        ;
+Result of `nixpkgs-review pr 325733` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-It might be possible to reduce this noise by using `builtins.intersectAttrs (builtins.functionArgs fetchDenoDeps) args` somewhere futher down.
+  4 packages built:
+
+- python311Packages.google-cloud-secret-manager
+- python311Packages.google-cloud-secret-manager.dist
+- python312Packages.google-cloud-secret-manager
+- python312Packages.google-cloud-secret-manager.dist

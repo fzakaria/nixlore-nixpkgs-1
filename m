@@ -1,47 +1,58 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.openai-triton: unbreak cuda
-Date: Thu, 11 Jul 2024 01:22:33 +0000
-Message-ID: <326228@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.openai-triton: unbreak cuda
+Date: Thu, 11 Jul 2024 01:22:34 +0000
+Message-ID: <326228.patch.d72553b426fa@nixpkgs.nixlore.dev>
+In-Reply-To: <326228@nixpkgs.nixlore.dev>
+References: <326228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326228/commits/d72553b426fa4f9d0e2ae4c3e4d421d2a6e5c3ac
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/openai-triton/default.nix        | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326228
-base-commit: 7b3c572cf6b11d215d032e96beaaeb9ccc4bcf8d
+diff --git a/pkgs/development/python-modules/openai-triton/default.nix b/pkgs/development/python-modules/openai-triton/default.nix
+index a9955f1d83d0..39bc77f1eaef 100644
+--- a/pkgs/development/python-modules/openai-triton/default.nix
++++ b/pkgs/development/python-modules/openai-triton/default.nix
+@@ -27,7 +27,7 @@
+ }:
+ 
+ let
+-  ptxas = "${cudaPackages.cuda_nvcc}/bin/ptxas"; # Make sure cudaPackages is the right version each update (See python/setup.py)
++  ptxas = lib.getExe' cudaPackages.cuda_nvcc "ptxas"; # Make sure cudaPackages is the right version each update (See python/setup.py)
+ in
+ buildPythonPackage rec {
+   pname = "triton";
+@@ -48,9 +48,12 @@ buildPythonPackage rec {
+         url = "https://github.com/openai/triton/commit/52c146f66b79b6079bcd28c55312fc6ea1852519.patch";
+         hash = "sha256-098/TCQrzvrBAbQiaVGCMaF3o5Yc3yWDxzwSkzIuAtY=";
+       })
++
++      # Upstream startded pinning CUDA version and falling back to downloading from Conda
++      # in https://github.com/triton-lang/triton/pull/1574/files#diff-eb8b42d9346d0a5d371facf21a8bfa2d16fb49e213ae7c21f03863accebe0fcfR120-R123
++      ./0000-dont-download-ptxas.patch
+     ]
+     ++ lib.optionals (!cudaSupport) [
+-      ./0000-dont-download-ptxas.patch
+       # openai-triton wants to get ptxas version even if ptxas is not
+       # used, resulting in ptxas not found error.
+       ./0001-ptxas-disable-version-key-for-non-cuda-targets.patch
+@@ -130,6 +133,12 @@ buildPythonPackage rec {
+     setuptools
+   ];
+ 
++  NIX_CFLAGS_COMPILE = lib.optionals cudaSupport [
++    # Pybind11 started generating strange errors since python 3.12. Observed only in the CUDA branch.
++    # https://gist.github.com/SomeoneSerge/7d390b2b1313957c378e99ed57168219#file-gistfile0-txt-L1042
++    "-Wno-stringop-overread"
++  ];
++
+   # Avoid GLIBCXX mismatch with other cuda-enabled python packages
+   preConfigure =
+     ''

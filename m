@@ -1,49 +1,70 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] r2r,pythonPackages311.{flupy,vecs}: init at 0.2.51
-Date: Thu, 11 Jul 2024 02:11:36 +0000
-Message-ID: <326237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] flupy: init at 1.2.0
+Date: Thu, 11 Jul 2024 02:11:37 +0000
+Message-ID: <326237.patch.59c33b6a1be8@nixpkgs.nixlore.dev>
+In-Reply-To: <326237@nixpkgs.nixlore.dev>
+References: <326237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326237/commits/59c33b6a1be899891839b98c694defec6fe4f96d
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add R2R and the missing libraries.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/flupy/default.nix          | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flupy/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326237
-base-commit: f893d5a3c2fbeb1c8973958162796526bb34e19b
+diff --git a/pkgs/development/python-modules/flupy/default.nix b/pkgs/development/python-modules/flupy/default.nix
+new file mode 100644
+index 000000000000..627492a2ee36
+--- /dev/null
++++ b/pkgs/development/python-modules/flupy/default.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++  typing-extensions,
++}:
++
++buildPythonPackage rec {
++  pname = "flupy";
++  version = "1.2.0";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-Ekh6AI6XRM010PbqPPoG9LKyfLE4v1fQeI9cJuV6/mk=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [ typing-extensions ];
++
++  pythonImportsCheck = [ "flupy" ];
++
++  meta = with lib; {
++    description = "Fluent data pipelines for python and your shell";
++    homepage = "https://github.com/olirice/flupy";
++    license = with licenses; [ mit ];
++    maintainers = [ maintainers.viraptor ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6a2f27624940..14a7df4c8fb6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4489,6 +4489,8 @@ self: super: with self; {
+ 
+   flufl-lock = callPackage ../development/python-modules/flufl/lock.nix { };
+ 
++  flupy = callPackage ../development/python-modules/flupy { };
++
+   flux-led = callPackage ../development/python-modules/flux-led { };
+ 
+   flyingsquid = callPackage ../development/python-modules/flyingsquid { };

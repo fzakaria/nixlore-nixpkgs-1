@@ -1,29 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "pca006132" <pca006132@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osm2world: init at unstable-2024-02-25
-Date: Wed, 10 Jul 2024 14:11:52 +0000
-Message-ID: <302303.rc1672356350@nixpkgs.nixlore.dev>
-In-Reply-To: <302303.patch.ebe36620c624@nixpkgs.nixlore.dev>
-References: <302303@nixpkgs.nixlore.dev> <302303.patch.ebe36620c624@nixpkgs.nixlore.dev>
+Subject: Re: Unknown Display 31" detected in latest kernel+wayland+nvidia
+Date: Thu, 11 Jul 2024 04:35:26 +0000
+Message-ID: <302059.c2222010161@nixpkgs.nixlore.dev>
+In-Reply-To: <302059@nixpkgs.nixlore.dev>
+References: <302059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302303#discussion_r1672356350
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302059#issuecomment-2222010161
+X-GitHub-Login: pca006132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/os/osm2world/package.nix b/pkgs/by-name/os/osm2world/package.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +
-> +let
-> +  mavenJdk17 = maven.override {
-> +    jdk = jdk17;
-> +  };
-> +in mavenJdk17.buildMavenPackage {
-> +  pname = "osm2world";
-> +  version = "unstable-2024-02-25";
-
-```suggestion
-  version = "0-unstable-2024-02-25";
-```
+I did a system update yesterday and found that the new version KWIN + kernel + nvidia will fallback to a very slow software renderer or just doesn't work. `nvidia-drm.fbdev=1` is needed to fix that.

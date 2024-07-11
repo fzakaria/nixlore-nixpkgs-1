@@ -1,16 +1,15 @@
-From: "dev-sfuentes" <dev-sfuentes@users.noreply.github.com>
+From: "urioTV" <urioTV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spotify not working
-Date: Sun, 23 Jun 2024 02:09:32 +0000
-Message-ID: <263197.c2184343155@nixpkgs.nixlore.dev>
-In-Reply-To: <263197@nixpkgs.nixlore.dev>
-References: <263197@nixpkgs.nixlore.dev>
+Subject: Re: Package request: signon-plugin-oauth2
+Date: Thu, 11 Jul 2024 20:14:48 +0000
+Message-ID: <263299.c2223845341@nixpkgs.nixlore.dev>
+In-Reply-To: <263299@nixpkgs.nixlore.dev>
+References: <263299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263197#issuecomment-2184343155
-X-GitHub-Login: dev-sfuentes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263299#issuecomment-2223845341
+X-GitHub-Login: urioTV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to add, in case someone stumbles upon your same issue but is not because of XWayland (at least it wasn't for me), but in reality a cache issue, as the [Wiki of Spotify in NixOS](https://nixos.wiki/wiki/Spotify) says; if you "libcurl-gnutls.so.4: no version information available" like you had, then you need to remove or clean the $HOME/.cache/spotify folder.
-It happened to me when I tried while upgrading from NixOS 23.11 to 24.05 in my flake.
+Does anyone work on this? I couldn't find any info about adding gdrive to kde/dolphin and all that I found are people who never got an answer. Is it broken right now or there is some workaround?

@@ -1,23 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [Backport release-24.05] keycloak: 24.0.5 -> 25.0.6
-Date: Thu, 11 Jul 2024 10:52:27 +0000
-Message-ID: <323480.rc1673814820@nixpkgs.nixlore.dev>
-In-Reply-To: <323480.rc1671004886@nixpkgs.nixlore.dev>
-References: <323480@nixpkgs.nixlore.dev> <323480.rc1671004886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fairywren: init at 0-unstable-2024-06-10
+Date: Thu, 11 Jul 2024 11:42:44 +0000
+Message-ID: <323468.c2222711287@nixpkgs.nixlore.dev>
+In-Reply-To: <323468@nixpkgs.nixlore.dev>
+References: <323468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323480#discussion_r1673814820
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323468#issuecomment-2222711287
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/keycloak/default.nix b/pkgs/servers/keycloak/default.nix
-> @@ -7,7 +7,7 @@
->  , callPackage
->  , confFile ? null
->  , plugins ? [ ]
-> -, extraFeatures ? [ ]
-> +, extraFeatures ? [ "hostname:v1" ]
+> Hash mismatches on darwin. Probably mark the package as broken there?
 
-It's failing [here](https://github.com/keycloak/keycloak/blob/25.0.1/quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/hostname/DefaultHostnameProvider.java#L310), might need to set `hostname-port`?
+If it mismatch on darwin, it should mismatch on all envs... On the tested one didn't mismatch...

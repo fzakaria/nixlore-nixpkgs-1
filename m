@@ -1,22 +1,23 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blender: use correct Python version
-Date: Thu, 11 Jul 2024 18:54:04 +0000
-Message-ID: <326044.c2223669371@nixpkgs.nixlore.dev>
-In-Reply-To: <326044@nixpkgs.nixlore.dev>
-References: <326044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skia: init at 124-unstable-2024-05-22
+Date: Thu, 11 Jul 2024 19:11:05 +0000
+Message-ID: <325871.c2223696306@nixpkgs.nixlore.dev>
+In-Reply-To: <325871@nixpkgs.nixlore.dev>
+References: <325871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326044#issuecomment-2223669371
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325871#issuecomment-2223696306
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+darwin x86_64 also fails:
 
-Result of `nixpkgs-review pr 326044` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+```
+../include/private/base/SkTArray.h:523:49: error: no matching function for call to 'min'
+    static constexpr int kMaxCapacity = SkToInt(std::min(SIZE_MAX / sizeof(T), (size_t)INT_MAX));
+                                                ^~~~~~~~
+```
 
-2 packages built:
-
-- blender
-- blender-hip
+I marked both as broken.

@@ -1,112 +1,51 @@
-From: "Dilip" <igoldlip@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dotool: 1.3 -> 1.5
-Date: Thu, 11 Jul 2024 13:55:01 +0000
-Message-ID: <326320.patch.9e655bebf19d@nixpkgs.nixlore.dev>
-In-Reply-To: <326320@nixpkgs.nixlore.dev>
-References: <326320@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.python-ldap: fix build
+Date: Thu, 11 Jul 2024 13:55:32 +0000
+Message-ID: <326321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326320/commits/9e655bebf19dac0fabe9cd0895349c192269118c
-X-GitHub-Login: idlip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326321
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/dotool/default.nix     | 12 ++++++++----
- pkgs/tools/dotool/fix-paths.patch | 22 +++++++++++-----------
- 2 files changed, 19 insertions(+), 15 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/dotool/default.nix b/pkgs/tools/dotool/default.nix
-index 61d0667b35a0..ac71a666ac63 100644
---- a/pkgs/tools/dotool/default.nix
-+++ b/pkgs/tools/dotool/default.nix
-@@ -3,20 +3,22 @@
- , fetchFromSourcehut
- , libxkbcommon
- , pkg-config
-+, installShellFiles
-+, scdoc
- }:
- 
- buildGoModule rec {
-   pname = "dotool";
--  version = "1.3";
-+  version = "1.5";
- 
-   src = fetchFromSourcehut {
-     owner = "~geb";
-     repo = "dotool";
-     rev = version;
--    hash = "sha256-z0fQ+qenHjtoriYSD2sOjEvfLVtZcMJbvnjKZFRSsMA=";
-+    hash = "sha256-4QmTHeU3TnpRATKIvilkIA3i2hDjM5zQwSvmRvoWuNE=";
-   };
- 
--  vendorHash = "sha256-v0uoG9mNaemzhQAiG85RequGjkSllPd4UK2SrLjfm7A=";
-+  vendorHash = "sha256-IQ847LHDYJPboWL/6lQNJ4vPPD/+xkrGI2LSZ7kBnp4=";
- 
-   # uses nix store path for the dotool binary
-   # also replaces /bin/echo with echo
-@@ -27,13 +29,15 @@ buildGoModule rec {
-   '';
- 
-   buildInputs = [ libxkbcommon ];
--  nativeBuildInputs = [ pkg-config ];
-+  nativeBuildInputs = [ installShellFiles pkg-config scdoc ];
- 
-   ldflags = [ "-s" "-w" "-X main.Version=${version}" ];
- 
-   postInstall = ''
-     mkdir -p $out/bin
-     cp ./dotoold ./dotoolc $out/bin
-+    scdoc < doc/dotool.1.scd > doc/dotool.1
-+    installManPage doc/dotool.1
-   '';
- 
-   meta = with lib; {
-diff --git a/pkgs/tools/dotool/fix-paths.patch b/pkgs/tools/dotool/fix-paths.patch
-index cedac77974de..5ddab5a7e288 100644
---- a/pkgs/tools/dotool/fix-paths.patch
-+++ b/pkgs/tools/dotool/fix-paths.patch
-@@ -4,30 +4,30 @@ index e2f7bba..6d1879e 100755
- +++ b/dotoolc
- @@ -7,7 +7,7 @@ is $DOTOOL_PIPE else /tmp/dotool-pipe.' >&2
-  fi
-- 
-+
-  fifo_being_read(){
- -	[ -p "$1" ] && /bin/echo 1<>"$1" >"$1"
- +	[ -p "$1" ] && echo 1<>"$1" >"$1"
-  }
-- 
-+
-  p="${DOTOOL_PIPE:-/tmp/dotool-pipe}"
- diff --git a/dotoold b/dotoold
--index d2d39a3..e46129c 100755
-+index 48a7789..c405312 100755
- --- a/dotoold
- +++ b/dotoold
--@@ -7,7 +7,7 @@ for the pipe is $DOTOOL_PIPE else /tmp/dotool-pipe.' >&2
-- fi
-- 
-+@@ -12,7 +12,7 @@ for the pipe is $DOTOOL_PIPE else /tmp/dotool-pipe.' >&2
-+ done
-+
-  fifo_being_read(){
- -	[ -p "$1" ] && /bin/echo 1<>"$1" >"$1"
- +	[ -p "$1" ] && echo 1<>"$1" >"$1"
-  }
-- 
-+
-  p="${DOTOOL_PIPE:-/tmp/dotool-pipe}"
--@@ -20,5 +20,5 @@ fi
-+@@ -25,5 +25,5 @@ fi
-  rm -f -- "$p" || exit 1
-  trap 'rm -f -- "$p"; pkill -P $$; trap - EXIT; exit' EXIT INT TERM HUP
-  mkfifo -m 660 "$p" || exit 1
---dotool <> "$p" &
--+@dotool@ <> "$p" &
-- wait
-+-dotool "$@" <> "$p" &
-++@dotool@ "$@" <> "$p" &
-+ wait $!
+As I can't afford a stdenv rebuild.
+
+Closes #326296.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326321
+base-commit: bed9309adc836ddea35a5923fdca425d23002abf

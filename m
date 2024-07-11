@@ -1,49 +1,63 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xwayland: 24.1.0 -> 24.1.1
-Date: Thu, 11 Jul 2024 16:03:02 +0000
-Message-ID: <326340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xwayland: 24.1.0 -> 24.1.1
+Date: Thu, 11 Jul 2024 16:03:03 +0000
+Message-ID: <326340.patch.e68f57a43499@nixpkgs.nixlore.dev>
+In-Reply-To: <326340@nixpkgs.nixlore.dev>
+References: <326340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326340/commits/e68f57a43499e4873a94d541b29e1a48cd35621c
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://lists.x.org/archives/xorg-announce/2024-July/003519.html
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/x11/xorg/xwayland.nix | 22 ++--------------------
+ 1 file changed, 2 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326340
-base-commit: 8be517b5c9817f2122f27cf8000dda859747adc0
+diff --git a/pkgs/servers/x11/xorg/xwayland.nix b/pkgs/servers/x11/xorg/xwayland.nix
+index d8d118f30761..f7a3328d25a3 100644
+--- a/pkgs/servers/x11/xorg/xwayland.nix
++++ b/pkgs/servers/x11/xorg/xwayland.nix
+@@ -2,7 +2,6 @@
+ , bash
+ , libepoxy
+ , fetchurl
+-, fetchpatch
+ , fontutil
+ , lib
+ , libdecor
+@@ -50,30 +49,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "xwayland";
+-  version = "24.1.0";
++  version = "24.1.1";
+ 
+   src = fetchurl {
+     url = "mirror://xorg/individual/xserver/${pname}-${version}.tar.xz";
+-    hash = "sha256-vvIcTxiAek7VccTi32CrY7VGa71QLszrJIW4kqt23MI=";
++    hash = "sha256-cSW+4LEDNYBdf1ulffqjWaeFCvGmhSTx2Xs2J0GlGDI=";
+   };
+ 
+-  patches = [
+-    # Backport fix for pkg-config generation to make CMake happy
+-    # FIXME: remove when merged
+-    # Upstream PR: https://gitlab.freedesktop.org/xorg/xserver/-/merge_requests/1543
+-    (fetchpatch {
+-      url = "https://gitlab.freedesktop.org/xorg/xserver/-/commit/8cb1c21a4240a5b6bf4aeeef51819639b4e0ad24.patch";
+-      hash = "sha256-MZPP9QgYO4RFJ/vcjkpu7SVSo5Dh09ZdZjOwTopjdYQ=";
+-    })
+-    # Backport fix for segfault when linux-dmabuf device is not accessible
+-    # FIXME: remove when merged
+-    # Upstream PR: https://gitlab.freedesktop.org/xorg/xserver/-/merge_requests/1565
+-    (fetchpatch {
+-      url = "https://gitlab.freedesktop.org/xorg/xserver/-/commit/7605833315c05488eca30ed0a70a2a1430e89bbc.patch";
+-      hash = "sha256-4/A6aOiOGouPe2v4wIYDQY9rWkuNZJwk0h4gpfrl6hI=";
+-    })
+-  ];
+-
+   postPatch = ''
+     substituteInPlace os/utils.c \
+       --replace-fail '/bin/sh' '${lib.getExe' bash "sh"}'

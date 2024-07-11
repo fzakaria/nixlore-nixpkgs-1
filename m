@@ -1,49 +1,78 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Reapply "miniupnpc: 2.2.7 -> 2.2.8 , support static build"
-Date: Thu, 11 Jul 2024 11:40:13 +0000
-Message-ID: <326292@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Reapply "miniupnpc: 2.2.7 -> 2.2.8 , support static build"
+Date: Thu, 11 Jul 2024 11:40:14 +0000
+Message-ID: <326292.patch.1fc6617dc41f@nixpkgs.nixlore.dev>
+In-Reply-To: <326292@nixpkgs.nixlore.dev>
+References: <326292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326292/commits/1fc6617dc41fd3fa32bc4747f410a5cf88ce1c27
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reapply the miniupnpc update that caused a few issues (with transmission_4) for example. I intend to run a nixpkgs-review to see how much breakage does it create, and perhaps fix each one of the issues with patches.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This reverts commit 24e8b6b13cd329fe1f404602f973733e11053da0.
 ---
+ pkgs/tools/networking/miniupnpc/default.nix | 34 ++++++++++-----------
+ 1 file changed, 16 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326292
-base-commit: 870dee25191906192cba64a031da23dd035568fd
+diff --git a/pkgs/tools/networking/miniupnpc/default.nix b/pkgs/tools/networking/miniupnpc/default.nix
+index b5d577d6139e..b643e472ea62 100644
+--- a/pkgs/tools/networking/miniupnpc/default.nix
++++ b/pkgs/tools/networking/miniupnpc/default.nix
+@@ -1,38 +1,36 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, cmake
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "miniupnpc";
+-  version = "2.2.7";
++  version = "2.2.8";
+ 
+   src = fetchFromGitHub {
+     owner = "miniupnp";
+     repo = "miniupnp";
+-    rev = "miniupnpc_${lib.replaceStrings ["."] ["_"] version}";
+-    hash = "sha256-cIijY1NcdF169tibfB13845UT9ZoJ/CZ+XLES9ctWTY=";
++    rev = "miniupnpc_${lib.replaceStrings [ "." ] [ "_" ] version}";
++    hash = "sha256-kPH5nr+rIcF3mxl+L0kN5dn+9xvQccVa8EduwhuYboY=";
+   };
+ 
+   sourceRoot = "${src.name}/miniupnpc";
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+-  doCheck = !stdenv.isFreeBSD;
++  cmakeFlags = [
++    (lib.cmakeBool "UPNPC_BUILD_SHARED" (!stdenv.hostPlatform.isStatic))
++    (lib.cmakeBool "UPNPC_BUILD_STATIC" stdenv.hostPlatform.isStatic)
++  ];
+ 
+-  makeFlags = [ "PREFIX=$(out)" ];
++  doCheck = !stdenv.isFreeBSD;
+ 
+   postInstall = ''
+-    chmod +x $out/lib/libminiupnpc${stdenv.hostPlatform.extensions.sharedLibrary}
+-
+-    # for some reason cmake does not install binaries and manpages
+-    # https://github.com/miniupnp/miniupnp/issues/637
+-    mkdir -p $out/bin
+-    cp -a upnpc-static $out/bin/upnpc
+-    cp -a ../external-ip.sh $out/bin/external-ip
+-    mkdir -p $out/share/man
+-    cp -a ../man3 $out/share/man
++    mv $out/bin/upnpc-* $out/bin/upnpc
++    mv $out/bin/upnp-listdevices-* $out/bin/upnp-listdevices
++    mv $out/bin/external-ip.sh $out/bin/external-ip
+   '';
+ 
+   meta = with lib; {

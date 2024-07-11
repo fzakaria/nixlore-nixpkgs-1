@@ -1,49 +1,57 @@
-From: "AveryanAlex" <AveryanAlex@users.noreply.github.com>
+From: "AveryanAlex" <alex@averyan.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] npkill: init at 0.12.2
-Date: Thu, 11 Jul 2024 21:25:48 +0000
-Message-ID: <326387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] npkill: init at 0.12.2
+Date: Thu, 11 Jul 2024 21:25:49 +0000
+Message-ID: <326387.patch.beffd3840113@nixpkgs.nixlore.dev>
+In-Reply-To: <326387@nixpkgs.nixlore.dev>
+References: <326387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326387/commits/beffd3840113591282ea7f07de96108591c7d658
 X-GitHub-Login: AveryanAlex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Init npkill at 0.12.2
-
-Resolves #326343
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/np/npkill/package.nix | 32 ++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/np/npkill/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326387
-base-commit: 2a73fda11137af339688fb07d587ec6e94aca88a
+diff --git a/pkgs/by-name/np/npkill/package.nix b/pkgs/by-name/np/npkill/package.nix
+new file mode 100644
+index 000000000000..e62657a8931a
+--- /dev/null
++++ b/pkgs/by-name/np/npkill/package.nix
+@@ -0,0 +1,32 @@
++{ lib
++, buildNpmPackage
++, fetchFromGitHub
++, nix-update-script
++}:
++
++buildNpmPackage rec {
++  pname = "npkill";
++  version = "0.12.2";
++
++  src = fetchFromGitHub {
++    owner = "voidcosmos";
++    repo = "npkill";
++    rev = "v${version}";
++    hash = "sha256-0pouc+5kl5bjaNYz81OD5FZppYXKdyMBRvEq/DedEV4=";
++  };
++
++  npmDepsHash = "sha256-3ggcr0KxWbO5mHRgtB5rzGYQvpDoiy9EyRS0O+9MJEI=";
++
++  strictDeps = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Easily find and remove old and heavy node_modules folders";
++    homepage = "https://npkill.js.org";
++    changelog = "https://github.com/voidcosmos/npkill/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ averyanalex ];
++    mainProgram = "npkill";
++  };
++}

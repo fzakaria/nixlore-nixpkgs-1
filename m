@@ -1,45 +1,47 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/39] chiaki4deck: add patch for miniupnpc 2.2.8
-Date: Thu, 11 Jul 2024 23:20:52 +0000
-Message-ID: <326402.patch.ca39d29fca2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/39] elements: add patch for miniupnpc 2.2.8
+Date: Thu, 11 Jul 2024 23:20:53 +0000
+Message-ID: <326402.patch.9511ce956657@nixpkgs.nixlore.dev>
 In-Reply-To: <326402@nixpkgs.nixlore.dev>
 References: <326402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326402/commits/ca39d29fca2b0ccb22142a1947b229acdc3e5930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326402/commits/9511ce9566579adb53b24c61dbbae6cdd8b0c54c
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Upstream seems to regularly merge in upstream Bitcoin changes, so I
+haven’t bothered sending this there.
 ---
- pkgs/games/chiaki4deck/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/applications/blockchains/elements/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/games/chiaki4deck/default.nix b/pkgs/games/chiaki4deck/default.nix
-index 817ce111d009..7ea0159236ac 100644
---- a/pkgs/games/chiaki4deck/default.nix
-+++ b/pkgs/games/chiaki4deck/default.nix
-@@ -1,5 +1,6 @@
+diff --git a/pkgs/applications/blockchains/elements/default.nix b/pkgs/applications/blockchains/elements/default.nix
+index 68dfa2be0579..90bc9195f9b5 100644
+--- a/pkgs/applications/blockchains/elements/default.nix
++++ b/pkgs/applications/blockchains/elements/default.nix
+@@ -1,6 +1,7 @@
  { lib
+ , stdenv
  , fetchFromGitHub
 +, fetchpatch2
- , stdenv
- , cmake
+ , autoreconfHook
  , pkg-config
-@@ -45,6 +46,15 @@ stdenv.mkDerivation rec {
-     fetchSubmodules = true;
+ , util-linux
+@@ -33,6 +34,14 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-qHtSgfZGZ4Beu5fsJAOZm8ejj7wfHBbOS6WAjOrCuw4=";
    };
  
 +  patches = [
-+    # Fix build with miniupnpc 2.2.8
-+    # https://github.com/streetpea/chiaki4deck/pull/355
++    # upnp: fix build with miniupnpc 2.2.8
 +    (fetchpatch2 {
-+      url = "https://github.com/streetpea/chiaki4deck/commit/e5806ae39cc6e8632d0f8cccefb5b7ddd458951a.patch?full_index=1";
-+      hash = "sha256-0oGhymCZkhckJkvP64WNc4aaEzXlXYI84S7Blq7WgVw=";
++      url = "https://github.com/bitcoin/bitcoin/commit/8acdf66540834b9f9cf28f16d389e8b6a48516d5.patch?full_index=1";
++      hash = "sha256-oDvHUvwAEp0LJCf6QBESn38Bu359TcPpLhvuLX3sm6M=";
 +    })
 +  ];
 +
-   nativeBuildInputs = [
-     cmake
-     pkg-config
+   nativeBuildInputs =
+     [ autoreconfHook pkg-config ]
+     ++ lib.optionals stdenv.isLinux [ util-linux ]

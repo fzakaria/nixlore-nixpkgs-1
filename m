@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tsm-client: update and migrate to by-name and finalAttrs
-Date: Wed, 10 Jul 2024 17:00:24 +0000
-Message-ID: <320277.merged.1720630824@nixpkgs.nixlore.dev>
-In-Reply-To: <320277@nixpkgs.nixlore.dev>
-References: <320277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oidc-agent: init at 5.1.0
+Date: Thu, 11 Jul 2024 07:49:58 +0000
+Message-ID: <320214.c2222266525@nixpkgs.nixlore.dev>
+In-Reply-To: <320214@nixpkgs.nixlore.dev>
+References: <320214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320277
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320214#issuecomment-2222266525
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 447ca95585284f1c5f088c1a8086aa565896519a.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4227

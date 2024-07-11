@@ -1,39 +1,17 @@
-From: "Alexis Hildebrandt" <afh@surryhill.net>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg_4: fix build issue introduced by texinfo 7.1 update
-Date: Thu, 11 Jul 2024 06:07:41 +0000
-Message-ID: <326249.patch.1e07a3b40b57@nixpkgs.nixlore.dev>
-In-Reply-To: <326249@nixpkgs.nixlore.dev>
-References: <326249@nixpkgs.nixlore.dev>
+Subject: Re: (staging) Build failure: ffmpeg_4
+Date: Thu, 11 Jul 2024 06:10:00 +0000
+Message-ID: <326231.c2222111233@nixpkgs.nixlore.dev>
+In-Reply-To: <326231@nixpkgs.nixlore.dev>
+References: <326231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326249/commits/1e07a3b40b57bd61617d27d69e5a49730e7dc896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326231#issuecomment-2222111233
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ffmpeg/generic.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Thanks @trofi, I was thinking about the same approach and have put up #326249 for review, since I'm uncertain whether finding a "better" solution to build the rather old `ffmpeg4` is a good use of people's time.
 
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index e74bb1c2348e..0ba1977dfbcf 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, buildPackages, removeReferencesTo, addDriverRunpath, pkg-config, perl, texinfo, yasm
-+{ lib, stdenv, buildPackages, removeReferencesTo, addDriverRunpath, pkg-config, perl, texinfo, texinfo6, yasm
- 
-   # You can fetch any upstream version using this derivation by specifying version and hash
-   # NOTICE: Always use this argument to override the version. Do not use overrideAttrs.
-@@ -761,7 +761,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   strictDeps = true;
- 
--  nativeBuildInputs = [ removeReferencesTo addDriverRunpath perl pkg-config texinfo yasm ]
-+  nativeBuildInputs = [ removeReferencesTo addDriverRunpath perl pkg-config yasm ]
-+  # Texinfo version 7.1 introduced breaking changes, which older versions of ffmpeg do not handle.
-+  ++ (if versionOlder version "5" then [ texinfo6 ] else [ texinfo ])
-   ++ optionals withCudaLLVM [ clang ];
- 
-   buildInputs = []
+Thanks, @Atemu, for looking into this too.

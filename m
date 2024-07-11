@@ -1,19 +1,15 @@
-From: "redyf" <redyf@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avml: init at 0.14.0
-Date: Thu, 11 Jul 2024 21:43:39 +0000
-Message-ID: <326359.c2223991692@nixpkgs.nixlore.dev>
-In-Reply-To: <326359@nixpkgs.nixlore.dev>
-References: <326359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] open-webui: 0.3.7 -> 0.3.8
+Date: Thu, 11 Jul 2024 21:43:45 +0000
+Message-ID: <326337.c2223991944@nixpkgs.nixlore.dev>
+In-Reply-To: <326337@nixpkgs.nixlore.dev>
+References: <326337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326359#issuecomment-2223991692
-X-GitHub-Login: redyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326337#issuecomment-2223991944
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 326359` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- avml
+@ofborg build open-webui python3Packages.ctranslate2 python311Packages.chromadb python3Packages.chromadb

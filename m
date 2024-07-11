@@ -1,47 +1,47 @@
-From: "Munksgaard" <Munksgaard@users.noreply.github.com>
+From: "Philip Munksgaard" <philip@munksgaard.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] livebook: 0.12.1 -> 0.13.3
-Date: Thu, 11 Jul 2024 13:04:05 +0000
-Message-ID: <326309@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] livebook: 0.12.1 -> 0.13.3
+Date: Thu, 11 Jul 2024 13:04:06 +0000
+Message-ID: <326309.patch.2c4196f6a737@nixpkgs.nixlore.dev>
+In-Reply-To: <326309@nixpkgs.nixlore.dev>
+References: <326309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326309/commits/2c4196f6a7378d2b1d01bf017ae1632436f8ecb0
 X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/web-apps/livebook/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326309
-base-commit: 9c7fcf487f66525a527701e13336337c2f2b1ca1
+diff --git a/pkgs/servers/web-apps/livebook/default.nix b/pkgs/servers/web-apps/livebook/default.nix
+index e1815a819bbf..990f658ce9f7 100644
+--- a/pkgs/servers/web-apps/livebook/default.nix
++++ b/pkgs/servers/web-apps/livebook/default.nix
+@@ -1,7 +1,7 @@
+ { lib, beamPackages, makeWrapper, rebar3, elixir, erlang, fetchFromGitHub, nixosTests }:
+ beamPackages.mixRelease rec {
+   pname = "livebook";
+-  version = "0.12.1";
++  version = "0.13.3";
+ 
+   inherit elixir;
+ 
+@@ -13,13 +13,13 @@ beamPackages.mixRelease rec {
+     owner = "livebook-dev";
+     repo = "livebook";
+     rev = "v${version}";
+-    hash = "sha256-Q4c0AelZZDPxE/rtoHIRQi3INMLHeiZ72TWgy183f4Q=";
++    hash = "sha256-luvqH6fjovRhVQrsP00XLSQ/rjHZgUbUWmL2B5XCyKI=";
+   };
+ 
+   mixFodDeps = beamPackages.fetchMixDeps {
+     pname = "mix-deps-${pname}";
+     inherit src version;
+-    hash = "sha256-dyKhrbb7vazBV6LFERtGHLQXEx29vTgn074mY4fsHy4=";
++    hash = "sha256-/U/UmNVtl7H0rdgXpibM/bYvRbio8WzVRTv4tQ7GQcY=";
+   };
+ 
+   postInstall = ''

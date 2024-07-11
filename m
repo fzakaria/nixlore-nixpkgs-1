@@ -1,74 +1,19 @@
-From: "sdaqo" <sdaqo.dev@protonmail.com>
+From: "dyfrgi" <dyfrgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpv-subs-popout: init at 0.5.2
-Date: Thu, 11 Jul 2024 14:21:28 +0000
-Message-ID: <326326.patch.89f3f084d043@nixpkgs.nixlore.dev>
-In-Reply-To: <326326@nixpkgs.nixlore.dev>
-References: <326326@nixpkgs.nixlore.dev>
+Subject: Re: xorg.xkeyboardconfig: altwin:swap_ralt_rwin option not built or working
+Date: Thu, 11 Jul 2024 14:22:23 +0000
+Message-ID: <326154.c2223073341@nixpkgs.nixlore.dev>
+In-Reply-To: <326154@nixpkgs.nixlore.dev>
+References: <326154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326326/commits/89f3f084d04346eb9afe5f0fc4705e2798bc1339
-X-GitHub-Login: sdaqo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326154#issuecomment-2223073341
+X-GitHub-Login: dyfrgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix             |  6 ++++
- pkgs/by-name/mp/mpv-subs-popout/package.nix | 31 +++++++++++++++++++++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/mp/mpv-subs-popout/package.nix
+Aha, thanks for finding that! I wasn't able to locate the discussion due to their old bug tracker being down yesterday. I [inquired upstream](https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/issues/474) and was told "MR welcome", so I gather that they would now accept this option, even if it adds further options.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 01211d6d7be8..97c3e187b495 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -18059,6 +18059,12 @@
-     githubId = 11587657;
-     keys = [ { fingerprint = "E173 237A C782 296D 98F5  ADAC E13D FD4B 4712 7951"; } ];
-   };
-+  sdaqo = {
-+    name = "sdaqo";
-+    email = "sdaqo.dev@protonmail.com";
-+    github = "sdaqo";
-+    githubId = 63876564;
-+  };
-   sdht0 = {
-     email = "nixpkgs@sdht.in";
-     github = "sdht0";
-diff --git a/pkgs/by-name/mp/mpv-subs-popout/package.nix b/pkgs/by-name/mp/mpv-subs-popout/package.nix
-new file mode 100644
-index 000000000000..8da60cb88a28
---- /dev/null
-+++ b/pkgs/by-name/mp/mpv-subs-popout/package.nix
-@@ -0,0 +1,31 @@
-+{ lib
-+, fetchFromGitHub
-+, rustPlatform
-+, wrapGAppsHook3
-+, pkg-config
-+, openssl
-+}:
-+rustPlatform.buildRustPackage rec {
-+  pname = "mpv-subs-popout";
-+  version = "0.5.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "sdaqo";
-+    repo = "mpv-subs-popout";
-+    rev = "v${version}";
-+    hash = "sha256-Z8IWiYKitkbEFdjca5G6P0I6j4Fg2fIHco6fD90UoBw=";
-+  };
-+
-+  cargoHash = "sha256-vWDrbT1qZVU/N+V24Egq4cAoqysfX1hjQc+D9M5ViEE=";
-+
-+  nativeBuildInputs = [ pkg-config wrapGAppsHook3 ];
-+  buildInputs = [ openssl ];
-+
-+  meta = {
-+    description = "A little application that makes it possible to display mpv's subs anywhere you want. With translation features";
-+    homepage = "https://github.com/sdaqo/mpv-subs-popout";
-+    license = lib.licenses.gpl3;
-+    maintainers = [ lib.maintainers.sdaqo ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
+I also looked more at how people are successfully using the symbol today and found that they're all doing it via Gnome, which must be compiling its own xkb descriptions using the symbols rather than depending on rules. Unfortunately that probably means there's no easily-incorporable pre-existing patch that adds this rule.
+
+Personally for now, I've fixed this with qmk on one system. I probably won't pursue software configuration in NixOS further right now since I'm not running it on any systems with unmodifiable keyboard firmware. I'm going to close this in favor of the upstream bug. Now to figure out how to build xkeyboard-config from a local git repo, on NixOS... hopefully the current upstream is compatible so I can properly test it.

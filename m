@@ -1,17 +1,20 @@
-From: "aikooo7" <aikooo7@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_turbo_1.13.2_=E2=86=92_2.0.6?=
-Date: Thu, 11 Jul 2024 01:26:07 +0000
-Message-ID: <326146.c2221813424@nixpkgs.nixlore.dev>
-In-Reply-To: <326146@nixpkgs.nixlore.dev>
-References: <326146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-24.05] ffmpeg_4, ffmpeg_5: add patch for CVE-2023-51794
+Date: Thu, 11 Jul 2024 01:32:16 +0000
+Message-ID: <326229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326146#issuecomment-2221813424
-X-GitHub-Login: aikooo7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326229
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We do not use such an overlay in nixpkgs, if it cant compile with the current version of rust the dependencies need manual tweaking. 
+Bot-based backport to `staging-24.05`, triggered by a label in #325662.
 
-I will try that
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326229
+base-commit: fd4ce9ff15ea3566645145ff7e34e52b6b4dfa71

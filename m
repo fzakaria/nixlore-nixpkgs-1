@@ -1,17 +1,50 @@
-From: "scottbot95" <scottbot95@users.noreply.github.com>
+From: "andreasuvoss" <andreasuvoss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix array handling in rust hooks
-Date: Thu, 11 Jul 2024 21:17:09 +0000
-Message-ID: <326365.c2223954391@nixpkgs.nixlore.dev>
-In-Reply-To: <326365@nixpkgs.nixlore.dev>
-References: <326365@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] azure-cli-extensions.application-insights: init at 1.2.1
+Date: Thu, 11 Jul 2024 21:19:40 +0000
+Message-ID: <326386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326365#issuecomment-2223954391
-X-GitHub-Login: scottbot95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326386
+X-GitHub-Login: andreasuvoss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok sounds good.
+## Description of changes
 
-I think I will also inline the `argstr` variable where it's used because I'm pretty sure that is causing issues with word parsing. Each element of `cargoTestFlagsArray` should be presented as a single argument to the called executable, but by adding `argstr` in the middle it forces args to get split on spaces again thus making it impossible to pass in a single arg that contains spaces (even if you quoted that arg when including it in `cargoTestFlags`)
+Extension for the azure-cli.
+Adds commands for working with Azure Application Insights.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`.
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326386
+base-commit: 9023e58169e9bf5a857e447d2c677abc3485f5f5

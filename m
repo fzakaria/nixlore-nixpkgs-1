@@ -1,47 +1,115 @@
-From: "mk3z" <mk3z@users.noreply.github.com>
+From: "Matias Zwinger" <matias.zwinger@csc.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mumps: init at 5.7.2.0
-Date: Thu, 11 Jul 2024 07:52:22 +0000
-Message-ID: <326257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mumps: init at 5.7.2.0
+Date: Thu, 11 Jul 2024 07:52:23 +0000
+Message-ID: <326257.patch.a132b03ba489@nixpkgs.nixlore.dev>
+In-Reply-To: <326257@nixpkgs.nixlore.dev>
+References: <326257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326257/commits/a132b03ba48977da68b07382aeb7661d002b8faa
 X-GitHub-Login: mk3z
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mu/mumps/dont-download.diff | 25 +++++++++++
+ pkgs/by-name/mu/mumps/package.nix        | 57 ++++++++++++++++++++++++
+ 2 files changed, 82 insertions(+)
+ create mode 100644 pkgs/by-name/mu/mumps/dont-download.diff
+ create mode 100644 pkgs/by-name/mu/mumps/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326257
-base-commit: d86efb9323bbbee1e39574367c850d732508851a
+diff --git a/pkgs/by-name/mu/mumps/dont-download.diff b/pkgs/by-name/mu/mumps/dont-download.diff
+new file mode 100644
+index 000000000000..81cfb6c0ff54
+--- /dev/null
++++ b/pkgs/by-name/mu/mumps/dont-download.diff
+@@ -0,0 +1,25 @@
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index 20e4e2b..3804beb 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -109,19 +109,7 @@ message(STATUS "MUMPS LAPACK_VENDOR: ${LAPACK_VENDOR}")
++ message(STATUS "MUMPS SCALAPACK_VENDOR: ${SCALAPACK_VENDOR}")
++ 
++ # --- download MUMPS source
++-include(FetchContent)
++-
++-set(url "https://mumps-solver.org/MUMPS_${MUMPS_UPSTREAM_VERSION}.tar.gz")
++-
++-set(FETCHCONTENT_QUIET no)
++-
++-FetchContent_Populate(${PROJECT_NAME}
++-SOURCE_DIR ${PROJECT_SOURCE_DIR}/mumps/${MUMPS_UPSTREAM_VERSION}
++-URL ${url}
++-TLS_VERIFY ${CMAKE_TLS_VERIFY}
++-)
++-
++-message(VERBOSE "MUMPS ${MUMPS_UPSTREAM_VERSION} source directory: ${mumps_SOURCE_DIR}")
+++set(mumps_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/mumps")
++ 
++ # --- MUMPS build
++ 
+diff --git a/pkgs/by-name/mu/mumps/package.nix b/pkgs/by-name/mu/mumps/package.nix
+new file mode 100644
+index 000000000000..d176db198c3e
+--- /dev/null
++++ b/pkgs/by-name/mu/mumps/package.nix
+@@ -0,0 +1,57 @@
++{
++  stdenv,
++  lib,
++  fetchzip,
++  fetchFromGitHub,
++  cmake,
++  gfortran,
++  liblapack,
++  mpi,
++  scalapack,
++}:
++let
++  mumps-src = fetchzip {
++    url = "https://mumps-solver.org/MUMPS_5.7.2.tar.gz";
++    sha256 = "sha256-8El59ljlxryQF1HsbWzUxquRNuGg7QlKDZ47RyuX/R4=";
++  };
++in
++stdenv.mkDerivation (finalAttrs: {
++  name = "mumps";
++  version = "5.7.2.0";
++
++  src = fetchFromGitHub {
++    owner = "scivision";
++    repo = "mumps";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-IoVByeXHjxx2a0+rvJqTFl4nngo8XLc1vp//LO4khqk=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    gfortran
++  ];
++
++  buildInputs = [
++    liblapack
++    mpi
++    scalapack
++  ];
++
++  patches = [ ./dont-download.diff ];
++
++  cmakeFlags = [ "-DBUILD_SHARED_LIBS=on" ];
++
++  preConfigure = ''
++    mkdir -p mumps
++    cp -r ${mumps-src}/* mumps
++    chmod -R u+w mumps
++  '';
++
++  meta = with lib; {
++    description = "Parallel sparse direct solver";
++    homepage = "http://mumps-solver.org/";
++    platforms = platforms.unix;
++    license = licenses.cecill-c;
++    maintainers = with maintainers; [ mkez ];
++  };
++})

@@ -1,15 +1,17 @@
-From: "BeiyanYunyi" <BeiyanYunyi@users.noreply.github.com>
+From: "scotttrinh" <scotttrinh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Merge branch 'NixOS:master' into init/hiddify-next
-Date: Thu, 11 Jul 2024 18:41:36 +0000
-Message-ID: <326367.patch.a58b502dfe7f@nixpkgs.nixlore.dev>
-In-Reply-To: <326367@nixpkgs.nixlore.dev>
-References: <326367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gleam: 1.3.0 -> 1.3.2
+Date: Thu, 11 Jul 2024 18:42:49 +0000
+Message-ID: <326341.c2223651109@nixpkgs.nixlore.dev>
+In-Reply-To: <326341@nixpkgs.nixlore.dev>
+References: <326341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326367/commits/a58b502dfe7fd69d5c8a86bce332184a4aa2fd39
-X-GitHub-Login: BeiyanYunyi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326341#issuecomment-2223651109
+X-GitHub-Login: scotttrinh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a58b502dfe7fd69d5c8a86bce332184a4aa2fd39 is a merge and has no patch of its own.]
+> meta.changelog is missing. Would you mind to add it?
+
+I don't mind at all. Looks like they just started publishing a changelog as of a few days ago, so seems reasonable. Should I amend this commit or open a separate PR?

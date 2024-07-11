@@ -1,101 +1,86 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.construct-typing: init at 0.6.2
-Date: Thu, 11 Jul 2024 18:03:43 +0000
-Message-ID: <326363.patch.f29cef3b4751@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.eq3btsmart: init at 1.1.9
+Date: Thu, 11 Jul 2024 18:03:44 +0000
+Message-ID: <326363.patch.7d25ea49df74@nixpkgs.nixlore.dev>
 In-Reply-To: <326363@nixpkgs.nixlore.dev>
 References: <326363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326363/commits/f29cef3b47516c9534854f8dcbd90847c8804092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326363/commits/7d25ea49df743f18f60c20f318f9cf1183784cfa
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../construct-typing/default.nix              | 62 +++++++++++++++++++
+ .../python-modules/eq3btsmart/default.nix     | 47 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/python-modules/construct-typing/default.nix
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/eq3btsmart/default.nix
 
-diff --git a/pkgs/development/python-modules/construct-typing/default.nix b/pkgs/development/python-modules/construct-typing/default.nix
+diff --git a/pkgs/development/python-modules/eq3btsmart/default.nix b/pkgs/development/python-modules/eq3btsmart/default.nix
 new file mode 100644
-index 000000000000..73123bed0f39
+index 000000000000..5fc267fe2e21
 --- /dev/null
-+++ b/pkgs/development/python-modules/construct-typing/default.nix
-@@ -0,0 +1,62 @@
++++ b/pkgs/development/python-modules/eq3btsmart/default.nix
+@@ -0,0 +1,47 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  setuptools,
++  poetry-core,
++  bleak,
 +  construct,
-+  typing-extensions,
-+  arrow,
-+  cloudpickle,
-+  numpy,
++  construct-typing,
++  pytest-asyncio,
 +  pytestCheckHook,
-+  ruamel-yaml,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "construct-typing";
-+  version = "0.6.2";
++  pname = "eq3btsmart";
++  version = "1.1.9";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "timrid";
-+    repo = "construct-typing";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-zXpxu+VUcepEoAPLQnSlMCZkt8fDsMCLS0HBKhaYD20=";
++    owner = "EuleMitKeule";
++    repo = "eq3btsmart";
++    rev = "refs/tags/${version}";
++    hash = "sha256-7kJqPygX2Oc7fz31qZWrS1ZA+kANZr8vxOwarUzgp/M=";
 +  };
 +
-+  build-system = [ setuptools ];
-+
-+  pythonRelaxDeps = [ "construct" ];
++  build-system = [ poetry-core ];
 +
 +  dependencies = [
++    bleak
 +    construct
-+    typing-extensions
++    construct-typing
 +  ];
 +
-+  pythonImportsCheck = [
-+    "construct-stubs"
-+    "construct_typed"
-+  ];
++  pythonImportsCheck = [ "eq3btsmart" ];
 +
 +  nativeCheckInputs = [
-+    arrow
-+    cloudpickle
-+    numpy
++    pytest-asyncio
 +    pytestCheckHook
-+    ruamel-yaml
-+  ];
-+
-+  disabledTests = [
-+    # tests fail with construct>=2.10.70
-+    "test_bitsinteger"
-+    "test_bytesinteger"
 +  ];
 +
 +  meta = {
-+    changelog = "https://github.com/timrid/construct-typing/releases/tag/v${version}";
-+    description = "Extension for the python package 'construct' that adds typing features";
-+    homepage = "https://github.com/timrid/construct-typing";
++    changelog = "https://github.com/EuleMitKeule/eq3btsmart/releases/tag/${version}";
++    description = "Python library that allows interaction with eQ-3 Bluetooth smart thermostats";
++    homepage = "https://github.com/EuleMitKeule/eq3btsmart";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f764648ae7d6..c21c715f51e4 100644
+index c21c715f51e4..914324d07b82 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2487,6 +2487,8 @@ self: super: with self; {
+@@ -3930,6 +3930,8 @@ self: super: with self; {
  
-   construct-classes = callPackage ../development/python-modules/construct-classes { };
+   epson-projector = callPackage ../development/python-modules/epson-projector { };
  
-+  construct-typing = callPackage ../development/python-modules/construct-typing { };
++  eq3btsmart = callPackage ../development/python-modules/eq3btsmart { };
 +
-   consul = callPackage ../development/python-modules/consul { };
+   equinox = callPackage ../development/python-modules/equinox { };
  
-   container-inspector = callPackage ../development/python-modules/container-inspector { };
+   eradicate = callPackage ../development/python-modules/eradicate { };

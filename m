@@ -1,31 +1,17 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/by-name/pi/picocrypt-cli/package.nix
-Date: Thu, 11 Jul 2024 17:57:43 +0000
-Message-ID: <326360.patch.596adef98132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] picocrypt-cli: init at 2.04
+Date: Thu, 11 Jul 2024 17:58:34 +0000
+Message-ID: <326360.c2223548951@nixpkgs.nixlore.dev>
 In-Reply-To: <326360@nixpkgs.nixlore.dev>
 References: <326360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326360/commits/596adef9813271599b6a8625d790c40819908504
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326360#issuecomment-2223548951
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/picocrypt-cli/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/by-name/pi/picocrypt-cli/package.nix b/pkgs/by-name/pi/picocrypt-cli/package.nix
-index 31a38707c8a7..71c885fe7f29 100644
---- a/pkgs/by-name/pi/picocrypt-cli/package.nix
-+++ b/pkgs/by-name/pi/picocrypt-cli/package.nix
-@@ -25,7 +25,7 @@ buildGoModule rec {
-   CGO_ENABLED = 1;
- 
-   meta = {
--    description = "A command-line interface for Picocrypt";
-+    description = "Command-line interface for Picocrypt";
-     homepage = "https://github.com/Picocrypt/CLI";
-     license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [ arthsmn ];
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4229

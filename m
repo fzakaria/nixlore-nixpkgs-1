@@ -1,27 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "jcaesar" <jcaesar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keet: 1.2.1 -> 2.2.0
-Date: Wed, 10 Jul 2024 18:10:32 +0000
-Message-ID: <308337.rc1672747514@nixpkgs.nixlore.dev>
-In-Reply-To: <308337.rc1669027900@nixpkgs.nixlore.dev>
-References: <308337@nixpkgs.nixlore.dev> <308337.rc1669027900@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: generating completion/manual by running compiled program breaks cross compilation
+Date: Thu, 11 Jul 2024 04:48:12 +0000
+Message-ID: <308283.c2222022706@nixpkgs.nixlore.dev>
+In-Reply-To: <308283@nixpkgs.nixlore.dev>
+References: <308283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308337#discussion_r1672747514
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308283#issuecomment-2222022706
+X-GitHub-Login: jcaesar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/keet/default.nix b/pkgs/applications/networking/instant-messengers/keet/default.nix
-> @@ -1,23 +1,30 @@
-> [...]
-> +    inherit pname version;
-> +    src = "${src}/Keet.AppImage";
-> +  };
->  in appimageTools.wrapType2 {
-> -  inherit src pname version;
-> +  inherit pname version;
-> +
-> +  src = "${src}/Keet.AppImage";
-
-Any ideas how to not use an IFD?
+#326243 fixes a chunk of the problems. @SFrijters Any thoughts on just going by foot all the way like that?

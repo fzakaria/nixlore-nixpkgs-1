@@ -1,19 +1,17 @@
-From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
+From: "luochen1990" <luochen1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocksdb: fix broken darwin build
-Date: Thu, 11 Jul 2024 07:57:24 +0000
-Message-ID: <325615.c2222279544@nixpkgs.nixlore.dev>
-In-Reply-To: <325615@nixpkgs.nixlore.dev>
-References: <325615@nixpkgs.nixlore.dev>
+Subject: Re: Open WebUI: Web Search use Google PSE causes core dump
+Date: Thu, 11 Jul 2024 07:58:09 +0000
+Message-ID: <325673.c2222280970@nixpkgs.nixlore.dev>
+In-Reply-To: <325673@nixpkgs.nixlore.dev>
+References: <325673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325615#issuecomment-2222279544
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325673#issuecomment-2222280970
+X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @siriobalmelli i applied my suggestion from the review - can you please squash all 3 commits into the first one?
+> setting up a local searx instance
 
-Oh crikey - in haste I had somehow dropped that change when I rebased the commit 🤦 
-
-Thanks for your help, my apologies.
+use Google PSE will also works, which will be as easy as click mouses on the web page

@@ -1,15 +1,32 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.05] meson: 1.4.0 -> 1.4.1
-Date: Thu, 11 Jul 2024 04:22:20 +0000
-Message-ID: <326178.merged.1720671740@nixpkgs.nixlore.dev>
-In-Reply-To: <326178@nixpkgs.nixlore.dev>
-References: <326178@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/vim:_add_enable_option_and_link_`/share/v?= =?utf-8?q?im-plugins`_only_when_=E2=80=A6?=
+Date: Thu, 11 Jul 2024 04:28:49 +0000
+Message-ID: <326162.rc1673383953@nixpkgs.nixlore.dev>
+In-Reply-To: <326162.patch.5f56edf0b98a@nixpkgs.nixlore.dev>
+References: <326162@nixpkgs.nixlore.dev> <326162.patch.5f56edf0b98a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326178
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326162#discussion_r1673383953
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-24.05 as 5af04b0283d391de0769574f471c9ab2ebdbfa3c.
+> diff --git a/nixos/modules/programs/vim.nix b/nixos/modules/programs/vim.nix
+> @@ -4,22 +4,20 @@ let
+> [...]
+>        example = "vim-full";
+>      };
+>    };
+>  
+> -  config = lib.mkIf cfg.defaultEditor {
+> -    environment.systemPackages = [ cfg.package ];
+> -    environment.variables = { EDITOR = lib.mkOverride 900 "vim"; };
+> +  config = lib.mkIf cfg.enable {
+
+```suggestion
+  # TODO: convert it into assert
+  config = lib.mkIf (cfg.enable || cfg.defaultEditor) (lib.warnIf (cfg.defaultEditor && !cfg.enable) "programs.vim.defaultEditor will only work if programs.vim.enable is enabled" {
+```
+
+Not very pleasant, but we should at least make sure the user isn't thrown into a "where is my editor???" situation. I'm not sure how will formatting go here

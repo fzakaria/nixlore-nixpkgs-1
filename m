@@ -1,17 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: only update after official release
+Subject: [PATCH 052/100] Merge staging-next-24.05 into staging-24.05
 Date: Thu, 11 Jul 2024 17:47:11 +0000
-Message-ID: <326355.r2172589552@nixpkgs.nixlore.dev>
-In-Reply-To: <326355@nixpkgs.nixlore.dev>
-References: <326355@nixpkgs.nixlore.dev>
+Message-ID: <326357.patch.03c5ad3ce774@nixpkgs.nixlore.dev>
+In-Reply-To: <326357@nixpkgs.nixlore.dev>
+References: <326357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326355#pullrequestreview-2172589552
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326357/commits/03c5ad3ce774128af3d4c205cb06eb57a6b215d6
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+[nixlore: commit 03c5ad3ce774128af3d4c205cb06eb57a6b215d6 is a merge and has no patch of its own.]

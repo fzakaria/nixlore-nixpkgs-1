@@ -1,38 +1,38 @@
-From: =?utf-8?q?Jo=C3=A9_Dupuis?= <joe@dupuis.io>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] ruby_3_3: 3.3.2 -> 3.3.3
-Date: Thu, 11 Jul 2024 17:47:06 +0000
-Message-ID: <326357.patch.1edcc1d23f2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] krb5: 1.21.2 -> 1.21.3
+Date: Thu, 11 Jul 2024 17:47:07 +0000
+Message-ID: <326357.patch.24d62189be87@nixpkgs.nixlore.dev>
 In-Reply-To: <326357@nixpkgs.nixlore.dev>
 References: <326357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326357/commits/1edcc1d23f2e77233b0396dd1bb549855ea14edb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326357/commits/24d62189be8735dfdbc74297fe87ff4c18149859
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ruby/ruby/releases/tag/v3_3_3
-
-Release Notes: https://www.ruby-lang.org/en/news/2024/06/12/ruby-3-3-3-released/
-
-(cherry picked from commit aa86df04519693f7c8778b954900719304ed433a)
+Changes: https://github.com/krb5/krb5/compare/krb5-1.21.2-final...krb5-1.21.3-final
+(cherry picked from commit ef9be5ddebbc7aac8510d4d3f3a16810f6b944e7)
 ---
- pkgs/development/interpreters/ruby/default.nix | 4 ++--
+ pkgs/development/libraries/kerberos/krb5.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index 6d7618dfb394..b9a1610981dd 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -307,8 +307,8 @@ in {
+diff --git a/pkgs/development/libraries/kerberos/krb5.nix b/pkgs/development/libraries/kerberos/krb5.nix
+index 9f3fbdbf7eb0..a611e04cdc66 100644
+--- a/pkgs/development/libraries/kerberos/krb5.nix
++++ b/pkgs/development/libraries/kerberos/krb5.nix
+@@ -31,11 +31,11 @@ assert withLdap -> !libOnly;
+ 
+ stdenv.mkDerivation rec {
+   pname = "${type}krb5";
+-  version = "1.21.2";
++  version = "1.21.3";
+ 
+   src = fetchurl {
+     url = "https://kerberos.org/dist/krb5/${lib.versions.majorMinor version}/krb5-${version}.tar.gz";
+-    hash = "sha256-lWCUGp2EPAJDpxsXp6xv4xx867W845g9t55Srn6FBJE=";
++    hash = "sha256-t6TNXq1n+wi5gLIavRUP9yF+heoyDJ7QxtrdMEhArTU=";
    };
  
-   ruby_3_3 = generic {
--    version = rubyVersion "3" "3" "2" "";
--    hash = "sha256-O+HRAOvyoM5gws2NIs2dtNZLPgShlDvixP97Ug8ry1s=";
-+    version = rubyVersion "3" "3" "3" "";
-+    hash = "sha256-g8BbIXfunDNbYxspuMB3tHcBZtAvpSfzqfakDRPzzOI=";
-     cargoHash = "sha256-GeelTMRFIyvz1QS2L+Q3KAnyQy7jc0ejhx3TdEFVEbk=";
-   };
- 
+   outputs = [ "out" "dev" ];

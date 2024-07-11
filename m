@@ -1,64 +1,47 @@
-From: "Sw3d15h-F1s4" <Sw3d15h-F1s4@users.noreply.github.com>
+From: "heywoodlh" <heywoodlh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: rocm-llvm-compiler-rt-6.0.2
-Date: Thu, 11 Jul 2024 22:41:21 +0000
-Message-ID: <326394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/vmware.guest: disable xf86inputvmmouse on aarch64
+Date: Thu, 11 Jul 2024 22:42:57 +0000
+Message-ID: <326395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326394
-X-GitHub-Login: Sw3d15h-F1s4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326395
+X-GitHub-Login: heywoodlh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. have a NixOS system configuration with an AMD gpu
-2. enable `hardware.amdgpu.initrd.enable = true;` and `hardware.amdgpu.opencl.enable = true;`
-3. have `services.xserver.videoDrivers = ["amdgpu"];`
-4. `nix flake update`
-5. `nixos-rebuild switch --flake <path-to-flake>`
+Disables xf86inputvmmouse on aarch64, which allows things like copy/paste to work on non-headless VMs. This allows one to set `virtualisation.vmware.guest.enable = true;` on ARM64 VMWare VMs (without having to set `virtualisation.vmware.guest.headless = true;`).
 
-### Build log
-```
-error: builder for '/nix/store/x0cc4afsyk5m2ly5lhg2mycwqbg2zarb-rocm-llvm-compiler-rt-6.0.2.drv' failed with exit code 1;
-       last 10 log lines:
-       > lit: /nix/store/yz7yczcfpipg2gdbs5xm9pxxl84h1pq7-python3.12-lit-18.1.7/lib/python3.12/site-packages/lit/TestingConfig.py:152: fatal: unable to parse config file '/build/source/compiler-rt/test/lit.common.cfg.py', traceback: Traceback (most recent call last):
-       >   File "/nix/store/yz7yczcfpipg2gdbs5xm9pxxl84h1pq7-python3.12-lit-18.1.7/lib/python3.12/site-packages/lit/TestingConfig.py", line 140, in load_from_path
-       >     exec(compile(data, path, "exec"), cfg_globals, None)
-       >   File "/build/source/compiler-rt/test/lit.common.cfg.py", line 519, in <module>
-       >     from distutils.version import LooseVersion
-       > ModuleNotFoundError: No module named 'distutils'
-       >
-       > FAILED: CMakeFiles/check-runtimes /build/source/runtimes/build/CMakeFiles/check-runtimes
-       > cd /build/source/runtimes/build && /nix/store/z7xxy35k7620hs6fn6la5fg2lgklv72l-python3-3.12.4/bin/python3.12 /nix/store/yz7yczcfpipg2gdbs5xm9pxxl84h1pq7-python3.12-lit-18.1.7/bin/.lit-wrapped -sv --show-xfail --show-unsupported /build/source/runtimes/build/compiler-rt/test/builtins/TestCases /build/source/runtimes/build/compiler-rt/test/builtins/Unit/X86_64LinuxConfig
-       > ninja: build stopped: subcommand failed.
-```
-### Additional context
+Resolves: https://github.com/NixOS/nixpkgs/issues/258983
 
-Unable to update system due to this issue. I'm no nix packaging expert, but looks to me like `distutils-extra` or `distlib` python nix packages might need to be included.
+## Things done
 
-### Notify maintainers
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Metadata
 
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.36, NixOS, 24.11 (Vicuna), 24.11.20240629.2741b4b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.4`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/g83ji892byw4wd81rmb14v69yrhq408s-source`
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+I will run through NixOS tests later today or tomorrow but just wanted to get this opened and allow people to provide feedback.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/326394
+GitHub: https://github.com/NixOS/nixpkgs/pull/326395
+base-commit: 6bf4ef3fafa1746608e08a21709e3f77f0790e8c

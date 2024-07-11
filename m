@@ -1,70 +1,88 @@
 From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] flupy: init at 1.2.0
-Date: Thu, 11 Jul 2024 02:11:37 +0000
-Message-ID: <326237.patch.59c33b6a1be8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] vecs: init at 0.4.3
+Date: Thu, 11 Jul 2024 02:11:38 +0000
+Message-ID: <326237.patch.d329c17e7e4b@nixpkgs.nixlore.dev>
 In-Reply-To: <326237@nixpkgs.nixlore.dev>
 References: <326237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326237/commits/59c33b6a1be899891839b98c694defec6fe4f96d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326237/commits/d329c17e7e4bb30f86fb55922780fc609f5c4f52
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flupy/default.nix          | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/flupy/default.nix
+ .../python-modules/vecs/default.nix           | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/vecs/default.nix
 
-diff --git a/pkgs/development/python-modules/flupy/default.nix b/pkgs/development/python-modules/flupy/default.nix
+diff --git a/pkgs/development/python-modules/vecs/default.nix b/pkgs/development/python-modules/vecs/default.nix
 new file mode 100644
-index 000000000000..627492a2ee36
+index 000000000000..c36edefe7348
 --- /dev/null
-+++ b/pkgs/development/python-modules/flupy/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/python-modules/vecs/default.nix
+@@ -0,0 +1,49 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchPypi,
 +  setuptools,
-+  typing-extensions,
++  pythonRelaxDepsHook,
++  pgvector,
++  sqlalchemy,
++  psycopg2,
++  flupy,
++  deprecated,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "flupy";
-+  version = "1.2.0";
++  pname = "vecs";
++  version = "0.4.3";
 +  pyproject = true;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-Ekh6AI6XRM010PbqPPoG9LKyfLE4v1fQeI9cJuV6/mk=";
++    hash = "sha256-CmApQUOuxDvQNEu5I1tuV/j5GdECU49rmJ17hQlaMc4=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [
++    setuptools
++    pythonRelaxDepsHook
++  ];
 +
-+  dependencies = [ typing-extensions ];
++  pythonRemoveDeps = [
++    # psycopg can be used from source rather than binary
++    "psycopg2-binary"
++  ];
 +
-+  pythonImportsCheck = [ "flupy" ];
++  dependencies = [
++    pgvector
++    sqlalchemy
++    psycopg2
++    flupy
++    deprecated
++  ];
 +
 +  meta = with lib; {
-+    description = "Fluent data pipelines for python and your shell";
-+    homepage = "https://github.com/olirice/flupy";
++    broken = (versionAtLeast pgvector.version "0.2.0");
++    description = "Postgres/pgvector Python Client";
++    homepage = "https://supabase.github.io/vecs/latest";
 +    license = with licenses; [ mit ];
 +    maintainers = [ maintainers.viraptor ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6a2f27624940..14a7df4c8fb6 100644
+index 14a7df4c8fb6..e916695da09b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4489,6 +4489,8 @@ self: super: with self; {
+@@ -16810,6 +16810,8 @@ self: super: with self; {
  
-   flufl-lock = callPackage ../development/python-modules/flufl/lock.nix { };
+   vdirsyncer = callPackage ../development/python-modules/vdirsyncer { };
  
-+  flupy = callPackage ../development/python-modules/flupy { };
++  vecs = callPackage ../development/python-modules/vecs { };
 +
-   flux-led = callPackage ../development/python-modules/flux-led { };
+   vector = callPackage ../development/python-modules/vector { };
  
-   flyingsquid = callPackage ../development/python-modules/flyingsquid { };
+   vehicle = callPackage ../development/python-modules/vehicle { };

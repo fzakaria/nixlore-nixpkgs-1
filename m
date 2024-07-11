@@ -1,27 +1,26 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "d4ilyrun" <d4ilyrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] passExtensions.pass-audit: fix python3.12 compat
-Date: Thu, 11 Jul 2024 15:51:17 +0000
-Message-ID: <325236.rc1674267930@nixpkgs.nixlore.dev>
-In-Reply-To: <325236.rc1674213148@nixpkgs.nixlore.dev>
-References: <325236@nixpkgs.nixlore.dev> <325236.rc1674213148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miru: added passthru.updateScript
+Date: Thu, 11 Jul 2024 16:29:55 +0000
+Message-ID: <325352.rc1674326539@nixpkgs.nixlore.dev>
+In-Reply-To: <325352.rc1669374626@nixpkgs.nixlore.dev>
+References: <325352@nixpkgs.nixlore.dev> <325352.rc1669374626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325236#discussion_r1674267930
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325352#discussion_r1674326539
+X-GitHub-Login: d4ilyrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/pass/extensions/audit/default.nix b/pkgs/tools/security/pass/extensions/audit/default.nix
-> @@ -22,29 +35,42 @@ in stdenv.mkDerivation rec {
-> [...]
-> +    "man"
-> +  ];
+> diff --git a/pkgs/by-name/mi/miru/update.sh b/pkgs/by-name/mi/miru/update.sh
+> @@ -0,0 +1,52 @@
+> +#!/usr/bin/env nix-shell
+> +#!nix-shell -i bash -p curl jq gnused
 > +
-> +  build-system = with pythonPackages; [ setuptools ];
->  
-> -  buildInputs = [ pythonEnv ];
-> -  nativeBuildInputs = [ makeWrapper ];
-> +  dependencies = [ pythonEnv ];
+> +set -euo pipefail
+> +
+> +ROOT="$(dirname "$(readlink -f "$0")")"
+> +if [[ ! "$(basename $ROOT)" == "miru" || ! -f "$ROOT/package.nix" ]]; then
+> +    echo "ERROR: Not in the miru folder"
 
-I did think about it. But this project also uses the bash script `audit.bash` which needs the whole `pythonEnv`. It seems easier to declare the `pythonEnv` and just use it (like  you had it before)
+@matteo-pacini You re-requested a review but did not fix this last issue, was this a mistake?

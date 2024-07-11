@@ -1,42 +1,42 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/39] eiskaltdcpp: add upstream patch for miniupnpc 2.2.8
-Date: Thu, 11 Jul 2024 23:20:42 +0000
-Message-ID: <326402.patch.2e46cc8aed34@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/39] litecoin: add patch for miniupnpc 2.2.8
+Date: Thu, 11 Jul 2024 23:20:43 +0000
+Message-ID: <326402.patch.77fbc57f5391@nixpkgs.nixlore.dev>
 In-Reply-To: <326402@nixpkgs.nixlore.dev>
 References: <326402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326402/commits/2e46cc8aed3425df5b4f12e3dea8ab649847461f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326402/commits/77fbc57f5391344aedb8c00422b4b61186d4c806
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/p2p/eiskaltdcpp/default.nix | 9 ++++++++-
+ pkgs/applications/blockchains/litecoin/default.nix | 9 ++++++++-
  1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/p2p/eiskaltdcpp/default.nix b/pkgs/applications/networking/p2p/eiskaltdcpp/default.nix
-index 5386c6636add..67dab32e113f 100644
---- a/pkgs/applications/networking/p2p/eiskaltdcpp/default.nix
-+++ b/pkgs/applications/networking/p2p/eiskaltdcpp/default.nix
+diff --git a/pkgs/applications/blockchains/litecoin/default.nix b/pkgs/applications/blockchains/litecoin/default.nix
+index 3f8f5e236a6d..8a3c6a2657aa 100644
+--- a/pkgs/applications/blockchains/litecoin/default.nix
++++ b/pkgs/applications/blockchains/litecoin/default.nix
 @@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, bzip2, libX11
-+{ lib, stdenv, fetchFromGitHub, fetchpatch2, cmake, pkg-config, bzip2, libX11
- , mkDerivation, qtbase, qttools, qtmultimedia, qtscript
- , libiconv, pcre-cpp, libidn, lua5, miniupnpc, aspell, gettext, perl }:
- 
-@@ -13,6 +13,13 @@ mkDerivation rec {
-     sha256 = "sha256-JmAopXFS6MkxW0wDQ1bC/ibRmWgOpzU0971hcqAehLU=";
-   };
- 
-+  patches = [
-+    (fetchpatch2 {
-+      url = "https://github.com/eiskaltdcpp/eiskaltdcpp/commit/5ab5e1137a46864b6ecd1ca302756da8b833f754.patch?full_index=1";
-+      hash = "sha256-GIdcIHKXNSbHxbiMGRPgfq2w/zNSfR/FhyyXayFWfg8=";
-+    })
-+  ];
+-{ lib, stdenv, mkDerivation, fetchFromGitHub, fetchpatch
++{ lib, stdenv, mkDerivation, fetchFromGitHub, fetchpatch, fetchpatch2
+ , pkg-config, autoreconfHook
+ , openssl, db48, boost, zlib, miniupnpc
+ , glib, protobuf, util-linux, qrencode
+@@ -34,6 +34,13 @@ mkDerivation rec {
+       url = "https://github.com/litecoin-project/litecoin/commit/6d1adb19aa79a8e8e140582759515bbd76816aa0.patch";
+       hash = "sha256-1y4Iz2plMw5HMAjl9x50QQpYrYaUd2WKrrAcUnQmlBY=";
+     })
 +
-   nativeBuildInputs = [ cmake pkg-config ];
-   buildInputs = [ qtbase qttools qtmultimedia qtscript bzip2 libX11 pcre-cpp libidn lua5 miniupnpc aspell gettext
-     (perl.withPackages (p: with p; [
++    # net: add compatibility for miniupnpc 2.2.8
++    # https://github.com/litecoin-project/litecoin/pull/971
++    (fetchpatch2 {
++      url = "https://github.com/litecoin-project/litecoin/commit/5dddffa3e1bbcc7a3e6963b4860ba2d675ca847b.patch?full_index=1";
++      hash = "sha256-F5GcL1RM91l04WrS3qYlV5zEcwyXrcRdmLLCqu1Hop0=";
++    })
+   ];
+ 
+   nativeBuildInputs = [ pkg-config autoreconfHook ];

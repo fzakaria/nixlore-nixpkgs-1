@@ -1,27 +1,19 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/vim:_add_enable_option_and_link_`/share/v?= =?utf-8?q?im-plugins`_only_when_=E2=80=A6?=
-Date: Thu, 11 Jul 2024 05:56:17 +0000
-Message-ID: <326162.rc1673444902@nixpkgs.nixlore.dev>
-In-Reply-To: <326162.rc1673383953@nixpkgs.nixlore.dev>
-References: <326162@nixpkgs.nixlore.dev> <326162.rc1673383953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: 1.20.1 -> 1.20.4
+Date: Thu, 11 Jul 2024 06:07:40 +0000
+Message-ID: <326226.r2170988011@nixpkgs.nixlore.dev>
+In-Reply-To: <326226@nixpkgs.nixlore.dev>
+References: <326226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326162#discussion_r1673444902
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326226#pullrequestreview-2170988011
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/vim.nix b/nixos/modules/programs/vim.nix
-> @@ -4,22 +4,20 @@ let
-> [...]
->        example = "vim-full";
->      };
->    };
->  
-> -  config = lib.mkIf cfg.defaultEditor {
-> -    environment.systemPackages = [ cfg.package ];
-> -    environment.variables = { EDITOR = lib.mkOverride 900 "vim"; };
-> +  config = lib.mkIf cfg.enable {
+Approved.
 
-Yeah makes sense did not think about that, added a slightly modified version of this.
+WFM
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

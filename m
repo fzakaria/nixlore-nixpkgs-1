@@ -1,135 +1,75 @@
-From: "Yaya" <github@uwu.is>
+From: "nonetrix" <nonetrix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gitlab: Un-vendor sidekiq
-Date: Thu, 11 Jul 2024 08:41:22 +0000
-Message-ID: <326259.patch.405d399db223@nixpkgs.nixlore.dev>
-In-Reply-To: <326259@nixpkgs.nixlore.dev>
-References: <326259@nixpkgs.nixlore.dev>
+Subject: Build failure: flycast
+Date: Thu, 11 Jul 2024 08:41:30 +0000
+Message-ID: <326260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326259/commits/405d399db223b6cdc7485ac08d2bd3974deb1482
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326260
+X-GitHub-Login: nonetrix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The sidekiq dependency was vendored to maintain compatibility with Redis
-6.0 (as stated in this [comment]) but unfortunately, it seems to cause a
-crash in the application, as noted in this [upstream issue].
+### Steps To Reproduce
 
-We can safely swap out the dependency, as our Redis release in nixpkgs
-is >= 7.0.
+Steps to reproduce the behavior:
+1. Build flycast on nixpkgs unstable
+2. Observe
 
-[comment]: https://gitlab.com/gitlab-org/gitlab/-/issues/468435#note_1979750600
-[upstream issue]: https://gitlab.com/gitlab-org/gitlab/-/issues/468435
+### Build log
+```
+♥ ❯ sudo nixos-rebuild switch --flake .                                  
+[sudo] password for noah: 
+warning: Git tree '/home/noah/Documents/Projects/nix/nixdots' is dirty
+building the system configuration...
+warning: Git tree '/home/noah/Documents/Projects/nix/nixdots' is dirty
+error: builder for '/nix/store/wxablip7s70qimfqacz2lddgba2vidfp-flycast-2.3.2.drv' failed with exit code 2;
+       last 10 log lines:
+       > make[2]: *** Waiting for unfinished jobs....
+       > /build/source/core/network/picoppp.cpp: In function 'void check_dns_entries()':
+       > /build/source/core/network/picoppp.cpp:754:68: warning: taking address of packed member of 'pico_ip4' may result in an unaligned pointer value [8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Waddress-of-packed-member-Waddress-of-packed-member8;;]
+       >   754 |                         pico_string_to_ipv4(RESOLVER1_OPENDNS_COM, &tmpdns.addr);
+       >       |                                                                    ^~~~~~~~~~~~
+       > /build/source/core/network/picoppp.cpp:760:68: warning: taking address of packed member of 'pico_ip4' may result in an unaligned pointer value [8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Waddress-of-packed-member-Waddress-of-packed-member8;;]
+       >   760 |                         pico_string_to_ipv4(RESOLVER1_OPENDNS_COM, &tmpdns.addr);
+       >       |                                                                    ^~~~~~~~~~~~
+       > make[1]: *** [CMakeFiles/Makefile2:410: CMakeFiles/flycast.dir/all] Error 2
+       > make: *** [Makefile:136: all] Error 2
+       For full logs, run 'nix log /nix/store/wxablip7s70qimfqacz2lddgba2vidfp-flycast-2.3.2.drv'.
+error: 1 dependencies of derivation '/nix/store/nas8a1wd7yi73lfr9323pc536y8rszfr-system-path.drv' failed to build
+error (ignored): error: cannot unlink '/tmp/nix-build-hyprland-0.41.2+date=2024-07-10_e104481.drv-1/build/source/build/CMakeFiles/Hyprland.dir/src': Directory not empty
+error: 1 dependencies of derivation '/nix/store/0camqqnriyhz3rwcrs81700nqv53slaa-nixos-system-nixos-24.11.20240709.feb2849.drv' failed to build
+```
+Fullish:
+https://gist.github.com/nonetrix/5a65c8ff04b468045159deff0c6b57f4
+(Note: slightly truncated, shouldn't matter because just duplicated lines pretty much. I only know how to run nix log and copy and paste from terminal. Why is there no instructions on how to just cat the log without a pager here? Issue template is unclear)
+
+### Additional context
+
+None that I can think of
+
+### Notify maintainers
+None listed :(
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+♥ ❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.9.8, NixOS, 24.11 (Vicuna), 24.11.20240708.655a58a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.4`
+ - channels(root): `"home-manager, nixos"`
+ - nixpkgs: `/nix/store/yzkx7gx2cn73dh3c7zg5rvgkp3yli1cd-source`
+```
 ---
- .../version-management/gitlab/rubyEnv/Gemfile   |  2 +-
- .../gitlab/rubyEnv/Gemfile.lock                 | 16 ++++++----------
- .../gitlab/rubyEnv/gemset.nix                   |  5 +++--
- .../version-management/gitlab/update.py         | 17 ++++++++++++++++-
- 4 files changed, 26 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile b/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile
-index d8f93f9280b1..8c0d4817df19 100644
---- a/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile
-+++ b/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile
-@@ -255,7 +255,7 @@ gem 'state_machines-activerecord', '~> 0.8.0' # rubocop:todo Gemfile/MissingFeat
- gem 'acts-as-taggable-on', '~> 10.0' # rubocop:todo Gemfile/MissingFeatureCategory
- 
- # Background jobs
--gem 'sidekiq', path: 'vendor/gems/sidekiq-7.1.6', require: 'sidekiq', feature_category: :scalability
-+gem 'sidekiq', '~> 7.1.6', feature_category: :scalability
- gem 'sidekiq-cron', '~> 1.12.0', feature_category: :scalability
- gem 'gitlab-sidekiq-fetcher',
-   path: 'vendor/gems/sidekiq-reliable-fetch',
-diff --git a/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock b/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock
-index b3b360bd7e07..505810671d0a 100644
---- a/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock
-+++ b/pkgs/applications/version-management/gitlab/rubyEnv/Gemfile.lock
-@@ -173,15 +173,6 @@ PATH
-       nokogiri (>= 1.4.4)
-       omniauth (~> 2.0)
- 
--PATH
--  remote: vendor/gems/sidekiq-7.1.6
--  specs:
--    sidekiq (7.1.6)
--      concurrent-ruby (< 2)
--      connection_pool (>= 2.3.0)
--      rack (>= 2.2.4)
--      redis-client (>= 0.14.0)
--
- PATH
-   remote: vendor/gems/sidekiq-reliable-fetch
-   specs:
-@@ -1668,6 +1659,11 @@ GEM
-     shellany (0.0.1)
-     shoulda-matchers (5.1.0)
-       activesupport (>= 5.2.0)
-+    sidekiq (7.1.6)
-+      concurrent-ruby (< 2)
-+      connection_pool (>= 2.3.0)
-+      rack (>= 2.2.4)
-+      redis-client (>= 0.14.0)
-     sidekiq-cron (1.12.0)
-       fugit (~> 1.8)
-       globalid (>= 1.0.1)
-@@ -2213,7 +2209,7 @@ DEPENDENCIES
-   sentry-ruby (~> 5.17.3)
-   sentry-sidekiq (~> 5.17.3)
-   shoulda-matchers (~> 5.1.0)
--  sidekiq!
-+  sidekiq (~> 7.1.6)
-   sidekiq-cron (~> 1.12.0)
-   sigdump (~> 0.2.4)
-   simple_po_parser (~> 1.1.6)
-diff --git a/pkgs/applications/version-management/gitlab/rubyEnv/gemset.nix b/pkgs/applications/version-management/gitlab/rubyEnv/gemset.nix
-index a6c14183a2c0..db70f0c50830 100644
---- a/pkgs/applications/version-management/gitlab/rubyEnv/gemset.nix
-+++ b/pkgs/applications/version-management/gitlab/rubyEnv/gemset.nix
-@@ -6175,8 +6175,9 @@ src:
-     groups = ["default"];
-     platforms = [];
-     source = {
--      path = "${src}/vendor/gems/sidekiq-7.1.6";
--      type = "path";
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "18j3g31ps6ga9nzza0z0d00qjrn810fhkhx2pqi3rvxwsmkdlnbq";
-+      type = "gem";
-     };
-     version = "7.1.6";
-   };
-diff --git a/pkgs/applications/version-management/gitlab/update.py b/pkgs/applications/version-management/gitlab/update.py
-index bb46af27c690..5c5aacda3d92 100755
---- a/pkgs/applications/version-management/gitlab/update.py
-+++ b/pkgs/applications/version-management/gitlab/update.py
-@@ -180,6 +180,21 @@ def update_rubyenv():
-         cwd=rubyenv_dir,
-     )
- 
-+    # Un-vendor sidekiq
-+    #
-+    # The sidekiq dependency was vendored to maintain compatibility with Redis 6.0 (as
-+    # stated in this [comment]) but unfortunately, it seems to cause a crash in the
-+    # application, as noted in this [upstream issue].
-+    #
-+    # We can safely swap out the dependency, as our Redis release in nixpkgs is >= 7.0.
-+    #
-+    # [comment]: https://gitlab.com/gitlab-org/gitlab/-/issues/468435#note_1979750600
-+    # [upstream issue]: https://gitlab.com/gitlab-org/gitlab/-/issues/468435
-+    subprocess.check_output(
-+        ["sed", "-i", "s|gem 'sidekiq', path: 'vendor/gems/sidekiq-7.1.6', require: 'sidekiq'|gem 'sidekiq', '~> 7.1.6'|g", "Gemfile"],
-+        cwd=rubyenv_dir,
-+    )
-+
-     # Fetch vendored dependencies temporarily in order to build the gemset.nix
-     subprocess.check_output(["mkdir", "-p", "vendor/gems", "gems"], cwd=rubyenv_dir)
-     subprocess.check_output(
-@@ -194,7 +209,7 @@ def update_rubyenv():
-         [
-             "sh",
-             "-c",
--            f"curl -L https://gitlab.com/gitlab-org/gitlab/-/archive/v{version}-ee/gitlab-v{version}-ee.tar.bz2?path=gems | tar -xj --strip-components=3",
-+            f"curl -L https://gitlab.com/gitlab-org/gitlab/-/archive/v{version}-ee/gitlab-v{version}-ee.tar.bz2?path=gems | tar -xj --strip-components=2",
-         ],
-         cwd=f"{rubyenv_dir}/gems",
-     )
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/326260

@@ -1,16 +1,23 @@
-From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devhub: init at 0.120.0
-Date: Thu, 11 Jul 2024 10:25:10 +0000
-Message-ID: <324499.c2222572512@nixpkgs.nixlore.dev>
-In-Reply-To: <324499@nixpkgs.nixlore.dev>
-References: <324499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] `buildPythonPackage` , `buildPythonApplication`: take `installCheck`-related attributes directly
+Date: Thu, 11 Jul 2024 10:40:38 +0000
+Message-ID: <324124.c2222600010@nixpkgs.nixlore.dev>
+In-Reply-To: <324124@nixpkgs.nixlore.dev>
+References: <324124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324499#issuecomment-2222572512
-X-GitHub-Login: ByteSudoer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324124#issuecomment-2222600010
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works fine on my side. Probably it's a GPU related issue try running it with `--disable-gpu` flag.
-![image](https://github.com/NixOS/nixpkgs/assets/88513682/7d7ce289-1c28-44dd-85e3-f7c3c5e49c76)
+After some thought, I'm personally against the migration to `installCheckPhase` for now.
+It has been over six months since we started the switch to `build-system/dependencies`, and this migration is painful.
+
+Indeed, this change is correct and should be done to ensure consistency with the phase definition.
+However, it will be more difficult to encourage contributors to migrate just for that reason, even if it is backwards compatible.
+
+Regarding `installCheckPhase`, I feel that many of its functions have delegated `passthru.tests`, such as `tester.testVersion`.
+It is no exception in python, where https://github.com/NixOS/nixpkgs/pull/272177 tries to separate build and test.
+I don't know how it will finally be implemented, but it seems that it would be less burdensome if this PR change were adopted at the same time as the separation.

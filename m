@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spglib: 2.4.0 -> 2.5.0
-Date: Thu, 11 Jul 2024 07:09:01 +0000
-Message-ID: <325984.c2222196832@nixpkgs.nixlore.dev>
-In-Reply-To: <325984@nixpkgs.nixlore.dev>
-References: <325984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocksdb: fix broken darwin build
+Date: Thu, 11 Jul 2024 07:11:28 +0000
+Message-ID: <325615.c2222201209@nixpkgs.nixlore.dev>
+In-Reply-To: <325615@nixpkgs.nixlore.dev>
+References: <325615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325984#issuecomment-2222196832
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325615#issuecomment-2222201209
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build avogadrolibs
+@siriobalmelli i applied my suggestion from the review - can you please squash all 3 commits into the first one?

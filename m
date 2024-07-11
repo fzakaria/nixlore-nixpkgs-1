@@ -1,41 +1,67 @@
-From: "Andreas Voss" <andreas@anvo.dk>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] azure-cli-extensions.application-insights: init at 1.2.1
-Date: Thu, 11 Jul 2024 21:19:42 +0000
-Message-ID: <326386.patch.38276988bd97@nixpkgs.nixlore.dev>
-In-Reply-To: <326386@nixpkgs.nixlore.dev>
-References: <326386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/gotenberg: init
+Date: Thu, 11 Jul 2024 21:19:47 +0000
+Message-ID: <326372.rc1674706461@nixpkgs.nixlore.dev>
+In-Reply-To: <326372.patch.a24fa6098df0@nixpkgs.nixlore.dev>
+References: <326372@nixpkgs.nixlore.dev> <326372.patch.a24fa6098df0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326386/commits/38276988bd97bf45cad0016dfa9affe8f9e5c47c
-X-GitHub-Login: andreasuvoss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326372#discussion_r1674706461
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/az/azure-cli/extensions-manual.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+> diff --git a/nixos/modules/services/misc/gotenberg.nix b/nixos/modules/services/misc/gotenberg.nix
+> @@ -0,0 +1,224 @@
+> [...]
+> +          fontDirectories = [ pkgs.liberation_ttf_v2 ] ++ cfg.extraFonts;
+> +        };
+> +      };
+> +      serviceConfig =
+> +        {
+> +          Type = "simple";
+> +          DynamicUser = true;
+> +          ExecStart = "${lib.getExe cfg.package} ${lib.escapeShellArgs args}";
 
-diff --git a/pkgs/by-name/az/azure-cli/extensions-manual.nix b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-index 6bd86c7a0a7e..da3bfbd0a8f1 100644
---- a/pkgs/by-name/az/azure-cli/extensions-manual.nix
-+++ b/pkgs/by-name/az/azure-cli/extensions-manual.nix
-@@ -11,6 +11,18 @@
- }:
+some permission hardening would be nice here. these may or may not work, but as you're using DynamicUser they *probably* do
+
+```suggestion
+          ExecStart = "${lib.getExe cfg.package} ${lib.escapeShellArgs args}";
+          
+          # hardening options
+          PrivateDevices = true;
+          PrivateIPC = true;
+          PrivateUsers = true;
  
- {
-+  application-insights = mkAzExtension rec {
-+    pname = "application-insights";
-+    version = "1.2.1";
-+    url = "https://azcliprod.blob.core.windows.net/cli-extensions/application_insights-${version}-py2.py3-none-any.whl";
-+    sha256 = "e1fa824eb587e2bec7f4cb4d1c4ce1033ab3d3fac65af42dd6218f673b019cee";
-+    description = "Support for managing Application Insights components and querying metrics, events, and logs from such components";
-+    propagatedBuildInputs = with python3Packages; [
-+      isodate
-+    ];
-+    meta.maintainers = with lib.maintainers; [ andreasvoss ];
-+  };
-+
-   azure-devops = mkAzExtension rec {
-     pname = "azure-devops";
-     version = "1.0.1";
+          ProtectClock = true;
+          ProtectControlGroups = true;
+          ProtectHome = true;
+          ProtectHostname = true;
+          ProtectKernelLogs = true;
+          ProtectKernelModules = true;
+          ProtectKernelTunables = true;
+          ProtectProc = "invisible";
+          ProcSubset = "pid";
+          
+          RestrictAddressFamilies = [
+            "AF_UNIX"
+            "AF_INET"
+            "AF_INET6"
+            "AF_NETLINK"
+          ];
+          RestrictNamespaces = true;
+          RestrictRealtime = true;
+          
+          LockPersonality = true;
+          MemoryDenyWriteExecute = true;
+          
+          SystemCallFilter = [
+            "@system-service"
+            "~@resources"
+            "~@privileged"
+          ];
+          SystemCallArchitectures = "native";
+ 
+          UMask=0077
+```

@@ -1,54 +1,50 @@
-From: =?utf-8?b?4punLTQ0MDcyOSBbc29waGllXQ==?= <sophie@999eagle.moe>
+From: "errnoh" <errnoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.capstone_4: enable, add distutils patch
-Date: Thu, 11 Jul 2024 10:48:26 +0000
-Message-ID: <326281.patch.5259c004b650@nixpkgs.nixlore.dev>
-In-Reply-To: <326281@nixpkgs.nixlore.dev>
-References: <326281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dut: init at 0-unstable-2024-07-31
+Date: Thu, 11 Jul 2024 10:49:57 +0000
+Message-ID: <326282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326281/commits/5259c004b65065df94b7dadfce9e53b96eda0d29
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326282
+X-GitHub-Login: errnoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/capstone/4.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/capstone/4.nix b/pkgs/development/python-modules/capstone/4.nix
-index 2ecf1ce9347a..8c3a8df8f733 100644
---- a/pkgs/development/python-modules/capstone/4.nix
-+++ b/pkgs/development/python-modules/capstone/4.nix
-@@ -4,7 +4,7 @@
-   capstone_4,
-   stdenv,
-   setuptools,
--  pythonAtLeast,
-+  fetchpatch,
- }:
- 
- buildPythonPackage {
-@@ -12,6 +12,15 @@ buildPythonPackage {
-   inherit (capstone_4) version src;
- 
-   sourceRoot = "source/bindings/python";
-+  patches = [
-+    # Drop distutils in python binding (PR 2271)
-+    (fetchpatch {
-+      name = "drop-distutils-in-python-binding.patch";
-+      url = "https://github.com/capstone-engine/capstone/commit/d63211e3acb64fceb8b1c4a0d804b4b027f4ef71.patch";
-+      hash = "sha256-zUGeFmm3xH5dzfPJE8nnHwqwFBrsZ7w8LBJAy20/3RI=";
-+      stripLen = 2;
-+    })
-+  ];
- 
-   postPatch = ''
-     ln -s ${capstone_4}/lib/libcapstone${stdenv.targetPlatform.extensions.sharedLibrary} prebuilt/
-@@ -42,6 +51,5 @@ buildPythonPackage {
-       bennofs
-       ris
-     ];
--    broken = pythonAtLeast "3.12"; # uses distutils
-   };
- }
+Adding [dut](https://codeberg.org/201984/dut), a disk usage calculator for Linux
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326282
+base-commit: 632fcb59da0b4a1a270037d9959ef25475d7fdab

@@ -1,19 +1,22 @@
-From: "huwaireb" <huwaireb@users.noreply.github.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: swift-5.8
-Date: Wed, 10 Jul 2024 23:47:08 +0000
-Message-ID: <320900.c2221719784@nixpkgs.nixlore.dev>
-In-Reply-To: <320900@nixpkgs.nixlore.dev>
-References: <320900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osquery: 5.5.1 -> 5.12.2
+Date: Thu, 11 Jul 2024 00:37:19 +0000
+Message-ID: <320566.c2221771467@nixpkgs.nixlore.dev>
+In-Reply-To: <320566@nixpkgs.nixlore.dev>
+References: <320566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320900#issuecomment-2221719784
-X-GitHub-Login: huwaireb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320566#issuecomment-2221771467
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Stupid question - but is there any workaround for this issue right now?
-> 
-> As a Nix newbie - this is stopping me from making any changes to my Nix configuration (on my macOS machine), or installing any new packages. But I'm assuming for somebody familiar with Nix, there may be some temporary workaround, or way to get their box going? (e.g. reverting to an older version?)
+From the failure log:
 
-I don't have the exact commit, so I can't say for unstable. However, it seems to work on [24.05](https://github.com/NixOS/nixpkgs/releases/tag/24.05). So probably that is your bet.
+```
+fatal: could not read Username for 'https://github.com': No such device or address
+```
+Is this something to do with the configuration of the machine running nixpkgs-review?
+
+The build worked here: https://logs.ofborg.org/?key=nixos/nixpkgs.320566&attempt_id=3e25a160-16e6-4b66-8ce6-93a0d37d7b59

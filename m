@@ -1,58 +1,45 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/39] transmission_3: add patch for miniupnpc 2.2.8
-Date: Thu, 11 Jul 2024 23:20:31 +0000
-Message-ID: <326402.patch.579e16b06136@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/39] bitcoin: add upstream patch for miniupnpc 2.2.8
+Date: Thu, 11 Jul 2024 23:20:32 +0000
+Message-ID: <326402.patch.314f16916cbb@nixpkgs.nixlore.dev>
 In-Reply-To: <326402@nixpkgs.nixlore.dev>
 References: <326402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326402/commits/579e16b06136f9ef047e2b6b43d8195771accd21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326402/commits/314f16916cbbf11e2121541a6cc1538c781dfa8a
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn’t upstream this patch because this version is unmaintained.
 ---
- pkgs/by-name/tr/transmission_3/package.nix     |  2 ++
- .../transmission-3.00-miniupnpc-2.2.8.patch    | 18 ++++++++++++++++++
- 2 files changed, 20 insertions(+)
- create mode 100644 pkgs/by-name/tr/transmission_3/transmission-3.00-miniupnpc-2.2.8.patch
+ pkgs/applications/blockchains/bitcoin/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/tr/transmission_3/package.nix b/pkgs/by-name/tr/transmission_3/package.nix
-index 3b5c4d30d2f8..32f9b92079a7 100644
---- a/pkgs/by-name/tr/transmission_3/package.nix
-+++ b/pkgs/by-name/tr/transmission_3/package.nix
-@@ -47,6 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
-   patches = [
-     # fix build with openssl 3.0
-     ./transmission-3.00-openssl-3.patch
-+    # fix build with miniupnpc 2.2.8
-+    ./transmission-3.00-miniupnpc-2.2.8.patch
-   ];
+diff --git a/pkgs/applications/blockchains/bitcoin/default.nix b/pkgs/applications/blockchains/bitcoin/default.nix
+index 7e995ad60a8c..960ccf418306 100644
+--- a/pkgs/applications/blockchains/bitcoin/default.nix
++++ b/pkgs/applications/blockchains/bitcoin/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchurl
++, fetchpatch2
+ , autoreconfHook
+ , pkg-config
+ , installShellFiles
+@@ -43,6 +44,14 @@ stdenv.mkDerivation rec {
+     sha256 = "0c1051fd921b8fae912f5c2dfd86b085ab45baa05cd7be4585b10b4d1818f3da";
+   };
  
-   outputs = [ "out" "apparmor" ];
-diff --git a/pkgs/by-name/tr/transmission_3/transmission-3.00-miniupnpc-2.2.8.patch b/pkgs/by-name/tr/transmission_3/transmission-3.00-miniupnpc-2.2.8.patch
-new file mode 100644
-index 000000000000..66de8f9bf510
---- /dev/null
-+++ b/pkgs/by-name/tr/transmission_3/transmission-3.00-miniupnpc-2.2.8.patch
-@@ -0,0 +1,18 @@
-+diff --git a/libtransmission/upnp.c b/libtransmission/upnp.c
-+index c9e248a379...c7b2580bcb 100644
-+--- a/libtransmission/upnp.c
-++++ b/libtransmission/upnp.c
-+@@ -194,8 +194,13 @@
-+ 
-+         errno = 0;
-+ 
-++#if (MINIUPNPC_API_VERSION >= 18)
-+         if (UPNP_GetValidIGD(devlist, &handle->urls, &handle->data, handle->lanaddr,
-++            sizeof(handle->lanaddr), NULL, 0) == UPNP_IGD_VALID_CONNECTED)
-++#else
-++        if (UPNP_GetValidIGD(devlist, &handle->urls, &handle->data, handle->lanaddr,
-+             sizeof(handle->lanaddr)) == UPNP_IGD_VALID_CONNECTED)
-++#endif
-+         {
-+             tr_logAddNamedInfo(getKey(), _("Found Internet Gateway Device \"%s\""), handle->urls.controlURL);
-+             tr_logAddNamedInfo(getKey(), _("Local Address is \"%s\""), handle->lanaddr);
++  patches = [
++    # upnp: fix build with miniupnpc 2.2.8
++    (fetchpatch2 {
++      url = "https://github.com/bitcoin/bitcoin/commit/8acdf66540834b9f9cf28f16d389e8b6a48516d5.patch?full_index=1";
++      hash = "sha256-oDvHUvwAEp0LJCf6QBESn38Bu359TcPpLhvuLX3sm6M=";
++    })
++  ];
++
+   nativeBuildInputs =
+     [ autoreconfHook pkg-config installShellFiles ]
+     ++ lib.optionals stdenv.isLinux [ util-linux ]

@@ -1,17 +1,23 @@
-From: "redyf" <redyf@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sudo-rs: 0.2.2 -> 0.2.3
-Date: Thu, 11 Jul 2024 17:20:10 +0000
-Message-ID: <326342.r2172532161@nixpkgs.nixlore.dev>
-In-Reply-To: <326342@nixpkgs.nixlore.dev>
-References: <326342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] separateDebugInfo: tell rustc not to strip
+Date: Thu, 11 Jul 2024 17:20:30 +0000
+Message-ID: <326346.rc1674390051@nixpkgs.nixlore.dev>
+In-Reply-To: <326346.patch.a2d3ba00dbd4@nixpkgs.nixlore.dev>
+References: <326346@nixpkgs.nixlore.dev> <326346.patch.a2d3ba00dbd4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326342#pullrequestreview-2172532161
-X-GitHub-Login: redyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326346#discussion_r1674390051
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/setup-hooks/separate-debug-info.sh b/pkgs/build-support/setup-hooks/separate-debug-info.sh
+> @@ -1,7 +1,7 @@
+>  export NIX_SET_BUILD_ID=1
+>  export NIX_LDFLAGS+=" --compress-debug-sections=zlib"
+>  export NIX_CFLAGS_COMPILE+=" -ggdb -Wa,--compress-debug-sections"
+> -export NIX_RUSTFLAGS+=" -g"
+> +export NIX_RUSTFLAGS+=" -g -C strip=none"
 
-Reviewed-by: redyf <redyf@users.noreply.github.com>
+Should we add a comment why we disabled this?

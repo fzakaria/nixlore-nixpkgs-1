@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/shells-environment: #276818 follow up
-Date: Wed, 10 Jul 2024 14:48:15 +0000
-Message-ID: <308779.merged.1720622895@nixpkgs.nixlore.dev>
-In-Reply-To: <308779@nixpkgs.nixlore.dev>
-References: <308779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dockerTools.streamLayeredImage: add includeNixDB argument, expose conf and streamScript
+Date: Thu, 11 Jul 2024 06:01:13 +0000
+Message-ID: <308822.c2222100405@nixpkgs.nixlore.dev>
+In-Reply-To: <308822@nixpkgs.nixlore.dev>
+References: <308822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308779
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308822#issuecomment-2222100405
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96b59d07fb5836fe6c8bdc279f482fe193bc4d1f.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4226

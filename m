@@ -1,60 +1,55 @@
-From: "nydragon" <nydragon@users.noreply.github.com>
+From: "likeon" <likeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: transmission
-Date: Thu, 11 Jul 2024 17:58:38 +0000
-Message-ID: <326361@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tilt: 0.33.10 -> 0.33.17
+Date: Thu, 11 Jul 2024 17:59:06 +0000
+Message-ID: <326362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326361
-X-GitHub-Login: nydragon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326362
+X-GitHub-Login: likeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
+* Updates Tilt to [v0.33.17](https://github.com/tilt-dev/tilt/releases/tag/v0.33.17) ([diff](https://github.com/tilt-dev/tilt/compare/v0.33.10...v0.33.17))
+* Includes a workaround for yarn-berry which no longer works with fetchYarnDeps (https://github.com/NixOS/nixpkgs/issues/254369)
 
-Steps to reproduce the behavior:
-1. build transmission-4.0.6
+The PR is based upon and includes the changes from #307432 that wasn't merged by @szlend.
 
-### Build log
-```
-12/58/207 built, 16/331/384 copied (2955.5/7247.4 MiB), 649.3/1591.5 MiB DL] building NetworkManager-for[12/58/207 built, 16/331/384 copied (2955.5/7247.4 MiB), 649.3/1591.5 MiB DL] building NetworkManager-for[1error: builder for '/nix/store/93hhvp9dri4kmi7gd4llkzpxqgnp5c2y-transmission-4.0.6.drv' failed with exit code 2;
-       last 10 log lines:
-       > In file included from /build/source/libtransmission/port-forwarding-upnp.cc:19:
-       > /nix/store/vmzxminj8mwfw81whay2524c4b6w321q-miniupnpc-2.2.8/include/miniupnpc/miniupnpc.h:122:1: note: declared here
-       >   122 | UPNP_GetValidIGD(struct UPNPDev * devlist,
-       >       | ^~~~~~~~~~~~~~~~
-       > make[2]: *** [libtransmission/CMakeFiles/transmission.dir/build.make:566: libtransmission/CMakeFiles/transmission.dir/port-forwarding-upnp.cc.o] Error 1
-       > make[2]: *** Waiting for unfinished jobs....
-       > [ 33%] Linking CXX static library libgtestall.a
-       > [ 33%] Built target gtestall
-       > make[1]: *** [CMakeFiles/Makefile2:402: libtransmission/CMakeFiles/transmission.dir/all] Error 2
-       > make: *** [Makefile:166: all] Error 2
-       For full logs, run 'nix log /nix/store/93hhvp9dri4kmi7gd4llkzpxqgnp5c2y-transmission-4.0.6.drv'.
-```
-### Additional context
+I tested the build on x86_64-linux in a real project and found no issues.
 
-I am on rev feb2849fdeb70028c70d73b848214b00d324a497, update a couple of minutes ago
+cc @szlend @anton-dessiatov
 
-### Notify maintainers
+## Things done
 
-### Metadata
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.35, NixOS, 24.11 (Vicuna), 24.11.20240622.a71e967`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - channels(root): `"home-manager-23.11.tar.gz, nixos-23.11, nixos-unstable"`
- - nixpkgs: `/nix/store/yqy82fn77fy3rv7lpwa9m11w3a2nnqg5-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/326361
+GitHub: https://github.com/NixOS/nixpkgs/pull/326362
+base-commit: c0689af84b3f5007dbc2f3ccded94f3afa3238c0

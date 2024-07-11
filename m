@@ -1,49 +1,29 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.langchain-community: disable tests requiring `duckdb-engine`
-Date: Thu, 11 Jul 2024 15:36:10 +0000
-Message-ID: <326337.patch.076063ab15f9@nixpkgs.nixlore.dev>
-In-Reply-To: <326337@nixpkgs.nixlore.dev>
-References: <326337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/55] inter-nerdfont: init at 4.0
+Date: Thu, 11 Jul 2024 15:36:12 +0000
+Message-ID: <326331.rc1674241175@nixpkgs.nixlore.dev>
+In-Reply-To: <326331.patch.45d14085614f@nixpkgs.nixlore.dev>
+References: <326331@nixpkgs.nixlore.dev> <326331.patch.45d14085614f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326337/commits/076063ab15f9bd5269beac5d7294610a8354cca2
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326331#discussion_r1674241175
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/langchain-community/default.nix          | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/in/inter-nerdfont/package.nix b/pkgs/by-name/in/inter-nerdfont/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    inherit (pkgs)
+> +      fontforge
+> +      nerd-font-patcher;
+> +  };
+> +
+> +  meta = {
+> +    homepage = "https://gitlab.com/mid_os/inter-nerdfont";
+> +    description = "A NerdFont patch of the Inter font";
 
-diff --git a/pkgs/development/python-modules/langchain-community/default.nix b/pkgs/development/python-modules/langchain-community/default.nix
-index 4bf2cd9bd0f9..c291bd41d78d 100644
---- a/pkgs/development/python-modules/langchain-community/default.nix
-+++ b/pkgs/development/python-modules/langchain-community/default.nix
-@@ -6,7 +6,6 @@
-   pythonOlder,
-   aiohttp,
-   dataclasses-json,
--  duckdb-engine,
-   langchain,
-   langchain-core,
-   langsmith,
-@@ -65,7 +64,6 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "langchain_community" ];
- 
-   nativeCheckInputs = [
--    duckdb-engine
-     lark
-     pandas
-     pytest-asyncio
-@@ -88,6 +86,10 @@ buildPythonPackage rec {
-   disabledTests = [
-     # Test require network access
-     "test_ovhcloud_embed_documents"
-+    # duckdb-engine needs python-wasmer which is not yet available in Python 3.12
-+    # See https://github.com/NixOS/nixpkgs/pull/326337 and https://github.com/wasmerio/wasmer-python/issues/778
-+    "test_table_info"
-+    "test_sql_database_run"
-   ];
- 
-   meta = {
+```suggestion
+    description = "NerdFont patch of the Inter font";
+```

@@ -1,31 +1,42 @@
-From: "DerRockWolf" <DerRockWolf@users.noreply.github.com>
+From: "RockWolf" <git@rockwolf.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stackit-cli: 0.8.1 -> 0.9.0
-Date: Fri, 12 Jul 2024 20:06:42 +0000
-Message-ID: <326642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stackit-cli: 0.8.1 -> 0.9.0
+Date: Fri, 12 Jul 2024 20:06:43 +0000
+Message-ID: <326642.patch.e41561f68b4d@nixpkgs.nixlore.dev>
+In-Reply-To: <326642@nixpkgs.nixlore.dev>
+References: <326642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326642/commits/e41561f68b4df0a25b07addfb304d0a93034b884
 X-GitHub-Login: DerRockWolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/st/stackit-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326642
-base-commit: 9589dfd8d4798852fa7e9efac3c072f72eda6d2c
+diff --git a/pkgs/by-name/st/stackit-cli/package.nix b/pkgs/by-name/st/stackit-cli/package.nix
+index 790978872c9e..a239db3c7b68 100644
+--- a/pkgs/by-name/st/stackit-cli/package.nix
++++ b/pkgs/by-name/st/stackit-cli/package.nix
+@@ -12,16 +12,16 @@
+ 
+ buildGoModule rec {
+   pname = "stackit-cli";
+-  version = "0.8.1";
++  version = "0.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "stackitcloud";
+     repo = "stackit-cli";
+     rev = "v${version}";
+-    hash = "sha256-egAN97ANeuadxHpEpqI6eTjZRuPR2O2khjh0wgGLqIM=";
++    hash = "sha256-md21Cq+Az7Wwq9Q+4AHDKvFMD5skUCxtwfJzN6ekJes=";
+   };
+ 
+-  vendorHash = "sha256-vHzPNNU2im22bypkxaweBLcC9KAuuCobNrZ6l7jvv9s=";
++  vendorHash = "sha256-fDGqtvDtIAbTGWief4liTJjRSF2mtP0IchT9sy9qXcQ=";
+ 
+   subPackages = [ "." ];
+ 

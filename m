@@ -1,44 +1,36 @@
-From: "JalilArfaoui" <JalilArfaoui@users.noreply.github.com>
+From: "redyf" <redyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [Ansel] Missing entry in gnome app launcher
-Date: Fri, 12 Jul 2024 23:40:41 +0000
-Message-ID: <326676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nano: 8.0 -> 8.1
+Date: Fri, 12 Jul 2024 23:44:15 +0000
+Message-ID: <326658.c2226536444@nixpkgs.nixlore.dev>
+In-Reply-To: <326658@nixpkgs.nixlore.dev>
+References: <326658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326676
-X-GitHub-Login: JalilArfaoui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326658#issuecomment-2226536444
+X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Ansel installs well, and can be launch from console with `ansel`… but it does not appear in Gnome’s application menu, nor it cannot be find in Gnome launcher search
+Result of `nixpkgs-review pr 326658` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. add `ansel` to `systemPackages` from channel 24.05 or from unstable
-2. try to launch it or to find it in applications menu
+  18 packages built:
 
-### Expected behavior
-Like every other application (and Darktable), I expect to find Ansel in the application menu, launcher search, and so on
-
-### Notify maintainers
-
-@eclairevoyant 
-@r-ryantm 
-@jtojnar 
-@OPNA2608 
-
-### Metadata
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.36, NixOS, 24.05 (Uakari), 24.05.2411.706eef542dec`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.4`
- - channels(root): `"home-manager-24.05.tar.gz, nixos-24.05, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/326676
+- cabal2nix
+- crip
+- cvs
+- cvs-fast-export
+- cvs2svn
+- cvs2svn.dist
+- cvsps
+- cvsq
+- debian-devscripts
+- dep2nix
+- ikiwiki-full
+- luarocks-packages-updater
+- nano
+- nano.info
+- nix-prefetch-cvs
+- nix-prefetch-scripts
+- nix-update-source
+- nix-update-source.dist

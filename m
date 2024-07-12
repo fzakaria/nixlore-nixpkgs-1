@@ -1,17 +1,15 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nose-1.3.7 not supported for interpreter python3.12
-Date: Fri, 12 Jul 2024 07:49:22 +0000
-Message-ID: <325754.c2225021699@nixpkgs.nixlore.dev>
-In-Reply-To: <325754@nixpkgs.nixlore.dev>
-References: <325754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocksdb: fix broken darwin build
+Date: Fri, 12 Jul 2024 08:34:26 +0000
+Message-ID: <325615.merged.1720773266@nixpkgs.nixlore.dev>
+In-Reply-To: <325615@nixpkgs.nixlore.dev>
+References: <325615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325754#issuecomment-2225021699
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325615
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @sjau You didn't state which package, that uses nose, fails to build. Nose won't become compatible with Python 3.12.
-
-For me it's flexget
+Merged into master as 79539d384be471c0fe8fefd3faf372954cdfe18e.

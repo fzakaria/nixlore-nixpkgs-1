@@ -1,52 +1,64 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] rio: 0.1.10 -> 0.1.13
-Date: Fri, 12 Jul 2024 19:31:20 +0000
-Message-ID: <326636.patch.b8e2ead07ec2@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] libgda, libgda6: fix the eval
+Date: Fri, 12 Jul 2024 19:31:21 +0000
+Message-ID: <326636.patch.f430cccaec56@nixpkgs.nixlore.dev>
 In-Reply-To: <326636@nixpkgs.nixlore.dev>
 References: <326636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/b8e2ead07ec22fde10c27c06000e869a9ed008bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/f430cccaec5696ef54597f1eb9a774349258d134
 X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
----
- pkgs/applications/terminal-emulators/rio/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Without the change the eval fails as:
 
-diff --git a/pkgs/applications/terminal-emulators/rio/default.nix b/pkgs/applications/terminal-emulators/rio/default.nix
-index b232bec2c5b2..5c867120aa94 100644
---- a/pkgs/applications/terminal-emulators/rio/default.nix
-+++ b/pkgs/applications/terminal-emulators/rio/default.nix
-@@ -55,16 +55,16 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "rio";
--  version = "0.1.10";
-+  version = "0.1.13";
+    $ nix build --no-link -f. libgda
+    error:
+       … while calling the 'derivationStrict' builtin
+         at <nix/derivation-internal.nix>:34:12:
+           33|
+           34|   strict = derivationStrict drvAttrs;
+             |            ^
+           35|
+
+       … while evaluating derivation 'libgda-5.2.10'
+         whose name attribute is located at kgs/stdenv/generic/make-derivation.nix:336:7
+
+       … while evaluating attribute 'NIX_CFLAGS_COMPILE' of derivation 'libgda-5.2.10'
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: The `env` attribute set can only contain derivation, string, boolean or integer attributes. The `NIX_CFLAGS_COMPILE` attribute is of type list.
+---
+ pkgs/development/libraries/libgda/6.x.nix     | 2 +-
+ pkgs/development/libraries/libgda/default.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libgda/6.x.nix b/pkgs/development/libraries/libgda/6.x.nix
+index af05b23080eb..72f4741fd2e7 100644
+--- a/pkgs/development/libraries/libgda/6.x.nix
++++ b/pkgs/development/libraries/libgda/6.x.nix
+@@ -85,7 +85,7 @@ stdenv.mkDerivation rec {
+     postgresql
+   ];
  
-   src = fetchFromGitHub {
-     owner = "raphamorim";
-     repo = "rio";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-S42is3wqjBvYgysQ6yDUAn7ZEy9xJBmQD/emYAQfCkw=";
-+    hash = "sha256-JrmjQjKpL9di66z4IYTcWhNBL0CgalqOhQgVDpkh6b0=";
-   };
+-  env.NIX_CFLAGS_COMPILE = lib.optionals stdenv.cc.isClang "-Wno-error=incompatible-function-pointer-types";
++  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=incompatible-function-pointer-types";
  
--  cargoHash = "sha256-ILX3xrcz3tMnl7mUrwUAXv9ffaZKjSoSf8cZVQB10zk=";
-+  cargoHash = "sha256-KWdkpQY1F0RU3JViFrXEp+JW6xdaofEmp2SlAkzPMPU=";
+   postPatch = ''
+     patchShebangs \
+diff --git a/pkgs/development/libraries/libgda/default.nix b/pkgs/development/libraries/libgda/default.nix
+index aa136ed0adbd..a8af4d9b4874 100644
+--- a/pkgs/development/libraries/libgda/default.nix
++++ b/pkgs/development/libraries/libgda/default.nix
+@@ -82,7 +82,7 @@ stdenv.mkDerivation rec {
+     "--enable-system-sqlite=${if stdenv.isDarwin then "no" else "yes"}"
+   ];
  
-   nativeBuildInputs = [
-     ncurses
-@@ -123,7 +123,7 @@ rustPlatform.buildRustPackage rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ tornax otavio oluceps ];
-     platforms = lib.platforms.unix;
--    changelog = "https://github.com/raphamorim/rio/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/raphamorim/rio/blob/v${version}/docs/docs/releases.md";
-     mainProgram = "rio";
-     # ---- corcovado/src/sys/unix/eventedfd.rs - sys::unix::eventedfd::EventedFd (line 31) stdout ----
-     # Test executable failed (exit status: 101).
+-  env.NIX_CFLAGS_COMPILE = lib.optionals stdenv.cc.isClang "-Wno-error=incompatible-function-pointer-types";
++  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=incompatible-function-pointer-types";
+ 
+   enableParallelBuilding = true;
+ 

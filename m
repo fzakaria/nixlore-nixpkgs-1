@@ -1,34 +1,17 @@
-From: "amalgame21" <amalgame21@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: pandoc-latex-environment
-Date: Fri, 12 Jul 2024 15:54:11 +0000
-Message-ID: <326592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appgate-sdp: 6.2.3 -> 6.3.2
+Date: Fri, 12 Jul 2024 16:03:50 +0000
+Message-ID: <326581.r2175256036@nixpkgs.nixlore.dev>
+In-Reply-To: <326581@nixpkgs.nixlore.dev>
+References: <326581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326592
-X-GitHub-Login: amalgame21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326581#pullrequestreview-2175256036
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-pandoc-latex-environment is a [pandoc](http://pandoc.org/) filter for adding LaTeX environement on specific pandoc div
-
-[Usage/Explanation](https://pandoc-latex-environment.readthedocs.io/en/latest/usage.html)
-
-**Metadata**
-
-* homepage URL: https://github.com/chdemko/pandoc-latex-environment
-* source URL: https://github.com/chdemko/pandoc-latex-environment
-* license: bsd
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/326592
+Reviewed-by: ymatsiuk <ymatsiuk@users.noreply.github.com>

@@ -1,50 +1,55 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] python312Packages.time-machine: 2.13.0 -> 2.14.2
-Date: Fri, 12 Jul 2024 05:44:09 +0000
-Message-ID: <326475.patch.5922945c861a@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] python313Packages.webob: fix build
+Date: Fri, 12 Jul 2024 05:44:10 +0000
+Message-ID: <326475.patch.b571fd7e526c@nixpkgs.nixlore.dev>
 In-Reply-To: <326475@nixpkgs.nixlore.dev>
 References: <326475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326475/commits/5922945c861a8f0b3e607fb091a9ae7d8a96014b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326475/commits/b571fd7e526c51fc3cf48354f7a5408e4f4f6103
 X-GitHub-Login: dezren39
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/adamchainz/time-machine/compare/2.13.0...2.14.2
-
-Changelog: https://github.com/adamchainz/time-machine/blob/2.14.2/CHANGELOG.rst
+The cgi module was removed in Python 3.13 but can be brought back using
+the legacy-cgi package.
 ---
- pkgs/development/python-modules/time-machine/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/webob/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/time-machine/default.nix b/pkgs/development/python-modules/time-machine/default.nix
-index 8d2490f428e0..17d3827f4853 100644
---- a/pkgs/development/python-modules/time-machine/default.nix
-+++ b/pkgs/development/python-modules/time-machine/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/webob/default.nix b/pkgs/development/python-modules/webob/default.nix
+index 921b75ef0778..05eeb73844b2 100644
+--- a/pkgs/development/python-modules/webob/default.nix
++++ b/pkgs/development/python-modules/webob/default.nix
+@@ -2,14 +2,17 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  setuptools,
++  legacy-cgi,
+   pytestCheckHook,
++  pythonAtLeast,
+   pythonOlder,
+ }:
  
  buildPythonPackage rec {
-   pname = "time-machine";
--  version = "2.13.0";
-+  version = "2.14.2";
-   pyproject = true;
+   pname = "webob";
+   version = "1.8.7";
+-  format = "setuptools";
++  pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -21,12 +21,12 @@ buildPythonPackage rec {
-     owner = "adamchainz";
-     repo = pname;
-     rev = version;
--    hash = "sha256-SjenPLLr4JoWK5HAokwgW+bw3mfAZiuDb1N7Za5wtrw=";
-+    hash = "sha256-u5RxNv+hsL+0yxtiWeYHtmMQY7bvb8WY7ipouj+IZJ8=";
+   disabled = pythonOlder "3.7";
+ 
+@@ -19,6 +22,11 @@ buildPythonPackage rec {
+     hash = "sha256-tk71FBvlWc+t5EjwRPpFwiYDUe3Lao72t+AMfc7wwyM=";
    };
  
--  nativeBuildInputs = [ setuptools ];
 +  build-system = [ setuptools ];
++
++  # https://github.com/Pylons/webob/issues/437
++  dependencies = lib.optionals (pythonAtLeast "3.13") [ legacy-cgi ];
++
+   nativeCheckInputs = [ pytestCheckHook ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     python-dateutil
-   ] ++ lib.optionals (pythonOlder "3.9") [ backports-zoneinfo ];
- 
+   pythonImportsCheck = [ "webob" ];

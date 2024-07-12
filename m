@@ -1,25 +1,19 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] darwin.apple_sdk_12_3: init at 12.3
-Date: Fri, 12 Jul 2024 01:32:42 +0000
-Message-ID: <326406.rc1674951446@nixpkgs.nixlore.dev>
-In-Reply-To: <326406.r2173511661@nixpkgs.nixlore.dev>
-References: <326406@nixpkgs.nixlore.dev> <326406.r2173511661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garnet: used combined dotnet-sdk
+Date: Fri, 12 Jul 2024 01:33:45 +0000
+Message-ID: <326408.r2173519419@nixpkgs.nixlore.dev>
+In-Reply-To: <326408@nixpkgs.nixlore.dev>
+References: <326408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326406#discussion_r1674951446
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326408#pullrequestreview-2173519419
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-sdk-12.3/libcharset.nix b/pkgs/os-specific/darwin/apple-sdk-12.3/libcharset.nix
-> @@ -0,0 +1,20 @@
-> +{
-> +  stdenvNoCC,
-> +  buildPackages,
-> +  darwin-stubs,
-> +}:
-> +
-> +stdenvNoCC.mkDerivation {
+Approved.
 
-runCommandLocal ? maybe not due to the hook
+thanks! i hadn't considered this in 02b55745cf914dcaf8f1a2e5c0281227f65c9d8f
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

@@ -1,30 +1,24 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] postgresql: split -lib and -dev outputs cleanly
-Date: Fri, 12 Jul 2024 16:24:19 +0000
-Message-ID: <294504.rc1676169931@nixpkgs.nixlore.dev>
-In-Reply-To: <294504.patch.435f51c37faf@nixpkgs.nixlore.dev>
-References: <294504@nixpkgs.nixlore.dev> <294504.patch.435f51c37faf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchFromGitHub: takes `passthru` and enhance overriding
+Date: Fri, 12 Jul 2024 17:11:30 +0000
+Message-ID: <294329.rc1676218949@nixpkgs.nixlore.dev>
+In-Reply-To: <294329.rc1623603514@nixpkgs.nixlore.dev>
+References: <294329@nixpkgs.nixlore.dev> <294329.rc1623603514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#discussion_r1676169931
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294329#discussion_r1676218949
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/patches/empty-pg-config-view-15+.patch b/pkgs/servers/sql/postgresql/patches/empty-pg-config-view-15+.patch
-> @@ -0,0 +1,54 @@
-> [...]
-> +---
-> +--- a/src/backend/utils/misc/pg_config.c
-> ++++ b/src/backend/utils/misc/pg_config.c
-> +@@ -32,20 +32,5 @@ pg_config(PG_FUNCTION_ARGS)
-> + 	/* initialize our tuplestore */
-> + 	InitMaterializedSRF(fcinfo, 0);
-> + 
-> +-	configdata = get_configdata(my_exec_path, &configdata_len);
+> diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
+> @@ -17,6 +18,9 @@ let
+>      else builtins.unsafeGetAttrPos "rev" args
+>    );
+>    baseUrl = "https://${githubBase}/${owner}/${repo}";
+> +  newPassthru = passthru // {
+> +    inherit rev owner repo;
+> +  };
 
-I wonder if it would be feasible to compile nuked references in here only, i.e. pg_config returns the correct stuff, but this view returns nuked references only.
-
-But I'm not aware of any uses of this, so I don't know if this even makes sense.
-I think with good documentation I'm fine and a more sophisticated solution can be added in further iterations if this is actually requested by people.
+Would you be available to take a look at it again?

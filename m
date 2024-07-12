@@ -1,49 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] faraday-agent-dispatcher: disable tests with addtional requirements
-Date: Fri, 12 Jul 2024 14:01:29 +0000
-Message-ID: <326560@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] faraday-agent-dispatcher: disable tests with addtional requirements
+Date: Fri, 12 Jul 2024 14:01:30 +0000
+Message-ID: <326560.patch.8e3f03b604a4@nixpkgs.nixlore.dev>
+In-Reply-To: <326560@nixpkgs.nixlore.dev>
+References: <326560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326560/commits/8e3f03b604a4cc173ae06294dabbc0a401639051
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-#326496
-#326495
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/faraday-agent-dispatcher/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326560
-base-commit: 61ff097de51a0ae527fb05d376461df131104951
+diff --git a/pkgs/tools/security/faraday-agent-dispatcher/default.nix b/pkgs/tools/security/faraday-agent-dispatcher/default.nix
+index be6b1d9a72fc..6c883e243698 100644
+--- a/pkgs/tools/security/faraday-agent-dispatcher/default.nix
++++ b/pkgs/tools/security/faraday-agent-dispatcher/default.nix
+@@ -28,9 +28,6 @@ python3.pkgs.buildPythonApplication rec {
+     setuptools-scm
+   ];
+ 
+-  nativeBuildInputs = with python3.pkgs; [
+-  ];
+-
+   dependencies = with python3.pkgs; [
+     aiohttp
+     click
+@@ -65,6 +62,7 @@ python3.pkgs.buildPythonApplication rec {
+   disabledTestPaths = [
+     # Tests require a running Docker instance
+     "tests/plugins-docker/test_executors.py"
++    "tests/unittests/test_import_official_executors.py"
+   ];
+ 
+   pythonImportsCheck = [

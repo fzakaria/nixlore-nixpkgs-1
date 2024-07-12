@@ -1,41 +1,144 @@
-From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
+From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] raze: wrap vulkan-loader
-Date: Fri, 12 Jul 2024 19:31:40 +0000
-Message-ID: <326636.patch.be5086bf02e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] python311Packages.python-zaqarclient: init at 2.7.0
+Date: Fri, 12 Jul 2024 19:31:41 +0000
+Message-ID: <326636.patch.20c521187182@nixpkgs.nixlore.dev>
 In-Reply-To: <326636@nixpkgs.nixlore.dev>
 References: <326636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/be5086bf02e5760c279a2835c1b798ab99471720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/20c521187182f17f0321ceac09f20444eb3980e9
 X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://opendev.org/openstack/python-zaqarclient
+https://docs.openstack.org/python-zaqarclient/latest/
 ---
- pkgs/by-name/ra/raze/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../python-openstackclient/default.nix        |  2 +
+ .../python-zaqarclient/default.nix            | 82 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 86 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-zaqarclient/default.nix
 
-diff --git a/pkgs/by-name/ra/raze/package.nix b/pkgs/by-name/ra/raze/package.nix
-index 8739aa1108a1..231f15bde4ce 100644
---- a/pkgs/by-name/ra/raze/package.nix
-+++ b/pkgs/by-name/ra/raze/package.nix
-@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "ZDoom";
-     repo = "Raze";
--    rev = finalAttrs.version;
-+    rev = "refs/tags/${finalAttrs.version}";
-     hash = "sha256-R3Sm/cibg+D2QPS4UisRp91xvz3Ine2BUR8jF5Rbj1g=";
-     leaveDotGit = true;
-     postFetch = ''
-@@ -68,7 +68,8 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/python-modules/python-openstackclient/default.nix b/pkgs/development/python-modules/python-openstackclient/default.nix
+index 3a1a3a56ae95..d54b7d906d2f 100644
+--- a/pkgs/development/python-modules/python-openstackclient/default.nix
++++ b/pkgs/development/python-modules/python-openstackclient/default.nix
+@@ -17,6 +17,7 @@
+   python-mistralclient,
+   python-neutronclient,
+   python-openstackclient,
++  python-zaqarclient,
+   requests-mock,
+   requests,
+   setuptools,
+@@ -79,6 +80,7 @@ buildPythonPackage rec {
+         python-manilaclient
+         python-mistralclient
+         python-neutronclient
++        python-zaqarclient
+       ];
+     };
+     tests.version = testers.testVersion {
+diff --git a/pkgs/development/python-modules/python-zaqarclient/default.nix b/pkgs/development/python-modules/python-zaqarclient/default.nix
+new file mode 100644
+index 000000000000..ee8c99b6b642
+--- /dev/null
++++ b/pkgs/development/python-modules/python-zaqarclient/default.nix
+@@ -0,0 +1,82 @@
++{
++  lib,
++  buildPythonPackage,
++  ddt,
++  fetchFromGitHub,
++  jsonschema,
++  keystoneauth1,
++  openstackdocstheme,
++  osc-lib,
++  oslo-i18n,
++  oslo-log,
++  oslo-utils,
++  pbr,
++  pythonOlder,
++  requests-mock,
++  requests,
++  setuptools,
++  sphinxHook,
++  stestr,
++  stevedore,
++}:
++
++buildPythonPackage rec {
++  pname = "python-zaqarclient";
++  version = "2.7.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "openstack";
++    repo = "python-zaqarclient";
++    rev = "refs/tags/${version}";
++    hash = "sha256-WphTlqhrwxg5g88NH1W4b3uLAxLImnS34hDrlJjWeEU=";
++  };
++
++  env.PBR_VERSION = version;
++
++  build-system = [
++    pbr
++    setuptools
++  ];
++
++  nativeBuildInputs = [
++    openstackdocstheme
++    sphinxHook
++  ];
++
++  sphinxBuilders = [ "man" ];
++
++  dependencies = [
++    jsonschema
++    keystoneauth1
++    osc-lib
++    oslo-i18n
++    oslo-log
++    oslo-utils
++    requests
++    stevedore
++  ];
++
++  nativeCheckInputs = [
++    ddt
++    requests-mock
++    stestr
++  ];
++
++  checkPhase = ''
++    runHook preCheck
++    stestr run
++    runHook postCheck
++  '';
++
++  pythonImportsCheck = [ "zaqarclient" ];
++
++  meta = {
++    homepage = "https://opendev.org/openstack/python-zaqarclient";
++    description = "Client library for OpenStack Zaqar API";
++    license = lib.licenses.asl20;
++    maintainers = lib.teams.openstack.members;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fb1c6cdddf59..07bbb8a3f241 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12856,6 +12856,8 @@ self: super: with self; {
  
-   postInstall = ''
-     mv $out/bin/raze $out/share/raze
--    makeWrapper $out/share/raze/raze $out/bin/raze
-+    makeWrapper $out/share/raze/raze $out/bin/raze \
-+      --set LD_LIBRARY_PATH ${lib.makeLibraryPath [ vulkan-loader ]}
-     install -Dm644 ../source/platform/posix/org.zdoom.Raze.256.png $out/share/pixmaps/org.zdoom.Raze.png
-     install -Dm644 ../source/platform/posix/org.zdoom.Raze.desktop $out/share/applications/org.zdoom.Raze.desktop
-     install -Dm644 ../soundfont/raze.sf2 $out/share/raze/soundfonts/raze.sf2
+   python-xz = callPackage ../development/python-modules/python-xz { };
+ 
++  python-zaqarclient = callPackage ../development/python-modules/python-zaqarclient { };
++
+   python-zbar = callPackage ../development/python-modules/python-zbar { };
+ 
+   pythran = callPackage ../development/python-modules/pythran {

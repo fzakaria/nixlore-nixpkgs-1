@@ -1,66 +1,45 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] vimPluginsUpdater: Format files with nixfmt
-Date: Fri, 12 Jul 2024 02:24:54 +0000
-Message-ID: <326430.patch.323012ced251@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] tests.trivial-builders: Prevent rebuilds when Nix files change
+Date: Fri, 12 Jul 2024 02:24:55 +0000
+Message-ID: <326430.patch.ea17c502d29f@nixpkgs.nixlore.dev>
 In-Reply-To: <326430@nixpkgs.nixlore.dev>
 References: <326430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326430/commits/323012ced25175532e2aa979f1cd6243f7a8ae92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326430/commits/ea17c502d29f8d24958f41b4217aafd1a413a28a
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a rare case of a Nix file actually ending up in the build result.
-We reformat this now, causing a rebuild, so that we won't cause a rebuild
-in the treewide reformatting PR.
+There's no need to use a Nix file in the path here. By using a different
+file we won't cause rebuilds when we change the Nix file, in particular
+also when the Nix file is reformatted.
 ---
- .../editors/vim/plugins/get-plugins.nix       | 33 ++++++++++++-------
- 1 file changed, 21 insertions(+), 12 deletions(-)
+ pkgs/build-support/trivial-builders/test/references/apath.txt | 1 +
+ .../trivial-builders/test/references/samples.nix              | 4 ++--
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/build-support/trivial-builders/test/references/apath.txt
 
-diff --git a/pkgs/applications/editors/vim/plugins/get-plugins.nix b/pkgs/applications/editors/vim/plugins/get-plugins.nix
-index 06ed71f37924..6c587a94821f 100644
---- a/pkgs/applications/editors/vim/plugins/get-plugins.nix
-+++ b/pkgs/applications/editors/vim/plugins/get-plugins.nix
-@@ -1,19 +1,28 @@
--with import <localpkgs> {};
-+with import <localpkgs> { };
- let
--  inherit (vimUtils.override {inherit vim;}) buildVimPlugin;
-+  inherit (vimUtils.override { inherit vim; }) buildVimPlugin;
-   inherit (neovimUtils) buildNeovimPlugin;
- 
-   generated = callPackage <localpkgs/pkgs/applications/editors/vim/plugins/generated.nix> {
-     inherit buildNeovimPlugin buildVimPlugin;
--  } {} {};
--  hasChecksum = value:
--    lib.isAttrs value && lib.hasAttrByPath ["src" "outputHash"] value;
--  getChecksum = name: value:
--    if hasChecksum value then {
--      submodules = value.src.fetchSubmodules or false;
--      sha256 = value.src.outputHash;
--      rev = value.src.rev;
--    } else null;
-+  } { } { };
-+  hasChecksum =
-+    value:
-+    lib.isAttrs value
-+    && lib.hasAttrByPath [
-+      "src"
-+      "outputHash"
-+    ] value;
-+  getChecksum =
-+    name: value:
-+    if hasChecksum value then
-+      {
-+        submodules = value.src.fetchSubmodules or false;
-+        sha256 = value.src.outputHash;
-+        rev = value.src.rev;
-+      }
-+    else
-+      null;
-   checksums = lib.mapAttrs getChecksum generated;
- in
--  lib.filterAttrs (n: v: v != null) checksums
-+lib.filterAttrs (n: v: v != null) checksums
+diff --git a/pkgs/build-support/trivial-builders/test/references/apath.txt b/pkgs/build-support/trivial-builders/test/references/apath.txt
+new file mode 100644
+index 000000000000..1258b0506057
+--- /dev/null
++++ b/pkgs/build-support/trivial-builders/test/references/apath.txt
+@@ -0,0 +1 @@
++Just some text
+diff --git a/pkgs/build-support/trivial-builders/test/references/samples.nix b/pkgs/build-support/trivial-builders/test/references/samples.nix
+index 3afb970c08ae..5bafdcd8e7d0 100644
+--- a/pkgs/build-support/trivial-builders/test/references/samples.nix
++++ b/pkgs/build-support/trivial-builders/test/references/samples.nix
+@@ -18,8 +18,8 @@
+   norefsDup = writeText "hi" "hello";
+   helloRef = writeText "hi" "hello ${hello}";
+   helloRefDup = writeText "hi" "hello ${hello}";
+-  path = ./samples.nix;
+-  pathLike.outPath = ./samples.nix;
++  path = ./apath.txt;
++  pathLike.outPath = ./apath.txt;
+   helloFigletRef = writeText "hi" "hello ${hello} ${figlet}";
+   selfRef = runCommand "self-ref-1" { } "echo $out >$out";
+   selfRef2 = runCommand "self-ref-2" { } ''echo "${figlet}, $out" >$out'';

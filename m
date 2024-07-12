@@ -1,49 +1,35 @@
-From: "oynqr" <oynqr@users.noreply.github.com>
+From: "Philipp David" <pd@3b.pm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] home-assistant: support ista_ecotrend component
-Date: Fri, 12 Jul 2024 06:46:37 +0000
-Message-ID: <326492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add oynqr
+Date: Fri, 12 Jul 2024 06:46:38 +0000
+Message-ID: <326492.patch.a6f3b517590e@nixpkgs.nixlore.dev>
+In-Reply-To: <326492@nixpkgs.nixlore.dev>
+References: <326492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326492/commits/a6f3b517590e99e0cab5320c32e9827704ff3fd3
 X-GitHub-Login: oynqr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This adds all relevant packages for supporting the [ista EcoTrend](https://www.home-assistant.io/integrations/ista_ecotrend/) Home Assistant integration. Since this is my first contribution, I have also added myself as a maintainer.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326492
-base-commit: 476b450df82e06afd7de6d9eee622ebe435f1421
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 49261f9eed3c..e40452209498 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15207,6 +15207,12 @@
+     name = "Alvar Penning";
+     keys = [ { fingerprint = "EB14 4E67 E57D 27E2 B5A4  CD8C F32A 4563 7FA2 5E31"; } ];
+   };
++  oynqr = {
++    email = "pd-nixpkgs@3b.pm";
++    github = "oynqr";
++    githubId = 71629732;
++    name = "Philipp David";
++  };
+   oyren = {
+     email = "m.scheuren@oyra.eu";
+     github = "oyren";

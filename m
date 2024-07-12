@@ -1,15 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] open-webui: 0.3.7 -> 0.3.8
-Date: Fri, 12 Jul 2024 09:12:43 +0000
-Message-ID: <326337.c2225160319@nixpkgs.nixlore.dev>
-In-Reply-To: <326337@nixpkgs.nixlore.dev>
-References: <326337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.chromadb: fix by relaxing dependency
+Date: Fri, 12 Jul 2024 09:14:26 +0000
+Message-ID: <326501.rc1675565386@nixpkgs.nixlore.dev>
+In-Reply-To: <326501@nixpkgs.nixlore.dev>
+References: <326501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326337#issuecomment-2225160319
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326501#discussion_r1675565386
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @Tungsten842 !!!!
+> diff --git a/pkgs/development/python-modules/langchain-chroma/default.nix b/pkgs/development/python-modules/langchain-chroma/default.nix
+> @@ -2,6 +2,7 @@
+>    lib,
+>    buildPythonPackage,
+>    fetchFromGitHub,
+> +  chroma-hnswlib,
+
+We need to use this somewhere, too.

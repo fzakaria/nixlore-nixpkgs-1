@@ -1,25 +1,23 @@
 From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] darwin.apple_sdk_12_3: init at 12.3
-Date: Fri, 12 Jul 2024 03:08:01 +0000
-Message-ID: <326406.rc1675053726@nixpkgs.nixlore.dev>
-In-Reply-To: <326406.patch.e125b70c8b6b@nixpkgs.nixlore.dev>
-References: <326406@nixpkgs.nixlore.dev> <326406.patch.e125b70c8b6b@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jul 2024 03:08:29 +0000
+Message-ID: <326406.rc1675054085@nixpkgs.nixlore.dev>
+In-Reply-To: <326406.patch.1542e50e600e@nixpkgs.nixlore.dev>
+References: <326406@nixpkgs.nixlore.dev> <326406.patch.1542e50e600e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326406#discussion_r1675053726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326406#discussion_r1675054085
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-sdk/default.nix b/pkgs/os-specific/darwin/apple-sdk/default.nix
-> @@ -263,6 +263,11 @@ in rec {
->          ln -s libsandbox.1.tbd $out/lib/libsandbox.tbd
->        '';
->      };
+> diff --git a/pkgs/os-specific/darwin/apple-sdk-12.3/libs/xpc.nix b/pkgs/os-specific/darwin/apple-sdk-12.3/libs/xpc.nix
+> @@ -0,0 +1,12 @@
+> +{ darwin-stubs, stdenv }:
 > +
-> +    simd = stdenv.mkDerivation {
+> +stdenv.mkDerivation {
 
 ```suggestion
-    simd = stdenvNoCC.mkDerivation {
+stdenvNoCC.mkDerivation {
 ```

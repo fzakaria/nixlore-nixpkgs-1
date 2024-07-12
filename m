@@ -1,38 +1,49 @@
-From: "JoshWoodArup" <JoshWoodArup@users.noreply.github.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fetch-npm-deps should support different authorization schemes
-Date: Fri, 12 Jul 2024 16:50:18 +0000
-Message-ID: <326603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pricehist: 1.4.6 -> 1.4.7
+Date: Fri, 12 Jul 2024 16:53:10 +0000
+Message-ID: <326604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326603
-X-GitHub-Login: JoshWoodArup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326604
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-The fetch-npm-deps tool allows specifying a `NIX_NPM_TOKENS` environment variable to authenticate alternative registries. However, this automatically inserts a `Bearer` authorization scheme. This is not always what's needed. In particular, Azure DevOps package repositories use basic authentication with a personal access code. There should be a way to specify alternate schemes. A few ways I've been thinking this could be achieved in a (hopefully) backwards compatible way:
+## Description of changes
+- update to 1.4.7
+- remove relaxPythonDeps entry that is no longer needed
 
-1. There could be a check for a prefix in the environment value. If none is found, `Bearer` is used as currently.
-2. There could be a check as to whether the value contains a colon. If it does, base 64 encode and use basic authorization.
-3. A different environment variable could be used.
-4. The value type could be allowed to be an object specifying the scheme.
+## Things done
 
-[Relevant Code](https://github.com/NixOS/nixpkgs/blob/2d419e7e0024cb7448aace8faf64b2c6ff26a70d/pkgs/build-support/node/fetch-npm-deps/src/util.rs#L40)
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.146.1-microsoft-standard-WSL2, Ubuntu, 22.04.4 LTS (Jammy Jellyfish), nobuild`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.23.3`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/326603
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326604
+base-commit: 2d419e7e0024cb7448aace8faf64b2c6ff26a70d

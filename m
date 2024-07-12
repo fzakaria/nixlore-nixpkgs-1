@@ -1,55 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghpzin" <ghpzin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] bun: 1.1.20 -> 1.1.27
-Date: Fri, 12 Jul 2024 19:30:20 +0000
-Message-ID: <326636.patch.a5050deed541@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] etesync-dav: 0.32.1 -> 0.32.1-unstable-2024-09-02
+Date: Fri, 12 Jul 2024 19:30:21 +0000
+Message-ID: <326636.patch.063c16958cf6@nixpkgs.nixlore.dev>
 In-Reply-To: <326636@nixpkgs.nixlore.dev>
 References: <326636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/a5050deed54116f32a343a3bf69424df5127b6b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/063c16958cf6e0eef108619c6af4c7884d3d77cf
 X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/bun/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Diff: https://github.com/etesync/etesync-dav/compare/v0.32.1...b9b23bf6fba60d42012008ba06023bccd9109c08
 
-diff --git a/pkgs/development/web/bun/default.nix b/pkgs/development/web/bun/default.nix
-index 0cc03477db96..66f0bd7a6431 100644
---- a/pkgs/development/web/bun/default.nix
-+++ b/pkgs/development/web/bun/default.nix
-@@ -12,7 +12,7 @@
+- contains commit pulled previously pulled with fetchpatch:
+https://www.github.com/etesync/etesync-dav/commit/040cb7b57205e70515019fb356e508a6414da11e
+- contains commit with changes to log.set_level() from radicale 3.2.2
+update (additional second arg - backtrace_on_debug):
+https://www.github.com/Kozea/Radicale/pull/1519
+https://www.github.com/etesync/etesync-dav/pull/318
+---
+ .../applications/misc/etesync-dav/default.nix | 23 +++++++------------
+ 1 file changed, 8 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/applications/misc/etesync-dav/default.nix b/pkgs/applications/misc/etesync-dav/default.nix
+index 85ff399ac83f..6b68334f20f4 100644
+--- a/pkgs/applications/misc/etesync-dav/default.nix
++++ b/pkgs/applications/misc/etesync-dav/default.nix
+@@ -1,29 +1,22 @@
+ { lib
+ , stdenv
+-, fetchpatch
+ , nixosTests
+ , python3
+-, fetchPypi
++, fetchFromGitHub
+ , radicale3
  }:
  
- stdenvNoCC.mkDerivation rec {
--  version = "1.1.20";
-+  version = "1.1.27";
-   pname = "bun";
+-python3.pkgs.buildPythonApplication rec {
++python3.pkgs.buildPythonApplication {
+   pname = "etesync-dav";
+-  version = "0.32.1";
++  version = "0.32.1-unstable-2024-09-02";
  
-   src = passthru.sources.${stdenvNoCC.hostPlatform.system} or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
-@@ -51,19 +51,19 @@ stdenvNoCC.mkDerivation rec {
-     sources = {
-       "aarch64-darwin" = fetchurl {
-         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-darwin-aarch64.zip";
--        hash = "sha256-ErutjiXBjC9GDvb0F39AgbbsSo6zhRzpDEvDor/xRbI=";
-+        hash = "sha256-I/axYOXXLU5V+82jfNwsmhjwGOMkK+e5Sx7pKqQlvBE=";
-       };
-       "aarch64-linux" = fetchurl {
-         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-linux-aarch64.zip";
--        hash = "sha256-vqL/H5t0elgT9fSk0Op7Td69eP9WPY2XVo1a8sraTwM=";
-+        hash = "sha256-LvIjCWx7fd0EOLEY9qy26SS5/5ztAvEPKdv8mUG+TCA=";
-       };
-       "x86_64-darwin" = fetchurl {
-         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-darwin-x64-baseline.zip";
--        hash = "sha256-5PLk8q3di5TW8HUfo7P3xrPWLhleAiSv9jp2XeL47Kk=";
-+        hash = "sha256-/YgDnB8m0ZhkKpqPvFL8Hd6IBitySD+jMOJCn/7xxG8=";
-       };
-       "x86_64-linux" = fetchurl {
-         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-linux-x64.zip";
--        hash = "sha256-bLcK0DSaLOzJSrIRPNHQeld5qud8ccqxzyDIgawMB3U=";
-+        hash = "sha256-Ir0EQH+bnHPwOTakrO/ZQ6pyeOWvhu5bK5j+YLN8Myc=";
-       };
-     };
-     updateScript = writeShellScript "update-bun" ''
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-pOLug5MnVdKaw5wedABewomID9LU0hZPCf4kZKKU1yA=";
++  src = fetchFromGitHub {
++    owner = "etesync";
++    repo = "etesync-dav";
++    rev = "b9b23bf6fba60d42012008ba06023bccd9109c08";
++    hash = "sha256-wWhwnOlwE1rFgROTSj90hlSw4k48fIEdk5CJOXoecuQ=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "add-missing-comma-in-setup.py.patch";
+-      url = "https://github.com/etesync/etesync-dav/commit/040cb7b57205e70515019fb356e508a6414da11e.patch";
+-      hash = "sha256-87IpIQ87rgpinvbRwUlWd0xeegn0zfVSiDFYNUqPerg=";
+-    })
+-  ];
+-
+   propagatedBuildInputs = with python3.pkgs; [
+     appdirs
+     etebase

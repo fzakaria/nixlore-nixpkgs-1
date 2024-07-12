@@ -1,42 +1,15 @@
-From: "RockWolf" <git@rockwolf.eu>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stackit-cli: 0.8.1 -> 0.9.0
-Date: Fri, 12 Jul 2024 20:06:43 +0000
-Message-ID: <326642.patch.e41561f68b4d@nixpkgs.nixlore.dev>
-In-Reply-To: <326642@nixpkgs.nixlore.dev>
-References: <326642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emscripten: 3.1.55 -> 3.1.64
+Date: Fri, 12 Jul 2024 20:07:22 +0000
+Message-ID: <326633.c2226284343@nixpkgs.nixlore.dev>
+In-Reply-To: <326633@nixpkgs.nixlore.dev>
+References: <326633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326642/commits/e41561f68b4df0a25b07addfb304d0a93034b884
-X-GitHub-Login: DerRockWolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326633#issuecomment-2226284343
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stackit-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/st/stackit-cli/package.nix b/pkgs/by-name/st/stackit-cli/package.nix
-index 790978872c9e..a239db3c7b68 100644
---- a/pkgs/by-name/st/stackit-cli/package.nix
-+++ b/pkgs/by-name/st/stackit-cli/package.nix
-@@ -12,16 +12,16 @@
- 
- buildGoModule rec {
-   pname = "stackit-cli";
--  version = "0.8.1";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "stackitcloud";
-     repo = "stackit-cli";
-     rev = "v${version}";
--    hash = "sha256-egAN97ANeuadxHpEpqI6eTjZRuPR2O2khjh0wgGLqIM=";
-+    hash = "sha256-md21Cq+Az7Wwq9Q+4AHDKvFMD5skUCxtwfJzN6ekJes=";
-   };
- 
--  vendorHash = "sha256-vHzPNNU2im22bypkxaweBLcC9KAuuCobNrZ6l7jvv9s=";
-+  vendorHash = "sha256-fDGqtvDtIAbTGWief4liTJjRSF2mtP0IchT9sy9qXcQ=";
- 
-   subPackages = [ "." ];
- 
+Music to my ears! This would actually remove the primary friction of keeping emscripten rolling, since it releases pretty often. As long as it stays close to up to date with upstream, there should be few if any issues of depending on LLVM git. Please feel free to @ me if emscripten is holding back an LLVM git update, it's likely a sign that I should just get emscripten bumped too.

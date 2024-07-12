@@ -1,20 +1,34 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-24.05] itsycal: rfc format; itsycal: add meta.changelog; ityscal: 0.15.3 -> 0.15.4
-Date: Fri, 12 Jul 2024 18:53:26 +0000
-Message-ID: <326625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] itsycal: rfc format
+Date: Fri, 12 Jul 2024 18:53:27 +0000
+Message-ID: <326625.patch.df23dfec48be@nixpkgs.nixlore.dev>
+In-Reply-To: <326625@nixpkgs.nixlore.dev>
+References: <326625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326625/commits/df23dfec48beaeee6ec0d5b651f3296fcef6b8ad
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #326327.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 4b3eca589935ddef7b95b76e8380b62246616f75)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/326625
-base-commit: b8914c5025d004f7c35b9e0d611fcc994de1a9e7
+ pkgs/by-name/it/itsycal/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/it/itsycal/package.nix b/pkgs/by-name/it/itsycal/package.nix
+index 6ad1b377459f..533b490f84bf 100644
+--- a/pkgs/by-name/it/itsycal/package.nix
++++ b/pkgs/by-name/it/itsycal/package.nix
+@@ -1,6 +1,7 @@
+-{ lib
+-, fetchzip
+-, stdenvNoCC
++{
++  lib,
++  fetchzip,
++  stdenvNoCC,
+ }:
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {

@@ -1,51 +1,50 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gns3-gui: fix build by pinning python to 3.11, update sip
-Date: Fri, 12 Jul 2024 20:19:06 +0000
-Message-ID: <326646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gns3-gui: fix build by pinning python to 3.11, update sip
+Date: Fri, 12 Jul 2024 20:19:07 +0000
+Message-ID: <326646.patch.d203ca98569f@nixpkgs.nixlore.dev>
+In-Reply-To: <326646@nixpkgs.nixlore.dev>
+References: <326646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326646/commits/d203ca98569fca1f9a0641a30cd9841b3b646c0a
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes #326245
-
-Like #326211, this is just a quick fix and we should ideally make it work with Python 3.12.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/gns3/default.nix | 2 ++
+ pkgs/applications/networking/gns3/gui.nix     | 3 ++-
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326646
-base-commit: ec4075e578b3b411cfdf9458da31401414c87f44
+diff --git a/pkgs/applications/networking/gns3/default.nix b/pkgs/applications/networking/gns3/default.nix
+index b6838844afe4..8048b87409c1 100644
+--- a/pkgs/applications/networking/gns3/default.nix
++++ b/pkgs/applications/networking/gns3/default.nix
+@@ -1,10 +1,12 @@
+ { callPackage
+ , libsForQt5
++, python311
+ }:
+ 
+ let
+   mkGui = args: callPackage (import ./gui.nix (args)) {
+     inherit (libsForQt5) wrapQtAppsHook;
++    python3 = python311;
+   };
+ 
+   mkServer = args: callPackage (import ./server.nix (args)) { };
+diff --git a/pkgs/applications/networking/gns3/gui.nix b/pkgs/applications/networking/gns3/gui.nix
+index 895df8abfbc7..dfa92a444e0f 100644
+--- a/pkgs/applications/networking/gns3/gui.nix
++++ b/pkgs/applications/networking/gns3/gui.nix
+@@ -33,7 +33,8 @@ python3.pkgs.buildPythonApplication rec {
+     psutil
+     sentry-sdk
+     setuptools
+-    sip4 (pyqt5.override { withWebSockets = true; })
++    sip
++    (pyqt5.override { withWebSockets = true; })
+     truststore
+     qt5.qtwayland
+   ] ++ lib.optionals (pythonOlder "3.9") [

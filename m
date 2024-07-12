@@ -1,77 +1,37 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "elzorrorebelde" <elzorrorebelde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.opentelemetry-propagator-aws-xray: init at 0.46b0
-Date: Fri, 12 Jul 2024 08:14:21 +0000
-Message-ID: <326504.patch.99afac4497c5@nixpkgs.nixlore.dev>
-In-Reply-To: <326504@nixpkgs.nixlore.dev>
-References: <326504@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_obs-studio-plugins.obs-source-record_0.3.2_?= =?utf-8?q?=E2=86=92_0.3.4?=
+Date: Fri, 12 Jul 2024 08:15:58 +0000
+Message-ID: <326505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326504/commits/99afac4497c5f85985a7805bfc3acbb82e59bf76
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326505
+X-GitHub-Login: elzorrorebelde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../default.nix                               | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/opentelemetry-propagator-aws-xray/default.nix
+- Package name: [obs-studio-plugins.obs-source-record](https://search.nixos.org/packages?channel=24.05&from=0&size=50&sort=relevance&type=packages&query=source-record)
+- Latest released version: 0.3.4
 
-diff --git a/pkgs/development/python-modules/opentelemetry-propagator-aws-xray/default.nix b/pkgs/development/python-modules/opentelemetry-propagator-aws-xray/default.nix
-new file mode 100644
-index 000000000000..a2a07f9c3585
---- /dev/null
-+++ b/pkgs/development/python-modules/opentelemetry-propagator-aws-xray/default.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  pythonOlder,
-+  hatchling,
-+  opentelemetry-api,
-+  opentelemetry-instrumentation,
-+  pytestCheckHook,
-+  requests,
-+  pytest-benchmark,
-+}:
-+
-+buildPythonPackage rec {
-+  inherit (opentelemetry-instrumentation) version src;
-+  pname = "opentelemetry-propagator-aws-xray";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
-+
-+  sourceRoot = "${opentelemetry-instrumentation.src.name}/propagator/opentelemetry-propagator-aws-xray";
-+
-+  build-system = [ hatchling ];
-+
-+  dependencies = [ opentelemetry-api ];
-+
-+  checkInputs = [
-+    pytest-benchmark
-+    pytestCheckHook
-+    requests
-+  ];
-+
-+  pythonImportsCheck = [ "opentelemetry.propagators.aws" ];
-+
-+  meta = opentelemetry-instrumentation.meta // {
-+    homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/blob/main/propagator/opentelemetry-propagator-aws-xray";
-+    description = "OpenTelemetry Instrumentation for Botocore";
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 27b3301a864a..6a5c470f4ce1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9417,6 +9417,8 @@ self: super: with self; {
- 
-   opentelemetry-instrumentation-wsgi = callPackage ../development/python-modules/opentelemetry-instrumentation-wsgi { };
- 
-+  opentelemetry-propagator-aws-xray = callPackage ../development/python-modules/opentelemetry-propagator-aws-xray { };
-+
-   opentelemetry-proto = callPackage ../development/python-modules/opentelemetry-proto { };
- 
-   opentelemetry-semantic-conventions = callPackage ../development/python-modules/opentelemetry-semantic-conventions { };
+- Current version on the unstable channel: 0.3.2
+- Current version on the stable/release channel: 0.3.2
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@robbins
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/326505

@@ -1,52 +1,75 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .gitignore: ignore .direnv
-Date: Fri, 12 Jul 2024 21:51:49 +0000
-Message-ID: <326663.patch.fe656cbe3216@nixpkgs.nixlore.dev>
-In-Reply-To: <326663@nixpkgs.nixlore.dev>
-References: <326663@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] gns3-server: 2.2.47 -> 2.2.49
+Date: Fri, 12 Jul 2024 21:51:50 +0000
+Message-ID: <326662.patch.8fac7d922ec1@nixpkgs.nixlore.dev>
+In-Reply-To: <326662@nixpkgs.nixlore.dev>
+References: <326662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326663/commits/fe656cbe321651ab51215197e9174594c5a2ea06
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326662/commits/8fac7d922ec14b6f7136f5d92a38d8e6e471155b
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a rule to .gitignore to exclude .direnv, the name of the temporary
-directory created by direnv, from the source tree.
-
-Commit f0160baa7af8 (".envrc: init for new shell.nix") is introduced to
-the "master" branch, invoking an official .envrc direnv configuration
-when a developer enters the Nixpkgs source directory.
-
-When checking out the stable-release branches, the rule to exclude the
-temporary directory .direnv got lost from .gitignore, and the temporary
-directory became visible to source control, creating a risk of polluting
-the source tree.
-
-This patch backports the .gitignore rule against .direnv to the stable
-release branch and eliminates such risk of pollution.
-
-Even though the necessity of .envrc inside the source tree is under
-debate, the opinions from both sides support the non-negligible use of
-direct as a developer tool by Nixpkgs contributors, and it would be
-beneficial to have a .gitignore rule to exclude the corresponding
-temporary files whether we have an official .envrc or not.
-
-Partially backport f0160baa7af871ec9fed4e9ec6758104e6c8e0a0
+https://github.com/GNS3/gns3-server/releases/tag/v2.2.49
+https://github.com/GNS3/gns3-server/compare/v2.2.47...v2.2.49
 ---
- .gitignore | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/networking/gns3/default.nix | 8 ++++----
+ pkgs/applications/networking/gns3/server.nix  | 7 ++++---
+ 2 files changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/.gitignore b/.gitignore
-index 2753c9073832..db5517cfde91 100644
---- a/.gitignore
-+++ b/.gitignore
-@@ -19,6 +19,7 @@ tags
- /doc/manual.pdf
- /source/
- .version-suffix
-+.direnv
+diff --git a/pkgs/applications/networking/gns3/default.nix b/pkgs/applications/networking/gns3/default.nix
+index 579ae91d9cd1..10f230603b1b 100644
+--- a/pkgs/applications/networking/gns3/default.nix
++++ b/pkgs/applications/networking/gns3/default.nix
+@@ -26,13 +26,13 @@ in {
  
- .DS_Store
- .mypy_cache
+   serverStable = mkServer {
+     channel = "stable";
+-    version = "2.2.47";
+-    hash = "sha256-iZ/1qACPLe7r1cZMhJbFRjVt/FlVgadBgp9tJwvYSi0=";
++    version = "2.2.49";
++    hash = "sha256-fI49MxA6b2kPkUihLl32a6jo8oHcEwDEjmvSVDj8/So=";
+   };
+ 
+   serverPreview = mkServer {
+     channel = "stable";
+-    version = "2.2.47";
+-    hash = "sha256-iZ/1qACPLe7r1cZMhJbFRjVt/FlVgadBgp9tJwvYSi0=";
++    version = "2.2.49";
++    hash = "sha256-fI49MxA6b2kPkUihLl32a6jo8oHcEwDEjmvSVDj8/So=";
+   };
+ }
+diff --git a/pkgs/applications/networking/gns3/server.nix b/pkgs/applications/networking/gns3/server.nix
+index c6ba5fe2b93e..4aa46a76e5c3 100644
+--- a/pkgs/applications/networking/gns3/server.nix
++++ b/pkgs/applications/networking/gns3/server.nix
+@@ -30,7 +30,9 @@ python3Packages.buildPythonApplication {
+     cp ${pkgsStatic.busybox}/bin/busybox gns3server/compute/docker/resources/bin/busybox
+   '';
+ 
+-  propagatedBuildInputs = with python3Packages; [
++  build-system = with python3Packages; [ setuptools ];
++
++  dependencies = with python3Packages; [
+     aiofiles
+     aiohttp
+     aiohttp-cors
+@@ -44,7 +46,6 @@ python3Packages.buildPythonApplication {
+     psutil
+     py-cpuinfo
+     sentry-sdk
+-    setuptools
+     truststore
+     yarl
+   ] ++ lib.optionals (pythonOlder "3.9") [
+@@ -69,7 +70,7 @@ python3Packages.buildPythonApplication {
+   checkInputs = with python3Packages; [
+     pytest-aiohttp
+     pytest-rerunfailures
+-    (pytestCheckHook.override { pytest = pytest_7; })
++    pytestCheckHook
+   ];
+ 
+   pytestFlagsArray = [

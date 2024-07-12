@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmm: 8.1.1 -> 8.1.2
-Date: Fri, 12 Jul 2024 20:08:29 +0000
-Message-ID: <326448.merged.1720814909@nixpkgs.nixlore.dev>
-In-Reply-To: <326448@nixpkgs.nixlore.dev>
-References: <326448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krelay: 0.0.10 -> 0.1.0
+Date: Fri, 12 Jul 2024 20:08:47 +0000
+Message-ID: <326446.r2175650971@nixpkgs.nixlore.dev>
+In-Reply-To: <326446@nixpkgs.nixlore.dev>
+References: <326446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326446#pullrequestreview-2175650971
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71f46929ad1c5261fb4f1f384c50c4672b0e3cbc.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

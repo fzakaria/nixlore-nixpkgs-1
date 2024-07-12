@@ -1,27 +1,30 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs.pkgs.consult-gh: modernize according to new melpaBuild
-Date: Fri, 12 Jul 2024 01:23:53 +0000
-Message-ID: <326235.rc1674936005@nixpkgs.nixlore.dev>
-In-Reply-To: <326235.rc1673379127@nixpkgs.nixlore.dev>
-References: <326235@nixpkgs.nixlore.dev> <326235.rc1673379127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] darwin.apple_sdk_12_3: init at 12.3
+Date: Fri, 12 Jul 2024 01:23:56 +0000
+Message-ID: <326406.rc1674936125@nixpkgs.nixlore.dev>
+In-Reply-To: <326406.patch.1542e50e600e@nixpkgs.nixlore.dev>
+References: <326406@nixpkgs.nixlore.dev> <326406.patch.1542e50e600e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326235#discussion_r1674936005
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326406#discussion_r1674936125
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/consult-gh/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/consult-gh/default.nix
-> @@ -1,46 +1,33 @@
+> diff --git a/pkgs/os-specific/darwin/apple-sdk-12.3/CLTools_macOSNMOS_SDK.nix b/pkgs/os-specific/darwin/apple-sdk-12.3/CLTools_macOSNMOS_SDK.nix
+> @@ -0,0 +1,29 @@
 > [...]
->      hash = "sha256-BZloG5RuQzC2RwCfvqPPhGcbsCabQWBnRHdU62rwNdo=";
->    };
->  
->    packageRequires = [
->      consult
->      embark
->      forge
-> -    gh
+> +  darwinDontCodeSign = true;
+> +  nativeBuildInputs = [
+> +    cpio
+> +    pbzx
+> +  ];
+> +  unpackPhase = ''
+> +    pbzx $src | cpio -idm
+> +  '';
 
-Done
+```suggestion
+  unpackCmd = "pbzx $src | cpio -idm";
+  sourceRoot = ".";
+```

@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "danilevy1212" <danilevy1212@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby_3_3: 3.3.3 -> 3.3.4
-Date: Fri, 12 Jul 2024 17:23:33 +0000
-Message-ID: <326608.c2226008032@nixpkgs.nixlore.dev>
-In-Reply-To: <326608@nixpkgs.nixlore.dev>
-References: <326608@nixpkgs.nixlore.dev>
+Subject: Re: gamescope 3.14.23 broken
+Date: Fri, 12 Jul 2024 17:38:41 +0000
+Message-ID: <326591.c2226056654@nixpkgs.nixlore.dev>
+In-Reply-To: <326591@nixpkgs.nixlore.dev>
+References: <326591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326608#issuecomment-2226008032
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326591#issuecomment-2226056654
+X-GitHub-Login: danilevy1212
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+It looks to me like "gamescoperreaper" is a new binary that Valve added recently with 3.14.23 that gamescope calls at some point. I was looking into their releases https://github.com/ValveSoftware/gamescope/tags . Not a CPP developer so I am making a some assumptions about the nature of gamescopereaper and the layout of their project.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4238
+Perhaps gamescopereaper needs to be packaged as part of the gamescope derivation? It doesn't look like it does that currently.

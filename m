@@ -1,50 +1,93 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] agebox: drop, lack of upstream maintenance
-Date: Fri, 12 Jul 2024 22:35:10 +0000
-Message-ID: <326671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] agebox: drop, lack of upstream maintenance
+Date: Fri, 12 Jul 2024 22:35:11 +0000
+Message-ID: <326671.patch.dd70191416ea@nixpkgs.nixlore.dev>
+In-Reply-To: <326671@nixpkgs.nixlore.dev>
+References: <326671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326671/commits/dd70191416ea6f9d970161dd90d7f6f2066feea7
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 This is a follow-up to #307229.
 Project does not seem to be maintained upstream anymore.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/agebox/default.nix | 39 --------------------------
+ pkgs/top-level/aliases.nix             |  1 +
+ pkgs/top-level/all-packages.nix        |  2 --
+ 3 files changed, 1 insertion(+), 41 deletions(-)
+ delete mode 100644 pkgs/tools/security/agebox/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326671
-base-commit: 4b6a0890371976e066083789f3039c6f78af95d6
+diff --git a/pkgs/tools/security/agebox/default.nix b/pkgs/tools/security/agebox/default.nix
+deleted file mode 100644
+index fb75fbf9b093..000000000000
+--- a/pkgs/tools/security/agebox/default.nix
++++ /dev/null
+@@ -1,39 +0,0 @@
+-{ lib, buildGoModule, fetchFromGitHub, fetchpatch }:
+-
+-buildGoModule rec {
+-  pname = "agebox";
+-  version = "0.6.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "slok";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-W6/v5BIl+k6tMan/Wdua7mHKMsq23QZN13Cy24akJr4=";
+-  };
+-
+-  patches = [
+-    # Update gopkg.in/yaml.v2 to v2.2.8 to fix vulnerabilities.
+-    # https://github.com/slok/agebox/pull/199
+-    (fetchpatch {
+-      url = "https://github.com/slok/agebox/commit/40a515d39911f601ebe05cc914e8a02695d85dc7.patch";
+-      hash = "sha256-0iBI0nID12OoWqWY/8MPb3vvTUDe0JdSHu2vefix/bM=";
+-    })
+-  ];
+-
+-  vendorHash = "sha256-MNAF2ExIOYPzXyGR6H7lfUEhnMDCyD7ecst5MKm7u+A=";
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X main.Version=${version}"
+-  ];
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/slok/agebox";
+-    changelog = "https://github.com/slok/agebox/releases/tag/v${version}";
+-    description = "Age based repository file encryption gitops tool";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ lesuisse ];
+-    mainProgram = "agebox";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index a498fa95649c..40bb5bab0ef4 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -72,6 +72,7 @@ mapAliases ({
+   aether = throw "aether has been removed from nixpkgs; upstream unmaintained, security issues"; # Added 2023-10-03
+   afl = throw "afl has been removed as the upstream project was archived. Consider using 'aflplusplus'"; # Added 2024-04-21
+   agda-pkg = throw "agda-pkg has been removed due to being unmaintained"; # Added 2024-09-10"
++  agebox = throw "agebox has been removed due to lack of upstream maintenance"; # Added 2024-07-13
+   airfield = throw "airfield has been removed due to being unmaintained"; # Added 2023-05-19
+   alertmanager-bot = throw "alertmanager-bot is broken and has been archived by upstream"; # Added 2023-07-28
+   alsa-project = throw "alsa-project was removed and its sub-attributes were promoted to top-level."; # Added 2023-11-12
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4f90e707a504..5751624cbe5d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6811,8 +6811,6 @@ with pkgs;
+ 
+   age = callPackage ../tools/security/age { };
+ 
+-  agebox = callPackage ../tools/security/agebox { };
+-
+   age-plugin-ledger = callPackage ../tools/security/age-plugin-ledger {
+     inherit (darwin.apple_sdk.frameworks) AppKit;
+   };

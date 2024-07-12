@@ -1,40 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.trimesh: refactor
-Date: Fri, 12 Jul 2024 11:53:45 +0000
-Message-ID: <326538.patch.7472ad79aa1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.trimesh: update lower python version bound
+Date: Fri, 12 Jul 2024 11:53:46 +0000
+Message-ID: <326538.patch.1294d2d69fb5@nixpkgs.nixlore.dev>
 In-Reply-To: <326538@nixpkgs.nixlore.dev>
 References: <326538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326538/commits/7472ad79aa1e977816cdc1f2307c63244b8656e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326538/commits/1294d2d69fb5acd90af71be5c489986b22b38b4c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/trimesh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/trimesh/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/trimesh/default.nix b/pkgs/development/python-modules/trimesh/default.nix
-index 6b5674042d03..cb087d8cf254 100644
+index cb087d8cf254..0d68e67b68c0 100644
 --- a/pkgs/development/python-modules/trimesh/default.nix
 +++ b/pkgs/development/python-modules/trimesh/default.nix
-@@ -12,7 +12,7 @@
- buildPythonPackage rec {
-   pname = "trimesh";
+@@ -14,7 +14,7 @@ buildPythonPackage rec {
    version = "4.4.3";
--  format = "pyproject";
-+  pyproject = true;
+   pyproject = true;
  
-   disabled = pythonOlder "3.7";
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
  
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     hash = "sha256-pBEK1oMtI8z03zKHKjgE7uohZCE1KRPRUU7Z2tIAHV4=";
-   };
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
-   dependencies = [ numpy ];
- 
+   src = fetchPypi {
+     inherit pname version;

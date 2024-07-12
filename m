@@ -1,15 +1,15 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_sqlpage_0.15_=E2=86=92_0.20.5?=
-Date: Wed, 10 Jul 2024 18:54:07 +0000
-Message-ID: <310436.closed.1720637647@nixpkgs.nixlore.dev>
-In-Reply-To: <310436@nixpkgs.nixlore.dev>
-References: <310436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-autoshare: init at 1.0.0b6
+Date: Fri, 12 Jul 2024 06:45:15 +0000
+Message-ID: <310093.c2224925039@nixpkgs.nixlore.dev>
+In-Reply-To: <310093@nixpkgs.nixlore.dev>
+References: <310093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310436
-X-GitHub-Login: t4ccer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310093#issuecomment-2224925039
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Hello! Is there anything left to be done here?

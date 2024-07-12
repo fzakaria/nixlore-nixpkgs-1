@@ -1,40 +1,38 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] python312Packages.ipycanvas: 0.13.2 -> 0.13.3
-Date: Fri, 12 Jul 2024 19:31:34 +0000
-Message-ID: <326636.patch.80abbb9d60a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] python312Packages.jupyterlab-execute-time: 3.1.2 -> 3.2.0
+Date: Fri, 12 Jul 2024 19:31:35 +0000
+Message-ID: <326636.patch.4c1bac33df2c@nixpkgs.nixlore.dev>
 In-Reply-To: <326636@nixpkgs.nixlore.dev>
 References: <326636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/80abbb9d60a78e095ae6696dfb8e51e18a122f87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/4c1bac33df2cb414dbe2d79979fa7328254df921
 X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jupyter-widgets-contrib/ipycanvas/releases/tag/0.13.3
 ---
- pkgs/development/python-modules/ipycanvas/default.nix | 4 ++--
+ .../python-modules/jupyterlab-execute-time/default.nix        | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ipycanvas/default.nix b/pkgs/development/python-modules/ipycanvas/default.nix
-index 34bb4c7916ab..2a0e06c9ec02 100644
---- a/pkgs/development/python-modules/ipycanvas/default.nix
-+++ b/pkgs/development/python-modules/ipycanvas/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/development/python-modules/jupyterlab-execute-time/default.nix b/pkgs/development/python-modules/jupyterlab-execute-time/default.nix
+index f2efc2e7d5e8..3734c7d0bcd5 100644
+--- a/pkgs/development/python-modules/jupyterlab-execute-time/default.nix
++++ b/pkgs/development/python-modules/jupyterlab-execute-time/default.nix
+@@ -8,13 +8,13 @@
  
  buildPythonPackage rec {
-   pname = "ipycanvas";
--  version = "0.13.2";
-+  version = "0.13.3";
+   pname = "jupyterlab-execute-time";
+-  version = "3.1.2";
++  version = "3.2.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
- 
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Ujh9nYf2WVXzlVL7eSfEReXl5JN9hTgU2RDL6O+g+3k=";
-+    hash = "sha256-ToZ8UJsB9cTPwAn32SHjLloSoCmshW54wE/xW2VpLEo=";
+     pname = "jupyterlab_execute_time";
+     inherit version;
+-    hash = "sha256-DiyGsoNXXh+ieMfpSrA6A/5c0ftNV9Ygs9Tl2/VEdbk=";
++    hash = "sha256-mxO2XCwTm/q7P2/xcGxNM+1aViA6idApdggzThW8nAs=";
    };
  
-   # We relax dependencies here instead of pulling in a patch because upstream
+   # jupyterlab is required to build from source but we use the pre-build package

@@ -1,31 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyfa: init at 2.60.1
-Date: Fri, 12 Jul 2024 09:52:32 +0000
-Message-ID: <314934.rc1675612364@nixpkgs.nixlore.dev>
-In-Reply-To: <314934.patch.65c965f047b6@nixpkgs.nixlore.dev>
-References: <314934@nixpkgs.nixlore.dev> <314934.patch.65c965f047b6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timescaledb_toolkit: Fix license metadata to TSL license.
+Date: Fri, 12 Jul 2024 13:08:22 +0000
+Message-ID: <314963.r2174729972@nixpkgs.nixlore.dev>
+In-Reply-To: <314963@nixpkgs.nixlore.dev>
+References: <314963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314934#discussion_r1675612364
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314963#pullrequestreview-2174729972
+X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/py/pyfa/package.nix b/pkgs/by-name/py/pyfa/package.nix
-> @@ -0,0 +1,33 @@
-> +{
-> +  lib,
-> +  appimageTools,
-> +  fetchurl,
-> +}:
-> +let
-> +  pname = "pyfa";
-> +  version = "v2.58.3";
+Approved.
 
-The version cannot be prefixed with any characters
-```suggestion
-  version = "2.58.3";
-```
-
-Also commit message
+Reviewed-by: ocfox <ocfox@users.noreply.github.com>

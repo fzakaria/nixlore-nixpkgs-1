@@ -1,20 +1,45 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] viceroy: 0.10.0 -> 0.10.1
-Date: Fri, 12 Jul 2024 19:58:05 +0000
-Message-ID: <326641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] viceroy: 0.10.0 -> 0.10.1
+Date: Fri, 12 Jul 2024 19:58:06 +0000
+Message-ID: <326641.patch.5582e2c97f63@nixpkgs.nixlore.dev>
+In-Reply-To: <326641@nixpkgs.nixlore.dev>
+References: <326641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326641/commits/5582e2c97f63327758580c9e32dbcb99a08d7de8
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #326499.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit d21b18ffe85d1c5c1a9bd86ff9f59d74946d3d44)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/326641
-base-commit: 46a0fead569355196b4382228349a494f6f23feb
+ pkgs/development/tools/viceroy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/viceroy/default.nix b/pkgs/development/tools/viceroy/default.nix
+index 94e861ce4ea3..e2eb4ac2a4a5 100644
+--- a/pkgs/development/tools/viceroy/default.nix
++++ b/pkgs/development/tools/viceroy/default.nix
+@@ -2,18 +2,18 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "viceroy";
+-  version = "0.10.0";
++  version = "0.10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "fastly";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-/B07J1VVrg8kqvJSEWaWbvAu1/3Xr4g1j4uLjuUdCh8=";
++    hash = "sha256-B6+ooPsKSsZNVyf9ObRM+iXYCsev3hztst4lU2z1p7A=";
+   };
+ 
+   buildInputs = lib.optional stdenv.isDarwin Security;
+ 
+-  cargoHash = "sha256-k/BYHbZb0lfHDSXXApcM/BiAJByeH3dwrn71i9b8Aqs=";
++  cargoHash = "sha256-vu/x5SAHUx/L/gBQ22spXHHpc39E+Eg7olFNRimVB2s=";
+ 
+   cargoTestFlags = [
+     "--package viceroy-lib"

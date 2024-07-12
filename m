@@ -1,34 +1,21 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.chromadb: fix by relaxing dependency
-Date: Fri, 12 Jul 2024 07:52:58 +0000
-Message-ID: <326501.patch.1924e3531456@nixpkgs.nixlore.dev>
-In-Reply-To: <326501@nixpkgs.nixlore.dev>
-References: <326501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-task: 3.37.2 -> 3.38.0
+Date: Fri, 12 Jul 2024 07:53:15 +0000
+Message-ID: <326317.c2225027397@nixpkgs.nixlore.dev>
+In-Reply-To: <326317@nixpkgs.nixlore.dev>
+References: <326317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326501/commits/1924e3531456b26337302856fa49393a50786841
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326317#issuecomment-2225027397
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/chromadb/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 326317` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/chromadb/default.nix b/pkgs/development/python-modules/chromadb/default.nix
-index 50cae5fb0108..b54fa310ec9e 100644
---- a/pkgs/development/python-modules/chromadb/default.nix
-+++ b/pkgs/development/python-modules/chromadb/default.nix
-@@ -68,7 +68,10 @@ buildPythonPackage rec {
-     hash = "sha256-eTVT1yowuDsajjceWojdUdX466FKneUt1i5QipBFdp4=";
-   };
- 
--  pythonRelaxDeps = [ "orjson" ];
-+  pythonRelaxDeps = [
-+    "chroma-hnswlib"
-+    "orjson"
-+  ];
- 
-   nativeBuildInputs = [
-     cargo
+  3 packages built:
+
+- arduino-ci
+- arduino-cli
+- go-task

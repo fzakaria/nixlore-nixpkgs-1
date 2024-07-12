@@ -1,15 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_deja-dup:_45.2_=E2=86=92_46.1?=
-Date: Fri, 12 Jul 2024 19:42:55 +0000
-Message-ID: <324267.merged.1720813375@nixpkgs.nixlore.dev>
-In-Reply-To: <324267@nixpkgs.nixlore.dev>
-References: <324267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brainflow: init at 5.12.1
+Date: Fri, 12 Jul 2024 21:48:37 +0000
+Message-ID: <324462.rc1676490511@nixpkgs.nixlore.dev>
+In-Reply-To: <324462.patch.98978743f31e@nixpkgs.nixlore.dev>
+References: <324462@nixpkgs.nixlore.dev> <324462.patch.98978743f31e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324267
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324462#discussion_r1676490511
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 686f4169a9f73ab1e8facd3df926505215ea529b.
+> diff --git a/pkgs/by-name/br/brainflow/package.nix b/pkgs/by-name/br/brainflow/package.nix
+> @@ -0,0 +1,87 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  stdenvNoCC,
+
+unused

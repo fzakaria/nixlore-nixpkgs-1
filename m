@@ -1,37 +1,79 @@
-From: "Drewry Pope" <drewrypope@gmail.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] 311
-Date: Fri, 12 Jul 2024 05:43:17 +0000
-Message-ID: <326475.patch.acd4dd853eb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] libliftoff_0_4: backport gcc-14 build fix
+Date: Fri, 12 Jul 2024 05:43:18 +0000
+Message-ID: <326475.patch.d15c90e4868d@nixpkgs.nixlore.dev>
 In-Reply-To: <326475@nixpkgs.nixlore.dev>
 References: <326475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326475/commits/acd4dd853eb3bd771bd94c2dea39aa663eff8a0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326475/commits/d15c90e4868d26c167f5bcf234cc788e66787a99
 X-GitHub-Login: dezren39
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/irc/hexchat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Without the change `gcc-14` build fails as:
 
-diff --git a/pkgs/applications/networking/irc/hexchat/default.nix b/pkgs/applications/networking/irc/hexchat/default.nix
-index 4aafcc272638..421873e1e6d0 100644
---- a/pkgs/applications/networking/irc/hexchat/default.nix
-+++ b/pkgs/applications/networking/irc/hexchat/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, pkg-config, gtk2, lua, perl, python3Packages
-+{ lib, stdenv, fetchFromGitHub, pkg-config, gtk2, lua, perl, python311Packages
- , pciutils, dbus-glib, libcanberra-gtk2, libproxy
- , enchant2, libnotify, openssl, isocodes
- , desktop-file-utils
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ meson ninja pkg-config makeWrapper ];
+    $ nix build --impure --expr 'with import ./. {}; libliftoff_0_4.override { stdenv = gcc14Stdenv; }'
+    ...
+    libliftoff> ../layer.c: In function 'liftoff_layer_create':
+    libliftoff> ../layer.c:20:48: error: 'calloc' sizes specified with 'sizeof' in the earlier argument and not in the later argument [-Werror=calloc-transposed-args]
+    libliftoff>    20 |         layer->candidate_planes = calloc(sizeof(layer->candidate_planes[0]),
+    libliftoff>       |                                                ^
+---
+ .../libraries/libliftoff/default.nix           | 18 +++++++++++++-----
+ .../libraries/libliftoff/generic.nix           |  3 ++-
+ 2 files changed, 15 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/libliftoff/default.nix b/pkgs/development/libraries/libliftoff/default.nix
+index 8d695b2b9afd..b962c532af1b 100644
+--- a/pkgs/development/libraries/libliftoff/default.nix
++++ b/pkgs/development/libraries/libliftoff/default.nix
+@@ -1,9 +1,9 @@
+-{ callPackage, fetchFromGitLab, ... }:
++{ callPackage, fetchFromGitLab, fetchpatch }:
+ let
+   mkVariant =
+-    version: hash:
++    version: hash: patches:
+     callPackage ./generic.nix {
+-      inherit version;
++      inherit version patches;
+       src = fetchFromGitLab {
+         domain = "gitlab.freedesktop.org";
+         owner = "emersion";
+@@ -14,6 +14,14 @@ let
+     };
+ in
+ {
+-  libliftoff_0_4 = mkVariant "0.4.1" "sha256-NPwhsd6IOQ0XxNQQNdaaM4kmwoLftokV86WYhoa5csY=";
+-  libliftoff_0_5 = mkVariant "0.5.0" "sha256-PcQY8OXPqfn8C30+GAYh0Z916ba5pik8U0fVpZtFb5g=";
++  libliftoff_0_4 = mkVariant "0.4.1" "sha256-NPwhsd6IOQ0XxNQQNdaaM4kmwoLftokV86WYhoa5csY=" [
++    # Pull gcc-14 fix:
++    #   https://gitlab.freedesktop.org/emersion/libliftoff/-/merge_requests/78
++    (fetchpatch {
++      name = "gcc-14-calloc.patch";
++      url = "https://gitlab.freedesktop.org/emersion/libliftoff/-/commit/29a06add8ef184f85e37ff8abdc34fbaa2f4ee1e.patch";
++      hash = "sha256-Y8x1RK3o/I9bs/ZOLeC4t9AIK78l0QnlBWHhiVC+sz8=";
++    })
++  ];
++  libliftoff_0_5 = mkVariant "0.5.0" "sha256-PcQY8OXPqfn8C30+GAYh0Z916ba5pik8U0fVpZtFb5g=" [];
+ }
+diff --git a/pkgs/development/libraries/libliftoff/generic.nix b/pkgs/development/libraries/libliftoff/generic.nix
+index 0f347a6a9b00..5e846cd6eb2b 100644
+--- a/pkgs/development/libraries/libliftoff/generic.nix
++++ b/pkgs/development/libraries/libliftoff/generic.nix
+@@ -3,11 +3,12 @@
+ , libdrm
+ , version
+ , src
++, patches
+ }:
  
-   buildInputs = [
--    gtk2 lua perl python3Packages.python python3Packages.cffi pciutils dbus-glib libcanberra-gtk2 libproxy
-+    gtk2 lua perl python311Packages.python python311Packages.cffi pciutils dbus-glib libcanberra-gtk2 libproxy
-     libnotify openssl desktop-file-utils
-     isocodes
-   ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libliftoff";
+-  inherit version src;
++  inherit version src patches;
+ 
+   nativeBuildInputs = [ meson pkg-config ninja ];
+ 

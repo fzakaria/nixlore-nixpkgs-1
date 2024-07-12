@@ -1,19 +1,27 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Another call for Darwin maintainers
-Date: Fri, 12 Jul 2024 11:18:09 +0000
-Message-ID: <323144.c2225358955@nixpkgs.nixlore.dev>
-In-Reply-To: <323144@nixpkgs.nixlore.dev>
-References: <323144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdal: 2.7.1 -> 2.7.2
+Date: Fri, 12 Jul 2024 11:19:55 +0000
+Message-ID: <323327.c2225361342@nixpkgs.nixlore.dev>
+In-Reply-To: <323327@nixpkgs.nixlore.dev>
+References: <323327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323144#issuecomment-2225358955
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323327#issuecomment-2225361342
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@itsnebulalol, your open PR looks good but there's no responses to reviews or on issues or other PRs yet so I have too little to evaluate. You can ping here again when you've had a couple interactions.
+Result of `nixpkgs-review pr 323327` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@Samasaur1, @zachcoyle, @mirkolenz, invited.
-@Mastermindaxe, passed your name on to zimbatm.
-Welcome to the team!
+  2 packages failed to build:
+
+- cloudcompare
+- qgis-ltr
+
+  4 packages built:
+
+- entwine
+- grass
+- pdal
+- qgis

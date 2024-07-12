@@ -1,67 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python312Packages.marshmallow-dataclass: refactor
-Date: Fri, 12 Jul 2024 19:30:42 +0000
-Message-ID: <326636.patch.f270266c5902@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python312Packages.influxdb3-python: 0.8.0 -> 0.9.0
+Date: Fri, 12 Jul 2024 19:30:43 +0000
+Message-ID: <326636.patch.9620c0d5c210@nixpkgs.nixlore.dev>
 In-Reply-To: <326636@nixpkgs.nixlore.dev>
 References: <326636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/f270266c590243ad6b375d0f6c9a031a4ecc5abe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/9620c0d5c2109c13cdb7b146a41039dc77794613
 X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../marshmallow-dataclass/default.nix              | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+Diff: https://github.com/InfluxCommunity/influxdb3-python/compare/refs/tags/v0.8.0...v0.9.0
 
-diff --git a/pkgs/development/python-modules/marshmallow-dataclass/default.nix b/pkgs/development/python-modules/marshmallow-dataclass/default.nix
-index 3f270d21bce4..a06997a09e40 100644
---- a/pkgs/development/python-modules/marshmallow-dataclass/default.nix
-+++ b/pkgs/development/python-modules/marshmallow-dataclass/default.nix
-@@ -6,16 +6,18 @@
-   pytestCheckHook,
-   pythonAtLeast,
-   pythonOlder,
-+  setuptools,
-   typeguard,
-+  typing-extensions,
-   typing-inspect,
- }:
+Changelog: https://github.com/InfluxCommunity/influxdb3-python/releases/tag/v0.9.0
+---
+ pkgs/development/python-modules/influxdb3-python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/influxdb3-python/default.nix b/pkgs/development/python-modules/influxdb3-python/default.nix
+index e54b39c03846..8cd060128a4a 100644
+--- a/pkgs/development/python-modules/influxdb3-python/default.nix
++++ b/pkgs/development/python-modules/influxdb3-python/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "marshmallow-dataclass";
-   version = "8.7.1";
--  format = "setuptools";
-+  pyproject = true;
+   pname = "influxdb3-python";
+-  version = "0.8.0";
++  version = "0.9.0";
+   pyproject = true;
  
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "lovasoa";
-@@ -24,10 +26,12 @@ buildPythonPackage rec {
-     hash = "sha256-0OXP78oyNe/UcI05NHskPyXAuX3dwAW4Uz4dI4b8KV0=";
+   disabled = pythonOlder "3.7";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "InfluxCommunity";
+     repo = "influxdb3-python";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-Knub5rZ27OXsiJanA+sI85DaUIskiGcuedKk1wF5zss=";
++    hash = "sha256-4P+bQEldyBNh4qsIkoZLXnUOrQ5wVGbr55xbS0oQMMM=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     marshmallow
-     typing-inspect
--  ];
-+  ] ++ lib.optionals (pythonOlder "3.10") [ typing-extensions ];
- 
-   nativeCheckInputs = [
-     pytestCheckHook
-@@ -51,7 +55,7 @@ buildPythonPackage rec {
-     description = "Automatic generation of marshmallow schemas from dataclasses";
-     homepage = "https://github.com/lovasoa/marshmallow_dataclass";
-     changelog = "https://github.com/lovasoa/marshmallow_dataclass/blob/v${version}/CHANGELOG.md";
--    license = with licenses; [ mit ];
-+    license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-   };
- }
+   build-system = [ setuptools ];

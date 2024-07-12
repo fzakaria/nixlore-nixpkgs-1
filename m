@@ -1,29 +1,27 @@
-From: "Luis-Licea" <Luis-Licea@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/localsend: init
-Date: Fri, 12 Jul 2024 19:38:59 +0000
-Message-ID: <311189.rc1676382932@nixpkgs.nixlore.dev>
-In-Reply-To: <311189.rc1676291303@nixpkgs.nixlore.dev>
-References: <311189@nixpkgs.nixlore.dev> <311189.rc1676291303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.power-theme: unstable-2020-11-18 -> unstable-2024-05-12
+Date: Fri, 12 Jul 2024 23:56:43 +0000
+Message-ID: <311179.rc1676565947@nixpkgs.nixlore.dev>
+In-Reply-To: <311179.patch.6d5dbe79a452@nixpkgs.nixlore.dev>
+References: <311179@nixpkgs.nixlore.dev> <311179.patch.6d5dbe79a452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311189#discussion_r1676382932
-X-GitHub-Login: Luis-Licea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311179#discussion_r1676565947
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/localsend.nix b/nixos/tests/localsend.nix
-> @@ -0,0 +1,21 @@
+> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+> @@ -496,12 +496,19 @@ in rec {
 > [...]
-> +  { ... }:
-> +  {
-> +    name = "localsend";
-> +
-> +    nodes.machine =
-> +      { ... }:
-> +      {
-> +        imports = [ ./common/x11.nix ];
+> +      rev = "16bbde801378a70512059541d104c5ae35be32b9";
+> +      hash = "sha256-IyYQyIONMnVBwhhcI3anOPxKpv2TfI2KZgJ5o5JtZ8I=";
+> +    };
+> +    meta = with lib; {
+> +      description = "Tmux powerline theme";
+> +      homepage = "https://github.com/wfxr/tmux-power";
+> +      license = licenses.mit;
+> +      mainProgram = "tmux-power";
 
-Does the Wayland module provide a graphical interface that we can wait for? The test relies on the command `machine.wait_for_window("LocalSend", 10)`. If the same functionality can be tested using Wayland, then I would also prefer to use Wayland instead of X11 for the test, but if I remember correctly, the Wayland module sets up a headless VM.
-
-I do not have electicity at home at the moment so I will not be able to test using Wayland instead of X11 for at least a few days.
+There's an executable?

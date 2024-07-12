@@ -1,28 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepsource-cli: init at 0.8.6
-Date: Fri, 12 Jul 2024 10:43:25 +0000
-Message-ID: <324321.rc1675669536@nixpkgs.nixlore.dev>
-In-Reply-To: <324321.patch.4b2edfab7b86@nixpkgs.nixlore.dev>
-References: <324321@nixpkgs.nixlore.dev> <324321.patch.4b2edfab7b86@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orca-slicer: 2.0.0 -> 2.1.1
+Date: Fri, 12 Jul 2024 11:20:47 +0000
+Message-ID: <324086.c2225362508@nixpkgs.nixlore.dev>
+In-Reply-To: <324086@nixpkgs.nixlore.dev>
+References: <324086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324321#discussion_r1675669536
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324086#issuecomment-2225362508
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/deepsource-cli/package.nix b/pkgs/by-name/de/deepsource-cli/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +
-> +  postInstall = ''
-> +    installShellCompletion --cmd deepsource \
-> +    --bash <($out/bin/deepsource completion bash) \
-> +    --fish <($out/bin/deepsource completion fish) \
-> +    --zsh <($out/bin/deepsource completion zsh)
-> +  '';
-> +
+> This needs to be backported to 24.05 as it crashes after launch.
 
-```suggestion
-```
+It also crashes on the 24.11 version built by hydra. While it was working fine before, some dependencies were upgraded and are seemingly related to the issue. Not sure how to debug this, since it starts correctly when invoked with gdb.
+
+If I had to guess, I would assume that a backported dependency causes the crash for you and this backport will probably not fix it.

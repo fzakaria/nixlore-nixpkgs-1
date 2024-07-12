@@ -1,22 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.devito: 4.8.9 -> 4.8.10
-Date: Fri, 12 Jul 2024 06:53:39 +0000
-Message-ID: <326490.c2224942913@nixpkgs.nixlore.dev>
-In-Reply-To: <326490@nixpkgs.nixlore.dev>
-References: <326490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] floorp: 11.14.1 -> 11.15.0
+Date: Fri, 12 Jul 2024 06:56:10 +0000
+Message-ID: <326101.r2174011755@nixpkgs.nixlore.dev>
+In-Reply-To: <326101@nixpkgs.nixlore.dev>
+References: <326101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326490#issuecomment-2224942913
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326101#pullrequestreview-2174011755
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 326490` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+Diff lgtm. Still running a nixpkgs-review as building takes forever 😅
 
-- python311Packages.devito
-- python311Packages.devito.dist
-- python312Packages.devito
-- python312Packages.devito.dist
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>

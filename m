@@ -1,36 +1,46 @@
 From: "Andrew Kvalheim" <andrew@kvalhe.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.expiringdict: patch for Python 3.12
-Date: Fri, 12 Jul 2024 22:00:35 +0000
-Message-ID: <326665.patch.34d1affd6e1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.expiringdict: use PEP 517 builder
+Date: Fri, 12 Jul 2024 22:00:36 +0000
+Message-ID: <326665.patch.ead5eba6b371@nixpkgs.nixlore.dev>
 In-Reply-To: <326665@nixpkgs.nixlore.dev>
 References: <326665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326665/commits/34d1affd6e1bbc74715e5b064268d3b336cbed9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326665/commits/ead5eba6b371b8a849ac4ed7f427fc2ebe09d6d2
 X-GitHub-Login: AndrewKvalheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Applies mailgun/expiringdict#56 for compatibility with Python 3.12
 ---
- pkgs/development/python-modules/expiringdict/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/python-modules/expiringdict/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/expiringdict/default.nix b/pkgs/development/python-modules/expiringdict/default.nix
-index 6478de1aff92..4fc3366a7a42 100644
+index 4fc3366a7a42..e4904230a497 100644
 --- a/pkgs/development/python-modules/expiringdict/default.nix
 +++ b/pkgs/development/python-modules/expiringdict/default.nix
-@@ -28,6 +28,12 @@ buildPythonPackage rec {
-       url = "https://github.com/mailgun/expiringdict/commit/1c0f82232d20f8b3b31c9269a4d0e9510c1721a6.patch";
-       hash = "sha256-IeeJVb2tOwRhEPNGqM30fNZyz3jFcnZNWC3I6K1+hSY=";
+@@ -6,12 +6,13 @@
+   dill,
+   mock,
+   pytestCheckHook,
++  setuptools
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "expiringdict";
+   version = "1.2.2";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   # use fetchFromGitHub instead of fetchPypi because the test suite of
+   # the package is not included into the PyPI tarball
+@@ -36,6 +37,8 @@ buildPythonPackage rec {
      })
-+
-+    # apply mailgun/expiringdict#56 for compatibility with Python 3.12
-+    (fetchpatch2 {
-+      url = "https://github.com/mailgun/expiringdict/commit/976faf3664d54049e443aca054f5819db834577b.patch";
-+      hash = "sha256-FNdnU6iUMyED5j8oAjhmJTR7zQeEc/Z5s64pdeT4F8w=";
-+    })
    ];
  
++  build-system = [ setuptools ];
++
    nativeCheckInputs = [
+     dill
+     mock

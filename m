@@ -1,19 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "EricLBuehler" <EricLBuehler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ed: a huge refactor
-Date: Fri, 12 Jul 2024 16:59:00 +0000
-Message-ID: <323718.r2175344462@nixpkgs.nixlore.dev>
-In-Reply-To: <323718@nixpkgs.nixlore.dev>
-References: <323718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mistral-rs: 0.1.18 -> 0.3.0
+Date: Fri, 12 Jul 2024 18:14:45 +0000
+Message-ID: <323788.c2226130927@nixpkgs.nixlore.dev>
+In-Reply-To: <323788@nixpkgs.nixlore.dev>
+References: <323788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323718#pullrequestreview-2175344462
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323788#issuecomment-2226130927
+X-GitHub-Login: EricLBuehler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> If the feature is made optional (--feature plotly) in mistral-rs it could work out for us. cc @EricLBuehler 
 
-Did not test but looks good.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+@GaetanLepage sounds good. We are going to be releasing v0.2.0 next, so we can include this sort of breaking behavior.

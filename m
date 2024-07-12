@@ -1,27 +1,15 @@
 From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] [wip] create categories.nix
-Date: Fri, 12 Jul 2024 19:37:15 +0000
-Message-ID: <325357.rc1676381587@nixpkgs.nixlore.dev>
-In-Reply-To: <325357.rc1668358908@nixpkgs.nixlore.dev>
-References: <325357@nixpkgs.nixlore.dev> <325357.rc1668358908@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jul 2024 19:40:51 +0000
+Message-ID: <325357.c2226245416@nixpkgs.nixlore.dev>
+In-Reply-To: <325357@nixpkgs.nixlore.dev>
+References: <325357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325357#discussion_r1676381587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325357#issuecomment-2226245416
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/categories.nix b/lib/categories.nix
-> @@ -0,0 +1,949 @@
-> [...]
-> +     * keep the lists alphabetically sorted;
-> +     * test the validity of the format with:
-> +         nix-build lib/tests/categories.nix
-> +*/
-> +{ lib }:
-> +
-> +let
-> +  mainCategories = {
-
-A priori, for automatic conversion one doesn't need all FreeDesktop.org categories to have different images…
+I think the actual category set will get merged as maintained by the categorisation team; maybe the team can be added separately first, though.

@@ -1,17 +1,24 @@
-From: "jalil-salame" <jalil-salame@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mdbook: 0.4.37 -> 0.4.40
-Date: Fri, 12 Jul 2024 13:20:40 +0000
-Message-ID: <324432.c2225579006@nixpkgs.nixlore.dev>
-In-Reply-To: <324432@nixpkgs.nixlore.dev>
-References: <324432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] emulationstation: refactor
+Date: Fri, 12 Jul 2024 13:23:55 +0000
+Message-ID: <324444.rc1675906870@nixpkgs.nixlore.dev>
+In-Reply-To: <324444.rc1675769087@nixpkgs.nixlore.dev>
+References: <324444@nixpkgs.nixlore.dev> <324444.rc1675769087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324432#issuecomment-2225579006
-X-GitHub-Login: jalil-salame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324444#discussion_r1675906870
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Built on `aarch64-darwin`. Is it still blocked?
+> diff --git a/pkgs/by-name/em/emulationstation/sources.nix b/pkgs/by-name/em/emulationstation/sources.nix
+> @@ -0,0 +1,21 @@
+> +{
+> +  fetchFromGitHub,
+> +}:
+> +
+> +{
+> +  emulationstation = let
 
-Nope, there was a moment when github mistakenly marked it as passing CI, but it is fixed now and the status is correctly marked as passing, i just forgot to update it. Thanks for the ping.
+Yes, I know. Arcan uses four fetches afaicr.

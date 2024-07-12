@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orca-slicer: 2.0.0 -> 2.1.1
-Date: Fri, 12 Jul 2024 04:49:53 +0000
-Message-ID: <324086.c2224607350@nixpkgs.nixlore.dev>
-In-Reply-To: <324086@nixpkgs.nixlore.dev>
-References: <324086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotenvx: init at 1.5.0
+Date: Fri, 12 Jul 2024 05:37:51 +0000
+Message-ID: <324465.merged.1720762671@nixpkgs.nixlore.dev>
+In-Reply-To: <324465@nixpkgs.nixlore.dev>
+References: <324465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324086#issuecomment-2224607350
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324465
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #326458
+Merged into master as 42ee2bf85fed7babe8902c53c305a5145b56dcca.

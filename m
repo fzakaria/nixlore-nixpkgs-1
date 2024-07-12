@@ -1,15 +1,15 @@
-From: "jawadcode" <jawadcode@users.noreply.github.com>
+From: "hamishmack" <hamishmack@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: haskellPackages.ghcup
-Date: Thu, 11 Jul 2024 17:30:20 +0000
-Message-ID: <316585.closed.1720719020@nixpkgs.nixlore.dev>
-In-Reply-To: <316585@nixpkgs.nixlore.dev>
-References: <316585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-runner: 2.316.1 -> 2.317.0
+Date: Fri, 12 Jul 2024 04:29:54 +0000
+Message-ID: <316806.c2224543149@nixpkgs.nixlore.dev>
+In-Reply-To: <316806@nixpkgs.nixlore.dev>
+References: <316806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316585
-X-GitHub-Login: jawadcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316806#issuecomment-2224543149
+X-GitHub-Login: hamishmack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Please add a `backport release-23.11` label.

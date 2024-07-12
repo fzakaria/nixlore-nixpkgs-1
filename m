@@ -1,27 +1,20 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protonmail-desktop: 1.0.4 -> 1.0.5
-Date: Fri, 12 Jul 2024 15:50:42 +0000
-Message-ID: <326152.rc1676132710@nixpkgs.nixlore.dev>
-In-Reply-To: <326152.rc1676123625@nixpkgs.nixlore.dev>
-References: <326152@nixpkgs.nixlore.dev> <326152.rc1676123625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] etebase-server: use buildPythonApplication, default to withLdap = false
+Date: Fri, 12 Jul 2024 15:55:07 +0000
+Message-ID: <326398.c2225875132@nixpkgs.nixlore.dev>
+In-Reply-To: <326398@nixpkgs.nixlore.dev>
+References: <326398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326152#discussion_r1676132710
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326398#issuecomment-2225875132
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/protonmail-desktop/package.nix b/pkgs/by-name/pr/protonmail-desktop/package.nix
-> @@ -9,28 +9,29 @@
-> [...]
-> +        "https://github.com/ProtonMail/inbox-desktop/releases/download/${version}/Proton.Mail-darwin-${darwinArch}-${version}.zip"
-> +      else
-> +        "https://github.com/ProtonMail/inbox-desktop/releases/download/${version}/proton-mail_${version}_amd64.deb";
-> +    sha256 =
-> +      {
-> +        x86_64-linux = "sha256-En5vkTHYtwN6GMgbtyhzsPqknOPRO9KlTqZfbBFaIFQ=";
-> +        x86_64-darwin = universalDarwinHash;
-> +        aarch64-darwin = universalDarwinHash;
+Result of `nixpkgs-review pr 326398` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Why not call it twice (one for each platform), and ignore in case it error out?
+  2 packages built:
+
+- python311Packages.etebase-server
+- python311Packages.etebase-server.dist

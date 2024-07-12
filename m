@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] epson-escpr2: 1.2.10 -> 1.2.11
-Date: Fri, 12 Jul 2024 10:45:29 +0000
-Message-ID: <322137.merged.1720781129@nixpkgs.nixlore.dev>
-In-Reply-To: <322137@nixpkgs.nixlore.dev>
-References: <322137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urh: add wayland support
+Date: Fri, 12 Jul 2024 14:50:35 +0000
+Message-ID: <322265.merged.1720795835@nixpkgs.nixlore.dev>
+In-Reply-To: <322265@nixpkgs.nixlore.dev>
+References: <322265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322137
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322265
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as f79c994e9e5d990afc1c6ae0bd257e8ded7ebf9b.
+Merged into master as 8f4e996a64a5f2297dfecdf5acf76bc945cdcc66.

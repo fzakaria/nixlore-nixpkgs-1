@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "IanHollow" <IanHollow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages.composable_kernel: compress `composable_kernel` using extra derivation
-Date: Fri, 12 Jul 2024 14:23:01 +0000
-Message-ID: <318926.c2225693235@nixpkgs.nixlore.dev>
-In-Reply-To: <318926@nixpkgs.nixlore.dev>
-References: <318926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] badlion-client: 3.15.0 -> 4.3.0
+Date: Fri, 12 Jul 2024 16:54:37 +0000
+Message-ID: <318941.closed.1720803277@nixpkgs.nixlore.dev>
+In-Reply-To: <318941@nixpkgs.nixlore.dev>
+References: <318941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318926#issuecomment-2225693235
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318941
+X-GitHub-Login: IanHollow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry this took so long.
+Closed without merging.

@@ -1,33 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.sourcery.sourcery: 1.19.0 -> 1.21.0
-Date: Fri, 12 Jul 2024 05:48:05 +0000
-Message-ID: <326477.patch.d6ec16b28d76@nixpkgs.nixlore.dev>
-In-Reply-To: <326477@nixpkgs.nixlore.dev>
-References: <326477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg_4: fix build issue introduced by texinfo 7.1 update
+Date: Fri, 12 Jul 2024 05:48:36 +0000
+Message-ID: <326249.c2224769123@nixpkgs.nixlore.dev>
+In-Reply-To: <326249@nixpkgs.nixlore.dev>
+References: <326249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326477/commits/d6ec16b28d7692fa11709e8ab44aed4f5462d932
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326249#issuecomment-2224769123
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/sourcery.sourcery/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+You are absolutely right, @Atemu, this PR is not up to (my usual) standards, as I've been hastily making the changes throughout busy days. Usually PRs are tested locally on my end, yet with this PR targeting staging and my workstation taking ages to complete, I had hoped I can cut corners on this one.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/sourcery.sourcery/default.nix b/pkgs/applications/editors/vscode/extensions/sourcery.sourcery/default.nix
-index 07616924d18a..506492202524 100644
---- a/pkgs/applications/editors/vscode/extensions/sourcery.sourcery/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/sourcery.sourcery/default.nix
-@@ -10,8 +10,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "sourcery";
-     publisher = "sourcery";
--    version = "1.19.0";
--    hash = "sha256-Wit2ozgaVwINL3PvPfmZWQ4WN7seQMWfXwXGgEKecn0=";
-+    version = "1.21.0";
-+    hash = "sha256-CnQiViKPmhnPFrhYC2sJV4Y0v4UyOD5kB0PXK7USfSY=";
-   };
- 
-   postPatch = ''
+The good news: peer review once again proves to be helpful!
+Thanks a ton for keeping a keen and watchful eye and apologies for the sloppiness that took up and people's valuable time and attention that might've been more useful elsewhere.
+
+I'll keep this PR a draft until my local builds succeeds, feel free to bless it out of draft mode if the changes are now as they should be and a local build/test works for you.

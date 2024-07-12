@@ -1,15 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Reapply "miniupnpc: 2.2.7 -> 2.2.8 , support static build"
-Date: Fri, 12 Jul 2024 15:45:24 +0000
-Message-ID: <326292.closed.1720799124@nixpkgs.nixlore.dev>
-In-Reply-To: <326292@nixpkgs.nixlore.dev>
-References: <326292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protonmail-desktop: 1.0.4 -> 1.0.5
+Date: Fri, 12 Jul 2024 15:50:42 +0000
+Message-ID: <326152.rc1676132710@nixpkgs.nixlore.dev>
+In-Reply-To: <326152.rc1676123625@nixpkgs.nixlore.dev>
+References: <326152@nixpkgs.nixlore.dev> <326152.rc1676123625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326292
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326152#discussion_r1676132710
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/pr/protonmail-desktop/package.nix b/pkgs/by-name/pr/protonmail-desktop/package.nix
+> @@ -9,28 +9,29 @@
+> [...]
+> +        "https://github.com/ProtonMail/inbox-desktop/releases/download/${version}/Proton.Mail-darwin-${darwinArch}-${version}.zip"
+> +      else
+> +        "https://github.com/ProtonMail/inbox-desktop/releases/download/${version}/proton-mail_${version}_amd64.deb";
+> +    sha256 =
+> +      {
+> +        x86_64-linux = "sha256-En5vkTHYtwN6GMgbtyhzsPqknOPRO9KlTqZfbBFaIFQ=";
+> +        x86_64-darwin = universalDarwinHash;
+> +        aarch64-darwin = universalDarwinHash;
+
+Why not call it twice (one for each platform), and ignore in case it error out?

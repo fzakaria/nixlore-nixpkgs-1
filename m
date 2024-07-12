@@ -1,45 +1,42 @@
-From: "Yifei Sun" <ysun@hey.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] aldente: 1.27.3 -> 1.28.2
-Date: Fri, 12 Jul 2024 19:30:39 +0000
-Message-ID: <326636.patch.3f98c37ce058@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] uni: 2.7.0 -> 2.8.0
+Date: Fri, 12 Jul 2024 19:30:40 +0000
+Message-ID: <326636.patch.3a35a2e7f2ca@nixpkgs.nixlore.dev>
 In-Reply-To: <326636@nixpkgs.nixlore.dev>
 References: <326636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/3f98c37ce058e40b1d06921256e5b9408acd2210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/3a35a2e7f2ca338280dbd6113ba5288aa880252d
 X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/al/aldente/package.nix | 6 +++---
+ pkgs/applications/misc/uni/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/al/aldente/package.nix b/pkgs/by-name/al/aldente/package.nix
-index 9759dba06ebd..73d4ae9614e8 100644
---- a/pkgs/by-name/al/aldente/package.nix
-+++ b/pkgs/by-name/al/aldente/package.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/applications/misc/uni/default.nix b/pkgs/applications/misc/uni/default.nix
+index 5773c13ae68e..04ffa390d4b3 100644
+--- a/pkgs/applications/misc/uni/default.nix
++++ b/pkgs/applications/misc/uni/default.nix
+@@ -5,16 +5,16 @@
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "aldente";
--  version = "1.27.3";
-+  version = "1.28.2";
+ buildGoModule rec {
+   pname = "uni";
+-  version = "2.7.0";
++  version = "2.8.0";
  
-   src = fetchurl {
-     url = "https://github.com/davidwernhart/aldente-charge-limiter/releases/download/${finalAttrs.version}/AlDente.dmg";
--    hash = "sha256-G6Kpfy1LE1VG/nTks4KU6doTKZeJT6gk6JtKmUEy6FI=";
-+    hash = "sha256-CgBH5PRlq6USfdE8ubHKAYNq1YzUmfIN7wAS4HfJvZU=";
+   src = fetchFromGitHub {
+     owner = "arp242";
+     repo = "uni";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-ociPkuRtpBS+x1zSVNYk8oqAsJZGv31/TUUUlBOYhJA=";
++    hash = "sha256-LSmQtndWBc7wCYBnyaeDb4Le4PQPcSO8lTp+CSC2jbc=";
    };
  
-   dontBuild = true;
-@@ -39,7 +39,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     homepage = "https://apphousekitchen.com";
-     changelog = "https://github.com/davidwernhart/aldente-charge-limiter/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.unfree;
--    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-     maintainers = with lib.maintainers; [ stepbrobd ];
-     platforms = [
-       "aarch64-darwin"
+-  vendorHash = "sha256-/PvBn2RRYuVpjnrIL1xAcVqAKZuIV2KTSyVtBW1kqj4=";
++  vendorHash = "sha256-4w5L5Zg0LJX2v4mqLLjAvEdh3Ad69MLa97SR6RY3fT4=";
+ 
+   ldflags = [
+     "-s"

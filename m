@@ -1,17 +1,20 @@
-From: "rcmlz" <rcmlz@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filius: init at 2.6.1
-Date: Fri, 12 Jul 2024 21:54:23 +0000
-Message-ID: <326102.c2226403780@nixpkgs.nixlore.dev>
-In-Reply-To: <326102@nixpkgs.nixlore.dev>
-References: <326102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: 2.17.2 -> 2.18.1
+Date: Fri, 12 Jul 2024 22:08:01 +0000
+Message-ID: <326252.c2226417710@nixpkgs.nixlore.dev>
+In-Reply-To: <326252@nixpkgs.nixlore.dev>
+References: <326252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326102#issuecomment-2226403780
-X-GitHub-Login: rcmlz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326252#issuecomment-2226417710
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> good point, it's way better for maintaining. it just kinda bugs me that there's some files that are unnescessary. let's see if other reviewers think it's fine?
+Result of `nixpkgs-review pr 326252` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-OK, let‘s see. If we finally do poke around with the readme and the tutorial files, perhaps instead of deleting it is better moving them to $HOME/.filius/ so that users can read them?
+  2 packages built:
+
+- fastfetch
+- fastfetch.man

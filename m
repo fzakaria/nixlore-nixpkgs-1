@@ -1,42 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] myks: 4.2.2 -> 4.2.3
-Date: Fri, 12 Jul 2024 19:30:32 +0000
-Message-ID: <326636.patch.9dd00457e34e@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] python312Packages.djangorestframework-stubs: 3.15.0 -> 3.15.1
+Date: Fri, 12 Jul 2024 19:30:33 +0000
+Message-ID: <326636.patch.d572cf79ffbf@nixpkgs.nixlore.dev>
 In-Reply-To: <326636@nixpkgs.nixlore.dev>
 References: <326636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/9dd00457e34e72ca27c2df0f30962f76d8f414e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/d572cf79ffbf3516a6ef8dc5080f79df7821f698
 X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/my/myks/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/djangorestframework-stubs/default.nix      | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/my/myks/package.nix b/pkgs/by-name/my/myks/package.nix
-index 1d47d5da808e..a024ddd8f9c2 100644
---- a/pkgs/by-name/my/myks/package.nix
-+++ b/pkgs/by-name/my/myks/package.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/development/python-modules/djangorestframework-stubs/default.nix b/pkgs/development/python-modules/djangorestframework-stubs/default.nix
+index 140168e8260c..19e771ebbeec 100644
+--- a/pkgs/development/python-modules/djangorestframework-stubs/default.nix
++++ b/pkgs/development/python-modules/djangorestframework-stubs/default.nix
+@@ -19,7 +19,7 @@
  
- buildGoModule rec {
-   pname = "myks";
--  version = "4.2.2";
-+  version = "4.2.3";
+ buildPythonPackage rec {
+   pname = "djangorestframework-stubs";
+-  version = "3.15.0";
++  version = "3.15.1";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "mykso";
-     repo = "myks";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-jI5u/xaAt7BOug/okrrRoZXZVJOr+ahGtFJE3PbPQ7k=";
-+    hash = "sha256-sf+X+qafR0kpJTNIYoLr8q6stm+DgiD/yhVRyBRPA/s=";
+   disabled = pythonOlder "3.8";
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+     owner = "typeddjango";
+     repo = "djangorestframework-stubs";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-5fZzSRn59ii41QKOqkZUXTDnm70Um9SY445Vfoo8sgg=";
++    hash = "sha256-m9KxC3dGe+uRB3YIykV/SCOHeItRYNKopF9fqCd10Vk=";
    };
  
--  vendorHash = "sha256-Ka+zVKQBAd6ChOYOw4FYzqJCfdzpN2OppDJsoT/5I0c=";
-+  vendorHash = "sha256-aWXU2UG4/U8g4dgspjyIfTT2J++WoJlLHAo6K3CSLxc=";
- 
-   subPackages = ".";
- 
+   nativeBuildInputs = [ setuptools ];

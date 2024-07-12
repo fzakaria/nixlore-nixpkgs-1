@@ -1,32 +1,37 @@
 From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] incus: 6.2.0 -> 6.3.0
-Date: Fri, 12 Jul 2024 18:27:01 +0000
-Message-ID: <326620.patch.d42ba49cbf17@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/incus: add skopeo and umoci
+Date: Fri, 12 Jul 2024 18:27:02 +0000
+Message-ID: <326620.patch.c2a12db1a456@nixpkgs.nixlore.dev>
 In-Reply-To: <326620@nixpkgs.nixlore.dev>
 References: <326620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326620/commits/d42ba49cbf1764169de0f27212cfc9955f12b96b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326620/commits/c2a12db1a456a4b2a7b85a92143d26fda794f4e2
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/in/incus/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/virtualisation/incus.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/in/incus/package.nix b/pkgs/by-name/in/incus/package.nix
-index e5249ac1d48f..3cc8f463b7a3 100644
---- a/pkgs/by-name/in/incus/package.nix
-+++ b/pkgs/by-name/in/incus/package.nix
-@@ -1,6 +1,6 @@
- import ./generic.nix {
--  hash = "sha256-33qUmET1BYAv6e8ZaFNSa7jrn8WGf3BqY8Nud/ZywSY=";
--  version = "6.2.0";
--  vendorHash = "sha256-dFg3LSG/ao73ODWcPDq5s9xUjuHabCMOB2AtngNCrlA=";
-+  hash = "sha256-qRx2l677OAo8or/form1fTgL3vjM/kz3RA/8umkAP80=";
-+  version = "6.3.0";
-+  vendorHash = "sha256-VlJyq+PzToBicKCF3EMqzDsnIWuPhbk4JS4ASyhfiss=";
-   patches = [ ];
- }
+diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
+index 2b69a7a07658..8e26e6c77dd1 100644
+--- a/nixos/modules/virtualisation/incus.nix
++++ b/nixos/modules/virtualisation/incus.nix
+@@ -44,12 +44,14 @@ let
+         qemu-utils
+         qemu_kvm
+         rsync
++        skopeo
+         squashfs-tools-ng
+         squashfsTools
+         sshfs
+         swtpm
+         systemd
+         thin-provisioning-tools
++        umoci
+         util-linux
+         virtiofsd
+         xdelta

@@ -1,19 +1,31 @@
-From: "vgvassilev" <vgvassilev@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xeus-cling broken
-Date: Fri, 12 Jul 2024 05:53:02 +0000
-Message-ID: <306782.c2224781007@nixpkgs.nixlore.dev>
-In-Reply-To: <306782@nixpkgs.nixlore.dev>
-References: <306782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] TSDuck updates and build fixes for Darwin
+Date: Fri, 12 Jul 2024 20:12:34 +0000
+Message-ID: <306636.rc1676416935@nixpkgs.nixlore.dev>
+In-Reply-To: <306636.patch.88fc8ce12390@nixpkgs.nixlore.dev>
+References: <306636@nixpkgs.nixlore.dev> <306636.patch.88fc8ce12390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306782#issuecomment-2224781007
-X-GitHub-Login: vgvassilev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306636#discussion_r1676416935
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I was also looking at https://github.com/root-project/cling/commit/d73fdd2198e40f7978899277eee599392d393ea6, and wondering if that commit might improve matters. Any chance a new release of Cling might be coming soon that would include this?
+> diff --git a/pkgs/tools/video/tsduck/default.nix b/pkgs/tools/video/tsduck/default.nix
+> @@ -66,16 +66,22 @@ stdenv.mkDerivation rec {
+> [...]
+>    checkTarget = "test";
+> -  doCheck = true;
+> +  doCheck = if stdenv.isDarwin then false else true;
+> +
+> +  extraFlags = if stdenv.isDarwin then [
+> +    "NOTEST=1"
+> +    "CXXFLAGS_EXTRA=-Wno-unsafe-buffer-usage"
+> +  ] else [];
 
-I do not think this will help. 
+I'd avoid introducing `extraFlags` and propose to directly add the flags to `makeFlags` as necessary (see above) and setting `doCheck` can be shortened to:
 
-I’d claim that the way the llvm package is built is incorrect for the static case. Rebuilding it is probably the right way to address this sets of issues not only for cling but other projects.
+```suggestion
+  doCheck = !stdenv.isDarwin;
+```

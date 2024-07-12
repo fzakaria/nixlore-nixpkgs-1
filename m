@@ -1,40 +1,24 @@
-From: "Philipp David" <pd@3b.pm>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: support ista_ecotrend component
-Date: Fri, 12 Jul 2024 06:46:40 +0000
-Message-ID: <326492.patch.80dd59f5af61@nixpkgs.nixlore.dev>
-In-Reply-To: <326492@nixpkgs.nixlore.dev>
-References: <326492@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.zarith:_1.13_=E2=86=92_1.14?=
+Date: Fri, 12 Jul 2024 06:47:21 +0000
+Message-ID: <326488.rc1675396106@nixpkgs.nixlore.dev>
+In-Reply-To: <326488.patch.563a6f804fbc@nixpkgs.nixlore.dev>
+References: <326488@nixpkgs.nixlore.dev> <326488.patch.563a6f804fbc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326492/commits/80dd59f5af619a6af2d0943950cc5341c30098d6
-X-GitHub-Login: oynqr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326488#discussion_r1675396106
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -9529,7 +9529,9 @@ with pkgs;
+>    last-resort = callPackage ../data/fonts/last-resort { };
+>  
+>    ligo =
+> -    let ocaml_p = ocaml-ng.ocamlPackages_4_14; in
+> +    let ocaml_p = ocaml-ng.ocamlPackages_4_14.overrideScope (self: super: {
+> +      zarith = super.zarith.override { version = "1.13"; };
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 0b0ab903e34e..1d943f41500b 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2150,7 +2150,8 @@
-     "iss" = ps: with ps; [
-     ]; # missing inputs: pyiss
-     "ista_ecotrend" = ps: with ps; [
--    ]; # missing inputs: pyecotrend-ista
-+      pyecotrend-ista
-+    ];
-     "isy994" = ps: with ps; [
-       pyisy
-     ];
-@@ -5561,6 +5562,7 @@
-     "ipp"
-     "iqvia"
-     "isal"
-+    "ista_ecotrend"
-     "isy994"
-     "izone"
-     "jellyfin"
+This is sad, but Tezos vendors the `.mli` for zarith which makes it very hard to upgrade.

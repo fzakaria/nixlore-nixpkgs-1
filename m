@@ -1,15 +1,23 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Pipewire 1.2.1
-Date: Fri, 12 Jul 2024 15:17:51 +0000
-Message-ID: <326539.merged.1720797471@nixpkgs.nixlore.dev>
-In-Reply-To: <326539@nixpkgs.nixlore.dev>
-References: <326539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/postgresql: add ensureUsers.*.passwordFile option
+Date: Fri, 12 Jul 2024 15:17:56 +0000
+Message-ID: <326306.rc1676090633@nixpkgs.nixlore.dev>
+In-Reply-To: <326306.rc1675992985@nixpkgs.nixlore.dev>
+References: <326306@nixpkgs.nixlore.dev> <326306.rc1675992985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326539
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326306#discussion_r1676090633
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 110176fad4e8512ffe1d3de9afb14d872b4f8fcf.
+> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+> @@ -189,6 +189,19 @@ in
+>                '';
+>              };
+>  
+> +            passwordFile = mkOption {
+> +              type = with lib.types; nullOr path;
+
+Indeed. Would `apply = toString` remedy this?

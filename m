@@ -1,15 +1,17 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: docs (aarch64-darwin, sandbox issue)
-Date: Fri, 12 Jul 2024 02:53:13 +0000
-Message-ID: <326380.closed.1720752793@nixpkgs.nixlore.dev>
-In-Reply-To: <326380@nixpkgs.nixlore.dev>
-References: <326380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php81Packages.phpspy: 0.6.0 -> 0.7.0
+Date: Fri, 12 Jul 2024 02:53:22 +0000
+Message-ID: <326419.r2173574030@nixpkgs.nixlore.dev>
+In-Reply-To: <326419@nixpkgs.nixlore.dev>
+References: <326419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326380
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326419#pullrequestreview-2173574030
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Changes requested.
+
+Update version tests

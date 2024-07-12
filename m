@@ -1,38 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] moar: 1.26.0 -> 1.27.0
-Date: Fri, 12 Jul 2024 19:30:45 +0000
-Message-ID: <326636.patch.a0d816539ce7@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python312Packages.pbs-installer: 2024.08.14 -> 2024.09.09
+Date: Fri, 12 Jul 2024 19:30:46 +0000
+Message-ID: <326636.patch.1644f1b81cc3@nixpkgs.nixlore.dev>
 In-Reply-To: <326636@nixpkgs.nixlore.dev>
 References: <326636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/a0d816539ce7227d688c5a43376845a9f4c66efe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/1644f1b81cc33ec073270e03d899b646fe2d64f2
 X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/moar/default.nix | 4 ++--
+ pkgs/development/python-modules/pbs-installer/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/moar/default.nix b/pkgs/tools/misc/moar/default.nix
-index 1de0cf22d60f..b42a2eea71de 100644
---- a/pkgs/tools/misc/moar/default.nix
-+++ b/pkgs/tools/misc/moar/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/pbs-installer/default.nix b/pkgs/development/python-modules/pbs-installer/default.nix
+index 8ab7896ea0d1..8404c8bc0b90 100644
+--- a/pkgs/development/python-modules/pbs-installer/default.nix
++++ b/pkgs/development/python-modules/pbs-installer/default.nix
+@@ -10,7 +10,7 @@
  
- buildGoModule rec {
-   pname = "moar";
--  version = "1.26.0";
-+  version = "1.27.0";
+ buildPythonPackage rec {
+   pname = "pbs-installer";
+-  version = "2024.08.14";
++  version = "2024.09.09";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "walles";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-Gc2JhahxiaIpDRPpuUEjd+lOE6zk1RevhD4NechxXxA=";
-+    hash = "sha256-nuBLO+7AUa2e9WC95kami77si+LrhigGu1ngAoFwjqY=";
+   disabled = pythonOlder "3.8";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "frostming";
+     repo = "pbs-installer";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-Hitd7Ze8pujkRBoTapP5SekpdiDwJz/0UNe0wW7eaRA=";
++    hash = "sha256-c9jd85CLQPrwA1HmsedGhbBoQIuEWiPsZN0Srq+DyVE=";
    };
  
-   vendorHash = "sha256-1u/2OlMX2FuZaxWnpU4n5r/4xKe+rK++GoCJiSq/BdE=";
+   build-system = [ pdm-backend ];

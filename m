@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unpackerr: 0.13.1 -> 0.14.0
-Date: Fri, 12 Jul 2024 02:09:03 +0000
-Message-ID: <326426.patch.e35afbca025d@nixpkgs.nixlore.dev>
-In-Reply-To: <326426@nixpkgs.nixlore.dev>
-References: <326426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] darwin.apple_sdk_12_3: init at 12.3
+Date: Fri, 12 Jul 2024 02:09:25 +0000
+Message-ID: <326406.rc1675011913@nixpkgs.nixlore.dev>
+In-Reply-To: <326406.rc1674936415@nixpkgs.nixlore.dev>
+References: <326406@nixpkgs.nixlore.dev> <326406.rc1674936415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326426/commits/e35afbca025da5284d45ef48f4c4eb0b7b0055f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326406#discussion_r1675011913
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/unpackerr/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/os-specific/darwin/apple-sdk-12.3/CLTools_macOSNMOS_SDK.nix b/pkgs/os-specific/darwin/apple-sdk-12.3/CLTools_macOSNMOS_SDK.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    cpio
+> +    pbzx
+> +  ];
+> +  unpackPhase = ''
+> +    pbzx $src | cpio -idm
+> +  '';
+> +  installPhase = ''
 
-diff --git a/pkgs/servers/unpackerr/default.nix b/pkgs/servers/unpackerr/default.nix
-index eb945eb32795..5d0b90265deb 100644
---- a/pkgs/servers/unpackerr/default.nix
-+++ b/pkgs/servers/unpackerr/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "unpackerr";
--  version = "0.13.1";
-+  version = "0.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "davidnewhall";
-     repo = "unpackerr";
-     rev = "v${version}";
--    sha256 = "sha256-K6ZDRDtxeqtjToElix1qVgclHaEeOY0W6hOwehFNIgo=";
-+    sha256 = "sha256-boDDxQVEUnPOt+ido8J1MvkVUrZRusdSORY0/mPfjDw=";
-   };
- 
--  vendorHash = "sha256-1OSZzs/hUvauRIE5lzlXPIS2EkHm4aNK1iddjKCb6zA=";
-+  vendorHash = "sha256-rxoAHcVxjKII945FQ4/HD3UjtZTwmlFx8zJx0Rfumu4=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ Cocoa WebKit ];
- 
+I’m switching this and `CLTools_Executables.nix` to `buildCommand` since they’re so trivial.

@@ -1,24 +1,25 @@
-From: "jcaesar" <jcaesar@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] rust: make pkgsCross.wasi32.rustPlatform.buildRustPackage work
-Date: Fri, 12 Jul 2024 13:15:14 +0000
-Message-ID: <323161.rc1675876854@nixpkgs.nixlore.dev>
-In-Reply-To: <323161.rc1665249437@nixpkgs.nixlore.dev>
-References: <323161@nixpkgs.nixlore.dev> <323161.rc1665249437@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jul 2024 13:42:22 +0000
+Message-ID: <323161.rc1675949815@nixpkgs.nixlore.dev>
+In-Reply-To: <323161@nixpkgs.nixlore.dev>
+References: <323161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323161#discussion_r1675876854
-X-GitHub-Login: jcaesar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323161#discussion_r1675949815
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/lib/default.nix b/pkgs/build-support/rust/lib/default.nix
-> @@ -23,7 +23,9 @@ rec {
->  
->      ccForHost = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc";
->      cxxForHost = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}c++";
-> -    linkerForHost = if shouldUseLLD stdenv.targetPlatform
-> +    linkerForHost = if stdenv.targetPlatform.isWasi
-> +      then "${pkgsBuildHost.llvmPackages.bintools-unwrapped}/bin/${stdenv.cc.targetPrefix}wasm-ld"
+> diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
+> @@ -45,7 +45,7 @@
+>  , checkFeatures ? buildFeatures
+>  , useNextest ? false
+>  # Enable except on aarch64 pkgsStatic, where we use lld for reasons
+> -, auditable ? !cargo-auditable.meta.broken && !(stdenv.hostPlatform.isStatic && stdenv.hostPlatform.isAarch64 && !stdenv.hostPlatform.isDarwin)
+> +, auditable ? !cargo-auditable.meta.broken && (!stdenv.hostPlatform.isStatic || !stdenv.hostPlatform.isAarch64 || stdenv.hostPlatform.isDarwin) && !stdenv.hostPlatform.isWasi
 
-Ah, I see. @alyssais For the docker.io/library/rust docker image (which is currently on 1.79 and made using rustup) it defaults to `rust-lld -flavor wasm`.
+I think the motivation for the logic here is more difficult to understand with the ! distributed inside.  Why change that?
+
+Would probably also be clearer to move the wasi case before the complicated one with the parentheses, and maybe start a new line after each top-level `&&`.

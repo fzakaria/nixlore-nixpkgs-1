@@ -1,17 +1,15 @@
-From: "redyf" <redyf@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmm: 8.1.1 -> 8.1.2
-Date: Fri, 12 Jul 2024 17:19:00 +0000
-Message-ID: <326448.r2175378485@nixpkgs.nixlore.dev>
-In-Reply-To: <326448@nixpkgs.nixlore.dev>
-References: <326448@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.ctranslate2
+Date: Fri, 12 Jul 2024 17:20:08 +0000
+Message-ID: <326348.closed.1720804808@nixpkgs.nixlore.dev>
+In-Reply-To: <326348@nixpkgs.nixlore.dev>
+References: <326348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326448#pullrequestreview-2175378485
-X-GitHub-Login: redyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326348
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: redyf <redyf@users.noreply.github.com>
+Closed.

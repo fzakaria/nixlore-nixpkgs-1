@@ -1,17 +1,15 @@
 From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [Backport release-24.05] {tor,mullvad}-browser: 13.5 -> 13.5.1
-Date: Fri, 12 Jul 2024 09:37:29 +0000
-Message-ID: <326507.r2174309113@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jul 2024 09:38:49 +0000
+Message-ID: <326507.c2225204051@nixpkgs.nixlore.dev>
 In-Reply-To: <326507@nixpkgs.nixlore.dev>
 References: <326507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326507#pullrequestreview-2174309113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326507#issuecomment-2225204051
 X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: felschr <felschr@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

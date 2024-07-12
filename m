@@ -1,17 +1,25 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "thielema" <thielema@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qutebrowser: don't use distutils
-Date: Fri, 12 Jul 2024 21:24:21 +0000
-Message-ID: <326607.r2175762335@nixpkgs.nixlore.dev>
-In-Reply-To: <326607@nixpkgs.nixlore.dev>
-References: <326607@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: haskellPackages.llvm-tf
+Date: Fri, 12 Jul 2024 21:32:54 +0000
+Message-ID: <326648.c2226382419@nixpkgs.nixlore.dev>
+In-Reply-To: <326648@nixpkgs.nixlore.dev>
+References: <326648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326607#pullrequestreview-2175762335
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326648#issuecomment-2226382419
+X-GitHub-Login: thielema
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Overall it's good. I suppose one could argue for my version since using setup.py directly is discouraged, but also avoiding the patch here is desirable.
 
-I'll have to build and test the wayland thing to ensure it doesn't break, but then I'll approve.
+On Fri, 12 Jul 2024, maralorn wrote:
+
+> The file is not automatically generated. Lines just get automatically added sometimes.
+
+aha, although confusing
+
+> We can just remove the line and run 
+> maintainers/scripts/haskell/regenerate-hackage-packages.sh
+
+yes, please

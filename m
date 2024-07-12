@@ -1,19 +1,27 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] garnet: used combined dotnet-sdk
-Date: Fri, 12 Jul 2024 00:39:49 +0000
-Message-ID: <326408.c2224219321@nixpkgs.nixlore.dev>
-In-Reply-To: <326408@nixpkgs.nixlore.dev>
-References: <326408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix array handling in rust hooks
+Date: Fri, 12 Jul 2024 00:41:51 +0000
+Message-ID: <326365.rc1674894760@nixpkgs.nixlore.dev>
+In-Reply-To: <326365.rc1674824532@nixpkgs.nixlore.dev>
+References: <326365@nixpkgs.nixlore.dev> <326365.rc1674824532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326408#issuecomment-2224219321
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326365#discussion_r1674894760
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 326408` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/build-support/rust/hooks/cargo-check-hook.sh b/pkgs/build-support/rust/hooks/cargo-check-hook.sh
+> @@ -28,14 +28,18 @@ cargoCheckHook() {
+> [...]
+> -              ${argstr} -- \
+> +              ${cargoCheckProfileFlag} \
+> +              ${cargoCheckNoDefaultFeaturesFlag} \
+> +              ${cargoCheckFeaturesFlag} \
+> +              --target @rustHostPlatformSpec@ \
+> +              --offline \
+> +              ${cargoTestFlags} \
+> +              ${cargoTestFlagsArray+"${cargoTestFlagsArray[@]}"} \
 
-  1 package built:
-
-- garnet
+it's fine then

@@ -1,33 +1,33 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] spotifyd: enable `withKeyring` by default
-Date: Fri, 12 Jul 2024 22:31:44 +0000
-Message-ID: <326670.patch.b0df3a330f78@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] spotifyd: only use dbus on linux
+Date: Fri, 12 Jul 2024 22:31:45 +0000
+Message-ID: <326670.patch.93a6079c14e8@nixpkgs.nixlore.dev>
 In-Reply-To: <326670@nixpkgs.nixlore.dev>
 References: <326670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326670/commits/b0df3a330f781f791d33318bc9773b4f29fd6152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326670/commits/93a6079c14e89275689a36865b2b910f214c438a
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a standard feature described in documentation and very useful in
-configuring spotify declaratively without leaking secrets
 ---
- pkgs/by-name/sp/spotifyd/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/sp/spotifyd/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/sp/spotifyd/package.nix b/pkgs/by-name/sp/spotifyd/package.nix
-index e1393e447d2a..83240137a064 100644
+index 83240137a064..54e2b4dc3a02 100644
 --- a/pkgs/by-name/sp/spotifyd/package.nix
 +++ b/pkgs/by-name/sp/spotifyd/package.nix
-@@ -15,7 +15,7 @@
-   withPortAudio ? stdenv.isDarwin,
-   portaudio,
-   withMpris ? stdenv.isLinux,
--  withKeyring ? false,
-+  withKeyring ? true,
-   dbus,
-   nix-update-script,
-   testers,
+@@ -43,7 +43,9 @@ rustPackages.rustPlatform.buildRustPackage rec {
+     ++ lib.optional withJack libjack2
+     ++ lib.optional withPulseAudio libpulseaudio
+     ++ lib.optional withPortAudio portaudio
+-    ++ lib.optional (withMpris || withKeyring) dbus;
++    # The `dbus_keying` feature works on other platforms, but only requires
++    # `dbus` on Linux
++    ++ lib.optional ((withMpris || withKeyring) && stdenv.isLinux) dbus;
+ 
+   buildNoDefaultFeatures = true;
+   buildFeatures =

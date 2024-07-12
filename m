@@ -1,17 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] separateDebugInfo: tell rustc not to strip
-Date: Fri, 12 Jul 2024 09:17:53 +0000
-Message-ID: <326346.r2174272024@nixpkgs.nixlore.dev>
-In-Reply-To: <326346@nixpkgs.nixlore.dev>
-References: <326346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.chromadb: fix by relaxing dependency
+Date: Fri, 12 Jul 2024 09:19:20 +0000
+Message-ID: <326501.rc1675571139@nixpkgs.nixlore.dev>
+In-Reply-To: <326501.rc1675565386@nixpkgs.nixlore.dev>
+References: <326501@nixpkgs.nixlore.dev> <326501.rc1675565386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326346#pullrequestreview-2174272024
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326501#discussion_r1675571139
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/langchain-chroma/default.nix b/pkgs/development/python-modules/langchain-chroma/default.nix
+> @@ -2,6 +2,7 @@
+>    lib,
+>    buildPythonPackage,
+>    fetchFromGitHub,
+> +  chroma-hnswlib,
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+This is not needed in the end.
+I have just removed it.

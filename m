@@ -1,53 +1,49 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] workflows/check-nix-format: Only ensure for already formatted files
-Date: Fri, 12 Jul 2024 00:22:14 +0000
-Message-ID: <326407.patch.8bbfb0bc8b79@nixpkgs.nixlore.dev>
-In-Reply-To: <326407@nixpkgs.nixlore.dev>
-References: <326407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] garnet: used combined dotnet-sdk
+Date: Fri, 12 Jul 2024 00:34:22 +0000
+Message-ID: <326408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326407/commits/8bbfb0bc8b793fac96dfaa1be93047765d5f12b3
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326408
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This prevents situations where contributors need to suddenly format a
-huge file even if they only changed a small part of it (e.g.
-all-packages.nix)
----
- .github/workflows/check-nix-format.yml | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+This allows the sdk dependencies to be removed from deps.nix, so the package will build on newer sdks.
 
-diff --git a/.github/workflows/check-nix-format.yml b/.github/workflows/check-nix-format.yml
-index 77fcc9381937..5395134de09f 100644
---- a/.github/workflows/check-nix-format.yml
-+++ b/.github/workflows/check-nix-format.yml
-@@ -56,12 +56,15 @@ jobs:
-             file=${entry[1]}
-             case $type in
-               A*)
-+                source=""
-                 dest=$file
-                 ;;
-               M*)
-+                source=$file
-                 dest=$file
-                 ;;
-               C*|R*)
-+                source=$file
-                 read -r -d '' dest
-                 ;;
-               *)
-@@ -69,7 +72,10 @@ jobs:
-                 continue
-             esac
- 
--            if ! nixfmt --check "$dest"; then
-+            # Ignore files that weren't already formatted
-+            if [[ -n "$source" ]] && ! nixfmt --check ${{ env.base }}/"$source" 2>/dev/null; then
-+              echo "Ignoring file $file because it's not formatted in the base commit"
-+            elif ! nixfmt --check "$dest"; then
-               unformattedFiles+=("$file")
-             fi
-           done < <(git diff -z --name-status ${{ env.baseRev }} -- '*.nix')
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326408
+base-commit: 7b1f65302ec40b8c8cdb5ab2ba76fdb1eda2c622

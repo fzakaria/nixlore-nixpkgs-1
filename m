@@ -1,35 +1,23 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib: add `filterMap`
-Date: Thu, 11 Jul 2024 14:00:11 +0000
-Message-ID: <323549.rc1674070079@nixpkgs.nixlore.dev>
-In-Reply-To: <323549.rc1674056956@nixpkgs.nixlore.dev>
-References: <323549@nixpkgs.nixlore.dev> <323549.rc1674056956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [Backport release-24.05] keycloak: 24.0.5 -> 25.0.6
+Date: Fri, 12 Jul 2024 00:22:55 +0000
+Message-ID: <323480.rc1674865984@nixpkgs.nixlore.dev>
+In-Reply-To: <323480.rc1671004886@nixpkgs.nixlore.dev>
+References: <323480@nixpkgs.nixlore.dev> <323480.rc1671004886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323549#discussion_r1674070079
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323480#discussion_r1674865984
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/lists.nix b/lib/lists.nix
-> @@ -403,6 +403,49 @@ rec {
-> [...]
-> +        http.port = 80;
-> +      }
-> +    ]
-> +    => [ 53 ]
-> +    ```
-> +
-> +    :::
-> +  */
+> diff --git a/pkgs/servers/keycloak/default.nix b/pkgs/servers/keycloak/default.nix
+> @@ -7,7 +7,7 @@
+>  , callPackage
+>  , confFile ? null
+>  , plugins ? [ ]
+> -, extraFeatures ? [ ]
+> +, extraFeatures ? [ "hostname:v1" ]
 
-Yeah actually we should probably have a more accessible introduction to strictness and then keep it brief here while referring to that section for what it means. That also leaves more space to be more accurate.
-
-```markdown
-  # Strictness
-  
-  Your function `f` is usually [strict](...#strict-simple-function), because otherwise `map f2` or `const []` would have been sufficient.
-  When `f` is strict, `filterAttrs f a` is [strict](...#strictness-property) in all items of `a`, to the depth required by `f`.
-
-```
+Doesn't work either.

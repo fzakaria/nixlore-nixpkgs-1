@@ -1,54 +1,51 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.python-lsp-server: avoid qt dependencies
-Date: Fri, 12 Jul 2024 14:15:32 +0000
-Message-ID: <326561.patch.1112448a1a27@nixpkgs.nixlore.dev>
-In-Reply-To: <326561@nixpkgs.nixlore.dev>
-References: <326561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.aioairzone-cloud: 0.5.3 -> 0.5.4
+Date: Fri, 12 Jul 2024 14:15:34 +0000
+Message-ID: <326562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326561/commits/1112448a1a2760ceae3db290221da7eb299c33fa
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326562
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This not only reduces dependencies by ~300 but also fixes the build
-for systems that use enviroment.noXlibs
----
- .../python-modules/python-lsp-server/default.nix         | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+Diff: https://github.com/Noltari/aioairzone-cloud/compare/refs/tags/0.5.3...0.5.4
 
-diff --git a/pkgs/development/python-modules/python-lsp-server/default.nix b/pkgs/development/python-modules/python-lsp-server/default.nix
-index f2df743ee1c4..daa39455f8ab 100644
---- a/pkgs/development/python-modules/python-lsp-server/default.nix
-+++ b/pkgs/development/python-modules/python-lsp-server/default.nix
-@@ -18,7 +18,6 @@
-   pydocstyle,
-   pyflakes,
-   pylint,
--  pyqt5,
-   pytestCheckHook,
-   python-lsp-jsonrpc,
-   pythonOlder,
-@@ -111,9 +110,7 @@ buildPythonPackage rec {
-       pandas
-       pytestCheckHook
-     ]
--    ++ passthru.optional-dependencies.all
--    # pyqt5 is broken on aarch64-darwin
--    ++ lib.optionals (!stdenv.isDarwin || !stdenv.isAarch64) [ pyqt5 ];
-+    ++ passthru.optional-dependencies.all;
- 
-   disabledTests =
-     [
-@@ -123,9 +120,7 @@ buildPythonPackage rec {
-       "test_numpy_completions"
-       "test_workspace_loads_pycodestyle_config"
-       "test_autoimport_code_actions_and_completions_for_notebook_document"
--    ]
--    ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
--      # pyqt5 is broken on aarch64-darwin
-+      # avoid dependencies on many Qt things just to run one singular test
-       "test_pyqt_completion"
-     ];
- 
+Changelog: https://github.com/Noltari/aioairzone-cloud/releases/tag/0.5.4
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326562
+base-commit: 61ff097de51a0ae527fb05d376461df131104951

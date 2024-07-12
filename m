@@ -1,15 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ossia-score: 3.2.3-3 -> 3.2.4
-Date: Fri, 12 Jul 2024 16:42:40 +0000
-Message-ID: <325819.c2225946628@nixpkgs.nixlore.dev>
-In-Reply-To: <325819@nixpkgs.nixlore.dev>
-References: <325819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binaryen: 117 -> 118
+Date: Fri, 12 Jul 2024 17:57:10 +0000
+Message-ID: <326024.c2226105496@nixpkgs.nixlore.dev>
+In-Reply-To: <326024@nixpkgs.nixlore.dev>
+References: <326024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325819#issuecomment-2225946628
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326024#issuecomment-2226105496
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jcelerier I think you still need to squash all your commits in a single one
+@NixOS/nixpkgs-merge-bot merge

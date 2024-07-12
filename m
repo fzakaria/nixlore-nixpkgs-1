@@ -1,23 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dendropy: 4.5.1 -> 5.0.2
-Date: Fri, 12 Jul 2024 19:11:19 +0000
-Message-ID: <326199.c2226209517@nixpkgs.nixlore.dev>
-In-Reply-To: <326199@nixpkgs.nixlore.dev>
-References: <326199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixelorama: copy icon during install phase
+Date: Fri, 12 Jul 2024 19:12:45 +0000
+Message-ID: <326543.merged.1720811565@nixpkgs.nixlore.dev>
+In-Reply-To: <326543@nixpkgs.nixlore.dev>
+References: <326543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326199#issuecomment-2226209517
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326543
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 326199` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- paup
-- python311Packages.dendropy
-- python311Packages.dendropy.dist
-- python312Packages.dendropy
-- python312Packages.dendropy.dist
+Merged into master as 4120b62c5966972f3c1c2defc5605090fa310068.

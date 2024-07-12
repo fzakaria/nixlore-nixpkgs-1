@@ -1,43 +1,62 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.tencentcloud-sdk-python: 3.0.1187 -> 3.0.1188
-Date: Fri, 12 Jul 2024 13:45:03 +0000
-Message-ID: <326555.patch.79ea09869e0f@nixpkgs.nixlore.dev>
-In-Reply-To: <326555@nixpkgs.nixlore.dev>
-References: <326555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.jaxtyping: 0.2.31 -> 0.2.33
+Date: Fri, 12 Jul 2024 13:48:30 +0000
+Message-ID: <326520.c2225629089@nixpkgs.nixlore.dev>
+In-Reply-To: <326520@nixpkgs.nixlore.dev>
+References: <326520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326555/commits/79ea09869e0f10567f9cc5cee8d26ffd3cc01d8b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326520#issuecomment-2225629089
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/refs/tags/3.0.1187...3.0.1188
+Result of `nixpkgs-review pr 326520` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.0.1188/CHANGELOG.md
----
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  4 packages marked as broken and skipped:
 
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index 86046153ed19..3cbf190a22ec 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "tencentcloud-sdk-python";
--  version = "3.0.1187";
-+  version = "3.0.1188";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-L0HiPTOLZt48IZLJrh1sbtGmcMk10EoNCerbeiXyeok=";
-+    hash = "sha256-crpn9OLOqS1EAFaz1ZUNpc7CYyxDG3aA6/tubHHZm9g=";
-   };
- 
-   build-system = [ setuptools ];
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+
+  8 packages failed to build:
+
+- python311Packages.ax
+- python311Packages.ax.dist
+- python311Packages.equinox
+- python311Packages.equinox.dist
+- python312Packages.ax
+- python312Packages.ax.dist
+- python312Packages.equinox
+- python312Packages.equinox.dist
+
+  26 packages built:
+
+- python311Packages.botorch
+- python311Packages.botorch.dist
+- python311Packages.gpytorch
+- python311Packages.gpytorch.dist
+- python311Packages.jaxtyping
+- python311Packages.jaxtyping.dist
+- python311Packages.linear-operator
+- python311Packages.linear-operator.dist
+- python311Packages.optuna
+- python311Packages.optuna.dist
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python311Packages.pyannote-pipeline
+- python311Packages.pyannote-pipeline.dist
+- python312Packages.botorch
+- python312Packages.botorch.dist
+- python312Packages.gpytorch
+- python312Packages.gpytorch.dist
+- python312Packages.jaxtyping
+- python312Packages.jaxtyping.dist
+- python312Packages.linear-operator
+- python312Packages.linear-operator.dist
+- python312Packages.optuna
+- python312Packages.optuna.dist
+- python312Packages.pyannote-pipeline
+- python312Packages.pyannote-pipeline.dist

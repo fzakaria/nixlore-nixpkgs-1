@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bundler: 2.5.11 -> 2.5.15, ruby.rubygems: 3.5.11 -> 3.5.15
-Date: Fri, 12 Jul 2024 16:58:48 +0000
-Message-ID: <321040.c2225970040@nixpkgs.nixlore.dev>
-In-Reply-To: <321040@nixpkgs.nixlore.dev>
-References: <321040@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: swift-5.8
+Date: Fri, 12 Jul 2024 17:07:42 +0000
+Message-ID: <320900.c2225985166@nixpkgs.nixlore.dev>
+In-Reply-To: <320900@nixpkgs.nixlore.dev>
+References: <320900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321040#issuecomment-2225970040
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320900#issuecomment-2225985166
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Do you have more exact steps?  For example, this (in an empty dir) seems to work for me:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4237
+`nix shell ~/.cache/nixpkgs-review/pr-326588/nixpkgs#swiftPackages.swift -c bash -c 'swift package init && swift build'`
+
+I can also run `swiftc Sources/*/*.swift` in the generated project.
+
+I only have access to the darwin community builder, so that's what I'm testing on.

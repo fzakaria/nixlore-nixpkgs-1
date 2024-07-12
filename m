@@ -1,114 +1,44 @@
-From: "isabel" <isabel@isabelroses.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] biome: 1.8.3 -> 1.9.0
-Date: Fri, 12 Jul 2024 19:30:58 +0000
-Message-ID: <326636.patch.46e0a36d23cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] gqlgenc: 0.24.0 -> 0.25.0
+Date: Fri, 12 Jul 2024 19:30:59 +0000
+Message-ID: <326636.patch.a44361824c8e@nixpkgs.nixlore.dev>
 In-Reply-To: <326636@nixpkgs.nixlore.dev>
 References: <326636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/46e0a36d23ccc6d6ff45cf9bad023fcc460f9f37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/a44361824c8e25fe123da1fb54a819899280f448
 X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bi/biome/package.nix | 57 +++++++++++++++++--------------
- 1 file changed, 32 insertions(+), 25 deletions(-)
+ pkgs/development/tools/gqlgenc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/bi/biome/package.nix b/pkgs/by-name/bi/biome/package.nix
-index aa8a2855882f..c37b4f6f66e5 100644
---- a/pkgs/by-name/bi/biome/package.nix
-+++ b/pkgs/by-name/bi/biome/package.nix
-@@ -1,46 +1,50 @@
--{ lib
--, rustPlatform
--, fetchFromGitHub
--, pkg-config
--, libgit2
--, rust-jemalloc-sys
--, zlib
--, stdenv
--, darwin
--, git
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  libgit2,
-+  rust-jemalloc-sys,
-+  zlib,
-+  stdenv,
-+  darwin,
-+  git,
- }:
--
- rustPlatform.buildRustPackage rec {
-   pname = "biome";
--  version = "1.8.3";
-+  version = "1.9.0";
+diff --git a/pkgs/development/tools/gqlgenc/default.nix b/pkgs/development/tools/gqlgenc/default.nix
+index ae8359101b2b..34a279ec108a 100644
+--- a/pkgs/development/tools/gqlgenc/default.nix
++++ b/pkgs/development/tools/gqlgenc/default.nix
+@@ -2,18 +2,18 @@
+ 
+ buildGoModule rec {
+   pname = "gqlgenc";
+-  version = "0.24.0";
++  version = "0.25.0";
  
    src = fetchFromGitHub {
-     owner = "biomejs";
-     repo = "biome";
-     rev = "cli/v${version}";
--    hash = "sha256-6/RYuaR4HBXLI7eKysyRcSOxONFlChpQuhzWHAlx2CM=";
-+    hash = "sha256-AVw7yhC/f5JkFw2sQZ5YgzeXXjoJ8BfGgsS5sRVV/wE=";
+     owner = "yamashou";
+     repo = "gqlgenc";
+     rev = "v${version}";
+-    sha256 = "sha256-tKEHqo7drOwHIRCgKEXbELi0u9uRpXSwB9R1fPhv/PE=";
++    sha256 = "sha256-4d2IFJIoIX0IlS/v/EJkn1cK8hJl9808PE8ZnwqYzu8=";
    };
  
--  cargoHash = "sha256-ytGbiDamxkTCPjNTBMsW1YjK+qMZfktGG5mVUVdKV5I=";
-+  cargoHash = "sha256-Vz6GCDGdC2IUtBK5X/t/Q5LODFUSlUxPBTCIjgdw3XU=";
+   excludedPackages = [ "example" ];
  
-   nativeBuildInputs = [
-     pkg-config
-   ];
+-  vendorHash = "sha256-lQ2KQF+55qvscnYfm1jLK/4DdwFBaRZmv9oa/BUSoXI=";
++  vendorHash = "sha256-GcqLW/Ooy2h5spYA94/HmaG0yYiqA4g5DyKlg9EORCQ=";
  
--  buildInputs = [
--    libgit2
--    rust-jemalloc-sys
--    zlib
--  ] ++ lib.optionals stdenv.isDarwin [
--    darwin.apple_sdk.frameworks.Security
--  ];
-+  buildInputs =
-+    [
-+      libgit2
-+      rust-jemalloc-sys
-+      zlib
-+    ]
-+    ++ lib.optionals stdenv.isDarwin [
-+      darwin.apple_sdk.frameworks.Security
-+    ];
- 
-   nativeCheckInputs = [
-     git
-   ];
- 
-   cargoBuildFlags = [ "-p=biome_cli" ];
--  cargoTestFlags = cargoBuildFlags ++
-+  cargoTestFlags =
-+    cargoBuildFlags
-+    ++
-     # skip a broken test from v1.7.3 release
-     # this will be removed on the next version
-     [ "-- --skip=diagnostics::test::termination_diagnostic_size" ];
-@@ -58,12 +62,15 @@ rustPlatform.buildRustPackage rec {
-     unset BIOME_VERSION
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Toolchain of the web";
-     homepage = "https://biomejs.dev/";
-     changelog = "https://github.com/biomejs/biome/blob/${src.rev}/CHANGELOG.md";
--    license = licenses.mit;
--    maintainers = with maintainers; [ figsoda ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      figsoda
-+      isabelroses
-+    ];
-     mainProgram = "biome";
-   };
- }
+   meta = with lib; {
+     description = "Go tool for building GraphQL client with gqlgen";

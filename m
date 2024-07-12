@@ -1,15 +1,18 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gamescope 3.14.23 broken
-Date: Fri, 12 Jul 2024 17:40:01 +0000
-Message-ID: <326591.c2226062372@nixpkgs.nixlore.dev>
-In-Reply-To: <326591@nixpkgs.nixlore.dev>
-References: <326591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] k3s: use nixosTests.k3s as source reference for tests + minimal refactor
+Date: Fri, 12 Jul 2024 17:41:49 +0000
+Message-ID: <326575.c2226070854@nixpkgs.nixlore.dev>
+In-Reply-To: <326575@nixpkgs.nixlore.dev>
+References: <326575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326591#issuecomment-2226062372
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326575#issuecomment-2226070854
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The binary is there in our gamescope package, though?
+```
+Exception: command `crictl img | grep 'test\.local/pause'` failed (exit code 1)
+```
+Looks like this pr breaks the passthru tests.

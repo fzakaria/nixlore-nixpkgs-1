@@ -1,15 +1,23 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "JerrySM64" <JerrySM64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.jupysql: init at 0.10.11
-Date: Fri, 12 Jul 2024 00:18:10 +0000
-Message-ID: <325279.merged.1720743490@nixpkgs.nixlore.dev>
-In-Reply-To: <325279@nixpkgs.nixlore.dev>
-References: <325279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installation-cd-base: add git & rsync
+Date: Fri, 12 Jul 2024 00:20:22 +0000
+Message-ID: <325511.rc1674862283@nixpkgs.nixlore.dev>
+In-Reply-To: <325511.rc1674787022@nixpkgs.nixlore.dev>
+References: <325511@nixpkgs.nixlore.dev> <325511.rc1674787022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325279
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325511#discussion_r1674862283
+X-GitHub-Login: JerrySM64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4909c78bef720a7e97c0196a3dc964bf02c3ae83.
+> diff --git a/nixos/modules/installer/cd-dvd/installation-cd-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-base.nix
+> @@ -46,5 +46,12 @@ with lib;
+>      done
+>    '';
+>  
+> +  environment.defaultPackages = with pkgs; [
+> +    # Include some version control tools.
+
+Will do that later.

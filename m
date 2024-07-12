@@ -1,24 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_lib2geom:_1.3_=E2=86=92_1.4?=
-Date: Fri, 12 Jul 2024 22:28:36 +0000
-Message-ID: <326652.c2226440037@nixpkgs.nixlore.dev>
-In-Reply-To: <326652@nixpkgs.nixlore.dev>
-References: <326652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] r2modman: 3.1.48 -> 3.1.49
+Date: Fri, 12 Jul 2024 22:28:46 +0000
+Message-ID: <326605.c2226440159@nixpkgs.nixlore.dev>
+In-Reply-To: <326605@nixpkgs.nixlore.dev>
+References: <326605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326652#issuecomment-2226440037
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326605#issuecomment-2226440159
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like Inkscape 1.3 is not compatible with this:
+> @gepbird Please follow the commit convention, the commit should be: `r2modman: 3.1.48 -> 3.1.49`. Otherwise looks good.
 
-```
-/build/inkscape-1.3.2_2023-11-25_091e20ef0f/src/live_effects/lpe-tiling.cpp:451:137: error: no match for 'operator*' (operand types are 'Geom::Affine' and 'Geom::Point')
-  451 |                     finalit *=  gapp.inverse() *  Geom::Translate(spcenter).inverse() * originatrans.withoutTranslation().inverse() * r * translate * Geom::Translate(spcenter) ;
-      |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~~~~~
-      |                                                                                                                                     |     |
-      |                                                                                                                                     |     Geom::Point
-      |                                                                                                                                     Geom::Affine
-```
+Oops, I have no idea how I messed that up, thanks for spotting it!

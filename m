@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3.11-k5test-0.10.4
-Date: Wed, 10 Jul 2024 11:32:17 +0000
-Message-ID: <314569.closed.1720611137@nixpkgs.nixlore.dev>
-In-Reply-To: <314569@nixpkgs.nixlore.dev>
-References: <314569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/restic: add option maxCpuCores to limit cpu-usage per backup-job
+Date: Fri, 12 Jul 2024 16:38:27 +0000
+Message-ID: <314668.c2225940892@nixpkgs.nixlore.dev>
+In-Reply-To: <314668@nixpkgs.nixlore.dev>
+References: <314668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314569
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314668#issuecomment-2225940892
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@dotlambda ping?

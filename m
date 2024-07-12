@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skia: init at 124-unstable-2024-05-22
-Date: Fri, 12 Jul 2024 06:30:43 +0000
-Message-ID: <325871.merged.1720765843@nixpkgs.nixlore.dev>
-In-Reply-To: <325871@nixpkgs.nixlore.dev>
-References: <325871@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: picard
+Date: Fri, 12 Jul 2024 06:32:41 +0000
+Message-ID: <325946.c2224887723@nixpkgs.nixlore.dev>
+In-Reply-To: <325946@nixpkgs.nixlore.dev>
+References: <325946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325871
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325946#issuecomment-2224887723
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bef536b0bf780704c4e91e83cca20fb7fb00bea8.
+Hey, `picard` was "fixed" by switching to Python 3.11 at https://github.com/NixOS/nixpkgs/commit/ed05b6c9aab0819e514a4b0d71ccd2f8e9015177 . Hopefully I'll remember to switch back to Python 3.12 when the picard's maintainers will publish a new release and https://github.com/NixOS/nixpkgs/pull/325893 will be merged to `master` by then.

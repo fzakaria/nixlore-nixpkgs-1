@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simdutf: 5.2.8 -> 5.3.0
-Date: Fri, 12 Jul 2024 04:48:42 +0000
-Message-ID: <326456.patch.de635cbcf19d@nixpkgs.nixlore.dev>
-In-Reply-To: <326456@nixpkgs.nixlore.dev>
-References: <326456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] darwin.apple_sdk_12_3: init at 12.3
+Date: Fri, 12 Jul 2024 04:49:14 +0000
+Message-ID: <326406.r2173867303@nixpkgs.nixlore.dev>
+In-Reply-To: <326406@nixpkgs.nixlore.dev>
+References: <326406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326456/commits/de635cbcf19d04d669c34646999cfb6fc0c4500d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326406#pullrequestreview-2173867303
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/simdutf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/si/simdutf/package.nix b/pkgs/by-name/si/simdutf/package.nix
-index 82d2baf04a21..c4d67116fed9 100644
---- a/pkgs/by-name/si/simdutf/package.nix
-+++ b/pkgs/by-name/si/simdutf/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "simdutf";
--  version = "5.2.8";
-+  version = "5.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "simdutf";
-     repo = "simdutf";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-EFyKefq03fpkrKQoSgfvWAjMwwB5UubQouZZU9Obn3k=";
-+    hash = "sha256-SSAErbGE1OThqnef4IzAvsZfLFfM3GhCWmJTWdvjabU=";
-   };
- 
-   # Fix build on darwin
+ok -- i am not going to review frameworks/default.nix since it is copy / paste. everything else LGTM
+
+Reviewed-by: paparodeo <paparodeo@users.noreply.github.com>

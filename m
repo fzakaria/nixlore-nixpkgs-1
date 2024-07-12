@@ -1,15 +1,24 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: docs (aarch64-darwin, sandbox issue)
-Date: Fri, 12 Jul 2024 20:27:24 +0000
-Message-ID: <326380.reopened.1720816044@nixpkgs.nixlore.dev>
-In-Reply-To: <326380@nixpkgs.nixlore.dev>
-References: <326380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.faraday-agent-parameters-types: 1.6.0 -> 1.7.0
+Date: Fri, 12 Jul 2024 20:29:50 +0000
+Message-ID: <326496.c2226309750@nixpkgs.nixlore.dev>
+In-Reply-To: <326496@nixpkgs.nixlore.dev>
+References: <326496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326380
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326496#issuecomment-2226309750
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Result of `nixpkgs-review pr 326496` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- faraday-agent-dispatcher
+- faraday-agent-dispatcher.dist
+- python311Packages.faraday-agent-parameters-types
+- python311Packages.faraday-agent-parameters-types.dist
+- python312Packages.faraday-agent-parameters-types
+- python312Packages.faraday-agent-parameters-types.dist

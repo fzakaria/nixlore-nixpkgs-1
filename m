@@ -1,27 +1,38 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdal: 2.7.1 -> 2.7.2
-Date: Fri, 12 Jul 2024 11:19:55 +0000
-Message-ID: <323327.c2225361342@nixpkgs.nixlore.dev>
-In-Reply-To: <323327@nixpkgs.nixlore.dev>
-References: <323327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tokyonight-gtk-theme: unstable-2023-05-31 -> 0-unstable-2024-06-27
+Date: Fri, 12 Jul 2024 11:34:36 +0000
+Message-ID: <323506.c2225381219@nixpkgs.nixlore.dev>
+In-Reply-To: <323506@nixpkgs.nixlore.dev>
+References: <323506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323327#issuecomment-2225361342
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323506#issuecomment-2225381219
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 323327` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> It looks like this PR also ignored the "storm" variant? At least the theme is now broken on my flake, using the package `themechange` for gtk it also revealed this exact issue.
 
-  2 packages failed to build:
+It was not a color variant. By the last version, the source project changed by introducing a script to generate other different tweaks. Look the helper:
+```
+-d, --dest DIR          Specify destination directory (Default: ~/.themes)
+-n, --name NAME         Specify theme name (Default: Tokyonight)
+-t, --theme VARIANT...  Specify theme color variant(s) [default|purple|pink|red|orange|yellow|green|teal|grey|all] (Default: blue)
+-c, --color VARIANT...  Specify color variant(s) [light|dark] (Default: All variants)
+-s, --size VARIANT...   Specify size variant [standard|compact] (Default: standard variant)
 
-- cloudcompare
-- qgis-ltr
+-l, --libadwaita        Link installed gtk-4.0 theme to config folder for all libadwaita app use this theme
 
-  4 packages built:
+-r, --remove,
+-u, --uninstall         Uninstall/Remove installed themes or links
 
-- entwine
-- grass
-- pdal
-- qgis
+--tweaks                Specify versions for tweaks
+                        1. [moon|storm]        Moon|Storm| ColorSchemes version
+                        2. black               Blackness color version
+                        3. float               Floating gnome-shell panel style
+                        4. outline             Windows with 2px outline style
+
+-h, --help              Show help
+```
+`storm` must be retrieved by tweaks. If you agree, we can introduce a new variable in the .nix file and consider also tweaks, themes and size.

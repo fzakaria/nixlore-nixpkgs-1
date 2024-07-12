@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "klein-davis" <klein-davis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.manhole: 1.8.0 -> 1.8.1
-Date: Fri, 12 Jul 2024 00:48:58 +0000
-Message-ID: <326410.patch.2a5de4b0eedb@nixpkgs.nixlore.dev>
-In-Reply-To: <326410@nixpkgs.nixlore.dev>
-References: <326410@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rocm-llvm-compiler-rt-6.0.2
+Date: Fri, 12 Jul 2024 00:49:48 +0000
+Message-ID: <326394.c2224226819@nixpkgs.nixlore.dev>
+In-Reply-To: <326394@nixpkgs.nixlore.dev>
+References: <326394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326410/commits/2a5de4b0eedba3f52332360e292e10b0b48183da
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326394#issuecomment-2224226819
+X-GitHub-Login: klein-davis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/manhole/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/manhole/default.nix b/pkgs/development/python-modules/manhole/default.nix
-index 8dab6aa75520..7f26b648d9cf 100644
---- a/pkgs/development/python-modules/manhole/default.nix
-+++ b/pkgs/development/python-modules/manhole/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage rec {
-   pname = "manhole";
--  version = "1.8.0";
-+  version = "1.8.1";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "bada20a25b547b395d472e2e08928f0437df26bbdbda4797c55863198e29a21f";
-+    sha256 = "sha256-Nmj9r4OzPJQ9tOdQ4MVU4xwg9jM4SWiV3U1kEGgNnEs=";
-   };
- 
-   # test_help expects architecture-dependent Linux signal numbers.
+I have the same problem. I ran ```nix flake update``` at about 4:00 PM CST to update my flake.lock to the latest nixos unstable and after running ```sudo nixos-rebuild switch --flake .#laptop``` I got the same error that led me here. What fixed it for me was to remove ```pkgs.rocm-opencl-icd``` from my configuration.nix, so that appears to be the culprit.

@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lavanda-gtk-theme: init at 2023-10-22
-Date: Tue, 09 Jul 2024 03:42:24 +0000
-Message-ID: <305673.merged.1720496544@nixpkgs.nixlore.dev>
-In-Reply-To: <305673@nixpkgs.nixlore.dev>
-References: <305673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] aflplusplus: 4.10c -> 4.20c
+Date: Fri, 12 Jul 2024 20:32:58 +0000
+Message-ID: <305773.c2226313646@nixpkgs.nixlore.dev>
+In-Reply-To: <305773@nixpkgs.nixlore.dev>
+References: <305773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305673
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305773#issuecomment-2226313646
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4020e50b53eea316983ad9b862a523ef9b009be.
+I thought it was all good,  but tests are still failling sadly :<

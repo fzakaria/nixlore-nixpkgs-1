@@ -1,40 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] python312Packages.checkdmarc: 4.8.4 -> 5.5.0
-Date: Fri, 12 Jul 2024 19:30:38 +0000
-Message-ID: <326636.patch.77f3bb6a7fe7@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] aldente: 1.27.3 -> 1.28.2
+Date: Fri, 12 Jul 2024 19:30:39 +0000
+Message-ID: <326636.patch.3f98c37ce058@nixpkgs.nixlore.dev>
 In-Reply-To: <326636@nixpkgs.nixlore.dev>
 References: <326636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/77f3bb6a7fe7764bb63c8936bb1f7ce3f802435d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/3f98c37ce058e40b1d06921256e5b9408acd2210
 X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/checkdmarc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/al/aldente/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/checkdmarc/default.nix b/pkgs/development/python-modules/checkdmarc/default.nix
-index 4a17afb2f1b3..7a1e122b737d 100644
---- a/pkgs/development/python-modules/checkdmarc/default.nix
-+++ b/pkgs/development/python-modules/checkdmarc/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/by-name/al/aldente/package.nix b/pkgs/by-name/al/aldente/package.nix
+index 9759dba06ebd..73d4ae9614e8 100644
+--- a/pkgs/by-name/al/aldente/package.nix
++++ b/pkgs/by-name/al/aldente/package.nix
+@@ -8,11 +8,11 @@
  
- buildPythonPackage rec {
-   pname = "checkdmarc";
--  version = "4.8.4";
-+  version = "5.5.0";
-   format = "pyproject";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "aldente";
+-  version = "1.27.3";
++  version = "1.28.2";
  
-   disabled = pythonOlder "3.7";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "domainaware";
-     repo = "checkdmarc";
-     rev = "refs/tags/${version}";
--    hash = "sha256-NNB5dYQzzdNapjP4mtpCW08BzfZ+FFRESUtpxCOzrdk=";
-+    hash = "sha256-skQqLWBEmfyiW2DsRRbj3Lfj52QZca0zKenFC7LltjM=";
+   src = fetchurl {
+     url = "https://github.com/davidwernhart/aldente-charge-limiter/releases/download/${finalAttrs.version}/AlDente.dmg";
+-    hash = "sha256-G6Kpfy1LE1VG/nTks4KU6doTKZeJT6gk6JtKmUEy6FI=";
++    hash = "sha256-CgBH5PRlq6USfdE8ubHKAYNq1YzUmfIN7wAS4HfJvZU=";
    };
  
-   nativeBuildInputs = [ hatchling ];
+   dontBuild = true;
+@@ -39,7 +39,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     homepage = "https://apphousekitchen.com";
+     changelog = "https://github.com/davidwernhart/aldente-charge-limiter/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.unfree;
+-    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     maintainers = with lib.maintainers; [ stepbrobd ];
+     platforms = [
+       "aarch64-darwin"

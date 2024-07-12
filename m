@@ -1,55 +1,42 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] openrefine: stop overwriting maven
-Date: Fri, 12 Jul 2024 14:21:26 +0000
-Message-ID: <326566.patch.ba20a2a1ff6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] protege: stop overwriting maven
+Date: Fri, 12 Jul 2024 14:21:27 +0000
+Message-ID: <326566.patch.3901bffc5351@nixpkgs.nixlore.dev>
 In-Reply-To: <326566@nixpkgs.nixlore.dev>
 References: <326566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326566/commits/ba20a2a1ff6a8998d8941b27c665001778906099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326566/commits/3901bffc5351b0bb14bae8ee32b9ce030f9f61dc
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/misc/openrefine/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/by-name/pr/protege/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/science/misc/openrefine/default.nix b/pkgs/applications/science/misc/openrefine/default.nix
-index 4f928e727da1..60809a420b39 100644
---- a/pkgs/applications/science/misc/openrefine/default.nix
-+++ b/pkgs/applications/science/misc/openrefine/default.nix
-@@ -7,14 +7,9 @@
- , jq
- , makeWrapper
+diff --git a/pkgs/by-name/pr/protege/package.nix b/pkgs/by-name/pr/protege/package.nix
+index f6d22a08e2f5..efb34e4def48 100644
+--- a/pkgs/by-name/pr/protege/package.nix
++++ b/pkgs/by-name/pr/protege/package.nix
+@@ -8,10 +8,7 @@
  , maven
--, writeText
  }:
  
- let
--  maven' = maven.override {
--    inherit jdk;
--  };
--
-   version = "3.8.1";
-   src = fetchFromGitHub {
-     owner = "openrefine";
-@@ -47,7 +42,7 @@ let
-     '';
+-let
+-  mvn = maven.override { jdk = jdk11; };
+-in
+-mvn.buildMavenPackage rec {
++maven.buildMavenPackage rec {
+   pname = "protege";
+   version = "5.6.4";
+ 
+@@ -22,6 +19,7 @@ mvn.buildMavenPackage rec {
+     hash = "sha256-Q3MHa7nCeF31n7JPltcemFBc/sJwGA9Ev0ymjQhY/U0=";
    };
  
--in maven'.buildMavenPackage {
-+in maven.buildMavenPackage {
-   inherit src version;
++  mvnJdk = jdk11;
+   mvnHash = "sha256-kemP2gDv1CYuaoK0fwzBxdLTusarPasf2jCDQj/HPYE=";
  
-   pname = "openrefine";
-@@ -55,6 +50,8 @@ in maven'.buildMavenPackage {
-   postPatch = ''
-     cp -r ${npmPkg} main/webapp/modules/core/3rdparty
-   '';
-+
-+  mvnJdk = jdk;
-   mvnParameters = "-pl !packaging";
-   mvnHash = "sha256-FD4g0Mshz39N1h8MDAk907PhF5TguWTZ7AXKECHuhzQ=";
- 
+   patches = [

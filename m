@@ -1,39 +1,33 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] home-assistant: support ista_ecotrend component
-Date: Fri, 12 Jul 2024 11:11:47 +0000
-Message-ID: <326492.rc1675697693@nixpkgs.nixlore.dev>
-In-Reply-To: <326492.patch.5c1ee085cd75@nixpkgs.nixlore.dev>
-References: <326492@nixpkgs.nixlore.dev> <326492.patch.5c1ee085cd75@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jul 2024 11:12:50 +0000
+Message-ID: <326492.rc1675698670@nixpkgs.nixlore.dev>
+In-Reply-To: <326492.r2174477569@nixpkgs.nixlore.dev>
+References: <326492@nixpkgs.nixlore.dev> <326492.r2174477569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326492#discussion_r1675697693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326492#discussion_r1675698670
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyecotrend-ista/default.nix b/pkgs/development/python-modules/pyecotrend-ista/default.nix
-> @@ -0,0 +1,57 @@
+> diff --git a/pkgs/development/python-modules/pytest-dataset/default.nix b/pkgs/development/python-modules/pytest-dataset/default.nix
+> @@ -0,0 +1,45 @@
 > [...]
+> +
 > +  dependencies = [
-> +    dataclasses-json
-> +    requests
+> +    pytest
+> +    pyjson
+> +    pyaml
 > +  ];
 > +
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +    pytest-cov
+> +  pythonImportsCheck = [ "pytest_dataset" ];
 
-We don't care about test coverage. Remove the dependency and patch it out
+```suggestion
+  ];
 
-```nix
-  src = {
-    ...
-  };
+  doCheck = false; # no tests
 
-  postPatch = ''
-    sed -i "/addopts =/d" pyproject.toml
-  '';
+  pythonImportsCheck = [ "pytest_dataset" ];
 ```
-
-https://github.com/Ludy87/pyecotrend-ista/blob/main/pyproject.toml#L24

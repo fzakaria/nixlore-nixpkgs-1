@@ -1,17 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/ipa: Enable sudo, authorized_keys, and netgroups integration
-Date: Wed, 10 Jul 2024 16:25:03 +0000
-Message-ID: <309612.c2220964165@nixpkgs.nixlore.dev>
-In-Reply-To: <309612@nixpkgs.nixlore.dev>
-References: <309612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Sdl mass rebuild
+Date: Fri, 12 Jul 2024 02:22:52 +0000
+Message-ID: <310017.c2224307476@nixpkgs.nixlore.dev>
+In-Reply-To: <310017@nixpkgs.nixlore.dev>
+References: <310017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309612#issuecomment-2220964165
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310017#issuecomment-2224307476
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> fyi it will be a few days before I can get back to this, but I'm going to have a go at adding tests.
-
-okay apparently it will be more than a few days.  I will do my best to get back to this eventually.
+Someone is playing with SDL2. Let's close this and restart from scratch - since SDL2_Image is more or less fine.

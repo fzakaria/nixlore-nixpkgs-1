@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.ansible-compat: 24.6.1 -> 24.7.0
-Date: Fri, 12 Jul 2024 10:29:09 +0000
-Message-ID: <326525.patch.43c4add75f4f@nixpkgs.nixlore.dev>
-In-Reply-To: <326525@nixpkgs.nixlore.dev>
-References: <326525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.get-activity: init at 2.0.1
+Date: Fri, 12 Jul 2024 10:30:37 +0000
+Message-ID: <326265.rc1675656817@nixpkgs.nixlore.dev>
+In-Reply-To: <326265.patch.68422079e1cb@nixpkgs.nixlore.dev>
+References: <326265@nixpkgs.nixlore.dev> <326265.patch.68422079e1cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326525/commits/43c4add75f4fde92bf98db8c589cca181f31cd10
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326265#discussion_r1675656817
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ansible-compat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/ocaml-modules/get-activity/default.nix b/pkgs/development/ocaml-modules/get-activity/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +
+> +buildDunePackage rec {
+> +  pname = "get-activity";
+> +  inherit (get-activity-lib) version src;
+> +
+> +  minimalOCamlVersion = "4.08";
+> +
+> +  propagatedBuildInputs = [
 
-diff --git a/pkgs/development/python-modules/ansible-compat/default.nix b/pkgs/development/python-modules/ansible-compat/default.nix
-index 493204c86738..e37247afee9e 100644
---- a/pkgs/development/python-modules/ansible-compat/default.nix
-+++ b/pkgs/development/python-modules/ansible-compat/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "ansible-compat";
--  version = "24.6.1";
-+  version = "24.7.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "ansible_compat";
-     inherit version;
--    hash = "sha256-+T1MNH2OGQPCkkSUQcCamH1wNm+crfmv5eMtyKAZPKw=";
-+    hash = "sha256-e8egwgpQWh62/5h3Bx/iAzATBCkIfaKY4lCZoU9w0C8=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+  buildInputs = [
+```

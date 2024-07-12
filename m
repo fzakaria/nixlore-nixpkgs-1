@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lubelogger: 1.3.1 -> 1.3.5 and switch license to MIT
-Date: Fri, 12 Jul 2024 20:41:30 +0000
-Message-ID: <326391.c2226324580@nixpkgs.nixlore.dev>
-In-Reply-To: <326391@nixpkgs.nixlore.dev>
-References: <326391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladybird: 0-unstable-2024-06-08 -> 0-unstable-2024-07-11
+Date: Fri, 12 Jul 2024 21:02:32 +0000
+Message-ID: <326493.merged.1720818152@nixpkgs.nixlore.dev>
+In-Reply-To: <326493@nixpkgs.nixlore.dev>
+References: <326493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326391#issuecomment-2226324580
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326493
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4241
+Merged into master as 61d453da804e3337a5cef79063228bcca13f429b.

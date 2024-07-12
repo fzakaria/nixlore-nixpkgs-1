@@ -1,57 +1,17 @@
-From: "Siddarth Kumar" <siddarthkay@gmail.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xcbeautify: 1.4.0 -> 2.4.1
-Date: Fri, 12 Jul 2024 18:14:15 +0000
-Message-ID: <326617.patch.03d18400251f@nixpkgs.nixlore.dev>
-In-Reply-To: <326617@nixpkgs.nixlore.dev>
-References: <326617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] k3s: use nixosTests.k3s as source reference for tests + minimal refactor
+Date: Fri, 12 Jul 2024 18:16:01 +0000
+Message-ID: <326575.c2226132749@nixpkgs.nixlore.dev>
+In-Reply-To: <326575@nixpkgs.nixlore.dev>
+References: <326575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326617/commits/03d18400251f981ec34f69e80f3206626cbec5b2
-X-GitHub-Login: siddarthkay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326575#issuecomment-2226132749
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xc/xcbeautify/package.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+> Actually I see this failure already on the PR to update maintainers to use the team, so maybe it was introduced by #275180 but that didn't trigger passthrough tests?
 
-diff --git a/pkgs/by-name/xc/xcbeautify/package.nix b/pkgs/by-name/xc/xcbeautify/package.nix
-index 5ad33771d358..fb0cea984670 100644
---- a/pkgs/by-name/xc/xcbeautify/package.nix
-+++ b/pkgs/by-name/xc/xcbeautify/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xcbeautify";
--  version = "1.4.0";
-+  version = "2.4.1";
- 
-   src = fetchurl {
-     url = "https://github.com/cpisciotta/xcbeautify/releases/download/${version}/xcbeautify-${version}-${stdenv.hostPlatform.darwinArch}-apple-macosx.zip";
-     hash = lib.getAttr stdenv.hostPlatform.darwinArch {
--      arm64 = "sha256-4b4mXT5IfNOS8iOrZASDhTrmOehG4mePcoiKxR+IdZk=";
--      x86_64 = "sha256-adEfAK7n3Q/Yd1deyJx7htX7hZaGDztEeBv4z2A0wzg=";
-+      arm64 = "sha256-EjBhpw9qsOEweXOepQVPNL/hCxj12Z5gyvv7neNEeMU=";
-+      x86_64 = "sha256-Zb54g0cMWB6ouzLPUd+VTCicp+bVb5aDKxNSB3eGaZU=";
-     };
-   };
- 
-@@ -30,12 +30,13 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Little beautifier tool for xcodebuild";
-     homepage = "https://github.com/cpisciotta/xcbeautify";
--    license = licenses.mit;
--    platforms = platforms.darwin;
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.darwin;
-     mainProgram = "xcbeautify";
--    maintainers = with maintainers; [ siddarthkay ];
-+    maintainers = with lib.maintainers; [ siddarthkay ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-   };
- }
+There was a problem with that PR regarding tests, it did not add `auto-deploy` to K3s package tests, only to NixOS tests. This PR exactly solves that of having to add the reference to two places.

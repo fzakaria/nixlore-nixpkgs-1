@@ -1,28 +1,24 @@
-From: "jeaye" <jeaye@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't use sudo inside distrobox
-Date: Fri, 12 Jul 2024 01:50:26 +0000
-Message-ID: <325067.c2224271543@nixpkgs.nixlore.dev>
-In-Reply-To: <325067@nixpkgs.nixlore.dev>
-References: <325067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] koboldcpp: use python3, fix cuda linkage, patch out unused flags, streamline callPackage args
+Date: Fri, 12 Jul 2024 01:50:31 +0000
+Message-ID: <325540.rc1674985348@nixpkgs.nixlore.dev>
+In-Reply-To: <325540.rc1674911625@nixpkgs.nixlore.dev>
+References: <325540@nixpkgs.nixlore.dev> <325540.rc1674911625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325067#issuecomment-2224271543
-X-GitHub-Login: jeaye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325540#discussion_r1674985348
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see the same thing in an Ubuntu 24.04 container I made with distrobox some time ago, after upgrading NixOS to 24.05.
+> diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
+> @@ -28,38 +29,53 @@
+>  
+>    metalSupport ? stdenv.isDarwin && stdenv.isAarch64,
+>  
+> +  # You can find a full list here: https://arnon.dk/matching-sm-architectures-arch-and-gencode-for-various-nvidia-cards/
+> +  # For example if you're on an GTX 1080 that means you're using "Pascal" and you need to pass "6.0"
+> +  cudaCapabilities ? cudaPackages.cudaFlags.cudaCapabilities or [ ],
 
-```
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.36, NixOS, 24.05 (Uakari), 24.05.2472.c0d0be00d4ec`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.4`
- - channels(root): `"nixos-24.05"`
- - nixpkgs: `/home/jeaye/.nix-defexpr/channels/nixpkgs`
-```
-
-Any luck, @gaykitty?
+I'm a bit unsure of what I can do here. We can't grab the actual `arch` the host has, so this only really leaves us with the choice to grab the lowest one...

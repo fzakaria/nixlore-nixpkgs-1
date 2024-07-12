@@ -1,15 +1,26 @@
-From: "name-snrl" <name-snrl@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] nixos-rebuild: move $SSHOPTS declaration after fun definitions
-Date: Fri, 12 Jul 2024 19:32:46 +0000
-Message-ID: <326636.c2226236448@nixpkgs.nixlore.dev>
-In-Reply-To: <326636@nixpkgs.nixlore.dev>
-References: <326636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emscripten: 3.1.55 -> 3.1.64
+Date: Fri, 12 Jul 2024 19:33:53 +0000
+Message-ID: <326633.rc1676378996@nixpkgs.nixlore.dev>
+In-Reply-To: <326633.rc1676368626@nixpkgs.nixlore.dev>
+References: <326633@nixpkgs.nixlore.dev> <326633.rc1676368626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636#issuecomment-2226236448
-X-GitHub-Login: name-snrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326633#discussion_r1676378996
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If everything is okay, can we also backport this?
+> diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
+> @@ -327,7 +327,11 @@ let
+>            )
+>            ++ lib.optional (
+>              lib.versionAtLeast metadata.release_version "16" && lib.versionOlder metadata.release_version "18"
+> -          ) (metadata.getVersionFile "lld/add-table-base.patch");
+> +          ) (metadata.getVersionFile "lld/add-table-base.patch")
+> +          # backports from LLVM tip-of-tree to latest stable for emscripten
+> +          ++ lib.optional (
+> +            lib.versionAtLeast metadata.release_version "18"
+
+Sweet, that looks great.

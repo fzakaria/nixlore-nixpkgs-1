@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.microsoft-kiota-http: 1.3.1 -> 1.3.2
-Date: Fri, 12 Jul 2024 05:17:14 +0000
-Message-ID: <326467.patch.b72105c368b6@nixpkgs.nixlore.dev>
-In-Reply-To: <326467@nixpkgs.nixlore.dev>
-References: <326467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] darwin.apple_sdk_12_3: init at 12.3
+Date: Fri, 12 Jul 2024 05:17:52 +0000
+Message-ID: <326406.rc1675328967@nixpkgs.nixlore.dev>
+In-Reply-To: <326406.rc1675245526@nixpkgs.nixlore.dev>
+References: <326406@nixpkgs.nixlore.dev> <326406.rc1675245526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326467/commits/b72105c368b6da3bd8d53c59c3442e31b58e96e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326406#discussion_r1675328967
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/microsoft-kiota-http/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/darwin/apple-sdk-12.3/frameworks/default.nix b/pkgs/os-specific/darwin/apple-sdk-12.3/frameworks/default.nix
+> @@ -0,0 +1,143 @@
+> [...]
+> +            cp -r -t $out/lib/swift \
+> +              ${darwin-stubs}/usr/lib/swift/${name}.swiftmodule \
+> +              ${darwin-stubs}/usr/lib/swift/libswift${name}.tbd
+> +          fi
+> +
+> +          # Fix and check tbd re-export references
+> +          chmod u+w -R $out
+> +          find $out -name '*.tbd' -type f | while read tbd; do
 
-diff --git a/pkgs/development/python-modules/microsoft-kiota-http/default.nix b/pkgs/development/python-modules/microsoft-kiota-http/default.nix
-index 259893de0504..cfdb7161ea7b 100644
---- a/pkgs/development/python-modules/microsoft-kiota-http/default.nix
-+++ b/pkgs/development/python-modules/microsoft-kiota-http/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "microsoft-kiota-http";
--  version = "1.3.1";
-+  version = "1.3.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "microsoft";
-     repo = "kiota-http-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-I16WARk6YBr8KgE9MtHcA5VdsnLXBKcZOaqRL/eqwKE=";
-+    hash = "sha256-9Xf/M9d+lScCTWXakJ+BMeBbbRGshtzRzhOg5FGbC5o=";
-   };
- 
-   build-system = [ flit-core ];
+No, but I changed it to splint on newlines only.

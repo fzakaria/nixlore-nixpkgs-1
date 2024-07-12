@@ -1,40 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] python312Packages.sarif-tools: 2.0.0 -> 3.0.0
-Date: Fri, 12 Jul 2024 19:31:46 +0000
-Message-ID: <326636.patch.e1c1e9680ebe@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] nixos/profiles/minimal: drop noXLibs
+Date: Fri, 12 Jul 2024 19:31:47 +0000
+Message-ID: <326636.patch.e1fa6e7d407f@nixpkgs.nixlore.dev>
 In-Reply-To: <326636@nixpkgs.nixlore.dev>
 References: <326636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/e1c1e9680ebe1095034279faf8364d9266ad9194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/e1fa6e7d407f37c8c4b552429e6724b5f77a2250
 X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sarif-tools/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+noXLibs is an advanced option for advanced users which know how to recognize and debug build failures which might be caused by the added overlays.
 
-diff --git a/pkgs/development/python-modules/sarif-tools/default.nix b/pkgs/development/python-modules/sarif-tools/default.nix
-index 911e21198b8a..c499d021447d 100644
---- a/pkgs/development/python-modules/sarif-tools/default.nix
-+++ b/pkgs/development/python-modules/sarif-tools/default.nix
-@@ -15,14 +15,14 @@
+The minimal profile should be minimal but also save to use for many people and not cause build failures in packages it really shouldn't.
+---
+ nixos/modules/installer/cd-dvd/installation-cd-minimal.nix | 3 ---
+ nixos/modules/profiles/minimal.nix                         | 2 --
+ nixos/modules/virtualisation/lxc-instance-common.nix       | 1 -
+ 3 files changed, 6 deletions(-)
+
+diff --git a/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix b/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix
+index 1932f90d4c36..8f019d3d80ac 100644
+--- a/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix
++++ b/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix
+@@ -9,9 +9,6 @@
+     ./installation-cd-base.nix
+   ];
  
- buildPythonPackage rec {
-   pname = "sarif-tools";
--  version = "2.0.0";
-+  version = "3.0.0";
-   pyproject = true;
+-  # Causes a lot of uncached builds for a negligible decrease in size.
+-  environment.noXlibs = lib.mkOverride 500 false;
+-
+   documentation.man.enable = lib.mkOverride 500 true;
  
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "sarif-tools";
--    rev = "v${version}";
--    hash = "sha256-80amYGnf7xZdpxzTjBGwgg39YN/jJsEkTm0uAlVbH0w=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-MYwhewUTZ3Wl93p6bN3+bHqtXz+BAlAhte+JaetPQYU=";
-   };
+   # Although we don't really need HTML documentation in the minimal installer,
+diff --git a/nixos/modules/profiles/minimal.nix b/nixos/modules/profiles/minimal.nix
+index b76740f7cc58..e6aafccb8906 100644
+--- a/nixos/modules/profiles/minimal.nix
++++ b/nixos/modules/profiles/minimal.nix
+@@ -6,8 +6,6 @@
+ with lib;
  
-   disabled = pythonOlder "3.8";
+ {
+-  environment.noXlibs = mkDefault true;
+-
+   documentation.enable = mkDefault false;
+ 
+   documentation.doc.enable = mkDefault false;
+diff --git a/nixos/modules/virtualisation/lxc-instance-common.nix b/nixos/modules/virtualisation/lxc-instance-common.nix
+index 77285e529726..1a9ee7a2680b 100644
+--- a/nixos/modules/virtualisation/lxc-instance-common.nix
++++ b/nixos/modules/virtualisation/lxc-instance-common.nix
+@@ -27,7 +27,6 @@
+   services.openssh.startWhenNeeded = lib.mkDefault true;
+ 
+   # As this is intended as a standalone image, undo some of the minimal profile stuff
+-  environment.noXlibs = false;
+   documentation.enable = true;
+   documentation.nixos.enable = true;
+   services.logrotate.enable = true;

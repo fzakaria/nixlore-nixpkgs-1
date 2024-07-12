@@ -1,27 +1,28 @@
-From: "lavafroth" <lavafroth@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seagoat: init at 0.50.1
-Date: Fri, 12 Jul 2024 15:06:24 +0000
-Message-ID: <325545.rc1676076949@nixpkgs.nixlore.dev>
-In-Reply-To: <325545.rc1675662905@nixpkgs.nixlore.dev>
-References: <325545@nixpkgs.nixlore.dev> <325545.rc1675662905@nixpkgs.nixlore.dev>
+Subject: Re: Tribler Unstable ModuleNotFoundError: No module named 'PyQt5.sip'
+Date: Fri, 12 Jul 2024 15:08:29 +0000
+Message-ID: <325282.c2225793544@nixpkgs.nixlore.dev>
+In-Reply-To: <325282@nixpkgs.nixlore.dev>
+References: <325282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325545#discussion_r1676076949
-X-GitHub-Login: lavafroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325282#issuecomment-2225793544
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/seagoat/package.nix b/pkgs/by-name/se/seagoat/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +  ];
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    hash = "sha256-MnRUl6hDfl1NGcV2cXZO+WxVqWUD4TmhP+KkMEYVve8=";
-> +  };
-> +
-> +  stop-words = python3Packages.buildPythonApplication rec {
+> error: pony-0.7.17 not supported for interpreter python3.12
 
-I'm hesitant to package this since it's just a python wrapper around a bunch of stop words in multiple languages. Kinda like seclists.
+The right way to test is to clone master repo. And do:
+
+> nix build .#tribler
+
+Which is certainly building:
+
+![image](https://github.com/user-attachments/assets/16a28eef-4a12-4def-a773-cbef7682284e)
+
+Your system configuration isn't using `master`, eventually it reaches `unstable`, etc.
+
+Track here:
+https://nixpk.gs/pr-tracker.html?pr=325297

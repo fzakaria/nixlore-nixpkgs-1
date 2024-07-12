@@ -1,41 +1,25 @@
-From: "Nathan Henrie" <nate@n8henrie.com>
+From: "wrmilling" <wrmilling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docs: allow building in sandbox on darwin
-Date: Fri, 12 Jul 2024 20:51:53 +0000
-Message-ID: <326653.patch.a3a8e1a34190@nixpkgs.nixlore.dev>
-In-Reply-To: <326653@nixpkgs.nixlore.dev>
-References: <326653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] k3s: use nixosTests.k3s as source reference for tests + minimal refactor
+Date: Fri, 12 Jul 2024 20:53:11 +0000
+Message-ID: <326575.c2226338731@nixpkgs.nixlore.dev>
+In-Reply-To: <326575@nixpkgs.nixlore.dev>
+References: <326575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326653/commits/a3a8e1a3419058cab226248278a09162864085e3
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326575#issuecomment-2226338731
+X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For whatever reason `zip` in this case doesn't seem to be respecting the
-`$TMP` or `$TMPDIR` variables, resulting in a permission denied error on
-Darwin when sandbox is enabled.
+> Can you try tweaking it?
 
-The `-b` flag allows one to manually specify a tempdir, which allows the
-build to succeed in spite of sandboxing.
+Yes, though I think the escape warnings were just a red-herring. It is actually looking like a race condition on the success checks, seems to work fine locally if I change it to `machine.wait_until_succeeds`. The first `crictl` check seems to take an extra 3 seconds to succeed. The following works locally: 
 
-Fixes https://github.com/NixOS/nixpkgs/issues/326380
----
- doc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+# check if container images got imported
+machine.wait_until_succeeds("crictl img | grep 'test\.local/pause'", 30)
+machine.wait_until_succeeds("crictl img | grep 'test\.local/hello'", 30)
+```
 
-diff --git a/doc/default.nix b/doc/default.nix
-index d4a0bfc9c9ba..4ca330d39272 100644
---- a/doc/default.nix
-+++ b/doc/default.nix
-@@ -69,8 +69,8 @@ let
-       $epubPath
- 
-     echo "application/epub+zip" > mimetype
--    zip -0Xq "$out" mimetype
--    cd scratch && zip -Xr9D "$out" *
-+    zip -0Xq -b "$TMP" "$out" mimetype
-+    cd scratch && zip -Xr9D -b "$TMP" "$out" *
-   '';
- 
-   # NB: This file describes the Nixpkgs manual, which happens to use module
+I just did 30 seconds so that I was not waiting the default 900 for a failure if it didn't work, but logs show it as about a 3 second delay on my machine before the first check succeeds. That said, sometimes it just worked without the wait added, but it was highly inconsistent. Adding just the wait I have not had it fail so far.

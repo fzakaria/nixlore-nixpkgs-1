@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyswitchbot: 0.48.0 -> 0.48.1
-Date: Fri, 12 Jul 2024 20:29:18 +0000
-Message-ID: <326613.merged.1720816158@nixpkgs.nixlore.dev>
-In-Reply-To: <326613@nixpkgs.nixlore.dev>
-References: <326613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] got: 0.100 -> 0.101, fix build on x86_64-darwin
+Date: Fri, 12 Jul 2024 20:29:22 +0000
+Message-ID: <326598.c2226309171@nixpkgs.nixlore.dev>
+In-Reply-To: <326598@nixpkgs.nixlore.dev>
+References: <326598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326613
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326598#issuecomment-2226309171
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2907f6f508a678ecea97b73c87a0c0589345e96f.
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/adapters.nix has a list

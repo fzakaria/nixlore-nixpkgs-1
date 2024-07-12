@@ -1,40 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libheif: 1.17.6 -> 1.18.0
-Date: Fri, 12 Jul 2024 02:24:56 +0000
-Message-ID: <326431.patch.afe278a98d4d@nixpkgs.nixlore.dev>
-In-Reply-To: <326431@nixpkgs.nixlore.dev>
-References: <326431@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] tests.haskell.cabalSdist: Prevent rebuilds when Nix files change
+Date: Fri, 12 Jul 2024 02:24:57 +0000
+Message-ID: <326430.patch.e6d45588ad82@nixpkgs.nixlore.dev>
+In-Reply-To: <326430@nixpkgs.nixlore.dev>
+References: <326430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326431/commits/afe278a98d4d72ce6cd2a658701e520165f881d4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326430/commits/e6d45588ad829d825156d30b5b9c5642e45b37f9
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libheif/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The generated file sets its own directory as the source, including the
+generated file itself, which causes rebuilds when that file is
+reformatted. We can avoid this by overriding the source with a filtered
+version and using that throughout the tests.
 
-diff --git a/pkgs/development/libraries/libheif/default.nix b/pkgs/development/libraries/libheif/default.nix
-index cdff03fc09ae..1b40510ff1ff 100644
---- a/pkgs/development/libraries/libheif/default.nix
-+++ b/pkgs/development/libraries/libheif/default.nix
-@@ -22,7 +22,7 @@
+See https://github.com/NixOS/nixpkgs/pull/320572 for more context
+---
+ pkgs/test/haskell/cabalSdist/default.nix | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/test/haskell/cabalSdist/default.nix b/pkgs/test/haskell/cabalSdist/default.nix
+index c0a9d406a503..4432e95ab56e 100644
+--- a/pkgs/test/haskell/cabalSdist/default.nix
++++ b/pkgs/test/haskell/cabalSdist/default.nix
+@@ -1,7 +1,18 @@
+-{ lib, haskellPackages, runCommand }:
++{ lib, haskell, haskellPackages, runCommand }:
  
- stdenv.mkDerivation rec {
-   pname = "libheif";
--  version = "1.17.6";
-+  version = "1.18.0";
+ let
+-  localRaw = haskellPackages.callPackage ./local/generated.nix {};
++  src = lib.fileset.toSource {
++    root = ./local;
++    fileset = lib.fileset.unions [
++      ./local/app
++      ./local/CHANGELOG.md
++      ./local/local.cabal
++    ];
++  };
++  # This prevents the source from depending on the formatting of the ./local/generated.nix file
++  localRaw = haskell.lib.compose.overrideSrc {
++    inherit src;
++  } (haskellPackages.callPackage ./local/generated.nix {});
+ in
+ lib.recurseIntoAttrs rec {
  
-   outputs = [ "bin" "out" "dev" "man" ];
+@@ -20,14 +31,14 @@ lib.recurseIntoAttrs rec {
+   assumptionLocalHasDirectReference = runCommand "localHasDirectReference" {
+     drvPath = builtins.unsafeDiscardOutputDependency localRaw.drvPath;
+   } ''
+-    grep ${./local} $drvPath >/dev/null
++    grep ${src} $drvPath >/dev/null
+     touch $out
+   '';
  
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-     owner = "strukturag";
-     repo = "libheif";
-     rev = "v${version}";
--    sha256 = "sha256-pp+PjV/pfExLqzFE61mxliOtVAYOePh1+i1pwZxDLAM=";
-+    sha256 = "sha256-3au6xCJd1kP6qJI6TBeWJ2ittCqE0QvmSYxWYcgPOcw=";
-   };
- 
-   nativeBuildInputs = [
+   localHasNoDirectReference = runCommand "localHasNoDirectReference" {
+     drvPath = builtins.unsafeDiscardOutputDependency localFromCabalSdist.drvPath;
+   } ''
+-    grep -v ${./local} $drvPath >/dev/null
++    grep -v ${src} $drvPath >/dev/null
+     touch $out
+   '';
+ }

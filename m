@@ -1,48 +1,42 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] libuninameslist: 20240524 -> 20240910
-Date: Fri, 12 Jul 2024 19:30:29 +0000
-Message-ID: <326636.patch.595277f5905d@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] k0sctl: 0.18.1 -> 0.19.0
+Date: Fri, 12 Jul 2024 19:30:30 +0000
+Message-ID: <326636.patch.11b319296866@nixpkgs.nixlore.dev>
 In-Reply-To: <326636@nixpkgs.nixlore.dev>
 References: <326636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/595277f5905d6fe485d456217de57d6b8bff4649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/11b3192968662995feae864250e5fa3c2a73fe57
 X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/fontforge/libuninameslist/releases/tag/20240910
 ---
- pkgs/development/libraries/libuninameslist/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/cluster/k0sctl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libuninameslist/default.nix b/pkgs/development/libraries/libuninameslist/default.nix
-index f0d153c70080..ff438f749fd8 100644
---- a/pkgs/development/libraries/libuninameslist/default.nix
-+++ b/pkgs/development/libraries/libuninameslist/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/applications/networking/cluster/k0sctl/default.nix b/pkgs/applications/networking/cluster/k0sctl/default.nix
+index 9215ea9845eb..94667e40d3a4 100644
+--- a/pkgs/applications/networking/cluster/k0sctl/default.nix
++++ b/pkgs/applications/networking/cluster/k0sctl/default.nix
+@@ -8,16 +8,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "libuninameslist";
--  version = "20240524";
-+  version = "20240910";
+ buildGoModule rec {
+   pname = "k0sctl";
+-  version = "0.18.1";
++  version = "0.19.0";
  
    src = fetchFromGitHub {
-     owner = "fontforge";
--    repo = pname;
-+    repo = "libuninameslist";
-     rev = version;
--    sha256 = "sha256-LANwM0fhCsscXAdI/qGOmUWDzAhe3g9w3J68g4szDZQ=";
-+    hash = "sha256-Pi30c3To57AzY59i39JVG2IUkGnq7CEAQkqJ1f5AZhw=";
+     owner = "k0sproject";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-lZCD8hBe6SKKjTvEKNg/lr7NXrAPqFQoh9iQg0O6jhc=";
++    hash = "sha256-86MLQdXc10bvDFeq3ImD19ytjVPVD19eJzicIo6oJZc=";
    };
  
-   nativeBuildInputs = [
-@@ -20,6 +20,7 @@ stdenv.mkDerivation rec {
+-  vendorHash = "sha256-FobBn7rbRVfnW8Zd982vkSuKpPj4gGK4b41o9OK/CCY=";
++  vendorHash = "sha256-eKim5F8bKC1UOY+lOo0NSHOzXuMOcnBjkjm3/vDkGEM=";
  
-   meta = with lib; {
-     homepage = "https://github.com/fontforge/libuninameslist/";
-+    changelog = "https://github.com/fontforge/libuninameslist/blob/${version}/ChangeLog";
-     description = "Library of Unicode names and annotation data";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ erictapen ];
+   ldflags = [
+     "-s"

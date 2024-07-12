@@ -1,17 +1,27 @@
-From: "redyf" <redyf@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nano: 8.0 -> 8.1
-Date: Fri, 12 Jul 2024 23:44:40 +0000
-Message-ID: <326658.r2175910451@nixpkgs.nixlore.dev>
-In-Reply-To: <326658@nixpkgs.nixlore.dev>
-References: <326658@nixpkgs.nixlore.dev>
+Subject: Re: [Ansel] Missing entry in gnome app launcher
+Date: Fri, 12 Jul 2024 23:48:35 +0000
+Message-ID: <326676.c2226538875@nixpkgs.nixlore.dev>
+In-Reply-To: <326676@nixpkgs.nixlore.dev>
+References: <326676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326658#pullrequestreview-2175910451
-X-GitHub-Login: redyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326676#issuecomment-2226538875
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I don't know anything about gnome, but there's definitely a desktop file in the correct spot:
 
-Reviewed-by: redyf <redyf@users.noreply.github.com>
+```
+$ ls $(nix build nixpkgs#ansel --print-out-paths --no-link)/share/applications
+photos.ansel.app.desktop
+
+$ ls $(nix build github:nixos/nixpkgs/nixos-24.05#ansel --print-out-paths --no-link)/share/applications
+photos.ansel.app.desktop
+```
+
+also, `r-ryantm` is a bot, FYI
+
+Probably try rebooting or something.

@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: introduce types.hexStr
-Date: Sun, 07 Jul 2024 16:28:48 +0000
-Message-ID: <301039.c2212501226@nixpkgs.nixlore.dev>
-In-Reply-To: <301039@nixpkgs.nixlore.dev>
-References: <301039@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking issue] remove all `src = ./.` entries that unintentionally include their own `.nix` files
+Date: Fri, 12 Jul 2024 02:26:33 +0000
+Message-ID: <301014.c2224309862@nixpkgs.nixlore.dev>
+In-Reply-To: <301014@nixpkgs.nixlore.dev>
+References: <301014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301039#issuecomment-2212501226
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301014#issuecomment-2224309862
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All the best to you Janik, and thank you for all your contributions.
+Fixing a bunch here: https://github.com/NixOS/nixpkgs/pull/326430

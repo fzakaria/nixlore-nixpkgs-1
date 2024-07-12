@@ -1,51 +1,75 @@
-From: "Timothy DeHerrera" <tim@nrdxp.dev>
+From: "carschandler" <carschandler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qutebrowser: add missing colorama dependency
-Date: Fri, 12 Jul 2024 04:59:47 +0000
-Message-ID: <326464.patch.f9f03f7297f8@nixpkgs.nixlore.dev>
-In-Reply-To: <326464@nixpkgs.nixlore.dev>
-References: <326464@nixpkgs.nixlore.dev>
+Subject: Build failure: python3.12-dasbus-unstable
+Date: Fri, 12 Jul 2024 05:01:11 +0000
+Message-ID: <326465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326464/commits/f9f03f7297f86ae78841fda4b83e6cd0b419745f
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326465
+X-GitHub-Login: carschandler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also use newer `dependencies` array for python deps.
----
- .../networking/browsers/qutebrowser/default.nix          | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-index 9d506d7f654d..2091a31ff5bf 100644
---- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
-+++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-@@ -45,13 +45,15 @@ python3.pkgs.buildPythonApplication {
-     glib-networking
-   ];
- 
-+  propagatedBuildInputs = lib.optional stdenv.isLinux qtwayland;
-+
-   nativeBuildInputs = [
-     wrapQtAppsHook asciidoc
-     docbook_xml_dtd_45 docbook_xsl libxml2 libxslt
--    python3.pkgs.pygments
-   ];
- 
--  propagatedBuildInputs = with python3.pkgs; ([
-+  dependencies = with python3.pkgs; ([
-+    colorama
-     pyyaml (if isQt6 then pyqt6-webengine else pyqtwebengine) jinja2 pygments
-     # scripts and userscripts libs
-     tldextract beautifulsoup4
-@@ -62,8 +64,7 @@ python3.pkgs.buildPythonApplication {
-     adblock
-     # for the qute-bitwarden user script to be able to copy the TOTP token to clipboard
-     pyperclip
--  ] ++ lib.optional stdenv.isLinux qtwayland
--  );
-+  ]);
- 
-   patches = [
-     ./fix-restart.patch
+Steps to reproduce the behavior:
+`nix develop` on this `flake.nix`:
+```nix
+{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  };
+
+  outputs = { nixpkgs, ... }:
+    let
+      python_package = "python3";
+      pypkgs = ps: with ps; [
+        dasbus
+      ];
+      pkgs = nixpkgs.legacyPackages.x86_64-linux;
+      py = pkgs.${python_package}.withPackages pypkgs;
+    in
+    {
+      devShells.x86_64-linux.default = pkgs.mkShell {
+        packages = [
+          py
+        ];
+      };
+    };
+}
+```
+### Build log
+
+https://gist.github.com/carschandler/8d67df6cc751eb06e43ae6b39ec5b53d
+
+### Additional context
+
+Discovered as a result of `nwg-panel`'s dependency on the package
+
+### Notify maintainers
+
+@moni-dz
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.33, NixOS, 24.11 (Vicuna), 24.11.20240709.feb2849`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.4`
+ - nixpkgs: `/nix/store/5w7nhyvrgsa81h0kyifmbl6j97hvlzh5-source`
+```
+^^ But this is misleading because the nixpkgs version I am trying to build from is not that version since this happened after I updated my flake.lock so the new version hasn't been pinned yet for me
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/326465

@@ -1,33 +1,29 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] 86Box: Add optional wayland support
-Date: Fri, 12 Jul 2024 14:54:23 +0000
-Message-ID: <324217.rc1676060560@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jul 2024 14:56:11 +0000
+Message-ID: <324217.rc1676063355@nixpkgs.nixlore.dev>
 In-Reply-To: <324217.patch.a04d89c8140b@nixpkgs.nixlore.dev>
 References: <324217@nixpkgs.nixlore.dev> <324217.patch.a04d89c8140b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324217#discussion_r1676060560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324217#discussion_r1676063355
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/emulators/86box/default.nix b/pkgs/applications/emulators/86box/default.nix
-> @@ -19,10 +20,12 @@
-> [...]
->    libpcap,
->    libslirp,
-> +  wayland,
->  
->    enableDynarec ? with stdenv.hostPlatform; isx86 || isAarch,
->    enableNewDynarec ? enableDynarec && stdenv.hostPlatform.isAarch,
->    enableVncRenderer ? false,
-> +  enableWayland ? false,
+> @@ -43,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      pkg-config
+>      makeWrapper
+>      qt5.wrapQtAppsHook
+> -  ];
+> +  ] ++ lib.optional enableWayland extra-cmake-modules;
 
 ```suggestion
-  enableWayland ? stdenv.isLinux,
+  ] ++ lib.optionals enableWayland [ extra-cmake-modules wayland-scanner ];
 ```
 
-The aur package always enables wayland so it should be fine https://aur.archlinux.org/packages/86box?all_deps=1#pkgdeps
+https://github.com/86Box/86Box/blob/c728f6cbf59735196e0ef69be514583c915e1d72/src/qt/CMakeLists.txt#L414
 
-Also add `86Box:` to the commit message.
+The reason it's working without this is that `strictDeps` isn't enabled

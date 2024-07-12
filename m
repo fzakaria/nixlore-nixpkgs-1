@@ -1,22 +1,26 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] koboldcpp: use python3, fix cuda linkage, patch out unused flags, streamline callPackage args
-Date: Fri, 12 Jul 2024 15:23:47 +0000
-Message-ID: <325540.rc1676100346@nixpkgs.nixlore.dev>
-In-Reply-To: <325540.rc1674917673@nixpkgs.nixlore.dev>
-References: <325540@nixpkgs.nixlore.dev> <325540.rc1674917673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miru: added passthru.updateScript
+Date: Fri, 12 Jul 2024 15:29:56 +0000
+Message-ID: <325352.rc1676107715@nixpkgs.nixlore.dev>
+In-Reply-To: <325352.rc1669374626@nixpkgs.nixlore.dev>
+References: <325352@nixpkgs.nixlore.dev> <325352.rc1669374626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325540#discussion_r1676100346
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325352#discussion_r1676107715
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
-> @@ -133,10 +149,26 @@ effectiveStdenv.mkDerivation (finalAttrs: {
->      runHook postInstall
->    '';
->  
-> +  # `env.NIX_CFLAGS_COMPILE` is not respected by KoboldCpp, so the Makefile has to be manually patched
+> diff --git a/pkgs/by-name/mi/miru/update.sh b/pkgs/by-name/mi/miru/update.sh
+> @@ -0,0 +1,52 @@
+> +#!/usr/bin/env nix-shell
+> +#!nix-shell -i bash -p curl jq gnused
+> +
+> +set -euo pipefail
+> +
+> +ROOT="$(dirname "$(readlink -f "$0")")"
+> +if [[ ! "$(basename $ROOT)" == "miru" || ! -f "$ROOT/package.nix" ]]; then
+> +    echo "ERROR: Not in the miru folder"
 
-After setting the `env.NIX_DEBUG = 1;` I was able to spot the `apple-m1` flags. I suppose in this case, I will implement the `postPatch` that just simply deletes the `march`, `mtune`, and `mcpu` so they can be defined by Nix
+@d4ilyrun yup, my bad! Forgot to push the changes 😇

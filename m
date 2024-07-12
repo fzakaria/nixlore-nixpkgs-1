@@ -1,25 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] etebase-server: use buildPythonApplication, default to withLdap = false
-Date: Fri, 12 Jul 2024 16:45:44 +0000
-Message-ID: <326398.rc1676191221@nixpkgs.nixlore.dev>
-In-Reply-To: <326398.rc1676140242@nixpkgs.nixlore.dev>
-References: <326398@nixpkgs.nixlore.dev> <326398.rc1676140242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/fcgiwrap: require explicit owner for UNIX sockets
+Date: Fri, 12 Jul 2024 17:01:14 +0000
+Message-ID: <326315.c2225974644@nixpkgs.nixlore.dev>
+In-Reply-To: <326315@nixpkgs.nixlore.dev>
+References: <326315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326398#discussion_r1676191221
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326315#issuecomment-2225974644
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/etebase/default.nix b/pkgs/servers/etebase/default.nix
-> @@ -55,7 +55,7 @@ python.pkgs.buildPythonPackage rec {
->    '';
->  
->    passthru.updateScript = nix-update-script {};
-> -  passthru.python = python;
-> +  passthru.python = python';
->    # PYTHONPATH of all dependencies used by the package
->    passthru.pythonPath = python.pkgs.makePythonPath propagatedBuildInputs;
-
-Thanks! Not sure how i missed that with search & replace.
+Seems like a unsatifactory solution since the user has to add redundant entries in a lot of cases. Should probably fall back from `socket.user` to `process.user` if the former is `null` and only fail if both are `null`?

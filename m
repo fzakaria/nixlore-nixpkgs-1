@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `mkYarnPackage`: run `yarn --offline build` in `buildPhase`? Also, avoid IFD when `packageJSON = src + "/package.json"`
-Date: Fri, 12 Jul 2024 06:46:43 +0000
-Message-ID: <296856.closed.1720766803@nixpkgs.nixlore.dev>
-In-Reply-To: <296856@nixpkgs.nixlore.dev>
-References: <296856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] thrift: 0.18.1 -> 0.20.0
+Date: Fri, 12 Jul 2024 18:29:12 +0000
+Message-ID: <296770.c2226152524@nixpkgs.nixlore.dev>
+In-Reply-To: <296770@nixpkgs.nixlore.dev>
+References: <296770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296856
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296770#issuecomment-2226152524
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@anthonyroussel  Could you rebase your changes

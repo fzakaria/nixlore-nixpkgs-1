@@ -1,15 +1,39 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "MROvaiz" <MROvaiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Remove .envrc
-Date: Fri, 12 Jul 2024 03:32:15 +0000
-Message-ID: <325793.c2224358692@nixpkgs.nixlore.dev>
-In-Reply-To: <325793@nixpkgs.nixlore.dev>
-References: <325793@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: magic-wormhole
+Date: Fri, 12 Jul 2024 04:04:41 +0000
+Message-ID: <325854.c2224453327@nixpkgs.nixlore.dev>
+In-Reply-To: <325854@nixpkgs.nixlore.dev>
+References: <325854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325793#issuecomment-2224358692
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325854#issuecomment-2224453327
+X-GitHub-Login: MROvaiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not uncommon is not the same as not what the developer intended, as quoted. Folks do stuff wrong all the time (it’s been a decade where I am still trying to get folks to stop using icon fonts, & look at any project with config not following XDG, `curl | sh`, committing `.{idea,vscode}`, using Docker instead of Nix, etc.) …what folks need are big projects setting good examples since the small projects copy from the big ones. I have been using Direnv in the way as the developer intends as a personal tool & these *14k projects on Microsoft Github* have taken that autonomy away instead giving me a warning banner which is a reminder that I won’t be able to easily modify `.envrc` for my needs. And often I just get/clone out a project to read some source code locally where my tooling is better than some slow code forge UX that doesn’t work without authentication.
+current nix flake update gives same error on unstable build.
+without magic-wormhole, build success.
+```
+error:
+       … while calling the 'head' builtin
+
+         at /nix/store/xr9wjzx0cdnwkmhzz74h8lphgn5jmyv3-source/lib/attrsets.nix:1575:11:
+
+         1574|         || pred here (elemAt values 1) (head values) then
+         1575|           head values
+             |           ^
+         1576|         else
+
+       … while evaluating the attribute 'value'
+
+         at /nix/store/xr9wjzx0cdnwkmhzz74h8lphgn5jmyv3-source/lib/modules.nix:821:9:
+
+          820|     in warnDeprecation opt //
+          821|       { value = addErrorContext "while evaluating the option `${showOption loc}':" value;
+             |         ^
+          822|         inherit (res.defsFinal') highestPrio;
+
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: magic-wormhole-transit-relay-0.2.1 not supported for interpreter python3.

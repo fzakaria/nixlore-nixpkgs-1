@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "magistau" <magistau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.4.16 -> 6.4.17
-Date: Fri, 12 Jul 2024 13:31:47 +0000
-Message-ID: <326287.merged.1720791107@nixpkgs.nixlore.dev>
-In-Reply-To: <326287@nixpkgs.nixlore.dev>
-References: <326287@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: docs (aarch64-darwin, sandbox issue)
+Date: Fri, 12 Jul 2024 13:33:13 +0000
+Message-ID: <326380.c2225602393@nixpkgs.nixlore.dev>
+In-Reply-To: <326380@nixpkgs.nixlore.dev>
+References: <326380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326287
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326380#issuecomment-2225602393
+X-GitHub-Login: magistau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7dbc74b11b211ce9f80119562ce6405259c38735.
+I indeed am

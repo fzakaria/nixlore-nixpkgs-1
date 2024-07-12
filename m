@@ -1,23 +1,17 @@
-From: "JerrySM64" <JerrySM64@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installation-cd-base: add git & rsync
-Date: Fri, 12 Jul 2024 00:20:22 +0000
-Message-ID: <325511.rc1674862283@nixpkgs.nixlore.dev>
-In-Reply-To: <325511.rc1674787022@nixpkgs.nixlore.dev>
-References: <325511@nixpkgs.nixlore.dev> <325511.rc1674787022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] koboldcpp: use python3, fix cuda linkage, patch out unused flags, streamline callPackage args
+Date: Fri, 12 Jul 2024 00:59:54 +0000
+Message-ID: <325540.c2224233757@nixpkgs.nixlore.dev>
+In-Reply-To: <325540@nixpkgs.nixlore.dev>
+References: <325540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325511#discussion_r1674862283
-X-GitHub-Login: JerrySM64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325540#issuecomment-2224233757
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/cd-dvd/installation-cd-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-base.nix
-> @@ -46,5 +46,12 @@ with lib;
->      done
->    '';
->  
-> +  environment.defaultPackages = with pkgs; [
-> +    # Include some version control tools.
+> So to deal with that we'll need to use postPatch to manually patch the Makefile
 
-Will do that later.
+Oh, I see. For the llama part, you can set `cmakeFlags = [ (lib.cmakeBool "LLAMA_NATIVE" false) ]`, but yes, seems like you won't be able to avoid some patching. Not having those removed can be considered a bug on nixpkgs side, but it's ok to handle that in a separate PR if you'd rather

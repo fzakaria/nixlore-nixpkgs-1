@@ -1,17 +1,57 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] k3s: use nixosTests.k3s as source reference for tests + minimal refactor
-Date: Fri, 12 Jul 2024 18:16:01 +0000
-Message-ID: <326575.c2226132749@nixpkgs.nixlore.dev>
-In-Reply-To: <326575@nixpkgs.nixlore.dev>
-References: <326575@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] ffmpeg_5: drop
+Date: Fri, 12 Jul 2024 18:17:15 +0000
+Message-ID: <326618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326575#issuecomment-2226132749
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326618
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Actually I see this failure already on the PR to update maintainers to use the team, so maybe it was introduced by #275180 but that didn't trigger passthrough tests?
+## Description of changes
 
-There was a problem with that PR regarding tests, it did not add `auto-deploy` to K3s package tests, only to NixOS tests. This PR exactly solves that of having to add the reference to two places.
+One fewer FFmpeg version! Thankfully, it seems like (almost) everything we ship with this has a version that supports at least `ffmpeg_6`. Some signs of turmoil on the horizon, as there’ll be Rust dependencies to update and a very widely‐used Python library to patch when we drop `ffmpeg_6`.
+
+I’ve run a `nixpkgs-review` on `x86_64-linux` on a `master`‐based version of this for everything except the ~900‐package reverse dependency tree of `python3Packages.av`, which I’m going to leave running on the community builder overnight; if not for that, this could target `master`. I also ran the NixOS tests for `frigate` and `akkoma`.
+
+Hopefully we can get `ffmpeg = ffmpeg_7;` into the next staging cycle; everything that I didn’t pin specifically to `ffmpeg_6` here should work with that, but I’m hoping that I can patch `python3Packages.av` to support 7.x so we can drop `ffmpeg_6` at the same time.
+
+@Misterio77 Could you test Dim and make sure stuff that depends on FFmpeg works? That’s the change I’m least sure of here.
+
+cc @Atemu @jopejoe1
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326618
+base-commit: eeaa1f6735fcbc4547800f2f9195175999c4ab12

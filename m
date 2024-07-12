@@ -1,31 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] python312Packages.influxdb3-python: update disabled
-Date: Fri, 12 Jul 2024 19:30:44 +0000
-Message-ID: <326636.patch.59293e8319d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] moar: 1.26.0 -> 1.27.0
+Date: Fri, 12 Jul 2024 19:30:45 +0000
+Message-ID: <326636.patch.a0d816539ce7@nixpkgs.nixlore.dev>
 In-Reply-To: <326636@nixpkgs.nixlore.dev>
 References: <326636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/59293e8319d0998a1f646f4f36f8635038d54619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/a0d816539ce7227d688c5a43376845a9f4c66efe
 X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/influxdb3-python/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/misc/moar/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/influxdb3-python/default.nix b/pkgs/development/python-modules/influxdb3-python/default.nix
-index 8cd060128a4a..6c96217d9efd 100644
---- a/pkgs/development/python-modules/influxdb3-python/default.nix
-+++ b/pkgs/development/python-modules/influxdb3-python/default.nix
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   version = "0.9.0";
-   pyproject = true;
+diff --git a/pkgs/tools/misc/moar/default.nix b/pkgs/tools/misc/moar/default.nix
+index 1de0cf22d60f..b42a2eea71de 100644
+--- a/pkgs/tools/misc/moar/default.nix
++++ b/pkgs/tools/misc/moar/default.nix
+@@ -2,13 +2,13 @@
  
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
+ buildGoModule rec {
+   pname = "moar";
+-  version = "1.26.0";
++  version = "1.27.0";
  
    src = fetchFromGitHub {
-     owner = "InfluxCommunity";
+     owner = "walles";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-Gc2JhahxiaIpDRPpuUEjd+lOE6zk1RevhD4NechxXxA=";
++    hash = "sha256-nuBLO+7AUa2e9WC95kami77si+LrhigGu1ngAoFwjqY=";
+   };
+ 
+   vendorHash = "sha256-1u/2OlMX2FuZaxWnpU4n5r/4xKe+rK++GoCJiSq/BdE=";

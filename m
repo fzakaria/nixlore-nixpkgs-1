@@ -1,22 +1,27 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.network: add ipv6 parser
-Date: Fri, 12 Jul 2024 07:03:09 +0000
-Message-ID: <318712.rc1675410430@nixpkgs.nixlore.dev>
-In-Reply-To: <318712.rc1644952477@nixpkgs.nixlore.dev>
-References: <318712@nixpkgs.nixlore.dev> <318712.rc1644952477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] codecrafters-cli: init at 29
+Date: Fri, 12 Jul 2024 10:10:48 +0000
+Message-ID: <318847.rc1675634283@nixpkgs.nixlore.dev>
+In-Reply-To: <318847.patch.fc2c161fe68e@nixpkgs.nixlore.dev>
+References: <318847@nixpkgs.nixlore.dev> <318847.patch.fc2c161fe68e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318712#discussion_r1675410430
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318847#discussion_r1675634283
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.gitignore b/.gitignore
-> @@ -7,6 +7,7 @@
->  .idea/
->  .nixos-test-history
->  .vscode/
-> +.helix/
+> diff --git a/pkgs/by-name/co/codecrafters-cli/package.nix b/pkgs/by-name/co/codecrafters-cli/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    hash = "sha256-h8W9MHKnJCktVn8ZL3agSD7PcihF3Ow/KEElSIPUPlM=";
+> +  };
+> +
+> +  vendorHash = "sha256-TQcxzfiqKeCQZUKLHnPjBa/0WsYJhER3fmr4cRGFknw=";
+> +
+> +  nativeBuildInputs = [git];
+> +
+> +  meta = with lib; {
 
-I think it's reasonable to have this, esp. since we also have it for other editors like .idea, .vscode, etc... but yes I agree it would have been more transparent if we moved it into a separate pr.
+Better to avoid `with lib`

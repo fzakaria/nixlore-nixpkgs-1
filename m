@@ -1,24 +1,19 @@
-From: "scottbot95" <scottbot95@users.noreply.github.com>
+From: "redyf" <redyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix array handling in rust hooks
-Date: Fri, 12 Jul 2024 17:04:26 +0000
-Message-ID: <326365.rc1676210244@nixpkgs.nixlore.dev>
-In-Reply-To: <326365.rc1675561888@nixpkgs.nixlore.dev>
-References: <326365@nixpkgs.nixlore.dev> <326365.rc1675561888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rippkgs: 1.1.0 -> 1.1.1
+Date: Fri, 12 Jul 2024 17:05:35 +0000
+Message-ID: <326468.c2225981210@nixpkgs.nixlore.dev>
+In-Reply-To: <326468@nixpkgs.nixlore.dev>
+References: <326468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326365#discussion_r1676210244
-X-GitHub-Login: scottbot95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326468#issuecomment-2225981210
+X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/hooks/cargo-build-hook.sh b/pkgs/build-support/rust/hooks/cargo-build-hook.sh
-> @@ -43,7 +43,8 @@ cargoBuildHook() {
->          ${cargoBuildProfileFlag} \
->          ${cargoBuildNoDefaultFeaturesFlag} \
->          ${cargoBuildFeaturesFlag} \
-> -        ${cargoBuildFlags}
-> +        ${cargoBuildFlags} \
-> +        ${cargoBuildFlagsArray[@]}
+Result of `nixpkgs-review pr 326468` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Oh you're right, good catch.
+  1 package built:
+
+- rippkgs

@@ -1,45 +1,34 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "danilevy1212" <danilevy1212@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasm-tools: 1.212.0 -> 1.213.0
-Date: Fri, 12 Jul 2024 16:04:25 +0000
-Message-ID: <326593.patch.1bd815b3f74a@nixpkgs.nixlore.dev>
-In-Reply-To: <326593@nixpkgs.nixlore.dev>
-References: <326593@nixpkgs.nixlore.dev>
+Subject: Re: gamescope 3.14.23 broken
+Date: Fri, 12 Jul 2024 16:07:14 +0000
+Message-ID: <326591.c2225895966@nixpkgs.nixlore.dev>
+In-Reply-To: <326591@nixpkgs.nixlore.dev>
+References: <326591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326593/commits/1bd815b3f74a0b775882b9fd78e6bfe3fef89931
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326591#issuecomment-2225895966
+X-GitHub-Login: danilevy1212
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/wasm-tools/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Did a quick test to tryout the previous gamescope version, 3.14.22:
 
-diff --git a/pkgs/tools/misc/wasm-tools/default.nix b/pkgs/tools/misc/wasm-tools/default.nix
-index 567127a1bee8..e0fe673e59f5 100644
---- a/pkgs/tools/misc/wasm-tools/default.nix
-+++ b/pkgs/tools/misc/wasm-tools/default.nix
-@@ -5,19 +5,19 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wasm-tools";
--  version = "1.212.0";
-+  version = "1.213.0";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-7raUPwqCOPywVBCRZbzqtk6qy7hWvBFQ7l0V28UBUI4=";
-+    hash = "sha256-EuDy1lLh2GhRFkmkfyIdxXRwiCXVfSeQAFTp6peKNh0=";
-     fetchSubmodules = true;
-   };
- 
-   # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
-   auditable = false;
--  cargoHash = "sha256-tIber/XmA76NAvLI+qMN0ipkulh945fGoAtf2xUJufA=";
-+  cargoHash = "sha256-g5djZoPYJXJ+AN0BKl6i8wmkGY/dAuie/twkaNcSZ+Q=";
-   cargoBuildFlags = [ "--package" "wasm-tools" ];
-   cargoTestFlags = [ "--all" ];
- 
+```nix
+  gamescope-pkg = pkgs.gamescope.overrideAttrs {
+    version = "3.14.22";
+    src = pkgs.fetchFromGitHub {
+      owner = "ValveSoftware";
+      repo = "gamescope";
+      rev = "refs/tags/3.14.22";
+      fetchSubmodules = true;
+      hash = "sha256-/muitEE3LCU6Xnjbpczb/zy2JRvUbBPT5L13T/v3MvE=";
+    };
+  };
+....
+  system.packages = [ gamescope-pkg ]
+```
+
+Seems like the issue was definitely introduced in 3.14.23.
+
+![image](https://github.com/user-attachments/assets/54507499-b7fb-471a-8e36-e52a2dc6040f)

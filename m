@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] epson-escpr2: 1.2.11 -> 1.2.12
-Date: Fri, 12 Jul 2024 10:52:55 +0000
-Message-ID: <325904.c2225322194@nixpkgs.nixlore.dev>
-In-Reply-To: <325904@nixpkgs.nixlore.dev>
-References: <325904@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.aiogram:_3.8.0_=E2=86=92_3.10.0?=
+Date: Fri, 12 Jul 2024 11:34:57 +0000
+Message-ID: <325660.c2225381796@nixpkgs.nixlore.dev>
+In-Reply-To: <325660@nixpkgs.nixlore.dev>
+References: <325660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325904#issuecomment-2225322194
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325660#issuecomment-2225381796
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Meh, idk why it's broken given that I just merged the other backport PR. @Shawn8901 would you mind opening a backport PR by hand for 24.05?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4234

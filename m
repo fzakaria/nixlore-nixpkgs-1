@@ -1,17 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [24.05] gitu: 0.20.1 -> 0.22.1
-Date: Fri, 12 Jul 2024 18:26:46 +0000
-Message-ID: <325850.c2226148790@nixpkgs.nixlore.dev>
-In-Reply-To: <325850@nixpkgs.nixlore.dev>
-References: <325850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] aegisub: fix build on darwin
+Date: Fri, 12 Jul 2024 18:35:08 +0000
+Message-ID: <325778.merged.1720809308@nixpkgs.nixlore.dev>
+In-Reply-To: <325778@nixpkgs.nixlore.dev>
+References: <325778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325850#issuecomment-2226148790
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325778
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 0.21.0 and 0.22.0 both have features added,
-
-Thanks for catching, edited
+Merged into release-24.05 as ed8250902108a84946c62bcf8e37327d9f2de011.

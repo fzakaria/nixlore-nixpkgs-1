@@ -1,52 +1,89 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ladybird: 0-unstable-2024-06-08 -> 0-unstable-2024-07-11
-Date: Fri, 12 Jul 2024 07:12:52 +0000
-Message-ID: <326493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ladybird: 0-unstable-2024-06-08 -> 0-unstable-2024-07-11
+Date: Fri, 12 Jul 2024 07:12:53 +0000
+Message-ID: <326493.patch.0cfefb45ce94@nixpkgs.nixlore.dev>
+In-Reply-To: <326493@nixpkgs.nixlore.dev>
+References: <326493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326493/commits/0cfefb45ce949b9fe750241810c1be483e776890
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes #325045
-
-> [!NOTE]
-> This can't easily be backported because as far as I can tell it needs icu to be updated to 74 across the whole system.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/browsers/ladybird/default.nix  | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326493
-base-commit: fd6a510ec7e84ccd7f38c2ad9a55a18bf076f738
+diff --git a/pkgs/applications/networking/browsers/ladybird/default.nix b/pkgs/applications/networking/browsers/ladybird/default.nix
+index 954bbf25e08d..4f8443c9397f 100644
+--- a/pkgs/applications/networking/browsers/ladybird/default.nix
++++ b/pkgs/applications/networking/browsers/ladybird/default.nix
+@@ -11,10 +11,13 @@
+ , cmake
+ , ninja
+ , pkg-config
++, libavif
+ , libxcrypt
+ , python3
+ , qt6Packages
+ , woff2
++, ffmpeg
++, skia
+ , nixosTests
+ , AppKit
+ , Cocoa
+@@ -52,13 +55,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ladybird";
+-  version = "0-unstable-2024-06-08";
++  version = "0-unstable-2024-07-11";
+ 
+   src = fetchFromGitHub {
+     owner = "LadybirdWebBrowser";
+     repo = "ladybird";
+-    rev = "2f68e361370040d8cdc75a8ed8af4239134ae481";
+-    hash = "sha256-EQZTsui4lGThSi+8a6KSyL5lJnO0A8fJ8HWY4jgkpUA=";
++    rev = "da8633b2d0ab3b9d8f1cdad39a8ad85ca2accf03";
++    hash = "sha256-NJSuhJWxeGPOVotK+s/mG2bfq19su08wBoxFDs/H9JU=";
+   };
+ 
+   postPatch = ''
+@@ -76,8 +79,8 @@ stdenv.mkDerivation (finalAttrs: {
+     # expected version in the package's CMake.
+ 
+     # Check that the versions match
+-    grep -F 'set(CLDR_VERSION "${cldr_version}")' Meta/CMake/locale_data.cmake || (echo cldr_version mismatch && exit 1)
+-    grep -F 'set(TZDB_VERSION "${tzdata.version}")' Meta/CMake/time_zone_data.cmake || (echo tzdata.version mismatch && exit 1)
++    grep -F 'locale_version = "${cldr_version}"' Meta/gn/secondary/Userland/Libraries/LibLocale/BUILD.gn || (echo cldr_version mismatch && exit 1)
++    grep -F 'tzdb_version = "${tzdata.version}"' Meta/gn/secondary/Userland/Libraries/LibTimeZone/BUILD.gn || (echo tzdata.version mismatch && exit 1)
+     grep -F 'set(CACERT_VERSION "${cacert_version}")' Meta/CMake/ca_certificates_data.cmake || (echo cacert_version mismatch && exit 1)
+ 
+     mkdir -p build/Caches
+@@ -116,9 +119,12 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = with qt6Packages; [
++    ffmpeg
++    libavif
+     libxcrypt
+     qtbase
+     qtmultimedia
++    skia
+     woff2
+   ] ++ lib.optional stdenv.isLinux [
+     qtwayland
+@@ -133,11 +139,8 @@ stdenv.mkDerivation (finalAttrs: {
+     # Disable network operations
+     "-DSERENITY_CACHE_DIR=Caches"
+     "-DENABLE_NETWORK_DOWNLOADS=OFF"
+-    "-DENABLE_COMMONMARK_SPEC_DOWNLOAD=OFF"
+   ] ++ lib.optionals stdenv.isLinux [
+     "-DCMAKE_INSTALL_LIBEXECDIR=libexec"
+-    # FIXME: Enable this when launching with the commandline flag --enable-gpu-painting doesn't fail calling eglBindAPI on GNU/Linux
+-    "-DENABLE_ACCELERATED_GRAPHICS=OFF"
+   ];
+ 
+   # FIXME: Add an option to -DENABLE_QT=ON on macOS to use Qt rather than Cocoa for the GUI

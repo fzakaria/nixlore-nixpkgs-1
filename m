@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "redyf" <redyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nomad-driver-podman: 0.5.2 -> 0.6.0
-Date: Fri, 12 Jul 2024 17:41:59 +0000
-Message-ID: <326611.patch.9756142adc8c@nixpkgs.nixlore.dev>
-In-Reply-To: <326611@nixpkgs.nixlore.dev>
-References: <326611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-tools: 1.212.0 -> 1.213.0
+Date: Fri, 12 Jul 2024 17:47:00 +0000
+Message-ID: <326593.c2226083112@nixpkgs.nixlore.dev>
+In-Reply-To: <326593@nixpkgs.nixlore.dev>
+References: <326593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326611/commits/9756142adc8c0aa9a234b696059a31aa78134d35
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326593#issuecomment-2226083112
+X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/nomad-driver-podman/default.nix      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 326593` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/nomad-driver-podman/default.nix b/pkgs/applications/networking/cluster/nomad-driver-podman/default.nix
-index 8eb6a4656318..11f6d7461d4a 100644
---- a/pkgs/applications/networking/cluster/nomad-driver-podman/default.nix
-+++ b/pkgs/applications/networking/cluster/nomad-driver-podman/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "nomad-driver-podman";
--  version = "0.5.2";
-+  version = "0.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-L2OnnSTrr49THE2ZQpuHagTjcg3/pt/ydivGmWZSvas=";
-+    sha256 = "sha256-cM/bu8d39mY85XtHJNIp9h0U3kzviSe87c2CQs9vVTA=";
-   };
- 
--  vendorHash = "sha256-0a8wnwyquDrEnPlR337uCxMzuc/9MjgGUsDd+xIfPhw=";
-+  vendorHash = "sha256-BdCcFR5vWXbZ+yumRdpozfuB3fqzVifErRQ7RAfdco8=";
- 
-   subPackages = [ "." ];
- 
+  1 package built:
+
+- wasm-tools

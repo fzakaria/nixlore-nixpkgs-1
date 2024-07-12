@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] artalk: add completion scripts
-Date: Thu, 11 Jul 2024 14:28:06 +0000
-Message-ID: <315892.merged.1720708086@nixpkgs.nixlore.dev>
-In-Reply-To: <315892@nixpkgs.nixlore.dev>
-References: <315892@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_Cantata_CDrummond_=E2=86=92_fork?=
+Date: Fri, 12 Jul 2024 17:44:44 +0000
+Message-ID: <315695.c2226077388@nixpkgs.nixlore.dev>
+In-Reply-To: <315695@nixpkgs.nixlore.dev>
+References: <315695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315892
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315695#issuecomment-2226077388
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fbc33ad88b10323cef39096a7f0b1d3c05dd0ee1.
+For reference, FreeBSD switched to nullobsi's fork: https://cgit.freebsd.org/ports/commit/?id=74e4cddbf7be1f64a8c4987342ce00de01f8fdc7
+
+Also see #317834.

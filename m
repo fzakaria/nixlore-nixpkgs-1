@@ -1,55 +1,54 @@
 From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] blender: cleanup conditional config
-Date: Fri, 12 Jul 2024 19:30:54 +0000
-Message-ID: <326636.patch.62d3fd9a5651@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] blender: fix build on aarch64-linux
+Date: Fri, 12 Jul 2024 19:30:55 +0000
+Message-ID: <326636.patch.546928b668e2@nixpkgs.nixlore.dev>
 In-Reply-To: <326636@nixpkgs.nixlore.dev>
 References: <326636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/62d3fd9a565180b665f97c1c50fb06eadeccbe46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/546928b668e28b56a045122f7978d08207307046
 X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rather than specify things just OFF or ON based on something, always set
-them to either OFF or ON based on that.
 ---
- pkgs/applications/misc/blender/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/applications/misc/blender/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-index 8ad88b906262..b87457314403 100644
+index b87457314403..503e739a74bd 100644
 --- a/pkgs/applications/misc/blender/default.nix
 +++ b/pkgs/applications/misc/blender/default.nix
-@@ -167,6 +167,7 @@ stdenv.mkDerivation (finalAttrs: {
-       "-DWITH_CODEC_SNDFILE=ON"
-       "-DWITH_CPU_CHECK=OFF"
-       "-DWITH_CYCLES_DEVICE_OPTIX=${if cudaSupport then "ON" else "OFF"}"
-+      "-DWITH_CYCLES_EMBREE=${if embreeSupport then "ON" else "OFF"}"
+@@ -170,6 +170,7 @@ stdenv.mkDerivation (finalAttrs: {
+       "-DWITH_CYCLES_EMBREE=${if embreeSupport then "ON" else "OFF"}"
        "-DWITH_CYCLES_OSL=OFF"
        "-DWITH_FFTW3=ON"
++      "-DWITH_HYDRA=${if openUsdSupport then "ON" else "OFF"}"
        "-DWITH_IMAGE_OPENJPEG=ON"
-@@ -185,7 +186,7 @@ stdenv.mkDerivation (finalAttrs: {
-       "-DWITH_SDL=OFF"
-       "-DWITH_STRICT_BUILD_OPTIONS=ON"
-       "-DWITH_TBB=ON"
--      "-DWITH_USD=ON"
-+      "-DWITH_USD=${if openUsdSupport then "ON" else "OFF"}"
- 
-       # Blender supplies its own FindAlembic.cmake (incompatible with the Alembic-supplied config file)
-       "-DALEMBIC_INCLUDE_DIR=${lib.getDev alembic}/include"
-@@ -197,13 +198,9 @@ stdenv.mkDerivation (finalAttrs: {
-       "-DWITH_GHOST_WAYLAND_DYNLOAD=OFF"
-       "-DWITH_GHOST_WAYLAND_LIBDECOR=ON"
-     ]
--    ++ lib.optionals (!embreeSupport) [
--      "-DWITH_CYCLES_EMBREE=OFF"
--    ]
-     ++ lib.optionals stdenv.isDarwin [
-       "-DLIBDIR=/does-not-exist"
-       "-DSSE2NEON_INCLUDE_DIR=${sse2neon}/lib"
--      "-DWITH_USD=OFF" # currently fails on darwin
-     ]
-     ++ lib.optional stdenv.cc.isClang "-DPYTHON_LINKFLAGS=" # Clang doesn't support "-export-dynamic"
-     ++ lib.optionals cudaSupport [
+       "-DWITH_INSTALL_PORTABLE=OFF"
+       "-DWITH_JACK=${if jackaudioSupport then "ON" else "OFF"}"
+@@ -177,6 +178,7 @@ stdenv.mkDerivation (finalAttrs: {
+       "-DWITH_MOD_OCEANSIM=ON"
+       "-DWITH_OPENCOLLADA=${if colladaSupport then "ON" else "OFF"}"
+       "-DWITH_OPENCOLORIO=ON"
++      "-DWITH_OPENIMAGEDENOISE=${if openImageDenoiseSupport then "ON" else "OFF"}"
+       "-DWITH_OPENSUBDIV=ON"
+       "-DWITH_OPENVDB=ON"
+       "-DWITH_PULSEAUDIO=OFF"
+@@ -284,7 +286,6 @@ stdenv.mkDerivation (finalAttrs: {
+           libXxf86vm
+           openal
+           openxr-loader
+-          pyPkgsOpenusd
+         ]
+       else
+         [
+@@ -300,6 +301,7 @@ stdenv.mkDerivation (finalAttrs: {
+         ]
+     )
+     ++ lib.optionals cudaSupport [ cudaPackages.cuda_cudart ]
++    ++ lib.optionals openUsdSupport [ pyPkgsOpenusd ]
+     ++ lib.optionals waylandSupport [
+       dbus
+       libdecor'

@@ -1,28 +1,49 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [Backport release-24.05] Development shell with a pinned nixfmt
-Date: Fri, 12 Jul 2024 19:09:52 +0000
-Message-ID: <326630@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] ci: init directory
+Date: Fri, 12 Jul 2024 19:09:53 +0000
+Message-ID: <326630.patch.5f1fbdaff650@nixpkgs.nixlore.dev>
+In-Reply-To: <326630@nixpkgs.nixlore.dev>
+References: <326630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326630/commits/5f1fbdaff650df5928fb2a933a19365daf7323c1
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This creates a new directory for all CI support files, will be populated
+in future commits.
 
-Manual backport of https://github.com/NixOS/nixpkgs/pull/322512
-
-## Things done
-
+(cherry picked from commit 13599930cb314ca9335fbb9dcb31acc4342f748d)
 ---
+ .github/CODEOWNERS | 3 ++-
+ ci/README.md       | 4 ++++
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+ create mode 100644 ci/README.md
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326630
-base-commit: 49aa24318ca2468a131fb25b3b8b0593601b7de2
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index eaa434d3d0bf..f1f2eb462a1d 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -11,8 +11,9 @@
+ # This also holds true for GitHub teams. Since almost none of our teams have write
+ # permissions, you need to list all members of the team with commit access individually.
+ 
+-# GitHub actions
++# CI
+ /.github/workflows @NixOS/Security @Mic92 @zowoq
++/ci @infinisil
+ 
+ # EditorConfig
+ /.editorconfig @Mic92 @zowoq
+diff --git a/ci/README.md b/ci/README.md
+new file mode 100644
+index 000000000000..79dc4b3bce71
+--- /dev/null
++++ b/ci/README.md
+@@ -0,0 +1,4 @@
++# CI support files
++
++This directory contains files to support CI, such as [GitHub Actions](https://github.com/NixOS/nixpkgs/tree/master/.github/workflows) and [Ofborg](https://github.com/nixos/ofborg).
++This is in contrast with [`maintainers/scripts`](`../maintainers/scripts`) which is for human use instead.

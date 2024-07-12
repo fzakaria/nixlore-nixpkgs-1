@@ -1,15 +1,20 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.lsp-bridge: add setuptools for python 3.12
+Subject: [PATCH 0/1] [Backport release-24.05] orca-slicer: 2.0.0 -> 2.1.1
 Date: Fri, 12 Jul 2024 04:49:52 +0000
-Message-ID: <326203.merged.1720759792@nixpkgs.nixlore.dev>
-In-Reply-To: <326203@nixpkgs.nixlore.dev>
-References: <326203@nixpkgs.nixlore.dev>
+Message-ID: <326458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326203
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326458
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46ab383b3de3bf400d9ef805d0909f2af182517a.
+Bot-based backport to `release-24.05`, triggered by a label in #324086.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326458
+base-commit: dd9851f861e761aed6275ac5d3d607e86dccc422

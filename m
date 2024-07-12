@@ -1,85 +1,84 @@
 From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] python311Packages.python-zunclient: init at 5.0.0
-Date: Fri, 12 Jul 2024 19:31:42 +0000
-Message-ID: <326636.patch.b17334ddea2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] python311Packages.python-watcherclient: init at 4.4.0
+Date: Fri, 12 Jul 2024 19:31:43 +0000
+Message-ID: <326636.patch.df7c3dc13faf@nixpkgs.nixlore.dev>
 In-Reply-To: <326636@nixpkgs.nixlore.dev>
 References: <326636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/b17334ddea2a747375f66d48544a0393bdf08642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/df7c3dc13faffdc53a14d0a3f121832921f95ce9
 X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://opendev.org/openstack/python-zunclient
-https://docs.openstack.org/python-zunclient/latest/
+https://opendev.org/openstack/python-watcherclient
+https://wiki.openstack.org/wiki/Watcher
 ---
  .../python-openstackclient/default.nix        |  2 +
- .../python-zunclient/default.nix              | 92 +++++++++++++++++++
+ .../python-watcherclient/default.nix          | 75 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  1 +
  pkgs/top-level/python-packages.nix            |  2 +
- 4 files changed, 97 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-zunclient/default.nix
+ 4 files changed, 80 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-watcherclient/default.nix
 
 diff --git a/pkgs/development/python-modules/python-openstackclient/default.nix b/pkgs/development/python-modules/python-openstackclient/default.nix
-index d54b7d906d2f..ffa0017a6e2f 100644
+index ffa0017a6e2f..890fc02a1a88 100644
 --- a/pkgs/development/python-modules/python-openstackclient/default.nix
 +++ b/pkgs/development/python-modules/python-openstackclient/default.nix
-@@ -18,6 +18,7 @@
+@@ -17,6 +17,7 @@
+   python-mistralclient,
    python-neutronclient,
    python-openstackclient,
++  python-watcherclient,
    python-zaqarclient,
-+  python-zunclient,
+   python-zunclient,
    requests-mock,
-   requests,
-   setuptools,
 @@ -81,6 +82,7 @@ buildPythonPackage rec {
+         python-manilaclient
          python-mistralclient
          python-neutronclient
++        python-watcherclient
          python-zaqarclient
-+        python-zunclient
+         python-zunclient
        ];
-     };
-     tests.version = testers.testVersion {
-diff --git a/pkgs/development/python-modules/python-zunclient/default.nix b/pkgs/development/python-modules/python-zunclient/default.nix
+diff --git a/pkgs/development/python-modules/python-watcherclient/default.nix b/pkgs/development/python-modules/python-watcherclient/default.nix
 new file mode 100644
-index 000000000000..f538cdbac638
+index 000000000000..b3cc4267f30c
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-zunclient/default.nix
-@@ -0,0 +1,92 @@
++++ b/pkgs/development/python-modules/python-watcherclient/default.nix
+@@ -0,0 +1,75 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  docker,
++  cliff,
 +  fetchFromGitHub,
 +  keystoneauth1,
 +  openstackdocstheme,
 +  osc-lib,
 +  oslo-i18n,
-+  oslo-log,
++  oslo-serialization,
 +  oslo-utils,
 +  pbr,
-+  prettytable,
 +  pythonOlder,
 +  setuptools,
++  sphinxcontrib-apidoc,
 +  sphinxHook,
 +  stestr,
-+  websocket-client,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "python-zunclient";
-+  version = "5.0.0";
++  pname = "python-watcherclient";
++  version = "4.4.0";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
 +    owner = "openstack";
-+    repo = "python-zunclient";
++    repo = "python-watcherclient";
 +    rev = "refs/tags/${version}";
-+    hash = "sha256-EVfrxSc/eHYZR0FGFnNAxFCiXangt8uRkAC2zpwWqcA=";
++    hash = "sha256-lDdiZKaeteKZEyfjpBx8KY+0FLFOYAnQXl0pTbqq0Ss=";
 +  };
 +
 +  env.PBR_VERSION = version;
@@ -91,77 +90,61 @@ index 000000000000..f538cdbac638
 +
 +  nativeBuildInputs = [
 +    openstackdocstheme
++    sphinxcontrib-apidoc
 +    sphinxHook
 +  ];
 +
 +  sphinxBuilders = [ "man" ];
 +
-+  # python-openstackclient is unused upstream
-+  # and will cause infinite recursion in openstackclient-full package.
-+  pythonRemoveDeps = [ "python-openstackclient" ];
-+
 +  dependencies = [
-+    docker
++    cliff
 +    keystoneauth1
 +    osc-lib
 +    oslo-i18n
-+    oslo-log
++    oslo-serialization
 +    oslo-utils
-+    prettytable
-+    websocket-client
 +  ];
 +
 +  nativeCheckInputs = [ stestr ];
 +
 +  checkPhase = ''
 +    runHook preCheck
-+    stestr run -e <(echo "
-+      zunclient.tests.unit.test_shell.ShellTest.test_main_endpoint_internal
-+      zunclient.tests.unit.test_shell.ShellTest.test_main_endpoint_public
-+      zunclient.tests.unit.test_shell.ShellTest.test_main_env_region
-+      zunclient.tests.unit.test_shell.ShellTest.test_main_no_region
-+      zunclient.tests.unit.test_shell.ShellTest.test_main_option_region
-+      zunclient.tests.unit.test_shell.ShellTestKeystoneV3.test_main_endpoint_internal
-+      zunclient.tests.unit.test_shell.ShellTestKeystoneV3.test_main_endpoint_public
-+      zunclient.tests.unit.test_shell.ShellTestKeystoneV3.test_main_env_region
-+      zunclient.tests.unit.test_shell.ShellTestKeystoneV3.test_main_no_region
-+      zunclient.tests.unit.test_shell.ShellTestKeystoneV3.test_main_option_region
-+    ")
++    stestr run
 +    runHook postCheck
 +  '';
 +
-+  pythonImportsCheck = [ "zunclient" ];
++  pythonImportsCheck = [ "watcherclient" ];
 +
 +  meta = {
-+    homepage = "https://opendev.org/openstack/python-zunclient";
-+    description = "Client library for OpenStack Zun API";
++    homepage = "https://opendev.org/openstack/python-watcherclient";
++    description = "Client library for OpenStack Watcher API";
 +    license = lib.licenses.asl20;
-+    mainProgram = "zun";
++    mainProgram = "watcher";
 +    maintainers = lib.teams.openstack.members;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 72bc5f9c3087..d4293c78ebaa 100644
+index d4293c78ebaa..33460eb4d60b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -22916,6 +22916,7 @@ with pkgs;
    mistralclient = with python311Packages; toPythonApplication python-mistralclient;
    swiftclient = with python311Packages; toPythonApplication python-swiftclient;
    troveclient = with python311Packages; toPythonApplication python-troveclient;
-+  zunclient = with python311Packages; toPythonApplication python-zunclient;
++  watcherclient = with python311Packages; toPythonApplication python-watcherclient;
+   zunclient = with python311Packages; toPythonApplication python-zunclient;
  
    openvdb = callPackage ../development/libraries/openvdb { };
- 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 07bbb8a3f241..acac2234ca16 100644
+index acac2234ca16..42929bc9020f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12860,6 +12860,8 @@ self: super: with self; {
+@@ -12846,6 +12846,8 @@ self: super: with self; {
  
-   python-zbar = callPackage ../development/python-modules/python-zbar { };
+   python-vlc = callPackage ../development/python-modules/python-vlc { };
  
-+  python-zunclient = callPackage ../development/python-modules/python-zunclient { };
++  python-watcherclient = callPackage ../development/python-modules/python-watcherclient { };
 +
-   pythran = callPackage ../development/python-modules/pythran {
-     inherit (pkgs.llvmPackages) openmp;
-   };
+   python-whois = callPackage ../development/python-modules/python-whois { };
+ 
+   python-wifi = callPackage ../development/python-modules/python-wifi { };

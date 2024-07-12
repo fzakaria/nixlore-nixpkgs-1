@@ -1,15 +1,20 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgis-ltr: fix pyqt patch
-Date: Fri, 12 Jul 2024 21:51:00 +0000
-Message-ID: <326550.merged.1720821060@nixpkgs.nixlore.dev>
-In-Reply-To: <326550@nixpkgs.nixlore.dev>
-References: <326550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: 2.17.2 -> 2.18.1
+Date: Fri, 12 Jul 2024 21:52:01 +0000
+Message-ID: <326252.c2226401718@nixpkgs.nixlore.dev>
+In-Reply-To: <326252@nixpkgs.nixlore.dev>
+References: <326252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326550
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326252#issuecomment-2226401718
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b6a0890371976e066083789f3039c6f78af95d6.
+Result of `nixpkgs-review pr 326252` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- fastfetch
+- fastfetch.man

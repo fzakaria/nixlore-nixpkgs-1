@@ -1,23 +1,19 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] darwin.apple_sdk_12_3: init at 12.3
-Date: Fri, 12 Jul 2024 03:08:29 +0000
-Message-ID: <326406.rc1675054085@nixpkgs.nixlore.dev>
-In-Reply-To: <326406.patch.1542e50e600e@nixpkgs.nixlore.dev>
-References: <326406@nixpkgs.nixlore.dev> <326406.patch.1542e50e600e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use SRI hash in fetchFromOrCz
+Date: Fri, 12 Jul 2024 03:11:37 +0000
+Message-ID: <326437.r2173597676@nixpkgs.nixlore.dev>
+In-Reply-To: <326437@nixpkgs.nixlore.dev>
+References: <326437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326406#discussion_r1675054085
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326437#pullrequestreview-2173597676
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-sdk-12.3/libs/xpc.nix b/pkgs/os-specific/darwin/apple-sdk-12.3/libs/xpc.nix
-> @@ -0,0 +1,12 @@
-> +{ darwin-stubs, stdenv }:
-> +
-> +stdenv.mkDerivation {
+Approved.
 
-```suggestion
-stdenvNoCC.mkDerivation {
-```
+`cdimgtools.src` fetches as expected
+
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>

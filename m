@@ -1,42 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] uni: 2.7.0 -> 2.8.0
-Date: Fri, 12 Jul 2024 19:30:40 +0000
-Message-ID: <326636.patch.3a35a2e7f2ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python312Packages.marshmallow-dataclass: 8.7.0 -> 8.7.1
+Date: Fri, 12 Jul 2024 19:30:41 +0000
+Message-ID: <326636.patch.acc1b62aebb4@nixpkgs.nixlore.dev>
 In-Reply-To: <326636@nixpkgs.nixlore.dev>
 References: <326636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/3a35a2e7f2ca338280dbd6113ba5288aa880252d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/acc1b62aebb4e58c498b1e4b5580db4592fc06a9
 X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/uni/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/lovasoa/marshmallow_dataclass/compare/refs/tags/v8.7.0...v8.7.1
 
-diff --git a/pkgs/applications/misc/uni/default.nix b/pkgs/applications/misc/uni/default.nix
-index 5773c13ae68e..04ffa390d4b3 100644
---- a/pkgs/applications/misc/uni/default.nix
-+++ b/pkgs/applications/misc/uni/default.nix
-@@ -5,16 +5,16 @@
+Changelog: https://github.com/lovasoa/marshmallow_dataclass/blob/v8.7.1/CHANGELOG.md
+---
+ .../python-modules/marshmallow-dataclass/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/marshmallow-dataclass/default.nix b/pkgs/development/python-modules/marshmallow-dataclass/default.nix
+index 163bc0516787..3f270d21bce4 100644
+--- a/pkgs/development/python-modules/marshmallow-dataclass/default.nix
++++ b/pkgs/development/python-modules/marshmallow-dataclass/default.nix
+@@ -12,7 +12,7 @@
  
- buildGoModule rec {
-   pname = "uni";
--  version = "2.7.0";
-+  version = "2.8.0";
+ buildPythonPackage rec {
+   pname = "marshmallow-dataclass";
+-  version = "8.7.0";
++  version = "8.7.1";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "arp242";
-     repo = "uni";
+   disabled = pythonOlder "3.7";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "lovasoa";
+     repo = "marshmallow_dataclass";
      rev = "refs/tags/v${version}";
--    hash = "sha256-ociPkuRtpBS+x1zSVNYk8oqAsJZGv31/TUUUlBOYhJA=";
-+    hash = "sha256-LSmQtndWBc7wCYBnyaeDb4Le4PQPcSO8lTp+CSC2jbc=";
+-    hash = "sha256-O96Xv732euS0X+1ilhLVMoazpC4kUSJvyVYwdj10e2E=";
++    hash = "sha256-0OXP78oyNe/UcI05NHskPyXAuX3dwAW4Uz4dI4b8KV0=";
    };
  
--  vendorHash = "sha256-/PvBn2RRYuVpjnrIL1xAcVqAKZuIV2KTSyVtBW1kqj4=";
-+  vendorHash = "sha256-4w5L5Zg0LJX2v4mqLLjAvEdh3Ad69MLa97SR6RY3fT4=";
- 
-   ldflags = [
-     "-s"
+   propagatedBuildInputs = [

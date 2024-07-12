@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.faraday-plugins: 1.18.0 -> 1.18.1
-Date: Fri, 12 Jul 2024 20:30:57 +0000
-Message-ID: <326495.merged.1720816257@nixpkgs.nixlore.dev>
-In-Reply-To: <326495@nixpkgs.nixlore.dev>
-References: <326495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lubelogger: 1.3.1 -> 1.3.5 and switch license to MIT
+Date: Fri, 12 Jul 2024 20:41:30 +0000
+Message-ID: <326391.c2226324580@nixpkgs.nixlore.dev>
+In-Reply-To: <326391@nixpkgs.nixlore.dev>
+References: <326391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326495
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326391#issuecomment-2226324580
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89822fd8f50a4a687f4def141cd13c0ee2c2a894.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4241

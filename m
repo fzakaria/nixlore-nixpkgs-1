@@ -1,15 +1,29 @@
-From: "pastly" <pastly@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Re-add grab-site with updates to dependencies for python 3.12
-Date: Thu, 11 Jul 2024 22:47:57 +0000
-Message-ID: <321601.closed.1720738077@nixpkgs.nixlore.dev>
-In-Reply-To: <321601@nixpkgs.nixlore.dev>
-References: <321601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] key-rack: init at 0.4.0
+Date: Fri, 12 Jul 2024 02:08:20 +0000
+Message-ID: <321743.rc1675011150@nixpkgs.nixlore.dev>
+In-Reply-To: <321743.rc1673876725@nixpkgs.nixlore.dev>
+References: <321743@nixpkgs.nixlore.dev> <321743.rc1673876725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321601
-X-GitHub-Login: pastly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321743#discussion_r1675011150
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/ke/key-rack/package.nix b/pkgs/by-name/ke/key-rack/package.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +  };
+> +
+> +  meta = {
+> +    description = "View and edit your apps’ keys";
+> +    homepage = "https://gitlab.gnome.org/sophie-h/key-rack";
+> +    license = lib.licenses.gpl3Plus;
+> +    maintainers = with lib.maintainers; [ getchoo ];
+> +    mainProgram = "key-rack";
+
+> ...for once i thought one of these gnome apps might work on darwin :(
+
+Many work, but you'll only know after testing them

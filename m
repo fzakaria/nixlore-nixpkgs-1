@@ -1,17 +1,64 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.nix_2_23: 2.23.2 -> 2.23.3
-Date: Fri, 12 Jul 2024 09:56:31 +0000
-Message-ID: <326163.r2174347671@nixpkgs.nixlore.dev>
-In-Reply-To: <326163@nixpkgs.nixlore.dev>
-References: <326163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] open-webui: 0.3.7 -> 0.3.8
+Date: Fri, 12 Jul 2024 09:57:15 +0000
+Message-ID: <326337.c2225234355@nixpkgs.nixlore.dev>
+In-Reply-To: <326337@nixpkgs.nixlore.dev>
+References: <326337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326163#pullrequestreview-2174347671
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326337#issuecomment-2225234355
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 326337` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
+  2 packages marked as broken and skipped:
+
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+
+  4 packages failed to build:
+
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+
+  34 packages built:
+
+- open-webui
+- open-webui.dist
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
+- python311Packages.chromadb
+- python311Packages.chromadb.dist
+- python311Packages.ctranslate2
+- python311Packages.ctranslate2.dist
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
+- python311Packages.libretranslate
+- python311Packages.libretranslate.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
+- python312Packages.argos-translate-files
+- python312Packages.argos-translate-files.dist
+- python312Packages.argostranslate
+- python312Packages.argostranslate.dist
+- python312Packages.chromadb
+- python312Packages.chromadb.dist
+- python312Packages.ctranslate2
+- python312Packages.ctranslate2.dist
+- python312Packages.faster-whisper
+- python312Packages.faster-whisper.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.translatehtml
+- python312Packages.translatehtml.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist

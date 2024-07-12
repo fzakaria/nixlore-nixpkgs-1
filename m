@@ -1,39 +1,15 @@
-From: "Drewry Pope" <drewrypope@gmail.com>
+From: "dezren39" <dezren39@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] shebang
-Date: Fri, 12 Jul 2024 05:43:28 +0000
-Message-ID: <326475.patch.7ba056703a1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] Merge pull request #6 from dezren39/patch-2
+Date: Fri, 12 Jul 2024 05:43:29 +0000
+Message-ID: <326475.patch.d15d5961205f@nixpkgs.nixlore.dev>
 In-Reply-To: <326475@nixpkgs.nixlore.dev>
 References: <326475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326475/commits/7ba056703a1e66fab566ddbe707a7c1e40879f2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326475/commits/d15d5961205f45312e6cf33bba1b9fe04cd46e39
 X-GitHub-Login: dezren39
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wr/wrangler/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/wr/wrangler/package.nix b/pkgs/by-name/wr/wrangler/package.nix
-index 9e8ba3e5eb73..322a7f1fe40d 100644
---- a/pkgs/by-name/wr/wrangler/package.nix
-+++ b/pkgs/by-name/wr/wrangler/package.nix
-@@ -56,7 +56,7 @@ in
- 
-   # this was taken from a previous script which was generated somehow
-   wranglerScript = pkgs.writeText "wrangler" ''
--        #!/bin/sh
-+        #!${pkgs.bash}/bin/sh
-         basedir=$(dirname "$(echo "$0" | sed -e 's,\\,/,g')")
- 
-         case `uname` in
-@@ -95,7 +95,6 @@ in
-     cp -r packages/workers-tsconfig $out/lib/packages
-     cp $wranglerScript $out/bin/wrangler
-     chmod a+x $out/bin/wrangler
--    substituteInPlace $out/bin/wrangler --replace-warn /bin/sh ${pkgs.bash}/bin/sh
-     substituteInPlace $out/bin/wrangler --replace-warn WRANGLER_PATH $out
-   '';
-   passthru.updateScript = ./update.sh;
+[nixlore: commit d15d5961205f45312e6cf33bba1b9fe04cd46e39 is a merge and has no patch of its own.]

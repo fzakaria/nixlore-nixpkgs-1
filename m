@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Elisp updates
-Date: Fri, 12 Jul 2024 15:00:22 +0000
-Message-ID: <325055.c2225778581@nixpkgs.nixlore.dev>
-In-Reply-To: <325055@nixpkgs.nixlore.dev>
-References: <325055@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_libxml2:_2.12.7_=E2=86=92_2.13.2?=
+Date: Fri, 12 Jul 2024 19:30:05 +0000
+Message-ID: <324629.closed.1720812605@nixpkgs.nixlore.dev>
+In-Reply-To: <324629@nixpkgs.nixlore.dev>
+References: <324629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325055#issuecomment-2225778581
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324629
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this ready for review?  I ask because it is in draft mode.
+Closed without merging.

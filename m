@@ -1,27 +1,28 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "jeaye" <jeaye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] koboldcpp: use python3, fix cuda linkage, patch out unused flags, streamline callPackage args
-Date: Fri, 12 Jul 2024 01:32:18 +0000
-Message-ID: <325540.rc1674950802@nixpkgs.nixlore.dev>
-In-Reply-To: <325540.rc1674912898@nixpkgs.nixlore.dev>
-References: <325540@nixpkgs.nixlore.dev> <325540.rc1674912898@nixpkgs.nixlore.dev>
+Subject: Re: Can't use sudo inside distrobox
+Date: Fri, 12 Jul 2024 01:50:26 +0000
+Message-ID: <325067.c2224271543@nixpkgs.nixlore.dev>
+In-Reply-To: <325067@nixpkgs.nixlore.dev>
+References: <325067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325540#discussion_r1674950802
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325067#issuecomment-2224271543
+X-GitHub-Login: jeaye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
-> @@ -28,38 +29,53 @@
-> [...]
->  
-> +  makeWrapperArgs = lib.optionalString config.cudaSupport ''
-> +    --prefix LD_LIBRARY_PATH: "${lib.makeLibraryPath [ addDriverRunpath.driverLink ]}"
-> +  '';
-> +
-> +  containsValidCapability = lib.any (
-> +    x: x == builtins.head cudaCapabilities
-> +  ) cudaPackages.cudaFlags.cudaCapabilities;
+I see the same thing in an Ubuntu 24.04 container I made with distrobox some time ago, after upgrading NixOS to 24.05.
 
-Yeah that's true, I will remove this
+```
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.36, NixOS, 24.05 (Uakari), 24.05.2472.c0d0be00d4ec`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.4`
+ - channels(root): `"nixos-24.05"`
+ - nixpkgs: `/home/jeaye/.nix-defexpr/channels/nixpkgs`
+```
+
+Any luck, @gaykitty?

@@ -1,53 +1,43 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/14] tika: stop overwriting maven
-Date: Fri, 12 Jul 2024 14:21:24 +0000
-Message-ID: <326566.patch.76dd6ab59a1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/14] gephi: stop overwriting maven
+Date: Fri, 12 Jul 2024 14:21:25 +0000
+Message-ID: <326566.patch.6558165366ac@nixpkgs.nixlore.dev>
 In-Reply-To: <326566@nixpkgs.nixlore.dev>
 References: <326566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326566/commits/76dd6ab59a1d10191bdacdbee551557a127e3fb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326566/commits/6558165366acc058180738d050c2bb90af9ba25a
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ti/tika/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/applications/science/misc/gephi/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/ti/tika/package.nix b/pkgs/by-name/ti/tika/package.nix
-index 932cb99a945f..fb178fbd8707 100644
---- a/pkgs/by-name/ti/tika/package.nix
-+++ b/pkgs/by-name/ti/tika/package.nix
-@@ -9,8 +9,6 @@
- }:
+diff --git a/pkgs/applications/science/misc/gephi/default.nix b/pkgs/applications/science/misc/gephi/default.nix
+index 77b6584412a5..fe638bde1ba4 100644
+--- a/pkgs/applications/science/misc/gephi/default.nix
++++ b/pkgs/applications/science/misc/gephi/default.nix
+@@ -1,11 +1,6 @@
+ { lib, fetchFromGitHub, jdk11, maven, jogl }:
  
- let
--  maven' = maven.override { jdk = jdk8; };
--
-   mvnDepsHashes = {
-     "x86_64-linux" = "sha256-M8O1EJtlTm+mVy/qxapRcBWxD14eYL/LLUxP2uOBoM4=";
-     "aarch64-linux" = "sha256-+ewdV9g0MfgiBiRAimkIZp9lrOTKnKnBB1LqhIlOSaQ=";
-@@ -22,7 +20,7 @@ let
-     mvnDepsHashes.${stdenv.system}
-       or (lib.warn "This platform doesn't have a default mvnDepsHash value, you'll need to specify it manually" lib.fakeHash);
- in
--maven'.buildMavenPackage rec {
+-let
+-  mavenJdk11 = maven.override {
+-    jdk = jdk11;
+-  };
+-in
+-mavenJdk11.buildMavenPackage rec {
 +maven.buildMavenPackage rec {
-   pname = "tika";
-   version = "2.9.2";
+   pname = "gephi";
+   version = "0.10.1";
  
-@@ -42,10 +40,11 @@ maven'.buildMavenPackage rec {
-     "org.junit.platform:junit-platform-launcher:1.10.0"
-   ];
+@@ -16,6 +11,7 @@ mavenJdk11.buildMavenPackage rec {
+     hash = "sha256-ZNSEaiD32zFfF2ISKa1CmcT9Nq6r5i2rNHooQAcVbn4=";
+   };
  
-+  mvnJdk = jdk8;
-   mvnHash = if mvnDepsHash != null then mvnDepsHash else knownMvnDepsHash;
++  mvnJdk = jdk11;
+   mvnHash = "sha256-/2/Yb26Ry0NHQQ3j0LXnjwC0wQqJiztvTgWixyMJqvg=";
  
-   mvnParameters = toString [
--    "-DskipTests=true" # skip tests (out of memory execptions)
-+    "-DskipTests=true" # skip tests (out of memory exceptions)
-     "-Dossindex.skip" # skip dependency with vulnerability (recommended by upstream)
-   ];
- 
+   nativeBuildInputs = [ jdk11 ];

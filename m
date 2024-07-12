@@ -1,24 +1,26 @@
-From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opensearch-benchmark: init at 1.7.1
-Date: Fri, 12 Jul 2024 16:15:38 +0000
-Message-ID: <326521.rc1676160873@nixpkgs.nixlore.dev>
-In-Reply-To: <326521.rc1675860857@nixpkgs.nixlore.dev>
-References: <326521@nixpkgs.nixlore.dev> <326521.rc1675860857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qutebrowser(fix): use pip install
+Date: Fri, 12 Jul 2024 16:16:01 +0000
+Message-ID: <326464.rc1676161277@nixpkgs.nixlore.dev>
+In-Reply-To: <326464.patch.f9f03f7297f8@nixpkgs.nixlore.dev>
+References: <326464@nixpkgs.nixlore.dev> <326464.patch.f9f03f7297f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326521#discussion_r1676160873
-X-GitHub-Login: ByteSudoer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326464#discussion_r1676161277
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opensearch-benchmark/package.nix b/pkgs/by-name/op/opensearch-benchmark/package.nix
-> @@ -0,0 +1,91 @@
-> +{ lib
-> +, python3
-> +, fetchPypi
-> +}:
-> +let
-> +  python = python3.override {
+> diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+> @@ -82,9 +85,9 @@ python3.pkgs.buildPythonApplication {
+>    installPhase = ''
+>      runHook preInstall
+>  
+> +    export PYTHONOPTIMIZE=1
+>      make -f misc/Makefile \
+> -      PYTHON=${python3.pythonOnBuildForHost.interpreter} \
+> -      PREFIX=. \
+> +      PYTHON=${(python3.pythonOnBuildForHost.withPackages (p: [p.pip])).interpreter} \
 
-I thought that would prevent some packages from rebuilding
+Does it suffice to put pip in `nativeBuildInputs`?

@@ -1,44 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] clever-tools: 3.8.2 -> 3.8.3
-Date: Fri, 12 Jul 2024 19:31:33 +0000
-Message-ID: <326636.patch.00e6539b20c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python312Packages.ipycanvas: 0.13.2 -> 0.13.3
+Date: Fri, 12 Jul 2024 19:31:34 +0000
+Message-ID: <326636.patch.80abbb9d60a7@nixpkgs.nixlore.dev>
 In-Reply-To: <326636@nixpkgs.nixlore.dev>
 References: <326636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/00e6539b20c4068b080797716bd3b6a656fd0191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/80abbb9d60a78e095ae6696dfb8e51e18a122f87
 X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/jupyter-widgets-contrib/ipycanvas/releases/tag/0.13.3
 ---
- pkgs/by-name/cl/clever-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/ipycanvas/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/cl/clever-tools/package.nix b/pkgs/by-name/cl/clever-tools/package.nix
-index 01832874d51f..ddea9886a888 100644
---- a/pkgs/by-name/cl/clever-tools/package.nix
-+++ b/pkgs/by-name/cl/clever-tools/package.nix
-@@ -10,7 +10,7 @@
- buildNpmPackage rec {
-   pname = "clever-tools";
+diff --git a/pkgs/development/python-modules/ipycanvas/default.nix b/pkgs/development/python-modules/ipycanvas/default.nix
+index 34bb4c7916ab..2a0e06c9ec02 100644
+--- a/pkgs/development/python-modules/ipycanvas/default.nix
++++ b/pkgs/development/python-modules/ipycanvas/default.nix
+@@ -11,14 +11,14 @@
  
--  version = "3.8.2";
-+  version = "3.8.3";
+ buildPythonPackage rec {
+   pname = "ipycanvas";
+-  version = "0.13.2";
++  version = "0.13.3";
+   pyproject = true;
  
-   nodejs = nodejs_18;
+   disabled = pythonOlder "3.7";
  
-@@ -18,10 +18,10 @@ buildNpmPackage rec {
-     owner = "CleverCloud";
-     repo = "clever-tools";
-     rev = version;
--    hash = "sha256-cBFdxJrH/1l6YpvdJTeLQf1zl6pm3IbPryimtewh9fc=";
-+    hash = "sha256-70wyu8+Jb9kR5lIucBZG9UWIufMhsgMBMkT2ohGvE50=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-Ujh9nYf2WVXzlVL7eSfEReXl5JN9hTgU2RDL6O+g+3k=";
++    hash = "sha256-ToZ8UJsB9cTPwAn32SHjLloSoCmshW54wE/xW2VpLEo=";
    };
  
--  npmDepsHash = "sha256-cY7wB0IQPLHOOuOLunjeJASp1Ba7ri8cj05/2HveJ7A=";
-+  npmDepsHash = "sha256-LljwS6Rd/8WnGpxSHwCr87KWLaRR2i7sMdUuuprYiOE=";
- 
-   dontNpmBuild = true;
- 
+   # We relax dependencies here instead of pulling in a patch because upstream

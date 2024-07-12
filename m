@@ -1,27 +1,24 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seagoat: init at 0.50.1
-Date: Fri, 12 Jul 2024 13:13:17 +0000
-Message-ID: <325545.rc1675870979@nixpkgs.nixlore.dev>
-In-Reply-To: <325545.rc1675663652@nixpkgs.nixlore.dev>
-References: <325545@nixpkgs.nixlore.dev> <325545.rc1675663652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] koboldcpp: use python3, fix cuda linkage, patch out unused flags, streamline callPackage args
+Date: Fri, 12 Jul 2024 14:25:14 +0000
+Message-ID: <325540.rc1676008559@nixpkgs.nixlore.dev>
+In-Reply-To: <325540.rc1674917673@nixpkgs.nixlore.dev>
+References: <325540@nixpkgs.nixlore.dev> <325540.rc1674917673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325545#discussion_r1675870979
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325540#discussion_r1676008559
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/seagoat/package.nix b/pkgs/by-name/se/seagoat/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +    wrapProgram $out/bin/seagoat-server \
-> +      --prefix PATH : "${ripgrep}/bin"
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "local-first semantic code search engine";
-> +    homepage = "https://kantord.github.io/SeaGOAT/";
-> +    license = licenses.mit;
+> diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
+> @@ -133,10 +149,26 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+>      runHook postInstall
+>    '';
+>  
+> +  # `env.NIX_CFLAGS_COMPILE` is not respected by KoboldCpp, so the Makefile has to be manually patched
 
-I guess should be `seagoat`
+> `EDIT: Could this have been the effect of LLAMA_NATIVE=ON which sets march=native?`
+
+Hmm? That's in the `CMakeLists.txt` we're using `Makefile`

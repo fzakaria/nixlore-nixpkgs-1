@@ -1,46 +1,53 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] godot3-mono: fix scons override python3 argument
-Date: Fri, 12 Jul 2024 05:49:55 +0000
-Message-ID: <326478@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] godot3-mono: fix scons override python3 argument
+Date: Fri, 12 Jul 2024 05:49:56 +0000
+Message-ID: <326478.patch.e550655a7119@nixpkgs.nixlore.dev>
+In-Reply-To: <326478@nixpkgs.nixlore.dev>
+References: <326478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326478/commits/e550655a7119693b90c1dfc271169a1ff7dccf24
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/godot/3/mono/default.nix | 4 ++--
+ pkgs/development/tools/godot/3/mono/glue.nix    | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326478
-base-commit: bb53e43ec027baff41de475ebe1a7fb2f9f58608
+diff --git a/pkgs/development/tools/godot/3/mono/default.nix b/pkgs/development/tools/godot/3/mono/default.nix
+index 96130cb92abf..9c6da83d434f 100644
+--- a/pkgs/development/tools/godot/3/mono/default.nix
++++ b/pkgs/development/tools/godot/3/mono/default.nix
+@@ -6,12 +6,12 @@
+ , dotnet-sdk
+ , writeText
+ , scons
+-, python311
++, python311Packages
+ }:
+ 
+ (godot3.override {
+   scons = scons.override {
+-    python3 = python311;
++    python3Packages = python311Packages;
+   };
+ }).overrideAttrs (self: base: {
+   pname = "godot3-mono";
+diff --git a/pkgs/development/tools/godot/3/mono/glue.nix b/pkgs/development/tools/godot/3/mono/glue.nix
+index e914bd04e55f..09659d0ab48d 100644
+--- a/pkgs/development/tools/godot/3/mono/glue.nix
++++ b/pkgs/development/tools/godot/3/mono/glue.nix
+@@ -1,8 +1,8 @@
+-{ godot3, mono, scons, python311 }:
++{ godot3, mono, scons, python311Packages }:
+ 
+ (godot3.override {
+   scons = scons.override {
+-    python3 = python311;
++    python3Packages = python311Packages;
+   };
+ }).overrideAttrs (self: base: {
+   pname = "godot3-mono-glue";

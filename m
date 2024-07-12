@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rain: 1.11.0 -> 1.12.0
-Date: Fri, 12 Jul 2024 18:27:03 +0000
-Message-ID: <326621.patch.159e768f6cf2@nixpkgs.nixlore.dev>
-In-Reply-To: <326621@nixpkgs.nixlore.dev>
-References: <326621@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/incus: INCUS_OVMF_PATH -> INCUS_EDK2_PATH
+Date: Fri, 12 Jul 2024 18:27:04 +0000
+Message-ID: <326620.patch.856651fda8be@nixpkgs.nixlore.dev>
+In-Reply-To: <326620@nixpkgs.nixlore.dev>
+References: <326620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326621/commits/159e768f6cf24a7a1174f1e51eeabc64aa6518f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326620/commits/856651fda8be67aeb8fb843a9ca9a1bcf6c14f41
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rain/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/virtualisation/incus.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/rain/default.nix b/pkgs/development/tools/rain/default.nix
-index 37fa945dd95a..91f5c0f6ab85 100644
---- a/pkgs/development/tools/rain/default.nix
-+++ b/pkgs/development/tools/rain/default.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "rain";
--  version = "1.11.0";
-+  version = "1.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "aws-cloudformation";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-2W/Ytdnzb0+EAPsuN6LXX0eLQMOu3qetJKYvKzgB0jM=";
-+    sha256 = "sha256-oj9/xVbb8+J4g/ul2CEs5LH7OKJdEqTTZonCHVlDc7M=";
-   };
- 
--  vendorHash = "sha256-Hpggkx707IX5ZUBuynQukCShk0pp12YEJYOF3eEN+5I=";
-+  vendorHash = "sha256-NcM+SdIgqtSRg7Fcwml/V73qYHcowBdOtmuF7EMSBB8=";
- 
-   subPackages = [ "cmd/rain" ];
- 
+diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
+index 8e26e6c77dd1..8cb42adc0368 100644
+--- a/nixos/modules/virtualisation/incus.nix
++++ b/nixos/modules/virtualisation/incus.nix
+@@ -111,7 +111,7 @@ let
+   environment = lib.mkMerge [
+     {
+       INCUS_LXC_TEMPLATE_CONFIG = "${pkgs.lxcfs}/share/lxc/config";
+-      INCUS_OVMF_PATH = ovmf;
++      INCUS_EDK2_PATH = ovmf;
+       INCUS_USBIDS_PATH = "${pkgs.hwdata}/share/hwdata/usb.ids";
+       PATH = lib.mkForce serverBinPath;
+     }

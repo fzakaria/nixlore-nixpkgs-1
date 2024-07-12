@@ -1,17 +1,32 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: 1.4.1 -> 1.5.0
-Date: Fri, 12 Jul 2024 14:18:37 +0000
-Message-ID: <326187.c2225685019@nixpkgs.nixlore.dev>
-In-Reply-To: <326187@nixpkgs.nixlore.dev>
-References: <326187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inspector: init at 0.2.0
+Date: Fri, 12 Jul 2024 14:18:56 +0000
+Message-ID: <326535.rc1675999204@nixpkgs.nixlore.dev>
+In-Reply-To: <326535.patch.99c7aa5f0af6@nixpkgs.nixlore.dev>
+References: <326535@nixpkgs.nixlore.dev> <326535.patch.99c7aa5f0af6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326187#issuecomment-2225685019
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326535#discussion_r1675999204
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ah, actually that test should be skipped if CMake isn't present. I'll send upstream PR.
+> diff --git a/pkgs/by-name/in/inspector/package.nix b/pkgs/by-name/in/inspector/package.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  ];
+> +
+> +  buildInputs = [ libadwaita ];
+> +
+> +  dependencies = with python3Packages; [ pygobject3 ];
+> +
+> +  dontWrapGApps = true;
+> +
 
-https://github.com/mesonbuild/meson/pull/13418
+Mere suggestion:
+```suggestion
+
+  strictDeps = true;
+
+```

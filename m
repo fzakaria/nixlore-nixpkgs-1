@@ -1,15 +1,29 @@
-From: "matteo4375" <matteo4375@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft: use fhsenv to fix minecraft >1.19 and unmark as broken
-Date: Fri, 12 Jul 2024 14:41:37 +0000
-Message-ID: <326374.c2225741034@nixpkgs.nixlore.dev>
-In-Reply-To: <326374@nixpkgs.nixlore.dev>
-References: <326374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] r2r,pythonPackages311.{flupy,vecs}: init at 0.2.51
+Date: Fri, 12 Jul 2024 14:42:34 +0000
+Message-ID: <326237.rc1676042487@nixpkgs.nixlore.dev>
+In-Reply-To: <326237.r2175082755@nixpkgs.nixlore.dev>
+References: <326237@nixpkgs.nixlore.dev> <326237.r2175082755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326374#issuecomment-2225741034
-X-GitHub-Login: matteo4375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326237#discussion_r1676042487
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Aleksanaa can you review this pr?
+> diff --git a/pkgs/by-name/r2/r2r/package.nix b/pkgs/by-name/r2/r2r/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +  python3,
+> +  ingest-movies ? false,
+> +}:
+> +
+> +python3.pkgs.buildPythonApplication rec {
+> +  pname = "r2r";
+> +  version = "0.2.51";
+> +  format = "pyproject";
+
+```suggestion
+  pyproject = true;
+```

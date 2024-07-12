@@ -1,38 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.puremagic: 1.25 -> 1.26, python312Packages.playwrightcapture: 1.25.4 -> 1.25.4
-Date: Fri, 12 Jul 2024 16:29:13 +0000
-Message-ID: <326580.c2225928027@nixpkgs.nixlore.dev>
-In-Reply-To: <326580@nixpkgs.nixlore.dev>
-References: <326580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] epson-escpr2: 1.2.11 -> 1.2.12
+Date: Fri, 12 Jul 2024 16:30:15 +0000
+Message-ID: <326589.c2225929522@nixpkgs.nixlore.dev>
+In-Reply-To: <326589@nixpkgs.nixlore.dev>
+References: <326589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326580#issuecomment-2225928027
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326589#issuecomment-2225929522
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 326580` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+'Check that Nix files are formatted` errors with
+```
+maintainers/maintainer-list.nix: not formatted
+```
 
-  2 packages failed to build:
+Not related, will ignore.
 
-- lacus
-- lacus.dist
-
-  15 packages built:
-
-- opsdroid
-- opsdroid.dist
-- python311Packages.lacuscore
-- python311Packages.lacuscore.dist
-- python311Packages.playwrightcapture
-- python311Packages.playwrightcapture.dist
-- python311Packages.puremagic
-- python311Packages.puremagic.dist
-- python312Packages.lacuscore
-- python312Packages.lacuscore.dist
-- python312Packages.playwrightcapture
-- python312Packages.playwrightcapture.dist
-- python312Packages.puremagic
-- python312Packages.puremagic.dist
-- sabnzbd
+cc @infinisil

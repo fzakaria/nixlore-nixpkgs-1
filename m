@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] truvari: 4.1.0 -> 4.2.2; abpoa: init at 1.5.1
-Date: Fri, 12 Jul 2024 05:37:07 +0000
-Message-ID: <324590.merged.1720762627@nixpkgs.nixlore.dev>
-In-Reply-To: <324590@nixpkgs.nixlore.dev>
-References: <324590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbittorrent-enhanced: init at 4.6.5.10
+Date: Fri, 12 Jul 2024 06:35:47 +0000
+Message-ID: <324594.c2224896765@nixpkgs.nixlore.dev>
+In-Reply-To: <324594@nixpkgs.nixlore.dev>
+References: <324594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324590
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324594#issuecomment-2224896765
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72966ff6cfdfb1a8706db464b6d0f673fd0fe072.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1814

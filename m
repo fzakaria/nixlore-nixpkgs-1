@@ -1,62 +1,42 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] nixos/profiles/minimal: drop noXLibs
-Date: Fri, 12 Jul 2024 19:31:47 +0000
-Message-ID: <326636.patch.e1fa6e7d407f@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] flarectl: 0.103.0 -> 0.104.0
+Date: Fri, 12 Jul 2024 19:31:48 +0000
+Message-ID: <326636.patch.7f00e958c184@nixpkgs.nixlore.dev>
 In-Reply-To: <326636@nixpkgs.nixlore.dev>
 References: <326636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/e1fa6e7d407f37c8c4b552429e6724b5f77a2250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/7f00e958c18457d242a0ed4029f559a6b3d87ad5
 X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-noXLibs is an advanced option for advanced users which know how to recognize and debug build failures which might be caused by the added overlays.
-
-The minimal profile should be minimal but also save to use for many people and not cause build failures in packages it really shouldn't.
 ---
- nixos/modules/installer/cd-dvd/installation-cd-minimal.nix | 3 ---
- nixos/modules/profiles/minimal.nix                         | 2 --
- nixos/modules/virtualisation/lxc-instance-common.nix       | 1 -
- 3 files changed, 6 deletions(-)
+ pkgs/by-name/fl/flarectl/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix b/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix
-index 1932f90d4c36..8f019d3d80ac 100644
---- a/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix
-+++ b/nixos/modules/installer/cd-dvd/installation-cd-minimal.nix
-@@ -9,9 +9,6 @@
-     ./installation-cd-base.nix
-   ];
+diff --git a/pkgs/by-name/fl/flarectl/package.nix b/pkgs/by-name/fl/flarectl/package.nix
+index 316f24cdf206..98007eb70f01 100644
+--- a/pkgs/by-name/fl/flarectl/package.nix
++++ b/pkgs/by-name/fl/flarectl/package.nix
+@@ -5,16 +5,16 @@
  
--  # Causes a lot of uncached builds for a negligible decrease in size.
--  environment.noXlibs = lib.mkOverride 500 false;
--
-   documentation.man.enable = lib.mkOverride 500 true;
+ buildGoModule rec {
+   pname = "flarectl";
+-  version = "0.103.0";
++  version = "0.104.0";
  
-   # Although we don't really need HTML documentation in the minimal installer,
-diff --git a/nixos/modules/profiles/minimal.nix b/nixos/modules/profiles/minimal.nix
-index b76740f7cc58..e6aafccb8906 100644
---- a/nixos/modules/profiles/minimal.nix
-+++ b/nixos/modules/profiles/minimal.nix
-@@ -6,8 +6,6 @@
- with lib;
+   src = fetchFromGitHub {
+     owner = "cloudflare";
+     repo = "cloudflare-go";
+     rev = "v${version}";
+-    hash = "sha256-mYdZgHJz2Ajrk/JRbaDeghm39PWidnAIZvjJTvl8lpM=";
++    hash = "sha256-XHvWdSqkVEM/0FWkvSZDLEh8W2h8f+12ROrZSgmZS1k=";
+   };
  
- {
--  environment.noXlibs = mkDefault true;
--
-   documentation.enable = mkDefault false;
+-  vendorHash = "sha256-R3By8/cR4pZQgUSyNGDnnvWwcpZqraqk5GRZ8Om9JOU=";
++  vendorHash = "sha256-KMCwbbDpj4QAgvKLlOPDKSlrDyf+K/tGTMM/GBlvyuc=";
  
-   documentation.doc.enable = mkDefault false;
-diff --git a/nixos/modules/virtualisation/lxc-instance-common.nix b/nixos/modules/virtualisation/lxc-instance-common.nix
-index 77285e529726..1a9ee7a2680b 100644
---- a/nixos/modules/virtualisation/lxc-instance-common.nix
-+++ b/nixos/modules/virtualisation/lxc-instance-common.nix
-@@ -27,7 +27,6 @@
-   services.openssh.startWhenNeeded = lib.mkDefault true;
+   subPackages = [ "cmd/flarectl" ];
  
-   # As this is intended as a standalone image, undo some of the minimal profile stuff
--  environment.noXlibs = false;
-   documentation.enable = true;
-   documentation.nixos.enable = true;
-   services.logrotate.enable = true;

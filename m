@@ -1,15 +1,15 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/proxmox-lxc: allow importing module without activation
-Date: Tue, 09 Jul 2024 17:10:43 +0000
-Message-ID: <267764.c2218254566@nixpkgs.nixlore.dev>
-In-Reply-To: <267764@nixpkgs.nixlore.dev>
-References: <267764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] llvm/16: Fix compiler-rt missing sanitizers when using useLLVM
+Date: Fri, 12 Jul 2024 13:38:01 +0000
+Message-ID: <267814.c2225611012@nixpkgs.nixlore.dev>
+In-Reply-To: <267814@nixpkgs.nixlore.dev>
+References: <267814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267764#issuecomment-2218254566
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267814#issuecomment-2225611012
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no change in the default behaviour of importing the module. This change just gives you the option to not activate the module by setting enable to false. I don't think it needs an entry in the release notes.
+https://github.com/NixOS/nixpkgs/pull/297144 is the successor PR.

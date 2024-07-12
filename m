@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] epson-escpr2: 1.2.11 -> 1.2.12
-Date: Fri, 12 Jul 2024 10:41:57 +0000
-Message-ID: <325904.c2225306371@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jul 2024 10:46:07 +0000
+Message-ID: <325904.c2225312355@nixpkgs.nixlore.dev>
 In-Reply-To: <325904@nixpkgs.nixlore.dev>
 References: <325904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325904#issuecomment-2225306371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325904#issuecomment-2225312355
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

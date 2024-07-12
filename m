@@ -1,29 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dendropy: 4.5.1 -> 5.0.2
-Date: Fri, 12 Jul 2024 18:35:24 +0000
-Message-ID: <326199.rc1676327859@nixpkgs.nixlore.dev>
-In-Reply-To: <326199.rc1673098039@nixpkgs.nixlore.dev>
-References: <326199@nixpkgs.nixlore.dev> <326199.rc1673098039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] itsycal: rfc format; itsycal: add meta.changelog; ityscal: 0.15.3 -> 0.15.4
+Date: Fri, 12 Jul 2024 18:38:14 +0000
+Message-ID: <326327.merged.1720809494@nixpkgs.nixlore.dev>
+In-Reply-To: <326327@nixpkgs.nixlore.dev>
+References: <326327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326199#discussion_r1676327859
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326327
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dendropy/default.nix b/pkgs/development/python-modules/dendropy/default.nix
-> @@ -4,42 +4,39 @@
-> [...]
-> +    rev = "refs/tags/v${version}";
-> +    hash = "sha256-4VkFkY4/hDfb6elOSTDia6tRJm73c1YP9nBW2dJsxsI=";
->    };
->  
-> -  nativeCheckInputs = [ pytestCheckHook ];
-> +  postPatch = ''
-> +    substituteInPlace setup.py --replace '["pytest-runner"],' '[],'
-> +    substituteInPlace src/dendropy/interop/paup.py --replace '"paup"' '"NONE"'
-
-> How about setting env.DENDROPY_PAUP_EXECUTABLE_PATH = "NONE" instead?
-
-Done
+Merged into master as 9afce28a1719e35c295fe8b379a491659acd9cd6.

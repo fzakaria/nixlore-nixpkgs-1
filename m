@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/tika: init module
-Date: Fri, 12 Jul 2024 12:45:51 +0000
-Message-ID: <326532.rc1675794579@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jul 2024 12:46:01 +0000
+Message-ID: <326532.rc1675794762@nixpkgs.nixlore.dev>
 In-Reply-To: <326532.rc1675776533@nixpkgs.nixlore.dev>
 References: <326532@nixpkgs.nixlore.dev> <326532.rc1675776533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326532#discussion_r1675794579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326532#discussion_r1675794762
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +        ExecStart = "${getExe' cfg.package "tika-server"} --host ${cfg.listenAddress} --port ${toString cfg.port}";
 
-Oh yes definitely.
+anyway, I fixed it already.

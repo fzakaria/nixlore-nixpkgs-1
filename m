@@ -1,15 +1,22 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_emacsPackages.lsp-ui_20230811.552_=E2=86=92?= =?utf-8?q?_20240406.2119?=
-Date: Wed, 10 Jul 2024 16:30:53 +0000
-Message-ID: <303659.closed.1720629053@nixpkgs.nixlore.dev>
-In-Reply-To: <303659@nixpkgs.nixlore.dev>
-References: <303659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-bin: link native-messaging-hosts to correct location
+Date: Fri, 12 Jul 2024 13:12:39 +0000
+Message-ID: <303562.rc1675868600@nixpkgs.nixlore.dev>
+In-Reply-To: <303562.rc1645676936@nixpkgs.nixlore.dev>
+References: <303562@nixpkgs.nixlore.dev> <303562.rc1645676936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303659
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303562#discussion_r1675868600
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+> @@ -52,6 +52,7 @@ let
+>      , extraPoliciesFiles ? []
+>      , libName ? browser.libName or "firefox" # Important for tor package or the like
+>      , nixExtensions ? null
+> +    , hasMozSystemDirPatch ? pname != "firefox-bin"
+
+ammended that but with prefix/suffix instead of a regex.

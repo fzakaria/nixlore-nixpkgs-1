@@ -1,22 +1,27 @@
-From: "permahorse" <permahorse@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] houdini: 20.0.688 -> 20.5.278
-Date: Fri, 12 Jul 2024 14:53:59 +0000
-Message-ID: <326574.c2225765770@nixpkgs.nixlore.dev>
-In-Reply-To: <326574@nixpkgs.nixlore.dev>
-References: <326574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] k3s: use nixosTests.k3s as source reference for tests + minimal refactor
+Date: Fri, 12 Jul 2024 14:55:47 +0000
+Message-ID: <326575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326574#issuecomment-2225765770
-X-GitHub-Login: permahorse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326575
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1 package built:
-houdini
+- k3s: use nixosTests.k3s as source reference for tests
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- k3s: minimal refactor
+  - refactor passthru and expose k3s dependencies for update script
+  - add missing phases hook
+  - remove nested with
+  - nixos/tests: move comments to test (clean-up)
 
-  1 package built:
+I ask reviewers to avoid expanding the scope of this PR, because the refactor could go much longer and I don't have the time. Particularly update script, hash, etc.
 
-- houdini
+CC @NixOS/k3s
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326575
+base-commit: 5f3fd5e599f3f915f82cf4652928e6fdd46112a7

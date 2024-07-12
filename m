@@ -1,15 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] vscode-extensions.phind.phind: 0.22.2 -> 0.25.3
-Date: Fri, 12 Jul 2024 18:42:52 +0000
-Message-ID: <326624.merged.1720809772@nixpkgs.nixlore.dev>
-In-Reply-To: <326624@nixpkgs.nixlore.dev>
-References: <326624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] ffmpeg_5: drop
+Date: Fri, 12 Jul 2024 18:46:15 +0000
+Message-ID: <326618.c2226175329@nixpkgs.nixlore.dev>
+In-Reply-To: <326618@nixpkgs.nixlore.dev>
+References: <326618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326624
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326618#issuecomment-2226175329
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as b8914c5025d004f7c35b9e0d611fcc994de1a9e7.
+I guess that’s to be expected when they haven’t yet made a proper release for an FFmpeg version from 1.5 years ago…
+
+Thanks again for the information! Looks like we might have to keep `ffmpeg_6` around a while longer, but hopefully we can at least flip the default in the coming staging cycle.

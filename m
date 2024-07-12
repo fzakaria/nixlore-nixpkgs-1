@@ -1,25 +1,27 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] darwin.apple_sdk_12_3: init at 12.3
-Date: Fri, 12 Jul 2024 02:18:00 +0000
-Message-ID: <326406.rc1675018247@nixpkgs.nixlore.dev>
-In-Reply-To: <326406.rc1674948821@nixpkgs.nixlore.dev>
-References: <326406@nixpkgs.nixlore.dev> <326406.rc1674948821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/gotenberg: init
+Date: Fri, 12 Jul 2024 02:19:26 +0000
+Message-ID: <326372.rc1675019395@nixpkgs.nixlore.dev>
+In-Reply-To: <326372.rc1674706461@nixpkgs.nixlore.dev>
+References: <326372@nixpkgs.nixlore.dev> <326372.rc1674706461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326406#discussion_r1675018247
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326372#discussion_r1675019395
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-sdk-12.3/libSystem.nix b/pkgs/os-specific/darwin/apple-sdk-12.3/libSystem.nix
-> @@ -0,0 +1,99 @@
-> +{
-> +  buildPackages,
-> +  darwin-stubs,
-> +  stdenvNoCC,
-> +}:
-> +
-> +stdenvNoCC.mkDerivation {
+> diff --git a/nixos/modules/services/misc/gotenberg.nix b/nixos/modules/services/misc/gotenberg.nix
+> @@ -0,0 +1,224 @@
+> [...]
+> +          fontDirectories = [ pkgs.liberation_ttf_v2 ] ++ cfg.extraFonts;
+> +        };
+> +      };
+> +      serviceConfig =
+> +        {
+> +          Type = "simple";
+> +          DynamicUser = true;
+> +          ExecStart = "${lib.getExe cfg.package} ${lib.escapeShellArgs args}";
 
-It’s copying the files not linking them. Using `runCommandLocal` would require downloading the full set of stubs just to build Libsystem, which is 527 MiB versus just 24 MiB for Libsystem.
+Ty for the hardening options, forgot to add them.

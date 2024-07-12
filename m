@@ -1,43 +1,29 @@
-From: "K900" <me@0upti.me>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pipewire: 1.2.0 -> 1.2.1
-Date: Fri, 12 Jul 2024 11:55:29 +0000
-Message-ID: <326539.patch.3f6e5f0a4762@nixpkgs.nixlore.dev>
-In-Reply-To: <326539@nixpkgs.nixlore.dev>
-References: <326539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-ldap: fix build
+Date: Fri, 12 Jul 2024 11:57:27 +0000
+Message-ID: <326321.rc1675743173@nixpkgs.nixlore.dev>
+In-Reply-To: <326321.rc1674818607@nixpkgs.nixlore.dev>
+References: <326321@nixpkgs.nixlore.dev> <326321.rc1674818607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326539/commits/3f6e5f0a4762d9bf2570bbde84982ee8edec8f69
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326321#discussion_r1675743173
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.freedesktop.org/pipewire/pipewire/-/compare/1.2.0...1.2.1
+> diff --git a/pkgs/development/python-modules/python-ldap/default.nix b/pkgs/development/python-modules/python-ldap/default.nix
+> @@ -35,7 +35,16 @@ buildPythonPackage rec {
+> [...]
+> +      postPatch = ''
+> +        substituteInPlace setuptools/_distutils/util.py \
+> +          --replace-fail \
+> +            "from distutils.util import byte_compile" \
+> +            "from setuptools._distutils.util import byte_compile"
+> +      '';
+> +    })
+> +  ];
 
-Changelog: https://gitlab.freedesktop.org/pipewire/pipewire/-/releases/1.2.1
----
- pkgs/development/libraries/pipewire/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> At first glance it looks like it would only affect the non-propagated build-system of this specific package. Is it about the import of an explicitly internal vendored distutils from setuptools? Or am I missing something obvious?
 
-diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-index 49dc2f4dd5d2..c0540e4080fe 100644
---- a/pkgs/development/libraries/pipewire/default.nix
-+++ b/pkgs/development/libraries/pipewire/default.nix
-@@ -75,7 +75,7 @@ assert ldacbtSupport -> bluezSupport;
- 
- stdenv.mkDerivation(finalAttrs: {
-   pname = "pipewire";
--  version = "1.2.0";
-+  version = "1.2.1";
- 
-   outputs = [
-     "out"
-@@ -91,7 +91,7 @@ stdenv.mkDerivation(finalAttrs: {
-     owner = "pipewire";
-     repo = "pipewire";
-     rev = finalAttrs.version;
--    sha256 = "sha256-hjjiH7+JoyRTcdbPDvkUEpO72b5p8CbTD6Un/vZrHL8=";
-+    sha256 = "sha256-CkxsVD813LbWpuZhJkNLJnqjLF6jmEn+CajXb2XTCsY=";
-   };
- 
-   patches = [
+Setuptools [provides a .pth file](https://github.com/pypa/setuptools/blob/e304e4dc00f588c9e247b4660c2fb0a194415be8/setup.py#L39-L81) to make the vendored distutils importable via `import distutils` [at every Python startup](https://docs.python.org/3/library/site.html#module-site), except that the mechanism [doesn't work for Nix](https://github.com/cython/cython/pull/5754#issuecomment-1752102480). As a result, we're making PRs to solve missing distutils issues that don't exist on other distros.

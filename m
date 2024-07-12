@@ -1,15 +1,17 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/restic: add option maxCpuCores to limit cpu-usage per backup-job
-Date: Fri, 12 Jul 2024 16:38:27 +0000
-Message-ID: <314668.c2225940892@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jul 2024 16:38:57 +0000
+Message-ID: <314668.c2225941600@nixpkgs.nixlore.dev>
 In-Reply-To: <314668@nixpkgs.nixlore.dev>
 References: <314668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314668#issuecomment-2225940892
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314668#issuecomment-2225941600
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda ping?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/1016/161

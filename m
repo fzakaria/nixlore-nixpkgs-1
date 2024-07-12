@@ -1,31 +1,46 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] maven: match pname and package attr
-Date: Fri, 12 Jul 2024 14:21:22 +0000
-Message-ID: <326566.patch.1564f9247e79@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] maven.buildMavenPackage: overwrite jdk version used to download dependencies without rebuilding maven itself
+Date: Fri, 12 Jul 2024 14:21:23 +0000
+Message-ID: <326566.patch.ab554a96a01e@nixpkgs.nixlore.dev>
 In-Reply-To: <326566@nixpkgs.nixlore.dev>
 References: <326566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326566/commits/1564f9247e798f63195ddef1510b8d358e2693f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326566/commits/ab554a96a01e6aaaf90f1c36067d60ed2c978a2c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/maven/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ma/maven/build-maven-package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/ma/maven/package.nix b/pkgs/by-name/ma/maven/package.nix
-index ad591865e293..8919cb1f748b 100644
---- a/pkgs/by-name/ma/maven/package.nix
-+++ b/pkgs/by-name/ma/maven/package.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/by-name/ma/maven/build-maven-package.nix b/pkgs/by-name/ma/maven/build-maven-package.nix
+index f9ff54696dfe..b398d7ffe83a 100644
+--- a/pkgs/by-name/ma/maven/build-maven-package.nix
++++ b/pkgs/by-name/ma/maven/build-maven-package.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , stdenv
++, jdk
+ , maven
  }:
  
- stdenvNoCC.mkDerivation (finalAttrs: {
--  pname = "apache-maven";
-+  pname = "maven";
-   version = "3.9.8";
+@@ -10,6 +11,7 @@
+ , patches ? [ ]
+ , pname
+ , version
++, mvnJdk ? jdk
+ , mvnHash ? ""
+ , mvnFetchExtraArgs ? { }
+ , mvnDepsParameters ? ""
+@@ -32,6 +34,8 @@ let
+       maven
+     ] ++ args.nativeBuildInputs or [ ];
  
-   src = fetchurl {
++    JAVA_HOME = mvnJdk;
++
+     buildPhase = ''
+       runHook preBuild
+     '' + lib.optionalString buildOffline ''

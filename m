@@ -1,23 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dotnet: July 2024 releases
-Date: Fri, 12 Jul 2024 01:58:29 +0000
-Message-ID: <326130.rc1675002216@nixpkgs.nixlore.dev>
-In-Reply-To: <326130.rc1674987320@nixpkgs.nixlore.dev>
-References: <326130@nixpkgs.nixlore.dev> <326130.rc1674987320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] darwin.apple_sdk_12_3: init at 12.3
+Date: Fri, 12 Jul 2024 02:05:05 +0000
+Message-ID: <326406.rc1675008711@nixpkgs.nixlore.dev>
+In-Reply-To: <326406.rc1674942049@nixpkgs.nixlore.dev>
+References: <326406@nixpkgs.nixlore.dev> <326406.rc1674942049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326130#discussion_r1675002216
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326406#discussion_r1675008711
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/beatsabermodmanager/deps.nix b/pkgs/by-name/be/beatsabermodmanager/deps.nix
-> @@ -96,4 +96,16 @@
->    (fetchNuGet { pname = "Tmds.DBus.Protocol"; version = "0.13.0"; sha256 = "1r5lc8x3iq795l7vnyzs3shvpqz92fldkayvkqmrfjxnqmy0w3kg"; })
->    (fetchNuGet { pname = "Tmds.DBus.SourceGenerator"; version = "0.0.2"; sha256 = "03q0fja30216npb3hd39iapr9psriz2k35lymaf4921195y40fiq"; })
->    (fetchNuGet { pname = "XamlNameReferenceGenerator"; version = "1.6.1"; sha256 = "0348gj9g5rl0pj2frx4vscj6602gfyn9ba3i1rmfcrxh9jwwa09m"; })
-> +
-> +  # HACK: I've manually added these because they are needed to build with sdk 7,
+> diff --git a/pkgs/os-specific/darwin/apple-sdk-12.3/frameworks/fixups.nix b/pkgs/os-specific/darwin/apple-sdk-12.3/frameworks/fixups.nix
+> @@ -0,0 +1,187 @@
+> +# TODO(@connorbaker): Copied from 11.0 -- should be regenerated.
 
-I sadly have too little experience with dotnet to tell. Thanks a bunch for keeping an eye out and fixing stuff though!
+I’ll drop the to-dos. I don’t plan on regenerating these files if they work.

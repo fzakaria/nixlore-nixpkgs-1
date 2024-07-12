@@ -1,41 +1,42 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python312Packages.pyngo: 2.2.0 -> 2.2.1 (#341636)
-Date: Fri, 12 Jul 2024 19:30:47 +0000
-Message-ID: <326636.patch.324e182606e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] roxctl: 4.5.1 -> 4.5.2
+Date: Fri, 12 Jul 2024 19:30:48 +0000
+Message-ID: <326636.patch.a5dff0ba157d@nixpkgs.nixlore.dev>
 In-Reply-To: <326636@nixpkgs.nixlore.dev>
 References: <326636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/324e182606e7ea650ce8adf381041e3b25806ee9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/a5dff0ba157d2e03a232f7ab3fcc8f228fae792e
 X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/yezz123/pyngo/releases/tag/2.2.1
 ---
- pkgs/development/python-modules/pyngo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/cluster/roxctl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyngo/default.nix b/pkgs/development/python-modules/pyngo/default.nix
-index 23f0a904d4ac..ee1d1d227665 100644
---- a/pkgs/development/python-modules/pyngo/default.nix
-+++ b/pkgs/development/python-modules/pyngo/default.nix
-@@ -20,7 +20,7 @@
+diff --git a/pkgs/applications/networking/cluster/roxctl/default.nix b/pkgs/applications/networking/cluster/roxctl/default.nix
+index 53e18967700b..15ad3c94c755 100644
+--- a/pkgs/applications/networking/cluster/roxctl/default.nix
++++ b/pkgs/applications/networking/cluster/roxctl/default.nix
+@@ -2,16 +2,16 @@
  
- buildPythonPackage rec {
-   pname = "pyngo";
--  version = "2.2.0";
-+  version = "2.2.1";
-   pyproject = true;
+ buildGoModule rec {
+   pname = "roxctl";
+-  version = "4.5.1";
++  version = "4.5.2";
  
-   disabled = pythonOlder "3.10";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "yezz123";
-     repo = "pyngo";
-     rev = "refs/tags/${version}";
--    hash = "sha256-vzqm+g/jYkxue5DiUe+iYA5x0zMKLKQtAatOSKCUWzs=";
-+    hash = "sha256-E3UNgn/L1bbfYljufPp+bGAvSsADpPAvv/eJimD8v50=";
+   src = fetchFromGitHub {
+     owner = "stackrox";
+     repo = "stackrox";
+     rev = version;
+-    sha256 = "sha256-EYhp07G4a3dhnNrWzz6BtFpcgoYHosGdY2sDUYcS9QA=";
++    sha256 = "sha256-dJtqUYH6TUEb3IMSzVg3NBi1UYGvUPDQUaQ9h19a3NY=";
    };
  
-   nativeBuildInputs = [
+-  vendorHash = "sha256-Z7EkKVrwTzoD1BwaPhLr6XVtq/dctPJwH+KgyN3ZbUU=";
++  vendorHash = "sha256-qDSi1Jk6erSCwPiLubdVlqOT6PQygMQghS8leieJ78s=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 

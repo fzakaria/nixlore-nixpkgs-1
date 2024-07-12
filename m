@@ -1,15 +1,23 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.graspologic: fix build; python312Packages.graspologic-native: init at 1.2.1
-Date: Fri, 12 Jul 2024 05:43:19 +0000
-Message-ID: <325268.merged.1720762999@nixpkgs.nixlore.dev>
-In-Reply-To: <325268@nixpkgs.nixlore.dev>
-References: <325268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] passExtensions.pass-audit: fix python3.12 compat
+Date: Fri, 12 Jul 2024 07:28:19 +0000
+Message-ID: <325236.rc1675436159@nixpkgs.nixlore.dev>
+In-Reply-To: <325236.patch.d94ccbdd12ed@nixpkgs.nixlore.dev>
+References: <325236@nixpkgs.nixlore.dev> <325236.patch.d94ccbdd12ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325268
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325236#discussion_r1675436159
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1795cdad3ab3716236ff32f5ca6dc6d21b5167a.
+> diff --git a/pkgs/tools/security/pass/extensions/audit/default.nix b/pkgs/tools/security/pass/extensions/audit/default.nix
+> @@ -34,7 +26,7 @@ pythonPackages.buildPythonApplication rec {
+>  
+>    postPatch = ''
+>      substituteInPlace audit.bash \
+> -      --replace-fail 'python3' "${pythonEnv.interpreter}"
+> +      --replace python3 "${lib.getExe python3}"
+
+this should be `replace-fail`

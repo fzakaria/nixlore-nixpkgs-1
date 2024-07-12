@@ -1,35 +1,53 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] ffado: Add comment about Python 3.11 override
-Date: Fri, 12 Jul 2024 05:43:01 +0000
-Message-ID: <326475.patch.45c85e2b1d6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] nodejs: remove unused bypass-xcodebuild.diff
+Date: Fri, 12 Jul 2024 05:43:02 +0000
+Message-ID: <326475.patch.5bf99d06948c@nixpkgs.nixlore.dev>
 In-Reply-To: <326475@nixpkgs.nixlore.dev>
 References: <326475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326475/commits/45c85e2b1d6d3a26b9bc846e0146b1d6f498000c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326475/commits/5bf99d06948c6e6dc7de7dff3d7518d207f442e0
 X-GitHub-Login: dezren39
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was introduced in 20001b719e1927d687c4909cf522e64cb93379e1
 ---
- pkgs/os-specific/linux/ffado/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ .../web/nodejs/bypass-xcodebuild.diff         | 28 -------------------
+ 1 file changed, 28 deletions(-)
+ delete mode 100644 pkgs/development/web/nodejs/bypass-xcodebuild.diff
 
-diff --git a/pkgs/os-specific/linux/ffado/default.nix b/pkgs/os-specific/linux/ffado/default.nix
-index 34bb094bfae8..207e0a6fe30d 100644
---- a/pkgs/os-specific/linux/ffado/default.nix
-+++ b/pkgs/os-specific/linux/ffado/default.nix
-@@ -55,7 +55,10 @@ mkDerivation rec {
- 
-   nativeBuildInputs =
-     [
--      (scons.override { python3Packages = python311.pkgs; })
-+      (scons.override {
-+        # SConstruct script depends on distutils removed in Python 3.12
-+        python3Packages = python311.pkgs;
-+      })
-       pkg-config
-       which
-     ]
+diff --git a/pkgs/development/web/nodejs/bypass-xcodebuild.diff b/pkgs/development/web/nodejs/bypass-xcodebuild.diff
+deleted file mode 100644
+index 5c900dd2143f..000000000000
+--- a/pkgs/development/web/nodejs/bypass-xcodebuild.diff
++++ /dev/null
+@@ -1,28 +0,0 @@
+-diff -Naur node-v12.18.4/deps/npm/node_modules/node-gyp/gyp/pylib/gyp/xcode_emulation.py node-v12.18.4-new/deps/npm/node_modules/node-gyp/gyp/pylib/gyp/xcode_emulation.py
+---- node-v12.18.4/deps/npm/node_modules/node-gyp/gyp/pylib/gyp/xcode_emulation.py	2020-09-15 09:08:46.000000000 +0200
+-+++ node-v12.18.4-new/deps/npm/node_modules/node-gyp/gyp/pylib/gyp/xcode_emulation.py	2020-12-03 16:55:43.781860687 +0100
+-@@ -436,7 +436,14 @@
+-     # Since the CLT has no SDK paths anyway, returning None is the
+-     # most sensible route and should still do the right thing.
+-     try:
+--      return GetStdoutQuiet(['xcodebuild', '-version', '-sdk', sdk, infoitem])
+-+      # Return fake data that xcodebuild would normally return
+-+
+-+      xcodedata = {
+-+        "Path": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.15.sdk",
+-+        "ProductBuildVersion": "19A547",
+-+        "ProductVersion": "10.15"
+-+      }
+-+      return xcodedata[infoitem]
+-     except GypError:
+-       pass
+- 
+-@@ -1271,7 +1278,7 @@
+-   version = ""
+-   build = ""
+-   try:
+--    version_list = GetStdoutQuiet(['xcodebuild', '-version']).splitlines()
+-+    version_list = []
+-     # In some circumstances xcodebuild exits 0 but doesn't return
+-     # the right results; for example, a user on 10.7 or 10.8 with
+-     # a bogus path set via xcode-select

@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "arikgrahl" <arikgrahl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tcpreplay: 4.4.4 -> 4.5.1
-Date: Fri, 12 Jul 2024 19:40:12 +0000
-Message-ID: <326639.patch.91d38a07073f@nixpkgs.nixlore.dev>
-In-Reply-To: <326639@nixpkgs.nixlore.dev>
-References: <326639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scip-go: 0.1.14 -> 0.1.15
+Date: Fri, 12 Jul 2024 19:40:57 +0000
+Message-ID: <326629.c2226245505@nixpkgs.nixlore.dev>
+In-Reply-To: <326629@nixpkgs.nixlore.dev>
+References: <326629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326639/commits/91d38a07073f97e9fcb65e8add7ee0c16d50396e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326629#issuecomment-2226245505
+X-GitHub-Login: arikgrahl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/tcpreplay/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/tcpreplay/default.nix b/pkgs/tools/networking/tcpreplay/default.nix
-index 625de8111dcb..f993ae0138bc 100644
---- a/pkgs/tools/networking/tcpreplay/default.nix
-+++ b/pkgs/tools/networking/tcpreplay/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tcpreplay";
--  version = "4.4.4";
-+  version = "4.5.1";
- 
-   src = fetchurl {
-     url = "https://github.com/appneta/tcpreplay/releases/download/v${version}/tcpreplay-${version}.tar.gz";
--    sha256 = "sha256-RPGPttNHDsr3elG5AaEZ2uFtpb5NQUD/uyeF43rW1L8=";
-+    sha256 = "sha256-Leeb/Wfsksqa4v+1BFbdHVP/QPP6cbQixl6AYgE8noU=";
-   };
- 
-   buildInputs = [ libpcap ]
+@NixOS/nixpkgs-merge-bot merge

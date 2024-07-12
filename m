@@ -1,32 +1,15 @@
-From: "Boris Petrov" <boris.v.petrov@proton.me>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pixelorama: copy icon during install phase
-Date: Fri, 12 Jul 2024 12:36:24 +0000
-Message-ID: <326543.patch.3cfacf288ac5@nixpkgs.nixlore.dev>
-In-Reply-To: <326543@nixpkgs.nixlore.dev>
-References: <326543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] open-webui: 0.3.7 -> 0.3.8
+Date: Fri, 12 Jul 2024 12:36:57 +0000
+Message-ID: <326337.merged.1720787817@nixpkgs.nixlore.dev>
+In-Reply-To: <326337@nixpkgs.nixlore.dev>
+References: <326337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326543/commits/3cfacf288ac55ea44d0d9d73ac55de6d87804319
-X-GitHub-Login: Iorvethe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326337
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Copying the icon to `share/icons` allows for DEs such as KDE or
-GNOME to pick it up and show it in desktop entries.
----
- pkgs/applications/editors/pixelorama/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/editors/pixelorama/default.nix b/pkgs/applications/editors/pixelorama/default.nix
-index c82f3a703b22..59be19eaab55 100644
---- a/pkgs/applications/editors/pixelorama/default.nix
-+++ b/pkgs/applications/editors/pixelorama/default.nix
-@@ -69,6 +69,7 @@ in stdenv.mkDerivation (finalAttrs: {
-     install -D -m 755 -t $out/libexec ./build/pixelorama
-     install -D -m 644 -t $out/libexec ./build/pixelorama.pck
-     install -D -m 644 -t $out/share/applications ./Misc/Linux/com.orama_interactive.Pixelorama.desktop
-+    install -D -m 644 -T ./assets/graphics/icons/icon.png $out/share/icons/hicolor/256x256/apps/pixelorama.png
-     install -d -m 755 $out/bin
-     ln -s $out/libexec/pixelorama $out/bin/pixelorama
- 
+Merged into master as e23552c8fed6bb5f8c32aa4f09af64340c8504d2.

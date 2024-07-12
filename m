@@ -1,31 +1,37 @@
 From: "Drewry Pope" <drewrypope@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] 311
-Date: Fri, 12 Jul 2024 05:43:16 +0000
-Message-ID: <326475.patch.7f8186472bc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] 311
+Date: Fri, 12 Jul 2024 05:43:17 +0000
+Message-ID: <326475.patch.acd4dd853eb3@nixpkgs.nixlore.dev>
 In-Reply-To: <326475@nixpkgs.nixlore.dev>
 References: <326475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326475/commits/7f8186472bc36c271beb67f3dc7ab150a78d1ecd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326475/commits/acd4dd853eb3bd771bd94c2dea39aa663eff8a0b
 X-GitHub-Login: dezren39
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/networking/irc/hexchat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8fac26ea99f4..314f284e267c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13401,7 +13401,7 @@ with pkgs;
-     themes = recurseIntoAttrs (getPackagesWithPrefix "theme");
-   };
+diff --git a/pkgs/applications/networking/irc/hexchat/default.nix b/pkgs/applications/networking/irc/hexchat/default.nix
+index 4aafcc272638..421873e1e6d0 100644
+--- a/pkgs/applications/networking/irc/hexchat/default.nix
++++ b/pkgs/applications/networking/irc/hexchat/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, gtk2, lua, perl, python3Packages
++{ lib, stdenv, fetchFromGitHub, pkg-config, gtk2, lua, perl, python311Packages
+ , pciutils, dbus-glib, libcanberra-gtk2, libproxy
+ , enchant2, libnotify, openssl, isocodes
+ , desktop-file-utils
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ meson ninja pkg-config makeWrapper ];
  
--  thefuck = python3Packages.callPackage ../tools/misc/thefuck { };
-+  thefuck = python311Packages.callPackage ../tools/misc/thefuck { };
- 
-   theme-sh = callPackage ../tools/misc/theme-sh { };
- 
+   buildInputs = [
+-    gtk2 lua perl python3Packages.python python3Packages.cffi pciutils dbus-glib libcanberra-gtk2 libproxy
++    gtk2 lua perl python311Packages.python python311Packages.cffi pciutils dbus-glib libcanberra-gtk2 libproxy
+     libnotify openssl desktop-file-utils
+     isocodes
+   ];

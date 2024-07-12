@@ -1,51 +1,55 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] spotifyd: 0.3.5-unstable-2024-02-18 -> 0.3.5-unstable-2024-07-10; enable `withKeyring` by default; refactor
-Date: Fri, 12 Jul 2024 22:31:35 +0000
-Message-ID: <326670@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] spotifyd: set default arguments internally
+Date: Fri, 12 Jul 2024 22:31:36 +0000
+Message-ID: <326670.patch.acc1b3260e92@nixpkgs.nixlore.dev>
+In-Reply-To: <326670@nixpkgs.nixlore.dev>
+References: <326670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326670/commits/acc1b3260e9291eadd678096895f0f852b81e585
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Diff: https://github.com/Spotifyd/spotifyd/compare/ff2f7a06e54bf05afd57a0243dc9f67abc15f040..8fb0b9a5cce46d2e99e127881a04fb1986e58008
-
-The highlight of this bump is the addition of a Jack backend on Linux. I have also refactored some things, added a basic test as we don't run checks, enabled keyring support by default, and added myself as a maintainer - let me know if any of these should be dropped :)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/spotifyd/default.nix | 10 +++++-----
+ pkgs/top-level/all-packages.nix              |  7 +------
+ 2 files changed, 6 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326670
-base-commit: 4b6a0890371976e066083789f3039c6f78af95d6
+diff --git a/pkgs/applications/audio/spotifyd/default.nix b/pkgs/applications/audio/spotifyd/default.nix
+index 13c85e7d3584..c8745947d6a8 100644
+--- a/pkgs/applications/audio/spotifyd/default.nix
++++ b/pkgs/applications/audio/spotifyd/default.nix
+@@ -1,8 +1,8 @@
+-{ lib, stdenv, fetchFromGitHub, rustPackages, pkg-config, openssl
+-, withALSA ? true, alsa-lib
+-, withPulseAudio ? false, libpulseaudio
+-, withPortAudio ? false, portaudio
+-, withMpris ? false
++{ lib, stdenv, config, fetchFromGitHub, rustPackages, pkg-config, openssl
++, withALSA ? stdenv.isLinux, alsa-lib
++, withPulseAudio ? config.pulseaudio or stdenv.isLinux, libpulseaudio
++, withPortAudio ? stdenv.isDarwin, portaudio
++, withMpris ? stdenv.isLinux
+ , withKeyring ? false
+ , dbus
+ }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1e010edf26b9..7b5dbfd53952 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31378,12 +31378,7 @@ with pkgs;
+ 
+   spotify-cli-linux = callPackage ../applications/audio/spotify-cli-linux { };
+ 
+-  spotifyd = callPackage ../applications/audio/spotifyd {
+-    withALSA = stdenv.isLinux;
+-    withPulseAudio = config.pulseaudio or stdenv.isLinux;
+-    withPortAudio = stdenv.isDarwin;
+-    withMpris = stdenv.isLinux;
+-  };
++  spotifyd = callPackage ../applications/audio/spotifyd { };
+ 
+   srain = callPackage ../applications/networking/irc/srain { };
+ 

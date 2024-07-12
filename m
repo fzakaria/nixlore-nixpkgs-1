@@ -1,27 +1,17 @@
-From: "dunxen" <dunxen@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lianad: init at 6.0
-Date: Fri, 12 Jul 2024 19:14:28 +0000
-Message-ID: <323696.rc1676362900@nixpkgs.nixlore.dev>
-In-Reply-To: <323696.rc1668040772@nixpkgs.nixlore.dev>
-References: <323696@nixpkgs.nixlore.dev> <323696.rc1668040772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tandoor-recipes: enable serving of media files by default
+Date: Fri, 12 Jul 2024 20:17:05 +0000
+Message-ID: <323604.c2226295381@nixpkgs.nixlore.dev>
+In-Reply-To: <323604@nixpkgs.nixlore.dev>
+References: <323604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323696#discussion_r1676362900
-X-GitHub-Login: dunxen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323604#issuecomment-2226295381
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/lianad/package.nix b/pkgs/by-name/li/lianad/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +    copyDesktopItems
-> +    makeWrapper
-> +  ];
-> +
-> +  buildInputs = [
-> +    fontconfig
-> +    systemd
-> +  ];
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Yeah I'll investigate a bit more but let's leave `systemd` there :)
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4240

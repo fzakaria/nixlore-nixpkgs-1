@@ -1,31 +1,17 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] CODEOWNERS: set myself as code owner of workflows/check-nix-format
-Date: Fri, 12 Jul 2024 19:09:58 +0000
-Message-ID: <326630.patch.ebfc5f8b60c1@nixpkgs.nixlore.dev>
-In-Reply-To: <326630@nixpkgs.nixlore.dev>
-References: <326630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qutebrowser: don't use distutils
+Date: Fri, 12 Jul 2024 19:11:00 +0000
+Message-ID: <326607.c2226209008@nixpkgs.nixlore.dev>
+In-Reply-To: <326607@nixpkgs.nixlore.dev>
+References: <326607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326630/commits/ebfc5f8b60c1470b8767f6f744902b9d224b83c4
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326607#issuecomment-2226209008
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 58f98e4b1bc487a519b0f57e9723eb2ce223c229)
----
- .github/CODEOWNERS | 1 +
- 1 file changed, 1 insertion(+)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index 68c4f5546bff..ea3d88678851 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -13,6 +13,7 @@
- 
- # CI
- /.github/workflows @NixOS/Security @Mic92 @zowoq
-+/.github/workflows/check-nix-format.yml @infinisil
- /ci @infinisil
- 
- # Develompent support
+https://discourse.nixos.org/t/python-updates-broke-qutebrowser-no-module-named-distutils/48960/2

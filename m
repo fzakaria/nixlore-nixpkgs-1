@@ -1,15 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.haystack-ai: init at 2.2.3, remove farm-haystack
-Date: Fri, 12 Jul 2024 00:20:49 +0000
-Message-ID: <322625.merged.1720743649@nixpkgs.nixlore.dev>
-In-Reply-To: <322625@nixpkgs.nixlore.dev>
-References: <322625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wrangler: init at 3.62.0
+Date: Fri, 12 Jul 2024 05:40:10 +0000
+Message-ID: <322573.c2224747016@nixpkgs.nixlore.dev>
+In-Reply-To: <322573@nixpkgs.nixlore.dev>
+References: <322573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322625
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322573#issuecomment-2224747016
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b1f65302ec40b8c8cdb5ab2ba76fdb1eda2c622.
+Result of `nixpkgs-review pr 322573` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- wrangler

@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stylelint: 16.6.1 -> 16.7.0
-Date: Fri, 12 Jul 2024 20:13:55 +0000
-Message-ID: <326643.patch.92d14281068c@nixpkgs.nixlore.dev>
-In-Reply-To: <326643@nixpkgs.nixlore.dev>
-References: <326643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emscripten: 3.1.55 -> 3.1.64
+Date: Fri, 12 Jul 2024 20:15:05 +0000
+Message-ID: <326633.c2226293245@nixpkgs.nixlore.dev>
+In-Reply-To: <326633@nixpkgs.nixlore.dev>
+References: <326633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326643/commits/92d14281068c8e96dd084663c79820be76a86446
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326633#issuecomment-2226293245
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/stylelint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I don't have the commit bit (though I've got a request in in the new thread, not sure which way that'll go).
 
-diff --git a/pkgs/development/tools/analysis/stylelint/default.nix b/pkgs/development/tools/analysis/stylelint/default.nix
-index c2a216afea9a..ab2b971683bc 100644
---- a/pkgs/development/tools/analysis/stylelint/default.nix
-+++ b/pkgs/development/tools/analysis/stylelint/default.nix
-@@ -2,16 +2,16 @@
- 
- buildNpmPackage rec {
-   pname = "stylelint";
--  version = "16.6.1";
-+  version = "16.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "stylelint";
-     repo = "stylelint";
-     rev = version;
--    hash = "sha256-wt9EVE3AAnOVJsDHG+qIXSqZ1I2MSITHjGpEGLPWOBY=";
-+    hash = "sha256-teoEVkSLK3pdSY6Z9aq/4/V028mLufDrPt/Ff9iO64w=";
-   };
- 
--  npmDepsHash = "sha256-+74oklREFCDEa8E0QDBlIzfW943AStJxfXkQDqRGFyo=";
-+  npmDepsHash = "sha256-daimn//rZhj7O/JCI2rdHn/H9o4yOYQcAL7Iu04RBlk=";
- 
-   dontNpmBuild = true;
- 
+Force-pushed to switch to LLVM git, dropping the backport. Let me know if the caching settings for hydra you mentioned are something that lives in nixpkgs code that I should add to this branch, or if it's more of a backend config thing that I should just hold on for.

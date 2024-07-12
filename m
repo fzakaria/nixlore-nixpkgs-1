@@ -1,27 +1,25 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-web: init at 0.9.5
-Date: Fri, 12 Jul 2024 09:42:15 +0000
-Message-ID: <325824.rc1675599179@nixpkgs.nixlore.dev>
-In-Reply-To: <325824.rc1673826438@nixpkgs.nixlore.dev>
-References: <325824@nixpkgs.nixlore.dev> <325824.rc1673826438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Init deno language support
+Date: Fri, 12 Jul 2024 09:44:23 +0000
+Message-ID: <326003.c2225213365@nixpkgs.nixlore.dev>
+In-Reply-To: <326003@nixpkgs.nixlore.dev>
+References: <326003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325824#discussion_r1675599179
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326003#issuecomment-2225213365
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/en/ente-web/package.nix b/pkgs/by-name/en/ente-web/package.nix
-> @@ -35,18 +35,36 @@ stdenv.mkDerivation (finalAttrs: rec {
-> [...]
-> -    license = lib.licenses.agpl3Only;
-> -    maintainers = with lib.maintainers; [
-> -      surfaceflinger
-> -      pinpox
-> -    ];
-> -    platforms = lib.platforms.all;
-> -  };
-> +  passthru.withEndpoint = { publicEndpoint }:
+Yeah, I handled the user agent thing like this:
 
-Changed to override, see comment above.
+```nix
+      downloadPath = fetchurl {
+        inherit url sha256;
+        # "By default, esm.sh checks the User-Agent header to determine the build target." - https://esm.sh/#docs
+        curlOptsList = ["--user-agent" "Deno/${deno.version}"];
+      };
+```
+
+I don’t even have my old draft in version control right now, but I’ll try to get it very minimally cleaned up and published within the next few days; feel free to ping me here again if I don’t report back soon. It’s over a year old now and definitely not ready for prime‐time, but if Deno has evolved enough that we can actually use a pure Nix approach with fine‐grained dependencies like that it’d be a wonderful improvement on the huge fixed‐output derivation blobs approach most ecosystems are stuck with.

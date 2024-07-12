@@ -1,52 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Drewry Pope" <drewrypope@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] libgpg-error: 1.49 -> 1.50
-Date: Fri, 12 Jul 2024 05:43:10 +0000
-Message-ID: <326475.patch.ca9096d7e85c@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] osh
+Date: Fri, 12 Jul 2024 05:43:11 +0000
+Message-ID: <326475.patch.4a5903552c97@nixpkgs.nixlore.dev>
 In-Reply-To: <326475@nixpkgs.nixlore.dev>
 References: <326475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326475/commits/ca9096d7e85c292a0e40373ad1fbb72ebe95eb35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326475/commits/4a5903552c9773f7135eb8d22cbd1ba208ba3a54
 X-GitHub-Login: dezren39
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/libgpg-error/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ pkgs/by-name/oi/oil/package.nix           | 1 +
+ pkgs/by-name/oi/oils-for-unix/package.nix | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/libgpg-error/default.nix b/pkgs/development/libraries/libgpg-error/default.nix
-index a990546108cf..926c79317896 100644
---- a/pkgs/development/libraries/libgpg-error/default.nix
-+++ b/pkgs/development/libraries/libgpg-error/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, buildPackages, fetchurl, gettext
-+{ stdenv, lib, buildPackages, fetchurl, fetchpatch, gettext
- , genPosixLockObjOnly ? false
- }: let
-   genPosixLockObjOnlyAttrs = lib.optionalAttrs genPosixLockObjOnly {
-@@ -17,13 +17,21 @@
-   };
- in stdenv.mkDerivation (rec {
-   pname = "libgpg-error";
--  version = "1.49";
-+  version = "1.50";
- 
-   src = fetchurl {
-     url = "mirror://gnupg/${pname}/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-i3nVRjnb9KvAi1QG+y835mmi3sCR3QJPuH3TZxMcY6k=";
-+    hash = "sha256-aUBTSeCmM+REooxbNc6PFEhGhFGKUI3EigiZkv6T4go=";
+diff --git a/pkgs/by-name/oi/oil/package.nix b/pkgs/by-name/oi/oil/package.nix
+index 3cce7d592fee..eef232de3d61 100644
+--- a/pkgs/by-name/oi/oil/package.nix
++++ b/pkgs/by-name/oi/oil/package.nix
+@@ -50,6 +50,7 @@ stdenv.mkDerivation rec {
+     platforms = lib.platforms.all;
+     maintainers = with lib.maintainers; [ melkor333 ];
+     changelog = "https://www.oilshell.org/release/${version}/changelog.html";
++    mainProgram = "osh";
    };
  
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/macports/macports-ports/raw/cc17f22f4056d84967bd94cf41458e3d3150f9e1/devel/libgpg-error/files/patch-src-spawn-posix.c.diff";
-+      extraPrefix = "";
-+      hash = "sha256-nIS9oKcgHdHtRTlaSx7mgwQPXq855t+SNujplQKKhzQ=";
-+    })
-+  ];
-+
-   postPatch = ''
-     sed '/BUILD_TIMESTAMP=/s/=.*/=1970-01-01T00:01+0000/' -i ./configure
-   '';
+   passthru = {
+diff --git a/pkgs/by-name/oi/oils-for-unix/package.nix b/pkgs/by-name/oi/oils-for-unix/package.nix
+index 67dbc80e8afc..6231cdc051d9 100644
+--- a/pkgs/by-name/oi/oils-for-unix/package.nix
++++ b/pkgs/by-name/oi/oils-for-unix/package.nix
+@@ -61,6 +61,7 @@ stdenv.mkDerivation rec {
+     platforms = lib.platforms.all;
+     maintainers = with lib.maintainers; [ mkg20001 melkor333 ];
+     changelog = "https://www.oilshell.org/release/${version}/changelog.html";
++    mainProgram = "osh";
+   };
+ 
+   passthru = {

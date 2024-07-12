@@ -1,15 +1,17 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] open-webui: 0.3.7 -> 0.3.8
-Date: Fri, 12 Jul 2024 08:04:08 +0000
-Message-ID: <326337.c2225044212@nixpkgs.nixlore.dev>
-In-Reply-To: <326337@nixpkgs.nixlore.dev>
-References: <326337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst-preview: explicitly add name in deprecation message
+Date: Fri, 12 Jul 2024 08:08:14 +0000
+Message-ID: <326482.r2174133703@nixpkgs.nixlore.dev>
+In-Reply-To: <326482@nixpkgs.nixlore.dev>
+References: <326482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326337#issuecomment-2225044212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326482#pullrequestreview-2174133703
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`open-webui` shouldn't be broken any more, I can build it with ofborg
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

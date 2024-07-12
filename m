@@ -1,64 +1,29 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] open-webui: 0.3.7 -> 0.3.8
-Date: Fri, 12 Jul 2024 09:57:15 +0000
-Message-ID: <326337.c2225234355@nixpkgs.nixlore.dev>
-In-Reply-To: <326337@nixpkgs.nixlore.dev>
-References: <326337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-ldap: fix build
+Date: Fri, 12 Jul 2024 09:57:57 +0000
+Message-ID: <326321.rc1675618644@nixpkgs.nixlore.dev>
+In-Reply-To: <326321.rc1674818607@nixpkgs.nixlore.dev>
+References: <326321@nixpkgs.nixlore.dev> <326321.rc1674818607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326337#issuecomment-2225234355
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326321#discussion_r1675618644
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 326337` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/python-ldap/default.nix b/pkgs/development/python-modules/python-ldap/default.nix
+> @@ -35,7 +35,16 @@ buildPythonPackage rec {
+> [...]
+> +      postPatch = ''
+> +        substituteInPlace setuptools/_distutils/util.py \
+> +          --replace-fail \
+> +            "from distutils.util import byte_compile" \
+> +            "from setuptools._distutils.util import byte_compile"
+> +      '';
+> +    })
+> +  ];
 
-  2 packages marked as broken and skipped:
+Can you elaborate why this is really wrong? 
 
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-
-  4 packages failed to build:
-
-- python311Packages.langchain-chroma
-- python311Packages.langchain-chroma.dist
-- python311Packages.langchain-community
-- python311Packages.langchain-community.dist
-
-  34 packages built:
-
-- open-webui
-- open-webui.dist
-- python311Packages.argos-translate-files
-- python311Packages.argos-translate-files.dist
-- python311Packages.argostranslate
-- python311Packages.argostranslate.dist
-- python311Packages.chromadb
-- python311Packages.chromadb.dist
-- python311Packages.ctranslate2
-- python311Packages.ctranslate2.dist
-- python311Packages.faster-whisper
-- python311Packages.faster-whisper.dist
-- python311Packages.libretranslate
-- python311Packages.libretranslate.dist
-- python311Packages.translatehtml
-- python311Packages.translatehtml.dist
-- python312Packages.argos-translate-files
-- python312Packages.argos-translate-files.dist
-- python312Packages.argostranslate
-- python312Packages.argostranslate.dist
-- python312Packages.chromadb
-- python312Packages.chromadb.dist
-- python312Packages.ctranslate2
-- python312Packages.ctranslate2.dist
-- python312Packages.faster-whisper
-- python312Packages.faster-whisper.dist
-- python312Packages.langchain-chroma
-- python312Packages.langchain-chroma.dist
-- python312Packages.langchain-community
-- python312Packages.langchain-community.dist
-- python312Packages.translatehtml
-- python312Packages.translatehtml.dist
-- wyoming-faster-whisper
-- wyoming-faster-whisper.dist
+At first glance it looks like it would only affect the non-propagated build-system of this specific package. Is it about the import of an explicitly internal vendored distutils from setuptools? Or am I missing something obvious?

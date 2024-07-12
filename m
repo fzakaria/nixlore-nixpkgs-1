@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nc4nix: 0-unstable-2024-03-01 -> 0-unstable-2024-05-24; nextcloudPackages: update
-Date: Fri, 12 Jul 2024 06:32:49 +0000
-Message-ID: <326442.c2224888034@nixpkgs.nixlore.dev>
-In-Reply-To: <326442@nixpkgs.nixlore.dev>
-References: <326442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-health: 0.3.0 -> 0.4.0
+Date: Fri, 12 Jul 2024 06:33:58 +0000
+Message-ID: <326441.c2224891355@nixpkgs.nixlore.dev>
+In-Reply-To: <326441@nixpkgs.nixlore.dev>
+References: <326441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326442#issuecomment-2224888034
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326441#issuecomment-2224891355
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is great, thank you :)
+lgtm

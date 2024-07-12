@@ -1,38 +1,150 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firewalld-gui: 2.1.2 -> 2.2.0
-Date: Fri, 12 Jul 2024 04:34:57 +0000
-Message-ID: <326452.patch.9bb024aa1f86@nixpkgs.nixlore.dev>
-In-Reply-To: <326452@nixpkgs.nixlore.dev>
-References: <326452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dotnet: July 2024 releases
+Date: Fri, 12 Jul 2024 04:36:20 +0000
+Message-ID: <326130.c2224567186@nixpkgs.nixlore.dev>
+In-Reply-To: <326130@nixpkgs.nixlore.dev>
+References: <326130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326452/commits/9bb024aa1f864f77112299d7ac170a797d15d480
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326130#issuecomment-2224567186
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/firewalld/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 326130` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/firewalld/default.nix b/pkgs/applications/networking/firewalld/default.nix
-index 0743e7541d35..9c0053051db1 100644
---- a/pkgs/applications/networking/firewalld/default.nix
-+++ b/pkgs/applications/networking/firewalld/default.nix
-@@ -31,13 +31,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "firewalld";
--  version = "2.1.2";
-+  version = "2.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "firewalld";
-     repo = "firewalld";
-     rev = "v${version}";
--    sha256 = "sha256-bCLMTWtgEay3fLKOFWUoWpOL1iGDHRR5hu+v06bLxLs=";
-+    sha256 = "sha256-MaBYJLNVlDEsMlnyNtf8G8D1Tnvcfv0/bXQ/8f7kBao=";
-   };
- 
-   patches = [
+  4 packages marked as broken and skipped:
+
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+
+  2 packages failed to build:
+
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+
+  120 packages built:
+
+- ArchiSteamFarm
+- alttpr-opentracker
+- am2rlauncher
+- avalonia-ilspy
+- azure-functions-core-tools
+- beatsabermodmanager
+- bicep
+- bililiverecorder
+- boogie
+- btcpayserver
+- btcpayserver-altcoins
+- cavalier
+- celeste64
+- csharp-ls
+- csharpier
+- csharprepl
+- cyclonedx-cli
+- dafny
+- denaro
+- depotdownloader
+- discordchatexporter-cli
+- dotnet-aspnetcore
+- dotnet-aspnetcore_8
+- dotnet-outdated
+- dotnet-runtime
+- dotnet-runtime_8
+- dotnet-sdk
+- dotnet-sdk_8
+- dotnetCorePackages.aspnetcore_9_0
+- dotnetCorePackages.dotnet_8.aspnetcore
+- dotnetCorePackages.dotnet_8.runtime
+- dotnetCorePackages.dotnet_8.sdk
+- dotnetCorePackages.dotnet_8.sdk.artifacts
+- dotnetCorePackages.dotnet_8.sdk.packages
+- dotnetCorePackages.dotnet_8.vmr
+- dotnetCorePackages.dotnet_9.aspnetcore
+- dotnetCorePackages.dotnet_9.runtime
+- dotnetCorePackages.dotnet_9.sdk
+- dotnetCorePackages.dotnet_9.sdk.artifacts
+- dotnetCorePackages.dotnet_9.sdk.packages
+- dotnetCorePackages.dotnet_9.vmr
+- dotnetCorePackages.runtime_9_0
+- dotnetCorePackages.sdk_6_0_1xx
+- dotnetCorePackages.sdk_8_0_1xx
+- dotnetCorePackages.sdk_9_0
+- eventstore
+- fable
+- fantomas
+- formula
+- fsautocomplete
+- galaxy-buds-client
+- garnet
+- gh-gei
+- git-credential-manager
+- github-runner
+- gitversion
+- godot3-mono
+- godot3-mono-debug-server
+- godot3-mono-export-templates
+- godot3-mono-headless
+- godot3-mono-headless.dev
+- godot3-mono-headless.man
+- godot3-mono-server
+- godot3-mono.dev
+- godot3-mono.man
+- ilspycmd
+- inklecate
+- jackett
+- jellyfin
+- kavita
+- knossosnet
+- libation
+- lidarr
+- lubelogger
+- lumafly
+- marksman
+- mqttmultimeter
+- msbuild
+- naps2
+- nbxplorer
+- netcoredbg
+- networkminer
+- nexusmods-app
+- nexusmods-app-unfree
+- nuget-to-nix
+- omnisharp-roslyn
+- openra
+- opentabletdriver
+- osu-lazer
+- parabolic
+- pbm
+- pre-commit
+- pre-commit.dist
+- prowlarr
+- ps3-disc-dumper
+- python311Packages.asteroid-filterbanks
+- python311Packages.asteroid-filterbanks.dist
+- python311Packages.clr-loader
+- python311Packages.clr-loader.dist
+- python311Packages.pythonnet
+- python311Packages.pythonnet.dist
+- python312Packages.asteroid-filterbanks
+- python312Packages.asteroid-filterbanks.dist
+- python312Packages.clr-loader
+- python312Packages.clr-loader.dist
+- python312Packages.pythonnet
+- python312Packages.pythonnet.dist
+- radarr
+- readarr
+- roslyn
+- roslyn-ls
+- ryujinx
+- scarab
+- slskd
+- sonarr
+- space-station-14-launcher
+- technitium-dns-server
+- tone
+- torrentstream
+- xivlauncher

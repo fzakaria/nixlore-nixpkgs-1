@@ -1,19 +1,27 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: qutebrowser
-Date: Fri, 12 Jul 2024 03:20:07 +0000
-Message-ID: <326248.c2224349775@nixpkgs.nixlore.dev>
-In-Reply-To: <326248@nixpkgs.nixlore.dev>
-References: <326248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] darwin.apple_sdk_12_3: init at 12.3
+Date: Fri, 12 Jul 2024 03:21:33 +0000
+Message-ID: <326406.rc1675075845@nixpkgs.nixlore.dev>
+In-Reply-To: <326406.rc1674948821@nixpkgs.nixlore.dev>
+References: <326406@nixpkgs.nixlore.dev> <326406.rc1674948821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326248#issuecomment-2224349775
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326406#discussion_r1675075845
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue isn't as simple as adding setup tools. Actually the build itself is working fine with newer versions of python. The issue was coming from the `installPhase` which uses the upstream Makefile to install, primarily to preserve the logic of installing all the extra scripts, man page, etc.
+> diff --git a/pkgs/os-specific/darwin/apple-sdk-12.3/libSystem.nix b/pkgs/os-specific/darwin/apple-sdk-12.3/libSystem.nix
+> @@ -0,0 +1,99 @@
+> +{
+> +  buildPackages,
+> +  darwin-stubs,
+> +  stdenvNoCC,
+> +}:
+> +
+> +stdenvNoCC.mkDerivation {
 
-I worked out a fix to simply patch the makefile to call pip install instead of setup.py and it works. Apparently the latter makes internal calls to distutils cause there are none in qutebrowsers source.
+> i see. so the sum of all of the derivations is less than the stubs then?
 
-In any case, I'll open a PR shortly, just wanna do some additional cleanup while I'm at it.
+The way the SDK is currently set up, packages only download the frameworks they need.

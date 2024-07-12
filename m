@@ -1,15 +1,25 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsMusl.ponyc: mark broken for musl
-Date: Mon, 08 Jul 2024 09:12:11 +0000
-Message-ID: <281641.closed.1720429931@nixpkgs.nixlore.dev>
-In-Reply-To: <281641@nixpkgs.nixlore.dev>
-References: <281641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsMusl.jdk8: mark broken for musl
+Date: Fri, 12 Jul 2024 13:48:57 +0000
+Message-ID: <281621.rc1675958672@nixpkgs.nixlore.dev>
+In-Reply-To: <281621.patch.c2ad2aa2446c@nixpkgs.nixlore.dev>
+References: <281621@nixpkgs.nixlore.dev> <281621.patch.c2ad2aa2446c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281641
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281621#discussion_r1675958672
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/compilers/openjdk/8.nix b/pkgs/development/compilers/openjdk/8.nix
+> @@ -215,6 +215,10 @@ let
+>        maintainers = with maintainers; [ edwtjo ];
+>        platforms = [ "i686-linux" "x86_64-linux" "aarch64-linux" ];
+>        mainProgram = "java";
+> +      # Broken for musl at 2024-01-17. Tracking issue:
+> +      # https://github.com/NixOS/nixpkgs/issues/281618
+> +      # error: ‘isnanf’ was not declared in this scope
+> +      broken = stdenv.hostPlatform.isMusl;
+
+Still broken?

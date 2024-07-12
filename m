@@ -1,20 +1,27 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] viceroy: 0.10.0 -> 0.10.1
-Date: Fri, 12 Jul 2024 15:57:00 +0000
-Message-ID: <326499.c2225878316@nixpkgs.nixlore.dev>
-In-Reply-To: <326499@nixpkgs.nixlore.dev>
-References: <326499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] etebase-server: use buildPythonApplication, default to withLdap = false
+Date: Fri, 12 Jul 2024 15:57:02 +0000
+Message-ID: <326398.rc1676140242@nixpkgs.nixlore.dev>
+In-Reply-To: <326398.patch.c437fb23e125@nixpkgs.nixlore.dev>
+References: <326398@nixpkgs.nixlore.dev> <326398.patch.c437fb23e125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326499#issuecomment-2225878316
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326398#discussion_r1676140242
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 326499` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/etebase/default.nix b/pkgs/servers/etebase/default.nix
+> @@ -55,7 +55,7 @@ python.pkgs.buildPythonPackage rec {
+>    '';
+>  
+>    passthru.updateScript = nix-update-script {};
+> -  passthru.python = python;
+> +  passthru.python = python';
+>    # PYTHONPATH of all dependencies used by the package
+>    passthru.pythonPath = python.pkgs.makePythonPath propagatedBuildInputs;
 
-  2 packages built:
-
-- fastly
-- viceroy
+```suggestion
+  passthru.pythonPath = python'.pkgs.makePythonPath propagatedBuildInputs;
+```

@@ -1,39 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python312Packages.molecule: 24.8.0 -> 24.9.0
-Date: Fri, 12 Jul 2024 19:31:01 +0000
-Message-ID: <326636.patch.289b47ff3890@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] python312Packages.llm: 0.15 -> 0.16
+Date: Fri, 12 Jul 2024 19:31:02 +0000
+Message-ID: <326636.patch.d331d43dbefd@nixpkgs.nixlore.dev>
 In-Reply-To: <326636@nixpkgs.nixlore.dev>
 References: <326636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/289b47ff3890356413c7c261ed2ec55ac8e92a12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/d331d43dbefdc0d860f0989d54b7af7d07950b4e
 X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/molecule/default.nix | 4 ++--
+ pkgs/development/python-modules/llm/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/molecule/default.nix b/pkgs/development/python-modules/molecule/default.nix
-index 834b336f48bc..5d935550d3c8 100644
---- a/pkgs/development/python-modules/molecule/default.nix
-+++ b/pkgs/development/python-modules/molecule/default.nix
-@@ -23,14 +23,14 @@
+diff --git a/pkgs/development/python-modules/llm/default.nix b/pkgs/development/python-modules/llm/default.nix
+index 7c59d7c38911..bd5a3e34a4a4 100644
+--- a/pkgs/development/python-modules/llm/default.nix
++++ b/pkgs/development/python-modules/llm/default.nix
+@@ -25,7 +25,7 @@
+ let
+   llm = buildPythonPackage rec {
+     pname = "llm";
+-    version = "0.15";
++    version = "0.16";
+     pyproject = true;
  
- buildPythonPackage rec {
-   pname = "molecule";
--  version = "24.8.0";
-+  version = "24.9.0";
-   pyproject = true;
+     build-system = [ setuptools ];
+@@ -36,7 +36,7 @@ let
+       owner = "simonw";
+       repo = "llm";
+       rev = "refs/tags/${version}";
+-      hash = "sha256-PPmbqY9+OYGs4U3z3LHs7a3BjQ0AlRY6J+SKmCY3bXk=";
++      hash = "sha256-ew8080Lv1ObjUaGicaGrj8IXXA7rtdgcWhp41O8gfVE=";
+     };
  
-   disabled = pythonOlder "3.10";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-FAc4kE6fF4FXgFaKxAjJ9zu54qxyHjRoWjWebTUH5nc=";
-+    hash = "sha256-hUjtoTwxoepBugeGsp3eRmz7gSYXwleSFRM1sXpBD2M=";
-   };
- 
-   nativeBuildInputs = [
+     patches = [ ./001-disable-install-uninstall-commands.patch ];

@@ -1,31 +1,18 @@
-From: "aleksana" <me@aleksana.moe>
+From: "permahorse" <permahorse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/vim: improve warning message
-Date: Fri, 12 Jul 2024 10:53:45 +0000
-Message-ID: <326531.patch.03d414a125e7@nixpkgs.nixlore.dev>
-In-Reply-To: <326531@nixpkgs.nixlore.dev>
-References: <326531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] houdini: maintainer update
+Date: Fri, 12 Jul 2024 10:55:18 +0000
+Message-ID: <326329.c2225325592@nixpkgs.nixlore.dev>
+In-Reply-To: <326329@nixpkgs.nixlore.dev>
+References: <326329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326531/commits/03d414a125e7fb4033b7866851e942439cfb8426
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326329#issuecomment-2225325592
+X-GitHub-Login: permahorse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/vim.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> The commit messages and pr title should follow nixpkgs contribution guidelines.
 
-diff --git a/nixos/modules/programs/vim.nix b/nixos/modules/programs/vim.nix
-index 7fb50e0f4147..c84f966eb3a7 100644
---- a/nixos/modules/programs/vim.nix
-+++ b/nixos/modules/programs/vim.nix
-@@ -20,7 +20,7 @@ in
-   # TODO: convert it into assert after 24.11 release
-   config = lib.mkIf (cfg.enable || cfg.defaultEditor) {
-     warnings = lib.mkIf (cfg.defaultEditor && !cfg.enable) [
--      "programs.vim.defaultEditor will only work if programs.vim.enable is enabled, will be encfored after the 24.11 release"
-+      "programs.vim.defaultEditor will only work if programs.vim.enable is enabled, which will be enforced after the 24.11 release"
-     ];
-     environment = {
-       systemPackages = [ cfg.package ];
+sorry for my inattentiveness. 
+still not entirely sure how to properly name PRs that are not just version update, is it acceptable now?

@@ -1,38 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] doppler: 3.69.0 -> 3.69.1
-Date: Fri, 12 Jul 2024 19:30:36 +0000
-Message-ID: <326636.patch.acf752506fc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] pulumi-esc: 0.9.1 -> 0.10.0
+Date: Fri, 12 Jul 2024 19:30:37 +0000
+Message-ID: <326636.patch.af322c8bebe9@nixpkgs.nixlore.dev>
 In-Reply-To: <326636@nixpkgs.nixlore.dev>
 References: <326636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/acf752506fc69eecad5af661d5cc2de74d7f9a5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/af322c8bebe9ab6fc0231b130e8a905f21aa8063
 X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/do/doppler/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pu/pulumi-esc/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/do/doppler/package.nix b/pkgs/by-name/do/doppler/package.nix
-index f3fbfe1caf20..64438e458000 100644
---- a/pkgs/by-name/do/doppler/package.nix
-+++ b/pkgs/by-name/do/doppler/package.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/by-name/pu/pulumi-esc/package.nix b/pkgs/by-name/pu/pulumi-esc/package.nix
+index 1249b31e8a1c..b9fc15444e62 100644
+--- a/pkgs/by-name/pu/pulumi-esc/package.nix
++++ b/pkgs/by-name/pu/pulumi-esc/package.nix
+@@ -6,18 +6,18 @@
  
  buildGoModule rec {
-   pname = "doppler";
--  version = "3.69.0";
-+  version = "3.69.1";
+   pname = "pulumi-esc";
+-  version = "0.9.1";
++  version = "0.10.0";
  
    src = fetchFromGitHub {
-     owner = "dopplerhq";
-     repo = "cli";
-     rev = version;
--    sha256 = "sha256-lijVKNmqTcmjgIzlcMdm/DUrBA+0xV6Wge9dt5xdWFY=";
-+    sha256 = "sha256-KiSRMF4S+gz8cnRxkO2SVwO3Rl6ImflK/4MEgkQh2UE=";
+     owner = "pulumi";
+     repo = "esc";
+     rev = "v${version}";
+-    hash = "sha256-9K7pP4MOShHPTxTuKaUMY87Z4rDkGHrV9Ds1guUpFqM=";
++    hash = "sha256-SeHO8N8NwAF4f6Eo46V2mBElVgJc5ijVrjsBHWtUMc0=";
    };
  
-   vendorHash = "sha256-NUHWKPszQH/pvnA+j65+bJ6t+C0FDRRbTviqkYztpE4=";
+   subPackages = "cmd/esc";
+ 
+-  vendorHash = "sha256-uVw8jc7dZOHdJt9uVDJGaJWkD7dz0rQ3W1pJXSrcW5w=";
++  vendorHash = "sha256-xJtlTyhGyoxefE2pFcLGHMapn9L2F/PKuNt49J41viE=";
+ 
+   ldflags = [
+     "-s"

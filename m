@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "balacij" <balacij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.xkbcommon: 1.0 -> 1.5.1
-Date: Fri, 12 Jul 2024 01:48:59 +0000
-Message-ID: <326424.patch.d0ddc65657b4@nixpkgs.nixlore.dev>
-In-Reply-To: <326424@nixpkgs.nixlore.dev>
-References: <326424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vikunja: 0.23.0 -> 0.24.0
+Date: Fri, 12 Jul 2024 01:50:15 +0000
+Message-ID: <326423.c2224271308@nixpkgs.nixlore.dev>
+In-Reply-To: <326423@nixpkgs.nixlore.dev>
+References: <326423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326424/commits/d0ddc65657b4dfded88425f54d46e43dce7d0bc3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326423#issuecomment-2224271308
+X-GitHub-Login: balacij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xkbcommon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/xkbcommon/default.nix b/pkgs/development/python-modules/xkbcommon/default.nix
-index a7db6ea5fe52..5d5ce9430959 100644
---- a/pkgs/development/python-modules/xkbcommon/default.nix
-+++ b/pkgs/development/python-modules/xkbcommon/default.nix
-@@ -11,12 +11,12 @@
- 
- buildPythonPackage rec {
-   pname = "xkbcommon";
--  version = "1.0";
-+  version = "1.5.1";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-NTEafcAU/PU1/2n3pb3m8dbZptI9j9nnmVG4iFqHHe8=";
-+    hash = "sha256-rBdICNv2HTXZ2oBL8zuqx0vG8r4MEIWUrpPHnNFd3DY=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+@leona-ya Sorry, I see that you're the maintainer listed for Vikunja, but I can't seem to add you as a reviewer on the PR. I'm currently running this package on my Vikunja instance without any issue. Please let me know if you need any changes :slightly_smiling_face:

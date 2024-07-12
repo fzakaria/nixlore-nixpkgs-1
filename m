@@ -1,17 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sourmash: 4.8.4 -> 4.8.11
-Date: Fri, 12 Jul 2024 00:29:20 +0000
-Message-ID: <298393.r2173445142@nixpkgs.nixlore.dev>
-In-Reply-To: <298393@nixpkgs.nixlore.dev>
-References: <298393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mdk3-master: init at 6-unstable-2015-05-24
+Date: Fri, 12 Jul 2024 10:39:12 +0000
+Message-ID: <298469.c2225302443@nixpkgs.nixlore.dev>
+In-Reply-To: <298469@nixpkgs.nixlore.dev>
+References: <298469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298393#pullrequestreview-2173445142
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298469#issuecomment-2225302443
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Is this old stuff really still in use?
 
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+To be honest, I forgot what I was using this for. If it's useful to anyone else I have no problem being maintainer, otherwise feel free to close.

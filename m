@@ -1,15 +1,21 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "jeremyschlatter" <jeremyschlatter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] darwin.apple_sdk_12_3: init at 12.3
-Date: Fri, 12 Jul 2024 02:37:28 +0000
-Message-ID: <326406.c2224317591@nixpkgs.nixlore.dev>
-In-Reply-To: <326406@nixpkgs.nixlore.dev>
-References: <326406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-ethereum: 1.14.6 -> 1.14.7
+Date: Fri, 12 Jul 2024 02:39:17 +0000
+Message-ID: <326432.c2224318851@nixpkgs.nixlore.dev>
+In-Reply-To: <326432@nixpkgs.nixlore.dev>
+References: <326432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326406#issuecomment-2224317591
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326432#issuecomment-2224318851
+X-GitHub-Login: jeremyschlatter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also dropped the CoreVideo and System framework overrides since they’re not necessary anymore.
+Result of `nixpkgs-review pr 326432` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- go-ethereum
+- go-ethereum.clef
+- go-ethereum.geth

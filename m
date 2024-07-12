@@ -1,33 +1,35 @@
 From: "Drewry Pope" <drewrypope@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] completions
-Date: Fri, 12 Jul 2024 05:43:23 +0000
-Message-ID: <326475.patch.831d282cddf2@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] completions
+Date: Fri, 12 Jul 2024 05:43:24 +0000
+Message-ID: <326475.patch.226ac4defa1e@nixpkgs.nixlore.dev>
 In-Reply-To: <326475@nixpkgs.nixlore.dev>
 References: <326475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326475/commits/831d282cddf2cc806875a3a0995b3b01301d2de8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326475/commits/226ac4defa1ee56dac7dc7c3f912a4809018fa6e
 X-GitHub-Login: dezren39
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/inlyne/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/inlyne/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/misc/inlyne/default.nix b/pkgs/applications/misc/inlyne/default.nix
-index b8ec69cd2fb2..482bb42867e6 100644
+index 482bb42867e6..482a2d374101 100644
 --- a/pkgs/applications/misc/inlyne/default.nix
 +++ b/pkgs/applications/misc/inlyne/default.nix
-@@ -65,8 +65,8 @@ rustPlatform.buildRustPackage rec {
+@@ -53,9 +53,9 @@ rustPlatform.buildRustPackage rec {
  
-   meta = with lib; {
-     description = "GPU powered browserless markdown viewer";
--    homepage = "https://github.com/trimental/inlyne";
--    changelog = "https://github.com/trimental/inlyne/releases/tag/${src.rev}";
-+    homepage = "https://github.com/Inlyne-Project/inlyne";
-+    changelog = "https://github.com/Inlyne-Project/inlyne/releases/tag/${src.rev}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ figsoda ];
-     mainProgram = "inlyne";
+   postInstall = ''
+     installShellCompletion --cmd inlyne \
+-      --bash $out/completions/inlyne.bash \
+-      --fish $out/completions/inlyne.fish \
+-      --zsh $out/completions/_inlyne
++      --bash ./completions/inlyne.bash \
++      --fish ./completions/inlyne.fish \
++      --zsh ./completions/_inlyne
+   '';
+ 
+   postFixup = lib.optionalString stdenv.isLinux ''

@@ -1,17 +1,19 @@
-From: "squalus" <squalus@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ladybird: 0-unstable-2024-06-08 -> 0-unstable-2024-07-11
-Date: Fri, 12 Jul 2024 14:55:52 +0000
-Message-ID: <326493.r2175118225@nixpkgs.nixlore.dev>
-In-Reply-To: <326493@nixpkgs.nixlore.dev>
-References: <326493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] itsycal: rfc format; itsycal: add meta.changelog; ityscal: 0.15.3 -> 0.15.4
+Date: Fri, 12 Jul 2024 14:56:26 +0000
+Message-ID: <326327.c2225770825@nixpkgs.nixlore.dev>
+In-Reply-To: <326327@nixpkgs.nixlore.dev>
+References: <326327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326493#pullrequestreview-2175118225
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326327#issuecomment-2225770825
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 326327` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: squalus <squalus@users.noreply.github.com>
+  1 package built:
+
+- itsycal

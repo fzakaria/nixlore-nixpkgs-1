@@ -1,39 +1,31 @@
 From: "Drewry Pope" <drewrypope@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] 311
-Date: Fri, 12 Jul 2024 05:43:15 +0000
-Message-ID: <326475.patch.5920bac1081d@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] 311
+Date: Fri, 12 Jul 2024 05:43:16 +0000
+Message-ID: <326475.patch.7f8186472bc3@nixpkgs.nixlore.dev>
 In-Reply-To: <326475@nixpkgs.nixlore.dev>
 References: <326475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326475/commits/5920bac1081d19a49c7dce6b3b0b732254fbfd74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326475/commits/7f8186472bc36c271beb67f3dc7ab150a78d1ecd
 X-GitHub-Login: dezren39
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/bitwarden-menu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/bitwarden-menu/default.nix b/pkgs/applications/misc/bitwarden-menu/default.nix
-index bfb1d646a919..8c8f8508f2c0 100644
---- a/pkgs/applications/misc/bitwarden-menu/default.nix
-+++ b/pkgs/applications/misc/bitwarden-menu/default.nix
-@@ -1,6 +1,6 @@
- { lib
- , buildPythonApplication
--, python3Packages
-+, python311Packages
- , fetchPypi
- , pynput
- , xdg-base-dirs
-@@ -17,7 +17,7 @@ buildPythonApplication rec {
-     hash = "sha256-tuIolWvQ/vKSJr6oUTL7ZLPgdkYsIZods5yQNNfWbWY=";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8fac26ea99f4..314f284e267c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13401,7 +13401,7 @@ with pkgs;
+     themes = recurseIntoAttrs (getPackagesWithPrefix "theme");
    };
  
--  nativeBuildInputs = with python3Packages; [
-+  nativeBuildInputs = with python311Packages; [
-     hatch-vcs
-     hatchling
-   ];
+-  thefuck = python3Packages.callPackage ../tools/misc/thefuck { };
++  thefuck = python311Packages.callPackage ../tools/misc/thefuck { };
+ 
+   theme-sh = callPackage ../tools/misc/theme-sh { };
+ 

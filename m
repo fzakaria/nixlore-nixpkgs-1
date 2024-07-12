@@ -1,33 +1,28 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] nodejs_18: 18.20.3 -> 18.20.4
-Date: Fri, 12 Jul 2024 05:44:11 +0000
-Message-ID: <326475.patch.2f1765713f65@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] master
+Date: Fri, 12 Jul 2024 05:46:29 +0000
+Message-ID: <326475.c2224763856@nixpkgs.nixlore.dev>
 In-Reply-To: <326475@nixpkgs.nixlore.dev>
 References: <326475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326475/commits/2f1765713f65e84aadc3f87cc0e577c0e5813efd
-X-GitHub-Login: dezren39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326475#issuecomment-2224763856
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v18.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It looks like you accidentally mass-pinged a bunch of people, which are now subscribed
+and getting notifications for everything in this pull request. Unfortunately, they
+cannot be automatically unsubscribed from the issue (removing review request does not
+unsubscribe), therefore development cannot continue in this pull request anymore.
 
-diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
-index bdef9c3b92f0..1101fbdf725d 100644
---- a/pkgs/development/web/nodejs/v18.nix
-+++ b/pkgs/development/web/nodejs/v18.nix
-@@ -23,8 +23,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "18.20.3";
--  sha256 = "sha256-SxRPn9auSx1itzLFsxYOe56EvkrwrgYse0hOiepBro0=";
-+  version = "18.20.4";
-+  sha256 = "sha256-p2x+oblq62ljoViAYmDICUtiRNZKaWUp0CBUe5qVyio=";
-   patches = [
-     ./disable-darwin-v8-system-instrumentation.patch
-     ./bypass-darwin-xcrun-node16.patch
+Please open a new pull request with your changes, link back to this one and ping the
+people actually involved in here over there.
+
+In order to avoid this in the future, there are instructions for how to properly
+rebase between branches in our [contribution guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging).
+Setting your pull request to draft prior to rebasing is strongly recommended.
+In draft status, you can preview the list of people that are about to be requested
+for review, which allows you to sidestep this issue.
+This is not a bulletproof method though, as OfBorg still does review requests even on draft PRs.

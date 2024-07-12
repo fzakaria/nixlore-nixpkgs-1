@@ -1,15 +1,22 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.zarith: 1.13 -> 1.14
-Date: Fri, 12 Jul 2024 06:48:44 +0000
-Message-ID: <326459.closed.1720766924@nixpkgs.nixlore.dev>
-In-Reply-To: <326459@nixpkgs.nixlore.dev>
-References: <326459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.devito: 4.8.9 -> 4.8.10
+Date: Fri, 12 Jul 2024 06:49:29 +0000
+Message-ID: <326490.c2224936547@nixpkgs.nixlore.dev>
+In-Reply-To: <326490@nixpkgs.nixlore.dev>
+References: <326490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326459
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326490#issuecomment-2224936547
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 326490` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.devito
+- python311Packages.devito.dist
+- python312Packages.devito
+- python312Packages.devito.dist

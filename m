@@ -1,52 +1,58 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixfmt-rfc-style: unstable-2024-07-03 -> unstable-2024-07-12
-Date: Fri, 12 Jul 2024 18:27:38 +0000
-Message-ID: <326622.patch.8058a2a484ad@nixpkgs.nixlore.dev>
-In-Reply-To: <326622@nixpkgs.nixlore.dev>
-References: <326622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openvpn3: v20 -> v23
+Date: Fri, 12 Jul 2024 18:27:57 +0000
+Message-ID: <326623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326622/commits/8058a2a484ada8ac539a9e67f52e9f6ccd67bcee
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326623
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Notably includes https://github.com/NixOS/nixfmt/pull/219
-and https://github.com/NixOS/nixfmt/pull/220
----
- pkgs/by-name/ni/nixfmt-rfc-style/date.txt              | 2 +-
- pkgs/by-name/ni/nixfmt-rfc-style/generated-package.nix | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/ni/nixfmt-rfc-style/date.txt b/pkgs/by-name/ni/nixfmt-rfc-style/date.txt
-index c934f09efc35..c471a757cea5 100644
---- a/pkgs/by-name/ni/nixfmt-rfc-style/date.txt
-+++ b/pkgs/by-name/ni/nixfmt-rfc-style/date.txt
-@@ -1 +1 @@
--2024-07-03
-+2024-07-12
-diff --git a/pkgs/by-name/ni/nixfmt-rfc-style/generated-package.nix b/pkgs/by-name/ni/nixfmt-rfc-style/generated-package.nix
-index 70179792da8c..2a52509d1f16 100644
---- a/pkgs/by-name/ni/nixfmt-rfc-style/generated-package.nix
-+++ b/pkgs/by-name/ni/nixfmt-rfc-style/generated-package.nix
-@@ -8,8 +8,8 @@ mkDerivation {
-   pname = "nixfmt";
-   version = "0.6.0";
-   src = fetchzip {
--    url = "https://github.com/nixos/nixfmt/archive/698954723ecec3f91770460ecae762ce590f2d9e.tar.gz";
--    sha256 = "1k057nxj58ghid15gd4xi19whaavqgspypk69r0qshb5bhl74nm5";
-+    url = "https://github.com/nixos/nixfmt/archive/83de1eceaae8a891ae52a3a2b82226540207309e.tar.gz";
-+    sha256 = "0lnl9vlbyrfplmq3hpmpjlmhjdwwbgk900wgi25ib27v0mlgpnxp";
-   };
-   isLibrary = true;
-   isExecutable = true;
-@@ -22,7 +22,7 @@ mkDerivation {
-   ];
-   jailbreak = true;
-   homepage = "https://github.com/NixOS/nixfmt";
--  description = "The official formatter for Nix code";
-+  description = "Official formatter for Nix code";
-   license = lib.licenses.mpl20;
-   mainProgram = "nixfmt";
- }
+This updates `openvpn3` from `v20` to `v22_dev`.
+Considering that `v20` and `v21` currently don't work due to glib problems (see #235986 for details) it is worth jumping to `_dev` version for now (worth noting that Aur [already uses](https://aur.archlinux.org/packages/openvpn3) this version).
+
+This PR also adds the `gdbuspp` module which is a `D-Bus` library developed by OpenVPN team now used by `openvpn3-linux`.
+
+Also, the corresponding NixOS module now generates the `openvpn3` configs in `/etc` with the settings exposed via module's configuration.
+
+I've tested the changes on my setup and they seem to fix issues previously observed on `v20`.
+
+cc @dsommers as suggested by my colleague.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326623
+base-commit: dee5129a1f6365370014efd4523b97124493c6d1

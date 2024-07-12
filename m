@@ -1,38 +1,72 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] nixos/akkoma: unpin ffmpeg_5
-Date: Fri, 12 Jul 2024 18:17:19 +0000
-Message-ID: <326618.patch.aef28c78342d@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] python3Packages.av: 11.0.0 -> 12.2.0
+Date: Fri, 12 Jul 2024 18:17:20 +0000
+Message-ID: <326618.patch.ca258d2d393e@nixpkgs.nixlore.dev>
 In-Reply-To: <326618@nixpkgs.nixlore.dev>
 References: <326618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326618/commits/aef28c78342df54cf064b10dc95b2902df0420f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326618/commits/ca258d2d393eb240fd4eddf9a40093e422c33116
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Their Dockerfile uses Alpine’s ffmpeg package, which is already
-on 6. They just invoke the command‐line tool and nothing they do
-looks particularly version‐sensitive.
+Pin FFmpeg to 6.x as upstream doesn’t even support 5.x any
+more. Unfortunately 7.x support is not yet there; I might have to
+handle it myself when we drop 6.
 ---
- nixos/modules/services/web-apps/akkoma.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/av/default.nix | 18 ++++--------------
+ 1 file changed, 4 insertions(+), 14 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/akkoma.nix b/nixos/modules/services/web-apps/akkoma.nix
-index 8ba3c7eaa1e6..17c221778d89 100644
---- a/nixos/modules/services/web-apps/akkoma.nix
-+++ b/nixos/modules/services/web-apps/akkoma.nix
-@@ -452,9 +452,9 @@ in {
+diff --git a/pkgs/development/python-modules/av/default.nix b/pkgs/development/python-modules/av/default.nix
+index c126a8ab1fc4..bc5989284ce4 100644
+--- a/pkgs/development/python-modules/av/default.nix
++++ b/pkgs/development/python-modules/av/default.nix
+@@ -4,8 +4,7 @@
+   buildPythonPackage,
+   cython,
+   fetchFromGitHub,
+-  fetchpatch,
+-  ffmpeg_5-headless,
++  ffmpeg_6-headless,
+   numpy,
+   pillow,
+   pkg-config,
+@@ -16,7 +15,7 @@
  
-       extraPackages = mkOption {
-         type = with types; listOf package;
--        default = with pkgs; [ exiftool ffmpeg_5-headless graphicsmagick-imagemagick-compat ];
--        defaultText = literalExpression "with pkgs; [ exiftool graphicsmagick-imagemagick-compat ffmpeg_5-headless ]";
--        example = literalExpression "with pkgs; [ exiftool imagemagick ffmpeg_5-full ]";
-+        default = with pkgs; [ exiftool ffmpeg-headless graphicsmagick-imagemagick-compat ];
-+        defaultText = literalExpression "with pkgs; [ exiftool ffmpeg-headless graphicsmagick-imagemagick-compat ]";
-+        example = literalExpression "with pkgs; [ exiftool ffmpeg-full imagemagick ]";
-         description = ''
-           List of extra packages to include in the executable search path of the service unit.
-           These are needed by various configurable components such as:
+ buildPythonPackage rec {
+   pname = "av";
+-  version = "11.0.0";
++  version = "12.2.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -25,25 +24,16 @@ buildPythonPackage rec {
+     owner = "mikeboers";
+     repo = "PyAV";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-pCKP+4ZmZCJcG7/Qy9H6aS4svQdgaRA9S1QVNWFYhSQ=";
++    hash = "sha256-yPVAtL71pL/ok3bli+r/IruCrmmhNyv98pr7z3m8sbo=";
+   };
+ 
+-  patches = [
+-    # merged upstream PR: https://github.com/PyAV-Org/PyAV/pull/1387
+-    (fetchpatch {
+-      name = "use-pkg-config-env-var-fix-cross.patch";
+-      url = "https://github.com/PyAV-Org/PyAV/commit/ba7a2c9f716af506838d399e6ed27ed6d64d2435.patch";
+-      sha256 = "sha256-oH+g8sVoVCQe6DimRN38VT2GdziriwHYRAhldNxz9/E=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cython
+     pkg-config
+     setuptools
+   ];
+ 
+-  buildInputs = [ ffmpeg_5-headless ];
++  buildInputs = [ ffmpeg_6-headless ];
+ 
+   preCheck = ''
+     # ensure we import the built version

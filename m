@@ -1,13 +1,13 @@
-From: "Guekka" <Guekka@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] vcpkg{,-tool}: miscellaneous fixups
-Date: Fri, 12 Jul 2024 21:38:17 +0000
-Message-ID: <323866.rc1676484292@nixpkgs.nixlore.dev>
-In-Reply-To: <323866.patch.746e20e83a10@nixpkgs.nixlore.dev>
-References: <323866@nixpkgs.nixlore.dev> <323866.patch.746e20e83a10@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jul 2024 22:48:57 +0000
+Message-ID: <323866.rc1676530211@nixpkgs.nixlore.dev>
+In-Reply-To: <323866.rc1676484292@nixpkgs.nixlore.dev>
+References: <323866@nixpkgs.nixlore.dev> <323866.rc1676484292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323866#discussion_r1676484292
-X-GitHub-Login: Guekka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323866#discussion_r1676530211
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    ${lib.concatMapStringsSep "\n" ({ env, default, ... }: ''${env}=''${${env}-"${default}"}'') argsWithDefault}
 
-If I'm not mistaken, this expression is repeated thrice and should be extracted to a function
+We actually use it 4 places at this point. But I am not too sure whether it makes for a good abstraction.
+
+The only thing common between the invocations is that we apply some function for all the arguments with defaults, the function returns a string, and then concatenate with `\n` between. The intent behind the functions are very different. While something like `applyFuncForArgsWithDefaultAndConcat` might save some space, it doesn't save any evaluation time, nor do I think it makes it much clearer to the reader.
+
+But I'd be happy if we could find a better expression

@@ -1,60 +1,54 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] k3s: add missing phases hook
-Date: Fri, 12 Jul 2024 14:55:51 +0000
-Message-ID: <326575.patch.e72a3ac6b41a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] k3s: refactor passthru and expose k3s dependencies for update script
+Date: Fri, 12 Jul 2024 14:55:52 +0000
+Message-ID: <326575.patch.e4d5a9864a21@nixpkgs.nixlore.dev>
 In-Reply-To: <326575@nixpkgs.nixlore.dev>
 References: <326575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326575/commits/e72a3ac6b41a672f1d1c5760b5ee9485e65d3017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326575/commits/e4d5a9864a2102dbbc17adc765fd759db24a6edd
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/k3s/builder.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../networking/cluster/k3s/builder.nix        | 25 +++++++++++--------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/k3s/builder.nix b/pkgs/applications/networking/cluster/k3s/builder.nix
-index 5c2820300b3f..28e55da9b64d 100644
+index 28e55da9b64d..eeff2578efb7 100644
 --- a/pkgs/applications/networking/cluster/k3s/builder.nix
 +++ b/pkgs/applications/networking/cluster/k3s/builder.nix
-@@ -367,6 +367,7 @@ buildGoModule rec {
-   # https://github.com/NixOS/nixpkgs/pull/158089#discussion_r799965694
-   # So, why do we use buildGoModule at all? For the `vendorHash` / `go mod download` stuff primarily.
-   buildPhase = ''
-+    runHook preBuild
-     patchShebangs ./scripts/package-cli ./scripts/download ./scripts/build-upload
- 
-     # copy needed 'go generate' inputs into place
-@@ -387,12 +388,14 @@ buildGoModule rec {
- 
-     ./scripts/package-cli
-     mkdir -p $out/bin
-+    runHook postBuild
+@@ -417,16 +417,21 @@ buildGoModule rec {
+     runHook postInstallCheck
    '';
  
-   # Otherwise it depends on 'getGoDirs', which is normally set in buildPhase
-   doCheck = false;
+-  passthru.updateScript = updateScript;
+-
+-  passthru.mkTests =
+-    version:
+-    let
+-      k3s_version = "k3s_" + lib.replaceStrings [ "." ] [ "_" ] (lib.versions.majorMinor version);
+-    in
+-    lib.mapAttrs (name: value: nixosTests.k3s.${name}.${k3s_version}) nixosTests.k3s;
+-
+-  passthru.tests = passthru.mkTests k3sVersion;
++  passthru = {
++    k3sCNIPlugins = k3sCNIPlugins;
++    k3sContainerd = k3sContainerd;
++    k3sRepo = k3sRepo;
++    k3sRoot = k3sRoot;
++    k3sServer = k3sServer;
++    mkTests =
++      version:
++      let
++        k3s_version = "k3s_" + lib.replaceStrings [ "." ] [ "_" ] (lib.versions.majorMinor version);
++      in
++      lib.mapAttrs (name: value: nixosTests.k3s.${name}.${k3s_version}) nixosTests.k3s;
++    tests = passthru.mkTests k3sVersion;
++    updateScript = updateScript;
++  };
  
-   installPhase = ''
-+    runHook preInstall
-     # wildcard to match the arm64 build too
-     install -m 0755 dist/artifacts/k3s* -D $out/bin/k3s
-     wrapProgram $out/bin/k3s \
-@@ -404,11 +407,14 @@ buildGoModule rec {
-     install -m 0755 ${k3sKillallSh} -D $out/bin/k3s-killall.sh
-     wrapProgram $out/bin/k3s-killall.sh \
-       --prefix PATH : ${lib.makeBinPath (k3sRuntimeDeps ++ k3sKillallDeps)}
-+    runHook postInstall
-   '';
- 
-   doInstallCheck = true;
-   installCheckPhase = ''
-+    runHook preInstallCheck
-     $out/bin/k3s --version | grep -F "v${k3sVersion}" >/dev/null
-+    runHook postInstallCheck
-   '';
- 
-   passthru.updateScript = updateScript;
+   meta = baseMeta;
+ }

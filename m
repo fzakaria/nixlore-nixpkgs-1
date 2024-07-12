@@ -1,15 +1,23 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ktailctl: 0.16.2 -> 0.17.1
-Date: Fri, 12 Jul 2024 09:47:11 +0000
-Message-ID: <326119.merged.1720777631@nixpkgs.nixlore.dev>
-In-Reply-To: <326119@nixpkgs.nixlore.dev>
-References: <326119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cobang: add support for aarch64-linux
+Date: Fri, 12 Jul 2024 09:51:24 +0000
+Message-ID: <326368.rc1675610792@nixpkgs.nixlore.dev>
+In-Reply-To: <326368.rc1674757660@nixpkgs.nixlore.dev>
+References: <326368@nixpkgs.nixlore.dev> <326368.rc1674757660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326119
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326368#discussion_r1675610792
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a05f72250f416850e76d0c8d9e0ec1dc51fbc6f.
+> diff --git a/pkgs/applications/misc/cobang/default.nix b/pkgs/applications/misc/cobang/default.nix
+> @@ -99,6 +99,6 @@ buildPythonApplication rec {
+>      license = licenses.gpl3Only;
+>      maintainers = [ ];
+>      mainProgram = "cobang";
+> -    platforms = [ "x86_64-linux" ];
+> +    platforms = [ "x86_64-linux" "aarch64-linux" ];
+
+Yeah, just assume it works, since it's python

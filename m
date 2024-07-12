@@ -1,19 +1,21 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] WIP: zed-editor: 0.141.3 -> 0.143.7
-Date: Fri, 12 Jul 2024 06:28:51 +0000
-Message-ID: <326453.c2224876864@nixpkgs.nixlore.dev>
-In-Reply-To: <326453@nixpkgs.nixlore.dev>
-References: <326453@nixpkgs.nixlore.dev>
+Subject: Re: Some Python 3.12 packages segfault on import PyQt5
+Date: Fri, 12 Jul 2024 06:30:46 +0000
+Message-ID: <326333.c2224882069@nixpkgs.nixlore.dev>
+In-Reply-To: <326333@nixpkgs.nixlore.dev>
+References: <326333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326453#issuecomment-2224876864
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326333#issuecomment-2224882069
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why target staging?
+OK apparently upstream and downstream experienced this issue as well:
 
-Because of https://github.com/NixOS/nixpkgs/pull/324549#issuecomment-2223947419
+https://www.riverbankcomputing.com/pipermail/pyqt/2023-October/045542.html
 
-But I didn't intend to merge this. I only wanted to see if it would build and end up in the nix-community cachix. Sadly ofborg-eval didn't work.
+https://github.com/NixOS/nixpkgs/pull/325893
+
+I will try to remember to close this issue once the above PR will reach branch `master`.

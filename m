@@ -1,13 +1,13 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvm: Fix compiler-rt missing sanitizers when using useLLVM
-Date: Fri, 12 Jul 2024 15:41:53 +0000
-Message-ID: <297144.rc1676122171@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jul 2024 18:30:42 +0000
+Message-ID: <297144.rc1676323510@nixpkgs.nixlore.dev>
 In-Reply-To: <297144.rc1672960696@nixpkgs.nixlore.dev>
 References: <297144@nixpkgs.nixlore.dev> <297144.rc1672960696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297144#discussion_r1676122171
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297144#discussion_r1676323510
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  ] ++ lib.optionals (useLLVM && haveLibc && stdenv.cc.libcxx == libcxx) [
 > +    "-DSANITIZER_CXX_ABI=libcxxabi"
 
-Gotcha, I was thinking of making a PR that would switch over to the functions in lib so we can probably do that all in one go.
+Great, thank you!

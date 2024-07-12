@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "cfhammill" <cfhammill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] aegisub: fix build on darwin
-Date: Fri, 12 Jul 2024 18:35:08 +0000
-Message-ID: <325778.merged.1720809308@nixpkgs.nixlore.dev>
-In-Reply-To: <325778@nixpkgs.nixlore.dev>
-References: <325778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dash-bootstrap-components: change src location
+Date: Fri, 12 Jul 2024 18:40:47 +0000
+Message-ID: <325647.c2226168349@nixpkgs.nixlore.dev>
+In-Reply-To: <325647@nixpkgs.nixlore.dev>
+References: <325647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325778
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325647#issuecomment-2226168349
+X-GitHub-Login: cfhammill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as ed8250902108a84946c62bcf8e37327d9f2de011.
+@Aleksanaa - ofborg build was clean, should be good to go. Thanks for reviewing!

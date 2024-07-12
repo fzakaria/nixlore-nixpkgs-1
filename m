@@ -1,17 +1,15 @@
-From: "name-snrl" <name-snrl@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] where-is-my-sddm-theme: 1.9.2 -> 1.10.0
-Date: Fri, 12 Jul 2024 14:00:50 +0000
-Message-ID: <326547.r2174974751@nixpkgs.nixlore.dev>
-In-Reply-To: <326547@nixpkgs.nixlore.dev>
-References: <326547@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: openshot-qt
+Date: Fri, 12 Jul 2024 14:05:19 +0000
+Message-ID: <326210.c2225660123@nixpkgs.nixlore.dev>
+In-Reply-To: <326210@nixpkgs.nixlore.dev>
+References: <326210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326547#pullrequestreview-2174974751
-X-GitHub-Login: name-snrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326210#issuecomment-2225660123
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: name-snrl <name-snrl@users.noreply.github.com>
+The segfault with python 3.12 (and `sip` 6) is related to https://github.com/NixOS/nixpkgs/issues/326333.

@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.inkex: Fix build
-Date: Fri, 12 Jul 2024 20:05:01 +0000
-Message-ID: <325943.merged.1720814701@nixpkgs.nixlore.dev>
-In-Reply-To: <325943@nixpkgs.nixlore.dev>
-References: <325943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fretboard: 7.0 -> 7.1
+Date: Fri, 12 Jul 2024 21:00:30 +0000
+Message-ID: <325570.merged.1720818030@nixpkgs.nixlore.dev>
+In-Reply-To: <325570@nixpkgs.nixlore.dev>
+References: <325570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325943
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325570
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 990ebdbb5a7aabef23b5ccd54ee918576a073ee7.
+Merged into master as 7d0187f7c7033b5e7bce7bd48febbe0bfc24a210.

@@ -1,32 +1,38 @@
-From: "d73027e7" <166523163+d73027e7@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] nusmv: fix homepage URL
-Date: Fri, 12 Jul 2024 19:30:22 +0000
-Message-ID: <326636.patch.441832b65075@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] shattered-pixel-dungeon: 2.4.2 -> 2.5.0
+Date: Fri, 12 Jul 2024 19:30:23 +0000
+Message-ID: <326636.patch.d4ffeb91b4aa@nixpkgs.nixlore.dev>
 In-Reply-To: <326636@nixpkgs.nixlore.dev>
 References: <326636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/441832b65075b6ab5f7bcbf232f5c9b7d78fd043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326636/commits/d4ffeb91b4aac90128f1bbe4df35d29b3e0ad2cb
 X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous homepage URL contained a typo in the domain name and the path pointed to a location no longer available.
 ---
- pkgs/applications/science/logic/nusmv/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/games/shattered-pixel-dungeon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/nusmv/default.nix b/pkgs/applications/science/logic/nusmv/default.nix
-index d7ecbc7cd887..058949083caf 100644
---- a/pkgs/applications/science/logic/nusmv/default.nix
-+++ b/pkgs/applications/science/logic/nusmv/default.nix
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/games/shattered-pixel-dungeon/default.nix b/pkgs/games/shattered-pixel-dungeon/default.nix
+index f5a8ceb20984..0de47544df89 100644
+--- a/pkgs/games/shattered-pixel-dungeon/default.nix
++++ b/pkgs/games/shattered-pixel-dungeon/default.nix
+@@ -5,13 +5,13 @@
  
-   meta = with lib; {
-     description = "New symbolic model checker for the analysis of synchronous finite-state and infinite-state systems";
--    homepage = "https://nuxmv.fbk.eu/pmwiki.php";
-+    homepage = "https://nusmv.fbk.eu/";
-     maintainers = with maintainers; [ mgttlinger ];
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     platforms = platforms.linux;
+ callPackage ./generic.nix rec {
+   pname = "shattered-pixel-dungeon";
+-  version = "2.4.2";
++  version = "2.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "00-Evan";
+     repo = "shattered-pixel-dungeon";
+     rev = "v${version}";
+-    hash = "sha256-1msmjKDEd/pFMqLB4vJgR6GPC9z4CnNew2hlemLw2d0=";
++    hash = "sha256-G/g84Jl+jkmvxmQtCIPHsW9vHi3FPKt7A087SkVxNVE=";
+   };
+ 
+   depsPath = ./deps.json;

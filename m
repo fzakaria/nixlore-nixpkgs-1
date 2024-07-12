@@ -1,16 +1,20 @@
-From: "haras-unicorn" <haras-unicorn@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: azure-cli-extensions: Expose `mkAzExtension`
-Date: Fri, 12 Jul 2024 09:51:37 +0000
-Message-ID: <326519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cobang: add support for aarch64-linux
+Date: Fri, 12 Jul 2024 09:51:44 +0000
+Message-ID: <326368.rc1675611347@nixpkgs.nixlore.dev>
+In-Reply-To: <326368.patch.c8510e5cf20b@nixpkgs.nixlore.dev>
+References: <326368@nixpkgs.nixlore.dev> <326368.patch.c8510e5cf20b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326519
-X-GitHub-Login: haras-unicorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326368#discussion_r1675611347
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nixpkgs can't possibly have all versions of all Azure CLI extensions in it. Maybe a user wants to install a specific version of an extension. For instance, I wanted to try and package the SSH extension but found that `mkAzExtension` is not exposed, so I ended up just copying it. I think it would be beneficial to expose [`mkAzExtension`](https://github.com/NixOS/nixpkgs/blob/feb2849fdeb70028c70d73b848214b00d324a497/pkgs/tools/admin/azure-cli/default.nix#L41) to users.
+> diff --git a/pkgs/applications/misc/cobang/default.nix b/pkgs/applications/misc/cobang/default.nix
+> @@ -99,6 +99,6 @@ buildPythonApplication rec {
+>      license = licenses.gpl3Only;
+>      maintainers = [ ];
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/326519
+Would you mind adding yourself to maintainers? Or you can add me to maintainers

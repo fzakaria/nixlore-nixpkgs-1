@@ -1,17 +1,15 @@
-From: "dunxen" <dunxen@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lianad: init at 6.0
-Date: Fri, 12 Jul 2024 08:16:02 +0000
-Message-ID: <323696.rc1675490168@nixpkgs.nixlore.dev>
-In-Reply-To: <323696.patch.5067b8bc0c25@nixpkgs.nixlore.dev>
-References: <323696@nixpkgs.nixlore.dev> <323696.patch.5067b8bc0c25@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] vcpkg{,-tool}: miscellaneous fixups
+Date: Fri, 12 Jul 2024 09:24:14 +0000
+Message-ID: <323866.c2225179678@nixpkgs.nixlore.dev>
+In-Reply-To: <323866@nixpkgs.nixlore.dev>
+References: <323866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323696#discussion_r1675490168
-X-GitHub-Login: dunxen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323866#issuecomment-2225179678
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/liana/package.nix b/pkgs/by-name/li/liana/package.nix
-
-optional: Feel free to add yourself as a maintainer on this package too.
+I have added a new part to the wrapper that will loop over the args and detect user-provided versions of the args we override. This should make the UX better, while still ensuring the tool doesn't write to the nix store.

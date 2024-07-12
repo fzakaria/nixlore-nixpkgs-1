@@ -1,19 +1,27 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] koboldcpp: use python3, fix cuda linkage, patch out unused flags, streamline callPackage args
-Date: Fri, 12 Jul 2024 16:01:07 +0000
-Message-ID: <325540.c2225885364@nixpkgs.nixlore.dev>
-In-Reply-To: <325540@nixpkgs.nixlore.dev>
-References: <325540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [wip] create categories.nix
+Date: Fri, 12 Jul 2024 19:37:15 +0000
+Message-ID: <325357.rc1676381587@nixpkgs.nixlore.dev>
+In-Reply-To: <325357.rc1668358908@nixpkgs.nixlore.dev>
+References: <325357@nixpkgs.nixlore.dev> <325357.rc1668358908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325540#issuecomment-2225885364
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325357#discussion_r1676381587
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325540` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/lib/categories.nix b/lib/categories.nix
+> @@ -0,0 +1,949 @@
+> [...]
+> +     * keep the lists alphabetically sorted;
+> +     * test the validity of the format with:
+> +         nix-build lib/tests/categories.nix
+> +*/
+> +{ lib }:
+> +
+> +let
+> +  mainCategories = {
 
-  1 package built:
-
-- koboldcpp
+A priori, for automatic conversion one doesn't need all FreeDesktop.org categories to have different images…

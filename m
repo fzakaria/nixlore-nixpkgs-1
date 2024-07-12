@@ -1,52 +1,51 @@
-From: "squalus" <squalus@squalus.net>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pricehist: 1.4.6 -> 1.4.7
-Date: Fri, 12 Jul 2024 16:53:11 +0000
-Message-ID: <326604.patch.2813a59c9d87@nixpkgs.nixlore.dev>
-In-Reply-To: <326604@nixpkgs.nixlore.dev>
-References: <326604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] r2modman: 3.1.48 -> 3.1.49
+Date: Fri, 12 Jul 2024 16:55:14 +0000
+Message-ID: <326605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326604/commits/2813a59c9d876fba733e1065d052bdbac2929974
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326605
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- update to 1.4.7
-- remove relaxPythonDeps entry that is no longer needed
----
- pkgs/tools/misc/pricehist/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/misc/pricehist/default.nix b/pkgs/tools/misc/pricehist/default.nix
-index 6930867cc446..42af498bb858 100644
---- a/pkgs/tools/misc/pricehist/default.nix
-+++ b/pkgs/tools/misc/pricehist/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonApplication rec {
-   pname = "pricehist";
--  version = "1.4.6";
-+  version = "1.4.7";
-   format = "pyproject";
- 
-   src = fetchFromGitLab {
-     owner = "chrisberkhout";
-     repo = "pricehist";
-     rev = version;
--    hash = "sha256-RMZKp0JXQLt9tBZPkb3e/au85lV/FkRBCRYzd2lgUPc=";
-+    hash = "sha256-SBRJxNnA+nOxO6h97WZZHwhxoXeNtb5+rDayn4Hw6so=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -40,10 +40,6 @@ buildPythonApplication rec {
-     pytestCheckHook
-   ];
- 
--  pythonRelaxDeps = [
--    # https://gitlab.com/chrisberkhout/pricehist/-/issues/6
--    "lxml"
--  ];
-   meta = with lib; {
-     description = "Command-line tool for fetching and formatting historical price data, with support for multiple data sources and output formats";
-     homepage = "https://gitlab.com/chrisberkhout/pricehist";
+Closes #326401.
+
+Release: https://github.com/ebkr/r2modmanPlus/releases/tag/v3.1.49.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326605
+base-commit: 4b6a0890371976e066083789f3039c6f78af95d6

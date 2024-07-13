@@ -1,15 +1,17 @@
-From: "Smaug123" <Smaug123@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Strip NuGet.org signatures from downloaded nupkg files
-Date: Fri, 12 Jul 2024 23:51:34 +0000
-Message-ID: <326345.c2226540132@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jul 2024 00:20:44 +0000
+Message-ID: <326345.c2226564593@nixpkgs.nixlore.dev>
 In-Reply-To: <326345@nixpkgs.nixlore.dev>
 References: <326345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326345#issuecomment-2226540132
-X-GitHub-Login: Smaug123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326345#issuecomment-2226564593
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`dotnet nuget verify` is using a frankly hilarious amount of CPU when I put it immediately before the "strip the signature file" operation. I imagine it'll also fail to verify in a sandboxed environment. Think it's OK to just skip any signature verification?
+it could be done in nuget-to-nix.  once the hash is locked there, there should be no need to check it again.  nuget-to-nix is going to need to figure out the deterministic hash of the package one way or another anyway.
+
+It might work offline if it has embedded public keys.  I'm not sure how it works exactly.  I'm not sure it's even reliably checking signatures currently.  When I stripped the signatures I was able to build all of dotnet 8 VMR without any problem, but dotnet 9 complained about an invalid signature somewhere late in the build.

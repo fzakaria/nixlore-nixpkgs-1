@@ -1,48 +1,52 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ubootOrangePiZero3: init
-Date: Sat, 13 Jul 2024 15:02:15 +0000
-Message-ID: <326845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ubootOrangePiZero3: init
+Date: Sat, 13 Jul 2024 15:02:16 +0000
+Message-ID: <326845.patch.d14c296d19a9@nixpkgs.nixlore.dev>
+In-Reply-To: <326845@nixpkgs.nixlore.dev>
+References: <326845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326845/commits/d14c296d19a9b1489b50d96d997072bc1864160e
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Add U-Boot package for the Orange Pi Zero3.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/uboot/default.nix     | 10 ++++++++++
+ pkgs/top-level/all-packages.nix |  1 +
+ 2 files changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326845
-base-commit: 98ecd440d4d9c23f13b78974e24362095dc44626
+diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+index 8a81b47d2574..741f9ef1bc1a 100644
+--- a/pkgs/misc/uboot/default.nix
++++ b/pkgs/misc/uboot/default.nix
+@@ -416,6 +416,16 @@ in {
+     filesToInstall = ["u-boot-sunxi-with-spl.bin"];
+   };
+ 
++  ubootOrangePiZero3 = buildUBoot {
++    defconfig = "orangepi_zero3_defconfig";
++    extraMeta.platforms = ["aarch64-linux"];
++    # According to https://linux-sunxi.org/H616 the H618 "is a minor update with a larger (1MB) L2 cache" (compared to the H616)
++    # but "does require extra support in U-Boot, TF-A and sunxi-fel. Support for that has been merged in mainline releases."
++    # But no extra support seems to be in TF-A.
++    BL31 = "${armTrustedFirmwareAllwinnerH616}/bl31.bin";
++    filesToInstall = ["u-boot-sunxi-with-spl.bin"];
++  };
++
+   ubootOrangePi3 = buildUBoot {
+     defconfig = "orangepi_3_defconfig";
+     extraMeta.platforms = ["aarch64-linux"];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fd0ad89cb57d..8b0aaea7195f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27746,6 +27746,7 @@ with pkgs;
+     ubootOrangePiZeroPlus2H5
+     ubootOrangePiZero
+     ubootOrangePiZero2
++    ubootOrangePiZero3
+     ubootPcduino3Nano
+     ubootPine64
+     ubootPine64LTS

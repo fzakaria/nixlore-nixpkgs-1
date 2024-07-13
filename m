@@ -1,49 +1,52 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.pysilero-vad: 1.0.0 -> 2.0.0
-Date: Sat, 13 Jul 2024 13:31:53 +0000
-Message-ID: <326823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.pysilero-vad: 1.0.0 -> 2.0.0
+Date: Sat, 13 Jul 2024 13:31:54 +0000
+Message-ID: <326823.patch.5b71e54faa32@nixpkgs.nixlore.dev>
+In-Reply-To: <326823@nixpkgs.nixlore.dev>
+References: <326823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326823/commits/5b71e54faa32073df9c958264f80498e92ed20f0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/rhasspy/pysilero-vad/blob/v2.0.0/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pysilero-vad/default.nix          | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326823
-base-commit: b729601a9e6c459fd8884dea513af143111bed54
+diff --git a/pkgs/development/python-modules/pysilero-vad/default.nix b/pkgs/development/python-modules/pysilero-vad/default.nix
+index 7d2b44a61ec2..bee85a4b2bc3 100644
+--- a/pkgs/development/python-modules/pysilero-vad/default.nix
++++ b/pkgs/development/python-modules/pysilero-vad/default.nix
+@@ -17,23 +17,21 @@
+ 
+ buildPythonPackage rec {
+   pname = "pysilero-vad";
+-  version = "1.0.0";
++  version = "2.0.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "rhasspy";
+     repo = "pysilero-vad";
+-    rev = "fc1e3f74e6282249c1fd67ab0f65832ad1ce9cc5";
+-    hash = "sha256-5jS2xZEtvzXO/ffZzseTTUHfE528W9FvKB0AKG6T62k=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-p0pPhQo/raZhlHettmoc7FwnlZH9n2NI4tYHvikJ8i4=";
+   };
+ 
+-  nativeBuildInputs = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
+ 
+   pythonRelaxDeps = [ "numpy" ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     numpy
+     onnxruntime
+   ];

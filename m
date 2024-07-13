@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "lavafroth" <lavafroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant: support ista_ecotrend component
-Date: Sat, 13 Jul 2024 08:17:58 +0000
-Message-ID: <326492.rc1676784221@nixpkgs.nixlore.dev>
-In-Reply-To: <326492.r2176190880@nixpkgs.nixlore.dev>
-References: <326492@nixpkgs.nixlore.dev> <326492.r2176190880@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages: get rid of uses of nose
+Date: Sat, 13 Jul 2024 08:19:49 +0000
+Message-ID: <326513.c2226819145@nixpkgs.nixlore.dev>
+In-Reply-To: <326513@nixpkgs.nixlore.dev>
+References: <326513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326492#discussion_r1676784221
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326513#issuecomment-2226819145
+X-GitHub-Login: lavafroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-dataset/default.nix b/pkgs/development/python-modules/pytest-dataset/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "pytest-dataset";
-> +  version = "0.3.2";
-> +  pyproject = true;
-> +
-> +  src = fetchPypi {
-
-If you want you can ask upstream to tag their releases.
+`python3Packages.biopandas` has [dropped pynose in v0.5.1.dev1](https://github.com/BioPandas/biopandas/pull/146) (not yet released). We should be able to check that off once the next version releases.

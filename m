@@ -1,22 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "firefly-cpp" <firefly-cpp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pydata-google-auth: remove vendorized versioneer.py
-Date: Sat, 13 Jul 2024 06:49:33 +0000
-Message-ID: <326737.c2226798535@nixpkgs.nixlore.dev>
-In-Reply-To: <326737@nixpkgs.nixlore.dev>
-References: <326737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uarmsolver: 0.2.6 -> 0.3.0
+Date: Sat, 13 Jul 2024 06:49:51 +0000
+Message-ID: <326638.r2176181587@nixpkgs.nixlore.dev>
+In-Reply-To: <326638@nixpkgs.nixlore.dev>
+References: <326638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326737#issuecomment-2226798535
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326638#pullrequestreview-2176181587
+X-GitHub-Login: firefly-cpp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 326737` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+LGTM
 
-- python311Packages.pydata-google-auth
-- python311Packages.pydata-google-auth.dist
-- python312Packages.pydata-google-auth
-- python312Packages.pydata-google-auth.dist
+Reviewed-by: firefly-cpp <firefly-cpp@users.noreply.github.com>

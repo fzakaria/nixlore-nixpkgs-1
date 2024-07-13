@@ -1,12 +1,12 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] pycotap: fixup
-Date: Sat, 13 Jul 2024 20:59:11 +0000
-Message-ID: <326917.patch.5ec12531cb3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] pysol-cards: rework
+Date: Sat, 13 Jul 2024 20:59:12 +0000
+Message-ID: <326917.patch.956dce3007c7@nixpkgs.nixlore.dev>
 In-Reply-To: <326917@nixpkgs.nixlore.dev>
 References: <326917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326917/commits/5ec12531cb3c3eec460fae067f08f00203294941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326917/commits/956dce3007c70b8b0786fab673ee80e4922fcde9
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,79 +20,71 @@ Content-Transfer-Encoding: 8bit
   - description
 - add AndersonTorres as maintainer
 ---
- .../python-modules/pycotap/default.nix        | 63 ++++++++++++++-----
- 1 file changed, 49 insertions(+), 14 deletions(-)
+ .../python-modules/pysol-cards/default.nix    | 53 +++++++++++--------
+ 1 file changed, 32 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycotap/default.nix b/pkgs/development/python-modules/pycotap/default.nix
-index 7b730f20f0d4..4cc9f872919f 100644
---- a/pkgs/development/python-modules/pycotap/default.nix
-+++ b/pkgs/development/python-modules/pycotap/default.nix
-@@ -2,22 +2,57 @@
+diff --git a/pkgs/development/python-modules/pysol-cards/default.nix b/pkgs/development/python-modules/pysol-cards/default.nix
+index 2db75c3f2820..eb9137730a52 100644
+--- a/pkgs/development/python-modules/pysol-cards/default.nix
++++ b/pkgs/development/python-modules/pysol-cards/default.nix
+@@ -2,31 +2,42 @@
    lib,
    buildPythonPackage,
    fetchPypi,
+-  six,
+   random2,
 +  setuptools,
++  six,
  }:
  
 -buildPythonPackage rec {
--  pname = "pycotap";
--  version = "1.3.1";
+-  pname = "pysol-cards";
+-  version = "0.16.0";
 -  format = "setuptools";
 +let
 +  self = buildPythonPackage {
-+    pname = "pycotap";
-+    version = "1.3.1";
++    pname = "pysol-cards";
++    version = "0.16.0";
 +    pyproject = true;
  
 -  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-Z0NV8BMAvgPff4cXhOSYZSwtiawZzXfujmFlJjSi+Do=";
+-    inherit version;
+-    pname = "pysol_cards";
+-    hash = "sha256-C4fKez+ZFVzM08/XOfc593RNb4GYIixtSToDSj1FcMM=";
 -  };
 +    src = fetchPypi {
-+      inherit (self) pname version;
-+      hash = "sha256-Z0NV8BMAvgPff4cXhOSYZSwtiawZzXfujmFlJjSi+Do=";
++      pname = "pysol_cards";
++      inherit (self) version;
++      hash = "sha256-C4fKez+ZFVzM08/XOfc593RNb4GYIixtSToDSj1FcMM=";
 +    };
 +
 +    build-system = [ setuptools ];
-+
-+    postFixup = ''
-+      rm $out/COPYING
-+    '';
-+
-+    meta = {
-+      homepage = "https://github.com/remko/pycotap";
-+      description = "Tiny Python TAP Test Runner";
-+      longDescription = ''
-+        pycotap is a simple Python test runner for unittest that outputs Test
-+        Anything Protocol results to standard output (similar to what tape does
-+        for JavaScript).
-+
-+        Contrary to other TAP runners for Python, pycotap
-+
-+        - prints TAP (and only TAP) to standard output instead of to a separate
-+          file, allowing you to pipe it directly to TAP pretty printers and
-+          processors (such as the ones listed on the tape page). By piping it to
-+          other consumers, you can avoid the need to add specific test runners
-+          to your test code. Since the TAP results are printed as they come in,
-+          the consumers can directly display results while the tests are run.
-+
-+        - only contains a TAP reporter, so no parsers, no frameworks, no
-+          dependencies ...
-+        - is configurable: you can choose how you want the test output and test
-+          result diagnostics to end up in your TAP output (as TAP diagnostics,
-+          YAML blocks, or attachments). The defaults are optimized for a Jenkins
-+          based flow.
+ 
+-  propagatedBuildInputs = [
+-    six
+-    random2
+-  ];
++    dependencies = [
++      random2
++      six
++    ];
  
 -  meta = with lib; {
--    description = "Test runner for unittest that outputs TAP results to stdout";
--    homepage = "https://el-tramo.be/pycotap";
+-    description = "Generates Solitaire deals";
+-    mainProgram = "pysol_cards";
+-    homepage = "https://github.com/shlomif/pysol_cards";
 -    license = licenses.mit;
 -    maintainers = with maintainers; [ mwolfe ];
-+        > Nice work with pycotap! I took a "kitchen sink" approach with tappy so
-+        > I'm glad someone made a no dependency TAP unittest runner. :) -- Matt
-+        > Layman, author of tappy
++    meta = {
++      homepage = "https://github.com/shlomif/pysol_cards";
++      description = "Generates Solitaire deals";
++      longDescription = ''
++        The pysol-cards python modules allow the python developer to generate
++        the initial deals of some PySol FC games. It also supports PySol legacy
++        deals and Microsoft FreeCell / Freecell Pro deals.
 +      '';
 +      license = lib.licenses.mit;
++      mainProgram = "pysol_cards";
 +      maintainers = with lib.maintainers; [ mwolfe AndersonTorres ];
 +    };
    };

@@ -1,35 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Smaug123" <Smaug123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aiolifx: 1.0.4 -> 1.0.5
-Date: Sat, 13 Jul 2024 21:58:43 +0000
-Message-ID: <326933.c2227113956@nixpkgs.nixlore.dev>
-In-Reply-To: <326933@nixpkgs.nixlore.dev>
-References: <326933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: strip signature files from NuGet
+Date: Sat, 13 Jul 2024 21:58:45 +0000
+Message-ID: <326785.rc1676957239@nixpkgs.nixlore.dev>
+In-Reply-To: <326785.rc1676955595@nixpkgs.nixlore.dev>
+References: <326785@nixpkgs.nixlore.dev> <326785.rc1676955595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326933#issuecomment-2227113956
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326785#discussion_r1676957239
+X-GitHub-Login: Smaug123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 326933` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/build-support/dotnet/make-nuget-deps/default.nix b/pkgs/build-support/dotnet/make-nuget-deps/default.nix
+> @@ -1,14 +1,30 @@
+> -{ linkFarmFromDrvs, fetchurl }:
+> +{ linkFarmFromDrvs, substituteAll, fetchurl, stdenvNoCC, zip }:
 
-  17 packages built:
-
-- home-assistant-component-tests.lifx
-- python311Packages.aiolifx
-- python311Packages.aiolifx-connection
-- python311Packages.aiolifx-connection.dist
-- python311Packages.aiolifx-effects
-- python311Packages.aiolifx-effects.dist
-- python311Packages.aiolifx-themes
-- python311Packages.aiolifx-themes.dist
-- python311Packages.aiolifx.dist
-- python312Packages.aiolifx
-- python312Packages.aiolifx-connection
-- python312Packages.aiolifx-connection.dist
-- python312Packages.aiolifx-effects
-- python312Packages.aiolifx-effects.dist
-- python312Packages.aiolifx-themes
-- python312Packages.aiolifx-themes.dist
-- python312Packages.aiolifx.dist
+Huh, I wonder why my editor didn't tell me that!

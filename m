@@ -1,30 +1,36 @@
-From: "thielema" <git@henning-thielemann.de>
+From: "agarmu" <agarmu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] broken.yaml: removed llvm-tf
-Date: Sat, 13 Jul 2024 06:18:31 +0000
-Message-ID: <326727.patch.97b3450c9d17@nixpkgs.nixlore.dev>
-In-Reply-To: <326727@nixpkgs.nixlore.dev>
-References: <326727@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_coqPackages.vscoq-language-server_2.1.2_?= =?utf-8?q?=E2=86=92_2.1.4?=
+Date: Sat, 13 Jul 2024 06:19:43 +0000
+Message-ID: <326728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326727/commits/97b3450c9d17582cddc64d3abfc020f81254df4a
-X-GitHub-Login: thielema
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326728
+X-GitHub-Login: agarmu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix/broken.yaml        | 1 -
- 1 file changed, 1 deletion(-)
+- Package name: coqPackages.vscoq-language-server
+- Latest released version: 2.1.4
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 00407c5fc378..82254967cda3 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -3550,7 +3550,6 @@ broken-packages:
-   - llvm-ht # failure in job https://hydra.nixos.org/build/233203770 at 2023-09-02
-   - llvm-party # failure in job https://hydra.nixos.org/build/233221113 at 2023-09-02
-   - llvm-pretty # failure in job https://hydra.nixos.org/build/233206445 at 2023-09-02
--  - llvm-tf # failure in job https://hydra.nixos.org/build/233211770 at 2023-09-02
-   - lmdb-high-level # failure in job https://hydra.nixos.org/build/233238988 at 2023-09-02
-   - lmdb-simple # failure in job https://hydra.nixos.org/build/233206781 at 2023-09-02
-   - lmonad # failure in job https://hydra.nixos.org/build/233246737 at 2023-09-02
+- Current version on the unstable channel: 2.1.2
+- Current version on the stable/release channel: 2.1.2
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@CohenCyril
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/326728

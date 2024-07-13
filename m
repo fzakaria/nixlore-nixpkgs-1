@@ -1,27 +1,27 @@
 From: "Smaug123" <Smaug123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dotnet: strip signature files from NuGet
-Date: Sat, 13 Jul 2024 19:23:15 +0000
-Message-ID: <326785.rc1676886508@nixpkgs.nixlore.dev>
-In-Reply-To: <326785.rc1676876125@nixpkgs.nixlore.dev>
-References: <326785@nixpkgs.nixlore.dev> <326785.rc1676876125@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jul 2024 19:26:10 +0000
+Message-ID: <326785.rc1676889357@nixpkgs.nixlore.dev>
+In-Reply-To: <326785.rc1676822539@nixpkgs.nixlore.dev>
+References: <326785@nixpkgs.nixlore.dev> <326785.rc1676822539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326785#discussion_r1676886508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326785#discussion_r1676889357
 X-GitHub-Login: Smaug123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dotnet/make-nuget-deps/make-source-independent.sh b/pkgs/build-support/dotnet/make-nuget-deps/make-source-independent.sh
-> @@ -0,0 +1,20 @@
+> diff --git a/pkgs/build-support/dotnet/make-nuget-deps/default.nix b/pkgs/build-support/dotnet/make-nuget-deps/default.nix
+> @@ -1,15 +1,21 @@
 > [...]
-> +    DOTNET_NOLOGO=1 DOTNET_CLI_TELEMETRY_OPTOUT=1 "$DOTNET_EXE" nuget verify "${ORIGINAL_NUPKG:?}"
-> +    rm "$DOTNET_CLI_HOME"
-> +    unset DOTNET_CLI_HOME
-> +fi
-> +
-> +tmp_output=$(mktemp tmp-XXXXXXXX.zip)
-> +cp "${ORIGINAL_NUPKG:?}" "$tmp_output"
-> +zip -d "$tmp_output" ".signature.p7s"
+>        # containing both.
+>        inherit url sha256 hash;
+>      };
+> +    in
+> +    runCommand "${pname}.${version}.nupkg" {
+> +      nativeBuildInputs = [ zip ];
+> +      ORIGINAL_NUPKG = from-source;
+> +      # DOTNET_EXE = "${dotnet-sdk}/bin/dotnet";
 
-I have asked, but I *believe* this ultimately happens at https://github.com/NuGet/NuGet.Client/blob/128a5066b1438627ac69a2ffe9de564b2c09ee4d/src/NuGet.Core/NuGet.Packaging/Signing/Archive/SignedPackageArchiveIOUtility.cs#L518 , which is fortunately extremely explicit and appears to have the behaviour we want! No guarantees of whether they'll change it in the future, of course.
+That seems reasonable. I'll delete that completely from this PR. (The thing we lose by relying on nuget-to-nix is any handling of certificate revocation, which has to happen at package download time. If this PR were merged as-is right now, then `dotnet restore` at Nix build time would never see packages that contained signatures at all, so any revocation checks would *have* to happen at `fetchNuget` time.)

@@ -1,49 +1,67 @@
-From: "toh995" <52012721+toh995@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pipe-viewer: remove dependency on youtube-dl
-Date: Sat, 13 Jul 2024 08:27:25 +0000
-Message-ID: <326763.patch.1d6bff78027a@nixpkgs.nixlore.dev>
-In-Reply-To: <326763@nixpkgs.nixlore.dev>
-References: <326763@nixpkgs.nixlore.dev>
+Subject: Build failure: "wxpython-4.2.1 not supported for interpreter python3.12"
+Date: Sat, 13 Jul 2024 08:27:34 +0000
+Message-ID: <326764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326763/commits/1d6bff78027aa9bd9279e92f94ed81ffcff37d72
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326764
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-youtube-dl was marked as "vulnerable" in
-https://github.com/NixOS/nixpkgs/pull/325371.
-We can rely on yt-dlp instead.
+### Steps To Reproduce
 
-(cherry picked from commit 8eb13e42aa8aa31233cb7a94b9d8230d7b894660)
+Steps to reproduce the behavior:
+1. `nix-shell -p python3Packages.wxpython`
+
+### Build log
+
+```
+error:
+       … while calling the 'derivationStrict' builtin
+
+         at /builtin/derivation.nix:9:12: (source not available)
+
+       … while evaluating derivation 'shell'
+         whose name attribute is located at /nix/store/98mgnj8fy0vx0l7yq1lzls93d5h6zhmv-nixos/nixos/pkgs/stdenv/generic/make-derivation.nix:332:7
+
+       … while evaluating attribute 'buildInputs' of derivation 'shell'
+
+         at /nix/store/98mgnj8fy0vx0l7yq1lzls93d5h6zhmv-nixos/nixos/pkgs/stdenv/generic/make-derivation.nix:379:7:
+
+          378|       depsHostHost                = elemAt (elemAt dependencies 1) 0;
+          379|       buildInputs                 = elemAt (elemAt dependencies 1) 1;
+             |       ^
+          380|       depsTargetTarget            = elemAt (elemAt dependencies 2) 0;
+
+       error: wxpython-4.2.1 not supported for interpreter python3.12
+```
+
+### Additional context
+
+It looks like the [first build failure](https://gitlab.com/engmark/root/-/jobs/7292326441) was at 9 July 2024 at 4:10:47 am GMT+2.
+
+### Notify maintainers
+
+@mweinelt
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.9.7, NixOS, 24.11 (Vicuna), 24.11pre647193.9f4128e00b0a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.4`
+ - channels(root): `"nixos, nixos-hardware"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
 ---
- pkgs/applications/video/pipe-viewer/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/video/pipe-viewer/default.nix b/pkgs/applications/video/pipe-viewer/default.nix
-index 854e4c6ba4bc..c1cef4aa9cbd 100644
---- a/pkgs/applications/video/pipe-viewer/default.nix
-+++ b/pkgs/applications/video/pipe-viewer/default.nix
-@@ -9,7 +9,6 @@
- , mpv
- , wget
- , xdg-utils
--, youtube-dl
- , yt-dlp
- , TestPod
- , Gtk3
-@@ -75,11 +74,11 @@ buildPerlModule rec {
- 
-   postFixup = ''
-     wrapProgram "$out/bin/pipe-viewer" \
--      --prefix PATH : "${lib.makeBinPath [ ffmpeg mpv wget youtube-dl yt-dlp ]}"
-+      --prefix PATH : "${lib.makeBinPath [ ffmpeg mpv wget yt-dlp ]}"
-   '' + lib.optionalString withGtk3 ''
-     # make xdg-open overrideable at runtime
-     wrapProgram "$out/bin/gtk-pipe-viewer" ''${gappsWrapperArgs[@]} \
--      --prefix PATH : "${lib.makeBinPath [ ffmpeg mpv wget youtube-dl yt-dlp ]}" \
-+      --prefix PATH : "${lib.makeBinPath [ ffmpeg mpv wget yt-dlp ]}" \
-       --suffix PATH : "${lib.makeBinPath [ xdg-utils ]}"
-   '';
- 
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/326764

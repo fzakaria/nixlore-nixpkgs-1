@@ -1,45 +1,151 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/37] budgie-media-player-applet: ensure updateScript & meta.changelog
-Date: Sat, 13 Jul 2024 01:08:53 +0000
-Message-ID: <326687.patch.ec4ac2bffc45@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/37] budgie-user-indicator-redux: move from budgiePlugins scope to top-level
+Date: Sat, 13 Jul 2024 01:08:54 +0000
+Message-ID: <326687.patch.6a8e6c209fcf@nixpkgs.nixlore.dev>
 In-Reply-To: <326687@nixpkgs.nixlore.dev>
 References: <326687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326687/commits/ec4ac2bffc45829ca972e22460dee1aadc6b8a98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326687/commits/6a8e6c209fcf02a02e52d478aec036d590d0428e
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bu/budgie-media-player-applet/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../budgie-user-indicator-redux/package.nix   | 54 +++++++++++++++++++
+ .../budgie-user-indicator-redux/default.nix   | 54 -------------------
+ pkgs/desktops/budgie/plugins/default.nix      |  1 -
+ 3 files changed, 54 insertions(+), 55 deletions(-)
+ create mode 100644 pkgs/by-name/bu/budgie-user-indicator-redux/package.nix
+ delete mode 100644 pkgs/desktops/budgie/plugins/budgie-user-indicator-redux/default.nix
 
-diff --git a/pkgs/by-name/bu/budgie-media-player-applet/package.nix b/pkgs/by-name/bu/budgie-media-player-applet/package.nix
-index 37e2429ac2c7..ee883480d3cb 100644
---- a/pkgs/by-name/bu/budgie-media-player-applet/package.nix
-+++ b/pkgs/by-name/bu/budgie-media-player-applet/package.nix
-@@ -5,6 +5,7 @@
-   glib,
-   meson,
-   ninja,
-+  nix-update-script,
-   python3Packages,
- }:
- 
-@@ -41,9 +42,14 @@ stdenv.mkDerivation (finalAttrs: {
-     patchPythonScript "$out/lib/budgie-desktop/plugins/budgie-media-player-applet/applet.py"
-   '';
- 
-+  passthru = {
-+    updateScript = nix-update-script { };
+diff --git a/pkgs/by-name/bu/budgie-user-indicator-redux/package.nix b/pkgs/by-name/bu/budgie-user-indicator-redux/package.nix
+new file mode 100644
+index 000000000000..ddd0f45a34b5
+--- /dev/null
++++ b/pkgs/by-name/bu/budgie-user-indicator-redux/package.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  accountsservice,
++  budgie-desktop,
++  gtk3,
++  intltool,
++  libgee,
++  libpeas,
++  meson,
++  ninja,
++  pkg-config,
++  sassc,
++  vala,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "budgie-user-indicator-redux";
++  version = "1.0.2";
++
++  src = fetchFromGitHub {
++    owner = "EbonJaeger";
++    repo = "budgie-user-indicator-redux";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-X9b4H4PnrYGb/T7Sg9iXQeNDLoO1l0VCdbOCGUAgwC4=";
 +  };
 +
-   meta = {
-     description = "Media Control Applet for the Budgie Panel";
-     homepage = "https://github.com/zalesyc/budgie-media-player-applet";
-+    changelog = "https://github.com/zalesyc/budgie-media-player-applet/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.gpl3Plus;
-     platforms = lib.platforms.linux;
-     maintainers = lib.teams.budgie.members;
++  nativeBuildInputs = [
++    intltool
++    meson
++    ninja
++    pkg-config
++    vala
++  ];
++
++  buildInputs = [
++    accountsservice
++    budgie-desktop
++    gtk3
++    libgee
++    libpeas
++    sassc
++  ];
++
++  meta = {
++    description = "Manage your user session from the Budgie panel";
++    homepage = "https://github.com/EbonJaeger/budgie-user-indicator-redux";
++    changelog = "https://github.com/EbonJaeger/budgie-user-indicator-redux/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.linux;
++    maintainers = lib.teams.budgie.members;
++  };
++})
+diff --git a/pkgs/desktops/budgie/plugins/budgie-user-indicator-redux/default.nix b/pkgs/desktops/budgie/plugins/budgie-user-indicator-redux/default.nix
+deleted file mode 100644
+index ddd0f45a34b5..000000000000
+--- a/pkgs/desktops/budgie/plugins/budgie-user-indicator-redux/default.nix
++++ /dev/null
+@@ -1,54 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  accountsservice,
+-  budgie-desktop,
+-  gtk3,
+-  intltool,
+-  libgee,
+-  libpeas,
+-  meson,
+-  ninja,
+-  pkg-config,
+-  sassc,
+-  vala,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "budgie-user-indicator-redux";
+-  version = "1.0.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "EbonJaeger";
+-    repo = "budgie-user-indicator-redux";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-X9b4H4PnrYGb/T7Sg9iXQeNDLoO1l0VCdbOCGUAgwC4=";
+-  };
+-
+-  nativeBuildInputs = [
+-    intltool
+-    meson
+-    ninja
+-    pkg-config
+-    vala
+-  ];
+-
+-  buildInputs = [
+-    accountsservice
+-    budgie-desktop
+-    gtk3
+-    libgee
+-    libpeas
+-    sassc
+-  ];
+-
+-  meta = {
+-    description = "Manage your user session from the Budgie panel";
+-    homepage = "https://github.com/EbonJaeger/budgie-user-indicator-redux";
+-    changelog = "https://github.com/EbonJaeger/budgie-user-indicator-redux/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+-    license = lib.licenses.gpl2Plus;
+-    platforms = lib.platforms.linux;
+-    maintainers = lib.teams.budgie.members;
+-  };
+-})
+diff --git a/pkgs/desktops/budgie/plugins/default.nix b/pkgs/desktops/budgie/plugins/default.nix
+index 66d60303d55a..b9e7043e3883 100644
+--- a/pkgs/desktops/budgie/plugins/default.nix
++++ b/pkgs/desktops/budgie/plugins/default.nix
+@@ -1,4 +1,3 @@
+ { callPackage }:
+ {
+-  budgie-user-indicator-redux = callPackage ./budgie-user-indicator-redux { };
+ }

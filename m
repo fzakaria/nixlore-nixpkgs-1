@@ -1,39 +1,38 @@
 From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] libodb-sqlite: 2.5.0-b.25 -> 2.5.0-b.27
-Date: Sat, 13 Jul 2024 23:25:33 +0000
-Message-ID: <326951.patch.428fd4f85bd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] libbpkg: 0.16.0 -> 0.17.0
+Date: Sat, 13 Jul 2024 23:25:34 +0000
+Message-ID: <326951.patch.f01d2608de02@nixpkgs.nixlore.dev>
 In-Reply-To: <326951@nixpkgs.nixlore.dev>
 References: <326951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326951/commits/428fd4f85bd3e64b2f829b912517ceb2db544f58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326951/commits/f01d2608de02fb7d1213d386259b0e3332248c1a
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://git.codesynthesis.com/cgit/odb/libodb-sqlite/tree/NEWS
+Changelog: https://git.build2.org/cgit/libbpkg/log
 ---
- pkgs/development/libraries/libodb-sqlite/default.nix | 4 ++--
+ pkgs/development/libraries/libbpkg/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libodb-sqlite/default.nix b/pkgs/development/libraries/libodb-sqlite/default.nix
-index 9ac1153deee2..547ff807d441 100644
---- a/pkgs/development/libraries/libodb-sqlite/default.nix
-+++ b/pkgs/development/libraries/libodb-sqlite/default.nix
-@@ -8,13 +8,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "libodb-sqlite";
--  version = "2.5.0-b.25";
-+  version = "2.5.0-b.27";
+diff --git a/pkgs/development/libraries/libbpkg/default.nix b/pkgs/development/libraries/libbpkg/default.nix
+index 6315b5df0f05..969654b675a2 100644
+--- a/pkgs/development/libraries/libbpkg/default.nix
++++ b/pkgs/development/libraries/libbpkg/default.nix
+@@ -8,12 +8,12 @@
  
+ stdenv.mkDerivation rec {
+   pname = "libbpkg";
+-  version = "0.16.0";
++  version = "0.17.0";
    outputs = [ "out" "dev" "doc" ];
  
    src = fetchurl {
-     url = "https://pkg.cppget.org/1/beta/odb/libodb-sqlite-${version}.tar.gz";
--    hash = "sha256-Ko40WZErbL77B4eoJ5FFko/gTFYhADGlBzxPLuy8Wqc=";
-+    hash = "sha256-jpxtY/VMkh88IzqGYgedu5TZGVIbPpy/FZNvUaOMf+w=";
+     url = "https://pkg.cppget.org/1/alpha/build2/libbpkg-${version}.tar.gz";
+-    hash = "sha256-h3Stt1n1057ASf3n16plr5cNGIKOjHiiuOfqrcCJ5tA=";
++    hash = "sha256-4P4+uJGWB3iblYPuErJNr8c7/pS2UhN6LXr7MY2rWDY=";
    };
  
    nativeBuildInputs = [

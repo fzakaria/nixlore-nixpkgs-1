@@ -1,49 +1,53 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.ocamlbuild: 0.14.3 for OCaml < 4.07
-Date: Sat, 13 Jul 2024 13:33:52 +0000
-Message-ID: <326825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.ocamlbuild: 0.14.3 for OCaml < 4.07
+Date: Sat, 13 Jul 2024 13:33:53 +0000
+Message-ID: <326825.patch.79bf517ab257@nixpkgs.nixlore.dev>
+In-Reply-To: <326825@nixpkgs.nixlore.dev>
+References: <326825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326825/commits/79bf517ab25749b928f3f5c63c703cb521504a19
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Restore version 0.14.3 that is compatible with OCaml 4.06 and previous versions.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/ocaml/ocamlbuild/default.nix         | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326825
-base-commit: b729601a9e6c459fd8884dea513af143111bed54
+diff --git a/pkgs/development/tools/ocaml/ocamlbuild/default.nix b/pkgs/development/tools/ocaml/ocamlbuild/default.nix
+index 0c8fd4b4e7b4..6696a99977a0 100644
+--- a/pkgs/development/tools/ocaml/ocamlbuild/default.nix
++++ b/pkgs/development/tools/ocaml/ocamlbuild/default.nix
+@@ -1,13 +1,19 @@
+-{ lib, stdenv, fetchFromGitHub, ocaml, findlib }:
+-stdenv.mkDerivation rec {
++{ lib, stdenv, fetchFromGitHub, ocaml, findlib
++, version ? if lib.versionAtLeast ocaml.version "4.07" then "0.15.0" else "0.14.3"
++}:
++
++stdenv.mkDerivation (finalAttrs: {
+   pname = "ocaml${ocaml.version}-ocamlbuild";
+-  version = "0.15.0";
++  inherit version;
+ 
+   src = fetchFromGitHub {
+     owner = "ocaml";
+     repo = "ocamlbuild";
+-    rev = version;
+-    sha256 = "sha256-j4Nd5flyvshIo+XFtBS0fKqdd9YcxYsjE7ty6rZLDRc=";
++    rev = finalAttrs.version;
++    hash = {
++      "0.14.3" = "sha256-dfcNu4ugOYu/M0rRQla7lXum/g1UzncdLGmpPYo0QUM=";
++      "0.15.0" = "sha256-j4Nd5flyvshIo+XFtBS0fKqdd9YcxYsjE7ty6rZLDRc=";
++    }."${finalAttrs.version}";
+   };
+ 
+   createFindlibDestdir = true;
+@@ -38,4 +44,4 @@ stdenv.mkDerivation rec {
+     mainProgram = "ocamlbuild";
+     inherit (ocaml.meta) platforms;
+   };
+-}
++})

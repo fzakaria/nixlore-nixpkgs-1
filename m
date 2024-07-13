@@ -1,42 +1,50 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: xsser (nose-1.3.7 not supported for interpreter python3.12)
-Date: Sat, 13 Jul 2024 22:03:23 +0000
-Message-ID: <326943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.angr: 9.2.109 -> 9.2.110
+Date: Sat, 13 Jul 2024 22:03:48 +0000
+Message-ID: <326941.c2227115067@nixpkgs.nixlore.dev>
+In-Reply-To: <326941@nixpkgs.nixlore.dev>
+References: <326941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326943
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326941#issuecomment-2227115067
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-xsser installation returns the following error:
-```
-...
-error: nose-1.3.7 not supported for interpreter python3.12
-```
-### Notify maintainers
+Result of `nixpkgs-review pr 326941` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@emilytrau
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.37, Athena OS, 24.11 (Vicuna), 24.11pre652179.7e7c39ea35c5`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - channels(root): `"home-manager, nixos, nixpkgs"`
- - nixpkgs: `/home/athena/.nix-defexpr/channels/nixpkgs`
-```
----
+  32 packages built:
 
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/326943
+- python311Packages.ailment
+- python311Packages.ailment.dist
+- python311Packages.angr
+- python311Packages.angr.dist
+- python311Packages.angrcli
+- python311Packages.angrcli.dist
+- python311Packages.angrop
+- python311Packages.angrop.dist
+- python311Packages.archinfo
+- python311Packages.archinfo.dist
+- python311Packages.claripy
+- python311Packages.claripy.dist
+- python311Packages.cle
+- python311Packages.cle.dist
+- python311Packages.pyvex
+- python311Packages.pyvex.dist
+- python312Packages.ailment
+- python312Packages.ailment.dist
+- python312Packages.angr
+- python312Packages.angr.dist
+- python312Packages.angrcli
+- python312Packages.angrcli.dist
+- python312Packages.angrop
+- python312Packages.angrop.dist
+- python312Packages.archinfo
+- python312Packages.archinfo.dist
+- python312Packages.claripy
+- python312Packages.claripy.dist
+- python312Packages.cle
+- python312Packages.cle.dist
+- python312Packages.pyvex
+- python312Packages.pyvex.dist

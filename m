@@ -1,15 +1,39 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.monai: 1.3.1 -> 1.3.2
-Date: Sat, 13 Jul 2024 15:57:51 +0000
-Message-ID: <326791.merged.1720886271@nixpkgs.nixlore.dev>
-In-Reply-To: <326791@nixpkgs.nixlore.dev>
-References: <326791@nixpkgs.nixlore.dev>
+Subject: Package/module request: pico.sh/git-pr
+Date: Sat, 13 Jul 2024 15:58:25 +0000
+Message-ID: <326852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326791
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326852
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0199ecd70b7ba69ec43a38610976f79dfe98c873.
+**Project description**
+
+> pico/git-pr a self-hosted git collaboration server
+
+A self-hostable service to submit and handle git patches through SSH.
+
+The software is still at an early development stage but seems nevertheless
+already usable. Would be nice to have a package and a module for it at some
+point.
+
+
+**Metadata**
+
+* demo: https://pr.pico.sh/, https://youtube.com/watch?v=d28Dih-BBUw
+* source URL: https://github.com/picosh/git-pr
+* license: unknown
+* platforms: linux (go)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/326852

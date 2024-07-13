@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xml2rfc: 3.21.0 -> 3.22.0
-Date: Sat, 13 Jul 2024 21:42:04 +0000
-Message-ID: <326938.patch.722662267bb0@nixpkgs.nixlore.dev>
-In-Reply-To: <326938@nixpkgs.nixlore.dev>
-References: <326938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.env-canada: 0.7.1 -> 0.7.2
+Date: Sat, 13 Jul 2024 21:45:21 +0000
+Message-ID: <326937.c2227111145@nixpkgs.nixlore.dev>
+In-Reply-To: <326937@nixpkgs.nixlore.dev>
+References: <326937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326938/commits/722662267bb0a54f9fd49a8d771cbc50c0f20241
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326937#issuecomment-2227111145
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xml2rfc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 326937` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/xml2rfc/default.nix b/pkgs/development/python-modules/xml2rfc/default.nix
-index a2f1191de9a3..591afa3bcd38 100644
---- a/pkgs/development/python-modules/xml2rfc/default.nix
-+++ b/pkgs/development/python-modules/xml2rfc/default.nix
-@@ -28,7 +28,7 @@
- 
- buildPythonPackage rec {
-   pname = "xml2rfc";
--  version = "3.21.0";
-+  version = "3.22.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -37,7 +37,7 @@ buildPythonPackage rec {
-     owner = "ietf-tools";
-     repo = "xml2rfc";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-7lYNEyoLYbxn1ld08eXaN8BumYhN9EftpHQKxdu64MY=";
-+    hash = "sha256-c9w4oMXZ9av3WzXnNOW7T5FaY0xj7Zx8XJ8+v0rNqnE=";
-   };
- 
-   postPatch = ''
+  5 packages built:
+
+- home-assistant-component-tests.environment_canada
+- python311Packages.env-canada
+- python311Packages.env-canada.dist
+- python312Packages.env-canada
+- python312Packages.env-canada.dist

@@ -1,15 +1,27 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Smaug123" <Smaug123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] r2modman: 3.1.48 -> 3.1.49
-Date: Sat, 13 Jul 2024 12:58:17 +0000
-Message-ID: <326605.merged.1720875497@nixpkgs.nixlore.dev>
-In-Reply-To: <326605@nixpkgs.nixlore.dev>
-References: <326605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: strip signature files from NuGet
+Date: Sat, 13 Jul 2024 12:58:49 +0000
+Message-ID: <326785.rc1676822539@nixpkgs.nixlore.dev>
+In-Reply-To: <326785.patch.368fc1c5b12a@nixpkgs.nixlore.dev>
+References: <326785@nixpkgs.nixlore.dev> <326785.patch.368fc1c5b12a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326605
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326785#discussion_r1676822539
+X-GitHub-Login: Smaug123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b729601a9e6c459fd8884dea513af143111bed54.
+> diff --git a/pkgs/build-support/dotnet/make-nuget-deps/default.nix b/pkgs/build-support/dotnet/make-nuget-deps/default.nix
+> @@ -1,15 +1,21 @@
+> [...]
+>        # containing both.
+>        inherit url sha256 hash;
+>      };
+> +    in
+> +    runCommand "${pname}.${version}.nupkg" {
+> +      nativeBuildInputs = [ zip ];
+> +      ORIGINAL_NUPKG = from-source;
+> +      # DOTNET_EXE = "${dotnet-sdk}/bin/dotnet";
+
+Not yet been able to verify signatures, so skipping that for now.

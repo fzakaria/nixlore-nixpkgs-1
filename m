@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pinarruiz" <pinarruiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 3.2.171 -> 3.2.174
-Date: Sat, 13 Jul 2024 10:14:07 +0000
-Message-ID: <324647.c2226846336@nixpkgs.nixlore.dev>
-In-Reply-To: <324647@nixpkgs.nixlore.dev>
-References: <324647@nixpkgs.nixlore.dev>
+Subject: Re: Unable to use fingerprint for reader `10a5:9800`
+Date: Sat, 13 Jul 2024 12:19:42 +0000
+Message-ID: <324624.c2226881893@nixpkgs.nixlore.dev>
+In-Reply-To: <324624@nixpkgs.nixlore.dev>
+References: <324624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324647#issuecomment-2226846336
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324624#issuecomment-2226881893
+X-GitHub-Login: pinarruiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Checkov now fails to build. Maybe it should be pinned to python311?
+Hi @qlexqndru. I honestly have no clue, all the info I have gathered has been obtain digging a lot, I could not give yours a try, as it would fail on compilation.
+
+I have found that for at least mine it looks like fpcmoh (which i believe stands for something like match on hardware) is the driver i apparently need, but its nowhere to be found on the nixpkgs.

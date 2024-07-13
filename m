@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] common-updater-scripts: Fix u-s-v updating npmDeps
-Date: Sat, 13 Jul 2024 13:48:29 +0000
-Message-ID: <326689.merged.1720878509@nixpkgs.nixlore.dev>
-In-Reply-To: <326689@nixpkgs.nixlore.dev>
-References: <326689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qpwgraph: 0.7.4 -> 0.7.5
+Date: Sat, 13 Jul 2024 13:49:53 +0000
+Message-ID: <326818.r2176285693@nixpkgs.nixlore.dev>
+In-Reply-To: <326818@nixpkgs.nixlore.dev>
+References: <326818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326689
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326818#pullrequestreview-2176285693
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69adf156ef737e283e04ed675ee52bd27c7e660d.
+Approved.
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

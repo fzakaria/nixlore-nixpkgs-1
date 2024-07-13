@@ -1,44 +1,21 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "paveloom" <paveloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cdemu Fails to Run Due to ImportError
-Date: Sat, 13 Jul 2024 08:58:36 +0000
-Message-ID: <325191.c2226828305@nixpkgs.nixlore.dev>
-In-Reply-To: <325191@nixpkgs.nixlore.dev>
-References: <325191@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: quodlibet-full
+Date: Sat, 13 Jul 2024 09:07:07 +0000
+Message-ID: <325537.c2226830692@nixpkgs.nixlore.dev>
+In-Reply-To: <325537@nixpkgs.nixlore.dev>
+References: <325537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325191#issuecomment-2226828305
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325537#issuecomment-2226830692
+X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > ```
-> > >  - host os: `Linux 6.6.30-rt30, NixOS, 24.05 (Uakari), 24.05.20240507.b211b39`
-> > > ```
-> > 
-> > 
-> > I can't reproduce this issue on `release-24.05` or `unstable`. It looks like you may be running an outdated version.
+> This can be fixed by using patch https://github.com/quodlibet/quodlibet/pull/4358/files .
 > 
-> Excuse me, an outdated version of what? I'm running the most recent stable, and acquired `cdemu` from that channel.
+> However, after that the test suite can't find various shared libs: https://gist.github.com/SFrijters/03805ad8d6894ec194987dab8895643d and I have not managed to fix those errors.
 
-Of `nixpkgs`. Are you really sure? I'm having doubts, given that:
+`distutils` is gone from the `stdlib` in Python 3.12, and upstream also fixed this issue in https://github.com/quodlibet/quodlibet/pull/4364.
 
-- Your timestamp says `20240507` ....
-- .... which incidentally is 8 days before the conclusion of the linked PR, which fixed an issue with the **exact same error message**, as you're describing
-- .... and the commit hash links to this one https://github.com/NixOS/nixpkgs/commit/b211b39
-
-IDK ... can you reproduce it in a fresh vm or something?
-
-**EDIT**
-
-You'll want to make sure that you are at least on https://github.com/NixOS/nixpkgs/commit/304f2767fab5ab26c0e7b3d17106d9a2cda73c65
-from https://github.com/NixOS/nixpkgs/issues/311690 and https://github.com/NixOS/nixpkgs/pull/311959
-
-You should be able to verify this by checking the version of you `cdemu-daemon`:
-
-```console
-$ readlink -f $(which cdemu-daemon)
-/nix/store/kf36zla942vx6qh861kzkw3w4kp5di8f-cdemu-daemon-3.2.6/bin/cdemu-daemon
-```
-
-It should be `3.2.6`
+However, those patches won't apply cleanly, so that would require even more patches... At this point, it would be reasonable to stick with Python 3.11 until a new Quod Libet release comes out. So, I think that your pull request https://github.com/NixOS/nixpkgs/pull/326051 is the way to go.

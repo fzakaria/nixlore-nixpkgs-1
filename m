@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: sha256 -> hash attribute for gitlab.com,codeberg.org fetchers
-Date: Sat, 13 Jul 2024 15:25:18 +0000
-Message-ID: <326827.c2226957183@nixpkgs.nixlore.dev>
-In-Reply-To: <326827@nixpkgs.nixlore.dev>
-References: <326827@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: buildComposerProject fails due to a missing plug-in
+Date: Sat, 13 Jul 2024 15:27:09 +0000
+Message-ID: <326835.c2226957603@nixpkgs.nixlore.dev>
+In-Reply-To: <326835@nixpkgs.nixlore.dev>
+References: <326835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326827#issuecomment-2226957183
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326835#issuecomment-2226957603
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0 rebuilds, should be good to go
+Good news :-)

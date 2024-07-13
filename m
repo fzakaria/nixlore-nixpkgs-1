@@ -1,31 +1,19 @@
-From: "chayleaf" <chayleaf-git@pavluk.org>
+From: "redyf" <redyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] util-linux: add /bin to fs paths
-Date: Sat, 13 Jul 2024 17:39:34 +0000
-Message-ID: <326871.patch.e1ccfe87d36e@nixpkgs.nixlore.dev>
-In-Reply-To: <326871@nixpkgs.nixlore.dev>
-References: <326871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.1.48 -> 0.2.1
+Date: Sat, 13 Jul 2024 17:40:40 +0000
+Message-ID: <326860.c2227005985@nixpkgs.nixlore.dev>
+In-Reply-To: <326860@nixpkgs.nixlore.dev>
+References: <326860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326871/commits/e1ccfe87d36e2db9ecab8fc2a7a067225dc8873f
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326860#issuecomment-2227005985
+X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/util-linux/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Diff looks good except for the `vendorHash`, did it not need to be updated?
+> 
+> However, I happened to choose today to update ollama as well, so I just recently created #326867 before seeing that you had created this. Since my pr updates to 0.2.3 which is more recent, should this pr be closed?
 
-diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
-index e393bf1ac08e..c46068e7a8df 100644
---- a/pkgs/os-specific/linux/util-linux/default.nix
-+++ b/pkgs/os-specific/linux/util-linux/default.nix
-@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
-   configureFlags = [
-     "--localstatedir=/var"
-     "--disable-use-tty-group"
--    "--enable-fs-paths-default=/run/wrappers/bin:/run/current-system/sw/bin:/sbin"
-+    "--enable-fs-paths-default=/run/wrappers/bin:/run/current-system/sw/bin:/sbin:/bin"
-     "--disable-makeinstall-setuid" "--disable-makeinstall-chown"
-     "--disable-su" # provided by shadow
-     (lib.enableFeature writeSupport "write")
+Initially I made the PR for 0.2.3 but wasn't sure if I should've used that version or 0.2.1 as it was the latest release according to ollama's repo. I just went back to 0.2.3 again so I think it's best to keep this one.

@@ -1,27 +1,30 @@
-From: "jhol" <jhol@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sphinxcontrib-moderncmakedomain init at 3.29.0
-Date: Fri, 12 Jul 2024 23:32:23 +0000
-Message-ID: <305426.rc1676557723@nixpkgs.nixlore.dev>
-In-Reply-To: <305426.rc1623661881@nixpkgs.nixlore.dev>
-References: <305426@nixpkgs.nixlore.dev> <305426.rc1623661881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: Improve docs on how to verify keys
+Date: Sat, 13 Jul 2024 11:39:06 +0000
+Message-ID: <305237.rc1676812391@nixpkgs.nixlore.dev>
+In-Reply-To: <305237.patch.e75d2c221086@nixpkgs.nixlore.dev>
+References: <305237@nixpkgs.nixlore.dev> <305237.patch.e75d2c221086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305426#discussion_r1676557723
-X-GitHub-Login: jhol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305237#discussion_r1676812391
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sphinxcontrib-moderncmakedomain/default.nix b/pkgs/development/python-modules/sphinxcontrib-moderncmakedomain/default.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/maintainers/README.md b/maintainers/README.md
+> @@ -69,52 +69,73 @@ checks should be performed:
 > [...]
-> +
-> +  pythonNamespaces = [ "sphinxcontrib" ];
-> +
-> +  meta = with lib; {
-> +    description = "sphinxcontrib-moderncmakedomain is a Sphinx extension which renders CMake documentation.";
-> +    homepage = "https://github.com/scikit-build/moderncmakedomain";
-> +    license = licenses.bsd3;
-> +    maintainers = teams.sphinx.members;
+> +    SomeMaintainer = {
+> +      name = "Some Maintainer";
+> +      email = "some.maintainer@example.com";
+> +      github = "some-maintainer";
+> +      githubId = 1234567890;
+>        keys = [{
+> -        fingerprint = "0000 0000 2A70 6423 0AED  3C11 F04F 7A19 AAA6 3AFE";
+> +        fingerprint = "21E5 9F74 B993 9CAE 09E1  156A C894 8ADE 4250 5525";
 
-I set myself as the maintainer! I'll keep it updated.
+Would be best to offer a suggestion that complies with `nixfmt`.
+
+For a single item would be:
+> keys = [ { fingerprint = "E10B D192 9231 08C7 3C35 7EC3 83E0 3DC6 F383 4086"; } ];

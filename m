@@ -1,27 +1,57 @@
-From: "Smaug123" <Smaug123@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet: strip signature files from NuGet
-Date: Sat, 13 Jul 2024 16:53:02 +0000
-Message-ID: <326785.rc1676857791@nixpkgs.nixlore.dev>
-In-Reply-To: <326785.patch.368fc1c5b12a@nixpkgs.nixlore.dev>
-References: <326785@nixpkgs.nixlore.dev> <326785.patch.368fc1c5b12a@nixpkgs.nixlore.dev>
+Subject: yewtube: runtime failure
+Date: Sat, 13 Jul 2024 16:53:04 +0000
+Message-ID: <326862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326785#discussion_r1676857791
-X-GitHub-Login: Smaug123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326862
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dotnet/make-nuget-deps/default.nix b/pkgs/build-support/dotnet/make-nuget-deps/default.nix
-> @@ -1,15 +1,21 @@
-> [...]
->  { name, nugetDeps ? import sourceFile, sourceFile ? null }:
->  linkFarmFromDrvs "${name}-nuget-deps" (nugetDeps {
->    fetchNuGet = { pname, version, sha256 ? "", hash ? ""
->      , url ? "https://www.nuget.org/api/v2/package/${pname}/${version}" }:
-> -    fetchurl {
-> -      name = "${pname}.${version}.nupkg";
-> +    let from-source = fetchurl {
-> +      name = "${pname}.${version}.nupkg.${url}";
+### Describe the bug
+```
+Traceback (most recent call last):
+  File "/nix/store/z7xxy35k7620hs6fn6la5fg2lgklv72l-python3-3.12.4/lib/python3.12/threading.py", line 1073, in _bootstrap_inner
+    self.run()
+  File "/nix/store/z7xxy35k7620hs6fn6la5fg2lgklv72l-python3-3.12.4/lib/python3.12/threading.py", line 1010, in run
+    self._target(*self._args, **self._kwargs)
+  File "/nix/store/qr6xq92s3yill44gxj2wabcdfp9ir0l8-yewtube-2.10.5/lib/python3.12/site-packages/mps_youtube/streams.py", line 196, in _preload
+    get_size(ytid, stream['url'], preloading=True)
+                   ~~~~~~^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+```
+when selecting a video
 
-Relying on `sanitizeDerivationName` here.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. run `yt`
+2. search for a video (`/searchstring`)
+3. type in 1 and press enter
+
+### Expected behavior
+no error
+
+### Screenshots
+n/a
+
+### Additional context
+seems related to the python 3.12 changes, but I didn't bisect
+
+### Notify maintainers
+
+@fgaz @k0ral
+
+### Metadata
+tested on current master (4c68bf5473a8e87ffd94322cc3e79a449311325b)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/326862

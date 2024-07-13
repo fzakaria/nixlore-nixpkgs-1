@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] username-anarchy: init at 0.5
-Date: Sat, 13 Jul 2024 19:09:00 +0000
-Message-ID: <324793.c2227049210@nixpkgs.nixlore.dev>
-In-Reply-To: <324793@nixpkgs.nixlore.dev>
-References: <324793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmg: 0.5.7 -> 0.6.5
+Date: Sat, 13 Jul 2024 20:39:37 +0000
+Message-ID: <324785.merged.1720903177@nixpkgs.nixlore.dev>
+In-Reply-To: <324785@nixpkgs.nixlore.dev>
+References: <324785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324793#issuecomment-2227049210
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324785
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #326889
+Merged into master as 8ddbad8a39b293eff7c3a230d0ecaac62983c5bd.

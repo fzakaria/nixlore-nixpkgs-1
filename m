@@ -1,31 +1,65 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudcompare: fix source hash
-Date: Sat, 13 Jul 2024 11:58:11 +0000
-Message-ID: <326801.patch.444dcf383b61@nixpkgs.nixlore.dev>
-In-Reply-To: <326801@nixpkgs.nixlore.dev>
-References: <326801@nixpkgs.nixlore.dev>
+Subject: cloudcompare: cannot mix incompatible Qt library
+Date: Sat, 13 Jul 2024 12:02:23 +0000
+Message-ID: <326802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326801/commits/444dcf383b6136db1f44be520a3038001e0bc65a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326802
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/cloudcompare/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Describe the bug
+cloudcompare package fails on start with following error message
+```
+QSocketNotifier: Can only be used with threads started with QThread
+Cannot mix incompatible Qt library (5.15.12) with this library (5.15.14)
+[1]    984314 IOT instruction (core dumped)  ./result/bin/CloudCompare
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `$ nix-build -A cloudcompare`
+2.
+```
+./result/bin/CloudCompare
+QSocketNotifier: Can only be used with threads started with QThread
+Cannot mix incompatible Qt library (5.15.12) with this library (5.15.14)
+[1]    984314 IOT instruction (core dumped)  ./result/bin/CloudCompare
+```
+### Expected behavior
+Application should be able to start.
 
-diff --git a/pkgs/applications/graphics/cloudcompare/default.nix b/pkgs/applications/graphics/cloudcompare/default.nix
-index 0ef3444fe78a..74522f48630a 100644
---- a/pkgs/applications/graphics/cloudcompare/default.nix
-+++ b/pkgs/applications/graphics/cloudcompare/default.nix
-@@ -31,7 +31,7 @@ mkDerivation rec {
-     owner = "CloudCompare";
-     repo = "CloudCompare";
-     rev = "v${version}";
--    hash = "sha256-KVbFGim2Nqhs5PAQiBNTmJStmnEINTeopiqqEBBniHc=";
-+    hash = "sha256-a/0lf3Mt5ZpLFRM8jAoqZer8pY1ROgPRY4dPt34Bk3E=";
-     fetchSubmodules = true;
-   };
- 
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@nh2
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.96, NixOS, 23.11 (Tapir), 23.11.20240702.7144d62`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.4`
+ - channels(root): `"nixos-23.05, nixos-hardware"`
+ - channels(imincik): `"home-manager-23.05.tar.gz, nixos-23.05"`
+ - nixpkgs: `/nix/store/6viki0xn0rpxw1spfn1kp1ii2s19v75x-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/326802

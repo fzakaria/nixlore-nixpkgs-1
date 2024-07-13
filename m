@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.plaid-python: 23.0.0 -> 24.0.0
-Date: Sat, 13 Jul 2024 15:47:10 +0000
-Message-ID: <326767.merged.1720885630@nixpkgs.nixlore.dev>
-In-Reply-To: <326767@nixpkgs.nixlore.dev>
-References: <326767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcbeautify: 1.4.0 -> 2.4.1
+Date: Sat, 13 Jul 2024 15:48:36 +0000
+Message-ID: <326617.r2176364370@nixpkgs.nixlore.dev>
+In-Reply-To: <326617@nixpkgs.nixlore.dev>
+References: <326617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326767
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326617#pullrequestreview-2176364370
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9511aa192f5f25769e0768ad5b0d8c5408fbfefb.
+Approved.
+
+LGTM. Not a Darwin user, I can't test.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

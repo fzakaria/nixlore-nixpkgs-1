@@ -1,17 +1,15 @@
-From: "starsep" <starsep@users.noreply.github.com>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lazygit: 0.42.0 -> 0.43.1; move to by-name; format with nixfmt-rfc-style
-Date: Sat, 13 Jul 2024 12:36:52 +0000
-Message-ID: <326750.r2176246419@nixpkgs.nixlore.dev>
-In-Reply-To: <326750@nixpkgs.nixlore.dev>
-References: <326750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocis-bin: 5.0.5 -> 6.1.0
+Date: Sat, 13 Jul 2024 12:37:25 +0000
+Message-ID: <326796.c2226885903@nixpkgs.nixlore.dev>
+In-Reply-To: <326796@nixpkgs.nixlore.dev>
+References: <326796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326750#pullrequestreview-2176246419
-X-GitHub-Login: starsep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326796#issuecomment-2226885903
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: starsep <starsep@users.noreply.github.com>
+@bhankas which has just arrived :) see :arrow_right:  https://github.com/NixOS/nixpkgs/pull/326809

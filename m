@@ -1,40 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "woojiq" <woojiq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.beanhub-import: 0.3.2 -> 0.3.4
-Date: Sat, 13 Jul 2024 12:56:01 +0000
-Message-ID: <326817.patch.50206e8a6699@nixpkgs.nixlore.dev>
-In-Reply-To: <326817@nixpkgs.nixlore.dev>
-References: <326817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.network: ipv6 type, mkNetworkingOption and lib documentation
+Date: Sat, 13 Jul 2024 12:56:24 +0000
+Message-ID: <326765.c2226891061@nixpkgs.nixlore.dev>
+In-Reply-To: <326765@nixpkgs.nixlore.dev>
+References: <326765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326817/commits/50206e8a66994a97bb274e3bc4591178f62caa11
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326765#issuecomment-2226891061
+X-GitHub-Login: woojiq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/beanhub-import/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@aloop Yes, you understand the code correctly. The problem with counting a string as an ipv6 module type is that we'll need to parse it again and again for each operation. Parsing once and then passing the attrset with internal representation to functions looks better in *my* opinion.
 
-diff --git a/pkgs/development/python-modules/beanhub-import/default.nix b/pkgs/development/python-modules/beanhub-import/default.nix
-index 230238b12d5b..bfb3480bac99 100644
---- a/pkgs/development/python-modules/beanhub-import/default.nix
-+++ b/pkgs/development/python-modules/beanhub-import/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "beanhub-import";
--  version = "0.3.2";
-+  version = "0.3.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "LaunchPlatform";
-     repo = "beanhub-import";
-     rev = "refs/tags/${version}";
--    hash = "sha256-jDZUsV5yj4h7zUA5NB/4exhPj3f3put/bKXZmPz94OQ=";
-+    hash = "sha256-igaW8vFUYagBfVQXL1Ulo7uhGilbOxxuyZV9Eda/Gto=";
-   };
- 
-   build-system = [ poetry-core ];
+Current approach:
+```nix
+addr = ipv6.fromString "::1/32";
+# User already has some basic information like
+addr.prefixLength
+add.addressCidr
+addr.address # To print without prefix length
+
+nextAddr = ipv6.nextAddress addr;
+firstAddr   ipv6.firstAddress addr;
+# User already has some basic information about these values and
+# don't need to call aditional functions to convert them to string.
+```
+
+Using string as an ipv6 type:
+```nix
+addr = "::1/32";
+# What should the result look like? Do I need to specify the length
+# of the subnet or not?
+nextAddr = ipv6.nextAddress addr;
+# We need to create a separate API to format the
+# string as desired by the user. Whereas with the above solution this
+# information is already provided.
+nextAddrStr = ipv6.toStringCidr nextAddr;
+firstAddr = ipv6.firstAddress addr; # And we parse again.
+```
+
+I tried to explain as much as I could) idk if my intention is clear. While I'm not saying my decision is the right one, if everyone else prefers others, I'll still have to change it.
+
+Is it a good idea to create another type like `ipv6AddrLike` that contains valid ipv6 strings? So under the hood modules will implicitly call `fromString` (it won't panic because we will use the `check` function for the type).

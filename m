@@ -1,27 +1,17 @@
-From: "xddxdd" <xddxdd@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] librime-lua: init at 0-unstable-2024-05-19
-Date: Sat, 13 Jul 2024 18:53:26 +0000
-Message-ID: <326836.rc1676880994@nixpkgs.nixlore.dev>
-In-Reply-To: <326836.rc1676835890@nixpkgs.nixlore.dev>
-References: <326836@nixpkgs.nixlore.dev> <326836.rc1676835890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pkgsCross.mingwW64.libimobiledevice: fix build
+Date: Sat, 13 Jul 2024 18:55:22 +0000
+Message-ID: <326880.c2227046207@nixpkgs.nixlore.dev>
+In-Reply-To: <326880@nixpkgs.nixlore.dev>
+References: <326880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326836#discussion_r1676880994
-X-GitHub-Login: xddxdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326880#issuecomment-2227046207
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/librime-lua/package.nix b/pkgs/by-name/li/librime-lua/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +  passthru.updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
-> +
-> +  meta = {
-> +    description = "Extending RIME with Lua scripts";
-> +    homepage = "https://github.com/hchunhui/librime-lua";
-> +    license = lib.licenses.bsd3;
-> +    maintainers = with lib.maintainers; [ linj ];
+> Right, what I meant is, even after adding `lib.platforms.windows` or even `[ "x86_64-w64-mingw32" ]` to the list of supported platforms (to say, `libimobiledevice-glue`), it still fails `pkgsCross.mingwW64.libimobiledevice-glue` due to attempting to build on an unsupported platform. so I probably have to dig through `lib.systems.*` and figure out what mess is there
 
-Sure, feel free to add me as a maintainer.
+Huh, how strange since [`pkgs/development/libraries/glfw/3.x.nix](https://github.com/NixOS/nixpkgs/blob/nixos-24.05/pkgs/development/libraries/glfw/3.x.nix#L61) uses only that and successfully compiles

@@ -1,19 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "SeineEloquenz" <SeineEloquenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdal: 2.7.1 -> 2.7.2
-Date: Sat, 13 Jul 2024 11:58:31 +0000
-Message-ID: <323327.c2226875728@nixpkgs.nixlore.dev>
-In-Reply-To: <323327@nixpkgs.nixlore.dev>
-References: <323327@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_goldwarden_0.2.13-unstable-2024-03-14_?= =?utf-8?q?=E2=86=92_0.3.3?=
+Date: Sat, 13 Jul 2024 17:29:56 +0000
+Message-ID: <323372.closed.1720891796@nixpkgs.nixlore.dev>
+In-Reply-To: <323372@nixpkgs.nixlore.dev>
+References: <323372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323327#issuecomment-2226875728
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323372
+X-GitHub-Login: SeineEloquenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > cloudcompare fails on master https://hydra.nixos.org/build/266323881
-> 
-> cloudcompare failure is not caused by this PR - this package has wrong `src.hash`
-
-Fixed in https://github.com/NixOS/nixpkgs/pull/326801
+Closed.

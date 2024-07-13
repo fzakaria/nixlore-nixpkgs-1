@@ -1,17 +1,15 @@
-From: "redyf" <redyf@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gscreenshot: 3.5.1 -> 3.6.1
-Date: Sat, 13 Jul 2024 20:02:48 +0000
-Message-ID: <326830.r2176543074@nixpkgs.nixlore.dev>
-In-Reply-To: <326830@nixpkgs.nixlore.dev>
-References: <326830@nixpkgs.nixlore.dev>
+Subject: Re: gnome-shell trying to execute /bin/bash in loop
+Date: Sat, 13 Jul 2024 20:04:54 +0000
+Message-ID: <326886.c2227090655@nixpkgs.nixlore.dev>
+In-Reply-To: <326886@nixpkgs.nixlore.dev>
+References: <326886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326830#pullrequestreview-2176543074
-X-GitHub-Login: redyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326886#issuecomment-2227090655
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: redyf <redyf@users.noreply.github.com>
+Do you use any GNOME Shell extensions?

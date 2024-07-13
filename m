@@ -1,17 +1,27 @@
-From: "dependabot" <dependabot@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build(deps): bump peter-evans/create-pull-request from 6.0.4 to 6.0.5
-Date: Fri, 12 Jul 2024 19:26:01 +0000
-Message-ID: <307736.c2226228277@nixpkgs.nixlore.dev>
-In-Reply-To: <307736@nixpkgs.nixlore.dev>
-References: <307736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] cctools: 973.0.1 -> 1010.6
+Date: Sat, 13 Jul 2024 10:42:42 +0000
+Message-ID: <307880.rc1676804885@nixpkgs.nixlore.dev>
+In-Reply-To: <307880.patch.9f68d60b5c2a@nixpkgs.nixlore.dev>
+References: <307880@nixpkgs.nixlore.dev> <307880.patch.9f68d60b5c2a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307736#issuecomment-2226228277
-X-GitHub-Login: dependabot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307880#discussion_r1676804885
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I won't notify you again about this release, but will get in touch when a new version is available. If you'd rather skip all updates until the next major or minor version, let me know by commenting `@dependabot ignore this major version` or `@dependabot ignore this minor version`. You can also ignore all major, minor, or patch releases for a dependency by adding an [`ignore` condition](https://docs.github.com/en/code-security/supply-chain-security/configuration-options-for-dependency-updates#ignore) with the desired `update_types` to your config file.
+> diff --git a/pkgs/by-name/cc/cctools/0004-Use-nixpkgs-clang-with-the-assembler-driver.patch b/pkgs/by-name/cc/cctools/0004-Use-nixpkgs-clang-with-the-assembler-driver.patch
+> @@ -0,0 +1,57 @@
+> [...]
+> + 	/*
+> + 	 * Process the assembler flags exactly like the assembler would (except
+> + 	 * let the assembler complain about multiple flags, bad combinations of
+> +@@ -362,6 +346,8 @@ char **envp)
+> + 		exit(1);
+> + 	}
+> +
+> ++	prefix = "@gas@/bin/"; /* `libexec` is found relative to the assembler driver’s path. */
 
-If you change your mind, just re-open this PR and I'll resolve any conflicts on it.
+Why do we want GNU as here rather than LLVM as?

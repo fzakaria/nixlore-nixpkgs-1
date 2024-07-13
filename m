@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "stehessel" <stehessel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syft: 1.8.0 -> 1.9.0
-Date: Sat, 13 Jul 2024 10:17:16 +0000
-Message-ID: <326746.c2226847069@nixpkgs.nixlore.dev>
-In-Reply-To: <326746@nixpkgs.nixlore.dev>
-References: <326746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osv-scanner: 1.8.1 -> 1.8.2
+Date: Sat, 13 Jul 2024 10:19:46 +0000
+Message-ID: <326752.r2176230095@nixpkgs.nixlore.dev>
+In-Reply-To: <326752@nixpkgs.nixlore.dev>
+References: <326752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326746#issuecomment-2226847069
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326752#pullrequestreview-2176230095
+X-GitHub-Login: stehessel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+Approved.
+
+Reviewed-by: stehessel <stehessel@users.noreply.github.com>

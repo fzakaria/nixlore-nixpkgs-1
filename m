@@ -1,27 +1,27 @@
-From: "Smaug123" <Smaug123@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet: strip signature files from NuGet
-Date: Sat, 13 Jul 2024 12:58:49 +0000
-Message-ID: <326785.rc1676822539@nixpkgs.nixlore.dev>
-In-Reply-To: <326785.patch.368fc1c5b12a@nixpkgs.nixlore.dev>
-References: <326785@nixpkgs.nixlore.dev> <326785.patch.368fc1c5b12a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freej2me: init at 0-unstable-2024-02-16
+Date: Sat, 13 Jul 2024 12:59:03 +0000
+Message-ID: <326677.rc1676822546@nixpkgs.nixlore.dev>
+In-Reply-To: <326677@nixpkgs.nixlore.dev>
+References: <326677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326785#discussion_r1676822539
-X-GitHub-Login: Smaug123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326677#discussion_r1676822546
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dotnet/make-nuget-deps/default.nix b/pkgs/build-support/dotnet/make-nuget-deps/default.nix
-> @@ -1,15 +1,21 @@
+> diff --git a/pkgs/by-name/j2/j2me/package.nix b/pkgs/by-name/j2/j2me/package.nix
+> @@ -0,0 +1,71 @@
 > [...]
->        # containing both.
->        inherit url sha256 hash;
->      };
-> +    in
-> +    runCommand "${pname}.${version}.nupkg" {
-> +      nativeBuildInputs = [ zip ];
-> +      ORIGINAL_NUPKG = from-source;
-> +      # DOTNET_EXE = "${dotnet-sdk}/bin/dotnet";
+> +
+> +  nativeBuildInputs = [
+> +    ant
+> +    jdk
+> +    stripJavaArchivesHook
+> +  ];
+> +
+> +  buildInputs = [ SDL2 freeimage ];
 
-Not yet been able to verify signatures, so skipping that for now.
+I am not sure what to do about that issue

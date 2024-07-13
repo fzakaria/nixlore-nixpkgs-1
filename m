@@ -1,19 +1,27 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tokyonight-gtk-theme: 0-unstable-2024-06-27 -> 0-unstable-2024-07-22
-Date: Sat, 13 Jul 2024 10:44:18 +0000
-Message-ID: <326675.c2226852554@nixpkgs.nixlore.dev>
-In-Reply-To: <326675@nixpkgs.nixlore.dev>
-References: <326675@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jul 2024 10:47:51 +0000
+Message-ID: <326675.rc1676805407@nixpkgs.nixlore.dev>
+In-Reply-To: <326675.rc1676802826@nixpkgs.nixlore.dev>
+References: <326675@nixpkgs.nixlore.dev> <326675.rc1676802826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326675#issuecomment-2226852554
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326675#discussion_r1676805407
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Should I remove it?
-> 
-> Not needed. This is for falling back to the hicolor icon theme. I don't know how that magic works but it probably does. 😄
+> diff --git a/pkgs/by-name/to/tokyonight-gtk-theme/package.nix b/pkgs/by-name/to/tokyonight-gtk-theme/package.nix
+> @@ -1,12 +1,15 @@
+> [...]
+> +, sassc
+> +, gnome-themes-extra
+> +, gtk-engine-murrine
+> +, colorVariants ? []
+> +, sizeVariants ? []
+> +, themeVariants ? []
+> +, tweakVersions ? []
+> +, iconVariants ? []
 
-The funny thing is that in the code I don't see any hicolor hook. @fpletz do you know the expression to disable it?
+`nixfmt-rfc-style` provides binary `nixfmt` you can just invoke it with filepath

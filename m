@@ -1,19 +1,27 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dotnet: July 2024 releases
-Date: Sat, 13 Jul 2024 11:42:36 +0000
-Message-ID: <326130.c2226871616@nixpkgs.nixlore.dev>
-In-Reply-To: <326130@nixpkgs.nixlore.dev>
-References: <326130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] picocrypt-cli: init at 2.04
+Date: Sat, 13 Jul 2024 11:43:43 +0000
+Message-ID: <326360.rc1676813004@nixpkgs.nixlore.dev>
+In-Reply-To: <326360.rc1676784733@nixpkgs.nixlore.dev>
+References: <326360@nixpkgs.nixlore.dev> <326360.rc1676784733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326130#issuecomment-2226871616
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326360#discussion_r1676813004
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ok, finally done after 4 attempts and 2 build hangs on ryujinx I managed to successfully build everything.
-> 
-> I have experienced these ryujinx hangs before this PR so I know they aren't caused by it though.
+> diff --git a/pkgs/by-name/pi/picocrypt-cli/package.nix b/pkgs/by-name/pi/picocrypt-cli/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "A command-line interface for Picocrypt";
+> +    homepage = "https://github.com/Picocrypt/CLI";
+> +    license = lib.licenses.gpl3Only;
+> +    maintainers = with lib.maintainers; [ arthsmn ];
+> +    mainProgram = "picocrypt";
+> +    platforms = lib.platforms.all;
 
-I actually made an issue to track this #325857, but it's possible it's an upstream issue or a bug in the test infrastructure.
+Done.

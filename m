@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "woojiq" <woojiq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.lancedb: init at 0.3.3
-Date: Fri, 12 Jul 2024 05:34:39 +0000
-Message-ID: <266845.closed.1720762479@nixpkgs.nixlore.dev>
-In-Reply-To: <266845@nixpkgs.nixlore.dev>
-References: <266845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: add fromHexString
+Date: Sat, 13 Jul 2024 08:55:06 +0000
+Message-ID: <266705.c2226827626@nixpkgs.nixlore.dev>
+In-Reply-To: <266705@nixpkgs.nixlore.dev>
+References: <266705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266845
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266705#issuecomment-2226827626
+X-GitHub-Login: woojiq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This PR can be closed since I cherry-picked the commit into https://github.com/NixOS/nixpkgs/pull/318712

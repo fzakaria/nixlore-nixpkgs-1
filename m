@@ -1,62 +1,163 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/37] budgie: drop scope
-Date: Sat, 13 Jul 2024 01:08:49 +0000
-Message-ID: <326687.patch.26f83d251c2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/37] budgie-analogue-clock-applet: move from budgiePlugins scope to top-level
+Date: Sat, 13 Jul 2024 01:08:50 +0000
+Message-ID: <326687.patch.731fb7477cff@nixpkgs.nixlore.dev>
 In-Reply-To: <326687@nixpkgs.nixlore.dev>
 References: <326687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326687/commits/26f83d251c2efbe92701238b55662a310d66c6dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326687/commits/731fb7477cffb5578f674d1bec0f6dafc6e3416b
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/budgie/default.nix | 9 ---------
- pkgs/top-level/aliases.nix       | 3 +++
- pkgs/top-level/all-packages.nix  | 1 -
- 3 files changed, 3 insertions(+), 10 deletions(-)
- delete mode 100644 pkgs/desktops/budgie/default.nix
+ .../services/x11/desktop-managers/budgie.nix  |  2 +-
+ nixos/tests/budgie.nix                        |  2 +-
+ .../budgie-analogue-clock-applet/package.nix  | 45 +++++++++++++++++++
+ .../budgie-analogue-clock-applet/default.nix  | 45 -------------------
+ pkgs/desktops/budgie/plugins/default.nix      |  1 -
+ 5 files changed, 47 insertions(+), 48 deletions(-)
+ create mode 100644 pkgs/by-name/bu/budgie-analogue-clock-applet/package.nix
+ delete mode 100644 pkgs/desktops/budgie/plugins/budgie-analogue-clock-applet/default.nix
 
-diff --git a/pkgs/desktops/budgie/default.nix b/pkgs/desktops/budgie/default.nix
-deleted file mode 100644
-index a2ac816b7c84..000000000000
---- a/pkgs/desktops/budgie/default.nix
-+++ /dev/null
-@@ -1,9 +0,0 @@
--{ lib, newScope }:
--
--lib.makeScope newScope (
--  self:
--  let
--    inherit (self) callPackage;
--  in
--  { }
--)
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index c531a2a06b4c..1f8dddfc002d 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -158,6 +158,9 @@ mapAliases ({
-   bpftool = bpftools; # Added 2021-05-03
-   bpytop = throw "bpytop has been deprecated by btop"; # Added 2023-02-16
-   bro = throw "'bro' has been renamed to/replaced by 'zeek'"; # Converted to throw 2023-09-10
-+
-+  budgie = throw "The `budgie` scope has been removed and all packages moved to the top-level"; # Added 2024-07-14
-+
-   inherit (libsForQt5.mauiPackages) buho; # added 2022-05-17
-   bukut = throw "bukut has been removed since it has been archived by upstream"; # Added 2023-05-24
-   butler = throw "butler was removed because it was broken and abandoned upstream"; # added 2024-06-18
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a66aaf888fc3..c73774bbfcfc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -37145,7 +37145,6 @@ with pkgs;
-     appls = [ prio ];
+diff --git a/nixos/modules/services/x11/desktop-managers/budgie.nix b/nixos/modules/services/x11/desktop-managers/budgie.nix
+index 64df1804680e..e94a9e015935 100644
+--- a/nixos/modules/services/x11/desktop-managers/budgie.nix
++++ b/nixos/modules/services/x11/desktop-managers/budgie.nix
+@@ -80,7 +80,7 @@ in {
+         description = "Extra plugins for the Budgie desktop";
+         type = types.listOf types.package;
+         default = [];
+-        example = literalExpression "[ pkgs.budgiePlugins.budgie-analogue-clock-applet ]";
++        example = literalExpression "[ pkgs.budgie-analogue-clock-applet ]";
+       };
+     };
+ 
+diff --git a/nixos/tests/budgie.nix b/nixos/tests/budgie.nix
+index f9d873af95e3..9f24ea71de1d 100644
+--- a/nixos/tests/budgie.nix
++++ b/nixos/tests/budgie.nix
+@@ -25,7 +25,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+     services.xserver.desktopManager.budgie = {
+       enable = true;
+       extraPlugins = [
+-        pkgs.budgiePlugins.budgie-analogue-clock-applet
++        pkgs.budgie-analogue-clock-applet
+       ];
+     };
    };
- 
--  budgie = recurseIntoAttrs (callPackage ../desktops/budgie { });
-   budgiePlugins = recurseIntoAttrs (callPackage ../desktops/budgie/plugins { });
- 
-   cdesktopenv = callPackage ../desktops/cdesktopenv { };
+diff --git a/pkgs/by-name/bu/budgie-analogue-clock-applet/package.nix b/pkgs/by-name/bu/budgie-analogue-clock-applet/package.nix
+new file mode 100644
+index 000000000000..873ee28d4e86
+--- /dev/null
++++ b/pkgs/by-name/bu/budgie-analogue-clock-applet/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  pkg-config,
++  vala,
++  budgie-desktop,
++  gtk3,
++  libpeas,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "budgie-analogue-clock-applet";
++  version = "2.0";
++
++  src = fetchFromGitHub {
++    owner = "samlane-ma";
++    repo = "analogue-clock-applet";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-yId5bbdmELinBmZ5eISa5hQSYkeZCkix2FJ287GdcCs=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    vala
++  ];
++
++  buildInputs = [
++    budgie-desktop
++    gtk3
++    libpeas
++  ];
++
++  meta = {
++    description = "Analogue Clock Applet for the Budgie desktop";
++    homepage = "https://github.com/samlane-ma/analogue-clock-applet";
++    license = lib.licenses.gpl3Plus;
++    maintainers = lib.teams.budgie.members;
++    platforms = lib.platforms.linux;
++  };
++})
+diff --git a/pkgs/desktops/budgie/plugins/budgie-analogue-clock-applet/default.nix b/pkgs/desktops/budgie/plugins/budgie-analogue-clock-applet/default.nix
+deleted file mode 100644
+index 873ee28d4e86..000000000000
+--- a/pkgs/desktops/budgie/plugins/budgie-analogue-clock-applet/default.nix
++++ /dev/null
+@@ -1,45 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  meson,
+-  ninja,
+-  pkg-config,
+-  vala,
+-  budgie-desktop,
+-  gtk3,
+-  libpeas,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "budgie-analogue-clock-applet";
+-  version = "2.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "samlane-ma";
+-    repo = "analogue-clock-applet";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-yId5bbdmELinBmZ5eISa5hQSYkeZCkix2FJ287GdcCs=";
+-  };
+-
+-  nativeBuildInputs = [
+-    meson
+-    ninja
+-    pkg-config
+-    vala
+-  ];
+-
+-  buildInputs = [
+-    budgie-desktop
+-    gtk3
+-    libpeas
+-  ];
+-
+-  meta = {
+-    description = "Analogue Clock Applet for the Budgie desktop";
+-    homepage = "https://github.com/samlane-ma/analogue-clock-applet";
+-    license = lib.licenses.gpl3Plus;
+-    maintainers = lib.teams.budgie.members;
+-    platforms = lib.platforms.linux;
+-  };
+-})
+diff --git a/pkgs/desktops/budgie/plugins/default.nix b/pkgs/desktops/budgie/plugins/default.nix
+index ad9da6bb4b85..885e7c01bb67 100644
+--- a/pkgs/desktops/budgie/plugins/default.nix
++++ b/pkgs/desktops/budgie/plugins/default.nix
+@@ -1,6 +1,5 @@
+ { callPackage }:
+ {
+-  budgie-analogue-clock-applet = callPackage ./budgie-analogue-clock-applet { };
+   budgie-media-player-applet = callPackage ./budgie-media-player-applet { };
+   budgie-user-indicator-redux = callPackage ./budgie-user-indicator-redux { };
+ }

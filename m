@@ -1,32 +1,17 @@
-From: "schnow265" <schnow265@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: goread
-Date: Sat, 13 Jul 2024 13:29:05 +0000
-Message-ID: <326820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-macos: init at 10.15.2-265540
+Date: Sat, 13 Jul 2024 13:30:56 +0000
+Message-ID: <326770.c2226904055@nixpkgs.nixlore.dev>
+In-Reply-To: <326770@nixpkgs.nixlore.dev>
+References: <326770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326820
-X-GitHub-Login: schnow265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326770#issuecomment-2226904055
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Telegram uses [entitlements][1]. Removing the signature and replacing it with an ad hoc one will presumably disable the application sandbox and prevent use of entitlements. Is there another way to disable automatic updates?
 
-goread is an RSS/Atom feed reader for your terminal. It allows you to categorize and follow feeds and read articles right in the terminal.
-
-**Metadata**
-
-* homepage URL: https://github.com/TypicalAM/goread
-* source URL: https://github.com/TypicalAM/goread
-* license: gpl3
-* platforms: unix, linux, darwin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/326820
+[1]: https://github.com/search?q=repo%3Aovertake%2FTelegramSwift%20entitlement&type=code

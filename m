@@ -1,18 +1,18 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python312Packages.pytedee-async: 0.2.17 -> 0.2.20
-Date: Sat, 13 Jul 2024 21:41:22 +0000
-Message-ID: <326936@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.env-canada: 0.7.1 -> 0.7.2
+Date: Sat, 13 Jul 2024 21:41:33 +0000
+Message-ID: <326937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326937
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zweckj/pytedee_async/compare/refs/tags/v0.2.17...v0.2.20
+Diff: https://github.com/michaeldavie/env_canada/compare/refs/tags/v0.7.1...v0.7.2
 
-Changelog: https://github.com/zweckj/pytedee_async/releases/tag/v0.2.20
+Changelog: https://github.com/michaeldavie/env_canada/blob/v0.7.2/CHANGELOG.md
 
 ## Description of changes
 
@@ -47,5 +47,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/326936
-base-commit: 4adf3a2a5542ee2c984a4fa4442fe13b582c7f18
+GitHub: https://github.com/NixOS/nixpkgs/pull/326937
+base-commit: d55afb5fc2e24e0852c9da179fbe2a74a2687697

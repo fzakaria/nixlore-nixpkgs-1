@@ -1,29 +1,40 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ewann" <ewann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpspy: init at 0.6.0
-Date: Tue, 09 Jul 2024 05:49:43 +0000
-Message-ID: <270861.c2216630567@nixpkgs.nixlore.dev>
-In-Reply-To: <270861@nixpkgs.nixlore.dev>
-References: <270861@nixpkgs.nixlore.dev>
+Subject: Re: Flutter local development issues
+Date: Sat, 13 Jul 2024 04:04:32 +0000
+Message-ID: <271042.c2226761800@nixpkgs.nixlore.dev>
+In-Reply-To: <271042@nixpkgs.nixlore.dev>
+References: <271042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270861#issuecomment-2216630567
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271042#issuecomment-2226761800
+X-GitHub-Login: ewann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you try this?
+https://discourse.nixos.org/t/pkgs-gtk3-cannot-find-xlib-h-even-with-the-package-present/21574/3
 
-For me, it fails:
+specifically:
+buildInputs = with pkgs; [
+    at-spi2-core.dev
+    clang
+    cmake
+    dart
+    dbus.dev
+    flutter
+    gtk3
+    libdatrie
+    libepoxy.dev
+    libselinux
+    libsepol
+    libthai
+    libxkbcommon
+    ninja
+    pcre
+    pkg-config
+    util-linux.dev
+    xorg.libXdmcp
+    xorg.libXtst
+  ];
 
-```ShellSession
-$ nix shell nixpkgs#phpPackages.phpspy -c sudo phpspy --pgrep '-u reader php-fpm' > traces
-sh: line 1: objdump: command not found
-sh: line 1: objdump: command not found
-popen_read_line: No stdout; cmd=objdump -p '/proc/121581/root//nix/store/9yjzhqzdbnf55p1z93gp3jkhriy67ljz-php-8.2.20/bin/php-fpm' | awk '/LOAD/{print $5; exit}'
-get_php_base_addr: Failed to get virt_addr
-popen_read_line: No stdout; cmd=objdump -p '/proc/121468/root//nix/store/9yjzhqzdbnf55p1z93gp3jkhriy67ljz-php-8.2.20/bin/php-fpm' | awk '/LOAD/{print $5; exit}'
-get_php_base_addr: Failed to get virt_addr
-```
-
-It looks like it needs `bintools`.
+at the time of writing appears to help get past https://github.com/NixOS/nixpkgs/issues/271042#issuecomment-1837232645 @Nexushunter fyi

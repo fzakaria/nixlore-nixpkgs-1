@@ -1,17 +1,26 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-stage-1: put mount helpers in /sbin
-Date: Sat, 13 Jul 2024 17:00:46 +0000
-Message-ID: <326855.c2226996769@nixpkgs.nixlore.dev>
-In-Reply-To: <326855@nixpkgs.nixlore.dev>
-References: <326855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/php: Fix mkComposerRepository example
+Date: Sat, 13 Jul 2024 17:01:25 +0000
+Message-ID: <326864.rc1676859222@nixpkgs.nixlore.dev>
+In-Reply-To: <326864.patch.05f5dbd470d5@nixpkgs.nixlore.dev>
+References: <326864@nixpkgs.nixlore.dev> <326864.patch.05f5dbd470d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326855#issuecomment-2226996769
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326864#discussion_r1676859222
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Checked by what? Could you add some more context here?
+> diff --git a/doc/languages-frameworks/php.section.md b/doc/languages-frameworks/php.section.md
+> @@ -283,7 +283,10 @@ in {
+>    ];
+>  
+>    composerRepository = php.mkComposerRepository {
+> -    inherit (finalAttrs) src;
+> +    inherit (finalAttrs) pname version src;
+> +    composerNoDev = true;
+> +    composerNoPlugins = true;
+> +    composerNoScripts = true;
 
-By util-linux's mount https://github.com/NixOS/nixpkgs/blob/4c68bf5473a8e87ffd94322cc3e79a449311325b/pkgs/os-specific/linux/util-linux/default.nix#L59
+I believe these are set to `true` by default, is it worth mentioning it here?

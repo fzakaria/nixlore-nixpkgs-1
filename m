@@ -1,17 +1,26 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: 0.1.48 -> 0.2.1
-Date: Sat, 13 Jul 2024 18:00:01 +0000
-Message-ID: <326860.r2176488450@nixpkgs.nixlore.dev>
-In-Reply-To: <326860@nixpkgs.nixlore.dev>
-References: <326860@nixpkgs.nixlore.dev>
+Subject: `nix-channel --update` should print new channel version
+Date: Sat, 13 Jul 2024 18:00:06 +0000
+Message-ID: <326876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326860#pullrequestreview-2176488450
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326876
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Issue description
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Based on how difficult it is to [figure out which commit a channel is pointing to](https://stackoverflow.com/q/66124085/96588), it would be useful if `nix-channel --update` (and ideally `nixos-rebuild […] --upgrade-all`) would print the channel name/commit ID mapping. This would also help debugging when builds fail.
+
+### Steps to reproduce
+
+See above.
+
+## Technical details
+
+Not applicable.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/326876

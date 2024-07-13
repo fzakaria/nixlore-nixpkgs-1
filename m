@@ -1,89 +1,46 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] fmt: reformat
-Date: Sat, 13 Jul 2024 13:50:47 +0000
-Message-ID: <326829.patch.8bad99561b23@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] fmt_11: init at 11.0.1
+Date: Sat, 13 Jul 2024 13:50:48 +0000
+Message-ID: <326829.patch.b5dade8ca0fe@nixpkgs.nixlore.dev>
 In-Reply-To: <326829@nixpkgs.nixlore.dev>
 References: <326829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326829/commits/8bad99561b239ac9d36442775353192334ef9807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326829/commits/b5dade8ca0fef21d44f49d1ff3ffb12031ebe3c1
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/fmt/default.nix | 44 ++++++++++++++--------
- 1 file changed, 28 insertions(+), 16 deletions(-)
+ pkgs/development/libraries/fmt/default.nix | 5 +++++
+ pkgs/top-level/all-packages.nix            | 2 +-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/fmt/default.nix b/pkgs/development/libraries/fmt/default.nix
-index 9ce329df7957..b13a0e12d0e9 100644
+index b13a0e12d0e9..f42e12f03bec 100644
 --- a/pkgs/development/libraries/fmt/default.nix
 +++ b/pkgs/development/libraries/fmt/default.nix
-@@ -1,23 +1,32 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, cmake
--, enableShared ? !stdenv.hostPlatform.isStatic
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  enableShared ? !stdenv.hostPlatform.isStatic,
+@@ -82,4 +82,9 @@ in
+     version = "10.2.1";
+     sha256 = "sha256-pEltGLAHLZ3xypD/Ur4dWPWJ9BGVXwqQyKcDWVmC3co=";
+   };
++
++  fmt_11 = generic {
++    version = "11.0.1";
++    sha256 = "sha256-EPidbZxCvysrL64AzbpJDowiNxqy4ii+qwSWAFwf/Ps=";
++  };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fd0ad89cb57d..773f82a1931f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20482,7 +20482,7 @@ with pkgs;
  
--# tests
--, mpd
--, openimageio
--, fcitx5
--, spdlog
-+  # tests
-+  mpd,
-+  openimageio,
-+  fcitx5,
-+  spdlog,
- }:
+   flyway = callPackage ../development/tools/flyway { };
  
- let
--  generic = { version, sha256, patches ? [ ] }:
-+  generic =
-+    {
-+      version,
-+      sha256,
-+      patches ? [ ],
-+    }:
-     stdenv.mkDerivation {
-       pname = "fmt";
-       inherit version;
+-  inherit (callPackages ../development/libraries/fmt { }) fmt_8 fmt_9 fmt_10;
++  inherit (callPackages ../development/libraries/fmt { }) fmt_8 fmt_9 fmt_10 fmt_11;
  
--      outputs = [ "out" "dev" ];
-+      outputs = [
-+        "out"
-+        "dev"
-+      ];
+   fmt = fmt_10;
  
-       src = fetchFromGitHub {
-         owner = "fmtlib";
-@@ -30,14 +39,17 @@ let
- 
-       nativeBuildInputs = [ cmake ];
- 
--      cmakeFlags = [
--        "-DBUILD_SHARED_LIBS=${if enableShared then "ON" else "OFF"}"
--      ];
-+      cmakeFlags = [ "-DBUILD_SHARED_LIBS=${if enableShared then "ON" else "OFF"}" ];
- 
-       doCheck = true;
- 
-       passthru.tests = {
--        inherit mpd openimageio fcitx5 spdlog;
-+        inherit
-+          mpd
-+          openimageio
-+          fcitx5
-+          spdlog
-+          ;
-       };
- 
-       meta = with lib; {

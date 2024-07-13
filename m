@@ -1,48 +1,49 @@
-From: "aloop" <aloop@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.network: ipv6 type, mkNetworkingOption and lib documentation
-Date: Sat, 13 Jul 2024 21:40:41 +0000
-Message-ID: <326765.c2227110107@nixpkgs.nixlore.dev>
-In-Reply-To: <326765@nixpkgs.nixlore.dev>
-References: <326765@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.aiolifx: 1.0.4 -> 1.0.5
+Date: Sat, 13 Jul 2024 21:40:49 +0000
+Message-ID: <326933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326765#issuecomment-2227110107
-X-GitHub-Login: aloop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326933
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your explanation, I wondered if avoiding double parsing was a reason. I don't suppose there is a reasonable way to memoize fromString?
+Changelog: https://github.com/frawau/aiolifx/releases/tag/1.0.5
 
-I'm fine with nextAddress, firstAddress, etc. requiring the parsed address, that makes sense, and I don't think that should change. My concern was more from a module perspective. Say we have the following option defined for a module:
+## Description of changes
 
-```nix
-{ lib, ... }:
-let
-  inherit (lib) types mkOption;
-in
-{
-  options.my.service = {
-    bindAddresses = mkOption {
-      type = types.listOf types.ipv6Addr;
-    };
-  };
-}
-```
+## Things done
 
-From a user perspective, using this module:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```nix
-{ lib, ... }:
-{
-  # Current approach
-  my.service.bindAddresses = map lib.network.ipv6.fromString [ "::1/128" "fd00::1/64" ];
+---
 
-  # String approach
-  my.service.bindAddresses = [ "::1/128" "fd00::1/64" ];
-}
-```
+Add a :+1: [reaction] to [pull requests you find important].
 
-Granted, for those who know about the fromString function this doesn't seem much different, but for an average user this might be painful to discover. Maybe this could be remedied a bit by making sure that there are good examples for options where this type is utilized?
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-Your suggestion of creating another `ipv6AddrLike` type might be a decent middleground, although if i'm the only one with these concerns it's not worth your effort probably, I could always make my own custom type if I wanted to.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326933
+base-commit: d55afb5fc2e24e0852c9da179fbe2a74a2687697

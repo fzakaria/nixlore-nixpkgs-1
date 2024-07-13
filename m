@@ -1,16 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasm-tools: 1.212.0 -> 1.213.0
+Subject: [PATCH 0/1] [Backport release-24.05] wasm-tools: 1.212.0 -> 1.213.0
 Date: Sat, 13 Jul 2024 15:02:21 +0000
-Message-ID: <326593.c2226944211@nixpkgs.nixlore.dev>
-In-Reply-To: <326593@nixpkgs.nixlore.dev>
-References: <326593@nixpkgs.nixlore.dev>
+Message-ID: <326846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326593#issuecomment-2226944211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326846
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #326846
+Bot-based backport to `release-24.05`, triggered by a label in #326593.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326846
+base-commit: 68c6b3ca5da36c8c579376099691f3fe51a0070c

@@ -1,18 +1,15 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Entire ente.io stack
-Date: Tue, 09 Jul 2024 12:08:19 +0000
-Message-ID: <292641.c2217473419@nixpkgs.nixlore.dev>
-In-Reply-To: <292641@nixpkgs.nixlore.dev>
-References: <292641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify-tray: fix crash on wayland
+Date: Sat, 13 Jul 2024 20:16:14 +0000
+Message-ID: <292809.merged.1720901774@nixpkgs.nixlore.dev>
+In-Reply-To: <292809@nixpkgs.nixlore.dev>
+References: <292809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292641#issuecomment-2217473419
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292809
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have packaged the front-end (ente-web) here: https://github.com/NixOS/nixpkgs/pull/325824
-The package works as expected, but is dependant on the new yarn hooks in https://github.com/NixOS/nixpkgs/pull/318015 and therefore marked as draft PR.
-
-When https://github.com/NixOS/nixpkgs/pull/318015 gets merged, I will rebase my PR against nixpkgs master.
+Merged into master as 7db833f6e7a650ae7b64305877731f042c2d4b09.

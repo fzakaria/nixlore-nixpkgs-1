@@ -1,15 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lalishansh" <lalishansh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pydata-google-auth: remove vendorized versioneer.py
-Date: Sat, 13 Jul 2024 20:16:37 +0000
-Message-ID: <326737.merged.1720901797@nixpkgs.nixlore.dev>
-In-Reply-To: <326737@nixpkgs.nixlore.dev>
-References: <326737@nixpkgs.nixlore.dev>
+Subject: package name gnome keyring service in Greetd.nix.
+Date: Sat, 13 Jul 2024 20:19:43 +0000
+Message-ID: <326899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326737
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326899
+X-GitHub-Login: lalishansh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 835c2eb07a4a6f99440e2307beb1b4c43f067c9e.
+### Describe the bug
+https://github.com/NixOS/nixpkgs/blob/a02e85f85ffcd4d7e8c93f78b3bedbd0d8ead942/nixos/modules/services/display-managers/greetd.nix#L68
+From what I know gnome.gnome-keyring is renamed to gnome-keyring.
+Noticed since my gnome-keyring service is not starting 
+
+### Steps To Reproduce
+Build nixos config with greetd and gnome-keyring
+
+### Expected behavior
+Gnome-keyring auto starts
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/326899

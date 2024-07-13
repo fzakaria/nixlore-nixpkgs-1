@@ -1,23 +1,16 @@
-From: "JerrySM64" <JerrySM64@users.noreply.github.com>
+From: "Mastermindaxe" <Mastermindaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installation-cd-base: add git & rsync
-Date: Sat, 13 Jul 2024 17:01:13 +0000
-Message-ID: <325511.rc1676859204@nixpkgs.nixlore.dev>
-In-Reply-To: <325511.rc1674787022@nixpkgs.nixlore.dev>
-References: <325511@nixpkgs.nixlore.dev> <325511.rc1674787022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi: 3.99.0 -> 3.122.0
+Date: Sat, 13 Jul 2024 17:17:13 +0000
+Message-ID: <325527.c2227000597@nixpkgs.nixlore.dev>
+In-Reply-To: <325527@nixpkgs.nixlore.dev>
+References: <325527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325511#discussion_r1676859204
-X-GitHub-Login: JerrySM64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325527#issuecomment-2227000597
+X-GitHub-Login: Mastermindaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/cd-dvd/installation-cd-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-base.nix
-> @@ -46,5 +46,12 @@ with lib;
->      done
->    '';
->  
-> +  environment.defaultPackages = with pkgs; [
-> +    # Include some version control tools.
-
-Done
+@NixOS/darwin-maintainers Can sbdy else try and build this please to see if you run into the same issue with rate-limiting as I did?
+Cheers!

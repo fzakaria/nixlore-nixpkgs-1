@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fedimintd: init services
-Date: Sat, 13 Jul 2024 04:17:57 +0000
-Message-ID: <322815.c2226765527@nixpkgs.nixlore.dev>
-In-Reply-To: <322815@nixpkgs.nixlore.dev>
-References: <322815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.aiogithubapi: 23.11.0 -> 24.6.0
+Date: Sat, 13 Jul 2024 06:30:14 +0000
+Message-ID: <322850.merged.1720852214@nixpkgs.nixlore.dev>
+In-Reply-To: <322850@nixpkgs.nixlore.dev>
+References: <322850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322815#issuecomment-2226765527
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322850
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1817
+Merged into master as 01ab27c10edd0f94a71294c64f9f07206fc79e3c.

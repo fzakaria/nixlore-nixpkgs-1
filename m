@@ -1,31 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pandoc-latex-environment: init at 1.1.6.4
-Date: Sat, 13 Jul 2024 00:16:32 +0000
-Message-ID: <326672.rc1676571170@nixpkgs.nixlore.dev>
-In-Reply-To: <326672.patch.e73ced37f5af@nixpkgs.nixlore.dev>
-References: <326672@nixpkgs.nixlore.dev> <326672.patch.e73ced37f5af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] r2modman: 3.1.48 -> 3.1.49
+Date: Sat, 13 Jul 2024 00:18:40 +0000
+Message-ID: <326605.c2226562402@nixpkgs.nixlore.dev>
+In-Reply-To: <326605@nixpkgs.nixlore.dev>
+References: <326605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326672#discussion_r1676571170
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326605#issuecomment-2226562402
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pandoc-latex-environment/default.nix b/pkgs/development/python-modules/pandoc-latex-environment/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    owner = "chdemko";
-> +    repo = "pandoc-latex-environment";
-> +    rev = "refs/tags/${version}";
-> +    hash = "sha256-DLuLFCKP5ip3duHlGAZnFip7GCDzWK91bka3DrknQSA=";
-> +  };
-> +
-> +  build-system = [ poetry-core poetry-dynamic-versioning ];
-> +  dependencies = [ panflute nemosis ];
+Result of `nixpkgs-review pr 326605` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  dependencies = [ panflute ];
-```
-unused
-https://github.com/chdemko/pandoc-latex-environment/blob/a119d4c630460de5685bc17913ea5b07c6de0e11/pyproject.toml#L41-L43
+  1 package built:
+
+- r2modman

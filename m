@@ -1,8 +1,8 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: docs (aarch64-darwin, sandbox issue)
-Date: Sat, 13 Jul 2024 07:58:47 +0000
-Message-ID: <326380.closed.1720857527@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jul 2024 07:58:48 +0000
+Message-ID: <326380.closed.1720857528@nixpkgs.nixlore.dev>
 In-Reply-To: <326380@nixpkgs.nixlore.dev>
 References: <326380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>

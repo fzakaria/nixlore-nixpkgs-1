@@ -1,101 +1,27 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.objexplore: init at 1.5.4
-Date: Sat, 13 Jul 2024 14:46:10 +0000
-Message-ID: <326839.patch.31f7d2af5f69@nixpkgs.nixlore.dev>
-In-Reply-To: <326839@nixpkgs.nixlore.dev>
-References: <326839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] azure-cli: remove unnecessary pins
+Date: Sat, 13 Jul 2024 14:50:56 +0000
+Message-ID: <326840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326839/commits/31f7d2af5f692bdd982aea59e8b9d5f71a3c1026
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326840
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/objexplore/default.nix     | 62 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/python-modules/objexplore/default.nix
+* azure-cli:
+  - remove unnecessary pins
+  - refresh dependencies list
+  - add meta.downloadPage to azure-cli-core and azure-cli-telemetry
+  - remove nested with in meta
+  - add generate-extensions routine
+* python3Packages.azure-monitor-query: init 1.3.0
 
-diff --git a/pkgs/development/python-modules/objexplore/default.nix b/pkgs/development/python-modules/objexplore/default.nix
-new file mode 100644
-index 000000000000..189af2fc0515
---- /dev/null
-+++ b/pkgs/development/python-modules/objexplore/default.nix
-@@ -0,0 +1,62 @@
-+{
-+  blessed,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  lib,
-+  pandas,
-+  pytestCheckHook,
-+  pythonOlder,
-+  rich,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "objexplore";
-+  version = "1.5.4";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "kylepollina";
-+    repo = "objexplore";
-+    rev = "v${version}";
-+    hash = "sha256-FFQIiip7pk9fQhjGLxMSMakwoXbzaUjXcbQgDX52dnI=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail '==' '>='
-+  '';
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    blessed
-+    rich
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pandas
-+  ];
-+
-+  pythonImportsCheck = [
-+    "objexplore"
-+    "objexplore.cached_object"
-+    "objexplore.explorer"
-+    "objexplore.filter"
-+    "objexplore.help_layout"
-+    "objexplore.objexplore"
-+    "objexplore.overview"
-+    "objexplore.stack"
-+    "objexplore.utils"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Terminal UI to interactively inspect and explore Python objects";
-+    homepage = "https://github.com/kylepollina/objexplore";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ pbsds ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 960a53e4f1e0..21f797fae5ed 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9191,6 +9191,8 @@ self: super: with self; {
- 
-   objax = callPackage ../development/python-modules/objax { };
- 
-+  objexplore = callPackage ../development/python-modules/objexplore { };
-+
-   objsize = callPackage ../development/python-modules/objsize { };
- 
-   objgraph = callPackage ../development/python-modules/objgraph {
+I'm not aware this is breaking something. But if it happens to break, this information will be important to improve the documentation of package by including the reasoning why such ad-hoc dependency exist. What is more likely to happen is, some inner package to have some dependency missing. But then, it has to be fixed there.
+
+CC @katexochen
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326840
+base-commit: afbd9afe77e39a3daad272100e6c15968477ad18

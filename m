@@ -1,34 +1,58 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/37] budgie-session: split outputs
-Date: Sat, 13 Jul 2024 01:08:43 +0000
-Message-ID: <326687.patch.d62373629407@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/37] budgie-session: modernize
+Date: Sat, 13 Jul 2024 01:08:44 +0000
+Message-ID: <326687.patch.0470485ff946@nixpkgs.nixlore.dev>
 In-Reply-To: <326687@nixpkgs.nixlore.dev>
 References: <326687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326687/commits/d623736294070d367157cea695e8ed5769f13766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326687/commits/0470485ff946998fe1fe96b3f264b222b7590d01
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bu/budgie-session/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/bu/budgie-session/package.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/bu/budgie-session/package.nix b/pkgs/by-name/bu/budgie-session/package.nix
-index 1bd9c3e58b75..aa6af162344b 100644
+index aa6af162344b..0dfd4dc60824 100644
 --- a/pkgs/by-name/bu/budgie-session/package.nix
 +++ b/pkgs/by-name/bu/budgie-session/package.nix
-@@ -39,6 +39,11 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-mz+Yh3NK2Tag+MWVofFFXYYXspxhmYBD6YCiuATpZSI=";
-   };
- 
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
-+
+@@ -22,6 +22,7 @@
+   libxslt,
+   gettext,
+   makeWrapper,
++  nix-update-script,
+   systemd,
+   xorg,
+   libepoxy,
+@@ -47,9 +48,9 @@ stdenv.mkDerivation (finalAttrs: {
    patches = [
      (substituteAll {
        src = ./fix-paths.patch;
+-      gsettings = "${glib.bin}/bin/gsettings";
+-      dbusLaunch = "${dbus.lib}/bin/dbus-launch";
+-      bash = "${bash}/bin/bash";
++      gsettings = lib.getExe' glib "gsettings";
++      dbusLaunch = lib.getExe' dbus "dbus-launch";
++      bash = lib.getExe bash;
+     })
+   ];
+ 
+@@ -98,9 +99,14 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   separateDebugInfo = true;
+ 
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
+   meta = {
+     description = "Session manager for Budgie";
+     homepage = "https://github.com/BuddiesOfBudgie/budgie-session";
++    changelog = "https://github.com/BuddiesOfBudgie/budgie-session/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.gpl2Plus;
+     maintainers = lib.teams.budgie.members;
+     platforms = lib.platforms.linux;

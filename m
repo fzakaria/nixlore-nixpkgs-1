@@ -1,98 +1,51 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "Smaug123" <Smaug123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cot: mark as broken on Python 3.12 or superior
-Date: Sat, 13 Jul 2024 21:37:34 +0000
-Message-ID: <326930.patch.7d7b2a54bcfc@nixpkgs.nixlore.dev>
-In-Reply-To: <326930@nixpkgs.nixlore.dev>
-References: <326930@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] certdump: mark broken on aarch64-darwin
+Date: Sat, 13 Jul 2024 21:39:40 +0000
+Message-ID: <326931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326930/commits/7d7b2a54bcfc93c0351675bb4efff56ba98b8e47
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326931
+X-GitHub-Login: Smaug123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/cot/default.nix            | 33 ++++++++++---------
- pkgs/top-level/python-packages.nix            |  2 +-
- 2 files changed, 18 insertions(+), 17 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/cot/default.nix b/pkgs/development/python-modules/cot/default.nix
-index a007283c43d6..4bf8d775131e 100644
---- a/pkgs/development/python-modules/cot/default.nix
-+++ b/pkgs/development/python-modules/cot/default.nix
-@@ -1,19 +1,20 @@
- {
-   lib,
--  stdenv,
-   buildPythonPackage,
--  fetchPypi,
--  pythonOlder,
-   colorlog,
--  pyvmomi,
--  requests,
--  verboselogs,
--  pyopenssl,
--  setuptools,
-+  fetchPypi,
-   mock,
-+  pyopenssl,
-   pytest-mock,
-   pytestCheckHook,
-+  pythonAtLeast,
-+  pythonOlder,
-+  pyvmomi,
-   qemu,
-+  requests,
-+  setuptools,
-+  stdenv,
-+  verboselogs,
- }:
- 
- buildPythonPackage rec {
-@@ -21,8 +22,6 @@ buildPythonPackage rec {
-   version = "2.2.1";
-   format = "setuptools";
- 
--  disabled = pythonOlder "3.7";
--
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-9LNVNBX5DarGVvidPoLnmz11F5Mjm7FzpoO0zAzrJjU=";
-@@ -75,15 +74,17 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "COT" ];
- 
--  meta = with lib; {
-+  meta = {
-+    homepage = "https://github.com/glennmatthews/cot";
-     description = "Common OVF Tool";
-     mainProgram = "cot";
-     longDescription = ''
--      COT (the Common OVF Tool) is a tool for editing Open Virtualization Format (.ovf, .ova) virtual appliances,
--      with a focus on virtualized network appliances such as the Cisco CSR 1000V and Cisco IOS XRv platforms.
-+      COT (the Common OVF Tool) is a tool for editing Open Virtualization Format
-+      (.ovf, .ova) virtual appliances, with a focus on virtualized network
-+      appliances such as the Cisco CSR 1000V and Cisco IOS XRv platforms.
-     '';
--    homepage = "https://github.com/glennmatthews/cot";
--    license = licenses.mit;
--    maintainers = with maintainers; [ evanjs ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ evanjs ];
-+    broken = pythonAtLeast "3.12"; # Because it requires packages removed from 3.12 onwards
-   };
- }
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 960a53e4f1e0..35275960f917 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2526,7 +2526,7 @@ self: super: with self; {
-   cose = callPackage ../development/python-modules/cose { };
- 
-   cot = callPackage ../development/python-modules/cot {
--    qemu = pkgs.qemu;
-+    inherit (pkgs) qemu;
-   };
- 
-   courlan = callPackage ../development/python-modules/courlan { };
+Mark certdump as broken on aarch64-darwin.
+
+Its latest version [is a net5 app](https://github.com/secana/CertDump/blob/a834da24ee18503109631d836540a2b0cb481517/CertDump/CertDump.csproj#L5) (how can it be running anywhere from nixpkgs? I don't know!) and net5 doesn't have a runtime for osx-arm64.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326931
+base-commit: d55afb5fc2e24e0852c9da179fbe2a74a2687697

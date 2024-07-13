@@ -1,17 +1,20 @@
-From: "abysssol" <abysssol@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: 0.1.48 -> 0.2.1
-Date: Sat, 13 Jul 2024 19:06:26 +0000
-Message-ID: <326860.r2176495620@nixpkgs.nixlore.dev>
-In-Reply-To: <326860@nixpkgs.nixlore.dev>
-References: <326860@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] arion: use docker compose v2
+Date: Sat, 13 Jul 2024 19:08:09 +0000
+Message-ID: <326888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326860#pullrequestreview-2176495620
-X-GitHub-Login: abysssol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326888
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #325802.
 
-Reviewed-by: abysssol <abysssol@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326888
+base-commit: 1a7bf297da78ae6cc3084b9b351bb120ec441724

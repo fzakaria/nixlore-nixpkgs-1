@@ -1,91 +1,76 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python311Packages.datashaper: init at 0.0.49
-Date: Sat, 13 Jul 2024 01:21:14 +0000
-Message-ID: <326690.patch.a194071b8e7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python312Packages.pyaml-env: init at 1.2.1
+Date: Sat, 13 Jul 2024 01:21:15 +0000
+Message-ID: <326690.patch.362ec3fa31ec@nixpkgs.nixlore.dev>
 In-Reply-To: <326690@nixpkgs.nixlore.dev>
 References: <326690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326690/commits/a194071b8e7a9a2dd77894e1a4a9b3043db73849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326690/commits/362ec3fa31ec5803af6eba104b34bcc9d2375d2b
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/datashaper/default.nix     | 52 +++++++++++++++++++
+ .../python-modules/pyaml-env/default.nix      | 37 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/datashaper/default.nix
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyaml-env/default.nix
 
-diff --git a/pkgs/development/python-modules/datashaper/default.nix b/pkgs/development/python-modules/datashaper/default.nix
+diff --git a/pkgs/development/python-modules/pyaml-env/default.nix b/pkgs/development/python-modules/pyaml-env/default.nix
 new file mode 100644
-index 000000000000..1da7346f2669
+index 000000000000..dfbeb55112cd
 --- /dev/null
-+++ b/pkgs/development/python-modules/datashaper/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/python-modules/pyaml-env/default.nix
+@@ -0,0 +1,37 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchPypi,
-+  pythonOlder,
-+  pythonRelaxDepsHook,
-+  poetry-core,
-+  dacite,
-+  diskcache,
-+  jsonschema,
-+  pandas,
-+  pyarrow,
++  fetchFromGitHub,
++  setuptools,
++  pyyaml,
++  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "datashaper";
-+  version = "0.0.49";
++  pname = "pyaml-env";
++  version = "1.2.1";
 +  pyproject = true;
 +
-+  disabled = pythonOlder "3.10";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-Bb+6WWRHSmK91SWew/oBc9AeNlIItqSv9OoOYwlqdTM=";
++  src = fetchFromGitHub {
++    owner = "mkaranasou";
++    repo = "pyaml_env";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-xSu+dksSVugShJwOqedXBrXIKaH0G5JAsynauOuP3OA=";
 +  };
 +
-+  build-system = [ poetry-core ];
++  build-system = [ setuptools ];
 +
-+  nativeBuildInputs = [ pythonRelaxDepsHook ];
++  dependencies = [ pyyaml ];
 +
-+  pythonRelaxDeps = [ "pyarrow" ];
++  pythonImportsCheck = [ "pyaml_env" ];
 +
-+  dependencies = [
-+    dacite
-+    diskcache
-+    jsonschema
-+    pandas
-+    pyarrow
-+  ];
-+
-+  pythonImportsCheck = [ "datashaper" ];
-+
-+  # pypi tarball has no tests
-+  doCheck = false;
++  nativeCheckInputs = [ pytestCheckHook ];
 +
 +  meta = {
-+    description = "Collection of utilities for doing lightweight data wrangling";
-+    homepage = "https://github.com/microsoft/datashaper/tree/main/python/datashaper";
++    description = "Parse YAML configuration with environment variables in Python";
++    homepage = "https://github.com/mkaranasou/pyaml_env";
++    changelog = "https://github.com/mkaranasou/pyaml_env/releases/tag/v${version}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ natsukium ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 22a5e914921b..4bc81af04ad5 100644
+index 4bc81af04ad5..ab43ac754e67 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2841,6 +2841,8 @@ self: super: with self; {
+@@ -10825,6 +10825,8 @@ self: super: with self; {
  
-   datashape = callPackage ../development/python-modules/datashape { };
+   pyaml = callPackage ../development/python-modules/pyaml { };
  
-+  datashaper = callPackage ../development/python-modules/datashaper { };
++  pyaml-env = callPackage ../development/python-modules/pyaml-env { };
 +
-   datatable = callPackage ../development/python-modules/datatable { };
+   pyannotate = callPackage ../development/python-modules/pyannotate { };
  
-   datauri = callPackage ../development/python-modules/datauri { };
+   pyannote-audio = callPackage ../development/python-modules/pyannote-audio { };

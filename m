@@ -1,15 +1,15 @@
-From: "abysssol" <abysssol@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: 0.3.9 -> 0.3.10
-Date: Sat, 13 Jul 2024 17:56:51 +0000
-Message-ID: <326867.closed.1720893411@nixpkgs.nixlore.dev>
-In-Reply-To: <326867@nixpkgs.nixlore.dev>
-References: <326867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gamescope: patch gamescopereaper path
+Date: Sat, 13 Jul 2024 17:57:13 +0000
+Message-ID: <326868.c2227023468@nixpkgs.nixlore.dev>
+In-Reply-To: <326868@nixpkgs.nixlore.dev>
+References: <326868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326867
-X-GitHub-Login: abysssol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326868#issuecomment-2227023468
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@K900 there aren't right now but fair that there could be later -- my only thought on patch is that could require refreshing at some point if the file changes drastically.

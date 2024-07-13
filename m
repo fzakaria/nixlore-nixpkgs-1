@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python311Packages.jaxtyping: 0.2.31 -> 0.2.33
-Date: Sat, 13 Jul 2024 09:46:12 +0000
-Message-ID: <326520.c2226839853@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jul 2024 09:47:12 +0000
+Message-ID: <326520.c2226840057@nixpkgs.nixlore.dev>
 In-Reply-To: <326520@nixpkgs.nixlore.dev>
 References: <326520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326520#issuecomment-2226839853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326520#issuecomment-2226840057
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 326520` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 326520` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   4 packages marked as broken and skipped:
 

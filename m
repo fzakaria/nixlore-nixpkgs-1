@@ -1,166 +1,72 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] rspamd: reformat
-Date: Sat, 13 Jul 2024 13:50:49 +0000
-Message-ID: <326829.patch.942ae171abfe@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] rspamd: 3.8.4 -> 3.9.0
+Date: Sat, 13 Jul 2024 13:50:50 +0000
+Message-ID: <326829.patch.eda516d4ed24@nixpkgs.nixlore.dev>
 In-Reply-To: <326829@nixpkgs.nixlore.dev>
 References: <326829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326829/commits/942ae171abfeb3ca2db303a93069597e42786239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326829/commits/eda516d4ed24c7800fadc72b8f125962a650027a
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mail/rspamd/default.nix | 124 +++++++++++++++++----------
- 1 file changed, 77 insertions(+), 47 deletions(-)
+ pkgs/servers/mail/rspamd/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/servers/mail/rspamd/default.nix b/pkgs/servers/mail/rspamd/default.nix
-index dd34e5cc2a62..ecd037fd4967 100644
+index ecd037fd4967..41074da03471 100644
 --- a/pkgs/servers/mail/rspamd/default.nix
 +++ b/pkgs/servers/mail/rspamd/default.nix
-@@ -1,30 +1,31 @@
--{ stdenv
--, lib
--, fetchFromGitHub
--, cmake
--, doctest
--, fmt
--, perl
--, glib
--, luajit
--, openssl
--, pcre
--, pkg-config
--, sqlite
--, ragel
--, icu
--, hyperscan
--, jemalloc
--, blas
--, lapack
--, lua
--, libsodium
--, xxHash
--, zstd
--, withBlas ? true
--, withHyperscan ? stdenv.isx86_64
--, withLuaJIT ? stdenv.isx86_64
--, nixosTests
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  cmake,
-+  doctest,
-+  fmt,
-+  perl,
-+  glib,
-+  luajit,
-+  openssl,
-+  pcre,
-+  pkg-config,
-+  sqlite,
-+  ragel,
-+  icu,
-+  hyperscan,
-+  jemalloc,
-+  blas,
-+  lapack,
-+  lua,
-+  libsodium,
-+  xxHash,
-+  zstd,
-+  withBlas ? true,
-+  withHyperscan ? stdenv.isx86_64,
-+  withLuaJIT ? stdenv.isx86_64,
-+  nixosTests,
- }:
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   cmake,
+   doctest,
+-  fmt,
++  fmt_11,
+   perl,
+   glib,
+   luajit,
+@@ -22,6 +22,7 @@
+   libsodium,
+   xxHash,
+   zstd,
++  libarchive,
+   withBlas ? true,
+   withHyperscan ? stdenv.isx86_64,
+   withLuaJIT ? stdenv.isx86_64,
+@@ -32,13 +33,13 @@ assert withHyperscan -> stdenv.isx86_64;
  
- assert withHyperscan -> stdenv.isx86_64;
-@@ -42,27 +43,51 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation rec {
+   pname = "rspamd";
+-  version = "3.8.4";
++  version = "3.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "rspamd";
+     repo = "rspamd";
+     rev = version;
+-    hash = "sha256-3skF+aQv8Y3ATujV+WH4DxwyQ2hXR6CDZz77CkaRso0=";
++    hash = "sha256-PCogHnes3/8qqdcqsiUzuVVEUf8+ze3xiYUmfe6L3IU=";
+   };
  
    hardeningEnable = [ "pie" ];
- 
--  nativeBuildInputs = [ cmake pkg-config perl ];
--  buildInputs = [ doctest fmt glib openssl pcre sqlite ragel icu jemalloc libsodium xxHash zstd ]
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    perl
-+  ];
-+  buildInputs =
-+    [
-+      doctest
-+      fmt
-+      glib
-+      openssl
-+      pcre
-+      sqlite
-+      ragel
-+      icu
-+      jemalloc
-+      libsodium
-+      xxHash
-+      zstd
-+    ]
+@@ -51,7 +52,7 @@ stdenv.mkDerivation rec {
+   buildInputs =
+     [
+       doctest
+-      fmt
++      fmt_11
+       glib
+       openssl
+       pcre
+@@ -62,6 +63,7 @@ stdenv.mkDerivation rec {
+       libsodium
+       xxHash
+       zstd
++      libarchive
+     ]
      ++ lib.optional withHyperscan hyperscan
--    ++ lib.optionals withBlas [ blas lapack ]
--    ++ lib.optional withLuaJIT luajit ++ lib.optional (!withLuaJIT) lua;
-+    ++ lib.optionals withBlas [
-+      blas
-+      lapack
-+    ]
-+    ++ lib.optional withLuaJIT luajit
-+    ++ lib.optional (!withLuaJIT) lua;
- 
--  cmakeFlags = [
--    # pcre2 jit seems to cause crashes: https://github.com/NixOS/nixpkgs/pull/181908
--    "-DENABLE_PCRE2=OFF"
--    "-DDEBIAN_BUILD=ON"
--    "-DRUNDIR=/run/rspamd"
--    "-DDBDIR=/var/lib/rspamd"
--    "-DLOGDIR=/var/log/rspamd"
--    "-DLOCAL_CONFDIR=/etc/rspamd"
--    "-DENABLE_JEMALLOC=ON"
--    "-DSYSTEM_DOCTEST=ON"
--    "-DSYSTEM_FMT=ON"
--    "-DSYSTEM_XXHASH=ON"
--    "-DSYSTEM_ZSTD=ON"
--  ] ++ lib.optional withHyperscan "-DENABLE_HYPERSCAN=ON"
--  ++ lib.optional (!withLuaJIT) "-DENABLE_LUAJIT=OFF";
-+  cmakeFlags =
-+    [
-+      # pcre2 jit seems to cause crashes: https://github.com/NixOS/nixpkgs/pull/181908
-+      "-DENABLE_PCRE2=OFF"
-+      "-DDEBIAN_BUILD=ON"
-+      "-DRUNDIR=/run/rspamd"
-+      "-DDBDIR=/var/lib/rspamd"
-+      "-DLOGDIR=/var/log/rspamd"
-+      "-DLOCAL_CONFDIR=/etc/rspamd"
-+      "-DENABLE_JEMALLOC=ON"
-+      "-DSYSTEM_DOCTEST=ON"
-+      "-DSYSTEM_FMT=ON"
-+      "-DSYSTEM_XXHASH=ON"
-+      "-DSYSTEM_ZSTD=ON"
-+    ]
-+    ++ lib.optional withHyperscan "-DENABLE_HYPERSCAN=ON"
-+    ++ lib.optional (!withLuaJIT) "-DENABLE_LUAJIT=OFF";
- 
-   passthru.tests.rspamd = nixosTests.rspamd;
- 
-@@ -70,7 +95,12 @@ stdenv.mkDerivation rec {
-     homepage = "https://rspamd.com";
-     license = licenses.asl20;
-     description = "Advanced spam filtering system";
--    maintainers = with maintainers; [ avnik fpletz globin lewo ];
-+    maintainers = with maintainers; [
-+      avnik
-+      fpletz
-+      globin
-+      lewo
-+    ];
-     platforms = with platforms; linux;
-   };
- }
+     ++ lib.optionals withBlas [

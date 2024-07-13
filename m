@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osinfo-db: 20240523 -> 20240701
-Date: Sat, 13 Jul 2024 16:07:17 +0000
-Message-ID: <323926.c2226975308@nixpkgs.nixlore.dev>
-In-Reply-To: <323926@nixpkgs.nixlore.dev>
-References: <323926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tandoor-recipes: enable serving of media files by default
+Date: Sat, 13 Jul 2024 19:36:17 +0000
+Message-ID: <323604.merged.1720899377@nixpkgs.nixlore.dev>
+In-Reply-To: <323604@nixpkgs.nixlore.dev>
+References: <323604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323926#issuecomment-2226975308
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323604
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #326853
+Merged into master as ee2d97a3ce86becd294a7986a5b317ab09e56f74.

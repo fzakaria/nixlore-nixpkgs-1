@@ -1,37 +1,28 @@
-From: "LovingMelody" <LovingMelody@users.noreply.github.com>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_dxvk_2.3.1_=E2=86=92_2.4?=
-Date: Sat, 13 Jul 2024 20:09:00 +0000
-Message-ID: <326896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamlink: 6.8.2 -> 6.8.3
+Date: Sat, 13 Jul 2024 20:12:46 +0000
+Message-ID: <326879.r2176543981@nixpkgs.nixlore.dev>
+In-Reply-To: <326879@nixpkgs.nixlore.dev>
+References: <326879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326896
-X-GitHub-Login: LovingMelody
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326879#pullrequestreview-2176543981
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: dxvk
-- Latest released version: [2.4](https://github.com/doitsujin/dxvk/releases/tag/v2.4)
+Approved.
 
-- Current version on the unstable channel: 2.3.1
-- Current version on the stable/release channel: 2.3.1
+Looks good, works
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Notify maintainers**
+  4 packages built:
 
-@reckenrode
+- streamlink
+- streamlink-twitch-gui-bin
+- streamlink.dist
+- wtwitch
 
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/326896
+Reviewed-by: DeeUnderscore <DeeUnderscore@users.noreply.github.com>

@@ -1,44 +1,29 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Smaug123" <Smaug123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Rust build support doesn't use `NIX_LDFLAGS` in link flags
-Date: Sat, 13 Jul 2024 22:11:19 +0000
-Message-ID: <326944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: strip signature files from NuGet
+Date: Sat, 13 Jul 2024 22:12:34 +0000
+Message-ID: <326785.rc1676960069@nixpkgs.nixlore.dev>
+In-Reply-To: <326785.rc1676955534@nixpkgs.nixlore.dev>
+References: <326785@nixpkgs.nixlore.dev> <326785.rc1676955534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326944
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326785#discussion_r1676960069
+X-GitHub-Login: Smaug123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+> diff --git a/pkgs/build-support/dotnet/make-nuget-deps/default.nix b/pkgs/build-support/dotnet/make-nuget-deps/default.nix
+> @@ -1,14 +1,30 @@
+> [...]
+> +    stdenvNoCC.mkDerivation {
+>        name = "${pname}.${version}.nupkg";
+> -      # There is no need to verify whether both sha256 and hash are
+> -      # valid here, because nuget-to-nix does not generate a deps.nix
+> -      # containing both.
+> -      inherit url sha256 hash;
+> +      src = fetchurl {
+> +        name = "${pname}.${version}.nupkg.${url}";
 
-I was trying to use `NIX_LDFLAGS` instead of `LD_LIBRARY_PATH` in ukmm to link extra runtime libraries, but ukmm would silently fail to start: https://github.com/NixOS/nixpkgs/pull/325139#discussion_r1676954757. I noticed that a bunch of other packages were defining `RUSTFLAGS` to handle this, so I just ended up using that instead, but it was surprising to see that `NIX_LDFLAGS` wouldn't work.
+Omitting the `name` entirely appears to give us a pretty nasty name of "just the version number, nothing else":
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Create a rust package with `NIX_LDFLAGS` set
-2. Notice that the libraries listed in `NIX_LDFLAGS` don't actually get linked in resulting binaries
-
-### Expected behavior
-
-`NIX_LDFLAGS` should link extra libraries in rust like it does with packages built with c.
-
-### Notify maintainers
-
-@zowoq @winterqt @figsoda
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.9.6, NixOS, 24.05 (Uakari), 24.05.20240623.e4509b3`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - nixpkgs: `/nix/store/h5hhc58qp2rcv0f3d9di6569pxrpsi1j-source`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/326944
+> [10/788/8298 built, 1/324/325 copied (156.6/158.1 MiB), 111.6/111.8 MiB DL] building 17.0.0: calling 'envHostTargetHook' function hook 'sdkRootHook' /nix/store/04w1mgkhawycg64s4q3n8mkcvma5ppx0-apple-framework-CoreFoundation-11.0.0

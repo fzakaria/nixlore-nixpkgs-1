@@ -1,38 +1,20 @@
-From: "RatCornu" <balthazar.patiachvili@crans.org>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] suwayomi-server: 1.0.0 -> 1.1.1
-Date: Sat, 13 Jul 2024 14:11:43 +0000
-Message-ID: <326834.patch.d45168b22441@nixpkgs.nixlore.dev>
-In-Reply-To: <326834@nixpkgs.nixlore.dev>
-References: <326834@nixpkgs.nixlore.dev>
+Subject: Re: gamescope 3.14.23 broken
+Date: Sat, 13 Jul 2024 14:12:05 +0000
+Message-ID: <326591.c2226922089@nixpkgs.nixlore.dev>
+In-Reply-To: <326591@nixpkgs.nixlore.dev>
+References: <326591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326834/commits/d45168b22441d4bfbcc82da2f0f044638232e3d2
-X-GitHub-Login: RatCornu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326591#issuecomment-2226922089
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/suwayomi-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Ok, so possible solutions:
+1 - simple but less optimal: add a symlink below this line: https://github.com/NixOS/nixpkgs/blob/4d9989e5a54d81f5112c58d84c131348f182f940/nixos/modules/programs/gamescope.nix#L19
+2 - complex but more Nix-friendly: find the exec portion in C code and patch it to find the executable in $out/bin/
+3 - alternative similar to (1): add $out/bin to wrapper's PATH (using makeWrapper argument)
 
-diff --git a/pkgs/by-name/su/suwayomi-server/package.nix b/pkgs/by-name/su/suwayomi-server/package.nix
-index 1781fa8e73c9..1ff61c96cd04 100644
---- a/pkgs/by-name/su/suwayomi-server/package.nix
-+++ b/pkgs/by-name/su/suwayomi-server/package.nix
-@@ -12,12 +12,12 @@ in
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "suwayomi-server";
--  version = "1.0.0";
--  revision = 1498;
-+  version = "1.1.1";
-+  revision = 1535;
- 
-   src = fetchurl {
-     url = "https://github.com/Suwayomi/Suwayomi-Server/releases/download/v${finalAttrs.version}/Suwayomi-Server-v${finalAttrs.version}-r${toString finalAttrs.revision}.jar";
--    hash = "sha256-CskVYc+byfn3mNzbOX1fCXPpjihtWpoRGBpXDY378c0=";
-+    hash = "sha256-mPzREuH89RGhZLK+5aIPuq1gmNGc9MGG0wh4ZV5dLTg=";
-   };
- 
-   nativeBuildInputs = [
+Good opportunity to open a PR with any of these solutions, tag the module and package's maintainers, and make the requested changes (which might be even a change of which strategy). Don't worry, the worst thing that could happen is your PR being closed to favorite a committer's PR, it's still seen as a good contribution (and good opportunity to learn).

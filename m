@@ -1,42 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] regclient: 0.6.1 -> 0.7.0
-Date: Sat, 13 Jul 2024 05:57:45 +0000
-Message-ID: <326725.patch.5daa6f210287@nixpkgs.nixlore.dev>
-In-Reply-To: <326725@nixpkgs.nixlore.dev>
-References: <326725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.expiringdict: Python 3.12 compatibility
+Date: Sat, 13 Jul 2024 05:58:54 +0000
+Message-ID: <326665.rc1676766642@nixpkgs.nixlore.dev>
+In-Reply-To: <326665.patch.ead5eba6b371@nixpkgs.nixlore.dev>
+References: <326665@nixpkgs.nixlore.dev> <326665.patch.ead5eba6b371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326725/commits/5daa6f210287cbd829593afab0e31486f20ed60b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326665#discussion_r1676766642
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/regclient/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/expiringdict/default.nix b/pkgs/development/python-modules/expiringdict/default.nix
+> @@ -23,20 +22,26 @@ buildPythonPackage rec {
+>      hash = "sha256-vRhJSHIqc51I+s/wndtfANM44CKW3QS1iajqyoSBf0I=";
+>    };
+>  
+> +  patches = [
+> +    # apply mailgun/expiringdict#49 to address NixOS/nixpkgs#326513
+> +    (fetchpatch {
+> +      url = "https://github.com/mailgun/expiringdict/commits/1c0f82232d20f8b3b31c9269a4d0e9510c1721a6.patch";
 
-diff --git a/pkgs/development/tools/regclient/default.nix b/pkgs/development/tools/regclient/default.nix
-index 207060f1ffa8..0860c28c5040 100644
---- a/pkgs/development/tools/regclient/default.nix
-+++ b/pkgs/development/tools/regclient/default.nix
-@@ -12,16 +12,16 @@ let bins = [ "regbot" "regctl" "regsync" ]; in
- 
- buildGoModule rec {
-   pname = "regclient";
--  version = "0.6.1";
-+  version = "0.7.0";
-   tag = "v${version}";
- 
-   src = fetchFromGitHub {
-     owner = "regclient";
-     repo = "regclient";
-     rev = tag;
--    sha256 = "sha256-0TeqZeW2HTjHyHyO8EhmOUCaLTq/XpWTPQMKh58VH8M=";
-+    sha256 = "sha256-MumOum8mG2KOSKz2wRZlbTFvgSOEpJ/qMz7+hYooPgk=";
-   };
--  vendorHash = "sha256-cKpsgT/YOyNEV8OQdclZnDmGKCrUjNeZCOd0zQ/bvL8=";
-+  vendorHash = "sha256-gqnE3kfBLjV8CroYcJwa9QWCFOL/dBIblPQJZR2DW+4=";
- 
-   outputs = [ "out" ] ++ bins;
- 
+Should be `/commit/`, this doesn’t work. Could you use `fetchpatch2` too?

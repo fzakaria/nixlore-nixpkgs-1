@@ -1,19 +1,16 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Nyxt bundled dependencies
-Date: Sat, 13 Jul 2024 01:38:34 +0000
-Message-ID: <321845.r2176024024@nixpkgs.nixlore.dev>
-In-Reply-To: <321845@nixpkgs.nixlore.dev>
-References: <321845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qgis-ltr: 3.34.7 -> 3.34.8
+Date: Sat, 13 Jul 2024 08:03:06 +0000
+Message-ID: <321562.c2226814933@nixpkgs.nixlore.dev>
+In-Reply-To: <321562@nixpkgs.nixlore.dev>
+References: <321562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321845#pullrequestreview-2176024024
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321562#issuecomment-2226814933
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Test the binary with some basic functions.
-
-Reviewed-by: Vonfry <Vonfry@users.noreply.github.com>
+Successfully created backport PR for `release-24.05`:
+- #326756

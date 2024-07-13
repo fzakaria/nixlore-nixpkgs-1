@@ -1,32 +1,17 @@
-From: "stv0g" <stv0g@users.noreply.github.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: osxphotos
-Date: Sat, 13 Jul 2024 17:31:44 +0000
-Message-ID: <326869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.1.48 -> 0.2.1
+Date: Sat, 13 Jul 2024 17:32:47 +0000
+Message-ID: <326860.r2176478087@nixpkgs.nixlore.dev>
+In-Reply-To: <326860@nixpkgs.nixlore.dev>
+References: <326860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326869
-X-GitHub-Login: stv0g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326860#pullrequestreview-2176478087
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Diff looks good except for the `vendorHash`, did it not need to be updated?
 
-Python app to work with pictures and associated metadata from Apple Photos on macOS. Also includes a package to provide programmatic access to the Photos library, pictures, and metadata.
-
-**Metadata**
-
-* homepage URL: 
-* source URL: https://github.com/RhetTbull/osxphotos
-* license: mit
-* platforms: unix, linux, darwin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/326869
+However, I happened to choose today to update ollama as well, so I just recently created #326867 before seeing that you had created this. Since my pr updates to 0.2.3 which is more recent, should this pr be closed?

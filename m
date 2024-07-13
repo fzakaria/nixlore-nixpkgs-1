@@ -1,288 +1,84 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] quodlibet: reformat for RFC166
-Date: Sat, 13 Jul 2024 21:13:37 +0000
-Message-ID: <326924.patch.4c55de436cee@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] quodlibet: fixes for Python 3.12
+Date: Sat, 13 Jul 2024 21:13:38 +0000
+Message-ID: <326924.patch.0c9abca0832a@nixpkgs.nixlore.dev>
 In-Reply-To: <326924@nixpkgs.nixlore.dev>
 References: <326924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326924/commits/4c55de436ceed14c42068abe8de783ee40c68d15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326924/commits/0c9abca0832a507d92eef0def4bf9634605d6724
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/quodlibet/default.nix | 232 ++++++++++--------
- 1 file changed, 126 insertions(+), 106 deletions(-)
+ pkgs/applications/audio/quodlibet/default.nix | 16 +++++++++++++
+ .../quodlibet/fix-gdist-python-3.12.patch     | 23 +++++++++++++++++++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/applications/audio/quodlibet/fix-gdist-python-3.12.patch
 
 diff --git a/pkgs/applications/audio/quodlibet/default.nix b/pkgs/applications/audio/quodlibet/default.nix
-index 8ee1b692adc4..06a8f72ffe15 100644
+index 06a8f72ffe15..d93b69c645ce 100644
 --- a/pkgs/applications/audio/quodlibet/default.nix
 +++ b/pkgs/applications/audio/quodlibet/default.nix
-@@ -1,47 +1,48 @@
--{ lib
--, fetchFromGitHub
--, tag ? ""
-+{
-+  lib,
-+  fetchFromGitHub,
-+  tag ? "",
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   fetchFromGitHub,
++  fetchpatch,
+   tag ? "",
  
    # build time
--, gettext
--, gobject-introspection
--, wrapGAppsHook3
-+  gettext,
-+  gobject-introspection,
-+  wrapGAppsHook3,
+@@ -62,6 +63,21 @@ python3.pkgs.buildPythonApplication rec {
+     hash = "sha256-dkO/CFN7Dk72xhtmcSDcwUciOPMeEjQS2mch+jSfiII=";
+   };
  
-   # runtime
--, adwaita-icon-theme
--, gdk-pixbuf
--, glib
--, glib-networking
--, gtk3
--, gtksourceview
--, kakasi
--, keybinder3
--, libappindicator-gtk3
--, libmodplug
--, librsvg
--, libsoup
--, webkitgtk
-+  adwaita-icon-theme,
-+  gdk-pixbuf,
-+  glib,
-+  glib-networking,
-+  gtk3,
-+  gtksourceview,
-+  kakasi,
-+  keybinder3,
-+  libappindicator-gtk3,
-+  libmodplug,
-+  librsvg,
-+  libsoup,
-+  webkitgtk,
- 
-   # optional features
--, withDbusPython ? false
--, withMusicBrainzNgs ? false
--, withPahoMqtt ? false
--, withPypresence ? false
--, withSoco ? false
-+  withDbusPython ? false,
-+  withMusicBrainzNgs ? false,
-+  withPahoMqtt ? false,
-+  withPypresence ? false,
-+  withSoco ? false,
- 
-   # backends
--, withGstPlugins ? withGstreamerBackend
--, withGstreamerBackend ? true
--, gst_all_1
--, withXineBackend ? true
--, xine-lib
-+  withGstPlugins ? withGstreamerBackend,
-+  withGstreamerBackend ? true,
-+  gst_all_1,
-+  withXineBackend ? true,
-+  xine-lib,
- 
-   # tests
--, dbus
--, glibcLocales
--, hicolor-icon-theme
--, python3
--, xvfb-run
-+  dbus,
-+  glibcLocales,
-+  hicolor-icon-theme,
-+  python3,
-+  xvfb-run,
- }:
- 
- python3.pkgs.buildPythonApplication rec {
-@@ -49,7 +50,10 @@ python3.pkgs.buildPythonApplication rec {
-   version = "4.6.0";
-   pyproject = true;
- 
--  outputs = [ "out" "doc" ];
-+  outputs = [
-+    "out"
-+    "doc"
++  patches = [
++    (fetchpatch {
++      name = "python-3.12-startup.patch";
++      url = "https://patch-diff.githubusercontent.com/raw/quodlibet/quodlibet/pull/4358.patch";
++      hash = "sha256-3IjtAX2mKO/Xi/iTwT5WBD5CMTRYFED7XMm/cx+29Zc=";
++    })
++    (fetchpatch {
++      name = "more-python-3.12-fixes.patch";
++      url = "https://patch-diff.githubusercontent.com/raw/quodlibet/quodlibet/pull/4364.patch";
++      hash = "sha256-VRIQ+4e+X0kjZYuxV2wEjrFr+x5biwBtIR50K6hSfCY=";
++      excludes = [ "poetry.lock" ];
++    })
++    ./fix-gdist-python-3.12.patch
 +  ];
- 
-   src = fetchFromGitHub {
-     owner = "quodlibet";
-@@ -60,76 +64,89 @@ python3.pkgs.buildPythonApplication rec {
- 
++
    build-system = [ python3.pkgs.setuptools ];
  
--  nativeBuildInputs = [
--    gettext
--    gobject-introspection
--    wrapGAppsHook3
--  ] ++ (with python3.pkgs; [
--    sphinx-rtd-theme
--    sphinxHook
--  ]);
--
--  buildInputs = [
--    adwaita-icon-theme
--    gdk-pixbuf
--    glib
--    glib-networking
--    gtk3
--    gtksourceview
--    kakasi
--    keybinder3
--    libappindicator-gtk3
--    libmodplug
--    libsoup
--    webkitgtk
--  ] ++ lib.optionals (withXineBackend) [
--    xine-lib
--  ] ++ lib.optionals (withGstreamerBackend) (with gst_all_1; [
--    gst-plugins-base
--    gstreamer
--  ] ++ lib.optionals (withGstPlugins) [
--    gst-libav
--    gst-plugins-bad
--    gst-plugins-good
--    gst-plugins-ugly
--  ]);
--
--  dependencies = with python3.pkgs; [
--    feedparser
--    gst-python
--    mutagen
--    pycairo
--    pygobject3
--  ]
--  ++ lib.optionals withDbusPython [ dbus-python ]
--  ++ lib.optionals withMusicBrainzNgs [ musicbrainzngs ]
--  ++ lib.optionals withPahoMqtt [ paho-mqtt ]
--  ++ lib.optionals withPypresence [ pypresence ]
--  ++ lib.optionals withSoco [ soco ];
--
--  nativeCheckInputs = [
--    dbus
--    gdk-pixbuf
--    glibcLocales
--    hicolor-icon-theme
--    xvfb-run
--  ] ++ (with python3.pkgs; [
--    polib
--    pytest
--    pytest-xdist
--  ]);
--
--  pytestFlags = [
--    # missing translation strings in potfiles
--    "--deselect=tests/test_po.py::TPOTFILESIN::test_missing"
--    # require networking
--    "--deselect=tests/plugin/test_covers.py::test_live_cover_download"
--    "--deselect=tests/test_browsers_iradio.py::TInternetRadio::test_click_add_station"
--    # upstream does actually not enforce source code linting
--    "--ignore=tests/quality"
--  ] ++ lib.optionals (withXineBackend || !withGstPlugins) [
--    "--ignore=tests/plugin/test_replaygain.py"
--  ];
-+  nativeBuildInputs =
-+    [
-+      gettext
-+      gobject-introspection
-+      wrapGAppsHook3
-+    ]
-+    ++ (with python3.pkgs; [
-+      sphinx-rtd-theme
-+      sphinxHook
-+    ]);
+   nativeBuildInputs =
+diff --git a/pkgs/applications/audio/quodlibet/fix-gdist-python-3.12.patch b/pkgs/applications/audio/quodlibet/fix-gdist-python-3.12.patch
+new file mode 100644
+index 000000000000..a9dc7b7f6699
+--- /dev/null
++++ b/pkgs/applications/audio/quodlibet/fix-gdist-python-3.12.patch
+@@ -0,0 +1,23 @@
++From b3980cf4c8766815e4c13ee1695cebfbf473a2e6 Mon Sep 17 00:00:00 2001
++From: Pavel Sobolev <contact@paveloom.dev>
++Date: Sun, 14 Jul 2024 11:30:11 +0300
++Subject: [PATCH] Import `setuptools` before importing `distutils`.
 +
-+  buildInputs =
-+    [
-+      adwaita-icon-theme
-+      gdk-pixbuf
-+      glib
-+      glib-networking
-+      gtk3
-+      gtksourceview
-+      kakasi
-+      keybinder3
-+      libappindicator-gtk3
-+      libmodplug
-+      libsoup
-+      webkitgtk
-+    ]
-+    ++ lib.optionals (withXineBackend) [ xine-lib ]
-+    ++ lib.optionals (withGstreamerBackend) (
-+      with gst_all_1;
-+      [
-+        gst-plugins-base
-+        gstreamer
-+      ]
-+      ++ lib.optionals (withGstPlugins) [
-+        gst-libav
-+        gst-plugins-bad
-+        gst-plugins-good
-+        gst-plugins-ugly
-+      ]
-+    );
++---
++ gdist/__init__.py | 1 +
++ 1 file changed, 1 insertion(+)
 +
-+  dependencies =
-+    with python3.pkgs;
-+    [
-+      feedparser
-+      gst-python
-+      mutagen
-+      pycairo
-+      pygobject3
-+    ]
-+    ++ lib.optionals withDbusPython [ dbus-python ]
-+    ++ lib.optionals withMusicBrainzNgs [ musicbrainzngs ]
-+    ++ lib.optionals withPahoMqtt [ paho-mqtt ]
-+    ++ lib.optionals withPypresence [ pypresence ]
-+    ++ lib.optionals withSoco [ soco ];
++diff --git a/gdist/__init__.py b/gdist/__init__.py
++index 71814af49..a54aac653 100644
++--- a/gdist/__init__.py
+++++ b/gdist/__init__.py
++@@ -31,6 +31,7 @@ Also supports setuptools but needs to be imported after setuptools
++ (which does some monkey patching)
++ """
 +
-+  nativeCheckInputs =
-+    [
-+      dbus
-+      gdk-pixbuf
-+      glibcLocales
-+      hicolor-icon-theme
-+      xvfb-run
-+    ]
-+    ++ (with python3.pkgs; [
-+      polib
-+      pytest
-+      pytest-xdist
-+    ]);
+++import setuptools
++ import sys
 +
-+  pytestFlags =
-+    [
-+      # missing translation strings in potfiles
-+      "--deselect=tests/test_po.py::TPOTFILESIN::test_missing"
-+      # require networking
-+      "--deselect=tests/plugin/test_covers.py::test_live_cover_download"
-+      "--deselect=tests/test_browsers_iradio.py::TInternetRadio::test_click_add_station"
-+      # upstream does actually not enforce source code linting
-+      "--ignore=tests/quality"
-+    ]
-+    ++ lib.optionals (withXineBackend || !withGstPlugins) [
-+      "--ignore=tests/plugin/test_replaygain.py"
-+    ];
- 
-   env.LC_ALL = "en_US.UTF-8";
- 
-@@ -170,6 +187,9 @@ python3.pkgs.buildPythonApplication rec {
-     '';
-     homepage = "https://quodlibet.readthedocs.io/en/latest";
-     license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ coroa pbogdan ];
-+    maintainers = with maintainers; [
-+      coroa
-+      pbogdan
-+    ];
-   };
- }
++ from distutils.core import setup
++--
++2.45.2
+\ No newline at end of file

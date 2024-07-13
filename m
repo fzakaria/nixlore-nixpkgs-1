@@ -1,47 +1,73 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.compiler.ghc8107: don't use libffi 3.3 on aarch64-darwin
-Date: Sat, 13 Jul 2024 00:24:10 +0000
-Message-ID: <326682@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.compiler.ghc8107: don't use libffi 3.3 on aarch64-darwin
+Date: Sat, 13 Jul 2024 00:24:11 +0000
+Message-ID: <326682.patch.e7c9cf24a80a@nixpkgs.nixlore.dev>
+In-Reply-To: <326682@nixpkgs.nixlore.dev>
+References: <326682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326682/commits/e7c9cf24a80a83c9bcf28f3470b8e5901e6e9e12
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/ghc/8.10.7.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326682
-base-commit: 3dc541387b0d6f653fa81b6fc1d2b45604d37c66
+diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
+index 7b873d903eee..a0ba35619a47 100644
+--- a/pkgs/development/compilers/ghc/8.10.7.nix
++++ b/pkgs/development/compilers/ghc/8.10.7.nix
+@@ -11,7 +11,9 @@
+ , # GHC can be built with system libffi or a bundled one.
+   # we explicitly use libffi-3.3 here because 3.4 removes a flag that causes
+   # problems for ghc-8.10.7's RTS. See #324384.
+-  libffi_3_3 ? null
++  # Save for aarch_darwin since libffi-3.3 is broken there but the issue isn't present anyway
++  libffi ? null
++, libffi_3_3 ? null
+ 
+ , useLLVM ? !(stdenv.targetPlatform.isx86
+               || stdenv.targetPlatform.isPower
+@@ -58,7 +60,7 @@
+ , # Whether to disable the large address space allocator
+   # necessary fix for iOS: https://www.reddit.com/r/haskell/comments/4ttdz1/building_an_osxi386_to_iosarm64_cross_compiler/d5qvd67/
+   disableLargeAddressSpace ? stdenv.targetPlatform.isiOS
+-}:
++}@args:
+ 
+ assert !enableIntegerSimple -> gmp != null;
+ 
+@@ -67,6 +69,7 @@ assert !enableIntegerSimple -> gmp != null;
+ assert (stdenv.targetPlatform != stdenv.hostPlatform) -> !enableHaddockProgram;
+ 
+ let
++  libffi_name = if stdenv.isDarwin && stdenv.isAarch64 then "libffi" else "libffi_3_3";
+   inherit (stdenv) buildPlatform hostPlatform targetPlatform;
+ 
+   inherit (bootPkgs) ghc;
+@@ -121,7 +124,7 @@ let
+ 
+   # Splicer will pull out correct variations
+   libDeps = platform: lib.optional enableTerminfo ncurses
+-    ++ [libffi_3_3]
++    ++ [args.${libffi_name}]
+     ++ lib.optional (!enableIntegerSimple) gmp
+     ++ lib.optional (platform.libc != "glibc" && !targetPlatform.isWindows) libiconv;
+ 
+@@ -336,10 +339,10 @@ stdenv.mkDerivation (rec {
+   configureFlags = [
+     "--datadir=$doc/share/doc/ghc"
+     "--with-curses-includes=${ncurses.dev}/include" "--with-curses-libraries=${ncurses.out}/lib"
+-  ] ++ lib.optionals (libffi_3_3 != null) [
++  ] ++ lib.optionals (args.${libffi_name} != null) [
+     "--with-system-libffi"
+-    "--with-ffi-includes=${targetPackages.libffi_3_3.dev}/include"
+-    "--with-ffi-libraries=${targetPackages.libffi_3_3.out}/lib"
++    "--with-ffi-includes=${targetPackages.${libffi_name}.dev}/include"
++    "--with-ffi-libraries=${targetPackages.${libffi_name}.out}/lib"
+   ] ++ lib.optionals (targetPlatform == hostPlatform && !enableIntegerSimple) [
+     "--with-gmp-includes=${targetPackages.gmp.dev}/include"
+     "--with-gmp-libraries=${targetPackages.gmp.out}/lib"

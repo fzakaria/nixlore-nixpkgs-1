@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gerbonara: 1.2.0 -> 1.4.0
-Date: Sat, 13 Jul 2024 14:10:54 +0000
-Message-ID: <326208.merged.1720879854@nixpkgs.nixlore.dev>
-In-Reply-To: <326208@nixpkgs.nixlore.dev>
-References: <326208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.trimesh: 4.4.1 -> 4.4.3
+Date: Sat, 13 Jul 2024 14:14:44 +0000
+Message-ID: <326538.merged.1720880084@nixpkgs.nixlore.dev>
+In-Reply-To: <326538@nixpkgs.nixlore.dev>
+References: <326538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326538
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a097c2e4ee60862b07fd7cc8f0fbb67a93d60ce.
+Merged into master as e69524a79991048021fe710427c2dd2c5c01281a.

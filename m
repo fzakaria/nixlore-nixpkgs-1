@@ -1,22 +1,31 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oqs-provider: init at 0.6.1
-Date: Sat, 13 Jul 2024 08:09:57 +0000
-Message-ID: <326373.rc1676783173@nixpkgs.nixlore.dev>
-In-Reply-To: <326373.patch.64575c36c182@nixpkgs.nixlore.dev>
-References: <326373@nixpkgs.nixlore.dev> <326373.patch.64575c36c182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant: support ista_ecotrend component
+Date: Sat, 13 Jul 2024 08:15:35 +0000
+Message-ID: <326492.rc1676783848@nixpkgs.nixlore.dev>
+In-Reply-To: <326492.r2176190880@nixpkgs.nixlore.dev>
+References: <326492@nixpkgs.nixlore.dev> <326492.r2176190880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326373#discussion_r1676783173
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326492#discussion_r1676783848
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -17163,6 +17163,12 @@
->      githubId = 449990;
->      name = "Cedric Cellier";
->    };
-> +  rixxc = {
+> diff --git a/pkgs/development/python-modules/pyjson/default.nix b/pkgs/development/python-modules/pyjson/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  doCheck = false; # no tests
+> +
+> +  pythonImportsCheck = [ "pyjson" ];
+> +
+> +  meta = {
+> +    changelog = "https://github.com/leeyoshinari/Small_Tool/releases/tag/${version}";
+> +    description = "Compare the similarities between two JSONs";
+> +    homepage = "https://github.com/leeyoshinari/Small_Tool";
 
-Please add yourself to maintainer list in separate commit `maintainers: add rixxc`
+could be
+```suggestion
+    homepage = "https://github.com/leeyoshinari/Small_Tool/tree/master/pyjson";
+```
+but that's optional.

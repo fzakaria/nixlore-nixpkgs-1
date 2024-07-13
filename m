@@ -1,22 +1,52 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fix pname misuse, part 1
-Date: Sat, 13 Jul 2024 01:39:20 +0000
-Message-ID: <326683.rc1676654820@nixpkgs.nixlore.dev>
-In-Reply-To: <326683.patch.d1bbebda7695@nixpkgs.nixlore.dev>
-References: <326683@nixpkgs.nixlore.dev> <326683.patch.d1bbebda7695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.tiktoken: 0.5.1 -> 0.7.0; python312Packages.litellm: 1.40.16 -> 1.41.19
+Date: Sat, 13 Jul 2024 01:41:52 +0000
+Message-ID: <326691.c2226689063@nixpkgs.nixlore.dev>
+In-Reply-To: <326691@nixpkgs.nixlore.dev>
+References: <326691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326683#discussion_r1676654820
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326691#issuecomment-2226689063
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/orbitron/default.nix b/pkgs/data/fonts/orbitron/default.nix
-> @@ -6,7 +6,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->  
->    src = fetchFromGitHub {
->      owner = "theleagueof";
-> -    repo = finalAttrs.pname;
+Result of `nixpkgs-review pr 326691` at 774b27c6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`finalAttrs` no longer used here.
+  6 packages marked as broken and skipped:
+
+- chatgpt-retrieval-plugin
+- khoj
+- python311Packages.haystack-ai
+- python311Packages.steamship
+- python312Packages.haystack-ai
+- python312Packages.steamship
+
+  6 packages failed to build:
+
+- open-interpreter (python312Packages.open-interpreter)
+- python311Packages.litellm <https://gist.github.com/natsukium/b67650ed3efc3fa4601c7fc52e43c52b>
+- python311Packages.llmx
+- python311Packages.open-interpreter
+- python312Packages.litellm <https://gist.github.com/natsukium/1d1e24d8aef592aa59a113f19dd5035b>
+- python312Packages.llmx
+
+  16 packages built successfully:
+
+- chatblade
+- openai-whisper (python312Packages.openai-whisper)
+- pentestgpt
+- python311Packages.fschat
+- python311Packages.guidance
+- python311Packages.manifest-ml
+- python311Packages.openai-whisper
+- python311Packages.tiktoken
+- python311Packages.tinygrad
+- python311Packages.tokentrim
+- python312Packages.fschat
+- python312Packages.guidance
+- python312Packages.manifest-ml
+- python312Packages.tiktoken
+- python312Packages.tinygrad
+- python312Packages.tokentrim

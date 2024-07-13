@@ -1,15 +1,18 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "andsnap" <andsnap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release: block on `aarch64` on `*-darwin` channels
-Date: Fri, 12 Jul 2024 00:37:30 +0000
-Message-ID: <262038.closed.1720744650@nixpkgs.nixlore.dev>
-In-Reply-To: <262038@nixpkgs.nixlore.dev>
-References: <262038@nixpkgs.nixlore.dev>
+Subject: Re: Package request: presenterm
+Date: Sat, 13 Jul 2024 10:13:08 +0000
+Message-ID: <261897.c2226846086@nixpkgs.nixlore.dev>
+In-Reply-To: <261897@nixpkgs.nixlore.dev>
+References: <261897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262038
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261897#issuecomment-2226846086
+X-GitHub-Login: andsnap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Please include presenterm-export as well, or a new presenterm-export package
+
+https://mfontanini.github.io/presenterm/guides/pdf-export.html
+https://github.com/mfontanini/presenterm-export

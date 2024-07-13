@@ -1,15 +1,15 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] step-ca: 0.26.2 -> 0.27.2
-Date: Sat, 13 Jul 2024 21:28:50 +0000
-Message-ID: <326657.c2227107667@nixpkgs.nixlore.dev>
-In-Reply-To: <326657@nixpkgs.nixlore.dev>
-References: <326657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pynetbox: 7.3.3 -> 7.3.4
+Date: Sat, 13 Jul 2024 21:28:59 +0000
+Message-ID: <326928.merged.1720906139@nixpkgs.nixlore.dev>
+In-Reply-To: <326928@nixpkgs.nixlore.dev>
+References: <326928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326657#issuecomment-2227107667
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326928
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests failed on linux-x86_64, might just be a fluke, but I don't have a device to test this with.
+Merged into master as d55afb5fc2e24e0852c9da179fbe2a74a2687697.

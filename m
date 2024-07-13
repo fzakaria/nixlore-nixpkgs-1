@@ -1,26 +1,37 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "bayazidbh" <bayazidbh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/php: Fix mkComposerRepository example
-Date: Sat, 13 Jul 2024 17:02:33 +0000
-Message-ID: <326864.rc1676859542@nixpkgs.nixlore.dev>
-In-Reply-To: <326864.rc1676859222@nixpkgs.nixlore.dev>
-References: <326864@nixpkgs.nixlore.dev> <326864.rc1676859222@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_wavebox_10.124.17-2_=E2=86=92_10.126.14-2?=
+Date: Sat, 13 Jul 2024 17:02:47 +0000
+Message-ID: <326865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326864#discussion_r1676859542
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326865
+X-GitHub-Login: bayazidbh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/php.section.md b/doc/languages-frameworks/php.section.md
-> @@ -283,7 +283,10 @@ in {
->    ];
->  
->    composerRepository = php.mkComposerRepository {
-> -    inherit (finalAttrs) src;
-> +    inherit (finalAttrs) pname version src;
-> +    composerNoDev = true;
-> +    composerNoPlugins = true;
-> +    composerNoScripts = true;
+- Package name: wavebox
+- Latest released version: 10.126.14-2
 
-They are not, 3eb168da9243989a63dfd4e2c17c52f8c133247b added assertions requiring them to be explicitly specified.
+- Current version on the unstable channel: 10.124.17-2
+- Current version on the stable/release channel: 10.124.17-2
+
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+tagging @r-ryantm  @cole-h @FliegendeWurst since David McKay's account doesn't seem to be active anymore (looking at the [commit history](https://github.com/NixOS/nixpkgs/commits/nixos-unstable/pkgs/applications/networking/instant-messengers/wavebox/default.nix)).
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/326865

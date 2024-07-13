@@ -1,47 +1,87 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] thunderbird-128: init at 128.0esr (+refactor)
-Date: Sat, 13 Jul 2024 17:45:49 +0000
-Message-ID: <326873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] thunderbird: refactor (prepare for version 128)
+Date: Sat, 13 Jul 2024 17:45:50 +0000
+Message-ID: <326873.patch.dd0e1ee3fd55@nixpkgs.nixlore.dev>
+In-Reply-To: <326873@nixpkgs.nixlore.dev>
+References: <326873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326873/commits/dd0e1ee3fd55f482ff6be034101723b8ed3bdd6c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://blog.thunderbird.net/2024/07/welcome-to-thunderbird-128-nebula/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] N/A? Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] N/A Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../mailreaders/thunderbird/packages.nix      | 27 ++++++++++++-------
+ .../mailreaders/thunderbird/update.nix        |  2 +-
+ 2 files changed, 18 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326873
-base-commit: d53c5937fcc4ace8b4ecedeb247041729638a08a
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+index 817860120b55..0aa62d088a7f 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+@@ -1,17 +1,15 @@
+ { stdenv, lib, buildMozillaMach, callPackage, fetchurl, fetchpatch, nixosTests, icu73, fetchpatch2, config }:
+ 
+-rec {
+-  thunderbird = thunderbird-115;
+-
+-  thunderbird-115 = (buildMozillaMach rec {
++let
++  common = { version, sha512, updateScript }: (buildMozillaMach rec {
+     pname = "thunderbird";
+-    version = "115.12.2";
++    inherit version updateScript;
+     application = "comm/mail";
+     applicationName = "Mozilla Thunderbird";
+     binaryName = pname;
+     src = fetchurl {
+       url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
+-      sha512 = "182f35e8e5ece98d18dfefe106c73bc97fbc619f59772d9b3455b7c8af412021ecc5eae97a12515224e91deb814abb7a6ef7f538c450e9e77fdfd84078678038";
++      inherit sha512;
+     };
+     extraPatches = [
+       # The file to be patched is different from firefox's `no-buildconfig-ffx90.patch`.
+@@ -30,10 +28,6 @@ rec {
+                                              # not in `badPlatforms` because cross-compilation on 64-bit machine might work.
+       license = licenses.mpl20;
+     };
+-    updateScript = callPackage ./update.nix {
+-      attrPath = "thunderbird-unwrapped";
+-      versionPrefix = "115";
+-    };
+   }).override {
+     geolocationSupport = false;
+     webrtcSupport = false;
+@@ -51,6 +45,19 @@ rec {
+       })];
+     });
+   };
++
++in rec {
++  thunderbird = thunderbird-115;
++
++  thunderbird-115 = common {
++    version = "115.12.2";
++    sha512 = "182f35e8e5ece98d18dfefe106c73bc97fbc619f59772d9b3455b7c8af412021ecc5eae97a12515224e91deb814abb7a6ef7f538c450e9e77fdfd84078678038";
++
++    updateScript = callPackage ./update.nix {
++      attrPath = "thunderbirdPackages.thunderbird-115";
++      versionPrefix = "115";
++    };
++  };
+ }
+  // lib.optionalAttrs config.allowAliases {
+   thunderbird-102 = throw "Thunderbird 102 support ended in September 2023";
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/update.nix b/pkgs/applications/networking/mailreaders/thunderbird/update.nix
+index d6f1a007faa4..c7f2e0511d24 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/update.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/update.nix
+@@ -3,5 +3,5 @@
+ }@args:
+ 
+ callPackage ../../browsers/firefox/update.nix ({
+-  baseUrl = "http://archive.mozilla.org/pub/thunderbird/releases/";
++  baseUrl = "https://archive.mozilla.org/pub/thunderbird/releases/";
+ } // (builtins.removeAttrs args ["callPackage"]))

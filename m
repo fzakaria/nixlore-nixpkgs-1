@@ -1,25 +1,41 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ukmm: 0.11.1 -> 0.12.1
-Date: Sat, 13 Jul 2024 18:50:10 +0000
-Message-ID: <325139.rc1676880467@nixpkgs.nixlore.dev>
-In-Reply-To: <325139.patch.f88960c7b6a1@nixpkgs.nixlore.dev>
-References: <325139@nixpkgs.nixlore.dev> <325139.patch.f88960c7b6a1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi: 3.99.0 -> 3.122.0
+Date: Sat, 13 Jul 2024 19:39:02 +0000
+Message-ID: <325527.c2227065866@nixpkgs.nixlore.dev>
+In-Reply-To: <325527@nixpkgs.nixlore.dev>
+References: <325527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325139#discussion_r1676880467
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325527#issuecomment-2227065866
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/games/ukmm/default.nix b/pkgs/tools/games/ukmm/default.nix
-> @@ -36,7 +37,12 @@ rustPlatform.buildRustPackage rec {
->    ];
->  
->    preFixup = ''
-> -    gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libglvnd ]})
-> +    gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : ${
+Result of `nixpkgs-review pr 325527` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-LD_LIBRARY_PATH leaks into child processes (ie firefox if you click on a link). this can have undesirable effects. Can you instead:
-- force-link the libs with NIX_LDFLAGS ?
-- add them to the rpath with patchelf ?
+  12 packages failed to build:
+
+- python312Packages.pulumi
+- python312Packages.pulumi-aws
+- python312Packages.pulumi-aws-native
+- python312Packages.pulumi-aws-native.dist
+- python312Packages.pulumi-aws.dist
+- python312Packages.pulumi-azure-native
+- python312Packages.pulumi-azure-native.dist
+- python312Packages.pulumi-command
+- python312Packages.pulumi-command.dist
+- python312Packages.pulumi-random
+- python312Packages.pulumi-random.dist
+- python312Packages.pulumi.dist
+
+  8 packages built:
+
+- pulumi
+- pulumiPackages.pulumi-language-go
+- pulumiPackages.pulumi-language-nodejs
+- pulumiPackages.pulumi-language-python
+- python311Packages.pulumi
+- python311Packages.pulumi-aws
+- python311Packages.pulumi-aws.dist
+- python311Packages.pulumi.dist

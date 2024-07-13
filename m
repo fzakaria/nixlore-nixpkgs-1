@@ -1,37 +1,36 @@
-From: "bayazidbh" <bayazidbh@users.noreply.github.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_wavebox_10.124.17-2_=E2=86=92_10.126.14-2?=
-Date: Sat, 13 Jul 2024 17:02:47 +0000
-Message-ID: <326865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] cc-wrapper: add support for `shadowstack` hardening flag
+Date: Sat, 13 Jul 2024 17:03:14 +0000
+Message-ID: <326819.c2226997453@nixpkgs.nixlore.dev>
+In-Reply-To: <326819@nixpkgs.nixlore.dev>
+References: <326819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326865
-X-GitHub-Login: bayazidbh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326819#issuecomment-2226997453
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: wavebox
-- Latest released version: 10.126.14-2
+Somehow the patch does not get applied:
+```
+nix-repl> pkgsExtraHardening.glibc.patches
+[
+  …/pkgs/development/libraries/glibc/2.39-master.patch
+  …/pkgs/development/libraries/glibc/nix-locale-archive.patch
+  …/pkgs/development/libraries/glibc/dont-use-system-ld-so-cache.patch
+  …/pkgs/development/libraries/glibc/dont-use-system-ld-so-preload.patch
+  …/pkgs/development/libraries/glibc/fix_path_attribute_in_getconf.patch
+  …/pkgs/development/libraries/glibc/fix-x64-abi.patch
+  …/pkgs/development/libraries/glibc/nix-nss-open-files.patch
+  …/pkgs/development/libraries/glibc/0001-Revert-Remove-all-usage-of-BASH-or-BASH-in-installed.patch
+  …/pkgs/development/libraries/glibc/reenable_DT_HASH.patch
+]
+```
 
-- Current version on the unstable channel: 10.124.17-2
-- Current version on the stable/release channel: 10.124.17-2
-
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-tagging @r-ryantm  @cole-h @FliegendeWurst since David McKay's account doesn't seem to be active anymore (looking at the [commit history](https://github.com/NixOS/nixpkgs/commits/nixos-unstable/pkgs/applications/networking/instant-messengers/wavebox/default.nix)).
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/326865
+But the correct flag is applied:
+```
+nix-repl> pkgsExtraHardening.glibc.override (old: builtins.trace old.enableCETRuntimeDefault old)
+trace: true
+«derivation /nix/store/y3d837gcqkqa685018y809wgxh832i3k-glibc-2.39-52.drv»
+```

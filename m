@@ -1,85 +1,91 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python311Packages.azure-search-documents: init at 11.4.0
-Date: Sat, 13 Jul 2024 01:21:13 +0000
-Message-ID: <326690.patch.9950cee4132e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python311Packages.datashaper: init at 0.0.49
+Date: Sat, 13 Jul 2024 01:21:14 +0000
+Message-ID: <326690.patch.a194071b8e7a@nixpkgs.nixlore.dev>
 In-Reply-To: <326690@nixpkgs.nixlore.dev>
 References: <326690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326690/commits/9950cee4132ef31c1f49351cd6b4e72d18ed0ec5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326690/commits/a194071b8e7a9a2dd77894e1a4a9b3043db73849
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../azure-search-documents/default.nix        | 46 +++++++++++++++++++
+ .../python-modules/datashaper/default.nix     | 52 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/azure-search-documents/default.nix
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/datashaper/default.nix
 
-diff --git a/pkgs/development/python-modules/azure-search-documents/default.nix b/pkgs/development/python-modules/azure-search-documents/default.nix
+diff --git a/pkgs/development/python-modules/datashaper/default.nix b/pkgs/development/python-modules/datashaper/default.nix
 new file mode 100644
-index 000000000000..63672e0c69e2
+index 000000000000..1da7346f2669
 --- /dev/null
-+++ b/pkgs/development/python-modules/azure-search-documents/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/datashaper/default.nix
+@@ -0,0 +1,52 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  azure-common,
-+  azure-core,
-+  isodate,
-+  pytestCheckHook,
++  fetchPypi,
++  pythonOlder,
++  pythonRelaxDepsHook,
++  poetry-core,
++  dacite,
++  diskcache,
++  jsonschema,
++  pandas,
++  pyarrow,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "azure-search-documents";
-+  version = "11.4.0";
++  pname = "datashaper";
++  version = "0.0.49";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "Azure";
-+    repo = "azure-sdk-for-python";
-+    rev = "azure-search-documents_${version}";
-+    hash = "sha256-0J9AXDH7TOkcKDwFbICiMatLAwiFq3Jtoji8fJSOg8k=";
++  disabled = pythonOlder "3.10";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-Bb+6WWRHSmK91SWew/oBc9AeNlIItqSv9OoOYwlqdTM=";
 +  };
 +
-+  sourceRoot = "${src.name}/sdk/search/azure-search-documents";
++  build-system = [ poetry-core ];
 +
-+  build-system = [ setuptools ];
++  nativeBuildInputs = [ pythonRelaxDepsHook ];
++
++  pythonRelaxDeps = [ "pyarrow" ];
 +
 +  dependencies = [
-+    azure-common
-+    azure-core
-+    isodate
++    dacite
++    diskcache
++    jsonschema
++    pandas
++    pyarrow
 +  ];
 +
-+  pythonImportsCheck = [ "azure.search.documents" ];
++  pythonImportsCheck = [ "datashaper" ];
 +
-+  # require devtools_testutils which is a internal package for azure-sdk
++  # pypi tarball has no tests
 +  doCheck = false;
 +
 +  meta = {
-+    description = "Microsoft Azure Cognitive Search Client Library for Python";
-+    homepage = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/search/azure-search-documents";
-+    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/${src.rev}/sdk/search/azure-search-documents/CHANGELOG.md";
++    description = "Collection of utilities for doing lightweight data wrangling";
++    homepage = "https://github.com/microsoft/datashaper/tree/main/python/datashaper";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ natsukium ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e3e6066cf77d..22a5e914921b 100644
+index 22a5e914921b..4bc81af04ad5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1302,6 +1302,8 @@ self: super: with self; {
+@@ -2841,6 +2841,8 @@ self: super: with self; {
  
-   azure-nspkg = callPackage ../development/python-modules/azure-nspkg { };
+   datashape = callPackage ../development/python-modules/datashape { };
  
-+  azure-search-documents = callPackage ../development/python-modules/azure-search-documents { };
++  datashaper = callPackage ../development/python-modules/datashaper { };
 +
-   azure-servicebus = callPackage ../development/python-modules/azure-servicebus { };
+   datatable = callPackage ../development/python-modules/datatable { };
  
-   azure-servicefabric = callPackage ../development/python-modules/azure-servicefabric { };
+   datauri = callPackage ../development/python-modules/datauri { };

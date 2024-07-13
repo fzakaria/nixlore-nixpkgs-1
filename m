@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VS Code show blank transparent dialog (Wayland) & show wrong color (X11)
-Date: Sat, 13 Jul 2024 10:07:29 +0000
-Message-ID: <326510.c2226844601@nixpkgs.nixlore.dev>
-In-Reply-To: <326510@nixpkgs.nixlore.dev>
-References: <326510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] nixVersions.nix_2_18: 2.18.4 -> 2.18.5
+Date: Sat, 13 Jul 2024 10:09:33 +0000
+Message-ID: <326302.c2226845257@nixpkgs.nixlore.dev>
+In-Reply-To: <326302@nixpkgs.nixlore.dev>
+References: <326302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326510#issuecomment-2226844601
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326302#issuecomment-2226845257
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @jtojnar
+Could we get a merge here? :)

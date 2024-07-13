@@ -1,17 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixfmt-rfc-style: unstable-2024-07-03 -> unstable-2024-07-12
-Date: Sat, 13 Jul 2024 11:18:23 +0000
-Message-ID: <326622.r2176235697@nixpkgs.nixlore.dev>
-In-Reply-To: <326622@nixpkgs.nixlore.dev>
-References: <326622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] KDE Frameworks 6.4
+Date: Sat, 13 Jul 2024 11:25:23 +0000
+Message-ID: <326789.merged.1720869923@nixpkgs.nixlore.dev>
+In-Reply-To: <326789@nixpkgs.nixlore.dev>
+References: <326789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326622#pullrequestreview-2176235697
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326789
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+Merged into master as bcbd04fddd93e96d8120dcadb3f408202c5be0b7.

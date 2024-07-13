@@ -1,29 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oqs-provider: init at 0.6.1
-Date: Sat, 13 Jul 2024 08:17:02 +0000
-Message-ID: <326373.rc1676784055@nixpkgs.nixlore.dev>
-In-Reply-To: <326373.patch.c6c5e5cd67bf@nixpkgs.nixlore.dev>
-References: <326373@nixpkgs.nixlore.dev> <326373.patch.c6c5e5cd67bf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant: support ista_ecotrend component
+Date: Sat, 13 Jul 2024 08:17:58 +0000
+Message-ID: <326492.rc1676784221@nixpkgs.nixlore.dev>
+In-Reply-To: <326492.r2176190880@nixpkgs.nixlore.dev>
+References: <326492@nixpkgs.nixlore.dev> <326492.r2176190880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326373#discussion_r1676784055
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326492#discussion_r1676784221
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/oq/oqs-provider/package.nix b/pkgs/by-name/oq/oqs-provider/package.nix
-> @@ -0,0 +1,61 @@
+> diff --git a/pkgs/development/python-modules/pytest-dataset/default.nix b/pkgs/development/python-modules/pytest-dataset/default.nix
+> @@ -0,0 +1,44 @@
 > [...]
-> +    for dir in "$out" "${openssl.out}"; do
-> +      mkdir -p .install/"$(dirname -- "$dir")"
-> +      ln -s "$out" ".install/$dir"
-> +    done
-> +    export DESTDIR="$(realpath .install)"
-> +  '';
+> +}:
 > +
-> +  enableParallelBuilding = true;
+> +buildPythonPackage rec {
+> +  pname = "pytest-dataset";
+> +  version = "0.3.2";
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
 
-```suggestion
-```
-It's enabled by default for cmake.
+If you want you can ask upstream to tag their releases.

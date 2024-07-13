@@ -1,25 +1,15 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.expiringdict: Python 3.12 compatibility
-Date: Sat, 13 Jul 2024 05:58:54 +0000
-Message-ID: <326665.rc1676766642@nixpkgs.nixlore.dev>
-In-Reply-To: <326665.patch.ead5eba6b371@nixpkgs.nixlore.dev>
-References: <326665@nixpkgs.nixlore.dev> <326665.patch.ead5eba6b371@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jul 2024 05:59:23 +0000
+Message-ID: <326665.r2176176154@nixpkgs.nixlore.dev>
+In-Reply-To: <326665@nixpkgs.nixlore.dev>
+References: <326665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326665#discussion_r1676766642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326665#pullrequestreview-2176176154
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/expiringdict/default.nix b/pkgs/development/python-modules/expiringdict/default.nix
-> @@ -23,20 +22,26 @@ buildPythonPackage rec {
->      hash = "sha256-vRhJSHIqc51I+s/wndtfANM44CKW3QS1iajqyoSBf0I=";
->    };
->  
-> +  patches = [
-> +    # apply mailgun/expiringdict#49 to address NixOS/nixpkgs#326513
-> +    (fetchpatch {
-> +      url = "https://github.com/mailgun/expiringdict/commits/1c0f82232d20f8b3b31c9269a4d0e9510c1721a6.patch";
-
-Should be `/commit/`, this doesn’t work. Could you use `fetchpatch2` too?
+Changes requested.

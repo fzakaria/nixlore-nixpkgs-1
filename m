@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] diesel-cli: adopt; modernize
-Date: Fri, 12 Jul 2024 20:57:45 +0000
-Message-ID: <319288.merged.1720817865@nixpkgs.nixlore.dev>
-In-Reply-To: <319288@nixpkgs.nixlore.dev>
-References: <319288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wine64Packages.{stable,unstable,staging}: support GPTK on Darwin
+Date: Sat, 13 Jul 2024 01:16:46 +0000
+Message-ID: <319212.c2226662043@nixpkgs.nixlore.dev>
+In-Reply-To: <319212@nixpkgs.nixlore.dev>
+References: <319212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319288
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319212#issuecomment-2226662043
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f3fd5e599f3f915f82cf4652928e6fdd46112a7.
+I updated the patch for Wine 9.12. They changed some of the internal APIs again.

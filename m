@@ -1,15 +1,15 @@
-From: "AlephNought0" <AlephNought0@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gamescope 3.14.23 broken
-Date: Sat, 13 Jul 2024 13:40:25 +0000
-Message-ID: <326591.c2226906468@nixpkgs.nixlore.dev>
-In-Reply-To: <326591@nixpkgs.nixlore.dev>
-References: <326591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml-ng.ocamlPackages{_5_1,}.merlin: fix vim python-3.12 warnings
+Date: Sat, 13 Jul 2024 13:44:57 +0000
+Message-ID: <326717.merged.1720878297@nixpkgs.nixlore.dev>
+In-Reply-To: <326717@nixpkgs.nixlore.dev>
+References: <326717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326591#issuecomment-2226906468
-X-GitHub-Login: AlephNought0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326717
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that adding the package through the gamescope module makes gamescope not work. Adding it through other means such as ``environment.systemPackages`` does work.
+Merged into master as 9ecab00bf4b35e98403824ce542524e64f15de0b.

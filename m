@@ -1,49 +1,200 @@
-From: "abysssol" <abysssol@users.noreply.github.com>
+From: "abysssol" <abysssol@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/ollama: split cuda and rocm from service test
-Date: Sat, 13 Jul 2024 21:50:00 +0000
-Message-ID: <326939@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/ollama: split cuda and rocm from service test
+Date: Sat, 13 Jul 2024 21:50:01 +0000
+Message-ID: <326939.patch.aa8e02582ddd@nixpkgs.nixlore.dev>
+In-Reply-To: <326939@nixpkgs.nixlore.dev>
+References: <326939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326939/commits/aa8e02582dddb739a02b15175d14f42e13a08335
 X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Cuda and rocm are platform specific, only working on linux. Also, ofborg won't run any of the service test at all because cuda is unfreely licensed. So, the rocm and cuda nodes have been moved into separate tests.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Cuda and rocm are platform specific, only working on linux.
+Also, ofborg won't run any of the service test at all because
+cuda is unfreely licensed.
 ---
+ nixos/tests/all-tests.nix          |  4 +-
+ nixos/tests/ollama-cuda.nix        | 17 +++++++
+ nixos/tests/ollama-rocm.nix        | 17 +++++++
+ nixos/tests/ollama.nix             | 79 ++++++++++++++----------------
+ pkgs/by-name/ol/ollama/package.nix |  2 +
+ 5 files changed, 77 insertions(+), 42 deletions(-)
+ create mode 100644 nixos/tests/ollama-cuda.nix
+ create mode 100644 nixos/tests/ollama-rocm.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326939
-base-commit: 30bdff1c6b99aa7a5daadd7745f9011120b4b475
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index b9a6311eaf35..186071d4d68f 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -685,7 +685,9 @@ in {
+   ocis = handleTest ./ocis.nix {};
+   oddjobd = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./oddjobd.nix {};
+   oh-my-zsh = handleTest ./oh-my-zsh.nix {};
+-  ollama = handleTest ./ollama.nix {};
++  ollama = runTest ./ollama.nix;
++  ollama-cuda = runTestOn ["x86_64-linux" "aarch64-linux"] ./ollama-cuda.nix;
++  ollama-rocm = runTestOn ["x86_64-linux" "aarch64-linux"] ./ollama-rocm.nix;
+   ombi = handleTest ./ombi.nix {};
+   openarena = handleTest ./openarena.nix {};
+   openldap = handleTest ./openldap.nix {};
+diff --git a/nixos/tests/ollama-cuda.nix b/nixos/tests/ollama-cuda.nix
+new file mode 100644
+index 000000000000..bbab7e24d35c
+--- /dev/null
++++ b/nixos/tests/ollama-cuda.nix
+@@ -0,0 +1,17 @@
++{ lib, ... }:
++{
++  name = "ollama-cuda";
++  meta.maintainers = with lib.maintainers; [ abysssol ];
++
++  nodes.cuda =
++    { ... }:
++    {
++      services.ollama.enable = true;
++      services.ollama.acceleration = "cuda";
++    };
++
++  testScript = ''
++    cuda.wait_for_unit("multi-user.target")
++    cuda.wait_for_open_port(11434)
++  '';
++}
+diff --git a/nixos/tests/ollama-rocm.nix b/nixos/tests/ollama-rocm.nix
+new file mode 100644
+index 000000000000..81915630d950
+--- /dev/null
++++ b/nixos/tests/ollama-rocm.nix
+@@ -0,0 +1,17 @@
++{ lib, ... }:
++{
++  name = "ollama-rocm";
++  meta.maintainers = with lib.maintainers; [ abysssol ];
++
++  nodes.rocm =
++    { ... }:
++    {
++      services.ollama.enable = true;
++      services.ollama.acceleration = "rocm";
++    };
++
++  testScript = ''
++    rocm.wait_for_unit("multi-user.target")
++    rocm.wait_for_open_port(11434)
++  '';
++}
+diff --git a/nixos/tests/ollama.nix b/nixos/tests/ollama.nix
+index 30e475553eb1..34347716af72 100644
+--- a/nixos/tests/ollama.nix
++++ b/nixos/tests/ollama.nix
+@@ -1,56 +1,53 @@
+-import ./make-test-python.nix ({ pkgs, lib, ... }:
++{ lib, ... }:
+ let
+   mainPort = 11434;
+   altPort = 11435;
+-
+-  curlRequest = port: request:
+-    "curl http://127.0.0.1:${toString port}/api/generate -d '${builtins.toJSON request}'";
+-
+-  prompt = {
+-    model = "tinydolphin";
+-    prompt = "lorem ipsum";
+-    options = {
+-      seed = 69;
+-      temperature = 0;
+-    };
+-  };
+ in
+ {
+   name = "ollama";
+-  meta = with lib.maintainers; {
+-    maintainers = [ abysssol ];
+-  };
++  meta.maintainers = with lib.maintainers; [ abysssol ];
+ 
+   nodes = {
+-    cpu = { ... }: {
+-      services.ollama.enable = true;
+-    };
+-
+-    rocm = { ... }: {
+-      services.ollama.enable = true;
+-      services.ollama.acceleration = "rocm";
+-    };
+-
+-    cuda = { ... }: {
+-      services.ollama.enable = true;
+-      services.ollama.acceleration = "cuda";
+-    };
+-
+-    altAddress = { ... }: {
+-      services.ollama.enable = true;
+-      services.ollama.port = altPort;
+-    };
++    cpu =
++      { ... }:
++      {
++        services.ollama.enable = true;
++      };
++
++    altAddress =
++      { ... }:
++      {
++        services.ollama.enable = true;
++        services.ollama.port = altPort;
++      };
+   };
+ 
+   testScript = ''
+-    vms = [ cpu, rocm, cuda, altAddress ];
++    import json
+ 
+-    start_all()
+-    for vm in vms:
+-        vm.wait_for_unit("multi-user.target")
++    def curl_request_ollama(prompt, port):
++      json_prompt = json.dumps(prompt)
++      return f"""curl http://127.0.0.1:{port}/api/generate -d '{json_prompt}'"""
++
++    prompt = {
++      "model": "tinydolphin",
++      "prompt": "lorem ipsum",
++      "options": {
++        "seed": 69,
++        "temperature": 0,
++      },
++    }
+ 
+-    stdout = cpu.succeed("""${curlRequest mainPort prompt}""", timeout=100)
+ 
+-    stdout = altAddress.succeed("""${curlRequest altPort prompt}""", timeout=100)
++    vms = [
++      (cpu, ${toString mainPort}),
++      (altAddress, ${toString altPort}),
++    ]
++
++    start_all()
++    for (vm, port) in vms:
++      vm.wait_for_unit("multi-user.target")
++      vm.wait_for_open_port(port)
++      stdout = vm.succeed(curl_request_ollama(prompt, port), timeout = 100)
+   '';
+-})
++}
+diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+index e726239a2386..4ac08628c168 100644
+--- a/pkgs/by-name/ol/ollama/package.nix
++++ b/pkgs/by-name/ol/ollama/package.nix
+@@ -212,6 +212,8 @@ goBuild ((lib.optionalAttrs enableRocm {
+     };
+   } // lib.optionalAttrs stdenv.isLinux {
+     inherit ollama-rocm ollama-cuda;
++    service-cuda = nixosTests.ollama-cuda;
++    service-rocm = nixosTests.ollama-rocm;
+   };
+ 
+   meta = {

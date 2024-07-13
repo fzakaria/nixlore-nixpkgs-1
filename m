@@ -1,13 +1,13 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "redyf" <redyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tmuxPlugins.power-theme: unstable-2020-11-18 -> unstable-2024-05-12
-Date: Fri, 12 Jul 2024 23:56:43 +0000
-Message-ID: <311179.rc1676565947@nixpkgs.nixlore.dev>
-In-Reply-To: <311179.patch.6d5dbe79a452@nixpkgs.nixlore.dev>
-References: <311179@nixpkgs.nixlore.dev> <311179.patch.6d5dbe79a452@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jul 2024 00:35:33 +0000
+Message-ID: <311179.rc1676581964@nixpkgs.nixlore.dev>
+In-Reply-To: <311179.rc1676565947@nixpkgs.nixlore.dev>
+References: <311179@nixpkgs.nixlore.dev> <311179.rc1676565947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311179#discussion_r1676565947
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311179#discussion_r1676581964
+X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      license = licenses.mit;
 > +      mainProgram = "tmux-power";
 
-There's an executable?
+There isn't, just fixed it :+1:

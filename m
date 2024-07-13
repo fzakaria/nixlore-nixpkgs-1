@@ -1,15 +1,21 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/alsa: kill sound.enable and friends with fire
-Date: Sat, 13 Jul 2024 11:04:22 +0000
-Message-ID: <326262.merged.1720868662@nixpkgs.nixlore.dev>
-In-Reply-To: <326262@nixpkgs.nixlore.dev>
-References: <326262@nixpkgs.nixlore.dev>
+Subject: Re: VS Code show blank transparent dialog (Wayland) & show wrong color (X11)
+Date: Sat, 13 Jul 2024 11:09:12 +0000
+Message-ID: <326510.c2226858008@nixpkgs.nixlore.dev>
+In-Reply-To: <326510@nixpkgs.nixlore.dev>
+References: <326510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326262
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326510#issuecomment-2226858008
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01fe231d85398d232af37c6fe885f4e9282899eb.
+I would try in clean session with themes and Shell extensions disabled.
+
+Also try running it in console and see if there is any output. And if there is anything in system journal.
+
+> I install it from VS Code directly without write it with Nix configs.
+
+What do you mean directly?

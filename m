@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aloop" <aloop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intel-compute-runtime: 24.22.29735.20 -> 24.22.29735.21
-Date: Sat, 13 Jul 2024 11:06:26 +0000
-Message-ID: <326792.patch.c72577c69467@nixpkgs.nixlore.dev>
-In-Reply-To: <326792@nixpkgs.nixlore.dev>
-References: <326792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.network: ipv6 type, mkNetworkingOption and lib documentation
+Date: Sat, 13 Jul 2024 11:06:34 +0000
+Message-ID: <326765.c2226857465@nixpkgs.nixlore.dev>
+In-Reply-To: <326765@nixpkgs.nixlore.dev>
+References: <326765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326792/commits/c72577c694675db082776fa29bc654184bfe947a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326765#issuecomment-2226857465
+X-GitHub-Login: aloop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/intel-compute-runtime/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/intel-compute-runtime/default.nix b/pkgs/os-specific/linux/intel-compute-runtime/default.nix
-index 331e69c84bd0..8387963bb0d2 100644
---- a/pkgs/os-specific/linux/intel-compute-runtime/default.nix
-+++ b/pkgs/os-specific/linux/intel-compute-runtime/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "intel-compute-runtime";
--  version = "24.22.29735.20";
-+  version = "24.22.29735.21";
- 
-   src = fetchFromGitHub {
-     owner = "intel";
-     repo = "compute-runtime";
-     rev = version;
--    hash = "sha256-M+buuVTd0w1Js6eDKln+LFhQgeNU4KCbN6vK8PyUdG8=";
-+    hash = "sha256-hyHsp3UYEKwQH2GmT9ETFIjlQkLtMj7Jo4fA3BFX8EY=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config ];
+I wonder about the ergonomics of this from a user perspective? Conforming to this type may be a little unintuitive, I think most users would expect a module option with an ip address type to take a string and verify that it’s a valid IP address, but if I’m reading the code correctly this requires parsing the string with fromString (which the user would have to know exists) first? Am I misunderstanding the intended use-case?

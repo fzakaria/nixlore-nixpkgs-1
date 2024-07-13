@@ -1,15 +1,27 @@
-From: "Rixxc" <Rixxc@users.noreply.github.com>
+From: "oynqr" <oynqr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oqs-provider: init at 0.6.1
-Date: Sat, 13 Jul 2024 08:25:32 +0000
-Message-ID: <326373.c2226820353@nixpkgs.nixlore.dev>
-In-Reply-To: <326373@nixpkgs.nixlore.dev>
-References: <326373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant: support ista_ecotrend component
+Date: Sat, 13 Jul 2024 08:50:20 +0000
+Message-ID: <326492.rc1676788812@nixpkgs.nixlore.dev>
+In-Reply-To: <326492.rc1676784221@nixpkgs.nixlore.dev>
+References: <326492@nixpkgs.nixlore.dev> <326492.rc1676784221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326373#issuecomment-2226820353
-X-GitHub-Login: Rixxc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326492#discussion_r1676788812
+X-GitHub-Login: oynqr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, Thanks for the feedback. I've implemented your requests. Please let me know if there is anything else that needs to be changed.
+> diff --git a/pkgs/development/python-modules/pytest-dataset/default.nix b/pkgs/development/python-modules/pytest-dataset/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "pytest-dataset";
+> +  version = "0.3.2";
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
+
+Currently looking into how hard it would be to get `pyecotrend-ista` to use `pytest-datadir` instead of  `pytest-dataset`.

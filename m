@@ -1,33 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tokyonight-gtk-theme: 0-unstable-2024-06-27 -> 0-unstable-2024-07-22
-Date: Sat, 13 Jul 2024 10:03:22 +0000
-Message-ID: <326675.rc1676800124@nixpkgs.nixlore.dev>
-In-Reply-To: <326675.patch.e2bc2e525685@nixpkgs.nixlore.dev>
-References: <326675@nixpkgs.nixlore.dev> <326675.patch.e2bc2e525685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-macos: init at 10.15.2-265540
+Date: Sat, 13 Jul 2024 10:03:23 +0000
+Message-ID: <326770.rc1676800126@nixpkgs.nixlore.dev>
+In-Reply-To: <326770.patch.5eefb9fb9ae5@nixpkgs.nixlore.dev>
+References: <326770@nixpkgs.nixlore.dev> <326770.patch.5eefb9fb9ae5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326675#discussion_r1676800124
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326770#discussion_r1676800126
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/to/tokyonight-gtk-theme/package.nix b/pkgs/by-name/to/tokyonight-gtk-theme/package.nix
-> @@ -45,7 +81,15 @@ stdenvNoCC.mkDerivation {
+> diff --git a/pkgs/by-name/te/telegram-macos/package.nix b/pkgs/by-name/te/telegram-macos/package.nix
+> @@ -0,0 +1,42 @@
 > [...]
-> +    ./install.sh -n Tokyonight \
-> +    ${lib.optionalString (colorVariants != []) "-c " + toString colorVariants} \
-> +    ${lib.optionalString (sizeVariants != []) "-s " + toString sizeVariants} \
-> +    ${lib.optionalString (themeVariants != []) "-t " + toString themeVariants} \
-> +    ${lib.optionalString (tweakVersions != []) "--tweaks " + toString tweakVersions} \
-> +    -d "$out/share/themes"
-> +    cd ../icons
-> +    ${lib.optionalString (iconVariants != []) "mkdir -p $out/share/icons"}
+> +  src = fetchurl {
+> +    url = "https://osx.telegram.org/updates/Telegram-${versionFirst}.${versionSecond}.app.zip";
+> +    hash = "sha256-ne087xxFihsv+3UMFFk3zGzaweRG9o8mVwXkMIwH/9Y=";
+> +  };
+> +
+> +  sourceRoot = ".";
+> +
+> +  nativeBuildInputs = [ unzip ];
 
-```suggestion
-    ${lib.optionalString (iconVariants != []) ''
-      mkdir -p $out/share/icons
-      cp -a " + toString (map (v: "Tokyonight-${v}" iconVariants)) + " $out/share/icons/
-    ''}
-```
-Only one ``optionalString`` call for both lines.
+Is this necessary?  `fetchzip` seems like the more straightforward option and then we can disable the buildPhase altogether.

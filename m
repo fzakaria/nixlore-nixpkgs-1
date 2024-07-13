@@ -1,16 +1,15 @@
-From: "kai-tub" <kai-tub@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich-go: 0.18.2 -> 0.19.1
-Date: Sat, 13 Jul 2024 16:11:22 +0000
-Message-ID: <325444.c2226976493@nixpkgs.nixlore.dev>
-In-Reply-To: <325444@nixpkgs.nixlore.dev>
-References: <325444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ukmm: 0.11.1 -> 0.12.1
+Date: Sat, 13 Jul 2024 16:11:51 +0000
+Message-ID: <325139.c2226976613@nixpkgs.nixlore.dev>
+In-Reply-To: <325139@nixpkgs.nixlore.dev>
+References: <325139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325444#issuecomment-2226976493
-X-GitHub-Login: kai-tub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325139#issuecomment-2226976613
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, also just saw that.
-But it is a bit weird. Here it sounds like it should work: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-merge-pull-requests
+Sorry the first force push was from the wrong base commit and left off the update commit - it should be good now though!

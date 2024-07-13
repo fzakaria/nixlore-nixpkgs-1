@@ -1,23 +1,22 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudcompare: fix source hash
-Date: Sat, 13 Jul 2024 13:16:18 +0000
-Message-ID: <326801.rc1676824311@nixpkgs.nixlore.dev>
-In-Reply-To: <326801.rc1676821802@nixpkgs.nixlore.dev>
-References: <326801@nixpkgs.nixlore.dev> <326801.rc1676821802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-macos: init at 10.15.2-265540
+Date: Sat, 13 Jul 2024 13:23:56 +0000
+Message-ID: <326770.c2226902374@nixpkgs.nixlore.dev>
+In-Reply-To: <326770@nixpkgs.nixlore.dev>
+References: <326770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326801#discussion_r1676824311
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326770#issuecomment-2226902374
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/cloudcompare/default.nix b/pkgs/applications/graphics/cloudcompare/default.nix
-> @@ -31,7 +31,7 @@ mkDerivation rec {
->      owner = "CloudCompare";
->      repo = "CloudCompare";
->      rev = "v${version}";
-> -    hash = "sha256-KVbFGim2Nqhs5PAQiBNTmJStmnEINTeopiqqEBBniHc=";
-> +    hash = "sha256-a/0lf3Mt5ZpLFRM8jAoqZer8pY1ROgPRY4dPt34Bk3E=";
+Implemented the first batch of fixes:
+- Review comments
+- Disable automatic auto-update via Info.plist patching
 
-I just tried once again and got `sha256-a/0lf3Mt5ZpLFRM8jAoqZer8pY1ROgPRY4dPt34Bk3E=` .
+Next steps:
+- Add a `passthru.updateScript` that updates the derivation using the Sparkle `versions.xml` file
+
+https://osx.telegram.org/updates/versions.xml

@@ -1,71 +1,60 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "TheRedstoneDEV-DE" <TheRedstoneDEV-DE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gnome-shell trying to execute /bin/bash in loop
-Date: Sat, 13 Jul 2024 18:56:07 +0000
-Message-ID: <326886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] drumkv1: 0.9.23 -> 1.0.0 (+fix LV2 Qt UI issues)
+Date: Sat, 13 Jul 2024 18:58:15 +0000
+Message-ID: <326887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326886
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326887
+X-GitHub-Login: TheRedstoneDEV-DE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Not sure why, but my user logs are full of this message:
-```
-jul 13 19:49:14 yajothink .gnome-shell-wr[2976]: Falló al ejecutar el proceso hijo «/bin/bash» (No such file or directory)
-jul 13 19:49:19 yajothink .gnome-shell-wr[2976]: Falló al ejecutar el proceso hijo «/bin/bash» (No such file or directory)
-jul 13 19:49:24 yajothink .gnome-shell-wr[2976]: Falló al ejecutar el proceso hijo «/bin/bash» (No such file or directory)
-jul 13 19:49:29 yajothink .gnome-shell-wr[2976]: Falló al ejecutar el proceso hijo «/bin/bash» (No such file or directory)
-jul 13 19:49:34 yajothink .gnome-shell-wr[2976]: Falló al ejecutar el proceso hijo «/bin/bash» (No such file or directory)
-jul 13 19:49:39 yajothink .gnome-shell-wr[2976]: Falló al ejecutar el proceso hijo «/bin/bash» (No such file or directory)
-jul 13 19:49:44 yajothink .gnome-shell-wr[2976]: Falló al ejecutar el proceso hijo «/bin/bash» (No such file or directory)
-jul 13 19:49:49 yajothink .gnome-shell-wr[2976]: Falló al ejecutar el proceso hijo «/bin/bash» (No such file or directory)
-jul 13 19:49:54 yajothink .gnome-shell-wr[2976]: Falló al ejecutar el proceso hijo «/bin/bash» (No such file or directory)
-jul 13 19:49:59 yajothink .gnome-shell-wr[2976]: Falló al ejecutar el proceso hijo «/bin/bash» (No such file or directory)
-jul 13 19:50:04 yajothink .gnome-shell-wr[2976]: Falló al ejecutar el proceso hijo «/bin/bash» (No such file or directory)
-jul 13 19:50:09 yajothink .gnome-shell-wr[2976]: Falló al ejecutar el proceso hijo «/bin/bash» (No such file or directory)
-jul 13 19:50:14 yajothink .gnome-shell-wr[2976]: Falló al ejecutar el proceso hijo «/bin/bash» (No such file or directory)
-jul 13 19:50:19 yajothink .gnome-shell-wr[2976]: Falló al ejecutar el proceso hijo «/bin/bash» (No such file or directory)
-jul 13 19:50:24 yajothink .gnome-shell-wr[2976]: Falló al ejecutar el proceso hijo «/bin/bash» (No such file or directory)
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Login on gnome
+## Description of changes
+Updated the drumkv1 drum sampler from version 0.9.23 to 1.0.0 (changelog: https://drumkv1.sourceforge.io/drumkv1-downloads.html, couldn't find any better one) and added xorg.libX11 to the dependencies.
+As this is my first pull-request I hope I didn't do anything completely wrong, met all guidelines and don't cause a huge waste of time.
 
-### Expected behavior
-It shouldn't try to execute an unexisting binary.
+## Things done
+- changed version to 1.0.0 and added corresponding checksum
+- added xorg.libX11to dependencies (it is used to enable LV2 X11 UI support)
+- updated nix file in general (was not able to be built before)
+- added wrapQtAppsHook
+- update to Qt6 dependency
+- added a cmake flag to disable the  experimental feature "LV2 port change request"
+- added workaround to get it to package correctly
+- (Wayland support remains disabled, because it is experimental)
+#### After I found out that the original maintainer was gone:
+- add myself to maintainer-list.nix
+- add myself as maintainer of this package
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Additional context
-The system + home manager flake is: `gitlab:yajoman/minfra/3b174a61a0d7a8a1a5d904a21ef21e3295815c09#yajothink`
-
-### Notify maintainers
-
-@bobby285271
-@dasj19
-@jtojnar
-@hedning
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.37, NixOS, 24.05 (Uakari), 24.05.20240707.1948467`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.4`
- - nixpkgs: `/nix/store/2nnisw4pxbifisbkg58hrnis9ycs5ah1-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/326886
+GitHub: https://github.com/NixOS/nixpkgs/pull/326887
+base-commit: 856e0b5be9d823560719b16102cb94f67b6a3dcd

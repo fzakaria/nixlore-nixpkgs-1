@@ -1,76 +1,91 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python312Packages.pyaml-env: init at 1.2.1
-Date: Sat, 13 Jul 2024 01:21:15 +0000
-Message-ID: <326690.patch.362ec3fa31ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python312Packages.swifter: init at 1.4.0
+Date: Sat, 13 Jul 2024 01:21:16 +0000
+Message-ID: <326690.patch.f72bebe4afee@nixpkgs.nixlore.dev>
 In-Reply-To: <326690@nixpkgs.nixlore.dev>
 References: <326690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326690/commits/362ec3fa31ec5803af6eba104b34bcc9d2375d2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326690/commits/f72bebe4afeea484c54f267876d10b64479680c9
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyaml-env/default.nix      | 37 +++++++++++++++++++
+ .../python-modules/swifter/default.nix        | 52 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyaml-env/default.nix
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/swifter/default.nix
 
-diff --git a/pkgs/development/python-modules/pyaml-env/default.nix b/pkgs/development/python-modules/pyaml-env/default.nix
+diff --git a/pkgs/development/python-modules/swifter/default.nix b/pkgs/development/python-modules/swifter/default.nix
 new file mode 100644
-index 000000000000..dfbeb55112cd
+index 000000000000..53c5ea5c508a
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyaml-env/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/swifter/default.nix
+@@ -0,0 +1,52 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  pyyaml,
-+  pytestCheckHook,
++  dask,
++  pandas,
++  psutil,
++  tqdm,
++  ipywidgets,
++  ray,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyaml-env";
-+  version = "1.2.1";
++  pname = "swifter";
++  version = "1.4.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "mkaranasou";
-+    repo = "pyaml_env";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-xSu+dksSVugShJwOqedXBrXIKaH0G5JAsynauOuP3OA=";
++    owner = "jmcarpenter2";
++    repo = "swifter";
++    rev = "refs/tags/${version}";
++    hash = "sha256-lgdf8E9GGjeLY4ERzxqtjQuYVtdtIZt2HFLSiNBbtX4=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  dependencies = [ pyyaml ];
++  dependencies = [
++    pandas
++    psutil
++    dask
++    tqdm
++  ] ++ dask.optional-dependencies.dataframe;
 +
-+  pythonImportsCheck = [ "pyaml_env" ];
++  optional-dependencies = {
++    groupby = [ ray ];
++    notebook = [ ipywidgets ];
++  };
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  pythonImportsCheck = [ "swifter" ];
++
++  # tests may hang due to ignoring cpu core limit
++  # https://github.com/jmcarpenter2/swifter/issues/221
++  doCheck = false;
 +
 +  meta = {
-+    description = "Parse YAML configuration with environment variables in Python";
-+    homepage = "https://github.com/mkaranasou/pyaml_env";
-+    changelog = "https://github.com/mkaranasou/pyaml_env/releases/tag/v${version}";
++    description = "Package which efficiently applies any function to a pandas dataframe or series in the fastest available manner";
++    homepage = "https://github.com/jmcarpenter2/swifter";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ natsukium ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4bc81af04ad5..ab43ac754e67 100644
+index ab43ac754e67..828ccc82ecb3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10825,6 +10825,8 @@ self: super: with self; {
+@@ -14961,6 +14961,8 @@ self: super: with self; {
  
-   pyaml = callPackage ../development/python-modules/pyaml { };
+   swift = callPackage ../development/python-modules/swift { };
  
-+  pyaml-env = callPackage ../development/python-modules/pyaml-env { };
++  swifter = callPackage ../development/python-modules/swifter { };
 +
-   pyannotate = callPackage ../development/python-modules/pyannotate { };
+   swisshydrodata = callPackage ../development/python-modules/swisshydrodata { };
  
-   pyannote-audio = callPackage ../development/python-modules/pyannote-audio { };
+   swspotify = callPackage ../development/python-modules/swspotify { };

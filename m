@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nest-cli: 10.4.0 -> 10.4.2
-Date: Sat, 13 Jul 2024 15:42:22 +0000
-Message-ID: <326850.patch.1f49800c21d2@nixpkgs.nixlore.dev>
-In-Reply-To: <326850@nixpkgs.nixlore.dev>
-References: <326850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbmate: 2.18.0 -> 2.19.0
+Date: Sat, 13 Jul 2024 15:43:18 +0000
+Message-ID: <326782.r2176354810@nixpkgs.nixlore.dev>
+In-Reply-To: <326782@nixpkgs.nixlore.dev>
+References: <326782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326850/commits/1f49800c21d2c4de6807456d5abfd5391db5c89c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326782#pullrequestreview-2176354810
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/nest-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/nest-cli/default.nix b/pkgs/development/tools/nest-cli/default.nix
-index b45fe3cfb20a..656a24530265 100644
---- a/pkgs/development/tools/nest-cli/default.nix
-+++ b/pkgs/development/tools/nest-cli/default.nix
-@@ -8,16 +8,16 @@
- 
- buildNpmPackage rec {
-   pname = "nest-cli";
--  version = "10.4.0";
-+  version = "10.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "nestjs";
-     repo = pname;
-     rev = version;
--    hash = "sha256-0zml5gaDL7szlDob7xQOxWcSr1gwp05nhBZHlR2kM70=";
-+    hash = "sha256-Xy4KhgDGEJGIAv7eC15nIU9ozhWUh2x8D8FnOf5jRDs=";
-   };
- 
--  npmDepsHash = "sha256-9Eze3z2eBpE8CtKkqMXrWPyLnpSZEVZN6UmdHhOkO28=";
-+  npmDepsHash = "sha256-dCfoX1WOhPFIXrhoErx4CJVicB11Gz378POagS5B8bE=";
- 
-   env = {
-     npm_config_build_from_source = true;
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

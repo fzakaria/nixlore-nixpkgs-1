@@ -1,15 +1,17 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: reportbug
-Date: Sat, 13 Jul 2024 18:24:14 +0000
-Message-ID: <324605.c2227039281@nixpkgs.nixlore.dev>
-In-Reply-To: <324605@nixpkgs.nixlore.dev>
-References: <324605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] username-anarchy: init at 0.5
+Date: Sat, 13 Jul 2024 18:30:02 +0000
+Message-ID: <324793.c2227040549@nixpkgs.nixlore.dev>
+In-Reply-To: <324793@nixpkgs.nixlore.dev>
+References: <324793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324605#issuecomment-2227039281
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324793#issuecomment-2227040549
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gentle ping @ByteSudoer
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4248

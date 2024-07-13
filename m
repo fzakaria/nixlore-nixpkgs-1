@@ -1,13 +1,13 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nodePackages.vue-cli: drop
-Date: Sat, 13 Jul 2024 02:13:40 +0000
-Message-ID: <325110.rc1676687416@nixpkgs.nixlore.dev>
-In-Reply-To: <325110.patch.34a8c50f0547@nixpkgs.nixlore.dev>
-References: <325110@nixpkgs.nixlore.dev> <325110.patch.34a8c50f0547@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jul 2024 02:17:24 +0000
+Message-ID: <325110.rc1676688129@nixpkgs.nixlore.dev>
+In-Reply-To: <325110.rc1676687416@nixpkgs.nixlore.dev>
+References: <325110@nixpkgs.nixlore.dev> <325110.rc1676687416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325110#discussion_r1676687416
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325110#discussion_r1676688129
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    vscode-langservers-extracted = pkgs.vscode-langservers-extracted; # Added 2023-05-27
 > -  vue-cli = self."@vue/cli"; # added 2023-08-18
 
-This should become a `throw` instead. See examples a couple of lines up
+Good catch, thank you! Updated

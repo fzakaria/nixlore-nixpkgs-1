@@ -1,111 +1,47 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freej2me: init at 0-unstable-2024-02-16
-Date: Fri, 12 Jul 2024 23:57:20 +0000
-Message-ID: <326677.patch.fa05a68ae0e8@nixpkgs.nixlore.dev>
-In-Reply-To: <326677@nixpkgs.nixlore.dev>
-References: <326677@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gruvbox-gtk-theme: 0-unstable-2024-06-27 -> 0-unstable-2024-07-22
+Date: Sat, 13 Jul 2024 00:01:12 +0000
+Message-ID: <326678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326677/commits/fa05a68ae0e8bfffb84e16023c7a3827fc56fd41
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326678
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-freej2me: drop SDL frontend
+## Description of changes
 
-free2jme: refactor
+## Things done
 
-test set meta.platforms = all
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/fr/freej2me/package.nix | 81 ++++++++++++++++++++++++++++
- 1 file changed, 81 insertions(+)
- create mode 100644 pkgs/by-name/fr/freej2me/package.nix
 
-diff --git a/pkgs/by-name/fr/freej2me/package.nix b/pkgs/by-name/fr/freej2me/package.nix
-new file mode 100644
-index 000000000000..95c93b868a55
---- /dev/null
-+++ b/pkgs/by-name/fr/freej2me/package.nix
-@@ -0,0 +1,81 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  ant,
-+  jdk19,
-+  stripJavaArchivesHook,
-+  writeShellScriptBin,
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "freej2me";
-+  # Requested release at https://github.com/hex007/freej2me/issues/220
-+  version = "0-unstable-2024-02-16";
-+
-+  src = fetchFromGitHub {
-+    owner = "hex007";
-+    repo = "freej2me";
-+    rev = "8b9bc8a19baf26e3d92f88934a64a32f1cbc2795";
-+    hash = "sha256-FaB2qnbtJnSZbrGRYDiz3Q/uNgD4GX//VaID6jHtyeU=";
-+  };
-+
-+  nativeBuildInputs = [
-+    ant
-+    jdk19
-+    stripJavaArchivesHook
-+  ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    ant
-+    make -C src/libretro
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = let
-+    mk-script-bin = front-end: writeShellScriptBin front-end ''
-+      if [ "$#" != 3 ]; then
-+        echo "usage: ${front-end} [midlet] [width] [height]"
-+        exit 2
-+      fi
-+
-+      ${lib.getExe' jdk19 "java"} -jar        \
-+        "@out@/share/java/${front-end}.jar" \
-+        "file://$(realpath "$1")" $2 $3
-+    '';
-+
-+    mk-script-install = front-end: ''
-+      install -D --mode=755 --verbose \
-+        ${mk-script-bin front-end}/bin/${front-end} --target-directory=$out/bin
-+
-+      substituteInPlace $out/bin/${front-end} \
-+        --replace-fail "@out@" "${placeholder "out"}"
-+    '';
-+
-+    front-ends = [ "freej2me" "freej2me-lr" ];
-+    install-scripts = builtins.map mk-script-install front-ends;
-+  in ''
-+    runHook preInstall
-+
-+    install -D --mode=644 --verbose \
-+      build/freej2me{,-lr}.jar --target-directory=$out/share/java
-+
-+    ${builtins.concatStringsSep "\n" install-scripts}
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    homepage = "https://github.com/hex007/freej2me";
-+    description = "Free J2ME emulator with libretro, awt and sdl2 frontends";
-+    # From LICENSE file: "FreeJ2ME depends on ObjectWeb ASM"
-+    # ObjectWeb ASM License is 3-clause BSD
-+    license = with lib.licenses; [ gpl3Plus bsd3 ];
-+    maintainers = with lib.maintainers; [ sigmanificient ];
-+    mainProgram = "freej2me";
-+    platforms = lib.platforms.all;
-+  };
-+}
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326678
+base-commit: d4456a88bb9bf16b3da620a74e3120c9a394d165

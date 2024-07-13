@@ -1,17 +1,19 @@
-From: "starsep" <starsep@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lazygit: 0.42.0 -> 0.43.1; move to by-name; format with nixfmt-rfc-style
-Date: Sat, 13 Jul 2024 08:30:27 +0000
-Message-ID: <326750.r2176204261@nixpkgs.nixlore.dev>
-In-Reply-To: <326750@nixpkgs.nixlore.dev>
-References: <326750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansel: remove hardcoded paths in desktop file
+Date: Sat, 13 Jul 2024 08:33:44 +0000
+Message-ID: <326688.r2176208971@nixpkgs.nixlore.dev>
+In-Reply-To: <326688@nixpkgs.nixlore.dev>
+References: <326688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326750#pullrequestreview-2176204261
-X-GitHub-Login: starsep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326688#pullrequestreview-2176208971
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: starsep <starsep@users.noreply.github.com>
+Thanks for fixing desktop files.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

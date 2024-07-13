@@ -1,47 +1,184 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "D3vil0p3r" <vozaanthony@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nightfox-gtk-theme: 0-unstable-2024-06-27 -> 0-unstable-2024-07-22
-Date: Sat, 13 Jul 2024 00:19:03 +0000
-Message-ID: <326681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nightfox-gtk-theme: 0-unstable-2024-06-27 -> 0-unstable-2024-07-22
+Date: Sat, 13 Jul 2024 00:19:04 +0000
+Message-ID: <326681.patch.0bc77525f181@nixpkgs.nixlore.dev>
+In-Reply-To: <326681@nixpkgs.nixlore.dev>
+References: <326681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326681/commits/0bc77525f181cec63f45c7d22d16e16bf3e758c7
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../by-name/ni/nightfox-gtk-theme/package.nix | 147 +++++++++++++-----
+ 1 file changed, 104 insertions(+), 43 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326681
-base-commit: 7c87c474f1b4f020b1ab9d2b962fde094c2599cf
+diff --git a/pkgs/by-name/ni/nightfox-gtk-theme/package.nix b/pkgs/by-name/ni/nightfox-gtk-theme/package.nix
+index 2ee91f9753b5..80107f2c0796 100644
+--- a/pkgs/by-name/ni/nightfox-gtk-theme/package.nix
++++ b/pkgs/by-name/ni/nightfox-gtk-theme/package.nix
+@@ -2,11 +2,15 @@
+   lib,
+   stdenvNoCC,
+   fetchFromGitHub,
+-  gnome,
+   sassc,
+   gnome-themes-extra,
+   gtk-engine-murrine,
+-  colorVariants ? [] # default: install all icons
++  unstableGitUpdater,
++  colorVariants ? [ ],
++  sizeVariants ? [ ],
++  themeVariants ? [ ],
++  tweakVariants ? [ ],
++  iconVariants ? [ ],
+ }:
+ 
+ let
+@@ -15,45 +19,102 @@ let
+     "dark"
+     "light"
+   ];
+-
++  sizeVariantList = [
++    "compact"
++    "standard"
++  ];
++  themeVariantList = [
++    "default"
++    "green"
++    "grey"
++    "orange"
++    "pink"
++    "purple"
++    "red"
++    "teal"
++    "yellow"
++    "all"
++  ];
++  tweakVariantList = [
++    "nord"
++    "carbon"
++    "black"
++    "float"
++    "outline"
++    "macos"
++  ];
++  iconVariantList = [
++    "Duskfox"
++    "Duskfox-Alt"
++    "Duskfox-Alt-2"
++    "Duskfox-Alt-3"
++  ];
+ in
+-lib.checkListOfEnum "${pname}: colorVariants" colorVariantList colorVariants
+-
+-stdenvNoCC.mkDerivation {
+-  inherit pname;
+-  version = "0-unstable-2024-06-27";
+-
+-  src = fetchFromGitHub {
+-    owner = "Fausto-Korpsvart";
+-    repo = "Nightfox-GTK-Theme";
+-    rev = "ef4e6e1fa3efe2a5d838d61191776abfe4d87766";
+-    hash = "sha256-RsDEHauz9jQs1rqsoKbL/s0Vst3GzJXyGsE3uFtLjCY=";
+-  };
+-
+-  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
+-
+-  nativeBuildInputs = [ gnome.gnome-shell sassc ];
+-  buildInputs = [ gnome-themes-extra ];
+-
+-  dontBuild = true;
+-
+-  postPatch = ''
+-    patchShebangs themes/install.sh
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-    mkdir -p $out/share/themes
+-    cd themes
+-    ./install.sh -n Nightfox -c ${lib.concatStringsSep " " (if colorVariants != [] then colorVariants else colorVariantList)} --tweaks macos -d "$out/share/themes"
+-    runHook postInstall
+-  '';
+-
+-  meta = with lib; {
+-    description = "GTK theme based on the Nightfox colour palette";
+-    homepage = "https://github.com/Fausto-Korpsvart/Nightfox-GTK-Theme";
+-    license = licenses.agpl3Plus;
+-    maintainers = with maintainers; [ d3vil0p3r ];
+-    platforms = platforms.unix;
+-  };
+-}
++lib.checkListOfEnum "${pname}: colorVariants" colorVariantList colorVariants lib.checkListOfEnum
++  "${pname}: sizeVariants"
++  sizeVariantList
++  sizeVariants
++  lib.checkListOfEnum
++  "${pname}: themeVariants"
++  themeVariantList
++  themeVariants
++  lib.checkListOfEnum
++  "${pname}: tweakVariants"
++  tweakVariantList
++  tweakVariants
++  lib.checkListOfEnum
++  "${pname}: iconVariants"
++  iconVariantList
++  iconVariants
++
++  stdenvNoCC.mkDerivation
++  {
++    inherit pname;
++    version = "0-unstable-2024-07-22";
++
++    src = fetchFromGitHub {
++      owner = "Fausto-Korpsvart";
++      repo = "Nightfox-GTK-Theme";
++      rev = "1ef2f7092526658a24312bde230a5746b49b7d95";
++      hash = "sha256-Rnm0C8mmO54u5ntovIKnu2AdpdnjsQFABvlRPG5+cdo=";
++    };
++
++    propagatedUserEnvPkgs = [ gtk-engine-murrine ];
++
++    nativeBuildInputs = [ sassc ];
++    buildInputs = [ gnome-themes-extra ];
++
++    dontBuild = true;
++
++    passthru.updateScript = unstableGitUpdater { };
++
++    postPatch = ''
++      patchShebangs themes/install.sh
++    '';
++
++    installPhase = ''
++      runHook preInstall
++      mkdir -p $out/share/themes
++      cd themes
++      ./install.sh -n Nightfox \
++      ${lib.optionalString (colorVariants != [ ]) "-c " + toString colorVariants} \
++      ${lib.optionalString (sizeVariants != [ ]) "-s " + toString sizeVariants} \
++      ${lib.optionalString (themeVariants != [ ]) "-t " + toString themeVariants} \
++      ${lib.optionalString (tweakVariants != [ ]) "--tweaks " + toString tweakVariants} \
++      -d "$out/share/themes"
++      cd ../icons
++      ${lib.optionalString (iconVariants != [ ]) ''
++        mkdir -p $out/share/icons
++        cp -a ${toString (map (v: "${v}") iconVariants)} $out/share/icons/
++      ''}
++      runHook postInstall
++    '';
++
++    meta = {
++      description = "GTK theme based on the Nightfox colour palette";
++      homepage = "https://github.com/Fausto-Korpsvart/Nightfox-GTK-Theme";
++      license = lib.licenses.gpl3Plus;
++      platforms = lib.platforms.unix;
++      maintainers = with lib.maintainers; [ d3vil0p3r ];
++    };
++  }

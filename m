@@ -1,39 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "turtton" <turtton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.s3fs: 2024.6.0 -> 2024.6.1
-Date: Sat, 13 Jul 2024 07:37:11 +0000
-Message-ID: <326749.patch.43cc09e319ea@nixpkgs.nixlore.dev>
-In-Reply-To: <326749@nixpkgs.nixlore.dev>
-References: <326749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/systemd-boot-builder: fix installed_match regex
+Date: Sat, 13 Jul 2024 07:39:20 +0000
+Message-ID: <326695.c2226809671@nixpkgs.nixlore.dev>
+In-Reply-To: <326695@nixpkgs.nixlore.dev>
+References: <326695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326749/commits/43cc09e319eaf76fe31f30c4c2b7fce970f970a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326695#issuecomment-2226809671
+X-GitHub-Login: turtton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/s3fs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/s3fs/default.nix b/pkgs/development/python-modules/s3fs/default.nix
-index 426e65615bb0..bd53e3b3ef2b 100644
---- a/pkgs/development/python-modules/s3fs/default.nix
-+++ b/pkgs/development/python-modules/s3fs/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "s3fs";
--  version = "2024.6.0";
-+  version = "2024.6.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-pZAg7e3GHpZm8eRzzkqih2Tl97PJdBS+sVzZvlIqh7Y=";
-+    hash = "sha256-bCEG1sNPv7uI49IMbzVyiW1e49NRKJZpYwHCGjxUG+o=";
-   };
- 
-   postPatch = ''
+Thanks for the advice.
+My biggest mistake on this branch was using sync(merge) on github instead of rebase locally.
+This caused me to go back a tremendous amount of commits to change previous commit messages, and somehow also caused a lot of conflicts.
+I will be careful to do all my work locally from now on, and I will try lazygit. Sorry for the trouble.

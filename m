@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "aveltras" <aveltras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metal-cli: 0.23.0 -> 0.23.1
-Date: Sat, 13 Jul 2024 17:21:51 +0000
-Message-ID: <326483.c2227001637@nixpkgs.nixlore.dev>
-In-Reply-To: <326483@nixpkgs.nixlore.dev>
-References: <326483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] houdini: 20.0.688 -> 20.5.278
+Date: Sat, 13 Jul 2024 17:52:55 +0000
+Message-ID: <326175.c2227015139@nixpkgs.nixlore.dev>
+In-Reply-To: <326175@nixpkgs.nixlore.dev>
+References: <326175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326483#issuecomment-2227001637
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326175#issuecomment-2227015139
+X-GitHub-Login: aveltras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #326866
+closing in favor of new maintainer pr #326574

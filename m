@@ -1,29 +1,19 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "redyf" <redyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet: strip signature files from NuGet
-Date: Sat, 13 Jul 2024 18:13:13 +0000
-Message-ID: <326785.rc1676873482@nixpkgs.nixlore.dev>
-In-Reply-To: <326785.rc1676822539@nixpkgs.nixlore.dev>
-References: <326785@nixpkgs.nixlore.dev> <326785.rc1676822539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.1.48 -> 0.2.1
+Date: Sat, 13 Jul 2024 18:13:30 +0000
+Message-ID: <326860.c2227036568@nixpkgs.nixlore.dev>
+In-Reply-To: <326860@nixpkgs.nixlore.dev>
+References: <326860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326785#discussion_r1676873482
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326860#issuecomment-2227036568
+X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dotnet/make-nuget-deps/default.nix b/pkgs/build-support/dotnet/make-nuget-deps/default.nix
-> @@ -1,15 +1,21 @@
-> [...]
->        # containing both.
->        inherit url sha256 hash;
->      };
-> +    in
-> +    runCommand "${pname}.${version}.nupkg" {
-> +      nativeBuildInputs = [ zip ];
-> +      ORIGINAL_NUPKG = from-source;
-> +      # DOTNET_EXE = "${dotnet-sdk}/bin/dotnet";
+> I just checked ollama's releases page again, and 0.2.1 is now marked as the latest even though 0.2.3 was marked as latest just a couple hours ago. I think you may have been right in only updating to 0.2.1; perhaps 0.2.2 introduced multiple issues that are just now surfacing.
+> 
+> It's probably best to only update to 0.2.1 for now.
 
-we should probably just do that in nuget-to-nix.  no point in doing it again after that.
-
-it might even be done already during restore, but I'm not sure.
+I see, that makes sense. I'll revert to 0.2.1

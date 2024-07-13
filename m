@@ -1,21 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kryptor: init at 4.1.0
-Date: Sat, 13 Jul 2024 03:13:19 +0000
-Message-ID: <326334.rc1676697114@nixpkgs.nixlore.dev>
-In-Reply-To: <326334.rc1676695791@nixpkgs.nixlore.dev>
-References: <326334@nixpkgs.nixlore.dev> <326334.rc1676695791@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: docs (aarch64-darwin, sandbox issue)
+Date: Sat, 13 Jul 2024 03:48:34 +0000
+Message-ID: <326380.c2226751674@nixpkgs.nixlore.dev>
+In-Reply-To: <326380@nixpkgs.nixlore.dev>
+References: <326380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326334#discussion_r1676697114
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326380#issuecomment-2226751674
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kr/kryptor/deps.nix b/pkgs/by-name/kr/kryptor/deps.nix
-> @@ -0,0 +1,9 @@
-> +{ fetchNuGet }: [
-> +  (fetchNuGet { pname = "Geralt"; version = "3.0.1"; hash = "sha256-jNiRhjqY4juSR68zHfkW+IKnnq2qXlXi3hXZrPyRlps="; })
-> +  (fetchNuGet { pname = "libsodium"; version = "1.0.19"; hash = "sha256-EXeaeLf3kpeFw5ecr/D/hZbOdSH+t518pV6HwOxc8ec="; })
-
-patchelf is currently run on the whole package dir after restore happens.  It's limited in the dependencies it can handle, but it might work.
+i believe this was fixed in nix with https://github.com/NixOS/nix/pull/11031 and has been working its way back to nixpkgs with https://github.com/NixOS/nixpkgs/pull/326163 and the PRs it references

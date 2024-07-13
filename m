@@ -1,49 +1,101 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] pysolfc: 2.21.0 -> 3.0.0
-Date: Sat, 13 Jul 2024 20:59:10 +0000
-Message-ID: <326917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] pycotap: fixup
+Date: Sat, 13 Jul 2024 20:59:11 +0000
+Message-ID: <326917.patch.5ec12531cb3c@nixpkgs.nixlore.dev>
+In-Reply-To: <326917@nixpkgs.nixlore.dev>
+References: <326917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326917/commits/5ec12531cb3c3eec460fae067f08f00203294941
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Triggered by https://github.com/NixOS/nixpkgs/issues/318323
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- convert to new pyproject system
+- get rid of rec
+- get rid of nested with
+- meta
+  - longDescription
+  - description
+- add AndersonTorres as maintainer
 ---
+ .../python-modules/pycotap/default.nix        | 63 ++++++++++++++-----
+ 1 file changed, 49 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326917
-base-commit: 8a6b6167bbf6178f9ff150025a4f06a48b02f039
+diff --git a/pkgs/development/python-modules/pycotap/default.nix b/pkgs/development/python-modules/pycotap/default.nix
+index 7b730f20f0d4..4cc9f872919f 100644
+--- a/pkgs/development/python-modules/pycotap/default.nix
++++ b/pkgs/development/python-modules/pycotap/default.nix
+@@ -2,22 +2,57 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  setuptools,
+ }:
+ 
+-buildPythonPackage rec {
+-  pname = "pycotap";
+-  version = "1.3.1";
+-  format = "setuptools";
++let
++  self = buildPythonPackage {
++    pname = "pycotap";
++    version = "1.3.1";
++    pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-Z0NV8BMAvgPff4cXhOSYZSwtiawZzXfujmFlJjSi+Do=";
+-  };
++    src = fetchPypi {
++      inherit (self) pname version;
++      hash = "sha256-Z0NV8BMAvgPff4cXhOSYZSwtiawZzXfujmFlJjSi+Do=";
++    };
++
++    build-system = [ setuptools ];
++
++    postFixup = ''
++      rm $out/COPYING
++    '';
++
++    meta = {
++      homepage = "https://github.com/remko/pycotap";
++      description = "Tiny Python TAP Test Runner";
++      longDescription = ''
++        pycotap is a simple Python test runner for unittest that outputs Test
++        Anything Protocol results to standard output (similar to what tape does
++        for JavaScript).
++
++        Contrary to other TAP runners for Python, pycotap
++
++        - prints TAP (and only TAP) to standard output instead of to a separate
++          file, allowing you to pipe it directly to TAP pretty printers and
++          processors (such as the ones listed on the tape page). By piping it to
++          other consumers, you can avoid the need to add specific test runners
++          to your test code. Since the TAP results are printed as they come in,
++          the consumers can directly display results while the tests are run.
++
++        - only contains a TAP reporter, so no parsers, no frameworks, no
++          dependencies ...
++        - is configurable: you can choose how you want the test output and test
++          result diagnostics to end up in your TAP output (as TAP diagnostics,
++          YAML blocks, or attachments). The defaults are optimized for a Jenkins
++          based flow.
+ 
+-  meta = with lib; {
+-    description = "Test runner for unittest that outputs TAP results to stdout";
+-    homepage = "https://el-tramo.be/pycotap";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ mwolfe ];
++        > Nice work with pycotap! I took a "kitchen sink" approach with tappy so
++        > I'm glad someone made a no dependency TAP unittest runner. :) -- Matt
++        > Layman, author of tappy
++      '';
++      license = lib.licenses.mit;
++      maintainers = with lib.maintainers; [ mwolfe AndersonTorres ];
++    };
+   };
+-}
++in
++self

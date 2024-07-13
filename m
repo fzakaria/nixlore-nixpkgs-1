@@ -1,23 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "davisrichard437" <davisrichard437@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.env-canada: 0.7.1 -> 0.7.2
-Date: Sat, 13 Jul 2024 21:45:21 +0000
-Message-ID: <326937.c2227111145@nixpkgs.nixlore.dev>
-In-Reply-To: <326937@nixpkgs.nixlore.dev>
-References: <326937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gscreenshot: 3.5.1 -> 3.6.1
+Date: Sat, 13 Jul 2024 21:46:13 +0000
+Message-ID: <326830.r2176550883@nixpkgs.nixlore.dev>
+In-Reply-To: <326830@nixpkgs.nixlore.dev>
+References: <326830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326937#issuecomment-2227111145
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326830#pullrequestreview-2176550883
+X-GitHub-Login: davisrichard437
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 326937` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  5 packages built:
+Builds and runs properly, but it doesn't fix one of the bugs it's supposed to. I'll take that upstream
 
-- home-assistant-component-tests.environment_canada
-- python311Packages.env-canada
-- python311Packages.env-canada.dist
-- python312Packages.env-canada
-- python312Packages.env-canada.dist
+Reviewed-by: davisrichard437 <davisrichard437@users.noreply.github.com>

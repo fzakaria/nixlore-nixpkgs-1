@@ -1,55 +1,33 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/37] budgiePlugins: drop scope
-Date: Sat, 13 Jul 2024 01:08:56 +0000
-Message-ID: <326687.patch.d419ba0b56bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/37] nixos/doc/rl-2411: `budgie` and `budgiePlugins` have been removed
+Date: Sat, 13 Jul 2024 01:08:57 +0000
+Message-ID: <326687.patch.1b26960b0561@nixpkgs.nixlore.dev>
 In-Reply-To: <326687@nixpkgs.nixlore.dev>
 References: <326687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326687/commits/d419ba0b56bd46acd87e88cda19fb819133f92f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326687/commits/1b26960b0561305bac2a3a604f651153a0c591ff
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/budgie/plugins/default.nix | 3 ---
- pkgs/top-level/aliases.nix               | 1 +
- pkgs/top-level/all-packages.nix          | 2 --
- 3 files changed, 1 insertion(+), 5 deletions(-)
- delete mode 100644 pkgs/desktops/budgie/plugins/default.nix
+ nixos/doc/manual/release-notes/rl-2411.section.md | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/desktops/budgie/plugins/default.nix b/pkgs/desktops/budgie/plugins/default.nix
-deleted file mode 100644
-index b9e7043e3883..000000000000
---- a/pkgs/desktops/budgie/plugins/default.nix
-+++ /dev/null
-@@ -1,3 +0,0 @@
--{ callPackage }:
--{
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 1f8dddfc002d..ad60920f3f81 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -160,6 +160,7 @@ mapAliases ({
-   bro = throw "'bro' has been renamed to/replaced by 'zeek'"; # Converted to throw 2023-09-10
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 30be270e8ca1..7e1127ba6cb1 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -85,6 +85,10 @@
+   Processes also now run as a dynamically allocated user by default instead of
+   root.
  
-   budgie = throw "The `budgie` scope has been removed and all packages moved to the top-level"; # Added 2024-07-14
-+  budgiePlugins = throw "The `budgiePlugins` scope has been removed and all packages moved to the top-level"; # Added 2024-07-14
- 
-   inherit (libsForQt5.mauiPackages) buho; # added 2022-05-17
-   bukut = throw "bukut has been removed since it has been archived by upstream"; # Added 2023-05-24
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c73774bbfcfc..7eca524039bc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -37145,8 +37145,6 @@ with pkgs;
-     appls = [ prio ];
-   };
- 
--  budgiePlugins = recurseIntoAttrs (callPackage ../desktops/budgie/plugins { });
--
-   cdesktopenv = callPackage ../desktops/cdesktopenv { };
- 
-   cinnamon = recurseIntoAttrs (callPackage ../desktops/cinnamon { });
++- The `budgie` and `budgiePlugins` scope have been removed and their packages
++  moved into the top level scope (i.e., `budgie.budgie-desktop` is now
++  `budgie-desktop`)
++
+ - `services.cgit` now runs as the cgit user by default instead of root.
+   This change requires granting access to the repositories to this user or
+   setting the appropriate one through `services.cgit.some-instance.user`.

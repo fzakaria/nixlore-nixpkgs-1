@@ -1,47 +1,41 @@
-From: "stehessel" <stehessel@users.noreply.github.com>
+From: =?utf-8?q?Stephan_He=C3=9Felmann?= <shesselm@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openshift: 4.14 -> 4.16
-Date: Sat, 13 Jul 2024 10:41:48 +0000
-Message-ID: <326790@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openshift: 4.14 -> 4.16
+Date: Sat, 13 Jul 2024 10:41:49 +0000
+Message-ID: <326790.patch.bea21e3c615e@nixpkgs.nixlore.dev>
+In-Reply-To: <326790@nixpkgs.nixlore.dev>
+References: <326790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326790/commits/bea21e3c615eafc43fd6173b9c5c312d79aaad03
 X-GitHub-Login: stehessel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../applications/networking/cluster/openshift/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/326790
-base-commit: 452a2137e0e33173e87e2bba01af8394ca8f68b1
+diff --git a/pkgs/applications/networking/cluster/openshift/default.nix b/pkgs/applications/networking/cluster/openshift/default.nix
+index 39020d87d999..2ac931ba414b 100644
+--- a/pkgs/applications/networking/cluster/openshift/default.nix
++++ b/pkgs/applications/networking/cluster/openshift/default.nix
+@@ -9,14 +9,14 @@
+ }:
+ buildGoModule rec {
+   pname = "openshift";
+-  version = "4.14.0";
+-  gitCommit = "0c63f9d";
++  version = "4.16.0";
++  gitCommit = "fa84651";
+ 
+   src = fetchFromGitHub {
+     owner = "openshift";
+     repo = "oc";
+-    rev = "0c63f9da2694c080257111616c60005f32a5bf47";
+-    hash = "sha256-viNSRwGNB0TGgw501cQuj4ajmAgvqk4vj2RmW8/DCB8=";
++    rev = "fa846511dbeb7e08cf77265056397283c6c896f9";
++    hash = "sha256-mGItCpZQqQOKoNm2amwpHrEIcZdVNirQFa7DGvmnR9s=";
+   };
+ 
+   vendorHash = null;

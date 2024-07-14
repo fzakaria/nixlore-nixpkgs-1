@@ -1,19 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 3260 -> 3328
-Date: Sat, 13 Jul 2024 23:44:24 +0000
-Message-ID: <325271.r2176558538@nixpkgs.nixlore.dev>
-In-Reply-To: <325271@nixpkgs.nixlore.dev>
-References: <325271@nixpkgs.nixlore.dev>
+Subject: Re: Can't use sudo inside distrobox
+Date: Sun, 14 Jul 2024 01:57:25 +0000
+Message-ID: <325067.c2227165221@nixpkgs.nixlore.dev>
+In-Reply-To: <325067@nixpkgs.nixlore.dev>
+References: <325067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325271#pullrequestreview-2176558538
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325067#issuecomment-2227165221
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Even if it was present, it wouldn't work because our sudo refuses to work within user namespaces as doing so would be a privilege escalation vuln.
 
-The failing builds (`tabby`, `local-ai`) fail on master currently. CC @ghthor for Tabby and @onny and @ck3d for local AI.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+How does this work on other distros?

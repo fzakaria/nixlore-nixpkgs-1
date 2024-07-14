@@ -1,31 +1,44 @@
-From: "K900" <me@0upti.me>
+From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teamspeak5_client: add mesa dependency
-Date: Sun, 14 Jul 2024 19:18:05 +0000
-Message-ID: <327186.patch.2182206180b3@nixpkgs.nixlore.dev>
-In-Reply-To: <327186@nixpkgs.nixlore.dev>
-References: <327186@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] home-assistant: support aquacell component
+Date: Sun, 14 Jul 2024 19:18:06 +0000
+Message-ID: <327185.patch.294c9eeaaa4a@nixpkgs.nixlore.dev>
+In-Reply-To: <327185@nixpkgs.nixlore.dev>
+References: <327185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327186/commits/2182206180b32b440b9e6ffb08e0fa0298c01034
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327185/commits/294c9eeaaa4a1c3e132a03ea0d941ac9ed108178
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It doesn't require mesa.drivers, but it does require libgbm
 ---
- .../networking/instant-messengers/teamspeak/client5.nix          | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/servers/home-assistant/component-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/client5.nix b/pkgs/applications/networking/instant-messengers/teamspeak/client5.nix
-index e577aa110fc9..c66c765a5038 100644
---- a/pkgs/applications/networking/instant-messengers/teamspeak/client5.nix
-+++ b/pkgs/applications/networking/instant-messengers/teamspeak/client5.nix
-@@ -52,6 +52,7 @@ stdenv.mkDerivation rec {
-     libnotify
-     libpulseaudio
-     libxkbcommon
-+    mesa
-     nss
-     xorg.libX11
-     xorg.libXScrnSaver
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 77e03da4ae00..f072c83555e5 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -219,11 +219,12 @@
+       apsystems-ez1
+     ];
+     "aquacell" = ps: with ps; [
++      aioaquacell
+       fnv-hash-fast
+       ifaddr
+       psutil-home-assistant
+       sqlalchemy
+-    ]; # missing inputs: aioaquacell
++    ];
+     "aqualogic" = ps: with ps; [
+       aqualogic
+     ];
+@@ -5274,6 +5275,7 @@
+     "aprilaire"
+     "aprs"
+     "apsystems"
++    "aquacell"
+     "aranet"
+     "arcam_fmj"
+     "aseko_pool_live"

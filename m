@@ -1,40 +1,72 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iambeingtracked" <iambeingtracked@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.packageurl-python: 0.15.1 -> 0.15.3
-Date: Sun, 14 Jul 2024 06:17:05 +0000
-Message-ID: <327024.patch.5a894486fbf7@nixpkgs.nixlore.dev>
-In-Reply-To: <327024@nixpkgs.nixlore.dev>
-References: <327024@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Polybar_built_with_mpd_support_doesn=E2=80=99t_have_mpd_support?=
+Date: Sun, 14 Jul 2024 06:19:05 +0000
+Message-ID: <327025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327024/commits/5a894486fbf7fe370f950353ebd4b05b29395787
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327025
+X-GitHub-Login: iambeingtracked
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/packageurl-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Polybar built with `mpdSupport = true` doesn't actually have mpd support. Same thing with pulseaudio.
 
-diff --git a/pkgs/development/python-modules/packageurl-python/default.nix b/pkgs/development/python-modules/packageurl-python/default.nix
-index 8ce0a1ed4020..8a4c0ac1061b 100644
---- a/pkgs/development/python-modules/packageurl-python/default.nix
-+++ b/pkgs/development/python-modules/packageurl-python/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "packageurl-python";
--  version = "0.15.1";
-+  version = "0.15.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "packageurl_python";
-     inherit version;
--    hash = "sha256-mje5p8rZoocrRhIVG6N0n9neyQSFV3wU03S25mt+3wM=";
-+    hash = "sha256-guEVDx/CKOJeezvhxkHvlraggRUmwLTk94gqGB6GJgc=";
-   };
- 
-   build-system = [ setuptools ];
+`polybar --version` returns:
+```
+Features: +alsa -curl -i3 -mpd +network(libnl) -pulseaudio +xkeyboard
+```
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Have this in your configuration.nix: |
+```
+environment.systemPackages = with pkgs; [
+(polybar.override {
+    mpdSupport = true;
+    pulseSupport = true;
+})
+...
+];
+```
+
+### Expected behavior
+`polybar --version` should return:
+```
+Features: +alsa -curl -i3 +mpd +network(libnl) +pulseaudio +xkeyboard
+```
+
+
+
+### Additional context
+I thought that it might be the OOM killer, after which I adjusted my machine to have 8 gigabytes of memory and it still doesn't have mpd and pulseaudio support.
+
+### Notify maintainers
+@afldcr
+@Br1ght0ne
+@ckiee
+@moni-dz
+
+### Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.37, NixOS, 24.05 (Uakari), 24.05.20240707.1948467`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.4`
+ - channels(root): `"home-manager-24.05.tar.gz, nixos-24.05"`
+ - nixpkgs: `/home/maksim/.nix-defexpr/channels/nixpkgs`
+```
+
+
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/327025

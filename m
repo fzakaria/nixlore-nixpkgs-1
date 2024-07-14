@@ -1,19 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: `Cargo.lock` considered harmful
-Date: Sun, 14 Jul 2024 11:44:24 +0000
-Message-ID: <327063.c2227315622@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jul 2024 11:50:08 +0000
+Message-ID: <327063.c2227317279@nixpkgs.nixlore.dev>
 In-Reply-To: <327063@nixpkgs.nixlore.dev>
 References: <327063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327063#issuecomment-2227315622
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327063#issuecomment-2227317279
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don’t think this should be prohibited entirely because I think it’s the only option if upstream doesn’t provide a `Cargo.lock` or it is somehow inadequate.
-
-On making too easy for doing the wrong thing, only the wrong thing is done.
-We should encourage to work with upstream first then.
-For failures, we need to discuss the correct process for this.
+I don’t think blocking Nixpkgs on upstream packaging issues is a viable approach, especially ones that primarily only affect us. We wouldn’t have a package set at all. In this case, many upstreams are actively unwilling to maintain a `Cargo.lock` file in version control.

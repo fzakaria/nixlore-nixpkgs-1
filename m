@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.skorch: fix build
-Date: Sun, 14 Jul 2024 03:29:56 +0000
-Message-ID: <326106.merged.1720927796@nixpkgs.nixlore.dev>
-In-Reply-To: <326106@nixpkgs.nixlore.dev>
-References: <326106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add documentation for `pkgs.{substitute,substituteAll,substituteAllFiles}`
+Date: Sun, 14 Jul 2024 03:39:05 +0000
+Message-ID: <326383.rc1677007698@nixpkgs.nixlore.dev>
+In-Reply-To: <326383.patch.65bb6ca25df6@nixpkgs.nixlore.dev>
+References: <326383@nixpkgs.nixlore.dev> <326383.patch.65bb6ca25df6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326106
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326383#discussion_r1677007698
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09bff63cda78d750d956cedf2c64bcec8d918be2.
+> diff --git a/doc/packages/build-support.md b/doc/packages/build-support.md
+> @@ -0,0 +1,85 @@
+> [...]
+> +    "--replace"
+> +    "@foo@"
+> +    "${foopkg}/bin/foo"
+> +  ];
+> +}
+> +```
+> +
+> +## `pkgs.substituteAll` {#pkgs-substituteall}
+
+we need a clear warning that uppercase vars and illegal identifiers (e.g. names with hyphens) are ignored

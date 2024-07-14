@@ -1,18 +1,23 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mongodb5 fails building on aarch64 with static_assert(sizeof(decltype(_together)) <= stdx::hardware_constructive_interference_size
-Date: Sun, 14 Jul 2024 15:55:09 +0000
-Message-ID: <327078.c2227394273@nixpkgs.nixlore.dev>
-In-Reply-To: <327078@nixpkgs.nixlore.dev>
-References: <327078@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nvidia-x11-555.58.02-6.9.9.drv
+Date: Sun, 14 Jul 2024 15:56:02 +0000
+Message-ID: <327116.c2227394530@nixpkgs.nixlore.dev>
+In-Reply-To: <327116@nixpkgs.nixlore.dev>
+References: <327116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327078#issuecomment-2227394273
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327116#issuecomment-2227394530
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream patch was applied to `mongodb-6_0`
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/nosql/mongodb/6.0.nix#L21
+> Thank you for quick response! Can this be connected with the fact that I didn't enable X11 but only wayland?
+> 
+> If not what else can I do to identify the problem?
 
-The AUR patch references the same bug report [SERVER-65664](https://jira.mongodb.org/browse/SERVER-65664)
+No, the failure is happening way before the nixos configuration becomes relevant.
+
+Two things you can try is:
+1. `nix store verify --all` to check that nothing in your nix store is corrupted
+2. trying the build again and seeing if the failure is consistent, but considering it involves a segfault I doubt that.

@@ -1,15 +1,19 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "diadatp" <diadatp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `Cargo.lock` considered harmful
-Date: Sun, 14 Jul 2024 18:40:24 +0000
-Message-ID: <327063.c2227447251@nixpkgs.nixlore.dev>
-In-Reply-To: <327063@nixpkgs.nixlore.dev>
-References: <327063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add diadatp
+Date: Sun, 14 Jul 2024 18:40:42 +0000
+Message-ID: <327175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327063#issuecomment-2227447251
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327175
+X-GitHub-Login: diadatp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Flutter packages today convert the pubspec.lock to JSON. The same thing could be done with rust. BTW flet-client-flutter is living proof that the update can be done automatically. BTW which is better? Generate and load nix files with data directly or use something like lib.importJSON?
+## Description of changes
+
+Added myself to the list of maintainers.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327175
+base-commit: 4e9a608c11b83a3295865eb9ad5dcb1863d6c774

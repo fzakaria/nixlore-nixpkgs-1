@@ -1,17 +1,24 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: vimPlugins.windows-nvim: dependency not found
-Date: Sat, 13 Jul 2024 22:47:50 +0000
-Message-ID: <312050.c2227123367@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jul 2024 17:11:20 +0000
+Message-ID: <312050.c2227417137@nixpkgs.nixlore.dev>
 In-Reply-To: <312050@nixpkgs.nixlore.dev>
 References: <312050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312050#issuecomment-2227123367
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312050#issuecomment-2227417137
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> can you check if this still happens on unstable ?
+The way it is implemented in nixpkgs is that when the neovim wrapper creates the packpath directory with the plugins, it looks at the propagedBuildInputs and puts the lua dependencies into the LUA_PATH wrapped with neovim.
 
-@teto yes, putting `windows-nvim` to nvim plugins and running `nvim -c "=require('windows').setup()"` will fail with the same error message: `E5108: Error executing lua ...ovimPackages/start/animation.nvim/lua/animation/init.lua:1: module 'middleclass' not found:`. See https://github.com/NixOS/nixpkgs/pull/312311#issuecomment-2220371961 for explanation.
+
+```
+  windows-nvim = super.windows-nvim.overrideAttrs {
+    dependencies = with self; [ luaPackages.middleclass animation-nvim ];
+  };
+```
+wont work because it will copy middleclass files in the packpath directory with the prepended lua files. Either you convert `luaPackages.middleclass` to a neovim plugin (it takes the lua package and removes the lua folder prefixes) or you make windows.nvim a luarocks package. Uploading a windows.nvim rockspec to luarocks.org has the added benefit that nixpkgs can automatically deduce its dependencies, same with rocks.nvim and more recently lazy.nvim. 
+It's quite easy to add a package to luarocks.org via NURR see https://github.com/nvim-neorocks/rocks.nvim/wiki/Plugin-support

@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "redyf" <redyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `Cargo.lock` considered harmful
-Date: Sun, 14 Jul 2024 16:06:48 +0000
-Message-ID: <327063.c2227397766@nixpkgs.nixlore.dev>
-In-Reply-To: <327063@nixpkgs.nixlore.dev>
-References: <327063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdfix: 0.4.0 -> 0.4.1
+Date: Sun, 14 Jul 2024 16:08:10 +0000
+Message-ID: <327108.c2227398207@nixpkgs.nixlore.dev>
+In-Reply-To: <327108@nixpkgs.nixlore.dev>
+References: <327108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327063#issuecomment-2227397766
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327108#issuecomment-2227398207
+X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/217084 The original plan was to replace every cargoHash with Cargo.lock, but this was not implemented. This PR also lists some benefits of migrating to Cargo.lock.
+Result of `nixpkgs-review pr 327108` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- nerdfix

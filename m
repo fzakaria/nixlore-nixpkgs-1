@@ -1,29 +1,21 @@
-From: "plebhash" <plebhash@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lianad: init at 6.0
-Date: Sun, 14 Jul 2024 14:07:25 +0000
-Message-ID: <323696.rc1677142588@nixpkgs.nixlore.dev>
-In-Reply-To: <323696.rc1668040772@nixpkgs.nixlore.dev>
-References: <323696@nixpkgs.nixlore.dev> <323696.rc1668040772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/siyuan: init module
+Date: Sun, 14 Jul 2024 17:15:33 +0000
+Message-ID: <323617.rc1677172694@nixpkgs.nixlore.dev>
+In-Reply-To: <323617.patch.069f13578d83@nixpkgs.nixlore.dev>
+References: <323617@nixpkgs.nixlore.dev> <323617.patch.069f13578d83@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323696#discussion_r1677142588
-X-GitHub-Login: plebhash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323617#discussion_r1677172694
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/lianad/package.nix b/pkgs/by-name/li/lianad/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +    copyDesktopItems
-> +    makeWrapper
-> +  ];
+> diff --git a/nixos/modules/services/web-apps/siyuan.nix b/nixos/modules/services/web-apps/siyuan.nix
+> @@ -0,0 +1,83 @@
+> +{ config, lib, pkgs, ... }:
 > +
-> +  buildInputs = [
-> +    fontconfig
-> +    systemd
-> +  ];
+> +with lib;
 
-sounds good!
-
-should I focus on any further changes?
+Please avoid adding new with libs over entire files.

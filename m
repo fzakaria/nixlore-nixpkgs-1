@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tart: 2.12.0 -> 2.13.0
-Date: Sat, 13 Jul 2024 23:58:50 +0000
-Message-ID: <324065.merged.1720915130@nixpkgs.nixlore.dev>
-In-Reply-To: <324065@nixpkgs.nixlore.dev>
-References: <324065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clash-verge-rev: 1.6.6 -> 1.7.5
+Date: Sun, 14 Jul 2024 00:18:36 +0000
+Message-ID: <324244.c2227146621@nixpkgs.nixlore.dev>
+In-Reply-To: <324244@nixpkgs.nixlore.dev>
+References: <324244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324065
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324244#issuecomment-2227146621
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6dbc841749e5eb09c2bff2afeb422f6938d05c48.
+As I know, clash verge doesn't provide any libraries to other programs. And It just release on the main branch.
+
+We should have the newest version for 24.05 as well I think.

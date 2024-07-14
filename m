@@ -1,27 +1,27 @@
-From: "CyberShadow" <CyberShadow@users.noreply.github.com>
+From: "dunxen" <dunxen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nix-channel: do not set empty nix-path when disabling channels
-Date: Sun, 14 Jul 2024 18:01:18 +0000
-Message-ID: <323613.c2227429816@nixpkgs.nixlore.dev>
-In-Reply-To: <323613@nixpkgs.nixlore.dev>
-References: <323613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lianad: init at 6.0
+Date: Sun, 14 Jul 2024 18:09:35 +0000
+Message-ID: <323696.rc1677180605@nixpkgs.nixlore.dev>
+In-Reply-To: <323696.rc1668040772@nixpkgs.nixlore.dev>
+References: <323696@nixpkgs.nixlore.dev> <323696.rc1668040772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323613#issuecomment-2227429816
-X-GitHub-Login: CyberShadow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323696#discussion_r1677180605
+X-GitHub-Login: dunxen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do I understand correctly that `NIX_PATH` is set to `""` by the configuration
+> diff --git a/pkgs/by-name/li/lianad/package.nix b/pkgs/by-name/li/lianad/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +    copyDesktopItems
+> +    makeWrapper
+> +  ];
+> +
+> +  buildInputs = [
+> +    fontconfig
+> +    systemd
+> +  ];
 
-Yes.
-
-> and it would take for example `unset NIX_PATH` in a `shellHook` to cause these warnings to be printed?
-
-The warnings are printed regardless of whether `NIX_PATH` is set. They're printed by the NixOS activation script.
-
-The circumstance that I ran into where Nix was using an unintended default was running things with `env -i`, but I imagine the situation you described applies as well.
-
-> That seems beneficial, because the intent of `unset NIX_PATH` is probably to ignore external `NIX_PATH` configuration such as system channels, and probably not "I don't care; use the system stuff", which is quite the opposite of what they probably want!
-
-Agreed! In my case, I expected the script to fail with `'nixpkgs' was not found in the Nix search path`, instead of using the channels from when I installed NixOS :)
+Nope, when you add systemd back I'll accept. You can also add yourself as a maintainer to `liana` as well as `lianad`.

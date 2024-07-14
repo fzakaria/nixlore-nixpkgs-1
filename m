@@ -1,17 +1,15 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwlb: init at 0-unstable-2024-05-17
-Date: Sun, 14 Jul 2024 14:07:07 +0000
-Message-ID: <325656.r2176661763@nixpkgs.nixlore.dev>
-In-Reply-To: <325656@nixpkgs.nixlore.dev>
-References: <325656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/vaultwarden: assert valid backupDir path
+Date: Sun, 14 Jul 2024 14:21:45 +0000
+Message-ID: <325861.c2227366764@nixpkgs.nixlore.dev>
+In-Reply-To: <325861@nixpkgs.nixlore.dev>
+References: <325861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325656#pullrequestreview-2176661763
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325861#issuecomment-2227366764
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Gerg-L <Gerg-L@users.noreply.github.com>
+Then we should exlude that it is the same directory. Any arbitrary subdir should work though.

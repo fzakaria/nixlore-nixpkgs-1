@@ -1,17 +1,15 @@
-From: "redyf" <redyf@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goreleaser: 2.0.1 -> 2.1.0
-Date: Sun, 14 Jul 2024 02:13:51 +0000
-Message-ID: <326977.r2176567960@nixpkgs.nixlore.dev>
-In-Reply-To: <326977@nixpkgs.nixlore.dev>
-References: <326977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] ffmpeg_5: drop
+Date: Sun, 14 Jul 2024 02:16:36 +0000
+Message-ID: <326618.c2227169958@nixpkgs.nixlore.dev>
+In-Reply-To: <326618@nixpkgs.nixlore.dev>
+References: <326618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326977#pullrequestreview-2176567960
-X-GitHub-Login: redyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326618#issuecomment-2227169958
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: redyf <redyf@users.noreply.github.com>
+cc @pluiedev @RaghavSood for testing dim

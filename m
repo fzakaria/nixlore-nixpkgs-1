@@ -1,101 +1,151 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python312Packages.strpdatetime: init at 0.3.0
-Date: Sun, 14 Jul 2024 01:48:45 +0000
-Message-ID: <326978.patch.72a0348acbb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python312Packages.osxphotos: init at 0.68.2
+Date: Sun, 14 Jul 2024 01:48:46 +0000
+Message-ID: <326978.patch.ad5e2db9a67b@nixpkgs.nixlore.dev>
 In-Reply-To: <326978@nixpkgs.nixlore.dev>
 References: <326978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326978/commits/72a0348acbb6fb79d778efc9cbed98aa407747e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326978/commits/ad5e2db9a67bf1a6b906f9343042b0d54790edc6
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix description
-
-strpdatetime fix
-
-strpdatetime
 ---
- .../python-modules/strpdatetime/default.nix   | 39 +++++++++++++++++++
- .../strpdatetime/fix-locale.patch             | 10 +++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/strpdatetime/default.nix
- create mode 100644 pkgs/development/python-modules/strpdatetime/fix-locale.patch
+ .../python-modules/osxphotos/default.nix      | 112 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 114 insertions(+)
+ create mode 100644 pkgs/development/python-modules/osxphotos/default.nix
 
-diff --git a/pkgs/development/python-modules/strpdatetime/default.nix b/pkgs/development/python-modules/strpdatetime/default.nix
+diff --git a/pkgs/development/python-modules/osxphotos/default.nix b/pkgs/development/python-modules/osxphotos/default.nix
 new file mode 100644
-index 000000000000..f7e758bd1c3f
+index 000000000000..b62e22d256aa
 --- /dev/null
-+++ b/pkgs/development/python-modules/strpdatetime/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/osxphotos/default.nix
+@@ -0,0 +1,112 @@
 +{
++  stdenv,
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  poetry-core,
++  setuptools,
++
++  bitmath,
++  bpylist2,
++  click,
++  mako,
++  more-itertools,
++  objexplore,
++  packaging,
++  pathvalidate,
++  pip,
++  ptpython,
++  pytimeparse2,
++  pyyaml,
++  requests,
++  rich-theme-manager,
++  rich,
++  shortuuid,
++  strpdatetime,
++  tenacity,
 +  textx,
++  toml,
++  wrapt,
++  wurlitzer,
++  xdg-base-dirs,
++
 +  pytestCheckHook,
++  pytest-mock,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "strpdatetime";
-+  version = "0.3.0";
++  pname = "osxphotos";
++  version = "0.68.2";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "RhetTbull";
-+    repo = "strpdatetime";
-+    rev = "v${version}";
-+    hash = "sha256-eb3KJCFRkEt9KEP1gMQYuP50qXqItrexJhKvtJDHl9o=";
++    repo = "osxphotos";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-iPeidbPoF0AG6TJDWloXwpwzJ4oWEglKVLp2yywnyZs=";
 +  };
 +
-+  build-system = [ poetry-core ];
++  build-system = [ setuptools ];
++  dependencies = [
++    bitmath
++    bpylist2
++    click
++    mako
++    more-itertools
++    objexplore
++    packaging
++    pathvalidate
++    pip
++    ptpython
++    pytimeparse2
++    pyyaml
++    requests
++    rich-theme-manager
++    rich
++    shortuuid
++    strpdatetime
++    tenacity
++    textx
++    toml
++    wrapt
++    wurlitzer
++    xdg-base-dirs
++  ];
 +
-+  dependencies = [ textx ];
-+  pythonRelaxDeps = [ "textx" ];
++  pythonRelaxDeps = [
++    "mako"
++    "more-itertools"
++    "objexplore"
++    "textx"
++  ];
 +
-+  patches = [ ./fix-locale.patch ];
++  pythonImportsCheck = [ "osxphotos" ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-mock
++  ];
 +
-+  pythonImportsCheck = [ "strpdatetime" ];
-+  nativeCheckInputs = [ pytestCheckHook ];
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
++
++  disabledTestPaths = [ "tests/test_comments.py" ];
++  disabledTests = [
++    "test_iphoto_info"
++    "test_from_to_date_tz"
++    "test_function_url"
++    "test_get_local_tz"
++    "test_datetime_naive_to_local"
++    "test_from_to_date_tz"
++    "test_query_from_to_date_alt_location"
++    "test_query_function_url"
++  ];
 +
 +  meta = {
-+    description = "Parse strings into Python datetime objects";
-+    license = lib.licenses.psfl;
-+    changelog = "https://github.com/RhetTbull/strpdatetime/blob/${src.rev}/CHANGELOG.md";
-+    homepage = "https://github.com/RhetTbull/strpdatetime";
++    description = "Export photos from Apple's macOS Photos app and query the Photos library database to access metadata about images";
++    homepage = "https://github.com/RhetTbull/osxphotos";
++    changelog = "https://github.com/RhetTbull/osxphotos/blob/${src.rev}/CHANGELOG.md";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ sigmanificient ];
++    broken = stdenv.isDarwin;
 +  };
 +}
-diff --git a/pkgs/development/python-modules/strpdatetime/fix-locale.patch b/pkgs/development/python-modules/strpdatetime/fix-locale.patch
-new file mode 100644
-index 000000000000..d79bd63c6655
---- /dev/null
-+++ b/pkgs/development/python-modules/strpdatetime/fix-locale.patch
-@@ -0,0 +1,10 @@
-+diff --git a/tests/test_strpdatetime.py b/tests/test_strpdatetime.py
-+index 6c371d6..a3d0232 100644
-+--- a/tests/test_strpdatetime.py
-++++ b/tests/test_strpdatetime.py
-+@@ -44,5 +44,4 @@ TEST_DATA = [
-+ @pytest.mark.parametrize("string, format, expected", TEST_DATA)
-+ def test_datetime_strptime(string, format, expected):
-+     """Test datetime_strptime"""
-+-    locale.setlocale(locale.LC_ALL, "en_US.UTF-8")
-+     assert strpdatetime(string, format) == expected
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 97bcf2f3274b..70b851d268fb 100644
+index 70b851d268fb..40134610e7c2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14923,6 +14923,8 @@ self: super: with self; {
+@@ -9598,6 +9598,8 @@ self: super: with self; {
  
-   striprtf = callPackage ../development/python-modules/striprtf { };
+   ossfs = callPackage ../development/python-modules/ossfs { };
  
-+  strpdatetime = callPackage ../development/python-modules/strpdatetime { };
++  osxphotos = callPackage ../development/python-modules/osxphotos { };
 +
-   structlog = callPackage ../development/python-modules/structlog { };
+   ots-python = callPackage ../development/python-modules/ots-python { };
  
-   stubserver = callPackage ../development/python-modules/stubserver { };
+   outcome = callPackage ../development/python-modules/outcome { };

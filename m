@@ -1,34 +1,27 @@
-From: "Jorge Javier Araya Navarro" <jorge@esavara.cr>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] obs-studio-plugins.obs-source-record: add maintainer shackra
-Date: Sun, 14 Jul 2024 04:40:16 +0000
-Message-ID: <327012.patch.b39d7984c146@nixpkgs.nixlore.dev>
-In-Reply-To: <327012@nixpkgs.nixlore.dev>
-References: <327012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] thunderbird-128: init at 128.0esr (+refactor)
+Date: Sun, 14 Jul 2024 04:45:28 +0000
+Message-ID: <326873.rc1677018274@nixpkgs.nixlore.dev>
+In-Reply-To: <326873.patch.37a7071f1523@nixpkgs.nixlore.dev>
+References: <326873@nixpkgs.nixlore.dev> <326873.patch.37a7071f1523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327012/commits/b39d7984c14626ef0c10f89451b48758d9c3c729
-X-GitHub-Login: elzorrorebelde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326873#discussion_r1677018274
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/obs-studio/plugins/obs-source-record.nix           | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+> @@ -1,17 +1,15 @@
+> [...]
+>      binaryName = pname;
+>      src = fetchurl {
+>        url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
+> -      sha512 = "182f35e8e5ece98d18dfefe106c73bc97fbc619f59772d9b3455b7c8af412021ecc5eae97a12515224e91deb814abb7a6ef7f538c450e9e77fdfd84078678038";
+> +      inherit sha512;
+>      };
+>      extraPatches = [
+>        # The file to be patched is different from firefox's `no-buildconfig-ffx90.patch`.
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-source-record.nix b/pkgs/applications/video/obs-studio/plugins/obs-source-record.nix
-index 133115af26a5..23cc300d7f70 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-source-record.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-source-record.nix
-@@ -31,7 +31,10 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "OBS Studio plugin to make sources available to record via a filter";
-     homepage = "https://github.com/exeldro/obs-source-record";
--    maintainers = with maintainers; [ robbins ];
-+    maintainers = with maintainers; [
-+      robbins
-+      shackra
-+    ];
-     license = licenses.gpl2Only;
-     platforms = [ "x86_64-linux" ];
-   };
+Does this still need to be patched? Filename references 115.

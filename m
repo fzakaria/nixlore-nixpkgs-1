@@ -1,20 +1,21 @@
-From: "ahbnr" <ahbnr@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Networking between docker containers fails unless ~~firewall~~ checkReversePath is disabled
-Date: Sun, 14 Jul 2024 07:53:44 +0000
-Message-ID: <298165.c2227231440@nixpkgs.nixlore.dev>
-In-Reply-To: <298165@nixpkgs.nixlore.dev>
-References: <298165@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_freeimage_unstable-2021-11-01_=E2=86=92_uns?= =?utf-8?q?table-2023-05-20?=
+Date: Sun, 14 Jul 2024 11:20:32 +0000
+Message-ID: <298114.c2227309103@nixpkgs.nixlore.dev>
+In-Reply-To: <298114@nixpkgs.nixlore.dev>
+References: <298114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298165#issuecomment-2227231440
-X-GitHub-Login: ahbnr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298114#issuecomment-2227309103
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi, from my tests, the issue is not that container-to-container communication is broken, but rather that the firewall drops _forwarded_ packets. This causes problems with [kind](https://kind.sigs.k8s.io/) (e.g. [kubernetes-sigs/kind#3443](https://github.com/kubernetes-sigs/kind/issues/3443)) and other projects that that expect containers to act as gateways.
+Our position is that freeimage is unmaintainable.
 
-The situation described by squat looks quite similar to a problem I recently encountered. So perhaps the following information is useful to someone since it helped me quite a bit:
+The upstream updates since the version in nixpkgs are basically updates of the bundled libs, which we ~make~ made serious efforts to de-vendor and replace with nixpkgs-versions anyway, so probably wouldn't make any difference to the resulting package.
 
-Instead of completely disabling the firewall, it might be sufficient to disable `networking.firewall.checkReversePath`.
-Alternatively, one can add specific exceptions to the chain `nixos-fw-rpfilter` in the `mangle` table, see also https://unix.stackexchange.com/a/780036/625340
+The vulnerabilities listed in `knownVulnerabilities` are largely *in freeimage code* and I don't see any signs of them having been addressed or even acknowledged by upstream.
+
+From what I can tell, there is no way of providing any package that depends on freeimage in a secure way. Packages that depend on freeimage need to have their upstreams made aware of this so they can stop using it.

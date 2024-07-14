@@ -1,27 +1,23 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet: strip signature files from NuGet
-Date: Sun, 14 Jul 2024 19:24:48 +0000
-Message-ID: <326785.rc1677191763@nixpkgs.nixlore.dev>
-In-Reply-To: <326785.rc1676955534@nixpkgs.nixlore.dev>
-References: <326785@nixpkgs.nixlore.dev> <326785.rc1676955534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ollama: split cuda and rocm from service test
+Date: Sun, 14 Jul 2024 19:32:38 +0000
+Message-ID: <326939.rc1677192853@nixpkgs.nixlore.dev>
+In-Reply-To: <326939.patch.aa8e02582ddd@nixpkgs.nixlore.dev>
+References: <326939@nixpkgs.nixlore.dev> <326939.patch.aa8e02582ddd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326785#discussion_r1677191763
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326939#discussion_r1677192853
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dotnet/make-nuget-deps/default.nix b/pkgs/build-support/dotnet/make-nuget-deps/default.nix
-> @@ -1,14 +1,30 @@
-> [...]
-> +    stdenvNoCC.mkDerivation {
->        name = "${pname}.${version}.nupkg";
-> -      # There is no need to verify whether both sha256 and hash are
-> -      # valid here, because nuget-to-nix does not generate a deps.nix
-> -      # containing both.
-> -      inherit url sha256 hash;
-> +      src = fetchurl {
-> +        name = "${pname}.${version}.nupkg.${url}";
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -686,6 +686,8 @@ in {
+>    oddjobd = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./oddjobd.nix {};
+>    oh-my-zsh = handleTest ./oh-my-zsh.nix {};
+>    ollama = handleTest ./ollama.nix {};
+> +  ollama-cuda = handleTestOn ["x86_64-linux" "aarch64-linux"] ./ollama-cuda.nix {};
+> +  ollama-rocm = handleTestOn ["x86_64-linux" "aarch64-linux"] ./ollama-rocm.nix {};
 
-Yeah, I wouldn't mind if they have the same names, if differentiating them causes some sort of problem.
+question (optional): Would it be possible to use `runTest` instead ?

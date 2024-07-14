@@ -1,16 +1,50 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hostapd: add `nixosTests.wpa_supplicant` to `passthru.tests`
+Subject: [PATCH 1/1] hostapd: add nixosTests.wpa_supplicant to passthru.tests
 Date: Sun, 14 Jul 2024 23:30:25 +0000
-Message-ID: <327197.c2227518309@nixpkgs.nixlore.dev>
-In-Reply-To: <327197@nixpkgs.nixlore.dev>
-References: <327197@nixpkgs.nixlore.dev>
+Message-ID: <327221.patch.2bd7456c9982@nixpkgs.nixlore.dev>
+In-Reply-To: <327221@nixpkgs.nixlore.dev>
+References: <327221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327197#issuecomment-2227518309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327221/commits/2bd7456c9982f1026eb50cfaf8afeb4f8839491e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #327221
+(cherry picked from commit d2ebb01d11a550dc00bd88964aeafd9b43324e8d)
+---
+ pkgs/os-specific/linux/hostapd/default.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/hostapd/default.nix b/pkgs/os-specific/linux/hostapd/default.nix
+index ebc973670054..27716fd32de0 100644
+--- a/pkgs/os-specific/linux/hostapd/default.nix
++++ b/pkgs/os-specific/linux/hostapd/default.nix
+@@ -1,4 +1,14 @@
+-{ lib, stdenv, fetchurl, fetchpatch, pkg-config, libnl, openssl, sqlite ? null }:
++{
++  lib,
++  stdenv,
++  fetchurl,
++  fetchpatch,
++  pkg-config,
++  libnl,
++  openssl,
++  nixosTests,
++  sqlite ? null,
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "hostapd";
+@@ -148,6 +158,10 @@ stdenv.mkDerivation rec {
+     install -vD hostapd_cli.1 -t $man/share/man/man1
+   '';
+ 
++  passthru.tests = {
++    inherit (nixosTests) wpa_supplicant;
++  };
++
+   meta = with lib; {
+     homepage = "https://w1.fi/hostapd/";
+     description = "A user space daemon for access point and authentication servers";

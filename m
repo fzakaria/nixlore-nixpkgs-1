@@ -1,44 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] sequoia-sqop: 0.34.0 -> 0.35.0
-Date: Sun, 14 Jul 2024 20:48:15 +0000
-Message-ID: <327204.patch.e6ca48e643ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python312Packages.uiprotect: 5.2.0 -> 5.2.2
+Date: Sun, 14 Jul 2024 20:48:16 +0000
+Message-ID: <327204.patch.3d141318e184@nixpkgs.nixlore.dev>
 In-Reply-To: <327204@nixpkgs.nixlore.dev>
 References: <327204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327204/commits/e6ca48e643ed3ba8373612c17740ed2d1c8722c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327204/commits/3d141318e18478ec7296a24a9c14a916bd6171cc
 X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/sequoia-sqop/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/uiprotect/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/sequoia-sqop/default.nix b/pkgs/tools/security/sequoia-sqop/default.nix
-index 2aba6b9043c9..2354a63d9737 100644
---- a/pkgs/tools/security/sequoia-sqop/default.nix
-+++ b/pkgs/tools/security/sequoia-sqop/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/uiprotect/default.nix b/pkgs/development/python-modules/uiprotect/default.nix
+index 6a93690a5abf..ccbd1a82f1c6 100644
+--- a/pkgs/development/python-modules/uiprotect/default.nix
++++ b/pkgs/development/python-modules/uiprotect/default.nix
+@@ -37,7 +37,7 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "sequoia-sqop";
--  version = "0.34.0";
-+  version = "0.35.0";
+ buildPythonPackage rec {
+   pname = "uiprotect";
+-  version = "5.2.0";
++  version = "5.2.2";
+   pyproject = true;
  
-   src = fetchFromGitLab {
-     owner = "sequoia-pgp";
-@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage rec {
-     # generated etc
-     repo = "sequoia-sop";
-     rev = "v${version}";
--    hash = "sha256-RpXMF0Q5Dp0zDt1gPl2Z3RKyDa4NI0uZY7kIc230F48=";
-+    hash = "sha256-JgLozj9LZwk6TRHj2d4kiq8j3aILBUWaE9ldzvlTBNs=";
+   disabled = pythonOlder "3.10";
+@@ -46,7 +46,7 @@ buildPythonPackage rec {
+     owner = "uilibs";
+     repo = "uiprotect";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-VH8b++7C4bLLoZoefc9zd9S7HTkrDiE7Wle3wkwvjoA=";
++    hash = "sha256-XWsb/sEXJynb8NEdSm9LMPKTZbacwYHHTUaol1nR3kM=";
    };
  
--  cargoHash = "sha256-ccEnZPFUYU5F1PqkX1u7K2xuWYShhzJwEOfBEbi53gg=";
-+  cargoHash = "sha256-Z0UqJRm4QepMl83zE1TI7g/pc7b9XxUWeaMVVrp0zZ8=";
- 
-   nativeBuildInputs = [
-     pkg-config
+   postPatch = ''

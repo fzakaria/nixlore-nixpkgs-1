@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hasrthur" <hasrthur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] balena-cli: 18.2.17 -> 18.2.29
-Date: Sun, 14 Jul 2024 20:48:14 +0000
-Message-ID: <327204.patch.4962e9388923@nixpkgs.nixlore.dev>
-In-Reply-To: <327204@nixpkgs.nixlore.dev>
-References: <327204@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nvidia-x11-555.58.02-6.9.9.drv
+Date: Sun, 14 Jul 2024 20:48:15 +0000
+Message-ID: <327116.c2227478710@nixpkgs.nixlore.dev>
+In-Reply-To: <327116@nixpkgs.nixlore.dev>
+References: <327116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327204/commits/4962e9388923adac6efb89737cd6e69ebf93d3e9
-X-GitHub-Login: d-xo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327116#issuecomment-2227478710
+X-GitHub-Login: hasrthur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/balena-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@Kiskae you were right - the problem is on my side: I disabled xmp1 for the memory in the bios and I managed to install both latest kernel and stable nvidia drivers. 
+```console
+❯ uname -a
+Linux nixos 6.9.9 #1-NixOS SMP PREEMPT_DYNAMIC Thu Jul 11 10:51:24 UTC 2024 x86_64 GNU/Linux
 
-diff --git a/pkgs/tools/admin/balena-cli/default.nix b/pkgs/tools/admin/balena-cli/default.nix
-index f5850aa82c00..03cadd46a45f 100644
---- a/pkgs/tools/admin/balena-cli/default.nix
-+++ b/pkgs/tools/admin/balena-cli/default.nix
-@@ -18,16 +18,16 @@ let
-   };
- in buildNpmPackage' rec {
-   pname = "balena-cli";
--  version = "18.2.17";
-+  version = "18.2.29";
- 
-   src = fetchFromGitHub {
-     owner = "balena-io";
-     repo = "balena-cli";
-     rev = "v${version}";
--    hash = "sha256-sWe7D89bL7mWanxCAOAso6J9fuxPFh3PHUL2mR8aOBs=";
-+    hash = "sha256-y2dlyu/JEWeNQ8yBVO5pNwm3qnVe3BLAeW5poyOu0+A=";
-   };
- 
--  npmDepsHash = "sha256-lYgt0du8OfJitVbfWiUqrEGulvs/OxqF4AdxyGCRCJY=";
-+  npmDepsHash = "sha256-01w+fyepZbxpN3NvtXWYZDPsIbT6jm3DGNbJ6Ibm0dQ=";
- 
-   postPatch = ''
-     ln -s npm-shrinkwrap.json package-lock.json
+~
+❯ cat /etc/current-system-packages | grep nvidia
+nvidia-settings-555.58.02
+nvidia-x11-555.58.02-6.9.9
+```
+
+Thank you for your help!

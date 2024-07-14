@@ -1,50 +1,57 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] electrum{,-grs,-lts}: drop tlslite-ng dependency
-Date: Sun, 14 Jul 2024 07:14:26 +0000
-Message-ID: <327041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electrum{,-grs,-ltc}: drop tlslite-ng dependency
+Date: Sun, 14 Jul 2024 07:14:27 +0000
+Message-ID: <327041.patch.3470a1b29a99@nixpkgs.nixlore.dev>
+In-Reply-To: <327041@nixpkgs.nixlore.dev>
+References: <327041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327041/commits/3470a1b29a99012103d7b9f400496359fe174eb2
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- not used since version 2.4.1
-- fixes https://github.com/NixOS/nixpkgs/issues/327001
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+not used since version 2.4.1
 ---
+ pkgs/applications/misc/electrum/default.nix | 1 -
+ pkgs/applications/misc/electrum/grs.nix     | 1 -
+ pkgs/applications/misc/electrum/ltc.nix     | 1 -
+ 3 files changed, 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327041
-base-commit: 86e9538a5f53a4190a89fbca27b85e62f6ef966f
+diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
+index 96afa4d39a1b..859d7bb42b00 100644
+--- a/pkgs/applications/misc/electrum/default.nix
++++ b/pkgs/applications/misc/electrum/default.nix
+@@ -88,7 +88,6 @@ python.pkgs.buildPythonApplication {
+     pysocks
+     qrcode
+     requests
+-    tlslite-ng
+     certifi
+     jsonpatch
+     # plugins
+diff --git a/pkgs/applications/misc/electrum/grs.nix b/pkgs/applications/misc/electrum/grs.nix
+index 4ca911126c5b..9d71a5886be6 100644
+--- a/pkgs/applications/misc/electrum/grs.nix
++++ b/pkgs/applications/misc/electrum/grs.nix
+@@ -54,7 +54,6 @@ python3.pkgs.buildPythonApplication {
+     pysocks
+     qrcode
+     requests
+-    tlslite-ng
+     certifi
+     jsonpatch
+     # plugins
+diff --git a/pkgs/applications/misc/electrum/ltc.nix b/pkgs/applications/misc/electrum/ltc.nix
+index ef52f6211fda..d74f706cbf92 100644
+--- a/pkgs/applications/misc/electrum/ltc.nix
++++ b/pkgs/applications/misc/electrum/ltc.nix
+@@ -70,7 +70,6 @@ python3.pkgs.buildPythonApplication {
+     pysocks
+     qrcode
+     requests
+-    tlslite-ng
+     certifi
+     # plugins
+     btchip-python

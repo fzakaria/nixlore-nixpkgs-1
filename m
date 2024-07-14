@@ -1,15 +1,15 @@
-From: "ForkKILLET" <ForkKILLET@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qq: login info is reset upon rebooting
-Date: Sat, 13 Jul 2024 12:49:19 +0000
-Message-ID: <306930.c2226889180@nixpkgs.nixlore.dev>
-In-Reply-To: <306930@nixpkgs.nixlore.dev>
-References: <306930@nixpkgs.nixlore.dev>
+Subject: Re: spiped module: error in default configuration
+Date: Sun, 14 Jul 2024 12:04:54 +0000
+Message-ID: <306789.closed.1720958694@nixpkgs.nixlore.dev>
+In-Reply-To: <306789@nixpkgs.nixlore.dev>
+References: <306789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306930#issuecomment-2226889180
-X-GitHub-Login: ForkKILLET
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306789
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same. Always detected as a new device when logging in.
+Closed.

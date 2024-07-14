@@ -1,55 +1,51 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/btrbk: undeprecate extraPackages
-Date: Sun, 14 Jul 2024 17:14:22 +0000
-Message-ID: <327154.patch.4d3f56b92cb4@nixpkgs.nixlore.dev>
-In-Reply-To: <327154@nixpkgs.nixlore.dev>
-References: <327154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [24.05] hostapd: apply patch for CVE-2024-3596
+Date: Sun, 14 Jul 2024 17:15:34 +0000
+Message-ID: <327155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327154/commits/4d3f56b92cb480a5c486fb0868d82bf93e1659e3
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327155
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it is required on systems where ssh access is configured for
-lz4-compressed btrfs send, but no instances are present.
+## Description of changes
 
-fixes https://github.com/NixOS/nixpkgs/issues/316676
+Backport of  #325962
 
-(cherry picked from commit 952b1a3d96976364fef3ebf239829dda5436151c)
+cc @oddlama
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/doc/manual/release-notes/rl-2405.section.md | 4 +---
- nixos/modules/services/backup/btrbk.nix           | 4 ----
- 2 files changed, 1 insertion(+), 7 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index 0129f72dd76b..6ac5c9d45a58 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -681,9 +681,7 @@ Use `services.pipewire.extraConfig` or `services.pipewire.configPackages` for Pi
-   The previous native backends remain available but are now minimally maintained. Refer to [upstream documentation](https://doc.qt.io/qt-6/qtmultimedia-index.html#ffmpeg-as-the-default-backend) for further details about each platform.
- 
- - `services.btrbk` now automatically selects and provides required compression
--  program depending on the configured `stream_compress` option. Since this
--  replaces the need for the `extraPackages` option, this option will be
--  deprecated in future releases.
-+  program depending on the configured `stream_compress` option.
- 
- - `services.github-runner` module has been removed. To configure a single GitHub Actions Runner refer to `services.github-runners.*`. Note that this will trigger a new runner registration.
- 
-diff --git a/nixos/modules/services/backup/btrbk.nix b/nixos/modules/services/backup/btrbk.nix
-index 06ca4236eaf2..fa6c67ff7cbf 100644
---- a/nixos/modules/services/backup/btrbk.nix
-+++ b/nixos/modules/services/backup/btrbk.nix
-@@ -204,10 +204,6 @@ in
-   };
-   config = mkIf (sshEnabled || serviceEnabled) {
- 
--    warnings = optional (cfg.extraPackages != []) ''
--      extraPackages option will be deprecated in future releases. Programs required for compression are now automatically selected depending on services.btrbk.instances.<name>.settings.stream_compress option.
--    '';
--
-     environment.systemPackages = [ pkgs.btrbk ] ++ cfg.extraPackages;
- 
-     security.sudo.extraRules = mkIf (sudo_doas == "sudo") [ sudoRule ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327155
+base-commit: fa4dd14e99394b6888a3913af42a04a9110e3bcc

@@ -1,15 +1,15 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] quodlibet: clean up, alternative fix for Python 3.12
-Date: Sun, 14 Jul 2024 10:47:29 +0000
-Message-ID: <326924.c2227300017@nixpkgs.nixlore.dev>
-In-Reply-To: <326924@nixpkgs.nixlore.dev>
-References: <326924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.uiprotect: 5.2.0 -> 5.2.2
+Date: Sun, 14 Jul 2024 10:54:07 +0000
+Message-ID: <327005.merged.1720954447@nixpkgs.nixlore.dev>
+In-Reply-To: <327005@nixpkgs.nixlore.dev>
+References: <327005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326924#issuecomment-2227300017
-X-GitHub-Login: paveloom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327005
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I think so. I thought there would be more patches required, but it turned out to be manageable.
+Merged into master as 12ae10550b0d3a185fe9b0f36379c7985e87a1a4.

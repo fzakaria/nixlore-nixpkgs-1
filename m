@@ -1,62 +1,42 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] SDL2_image_2_6: migrate to by-name
-Date: Sun, 14 Jul 2024 20:48:05 +0000
-Message-ID: <327204.patch.c96ec3fdfd84@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] woodpecker-plugin-git: 2.5.0 -> 2.5.1
+Date: Sun, 14 Jul 2024 20:48:06 +0000
+Message-ID: <327204.patch.29e48d84c3a2@nixpkgs.nixlore.dev>
 In-Reply-To: <327204@nixpkgs.nixlore.dev>
 References: <327204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327204/commits/c96ec3fdfd84a45054c708b3330dfcea8d549cdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327204/commits/29e48d84c3a255dceeaeb750271005c715d3365e
 X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sd/SDL2_image_2_6/package.nix | 15 +++++++++++++++
- pkgs/top-level/all-packages.nix            | 10 ----------
- 2 files changed, 15 insertions(+), 10 deletions(-)
- create mode 100644 pkgs/by-name/sd/SDL2_image_2_6/package.nix
+ .../woodpecker-plugin-git/default.nix                       | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sd/SDL2_image_2_6/package.nix b/pkgs/by-name/sd/SDL2_image_2_6/package.nix
-new file mode 100644
-index 000000000000..ef57e146098e
---- /dev/null
-+++ b/pkgs/by-name/sd/SDL2_image_2_6/package.nix
-@@ -0,0 +1,15 @@
-+# Dependency for hedgewars:
-+# https://github.com/NixOS/nixpkgs/pull/274185#issuecomment-1856764786
-+{
-+  lib,
-+  SDL2_image,
-+  fetchurl,
-+}:
-+
-+SDL2_image.overrideAttrs (oldAttrs: {
-+  version = "2.6.3";
-+  src = fetchurl {
-+    inherit (oldAttrs.src) url;
-+    hash = "sha256-kxyb5b8dfI+um33BV4KLfu6HTiPH8ktEun7/a0g2MSw=";
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8d9753601b43..65264ddc5ef6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23972,16 +23972,6 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) AudioUnit Cocoa CoreAudio CoreServices ForceFeedback OpenGL;
+diff --git a/pkgs/development/tools/continuous-integration/woodpecker-plugin-git/default.nix b/pkgs/development/tools/continuous-integration/woodpecker-plugin-git/default.nix
+index 37596774bbde..1008d32401d5 100644
+--- a/pkgs/development/tools/continuous-integration/woodpecker-plugin-git/default.nix
++++ b/pkgs/development/tools/continuous-integration/woodpecker-plugin-git/default.nix
+@@ -7,16 +7,16 @@
+ 
+ buildGoModule rec {
+   pname = "woodpecker-plugin-git";
+-  version = "2.5.0";
++  version = "2.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "woodpecker-ci";
+     repo = "plugin-git";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-vQcHEsOJFMbrt5KpoHB59g5gIxwXQuJpudhu2qbgCY8=";
++    hash = "sha256-vGJk9IfpuZp0FNLzojFiUGvOpj7EP4cr9ylIoUbddmY=";
    };
  
--  # Pinned for hedgewars:
--  #   https://github.com/NixOS/nixpkgs/pull/274185#issuecomment-1856764786
--  SDL2_image_2_6 = SDL2_image.overrideAttrs (oldAttrs: {
--    version = "2.6.3";
--    src = fetchurl {
--      inherit (oldAttrs.src) url;
--      hash = "sha256-kxyb5b8dfI+um33BV4KLfu6HTiPH8ktEun7/a0g2MSw=";
--    };
--  });
--
-   sdrplay = callPackage ../applications/radio/sdrplay { };
+-  vendorHash = "sha256-nPeF6Z+d69o1JwCUlzVREx8DyIqokHIfTRC1/S5XG6A=";
++  vendorHash = "sha256-rUXi3oaawTJoGPmVxmdR1v2eh8BIvCBjxJBz3XRygEg=";
  
-   sdr-j-fm = libsForQt5.callPackage ../applications/radio/sdr-j-fm { };
+   CGO_ENABLED = "0";
+ 

@@ -1,19 +1,20 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] azure-cli-extensions.containerapp: init at 0.3.53
-Date: Sun, 14 Jul 2024 00:04:21 +0000
-Message-ID: <326954.c2227142804@nixpkgs.nixlore.dev>
-In-Reply-To: <326954@nixpkgs.nixlore.dev>
-References: <326954@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] nix-fast-build: init at 1.0.0
+Date: Sun, 14 Jul 2024 00:06:44 +0000
+Message-ID: <326958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326954#issuecomment-2227142804
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326958
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@giggio  Your PR's name should be: `azure-cli: Add azure-cli extension containerapp`. 
+Bot-based backport to `release-24.05`, triggered by a label in #313554.
 
-View [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) for details.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Welcome to nixpkgs by the way.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326958
+base-commit: 74348da2f3a312ee25cea09b98cdba4cb9fa5d5d

@@ -1,28 +1,41 @@
-From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_vscode-langservers-extracted:_avoid_vscodium_ru?= =?utf-8?q?ntime_dependencies_by_=E2=80=A6?=
-Date: Sun, 14 Jul 2024 20:19:07 +0000
-Message-ID: <326571.c2227472608@nixpkgs.nixlore.dev>
-In-Reply-To: <326571@nixpkgs.nixlore.dev>
-References: <326571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: strip signature files from NuGet
+Date: Sun, 14 Jul 2024 20:20:34 +0000
+Message-ID: <326785.rc1677199182@nixpkgs.nixlore.dev>
+In-Reply-To: <326785.patch.368fc1c5b12a@nixpkgs.nixlore.dev>
+References: <326785@nixpkgs.nixlore.dev> <326785.patch.368fc1c5b12a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326571#issuecomment-2227472608
-X-GitHub-Login: Lord-Valen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326785#discussion_r1677199182
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fails on x86 darwin
-```
-> Running phase: unpackPhase
+> diff --git a/pkgs/build-support/dotnet/make-nuget-deps/default.nix b/pkgs/build-support/dotnet/make-nuget-deps/default.nix
+> @@ -1,14 +1,35 @@
+> [...]
+> +        # valid here, because nuget-to-nix does not generate a deps.nix
+> +        # containing both.
+> +        inherit url sha256 hash;
+> +      };
+> +      dontUnpack = true;
+> +      installPhase = ''
+> +        runHook preInstall
+> +        install -Dm644 "$src" "$out"
 
-> unpacking source archive /nix/store/036vik9b785i8i45h9yrnljzarzwbds9-source
+I think we can omit `install` altogether with `--output-file` flag and use `runCommand` instead `stdenvNoCC.mkDerivation`. What do you think?
 
-> calling 'unpackCmd' function hook '_defaultUnpack' /nix/store/036vik9b785i8i45h9yrnljzarzwbds9-source
-
-> unpacking source archive /nix/store/kzbrwnbmbahiyj11ik21hqmbkan3k71b-VSCodium-darwin-x64-1.90.2.24171.zip
-
-> calling 'unpackCmd' function hook '_defaultUnpack' /nix/store/kzbrwnbmbahiyj11ik21hqmbkan3k71b-VSCodium-darwin-x64-1.90.2.24171.zip
-
-> do not know how to unpack source archive /nix/store/kzbrwnbmbahiyj11ik21hqmbkan3k71b-VSCodium-darwin-x64-1.90.2.24171.zip
+```nix
+let
+  src = fetchurl { … };
+in
+runCommand src.name
+  {
+    inherit src;
+    nativeBuildInputs = [ zip ];
+  }
+  ''
+    zip --temp-path "$TMPDIR" --output-file "$out" --delete "$src" .signature.p7s || (( $? == 12 ))
+  ''
 ```

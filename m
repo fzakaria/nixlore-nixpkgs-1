@@ -1,38 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyenv: 2.4.5 -> 2.4.7
-Date: Sun, 14 Jul 2024 21:41:46 +0000
-Message-ID: <327212.patch.7c725a1dc65e@nixpkgs.nixlore.dev>
-In-Reply-To: <327212@nixpkgs.nixlore.dev>
-References: <327212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] home-assistant: support aquacell component
+Date: Sun, 14 Jul 2024 21:45:56 +0000
+Message-ID: <327185.rc1677210252@nixpkgs.nixlore.dev>
+In-Reply-To: <327185.patch.a5c95926e244@nixpkgs.nixlore.dev>
+References: <327185@nixpkgs.nixlore.dev> <327185.patch.a5c95926e244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327212/commits/7c725a1dc65eb531e42f8bd0db12f9081187a19b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327185#discussion_r1677210252
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/pyenv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/attr/default.nix b/pkgs/development/python-modules/attr/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  };
+> +
+> +  build-system = [ setuptools ];
+> +
+> +  pythonImportsCheck = [
+> +    "dry_attr"
+> +    "attr"
+> +  ];
 
-diff --git a/pkgs/development/tools/pyenv/default.nix b/pkgs/development/tools/pyenv/default.nix
-index 5088c01b4882..edbf8a5dfdd2 100644
---- a/pkgs/development/tools/pyenv/default.nix
-+++ b/pkgs/development/tools/pyenv/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pyenv";
--  version = "2.4.5";
-+  version = "2.4.7";
- 
-   src = fetchFromGitHub {
-     owner = "pyenv";
-     repo = "pyenv";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-0MMPbn6BaIn623nHYuNYsiMIFF0y2fAYmjxZ/XESyTg=";
-+    hash = "sha256-DrLma9gR9wy0IULtCoD/gTHMFPVyxijGACqcoQnYUHY=";
-   };
- 
-   nativeBuildInputs = [
+```
+  checkPhase = ''
+    runHook preCheck
+    ${python.interpreter} -c "import dry_attr; dry_attr.test()"
+    runHook postCheck
+  '';
+```
+
+from tox.ini.

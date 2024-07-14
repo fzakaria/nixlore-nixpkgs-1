@@ -1,47 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shpool: 0.6.2 -> 0.6.3
-Date: Sun, 14 Jul 2024 01:10:20 +0000
-Message-ID: <326971.patch.88d05be4a28c@nixpkgs.nixlore.dev>
-In-Reply-To: <326971@nixpkgs.nixlore.dev>
-References: <326971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tuifimanager: 4.0.6 -> 4.1.7
+Date: Sun, 14 Jul 2024 01:18:37 +0000
+Message-ID: <326616.c2227157616@nixpkgs.nixlore.dev>
+In-Reply-To: <326616@nixpkgs.nixlore.dev>
+References: <326616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326971/commits/88d05be4a28ccad961faef5f85859882cbf7e5a2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326616#issuecomment-2227157616
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shpool/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> 4.1.7 was released earlier today
 
-diff --git a/pkgs/by-name/sh/shpool/package.nix b/pkgs/by-name/sh/shpool/package.nix
-index 0b8be24fd452..34c59c05c563 100644
---- a/pkgs/by-name/sh/shpool/package.nix
-+++ b/pkgs/by-name/sh/shpool/package.nix
-@@ -9,13 +9,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "shpool";
--  version = "0.6.2";
-+  version = "0.6.3";
- 
-   src = fetchFromGitHub {
-     owner = "shell-pool";
-     repo = "shpool";
-     rev = "v${version}";
--    hash = "sha256-6gfK71uM6IOP571Jzv3QPPKITaRteXyySZAstH0e+/M=";
-+    hash = "sha256-RzXlwzCMZ5nDnNfQHzqY9Wu7gvG8y39yR2W3cfl208w=";
-   };
- 
- 
-@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage rec {
-       --replace-fail '/usr/bin/shpool' "$out/bin/shpool"
-   '';
- 
--  cargoHash = "sha256-rJ+Avq/6y68xEcJ+EeFVhFaSWJyC+x0a46cclVsTE4Q=";
-+  cargoHash = "sha256-Xb/ohGzgXR8B6Zfd2pUqgpxK6WQnk2xF4bbCyz1g2os=";
- 
-   buildInputs = [
-     linux-pam
+yeah i made the pr when 4.1.5 was released

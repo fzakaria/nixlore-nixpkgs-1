@@ -1,19 +1,17 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "evanrichter" <evanrichter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libass: 0.17.2 -> 0.17.3
-Date: Sun, 14 Jul 2024 22:22:05 +0000
-Message-ID: <325627.r2176724807@nixpkgs.nixlore.dev>
-In-Reply-To: <325627@nixpkgs.nixlore.dev>
-References: <325627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [24.05] gitu: 0.20.1 -> 0.22.1
+Date: Sun, 14 Jul 2024 23:11:10 +0000
+Message-ID: <325850.c2227513012@nixpkgs.nixlore.dev>
+In-Reply-To: <325850@nixpkgs.nixlore.dev>
+References: <325850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325627#pullrequestreview-2176724807
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325850#issuecomment-2227513012
+X-GitHub-Login: evanrichter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Story, I just don't have the bandwidth right now to rule out the impact of backporting this.
 
-Built on both `x86_64-darwin` and `aarch64-darwin`.
-
-Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>
+It's easy enough to opt in to the latest version with overlays, so I suggest anyone who wants the latest gitu on stable NixOS to use that method.

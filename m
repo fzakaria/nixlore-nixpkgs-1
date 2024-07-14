@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloud-nuke: 0.37.0 -> 0.37.1
-Date: Sun, 14 Jul 2024 15:06:40 +0000
-Message-ID: <327044.merged.1720969600@nixpkgs.nixlore.dev>
-In-Reply-To: <327044@nixpkgs.nixlore.dev>
-References: <327044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goa: 3.17.1 -> 3.17.2
+Date: Sun, 14 Jul 2024 15:07:15 +0000
+Message-ID: <327039.r2176672134@nixpkgs.nixlore.dev>
+In-Reply-To: <327039@nixpkgs.nixlore.dev>
+References: <327039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327039#pullrequestreview-2176672134
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89484beb34af05c71740d790f3cddc96717e827c.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

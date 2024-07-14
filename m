@@ -1,19 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "plebhash" <plebhash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] angie: 1.5.2 -> 1.6.0
-Date: Sun, 14 Jul 2024 04:01:22 +0000
-Message-ID: <324005.c2227186907@nixpkgs.nixlore.dev>
-In-Reply-To: <324005@nixpkgs.nixlore.dev>
-References: <324005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lianad: init at 6.0
+Date: Sun, 14 Jul 2024 14:07:25 +0000
+Message-ID: <323696.rc1677142588@nixpkgs.nixlore.dev>
+In-Reply-To: <323696.rc1668040772@nixpkgs.nixlore.dev>
+References: <323696@nixpkgs.nixlore.dev> <323696.rc1668040772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324005#issuecomment-2227186907
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323696#discussion_r1677142588
+X-GitHub-Login: plebhash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> https://github.com/webserver-llc/angie/releases/tag/Angie-1.6.0 doesn't report anything that looks like breaking changes.
-> 
-> But what's up with the eval error on aarch64-darwin? The other aarch64 test seems to just have timed out
+> diff --git a/pkgs/by-name/li/lianad/package.nix b/pkgs/by-name/li/lianad/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +    copyDesktopItems
+> +    makeWrapper
+> +  ];
+> +
+> +  buildInputs = [
+> +    fontconfig
+> +    systemd
+> +  ];
 
-Looks like a builder issue.
+sounds good!
+
+should I focus on any further changes?

@@ -1,15 +1,18 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.kpipewire: pull upstream fix for screen recording freezes
-Date: Sun, 14 Jul 2024 15:48:35 +0000
-Message-ID: <327077.merged.1720972115@nixpkgs.nixlore.dev>
-In-Reply-To: <327077@nixpkgs.nixlore.dev>
-References: <327077@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: mongodb5 fails building on aarch64 with static_assert(sizeof(decltype(_together)) <= stdx::hardware_constructive_interference_size
+Date: Sun, 14 Jul 2024 15:55:09 +0000
+Message-ID: <327078.c2227394273@nixpkgs.nixlore.dev>
+In-Reply-To: <327078@nixpkgs.nixlore.dev>
+References: <327078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327077
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327078#issuecomment-2227394273
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6bd9a9b4ac5328925048d68bef82f6bfd9519679.
+The upstream patch was applied to `mongodb-6_0`
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/nosql/mongodb/6.0.nix#L21
+
+The AUR patch references the same bug report [SERVER-65664](https://jira.mongodb.org/browse/SERVER-65664)

@@ -1,53 +1,86 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stp: fix setuptools dependency
-Date: Sun, 14 Jul 2024 07:00:21 +0000
-Message-ID: <327037@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stp: patch out use of distutils.sysconfig
+Date: Sun, 14 Jul 2024 07:00:22 +0000
+Message-ID: <327037.patch.894f94a26bac@nixpkgs.nixlore.dev>
+In-Reply-To: <327037@nixpkgs.nixlore.dev>
+References: <327037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327037/commits/894f94a26bacf95044cec17d2e96c66a30955a83
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixing breakage due to setuptools removal in #320924.
-
-Partially resolves #326927.
-
-Update to next stp version will be in a separate PR.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is fully removed in Python 3.12 and should be replaced with
+sysconfig.get_path('purelib').
 ---
+ .../science/logic/stp/default.nix             | 36 +++++++++++++++----
+ 1 file changed, 30 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327037
-base-commit: 7a5ca794793b2bc07c1af429f6688d66c9e39607
+diff --git a/pkgs/applications/science/logic/stp/default.nix b/pkgs/applications/science/logic/stp/default.nix
+index fb41ea07f5a1..be36e484d276 100644
+--- a/pkgs/applications/science/logic/stp/default.nix
++++ b/pkgs/applications/science/logic/stp/default.nix
+@@ -1,5 +1,17 @@
+-{ lib, stdenv, cmake, boost, bison, flex, fetchFromGitHub, perl
+-, python3, python3Packages, zlib, minisat, cryptominisat }:
++{ lib
++, stdenv
++, cmake
++, boost
++, bison
++, flex
++, fetchFromGitHub
++, fetchpatch
++, perl
++, python3
++, zlib
++, minisat
++, cryptominisat
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "stp";
+@@ -8,14 +20,20 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "stp";
+     repo = "stp";
+-    rev    = version;
+-    sha256 = "1yg2v4wmswh1sigk47drwsxyayr472mf4i47lqmlcgn9hhbx1q87";
++    rev = version;
++    hash = "sha256-B+HQF4TJPkYrpodE4qo4JHvlu+a5HTJf1AFyXTnZ4vk=";
+   };
+   patches = [
+     # Fix missing type declaration
+     # due to undeterminisitic compilation
+     # of circularly dependent headers
+     ./stdint.patch
++
++    # Python 3.12+ compatibility for build: https://github.com/stp/stp/pull/450
++    (fetchpatch {
++      url = "https://github.com/stp/stp/commit/fb185479e760b6ff163512cb6c30ac9561aadc0e.patch";
++      hash = "sha256-guFgeWOrxRrxkU7kMvd5+nmML0rwLYW196m1usE2qiA=";
++    })
+   ];
+ 
+   postPatch = ''
+@@ -26,10 +44,16 @@ stdenv.mkDerivation rec {
+     sed -e '1i #include <cstdint>' -i include/stp/AST/ASTNode.h
+   '';
+ 
+-  buildInputs = [ boost zlib minisat cryptominisat python3 ];
++  buildInputs = [
++    boost
++    zlib
++    minisat
++    cryptominisat
++    python3
++  ];
+   nativeBuildInputs = [ cmake bison flex perl ];
+   preConfigure = ''
+-    python_install_dir=$out/${python3Packages.python.sitePackages}
++    python_install_dir=$out/${python3.sitePackages}
+     mkdir -p $python_install_dir
+     cmakeFlagsArray=(
+       $cmakeFlagsArray

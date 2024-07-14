@@ -1,51 +1,125 @@
-From: "xddxdd" <xddxdd@users.noreply.github.com>
+From: "Lan Tian" <xuyh0120@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openvswitch: add dpdk variant
-Date: Sun, 14 Jul 2024 22:45:35 +0000
-Message-ID: <327218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openvswitch: add dpdk variant
+Date: Sun, 14 Jul 2024 22:45:36 +0000
+Message-ID: <327218.patch.3faf76731dd6@nixpkgs.nixlore.dev>
+In-Reply-To: <327218@nixpkgs.nixlore.dev>
+References: <327218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327218/commits/3faf76731dd66a3bfbb7835e623dd0b3bb4bb0eb
 X-GitHub-Login: xddxdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add variant of OpenVSwitch that uses DPDK (https://docs.openvswitch.org/en/latest/howto/dpdk/).
-
-Note that only DPDK variant for `openvswitch` is added. `openvswitch-lts` requires an older DPDK version not packaged in nixpkgs.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/op/openvswitch/generic.nix | 48 ++++++++++++++++---------
+ pkgs/top-level/all-packages.nix         |  1 +
+ 2 files changed, 32 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327218
-base-commit: 7b98a39e465d8ff64ab891475e34d1af64161727
+diff --git a/pkgs/by-name/op/openvswitch/generic.nix b/pkgs/by-name/op/openvswitch/generic.nix
+index 74b0725855ce..95fea77f8d1e 100644
+--- a/pkgs/by-name/op/openvswitch/generic.nix
++++ b/pkgs/by-name/op/openvswitch/generic.nix
+@@ -26,19 +26,23 @@
+   which,
+   writeScript,
+   makeWrapper,
++  withDPDK ? false,
++  dpdk,
++  numactl,
++  libpcap,
+ }:
+ 
+ let
+   _kernel = kernel;
+ in
+ stdenv.mkDerivation rec {
+-  pname = "openvswitch";
++  pname = if withDPDK then "openvswitch-dpdk" else "openvswitch";
+   inherit version;
+ 
+   kernel = lib.optional (_kernel != null) _kernel.dev;
+ 
+   src = fetchurl {
+-    url = "https://www.openvswitch.org/releases/${pname}-${version}.tar.gz";
++    url = "https://www.openvswitch.org/releases/openvswitch-${version}.tar.gz";
+     inherit hash;
+   };
+ 
+@@ -69,23 +73,32 @@ stdenv.mkDerivation rec {
+ 
+   sphinxRoot = "./Documentation";
+ 
+-  buildInputs = [
+-    libcap_ng
+-    openssl
+-    perl
+-    procps
+-    python3
+-    util-linux
+-    which
+-  ];
++  buildInputs =
++    [
++      libcap_ng
++      openssl
++      perl
++      procps
++      python3
++      util-linux
++      which
++    ]
++    ++ (lib.optionals withDPDK [
++      dpdk
++      numactl
++      libpcap
++    ]);
+ 
+   preConfigure = "./boot.sh";
+ 
+-  configureFlags = [
+-    "--localstatedir=/var"
+-    "--sharedstatedir=/var"
+-    "--sbindir=$(out)/bin"
+-  ] ++ (lib.optionals (_kernel != null) [ "--with-linux" ]);
++  configureFlags =
++    [
++      "--localstatedir=/var"
++      "--sharedstatedir=/var"
++      "--sbindir=$(out)/bin"
++    ]
++    ++ (lib.optionals (_kernel != null) [ "--with-linux" ])
++    ++ (lib.optionals withDPDK [ "--with-dpdk=shared" ]);
+ 
+   # Leave /var out of this!
+   installFlags = [
+@@ -104,7 +117,7 @@ stdenv.mkDerivation rec {
+       --prefix PYTHONPATH : $out/share/openvswitch/python
+ 
+     wrapProgram $out/bin/ovs-tcpdump \
+-      --prefix PATH : ${lib.makeBinPath [tcpdump]} \
++      --prefix PATH : ${lib.makeBinPath [ tcpdump ]} \
+       --prefix PYTHONPATH : $out/share/openvswitch/python
+   '';
+ 
+@@ -148,6 +161,7 @@ stdenv.mkDerivation rec {
+       adamcstephens
+       kmcopper
+       netixx
++      xddxdd
+     ];
+     platforms = platforms.linux;
+   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b8f517dd18fa..fc5a44fe8e4e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11299,6 +11299,7 @@ with pkgs;
+   opentelemetry-collector-contrib = callPackage ../tools/misc/opentelemetry-collector/contrib.nix { };
+ 
+   openvswitch-lts = callPackage ../by-name/op/openvswitch/lts.nix { };
++  openvswitch-dpdk = callPackage ../by-name/op/openvswitch/package.nix { withDPDK = true; };
+ 
+   ovn-lts = callPackage ../by-name/ov/ovn/lts.nix { };
+ 

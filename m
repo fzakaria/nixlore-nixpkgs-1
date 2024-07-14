@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fend: 1.4.9 -> 1.5.0
-Date: Sun, 14 Jul 2024 14:43:33 +0000
-Message-ID: <326953.r2176668328@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jul 2024 14:43:36 +0000
+Message-ID: <326953.merged.1720968216@nixpkgs.nixlore.dev>
 In-Reply-To: <326953@nixpkgs.nixlore.dev>
 References: <326953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326953#pullrequestreview-2176668328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326953
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as f8d5cf3148ec929607e668b49769fef4468c189d.

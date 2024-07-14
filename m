@@ -1,27 +1,17 @@
-From: "Naxdy" <Naxdy@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] decklink: init at 14.0.1a2
-Date: Sun, 14 Jul 2024 18:43:19 +0000
-Message-ID: <325811.rc1677185412@nixpkgs.nixlore.dev>
-In-Reply-To: <325811.rc1677178355@nixpkgs.nixlore.dev>
-References: <325811@nixpkgs.nixlore.dev> <325811.rc1677178355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doppler: fix build failure with shell completion
+Date: Sun, 14 Jul 2024 20:09:45 +0000
+Message-ID: <326008.r2176709810@nixpkgs.nixlore.dev>
+In-Reply-To: <326008@nixpkgs.nixlore.dev>
+References: <326008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325811#discussion_r1677185412
-X-GitHub-Login: Naxdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326008#pullrequestreview-2176709810
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/blackmagic-desktop-video/package.nix b/pkgs/by-name/bl/blackmagic-desktop-video/package.nix
-> @@ -0,0 +1,107 @@
-> [...]
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out/{bin,share/doc,lib/systemd/system}
-> +    cp -r $unpacked/usr/share/doc/desktopvideo $out/share/doc
-> +    cp $unpacked/usr/lib/*.so $out/lib
-> +    cp $unpacked/usr/lib/systemd/system/DesktopVideoHelper.service $out/lib/systemd/system
-> +    cp $unpacked/usr/lib/blackmagic/DesktopVideo/DesktopVideoHelper $out/bin/
-> +    substituteInPlace $out/lib/systemd/system/DesktopVideoHelper.service --replace "/usr/lib/blackmagic/DesktopVideo/DesktopVideoHelper" "$out/bin/DesktopVideoHelper"
+Changes requested.
 
-good point, done!
+I don't think my earlier comment was addressed yet (or I'm looking at the wrong thing): `mv $out/bin/cli $out/bin/doppler` should be a separate string before the optional string.

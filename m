@@ -1,15 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bpftrace: fix regressions with 0.20.4
-Date: Sun, 14 Jul 2024 03:58:31 +0000
-Message-ID: <319836.merged.1720929511@nixpkgs.nixlore.dev>
-In-Reply-To: <319836@nixpkgs.nixlore.dev>
-References: <319836@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jul 2024 03:58:55 +0000
+Message-ID: <319836.rc1677010745@nixpkgs.nixlore.dev>
+In-Reply-To: <319836.rc1665430150@nixpkgs.nixlore.dev>
+References: <319836@nixpkgs.nixlore.dev> <319836.rc1665430150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319836#discussion_r1677010745
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de95681a8d8dea028d275fc7491bdf63760820bf.
+> diff --git a/pkgs/by-name/bp/bpftrace/package.nix b/pkgs/by-name/bp/bpftrace/package.nix
+> @@ -41,9 +41,21 @@ stdenv.mkDerivation rec {
+> [...]
+> +    # https://github.com/bpftrace/bpftrace/pull/3152 (merged)
+> +    ./tcp-bt-no-includes.patch
+> +    # https://github.com/bpftrace/bpftrace/pull/3262 (merged)
+> +    ./runqlat-bt-no-includes.patch
+> +    # https://github.com/bpftrace/bpftrace/pull/3242 (merged)
+> +    ./kheaders-not-found-message-fix.patch
+> +    # https://github.com/bpftrace/bpftrace/pull/3265
+> +    ./kheaders-not-found-message-only-on-error.patch
+
+@martinetd updating to 0.21.1 on stable sounds good to me.

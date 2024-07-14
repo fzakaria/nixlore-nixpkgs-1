@@ -1,16 +1,15 @@
-From: "IldenH" <IldenH@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linuxPackages.ena: 2.12.0 -> 2.12.3; general maintenance
-Date: Sun, 14 Jul 2024 15:57:30 +0000
-Message-ID: <313941.c2227394886@nixpkgs.nixlore.dev>
-In-Reply-To: <313941@nixpkgs.nixlore.dev>
-References: <313941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] siyuan: add darwin support
+Date: Sun, 14 Jul 2024 17:17:25 +0000
+Message-ID: <313638.c2227418678@nixpkgs.nixlore.dev>
+In-Reply-To: <313638@nixpkgs.nixlore.dev>
+References: <313638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313941#issuecomment-2227394886
-X-GitHub-Login: IldenH
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313638#issuecomment-2227418678
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2.12.3 is out. Upgrade straight to that instead?
-https://github.com/amzn/amzn-drivers/releases/tag/ena_linux_2.12.3.
+Please rebase on master

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dracula-theme: 4.0.0-unstable-2024-06-27 -> 4.0.0-unstable-2024-07-13
-Date: Sun, 14 Jul 2024 15:02:42 +0000
-Message-ID: <327058.merged.1720969362@nixpkgs.nixlore.dev>
-In-Reply-To: <327058@nixpkgs.nixlore.dev>
-References: <327058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] linux_xanmod, linux_xanmod_latest: 2024-07-11
+Date: Sun, 14 Jul 2024 15:03:49 +0000
+Message-ID: <327126.merged.1720969429@nixpkgs.nixlore.dev>
+In-Reply-To: <327126@nixpkgs.nixlore.dev>
+References: <327126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327058
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327126
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f080c127bbbf07daf531a364793d231334c3423.
+Merged into release-24.05 as 47118ed053e27b4b8c9cb1efee0bba45561bbfb9.

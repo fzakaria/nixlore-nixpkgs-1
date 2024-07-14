@@ -1,30 +1,39 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libfprint-2-tod1-broadcom: init at 5.12.018
-Date: Sun, 14 Jul 2024 16:30:21 +0000
-Message-ID: <326272.rc1677166082@nixpkgs.nixlore.dev>
-In-Reply-To: <326272.patch.e6e55fbe78f0@nixpkgs.nixlore.dev>
-References: <326272@nixpkgs.nixlore.dev> <326272.patch.e6e55fbe78f0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] nixVersions.nix_2_18: 2.18.4 -> 2.18.5
+Date: Sun, 14 Jul 2024 16:34:42 +0000
+Message-ID: <326302.rc1677166797@nixpkgs.nixlore.dev>
+In-Reply-To: <326302.patch.77df3f1792ac@nixpkgs.nixlore.dev>
+References: <326302@nixpkgs.nixlore.dev> <326302.patch.77df3f1792ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326272#discussion_r1677166082
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326302#discussion_r1677166797
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libfprint-2-tod1-broadcom/package.nix b/pkgs/by-name/li/libfprint-2-tod1-broadcom/package.nix
-> @@ -0,0 +1,89 @@
+> diff --git a/nixos/modules/installer/tools/nix-fallback-paths.nix b/nixos/modules/installer/tools/nix-fallback-paths.nix
+> @@ -1,7 +1,7 @@
 > [...]
-> +    install -D -m 644 -v LICENCE.broadcom "$out/share/licenses/$pname/LICENSE"
-> +    install -D -t "$out/lib/libfprint-2/tod-1/" -m 644 -v usr/lib/x86_64-linux-gnu/libfprint-2/tod-1/libfprint-2-tod-1-broadcom.so
-> +    install -D -t "$out/lib/udev/rules.d/"      -m 644 -v lib/udev/rules.d/60-libfprint-2-device-broadcom.rules
-> +  '';
-> +
-> +  postFixup = ''
-> +    echo fopen64 fopen_wrapper > fopen_name_map
-> +    ${patchelfUnstable}/bin/patchelf \
+> -  aarch64-linux = "/nix/store/90zwqa9z2fgldc7ki1p5gfvglchjh9r6-nix-2.18.4";
+> -  x86_64-darwin = "/nix/store/bd1ix5mj9lj2yh7bqnmdjc24zlg5jivk-nix-2.18.4";
+> -  aarch64-darwin = "/nix/store/5hvsmklhqiay5i4q5vdkg60p8qpc69rz-nix-2.18.4";
+> +  x86_64-linux = "/nix/store/f409bhlpp0xkzvdz95qr2yvfjfi8r9jc-nix-2.18.5";
+> +  i686-linux = "/nix/store/ra39jzrxq3bcpf55aahwv5037akvylf5-nix-2.18.5";
+> +  aarch64-linux = "/nix/store/xiw8a4jbnw18svgdb04hyqzg5bsjspqf-nix-2.18.5";
+> +  x86_64-darwin = "/nix/store/k2gzx7i90x3h2c8g6xdi1jkwbl6ic895-nix-2.18.5";
+> +  aarch64-darwin = "/nix/store/rqwymbndaqxma6p8s5brcl9k32n5xx54-nix-2.18.5";
 
 ```suggestion
-    patchelf \
+  x86_64-linux = "/nix/store/4rs65bbl7x7ba8xi65x3j9zfc219vp8j-nix-2.18.5";
+  i686-linux = "/nix/store/qfzjbq958jnscjl1k8wr6gmpi5876dw6-nix-2.18.5";
+  aarch64-linux = "/nix/store/ns0ir4zmhn4bj55h3vvjcx1y3h5f6gy5-nix-2.18.5";
+  x86_64-darwin = "/nix/store/h8pgzxglir6jdpv07plxz01z9ak7m9md-nix-2.18.5";
+  aarch64-darwin = "/nix/store/8grhqqmsmpsvn7d4m30g3jgwn5ik9i7k-nix-2.18.5";
 ```
-Doesn't it work when adding to nativeBuildInputs?
+
+Generated with:
+
+```
+emily@yuyuko ~> nix eval --impure --expr 'with (builtins.getFlake "github:NixOS/nixpkgs/pull/326302/merge"); lib.genAttrs ["x86_64-linux" "i686-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin"] (system: legacyPackages.${system}.nixVersions.nix_2_18.outPath)'
+```

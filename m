@@ -1,50 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NonsensicalOne" <NonsensicalOne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.lightning-utilities: 0.11.3.post0 -> 0.11.4 + fix on python 3.12
-Date: Sun, 14 Jul 2024 20:44:42 +0000
-Message-ID: <327202.c2227477964@nixpkgs.nixlore.dev>
-In-Reply-To: <327202@nixpkgs.nixlore.dev>
-References: <327202@nixpkgs.nixlore.dev>
+Subject: Re: Duplicate Konqueror Packages
+Date: Sun, 14 Jul 2024 20:45:46 +0000
+Message-ID: <327196.c2227478176@nixpkgs.nixlore.dev>
+In-Reply-To: <327196@nixpkgs.nixlore.dev>
+References: <327196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327202#issuecomment-2227477964
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327196#issuecomment-2227478176
+X-GitHub-Login: NonsensicalOne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 327202` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> This is as intended for plasma 5 and plasma 6. Same for other kde packages, e.g. konsole. I think plasma 5 will get removed at some point.
 
-  4 packages marked as broken and skipped:
-
-- python311Packages.elegy
-- python311Packages.elegy.dist
-- python311Packages.treex
-- python311Packages.treex.dist
-
-  6 packages failed to build:
-
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.rising
-- python312Packages.rising.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-
-  16 packages built:
-
-- python311Packages.lightning-utilities
-- python311Packages.lightning-utilities.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.pytorch-lightning
-- python311Packages.pytorch-lightning.dist
-- python311Packages.rising
-- python311Packages.rising.dist
-- python311Packages.torchmetrics
-- python311Packages.torchmetrics.dist
-- python312Packages.lightning-utilities
-- python312Packages.lightning-utilities.dist
-- python312Packages.pytorch-lightning
-- python312Packages.pytorch-lightning.dist
-- python312Packages.torchmetrics
-- python312Packages.torchmetrics.dist
+so this isnt really an issue?

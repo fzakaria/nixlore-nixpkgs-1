@@ -1,27 +1,15 @@
-From: "mindstorms6" <mindstorms6@users.noreply.github.com>
+From: "Smaug123" <Smaug123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.alarmo: init at 1.10.4
-Date: Sun, 14 Jul 2024 18:25:54 +0000
-Message-ID: <326980.rc1677182986@nixpkgs.nixlore.dev>
-In-Reply-To: <326980.rc1677120983@nixpkgs.nixlore.dev>
-References: <326980@nixpkgs.nixlore.dev> <326980.rc1677120983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: strip signature files from NuGet
+Date: Sun, 14 Jul 2024 18:28:56 +0000
+Message-ID: <326785.c2227444416@nixpkgs.nixlore.dev>
+In-Reply-To: <326785@nixpkgs.nixlore.dev>
+References: <326785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326980#discussion_r1677182986
-X-GitHub-Login: mindstorms6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326785#issuecomment-2227444416
+X-GitHub-Login: Smaug123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/alarmo/default.nix b/pkgs/servers/home-assistant/custom-components/alarmo/default.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "nielsfaber";
-> +    repo = "alarmo";
-> +    rev = "refs/tags/v${version}";
-> +    hash = "sha256-/hNzGPckLHUX0mrBF3ugAXstrOc1mWdati+nRJCwldc=";
-> +  };
-> +
-
-I did this in the `postInstall` hook - let me know if there's a better way.
+End-to-end test was again successful on 1b1b23e (a resulting dependency from NuGet.org correctly did not contain the signature); `nixpkgs-review` again in progress.

@@ -1,26 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Smaug123" <Smaug123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cot: mark as broken on Python 3.12 or superior
-Date: Sun, 14 Jul 2024 14:01:57 +0000
-Message-ID: <326930.rc1677141533@nixpkgs.nixlore.dev>
-In-Reply-To: <326930.rc1677126273@nixpkgs.nixlore.dev>
-References: <326930@nixpkgs.nixlore.dev> <326930.rc1677126273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: strip signature files from NuGet
+Date: Sun, 14 Jul 2024 14:06:37 +0000
+Message-ID: <326785.c2227361676@nixpkgs.nixlore.dev>
+In-Reply-To: <326785@nixpkgs.nixlore.dev>
+References: <326785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326930#discussion_r1677141533
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326785#issuecomment-2227361676
+X-GitHub-Login: Smaug123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cot/default.nix b/pkgs/development/python-modules/cot/default.nix
-> @@ -85,5 +85,6 @@ buildPythonPackage rec {
->      homepage = "https://github.com/glennmatthews/cot";
->      license = licenses.mit;
->      maintainers = with maintainers; [ evanjs ];
-> +    broken = !pythonOlder "3.12"; # Does not build
+A member of the NuGet team [points out](https://github.com/NuGet/NuGetGallery/issues/10026#issuecomment-2227359689):
 
-1. The "more verbose explanation" I can think is just copy-paste the error log - a stack trace of functions that were probably removed in Python 3.12. I do not believe it would be so informative.
-2. This package still works with a previous minor version of Python. It does not need to be removed right now.
-3. Being a leaf package does not look a sufficient reason to completely drop a package.
+> For packages that have an existing `.signature.p7s` file, this would not work [to recover the original package]. This most often occurs when the package is author signed. In this case the `.signature.p7s` file is modified to contain a repository counter signature.
 
-On the other hand I believe this package has a minor CVE: https://github.com/glennmatthews/cot/pull/86
+I'm pretty sure we don't care about that: we don't care about recovering the *original* package so much as recovering a deterministic version of the package.

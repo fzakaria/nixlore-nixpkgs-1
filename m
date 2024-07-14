@@ -1,17 +1,17 @@
-From: "wrmilling" <wrmilling@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: document onboarding maintainer
-Date: Sun, 14 Jul 2024 22:19:58 +0000
-Message-ID: <327177.r2176724535@nixpkgs.nixlore.dev>
-In-Reply-To: <327177@nixpkgs.nixlore.dev>
-References: <327177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paperwork: unbreak
+Date: Sun, 14 Jul 2024 22:21:50 +0000
+Message-ID: <327214.rc1677215271@nixpkgs.nixlore.dev>
+In-Reply-To: <327214.rc1677214448@nixpkgs.nixlore.dev>
+References: <327214@nixpkgs.nixlore.dev> <327214.rc1677214448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327177#pullrequestreview-2176724535
-X-GitHub-Login: wrmilling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327214#discussion_r1677215271
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/fabulous/default.nix b/pkgs/development/python-modules/fabulous/default.nix
 
-Reviewed-by: wrmilling <wrmilling@users.noreply.github.com>
+Migrated

@@ -1,16 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 24.1.1 -> 24.1.2
-Date: Sat, 13 Jul 2024 11:08:51 +0000
-Message-ID: <321927.c2226857924@nixpkgs.nixlore.dev>
-In-Reply-To: <321927@nixpkgs.nixlore.dev>
-References: <321927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perforce: upgrade packages
+Date: Sun, 14 Jul 2024 00:05:09 +0000
+Message-ID: <321564.c2227143024@nixpkgs.nixlore.dev>
+In-Reply-To: <321564@nixpkgs.nixlore.dev>
+References: <321564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321927#issuecomment-2226857924
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321564#issuecomment-2227143024
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also added .3 directly, after building on x86_64-linux:
-5a56b5dfb19b1b2db9360a3bc1dd98c7cc42b331
+Result of `nixpkgs-review pr 321564` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- p4
+- p4.bin
+- p4.dev
+- p4v

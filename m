@@ -1,63 +1,40 @@
-From: "Tomodachi94" <tomodachi94@protonmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] sanjuuni: 0.4 -> 0.5
-Date: Sun, 14 Jul 2024 20:47:13 +0000
-Message-ID: <327204.patch.0452863e61ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] mousam: 1.3.1 -> 1.3.2
+Date: Sun, 14 Jul 2024 20:47:14 +0000
+Message-ID: <327204.patch.a351eaff0000@nixpkgs.nixlore.dev>
 In-Reply-To: <327204@nixpkgs.nixlore.dev>
 References: <327204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327204/commits/0452863e61ed4cb7b6f1d951373e89026b17389e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327204/commits/a351eaff0000f88fe8414d8433459677267a4092
 X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/MCJack123/sanjuuni/releases/tag/0.5
 ---
- pkgs/by-name/sa/sanjuuni/package.nix | 19 +++----------------
- 1 file changed, 3 insertions(+), 16 deletions(-)
+ pkgs/by-name/mo/mousam/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sa/sanjuuni/package.nix b/pkgs/by-name/sa/sanjuuni/package.nix
-index 18dd1b11486f..e43efa771b57 100644
---- a/pkgs/by-name/sa/sanjuuni/package.nix
-+++ b/pkgs/by-name/sa/sanjuuni/package.nix
-@@ -4,7 +4,6 @@
-   fetchFromGitHub,
-   fetchpatch,
-   pkg-config,
--  autoreconfHook,
-   ffmpeg,
-   poco,
-   ocl-icd,
-@@ -13,28 +12,16 @@
+diff --git a/pkgs/by-name/mo/mousam/package.nix b/pkgs/by-name/mo/mousam/package.nix
+index bb57866d46cc..4cf91beffe49 100644
+--- a/pkgs/by-name/mo/mousam/package.nix
++++ b/pkgs/by-name/mo/mousam/package.nix
+@@ -12,7 +12,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "sanjuuni";
--  version = "0.4";
-+  version = "0.5";
+ python3Packages.buildPythonApplication rec {
+   pname = "mousam";
+-  version = "1.3.1";
++  version = "1.3.2";
+   # built with meson, not a python format
+   pyproject = false;
  
-   src = fetchFromGitHub {
-     owner = "MCJack123";
-     repo = "sanjuuni";
-     rev = version;
--    sha256 = "sha256-wgtyrik4Z5AXd8MHkiMuxMpGh/xcEtNqivyhvL68aac=";
-+    sha256 = "sha256-wJRPD4OWOTPiyDr9dYseRA7BI942HPfHONVJGTc/+wU=";
+@@ -20,7 +20,7 @@ python3Packages.buildPythonApplication rec {
+     owner = "amit9838";
+     repo = "mousam";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-QFEn7o3DRJyRLbEfb86AsS/ifYqzs3b5n2fZa/9Mm1A=";
++    hash = "sha256-1gFuMh5Poypmgyk2bpi9v6iK7WkO5KHLs+WsoDpJPeg=";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "build-with-cxx17.patch";
--      url = "https://github.com/MCJack123/sanjuuni/commit/f2164bc18935bcf63ee5b0a82087bc91f7fd258d.patch";
--      hash = "sha256-MjDeAiB3WkemCRYzgOHzHlbPUoI4DHEYe28xIIC+c7I=";
--      excludes = [ "configure" ]; # conflicts with release tarball; we manually regenerate this
--    })
--  ];
--
--  nativeBuildInputs = [
--    pkg-config
--    autoreconfHook
--  ];
-+  nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [
-     ffmpeg
+   nativeBuildInputs = [

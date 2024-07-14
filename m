@@ -1,45 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microsoft-edge: 126.0.2592.87 -> 126.0.2592.102
-Date: Sun, 14 Jul 2024 06:32:00 +0000
-Message-ID: <327027.patch.e9a97fda63ff@nixpkgs.nixlore.dev>
-In-Reply-To: <327027@nixpkgs.nixlore.dev>
-References: <327027@nixpkgs.nixlore.dev>
+Subject: Re: klee error: No module named 'distutils'
+Date: Sun, 14 Jul 2024 06:32:50 +0000
+Message-ID: <326927.c2227213309@nixpkgs.nixlore.dev>
+In-Reply-To: <326927@nixpkgs.nixlore.dev>
+References: <326927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327027/commits/e9a97fda63ff5888743dfbc76880ab675fb3d3b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326927#issuecomment-2227213309
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/microsoft-edge/default.nix        | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/microsoft-edge/default.nix b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-index 22b6698da584..44e71b4c9e2a 100644
---- a/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-+++ b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-@@ -1,9 +1,9 @@
- {
-   beta = import ./browser.nix {
-     channel = "beta";
--    version = "127.0.2651.31";
-+    version = "127.0.2651.49";
-     revision = "1";
--    hash = "sha256-SERogsWM4mtIEVAVtwaRu2VOjK012yWBb2FygDfKO80=";
-+    hash = "sha256-fMB7CuC5u8RNbbtFEZWFIIBwZTPkTP9LVs7DCXltGEA=";
-   };
-   dev = import ./browser.nix {
-     channel = "dev";
-@@ -13,8 +13,8 @@
-   };
-   stable = import ./browser.nix {
-     channel = "stable";
--    version = "126.0.2592.87";
-+    version = "126.0.2592.102";
-     revision = "1";
--    hash = "sha256-ntcewiAc/hDUF9wiURCXm8TxqatvEPXaTUn8kblzK0o=";
-+    hash = "sha256-xCjtsZoetxlOV77VSbt09cGbpfHUYhTA6WXuZAvD/a4=";
-   };
- }
+Looks like a STP issue on master/unstable; @McSinyx any ideas?

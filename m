@@ -1,15 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ytmusicapi: 1.7.4 -> 1.7.5
-Date: Sun, 14 Jul 2024 08:47:31 +0000
-Message-ID: <327047.merged.1720946851@nixpkgs.nixlore.dev>
-In-Reply-To: <327047@nixpkgs.nixlore.dev>
-References: <327047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] quodlibet: clean up, alternative fix for Python 3.12
+Date: Sun, 14 Jul 2024 08:58:12 +0000
+Message-ID: <326924.c2227271855@nixpkgs.nixlore.dev>
+In-Reply-To: <326924@nixpkgs.nixlore.dev>
+References: <326924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327047
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326924#issuecomment-2227271855
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff7cfc2d920d6ef3635c69b2190e0c0757f63a88.
+Thanks, that indeed fixes the `gdist` problem. I still do get a (single) test failure though:
+```
+quodlibet-full> =================================== FAILURES ===================================
+quodlibet-full> ________________________ TCovers.test_cover_path_lastfm ________________________
+quodlibet-full> tests/plugin/test_covers.py:45: in test_cover_path_lastfm
+quodlibet-full>     plugin_cls = self.plugins["lastfm-cover"].cls
+quodlibet-full> E   KeyError: 'lastfm-cover'
+```

@@ -1,15 +1,15 @@
-From: "lonyelon" <lonyelon@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwlb: init at 0-unstable-2024-05-17
-Date: Sun, 14 Jul 2024 11:06:08 +0000
-Message-ID: <325656.c2227305147@nixpkgs.nixlore.dev>
-In-Reply-To: <325656@nixpkgs.nixlore.dev>
-References: <325656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quodlibet: pin python311
+Date: Sun, 14 Jul 2024 11:21:30 +0000
+Message-ID: <326051.c2227309336@nixpkgs.nixlore.dev>
+In-Reply-To: <326051@nixpkgs.nixlore.dev>
+References: <326051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325656#issuecomment-2227305147
-X-GitHub-Login: lonyelon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326051#issuecomment-2227309336
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All done :P
+Closed in favour of #326924

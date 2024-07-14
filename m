@@ -1,15 +1,15 @@
-From: "Smaug123" <Smaug123@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet: strip signature files from NuGet
-Date: Sun, 14 Jul 2024 13:27:23 +0000
-Message-ID: <326785.c2227349169@nixpkgs.nixlore.dev>
-In-Reply-To: <326785@nixpkgs.nixlore.dev>
-References: <326785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.puremagic: 1.25 -> 1.26, python312Packages.playwrightcapture: 1.25.4 -> 1.25.4
+Date: Sun, 14 Jul 2024 13:36:42 +0000
+Message-ID: <326580.merged.1720964202@nixpkgs.nixlore.dev>
+In-Reply-To: <326580@nixpkgs.nixlore.dev>
+References: <326580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326785#issuecomment-2227349169
-X-GitHub-Login: Smaug123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326580
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` came back clean except for the known-broken-on-master `pablodraw` and `certdump`, and the nonfree `OpenUtau-0.1.327` which I didn't build.
+Merged into master as 553896352e9aa2c949cc3376903c270c9869cdd4.

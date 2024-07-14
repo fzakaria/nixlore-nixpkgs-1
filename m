@@ -1,17 +1,125 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "AtaraxiaSjel" <AtaraxiaSjel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/restic: add option maxCpuCores to limit cpu-usage per backup-job
-Date: Fri, 12 Jul 2024 16:38:57 +0000
-Message-ID: <314668.c2225941600@nixpkgs.nixlore.dev>
-In-Reply-To: <314668@nixpkgs.nixlore.dev>
-References: <314668@nixpkgs.nixlore.dev>
+Subject: Re: Linux kernels - zen, lqx, xanmod and libre - ignore argsOverride
+Date: Sun, 14 Jul 2024 08:17:22 +0000
+Message-ID: <314591.c2227238373@nixpkgs.nixlore.dev>
+In-Reply-To: <314591@nixpkgs.nixlore.dev>
+References: <314591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314668#issuecomment-2225941600
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314591#issuecomment-2227238373
+X-GitHub-Login: AtaraxiaSjel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/1016/161
+Can confirm that this patch fix the issue for zen and lqx kernels:
+```patch
+diff --git a/pkgs/os-specific/linux/kernel/update-zen.py b/pkgs/os-specific/linux/kernel/update-zen.py
+index 3c51f806d..a8a363761 100755
+--- a/pkgs/os-specific/linux/kernel/update-zen.py
++++ b/pkgs/os-specific/linux/kernel/update-zen.py
+@@ -64,16 +64,16 @@ def update_file(relpath, variant, version, suffix, sha256):
+         for line in f:
+             result = line
+             result = re.sub(
+-                fr'^    version = ".+"; #{variant}',
+-                f'    version = "{version}"; #{variant}',
++                fr'^      version = ".+"; #{variant}',
++                f'      version = "{version}"; #{variant}',
+                 result)
+             result = re.sub(
+-                fr'^    suffix = ".+"; #{variant}',
+-                f'    suffix = "{suffix}"; #{variant}',
++                fr'^      suffix = ".+"; #{variant}',
++                f'      suffix = "{suffix}"; #{variant}',
+                 result)
+             result = re.sub(
+-                fr'^    sha256 = ".+"; #{variant}',
+-                f'    sha256 = "{sha256}"; #{variant}',
++                fr'^      sha256 = ".+"; #{variant}',
++                f'      sha256 = "{sha256}"; #{variant}',
+                 result)
+             print(result, end='')
+ 
+diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+index 3acf40121..9e2c968ac 100644
+--- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+@@ -1,20 +1,22 @@
+-{ lib, stdenv, fetchFromGitHub, buildLinux, ... } @ args:
++{ lib, stdenv, fetchFromGitHub, buildLinux, variant, ... } @ args:
+ 
+ let
+   # comments with variant added for update script
+-  # ./update-zen.py zen
+-  zenVariant = {
+-    version = "6.9.8"; #zen
+-    suffix = "zen1"; #zen
+-    sha256 = "1ixrdx2a6jp1x8kryjmxnrgl0fsrjg6fngg5c48vbl2574nizlbz"; #zen
+-    isLqx = false;
+-  };
+-  # ./update-zen.py lqx
+-  lqxVariant = {
+-    version = "6.9.8"; #lqx
+-    suffix = "lqx1"; #lqx
+-    sha256 = "1r5ld2xibr0qkwi1yy7h746sclsmd8cq68z0zdpbbn2qrgyx302k"; #lqx
+-    isLqx = true;
++  variants = {
++    # ./update-zen.py zen
++    zen = {
++      version = "6.9.8"; #zen
++      suffix = "zen1"; #zen
++      sha256 = "1ixrdx2a6jp1x8kryjmxnrgl0fsrjg6fngg5c48vbl2574nizlbz"; #zen
++      isLqx = false;
++    };
++    # ./update-zen.py lqx
++    lqx = {
++      version = "6.9.8"; #lqx
++      suffix = "lqx1"; #lqx
++      sha256 = "1r5ld2xibr0qkwi1yy7h746sclsmd8cq68z0zdpbbn2qrgyx302k"; #lqx
++      isLqx = true;
++    };
+   };
+   zenKernelsFor = { version, suffix, sha256, isLqx }: buildLinux (args // {
+     inherit version;
+@@ -123,7 +125,4 @@ let
+ 
+   } // (args.argsOverride or { }));
+ in
+-{
+-  zen = zenKernelsFor zenVariant;
+-  lqx = zenKernelsFor lqxVariant;
+-}
++zenKernelsFor variants.${variant}
+\ No newline at end of file
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index bc80ec658..edc94fc34 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -227,19 +227,21 @@ in {
+     # https://github.com/NixOS/nixpkgs/pull/161773#discussion_r820134708
+     zenKernels = callPackage ../os-specific/linux/kernel/zen-kernels.nix;
+ 
+-    linux_zen = (zenKernels {
++    linux_zen = zenKernels {
++      variant = "zen";
+       kernelPatches = [
+         kernelPatches.bridge_stp_helper
+         kernelPatches.request_key_helper
+       ];
+-    }).zen;
++    };
+ 
+-    linux_lqx = (zenKernels {
++    linux_lqx = zenKernels {
++      variant = "lqx";
+       kernelPatches = [
+         kernelPatches.bridge_stp_helper
+         kernelPatches.request_key_helper
+       ];
+-    }).lqx;
++    };
+ 
+     # This contains the variants of the XanMod kernel
+     xanmodKernels = callPackage ../os-specific/linux/kernel/xanmod-kernels.nix {
+```

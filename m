@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tuptime: 5.2.3 -> 5.2.4
-Date: Sun, 14 Jul 2024 16:38:27 +0000
-Message-ID: <327150.patch.9e1bb6323faf@nixpkgs.nixlore.dev>
-In-Reply-To: <327150@nixpkgs.nixlore.dev>
-References: <327150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: provide debug symbols on darwin
+Date: Sun, 14 Jul 2024 16:39:00 +0000
+Message-ID: <327136.rc1677167312@nixpkgs.nixlore.dev>
+In-Reply-To: <327136.patch.16f3c7ebcbf0@nixpkgs.nixlore.dev>
+References: <327136@nixpkgs.nixlore.dev> <327136.patch.16f3c7ebcbf0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327150/commits/9e1bb6323faf82f482ee8bc39609ff6de10af6d2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327136#discussion_r1677167312
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/tuptime/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
+> @@ -150,6 +151,11 @@ stdenv.mkDerivation ((removeAttrs args [ "depsExtraArgs" "cargoUpdateHook" "carg
+>  
+>    strictDeps = true;
+>  
+> +  postInstall = lib.optionalString isDarwinDebug ''
+> +    cp -RL ./target/${cargoInstallHook.targetSubdirectory}/debug/*.dSYM $out/bin/
+> +  '';
+> +  RUSTFLAGS = (args.RUSTFLAGS or "") + lib.optionalString isDarwinDebug "-C split-debuginfo=packed";
 
-diff --git a/pkgs/tools/system/tuptime/default.nix b/pkgs/tools/system/tuptime/default.nix
-index d92f65f78ae2..12027e463ad9 100644
---- a/pkgs/tools/system/tuptime/default.nix
-+++ b/pkgs/tools/system/tuptime/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tuptime";
--  version = "5.2.3";
-+  version = "5.2.4";
- 
-   src = fetchFromGitHub {
-     owner = "rfmoz";
-     repo = "tuptime";
-     rev = version;
--    sha256 = "sha256-kR+Pi7/nsRzmmvibp95wjj8/B/Q6FCDSn2A7vJ3sM94=";
-+    sha256 = "sha256-pYGtgv9hPBG/URD2nOWg6qJYYLtlqLW+t5mCLpzKlEc=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper installShellFiles ];
+Maybe this should be part of RUSTFLAGS in line 100?

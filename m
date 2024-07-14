@@ -1,51 +1,81 @@
-From: "d-xo" <d-xo@users.noreply.github.com>
+From: "Wroclaw" <wroclaw223@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] haskellPackages.with-utf8: fix build on x86 darwin.
-Date: Sun, 14 Jul 2024 20:46:57 +0000
-Message-ID: <327204@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] nixos-rebuild: reverse some conditionals and factor out getNixDrv
+Date: Sun, 14 Jul 2024 20:46:58 +0000
+Message-ID: <327204.patch.5179bdfae1d5@nixpkgs.nixlore.dev>
+In-Reply-To: <327204@nixpkgs.nixlore.dev>
+References: <327204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327204/commits/5179bdfae1d5499898b5ef0c6b8475b8f7be5082
 X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This should fix a build error (missing `libchatset.h`) for `with-utf8` that manifests on x86 darwin only ([hydra](https://hydra.nixos.org/build/264593770). The first build that started failing here was [#259447667](https://hydra.nixos.org/build/259447667), which contains some changes to the libiconv package (https://github.com/NixOS/nixpkgs/pull/301354) that may be the root cause of the regression.
-
-The pr here simply conditionaly adds `libiconv` to `extraLibraries` for `with-utf8` on x86 darwin only, and doesn't dig deeper into the stdenv changes (which are unfortunately a little out of my league).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+in "building nix" section, removes indent clutter
 ---
+ .../linux/nixos-rebuild/nixos-rebuild.sh      | 48 ++++++++++---------
+ 1 file changed, 26 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327204
-base-commit: 045bcdb2fac06dba59b18635f534e7a558d8b8cb
+diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+index fb7c8b2322a7..364c3dc4c003 100755
+--- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
++++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+@@ -490,31 +490,35 @@ prebuiltNix() {
+     fi
+ }
+ 
+-if [[ -n $buildNix && -z $flake ]]; then
+-    log "building Nix..."
++getNixDrv() {
+     nixDrv=
+-    if ! nixDrv="$(runCmd nix-instantiate '<nixpkgs/nixos>' --add-root "$tmpDir/nix.drv" --indirect -A config.nix.package.out "${extraBuildFlags[@]}")"; then
+-        if ! nixDrv="$(runCmd nix-instantiate '<nixpkgs>' --add-root "$tmpDir/nix.drv" --indirect -A nix "${extraBuildFlags[@]}")"; then
+-            if ! nixStorePath="$(runCmd nix-instantiate --eval '<nixpkgs/nixos/modules/installer/tools/nix-fallback-paths.nix>' -A "$(nixSystem)" | sed -e 's/^"//' -e 's/"$//')"; then
+-                nixStorePath="$(prebuiltNix "$(uname -m)")"
+-            fi
+-            if ! runCmd nix-store -r "$nixStorePath" --add-root "${tmpDir}/nix" --indirect \
+-                --option extra-binary-caches https://cache.nixos.org/; then
+-                log "warning: don't know how to get latest Nix"
+-            fi
+-            # Older version of nix-store -r don't support --add-root.
+-            [ -e "$tmpDir/nix" ] || ln -sf "$nixStorePath" "$tmpDir/nix"
+-            if [ -n "$buildHost" ]; then
+-                remoteNixStorePath="$(runCmd prebuiltNix "$(buildHostCmd uname -m)")"
+-                remoteNix="$remoteNixStorePath/bin"
+-                if ! buildHostCmd nix-store -r "$remoteNixStorePath" \
+-                  --option extra-binary-caches https://cache.nixos.org/ >/dev/null; then
+-                    remoteNix=
+-                    log "warning: don't know how to get latest Nix"
+-                fi
+-            fi
++
++    if nixDrv="$(runCmd nix-instantiate '<nixpkgs/nixos>' --add-root "$tmpDir/nix.drv" --indirect -A config.nix.package.out "${extraBuildFlags[@]}")"; then return; fi
++    if nixDrv="$(runCmd nix-instantiate '<nixpkgs>' --add-root "$tmpDir/nix.drv" --indirect -A nix "${extraBuildFlags[@]}")"; then return; fi
++
++    if ! nixStorePath="$(runCmd nix-instantiate --eval '<nixpkgs/nixos/modules/installer/tools/nix-fallback-paths.nix>' -A "$(nixSystem)" | sed -e 's/^"//' -e 's/"$//')"; then
++        nixStorePath="$(prebuiltNix "$(uname -m)")"
++    fi
++    if ! runCmd nix-store -r "$nixStorePath" --add-root "${tmpDir}/nix" --indirect \
++        --option extra-binary-caches https://cache.nixos.org/; then
++        log "warning: don't know how to get latest Nix"
++    fi
++    # Older version of nix-store -r don't support --add-root.
++    [ -e "$tmpDir/nix" ] || ln -sf "$nixStorePath" "$tmpDir/nix"
++    if [ -n "$buildHost" ]; then
++        remoteNixStorePath="$(runCmd prebuiltNix "$(buildHostCmd uname -m)")"
++        remoteNix="$remoteNixStorePath/bin"
++        if ! buildHostCmd nix-store -r "$remoteNixStorePath" \
++          --option extra-binary-caches https://cache.nixos.org/ >/dev/null; then
++            remoteNix=
++            log "warning: don't know how to get latest Nix"
+         fi
+     fi
++}
++
++if [[ -n $buildNix && -z $flake ]]; then
++    log "building Nix..."
++    getNixDrv
+     if [ -a "$nixDrv" ]; then
+         nix-store -r "$nixDrv"'!'"out" --add-root "$tmpDir/nix" --indirect >/dev/null
+         if [ -n "$buildHost" ]; then

@@ -1,38 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] mkvtoolnix: 85.0 -> 86.0
-Date: Sun, 14 Jul 2024 20:47:57 +0000
-Message-ID: <327204.patch.7186ba1c2660@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python312Packages.ytmusicapi: 1.7.4 -> 1.7.5
+Date: Sun, 14 Jul 2024 20:47:58 +0000
+Message-ID: <327204.patch.7996d4cfd784@nixpkgs.nixlore.dev>
 In-Reply-To: <327204@nixpkgs.nixlore.dev>
 References: <327204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327204/commits/7186ba1c2660e75c3d3c9b7c7a7317676e74ffd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327204/commits/7996d4cfd784ed6eb2f3c146d1904d368d15b30c
 X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/mkvtoolnix/default.nix | 4 ++--
+ pkgs/development/python-modules/ytmusicapi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
-index 8aaa0cf1448a..79b16f06c6f1 100644
---- a/pkgs/applications/video/mkvtoolnix/default.nix
-+++ b/pkgs/applications/video/mkvtoolnix/default.nix
-@@ -49,13 +49,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "mkvtoolnix";
--  version = "85.0";
-+  version = "86.0";
+diff --git a/pkgs/development/python-modules/ytmusicapi/default.nix b/pkgs/development/python-modules/ytmusicapi/default.nix
+index 7d442fec0af0..cf4f33fdaca0 100644
+--- a/pkgs/development/python-modules/ytmusicapi/default.nix
++++ b/pkgs/development/python-modules/ytmusicapi/default.nix
+@@ -10,7 +10,7 @@
  
-   src = fetchFromGitLab {
-     owner = "mbunkus";
-     repo = "mkvtoolnix";
-     rev = "release-${version}";
--    hash = "sha256-E8fULDUkEnh/0W/OIh+peO+JXSecgINPJclOTc5KYVo=";
-+    hash = "sha256-h9rVs4A7JihnCj15XUus9xMvShKWyYhJN/90v/fl0PE=";
+ buildPythonPackage rec {
+   pname = "ytmusicapi";
+-  version = "1.7.4";
++  version = "1.7.5";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "sigma67";
+     repo = "ytmusicapi";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-gD0VpT0hTymubKLRnl45/FkEZ+t9IPA7pY8eIkTnrKM=";
++    hash = "sha256-hj2pGT35LCotR96WnyyyRVEiixwru57e3gPhL8tptfk=";
    };
  
-   nativeBuildInputs = [
+   build-system = [

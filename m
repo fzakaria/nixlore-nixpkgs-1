@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] namespace-cli: 0.0.381 -> 0.0.386
-Date: Sun, 14 Jul 2024 06:20:48 +0000
-Message-ID: <327026.patch.3e2f30fe5030@nixpkgs.nixlore.dev>
-In-Reply-To: <327026@nixpkgs.nixlore.dev>
-References: <327026@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Polybar_built_with_mpd_support_doesn=E2=80=99t_have_mpd_sup?= =?utf-8?q?port?=
+Date: Sun, 14 Jul 2024 06:21:33 +0000
+Message-ID: <327025.c2227211072@nixpkgs.nixlore.dev>
+In-Reply-To: <327025@nixpkgs.nixlore.dev>
+References: <327025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327026/commits/3e2f30fe5030960aa6baac90e4d20c2501feeca0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327025#issuecomment-2227211072
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/namespace-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I can't reproduce this on master (0ea5202cc3194421983e6ef5ef1b2f5f8c48b1f4):
 
-diff --git a/pkgs/by-name/na/namespace-cli/package.nix b/pkgs/by-name/na/namespace-cli/package.nix
-index 45a9d0470aad..2a8f3e72425d 100644
---- a/pkgs/by-name/na/namespace-cli/package.nix
-+++ b/pkgs/by-name/na/namespace-cli/package.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "namespace-cli";
--  version = "0.0.381";
-+  version = "0.0.386";
- 
-   src = fetchFromGitHub {
-     owner = "namespacelabs";
-     repo = "foundation";
-     rev = "v${version}";
--    hash = "sha256-WQBA3NtkxrN3NzKl/DsIlp8gdqQpo05n1MZzIKNJdQc=";
-+    hash = "sha256-UT5gCwMxnd/saK3n3jLJeF/ri9pq1KBP++T3lvAM7ng=";
-   };
- 
--  vendorHash = "sha256-y+mXUzkY5w2hYECtfcBBUCWsRwhip6IhX617lRX698Q=";
-+  vendorHash = "sha256-VG21dKoMsZefSXUP/itFbt0RGWjlVDwJbeJDmhJ47PA=";
- 
-   subPackages = ["cmd/nsc" "cmd/ns" "cmd/docker-credential-nsc"];
- 
+```
+$ nix-build -E '(import ./. {}).polybar.override { mpdSupport = true; }' && result/bin/polybar --version
+/nix/store/09fyw7avlblmp2pk49xrhgkc89by1crd-polybar-3.7.1
+polybar 3.7.1
+
+Features: +alsa -curl -i3 +mpd +network(libnl) -pulseaudio +xkeyboard
+```
+
+nor on `nixos-24.05` (f12ee5f64c6a09995e71c9626d88c4efa983b488):
+```
+/nix/store/pnqs3qpcjhc9pjb4kfqxs4yplmfg4b0b-polybar-3.7.1
+polybar 3.7.1
+
+Features: +alsa -curl -i3 +mpd +network(libnl) -pulseaudio +xkeyboard
+```

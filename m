@@ -1,38 +1,39 @@
 From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] application-title-bar: 0.6.7 -> 0.6.8
-Date: Sun, 14 Jul 2024 11:36:55 +0000
-Message-ID: <327088.patch.aec02f12cb36@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] application-title-bar: add passthru.updateScript
+Date: Sun, 14 Jul 2024 11:36:56 +0000
+Message-ID: <327088.patch.32fcc3bd8539@nixpkgs.nixlore.dev>
 In-Reply-To: <327088@nixpkgs.nixlore.dev>
 References: <327088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327088/commits/aec02f12cb361dfbc8f4451373338f30ec36c817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327088/commits/32fcc3bd85396bb2d7f6b6bcefc71fe33f4d5e70
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ap/application-title-bar/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ap/application-title-bar/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/ap/application-title-bar/package.nix b/pkgs/by-name/ap/application-title-bar/package.nix
-index 1b37d55560c0..90808d7ec6b5 100644
+index 90808d7ec6b5..b8a7da2b27a3 100644
 --- a/pkgs/by-name/ap/application-title-bar/package.nix
 +++ b/pkgs/by-name/ap/application-title-bar/package.nix
-@@ -6,13 +6,13 @@
+@@ -2,6 +2,7 @@
+ , stdenv
+ , fetchFromGitHub
+ , kdePackages
++, nix-update-script
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "application-title-bar";
--  version = "0.6.7";
-+  version = "0.6.8";
+@@ -26,6 +27,8 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
  
-   src = fetchFromGitHub {
-     owner = "antroids";
-     repo = "application-title-bar";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-6k8bVVrCzrUno7m9NJWlFpwHsWLNRWudhw5mhpsMxRU=";
-+    hash = "sha256-pwCmkFEhxz7ZtNZNnIK2cTo+GDlIRIZ3VQ76n6qJ0Ac=";
-   };
- 
-   propagatedUserEnvPkgs = with kdePackages; [ kconfig ];
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "KDE Plasma6 widget with window controls";
+     homepage = "https://github.com/antroids/application-title-bar";

@@ -1,27 +1,15 @@
-From: "MinerSebas" <MinerSebas@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archipelago: init at 0.5.0
-Date: Sun, 14 Jul 2024 21:00:52 +0000
-Message-ID: <326692.rc1677204460@nixpkgs.nixlore.dev>
-In-Reply-To: <326692.rc1677195723@nixpkgs.nixlore.dev>
-References: <326692@nixpkgs.nixlore.dev> <326692.rc1677195723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.elevenlabs_tts: init at 2.3.0
+Date: Sun, 14 Jul 2024 21:01:53 +0000
+Message-ID: <326985.merged.1720990913@nixpkgs.nixlore.dev>
+In-Reply-To: <326985@nixpkgs.nixlore.dev>
+References: <326985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326692#discussion_r1677204460
-X-GitHub-Login: MinerSebas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326985
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/archipelago/package.nix b/pkgs/by-name/ar/archipelago/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +
-> +in
-> +appimageTools.wrapType2 {
-> +  inherit pname version src;
-> +  extraPkgs = pkgs: [
-> +    pkgs.xsel
-> +    pkgs.xclip
-> +    pkgs.mtdev
-
-Valid Point. A dedicated variant package or the ability to override would work for me.
+Merged into master as 8f1a592369b4e778518ab5f8615c159b127b0f2b.

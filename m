@@ -1,73 +1,171 @@
-From: "Vasissualiyp" <vpustovoit@cita.utoronto.ca>
+From: "Tomodachi94" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] tmpi: init at 1.0.0
-Date: Sun, 14 Jul 2024 20:47:10 +0000
-Message-ID: <327204.patch.0e007412d3a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] sanjuuni: move to pkgs/by-name
+Date: Sun, 14 Jul 2024 20:47:11 +0000
+Message-ID: <327204.patch.98daacc2f9ac@nixpkgs.nixlore.dev>
 In-Reply-To: <327204@nixpkgs.nixlore.dev>
 References: <327204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327204/commits/0e007412d3a276db19f6ef3e451c6434a525e8c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327204/commits/98daacc2f9acb4c47e3c4792a0c69e246062ae35
 X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tm/tmpi/package.nix | 48 ++++++++++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/tm/tmpi/package.nix
+ pkgs/by-name/sa/sanjuuni/package.nix     | 62 ++++++++++++++++++++++++
+ pkgs/tools/graphics/sanjuuni/default.nix | 62 ------------------------
+ pkgs/top-level/all-packages.nix          |  2 -
+ 3 files changed, 62 insertions(+), 64 deletions(-)
+ create mode 100644 pkgs/by-name/sa/sanjuuni/package.nix
+ delete mode 100644 pkgs/tools/graphics/sanjuuni/default.nix
 
-diff --git a/pkgs/by-name/tm/tmpi/package.nix b/pkgs/by-name/tm/tmpi/package.nix
+diff --git a/pkgs/by-name/sa/sanjuuni/package.nix b/pkgs/by-name/sa/sanjuuni/package.nix
 new file mode 100644
-index 000000000000..f61af72dc0f2
+index 000000000000..023492cbf1cd
 --- /dev/null
-+++ b/pkgs/by-name/tm/tmpi/package.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/by-name/sa/sanjuuni/package.nix
+@@ -0,0 +1,62 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
-+, mpi
-+, mpich
-+, tmux
-+, reptyr
-+, autoconf
-+, makeWrapper
++, fetchpatch
++, pkg-config
++, autoreconfHook
++, ffmpeg
++, poco
++, ocl-icd
++, opencl-clhpp
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "tmpi";
-+  version = "0-unstable-2022-02-22";
++  pname = "sanjuuni";
++  version = "0.4";
 +
 +  src = fetchFromGitHub {
-+    owner = "Azrael3000";
-+    repo = "tmpi";
-+    rev = "f5a0fd8848b5c87b301edc8a23de9bfcfbd41918";
-+    hash = "sha256-BaOaMpsF8ho8EIVuHfu4+CiVV3yLoC3tDkLq4R8BYBA=";
++    owner = "MCJack123";
++    repo = "sanjuuni";
++    rev = version;
++    sha256 = "sha256-wgtyrik4Z5AXd8MHkiMuxMpGh/xcEtNqivyhvL68aac=";
 +  };
 +
-+  propagatedBuildInputs = [ mpi mpich reptyr tmux ];
++  patches = [
++    (fetchpatch {
++      name = "build-with-cxx17.patch";
++      url = "https://github.com/MCJack123/sanjuuni/commit/f2164bc18935bcf63ee5b0a82087bc91f7fd258d.patch";
++      hash = "sha256-MjDeAiB3WkemCRYzgOHzHlbPUoI4DHEYe28xIIC+c7I=";
++      excludes = [ "configure" ]; # conflicts with release tarball; we manually regenerate this
++    })
++  ];
 +
-+  buildInputs = [ autoconf makeWrapper ];
++  nativeBuildInputs = [
++    pkg-config
++    autoreconfHook
++  ];
++
++  buildInputs = [
++    ffmpeg
++    poco
++    ocl-icd
++    opencl-clhpp
++  ];
 +
 +  installPhase = ''
 +    runHook preInstall
 +
-+    mkdir -p $out/bin
-+
-+    install -m755 tmpi $out/bin/tmpi
-+
-+    wrapProgram $out/bin/tmpi \
-+      --prefix PATH : ${lib.makeBinPath [ mpi mpich tmux reptyr ]}
++    install -Dm755 sanjuuni $out/bin/sanjuuni
 +
 +    runHook postInstall
 +  '';
 +
-+  meta = {
-+    description = "Run a parallel command inside a split tmux window";
-+    mainProgram = "tmpi";
-+    homepage = "https://github.com/Azrael3000/tmpi";
-+    license = lib.licenses.gpl2;
-+    maintainers = with lib.maintainers; [ vasissualiyp ];
-+    platforms = reptyr.meta.platforms;
++  meta = with lib; {
++    homepage = "https://github.com/MCJack123/sanjuuni";
++    description = "Command-line tool that converts images and videos into a format that can be displayed in ComputerCraft";
++    changelog = "https://github.com/MCJack123/sanjuuni/releases/tag/${version}";
++    maintainers = [ maintainers.tomodachi94 ];
++    license = licenses.gpl2Plus;
++    broken = stdenv.isDarwin;
++    mainProgram = "sanjuuni";
 +  };
 +}
+diff --git a/pkgs/tools/graphics/sanjuuni/default.nix b/pkgs/tools/graphics/sanjuuni/default.nix
+deleted file mode 100644
+index 023492cbf1cd..000000000000
+--- a/pkgs/tools/graphics/sanjuuni/default.nix
++++ /dev/null
+@@ -1,62 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, fetchpatch
+-, pkg-config
+-, autoreconfHook
+-, ffmpeg
+-, poco
+-, ocl-icd
+-, opencl-clhpp
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "sanjuuni";
+-  version = "0.4";
+-
+-  src = fetchFromGitHub {
+-    owner = "MCJack123";
+-    repo = "sanjuuni";
+-    rev = version;
+-    sha256 = "sha256-wgtyrik4Z5AXd8MHkiMuxMpGh/xcEtNqivyhvL68aac=";
+-  };
+-
+-  patches = [
+-    (fetchpatch {
+-      name = "build-with-cxx17.patch";
+-      url = "https://github.com/MCJack123/sanjuuni/commit/f2164bc18935bcf63ee5b0a82087bc91f7fd258d.patch";
+-      hash = "sha256-MjDeAiB3WkemCRYzgOHzHlbPUoI4DHEYe28xIIC+c7I=";
+-      excludes = [ "configure" ]; # conflicts with release tarball; we manually regenerate this
+-    })
+-  ];
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-    autoreconfHook
+-  ];
+-
+-  buildInputs = [
+-    ffmpeg
+-    poco
+-    ocl-icd
+-    opencl-clhpp
+-  ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -Dm755 sanjuuni $out/bin/sanjuuni
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/MCJack123/sanjuuni";
+-    description = "Command-line tool that converts images and videos into a format that can be displayed in ComputerCraft";
+-    changelog = "https://github.com/MCJack123/sanjuuni/releases/tag/${version}";
+-    maintainers = [ maintainers.tomodachi94 ];
+-    license = licenses.gpl2Plus;
+-    broken = stdenv.isDarwin;
+-    mainProgram = "sanjuuni";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 88fa73fdafda..5f0f259e4170 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12562,8 +12562,6 @@ with pkgs;
+ 
+   sanctity = callPackage ../tools/misc/sanctity { };
+ 
+-  sanjuuni = callPackage ../tools/graphics/sanjuuni { };
+-
+   sasquatch = callPackage ../tools/filesystems/sasquatch { };
+ 
+   sasview = libsForQt5.callPackage ../applications/science/misc/sasview { };

@@ -1,43 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] python312Packages.env-canada: 0.7.1 -> 0.7.2
-Date: Sun, 14 Jul 2024 20:47:45 +0000
-Message-ID: <327204.patch.476eebedc033@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] python312Packages.aioraven: 0.6.0 -> 0.7.0
+Date: Sun, 14 Jul 2024 20:47:46 +0000
+Message-ID: <327204.patch.ca264e9b30c5@nixpkgs.nixlore.dev>
 In-Reply-To: <327204@nixpkgs.nixlore.dev>
 References: <327204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327204/commits/476eebedc033c49927ed616c697bb8482de89901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327204/commits/ca264e9b30c5252ec2c8dc33fc4cbff973074896
 X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/michaeldavie/env_canada/compare/refs/tags/v0.7.1...v0.7.2
+Diff: https://github.com/cottsay/aioraven/compare/refs/tags/0.6.0...0.7.0
 
-Changelog: https://github.com/michaeldavie/env_canada/blob/v0.7.2/CHANGELOG.md
+Changelog: https://github.com/cottsay/aioraven/blob/0.7.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/env-canada/default.nix | 4 ++--
+ pkgs/development/python-modules/aioraven/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/env-canada/default.nix b/pkgs/development/python-modules/env-canada/default.nix
-index 80c7f22cb33a..d2424a76c004 100644
---- a/pkgs/development/python-modules/env-canada/default.nix
-+++ b/pkgs/development/python-modules/env-canada/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/python-modules/aioraven/default.nix b/pkgs/development/python-modules/aioraven/default.nix
+index e4649a8d8ead..1d48f37e930c 100644
+--- a/pkgs/development/python-modules/aioraven/default.nix
++++ b/pkgs/development/python-modules/aioraven/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "env-canada";
--  version = "0.7.1";
-+  version = "0.7.2";
+   pname = "aioraven";
+-  version = "0.6.0";
++  version = "0.7.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "michaeldavie";
-     repo = "env_canada";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-GWNGLhnXr8NOrR5stOjHbk9X+BObs1sbG6lWn2apPQI=";
-+    hash = "sha256-3SVpzWii9/ViJ7mbrqzKmN5FkOOYTeYdhJll6q/IseU=";
+   disabled = pythonOlder "3.9";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "cottsay";
+     repo = "aioraven";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-RU2DRDjxl0EVmnNLADawEB/x6Zc3/IWH015xig5AIJY=";
++    hash = "sha256-ux2jeXkh8YsJ6mItXOx40pp0Tc+aJXMV7ZqyZg+iy2c=";
    };
  
    build-system = [ setuptools ];

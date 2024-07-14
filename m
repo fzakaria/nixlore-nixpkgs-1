@@ -1,60 +1,19 @@
-From: "Pyrox" <pyrox@pyrox.dev>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] adafruit-nrfutil: remove nose and modernize
-Date: Sun, 14 Jul 2024 20:07:06 +0000
-Message-ID: <327199.patch.91edc515baab@nixpkgs.nixlore.dev>
-In-Reply-To: <327199@nixpkgs.nixlore.dev>
-References: <327199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hostapd: add `nixosTests.wpa_supplicant` to `passthru.tests`
+Date: Sun, 14 Jul 2024 20:07:41 +0000
+Message-ID: <327197.r2176709526@nixpkgs.nixlore.dev>
+In-Reply-To: <327197@nixpkgs.nixlore.dev>
+References: <327197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327199/commits/91edc515baabce99abed39eadc7afe78df78d6b9
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327197#pullrequestreview-2176709526
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ad/adafruit-nrfutil/package.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ad/adafruit-nrfutil/package.nix b/pkgs/by-name/ad/adafruit-nrfutil/package.nix
-index 6b300331f622..fda8682a8ca6 100644
---- a/pkgs/by-name/ad/adafruit-nrfutil/package.nix
-+++ b/pkgs/by-name/ad/adafruit-nrfutil/package.nix
-@@ -32,11 +32,9 @@ python3Packages.buildPythonApplication rec {
-     })
-   ];
- 
--  nativeBuildInputs = with python3Packages; [
--    setuptools
--  ];
-+  build-system = [ python3Packages.setuptools ];
- 
--  propagatedBuildInputs = with python3Packages; [
-+  dependencies = with python3Packages; [
-     click
-     ecdsa
-     pyserial
-@@ -44,7 +42,6 @@ python3Packages.buildPythonApplication rec {
- 
-   nativeCheckInputs = with python3Packages; [
-     behave
--    nose
-     pytestCheckHook
-   ];
- 
-@@ -56,11 +53,12 @@ python3Packages.buildPythonApplication rec {
-     "nordicsemi"
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/adafruit/Adafruit_nRF52_nrfutil";
-     description = "Modified version of Nordic's nrfutil 0.5.x for use with the Adafruit Feather nRF52";
-     mainProgram = "adafruit-nrfutil";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ stargate01 ];
-+    # https://github.com/adafruit/Adafruit_nRF52_nrfutil/issues/41
-+    license = lib.licenses.unfreeRedistributable;
-+    maintainers = with lib.maintainers; [ stargate01 ];
-   };
- }
+Good idea!
+
+Reviewed-by: oddlama <oddlama@users.noreply.github.com>

@@ -1,49 +1,89 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "Wulfsta" <wulfstawulfsta@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fluidd: refactor to build from source
-Date: Sun, 14 Jul 2024 17:21:55 +0000
-Message-ID: <327158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fluidd: refactor to build from source
+Date: Sun, 14 Jul 2024 17:21:56 +0000
+Message-ID: <327158.patch.0e8701110c49@nixpkgs.nixlore.dev>
+In-Reply-To: <327158@nixpkgs.nixlore.dev>
+References: <327158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327158/commits/0e8701110c49e9ef358f83a00535feecc4e68ec8
 X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Refactor this derivation to build from upstream source. Added myself as a maintainer.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/fluidd/default.nix | 46 ++++++++++++++++-------
+ 1 file changed, 32 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327158
-base-commit: 0af9d835c27984b3265145f8e3cbc6c153479196
+diff --git a/pkgs/applications/misc/fluidd/default.nix b/pkgs/applications/misc/fluidd/default.nix
+index c3d5340640b3..11af173f643d 100644
+--- a/pkgs/applications/misc/fluidd/default.nix
++++ b/pkgs/applications/misc/fluidd/default.nix
+@@ -1,34 +1,52 @@
+-{ lib, stdenvNoCC, fetchurl, unzip }:
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++}:
+ 
+-stdenvNoCC.mkDerivation rec {
++buildNpmPackage rec {
+   pname = "fluidd";
+   version = "1.30.1";
+ 
+-  src = fetchurl {
+-    name = "fluidd-v${version}.zip";
+-    url = "https://github.com/cadriel/fluidd/releases/download/v${version}/fluidd.zip";
+-    sha256 = "sha256-R8lCAZkClmCFkiNPf9KGlzj2td3KxCx/7UkdTJgDtwY=";
++  src = fetchFromGitHub {
++    owner = "fluidd-core";
++    repo = "fluidd";
++    rev = "v${version}";
++    hash = "sha256-jG6sjb3YcP5+1lr2N8UE201nOdnkiPjeS6Mep/RG+N0=";
++    leaveDotGit = true;
++    postFetch = ''
++      cd "$out"
++      git rev-parse --short HEAD > $out/COMMIT
++      find "$out" -name .git -print0 | xargs -0 rm -rf
++    '';
+   };
+ 
+-  nativeBuildInputs = [ unzip ];
++  npmDepsHash = "sha256-VrYjM9ficPOTn/Ezoir+ZHIK32wztYB9c6ZpC8tte1Q=";
+ 
+-  dontConfigure = true;
+-  dontBuild = true;
++  # Prevent Cypress binary download.
++  CYPRESS_INSTALL_BINARY = 0;
+ 
+-  unpackPhase = ''
+-    mkdir fluidd
+-    unzip $src -d fluidd
++  postPatch = ''
++    # Retrieve the commit saved in the output directory.
++    sed -e "s|.execSync('git rev-parse --short HEAD')|.execSync('cat COMMIT')|g" -i vite.config.inject-version.ts
+   '';
+ 
+   installPhase = ''
++    runHook preInstall
++
+     mkdir -p $out/share/fluidd
+-    cp -r fluidd $out/share/fluidd/htdocs
++    cp -r ./dist $out/share/fluidd/htdocs
++
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
+     description = "Klipper web interface";
+     homepage = "https://docs.fluidd.xyz";
+     license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ zhaofengli ];
++    maintainers = with maintainers; [
++      zhaofengli
++      wulfsta
++    ];
+   };
+ }

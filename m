@@ -1,44 +1,40 @@
 From: "euxane" <euxane.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.jupysql: 0.10.11 -> 0.10.12
-Date: Sun, 14 Jul 2024 11:41:11 +0000
-Message-ID: <327089.patch.59279203645c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.jupysql-plugin: 0.4.4 -> 0.4.5
+Date: Sun, 14 Jul 2024 11:41:12 +0000
+Message-ID: <327089.patch.92024dd5ad2a@nixpkgs.nixlore.dev>
 In-Reply-To: <327089@nixpkgs.nixlore.dev>
 References: <327089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327089/commits/59279203645c537beac17511e0bd7f7c6ab1dcbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327089/commits/92024dd5ad2a4d6fe31e7c90d56916fd7aec58a2
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jupysql/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/jupysql-plugin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupysql/default.nix b/pkgs/development/python-modules/jupysql/default.nix
-index de21f76224e7..eadaa48592f8 100644
---- a/pkgs/development/python-modules/jupysql/default.nix
-+++ b/pkgs/development/python-modules/jupysql/default.nix
-@@ -31,7 +31,7 @@
+diff --git a/pkgs/development/python-modules/jupysql-plugin/default.nix b/pkgs/development/python-modules/jupysql-plugin/default.nix
+index 40ddfaab803f..4ca16978ac1b 100644
+--- a/pkgs/development/python-modules/jupysql-plugin/default.nix
++++ b/pkgs/development/python-modules/jupysql-plugin/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "jupysql";
--  version = "0.10.11";
-+  version = "0.10.12";
+   pname = "jupysql-plugin";
+-  version = "0.4.4";
++  version = "0.4.5";
  
    pyproject = true;
-   disabled = pythonOlder "3.7";
-@@ -40,11 +40,9 @@ buildPythonPackage rec {
-     owner = "ploomber";
-     repo = "jupysql";
-     rev = "refs/tags/${version}";
--    hash = "sha256-A9zTjH+9RYKcgy4mI6uOMHOc46om06y1zK3IbxeVcWE=";
-+    hash = "sha256-xq4yLJTqqqiN8L85jrUnVxAZHfmR3LS0/gwqtF89qJE=";
+   disabled = pythonOlder "3.6";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "jupysql_plugin";
+     inherit version;
+-    hash = "sha256-kuaKknbc00nLGwCUsULgUFT52yoptUH2mnUyGYbYYKk=";
++    hash = "sha256-cIXheImO4BL00zn101ZDIzKl2qkIDsTNswZOCs54lNY=";
    };
  
--  pythonRelaxDeps = [ "sqlalchemy" ];
--
-   build-system = [ setuptools ];
- 
-   dependencies = [
+   build-system = [

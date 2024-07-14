@@ -1,15 +1,15 @@
 From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/77] Merge pull request #329197 from alexfmpe/reflex-dom-js
-Date: Sun, 14 Jul 2024 22:52:24 +0000
-Message-ID: <327219.patch.310c87a2a2d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/77] Merge master into haskell-updates
+Date: Sun, 14 Jul 2024 22:52:25 +0000
+Message-ID: <327219.patch.574f1a6205e6@nixpkgs.nixlore.dev>
 In-Reply-To: <327219@nixpkgs.nixlore.dev>
 References: <327219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327219/commits/310c87a2a2d69121631bee6d1d63baa644132389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327219/commits/574f1a6205e63e9870c6e6132c393f9082d58d2a
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 310c87a2a2d69121631bee6d1d63baa644132389 is a merge and has no patch of its own.]
+[nixlore: commit 574f1a6205e63e9870c6e6132c393f9082d58d2a is a merge and has no patch of its own.]

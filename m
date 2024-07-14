@@ -1,39 +1,17 @@
-From: "ThatLurker" <thatlurker@kuhaon.fun>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yle-dl: 20240130 -> 20240706
-Date: Sun, 14 Jul 2024 19:59:34 +0000
-Message-ID: <327198.patch.1ef35e5a732e@nixpkgs.nixlore.dev>
-In-Reply-To: <327198@nixpkgs.nixlore.dev>
-References: <327198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.yarg: remove nose and modernize
+Date: Sun, 14 Jul 2024 20:00:02 +0000
+Message-ID: <327170.c2227467245@nixpkgs.nixlore.dev>
+In-Reply-To: <327170@nixpkgs.nixlore.dev>
+References: <327170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327198/commits/1ef35e5a732e80dda7836b27ae8b6d447b4a08bc
-X-GitHub-Login: ThatLurker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327170#issuecomment-2227467245
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/aajanki/yle-dl/blob/20240706/ChangeLog
----
- pkgs/tools/misc/yle-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> It looks like upstream still claims a nose dependency in `requirements-test.txt`, `tox.ini`, and `runtests.py` – I guess it’s vestigal and pytest can handle the orchestration, if you’re sure that the same tests are being run as before this change?
 
-diff --git a/pkgs/tools/misc/yle-dl/default.nix b/pkgs/tools/misc/yle-dl/default.nix
-index 9a87e000e8e6..514bb441fd97 100644
---- a/pkgs/tools/misc/yle-dl/default.nix
-+++ b/pkgs/tools/misc/yle-dl/default.nix
-@@ -4,13 +4,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "yle-dl";
--  version = "20240130";
-+  version = "20240706";
- 
-   src = fetchFromGitHub {
-     owner = "aajanki";
-     repo = "yle-dl";
-     rev = version;
--    hash = "sha256-I2DP14PfeU+cDst098SXn6OVx5FKrH/KgKtVfmRPVqE=";
-+    hash = "sha256-X5fkcJgTVGASoVvvshGWUFNzB1V4KMSKgwoxzP62mxc=";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
+yes, the same tests are still being run, using pytest's nose compatibility layer.

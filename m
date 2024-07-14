@@ -1,46 +1,22 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lerc: expose available pkg-config modules via meta
-Date: Sun, 14 Jul 2024 21:51:53 +0000
-Message-ID: <327213.patch.e778af3e6a74@nixpkgs.nixlore.dev>
-In-Reply-To: <327213@nixpkgs.nixlore.dev>
-References: <327213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klaus: patch for python 3.12
+Date: Sun, 14 Jul 2024 22:01:26 +0000
+Message-ID: <327203.rc1677212477@nixpkgs.nixlore.dev>
+In-Reply-To: <327203.patch.9d739156560a@nixpkgs.nixlore.dev>
+References: <327203@nixpkgs.nixlore.dev> <327203.patch.9d739156560a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327213/commits/e778af3e6a74523aabf80179f873b20241570130
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327203#discussion_r1677212477
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/lerc/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/development/python-modules/klaus/default.nix b/pkgs/development/python-modules/klaus/default.nix
+> @@ -52,6 +52,8 @@ buildPythonPackage rec {
+>    # Needs to set up some git repos
+>    doCheck = false;
+>  
+> +  patches = [ ./distutils.patch ];
 
-diff --git a/pkgs/development/libraries/lerc/default.nix b/pkgs/development/libraries/lerc/default.nix
-index 031f8531b1a9..463344f5b7f6 100644
---- a/pkgs/development/libraries/lerc/default.nix
-+++ b/pkgs/development/libraries/lerc/default.nix
-@@ -3,6 +3,7 @@
- , fetchFromGitHub
- , fetchpatch
- , cmake
-+, testers
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -31,10 +32,15 @@ stdenv.mkDerivation (finalAttrs: {
-     cmake
-   ];
- 
-+  passthru.tests.pkg-config = testers.hasPkgConfigModules {
-+    package = finalAttrs.finalPackage;
-+  };
-+
-   meta = {
-     description = "C++ library for Limited Error Raster Compression";
-     homepage = "https://github.com/esri/lerc";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ dotlambda ];
-+    pkgConfigModules = [ "Lerc" ];
-   };
- })
+any reasons not to use fetchpatch instead ?

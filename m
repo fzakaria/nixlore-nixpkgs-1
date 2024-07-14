@@ -1,15 +1,15 @@
 From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_52/77]_Merge_pull_request_#329000_from_mpscholten/drop-p?= =?utf-8?q?atch-for-push-notify=E2=80=A6?=
-Date: Sun, 14 Jul 2024 22:52:19 +0000
-Message-ID: <327219.patch.f49f2b9a77f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/77] Merge pull request #328911 from alexfmpe/pipes-aeson
+Date: Sun, 14 Jul 2024 22:52:20 +0000
+Message-ID: <327219.patch.00e2f1e748f0@nixpkgs.nixlore.dev>
 In-Reply-To: <327219@nixpkgs.nixlore.dev>
 References: <327219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327219/commits/f49f2b9a77f96bb2a6035d0771ad8a2cec2c9408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327219/commits/00e2f1e748f096d4cd27e505502913aa6d7a7723
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f49f2b9a77f96bb2a6035d0771ad8a2cec2c9408 is a merge and has no patch of its own.]
+[nixlore: commit 00e2f1e748f096d4cd27e505502913aa6d7a7723 is a merge and has no patch of its own.]

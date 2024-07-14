@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Smaug123" <Smaug123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.alarmo: init at 1.10.4
-Date: Sun, 14 Jul 2024 20:45:51 +0000
-Message-ID: <326980.merged.1720989951@nixpkgs.nixlore.dev>
-In-Reply-To: <326980@nixpkgs.nixlore.dev>
-References: <326980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: strip signature files from NuGet
+Date: Sun, 14 Jul 2024 20:46:59 +0000
+Message-ID: <326785.rc1677202892@nixpkgs.nixlore.dev>
+In-Reply-To: <326785.rc1677199182@nixpkgs.nixlore.dev>
+References: <326785@nixpkgs.nixlore.dev> <326785.rc1677199182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326980
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326785#discussion_r1677202892
+X-GitHub-Login: Smaug123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f550ed64b3fc5caf287835b72cb130d90ef96e07.
+> diff --git a/pkgs/build-support/dotnet/make-nuget-deps/default.nix b/pkgs/build-support/dotnet/make-nuget-deps/default.nix
+> @@ -1,14 +1,35 @@
+> [...]
+> +        # valid here, because nuget-to-nix does not generate a deps.nix
+> +        # containing both.
+> +        inherit url sha256 hash;
+> +      };
+> +      dontUnpack = true;
+> +      installPhase = ''
+> +        runHook preInstall
+> +        install -Dm644 "$src" "$out"
+
+Let's go with that.

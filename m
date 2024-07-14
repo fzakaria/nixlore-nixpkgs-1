@@ -1,17 +1,20 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tuifimanager: 4.0.6 -> 4.1.7
-Date: Sun, 14 Jul 2024 01:18:37 +0000
-Message-ID: <326616.c2227157616@nixpkgs.nixlore.dev>
-In-Reply-To: <326616@nixpkgs.nixlore.dev>
-References: <326616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [Backport release-24.05] dfhack: 50.13-r1.1 -> 50.13-r3 (+ Darwin eval fix)
+Date: Sun, 14 Jul 2024 01:19:09 +0000
+Message-ID: <326972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326616#issuecomment-2227157616
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326972
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 4.1.7 was released earlier today
+Bot-based backport to `release-24.05`, triggered by a label in #317116.
 
-yeah i made the pr when 4.1.5 was released
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/326972
+base-commit: 74348da2f3a312ee25cea09b98cdba4cb9fa5d5d

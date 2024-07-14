@@ -1,52 +1,34 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/21] mint-y-icons: Move from cinnamon scope to top-level
-Date: Sun, 14 Jul 2024 16:09:47 +0000
-Message-ID: <327144.patch.2359076f1f21@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/21] mint-l-icons: Move from cinnamon scope to top-level
+Date: Sun, 14 Jul 2024 16:09:48 +0000
+Message-ID: <327144.patch.3d4f1855a77d@nixpkgs.nixlore.dev>
 In-Reply-To: <327144@nixpkgs.nixlore.dev>
 References: <327144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327144/commits/2359076f1f21b8efc17a8a0ceabbce37e4c703cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327144/commits/3d4f1855a77dbd5cbfe868072e6ef4d55ef3a9bb
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../x11/desktop-managers/cinnamon.nix         |  4 +-
- pkgs/by-name/mi/mint-y-icons/package.nix      | 53 +++++++++++++++++++
+ pkgs/by-name/mi/mint-l-icons/package.nix      | 54 +++++++++++++++++++
  pkgs/desktops/cinnamon/default.nix            |  2 +-
- .../cinnamon/mint-y-icons/default.nix         | 53 -------------------
- pkgs/top-level/all-packages.nix               |  1 -
- 5 files changed, 56 insertions(+), 57 deletions(-)
- create mode 100644 pkgs/by-name/mi/mint-y-icons/package.nix
- delete mode 100644 pkgs/desktops/cinnamon/mint-y-icons/default.nix
+ .../cinnamon/mint-l-icons/default.nix         | 54 -------------------
+ 3 files changed, 55 insertions(+), 55 deletions(-)
+ create mode 100644 pkgs/by-name/mi/mint-l-icons/package.nix
+ delete mode 100644 pkgs/desktops/cinnamon/mint-l-icons/default.nix
 
-diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-index 16a910152930..b21ee008bf20 100644
---- a/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-+++ b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-@@ -70,9 +70,9 @@ in
-           name = mkDefault "Mint-Y-Aqua";
-           package = mkDefault pkgs.cinnamon.mint-themes;
-         };
--        iconTheme = mkIf (notExcluded pkgs.cinnamon.mint-y-icons) {
-+        iconTheme = mkIf (notExcluded pkgs.mint-y-icons) {
-           name = mkDefault "Mint-Y-Sand";
--          package = mkDefault pkgs.cinnamon.mint-y-icons;
-+          package = mkDefault pkgs.mint-y-icons;
-         };
-         cursorTheme = mkIf (notExcluded pkgs.mint-cursor-themes) {
-           name = mkDefault "Bibata-Modern-Classic";
-diff --git a/pkgs/by-name/mi/mint-y-icons/package.nix b/pkgs/by-name/mi/mint-y-icons/package.nix
+diff --git a/pkgs/by-name/mi/mint-l-icons/package.nix b/pkgs/by-name/mi/mint-l-icons/package.nix
 new file mode 100644
-index 000000000000..7e2fb23df1ce
+index 000000000000..f1333ee44c18
 --- /dev/null
-+++ b/pkgs/by-name/mi/mint-y-icons/package.nix
-@@ -0,0 +1,53 @@
-+{ fetchFromGitHub
++++ b/pkgs/by-name/mi/mint-l-icons/package.nix
+@@ -0,0 +1,54 @@
++{ stdenvNoCC
 +, lib
-+, stdenvNoCC
++, fetchFromGitHub
 +, adwaita-icon-theme
 +, gnome-icon-theme
 +, hicolor-icon-theme
@@ -54,14 +36,15 @@ index 000000000000..7e2fb23df1ce
 +}:
 +
 +stdenvNoCC.mkDerivation rec {
-+  pname = "mint-y-icons";
-+  version = "1.7.7";
++  pname = "mint-l-icons";
++  version = "1.7.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "linuxmint";
 +    repo = pname;
-+    rev = version;
-+    hash = "sha256-SJ6h1All5bub+Yue8zUrAYdlNf005MAdnl+pkOelods=";
++    # https://github.com/linuxmint/mint-l-icons/issues/11
++    rev = "f5edf5683c7e7e51da2c0e66a9a288d5342edc63";
++    hash = "sha256-MKrynS9W5kHRwCKwkXMsUx43KIhtGMaYYWhb/j+vDpk=";
 +  };
 +
 +  propagatedBuildInputs = [
@@ -90,42 +73,42 @@ index 000000000000..7e2fb23df1ce
 +  '';
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/linuxmint/mint-y-icons";
-+    description = "Mint-Y icon theme";
-+    license = licenses.gpl3; # from debian/copyright
++    homepage = "https://github.com/linuxmint/mint-l-icons";
++    description = "Mint-L icon theme";
++    license = licenses.gpl3Plus; # from debian/copyright
 +    platforms = platforms.linux;
 +    maintainers = teams.cinnamon.members;
 +  };
 +}
 diff --git a/pkgs/desktops/cinnamon/default.nix b/pkgs/desktops/cinnamon/default.nix
-index 124bdc154b50..6e1f99008068 100644
+index 6e1f99008068..fafafc3a996b 100644
 --- a/pkgs/desktops/cinnamon/default.nix
 +++ b/pkgs/desktops/cinnamon/default.nix
-@@ -40,7 +40,6 @@ lib.makeScope pkgs.newScope (self: with self; {
-   mint-l-icons = callPackage ./mint-l-icons { };
+@@ -37,7 +37,6 @@ lib.makeScope pkgs.newScope (self: with self; {
+   nemo-fileroller = callPackage ./nemo-extensions/nemo-fileroller { };
+   nemo-python = callPackage ./nemo-extensions/nemo-python { };
+   nemo-with-extensions = callPackage ./nemo/wrapper.nix { };
+-  mint-l-icons = callPackage ./mint-l-icons { };
    mint-l-theme = callPackage ./mint-l-theme { };
    mint-themes = callPackage ./mint-themes { };
--  mint-y-icons = callPackage ./mint-y-icons { };
    muffin = callPackage ./muffin { };
-   xapp = callPackage ./xapp { };
- }) // lib.optionalAttrs config.allowAliases {
-@@ -50,6 +49,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+@@ -48,6 +47,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+   folder-color-switcher = lib.warn "cinnamon.folder-color-switcher was moved to top-level. Please use pkgs.folder-color-switcher directly." pkgs.folder-color-switcher; # Added on 2024-07-14
    mint-artwork = lib.warn "cinnamon.mint-artwork was moved to top-level. Please use pkgs.mint-artwork directly." pkgs.mint-artwork; # Added on 2024-07-14
    mint-cursor-themes = lib.warn "cinnamon.mint-cursor-themes was moved to top-level. Please use pkgs.mint-cursor-themes directly." pkgs.mint-cursor-themes; # Added on 2024-07-14
++  mint-l-icons = lib.warn "cinnamon.mint-l-icons was moved to top-level. Please use pkgs.mint-l-icons directly." pkgs.mint-l-icons; # Added on 2024-07-14
    mint-x-icons = lib.warn "cinnamon.mint-x-icons was moved to top-level. Please use pkgs.mint-x-icons directly." pkgs.mint-x-icons; # Added on 2024-07-14
-+  mint-y-icons = lib.warn "cinnamon.mint-y-icons was moved to top-level. Please use pkgs.mint-y-icons directly." pkgs.mint-y-icons; # Added on 2024-07-14
+   mint-y-icons = lib.warn "cinnamon.mint-y-icons was moved to top-level. Please use pkgs.mint-y-icons directly." pkgs.mint-y-icons; # Added on 2024-07-14
    pix = lib.warn "cinnamon.pix was moved to top-level. Please use pkgs.pix directly." pkgs.pix; # Added on 2024-07-14
-   warpinator = lib.warn "cinnamon.warpinator was moved to top-level. Please use pkgs.warpinator directly." pkgs.warpinator; # Added on 2024-07-14
-   xapps = pkgs.cinnamon.xapp; # added 2022-07-27
-diff --git a/pkgs/desktops/cinnamon/mint-y-icons/default.nix b/pkgs/desktops/cinnamon/mint-y-icons/default.nix
+diff --git a/pkgs/desktops/cinnamon/mint-l-icons/default.nix b/pkgs/desktops/cinnamon/mint-l-icons/default.nix
 deleted file mode 100644
-index 7e2fb23df1ce..000000000000
---- a/pkgs/desktops/cinnamon/mint-y-icons/default.nix
+index f1333ee44c18..000000000000
+--- a/pkgs/desktops/cinnamon/mint-l-icons/default.nix
 +++ /dev/null
-@@ -1,53 +0,0 @@
--{ fetchFromGitHub
+@@ -1,54 +0,0 @@
+-{ stdenvNoCC
 -, lib
--, stdenvNoCC
+-, fetchFromGitHub
 -, adwaita-icon-theme
 -, gnome-icon-theme
 -, hicolor-icon-theme
@@ -133,14 +116,15 @@ index 7e2fb23df1ce..000000000000
 -}:
 -
 -stdenvNoCC.mkDerivation rec {
--  pname = "mint-y-icons";
--  version = "1.7.7";
+-  pname = "mint-l-icons";
+-  version = "1.7.1";
 -
 -  src = fetchFromGitHub {
 -    owner = "linuxmint";
 -    repo = pname;
--    rev = version;
--    hash = "sha256-SJ6h1All5bub+Yue8zUrAYdlNf005MAdnl+pkOelods=";
+-    # https://github.com/linuxmint/mint-l-icons/issues/11
+-    rev = "f5edf5683c7e7e51da2c0e66a9a288d5342edc63";
+-    hash = "sha256-MKrynS9W5kHRwCKwkXMsUx43KIhtGMaYYWhb/j+vDpk=";
 -  };
 -
 -  propagatedBuildInputs = [
@@ -169,22 +153,10 @@ index 7e2fb23df1ce..000000000000
 -  '';
 -
 -  meta = with lib; {
--    homepage = "https://github.com/linuxmint/mint-y-icons";
--    description = "Mint-Y icon theme";
--    license = licenses.gpl3; # from debian/copyright
+-    homepage = "https://github.com/linuxmint/mint-l-icons";
+-    description = "Mint-L icon theme";
+-    license = licenses.gpl3Plus; # from debian/copyright
 -    platforms = platforms.linux;
 -    maintainers = teams.cinnamon.members;
 -  };
 -}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8f91ecb18ea3..79bfe7e5f339 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -37070,7 +37070,6 @@ with pkgs;
-   cdesktopenv = callPackage ../desktops/cdesktopenv { };
- 
-   cinnamon = recurseIntoAttrs (callPackage ../desktops/cinnamon { });
--  inherit (cinnamon) mint-y-icons;
- 
-   deepin = recurseIntoAttrs (callPackage ../desktops/deepin { });
- 

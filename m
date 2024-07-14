@@ -1,93 +1,81 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/21] nixos/cinnamon: Do not use "with pkgs.cinnamon"
-Date: Sun, 14 Jul 2024 16:09:56 +0000
-Message-ID: <327144.patch.d114d56aad82@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/21] cinnamon.nemoExtensions: Drop
+Date: Sun, 14 Jul 2024 16:09:57 +0000
+Message-ID: <327144.patch.cf238ea3d5f7@nixpkgs.nixlore.dev>
 In-Reply-To: <327144@nixpkgs.nixlore.dev>
 References: <327144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327144/commits/d114d56aad82e0e419b3280cda0ffc2104845490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327144/commits/cf238ea3d5f733e0eae09a6d9a3e4bea8100ddb4
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise with allowAliases enabled, the aliases are preferred and used,
-spamming deprecation warnings.
+There is no reason exposing this.
 ---
- .../x11/desktop-managers/cinnamon.nix         | 32 +++++++++----------
- 1 file changed, 16 insertions(+), 16 deletions(-)
+ pkgs/desktops/cinnamon/default.nix      | 11 +----------
+ pkgs/desktops/cinnamon/nemo/wrapper.nix | 14 ++++++++++++--
+ 2 files changed, 13 insertions(+), 12 deletions(-)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-index 62922ec8cd03..58fed28dae18 100644
---- a/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-+++ b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-@@ -101,11 +101,11 @@ in
-       security.polkit.enable = true;
-       services.accounts-daemon.enable = true;
-       services.system-config-printer.enable = (mkIf config.services.printing.enable (mkDefault true));
--      services.dbus.packages = with pkgs.cinnamon; [
--        cinnamon-common
--        cinnamon-screensaver
--        nemo-with-extensions
--        pkgs.xapp
-+      services.dbus.packages = with pkgs; [
-+        cinnamon.cinnamon-common
-+        cinnamon.cinnamon-screensaver
-+        cinnamon.nemo-with-extensions
-+        xapp
-       ];
-       services.cinnamon.apps.enable = mkDefault true;
-       services.gnome.evolution-data-server.enable = true;
-@@ -134,21 +134,21 @@ in
-         cinnamon-screensaver = {};
-       };
+diff --git a/pkgs/desktops/cinnamon/default.nix b/pkgs/desktops/cinnamon/default.nix
+index 4fded020ef99..3c1b27f911d6 100644
+--- a/pkgs/desktops/cinnamon/default.nix
++++ b/pkgs/desktops/cinnamon/default.nix
+@@ -1,16 +1,6 @@
+ { config, pkgs, lib }:
  
--      environment.systemPackages = with pkgs.cinnamon // pkgs; ([
-+      environment.systemPackages = with pkgs; ([
-         desktop-file-utils
+ lib.makeScope pkgs.newScope (self: with self; {
+-  # Extensions added here will be shipped by default
+-  # We keep this in sync with a default Mint installation
+-  # Right now (only) nemo-share is missing
+-  nemoExtensions = [
+-    pkgs.folder-color-switcher
+-    nemo-emblems
+-    nemo-fileroller
+-    nemo-python
+-  ];
+-
+   cinnamon-common = callPackage ./cinnamon-common { };
+   cinnamon-control-center = callPackage ./cinnamon-control-center { };
+   cinnamon-desktop = callPackage ./cinnamon-desktop { };
+@@ -40,6 +30,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+   mint-themes = lib.warn "cinnamon.mint-themes was moved to top-level. Please use pkgs.mint-themes directly." pkgs.mint-themes; # Added on 2024-07-14
+   mint-x-icons = lib.warn "cinnamon.mint-x-icons was moved to top-level. Please use pkgs.mint-x-icons directly." pkgs.mint-x-icons; # Added on 2024-07-14
+   mint-y-icons = lib.warn "cinnamon.mint-y-icons was moved to top-level. Please use pkgs.mint-y-icons directly." pkgs.mint-y-icons; # Added on 2024-07-14
++  nemoExtensions = throw "cinnamon.nemoExtensions is no longer exposed. To modify list of selected nemo extensions please override cinnamon.nemo-with-extensions."; # Added on 2024-07-14
+   pix = lib.warn "cinnamon.pix was moved to top-level. Please use pkgs.pix directly." pkgs.pix; # Added on 2024-07-14
+   warpinator = lib.warn "cinnamon.warpinator was moved to top-level. Please use pkgs.warpinator directly." pkgs.warpinator; # Added on 2024-07-14
+   xapp = lib.warn "cinnamon.xapp was moved to top-level. Please use pkgs.xapp directly." pkgs.xapp; # Added on 2024-07-14
+diff --git a/pkgs/desktops/cinnamon/nemo/wrapper.nix b/pkgs/desktops/cinnamon/nemo/wrapper.nix
+index 0c9cba55370c..2f7216251d20 100644
+--- a/pkgs/desktops/cinnamon/nemo/wrapper.nix
++++ b/pkgs/desktops/cinnamon/nemo/wrapper.nix
+@@ -1,15 +1,25 @@
+ { symlinkJoin
+ , lib
+ , makeWrapper
++, folder-color-switcher
+ , nemo
+-, nemoExtensions
++, nemo-emblems
++, nemo-fileroller
++, nemo-python
+ , python3
+ , extensions ? [ ]
+ , useDefaultExtensions ? true
+ }:
  
-         # common-files
--        cinnamon-common
--        cinnamon-session
--        cinnamon-desktop
--        cinnamon-menus
--        cinnamon-translations
-+        cinnamon.cinnamon-common
-+        cinnamon.cinnamon-session
-+        cinnamon.cinnamon-desktop
-+        cinnamon.cinnamon-menus
-+        cinnamon.cinnamon-translations
- 
-         # utils needed by some scripts
-         killall
- 
-         # session requirements
--        cinnamon-screensaver
-+        cinnamon.cinnamon-screensaver
-         # cinnamon-killer-daemon: provided by cinnamon-common
-         networkmanagerapplet # session requirement - also nm-applet not needed
- 
-@@ -156,10 +156,10 @@ in
-         polkit_gnome
- 
-         # packages
--        nemo-with-extensions
-+        cinnamon.nemo-with-extensions
-         gnome-online-accounts-gtk
--        cinnamon-control-center
--        cinnamon-settings-daemon
-+        cinnamon.cinnamon-control-center
-+        cinnamon.cinnamon-settings-daemon
-         libgnomekbd
- 
-         # theme
-@@ -233,7 +233,7 @@ in
-       programs.gnome-terminal.enable = mkDefault (notExcluded pkgs.gnome-terminal);
-       programs.file-roller.enable = mkDefault (notExcluded pkgs.file-roller);
- 
--      environment.systemPackages = with pkgs // pkgs.cinnamon; utils.removePackagesByName [
-+      environment.systemPackages = with pkgs; utils.removePackagesByName [
-         # cinnamon team apps
-         bulky
-         warpinator
+ let
+-  selectedExtensions = extensions ++ (lib.optionals useDefaultExtensions nemoExtensions);
++  selectedExtensions = extensions ++ lib.optionals useDefaultExtensions [
++    # We keep this in sync with a default Mint installation
++    # Right now (only) nemo-share is missing
++    folder-color-switcher
++    nemo-emblems
++    nemo-fileroller
++    nemo-python
++  ];
+   nemoPythonExtensionsDeps = lib.concatMap (x: x.nemoPythonExtensionDeps or []) selectedExtensions;
+ in
+ symlinkJoin {

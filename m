@@ -1,19 +1,21 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librsvg: 2.58.1 -> 2.58.2
-Date: Sun, 14 Jul 2024 09:35:00 +0000
-Message-ID: <326916.r2176614929@nixpkgs.nixlore.dev>
-In-Reply-To: <326916@nixpkgs.nixlore.dev>
-References: <326916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: convert all sha256 to hash in pypi fetchers
+Date: Sun, 14 Jul 2024 09:36:05 +0000
+Message-ID: <327055.c2227281873@nixpkgs.nixlore.dev>
+In-Reply-To: <327055@nixpkgs.nixlore.dev>
+References: <327055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326916#pullrequestreview-2176614929
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327055#issuecomment-2227281873
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+```
+Link to currently reviewing PR:                                                                                    
+https://github.com/NixOS/nixpkgs/pull/327055                                                                       
+                                                                                                                   
+2 packages built:                                                                                                  
+tests.haskell.cabalSdist.assumptionLocalHasDirectReference tests.haskell.cabalSdist.localHasNoDirectReference
+```

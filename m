@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Smaug123" <Smaug123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eksctl: 0.184.0 -> 0.186.0
-Date: Sun, 14 Jul 2024 10:14:42 +0000
-Message-ID: <327050.c2227291942@nixpkgs.nixlore.dev>
-In-Reply-To: <327050@nixpkgs.nixlore.dev>
-References: <327050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: strip signature files from NuGet
+Date: Sun, 14 Jul 2024 10:19:14 +0000
+Message-ID: <326785.c2227293091@nixpkgs.nixlore.dev>
+In-Reply-To: <326785@nixpkgs.nixlore.dev>
+References: <326785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327050#issuecomment-2227291942
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326785#issuecomment-2227293091
+X-GitHub-Login: Smaug123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+I've tested this end-to-end again; it does indeed remove the signatures. Currently running `nixpkgs-review`; I think this is ready again.

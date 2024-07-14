@@ -1,15 +1,30 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agebox: drop, lack of upstream maintenance
-Date: Sun, 14 Jul 2024 16:25:48 +0000
-Message-ID: <326671.merged.1720974348@nixpkgs.nixlore.dev>
-In-Reply-To: <326671@nixpkgs.nixlore.dev>
-References: <326671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pysolfc: 2.21.0 -> 3.0.0
+Date: Sun, 14 Jul 2024 16:26:16 +0000
+Message-ID: <326917.rc1677165562@nixpkgs.nixlore.dev>
+In-Reply-To: <326917.patch.ddf60d2d9dd0@nixpkgs.nixlore.dev>
+References: <326917@nixpkgs.nixlore.dev> <326917.patch.ddf60d2d9dd0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326671
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326917#discussion_r1677165562
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0314f9746f9ac5214c08434afb541b0bc28d6ab9.
+> diff --git a/pkgs/by-name/py/pysolfc/package.nix b/pkgs/by-name/py/pysolfc/package.nix
+> @@ -0,0 +1,108 @@
+> [...]
+> +    postPatch = ''
+> +      desktop-file-edit \
+> +        --set-key Icon \
+> +        --set-value ${placeholder "out"}/share/icons/pysol01.png data/pysol.desktop
+> +    '';
+> +
+> +    preBuild = ''
+> +      export OLD_PYTHONPATH=''${PYTHONPATH}
+
+```suggestion
+      export OLD_PYTHONPATH=$PYTHONPATH
+```
+we can avoid quoting hell by not using ${}

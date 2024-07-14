@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "stelcodes" <stelcodes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] numad: 0.5 -> 0.5-unstable-2023-09-06
-Date: Sun, 14 Jul 2024 10:33:38 +0000
-Message-ID: <315168.merged.1720953218@nixpkgs.nixlore.dev>
-In-Reply-To: <315168@nixpkgs.nixlore.dev>
-References: <315168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-gtk: 0.7.5 -> 1.0.3
+Date: Sun, 14 Jul 2024 23:05:56 +0000
+Message-ID: <315143.c2227511630@nixpkgs.nixlore.dev>
+In-Reply-To: <315143@nixpkgs.nixlore.dev>
+References: <315143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315168
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315143#issuecomment-2227511630
+X-GitHub-Login: stelcodes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdf5d0a3be9b2aaecbc586ba34a46012cc35f2bd.
+I'm just gonna stick to 0.7.5 going forward from a copy pasta derivation. The newer version has subtle differences (like waybar button hover styling?) that I don't like. x(

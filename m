@@ -1,15 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python313FreeThreading: init
-Date: Sun, 14 Jul 2024 10:36:02 +0000
-Message-ID: <326919.merged.1720953362@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jul 2024 10:36:38 +0000
+Message-ID: <326919.c2227297340@nixpkgs.nixlore.dev>
 In-Reply-To: <326919@nixpkgs.nixlore.dev>
 References: <326919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326919
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326919#issuecomment-2227297340
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1223f7d1f54d618ddd5a62adc7e7d15763345d0.
+Successfully created backport PR for `release-24.05`:
+- #327072

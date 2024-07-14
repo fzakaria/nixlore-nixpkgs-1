@@ -1,19 +1,25 @@
 From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] electron_29-bin: 29.4.2 -> 29.4.4
-Date: Sun, 14 Jul 2024 10:06:38 +0000
-Message-ID: <327068.patch.59c95fd0e8db@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] electron_30-bin: 30.1.1 -> 30.2.0
+Date: Sun, 14 Jul 2024 10:06:39 +0000
+Message-ID: <327068.patch.9dae6d119457@nixpkgs.nixlore.dev>
 In-Reply-To: <327068@nixpkgs.nixlore.dev>
 References: <327068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327068/commits/59c95fd0e8dbe4f5107031be188ac5e4e139040e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327068/commits/9dae6d11945770cfe1ed62392ead16b69482fe28
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v29.4.4
-- Diff: https://github.com/electron/electron/compare/refs/tags/v29.4.2...v29.4.4
+- Changelog: https://github.com/electron/electron/releases/tag/v30.2.0
+- Diff: https://github.com/electron/electron/compare/refs/tags/v30.1.1...v30.2.0
+- Fixes CVE-2024-5493
+- Fixes CVE-2024-5831
+- Fixes CVE-2024-5832
+- Fixes CVE-2024-6100
+- Fixes CVE-2024-6101
+- Fixes CVE-2024-6103
 - Fixes CVE-2024-6290
 - Fixes CVE-2024-6291
 - Fixes CVE-2024-6292
@@ -23,28 +29,27 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
-index d5760841b2e2..0707737a555d 100644
+index 0707737a555d..4d0f09922d73 100644
 --- a/pkgs/development/tools/electron/binary/info.json
 +++ b/pkgs/development/tools/electron/binary/info.json
-@@ -34,14 +34,14 @@
-     },
-     "29": {
-         "hashes": {
--            "aarch64-darwin": "e9934a8eaecaab05dcc572b47576cdba78491c144c19348c9c9e9524c8c5917b",
--            "aarch64-linux": "a5c2bc148d3f6c3ee2bd15289243a1b75093afde3753d0aa1125d2cb621f5b59",
--            "armv7l-linux": "a75e2487ea1a1b292fbc160618167c204f161c602780f2b997b75d6ef5bbe539",
--            "headers": "0z4n8c95z48n54d1fph2p2i6cb43gk202zg09vmv168ajpspi2rr",
--            "x86_64-darwin": "b875c884efe86eb2e1922781f55193d82520e923510f19af87a58dfe07d21562",
--            "x86_64-linux": "eb07a8137fde970450242c51e0c2f8ef6556f377a21c357584aa2632ee9e1d3f"
-+            "aarch64-darwin": "07cb1c196db721f2094930e672cede0e55cbb2249d61bf856d98972e4dfb396b",
-+            "aarch64-linux": "2d48177564b32b7a747798b4a10e8d8b65bc66d607be17910016d9edd40050cc",
-+            "armv7l-linux": "d99590901a11e665c5d40cc2b7f11b151d4be47210ee7eea7ff732f807e63058",
-+            "headers": "194vq6lcppf76ly7cz4b1299h8wfw6xvwfgfndqsqm1sg6g1hrmg",
-+            "x86_64-darwin": "6ba1127154c444c1dee32872efb6f183659634a1ccae627fb0142f744938b3aa",
-+            "x86_64-linux": "85ab5686909f131061d4a20f14f5bc2e95abe2aa51babcf90a2d54b60fe759d4"
-         },
--        "version": "29.4.2"
-+        "version": "29.4.4"
+@@ -45,13 +45,13 @@
      },
      "30": {
          "hashes": {
+-            "aarch64-darwin": "7497d7926a094d6e1bf34f70ef206c4f2d9df072b1f9fa8cd431f6ea4fab680c",
+-            "aarch64-linux": "bdb3485cd87861bb1d99f6b417f979ac899974a4322191a648efc311af9f8c5c",
+-            "armv7l-linux": "3941ab1f23576d8f55fdf525e40387f97c2c9809173a8a933402b62ec95a592f",
+-            "headers": "1jz8grs7sjncg68s34hf7rhd830414avxs1xg5lng5n7wmwfiw8i",
+-            "x86_64-darwin": "bdadef26dac934416b17fa2af6bcd55424eb8b1ceb5f6fae068dbd5fd8b0d357",
+-            "x86_64-linux": "4d00e8cd5f37962dc8fbefe2941d89dcb1c180f1568bb32122c7eb40d21f39c4"
++            "aarch64-darwin": "4f435480c1316035bfc114dfd75c2da70eeadec3fabe8c9b3e0d8b320bc60e07",
++            "aarch64-linux": "d347b5f1ed111e54eb25919ddf45cb656d6c4180725c48354d21b47a5f7631c4",
++            "armv7l-linux": "36fdf7c3e57cb9bc0d1ff886913a39724cea2aaa2b75524e31daa09a66e8f767",
++            "headers": "1y8nyib0a9k5q01smy55ddkj9sl01rj625afx32h5pf815r5asmf",
++            "x86_64-darwin": "09d0d625d1f87e200e65c0ad5a4bdd74e7e66c4a198a074d3df272cd0abac277",
++            "x86_64-linux": "af23e79a2ec173d4f94d78e3fcad38fc40de9c4301dd3e7e314cb4e0b51a9aa3"
+         },
+-        "version": "30.1.1"
++        "version": "30.2.0"
+     }
+ }

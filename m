@@ -1,15 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] decklink: init at 14.0.1a2
-Date: Sun, 14 Jul 2024 18:42:54 +0000
-Message-ID: <325811.r2176699691@nixpkgs.nixlore.dev>
-In-Reply-To: <325811@nixpkgs.nixlore.dev>
-References: <325811@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jul 2024 18:43:19 +0000
+Message-ID: <325811.rc1677185412@nixpkgs.nixlore.dev>
+In-Reply-To: <325811.rc1677178355@nixpkgs.nixlore.dev>
+References: <325811@nixpkgs.nixlore.dev> <325811.rc1677178355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325811#pullrequestreview-2176699691
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325811#discussion_r1677185412
+X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+> diff --git a/pkgs/by-name/bl/blackmagic-desktop-video/package.nix b/pkgs/by-name/bl/blackmagic-desktop-video/package.nix
+> @@ -0,0 +1,107 @@
+> [...]
+> +  installPhase = ''
+> +    runHook preInstall
+> +    mkdir -p $out/{bin,share/doc,lib/systemd/system}
+> +    cp -r $unpacked/usr/share/doc/desktopvideo $out/share/doc
+> +    cp $unpacked/usr/lib/*.so $out/lib
+> +    cp $unpacked/usr/lib/systemd/system/DesktopVideoHelper.service $out/lib/systemd/system
+> +    cp $unpacked/usr/lib/blackmagic/DesktopVideo/DesktopVideoHelper $out/bin/
+> +    substituteInPlace $out/lib/systemd/system/DesktopVideoHelper.service --replace "/usr/lib/blackmagic/DesktopVideo/DesktopVideoHelper" "$out/bin/DesktopVideoHelper"
+
+good point, done!

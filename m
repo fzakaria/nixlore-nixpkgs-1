@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freecad: add freecad-wayland to fix native wayland
-Date: Sat, 13 Jul 2024 01:41:37 +0000
-Message-ID: <270176.rc1676657290@nixpkgs.nixlore.dev>
-In-Reply-To: <270176.patch.e25140126319@nixpkgs.nixlore.dev>
-References: <270176@nixpkgs.nixlore.dev> <270176.patch.e25140126319@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_vscode-extensions.ms-dotnettools.csharp:_1.?= =?utf-8?q?25.x_=E2=86=92_2.x?=
+Date: Sun, 14 Jul 2024 13:42:32 +0000
+Message-ID: <270507.c2227354106@nixpkgs.nixlore.dev>
+In-Reply-To: <270507@nixpkgs.nixlore.dev>
+References: <270507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270176#discussion_r1676657290
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270507#issuecomment-2227354106
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
-> @@ -54,144 +58,151 @@ let
-> [...]
-> +
-> +        FreeCAD is designed to fit a wide range of uses including product design,
-> +        mechanical engineering and architecture. Whether you are a hobbyist, a
-> +        programmer, an experienced CAD user, a student or a teacher, you will feel
-> +        right at home with FreeCAD.
-> +      '';
-> +      license = lib.licenses.lgpl2Plus;
-> +      maintainers = with lib.maintainers; [viric gebner AndersonTorres];
-
-What formatter are you using?
+@ablearthy Cheers, I just tried that. However I get "Cannot activate the 'C#' extension because it depends on the '.NET Install Tool' extension from 'Microsoft', which is not installed."

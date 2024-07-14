@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timer: 1.4.1 -> 1.4.4
-Date: Sun, 14 Jul 2024 14:41:55 +0000
-Message-ID: <326963.merged.1720968115@nixpkgs.nixlore.dev>
-In-Reply-To: <326963@nixpkgs.nixlore.dev>
-References: <326963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fend: 1.4.9 -> 1.5.0
+Date: Sun, 14 Jul 2024 14:43:33 +0000
+Message-ID: <326953.r2176668328@nixpkgs.nixlore.dev>
+In-Reply-To: <326953@nixpkgs.nixlore.dev>
+References: <326953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326953#pullrequestreview-2176668328
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c0fba6c93b259bf668caf01d2eea667efc3da49.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

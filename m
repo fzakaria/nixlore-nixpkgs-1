@@ -1,17 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: switch to cargoHash
-Date: Sun, 14 Jul 2024 16:29:35 +0000
-Message-ID: <327127.c2227405685@nixpkgs.nixlore.dev>
-In-Reply-To: <327127@nixpkgs.nixlore.dev>
-References: <327127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: provide debug symbols on darwin
+Date: Sun, 14 Jul 2024 16:31:14 +0000
+Message-ID: <327136.c2227406160@nixpkgs.nixlore.dev>
+In-Reply-To: <327136@nixpkgs.nixlore.dev>
+References: <327136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327127#issuecomment-2227405685
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327136#issuecomment-2227406160
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't mind either way for my package, but shouldn't we wait for consensus on #327063 before?
-
-I believe we've never made consensus on "regular rust packages should also use Cargo.lock" (no git dependencies, no cargo lock hacks), it is always considered as an anti-pattern
+Hmm, how to set `RUSTFLAGS`.

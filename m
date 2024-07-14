@@ -1,16 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nanoflann: 1.5.5 -> 1.6.0
-Date: Sun, 14 Jul 2024 06:50:15 +0000
-Message-ID: <326450.c2227216868@nixpkgs.nixlore.dev>
-In-Reply-To: <326450@nixpkgs.nixlore.dev>
-References: <326450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clamav: Fix check failure of clamscan no tests
+Date: Sun, 14 Jul 2024 07:26:21 +0000
+Message-ID: <326533.r2176593912@nixpkgs.nixlore.dev>
+In-Reply-To: <326533@nixpkgs.nixlore.dev>
+References: <326533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326450#issuecomment-2227216868
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326533#pullrequestreview-2176593912
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres merge not permitted (#305350): 
-pkgs/development/libraries/nanoflann/default.nix is not in pkgs/by-name/
+Approved.
+
+Reviewed-by: Wulfsta <Wulfsta@users.noreply.github.com>

@@ -1,48 +1,80 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pyaprilaire: init at 0.7.4
-Date: Sun, 14 Jul 2024 18:41:16 +0000
-Message-ID: <327176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pyaprilaire: init at 0.7.4
+Date: Sun, 14 Jul 2024 18:41:17 +0000
+Message-ID: <327176.patch.965f4470a449@nixpkgs.nixlore.dev>
+In-Reply-To: <327176@nixpkgs.nixlore.dev>
+References: <327176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327176/commits/965f4470a449924e6e2e4ab7b4bbaa75c7551cdf
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Adds the pyaprilaire package for the home-assistant component of the same name.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pyaprilaire/default.nix    | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyaprilaire/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327176
-base-commit: 4e9a608c11b83a3295865eb9ad5dcb1863d6c774
+diff --git a/pkgs/development/python-modules/pyaprilaire/default.nix b/pkgs/development/python-modules/pyaprilaire/default.nix
+new file mode 100644
+index 000000000000..6c99394c31a3
+--- /dev/null
++++ b/pkgs/development/python-modules/pyaprilaire/default.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pytestCheckHook,
++  crc,
++  setuptools,
++  pytest-asyncio,
++}:
++
++buildPythonPackage rec {
++  pname = "pyaprilaire";
++  version = "0.7.4";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "chamberlain2007";
++    repo = "pyaprilaire";
++    rev = "refs/tags/${version}";
++    hash = "sha256-+/yQO0JF2nkxaM71iNj6ODB8raM9s4qiLLi6/borcr4=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [ crc ];
++
++  pythonImportsCheck = [ "pyaprilaire" ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-asyncio
++  ];
++
++  meta = {
++    changelog = "https://github.com/chamberlain2007/pyaprilaire/releases/tag/${version}";
++    description = "Python library for interacting with Aprilaire thermostats.";
++    homepage = "https://github.com/chamberlain2007/pyaprilaire";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ pyrox0 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 960a53e4f1e0..fd5062c253f9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9928,6 +9928,8 @@ self: super: with self; {
+ 
+   psrpcore = callPackage ../development/python-modules/psrpcore { };
+ 
++  pyaprilaire = callPackage ../development/python-modules/pyaprilaire { };
++
+   pybars3 = callPackage ../development/python-modules/pybars3 { };
+ 
+   pymeta3 = callPackage ../development/python-modules/pymeta3 { };

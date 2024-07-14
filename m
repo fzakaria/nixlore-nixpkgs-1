@@ -1,39 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Darkflicker" <Darkflicker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roddhjav-apparmor-rules: 0-unstable-2024-07-02 -> 0-unstable-2024-07-12
-Date: Sun, 14 Jul 2024 03:37:06 +0000
-Message-ID: <327000.patch.aacbbe911628@nixpkgs.nixlore.dev>
-In-Reply-To: <327000@nixpkgs.nixlore.dev>
-References: <327000@nixpkgs.nixlore.dev>
+Subject: Build failure: electrum
+Date: Sun, 14 Jul 2024 03:39:15 +0000
+Message-ID: <327001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327000/commits/aacbbe9116283eeebcb983112d172f0467f74fb2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327001
+X-GitHub-Login: Darkflicker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/roddhjav-apparmor-rules/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/by-name/ro/roddhjav-apparmor-rules/package.nix b/pkgs/by-name/ro/roddhjav-apparmor-rules/package.nix
-index 37d7c8c889b2..9fe79b3acc41 100644
---- a/pkgs/by-name/ro/roddhjav-apparmor-rules/package.nix
-+++ b/pkgs/by-name/ro/roddhjav-apparmor-rules/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "roddhjav-apparmor-rules";
--  version = "0-unstable-2024-07-02";
-+  version = "0-unstable-2024-07-12";
- 
-   src = fetchFromGitHub {
-     owner = "roddhjav";
-     repo = "apparmor.d";
--    rev = "1675a26fbf06d3085759ccd63b102b3ce8583c3a";
--    hash = "sha256-4GPEufI5j03jCN3N8AUtQIKAsFjPi4DbfNcdoMnbNQ0=";
-+    rev = "bd1239b46a006d3cb227fc6fffcf95cf684e1ea2";
-+    hash = "sha256-gVm3z7bKUQlIBP6Jdy6OIYhb4juQ663gMzV5aoPr+iA=";
-   };
- 
-   dontConfigure = true;
+Steps to reproduce the behavior:
+1. build electrum
+
+### Build log
+```
+error:
+       … while calling the 'head' builtin
+
+         at /nix/store/qmh8bas1qni03drm0lnjas2azh7h87cn-source/lib/attrsets.nix:1575:11:
+
+         1574|         || pred here (elemAt values 1) (head values) then
+         1575|           head values
+             |           ^
+         1576|         else
+
+       … while evaluating the attribute 'value'
+
+         at /nix/store/qmh8bas1qni03drm0lnjas2azh7h87cn-source/lib/modules.nix:821:9:
+
+          820|     in warnDeprecation opt //
+          821|       { value = addErrorContext "while evaluating the option `${showOption loc}':" value;
+             |         ^
+          822|         inherit (res.defsFinal') highestPrio;
+
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: tlslite-ng-0.7.6 not supported for interpreter python3.12
+```
+### Additional context
+-
+
+### Notify maintainers
+
+@joachifm @np @prusnak @chewblacka
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.9.9, NixOS, 24.11 (Vicuna), 24.11.20240712.7e7c39e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/qmh8bas1qni03drm0lnjas2azh7h87cn-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/327001

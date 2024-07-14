@@ -1,42 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mainsail: 2.11.2 -> 2.12.0
-Date: Sun, 14 Jul 2024 13:29:34 +0000
-Message-ID: <327107.patch.3c9f658e847e@nixpkgs.nixlore.dev>
-In-Reply-To: <327107@nixpkgs.nixlore.dev>
-References: <327107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-24.05] koboldcpp: use python3, fix cuda linkage, patch out unused flags, streamline callPackage args
+Date: Sun, 14 Jul 2024 13:30:55 +0000
+Message-ID: <327102.rc1677136308@nixpkgs.nixlore.dev>
+In-Reply-To: <327102.patch.246949ff4e3f@nixpkgs.nixlore.dev>
+References: <327102@nixpkgs.nixlore.dev> <327102.patch.246949ff4e3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327107/commits/3c9f658e847e97607a27c164d74665727eeb44dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327102#discussion_r1677136308
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/mainsail/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
+> @@ -27,39 +31,36 @@
+> [...]
+>    metalSupport ? stdenv.isDarwin && stdenv.isAarch64,
+> -
+> -  # You can find list of x86_64 options here: https://gcc.gnu.org/onlinedocs/gcc/x86-Options.html
+> -  # For ARM here: https://gcc.gnu.org/onlinedocs/gcc/ARM-Options.html
+> -  # If you set "march" to "native", specify "mtune" as well; otherwise, it will be set to "generic". (credit to: https://lemire.me/blog/2018/07/25/it-is-more-complicated-than-i-thought-mtune-march-in-gcc/)
+> -  # For example, if you have an AMD Ryzen CPU, you will set "march" to "x86-64" and "mtune" to "znver2"
+> -  march ? "",
+> -  mtune ? "",
 
-diff --git a/pkgs/applications/misc/mainsail/default.nix b/pkgs/applications/misc/mainsail/default.nix
-index 9ffdc79f04cb..e57d286318a6 100644
---- a/pkgs/applications/misc/mainsail/default.nix
-+++ b/pkgs/applications/misc/mainsail/default.nix
-@@ -5,16 +5,16 @@
- 
-  buildNpmPackage rec {
-   pname = "mainsail";
--  version = "2.11.2";
-+  version = "2.12.0";
- 
-   src = fetchFromGitHub {
-       owner = "mainsail-crew";
-       repo = "mainsail";
-       rev = "v${version}";
--      hash = "sha256-N0tm36YMRRrkyuIwzcYbDo1DHesAnJ2s2g0KCms3h5I=";
-+      hash = "sha256-ZRs+KhHNQIGXy/3MUNM5OUuWSntfjYsW3d0OOvuvdAQ=";
-   };
- 
--  npmDepsHash = "sha256-z6Fo0XAds/F0Ig+nUE3O16gmH0EVcpML3K8cdKhkJzg=";
-+  npmDepsHash = "sha256-du1X58wUTelgJO/0JYwxfHjjNpu1e4M1GDvx6tgz8Zw=";
- 
-   # Prevent Cypress binary download.
-   CYPRESS_INSTALL_BINARY = 0;
+```suggestion
+  march ? "",
+  mtune ? "",
+```
+
+Can't restrict interfaces in the backport

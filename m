@@ -1,47 +1,78 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-ld: 1.2.3 -> 2.0.0
-Date: Sun, 14 Jul 2024 18:04:45 +0000
-Message-ID: <327168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-ld: 1.2.3 -> 2.0.0
+Date: Sun, 14 Jul 2024 18:04:46 +0000
+Message-ID: <327168.patch.5b2d93300f55@nixpkgs.nixlore.dev>
+In-Reply-To: <327168@nixpkgs.nixlore.dev>
+References: <327168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327168/commits/5b2d93300f55347b6ad2e15f907df91f6a25f555
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ni/nix-ld/package.nix | 39 +++++++++++++++---------------
+ 1 file changed, 20 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327168
-base-commit: b64e7d22665dc9ffa079fc6a52282509fa657618
+diff --git a/pkgs/by-name/ni/nix-ld/package.nix b/pkgs/by-name/ni/nix-ld/package.nix
+index 09b555b077d5..36b6917fcf40 100644
+--- a/pkgs/by-name/ni/nix-ld/package.nix
++++ b/pkgs/by-name/ni/nix-ld/package.nix
+@@ -1,35 +1,36 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, meson
+-, ninja
+-, nixosTests
++{
++  stdenv,
++  fetchFromGitHub,
++  nixosTests,
++  rustPlatform,
++  lib,
+ }:
+ 
+-stdenv.mkDerivation rec {
+-  pname = "nix-ld";
+-  version = "1.2.3";
++rustPlatform.buildRustPackage {
++  name = "nix-ld";
+ 
+   src = fetchFromGitHub {
+     owner = "mic92";
+     repo = "nix-ld";
+-    rev = version;
+-    hash = "sha256-h+odOVyiGmEERMECoFOj5P7FPiMR8IPRzroFA4sKivg=";
++    rev = "2.0.0";
++    sha256 = "sha256-rmSXQ4MYQe/OFDBRlqqw5kyp9b/aeEg0Fg9c167xofg=";
+   };
+ 
+-  doCheck = true;
++  cargoHash = "sha256-w6CQx9kOyBtM2nMwdFb+LtU4oHVEYrTNVmH1A6R5DHM=";
+ 
+-  nativeBuildInputs = [ meson ninja ];
++  hardeningDisable = [ "stackprotector" ];
+ 
+-  mesonFlags = [
+-    "-Dnix-system=${stdenv.system}"
+-  ];
++  NIX_SYSTEM = stdenv.system;
++  RUSTC_BOOTSTRAP = "1";
+ 
+-  hardeningDisable = [
+-    "stackprotector"
+-  ];
++  preCheck = ''
++    export NIX_LD=${stdenv.cc.bintools.dynamicLinker}
++  '';
+ 
+   postInstall = ''
++    mkdir -p $out/libexec
++    ln -s $out/bin/nix-ld $out/libexec/nix-ld
++
+     mkdir -p $out/nix-support
+ 
+     ldpath=/${stdenv.hostPlatform.libDir}/$(basename ${stdenv.cc.bintools.dynamicLinker})

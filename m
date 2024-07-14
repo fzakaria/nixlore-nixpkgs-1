@@ -1,19 +1,50 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] application-title-bar: 0.6.7 -> 0.6.8
-Date: Sun, 14 Jul 2024 20:43:59 +0000
-Message-ID: <327088.c2227477844@nixpkgs.nixlore.dev>
-In-Reply-To: <327088@nixpkgs.nixlore.dev>
-References: <327088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.lightning-utilities: 0.11.3.post0 -> 0.11.4 + fix on python 3.12
+Date: Sun, 14 Jul 2024 20:44:42 +0000
+Message-ID: <327202.c2227477964@nixpkgs.nixlore.dev>
+In-Reply-To: <327202@nixpkgs.nixlore.dev>
+References: <327202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327088#issuecomment-2227477844
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327202#issuecomment-2227477964
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The derivation looks simple enough to work with it yes. Run a test using the maintainer script to ensure it works too though.
-> 
-> Also please rebase to separate the version bump and update script addition.
+Result of `nixpkgs-review pr 327202` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I can't test it right now, might test it later.
+  4 packages marked as broken and skipped:
+
+- python311Packages.elegy
+- python311Packages.elegy.dist
+- python311Packages.treex
+- python311Packages.treex.dist
+
+  6 packages failed to build:
+
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.rising
+- python312Packages.rising.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+
+  16 packages built:
+
+- python311Packages.lightning-utilities
+- python311Packages.lightning-utilities.dist
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python311Packages.pytorch-lightning
+- python311Packages.pytorch-lightning.dist
+- python311Packages.rising
+- python311Packages.rising.dist
+- python311Packages.torchmetrics
+- python311Packages.torchmetrics.dist
+- python312Packages.lightning-utilities
+- python312Packages.lightning-utilities.dist
+- python312Packages.pytorch-lightning
+- python312Packages.pytorch-lightning.dist
+- python312Packages.torchmetrics
+- python312Packages.torchmetrics.dist

@@ -1,15 +1,28 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lz4json: init at 2-unstable-2019-12-29
-Date: Sun, 14 Jul 2024 11:48:24 +0000
-Message-ID: <327009.r2176634139@nixpkgs.nixlore.dev>
-In-Reply-To: <327009@nixpkgs.nixlore.dev>
-References: <327009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] timew-sync-client: init at 1.0.1-unstable-2024-08-05
+Date: Sun, 14 Jul 2024 11:48:33 +0000
+Message-ID: <326945.rc1677117845@nixpkgs.nixlore.dev>
+In-Reply-To: <326945@nixpkgs.nixlore.dev>
+References: <326945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327009#pullrequestreview-2176634139
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326945#discussion_r1677117845
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/misc/timew-sync-client/default.nix b/pkgs/applications/misc/timew-sync-client/default.nix
+> @@ -0,0 +1,41 @@
+> +{ lib
+> +, fetchFromGitHub
+> +, python3Packages
+> +}:
+> +
+> +python3Packages.buildPythonApplication {
+> +  pname = "timew-sync-client";
+> +  version = "1.0.1";
+
+```suggestion
+  version = "1.0.1-unstable-2024-06-19";
+```

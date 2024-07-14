@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xray: 1.8.16 -> 1.8.24
-Date: Sun, 14 Jul 2024 10:31:05 +0000
-Message-ID: <327071.patch.e74bbbf47c4f@nixpkgs.nixlore.dev>
-In-Reply-To: <327071@nixpkgs.nixlore.dev>
-References: <327071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] python313FreeThreading: init
+Date: Sun, 14 Jul 2024 10:36:37 +0000
+Message-ID: <327072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327071/commits/e74bbbf47c4fa0c0ecb87e6c151ad07ded9b5608
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327072
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/xray/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #326919.
 
-diff --git a/pkgs/tools/networking/xray/default.nix b/pkgs/tools/networking/xray/default.nix
-index 8b196b5f3133..765423b644d7 100644
---- a/pkgs/tools/networking/xray/default.nix
-+++ b/pkgs/tools/networking/xray/default.nix
-@@ -11,16 +11,16 @@
- 
- buildGoModule rec {
-   pname = "xray";
--  version = "1.8.16";
-+  version = "1.8.24";
- 
-   src = fetchFromGitHub {
-     owner = "XTLS";
-     repo = "Xray-core";
-     rev = "v${version}";
--    hash = "sha256-IHa+7eZkDDK8ZH+WUMoD0F9eiDvD9yYtFrTswBA00O0=";
-+    hash = "sha256-gteiRkdCuRTBkzljQgxo6oMvr1t2aUgeBIXQikwYtdE=";
-   };
- 
--  vendorHash = "sha256-nMVMbZPIn/mBHgPqH026t1dgi6t/RT+jhT/KseRO1fE=";
-+  vendorHash = "sha256-GyzZI0NaOm2GBqrqzXYpv1ml12iBvHMyu2y7A3UwdPY=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327072
+base-commit: 6882eab6f291203ed64f783521540d7815d3b8ff

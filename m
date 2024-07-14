@@ -1,19 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.jupysql: 0.10.11 -> 0.10.12
-Date: Sun, 14 Jul 2024 15:12:46 +0000
-Message-ID: <327089.c2227382539@nixpkgs.nixlore.dev>
-In-Reply-To: <327089@nixpkgs.nixlore.dev>
-References: <327089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komikku: 1.50.0 -> 1.51.1
+Date: Sun, 14 Jul 2024 15:13:11 +0000
+Message-ID: <327084.merged.1720969991@nixpkgs.nixlore.dev>
+In-Reply-To: <327084@nixpkgs.nixlore.dev>
+References: <327084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327089#issuecomment-2227382539
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327084
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 327089` at 59279203 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- python311Packages.jupysql <https://gist.github.com/natsukium/4fc6f0493a7182f86bf893ee987cadb9>
+Merged into master as d1803cf0d1d0da8f0e39d5d01809c66be3b639ec.

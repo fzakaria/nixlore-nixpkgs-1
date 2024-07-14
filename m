@@ -1,15 +1,28 @@
-From: "mitchmindtree" <mitchmindtree@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] railway-wallet: init at 5.17.0
-Date: Sat, 13 Jul 2024 14:30:03 +0000
-Message-ID: <320395.c2226930936@nixpkgs.nixlore.dev>
-In-Reply-To: <320395@nixpkgs.nixlore.dev>
-References: <320395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos-rebuild, nixos-install: add support for --file and --attr flags
+Date: Sun, 14 Jul 2024 00:43:15 +0000
+Message-ID: <320462.c2227151842@nixpkgs.nixlore.dev>
+In-Reply-To: <320462@nixpkgs.nixlore.dev>
+References: <320462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320395#issuecomment-2226930936
-X-GitHub-Login: mitchmindtree
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320462#issuecomment-2227151842
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @heisfer this should be ready for re-review when you get a chance :pray:
+Result of `nixpkgs-review pr 320462` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  5 packages built:
+
+- nixos-rebuild
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example
+- tests.trivial-builders.references

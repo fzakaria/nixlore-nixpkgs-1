@@ -1,27 +1,17 @@
-From: "mindstorms6" <mindstorms6@users.noreply.github.com>
+From: "redyf" <redyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.knocki: init at 0.3.1
-Date: Sun, 14 Jul 2024 03:22:57 +0000
-Message-ID: <326900.rc1677005318@nixpkgs.nixlore.dev>
-In-Reply-To: <326900.rc1676949569@nixpkgs.nixlore.dev>
-References: <326900@nixpkgs.nixlore.dev> <326900.rc1676949569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fend: 1.4.9 -> 1.5.0
+Date: Sun, 14 Jul 2024 03:24:56 +0000
+Message-ID: <326953.r2176572065@nixpkgs.nixlore.dev>
+In-Reply-To: <326953@nixpkgs.nixlore.dev>
+References: <326953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326900#discussion_r1677005318
-X-GitHub-Login: mindstorms6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326953#pullrequestreview-2176572065
+X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/knocki/default.nix b/pkgs/development/python-modules/knocki/default.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [ poetry-core ];
-> +
-> +  postPatch = ''
-> +    substituteInPlace pyproject.toml \
-> +      --replace-fail "--cov" ""
-> +  '';
+Approved.
 
-Removed `adopts = "--cov"` in the latest commit. ✅
+Reviewed-by: redyf <redyf@users.noreply.github.com>

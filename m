@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "caarlos0" <caarlos0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gocardless-pro: remove nose dependency
-Date: Sun, 14 Jul 2024 16:11:51 +0000
-Message-ID: <326766.merged.1720973511@nixpkgs.nixlore.dev>
-In-Reply-To: <326766@nixpkgs.nixlore.dev>
-References: <326766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goreleaser: 2.0.1 -> 2.1.0
+Date: Sun, 14 Jul 2024 16:12:15 +0000
+Message-ID: <326977.r2176681458@nixpkgs.nixlore.dev>
+In-Reply-To: <326977@nixpkgs.nixlore.dev>
+References: <326977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326766
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326977#pullrequestreview-2176681458
+X-GitHub-Login: caarlos0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b361c1b6a2edfe68a31aae39243a451a68f71716.
+Approved.
+
+Reviewed-by: caarlos0 <caarlos0@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Elisp updates
-Date: Sun, 14 Jul 2024 06:55:06 +0000
-Message-ID: <325055.merged.1720940106@nixpkgs.nixlore.dev>
-In-Reply-To: <325055@nixpkgs.nixlore.dev>
-References: <325055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sticky-notes: init at 0.2.5
+Date: Sun, 14 Jul 2024 07:59:04 +0000
+Message-ID: <324949.r2176598695@nixpkgs.nixlore.dev>
+In-Reply-To: <324949@nixpkgs.nixlore.dev>
+References: <324949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325055
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324949#pullrequestreview-2176598695
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as eeaa1f6735fcbc4547800f2f9195175999c4ab12.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

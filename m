@@ -1,27 +1,17 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: add documentation for `pkgs.{substitute,substituteAll,substituteAllFiles}`
-Date: Sun, 14 Jul 2024 14:01:23 +0000
-Message-ID: <326383.rc1677141436@nixpkgs.nixlore.dev>
-In-Reply-To: <326383.rc1677007698@nixpkgs.nixlore.dev>
-References: <326383@nixpkgs.nixlore.dev> <326383.rc1677007698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2024-07-11
+Date: Sun, 14 Jul 2024 14:30:14 +0000
+Message-ID: <326528.r2176665820@nixpkgs.nixlore.dev>
+In-Reply-To: <326528@nixpkgs.nixlore.dev>
+References: <326528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326383#discussion_r1677141436
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326528#pullrequestreview-2176665820
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/packages/build-support.md b/doc/packages/build-support.md
-> @@ -0,0 +1,85 @@
-> [...]
-> +    "--replace"
-> +    "@foo@"
-> +    "${foopkg}/bin/foo"
-> +  ];
-> +}
-> +```
-> +
-> +## `pkgs.substituteAll` {#pkgs-substituteall}
+Approved.
 
-How's that?
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

@@ -1,39 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] syncthingtray: 1.5.4 -> 1.5.5
-Date: Sun, 14 Jul 2024 20:47:24 +0000
-Message-ID: <327204.patch.44c830d4f57b@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] python312Packages.skorch: fix build
+Date: Sun, 14 Jul 2024 20:47:25 +0000
+Message-ID: <327204.patch.2c9d8040f470@nixpkgs.nixlore.dev>
 In-Reply-To: <327204@nixpkgs.nixlore.dev>
 References: <327204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327204/commits/44c830d4f57bcfb85e38ba2879ed582af030966b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327204/commits/2c9d8040f470dab98d105adc51f7ba83197c6673
 X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/syncthingtray/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/skorch/default.nix | 9 ---------
+ 1 file changed, 9 deletions(-)
 
-diff --git a/pkgs/applications/misc/syncthingtray/default.nix b/pkgs/applications/misc/syncthingtray/default.nix
-index b66c4f74d724..4d5252e455c8 100644
---- a/pkgs/applications/misc/syncthingtray/default.nix
-+++ b/pkgs/applications/misc/syncthingtray/default.nix
-@@ -35,14 +35,14 @@ https://github.com/NixOS/nixpkgs/issues/199596#issuecomment-1310136382 */
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "1.5.4";
-+  version = "1.5.5";
-   pname = "syncthingtray";
- 
-   src = fetchFromGitHub {
-     owner = "Martchus";
-     repo = "syncthingtray";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-3Z9heiQiuYzWtReKs/XeA+ENRKgxHR74ANzrDcdyjh4=";
-+    hash = "sha256-NfFB+4cqe1rHqc+w0Enl9h33gPjJ3CfrFpyOhysmz0Q=";
+diff --git a/pkgs/development/python-modules/skorch/default.nix b/pkgs/development/python-modules/skorch/default.nix
+index 19048dfc9ca8..413e0cfb563e 100644
+--- a/pkgs/development/python-modules/skorch/default.nix
++++ b/pkgs/development/python-modules/skorch/default.nix
+@@ -28,15 +28,6 @@ buildPythonPackage rec {
+     hash = "sha256-JcplwaeYlGRAJXRNac1Ya/hgWoHE+NWjZhCU9eaSyRQ=";
    };
  
-   buildInputs = [
+-  # Remove at next skorch release:
+-  patches = [
+-    (fetchpatch {
+-      name = "unbreak-tests-with-sklearn-1.4";
+-      url = "https://github.com/skorch-dev/skorch/commit/1f7a779d0aa78589e17262c206f5775f2fcd75f8.diff";
+-      hash = "sha256-X3SgjgDeq3PlBI13cC56LIL1dV1e+Z3tsBj9sz5pizo=";
+-    })
+-  ];
+-
+   disabled = pythonOlder "3.8";
+ 
+   propagatedBuildInputs = [

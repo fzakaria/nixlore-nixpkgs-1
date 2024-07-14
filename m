@@ -1,27 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] cctools: 973.0.1 -> 1010.6
-Date: Sun, 14 Jul 2024 01:09:43 +0000
-Message-ID: <307880.rc1676986957@nixpkgs.nixlore.dev>
-In-Reply-To: <307880.rc1676981523@nixpkgs.nixlore.dev>
-References: <307880@nixpkgs.nixlore.dev> <307880.rc1676981523@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jul 2024 09:54:39 +0000
+Message-ID: <307880.c2227286306@nixpkgs.nixlore.dev>
+In-Reply-To: <307880@nixpkgs.nixlore.dev>
+References: <307880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307880#discussion_r1676986957
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307880#issuecomment-2227286306
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
-> @@ -151,19 +151,12 @@ let
-> [...]
->  
->          otool = cc.bintools.bintools;
-> +        install_name_tool = cc.bintools.bintools;
->  
-> -        # GHC needs install_name_tool on all darwin platforms. On aarch64-darwin it is
-> -        # part of the bintools wrapper (due to codesigning requirements), but not on
-> -        # x86_64-darwin. We decide based on target platform to have consistent tools
-> -        # across all GHC stages.
-
-I updated the comments.
+I've kicked off a build on 10.13 hardware to see if the changes to keep <10.14 working are alright, not sure if we want to wait for that to complete though.

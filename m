@@ -1,15 +1,18 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "ruby0b" <ruby0b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.unstructured: 0.14.8 -> 0.14.10
-Date: Sun, 14 Jul 2024 02:06:16 +0000
-Message-ID: <326957.merged.1720922776@nixpkgs.nixlore.dev>
-In-Reply-To: <326957@nixpkgs.nixlore.dev>
-References: <326957@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pyload-ng
+Date: Sun, 14 Jul 2024 02:12:59 +0000
+Message-ID: <326632.c2227169324@nixpkgs.nixlore.dev>
+In-Reply-To: <326632@nixpkgs.nixlore.dev>
+References: <326632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326957
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326632#issuecomment-2227169324
+X-GitHub-Login: ruby0b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7d9b1b6ac2913cec2021416fd03d6e6bd76b8b9.
+Thank you for notifying me, the failure is caused by the `js2py` lib not yet working on python 3.12.
+Apparently the git upstream of pyload replaced it with `dukpy` which I'm packaging in #326984, so once that's done I'll get around to updating pyload (will probably have to switch to the git version since they rarely upload new releases to pypi).
+
+For now you can override the python version as a workaround: `(pyload-ng.override { python3 = pkgs.python311; })`

@@ -1,55 +1,61 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Alan Munoz" <afer.mg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libjpeg: format with nixfmt, change sha56 -> hash
+Subject: [PATCH 2/2] add lz4json package
 Date: Sun, 14 Jul 2024 04:23:25 +0000
-Message-ID: <327008.patch.f606fe4fef3b@nixpkgs.nixlore.dev>
-In-Reply-To: <327008@nixpkgs.nixlore.dev>
-References: <327008@nixpkgs.nixlore.dev>
+Message-ID: <327009.patch.126435079083@nixpkgs.nixlore.dev>
+In-Reply-To: <327009@nixpkgs.nixlore.dev>
+References: <327009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327008/commits/f606fe4fef3b2c66fef761c8dc7fe7fa95e17b39
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327009/commits/126435079083607ca993919dd17e276e8841121d
+X-GitHub-Login: afermg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libjpeg/default.nix | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ pkgs/by-name/lz/lz4json/package.nix | 36 +++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/lz/lz4json/package.nix
 
-diff --git a/pkgs/development/libraries/libjpeg/default.nix b/pkgs/development/libraries/libjpeg/default.nix
-index 11378337c78b..63a4e9f27be2 100644
---- a/pkgs/development/libraries/libjpeg/default.nix
-+++ b/pkgs/development/libraries/libjpeg/default.nix
-@@ -1,6 +1,9 @@
--{ lib, stdenv, fetchurl
--, testers
--, static ? false
+diff --git a/pkgs/by-name/lz/lz4json/package.nix b/pkgs/by-name/lz/lz4json/package.nix
+new file mode 100644
+index 000000000000..de10a46c78e8
+--- /dev/null
++++ b/pkgs/by-name/lz/lz4json/package.nix
+@@ -0,0 +1,36 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchurl,
-+  testers,
-+  static ? false,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -9,12 +12,17 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "http://www.ijg.org/files/jpegsrc.v${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-BHBcEQyyRpyqeftx+6PXv4NJFHBulkGkWJSFwfgyVls=";
-+    hash = "sha256-BHBcEQyyRpyqeftx+6PXv4NJFHBulkGkWJSFwfgyVls=";
-   };
- 
-   configureFlags = lib.optional static "--enable-static --disable-shared";
- 
--  outputs = [ "bin" "dev" "out" "man" ];
-+  outputs = [
-+    "bin"
-+    "dev"
-+    "out"
-+    "man"
++  fetchFromGitHub,
++  lz4,
++  pkg-config,
++}:
++
++stdenv.mkDerivation {
++
++  pname = "lz4json";
++  version = "2-unstable-2019-12-29";
++  src = fetchFromGitHub {
++    owner = "andikleen";
++    repo = "lz4json";
++    rev = "c44c51005c505de2636cc1e59cde764490de7632";
++    sha256 = "sha256-rLjJ7qy7Tx0htW1VxrfCCqVbC6jNCr9H2vdDAfosxCA=";
++  };
++
++  buildInputs = [
++    lz4
++    pkg-config
 +  ];
- 
-   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
- 
++
++  installPhase = ''
++    mkdir -p $out/bin
++    install -D lz4jsoncat $out/bin/lz4jsoncat
++  '';
++
++  meta = {
++    description = "LZ4 JSON compressor for Mozilla proprietary format";
++    homepage = "https://github.com/andikleen/lz4json";
++    license = lib.licenses.unfree;
++    maintainers = [ lib.maintainers.afermg ];
++  };
++}

@@ -1,55 +1,54 @@
 From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] electron_30-bin: 30.1.1 -> 30.2.0
-Date: Sun, 14 Jul 2024 10:06:39 +0000
-Message-ID: <327068.patch.9dae6d119457@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] electron-source.electron_29: 29.4.2 -> 29.4.4
+Date: Sun, 14 Jul 2024 10:06:40 +0000
+Message-ID: <327068.patch.8eda10c39853@nixpkgs.nixlore.dev>
 In-Reply-To: <327068@nixpkgs.nixlore.dev>
 References: <327068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327068/commits/9dae6d11945770cfe1ed62392ead16b69482fe28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327068/commits/8eda10c3985313787b53ea878858743ad1c699f9
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v30.2.0
-- Diff: https://github.com/electron/electron/compare/refs/tags/v30.1.1...v30.2.0
-- Fixes CVE-2024-5493
-- Fixes CVE-2024-5831
-- Fixes CVE-2024-5832
-- Fixes CVE-2024-6100
-- Fixes CVE-2024-6101
-- Fixes CVE-2024-6103
+- Changelog: https://github.com/electron/electron/releases/tag/v29.4.4
+- Diff: https://github.com/electron/electron/compare/refs/tags/v29.4.2...v29.4.4
 - Fixes CVE-2024-6290
 - Fixes CVE-2024-6291
 - Fixes CVE-2024-6292
 - Fixes CVE-2024-6293
 ---
- pkgs/development/tools/electron/binary/info.json | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/tools/electron/info.json | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
-index 0707737a555d..4d0f09922d73 100644
---- a/pkgs/development/tools/electron/binary/info.json
-+++ b/pkgs/development/tools/electron/binary/info.json
-@@ -45,13 +45,13 @@
+diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
+index 26349f02fa60..2cd39bc76cec 100644
+--- a/pkgs/development/tools/electron/info.json
++++ b/pkgs/development/tools/electron/info.json
+@@ -47,10 +47,10 @@
+             },
+             "src/electron": {
+                 "fetcher": "fetchFromGitHub",
+-                "hash": "sha256-hyk8RsG2hIsAZRiJuYRF6HC+K7TyA76qiYsc2sH0Apw=",
++                "hash": "sha256-nWCGQvQEXcImYaTWv+C3WjseqeSYtPvIRX6maD+BoGk=",
+                 "owner": "electron",
+                 "repo": "electron",
+-                "rev": "v29.4.2"
++                "rev": "v29.4.4"
+             },
+             "src/media/cdm/api": {
+                 "fetcher": "fetchFromGitiles",
+@@ -899,10 +899,10 @@
+                 "url": "https://chromium.googlesource.com/v8/v8.git"
+             }
+         },
+-        "electron_yarn_hash": "0f868gk3d2cablpczav8a4vhk4nfirph45yzjz18mgzgday7w8hf",
++        "electron_yarn_hash": "0w41mjfnrhmkf2qy4lk5zwhc7afkaiqypxs4379s4ay1r6zpvf6q",
+         "modules": "121",
+         "node": "20.9.0",
+-        "version": "29.4.2"
++        "version": "29.4.4"
      },
      "30": {
-         "hashes": {
--            "aarch64-darwin": "7497d7926a094d6e1bf34f70ef206c4f2d9df072b1f9fa8cd431f6ea4fab680c",
--            "aarch64-linux": "bdb3485cd87861bb1d99f6b417f979ac899974a4322191a648efc311af9f8c5c",
--            "armv7l-linux": "3941ab1f23576d8f55fdf525e40387f97c2c9809173a8a933402b62ec95a592f",
--            "headers": "1jz8grs7sjncg68s34hf7rhd830414avxs1xg5lng5n7wmwfiw8i",
--            "x86_64-darwin": "bdadef26dac934416b17fa2af6bcd55424eb8b1ceb5f6fae068dbd5fd8b0d357",
--            "x86_64-linux": "4d00e8cd5f37962dc8fbefe2941d89dcb1c180f1568bb32122c7eb40d21f39c4"
-+            "aarch64-darwin": "4f435480c1316035bfc114dfd75c2da70eeadec3fabe8c9b3e0d8b320bc60e07",
-+            "aarch64-linux": "d347b5f1ed111e54eb25919ddf45cb656d6c4180725c48354d21b47a5f7631c4",
-+            "armv7l-linux": "36fdf7c3e57cb9bc0d1ff886913a39724cea2aaa2b75524e31daa09a66e8f767",
-+            "headers": "1y8nyib0a9k5q01smy55ddkj9sl01rj625afx32h5pf815r5asmf",
-+            "x86_64-darwin": "09d0d625d1f87e200e65c0ad5a4bdd74e7e66c4a198a074d3df272cd0abac277",
-+            "x86_64-linux": "af23e79a2ec173d4f94d78e3fcad38fc40de9c4301dd3e7e314cb4e0b51a9aa3"
-         },
--        "version": "30.1.1"
-+        "version": "30.2.0"
-     }
- }
+         "chrome": "124.0.6367.243",

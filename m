@@ -1,49 +1,66 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] h5utils: cleanup
-Date: Sun, 14 Jul 2024 12:05:59 +0000
-Message-ID: <327091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] h5dump: use finalAttrs, hash instead of sha256, remove with lib
+Date: Sun, 14 Jul 2024 12:06:00 +0000
+Message-ID: <327091.patch.7264bbf85b2f@nixpkgs.nixlore.dev>
+In-Reply-To: <327091@nixpkgs.nixlore.dev>
+References: <327091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327091/commits/7264bbf85b2f4e63f74b3cb3e7ce50ed661252bb
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-See commit messages.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/h5utils/default.nix | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327091
-base-commit: 04967c307f06e7e6ad8157a16b3940cc79494d5d
+diff --git a/pkgs/tools/misc/h5utils/default.nix b/pkgs/tools/misc/h5utils/default.nix
+index 90f9b48dd118..917313a0cb4f 100644
+--- a/pkgs/tools/misc/h5utils/default.nix
++++ b/pkgs/tools/misc/h5utils/default.nix
+@@ -4,15 +4,15 @@
+ , libmatheval ? null
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   version = "1.13.2";
+   pname = "h5utils";
+ 
+   # fetchurl is used instead of fetchFromGitHub because the git repo version requires
+   # additional tools to build compared to the tarball release; see the README for details.
+   src = fetchurl {
+-    url = "https://github.com/stevengj/h5utils/releases/download/${version}/h5utils-${version}.tar.gz";
+-    sha256 = "sha256-7qeFWoI1+st8RU5hEDCY5VZY2g3fS23luCqZLl8CQ1E=";
++    url = "https://github.com/stevengj/h5utils/releases/download/${finalAttrs.version}/h5utils-${finalAttrs.version}.tar.gz";
++    hash = "sha256-7qeFWoI1+st8RU5hEDCY5VZY2g3fS23luCqZLl8CQ1E=";
+   };
+ 
+   # libdf is an alternative name for libhdf (hdf4)
+@@ -22,18 +22,17 @@ stdenv.mkDerivation rec {
+     --replace "-ldf" "-lhdf" \
+   '';
+ 
+-  preBuild = lib.optionalString hdf5.mpiSupport "export CC=${hdf5.mpi}/bin/mpicc";
++  preBuild = lib.optionalString hdf5.mpiSupport "export CC=${lib.getBin hdf5.mpi}/mpicc";
+ 
+-  buildInputs = with lib; [ hdf5 libjpeg libpng ] ++ optional hdf5.mpiSupport hdf5.mpi
+-    ++ optional (hdf4 != null) hdf4
+-    ++ optional (libmatheval != null) libmatheval;
++  buildInputs = [ hdf5 libjpeg libpng ] ++ lib.optional hdf5.mpiSupport hdf5.mpi
++    ++ lib.optional (hdf4 != null) hdf4
++    ++ lib.optional (libmatheval != null) libmatheval;
+ 
+   meta = with lib; {
+     description = "Set of utilities for visualization and conversion of scientific data in the free, portable HDF5 format";
+     homepage = "https://github.com/stevengj/h5utils";
+-    changelog = "https://github.com/NanoComp/h5utils/releases/tag/${version}";
++    changelog = "https://github.com/NanoComp/h5utils/releases/tag/${finalAttrs.version}";
+     license = with licenses; [ mit gpl2Plus ];
+     maintainers = with maintainers; [ sfrijters ];
+   };
+-
+-}
++})

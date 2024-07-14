@@ -1,24 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cot: mark as broken on Python 3.12 or superior
-Date: Sun, 14 Jul 2024 23:34:05 +0000
-Message-ID: <326930.rc1677226857@nixpkgs.nixlore.dev>
-In-Reply-To: <326930.rc1677126273@nixpkgs.nixlore.dev>
-References: <326930@nixpkgs.nixlore.dev> <326930.rc1677126273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.zigpy-zigate: 0.12.1 -> 0.13.0
+Date: Sun, 14 Jul 2024 23:46:49 +0000
+Message-ID: <326994.c2227522634@nixpkgs.nixlore.dev>
+In-Reply-To: <326994@nixpkgs.nixlore.dev>
+References: <326994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326930#discussion_r1677226857
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326994#issuecomment-2227522634
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cot/default.nix b/pkgs/development/python-modules/cot/default.nix
-> @@ -85,5 +85,6 @@ buildPythonPackage rec {
->      homepage = "https://github.com/glennmatthews/cot";
->      license = licenses.mit;
->      maintainers = with maintainers; [ evanjs ];
-> +    broken = !pythonOlder "3.12"; # Does not build
-
-> I guess we can think of removing it, when we move to python `3.13` 👍
-
-Only when Python 3.12 does not build anymore.
+Tests of zha are racy.

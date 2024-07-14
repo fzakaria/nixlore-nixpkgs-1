@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "bhankas" <bhankas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: teamspeak5_client
-Date: Sun, 14 Jul 2024 19:18:12 +0000
-Message-ID: <327103.c2227457235@nixpkgs.nixlore.dev>
-In-Reply-To: <327103@nixpkgs.nixlore.dev>
-References: <327103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/goatcounter: init
+Date: Sun, 14 Jul 2024 19:19:37 +0000
+Message-ID: <327184.c2227457568@nixpkgs.nixlore.dev>
+In-Reply-To: <327184@nixpkgs.nixlore.dev>
+References: <327184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327103#issuecomment-2227457235
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327184#issuecomment-2227457568
+X-GitHub-Login: bhankas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please test https://github.com/NixOS/nixpkgs/pull/327186
+@tylerjl @pbsds  might I request review from maintainers of the package?

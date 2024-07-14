@@ -1,22 +1,17 @@
-From: "jcaesar" <jcaesar@users.noreply.github.com>
+From: "IldenH" <IldenH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rust: make pkgsCross.wasi32.rustPlatform.buildRustPackage work
-Date: Sun, 14 Jul 2024 15:44:05 +0000
-Message-ID: <323161.rc1677158986@nixpkgs.nixlore.dev>
-In-Reply-To: <323161.rc1677151197@nixpkgs.nixlore.dev>
-References: <323161@nixpkgs.nixlore.dev> <323161.rc1677151197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] myrescue: add myrescue-bitmap2ppm, myrescue-stat
+Date: Sun, 14 Jul 2024 17:11:24 +0000
+Message-ID: <323193.c2227417151@nixpkgs.nixlore.dev>
+In-Reply-To: <323193@nixpkgs.nixlore.dev>
+References: <323193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323161#discussion_r1677158986
-X-GitHub-Login: jcaesar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323193#issuecomment-2227417151
+X-GitHub-Login: IldenH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-> @@ -19,6 +19,7 @@
->  , fastCross
->  , lndir
->  , makeWrapper
-> +, runCommandLocal
+Correct me if I'm wrong, but isn't [TestDisk](https://www.cgsecurity.org/wiki/TestDisk) better in every way?
 
-Thank you.
+Myrescue hasn't changed in 6 years, but TestDisk's latest release was merely 5 months ago.

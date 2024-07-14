@@ -1,20 +1,46 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [Backport release-24.05] koboldcpp: use python3, fix cuda linkage, patch out unused flags, streamline callPackage args
-Date: Sun, 14 Jul 2024 12:58:56 +0000
-Message-ID: <327102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] koboldcpp: use python3 instead of python311
+Date: Sun, 14 Jul 2024 12:58:57 +0000
+Message-ID: <327102.patch.142421dbb81a@nixpkgs.nixlore.dev>
+In-Reply-To: <327102@nixpkgs.nixlore.dev>
+References: <327102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327102/commits/142421dbb81a300d29c71f97e00411376ba09d8d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #325540.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases). EDIT(@SomeoneSerge): the fixes are backportable, the interface changes will go away
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Reason: https://github.com/NixOS/nixpkgs/pull/314450#discussion_r1617133115
+(cherry picked from commit c5da1f1164962d2d91d33f70de71990220db16d3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/327102
-base-commit: 53e81e790209e41f0c1efa9ff26ff2fd7ab35e27
+ pkgs/by-name/ko/koboldcpp/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
+index 4b22ca58e5ae..510277c549e6 100644
+--- a/pkgs/by-name/ko/koboldcpp/package.nix
++++ b/pkgs/by-name/ko/koboldcpp/package.nix
+@@ -4,7 +4,7 @@
+   stdenv,
+   makeWrapper,
+   gitUpdater,
+-  python311Packages,
++  python3Packages,
+   tk,
+ 
+   darwin,
+@@ -56,10 +56,10 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     makeWrapper
+-    python311Packages.wrapPython
++    python3Packages.wrapPython
+   ];
+ 
+-  pythonInputs = builtins.attrValues { inherit (python311Packages) tkinter customtkinter packaging; };
++  pythonInputs = builtins.attrValues { inherit (python3Packages) tkinter customtkinter packaging; };
+ 
+   buildInputs =
+     [ tk ]

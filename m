@@ -1,15 +1,17 @@
-From: "abysssol" <abysssol@users.noreply.github.com>
+From: "luochen1990" <luochen1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_Ollama_0.1.48_=E2=86=92_0.2.1?=
-Date: Sun, 14 Jul 2024 14:37:08 +0000
-Message-ID: <326038.closed.1720967828@nixpkgs.nixlore.dev>
-In-Reply-To: <326038@nixpkgs.nixlore.dev>
-References: <326038@nixpkgs.nixlore.dev>
+Subject: Re: Open WebUI: Web Search use Google PSE causes core dump
+Date: Sun, 14 Jul 2024 14:50:36 +0000
+Message-ID: <325673.c2227375694@nixpkgs.nixlore.dev>
+In-Reply-To: <325673@nixpkgs.nixlore.dev>
+References: <325673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326038
-X-GitHub-Login: abysssol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325673#issuecomment-2227375694
+X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> as far as I can tell, I'm unable to reproduce the issue with Open-WebUI 0.3.8
+
+Given that `self.decode()` appears in the error stack, I suggest you attempt to reproduce it using some unicode-related queries.  I still don't know the exact cause of the error, but I did use Chinese charactors in my query

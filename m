@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: provide debug symbols on darwin
-Date: Sun, 14 Jul 2024 16:39:00 +0000
-Message-ID: <327136.rc1677167312@nixpkgs.nixlore.dev>
-In-Reply-To: <327136.patch.16f3c7ebcbf0@nixpkgs.nixlore.dev>
-References: <327136@nixpkgs.nixlore.dev> <327136.patch.16f3c7ebcbf0@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jul 2024 16:39:52 +0000
+Message-ID: <327136.rc1677167434@nixpkgs.nixlore.dev>
+In-Reply-To: <327136.rc1677167312@nixpkgs.nixlore.dev>
+References: <327136@nixpkgs.nixlore.dev> <327136.rc1677167312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327136#discussion_r1677167312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327136#discussion_r1677167434
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  '';
 > +  RUSTFLAGS = (args.RUSTFLAGS or "") + lib.optionalString isDarwinDebug "-C split-debuginfo=packed";
 
-Maybe this should be part of RUSTFLAGS in line 100?
+I mean if sysroot is configured and than also debug both, the sysroot introduced RUSTFLAGS gets ignored

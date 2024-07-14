@@ -1,8 +1,8 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] treewide: switch to cargoHash
-Date: Sun, 14 Jul 2024 16:40:52 +0000
-Message-ID: <327127.closed.1720975252@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jul 2024 16:40:56 +0000
+Message-ID: <327127.reopened.1720975256@nixpkgs.nixlore.dev>
 In-Reply-To: <327127@nixpkgs.nixlore.dev>
 References: <327127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

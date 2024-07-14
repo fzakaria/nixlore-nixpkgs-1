@@ -1,17 +1,24 @@
-From: "itsnebulalol" <itsnebulalol@users.noreply.github.com>
+From: "jcaesar" <jcaesar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Another call for Darwin maintainers
-Date: Sun, 14 Jul 2024 18:56:06 +0000
-Message-ID: <323144.c2227451212@nixpkgs.nixlore.dev>
-In-Reply-To: <323144@nixpkgs.nixlore.dev>
-References: <323144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rust: make pkgsCross.wasi32.rustPlatform.buildRustPackage work
+Date: Sun, 14 Jul 2024 23:53:17 +0000
+Message-ID: <323161.c2227524403@nixpkgs.nixlore.dev>
+In-Reply-To: <323161@nixpkgs.nixlore.dev>
+References: <323161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323144#issuecomment-2227451212
-X-GitHub-Login: itsnebulalol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323161#issuecomment-2227524403
+X-GitHub-Login: jcaesar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @itsnebulalol, your open PR looks good but there's no responses to reviews or on issues or other PRs yet so I have too little to evaluate. You can ping here again when you've had a couple interactions.
+@alyssais Could you tell me exactly what you're trying to build? The following work for me (should be the same thing):
 
-Makes sense. Thank you for replying. I'll be submitting more once my 1st PR gets merged (so I'm in the maintainers list).
+```
+nix build  -vL github:NixOS/nixpkgs/56df69358a7c06f415c33c3cb9543e41b872c220#pkgsCross.wasi32.rq
+nix build  -vL github:NixOS/nixpkgs/pull/323161/head#pkgsCross.wasi32.rq
+```
+
+(qrtool will fail in installPhase because of #289517 / #308283. Try rq instead if the above does get past the failure you saw in rustc.)
+
+[Edit:] Did you try that on master / some other PR? Because that's nearly the same error as in the opening post for this PR.

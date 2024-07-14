@@ -1,27 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tlslite-ng: 0.7.6 -> 0.8.0b1-unstable-2024-06-24
-Date: Sun, 14 Jul 2024 17:06:02 +0000
-Message-ID: <325873.rc1677171337@nixpkgs.nixlore.dev>
-In-Reply-To: <325873.rc1677168781@nixpkgs.nixlore.dev>
-References: <325873@nixpkgs.nixlore.dev> <325873.rc1677168781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pjsip: fix build on python 3.12
+Date: Sun, 14 Jul 2024 17:08:43 +0000
+Message-ID: <325827.r2176688531@nixpkgs.nixlore.dev>
+In-Reply-To: <325827@nixpkgs.nixlore.dev>
+References: <325827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325873#discussion_r1677171337
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325827#pullrequestreview-2176688531
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tlslite-ng/default.nix b/pkgs/development/python-modules/tlslite-ng/default.nix
-> @@ -1,30 +1,37 @@
-> [...]
->  }:
->  
-> -buildPythonPackage rec {
-> +buildPythonPackage {
->    pname = "tlslite-ng";
-> -  version = "0.7.6";
-> +  version = "0.8.0b1-unstable-2024-06-24";
->    format = "setuptools";
+Changes requested.
 
-The setuptools format effectively calls `python setup.py bdist_wheel`, but we would like to use `python -m build` instead. If you care about the why, read [PEP517](https://peps.python.org/pep-0517/).
+The final package doesn't contain any python files anymore and the passthru check fails.
+```
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'pjsua2'
+error: builder for '/nix/store/9nyixbszw986dwfk4czy0n5sc63yzgs9-python-pjsua2.drv' failed with exit code 1;
+```

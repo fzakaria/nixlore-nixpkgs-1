@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] woodpecker-plugin-git: 2.5.0 -> 2.5.1
-Date: Sun, 14 Jul 2024 20:48:06 +0000
-Message-ID: <327204.patch.29e48d84c3a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] asn: 0.76.1 -> 0.77.0
+Date: Sun, 14 Jul 2024 20:48:07 +0000
+Message-ID: <327204.patch.803a5bd1164f@nixpkgs.nixlore.dev>
 In-Reply-To: <327204@nixpkgs.nixlore.dev>
 References: <327204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327204/commits/29e48d84c3a255dceeaeb750271005c715d3365e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327204/commits/803a5bd1164fd2690ade3e6b522dabb69d3cef80
 X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../woodpecker-plugin-git/default.nix                       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/as/asn/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/continuous-integration/woodpecker-plugin-git/default.nix b/pkgs/development/tools/continuous-integration/woodpecker-plugin-git/default.nix
-index 37596774bbde..1008d32401d5 100644
---- a/pkgs/development/tools/continuous-integration/woodpecker-plugin-git/default.nix
-+++ b/pkgs/development/tools/continuous-integration/woodpecker-plugin-git/default.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/by-name/as/asn/package.nix b/pkgs/by-name/as/asn/package.nix
+index 6a8ec939cb33..ea730ba62230 100644
+--- a/pkgs/by-name/as/asn/package.nix
++++ b/pkgs/by-name/as/asn/package.nix
+@@ -15,13 +15,13 @@
  
- buildGoModule rec {
-   pname = "woodpecker-plugin-git";
--  version = "2.5.0";
-+  version = "2.5.1";
+ stdenv.mkDerivation rec {
+   pname = "asn";
+-  version = "0.76.1";
++  version = "0.77.0";
  
    src = fetchFromGitHub {
-     owner = "woodpecker-ci";
-     repo = "plugin-git";
-     rev = "refs/tags/${version}";
--    hash = "sha256-vQcHEsOJFMbrt5KpoHB59g5gIxwXQuJpudhu2qbgCY8=";
-+    hash = "sha256-vGJk9IfpuZp0FNLzojFiUGvOpj7EP4cr9ylIoUbddmY=";
+     owner = "nitefood";
+     repo = "asn";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-9UDd0tgRKEFC1V1+1s9Ghev0I48L8UR9/YbZKX3F1MU=";
++    hash = "sha256-A2Z6xNoC6X6ZDL8jecRE3MkW7EmNQ6EHyCBIlNlBoxA=";
    };
  
--  vendorHash = "sha256-nPeF6Z+d69o1JwCUlzVREx8DyIqokHIfTRC1/S5XG6A=";
-+  vendorHash = "sha256-rUXi3oaawTJoGPmVxmdR1v2eh8BIvCBjxJBz3XRygEg=";
- 
-   CGO_ENABLED = "0";
- 
+   nativeBuildInputs = [

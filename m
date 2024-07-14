@@ -1,27 +1,27 @@
-From: "lebensterben" <lebensterben@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zed-editor: Bus error (core dumped)
-Date: Fri, 12 Jul 2024 01:29:24 +0000
-Message-ID: <312266.c2224255754@nixpkgs.nixlore.dev>
-In-Reply-To: <312266@nixpkgs.nixlore.dev>
-References: <312266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] modules/obs-studio: optionally enable v4l2loopback
+Date: Sun, 14 Jul 2024 17:43:06 +0000
+Message-ID: <312112.rc1677176726@nixpkgs.nixlore.dev>
+In-Reply-To: <312112.patch.58965afbe3d5@nixpkgs.nixlore.dev>
+References: <312112@nixpkgs.nixlore.dev> <312112.patch.58965afbe3d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312266#issuecomment-2224255754
-X-GitHub-Login: lebensterben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312112#discussion_r1677176726
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me it doesn't open and there's no error message...
-`zed-editor` does appear in running processes.
-And running `zed --foreground` again says it's already running.
-But it shows no command line output/error, nor any GUI window.
+> diff --git a/nixos/modules/programs/obs-studio.nix b/nixos/modules/programs/obs-studio.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +      '';
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    environment.systemPackages = [ cfg.package ];
+> +
+> +    boot = mkIf cfg.enableVirtualCamera {
 
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.9.8, NixOS, 24.11 (Vicuna), 24.11.20240709.feb2849`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.4`
- - nixpkgs: `/nix/store/xr9wjzx0cdnwkmhzz74h8lphgn5jmyv3-source`
-```
+I think `kernelModules = [ "v4l2loopback" ];` is also necessary? At least from my testing.

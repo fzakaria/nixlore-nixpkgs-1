@@ -1,13 +1,13 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/stalwart-mail: package and configure webadmin
-Date: Sun, 14 Jul 2024 15:29:00 +0000
-Message-ID: <314820.rc1677156695@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jul 2024 17:33:43 +0000
+Message-ID: <314820.rc1677175399@nixpkgs.nixlore.dev>
 In-Reply-To: <314820.rc1677153580@nixpkgs.nixlore.dev>
 References: <314820@nixpkgs.nixlore.dev> <314820.rc1677153580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314820#discussion_r1677156695
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314820#discussion_r1677175399
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +  webadmin = fetchurl {
 > +    url = "https://github.com/stalwartlabs/webadmin/releases/download/v0.1.8/webadmin.zip";
 
-Building it from source seems a bit tricky (involves cargo, node package, tailwind etc) but I could move it into webadmin.nix beside the package.nix of stalwart?
+like i said i am not 100% sure here. lets check if some other stalwart user has an opinion how to approach here.
+
+Also i dont want to block it, just because i dont like it :slightly_smiling_face:

@@ -1,13 +1,13 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] cctools: 973.0.1 -> 1010.6
-Date: Sun, 14 Jul 2024 00:28:11 +0000
-Message-ID: <307880.rc1676981523@nixpkgs.nixlore.dev>
-In-Reply-To: <307880.patch.79f5f9bf1b80@nixpkgs.nixlore.dev>
-References: <307880@nixpkgs.nixlore.dev> <307880.patch.79f5f9bf1b80@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jul 2024 00:53:09 +0000
+Message-ID: <307880.rc1676984819@nixpkgs.nixlore.dev>
+In-Reply-To: <307880.rc1676981523@nixpkgs.nixlore.dev>
+References: <307880@nixpkgs.nixlore.dev> <307880.rc1676981523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307880#discussion_r1676981523
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307880#discussion_r1676984819
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > -        # x86_64-darwin. We decide based on target platform to have consistent tools
 > -        # across all GHC stages.
 
-This comment needs to be rephrased and replace the one for strip below. (In all touched files.) Having the information in a comment is better than piecing it together from a deleted comment and the commit message :)
+What’s the context of the comment for `strip`? Darwin now uses the default wrapper, which just passes `--enable-deterministic-archives`. Should it not do that with GHC, or should it use the wrapper unconditionally?
+
+```
+# TODO(@sternenseemann): also use wrapper if linker == "bfd" or "gold"
+```

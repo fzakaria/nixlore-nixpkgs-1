@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [Backport release-24.05] nixVersions.nix_2_18: 2.18.4 -> 2.18.5
-Date: Sun, 14 Jul 2024 18:06:40 +0000
-Message-ID: <326302.rc1677180153@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jul 2024 18:07:34 +0000
+Message-ID: <326302.rc1677180249@nixpkgs.nixlore.dev>
 In-Reply-To: <326302.rc1677166797@nixpkgs.nixlore.dev>
 References: <326302@nixpkgs.nixlore.dev> <326302.rc1677166797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326302#discussion_r1677180153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326302#discussion_r1677180249
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  x86_64-darwin = "/nix/store/k2gzx7i90x3h2c8g6xdi1jkwbl6ic895-nix-2.18.5";
 > +  aarch64-darwin = "/nix/store/rqwymbndaqxma6p8s5brcl9k32n5xx54-nix-2.18.5";
 
-I think normally we take these from the flake so that we're sure they're already valid, but I guess I could kick off a Hydra eval to make sure these will be available.
+(Before the hashes might change)

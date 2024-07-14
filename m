@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove unused occurence of stdenv (and other) arguments
-Date: Sun, 14 Jul 2024 11:42:52 +0000
-Message-ID: <324767.merged.1720957372@nixpkgs.nixlore.dev>
-In-Reply-To: <324767@nixpkgs.nixlore.dev>
-References: <324767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: fix tree-sitter-{org-nvim,markdown-inline} pnames
+Date: Sun, 14 Jul 2024 12:05:57 +0000
+Message-ID: <324770.c2227322135@nixpkgs.nixlore.dev>
+In-Reply-To: <324770@nixpkgs.nixlore.dev>
+References: <324770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324767
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324770#issuecomment-2227322135
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8f2aabb01cb56ea0e55633f6520365b054f2f6f.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4253

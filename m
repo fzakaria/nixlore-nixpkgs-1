@@ -1,15 +1,19 @@
-From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_vscode-langservers-extracted:_avoid_vscodium_ru?= =?utf-8?q?ntime_dependencies_by_=E2=80=A6?=
-Date: Sun, 14 Jul 2024 20:26:11 +0000
-Message-ID: <326571.c2227474110@nixpkgs.nixlore.dev>
-In-Reply-To: <326571@nixpkgs.nixlore.dev>
-References: <326571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: strip signature files from NuGet
+Date: Sun, 14 Jul 2024 20:26:40 +0000
+Message-ID: <326785.r2176711566@nixpkgs.nixlore.dev>
+In-Reply-To: <326785@nixpkgs.nixlore.dev>
+References: <326785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326571#issuecomment-2227474110
-X-GitHub-Login: Lord-Valen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326785#pullrequestreview-2176711566
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding `unzip` to `nativeBuildInputs` when building on Darwin should be sufficient.
+Approved.
+
+Not sure if `runCommand` is more appropriate here instead of `stdenvNoCC.mkDerivation` (we don’t really need _phases_ for running `zip` command), but otherwise LGTM.
+
+Reviewed-by: tie <tie@users.noreply.github.com>

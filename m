@@ -1,29 +1,20 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib: add getFirstOutput
-Date: Sun, 14 Jul 2024 13:59:37 +0000
-Message-ID: <327114.rc1677141138@nixpkgs.nixlore.dev>
-In-Reply-To: <327114.patch.98384afab5a1@nixpkgs.nixlore.dev>
-References: <327114@nixpkgs.nixlore.dev> <327114.patch.98384afab5a1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.zha: 0.0.20 -> 0.0.23
+Date: Sun, 14 Jul 2024 14:02:03 +0000
+Message-ID: <327112.c2227360356@nixpkgs.nixlore.dev>
+In-Reply-To: <327112@nixpkgs.nixlore.dev>
+References: <327112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327114#discussion_r1677141138
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327112#issuecomment-2227360356
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-> @@ -1887,6 +1924,35 @@ rec {
-> [...]
-> +    ```nix
-> +    getInclude pkgs.openssl
-> +    => "/nix/store/00000000000000000000000000000000-openssl-1.0.1r-dev"
-> +    ```
-> +
-> +    :::
-> +  */
-> +  getInclude = getOutput' [ "include" "dev" ];
+Result of `nixpkgs-review pr 327112` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The "include" name is motivated by the name of the respective `outputX` bash variable: https://github.com/NixOS/nixpkgs/blob/e77f5a04778586b5b0a9ff4fc8507de0ca07cc10/pkgs/build-support/setup-hooks/multiple-outputs.sh#L52. Could have been "headers" or whatever
+  2 packages built:
 
-The bash variable defaults to `dev` and I'm not changing that because it'd trigger a mass rebuild and then maybe still break some (EDIT: handled in https://github.com/NixOS/nixpkgs/pull/328888/)
+- python312Packages.zha
+- python312Packages.zha.dist

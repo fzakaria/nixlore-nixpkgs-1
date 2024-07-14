@@ -1,17 +1,15 @@
-From: "asosnovsky" <asosnovsky@users.noreply.github.com>
+From: "RatCornu" <RatCornu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixos - ollama - NVIDIA GeForce RTX 3060 Cuda not working
-Date: Sun, 14 Jul 2024 00:41:47 +0000
-Message-ID: <326913.c2227151633@nixpkgs.nixlore.dev>
-In-Reply-To: <326913@nixpkgs.nixlore.dev>
-References: <326913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tagger: 2022.11.2 -> 2024.6.0-1
+Date: Sun, 14 Jul 2024 00:44:31 +0000
+Message-ID: <326962.c2227152070@nixpkgs.nixlore.dev>
+In-Reply-To: <326962@nixpkgs.nixlore.dev>
+References: <326962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326913#issuecomment-2227151633
-X-GitHub-Login: asosnovsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326962#issuecomment-2227152070
+X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@VeilSilence just switched [my configs to use unstable](https://github.com/asosnovsky/nixos-setup/compare/81d623e561c4d354a9899a1ce94543da4d6e12dc...main) still the same.. :(
-
-mind sharing your configs?
+I didn't notice before but this is a duplicate of #290990 (which is a PR to a previous update of this package).

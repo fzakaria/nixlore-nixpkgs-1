@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] libfprint-2-tod1-broadcom: init at 5.12.018
-Date: Sun, 14 Jul 2024 16:29:56 +0000
-Message-ID: <326272.rc1677166033@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jul 2024 16:30:21 +0000
+Message-ID: <326272.rc1677166082@nixpkgs.nixlore.dev>
 In-Reply-To: <326272.patch.e6e55fbe78f0@nixpkgs.nixlore.dev>
 References: <326272@nixpkgs.nixlore.dev> <326272.patch.e6e55fbe78f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326272#discussion_r1677166033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326272#discussion_r1677166082
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/li/libfprint-2-tod1-broadcom/package.nix b/pkgs/by-name/li/libfprint-2-tod1-broadcom/package.nix
 > @@ -0,0 +1,89 @@
 > [...]
-> +  src = fetchzip {
-> +    url    = "http://dell.archive.canonical.com/updates/pool/public/libf/libfprint-2-tod1-broadcom/libfprint-2-tod1-broadcom_5.12.018.orig.tar.gz";
-> +    sha256 = "sha256-0C2PpYpEJNrU+8NT95w4QV0J5nHQisMY94Czw3jQOzw=";
-> +  };
+> +    install -D -m 644 -v LICENCE.broadcom "$out/share/licenses/$pname/LICENSE"
+> +    install -D -t "$out/lib/libfprint-2/tod-1/" -m 644 -v usr/lib/x86_64-linux-gnu/libfprint-2/tod-1/libfprint-2-tod-1-broadcom.so
+> +    install -D -t "$out/lib/udev/rules.d/"      -m 644 -v lib/udev/rules.d/60-libfprint-2-device-broadcom.rules
+> +  '';
 > +
-> +  buildInputs       = [ libfprint-tod openssl wrapperLib ];
-> +  nativeBuildInputs = [ autoPatchelfHook ];
-> +  dontConfigure     = true;
+> +  postFixup = ''
+> +    echo fopen64 fopen_wrapper > fopen_name_map
+> +    ${patchelfUnstable}/bin/patchelf \
 
-If there is no configure script, we don't need to disable the configure phase.
+```suggestion
+    patchelf \
+```
+Doesn't it work when adding to nativeBuildInputs?

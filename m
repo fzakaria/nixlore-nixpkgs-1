@@ -1,25 +1,70 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] k3s: document onboarding maintainer
-Date: Sun, 14 Jul 2024 18:48:47 +0000
-Message-ID: <327177@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] k3s: document onboarding maintainer
+Date: Sun, 14 Jul 2024 18:48:48 +0000
+Message-ID: <327177.patch.ab9078d49fdd@nixpkgs.nixlore.dev>
+In-Reply-To: <327177@nixpkgs.nixlore.dev>
+References: <327177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327177/commits/ab9078d49fdd2c84c0a082909bc334de37618600
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-k3s: document onboarding maintainer
-
-I'm initiating this because we've just had new maintainers, and I don't think I've on-boarded them as well as we could. Likely there are things not said, and I just couldn't remember it. If we start documenting it, eventually the process will be more smooth.
-
-As always, feel free to contribute to the process with your experience.
-
-Thanks everyone!
-
-CC @NixOS/k3s
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/327177
-base-commit: 6b8b905467545585effe9683877bdb0818b45c54
+ .../cluster/k3s/docs/ONBOARDING_MAINTAINER.md | 45 +++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/k3s/docs/ONBOARDING_MAINTAINER.md
+
+diff --git a/pkgs/applications/networking/cluster/k3s/docs/ONBOARDING_MAINTAINER.md b/pkgs/applications/networking/cluster/k3s/docs/ONBOARDING_MAINTAINER.md
+new file mode 100644
+index 000000000000..3ee0897b5768
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/k3s/docs/ONBOARDING_MAINTAINER.md
+@@ -0,0 +1,45 @@
++# Onboarding Maintainer
++
++Anyone willing can become a maintainer, no pre-requisite knowledge is required. Willingness to learn is enough.
++
++A K3s maintainer, maintains K3s's:
++
++- [documentation](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/cluster/k3s/README.md)
++- [issues](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+k3s)
++- [pull requests](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%226.topic%3A+k3s%22)
++- [NixOS tests](https://github.com/NixOS/nixpkgs/tree/master/nixos/tests/k3s)
++- [NixOS service module](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/cluster/k3s/default.nix)
++- [update script](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/cluster/k3s/update-script.sh) (the process of updating)
++- updates (the act of updating) and [r-ryantm bot logs](https://r.ryantm.com/log/k3s/)
++- deprecations
++- CVEs
++- NixOS releases
++- dependencies (runc, containerd, ipset)
++
++Anything that is due, basically.
++
++As a maintainer, feel free to improve anything and everything at your discretion. Meaning, at your pace and according to your capabilities and interests.
++
++Only consensus is required to move forward any proposal. Consensus meaning the approval of others.
++
++If you cause a regression (we've all been there), you are responsible for fixing it, but in case you can't fix it (it happens), feel free to ask for help. That's fine, just let us know.
++
++To merge code, you need to be a commiter, or use the merge-bot, but currently the merge-bot only works for packages located at `pkgs/by-name/`, which means, K3s still need to be migrated there before you can use merge-bot for merging. As a non-commiter, once you have approved a PR you need to forward the request to a commiter. For deciding which commiter, give preference initially to K3s commiters, but any commiter can commit. A commiter usually has a green approval in PRs.
++
++K3s's commiters currently are: superherointj, marcusramberg, Mic92.
++
++@euank is often silent but still active and has always handled anything dreadful, internal parts of K3s/Kubernetes or architecture things, he initially packaged K3s for nixpkgs, think of him as a last resort, when we fail to accomplish a fix, he comes to rescue us from ourselves.
++
++@mic92 stepped up when @superherointj stepped down a time ago, as Mic92 has a broad responsibility in nixpkgs (he is responsible for far too many things already, nixpkgs-reviews, sops-nix, release manager, bot-whatever), we avoid giving him chore work for `nixos-unstable`, only pick him as commiter last. As Mic92 runs K3s in a `nixos-stable` setting, he might help in testing stable backports.
++
++On how to handle requests, it's the usual basics, such as, when reviewing PRs, issues, be welcoming, helpful, provide hints whenever possible, try to move things forward, assume good will, ignore [as don't react to] any negativity [since it spirals badly], delay and sort any (severe) disagreement in private. Even on disagrements, be thankful to people for their dedicated time, no matter what happens. In essence, on any unfortunate event, **always put people over code**.
++
++Dumbshit happens, we make mistakes, the CI, reviews, fellow maintainers are there to nudge us on a better direction, no need to over think interactions, if a problem happens, we'll handle it.
++
++We should optimize for maintainers satisfaction, because it is maintainers that make the service great. The best kind of win we have is when someone new steps up for being a maintainer. This multiplies our capabilities of doing meaningful work and increases our knowledge pool.
++
++Know that your participation matters most for us. And we thank you for stepping up. It's good to have you here!
++
++We welcome you and wish you the best in this new journey!
++
++K3s Maintainers

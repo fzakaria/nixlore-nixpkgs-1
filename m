@@ -1,15 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python311Packages.angr: 9.2.109 -> 9.2.110
+Subject: [PATCH 1/1] dub: 1.38.0 -> 1.38.1
 Date: Sun, 14 Jul 2024 06:53:30 +0000
-Message-ID: <326941.merged.1720940010@nixpkgs.nixlore.dev>
-In-Reply-To: <326941@nixpkgs.nixlore.dev>
-References: <326941@nixpkgs.nixlore.dev>
+Message-ID: <327033.patch.23b356219198@nixpkgs.nixlore.dev>
+In-Reply-To: <327033@nixpkgs.nixlore.dev>
+References: <327033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326941
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327033/commits/23b3562191981c75d7d38050dc0373f9ff03a45c
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6bf0deaa4b97ce85a93fea1bd891ace1e261508c.
+---
+ pkgs/by-name/du/dub/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/du/dub/package.nix b/pkgs/by-name/du/dub/package.nix
+index 9f419d1e10f4..1416b06fc13f 100644
+--- a/pkgs/by-name/du/dub/package.nix
++++ b/pkgs/by-name/du/dub/package.nix
+@@ -9,7 +9,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dub";
+-  version = "1.38.0";
++  version = "1.38.1";
+ 
+   enableParallelBuilding = true;
+ 
+@@ -17,7 +17,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "dlang";
+     repo = "dub";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-+cG7tR4nAL4fhk9/1FMkfjQ8Rtqf+uTvGfVegmnjloY=";
++    hash = "sha256-8Lr/0sx4SKwU1aNOxZArta0RXpDM+EWl29ZsPDdPWFo=";
+   };
+ 
+   postPatch = ''

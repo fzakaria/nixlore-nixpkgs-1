@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mailmanPackages.hyperkitty
-Date: Sun, 14 Jul 2024 15:00:33 +0000
-Message-ID: <327076.c2227378594@nixpkgs.nixlore.dev>
-In-Reply-To: <327076@nixpkgs.nixlore.dev>
-References: <327076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghauri: 1.3.4 -> 1.3.5
+Date: Sun, 14 Jul 2024 15:00:51 +0000
+Message-ID: <327069.r2176671125@nixpkgs.nixlore.dev>
+In-Reply-To: <327069@nixpkgs.nixlore.dev>
+References: <327069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327076#issuecomment-2227378594
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327069#pullrequestreview-2176671125
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream bug: https://gitlab.com/mailman/hyperkitty/-/issues/514
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

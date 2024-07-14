@@ -1,17 +1,25 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `Cargo.lock` considered harmful
-Date: Sun, 14 Jul 2024 20:26:07 +0000
-Message-ID: <327063.c2227474096@nixpkgs.nixlore.dev>
-In-Reply-To: <327063@nixpkgs.nixlore.dev>
-References: <327063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: provide debug symbols on darwin
+Date: Sun, 14 Jul 2024 20:27:55 +0000
+Message-ID: <327136.rc1677200265@nixpkgs.nixlore.dev>
+In-Reply-To: <327136.rc1677167312@nixpkgs.nixlore.dev>
+References: <327136@nixpkgs.nixlore.dev> <327136.rc1677167312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327063#issuecomment-2227474096
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327136#discussion_r1677200265
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In fairness we don’t really care about lock files for libraries, as far as I know; i.e. it’s only our leaf‐ish application packages that consume `Cargo.lock`s.
+> diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
+> @@ -150,6 +151,11 @@ stdenv.mkDerivation ((removeAttrs args [ "depsExtraArgs" "cargoUpdateHook" "carg
+>  
+>    strictDeps = true;
+>  
+> +  postInstall = lib.optionalString isDarwinDebug ''
+> +    cp -RL ./target/${cargoInstallHook.targetSubdirectory}/debug/*.dSYM $out/bin/
+> +  '';
+> +  RUSTFLAGS = (args.RUSTFLAGS or "") + lib.optionalString isDarwinDebug "-C split-debuginfo=packed";
 
-(IMO `importJSON` > `import` every time.)
+Hmmm... https://gist.github.com/n8henrie/1b9f3cc63260edf844c41f78e8bd8423 EDIT: put it on the wrong line, trying again with line 100. EDIT EDIT: same error.

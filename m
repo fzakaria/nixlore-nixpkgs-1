@@ -1,18 +1,14 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python312Packages.dsmr-parser: 1.4.1 -> 1.4.2
-Date: Sun, 14 Jul 2024 14:12:04 +0000
-Message-ID: <327119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.georss-qld-bushfire-alert-client: 0.7 -> 0.8
+Date: Sun, 14 Jul 2024 14:12:13 +0000
+Message-ID: <327120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327120
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Diff: https://github.com/ndokter/dsmr_parser/compare/refs/tags/v1.4.1...v1.4.2
-
-Changelog: https://github.com/ndokter/dsmr_parser/releases/tag/v1.4.2
 
 ## Description of changes
 
@@ -47,5 +43,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/327119
-base-commit: 3274066c9aa098d3dae07c1bcc26eb98ab7f3e04
+GitHub: https://github.com/NixOS/nixpkgs/pull/327120
+base-commit: b544dc649db7b421100841c4523fc6dd39884505

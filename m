@@ -1,19 +1,21 @@
-From: "RaghavSood" <RaghavSood@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyctl: 0.2.79 -> 0.2.88
-Date: Sun, 14 Jul 2024 04:48:00 +0000
-Message-ID: <326949.c2227194730@nixpkgs.nixlore.dev>
-In-Reply-To: <326949@nixpkgs.nixlore.dev>
-References: <326949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] thunderbird-128: init at 128.0esr (+refactor)
+Date: Sun, 14 Jul 2024 04:51:11 +0000
+Message-ID: <326873.rc1677019323@nixpkgs.nixlore.dev>
+In-Reply-To: <326873.patch.37a7071f1523@nixpkgs.nixlore.dev>
+References: <326873@nixpkgs.nixlore.dev> <326873.patch.37a7071f1523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326949#issuecomment-2227194730
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326873#discussion_r1677019323
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 326949` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+> @@ -51,6 +45,30 @@ rec {
+>        })];
+>      });
+>    };
 
-  1 package built:
-
-- flyctl
+https://bugzilla.mozilla.org/show_bug.cgi?id=1790071 is closed two years ago; this doesn't seem relevant for 128?

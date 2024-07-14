@@ -1,63 +1,39 @@
-From: "Shiva Kaul" <shiva.kaul@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] nixos/spiped: remove broken chmod's from preStart
-Date: Sun, 14 Jul 2024 20:48:29 +0000
-Message-ID: <327204.patch.2aa75908b72a@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] python312Packages.unearth: 0.16.0 -> 0.16.1
+Date: Sun, 14 Jul 2024 20:48:30 +0000
+Message-ID: <327204.patch.0a07b39355b1@nixpkgs.nixlore.dev>
 In-Reply-To: <327204@nixpkgs.nixlore.dev>
 References: <327204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327204/commits/2aa75908b72a15081e638c178e1f97c9306adc51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327204/commits/0a07b39355b1ed7f9b02808d878a28bbf39b9711
 X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove `chmod`s which were (1) broken and (2) no longer considered good Nix practice.
 ---
- nixos/modules/services/networking/spiped.nix | 20 +++++---------------
- 1 file changed, 5 insertions(+), 15 deletions(-)
+ pkgs/development/python-modules/unearth/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/networking/spiped.nix b/nixos/modules/services/networking/spiped.nix
-index ada36ee9be0b..a5188d933995 100644
---- a/nixos/modules/services/networking/spiped.nix
-+++ b/nixos/modules/services/networking/spiped.nix
-@@ -62,11 +62,11 @@ in
-               keyfile = mkOption {
-                 type    = types.path;
-                 description = ''
--                  Name of a file containing the spiped key. As the
--                  daemon runs as the `spiped` user, the
--                  key file must be somewhere owned by that user. By
--                  default, we recommend putting the keys for any spipe
--                  services in `/var/lib/spiped`.
-+                  Name of a file containing the spiped key.
-+                  As the daemon runs as the `spiped` user,
-+                  the key file must be readable by that user.
-+                  To securely manage the file within your configuration
-+                  consider a tool such as agenix or sops-nix.
-                 '';
-               };
+diff --git a/pkgs/development/python-modules/unearth/default.nix b/pkgs/development/python-modules/unearth/default.nix
+index 0fd4ba8cdc7b..957db7180d59 100644
+--- a/pkgs/development/python-modules/unearth/default.nix
++++ b/pkgs/development/python-modules/unearth/default.nix
+@@ -16,14 +16,14 @@
  
-@@ -185,22 +185,12 @@ in
-       serviceConfig = {
-         Restart   = "always";
-         User      = "spiped";
--        PermissionsStartOnly = true;
-       };
+ buildPythonPackage rec {
+   pname = "unearth";
+-  version = "0.16.0";
++  version = "0.16.1";
+   pyproject = true;
  
--      preStart  = ''
--        cd /var/lib/spiped
--        chmod -R 0660 *
--        chown -R spiped:spiped *
--      '';
-       scriptArgs = "%i";
-       script = "exec ${pkgs.spiped}/bin/spiped -F `cat /etc/spiped/$1.spec`";
-     };
+   disabled = pythonOlder "3.8";
  
--    systemd.tmpfiles.rules = lib.mkIf (cfg.config != { }) [
--      "d /var/lib/spiped -"
--    ];
--
-     # Setup spiped config files
-     environment.etc = mapAttrs' (name: cfg: nameValuePair "spiped/${name}.spec"
-       { text = concatStringsSep " "
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-fbqR8SCat+n4pn8HoVveSa4tobikb9rYsCIroYuRAhI=";
++    hash = "sha256-mIpDQY+gt4rrYooV9qOwIVLBeH9j/m0lTH9OLM+NsKc=";
+   };
+ 
+   build-system = [ pdm-backend ];

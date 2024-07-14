@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.plantuml-markdown: 3.9.7 -> 3.9.8
-Date: Sun, 14 Jul 2024 14:53:38 +0000
-Message-ID: <326974.merged.1720968818@nixpkgs.nixlore.dev>
-In-Reply-To: <326974@nixpkgs.nixlore.dev>
-References: <326974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] namespace-cli: 0.0.381 -> 0.0.386
+Date: Sun, 14 Jul 2024 14:55:40 +0000
+Message-ID: <327026.merged.1720968940@nixpkgs.nixlore.dev>
+In-Reply-To: <327026@nixpkgs.nixlore.dev>
+References: <327026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327026
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d414b885d214ccdea2bfc071e872b5fa60e3809c.
+Merged into master as 6a1b03799098fb82dfc42cb8bc900a607ec015b3.

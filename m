@@ -1,17 +1,23 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Open WebUI: Web Search use Google PSE causes core dump
-Date: Sun, 14 Jul 2024 14:50:36 +0000
-Message-ID: <325673.c2227375694@nixpkgs.nixlore.dev>
-In-Reply-To: <325673@nixpkgs.nixlore.dev>
-References: <325673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ossia-score: 3.2.3-3 -> 3.2.4
+Date: Sun, 14 Jul 2024 15:32:05 +0000
+Message-ID: <325819.r2176675799@nixpkgs.nixlore.dev>
+In-Reply-To: <325819@nixpkgs.nixlore.dev>
+References: <325819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325673#issuecomment-2227375694
-X-GitHub-Login: luochen1990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325819#pullrequestreview-2176675799
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> as far as I can tell, I'm unable to reproduce the issue with Open-WebUI 0.3.8
+Approved.
 
-Given that `self.decode()` appears in the error stack, I suggest you attempt to reproduce it using some unicode-related queries.  I still don't know the exact cause of the error, but I did use Chinese charactors in my query
+Result of `nixpkgs-review pr 325819` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ossia-score
+
+Reviewed-by: minijackson <minijackson@users.noreply.github.com>

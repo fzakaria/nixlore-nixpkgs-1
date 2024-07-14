@@ -1,17 +1,17 @@
-From: "IldenH" <IldenH@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] myrescue: add myrescue-bitmap2ppm, myrescue-stat
-Date: Sun, 14 Jul 2024 17:11:24 +0000
-Message-ID: <323193.c2227417151@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jul 2024 17:31:06 +0000
+Message-ID: <323193.r2176691268@nixpkgs.nixlore.dev>
 In-Reply-To: <323193@nixpkgs.nixlore.dev>
 References: <323193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323193#issuecomment-2227417151
-X-GitHub-Login: IldenH
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323193#pullrequestreview-2176691268
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Correct me if I'm wrong, but isn't [TestDisk](https://www.cgsecurity.org/wiki/TestDisk) better in every way?
+Approved.
 
-Myrescue hasn't changed in 6 years, but TestDisk's latest release was merely 5 months ago.
+Reviewed-by: D3vil0p3r <D3vil0p3r@users.noreply.github.com>

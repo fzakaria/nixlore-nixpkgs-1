@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asm-lsp: 0.6.0 -> 0.7.1
-Date: Sun, 14 Jul 2024 03:26:24 +0000
-Message-ID: <326849.merged.1720927584@nixpkgs.nixlore.dev>
-In-Reply-To: <326849@nixpkgs.nixlore.dev>
-References: <326849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthingtray: 1.5.4 -> 1.5.5
+Date: Sun, 14 Jul 2024 03:29:19 +0000
+Message-ID: <326946.merged.1720927759@nixpkgs.nixlore.dev>
+In-Reply-To: <326946@nixpkgs.nixlore.dev>
+References: <326946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326849
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326946
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6944c27a363769b716dd56227065b4ae0d9d2b51.
+Merged into master as 801cbaa73c7ff7ae9d56bb47d64d4f45288f0bcb.

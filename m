@@ -1,17 +1,19 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Remove .envrc
-Date: Sun, 14 Jul 2024 22:07:41 +0000
-Message-ID: <325793.c2227497424@nixpkgs.nixlore.dev>
-In-Reply-To: <325793@nixpkgs.nixlore.dev>
-References: <325793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libass: 0.17.2 -> 0.17.3
+Date: Sun, 14 Jul 2024 22:22:05 +0000
+Message-ID: <325627.r2176724807@nixpkgs.nixlore.dev>
+In-Reply-To: <325627@nixpkgs.nixlore.dev>
+References: <325627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325793#issuecomment-2227497424
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325627#pullrequestreview-2176724807
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I use worktrees a lot to work on several things at once, review PRs and such. Often these worktrees are short-lived. Since direnv records consent per path this basically means I get pestered with the warning no matter how many times I (dis)allow.
+Approved.
 
-I really hope an alternative way of informing people how to enable useful tool integrations is found. Preferably one that doesn't force one particular solution among many alternatives, instructions that achieve equivalent behavior using Lorri for example.
+Built on both `x86_64-darwin` and `aarch64-darwin`.
+
+Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>

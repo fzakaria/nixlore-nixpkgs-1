@@ -1,16 +1,16 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "IldenH" <IldenH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openldap: 2.6.7 -> 2.6.8
-Date: Sun, 14 Jul 2024 06:36:23 +0000
-Message-ID: <313585.c2227213950@nixpkgs.nixlore.dev>
-In-Reply-To: <313585@nixpkgs.nixlore.dev>
-References: <313585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linuxPackages.ena: 2.12.0 -> 2.12.3; general maintenance
+Date: Sun, 14 Jul 2024 15:57:30 +0000
+Message-ID: <313941.c2227394886@nixpkgs.nixlore.dev>
+In-Reply-To: <313941@nixpkgs.nixlore.dev>
+References: <313941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313585#issuecomment-2227213950
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313941#issuecomment-2227394886
+X-GitHub-Login: IldenH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-24.05`:
-- #327028
+2.12.3 is out. Upgrade straight to that instead?
+https://github.com/amzn/amzn-drivers/releases/tag/ena_linux_2.12.3.

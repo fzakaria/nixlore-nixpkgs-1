@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yarg: remove nose and modernize
-Date: Sun, 14 Jul 2024 19:52:37 +0000
-Message-ID: <327170.c2227465485@nixpkgs.nixlore.dev>
-In-Reply-To: <327170@nixpkgs.nixlore.dev>
-References: <327170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.5.1 -> 0.5.2
+Date: Sun, 14 Jul 2024 19:53:15 +0000
+Message-ID: <327146.merged.1720986795@nixpkgs.nixlore.dev>
+In-Reply-To: <327146@nixpkgs.nixlore.dev>
+References: <327146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327170#issuecomment-2227465485
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327146
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like upstream still claims a nose dependency in `requirements-test.txt`, `tox.ini`, and `runtests.py` – I guess it’s vestigal and pytest can handle the orchestration, if you’re sure that the same tests are being run as before this change?
+Merged into master as 1bbd5afc17a5295ca202d8d156638b0076c15903.

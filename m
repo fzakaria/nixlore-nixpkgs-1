@@ -1,15 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.s3fs: 2024.6.0 -> 2024.6.1
-Date: Sun, 14 Jul 2024 12:41:40 +0000
-Message-ID: <326749.merged.1720960900@nixpkgs.nixlore.dev>
-In-Reply-To: <326749@nixpkgs.nixlore.dev>
-References: <326749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openscap: init at 1.3.10
+Date: Sun, 14 Jul 2024 12:42:41 +0000
+Message-ID: <326745.rc1677127834@nixpkgs.nixlore.dev>
+In-Reply-To: <326745.patch.d5d24af2e06e@nixpkgs.nixlore.dev>
+References: <326745@nixpkgs.nixlore.dev> <326745.patch.d5d24af2e06e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326749
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326745#discussion_r1677127834
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d5a0a73f16204fce423cd3c55b1edbd41e7453a.
+> diff --git a/pkgs/by-name/op/openscap/package.nix b/pkgs/by-name/op/openscap/package.nix
+> @@ -0,0 +1,158 @@
+> [...]
+> +    "-DENABLE_DOCS=TRUE"
+> +    "-DENABLE_TESTS=TRUE"
+> +    "-DENABLE_OSCAP_UTIL=TRUE"
+> +    "-DENABLE_OSCAP_UTIL_CHROOT=TRUE"
+> +    "-DENABLE_OSCAP_UTIL_SSH=TRUE"
+> +    "-DENABLE_OSCAP_UTIL_DOCKER=TRUE"
+> +    "-DENABLE_VALGRIND=TRUE"
+> +    "-DPYTHON_SITE_PACKAGES_INSTALL_DIR=lib/${python3Packages.python.interpreter}"
+
+shouldn't this be `python3.pkgs.python.sitePackages`?

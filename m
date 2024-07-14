@@ -1,15 +1,19 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tandoor-recipes: enable serving of media files by default
-Date: Sat, 13 Jul 2024 19:36:17 +0000
-Message-ID: <323604.merged.1720899377@nixpkgs.nixlore.dev>
-In-Reply-To: <323604@nixpkgs.nixlore.dev>
-References: <323604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmpi: init at 1.0.0
+Date: Sun, 14 Jul 2024 01:23:29 +0000
+Message-ID: <323875.c2227158354@nixpkgs.nixlore.dev>
+In-Reply-To: <323875@nixpkgs.nixlore.dev>
+References: <323875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323604
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323875#issuecomment-2227158354
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee2d97a3ce86becd294a7986a5b317ab09e56f74.
+Result of `nixpkgs-review pr 323875` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- tmpi

@@ -1,17 +1,17 @@
-From: "caarlos0" <caarlos0@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goreleaser: 2.0.1 -> 2.1.0
-Date: Sun, 14 Jul 2024 16:12:15 +0000
-Message-ID: <326977.r2176681458@nixpkgs.nixlore.dev>
-In-Reply-To: <326977@nixpkgs.nixlore.dev>
-References: <326977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] convert-to-import-cargo-lock: convert to callPackage style and wrap program
+Date: Sun, 14 Jul 2024 16:18:32 +0000
+Message-ID: <327018.c2227401627@nixpkgs.nixlore.dev>
+In-Reply-To: <327018@nixpkgs.nixlore.dev>
+References: <327018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326977#pullrequestreview-2176681458
-X-GitHub-Login: caarlos0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327018#issuecomment-2227401627
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I don't see the point of this, honestly. Is there a benefit to exposing this to any downstream Nixpkgs consumer? It's hacky and not really meant for downstream usage...
 
-Reviewed-by: caarlos0 <caarlos0@users.noreply.github.com>
+Updated to leave where it is but update to callPackage style and wrap the program.

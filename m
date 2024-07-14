@@ -1,268 +1,245 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/21] pix: Move from cinnamon scope to top-level
-Date: Sun, 14 Jul 2024 16:09:38 +0000
-Message-ID: <327144.patch.00258aaa8573@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/21] warpinator: Move from cinnamon scope to top-level
+Date: Sun, 14 Jul 2024 16:09:39 +0000
+Message-ID: <327144.patch.6326886cd0a9@nixpkgs.nixlore.dev>
 In-Reply-To: <327144@nixpkgs.nixlore.dev>
 References: <327144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327144/commits/00258aaa85731e201aaf93f00f12a5de8d8ca753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327144/commits/6326886cd0a98deac543885be41634423a9d074b
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pi/pix/package.nix        | 108 +++++++++++++++++++++++++
- pkgs/desktops/cinnamon/default.nix     |   2 +-
- pkgs/desktops/cinnamon/pix/default.nix | 108 -------------------------
- 3 files changed, 109 insertions(+), 109 deletions(-)
- create mode 100644 pkgs/by-name/pi/pix/package.nix
- delete mode 100644 pkgs/desktops/cinnamon/pix/default.nix
+ pkgs/by-name/wa/warpinator/package.nix        | 97 +++++++++++++++++++
+ pkgs/desktops/cinnamon/default.nix            |  2 +-
+ pkgs/desktops/cinnamon/warpinator/default.nix | 97 -------------------
+ 3 files changed, 98 insertions(+), 98 deletions(-)
+ create mode 100644 pkgs/by-name/wa/warpinator/package.nix
+ delete mode 100644 pkgs/desktops/cinnamon/warpinator/default.nix
 
-diff --git a/pkgs/by-name/pi/pix/package.nix b/pkgs/by-name/pi/pix/package.nix
+diff --git a/pkgs/by-name/wa/warpinator/package.nix b/pkgs/by-name/wa/warpinator/package.nix
 new file mode 100644
-index 000000000000..3060544e8471
+index 000000000000..c14d9778a716
 --- /dev/null
-+++ b/pkgs/by-name/pi/pix/package.nix
-@@ -0,0 +1,108 @@
++++ b/pkgs/by-name/wa/warpinator/package.nix
+@@ -0,0 +1,97 @@
 +{ stdenv
-+, lib
 +, fetchFromGitHub
-+, pkg-config
++, lib
++, gobject-introspection
 +, meson
 +, ninja
-+, brasero
-+, colord
-+, exiv2
-+, libheif
-+, libjpeg
-+, libjxl
-+, libtiff
-+, gst_all_1
-+, libraw
-+, libsecret
-+, glib
-+, gtk3
-+, gsettings-desktop-schemas
-+, librsvg
-+, libwebp
-+, libX11
-+, lcms2
-+, bison
-+, flex
-+, wrapGAppsHook3
-+, shared-mime-info
 +, python3
-+, desktop-file-utils
-+, itstool
++, gtk3
++, gdk-pixbuf
 +, cinnamon
++, wrapGAppsHook3
++, gettext
++, polkit
++, glib
++, gitUpdater
++, bubblewrap
 +}:
 +
++let
++  pythonEnv = python3.withPackages (pp: with pp; [
++    grpcio-tools
++    protobuf
++    pygobject3
++    setproctitle
++    pp.xapp
++    zeroconf
++    grpcio
++    setuptools
++    cryptography
++    pynacl
++    netifaces
++    netaddr
++    ifaddr
++    qrcode
++  ]);
++in
 +stdenv.mkDerivation rec {
-+  pname = "pix";
-+  version = "3.4.2";
++  pname = "warpinator";
++  version = "1.8.5";
 +
 +  src = fetchFromGitHub {
 +    owner = "linuxmint";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "sha256-Ra+5hXSNPRc2LvTeEYwg1xSnIYgrpfvTrpPwzuTXhdU=";
++    hash = "sha256-PODQvdi4CARHOyDG0dal6ge8icyFnvJXOdhqEcbcrAk=";
 +  };
 +
 +  nativeBuildInputs = [
-+    bison
-+    desktop-file-utils
-+    flex
-+    itstool
 +    meson
 +    ninja
-+    pkg-config
-+    python3
++    gobject-introspection
 +    wrapGAppsHook3
++    gettext
++    polkit # for its gettext
 +  ];
 +
 +  buildInputs = [
-+    brasero
-+    colord
-+    exiv2
 +    glib
-+    gsettings-desktop-schemas
-+    gst_all_1.gst-plugins-base
-+    (gst_all_1.gst-plugins-good.override { gtkSupport = true; })
-+    gst_all_1.gst-libav
-+    gst_all_1.gst-plugins-bad
-+    gst_all_1.gst-plugins-ugly
 +    gtk3
-+    lcms2
-+    libheif
-+    libjpeg
-+    libjxl
-+    libraw
-+    librsvg
-+    libsecret
-+    libtiff
-+    libwebp
-+    libX11
++    gdk-pixbuf
++    pythonEnv
 +    cinnamon.xapp
 +  ];
 +
++  mesonFlags = [
++    "-Dbundle-grpc=false"
++    "-Dbundle-zeroconf=false"
++  ];
++
 +  postPatch = ''
-+    chmod +x pix/make-pix-h.py
++    chmod +x install-scripts/*
++    patchShebangs .
 +
-+    patchShebangs data/gschemas/make-enums.py \
-+      pix/make-pix-h.py \
-+      po/make-potfiles-in.py \
-+      postinstall.py \
-+      pix/make-authors-tab.py
++    find . -type f -exec sed -i \
++      -e s,/usr/libexec/warpinator,$out/libexec/warpinator,g \
++      {} +
++
++    # We make bubblewrap mode always available since
++    # landlock mode is not supported in old kernels.
++    substituteInPlace src/warpinator-launch.py \
++      --replace-fail '"/usr/bin/python3"' '"${pythonEnv.interpreter}"' \
++      --replace-fail "/usr/bin/bwrap" "${bubblewrap}/bin/bwrap" \
++      --replace-fail 'GLib.find_program_in_path("bwrap")' "True"
 +  '';
 +
-+  # Avoid direct dependency on webkit2gtk-4.0
-+  # https://fedoraproject.org/wiki/Changes/Remove_webkit2gtk-4.0_API_Version
-+  mesonFlags = [ "-Dwebservices=false" ];
-+
-+  preFixup = ''
-+    gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "${shared-mime-info}/share")
-+  '';
++  passthru.updateScript = gitUpdater {
++    ignoredVersions = "^master.*";
++  };
 +
 +  meta = with lib; {
-+    description = "Generic image viewer from Linux Mint";
-+    mainProgram = "pix";
-+    homepage = "https://github.com/linuxmint/pix";
-+    license = licenses.gpl2Only;
++    homepage = "https://github.com/linuxmint/warpinator";
++    description = "Share files across the LAN";
++    license = licenses.gpl3Plus;
 +    platforms = platforms.linux;
 +    maintainers = teams.cinnamon.members;
 +  };
 +}
 diff --git a/pkgs/desktops/cinnamon/default.nix b/pkgs/desktops/cinnamon/default.nix
-index fadc269a6382..b1f4a5bac34a 100644
+index b1f4a5bac34a..e4125ffefcee 100644
 --- a/pkgs/desktops/cinnamon/default.nix
 +++ b/pkgs/desktops/cinnamon/default.nix
-@@ -46,7 +46,6 @@ lib.makeScope pkgs.newScope (self: with self; {
-   mint-x-icons = callPackage ./mint-x-icons { };
+@@ -47,12 +47,12 @@ lib.makeScope pkgs.newScope (self: with self; {
    mint-y-icons = callPackage ./mint-y-icons { };
    muffin = callPackage ./muffin { };
--  pix = callPackage ./pix { };
    xapp = callPackage ./xapp { };
-   warpinator = callPackage ./warpinator { };
+-  warpinator = callPackage ./warpinator { };
    xreader = callPackage ./xreader { };
-@@ -54,5 +53,6 @@ lib.makeScope pkgs.newScope (self: with self; {
+   xviewer = callPackage ./xviewer { };
  }) // lib.optionalAttrs config.allowAliases {
    # Aliases need to be outside the scope or they will shadow the attributes from parent scope.
    bulky = lib.warn "cinnamon.bulky was moved to top-level. Please use pkgs.bulky directly." pkgs.bulky; # Added on 2024-07-14
-+  pix = lib.warn "cinnamon.pix was moved to top-level. Please use pkgs.pix directly." pkgs.pix; # Added on 2024-07-14
+   pix = lib.warn "cinnamon.pix was moved to top-level. Please use pkgs.pix directly." pkgs.pix; # Added on 2024-07-14
++  warpinator = lib.warn "cinnamon.warpinator was moved to top-level. Please use pkgs.warpinator directly." pkgs.warpinator; # Added on 2024-07-14
    xapps = pkgs.cinnamon.xapp; # added 2022-07-27
  }
-diff --git a/pkgs/desktops/cinnamon/pix/default.nix b/pkgs/desktops/cinnamon/pix/default.nix
+diff --git a/pkgs/desktops/cinnamon/warpinator/default.nix b/pkgs/desktops/cinnamon/warpinator/default.nix
 deleted file mode 100644
-index ca16fe960dca..000000000000
---- a/pkgs/desktops/cinnamon/pix/default.nix
+index 3968a87c1389..000000000000
+--- a/pkgs/desktops/cinnamon/warpinator/default.nix
 +++ /dev/null
-@@ -1,108 +0,0 @@
+@@ -1,97 +0,0 @@
 -{ stdenv
--, lib
 -, fetchFromGitHub
--, pkg-config
+-, lib
+-, gobject-introspection
 -, meson
 -, ninja
--, brasero
--, colord
--, exiv2
--, libheif
--, libjpeg
--, libjxl
--, libtiff
--, gst_all_1
--, libraw
--, libsecret
--, glib
--, gtk3
--, gsettings-desktop-schemas
--, librsvg
--, libwebp
--, libX11
--, lcms2
--, bison
--, flex
--, wrapGAppsHook3
--, shared-mime-info
 -, python3
--, desktop-file-utils
--, itstool
+-, gtk3
+-, gdk-pixbuf
 -, xapp
+-, wrapGAppsHook3
+-, gettext
+-, polkit
+-, glib
+-, gitUpdater
+-, bubblewrap
 -}:
 -
+-let
+-  pythonEnv = python3.withPackages (pp: with pp; [
+-    grpcio-tools
+-    protobuf
+-    pygobject3
+-    setproctitle
+-    pp.xapp
+-    zeroconf
+-    grpcio
+-    setuptools
+-    cryptography
+-    pynacl
+-    netifaces
+-    netaddr
+-    ifaddr
+-    qrcode
+-  ]);
+-in
 -stdenv.mkDerivation rec {
--  pname = "pix";
--  version = "3.4.2";
+-  pname = "warpinator";
+-  version = "1.8.5";
 -
 -  src = fetchFromGitHub {
 -    owner = "linuxmint";
 -    repo = pname;
 -    rev = version;
--    sha256 = "sha256-Ra+5hXSNPRc2LvTeEYwg1xSnIYgrpfvTrpPwzuTXhdU=";
+-    hash = "sha256-PODQvdi4CARHOyDG0dal6ge8icyFnvJXOdhqEcbcrAk=";
 -  };
 -
 -  nativeBuildInputs = [
--    bison
--    desktop-file-utils
--    flex
--    itstool
 -    meson
 -    ninja
--    pkg-config
--    python3
+-    gobject-introspection
 -    wrapGAppsHook3
+-    gettext
+-    polkit # for its gettext
 -  ];
 -
 -  buildInputs = [
--    brasero
--    colord
--    exiv2
 -    glib
--    gsettings-desktop-schemas
--    gst_all_1.gst-plugins-base
--    (gst_all_1.gst-plugins-good.override { gtkSupport = true; })
--    gst_all_1.gst-libav
--    gst_all_1.gst-plugins-bad
--    gst_all_1.gst-plugins-ugly
 -    gtk3
--    lcms2
--    libheif
--    libjpeg
--    libjxl
--    libraw
--    librsvg
--    libsecret
--    libtiff
--    libwebp
--    libX11
+-    gdk-pixbuf
+-    pythonEnv
 -    xapp
 -  ];
 -
+-  mesonFlags = [
+-    "-Dbundle-grpc=false"
+-    "-Dbundle-zeroconf=false"
+-  ];
+-
 -  postPatch = ''
--    chmod +x pix/make-pix-h.py
+-    chmod +x install-scripts/*
+-    patchShebangs .
 -
--    patchShebangs data/gschemas/make-enums.py \
--      pix/make-pix-h.py \
--      po/make-potfiles-in.py \
--      postinstall.py \
--      pix/make-authors-tab.py
+-    find . -type f -exec sed -i \
+-      -e s,/usr/libexec/warpinator,$out/libexec/warpinator,g \
+-      {} +
+-
+-    # We make bubblewrap mode always available since
+-    # landlock mode is not supported in old kernels.
+-    substituteInPlace src/warpinator-launch.py \
+-      --replace-fail '"/usr/bin/python3"' '"${pythonEnv.interpreter}"' \
+-      --replace-fail "/usr/bin/bwrap" "${bubblewrap}/bin/bwrap" \
+-      --replace-fail 'GLib.find_program_in_path("bwrap")' "True"
 -  '';
 -
--  # Avoid direct dependency on webkit2gtk-4.0
--  # https://fedoraproject.org/wiki/Changes/Remove_webkit2gtk-4.0_API_Version
--  mesonFlags = [ "-Dwebservices=false" ];
--
--  preFixup = ''
--    gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "${shared-mime-info}/share")
--  '';
+-  passthru.updateScript = gitUpdater {
+-    ignoredVersions = "^master.*";
+-  };
 -
 -  meta = with lib; {
--    description = "Generic image viewer from Linux Mint";
--    mainProgram = "pix";
--    homepage = "https://github.com/linuxmint/pix";
--    license = licenses.gpl2Only;
+-    homepage = "https://github.com/linuxmint/warpinator";
+-    description = "Share files across the LAN";
+-    license = licenses.gpl3Plus;
 -    platforms = platforms.linux;
 -    maintainers = teams.cinnamon.members;
 -  };

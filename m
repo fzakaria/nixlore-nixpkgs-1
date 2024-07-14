@@ -1,24 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.bc-detect-secrets: 1.5.12 -> 1.5.15
-Date: Sun, 14 Jul 2024 14:12:47 +0000
-Message-ID: <327115.c2227363815@nixpkgs.nixlore.dev>
-In-Reply-To: <327115@nixpkgs.nixlore.dev>
-References: <327115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib: add getFirstOutput
+Date: Sun, 14 Jul 2024 14:13:27 +0000
+Message-ID: <327114.rc1677143683@nixpkgs.nixlore.dev>
+In-Reply-To: <327114.patch.98384afab5a1@nixpkgs.nixlore.dev>
+References: <327114@nixpkgs.nixlore.dev> <327114.patch.98384afab5a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327115#issuecomment-2227363815
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327114#discussion_r1677143683
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 327115` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+> @@ -1798,6 +1798,43 @@ rec {
+> [...]
+> +    `pkg`
+> +
+> +    : 2\. Function argument
+> +
+> +    # Type
+> +
+> +    ```
+> +    getOutput' :: [String] -> Derivation -> String
 
-  6 packages built:
-
-- checkov
-- checkov.dist
-- python311Packages.bc-detect-secrets
-- python311Packages.bc-detect-secrets.dist
-- python312Packages.bc-detect-secrets
-- python312Packages.bc-detect-secrets.dist
+Ah, also, this has long been a lie because of `... or pkg` which returns an attrset

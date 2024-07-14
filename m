@@ -1,36 +1,27 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "ilovethensa" <ilovethensa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustPlatform.buildRustPackage: provide debug symbols on darwin
+Subject: [PATCH 0/1] mindustry-server: added module
 Date: Sun, 14 Jul 2024 15:22:26 +0000
-Message-ID: <327136@nixpkgs.nixlore.dev>
+Message-ID: <327137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327136
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327137
+X-GitHub-Login: ilovethensa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently we cannot debug rust binaries on darwin (via lldb).
-
-The debug symbols seem to be provided by default in a number of files
-in `target/debug/deps/*.rcgu.o`. As far as I can tell these have
-hardcoded paths referring to the ephemeral build directory. However,
-`split-debuginfo=packed` conveniently produces a `.dSYM` file that can
-be copied to `$out/bin/` and immediately provide debugging information.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/262131
-
 ## Description of changes
+Added a module for the mindustry-server package
 
 ## Things done
 
 - Built on platform(s)
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = relaxed`
   - [ ] `sandbox = true`
 - [ ] Tested, as applicable:
   - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
@@ -43,7 +34,7 @@ Fixes https://github.com/NixOS/nixpkgs/issues/262131
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
@@ -53,5 +44,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/327136
-base-commit: a3836576dd7d7e606f393434d39661ff096859f9
+GitHub: https://github.com/NixOS/nixpkgs/pull/327137
+base-commit: d3f2fd5e96bce4bed2201599becbce94e4eb29c9

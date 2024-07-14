@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openscap: init at 1.3.10
-Date: Sun, 14 Jul 2024 16:36:10 +0000
-Message-ID: <326745.rc1677166972@nixpkgs.nixlore.dev>
-In-Reply-To: <326745.patch.d5d24af2e06e@nixpkgs.nixlore.dev>
-References: <326745@nixpkgs.nixlore.dev> <326745.patch.d5d24af2e06e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] ldtk: fix desktop icon not appearing
+Date: Sun, 14 Jul 2024 16:36:41 +0000
+Message-ID: <326576.r2176684502@nixpkgs.nixlore.dev>
+In-Reply-To: <326576@nixpkgs.nixlore.dev>
+References: <326576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326745#discussion_r1677166972
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326576#pullrequestreview-2176684502
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openscap/package.nix b/pkgs/by-name/op/openscap/package.nix
-> @@ -0,0 +1,155 @@
-> [...]
-> +
-> +  buildPhase = ''
-> +    make
-> +    make docs
-> +  '';
-> +
-> +  installPhase = ''
-> +    make install PREFIX=$out
+Approved.
 
-Aren't makeFlags working here?
+Reviewed-by: felschr <felschr@users.noreply.github.com>

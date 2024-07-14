@@ -1,40 +1,25 @@
-From: "Pyrox" <pyrox@pyrox.dev>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: support pyaprilaire component
-Date: Sun, 14 Jul 2024 18:41:18 +0000
-Message-ID: <327176.patch.3f8d5446a12a@nixpkgs.nixlore.dev>
-In-Reply-To: <327176@nixpkgs.nixlore.dev>
-References: <327176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] k3s: document onboarding maintainer
+Date: Sun, 14 Jul 2024 18:48:47 +0000
+Message-ID: <327177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327176/commits/3f8d5446a12a49dd3c836adec001134101900c83
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327177
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+k3s: document onboarding maintainer
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 0b0ab903e34e..c8cdeeaaa561 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -209,7 +209,8 @@
-       apprise
-     ];
-     "aprilaire" = ps: with ps; [
--    ]; # missing inputs: pyaprilaire
-+      pyaprilaire
-+    ];
-     "aprs" = ps: with ps; [
-       aprslib
-       geopy
-@@ -5266,6 +5267,7 @@
-     "apple_tv"
-     "application_credentials"
-     "apprise"
-+    "aprilaire"
-     "aprs"
-     "aranet"
-     "arcam_fmj"
+I'm initiating this because we've just had new maintainers, and I don't think I've on-boarded them as well as we could. Likely there are things not said, and I just couldn't remember it. If we start documenting it, eventually the process will be more smooth.
+
+As always, feel free to contribute to the process with your experience.
+
+Thanks everyone!
+
+CC @NixOS/k3s
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327177
+base-commit: 6b8b905467545585effe9683877bdb0818b45c54

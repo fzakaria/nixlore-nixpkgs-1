@@ -1,38 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] python311Packages.oslo-db: 15.1.0 -> 16.0.0
-Date: Sun, 14 Jul 2024 20:48:32 +0000
-Message-ID: <327204.patch.441d7712007f@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] python312Packages.s3fs: 2024.6.0 -> 2024.6.1
+Date: Sun, 14 Jul 2024 20:48:33 +0000
+Message-ID: <327204.patch.48c1f61f2ccc@nixpkgs.nixlore.dev>
 In-Reply-To: <327204@nixpkgs.nixlore.dev>
 References: <327204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327204/commits/441d7712007fdd0c933d9d8fb67f14b77834796a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327204/commits/48c1f61f2ccc159bb7b0ba442d7d950d06da3e90
 X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/oslo-db/default.nix | 4 ++--
+ pkgs/development/python-modules/s3fs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/oslo-db/default.nix b/pkgs/development/python-modules/oslo-db/default.nix
-index 6b2c64de5d0c..ad4e2a99b195 100644
---- a/pkgs/development/python-modules/oslo-db/default.nix
-+++ b/pkgs/development/python-modules/oslo-db/default.nix
-@@ -21,13 +21,13 @@
+diff --git a/pkgs/development/python-modules/s3fs/default.nix b/pkgs/development/python-modules/s3fs/default.nix
+index 426e65615bb0..bd53e3b3ef2b 100644
+--- a/pkgs/development/python-modules/s3fs/default.nix
++++ b/pkgs/development/python-modules/s3fs/default.nix
+@@ -11,14 +11,14 @@
  
  buildPythonPackage rec {
-   pname = "oslo-db";
--  version = "15.1.0";
-+  version = "16.0.0";
-   pyproject = true;
+   pname = "s3fs";
+-  version = "2024.6.0";
++  version = "2024.6.1";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
-     pname = "oslo.db";
-     inherit version;
--    hash = "sha256-FqvjqOYf52zaLwPZx9xZEITRnvYU8xiHvylp7fsg6E4=";
-+    hash = "sha256-8bNUjR8eEfLYEZfBwXix0lO2A474iDYdMQp2Aa7BfoE=";
+     inherit pname version;
+-    hash = "sha256-pZAg7e3GHpZm8eRzzkqih2Tl97PJdBS+sVzZvlIqh7Y=";
++    hash = "sha256-bCEG1sNPv7uI49IMbzVyiW1e49NRKJZpYwHCGjxUG+o=";
    };
  
-   nativeBuildInputs = [
+   postPatch = ''

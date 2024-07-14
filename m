@@ -1,15 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] python313FreeThreading: init
-Date: Sun, 14 Jul 2024 10:50:36 +0000
-Message-ID: <327072.merged.1720954236@nixpkgs.nixlore.dev>
-In-Reply-To: <327072@nixpkgs.nixlore.dev>
-References: <327072@nixpkgs.nixlore.dev>
+Subject: Build failure: mailmanPackages.hyperkitty
+Date: Sun, 14 Jul 2024 10:51:07 +0000
+Message-ID: <327076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327072
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327076
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 53e81e790209e41f0c1efa9ff26ff2fd7ab35e27.
+`pkgs.mailmanPackages.hyperkitty` fails its test suite in `nixos-unstable`, which means that I cannot update any machine that's running mailman.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/327076

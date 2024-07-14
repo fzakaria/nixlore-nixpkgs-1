@@ -1,19 +1,18 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: provide debug symbols on darwin
-Date: Sun, 14 Jul 2024 15:24:48 +0000
-Message-ID: <327136.c2227385962@nixpkgs.nixlore.dev>
-In-Reply-To: <327136@nixpkgs.nixlore.dev>
-References: <327136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.jupysql: 0.10.11 -> 0.10.12
+Date: Sun, 14 Jul 2024 15:25:01 +0000
+Message-ID: <327089.c2227386015@nixpkgs.nixlore.dev>
+In-Reply-To: <327089@nixpkgs.nixlore.dev>
+References: <327089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327136#issuecomment-2227385962
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327089#issuecomment-2227386015
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lots of (meandering) context in https://github.com/NixOS/nixpkgs/issues/262131
+Builds for me for Python 3.11 on x86_64-linux.
+Let's try with ofborg there too.
 
-Also relevant: https://github.com/NixOS/nixpkgs/issues/282900
-
-Would appreciate input from @nixos/rust @NixOS/darwin-maintainers , I'm sure there are many ways to cut this cake.
+@ofborg build python311Packages.jupysql

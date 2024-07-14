@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313FreeThreading: init
-Date: Sun, 14 Jul 2024 10:36:38 +0000
-Message-ID: <326919.c2227297340@nixpkgs.nixlore.dev>
-In-Reply-To: <326919@nixpkgs.nixlore.dev>
-References: <326919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] quodlibet: clean up, alternative fix for Python 3.12
+Date: Sun, 14 Jul 2024 10:42:02 +0000
+Message-ID: <326924.c2227298649@nixpkgs.nixlore.dev>
+In-Reply-To: <326924@nixpkgs.nixlore.dev>
+References: <326924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326919#issuecomment-2227297340
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326924#issuecomment-2227298649
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #327072
+Ok, then I think this is a better fix than the Python 3.11 pin?

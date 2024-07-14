@@ -1,15 +1,17 @@
-From: "HurricanePootis" <HurricanePootis@users.noreply.github.com>
+From: "megheaiulian" <megheaiulian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vpkedit: init at 4.2.2
-Date: Sun, 14 Jul 2024 03:51:02 +0000
-Message-ID: <326999.c2227185346@nixpkgs.nixlore.dev>
-In-Reply-To: <326999@nixpkgs.nixlore.dev>
-References: <326999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxd-ui: 0.10 -> 0.11
+Date: Sun, 14 Jul 2024 03:58:41 +0000
+Message-ID: <326955.r2176573953@nixpkgs.nixlore.dev>
+In-Reply-To: <326955@nixpkgs.nixlore.dev>
+References: <326955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326999#issuecomment-2227185346
-X-GitHub-Login: HurricanePootis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326955#pullrequestreview-2176573953
+X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @getchoo for teaching me how to fix my mistakes
+Approved.
+
+Reviewed-by: megheaiulian <megheaiulian@users.noreply.github.com>

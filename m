@@ -1,26 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cot: mark as broken on Python 3.12 or superior
-Date: Sun, 14 Jul 2024 16:21:46 +0000
-Message-ID: <326930.rc1677164863@nixpkgs.nixlore.dev>
-In-Reply-To: <326930.rc1677126273@nixpkgs.nixlore.dev>
-References: <326930@nixpkgs.nixlore.dev> <326930.rc1677126273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pysolfc: 2.21.0 -> 3.0.0
+Date: Sun, 14 Jul 2024 16:23:39 +0000
+Message-ID: <326917.rc1677165108@nixpkgs.nixlore.dev>
+In-Reply-To: <326917.patch.6443d5e31f07@nixpkgs.nixlore.dev>
+References: <326917@nixpkgs.nixlore.dev> <326917.patch.6443d5e31f07@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326930#discussion_r1677164863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326917#discussion_r1677165108
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cot/default.nix b/pkgs/development/python-modules/cot/default.nix
-> @@ -85,5 +85,6 @@ buildPythonPackage rec {
->      homepage = "https://github.com/glennmatthews/cot";
->      license = licenses.mit;
->      maintainers = with maintainers; [ evanjs ];
-> +    broken = !pythonOlder "3.12"; # Does not build
-
-it is used here https://github.com/NixOS/nixpkgs/blob/b361c1b6a2edfe68a31aae39243a451a68f71716/nixos/modules/virtualisation/virtualbox-image.nix#L114
+> diff --git a/pkgs/by-name/py/pysolfc/sources.nix b/pkgs/by-name/py/pysolfc/sources.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    self;
+> +
+> +  music = let
+> +    self = {
+> +      pname = "pysol-music";
+> +      version = "4.50";
+> +      src = fetchzip {
+> +        url = "mirror://sourceforge/pysolfc/pysol-music-4.50.tar.xz";
 
 ```suggestion
-    broken = pythonAtLeast "3.12"; # not compatible because uses removed python packages and functions
+        url = "mirror://sourceforge/pysolfc/pysol-music-${version}.tar.xz";
 ```

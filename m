@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "headblockhead" <headblockhead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pkgs/stdenv/generic/setup.sh: fix unbound variables and pass ShellCheck checks
-Date: Sun, 14 Jul 2024 16:17:55 +0000
-Message-ID: <298831.merged.1720973875@nixpkgs.nixlore.dev>
-In-Reply-To: <298831@nixpkgs.nixlore.dev>
-References: <298831@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: super-slicer
+Date: Sun, 14 Jul 2024 16:34:46 +0000
+Message-ID: <298723.c2227406977@nixpkgs.nixlore.dev>
+In-Reply-To: <298723@nixpkgs.nixlore.dev>
+References: <298723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298831
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298723#issuecomment-2227406977
+X-GitHub-Login: headblockhead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c65cf1b9c5a2bf258135fcccc302a6cc100fb32c.
+> #298652
+
+This pull request does not fix this issue? See: https://github.com/NixOS/nixpkgs/runs/23030695108

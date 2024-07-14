@@ -1,49 +1,87 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teamspeak5_client: add mesa dependency
-Date: Sun, 14 Jul 2024 19:18:04 +0000
-Message-ID: <327186@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.aioaquacell: init at 0.2.0
+Date: Sun, 14 Jul 2024 19:18:05 +0000
+Message-ID: <327185.patch.e649bb884f95@nixpkgs.nixlore.dev>
+In-Reply-To: <327185@nixpkgs.nixlore.dev>
+References: <327185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327186
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327185/commits/e649bb884f959997003597087b9a058cc3453297
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It doesn't require mesa.drivers, but it does require libgbm
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/aioaquacell/default.nix    | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aioaquacell/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327186
-base-commit: 6b8b905467545585effe9683877bdb0818b45c54
+diff --git a/pkgs/development/python-modules/aioaquacell/default.nix b/pkgs/development/python-modules/aioaquacell/default.nix
+new file mode 100644
+index 000000000000..542dbee66733
+--- /dev/null
++++ b/pkgs/development/python-modules/aioaquacell/default.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++  aiobotocore,
++  aiohttp,
++  attr,
++  aws-request-signer,
++  botocore,
++  requests-aws4auth,
++  pycognito,
++}:
++
++buildPythonPackage rec {
++  pname = "aioaquacell";
++  version = "0.2.0";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-n2kPD1t5d/nf43rB0q1hNNYdHeaBiadsFWTmu1bYN1A=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    aiohttp
++    aiobotocore
++    attr
++    aws-request-signer
++    botocore
++    requests-aws4auth
++    pycognito
++  ];
++
++  pythonImportsCheck = [ "aioaquacell" ];
++
++  doCheck = false;
++
++  meta = {
++    changelog = "https://github.com/Jordi1990/aioaquacell/releases/tag/v${version}";
++    description = "Asynchronous library to retrieve details of your Aquacell water softener device.";
++    homepage = "https://github.com/Jordi1990/aioaquacell";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ pyrox0 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7b4ab784a1d1..e12bfbe7a909 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -157,6 +157,8 @@ self: super: with self; {
+ 
+   aioapns = callPackage ../development/python-modules/aioapns { };
+ 
++  aioaquacell = callPackage ../development/python-modules/aioaquacell { };
++
+   aiocron = callPackage ../development/python-modules/aiocron { };
+ 
+   ailment = callPackage ../development/python-modules/ailment { };

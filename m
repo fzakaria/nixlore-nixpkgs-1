@@ -1,42 +1,29 @@
-From: "ruby0b" <ruby0b@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.dukpy: init at 0.4.0
-Date: Sun, 14 Jul 2024 14:32:22 +0000
-Message-ID: <326984.rc1677147136@nixpkgs.nixlore.dev>
-In-Reply-To: <326984.rc1676999979@nixpkgs.nixlore.dev>
-References: <326984@nixpkgs.nixlore.dev> <326984.rc1676999979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pkgsCross.mingwW64.libimobiledevice: fix build
+Date: Sun, 14 Jul 2024 14:34:31 +0000
+Message-ID: <326880.rc1677147545@nixpkgs.nixlore.dev>
+In-Reply-To: <326880.rc1676905362@nixpkgs.nixlore.dev>
+References: <326880@nixpkgs.nixlore.dev> <326880.rc1676905362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326984#discussion_r1677147136
-X-GitHub-Login: ruby0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326880#discussion_r1677147545
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dukpy/default.nix b/pkgs/development/python-modules/dukpy/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [ setuptools ];
-> +
-> +  propagatedBuildInputs = [ mutf8 ];
-> +
-> +  pythonImportsCheck = [ "dukpy" ];
-> +
+> diff --git a/pkgs/development/libraries/libgcrypt/default.nix b/pkgs/development/libraries/libgcrypt/default.nix
+> @@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
+>    # aarch64
+>    configurePlatforms = [ "host" "build" ];
+>  
+> -  postConfigure = ''
+> +  postConfigure = lib.optionalString (!stdenv.hostPlatform.isMinGW) ''
 
-I'm getting an ImportError that I don't understand:
-```py
-python3.12-dukpy> ____________________ ERROR collecting tests/test_evaljs.py _____________________
-python3.12-dukpy> ImportError while importing test module '/build/source/tests/test_evaljs.py'.
-python3.12-dukpy> Hint: make sure your test modules/packages have valid Python names.
-python3.12-dukpy> Traceback:
-python3.12-dukpy> /nix/store/z7xxy35k7620hs6fn6la5fg2lgklv72l-python3-3.12.4/lib/python3.12/importlib/__init__.py:90: in import_module
-python3.12-dukpy>     return _bootstrap._gcd_import(name[level:], package, level)
-python3.12-dukpy> tests/test_evaljs.py:7: in <module>
-python3.12-dukpy>     import dukpy
-python3.12-dukpy> dukpy/__init__.py:1: in <module>
-python3.12-dukpy>     from .evaljs import evaljs, JSInterpreter
-python3.12-dukpy> dukpy/evaljs.py:11: in <module>
-python3.12-dukpy>     from . import _dukpy
-python3.12-dukpy> E   ImportError: cannot import name '_dukpy' from partially initialized module 'dukpy' (most likely due to a circular import) (/build/source/dukpy/__init__.py)
-```
+> I tried that below, though I don't believe it has an effect, since even invalid flags don't throw an error?
+
+Tried the NIX_LDFLAGS as well?
+
+> I believe the check is correct.
+
+Oh, I just remember that there's some cases where host platform will not equal to your target and that could cause issues. Is there any specific reason as to why the LDFLAGS needs to apply when the host is targeted for mingw or can target work as well?

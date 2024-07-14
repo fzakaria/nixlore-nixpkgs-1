@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] n98-magerun: 2.3.0 -> 1.97.14
-Date: Sun, 14 Jul 2024 17:37:16 +0000
-Message-ID: <327161.patch.447cecacdc53@nixpkgs.nixlore.dev>
-In-Reply-To: <327161@nixpkgs.nixlore.dev>
-References: <327161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] linux_xanmod, linux_xanmod_latest: 2024-07-11
+Date: Sun, 14 Jul 2024 17:37:29 +0000
+Message-ID: <327126.c2227423722@nixpkgs.nixlore.dev>
+In-Reply-To: <327126@nixpkgs.nixlore.dev>
+References: <327126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327161/commits/447cecacdc534281aa7042a21f25dc902f18c42a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327126#issuecomment-2227423722
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/n98-magerun/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/misc/n98-magerun/default.nix b/pkgs/development/tools/misc/n98-magerun/default.nix
-index c52fd68473b1..6aa101f9f83e 100644
---- a/pkgs/development/tools/misc/n98-magerun/default.nix
-+++ b/pkgs/development/tools/misc/n98-magerun/default.nix
-@@ -5,16 +5,16 @@
- 
- php81.buildComposerProject (finalAttrs: {
-   pname = "n98-magerun";
--  version = "2.3.0";
-+  version = "1.97.14";
- 
-   src = fetchFromGitHub {
-     owner = "netz98";
-     repo = "n98-magerun";
-     rev = finalAttrs.version;
--    hash = "sha256-/RffdYgl2cs8mlq4vHtzUZ6j0viV8Ot/cB/cB1dstFM=";
-+    hash = "sha256-Rs+TPHGaD8QAES1vOsQNlvflT8ng5lagQ+KmubtOgvA=";
-   };
- 
--  vendorHash = "sha256-n608AY6AQdVuN3hfVQk02vJQ6hl/0+4LVBOsBL5o3+8=";
-+  vendorHash = "sha256-lTpHWaox/5XIeWkNrYwG+V+KRPeEkQVbl+TLoi2ECNI=";
- 
-   meta = {
-     changelog = "https://magerun.net/category/magerun/";
+@JohnRTitor I usually like to wait for CI to have built and tested these.

@@ -1,82 +1,56 @@
-From: "Minijackson" <minijackson@riseup.net>
+From: "stehessel" <stehessel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ganv: unstable-2019-12-30 -> 1.8.2
-Date: Sun, 14 Jul 2024 14:45:58 +0000
-Message-ID: <327129.patch.b7adbafe6031@nixpkgs.nixlore.dev>
-In-Reply-To: <327129@nixpkgs.nixlore.dev>
-References: <327129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rhoas: fix shell completion install
+Date: Sun, 14 Jul 2024 14:47:41 +0000
+Message-ID: <327130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327129/commits/b7adbafe603166c825c450fd5ee4ffec67796240
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327130
+X-GitHub-Login: stehessel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upstream changed their build system to meson,
-which fixes the waf build issue with Python3.12
----
- pkgs/development/libraries/ganv/default.nix | 41 +++++++++++++++++----
- 1 file changed, 34 insertions(+), 7 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/ganv/default.nix b/pkgs/development/libraries/ganv/default.nix
-index 1e4b8436e822..a75d2a856430 100644
---- a/pkgs/development/libraries/ganv/default.nix
-+++ b/pkgs/development/libraries/ganv/default.nix
-@@ -1,18 +1,45 @@
--{ lib, stdenv, fetchgit, graphviz, gtk2, gtkmm2, pkg-config, python3, wafHook }:
-+{
-+  lib,
-+  stdenv,
-+  fetchgit,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  gobject-introspection,
-+  graphviz,
-+  gtk2,
-+  gtkmm2,
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "ganv";
--  version = "unstable-2019-12-30";
-+  version = "1.8.2";
- 
-   src = fetchgit {
-     url = "https://gitlab.com/drobilla/${pname}.git";
-     fetchSubmodules = true;
--    rev = "90bd022f8909f92cc5290fdcfc76c626749e1186";
--    sha256 = "01znnalirbqxpz62fbw2c14c8xn117jc92xv6dhb3hln92k9x37f";
-+    rev = "v${version}";
-+    hash = "sha256-u9U8uMgDAhvriq4xrzqcwDxtaTBhEROB4yyrI5G1PDg=";
-   };
- 
--  nativeBuildInputs = [ pkg-config wafHook python3 gtk2 ];
--  buildInputs = [ graphviz gtkmm2 ];
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    gobject-introspection
-+  ];
-+
-+  buildInputs = [
-+    graphviz
-+    gtk2
-+    gtkmm2
-+  ];
-+
-+  mesonFlags = [
-+    # Can't figure out how to make meson find 'libintl'
-+    # for native language support
-+    (lib.mesonEnable "nls" false)
-+  ];
- 
-   strictDeps = true;
- 
-@@ -24,4 +51,4 @@ stdenv.mkDerivation rec {
-     maintainers = [ maintainers.goibhniu ];
-     platforms = platforms.linux;
-   };
--  }
-+}
+`rhoas` attempts to write a config file upon start, which needs to be in a writable location during installation. Without this fix, the installation fails with
+```
+> Running phase: installPhase
+> evaling implicit 'postInstall' string hook
+> Error when initializing configuration: "mkdir /homeless-shelter: read-only file system"
+> Error when initializing configuration: "mkdir /homeless-shelter: read-only file system"
+> Error when initializing configuration: "mkdir /homeless-shelter: read-only file system"
+> installShellCompletion: error: installed shell completion file `/nix/store/6gbx76amamanp8ycvrd4pm2b9hz89ldz-rhoas-0.53.0/share/bash-completion/completions/rhoas.bash' does not exist or has zero size
+```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327130
+base-commit: cf91f77bffd7e0f4acb1bdee6eac4a1848a7816d

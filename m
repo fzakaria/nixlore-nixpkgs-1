@@ -1,524 +1,554 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/21] xapp: Move from cinnamon scope to top-level
-Date: Sun, 14 Jul 2024 16:09:54 +0000
-Message-ID: <327144.patch.508637b0e317@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/21] xed-editor, xplayer: Move to by-name
+Date: Sun, 14 Jul 2024 16:09:55 +0000
+Message-ID: <327144.patch.888e32bea19e@nixpkgs.nixlore.dev>
 In-Reply-To: <327144@nixpkgs.nixlore.dev>
 References: <327144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327144/commits/508637b0e31764d720e1deca193ce30578257751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327144/commits/888e32bea19e2b81dec2731037e7778f95076513
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* The timeshift changes are used to make by-name check happy.
-* More by-name changes in the next commit.
+The previous commit requires this commit to make by-name check happy.
 ---
- .../x11/desktop-managers/cinnamon.nix         |  2 +-
- .../lightdm-slick-greeter/default.nix         |  4 +-
- pkgs/applications/misc/sticky/default.nix     |  4 +-
- pkgs/applications/video/hypnotix/default.nix  |  4 +-
- pkgs/by-name/pi/pix/package.nix               |  4 +-
- pkgs/by-name/wa/warpinator/package.nix        |  4 +-
- pkgs/by-name/xa/xapp/package.nix              | 94 +++++++++++++++++++
- pkgs/by-name/xr/xreader/package.nix           |  4 +-
- pkgs/by-name/xv/xviewer/package.nix           |  5 +-
- pkgs/desktops/cinnamon/default.nix            |  4 +-
- pkgs/desktops/cinnamon/xapp/default.nix       | 94 -------------------
- pkgs/tools/bluetooth/blueberry/default.nix    |  4 +-
- pkgs/top-level/all-packages.nix               | 20 ++--
- pkgs/top-level/python-packages.nix            |  3 +-
- 14 files changed, 126 insertions(+), 124 deletions(-)
- create mode 100644 pkgs/by-name/xa/xapp/package.nix
- delete mode 100644 pkgs/desktops/cinnamon/xapp/default.nix
+ .../xed-editor/correct-gir-lib-path.patch     | 13 ---
+ .../editors/xed-editor/default.nix            | 70 -------------
+ pkgs/applications/video/xplayer/default.nix   | 97 -------------------
+ pkgs/applications/video/xplayer/plparser.nix  | 44 ---------
+ .../li/libxplayer-plparser/package.nix        | 44 +++++++++
+ .../xe/xed-editor/correct-gir-lib-path.patch  | 13 +++
+ pkgs/by-name/xe/xed-editor/package.nix        | 70 +++++++++++++
+ pkgs/by-name/xp/xplayer/package.nix           | 94 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  8 --
+ 9 files changed, 221 insertions(+), 232 deletions(-)
+ delete mode 100644 pkgs/applications/editors/xed-editor/correct-gir-lib-path.patch
+ delete mode 100644 pkgs/applications/editors/xed-editor/default.nix
+ delete mode 100644 pkgs/applications/video/xplayer/default.nix
+ delete mode 100644 pkgs/applications/video/xplayer/plparser.nix
+ create mode 100644 pkgs/by-name/li/libxplayer-plparser/package.nix
+ create mode 100644 pkgs/by-name/xe/xed-editor/correct-gir-lib-path.patch
+ create mode 100644 pkgs/by-name/xe/xed-editor/package.nix
+ create mode 100644 pkgs/by-name/xp/xplayer/package.nix
 
-diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-index ae9d096721a1..62922ec8cd03 100644
---- a/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-+++ b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-@@ -105,7 +105,7 @@ in
-         cinnamon-common
-         cinnamon-screensaver
-         nemo-with-extensions
--        xapp
-+        pkgs.xapp
-       ];
-       services.cinnamon.apps.enable = mkDefault true;
-       services.gnome.evolution-data-server.enable = true;
-diff --git a/pkgs/applications/display-managers/lightdm-slick-greeter/default.nix b/pkgs/applications/display-managers/lightdm-slick-greeter/default.nix
-index d7054e6f4080..3718686494fe 100644
---- a/pkgs/applications/display-managers/lightdm-slick-greeter/default.nix
-+++ b/pkgs/applications/display-managers/lightdm-slick-greeter/default.nix
-@@ -7,7 +7,7 @@
- , python3
- , vala
- , wrapGAppsHook3
--, cinnamon
-+, xapp
- , lightdm
- , gtk3
- , pixman
-@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
--    cinnamon.xapp
-+    xapp
-     lightdm
-     gtk3
-     pixman
-diff --git a/pkgs/applications/misc/sticky/default.nix b/pkgs/applications/misc/sticky/default.nix
-index ce97e13b3f65..62b3b40f03b0 100644
---- a/pkgs/applications/misc/sticky/default.nix
-+++ b/pkgs/applications/misc/sticky/default.nix
-@@ -6,7 +6,7 @@
- , ninja
- , python3
- , wrapGAppsHook3
--, cinnamon
-+, xapp
- , glib
- , gspell
- , gtk3
-@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
--    cinnamon.xapp
-+    xapp
-     glib
-     gspell
-     gtk3
-diff --git a/pkgs/applications/video/hypnotix/default.nix b/pkgs/applications/video/hypnotix/default.nix
-index f9c5c2557f5c..4cf2af804fef 100644
---- a/pkgs/applications/video/hypnotix/default.nix
-+++ b/pkgs/applications/video/hypnotix/default.nix
-@@ -2,7 +2,7 @@
- , stdenv
- , fetchFromGitHub
- , substituteAll
--, cinnamon
-+, xapp
- , circle-flags
- , gettext
- , gobject-introspection
-@@ -51,7 +51,7 @@ stdenv.mkDerivation rec {
-   dontWrapGApps = true;
- 
-   buildInputs = [
--    cinnamon.xapp
-+    xapp
-     python3 # for patchShebangs
-   ];
- 
-diff --git a/pkgs/by-name/pi/pix/package.nix b/pkgs/by-name/pi/pix/package.nix
-index 3060544e8471..ca16fe960dca 100644
---- a/pkgs/by-name/pi/pix/package.nix
-+++ b/pkgs/by-name/pi/pix/package.nix
-@@ -28,7 +28,7 @@
- , python3
- , desktop-file-utils
- , itstool
--, cinnamon
-+, xapp
- }:
- 
- stdenv.mkDerivation rec {
-@@ -76,7 +76,7 @@ stdenv.mkDerivation rec {
-     libtiff
-     libwebp
-     libX11
--    cinnamon.xapp
-+    xapp
-   ];
- 
-   postPatch = ''
-diff --git a/pkgs/by-name/wa/warpinator/package.nix b/pkgs/by-name/wa/warpinator/package.nix
-index 848db3aca897..0544858d66b7 100644
---- a/pkgs/by-name/wa/warpinator/package.nix
-+++ b/pkgs/by-name/wa/warpinator/package.nix
-@@ -7,7 +7,7 @@
- , python3
- , gtk3
- , gdk-pixbuf
--, cinnamon
-+, xapp
- , wrapGAppsHook3
- , gettext
- , polkit
-@@ -59,7 +59,7 @@ stdenv.mkDerivation rec {
-     gtk3
-     gdk-pixbuf
-     pythonEnv
--    cinnamon.xapp
-+    xapp
-   ];
- 
-   mesonFlags = [
-diff --git a/pkgs/by-name/xa/xapp/package.nix b/pkgs/by-name/xa/xapp/package.nix
-new file mode 100644
-index 000000000000..d6f4536eef8b
---- /dev/null
-+++ b/pkgs/by-name/xa/xapp/package.nix
-@@ -0,0 +1,94 @@
-+{ fetchFromGitHub
-+, glib
-+, gobject-introspection
-+, gtk3
-+, libgnomekbd
-+, gdk-pixbuf
-+, cairo
-+, xorg
-+, meson
-+, ninja
-+, pkg-config
-+, python3
-+, lib
-+, stdenv
-+, vala
-+, wrapGAppsHook3
-+, inxi
-+, mate
-+, dbus
-+, libdbusmenu-gtk3
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "xapp";
-+  version = "2.8.4";
-+
-+  outputs = [ "out" "dev" ];
-+
-+  src = fetchFromGitHub {
-+    owner = "linuxmint";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-Q82UI2GEv2g01pcrvn8JBOf9FgjbG0c1qfSINx0CouQ=";
-+  };
-+
-+  # Recommended by upstream, which enables the build of xapp-debug.
-+  # https://github.com/linuxmint/xapp/issues/169#issuecomment-1574962071
-+  mesonBuildType = "debugoptimized";
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    python3
-+    vala
-+    wrapGAppsHook3
-+    gobject-introspection
-+  ];
-+
-+  buildInputs = [
-+    (python3.withPackages (ps: with ps; [
-+      pygobject3
-+      setproctitle # mate applet
-+    ]))
-+    libgnomekbd
-+    gdk-pixbuf
-+    xorg.libxkbfile
-+    python3.pkgs.pygobject3 # for .pc file
-+    mate.mate-panel # for gobject-introspection
-+    dbus
-+    libdbusmenu-gtk3
-+  ];
-+
-+  # Requires in xapp.pc
-+  propagatedBuildInputs = [
-+    gtk3
-+    cairo
-+    glib
-+  ];
-+
-+  mesonFlags = [
-+    "-Dpy-overrides-dir=${placeholder "out"}/${python3.sitePackages}/gi/overrides"
-+  ];
-+
-+  postPatch = ''
-+    chmod +x schemas/meson_install_schemas.py # patchShebangs requires executable file
-+    patchShebangs schemas/meson_install_schemas.py
-+
-+    # Patch pastebin & inxi location
-+    sed "s|/usr/bin/pastebin|$out/bin/pastebin|" -i scripts/upload-system-info
-+    sed "s|'inxi'|'${inxi}/bin/inxi'|" -i scripts/upload-system-info
-+  '';
-+
-+  # Fix gtk3 module target dir. Proper upstream solution should be using define_variable.
-+  PKG_CONFIG_GTK__3_0_LIBDIR = "${placeholder "out"}/lib";
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/linuxmint/xapp";
-+    description = "Cross-desktop libraries and common resources";
-+    license = licenses.lgpl3;
-+    platforms = platforms.linux;
-+    maintainers = teams.cinnamon.members;
-+  };
-+}
-diff --git a/pkgs/by-name/xr/xreader/package.nix b/pkgs/by-name/xr/xreader/package.nix
-index b7b966a3b069..94386d42815f 100644
---- a/pkgs/by-name/xr/xreader/package.nix
-+++ b/pkgs/by-name/xr/xreader/package.nix
-@@ -9,7 +9,7 @@
- , wrapGAppsHook3
- , libarchive
- , libxml2
--, cinnamon
-+, xapp
- , meson
- , pkg-config
- , cairo
-@@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     glib
-     gtk3
--    cinnamon.xapp
-+    xapp
-     cairo
-     libarchive
-     libxml2
-diff --git a/pkgs/by-name/xv/xviewer/package.nix b/pkgs/by-name/xv/xviewer/package.nix
-index 5185934eb5eb..a00ef0bf6efe 100644
---- a/pkgs/by-name/xv/xviewer/package.nix
-+++ b/pkgs/by-name/xv/xviewer/package.nix
-@@ -22,6 +22,7 @@
- , wrapGAppsHook3
- , cinnamon
- , yelp-tools
-+, xapp
- }:
- 
- stdenv.mkDerivation rec {
-@@ -49,6 +50,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
-+    cinnamon.cinnamon-desktop
-     exempi
-     gdk-pixbuf
-     glib
-@@ -59,8 +61,7 @@ stdenv.mkDerivation rec {
-     libpeas
-     librsvg
-     libxml2
--    cinnamon.cinnamon-desktop
--    cinnamon.xapp
-+    xapp
-   ];
- 
-   meta = with lib; {
-diff --git a/pkgs/desktops/cinnamon/default.nix b/pkgs/desktops/cinnamon/default.nix
-index c5b52392da90..4fded020ef99 100644
---- a/pkgs/desktops/cinnamon/default.nix
-+++ b/pkgs/desktops/cinnamon/default.nix
-@@ -27,7 +27,6 @@ lib.makeScope pkgs.newScope (self: with self; {
-   nemo-python = callPackage ./nemo-extensions/nemo-python { };
-   nemo-with-extensions = callPackage ./nemo/wrapper.nix { };
-   muffin = callPackage ./muffin { };
--  xapp = callPackage ./xapp { };
- }) // lib.optionalAttrs config.allowAliases {
-   # Aliases need to be outside the scope or they will shadow the attributes from parent scope.
-   bulky = lib.warn "cinnamon.bulky was moved to top-level. Please use pkgs.bulky directly." pkgs.bulky; # Added on 2024-07-14
-@@ -43,7 +42,8 @@ lib.makeScope pkgs.newScope (self: with self; {
-   mint-y-icons = lib.warn "cinnamon.mint-y-icons was moved to top-level. Please use pkgs.mint-y-icons directly." pkgs.mint-y-icons; # Added on 2024-07-14
-   pix = lib.warn "cinnamon.pix was moved to top-level. Please use pkgs.pix directly." pkgs.pix; # Added on 2024-07-14
-   warpinator = lib.warn "cinnamon.warpinator was moved to top-level. Please use pkgs.warpinator directly." pkgs.warpinator; # Added on 2024-07-14
--  xapps = pkgs.cinnamon.xapp; # added 2022-07-27
-+  xapp = lib.warn "cinnamon.xapp was moved to top-level. Please use pkgs.xapp directly." pkgs.xapp; # Added on 2024-07-14
-+  xapps = lib.warn "cinnamon.xapps was moved to top-level and renamed to pkgs.xapp." pkgs.xapp; # Added 2022-07-27
-   xreader = lib.warn "cinnamon.xreader was moved to top-level. Please use pkgs.xreader directly." pkgs.xreader; # Added on 2024-07-14
-   xviewer = lib.warn "cinnamon.xviewer was moved to top-level. Please use pkgs.xviewer directly." pkgs.xviewer; # Added on 2024-07-14
- }
-diff --git a/pkgs/desktops/cinnamon/xapp/default.nix b/pkgs/desktops/cinnamon/xapp/default.nix
+diff --git a/pkgs/applications/editors/xed-editor/correct-gir-lib-path.patch b/pkgs/applications/editors/xed-editor/correct-gir-lib-path.patch
 deleted file mode 100644
-index d6f4536eef8b..000000000000
---- a/pkgs/desktops/cinnamon/xapp/default.nix
+index fa530e9a12af..000000000000
+--- a/pkgs/applications/editors/xed-editor/correct-gir-lib-path.patch
 +++ /dev/null
-@@ -1,94 +0,0 @@
--{ fetchFromGitHub
+@@ -1,13 +0,0 @@
+-diff --git a/xed/meson.build b/xed/meson.build
+-index 7525bad..ae0814e 100644
+---- a/xed/meson.build
+-+++ b/xed/meson.build
+-@@ -143,7 +143,7 @@ libxed = library(
+-     dependencies: xed_deps,
+-     include_directories: include_dirs,
+-     install: true,
+--    install_dir: join_paths(libdir, 'xed')
+-+    install_dir: join_paths(prefix, libdir, 'xed')
+- )
+- 
+- install_headers(
+diff --git a/pkgs/applications/editors/xed-editor/default.nix b/pkgs/applications/editors/xed-editor/default.nix
+deleted file mode 100644
+index 4078721a085f..000000000000
+--- a/pkgs/applications/editors/xed-editor/default.nix
++++ /dev/null
+@@ -1,70 +0,0 @@
+-{ stdenv
+-, lib
+-, fetchFromGitHub
+-, libxml2
+-, libpeas
 -, glib
--, gobject-introspection
 -, gtk3
--, libgnomekbd
--, gdk-pixbuf
--, cairo
--, xorg
--, meson
--, ninja
+-, gtksourceview4
+-, gspell
+-, xapp
 -, pkg-config
 -, python3
--, lib
--, stdenv
--, vala
+-, meson
+-, ninja
+-, versionCheckHook
 -, wrapGAppsHook3
--, inxi
--, mate
--, dbus
--, libdbusmenu-gtk3
+-, intltool
+-, itstool
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "xapp";
--  version = "2.8.4";
+-  pname = "xed-editor";
+-  version = "3.6.5";
 -
--  outputs = [ "out" "dev" ];
+-  src = fetchFromGitHub {
+-    owner = "linuxmint";
+-    repo = "xed";
+-    rev = version;
+-    sha256 = "sha256-FG8SlMyhee0W88Pt3oW1tsFyy/KeCOE+QlDbE6hzjcg=";
+-  };
+-
+-  patches = [
+-    # We patch gobject-introspection and meson to store absolute paths to libraries in typelibs
+-    # but that requires the install_dir is an absolute path.
+-    ./correct-gir-lib-path.patch
+-  ];
+-
+-  nativeBuildInputs = [
+-    meson
+-    pkg-config
+-    intltool
+-    itstool
+-    ninja
+-    python3
+-    versionCheckHook
+-    wrapGAppsHook3
+-  ];
+-
+-  buildInputs = [
+-    libxml2
+-    glib
+-    gtk3
+-    gtksourceview4
+-    libpeas
+-    gspell
+-    xapp
+-  ];
+-
+-  doInstallCheck = true;
+-  versionCheckProgram = "${placeholder "out"}/bin/xed";
+-
+-  meta = with lib; {
+-    description = "Light weight text editor from Linux Mint";
+-    homepage = "https://github.com/linuxmint/xed";
+-    license = licenses.gpl2Only;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ tu-maurice bobby285271 ];
+-    mainProgram = "xed";
+-  };
+-}
+diff --git a/pkgs/applications/video/xplayer/default.nix b/pkgs/applications/video/xplayer/default.nix
+deleted file mode 100644
+index d697ff202004..000000000000
+--- a/pkgs/applications/video/xplayer/default.nix
++++ /dev/null
+@@ -1,97 +0,0 @@
+-{ stdenv
+-, lib
+-, fetchFromGitHub
+-, autoreconfHook
+-, autoconf-archive
+-, clutter-gst
+-, clutter-gtk
+-, gettext
+-, glib
+-, gobject-introspection
+-, gst-plugins-bad
+-, gst-plugins-base
+-, gst-plugins-good
+-, gstreamer
+-, gtk-doc
+-, gtk3
+-, intltool
+-, itstool
+-, libpeas
+-, libxml2
+-, libxplayer-plparser
+-, pkg-config
+-, python3
+-, wrapGAppsHook3
+-, xapp
+-, yelp-tools }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "xplayer";
+-  version = "2.4.4";
 -
 -  src = fetchFromGitHub {
 -    owner = "linuxmint";
 -    repo = pname;
 -    rev = version;
--    hash = "sha256-Q82UI2GEv2g01pcrvn8JBOf9FgjbG0c1qfSINx0CouQ=";
+-    sha256 = "sha256-o2vLNIELd1EYWG26t5gOpnamJrBJeg4P6fcLirkcmfM=";
 -  };
 -
--  # Recommended by upstream, which enables the build of xapp-debug.
--  # https://github.com/linuxmint/xapp/issues/169#issuecomment-1574962071
--  mesonBuildType = "debugoptimized";
+-  # configure wants to find gst-inspect-1.0 via pkgconfig but
+-  # the gstreamer toolsdir points to the wrong derivation output
+-  postPatch = ''
+-    substituteInPlace configure.ac \
+-                      --replace '$gst10_toolsdir/gst-inspect-1.0' '${gstreamer}/bin/gst-inspect-1.0' \
+-  '';
+-
+-  preBuild = ''
+-    makeFlagsArray+=(
+-      "INCLUDES=-I${glib.dev}/include/gio-unix-2.0"
+-      "CFLAGS=-Wno-error" # Otherwise a lot of deprecated warnings are treated as error
+-    )
+-  '';
+-
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    wrapGAppsHook3
+-    autoconf-archive
+-    gettext
+-    gtk-doc
+-    intltool
+-    itstool
+-    pkg-config
+-    python3.pkgs.wrapPython
+-    yelp-tools
+-    gobject-introspection
+-  ];
+-
+-  buildInputs = [
+-    clutter-gst
+-    clutter-gtk
+-    glib
+-    gst-plugins-bad
+-    gst-plugins-base
+-    gst-plugins-good
+-    gstreamer
+-    gtk3
+-    libpeas
+-    libxml2
+-    libxplayer-plparser
+-    python3
+-    xapp
+-    # to satisfy configure script
+-    python3.pkgs.pygobject3
+-  ];
+-
+-  postFixup = ''
+-    buildPythonPath ${python3.pkgs.dbus-python}
+-    patchPythonScript $out/lib/xplayer/plugins/dbus/dbusservice.py
+-  '';
+-
+-  meta = with lib; {
+-    description = "Generic media player from Linux Mint";
+-    license = with licenses; [ gpl2Plus lgpl21Plus ];
+-    homepage = "https://github.com/linuxmint/xplayer";
+-    maintainers = with maintainers; [ tu-maurice bobby285271 ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/applications/video/xplayer/plparser.nix b/pkgs/applications/video/xplayer/plparser.nix
+deleted file mode 100644
+index 67e394968da5..000000000000
+--- a/pkgs/applications/video/xplayer/plparser.nix
++++ /dev/null
+@@ -1,44 +0,0 @@
+-{ stdenv
+-, lib
+-, fetchFromGitHub
+-, meson
+-, ninja
+-, gobject-introspection
+-, gmime3
+-, libxml2
+-, libsoup
+-, pkg-config
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "xplayer-plparser";
+-  version = "1.0.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "linuxmint";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "6GMKsIpyQdiyHPxrjWHAHvuCouJxrAcYPIo9u6TLOA4=";
+-  };
 -
 -  nativeBuildInputs = [
 -    meson
 -    ninja
 -    pkg-config
--    python3
--    vala
--    wrapGAppsHook3
 -    gobject-introspection
 -  ];
 -
 -  buildInputs = [
--    (python3.withPackages (ps: with ps; [
--      pygobject3
--      setproctitle # mate applet
--    ]))
--    libgnomekbd
--    gdk-pixbuf
--    xorg.libxkbfile
--    python3.pkgs.pygobject3 # for .pc file
--    mate.mate-panel # for gobject-introspection
--    dbus
--    libdbusmenu-gtk3
+-    gmime3
+-    libxml2
+-    libsoup
 -  ];
--
--  # Requires in xapp.pc
--  propagatedBuildInputs = [
--    gtk3
--    cairo
--    glib
--  ];
--
--  mesonFlags = [
--    "-Dpy-overrides-dir=${placeholder "out"}/${python3.sitePackages}/gi/overrides"
--  ];
--
--  postPatch = ''
--    chmod +x schemas/meson_install_schemas.py # patchShebangs requires executable file
--    patchShebangs schemas/meson_install_schemas.py
--
--    # Patch pastebin & inxi location
--    sed "s|/usr/bin/pastebin|$out/bin/pastebin|" -i scripts/upload-system-info
--    sed "s|'inxi'|'${inxi}/bin/inxi'|" -i scripts/upload-system-info
--  '';
--
--  # Fix gtk3 module target dir. Proper upstream solution should be using define_variable.
--  PKG_CONFIG_GTK__3_0_LIBDIR = "${placeholder "out"}/lib";
 -
 -  meta = with lib; {
--    homepage = "https://github.com/linuxmint/xapp";
--    description = "Cross-desktop libraries and common resources";
--    license = licenses.lgpl3;
+-    description = "Playlist parsing library for xplayer";
+-    homepage = "https://github.com/linuxmint/xplayer-plparser";
+-    maintainers = with maintainers; [ tu-maurice bobby285271 ];
+-    license = licenses.lgpl2Plus;
 -    platforms = platforms.linux;
--    maintainers = teams.cinnamon.members;
 -  };
 -}
-diff --git a/pkgs/tools/bluetooth/blueberry/default.nix b/pkgs/tools/bluetooth/blueberry/default.nix
-index 91305ec880d9..4b4786ac9a0d 100644
---- a/pkgs/tools/bluetooth/blueberry/default.nix
-+++ b/pkgs/tools/bluetooth/blueberry/default.nix
-@@ -2,7 +2,6 @@
- , lib
- , fetchFromGitHub
- , bluez-tools
--, cinnamon
- , gnome
- , gobject-introspection
- , libnotify
-@@ -10,6 +9,7 @@
- , python3Packages
- , util-linux
- , wrapGAppsHook3
+diff --git a/pkgs/by-name/li/libxplayer-plparser/package.nix b/pkgs/by-name/li/libxplayer-plparser/package.nix
+new file mode 100644
+index 000000000000..67e394968da5
+--- /dev/null
++++ b/pkgs/by-name/li/libxplayer-plparser/package.nix
+@@ -0,0 +1,44 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, meson
++, ninja
++, gobject-introspection
++, gmime3
++, libxml2
++, libsoup
++, pkg-config
++}:
++
++stdenv.mkDerivation rec {
++  pname = "xplayer-plparser";
++  version = "1.0.3";
++
++  src = fetchFromGitHub {
++    owner = "linuxmint";
++    repo = pname;
++    rev = version;
++    sha256 = "6GMKsIpyQdiyHPxrjWHAHvuCouJxrAcYPIo9u6TLOA4=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    gobject-introspection
++  ];
++
++  buildInputs = [
++    gmime3
++    libxml2
++    libsoup
++  ];
++
++  meta = with lib; {
++    description = "Playlist parsing library for xplayer";
++    homepage = "https://github.com/linuxmint/xplayer-plparser";
++    maintainers = with maintainers; [ tu-maurice bobby285271 ];
++    license = licenses.lgpl2Plus;
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/by-name/xe/xed-editor/correct-gir-lib-path.patch b/pkgs/by-name/xe/xed-editor/correct-gir-lib-path.patch
+new file mode 100644
+index 000000000000..fa530e9a12af
+--- /dev/null
++++ b/pkgs/by-name/xe/xed-editor/correct-gir-lib-path.patch
+@@ -0,0 +1,13 @@
++diff --git a/xed/meson.build b/xed/meson.build
++index 7525bad..ae0814e 100644
++--- a/xed/meson.build
+++++ b/xed/meson.build
++@@ -143,7 +143,7 @@ libxed = library(
++     dependencies: xed_deps,
++     include_directories: include_dirs,
++     install: true,
++-    install_dir: join_paths(libdir, 'xed')
+++    install_dir: join_paths(prefix, libdir, 'xed')
++ )
++ 
++ install_headers(
+diff --git a/pkgs/by-name/xe/xed-editor/package.nix b/pkgs/by-name/xe/xed-editor/package.nix
+new file mode 100644
+index 000000000000..4078721a085f
+--- /dev/null
++++ b/pkgs/by-name/xe/xed-editor/package.nix
+@@ -0,0 +1,70 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, libxml2
++, libpeas
++, glib
++, gtk3
++, gtksourceview4
++, gspell
 +, xapp
- }:
- 
- stdenv.mkDerivation rec {
-@@ -31,11 +31,11 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     bluez-tools
--    cinnamon.xapp
-     gnome.gnome-bluetooth_1_0
-     libnotify
-     python3Packages.python
-     util-linux
++, pkg-config
++, python3
++, meson
++, ninja
++, versionCheckHook
++, wrapGAppsHook3
++, intltool
++, itstool
++}:
++
++stdenv.mkDerivation rec {
++  pname = "xed-editor";
++  version = "3.6.5";
++
++  src = fetchFromGitHub {
++    owner = "linuxmint";
++    repo = "xed";
++    rev = version;
++    sha256 = "sha256-FG8SlMyhee0W88Pt3oW1tsFyy/KeCOE+QlDbE6hzjcg=";
++  };
++
++  patches = [
++    # We patch gobject-introspection and meson to store absolute paths to libraries in typelibs
++    # but that requires the install_dir is an absolute path.
++    ./correct-gir-lib-path.patch
++  ];
++
++  nativeBuildInputs = [
++    meson
++    pkg-config
++    intltool
++    itstool
++    ninja
++    python3
++    versionCheckHook
++    wrapGAppsHook3
++  ];
++
++  buildInputs = [
++    libxml2
++    glib
++    gtk3
++    gtksourceview4
++    libpeas
++    gspell
 +    xapp
-   ];
- 
-   pythonPath = with python3Packages; [
++  ];
++
++  doInstallCheck = true;
++  versionCheckProgram = "${placeholder "out"}/bin/xed";
++
++  meta = with lib; {
++    description = "Light weight text editor from Linux Mint";
++    homepage = "https://github.com/linuxmint/xed";
++    license = licenses.gpl2Only;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ tu-maurice bobby285271 ];
++    mainProgram = "xed";
++  };
++}
+diff --git a/pkgs/by-name/xp/xplayer/package.nix b/pkgs/by-name/xp/xplayer/package.nix
+new file mode 100644
+index 000000000000..3ceea76aa409
+--- /dev/null
++++ b/pkgs/by-name/xp/xplayer/package.nix
+@@ -0,0 +1,94 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, autoreconfHook
++, autoconf-archive
++, clutter-gst
++, clutter-gtk
++, gettext
++, glib
++, gobject-introspection
++, gst_all_1
++, gtk-doc
++, gtk3
++, intltool
++, itstool
++, libpeas
++, libxml2
++, libxplayer-plparser
++, pkg-config
++, python3
++, wrapGAppsHook3
++, xapp
++, yelp-tools }:
++
++stdenv.mkDerivation rec {
++  pname = "xplayer";
++  version = "2.4.4";
++
++  src = fetchFromGitHub {
++    owner = "linuxmint";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-o2vLNIELd1EYWG26t5gOpnamJrBJeg4P6fcLirkcmfM=";
++  };
++
++  # configure wants to find gst-inspect-1.0 via pkgconfig but
++  # the gstreamer toolsdir points to the wrong derivation output
++  postPatch = ''
++    substituteInPlace configure.ac \
++                      --replace '$gst10_toolsdir/gst-inspect-1.0' '${gst_all_1.gstreamer}/bin/gst-inspect-1.0' \
++  '';
++
++  preBuild = ''
++    makeFlagsArray+=(
++      "INCLUDES=-I${glib.dev}/include/gio-unix-2.0"
++      "CFLAGS=-Wno-error" # Otherwise a lot of deprecated warnings are treated as error
++    )
++  '';
++
++  nativeBuildInputs = [
++    autoreconfHook
++    wrapGAppsHook3
++    autoconf-archive
++    gettext
++    gtk-doc
++    intltool
++    itstool
++    pkg-config
++    python3.pkgs.wrapPython
++    yelp-tools
++    gobject-introspection
++  ];
++
++  buildInputs = [
++    clutter-gst
++    clutter-gtk
++    glib
++    gst_all_1.gst-plugins-bad
++    gst_all_1.gst-plugins-base
++    gst_all_1.gst-plugins-good
++    gst_all_1.gstreamer
++    gtk3
++    libpeas
++    libxml2
++    libxplayer-plparser
++    python3
++    xapp
++    # to satisfy configure script
++    python3.pkgs.pygobject3
++  ];
++
++  postFixup = ''
++    buildPythonPath ${python3.pkgs.dbus-python}
++    patchPythonScript $out/lib/xplayer/plugins/dbus/dbusservice.py
++  '';
++
++  meta = with lib; {
++    description = "Generic media player from Linux Mint";
++    license = with licenses; [ gpl2Plus lgpl21Plus ];
++    homepage = "https://github.com/linuxmint/xplayer";
++    maintainers = with maintainers; [ tu-maurice bobby285271 ];
++    platforms = platforms.linux;
++  };
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a76e18645de1..ccae64164e1f 100644
+index ccae64164e1f..a3959a193928 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -34348,11 +34348,16 @@ with pkgs;
- 
-   timelimit = callPackage ../tools/misc/timelimit { };
- 
--  timeshift-unwrapped = callPackage ../applications/backup/timeshift/unwrapped.nix { inherit (cinnamon) xapp; };
--
--  timeshift = callPackage ../applications/backup/timeshift { grubPackage = grub2; };
--
--  timeshift-minimal = callPackage ../applications/backup/timeshift/minimal.nix { };
-+  inherit
-+    ({
-+      timeshift-unwrapped = callPackage ../applications/backup/timeshift/unwrapped.nix { };
-+      timeshift = callPackage ../applications/backup/timeshift { grubPackage = grub2; };
-+      timeshift-minimal = callPackage ../applications/backup/timeshift/minimal.nix { };
-+    })
-+    timeshift-unwrapped
-+    timeshift
-+    timeshift-minimal
-+    ;
- 
-   timewarrior = callPackage ../applications/misc/timewarrior { };
- 
-@@ -35156,9 +35161,7 @@ with pkgs;
+@@ -35161,8 +35161,6 @@ with pkgs;
  
    xdotool = callPackage ../tools/X11/xdotool { };
  
--  xed-editor = callPackage ../applications/editors/xed-editor {
--    xapp = cinnamon.xapp;
--  };
-+  xed-editor = callPackage ../applications/editors/xed-editor { };
- 
+-  xed-editor = callPackage ../applications/editors/xed-editor { };
+-
    xenPackages = recurseIntoAttrs (callPackage ../applications/virtualization/xen/packages.nix {});
  
-@@ -35259,7 +35262,6 @@ with pkgs;
- 
-   xplayer = callPackage ../applications/video/xplayer {
-     inherit (gst_all_1) gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad;
--    inherit (cinnamon) xapp;
+   xen = xenPackages.xen-vanilla;
+@@ -35259,12 +35257,6 @@ with pkgs;
    };
-   libxplayer-plparser = callPackage ../applications/video/xplayer/plparser.nix { };
+   libfakeXinerama = callPackage ../tools/X11/xpra/libfakeXinerama.nix { };
  
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 436a7e9bf3a5..b34b973628b1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10398,8 +10398,7 @@ self: super: with self; {
+-
+-  xplayer = callPackage ../applications/video/xplayer {
+-    inherit (gst_all_1) gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad;
+-  };
+-  libxplayer-plparser = callPackage ../applications/video/xplayer/plparser.nix { };
+-
+   xrectsel = callPackage ../tools/X11/xrectsel { };
  
-   python-xapp = callPackage ../development/python-modules/python-xapp {
-     inherit (pkgs.buildPackages) meson;
--    inherit (pkgs) gtk3 gobject-introspection polkit;
--    inherit (pkgs.cinnamon) xapp;
-+    inherit (pkgs) gtk3 gobject-introspection polkit xapp;
-   };
- 
-   python-tado = callPackage ../development/python-modules/python-tado { };
+   xrestop = callPackage ../tools/X11/xrestop { };

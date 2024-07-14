@@ -1,60 +1,21 @@
-From: "Ingo Reitz" <9l@9lo.re>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode: 1.91.0 -> 1.91.1
-Date: Sun, 14 Jul 2024 02:20:53 +0000
-Message-ID: <326986.patch.0a1370d33836@nixpkgs.nixlore.dev>
-In-Reply-To: <326986@nixpkgs.nixlore.dev>
-References: <326986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] ffmpeg_5: drop
+Date: Sun, 14 Jul 2024 02:21:48 +0000
+Message-ID: <326618.r2176568455@nixpkgs.nixlore.dev>
+In-Reply-To: <326618@nixpkgs.nixlore.dev>
+References: <326618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326986/commits/0a1370d338361d35253dcc28cfe7b8f6112e405b
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326618#pullrequestreview-2176568455
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/vscode.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-index c2e41573c1ef..a57db1275abc 100644
---- a/pkgs/applications/editors/vscode/vscode.nix
-+++ b/pkgs/applications/editors/vscode/vscode.nix
-@@ -30,21 +30,21 @@ let
-   archive_fmt = if stdenv.isDarwin then "zip" else "tar.gz";
- 
-   sha256 = {
--    x86_64-linux = "0bzf0mx1rgndpdd4a97kr01xsgsgp86gyscg8js2cvaad4265bmv";
--    x86_64-darwin = "1m7f91cqbbv00difvfqld8fqkj9kvyddihmzi3zyzn4gfkv8gvf0";
--    aarch64-linux = "09mxsk4qkq34yg1sd67cdasfxwdhdzcfij50fv1nl3kdjzp2i0iz";
--    aarch64-darwin = "1jxjzfz6gr0pcp2anwjqwm38ma2i8fnzf5zpscfdklrlbhf438k2";
--    armv7l-linux = "1yp4npgw4dkx8halsr1vm5ll1w4phx67dwd4krz1914mddx7x2kr";
-+    x86_64-linux = "0ighhwwmc8cxdabq2wkzzr21sv6zaj90pnqi2cy8krfwm88w6jc0";
-+    x86_64-darwin = "1fbpw0xib9vm47ab028frg789vgmkpwcdxs8m2in7ywrckl6xycy";
-+    aarch64-linux = "0n0f518xl1fh17llsd159ldi50z2vihkghfq7plfnbnngpf0swy9";
-+    aarch64-darwin = "03v3869yblx03j0c3njlvg7qgdmqrg8jvj9s1iyhqw1xpb2lc41c";
-+    armv7l-linux = "12dv0vqqzriqr8ysjjx62hy2b41dky2p0rcr11wznqi259bryckr";
-   }.${system} or throwSystem;
- in
-   callPackage ./generic.nix rec {
-     # Please backport all compatible updates to the stable release.
-     # This is important for the extension ecosystem.
--    version = "1.91.0";
-+    version = "1.91.1";
-     pname = "vscode" + lib.optionalString isInsiders "-insiders";
- 
-     # This is used for VS Code - Remote SSH test
--    rev = "ea1445cc7016315d0f5728f8e8b12a45dc0a7286";
-+    rev = "f1e16e1e6214d7c44d078b1f0607b2388f29d729";
- 
-     executableName = "code" + lib.optionalString isInsiders "-insiders";
-     longName = "Visual Studio Code" + lib.optionalString isInsiders " - Insiders";
-@@ -68,7 +68,7 @@ in
-       src = fetchurl {
-         name = "vscode-server-${rev}.tar.gz";
-         url = "https://update.code.visualstudio.com/commit:${rev}/server-linux-x64/stable";
--        sha256 = "08mgfrwiji16q8x8kwmw3pdmb0325hfr9pd2fa5g5kmy9gnfw38v";
-+        sha256 = "0k38pkfz9kpbpx0n50iq531mrm7qxqggks092cs4zicv815jk8wg";
-       };
-     };
- 
+Diff LGTM, would like to verify that dim works, otherwise the only realistic way to test this is to have it hit unstable.
+
+This should probably also be announced in https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

@@ -1,27 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/siyuan: init module
-Date: Sun, 14 Jul 2024 17:17:06 +0000
-Message-ID: <323617.rc1677172984@nixpkgs.nixlore.dev>
-In-Reply-To: <323617.patch.069f13578d83@nixpkgs.nixlore.dev>
-References: <323617@nixpkgs.nixlore.dev> <323617.patch.069f13578d83@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nix-channel: do not set empty nix-path when disabling channels
+Date: Sun, 14 Jul 2024 17:21:39 +0000
+Message-ID: <323613.r2176690153@nixpkgs.nixlore.dev>
+In-Reply-To: <323613@nixpkgs.nixlore.dev>
+References: <323613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323617#discussion_r1677172984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323613#pullrequestreview-2176690153
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/siyuan.nix b/nixos/modules/services/web-apps/siyuan.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +  workingDirectory = "/var/lib/siyuan";
-> +in
-> +
-> +{
-> +  options.services.siyuan = {
-> +    enable = mkEnableOption "the Siyuan service";
-> +
-> +    package = mkOption {
+Approved.
 
-Please use mkPackageOption
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

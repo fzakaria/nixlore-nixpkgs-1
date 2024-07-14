@@ -1,17 +1,19 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm: make `hardeningDisable` of `trivialautovarinit` common across all llvms
-Date: Sun, 14 Jul 2024 18:20:04 +0000
-Message-ID: <327093.r2176697201@nixpkgs.nixlore.dev>
-In-Reply-To: <327093@nixpkgs.nixlore.dev>
-References: <327093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arc-browser: 1.49.1-51495 -> 1.51.0-51691
+Date: Sun, 14 Jul 2024 18:21:50 +0000
+Message-ID: <327081.c2227441245@nixpkgs.nixlore.dev>
+In-Reply-To: <327081@nixpkgs.nixlore.dev>
+References: <327081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327093#pullrequestreview-2176697201
-X-GitHub-Login: rrbutani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327081#issuecomment-2227441245
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 327081` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: rrbutani <rrbutani@users.noreply.github.com>
+  1 package built:
+
+- arc-browser

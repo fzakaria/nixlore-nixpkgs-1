@@ -1,49 +1,132 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lib: add getFirstOutput
-Date: Sun, 14 Jul 2024 13:54:43 +0000
-Message-ID: <327114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lib: add getOutput', a nix-lang counterpart of _overrideFirst
+Date: Sun, 14 Jul 2024 13:54:44 +0000
+Message-ID: <327114.patch.744305bce4cf@nixpkgs.nixlore.dev>
+In-Reply-To: <327114@nixpkgs.nixlore.dev>
+References: <327114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327114/commits/744305bce4cf59d9bec124b6170db925bf71ac63
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-My main motivation is to be able to ship headers separately from `propagatedBuildOutputs` (e.g. in case of CUDA, when these include multi-gigabyte static archives). I also find it inconsistent that `multiple-outputs-sh` offers more "outputs" than the nix-lang `lib`. Or in case of python, where `dev` is currently abused for "dependencies"
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/attrsets.nix | 73 +++++++++++++++++++++++++++++++++++++++++++++++-
+ lib/default.nix  |  4 +--
+ 2 files changed, 74 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327114
-base-commit: 1c3fb5e20194ff38297933e050a6abfe2a0d113f
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+index c0ac6eeb41bc..ea802e551e0a 100644
+--- a/lib/attrsets.nix
++++ b/lib/attrsets.nix
+@@ -1798,6 +1798,48 @@ rec {
+       then pkg.${output} or pkg.out or pkg
+       else pkg;
+ 
++  /**
++    Like `getOutput` but with a list of fallback output names.
++    This function is alligned with `_overrideFirst()` from the `multiple-outputs.sh` setup hook.
++
++    # Inputs
++
++    `outputs`
++
++    : 1\. Function argument
++
++    `pkg`
++
++    : 2\. Function argument
++
++    # Type
++
++    ```
++    getFirstOutput :: [String] -> Derivation -> String
++    ```
++
++    # Examples
++    :::{.example}
++    ## `lib.attrsets.getFirstOutput` usage example
++
++    ```nix
++    getFirstOutput [ "include" "dev" ] pkgs.openssl
++    => "/nix/store/00000000000000000000000000000000-openssl-1.0.1r-dev"
++    ```
++
++    :::
++  */
++  getFirstOutput =
++    candidates: pkg:
++    let
++      outputs = builtins.filter (name: hasAttr name pkg) candidates;
++      output = builtins.head outputs;
++    in
++    if pkg.outputSpecified or false || outputs == [ ] then
++      pkg
++    else
++      pkg.${output};
++
+   /**
+     Get a package's `bin` output.
+     If the output does not exist, fallback to `.out` and then to the default.
+@@ -1820,7 +1862,7 @@ rec {
+ 
+     ```nix
+     getBin pkgs.openssl
+-    => "/nix/store/9rz8gxhzf8sw4kf2j2f1grr49w8zx5vj-openssl-1.0.1r"
++    => "/nix/store/00000000000000000000000000000000-openssl-1.0.1r"
+     ```
+ 
+     :::
+@@ -1887,6 +1929,35 @@ rec {
+   */
+   getDev = getOutput "dev";
+ 
++  /**
++    Get a package's `include` output.
++    If the output does not exist, fallback to `.dev`, then to `.out`, and then to the default.
++
++    # Inputs
++
++    `pkg`
++
++    : The package whose `include` output will be retrieved.
++
++    # Type
++
++    ```
++    getInclude :: Derivation -> String
++    ```
++
++    # Examples
++    :::{.example}
++    ## `lib.attrsets.getInclude` usage example
++
++    ```nix
++    getInclude pkgs.openssl
++    => "/nix/store/00000000000000000000000000000000-openssl-1.0.1r-dev"
++    ```
++
++    :::
++  */
++  getInclude = getFirstOutput [ "include" "dev" "out" ];
++
+ 
+   /**
+     Get a package's `man` output.
+diff --git a/lib/default.nix b/lib/default.nix
+index 2605da47679e..adc7caa6bb9e 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -86,8 +86,8 @@ let
+       mapAttrs' mapAttrsToList attrsToList concatMapAttrs mapAttrsRecursive
+       mapAttrsRecursiveCond genAttrs isDerivation toDerivation optionalAttrs
+       zipAttrsWithNames zipAttrsWith zipAttrs recursiveUpdateUntil
+-      recursiveUpdate matchAttrs mergeAttrsList overrideExisting showAttrPath getOutput
+-      getBin getLib getDev getMan chooseDevOutputs zipWithNames zip
++      recursiveUpdate matchAttrs mergeAttrsList overrideExisting showAttrPath getOutput getFirstOutput
++      getBin getLib getDev getInclude getMan chooseDevOutputs zipWithNames zip
+       recurseIntoAttrs dontRecurseIntoAttrs cartesianProduct cartesianProductOfSets
+       mapCartesianProduct updateManyAttrsByPath listToAttrs hasAttr getAttr isAttrs intersectAttrs removeAttrs;
+     inherit (self.lists) singleton forEach map foldr fold foldl foldl' imap0 imap1

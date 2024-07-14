@@ -1,22 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "itsnebulalol" <itsnebulalol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rust: make pkgsCross.wasi32.rustPlatform.buildRustPackage work
-Date: Sun, 14 Jul 2024 18:36:01 +0000
-Message-ID: <323161.c2227446178@nixpkgs.nixlore.dev>
-In-Reply-To: <323161@nixpkgs.nixlore.dev>
-References: <323161@nixpkgs.nixlore.dev>
+Subject: Re: Another call for Darwin maintainers
+Date: Sun, 14 Jul 2024 18:56:06 +0000
+Message-ID: <323144.c2227451212@nixpkgs.nixlore.dev>
+In-Reply-To: <323144@nixpkgs.nixlore.dev>
+References: <323144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323161#issuecomment-2227446178
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323144#issuecomment-2227451212
+X-GitHub-Login: itsnebulalol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried building pkgsCross.wasi32.qrtool, but it failed to build wasm32-unknown-wasi-rustc-1.78.0.
+> @itsnebulalol, your open PR looks good but there's no responses to reviews or on issues or other PRs yet so I have too little to evaluate. You can ping here again when you've had a couple interactions.
 
-```
-thread 'main' panicked at src/core/build_steps/compile.rs:400:17:
-Target "wasm32-unknown-wasi" does not have a "wasi-root" key in Config.toml
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-Build completed unsuccessfully in 0:00:13
-```
+Makes sense. Thank you for replying. I'll be submitting more once my 1st PR gets merged (so I'm in the maintainers list).

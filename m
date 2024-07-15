@@ -1,51 +1,43 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "t4ccer" <t4ccer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencomposite: fix build
-Date: Mon, 15 Jul 2024 18:05:40 +0000
-Message-ID: <327442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencomposite: fix build
+Date: Mon, 15 Jul 2024 18:05:41 +0000
+Message-ID: <327442.patch.6ba20fc4228c@nixpkgs.nixlore.dev>
+In-Reply-To: <327442@nixpkgs.nixlore.dev>
+References: <327442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327442/commits/6ba20fc4228ce1b3e2e9c9f47896fa012918456c
 X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Close #327411
-
-Adding `CMAKE_CXX_FLAGS` multiple times overrides former flags rather than appending to them.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/op/opencomposite/package.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327442
-base-commit: be6ca51c35ce13ea1b8365aa95946f3643b58db2
+diff --git a/pkgs/by-name/op/opencomposite/package.nix b/pkgs/by-name/op/opencomposite/package.nix
+index 40bc6f785839..cc9929d392ba 100644
+--- a/pkgs/by-name/op/opencomposite/package.nix
++++ b/pkgs/by-name/op/opencomposite/package.nix
+@@ -43,11 +43,17 @@ stdenv.mkDerivation {
+   cmakeFlags = [
+     (lib.cmakeBool "USE_SYSTEM_OPENXR" true)
+     (lib.cmakeBool "USE_SYSTEM_GLM" true)
+-    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-DGLM_ENABLE_EXPERIMENTAL")
+-    # debug logging macros cause format-security warnings
+-    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-Wno-error=format-security")
+   ];
+ 
++  # NOTE: `cmakeFlags` will get later tokenized by bash and there is no way
++  # of inserting a flag value with a space in it (inserting `"` or `'` won't help).
++  # https://discourse.nixos.org/t/cmakeflags-and-spaces-in-option-values/20170/2
++  preConfigure = ''
++    cmakeFlagsArray+=(
++      "-DCMAKE_CXX_FLAGS=-DGLM_ENABLE_EXPERIMENTAL -Wno-error=format-security"
++    )
++  '';
++
+   installPhase = ''
+     runHook preInstall
+     mkdir -p $out/lib/opencomposite

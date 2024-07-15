@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starspace: remove
-Date: Mon, 15 Jul 2024 08:13:30 +0000
-Message-ID: <327284.merged.1721031210@nixpkgs.nixlore.dev>
-In-Reply-To: <327284@nixpkgs.nixlore.dev>
-References: <327284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] vimPlugins.url-open: init at 2024-02-03
+Date: Mon, 15 Jul 2024 08:15:23 +0000
+Message-ID: <327083.rc1677459380@nixpkgs.nixlore.dev>
+In-Reply-To: <327083.patch.5d2257ba7b6d@nixpkgs.nixlore.dev>
+References: <327083@nixpkgs.nixlore.dev> <327083.patch.5d2257ba7b6d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327284
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327083#discussion_r1677459380
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0eeef5bc79a7de93f150438751973aa1b53c822f.
+> diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
+> @@ -226,18 +226,18 @@ Some plugins require overrides in order to function properly. Overrides are plac
+> [...]
+>  
+>  ## Updating plugins in nixpkgs {#updating-plugins-in-nixpkgs}
+>  
+>  Run the update script with a GitHub API token that has at least `public_repo` access. Running the script without the token is likely to result in rate-limiting (429 errors). For steps on creating an API token, please refer to [GitHub's token documentation](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/creating-a-personal-access-token).
+>  
+>  ```sh
+> -GITHUB_API_TOKEN=my_token ./pkgs/applications/editors/vim/plugins/update.py
+> +GITHUB_API_TOKEN=my_token nix-shell -p vimPluginsUpdater --run vim-plugins-updater
+
+could you advise the `--github-token=my_token` instead wich is less magical and available in `--help`

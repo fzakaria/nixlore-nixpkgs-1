@@ -1,16 +1,42 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] discourse: 3.2.3 -> 3.2.4
+Subject: [PATCH 2/3] discourse: 3.2.3 -> 3.2.4
 Date: Mon, 15 Jul 2024 23:00:40 +0000
-Message-ID: <327374.c2229589348@nixpkgs.nixlore.dev>
-In-Reply-To: <327374@nixpkgs.nixlore.dev>
-References: <327374@nixpkgs.nixlore.dev>
+Message-ID: <327504.patch.dd41579ef252@nixpkgs.nixlore.dev>
+In-Reply-To: <327504@nixpkgs.nixlore.dev>
+References: <327504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327374#issuecomment-2229589348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327504/commits/dd41579ef252193a1c1d903513500699eff9e798
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #327504
+https://meta.discourse.org/t/3-2-4-security-and-bug-fix-release/315984
+
+Fixes: CVE-2024-38360
+(cherry picked from commit 078b2393fdba04873dffa8fe3c9a080d19fa5b02)
+---
+ pkgs/servers/web-apps/discourse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/discourse/default.nix b/pkgs/servers/web-apps/discourse/default.nix
+index ed78c5d231e3..0a4fe87104cd 100644
+--- a/pkgs/servers/web-apps/discourse/default.nix
++++ b/pkgs/servers/web-apps/discourse/default.nix
+@@ -46,13 +46,13 @@
+ }@args:
+ 
+ let
+-  version = "3.2.3";
++  version = "3.2.4";
+ 
+   src = fetchFromGitHub {
+     owner = "discourse";
+     repo = "discourse";
+     rev = "v${version}";
+-    sha256 = "sha256-ehv81trN8eG7QRAD5ERiSql6ZRCJK9cz6VOT9OzjZhg=";
++    sha256 = "sha256-bwYMLkBtdfgfAX8vKpsFRg5tpBtoaURKGF0rs/CtJ2U=";
+   };
+ 
+   ruby = ruby_3_2;

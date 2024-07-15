@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qutebrowser: don't use distutils
-Date: Mon, 15 Jul 2024 10:42:04 +0000
-Message-ID: <326607.merged.1721040124@nixpkgs.nixlore.dev>
-In-Reply-To: <326607@nixpkgs.nixlore.dev>
-References: <326607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sssd: fix KCM to use new krb5 settings
+Date: Mon, 15 Jul 2024 11:05:33 +0000
+Message-ID: <327032.r2177424843@nixpkgs.nixlore.dev>
+In-Reply-To: <327032@nixpkgs.nixlore.dev>
+References: <327032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326607
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327032#pullrequestreview-2177424843
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb586f82b4c2e75003881d7fdd8767655c69c862.
+Approved.
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

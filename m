@@ -1,17 +1,15 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: disable JS test suite on Darwin
-Date: Mon, 15 Jul 2024 18:05:16 +0000
-Message-ID: <325844.c2229089635@nixpkgs.nixlore.dev>
-In-Reply-To: <325844@nixpkgs.nixlore.dev>
-References: <325844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyinotify: patch for python 3.12 support
+Date: Mon, 15 Jul 2024 18:06:51 +0000
+Message-ID: <325685.merged.1721066811@nixpkgs.nixlore.dev>
+In-Reply-To: <325685@nixpkgs.nixlore.dev>
+References: <325685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325844#issuecomment-2229089635
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325685
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat @emilazy, wasn’t this already fixed in #262124? The merge into staging was really weird.
-
-https://github.com/NixOS/nixpkgs/blob/924367a5f731db266bd39fe97fe6c0d9291dfd51/pkgs/development/web/nodejs/nodejs.nix#L149-L158
+Merged into master as 955abd615d2fe51d855e5fc3b9e2034d388d2cdb.

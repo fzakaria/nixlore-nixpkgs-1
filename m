@@ -1,15 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.jellyfin: 1.0.3 -> 1.0.4
-Date: Mon, 15 Jul 2024 20:05:19 +0000
-Message-ID: <327094.c2229293242@nixpkgs.nixlore.dev>
-In-Reply-To: <327094@nixpkgs.nixlore.dev>
-References: <327094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.awscrt: 0.20.12 -> 0.21.1
+Date: Mon, 15 Jul 2024 21:33:03 +0000
+Message-ID: <327056.merged.1721079183@nixpkgs.nixlore.dev>
+In-Reply-To: <327056@nixpkgs.nixlore.dev>
+References: <327056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327094#issuecomment-2229293242
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327056
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I wish you a good rest, then
+Merged into master as 55c86aa3367f0b674ab1b4a3ac8a9a20579df70d.

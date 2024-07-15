@@ -1,17 +1,17 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helmfile: 0.165.0 -> 0.166.0
-Date: Mon, 15 Jul 2024 14:47:21 +0000
-Message-ID: <326506.c2228684209@nixpkgs.nixlore.dev>
-In-Reply-To: <326506@nixpkgs.nixlore.dev>
-References: <326506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.wxpython: fix build
+Date: Mon, 15 Jul 2024 15:04:53 +0000
+Message-ID: <326142.c2228723271@nixpkgs.nixlore.dev>
+In-Reply-To: <326142@nixpkgs.nixlore.dev>
+References: <326142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326506#issuecomment-2228684209
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326142#issuecomment-2228723271
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Wait a second... this is the same as #326798 which was already merged... Looks like the merged didn't actually do anything. Thanks anyway!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-My pr was opened first tho ;-)
+https://discourse.nixos.org/t/a-little-help-tracking-down-build-issues/48816/8

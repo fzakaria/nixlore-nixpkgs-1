@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "karlskewes" <karlskewes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] siyuan: 3.0.11 -> 3.1.0
-Date: Sun, 14 Jul 2024 17:17:35 +0000
-Message-ID: <317312.c2227418723@nixpkgs.nixlore.dev>
-In-Reply-To: <317312@nixpkgs.nixlore.dev>
-References: <317312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] displaylink: 5.8.0-63.33 -> 6.0.0-24
+Date: Mon, 15 Jul 2024 07:45:29 +0000
+Message-ID: <317292.c2227883262@nixpkgs.nixlore.dev>
+In-Reply-To: <317292@nixpkgs.nixlore.dev>
+References: <317292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317312#issuecomment-2227418723
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317292#issuecomment-2227883262
+X-GitHub-Login: karlskewes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase on master
+FWIW a separate PR https://github.com/NixOS/nixpkgs/pull/324121 updating to 6.0 has been merged.

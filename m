@@ -1,8 +1,8 @@
 From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.prophet: use new python naming scheme, format with nixfmt
-Date: Mon, 15 Jul 2024 20:03:51 +0000
-Message-ID: <308892.closed.1721073831@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jul 2024 20:03:55 +0000
+Message-ID: <308892.reopened.1721073835@nixpkgs.nixlore.dev>
 In-Reply-To: <308892@nixpkgs.nixlore.dev>
 References: <308892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

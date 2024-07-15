@@ -1,49 +1,69 @@
-From: "turion" <turion@users.noreply.github.com>
+From: =?utf-8?q?Manuel_B=C3=A4renz?= <m.baerenz@sonnen.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonModules.*, rabbitmq-server: Remove turion as maintainer
-Date: Mon, 15 Jul 2024 12:33:36 +0000
-Message-ID: <327350@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonModules.*, rabbitmq-server: Remove turion as maintainer
+Date: Mon, 15 Jul 2024 12:33:37 +0000
+Message-ID: <327350.patch.10c5a04ecf88@nixpkgs.nixlore.dev>
+In-Reply-To: <327350@nixpkgs.nixlore.dev>
+References: <327350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327350/commits/10c5a04ecf882204530d24e801f65e9255409800
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I became maintainer of these packages only because we were using them at work. Now that I will be changing workplaces soon I won't be able to maintain them any longer.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/geomet/default.nix          | 1 -
+ pkgs/development/python-modules/mysql-connector/default.nix | 1 -
+ pkgs/development/python-modules/pyathena/default.nix        | 2 +-
+ pkgs/servers/amqp/rabbitmq-server/default.nix               | 2 +-
+ 4 files changed, 2 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327350
-base-commit: 04b3b779c0b1d4214a5666a0f6fa35f53d1b4045
+diff --git a/pkgs/development/python-modules/geomet/default.nix b/pkgs/development/python-modules/geomet/default.nix
+index 58eb57fe6856..0172159ec6bd 100644
+--- a/pkgs/development/python-modules/geomet/default.nix
++++ b/pkgs/development/python-modules/geomet/default.nix
+@@ -38,7 +38,6 @@ buildPythonPackage rec {
+     changelog = "https://github.com/geomet/geomet/releases/tag/${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [
+-      turion
+       ris
+     ];
+   };
+diff --git a/pkgs/development/python-modules/mysql-connector/default.nix b/pkgs/development/python-modules/mysql-connector/default.nix
+index 5ed645720199..228b6bd89f02 100644
+--- a/pkgs/development/python-modules/mysql-connector/default.nix
++++ b/pkgs/development/python-modules/mysql-connector/default.nix
+@@ -67,7 +67,6 @@ buildPythonPackage rec {
+     license = licenses.gpl2Only;
+     maintainers = with maintainers; [
+       neosimsim
+-      turion
+     ];
+   };
+ }
+diff --git a/pkgs/development/python-modules/pyathena/default.nix b/pkgs/development/python-modules/pyathena/default.nix
+index 8a81fa5b34f4..71c2d380d475 100644
+--- a/pkgs/development/python-modules/pyathena/default.nix
++++ b/pkgs/development/python-modules/pyathena/default.nix
+@@ -54,6 +54,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/laughingman7743/PyAthena/";
+     changelog = "https://github.com/laughingman7743/PyAthena/releases/tag/v${version}";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ turion ];
++    maintainers = with maintainers; [ ];
+   };
+ }
+diff --git a/pkgs/servers/amqp/rabbitmq-server/default.nix b/pkgs/servers/amqp/rabbitmq-server/default.nix
+index 25cadf2f4be9..70fc3e44e9cc 100644
+--- a/pkgs/servers/amqp/rabbitmq-server/default.nix
++++ b/pkgs/servers/amqp/rabbitmq-server/default.nix
+@@ -91,6 +91,6 @@ stdenv.mkDerivation rec {
+     changelog = "https://github.com/rabbitmq/rabbitmq-server/releases/tag/v${version}";
+     license = lib.licenses.mpl20;
+     platforms = lib.platforms.unix;
+-    maintainers = with lib.maintainers; [ turion ];
++    maintainers = with lib.maintainers; [ ];
+   };
+ }

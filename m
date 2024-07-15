@@ -1,55 +1,41 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "squalus" <squalus@squalus.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] libjpeg: format with nixfmt, change sha56 -> hash
-Date: Mon, 15 Jul 2024 13:38:58 +0000
-Message-ID: <327372.patch.c8cac1e0429f@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] osquery: restore tests in passthru
+Date: Mon, 15 Jul 2024 13:38:59 +0000
+Message-ID: <327372.patch.9c2ad8af27b3@nixpkgs.nixlore.dev>
 In-Reply-To: <327372@nixpkgs.nixlore.dev>
 References: <327372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/c8cac1e0429fb650cd029353a043d62e8c07f9fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/9c2ad8af27b37ce765544428abbcf76107ff4a48
 X-GitHub-Login: mindstorms6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+previous update accidentally removed the tests
 ---
- pkgs/development/libraries/libjpeg/default.nix | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ pkgs/tools/system/osquery/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/libraries/libjpeg/default.nix b/pkgs/development/libraries/libjpeg/default.nix
-index 11378337c78b..63a4e9f27be2 100644
---- a/pkgs/development/libraries/libjpeg/default.nix
-+++ b/pkgs/development/libraries/libjpeg/default.nix
-@@ -1,6 +1,9 @@
--{ lib, stdenv, fetchurl
--, testers
--, static ? false
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  testers,
-+  static ? false,
+diff --git a/pkgs/tools/system/osquery/default.nix b/pkgs/tools/system/osquery/default.nix
+index 1946a6f82005..4c9d5b54cb0f 100644
+--- a/pkgs/tools/system/osquery/default.nix
++++ b/pkgs/tools/system/osquery/default.nix
+@@ -12,6 +12,7 @@
+ , writeShellApplication
+ , jq
+ , removeReferencesTo
++, nixosTests
  }:
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -9,12 +12,17 @@ stdenv.mkDerivation (finalAttrs: {
+ let
+@@ -118,6 +119,9 @@ stdenvNoCC.mkDerivation rec {
  
-   src = fetchurl {
-     url = "http://www.ijg.org/files/jpegsrc.v${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-BHBcEQyyRpyqeftx+6PXv4NJFHBulkGkWJSFwfgyVls=";
-+    hash = "sha256-BHBcEQyyRpyqeftx+6PXv4NJFHBulkGkWJSFwfgyVls=";
+   passthru = {
+     inherit extractOpensslInfo opensslSrc toolchain;
++    tests = {
++      inherit (nixosTests) osquery;
++    };
    };
  
-   configureFlags = lib.optional static "--enable-static --disable-shared";
- 
--  outputs = [ "bin" "dev" "out" "man" ];
-+  outputs = [
-+    "bin"
-+    "dev"
-+    "out"
-+    "man"
-+  ];
- 
-   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
- 
+   meta = with lib; {

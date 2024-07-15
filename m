@@ -1,15 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-disk-image.nix: avoid top-level with statement
-Date: Mon, 15 Jul 2024 02:46:53 +0000
-Message-ID: <327020.c2227619496@nixpkgs.nixlore.dev>
-In-Reply-To: <327020@nixpkgs.nixlore.dev>
-References: <327020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] librime-lua: init at 0-unstable-2024-05-19
+Date: Mon, 15 Jul 2024 02:51:13 +0000
+Message-ID: <326836.r2176796850@nixpkgs.nixlore.dev>
+In-Reply-To: <326836@nixpkgs.nixlore.dev>
+References: <326836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327020#issuecomment-2227619496
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326836#pullrequestreview-2176796850
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fwiw, `nix-build -A nixosTests.systemd-initrd-simple` is not a representative test, as it doesn't use `make-disk-image`. But `nixosTests.systemd-boot.basic` does, and that it works.
+Approved.
+
+Reviewed-by: Vonfry <Vonfry@users.noreply.github.com>

@@ -1,98 +1,83 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "linsui" <linsui@inbox.lv>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] cot: mark as broken on Python 3.12 or superior
-Date: Mon, 15 Jul 2024 19:17:48 +0000
-Message-ID: <327463.patch.7d7b2a54bcfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python312Packages.tlslite-ng: 0.7.6 -> 0.8.0b1-unstable-2024-06-24
+Date: Mon, 15 Jul 2024 19:17:49 +0000
+Message-ID: <327463.patch.ba5d08be2b00@nixpkgs.nixlore.dev>
 In-Reply-To: <327463@nixpkgs.nixlore.dev>
 References: <327463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327463/commits/7d7b2a54bcfc93c0351675bb4efff56ba98b8e47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327463/commits/ba5d08be2b00fe3af88d894cc2fe7bebfbb00695
 X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-Authored-By: Martin Weinelt <hexa@darmstadt.ccc.de>
 ---
- .../python-modules/cot/default.nix            | 33 ++++++++++---------
- pkgs/top-level/python-packages.nix            |  2 +-
- 2 files changed, 18 insertions(+), 17 deletions(-)
+ .../python-modules/tlslite-ng/default.nix     | 43 +++++++++++++------
+ 1 file changed, 29 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cot/default.nix b/pkgs/development/python-modules/cot/default.nix
-index a007283c43d6..4bf8d775131e 100644
---- a/pkgs/development/python-modules/cot/default.nix
-+++ b/pkgs/development/python-modules/cot/default.nix
-@@ -1,19 +1,20 @@
+diff --git a/pkgs/development/python-modules/tlslite-ng/default.nix b/pkgs/development/python-modules/tlslite-ng/default.nix
+index 450f40234378..1d715c6758f7 100644
+--- a/pkgs/development/python-modules/tlslite-ng/default.nix
++++ b/pkgs/development/python-modules/tlslite-ng/default.nix
+@@ -1,30 +1,45 @@
  {
    lib,
--  stdenv,
    buildPythonPackage,
 -  fetchPypi,
--  pythonOlder,
-   colorlog,
--  pyvmomi,
--  requests,
--  verboselogs,
--  pyopenssl,
--  setuptools,
-+  fetchPypi,
-   mock,
-+  pyopenssl,
-   pytest-mock,
-   pytestCheckHook,
-+  pythonAtLeast,
-+  pythonOlder,
-+  pyvmomi,
-   qemu,
-+  requests,
+-  pythonAtLeast,
++  fetchFromGitHub,
 +  setuptools,
-+  stdenv,
-+  verboselogs,
+   ecdsa,
++  hypothesis,
++  pythonAtLeast,
++  pytestCheckHook,
  }:
  
- buildPythonPackage rec {
-@@ -21,8 +22,6 @@ buildPythonPackage rec {
-   version = "2.2.1";
-   format = "setuptools";
- 
--  disabled = pythonOlder "3.7";
+-buildPythonPackage rec {
++buildPythonPackage {
+   pname = "tlslite-ng";
+-  version = "0.7.6";
+-  format = "setuptools";
 -
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-9LNVNBX5DarGVvidPoLnmz11F5Mjm7FzpoO0zAzrJjU=";
-@@ -75,15 +74,17 @@ buildPythonPackage rec {
+-  # https://github.com/tlsfuzzer/tlslite-ng/issues/501
+-  disabled = pythonAtLeast "3.12";
++  version = "0.8.0b1-unstable-2024-06-24";
++  pyproject = true;
  
-   pythonImportsCheck = [ "COT" ];
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "6ab56f0e9629ce3d807eb528c9112defa9f2e00af2b2961254e8429ca5c1ff00";
++  src = fetchFromGitHub {
++    owner = "tlsfuzzer";
++    repo = "tlslite-ng";
++    rev = "4d2c6b8fc8d14bb5c90c8360bdb6f617e8e38591";
++    hash = "sha256-VCQjxZIs4rzlFrIakXI7YeLz7Ws9WRf8zGPcSryO9Ko=";
+   };
  
--  meta = with lib; {
-+  meta = {
-+    homepage = "https://github.com/glennmatthews/cot";
-     description = "Common OVF Tool";
-     mainProgram = "cot";
-     longDescription = ''
--      COT (the Common OVF Tool) is a tool for editing Open Virtualization Format (.ovf, .ova) virtual appliances,
--      with a focus on virtualized network appliances such as the Cisco CSR 1000V and Cisco IOS XRv platforms.
-+      COT (the Common OVF Tool) is a tool for editing Open Virtualization Format
-+      (.ovf, .ova) virtual appliances, with a focus on virtualized network
-+      appliances such as the Cisco CSR 1000V and Cisco IOS XRv platforms.
-     '';
--    homepage = "https://github.com/glennmatthews/cot";
--    license = licenses.mit;
--    maintainers = with maintainers; [ evanjs ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ evanjs ];
-+    broken = pythonAtLeast "3.12"; # Because it requires packages removed from 3.12 onwards
+-  buildInputs = [ ecdsa ];
++  build-system = [ setuptools ];
++
++  dependencies = [ ecdsa ];
++
++  nativeCheckInputs = [
++    hypothesis
++    pytestCheckHook
++  ];
++
++  # This file imports asyncore which is removed in 3.12
++  disabledTestPaths = lib.optionals (pythonAtLeast "3.12") [
++    "tlslite/integration/tlsasyncdispatchermixin.py"
++  ];
+ 
+   meta = with lib; {
++    changelog = "https://github.com/tlsfuzzer/tlslite-ng/releases/tag/v${version}";
+     description = "Pure python implementation of SSL and TLS";
+-    homepage = "https://pypi.python.org/pypi/tlslite-ng";
+-    license = licenses.lgpl2;
++    homepage = "https://github.com/tlsfuzzer/tlslite-ng";
++    license = licenses.lgpl21Only;
+     maintainers = [ ];
    };
  }
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 960a53e4f1e0..35275960f917 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2526,7 +2526,7 @@ self: super: with self; {
-   cose = callPackage ../development/python-modules/cose { };
- 
-   cot = callPackage ../development/python-modules/cot {
--    qemu = pkgs.qemu;
-+    inherit (pkgs) qemu;
-   };
- 
-   courlan = callPackage ../development/python-modules/courlan { };

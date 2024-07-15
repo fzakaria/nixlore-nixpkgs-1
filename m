@@ -1,12 +1,12 @@
 From: "dsommers" <dsommers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] openvpn3: v20 -> v23
-Date: Mon, 15 Jul 2024 09:21:11 +0000
-Message-ID: <326623.rc1677537608@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jul 2024 09:27:38 +0000
+Message-ID: <326623.rc1677545595@nixpkgs.nixlore.dev>
 In-Reply-To: <326623.rc1676325712@nixpkgs.nixlore.dev>
 References: <326623@nixpkgs.nixlore.dev> <326623.rc1676325712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326623#discussion_r1677537608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326623#discussion_r1677545595
 X-GitHub-Login: dsommers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,10 +24,8 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    system.activationScripts.openvpn3-admin-init-config = ''
 
-There are currently 2 config files in `/var/lib/openvpn3`.  The `netcfg.json` and `log-service.json` files; which are used by the `openvpn3-service-netcfg` and `openvpn3-service-log` services. But it may come more config files in later releases.
+In regards to moving it to `ExecStartPre` .... OpenVPN 3 Linux does not ship any systemd unit files for the main services.  The `openvpn3-admin` is a stand-alone binary used for management purposes only.  In some cases it doesn't even depend on the OpenVPN 3 Linux services running (like the `openvpn3-admin journal` command).
 
-These config files are normally to be modified by `openvpn3-admin` via the `log-service` and `netcfg-service` "commands".
+The only unit file which is provided is `openvpn3-session@.service`.  That unit is just a wrapper around the `openvpn3-systemd` script to start VPN sessions via systemd (typically during boot).  This unit and the `openvpn3-systemd` script should not have any ties to the OpenVPN 3 Linux services other than being a consumer of the services provided by that stack.  It should definitely not configure the OpenVPN 3 Linux services.
 
-The `openvpn3-admin init-config` will by default not modify any configuration files, unless `--write-configs` is provided.  But it will never overwrite any existing configuration settings unless `--force ` is provided.  It is therefore safe to run `openvpn3-admin init-config --write-configs` during the install phase.  For fresh installs, the system will be probed for what is considered to be the best settings for OpenVPN 3 Linux.  For version updates, the existing configs will normally not change existing settings.
-
-In the future, the `openvpn3-admin init-config --write-configs` may upgrade existing configuration files if needed (if settings changes names, values or "types"), but the main goal will be to try to preserve the existing behaviour as far as possible.  To overwrite existing settings with a potentially different behaviour should require `--force`.
+Calling `openvpn3-admin init-config` frequently, outside of package install/updates, is not the intended purpose and I cannot guarantee unexpected behaviours by doing that.  Like the `openvpn3-service-netcfg` and `openvpn3-service-log` processes needing a hard restart to pick up changes.  And doing an `openvpn3-admin log-service` operation will change the run-time behaviour *and* save the current run-config to disk in some cases - thus overwriting an `openvpn3-admin init-config` run in between.  Also some changes to the `openvpn3-service-log` service will require a hard-restart of the service to pick up config changes (like switching between file, syslog and journald logging)

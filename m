@@ -1,15 +1,16 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nodejs cross compiling for raspberry pi armv6l
-Date: Mon, 15 Jul 2024 05:58:04 +0000
-Message-ID: <319036.c2227749078@nixpkgs.nixlore.dev>
-In-Reply-To: <319036@nixpkgs.nixlore.dev>
-References: <319036@nixpkgs.nixlore.dev>
+Subject: Re: lua dependencies not seen for vim plugins built with buildNeovimPlugin
+Date: Mon, 15 Jul 2024 09:09:40 +0000
+Message-ID: <318925.c2228031817@nixpkgs.nixlore.dev>
+In-Reply-To: <318925@nixpkgs.nixlore.dev>
+References: <318925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319036#issuecomment-2227749078
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318925#issuecomment-2228031817
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think PR #220204 addresses this issue.
+fixed now that the PR reaches nixos-unstable \o/
+The listing of propagatedbuildinputs in the packpath dir lets us wrap neovim with plugin executable dependencies too though that's not done yet.

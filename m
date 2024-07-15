@@ -1,19 +1,24 @@
-From: "Jamalam360" <Jamalam360@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reposilite: 3.5.13 -> 3.5.14
-Date: Mon, 15 Jul 2024 10:25:26 +0000
-Message-ID: <327274.r2177356753@nixpkgs.nixlore.dev>
-In-Reply-To: <327274@nixpkgs.nixlore.dev>
-References: <327274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] vimPlugins.url-open: init at 2024-02-03
+Date: Mon, 15 Jul 2024 10:36:15 +0000
+Message-ID: <327083.c2228191465@nixpkgs.nixlore.dev>
+In-Reply-To: <327083@nixpkgs.nixlore.dev>
+References: <327083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327274#pullrequestreview-2177356753
-X-GitHub-Login: Jamalam360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327083#issuecomment-2228191465
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> nixpkgs-review gives me
+> 
+> ```
+> 3 packages failed to build:
+> vimPlugins.LeaderF vimPlugins.codeium-nvim vimPlugins.nvim-spectre
+> ```
+> 
+> for spectre it's probably because the cargo hash needs updating, for the others I dont know. Maybe just revert their changes so we can merge.
 
-Tested successfully on my machine
-
-Reviewed-by: Jamalam360 <Jamalam360@users.noreply.github.com>
+Should be fixed now.

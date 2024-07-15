@@ -1,57 +1,36 @@
-From: "Siddarth Kumar" <siddarthkay@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] xcbeautify: 1.4.0 -> 2.4.1
-Date: Mon, 15 Jul 2024 13:38:39 +0000
-Message-ID: <327372.patch.c817c48d6242@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] emuflight-configurator: 0.4.1 -> 0.4.3
+Date: Mon, 15 Jul 2024 13:38:40 +0000
+Message-ID: <327372.patch.f9559a7620aa@nixpkgs.nixlore.dev>
 In-Reply-To: <327372@nixpkgs.nixlore.dev>
 References: <327372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/c817c48d624297b050407f6bae35857892da5db5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/f9559a7620aa4116856aa3e5beb70361f9cbc0d1
 X-GitHub-Login: mindstorms6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xc/xcbeautify/package.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ .../science/robotics/emuflight-configurator/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/xc/xcbeautify/package.nix b/pkgs/by-name/xc/xcbeautify/package.nix
-index 5ad33771d358..fb0cea984670 100644
---- a/pkgs/by-name/xc/xcbeautify/package.nix
-+++ b/pkgs/by-name/xc/xcbeautify/package.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/applications/science/robotics/emuflight-configurator/default.nix b/pkgs/applications/science/robotics/emuflight-configurator/default.nix
+index 9669d48e744e..66b9cf0efa8e 100644
+--- a/pkgs/applications/science/robotics/emuflight-configurator/default.nix
++++ b/pkgs/applications/science/robotics/emuflight-configurator/default.nix
+@@ -3,11 +3,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "xcbeautify";
--  version = "1.4.0";
-+  version = "2.4.1";
+   pname = "emuflight-configurator";
+-  version = "0.4.1";
++  version = "0.4.3";
  
    src = fetchurl {
-     url = "https://github.com/cpisciotta/xcbeautify/releases/download/${version}/xcbeautify-${version}-${stdenv.hostPlatform.darwinArch}-apple-macosx.zip";
-     hash = lib.getAttr stdenv.hostPlatform.darwinArch {
--      arm64 = "sha256-4b4mXT5IfNOS8iOrZASDhTrmOehG4mePcoiKxR+IdZk=";
--      x86_64 = "sha256-adEfAK7n3Q/Yd1deyJx7htX7hZaGDztEeBv4z2A0wzg=";
-+      arm64 = "sha256-EjBhpw9qsOEweXOepQVPNL/hCxj12Z5gyvv7neNEeMU=";
-+      x86_64 = "sha256-Zb54g0cMWB6ouzLPUd+VTCicp+bVb5aDKxNSB3eGaZU=";
-     };
+     url = "https://github.com/emuflight/EmuConfigurator/releases/download/${version}/emuflight-configurator_${version}_linux64.zip";
+-    sha256 = "sha256-e4HNg5yr9V5LyT0hYP6gzw0tZm4dLidJg5MQtH3L3JI=";
++    sha256 = "sha256-7NcN1wF3BUClJBVm13VnV80N/+a2jAEIRqB/x9+GDEg=";
    };
  
-@@ -30,12 +30,13 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Little beautifier tool for xcodebuild";
-     homepage = "https://github.com/cpisciotta/xcbeautify";
--    license = licenses.mit;
--    platforms = platforms.darwin;
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.darwin;
-     mainProgram = "xcbeautify";
--    maintainers = with maintainers; [ siddarthkay ];
-+    maintainers = with lib.maintainers; [ siddarthkay ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-   };
- }
+   nativeBuildInputs = [ wrapGAppsHook3 unzip copyDesktopItems ];

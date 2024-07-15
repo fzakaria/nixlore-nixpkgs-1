@@ -1,92 +1,55 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "danc86" <danc86@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] starspace: remove
-Date: Mon, 15 Jul 2024 07:12:32 +0000
-Message-ID: <327284.patch.c160df10972c@nixpkgs.nixlore.dev>
-In-Reply-To: <327284@nixpkgs.nixlore.dev>
-References: <327284@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] networkd-notify: fix gobject-introspection typelib lookup
+Date: Mon, 15 Jul 2024 07:13:19 +0000
+Message-ID: <327285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327284/commits/c160df10972c2a7557602f7634ad86a53db3cac9
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327285
+X-GitHub-Login: danc86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../machine-learning/starspace/default.nix    | 40 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 1 insertion(+), 42 deletions(-)
- delete mode 100644 pkgs/applications/science/machine-learning/starspace/default.nix
+## Description of changes
 
-diff --git a/pkgs/applications/science/machine-learning/starspace/default.nix b/pkgs/applications/science/machine-learning/starspace/default.nix
-deleted file mode 100644
-index f4ca74ef5bbf..000000000000
---- a/pkgs/applications/science/machine-learning/starspace/default.nix
-+++ /dev/null
-@@ -1,40 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, boost, zlib }:
--
--stdenv.mkDerivation rec {
--  pname = "starspace";
--  version = "unstable-2019-12-13";
--
--  src = fetchFromGitHub {
--    owner = "facebookresearch";
--    repo = pname;
--    rev = "8aee0a950aa607c023e5c91cff518bec335b5df5";
--    sha256 = "0sc7a37z1skb9377a1qs8ggwrkz0nmpybx7sms38xj05b702kbvj";
--  };
--
--  buildInputs = [ boost zlib ];
--
--  makeFlags = [
--    "CXX=${stdenv.cc.targetPrefix}c++"
--    "BOOST_DIR=${boost.dev}/include"
--  ];
--
--  preBuild = ''
--    cp makefile_compress makefile
--  '';
--
--  installPhase = ''
--    mkdir -p $out/bin
--    mv starspace $out/bin
--  '';
--
--  meta = with lib; {
--    # Does not build against gcc-13. No development activity upstream
--    # for past few years.
--    broken = true;
--    description = "General-purpose neural model for efficient learning of entity embeddings";
--    homepage = "https://ai.facebook.com/tools/starspace/";
--    license = licenses.mit;
--    platforms = platforms.unix;
--    maintainers = [ maintainers.mausch ];
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index c531a2a06b4c..81792a002d27 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1329,6 +1329,7 @@ mapAliases ({
-   ssb = throw "'ssb' has been removed, as it was broken and unmaintained"; # Added 2023-12-21
-   ssm-agent = amazon-ssm-agent; # Added 2023-10-17
-   starboard-octant-plugin = throw "starboard-octant-plugin has been dropped due to needing octant which is archived"; # Added 2023-09-29
-+  starspace = throw "starspace has been removed from nixpkgs, as it was broken"; # Added 2024-07-15
-   steam-run-native = steam-run; # added 2022-02-21
-   StormLib = stormlib; # Added 2024-01-21
-   sumneko-lua-language-server = lua-language-server; # Added 2023-02-07
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 384d75d0214a..0f37bf41e03e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -36845,8 +36845,6 @@ with pkgs;
- 
-   stardust = callPackage ../games/stardust { };
- 
--  starspace = callPackage ../applications/science/machine-learning/starspace { };
--
-   stockfish = callPackage ../games/stockfish { };
- 
-   steamPackages = recurseIntoAttrs (callPackage ../games/steam { });
+Similar to PR #309377, PR #310514, etc. Use wrapGAppsNoGuiHook to let gobject-introspection find the GLib typelib. Otherwise networkd-notify crashes like this:
+
+    Traceback (most recent call last):
+      File "/nix/store/7rh628ajc4f0jlrwk3pnm43s7nk8pgg9-networkd-notify-unstable-2022-11-29/bin/.networkd-notify-wrapped", line 14, in <module>
+        from gi.repository import GLib as glib
+      File "/nix/store/0x1rkqvaiddldc1si8wjwphz7wbny269-python3.11-pygobject-3.48.2/lib/python3.11/site-packages/gi/importer.py", line 133, in create_module
+        raise ImportError('cannot import name %s, '
+    ImportError: cannot import name GLib, introspection typelib not found
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- ~For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))~
+  - ~[ ] `sandbox = relaxed`~
+  - ~[ ] `sandbox = true`~
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - ~[ ] (Package updates) Added a release notes entry if the change is major or breaking~
+  - ~[ ] (Module updates) Added a release notes entry if the change is significant~
+  - ~[ ] (Module addition) Added a release notes entry if adding a new NixOS module~
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327285
+base-commit: 1e7c214f4708858300a92182e78fd836010e1416

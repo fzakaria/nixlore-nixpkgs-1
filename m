@@ -1,51 +1,164 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "Robert Rose" <robert.rose@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/k3s: accept a list of extraFlags
-Date: Mon, 15 Jul 2024 21:01:49 +0000
-Message-ID: <327476@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/k3s: accept a list of extraFlags
+Date: Mon, 15 Jul 2024 21:01:50 +0000
+Message-ID: <327476.patch.cc2790ff1ed4@nixpkgs.nixlore.dev>
+In-Reply-To: <327476@nixpkgs.nixlore.dev>
+References: <327476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327476/commits/cc2790ff1ed42d625bfe9073c390c215b8b52e72
 X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Accept a list of strings for the `extraFlags` option in addition to the previous single string. I think it would be nice to append `extraFlags` from different modules, the previous behavior for a single string shouldn't be changed.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Accept a list of strings for the extraFlags
+option in addition to the previous single
+string.
 ---
+ .../modules/services/cluster/k3s/default.nix  | 11 +++++----
+ nixos/tests/k3s/auto-deploy.nix               |  2 +-
+ nixos/tests/k3s/etcd.nix                      | 20 ++++++----------
+ nixos/tests/k3s/multi-node.nix                | 23 +++++++------------
+ nixos/tests/k3s/single-node.nix               | 20 ++++++----------
+ 5 files changed, 30 insertions(+), 46 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-CC @NixOS/k3s
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327476
-base-commit: 45eb64faac1a6fb88d5304bd8f7e8d9e9a4dd442
+diff --git a/nixos/modules/services/cluster/k3s/default.nix b/nixos/modules/services/cluster/k3s/default.nix
+index 9274779088a6..cd42b18fe503 100644
+--- a/nixos/modules/services/cluster/k3s/default.nix
++++ b/nixos/modules/services/cluster/k3s/default.nix
+@@ -206,9 +206,12 @@ in
+ 
+     extraFlags = mkOption {
+       description = "Extra flags to pass to the k3s command.";
+-      type = types.str;
+-      default = "";
+-      example = "--no-deploy traefik --cluster-cidr 10.24.0.0/16";
++      type = with types; either str (listOf str);
++      default = [ ];
++      example = [
++        "--no-deploy traefik"
++        "--cluster-cidr 10.24.0.0/16"
++      ];
+     };
+ 
+     disableAgent = mkOption {
+@@ -427,7 +430,7 @@ in
+           ++ (optional (cfg.token != "") "--token ${cfg.token}")
+           ++ (optional (cfg.tokenFile != null) "--token-file ${cfg.tokenFile}")
+           ++ (optional (cfg.configPath != null) "--config ${cfg.configPath}")
+-          ++ [ cfg.extraFlags ]
++          ++ (lib.flatten cfg.extraFlags)
+         );
+       };
+     };
+diff --git a/nixos/tests/k3s/auto-deploy.nix b/nixos/tests/k3s/auto-deploy.nix
+index 11eed4aef95f..c25503ac1087 100644
+--- a/nixos/tests/k3s/auto-deploy.nix
++++ b/nixos/tests/k3s/auto-deploy.nix
+@@ -49,7 +49,7 @@ import ../make-test-python.nix (
+         services.k3s.role = "server";
+         services.k3s.package = k3s;
+         # Slightly reduce resource usage
+-        services.k3s.extraFlags = builtins.toString [
++        services.k3s.extraFlags = [
+           "--disable coredns"
+           "--disable local-storage"
+           "--disable metrics-server"
+diff --git a/nixos/tests/k3s/etcd.nix b/nixos/tests/k3s/etcd.nix
+index 149185d551d7..2616ab02a609 100644
+--- a/nixos/tests/k3s/etcd.nix
++++ b/nixos/tests/k3s/etcd.nix
+@@ -50,20 +50,14 @@ import ../make-test-python.nix (
+           services.k3s = {
+             enable = true;
+             role = "server";
+-            extraFlags = builtins.toString [
++            extraFlags = [
+               "--datastore-endpoint=\"http://192.168.1.1:2379\""
+-              "--disable"
+-              "coredns"
+-              "--disable"
+-              "local-storage"
+-              "--disable"
+-              "metrics-server"
+-              "--disable"
+-              "servicelb"
+-              "--disable"
+-              "traefik"
+-              "--node-ip"
+-              "192.168.1.2"
++              "--disable coredns"
++              "--disable local-storage"
++              "--disable metrics-server"
++              "--disable servicelb"
++              "--disable traefik"
++              "--node-ip 192.168.1.2"
+             ];
+           };
+ 
+diff --git a/nixos/tests/k3s/multi-node.nix b/nixos/tests/k3s/multi-node.nix
+index 361f4946660d..5fe106453f30 100644
+--- a/nixos/tests/k3s/multi-node.nix
++++ b/nixos/tests/k3s/multi-node.nix
+@@ -76,21 +76,14 @@ import ../make-test-python.nix (
+             role = "server";
+             package = k3s;
+             clusterInit = true;
+-            extraFlags = builtins.toString [
+-              "--disable"
+-              "coredns"
+-              "--disable"
+-              "local-storage"
+-              "--disable"
+-              "metrics-server"
+-              "--disable"
+-              "servicelb"
+-              "--disable"
+-              "traefik"
+-              "--node-ip"
+-              "192.168.1.1"
+-              "--pause-image"
+-              "test.local/pause:local"
++            extraFlags = [
++              "--disable coredns"
++              "--disable local-storage"
++              "--disable metrics-server"
++              "--disable servicelb"
++              "--disable traefik"
++              "--node-ip 192.168.1.1"
++              "--pause-image test.local/pause:local"
+             ];
+           };
+           networking.firewall.allowedTCPPorts = [
+diff --git a/nixos/tests/k3s/single-node.nix b/nixos/tests/k3s/single-node.nix
+index e0bc80e8614f..145bce324299 100644
+--- a/nixos/tests/k3s/single-node.nix
++++ b/nixos/tests/k3s/single-node.nix
+@@ -58,19 +58,13 @@ import ../make-test-python.nix (
+         services.k3s.role = "server";
+         services.k3s.package = k3s;
+         # Slightly reduce resource usage
+-        services.k3s.extraFlags = builtins.toString [
+-          "--disable"
+-          "coredns"
+-          "--disable"
+-          "local-storage"
+-          "--disable"
+-          "metrics-server"
+-          "--disable"
+-          "servicelb"
+-          "--disable"
+-          "traefik"
+-          "--pause-image"
+-          "test.local/pause:local"
++        services.k3s.extraFlags = [
++          "--disable coredns"
++          "--disable local-storage"
++          "--disable metrics-server"
++          "--disable servicelb"
++          "--disable traefik"
++          "--pause-image test.local/pause:local"
+         ];
+ 
+         users.users = {

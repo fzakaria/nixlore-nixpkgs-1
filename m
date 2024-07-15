@@ -1,111 +1,81 @@
-From: "Pyrox" <pyrox@pyrox.dev>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] rure: sha256 -> hash, update Cargo.lock
-Date: Mon, 15 Jul 2024 13:39:10 +0000
-Message-ID: <327372.patch.3678e78046d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] python3Packages.twitter-common-collections: remove
+Date: Mon, 15 Jul 2024 13:39:11 +0000
+Message-ID: <327372.patch.a09b4622ecba@nixpkgs.nixlore.dev>
 In-Reply-To: <327372@nixpkgs.nixlore.dev>
 References: <327372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/3678e78046d467a513f10b332c02ce899bed76ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/a09b4622ecbae274588cc32b32eb6358a24a9d23
 X-GitHub-Login: mindstorms6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/rure/Cargo.lock | 24 +++++++++++-----------
- pkgs/development/libraries/rure/pin.json   |  2 +-
- pkgs/development/libraries/rure/update.sh  |  2 +-
- 3 files changed, 14 insertions(+), 14 deletions(-)
+twitter-common-collections has been removed because it is abandoned and
+unmaintained
 
-diff --git a/pkgs/development/libraries/rure/Cargo.lock b/pkgs/development/libraries/rure/Cargo.lock
-index a5ba9527382e..9984478e480f 100644
---- a/pkgs/development/libraries/rure/Cargo.lock
-+++ b/pkgs/development/libraries/rure/Cargo.lock
-@@ -4,30 +4,30 @@ version = 3
+https://github.com/twitter-archive/commons
+---
+ .../twitter-common-collections/default.nix    | 25 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 27 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/twitter-common-collections/default.nix
+
+diff --git a/pkgs/development/python-modules/twitter-common-collections/default.nix b/pkgs/development/python-modules/twitter-common-collections/default.nix
+deleted file mode 100644
+index 89137a326391..000000000000
+--- a/pkgs/development/python-modules/twitter-common-collections/default.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchPypi,
+-  twitter-common-lang,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "twitter.common.collections";
+-  version = "0.3.11";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "ede4caff74928156f7ff38dac9b0811893de41966c39cd5b2fdea53418349ca8";
+-  };
+-
+-  propagatedBuildInputs = [ twitter-common-lang ];
+-
+-  meta = with lib; {
+-    description = "Twitter's common collections";
+-    homepage = "https://twitter.github.io/commons/";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ copumpkin ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 4b887b0e4249..185110624bdd 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -563,6 +563,7 @@ mapAliases ({
+   tumpa = throw "tumpa was promoted to a top-level attribute"; # added 2022-11-19
+   tvdb_api = tvdb-api; # added 2023-10-20
+   tvnamer = throw "tvnamer was moved to pkgs.tvnamer"; # added 2021-07-05
++  twitter-common-collections = throw "twitter-common-collections has been removed because it is abandoned and unmaintained"; # added 2024-07-14
+   types-cryptography = throw "types-cryptography has been removed because it is obsolete since cryptography version 3.4.4."; # added 2022-05-30
+   types-paramiko = throw "types-paramiko has been removed because it was unused."; # added 2022-05-30
+   ufoLib2 = ufolib2; # added 2024-01-07
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3f5156b3fc55..4151e3c6c05c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15752,8 +15752,6 @@ self: super: with self; {
  
- [[package]]
- name = "aho-corasick"
--version = "1.1.2"
-+version = "1.1.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b2969dcb958b36655471fc61f7e416fa76033bdd4bfed0678d8fee1e2d07a1f0"
-+checksum = "8e60d3430d3a69478ad0993f19238d2df97c507009a52b3c10addcd7f6bcb916"
- dependencies = [
-  "memchr",
- ]
+   twitter = callPackage ../development/python-modules/twitter { };
  
- [[package]]
- name = "libc"
--version = "0.2.153"
-+version = "0.2.155"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "9c198f91728a82281a64e1f4f9eeb25d82cb32a5de251c6bd1b5154d63a8e7bd"
-+checksum = "97b3888a4aecf77e811145cadf6eef5901f4782c53886191b2f693f24761847c"
+-  twitter-common-collections = callPackage ../development/python-modules/twitter-common-collections { };
+-
+   twitter-common-confluence = callPackage ../development/python-modules/twitter-common-confluence { };
  
- [[package]]
- name = "memchr"
--version = "2.7.1"
-+version = "2.7.4"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "523dc4f511e55ab87b694dc30d0f820d60906ef06413f93d4d7a1385599cc149"
-+checksum = "78ca9ab1a0babb1e7d5695e3530886289c18cf2f87ec19a575a0abdce112e3a3"
- 
- [[package]]
- name = "regex"
--version = "1.10.3"
-+version = "1.10.5"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b62dbe01f0b06f9d8dc7d49e05a0785f153b00b2c227856282f671e0318c9b15"
-+checksum = "b91213439dad192326a0d7c6ee3955910425f441d7038e0d6933b0aec5c4517f"
- dependencies = [
-  "aho-corasick",
-  "memchr",
-@@ -37,9 +37,9 @@ dependencies = [
- 
- [[package]]
- name = "regex-automata"
--version = "0.4.5"
-+version = "0.4.7"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "5bb987efffd3c6d0d8f5f89510bb458559eab11e4f869acb20bf845e016259cd"
-+checksum = "38caf58cc5ef2fed281f89292ef23f6365465ed9a41b7a7754eb4e26496c92df"
- dependencies = [
-  "aho-corasick",
-  "memchr",
-@@ -48,9 +48,9 @@ dependencies = [
- 
- [[package]]
- name = "regex-syntax"
--version = "0.8.2"
-+version = "0.8.4"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c08c74e62047bb2de4ff487b251e4a92e24f48745648451635cec7d591162d9f"
-+checksum = "7a66a03ae7c801facd77a29370b4faec201768915ac14a721ba36f20bc9c209b"
- 
- [[package]]
- name = "rure"
-diff --git a/pkgs/development/libraries/rure/pin.json b/pkgs/development/libraries/rure/pin.json
-index 7e6b1101702e..9825f6e29ab9 100644
---- a/pkgs/development/libraries/rure/pin.json
-+++ b/pkgs/development/libraries/rure/pin.json
-@@ -1,5 +1,5 @@
- {
-   "pname": "rure",
-   "version": "0.2.2",
--  "sha256": "0n2c9b8arfgcq1l7gr8dfcmdvdbggvfd0msy6sbx3bln74wwbr06"
-+  "hash": "sha256-BuTFOTmWrtGXNl5X0Nx+b7XdKnMN5XdowOy5rNBKTFg="
- }
-diff --git a/pkgs/development/libraries/rure/update.sh b/pkgs/development/libraries/rure/update.sh
-index 6e85d7cf03a7..d9a31cf68a80 100755
---- a/pkgs/development/libraries/rure/update.sh
-+++ b/pkgs/development/libraries/rure/update.sh
-@@ -27,7 +27,7 @@ cat > pin.json <<EOF
- {
-   "pname": "$crate",
-   "version": "$version",
--  "sha256": "$(printf '%s' "$prefetch" | head -n1)"
-+  "hash": "$(nix hash to-sri --type sha256 "$(printf '%s' "$prefetch" | head -n1)")"
- }
- EOF
- 
+   twitter-common-dirutil = callPackage ../development/python-modules/twitter-common-dirutil { };

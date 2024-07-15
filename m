@@ -1,25 +1,23 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.lightning-utilities: 0.11.3.post0 -> 0.11.4 + fix on python 3.12
-Date: Mon, 15 Jul 2024 11:22:49 +0000
-Message-ID: <327202.c2228268643@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jul 2024 11:23:34 +0000
+Message-ID: <327202.c2228269906@nixpkgs.nixlore.dev>
 In-Reply-To: <327202@nixpkgs.nixlore.dev>
 References: <327202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327202#issuecomment-2228268643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327202#issuecomment-2228269906
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 327202` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 327202` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages marked as broken and skipped:
+  2 packages marked as broken and skipped:
 
-- python311Packages.elegy
-- python311Packages.elegy.dist
-- python311Packages.treex
-- python311Packages.treex.dist
+- piper-train
+- piper-train.dist
 
   6 packages failed to build:
 

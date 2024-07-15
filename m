@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tabula: remove
-Date: Mon, 15 Jul 2024 08:06:13 +0000
-Message-ID: <327282.merged.1721030773@nixpkgs.nixlore.dev>
-In-Reply-To: <327282@nixpkgs.nixlore.dev>
-References: <327282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] pdal: 2.7.1 -> 2.7.2
+Date: Mon, 15 Jul 2024 08:11:09 +0000
+Message-ID: <327086.r2177098958@nixpkgs.nixlore.dev>
+In-Reply-To: <327086@nixpkgs.nixlore.dev>
+References: <327086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327282
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327086#pullrequestreview-2177098958
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c365b832ceea6784574747e6bda4a42e46486417.
+Approved.
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>

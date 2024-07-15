@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Birdtray hard codes a default path
-Date: Mon, 15 Jul 2024 13:11:44 +0000
-Message-ID: <291745.c2228473999@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jul 2024 14:36:15 +0000
+Message-ID: <291745.c2228659380@nixpkgs.nixlore.dev>
 In-Reply-To: <291745@nixpkgs.nixlore.dev>
 References: <291745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291745#issuecomment-2228473999
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291745#issuecomment-2228659380
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that [upstream has made a fix](https://github.com/gyunaev/birdtray/commit/54b304d92188429792c264b07ff45897699f2d3e), I've created a PR to [pull in that commit](https://github.com/NixOS/nixpkgs/pull/327363/commits/27374689f0673d055928437e98675143b130a27e). Please give the PR #327363 a test and let me know if it works as expected.
+@eclairevoyant thanks! I am not sure, if it works for me. I can make birdtray start thunderbird and the birdtray log shows an unread message for an inbox as it should. However other than the log and startup, it doesn't seem connected. It shows a red cross as if it was not connected and doesn't show unread counter or quits thunderbird when is quit itself.

@@ -1,16 +1,26 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s_1_28: 1.28.10+k3s1 -> 1.28.11+k3s1
-Date: Mon, 15 Jul 2024 13:10:25 +0000
-Message-ID: <323963.c2228471353@nixpkgs.nixlore.dev>
-In-Reply-To: <323963@nixpkgs.nixlore.dev>
-References: <323963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperlib: init at 3.1.6
+Date: Mon, 15 Jul 2024 16:54:08 +0000
+Message-ID: <323958.c2228965225@nixpkgs.nixlore.dev>
+In-Reply-To: <323958@nixpkgs.nixlore.dev>
+References: <323958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323963#issuecomment-2228471353
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323958#issuecomment-2228965225
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #327366
+Fails to build at the moment.
+```
+┃        >
+┃        > trying https://github.com/Future-Scholars/paperlib-bin/releases/download/release-electron-3.1.6/Paperlib_3.1.6.AppImage
+┃        >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+┃        >                                  Dload  Upload   Total   Spent    Left  Speed
+┃        >   0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
+┃        > curl: (22) The requested URL returned error: 404
+┃        > error: cannot download Paperlib_3.1.6.AppImage from any mirror
+┃        For full logs, run 'nix log /nix/store/y3yqsmfz4f6ny2d4k9ngrbnp64cwyl5w-Paperlib_3.1.6.AppImage.drv'.
+┣━ Dependency Graph:
+```

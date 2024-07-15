@@ -1,17 +1,17 @@
-From: "IldenH" <IldenH@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gittuf: 0.4.0 -> 0.5.1
-Date: Mon, 15 Jul 2024 12:24:32 +0000
-Message-ID: <326274.r2177572440@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jul 2024 12:25:15 +0000
+Message-ID: <326274.c2228382979@nixpkgs.nixlore.dev>
 In-Reply-To: <326274@nixpkgs.nixlore.dev>
 References: <326274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326274#pullrequestreview-2177572440
-X-GitHub-Login: IldenH
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326274#issuecomment-2228382979
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: IldenH <IldenH@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1826

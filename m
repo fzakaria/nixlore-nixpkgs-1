@@ -1,19 +1,17 @@
 From: "dani0854" <dani0854@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.joblib: update and fix lscpu warning
-Date: Mon, 15 Jul 2024 22:08:27 +0000
-Message-ID: <322374.rc1678448548@nixpkgs.nixlore.dev>
-In-Reply-To: <322374.rc1676833410@nixpkgs.nixlore.dev>
-References: <322374@nixpkgs.nixlore.dev> <322374.rc1676833410@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jul 2024 22:17:31 +0000
+Message-ID: <322374.c2229531536@nixpkgs.nixlore.dev>
+In-Reply-To: <322374@nixpkgs.nixlore.dev>
+References: <322374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322374#discussion_r1678448548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322374#issuecomment-2229531536
 X-GitHub-Login: dani0854
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/joblib/ignore_phys_cores_in_build_env.patch b/pkgs/development/python-modules/joblib/ignore_phys_cores_in_build_env.patch
-
-I don't think a stub would be a good choice, since this behavior only need to happen when this package is used during other package build. And having a stub would only complicate things.
-
-Regarding the nix-shell problem, I found a different solution, using `NIX_BUILD_TOP == "/build"`. Nix-shell would have it set to `/tmp`. And unless you are in chroot environment, you probably won't have `build` directory in the root.
+I dug a little bit deeper. `lscpu` won't work because it uses `/sys/devices/system/cpu/possible`, which is not present in sandbox environment. After looking at different environment variables, I have found 2 solutions to the problem:
+1. Use `NIX_BUILD_TOP == "/build"`, since it's unlikely that you would have a `/build` directory unless in chroot.
+2. Check for `/sys`, which is required by `lscpu`. Though not sure how that would play out on darwin, and other OS. But that might be a better option after all.

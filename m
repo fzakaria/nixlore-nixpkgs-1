@@ -1,67 +1,76 @@
-From: "Max" <max@privatevoid.net>
+From: "victorhooi" <victorhooi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/pam: use Kanidm's package option
-Date: Mon, 15 Jul 2024 22:43:17 +0000
-Message-ID: <327499.patch.1dd44eaf6766@nixpkgs.nixlore.dev>
-In-Reply-To: <327499@nixpkgs.nixlore.dev>
-References: <327499@nixpkgs.nixlore.dev>
+Subject: Ghidra package isn't running on macOS?
+Date: Mon, 15 Jul 2024 22:44:29 +0000
+Message-ID: <327500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327499/commits/1dd44eaf6766ea7c9e2c11f91d9f978aa13e2aec
-X-GitHub-Login: max-privatevoid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327500
+X-GitHub-Login: victorhooi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/security/pam.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+### Describe the bug
 
-diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-index b63eb6276a81..672c86c5b073 100644
---- a/nixos/modules/security/pam.nix
-+++ b/nixos/modules/security/pam.nix
-@@ -637,7 +637,7 @@ let
-           { name = "mysql"; enable = cfg.mysqlAuth; control = "sufficient"; modulePath = "${pkgs.pam_mysql}/lib/security/pam_mysql.so"; settings = {
-             config_file = "/etc/security/pam_mysql.conf";
-           }; }
--          { name = "kanidm"; enable = config.services.kanidm.enablePam; control = "sufficient"; modulePath = "${pkgs.kanidm}/lib/pam_kanidm.so"; settings = {
-+          { name = "kanidm"; enable = config.services.kanidm.enablePam; control = "sufficient"; modulePath = "${config.services.kanidm.package}/lib/pam_kanidm.so"; settings = {
-             ignore_unknown_user = true;
-           }; }
-           { name = "sss"; enable = config.services.sssd.enable; control = if cfg.sssdStrictAccess then "[default=bad success=ok user_unknown=ignore]" else "sufficient"; modulePath = "${pkgs.sssd}/lib/security/pam_sss.so"; }
-@@ -750,7 +750,7 @@ let
-           { name = "ldap"; enable = use_ldap; control = "sufficient"; modulePath = "${pam_ldap}/lib/security/pam_ldap.so"; settings = {
-             use_first_pass = true;
-           }; }
--          { name = "kanidm"; enable = config.services.kanidm.enablePam; control = "sufficient"; modulePath = "${pkgs.kanidm}/lib/pam_kanidm.so"; settings = {
-+          { name = "kanidm"; enable = config.services.kanidm.enablePam; control = "sufficient"; modulePath = "${config.services.kanidm.package}/lib/pam_kanidm.so"; settings = {
-             ignore_unknown_user = true;
-             use_first_pass = true;
-           }; }
-@@ -787,7 +787,7 @@ let
-           { name = "mysql"; enable = cfg.mysqlAuth; control = "sufficient"; modulePath = "${pkgs.pam_mysql}/lib/security/pam_mysql.so"; settings = {
-             config_file = "/etc/security/pam_mysql.conf";
-           }; }
--          { name = "kanidm"; enable = config.services.kanidm.enablePam; control = "sufficient"; modulePath = "${pkgs.kanidm}/lib/pam_kanidm.so"; }
-+          { name = "kanidm"; enable = config.services.kanidm.enablePam; control = "sufficient"; modulePath = "${config.services.kanidm.package}/lib/pam_kanidm.so"; }
-           { name = "sss"; enable = config.services.sssd.enable; control = "sufficient"; modulePath = "${pkgs.sssd}/lib/security/pam_sss.so"; }
-           { name = "krb5"; enable = config.security.pam.krb5.enable; control = "sufficient"; modulePath = "${pam_krb5}/lib/security/pam_krb5.so"; settings = {
-             use_first_pass = true;
-@@ -841,7 +841,7 @@ let
-           { name = "mysql"; enable = cfg.mysqlAuth; control = "optional"; modulePath = "${pkgs.pam_mysql}/lib/security/pam_mysql.so"; settings = {
-             config_file = "/etc/security/pam_mysql.conf";
-           }; }
--          { name = "kanidm"; enable = config.services.kanidm.enablePam; control = "optional"; modulePath = "${pkgs.kanidm}/lib/pam_kanidm.so"; }
-+          { name = "kanidm"; enable = config.services.kanidm.enablePam; control = "optional"; modulePath = "${config.services.kanidm.package}/lib/pam_kanidm.so"; }
-           { name = "sss"; enable = config.services.sssd.enable; control = "optional"; modulePath = "${pkgs.sssd}/lib/security/pam_sss.so"; }
-           { name = "krb5"; enable = config.security.pam.krb5.enable; control = "optional"; modulePath = "${pam_krb5}/lib/security/pam_krb5.so"; }
-           { name = "otpw"; enable = cfg.otpwAuth; control = "optional"; modulePath = "${pkgs.otpw}/lib/security/pam_otpw.so"; }
-@@ -1517,7 +1517,7 @@ in
-       # Include the PAM modules in the system path mostly for the manpages.
-       [ pkgs.pam ]
-       ++ optional config.users.ldap.enable pam_ldap
--      ++ optional config.services.kanidm.enablePam pkgs.kanidm
-+      ++ optional config.services.kanidm.enablePam config.services.kanidm.package
-       ++ optional config.services.sssd.enable pkgs.sssd
-       ++ optionals config.security.pam.krb5.enable [pam_krb5 pam_ccreds]
-       ++ optionals config.security.pam.enableOTPW [ pkgs.otpw ]
+I have a macOS machine using these nix with [this template](https://github.com/dustinlyons/nixos-config).
+
+I'm attempting to install [Ghidra](https://github.com/NationalSecurityAgency/ghidra) so I can run it on this box.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Add `ghidra` to my packages.nix file
+2. Run `nix run ./#build-switch` from the above Nix on macOS template.
+
+### Expected behavior
+
+This should install the Ghidra binary in my path, so that I can run it from the CLI.
+
+However, there doesn't appear to be anything beginning with "ghidra" in my path.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+
+Initially I tried to install the Ghidra cask (since I )
+
+However, that didn't seem to put the Ghidra binary in /Applications as expected - I'm still not sure why this didn't work on Nix:
+
+https://www.reddit.com/r/NixOS/comments/1dzsrsl/installing_ghidra_cask_via_nixhomemanager_not/
+
+That's when I decided to simply try the Ghidra package in Nixpkgs.
+
+### Notify maintainers
+
+@roblabla @vringar @chayleaf @xeniarose @jchv @afh @emilytrau
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+❯ nix-shell -p nix-info --run "nix-info -m"                               
+error:
+       … while calling the 'import' builtin
+         at «string»:1:18:
+            1| {...}@args: with import <nixpkgs> args; (pkgs.runCommandCC or pkgs.runCommand) "shell" { buildInputs = [ (nix-info) ]; } ""
+             |                  ^
+
+       … while realising the context of a path
+
+       … while calling the 'findFile' builtin
+         at «string»:1:25:
+            1| {...}@args: with import <nixpkgs> args; (pkgs.runCommandCC or pkgs.runCommand) "shell" { buildInputs = [ (nix-info) ]; } ""
+             |                         ^
+
+       error: file 'nixpkgs' was not found in the Nix search path (add it using $NIX_PATH or -I)
+
+nixos-config on  main [!] 
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/327500

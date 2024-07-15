@@ -1,47 +1,96 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tumpa: remove
-Date: Mon, 15 Jul 2024 07:45:16 +0000
-Message-ID: <327294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tumpa: remove
+Date: Mon, 15 Jul 2024 07:45:17 +0000
+Message-ID: <327294.patch.0bcfd8e38d36@nixpkgs.nixlore.dev>
+In-Reply-To: <327294@nixpkgs.nixlore.dev>
+References: <327294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327294/commits/0bcfd8e38d360ba14d7b9e85ab4e6a5efcf76d6d
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/tumpa/default.nix | 42 ------------------------
+ pkgs/top-level/aliases.nix               |  1 +
+ pkgs/top-level/all-packages.nix          |  4 ---
+ 3 files changed, 1 insertion(+), 46 deletions(-)
+ delete mode 100644 pkgs/applications/misc/tumpa/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327294
-base-commit: 165c172575b6380bcbbdfe9ccb2901220efaffb6
+diff --git a/pkgs/applications/misc/tumpa/default.nix b/pkgs/applications/misc/tumpa/default.nix
+deleted file mode 100644
+index cc73b7fa6901..000000000000
+--- a/pkgs/applications/misc/tumpa/default.nix
++++ /dev/null
+@@ -1,42 +0,0 @@
+-{ lib
+-, python3
+-, fetchFromGitHub
+-, wrapQtAppsHook
+-}:
+-
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "tumpa";
+-  version = "0.1.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "kushaldas";
+-    repo = "tumpa";
+-    rev = "v${version}";
+-    hash = "sha256-sT+IasupBxkfYoOULRvG429ZHA94uAJoYfFd1Whs0J4=";
+-  };
+-
+-  propagatedBuildInputs = with python3.pkgs; [
+-    setuptools
+-    johnnycanencrypt
+-    pyside2
+-  ];
+-
+-  nativeBuildInputs = [
+-    wrapQtAppsHook
+-  ];
+-
+-  dontWrapQtApps = true;
+-  preFixup = ''
+-    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
+-  '';
+-
+-  doCheck = false;
+-
+-  meta = with lib; {
+-    description = "OpenPGP key creation and smartcard access";
+-    homepage = "https://github.com/kushaldas/tumpa";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ _0x4A6F ];
+-    broken = true;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index c531a2a06b4c..7664574edace 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1376,6 +1376,7 @@ mapAliases ({
+   trezor_agent = trezor-agent; # Added 2024-01-07
+   trustedGrub = throw "trustedGrub has been removed, because it is not maintained upstream anymore"; # Added 2023-05-10
+   trustedGrub-for-HP = throw "trustedGrub-for-HP has been removed, because it is not maintained upstream anymore"; # Added 2023-05-10
++  tumpa = throw "tumpa has been removed, as it is broken"; # Added 2024-07-15
+   tvbrowser-bin = tvbrowser; # Added 2023-03-02
+   typst-fmt = typstfmt; # Added 2023-07-15
+   typst-preview = throw "The features of 'typst-preview' have been consolidated to 'tinymist', an all-in-one language server for typst"; # Added 2024-07-07
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bc3b24d45590..55be78496303 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34548,10 +34548,6 @@ with pkgs;
+ 
+   tudu = callPackage ../applications/office/tudu { };
+ 
+-  tumpa = callPackage ../applications/misc/tumpa {
+-    inherit (pkgs.libsForQt5) wrapQtAppsHook;
+-  };
+-
+   tuna = python3Packages.callPackage ../os-specific/linux/tuna { };
+ 
+   tunefish = callPackage ../applications/audio/tunefish {

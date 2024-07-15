@@ -1,27 +1,15 @@
-From: "Sail0rd" <Sail0rd@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Create ansible gendoc
-Date: Mon, 15 Jul 2024 15:21:19 +0000
-Message-ID: <327352.rc1678006633@nixpkgs.nixlore.dev>
-In-Reply-To: <327352.rc1677967472@nixpkgs.nixlore.dev>
-References: <327352@nixpkgs.nixlore.dev> <327352.rc1677967472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] warp-terminal: 0.2024.06.25.08.02.stable_01 -> 0.2024.07.09.08.01.stable_00
+Date: Mon, 15 Jul 2024 15:21:49 +0000
+Message-ID: <327329.merged.1721056909@nixpkgs.nixlore.dev>
+In-Reply-To: <327329@nixpkgs.nixlore.dev>
+References: <327329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327352#discussion_r1678006633
-X-GitHub-Login: Sail0rd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327329
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ansible-gendoc/default.nix b/pkgs/development/python-modules/ansible-gendoc/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +    gitpython
-> +    typer
-> +    giturlparse
-> +  ];
-> +
-> +  doCheck = false;
-> +
-> +  postInstall = ''
-
-Thanks a lot for your feedback, unfortunately I tried to specify the build system and it appears that this package rely on old version of other packages that aren't in nixpkgs and `pythonRelaxDeps` does not seem to work, I think I'll have to close the PR :/ but thanks for taking the time to review this :)
+Merged into release-24.05 as 49aa24318ca2468a131fb25b3b8b0593601b7de2.

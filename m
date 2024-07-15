@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovide: 0.13.1 -> 0.13.2
-Date: Mon, 15 Jul 2024 12:16:10 +0000
-Message-ID: <326813.merged.1721045770@nixpkgs.nixlore.dev>
-In-Reply-To: <326813@nixpkgs.nixlore.dev>
-References: <326813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] username-anarchy: init at 0.5
+Date: Mon, 15 Jul 2024 12:19:27 +0000
+Message-ID: <326889.merged.1721045967@nixpkgs.nixlore.dev>
+In-Reply-To: <326889@nixpkgs.nixlore.dev>
+References: <326889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326813
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326889
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as febfe916e15b854b7dc53ed7222c15146a1b7aa2.
+Merged into release-24.05 as b1896743d78b7146269a309e1ed64f63c4d6962d.

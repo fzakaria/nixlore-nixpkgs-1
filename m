@@ -1,15 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helmfile: 0.165.0 -> 0.166.0
-Date: Mon, 15 Jul 2024 14:39:48 +0000
-Message-ID: <326506.c2228666648@nixpkgs.nixlore.dev>
-In-Reply-To: <326506@nixpkgs.nixlore.dev>
-References: <326506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/alsa: kill sound.enable and friends with fire
+Date: Mon, 15 Jul 2024 14:43:16 +0000
+Message-ID: <326262.c2228674076@nixpkgs.nixlore.dev>
+In-Reply-To: <326262@nixpkgs.nixlore.dev>
+References: <326262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326506#issuecomment-2228666648
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326262#issuecomment-2228674076
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wait a second... this is the same as #326798 which was already merged... Looks like the merged didn't actually do anything. Thanks anyway!
+People should be removing this because all of this messes with Pulseaudio/Pipewire/JACK/whatever other sound daemon you're using (and you should be using one).

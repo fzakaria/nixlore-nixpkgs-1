@@ -1,18 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redmine: 5.1.2 -> 5.1.3
-Date: Mon, 15 Jul 2024 19:49:29 +0000
-Message-ID: <325349.c2229262334@nixpkgs.nixlore.dev>
-In-Reply-To: <325349@nixpkgs.nixlore.dev>
-References: <325349@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_PDF4QT_1.3.7_=E2=86=92_1.4.0?=
+Date: Mon, 15 Jul 2024 19:53:47 +0000
+Message-ID: <325092.c2229269298@nixpkgs.nixlore.dev>
+In-Reply-To: <325092@nixpkgs.nixlore.dev>
+References: <325092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325349#issuecomment-2229262334
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325092#issuecomment-2229269298
+X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hey @felixsinger :wave:
-
-sorry i didn't mean to ignore you - i have been swamped with various things and then got sick for a few days
-are you making any progress?
+@Aleksanaa is it possible to backport to 24.05?

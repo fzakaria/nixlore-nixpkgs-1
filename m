@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python312Packages.pyindego: 3.1.1 -> 3.2.1
-Date: Mon, 15 Jul 2024 21:57:17 +0000
-Message-ID: <327487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python312Packages.pyindego: 3.1.1 -> 3.2.1
+Date: Mon, 15 Jul 2024 21:57:18 +0000
+Message-ID: <327487.patch.5afbc8074215@nixpkgs.nixlore.dev>
+In-Reply-To: <327487@nixpkgs.nixlore.dev>
+References: <327487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327487/commits/5afbc8074215c086acbc251070476eeb27009a57
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,46 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/sander1988/pyIndego/releases/tag/3.2.0
 https://github.com/sander1988/pyIndego/releases/tag/3.2.1
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pyindego/default.nix         | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327487
-base-commit: 3d1c1c0fceff9c91ec88ca56d58d340bf0c91439
+diff --git a/pkgs/development/python-modules/pyindego/default.nix b/pkgs/development/python-modules/pyindego/default.nix
+index 98e5e3ba6ee6..2f2ceb9d59a1 100644
+--- a/pkgs/development/python-modules/pyindego/default.nix
++++ b/pkgs/development/python-modules/pyindego/default.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+ 
+   # build-system
+   setuptools,
+@@ -20,15 +20,20 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyindego";
+-  version = "3.1.1";
++  version = "3.2.1";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    pname = "pyIndego";
+-    inherit version;
+-    hash = "sha256-lRDi6qYMaPI8SiSNe0vzlKb92axujt44aei8opNPDug=";
++  src = fetchFromGitHub {
++    owner = "jm-73";
++    repo = "pyIndego";
++    rev = "refs/tags/${version}";
++    hash = "sha256-wPQocacWwWjEH4boMZ33aW/NPvdD6LSmMTFXGwBwwq8=";
+   };
+ 
++  postPatch = ''
++    sed -i "/addopts/d" pytest.ini
++  '';
++
+   build-system = [ setuptools ];
+ 
+   dependencies = [

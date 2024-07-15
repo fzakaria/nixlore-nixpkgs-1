@@ -1,16 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maskromtool: 2024-06-23 -> 2024-07-14
-Date: Mon, 15 Jul 2024 14:26:09 +0000
-Message-ID: <327237.c2228636158@nixpkgs.nixlore.dev>
-In-Reply-To: <327237@nixpkgs.nixlore.dev>
-References: <327237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] geographiclib: 2.3 -> 2.4
+Date: Mon, 15 Jul 2024 14:27:32 +0000
+Message-ID: <327223.merged.1721053652@nixpkgs.nixlore.dev>
+In-Reply-To: <327223@nixpkgs.nixlore.dev>
+References: <327223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327237#issuecomment-2228636158
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327223
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@evanrichter merge not permitted (#305350): 
-pkgs/tools/graphics/maskromtool/default.nix is not in pkgs/by-name/
+Merged into master as 5223667842f19d342ce9822cba0f0ba549f50a04.

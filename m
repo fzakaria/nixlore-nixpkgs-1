@@ -1,15 +1,15 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: provide debug symbols on darwin
-Date: Mon, 15 Jul 2024 13:40:19 +0000
-Message-ID: <327136.c2228533963@nixpkgs.nixlore.dev>
-In-Reply-To: <327136@nixpkgs.nixlore.dev>
-References: <327136@nixpkgs.nixlore.dev>
+Subject: Re: hp-toolbox missing python-dbus
+Date: Mon, 15 Jul 2024 13:45:49 +0000
+Message-ID: <327132.c2228545963@nixpkgs.nixlore.dev>
+In-Reply-To: <327132@nixpkgs.nixlore.dev>
+References: <327132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327136#issuecomment-2228533963
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327132#issuecomment-2228545963
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, going to revert to draft as this is more complicated than I'd initially hoped.
+This is strange, as the package is called dbus-python and it is on version 1.3.2, which is greater than 0.80...

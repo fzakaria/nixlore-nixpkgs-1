@@ -1,52 +1,68 @@
 From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] flameshot: 12.1.0 -> 12.1.0-unstable-2024-07-02
-Date: Mon, 15 Jul 2024 00:46:46 +0000
-Message-ID: <327228.patch.2bad3487c6c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] flameshot: add flag for wlr support
+Date: Mon, 15 Jul 2024 00:46:47 +0000
+Message-ID: <327228.patch.0f4326b2f17d@nixpkgs.nixlore.dev>
 In-Reply-To: <327228@nixpkgs.nixlore.dev>
 References: <327228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327228/commits/2bad3487c6c3fc69d8aeb308cc22d8d8fc6ddafd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327228/commits/0f4326b2f17d0a470f72ef9f0791dfd5dd93ab4f
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fl/flameshot/package.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/by-name/fl/flameshot/package.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/pkgs/by-name/fl/flameshot/package.nix b/pkgs/by-name/fl/flameshot/package.nix
-index c3bd0c64bee4..233a9e314f02 100644
+index 233a9e314f02..bb7137fb48bc 100644
 --- a/pkgs/by-name/fl/flameshot/package.nix
 +++ b/pkgs/by-name/fl/flameshot/package.nix
-@@ -7,23 +7,24 @@
+@@ -5,10 +5,14 @@
+ , cmake
+ , nix-update-script
  , fetchpatch
++, grim
++, makeBinaryWrapper
++, enableWlrSupport ? false
  }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
+ stdenv.mkDerivation {
    pname = "flameshot";
--  version = "12.1.0";
-+  version = "12.1.0-unstable-2024-07-02";
++  # wlr screenshotting is currently only available on unstable version (>12.1.0)
+   version = "12.1.0-unstable-2024-07-02";
  
    src = fetchFromGitHub {
-     owner = "flameshot-org";
-     repo = "flameshot";
--    rev = "v12.1.0";
--    sha256 = "sha256-omyMN8d+g1uYsEw41KmpJCwOmVWLokEfbW19vIvG79w=";
-+    rev = "ccb5a27b136a633911b3b1006185530d9beeea5d";
-+    hash = "sha256-JIXsdVUR/4183aJ0gvNGYPTyCzX7tCrk8vRtR8bcdhE=";
-   };
+@@ -36,6 +40,7 @@ stdenv.mkDerivation {
  
-   patches = [
-     # https://github.com/flameshot-org/flameshot/pull/3166
-+    # fixes fractional scaling calculations on wayland
-     (fetchpatch {
-       name = "10-fix-wayland.patch";
-       url = "https://github.com/flameshot-org/flameshot/commit/5fea9144501f7024344d6f29c480b000b2dcd5a6.patch";
--      sha256 = "sha256-SnjVbFMDKD070vR4vGYrwLw6scZAFaQA4b+MbI+0W9E=";
-+      hash = "sha256-SnjVbFMDKD070vR4vGYrwLw6scZAFaQA4b+MbI+0W9E=";
-     })
+   cmakeFlags = [
+     (lib.cmakeBool "USE_WAYLAND_CLIPBOARD" true)
++    (lib.cmakeBool "USE_WAYLAND_GRIM" enableWlrSupport)
    ];
  
+   nativeBuildInputs = [
+@@ -43,6 +48,7 @@ stdenv.mkDerivation {
+     libsForQt5.qttools
+     libsForQt5.qtsvg
+     libsForQt5.wrapQtAppsHook
++    makeBinaryWrapper
+   ];
+ 
+   buildInputs = [
+@@ -50,6 +56,14 @@ stdenv.mkDerivation {
+     libsForQt5.kguiaddons
+   ];
+ 
++  dontWrapQtApps = true;
++
++  postFixup = ''
++    wrapProgram $out/bin/flameshot \
++      ${lib.optionalString enableWlrSupport "--prefix PATH : ${lib.makeBinPath [ grim ]}"} \
++      ''${qtWrapperArgs[@]}
++  '';
++
+   meta = with lib; {
+     description = "Powerful yet simple to use screenshot software";
+     homepage = "https://github.com/flameshot-org/flameshot";

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tilt: 0.33.10 -> 0.33.13
-Date: Mon, 15 Jul 2024 13:19:42 +0000
-Message-ID: <307432.merged.1721049582@nixpkgs.nixlore.dev>
-In-Reply-To: <307432@nixpkgs.nixlore.dev>
-References: <307432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.busylight-for-humans: init at 0.32.0
+Date: Mon, 15 Jul 2024 15:24:30 +0000
+Message-ID: <307469.c2228770982@nixpkgs.nixlore.dev>
+In-Reply-To: <307469@nixpkgs.nixlore.dev>
+References: <307469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307432
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307469#issuecomment-2228770982
+X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d12a2d7177f9126b8d1be9ec494b6c6c47f03c7.
+@NixOS/nixpkgs-merge-bot merge

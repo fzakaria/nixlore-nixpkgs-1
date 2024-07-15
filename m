@@ -1,42 +1,35 @@
-From: "RockWolf" <git@rockwolf.eu>
+From: "Bruno Rodrigues" <bruno@brodrigues.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] stackit-cli: 0.8.1 -> 0.9.0
-Date: Mon, 15 Jul 2024 13:38:23 +0000
-Message-ID: <327372.patch.e56e425992c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] quarto: 1.5.53 -> 1.5.54
+Date: Mon, 15 Jul 2024 13:38:24 +0000
+Message-ID: <327372.patch.1529e1fca528@nixpkgs.nixlore.dev>
 In-Reply-To: <327372@nixpkgs.nixlore.dev>
 References: <327372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/e56e425992c0db3f4c03c60d4e7c6370c0410bea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/1529e1fca528ca13ad31562af71a010cf12b3841
 X-GitHub-Login: mindstorms6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/stackit-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/quarto/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/st/stackit-cli/package.nix b/pkgs/by-name/st/stackit-cli/package.nix
-index 790978872c9e..a239db3c7b68 100644
---- a/pkgs/by-name/st/stackit-cli/package.nix
-+++ b/pkgs/by-name/st/stackit-cli/package.nix
-@@ -12,16 +12,16 @@
+diff --git a/pkgs/development/libraries/quarto/default.nix b/pkgs/development/libraries/quarto/default.nix
+index e90f7f8f4b5a..44319657eb18 100644
+--- a/pkgs/development/libraries/quarto/default.nix
++++ b/pkgs/development/libraries/quarto/default.nix
+@@ -19,10 +19,10 @@
  
- buildGoModule rec {
-   pname = "stackit-cli";
--  version = "0.8.1";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "stackitcloud";
-     repo = "stackit-cli";
-     rev = "v${version}";
--    hash = "sha256-egAN97ANeuadxHpEpqI6eTjZRuPR2O2khjh0wgGLqIM=";
-+    hash = "sha256-md21Cq+Az7Wwq9Q+4AHDKvFMD5skUCxtwfJzN6ekJes=";
+ stdenv.mkDerivation (final: {
+   pname = "quarto";
+-  version = "1.5.53";
++  version = "1.5.54";
+   src = fetchurl {
+     url = "https://github.com/quarto-dev/quarto-cli/releases/download/v${final.version}/quarto-${final.version}-linux-amd64.tar.gz";
+-    sha256 = "sha256-6/gq1yD4almO+CUY5xVnhWCjmu3teiJEGE7ONE1Zk8A=";
++    sha256 = "sha256-QkqMWaa5fLrKmgr5ix08FX1Efdrj78oDQKuLtl2QB0k=";
    };
  
--  vendorHash = "sha256-vHzPNNU2im22bypkxaweBLcC9KAuuCobNrZ6l7jvv9s=";
-+  vendorHash = "sha256-fDGqtvDtIAbTGWief4liTJjRSF2mtP0IchT9sy9qXcQ=";
- 
-   subPackages = [ "." ];
- 
+   nativeBuildInputs = [

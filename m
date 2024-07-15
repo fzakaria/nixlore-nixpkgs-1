@@ -1,37 +1,20 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arc-browser: 1.49.1-51495 -> 1.51.0-51691
-Date: Mon, 15 Jul 2024 16:34:01 +0000
-Message-ID: <327413.patch.0178567a109c@nixpkgs.nixlore.dev>
-In-Reply-To: <327413@nixpkgs.nixlore.dev>
-References: <327413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] stats: 2.10.19 -> 2.11.1
+Date: Mon, 15 Jul 2024 16:35:41 +0000
+Message-ID: <327414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327413/commits/0178567a109cd9b5984cf22141f5d18c36682cb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327414
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2a0f95dbaf85fa913fd8c2b222c6b5a6b694afb0)
----
- pkgs/by-name/ar/arc-browser/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #327148.
 
-diff --git a/pkgs/by-name/ar/arc-browser/package.nix b/pkgs/by-name/ar/arc-browser/package.nix
-index dfa2ff46745f..a3b7f014473d 100644
---- a/pkgs/by-name/ar/arc-browser/package.nix
-+++ b/pkgs/by-name/ar/arc-browser/package.nix
-@@ -9,11 +9,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "arc-browser";
--  version = "1.49.1-51495";
-+  version = "1.51.0-51691";
- 
-   src = fetchurl {
-     url = "https://releases.arc.net/release/Arc-${finalAttrs.version}.dmg";
--    hash = "sha256-9wuZQgf8uta0ynMRe3GKqORZsCuwhvxjSpGLajCp7N8=";
-+    hash = "sha256-d1dCx9knh7LqtRWzDsuPW1OD65CuZ9SPkOvyoDT4Q6c=";
-   };
- 
-   nativeBuildInputs = [ undmg ];
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327414
+base-commit: be45415f0f321f030f8c76723fd15d4b0f3a02fb

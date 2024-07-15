@@ -1,15 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprspace: remove
-Date: Mon, 15 Jul 2024 13:35:03 +0000
-Message-ID: <327300.merged.1721050503@nixpkgs.nixlore.dev>
-In-Reply-To: <327300@nixpkgs.nixlore.dev>
-References: <327300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opendylan: remove
+Date: Mon, 15 Jul 2024 13:37:17 +0000
+Message-ID: <327304.rc1677846854@nixpkgs.nixlore.dev>
+In-Reply-To: <327304.rc1677614716@nixpkgs.nixlore.dev>
+References: <327304@nixpkgs.nixlore.dev> <327304.rc1677614716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327304#discussion_r1677846854
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5240185fa3a707d4e69a5ef19e8a42c9dda334bf.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -11139,16 +11139,10 @@ with pkgs;
+> [...]
+> -    opendylan-bootstrap = opendylan_bin;
+> -  };
+> -
+>    openfec = callPackage ../development/libraries/openfec { };
+>  
+>    ophis = python3Packages.callPackage ../development/compilers/ophis { };
+>  
+> -  opendylan_bin = callPackage ../development/compilers/opendylan/bin.nix { };
+
+added.

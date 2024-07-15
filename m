@@ -1,56 +1,47 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] hadolint-sarif: fetchFromGitHub -> fetchCrate
-Date: Mon, 15 Jul 2024 18:48:30 +0000
-Message-ID: <327455.patch.ee0085a562c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] hadolint-sarif: add updateScript
+Date: Mon, 15 Jul 2024 18:48:31 +0000
+Message-ID: <327455.patch.8960ca71be59@nixpkgs.nixlore.dev>
 In-Reply-To: <327455@nixpkgs.nixlore.dev>
 References: <327455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327455/commits/ee0085a562c876966234cea936afd57cc62d843d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327455/commits/8960ca71be59d29e9920160806f9cae7b929cf2e
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this makes things much easier to build as we don't need to account for
-the monorepo
 ---
- pkgs/by-name/ha/hadolint-sarif/package.nix | 17 +++++------------
- 1 file changed, 5 insertions(+), 12 deletions(-)
+ pkgs/by-name/ha/hadolint-sarif/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ha/hadolint-sarif/package.nix b/pkgs/by-name/ha/hadolint-sarif/package.nix
-index 94d34e2d4a1c..926d459dbab5 100644
+index 926d459dbab5..5996be333c13 100644
 --- a/pkgs/by-name/ha/hadolint-sarif/package.nix
 +++ b/pkgs/by-name/ha/hadolint-sarif/package.nix
-@@ -1,6 +1,6 @@
- {
-   lib,
--  fetchFromGitHub,
-+  fetchCrate,
+@@ -3,6 +3,7 @@
+   fetchCrate,
    rustPlatform,
    hadolint-sarif,
++  nix-update-script,
    testers,
-@@ -9,19 +9,12 @@ rustPlatform.buildRustPackage rec {
-   pname = "hadolint-sarif";
-   version = "0.5.0";
- 
--  src = fetchFromGitHub {
--    owner = "psastras";
--    repo = "sarif-rs";
--    rev = "hadolint-sarif-v${version}";
--    hash = "sha256-RnoJfmkrqdhOioGkB7rTzHQ3kx9vIRfWDJN30/8JAvM=";
-+  src = fetchCrate {
-+    inherit pname version;
-+    hash = "sha256-Zh3y31Q+ue1TqncZpdX+fAp2yfEnv8W8jkzUW7UvrKg=";
-   };
- 
--  cargoHash = "sha256-x2JHMc8OcOVCJ0X68tTyMI8P7bM8javjkYlrHBLMjus=";
--  cargoBuildFlags = [
--    "--package"
--    "hadolint-sarif"
--  ];
--  cargoTestFlags = cargoBuildFlags;
-+  cargoHash = "sha256-bwEQ9lZXvZL6JN24N8gRdbV5gcFiH1fQ59PQILfW1z8=";
+ }:
+ rustPlatform.buildRustPackage rec {
+@@ -18,13 +19,14 @@ rustPlatform.buildRustPackage rec {
  
    passthru = {
      tests.version = testers.testVersion { package = hadolint-sarif; };
++    updateScript = nix-update-script { };
+   };
+ 
+   meta = {
+     description = "A CLI tool to convert hadolint diagnostics into SARIF";
+     homepage = "https://psastras.github.io/sarif-rs";
+-    mainProgram = "hadolint-sarif";
+-    maintainers = with lib.maintainers; [ getchoo ];
+     license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ getchoo ];
++    mainProgram = "hadolint-sarif";
+   };
+ }

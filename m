@@ -1,55 +1,78 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] thunderbird-128: init at 128.0esr
-Date: Mon, 15 Jul 2024 13:38:46 +0000
-Message-ID: <327372.patch.8ecdea6a46e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] thunderbird: cleanup patch filenames
+Date: Mon, 15 Jul 2024 13:38:47 +0000
+Message-ID: <327372.patch.7f0ad3fc6129@nixpkgs.nixlore.dev>
 In-Reply-To: <327372@nixpkgs.nixlore.dev>
 References: <327372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/8ecdea6a46e165999346576133386afcdcae0e3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/7f0ad3fc6129df66273aebc674100475d11e8ea0
 X-GitHub-Login: mindstorms6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://blog.thunderbird.net/2024/07/welcome-to-thunderbird-128-nebula/
+- drop old no-buildconfig.patch, forgotten from thunderbird 102
+- rename the -115 version to no-buildconfig.patch (without changes)
 ---
- .../networking/mailreaders/thunderbird/packages.nix   | 11 +++++++++++
- pkgs/top-level/all-packages.nix                       |  2 ++
- 2 files changed, 13 insertions(+)
+ .../thunderbird/no-buildconfig-115.patch            | 13 -------------
+ .../mailreaders/thunderbird/no-buildconfig.patch    | 10 +++++-----
+ .../networking/mailreaders/thunderbird/packages.nix |  2 +-
+ 3 files changed, 6 insertions(+), 19 deletions(-)
+ delete mode 100644 pkgs/applications/networking/mailreaders/thunderbird/no-buildconfig-115.patch
 
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/no-buildconfig-115.patch b/pkgs/applications/networking/mailreaders/thunderbird/no-buildconfig-115.patch
+deleted file mode 100644
+index f386ee5a5d7f..000000000000
+--- a/pkgs/applications/networking/mailreaders/thunderbird/no-buildconfig-115.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-Remove about:buildconfig.  If used as-is, it would add unnecessary runtime dependencies.
+---- a/comm/mail/base/jar.mn
+-+++ b/comm/mail/base/jar.mn
+-@@ -120,9 +120,6 @@
+- % override chrome://mozapps/content/profile/profileDowngrade.js chrome://messenger/content/profileDowngrade.js
+- % override chrome://mozapps/content/profile/profileDowngrade.xhtml chrome://messenger/content/profileDowngrade.xhtml
+-
+--*   content/messenger/buildconfig.html              (content/buildconfig.html)
+--% override chrome://global/content/buildconfig.html chrome://messenger/content/buildconfig.html
+--
+- comm.jar:
+- % content communicator %content/communicator/
+-    content/communicator/contentAreaClick.js         (content/contentAreaClick.js)
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/no-buildconfig.patch b/pkgs/applications/networking/mailreaders/thunderbird/no-buildconfig.patch
+index c4e29f6355cf..f386ee5a5d7f 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/no-buildconfig.patch
++++ b/pkgs/applications/networking/mailreaders/thunderbird/no-buildconfig.patch
+@@ -1,13 +1,13 @@
+ Remove about:buildconfig.  If used as-is, it would add unnecessary runtime dependencies.
+ --- a/comm/mail/base/jar.mn
+ +++ b/comm/mail/base/jar.mn
+-@@ -119,9 +119,6 @@ messenger.jar:
++@@ -120,9 +120,6 @@
+  % override chrome://mozapps/content/profile/profileDowngrade.js chrome://messenger/content/profileDowngrade.js
+  % override chrome://mozapps/content/profile/profileDowngrade.xhtml chrome://messenger/content/profileDowngrade.xhtml
+- 
++
+ -*   content/messenger/buildconfig.html              (content/buildconfig.html)
+ -% override chrome://global/content/buildconfig.html chrome://messenger/content/buildconfig.html
+ -
+- # L10n resources and overrides.
+- % override chrome://mozapps/locale/profile/profileDowngrade.dtd chrome://messenger/locale/profileDowngrade.dtd
+- % override chrome://global/locale/netError.dtd chrome://messenger/locale/netError.dtd
++ comm.jar:
++ % content communicator %content/communicator/
++    content/communicator/contentAreaClick.js         (content/contentAreaClick.js)
 diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index 0aa62d088a7f..01ba91f43e1d 100644
+index 01ba91f43e1d..a3307782b9d1 100644
 --- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
 +++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -58,6 +58,17 @@ in rec {
-       versionPrefix = "115";
+@@ -13,7 +13,7 @@ let
      };
-   };
-+
-+  thunderbird-128 = common {
-+    version = "128.0esr";
-+    sha512 = "8524fbdcc51eddf83fec439273319315c44e6d3be9e4dcf51e453ced7fd1676abdca44442dcb302c637a98b7873828168f2d2d2b635551e406645a134d09aee0";
-+
-+    updateScript = callPackage ./update.nix {
-+      attrPath = "thunderbirdPackages.thunderbird-128";
-+      versionPrefix = "128";
-+      versionSuffix = "esr";
-+    };
-+  };
- }
-  // lib.optionalAttrs config.allowAliases {
-   thunderbird-102 = throw "Thunderbird 102 support ended in September 2023";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2986270ba88c..6dcc91394192 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -34382,6 +34382,8 @@ with pkgs;
-   thunderbird-unwrapped = thunderbirdPackages.thunderbird;
-   thunderbird = wrapThunderbird thunderbird-unwrapped { };
+     extraPatches = [
+       # The file to be patched is different from firefox's `no-buildconfig-ffx90.patch`.
+-      ./no-buildconfig-115.patch
++      ./no-buildconfig.patch
+     ];
  
-+  thunderbird-128 = wrapThunderbird thunderbirdPackages.thunderbird-128 { };
-+
-   thunderbird-bin = wrapThunderbird thunderbird-bin-unwrapped {
-     applicationName = "thunderbird";
-     pname = "thunderbird-bin";
+     meta = with lib; {

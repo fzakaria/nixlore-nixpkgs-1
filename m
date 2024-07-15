@@ -1,24 +1,29 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snes9x: 1.62.3-unstable-2024-04-22 -> 1.63
-Date: Mon, 15 Jul 2024 14:51:26 +0000
-Message-ID: <327379.r2177939984@nixpkgs.nixlore.dev>
-In-Reply-To: <327379@nixpkgs.nixlore.dev>
-References: <327379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Create ansible gendoc
+Date: Mon, 15 Jul 2024 14:52:01 +0000
+Message-ID: <327352.rc1677962744@nixpkgs.nixlore.dev>
+In-Reply-To: <327352.patch.05ef34299c37@nixpkgs.nixlore.dev>
+References: <327352@nixpkgs.nixlore.dev> <327352.patch.05ef34299c37@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327379#pullrequestreview-2177939984
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327352#discussion_r1677962744
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/giturlparse/default.nix b/pkgs/development/python-modules/giturlparse/default.nix
+> @@ -0,0 +1,19 @@
+> [...]
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "giturlparse";
+> +  version = "0.12.0";
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "wP/3whrMQ1SRsXeVZuA4dXogXB/9y0fk+B6lKtjDhZo=";
 
-Result of `nixpkgs-review pr 327379` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- snes9x
-- snes9x-gtk
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+```suggestion
+    hash = "sha256-wP/3whrMQ1SRsXeVZuA4dXogXB/9y0fk+B6lKtjDhZo=";
+```

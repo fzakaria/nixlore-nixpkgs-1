@@ -1,36 +1,30 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/17] python311Packages.h5py: no with lib; in meta
-Date: Mon, 15 Jul 2024 18:08:26 +0000
-Message-ID: <327444.patch.da048921cb17@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/17] python311Packages.h5py: add doronbehar to maintainers
+Date: Mon, 15 Jul 2024 18:08:27 +0000
+Message-ID: <327444.patch.1b81d87d243f@nixpkgs.nixlore.dev>
 In-Reply-To: <327444@nixpkgs.nixlore.dev>
 References: <327444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327444/commits/da048921cb17ed92e0689f057480c9a748876980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327444/commits/1b81d87d243f1cc59eca57307a08421a75555ffe
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/h5py/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/h5py/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/h5py/default.nix b/pkgs/development/python-modules/h5py/default.nix
-index 3e9bf5011ae8..ef5bc7266bc7 100644
+index ef5bc7266bc7..e7913af53081 100644
 --- a/pkgs/development/python-modules/h5py/default.nix
 +++ b/pkgs/development/python-modules/h5py/default.nix
-@@ -87,11 +87,11 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "h5py" ];
- 
--  meta = with lib; {
-+  meta = {
-     changelog = "https://github.com/h5py/h5py/blob/${version}/docs/whatsnew/${lib.versions.majorMinor version}.rst";
+@@ -92,6 +92,6 @@ buildPythonPackage rec {
      description = "Pythonic interface to the HDF5 binary data format";
      homepage = "http://www.h5py.org/";
--    license = licenses.bsd3;
-+    license = lib.licenses.bsd3;
-     maintainers = [ ];
+     license = lib.licenses.bsd3;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ doronbehar ];
    };
  }

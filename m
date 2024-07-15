@@ -1,15 +1,15 @@
-From: "Montmorency" <Montmorency@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trying libiconv add library for with-utf8 packages on darwin.
-Date: Mon, 15 Jul 2024 15:35:33 +0000
-Message-ID: <327399.closed.1721057733@nixpkgs.nixlore.dev>
-In-Reply-To: <327399@nixpkgs.nixlore.dev>
-References: <327399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci: add the security team to the codeowners of the ci/ directory
+Date: Mon, 15 Jul 2024 15:35:51 +0000
+Message-ID: <327398.merged.1721057751@nixpkgs.nixlore.dev>
+In-Reply-To: <327398@nixpkgs.nixlore.dev>
+References: <327398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327399
-X-GitHub-Login: Montmorency
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327398
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 501b1b1f5a4ac76ede46abbcc64723763c6bb630.

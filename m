@@ -1,40 +1,36 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] h5utils: remove more 'with lib'
-Date: Mon, 15 Jul 2024 13:38:51 +0000
-Message-ID: <327372.patch.8f0b09dd0710@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] proton-pass: 1.19.2 -> 1.20.1
+Date: Mon, 15 Jul 2024 13:38:52 +0000
+Message-ID: <327372.patch.1f5aa47e041e@nixpkgs.nixlore.dev>
 In-Reply-To: <327372@nixpkgs.nixlore.dev>
 References: <327372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/8f0b09dd0710903e96fb74ee3b4c43f969d9ffef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/1f5aa47e041ee4d650721a53dffcaab44e8cc544
 X-GitHub-Login: mindstorms6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/h5/h5utils/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/pr/proton-pass/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/h5/h5utils/package.nix b/pkgs/by-name/h5/h5utils/package.nix
-index 41f23dda2a42..3c93a3f2a407 100644
---- a/pkgs/by-name/h5/h5utils/package.nix
-+++ b/pkgs/by-name/h5/h5utils/package.nix
-@@ -38,14 +38,14 @@ stdenv.mkDerivation (finalAttrs: {
-     ++ lib.optional (hdf4 != null) hdf4
-     ++ lib.optional (libmatheval != null) libmatheval;
+diff --git a/pkgs/by-name/pr/proton-pass/package.nix b/pkgs/by-name/pr/proton-pass/package.nix
+index 572bff100579..9e2b4d5f490d 100644
+--- a/pkgs/by-name/pr/proton-pass/package.nix
++++ b/pkgs/by-name/pr/proton-pass/package.nix
+@@ -8,11 +8,11 @@
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "proton-pass";
+-  version = "1.19.2";
++  version = "1.20.1";
  
--  meta = with lib; {
-+  meta = {
-     description = "Set of utilities for visualization and conversion of scientific data in the free, portable HDF5 format";
-     homepage = "https://github.com/stevengj/h5utils";
-     changelog = "https://github.com/NanoComp/h5utils/releases/tag/${finalAttrs.version}";
--    license = with licenses; [
-+    license = with lib.licenses; [
-       mit
-       gpl2Plus
-     ];
--    maintainers = with maintainers; [ sfrijters ];
-+    maintainers = [ lib.maintainers.sfrijters ];
+   src = fetchurl {
+     url = "https://proton.me/download/PassDesktop/linux/x64/ProtonPass_${finalAttrs.version}.deb";
+-    hash = "sha256-p16QleX6ZUu6ZfEPWCaTaWcMzoF2ruNgtvnDDH95iLQ=";
++    hash = "sha256-G14/gVevvccV8ILPr701IP8krR2/mOnRn0icCP1Hi4s=";
    };
- })
+ 
+   dontConfigure = true;

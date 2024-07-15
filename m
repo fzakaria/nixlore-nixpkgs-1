@@ -1,32 +1,16 @@
-From: "hervyqa" <hervyqa@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: cl-lsp
-Date: Mon, 15 Jul 2024 05:16:52 +0000
-Message-ID: <327262@nixpkgs.nixlore.dev>
+Subject: Re: `Cargo.lock` considered harmful
+Date: Mon, 15 Jul 2024 05:20:04 +0000
+Message-ID: <327063.c2227718413@nixpkgs.nixlore.dev>
+In-Reply-To: <327063@nixpkgs.nixlore.dev>
+References: <327063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327262
-X-GitHub-Login: hervyqa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327063#issuecomment-2227718413
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-CL-LSP is an implementation of the [Language Server Protocol](https://microsoft.github.io/language-server-protocol/) (LSP) for Common Lisp.
-
-**Metadata**
-
-* homepage URL: https://github.com/cxxxr/cl-lsp
-* source URL: https://github.com/cxxxr/cl-lsp
-* license: mit
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/327262
+Of course if we have computed derivations as in https://github.com/NixOS/rfcs/pull/92
+than we could make this whole thing a lot more elegant and compute these crate fetcher derivation at build time instead of runtime.

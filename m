@@ -1,75 +1,49 @@
-From: "Yaya" <github@uwu.is>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] electron-source.electron_30: 30.1.1 -> 30.2.0
-Date: Mon, 15 Jul 2024 18:34:51 +0000
-Message-ID: <327448.patch.cf7bab27728a@nixpkgs.nixlore.dev>
-In-Reply-To: <327448@nixpkgs.nixlore.dev>
-References: <327448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kdePackages: two small backports
+Date: Mon, 15 Jul 2024 18:38:32 +0000
+Message-ID: <327449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327448/commits/cf7bab27728a1b01acf43182a13e19a6cbb695f4
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327449
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v30.2.0
-- Diff: https://github.com/electron/electron/compare/refs/tags/v30.1.1...v30.2.0
-- Fixes CVE-2024-5493
-- Fixes CVE-2024-5831
-- Fixes CVE-2024-5832
-- Fixes CVE-2024-6100
-- Fixes CVE-2024-6101
-- Fixes CVE-2024-6103
-- Fixes CVE-2024-6290
-- Fixes CVE-2024-6291
-- Fixes CVE-2024-6292
-- Fixes CVE-2024-6293
+## Description of changes
 
-(cherry picked from commit c342bba1bce97b3f0e037a70680ef45f2679a417)
+Both recommended on distributions@, sending in one PR because both changes are tiny.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/electron/info.json | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
-index 24e2dbc4c6ff..68ee69320a93 100644
---- a/pkgs/development/tools/electron/info.json
-+++ b/pkgs/development/tools/electron/info.json
-@@ -2736,10 +2736,10 @@
-             },
-             "src/electron": {
-                 "fetcher": "fetchFromGitHub",
--                "hash": "sha256-VWc9I5wpQYv13I1xgLQVqDg6IfXMinrzJmkMaIsEY90=",
-+                "hash": "sha256-6afs+tP0cGpqW8l2R0Zev/QwHCzOfMYfmJp2/Ad9w0w=",
-                 "owner": "electron",
-                 "repo": "electron",
--                "rev": "v30.1.1"
-+                "rev": "v30.2.0"
-             },
-             "src/media/cdm/api": {
-                 "fetcher": "fetchFromGitiles",
-@@ -2965,10 +2965,10 @@
-             },
-             "src/third_party/electron_node": {
-                 "fetcher": "fetchFromGitHub",
--                "hash": "sha256-15RUrS+zjp0nOveBnZB3bvEv36noZr2ergtNL7ky8iQ=",
-+                "hash": "sha256-48NsBhaiCwnsXEQah/rWPvAmz1LIJUsUKMTkjMQCW0Q=",
-                 "owner": "nodejs",
-                 "repo": "node",
--                "rev": "v20.14.0"
-+                "rev": "v20.15.0"
-             },
-             "src/third_party/emoji-segmenter/src": {
-                 "fetcher": "fetchFromGitiles",
-@@ -3600,9 +3600,9 @@
-                 "url": "https://chromium.googlesource.com/v8/v8.git"
-             }
-         },
--        "electron_yarn_hash": "0w41mjfnrhmkf2qy4lk5zwhc7afkaiqypxs4379s4ay1r6zpvf6q",
-+        "electron_yarn_hash": "0vq12z09hcm6xdrd34b01vx1c47r4zdaqrkw9db6r612xrp2xi0c",
-         "modules": "123",
--        "node": "20.14.0",
--        "version": "30.1.1"
-+        "node": "20.15.0",
-+        "version": "30.2.0"
-     }
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327449
+base-commit: c342bba1bce97b3f0e037a70680ef45f2679a417

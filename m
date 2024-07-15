@@ -1,96 +1,60 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] tumpa: remove
-Date: Mon, 15 Jul 2024 13:39:26 +0000
-Message-ID: <327372.patch.4410c352a1f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] python312Packages.pykeepass: 4.0.7 -> 4.1.0
+Date: Mon, 15 Jul 2024 13:39:27 +0000
+Message-ID: <327372.patch.534083c54fc9@nixpkgs.nixlore.dev>
 In-Reply-To: <327372@nixpkgs.nixlore.dev>
 References: <327372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/4410c352a1f3f177d8d4acdfac006dbd4b22b288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/534083c54fc99ec58b5790b406380e5ddcea4bff
 X-GitHub-Login: mindstorms6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/tumpa/default.nix | 42 ------------------------
- pkgs/top-level/aliases.nix               |  1 +
- pkgs/top-level/all-packages.nix          |  4 ---
- 3 files changed, 1 insertion(+), 46 deletions(-)
- delete mode 100644 pkgs/applications/misc/tumpa/default.nix
+Diff: https://github.com/libkeepass/pykeepass/compare/v4.0.7...v4.1.0
 
-diff --git a/pkgs/applications/misc/tumpa/default.nix b/pkgs/applications/misc/tumpa/default.nix
-deleted file mode 100644
-index cc73b7fa6901..000000000000
---- a/pkgs/applications/misc/tumpa/default.nix
-+++ /dev/null
-@@ -1,42 +0,0 @@
--{ lib
--, python3
--, fetchFromGitHub
--, wrapQtAppsHook
--}:
--
--python3.pkgs.buildPythonApplication rec {
--  pname = "tumpa";
--  version = "0.1.2";
--
--  src = fetchFromGitHub {
--    owner = "kushaldas";
--    repo = "tumpa";
--    rev = "v${version}";
--    hash = "sha256-sT+IasupBxkfYoOULRvG429ZHA94uAJoYfFd1Whs0J4=";
--  };
--
--  propagatedBuildInputs = with python3.pkgs; [
--    setuptools
--    johnnycanencrypt
--    pyside2
--  ];
--
--  nativeBuildInputs = [
--    wrapQtAppsHook
--  ];
--
--  dontWrapQtApps = true;
--  preFixup = ''
--    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
+Changelog: https://github.com/libkeepass/pykeepass/blob/v4.1.0/CHANGELOG.rst
+---
+ .../python-modules/pykeepass/default.nix          | 15 ++++-----------
+ 1 file changed, 4 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pykeepass/default.nix b/pkgs/development/python-modules/pykeepass/default.nix
+index 73530902ee89..d21620696feb 100644
+--- a/pkgs/development/python-modules/pykeepass/default.nix
++++ b/pkgs/development/python-modules/pykeepass/default.nix
+@@ -13,30 +13,23 @@
+ 
+ buildPythonPackage rec {
+   pname = "pykeepass";
+-  version = "4.0.7";
++  version = "4.1.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "libkeepass";
+     repo = "pykeepass";
+     rev = "v${version}";
+-    hash = "sha256-qUNMjnIhQpUSQY0kN9bA4IxQx8fiFIA6p8rPqNqdjNo=";
++    hash = "sha256-33bpkj2ADpxSqiTOVcawE5aJdqWHfcY9WrlQJdg3vHY=";
+   };
+ 
+-  postPatch = ''
+-    # https://github.com/libkeepass/pykeepass/pull/378
+-    substituteInPlace pyproject.toml \
+-      --replace-fail 'packages = ["pykeepass"]' 'packages = ["pykeepass", "pykeepass.kdbx_parsing"]'
 -  '';
--
--  doCheck = false;
--
--  meta = with lib; {
--    description = "OpenPGP key creation and smartcard access";
--    homepage = "https://github.com/kushaldas/tumpa";
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ _0x4A6F ];
--    broken = true;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index fa0494f2942c..8ab369ee5b3c 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1383,6 +1383,7 @@ mapAliases ({
-   trezor_agent = trezor-agent; # Added 2024-01-07
-   trustedGrub = throw "trustedGrub has been removed, because it is not maintained upstream anymore"; # Added 2023-05-10
-   trustedGrub-for-HP = throw "trustedGrub-for-HP has been removed, because it is not maintained upstream anymore"; # Added 2023-05-10
-+  tumpa = throw "tumpa has been removed, as it is broken"; # Added 2024-07-15
-   tvbrowser-bin = tvbrowser; # Added 2023-03-02
-   typst-fmt = typstfmt; # Added 2023-07-15
-   typst-preview = throw "The features of 'typst-preview' have been consolidated to 'tinymist', an all-in-one language server for typst"; # Added 2024-07-07
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1cbd4a8434fb..13a3a9dbb8e2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -34544,10 +34544,6 @@ with pkgs;
++  build-system = [ setuptools ];
  
-   tudu = callPackage ../applications/office/tudu { };
- 
--  tumpa = callPackage ../applications/misc/tumpa {
--    inherit (pkgs.libsForQt5) wrapQtAppsHook;
--  };
+-  nativeBuildInputs = [ setuptools ];
 -
-   tuna = python3Packages.callPackage ../os-specific/linux/tuna { };
+-  propagatedBuildInputs = [
++  dependencies = [
+     argon2-cffi
+     construct
+     lxml
+     pycryptodomex
+-    setuptools
+   ];
  
-   tunefish = callPackage ../applications/audio/tunefish {
+   propagatedNativeBuildInputs = [ argon2-cffi ];

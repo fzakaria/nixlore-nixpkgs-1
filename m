@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jenkins: 2.452.2 -> 2.452.3
-Date: Mon, 15 Jul 2024 12:18:09 +0000
-Message-ID: <327201.merged.1721045889@nixpkgs.nixlore.dev>
-In-Reply-To: <327201@nixpkgs.nixlore.dev>
-References: <327201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ardugotools: 0.5.2 -> 0.6.0
+Date: Mon, 15 Jul 2024 12:19:22 +0000
+Message-ID: <327231.merged.1721045962@nixpkgs.nixlore.dev>
+In-Reply-To: <327231@nixpkgs.nixlore.dev>
+References: <327231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327201
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327231
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e9cfa8b404523a7033dd32649e72c8c736794e1.
+Merged into master as a2aee180d202660a2c10052f135ca5c0b52631f1.

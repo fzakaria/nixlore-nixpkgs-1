@@ -1,15 +1,16 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] distribution: 3.0.0-alpha.1 -> 3.0.0-beta.1
-Date: Mon, 15 Jul 2024 16:06:42 +0000
-Message-ID: <326263.merged.1721059602@nixpkgs.nixlore.dev>
-In-Reply-To: <326263@nixpkgs.nixlore.dev>
-References: <326263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxidized: 0.29.1 -> 0.30.1
+Date: Mon, 15 Jul 2024 16:11:54 +0000
+Message-ID: <326313.c2228878236@nixpkgs.nixlore.dev>
+In-Reply-To: <326313@nixpkgs.nixlore.dev>
+References: <326313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326263
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326313#issuecomment-2228878236
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccb1f96597312925b921f21461f713691c6050f0.
+Successfully created backport PR for `release-24.05`:
+- #327410

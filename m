@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.fastcore: 1.5.51 -> 1.5.53
-Date: Mon, 15 Jul 2024 21:33:30 +0000
-Message-ID: <327121.merged.1721079210@nixpkgs.nixlore.dev>
-In-Reply-To: <327121@nixpkgs.nixlore.dev>
-References: <327121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] NWJS OSX ARM cpu support
+Date: Mon, 15 Jul 2024 21:34:54 +0000
+Message-ID: <327195.rc1678422948@nixpkgs.nixlore.dev>
+In-Reply-To: <327195.patch.6b7b293477bc@nixpkgs.nixlore.dev>
+References: <327195@nixpkgs.nixlore.dev> <327195.patch.6b7b293477bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327121
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327195#discussion_r1678422948
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee96cfe1bacd4504d28c7a12199a632cfdc444e2.
+> diff --git a/pkgs/development/tools/nwjs/default.nix b/pkgs/development/tools/nwjs/default.nix
+> @@ -1,146 +1,169 @@
+> [...]
+> -, pango
+> -, sdk ? false
+> -, sqlite
+> -, stdenv
+> -, systemd
+> -, udev
+> -, wrapGAppsHook3
+> -, xorg
+
+Please remove this formatting change as it is not relevant to this pr.

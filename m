@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] progress-tracker: 1.5.1 -> 1.5.2
-Date: Mon, 15 Jul 2024 01:42:41 +0000
-Message-ID: <327242.patch.99e919bf6b73@nixpkgs.nixlore.dev>
-In-Reply-To: <327242@nixpkgs.nixlore.dev>
-References: <327242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmer: 4.3.3 -> 4.3.4
+Date: Mon, 15 Jul 2024 01:45:25 +0000
+Message-ID: <327238.c2227581141@nixpkgs.nixlore.dev>
+In-Reply-To: <327238@nixpkgs.nixlore.dev>
+References: <327238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327242/commits/99e919bf6b737016030e6079f33e4dace4094e7b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327238#issuecomment-2227581141
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/progress-tracker/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pr/progress-tracker/package.nix b/pkgs/by-name/pr/progress-tracker/package.nix
-index 5cc967b5ef1d..6383e5ad0e9c 100644
---- a/pkgs/by-name/pr/progress-tracker/package.nix
-+++ b/pkgs/by-name/pr/progress-tracker/package.nix
-@@ -13,13 +13,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "progress-tracker";
--  version = "1.5.1";
-+  version = "1.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "smolBlackCat";
-     repo = "progress-tracker";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-0FpWUNsXYIQRn6ciLoRbKBuEZT739sAAIfSBxFqfEpk=";
-+    hash = "sha256-SM68TPxCMmLELKuryx4jde9TeK4mxfSrZ+uE/lFdP7M=";
-   };
- 
-   nativeBuildInputs = [
+```
+❯ /nix/store/gi7drj5kgncic4q2km71aa0lrv4qr67x-wasmer-4.3.4/bin/wasmer run cowsay -- hello
+ _______
+< hello >
+ -------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+               ||----w |
+                ||     ||
+```

@@ -1,47 +1,64 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-alsa: remove `with lib;`, fix undefined references
-Date: Mon, 15 Jul 2024 07:34:01 +0000
-Message-ID: <327290@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-alsa: remove `with lib;`, fix undefined references
+Date: Mon, 15 Jul 2024 07:34:02 +0000
+Message-ID: <327290.patch.c3391ff0010e@nixpkgs.nixlore.dev>
+In-Reply-To: <327290@nixpkgs.nixlore.dev>
+References: <327290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327290/commits/c3391ff0010eff82470a3ad2ca34068ff4526b88
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/audio/alsa.nix | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327290
-base-commit: b16c18742b3d3d9a7d7040054836cc99916b2c26
+diff --git a/nixos/modules/services/audio/alsa.nix b/nixos/modules/services/audio/alsa.nix
+index 47cf094d8c74..fac0012b666d 100644
+--- a/nixos/modules/services/audio/alsa.nix
++++ b/nixos/modules/services/audio/alsa.nix
+@@ -1,15 +1,13 @@
+ # ALSA sound support.
+ { config, lib, pkgs, ... }:
+ 
+-with lib;
+-
+ {
+   imports = [
+-    (mkRemovedOptionModule [ "sound" ] "The option was heavily overloaded and can be removed from most configurations.")
++    (lib.mkRemovedOptionModule [ "sound" ] "The option was heavily overloaded and can be removed from most configurations.")
+   ];
+ 
+-  options.hardware.alsa.enablePersistence = mkOption {
+-    type = types.bool;
++  options.hardware.alsa.enablePersistence = lib.mkOption {
++    type = lib.types.bool;
+     default = false;
+     description = ''
+       Whether to enable ALSA sound card state saving on shutdown.
+@@ -17,9 +15,9 @@ with lib;
+     '';
+   };
+ 
+-  config = mkIf config.hardware.alsa.enablePersistence {
++  config = lib.mkIf config.hardware.alsa.enablePersistence {
+     # ALSA provides a udev rule for restoring volume settings.
+-    services.udev.packages = [ alsa-utils ];
++    services.udev.packages = [ pkgs.alsa-utils ];
+ 
+     systemd.services.alsa-store = {
+       description = "Store Sound Card State";
+@@ -32,8 +30,8 @@ with lib;
+         Type = "oneshot";
+         RemainAfterExit = true;
+         ExecStartPre = "${pkgs.coreutils}/bin/mkdir -p /var/lib/alsa";
+-        ExecStart = "${alsa-utils}/sbin/alsactl restore --ignore";
+-        ExecStop = "${alsa-utils}/sbin/alsactl store --ignore";
++        ExecStart = "${pkgs.alsa-utils}/sbin/alsactl restore --ignore";
++        ExecStop = "${pkgs.alsa-utils}/sbin/alsactl store --ignore";
+       };
+     };
+   };

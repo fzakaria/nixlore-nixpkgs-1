@@ -1,17 +1,15 @@
-From: "headblockhead" <headblockhead@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: super-slicer
-Date: Sun, 14 Jul 2024 16:34:46 +0000
-Message-ID: <298723.c2227406977@nixpkgs.nixlore.dev>
-In-Reply-To: <298723@nixpkgs.nixlore.dev>
-References: <298723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] nagiosPlugins: init from pkgs/servers/monitoring/nagios/plugins
+Date: Mon, 15 Jul 2024 06:42:22 +0000
+Message-ID: <298757.c2227796154@nixpkgs.nixlore.dev>
+In-Reply-To: <298757@nixpkgs.nixlore.dev>
+References: <298757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298723#issuecomment-2227406977
-X-GitHub-Login: headblockhead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298757#issuecomment-2227796154
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> #298652
-
-This pull request does not fix this issue? See: https://github.com/NixOS/nixpkgs/runs/23030695108
+@SuperSandro2000: Could you please take another look and consider merging this PR. Thanks a lot.

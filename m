@@ -1,36 +1,20 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mysql80: 8.0.37 -> 8.0.38
-Date: Mon, 15 Jul 2024 13:10:06 +0000
-Message-ID: <327365.patch.0702caaa2e1a@nixpkgs.nixlore.dev>
-In-Reply-To: <327365@nixpkgs.nixlore.dev>
-References: <327365@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] k3s_1_28: 1.28.10+k3s1 -> 1.28.11+k3s1
+Date: Mon, 15 Jul 2024 13:10:25 +0000
+Message-ID: <327366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327365/commits/0702caaa2e1abbcd1747d4ebeb961a4fc0b476b4
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327366
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/mysql/8.0.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #323963.
 
-diff --git a/pkgs/servers/sql/mysql/8.0.x.nix b/pkgs/servers/sql/mysql/8.0.x.nix
-index 6de05cba60f3..20bf870af5ea 100644
---- a/pkgs/servers/sql/mysql/8.0.x.nix
-+++ b/pkgs/servers/sql/mysql/8.0.x.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mysql";
--  version = "8.0.37";
-+  version = "8.0.38";
- 
-   src = fetchurl {
-     url = "https://dev.mysql.com/get/Downloads/MySQL-${lib.versions.majorMinor finalAttrs.version}/mysql-${finalAttrs.version}.tar.gz";
--    hash = "sha256-4GOgkazZ7EC7BfLATfZPiZan5OJuiDu2UChJ1fa0pho=";
-+    hash = "sha256-0qXCL4tWLX4PEdm441yYeaUWYDlCTBNCclN9Ao1yGRQ=";
-   };
- 
-   nativeBuildInputs = [ bison cmake pkg-config ]
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327366
+base-commit: 53407278e62233ee8ba50d0e67abdbbae45f3f43

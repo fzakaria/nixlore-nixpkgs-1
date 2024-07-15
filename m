@@ -1,52 +1,69 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scrcpy: 2.4 -> 2.5
-Date: Mon, 15 Jul 2024 21:20:28 +0000
-Message-ID: <327484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scrcpy: 2.4 -> 2.5
+Date: Mon, 15 Jul 2024 21:20:29 +0000
+Message-ID: <327484.patch.5b0bddfae6b3@nixpkgs.nixlore.dev>
+In-Reply-To: <327484@nixpkgs.nixlore.dev>
+References: <327484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327484/commits/5b0bddfae6b39cfe48b3a50ce8a629ca737616a7
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Diff: https://github.com/Genymobile/scrcpy/compare/v2.4...v2.5
-Changelog: https://github.com/Genymobile/scrcpy/releases/tag/v2.5
-
-Also adds myself as maintainer since I use this package a lot and I'm willing to maintain it.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/scrcpy/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327484
-base-commit: 039ab755a21a58d5b5df5722ae68186c14d4b021
+diff --git a/pkgs/misc/scrcpy/default.nix b/pkgs/misc/scrcpy/default.nix
+index 30adbf2c62b5..2f41aea56fad 100644
+--- a/pkgs/misc/scrcpy/default.nix
++++ b/pkgs/misc/scrcpy/default.nix
+@@ -16,12 +16,12 @@
+ }:
+ 
+ let
+-  version = "2.4";
++  version = "2.5";
+   prebuilt_server = fetchurl {
+     name = "scrcpy-server";
+     inherit version;
+     url = "https://github.com/Genymobile/scrcpy/releases/download/v${version}/scrcpy-server-v${version}";
+-    hash = "sha256-k8Jyt0OGBcBV4Sf3REBk7Xj6nKSfgRVnd/0gHnnOe6M=";
++    hash = "sha256-FIixEF1q/1NIc6Jr9hDNKuoG7oZ916TZxrssCROW6xU=";
+   };
+ in
+ stdenv.mkDerivation rec {
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+     owner = "Genymobile";
+     repo = "scrcpy";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-x1feZgCR3ZUi40/YZSjDULYk4W9Pjo17cn8RqcOoeoE=";
++    hash = "sha256-VdZZ23tlWYvDgETfce7kYy/kdwDGBEBzB6UfplorAbE=";
+   };
+ 
+   #   display.c: When run without a hardware accelerator, this allows the command to continue working rather than failing unexpectedly.
+@@ -63,17 +63,17 @@ stdenv.mkDerivation rec {
+       --replace "/bin/bash" "${runtimeShell}"
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Display and control Android devices over USB or TCP/IP";
+     homepage = "https://github.com/Genymobile/scrcpy";
+     changelog = "https://github.com/Genymobile/scrcpy/releases/tag/v${version}";
+-    sourceProvenance = with sourceTypes; [
++    sourceProvenance = with lib.sourceTypes; [
+       fromSource
+       binaryBytecode # server
+     ];
+-    license = licenses.asl20;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ deltaevo ];
++    license = lib.licenses.asl20;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ deltaevo ryand56 ];
+     mainProgram = "scrcpy";
+   };
+ }

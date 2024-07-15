@@ -1,15 +1,17 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quarto: 1.5.53 -> 1.5.54
-Date: Mon, 15 Jul 2024 04:05:39 +0000
-Message-ID: <325771.merged.1721016339@nixpkgs.nixlore.dev>
-In-Reply-To: <325771@nixpkgs.nixlore.dev>
-References: <325771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [24.05] skypeforlinux: 8.110.76.107 -> 8.119.0.201
+Date: Mon, 15 Jul 2024 05:26:01 +0000
+Message-ID: <325784.r2176876932@nixpkgs.nixlore.dev>
+In-Reply-To: <325784@nixpkgs.nixlore.dev>
+References: <325784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325771
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325784#pullrequestreview-2176876932
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8b464816cb3aac1c9515deb7d816338fe1c0879.
+Approved.
+
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>

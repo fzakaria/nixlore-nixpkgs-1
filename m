@@ -1,19 +1,20 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.06.25.08.02.stable_01 -> 0.2024.07.09.08.01.stable_00
-Date: Mon, 15 Jul 2024 06:09:22 +0000
-Message-ID: <327257.r2176914329@nixpkgs.nixlore.dev>
-In-Reply-To: <327257@nixpkgs.nixlore.dev>
-References: <327257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] xcbeautify: 1.4.0 -> 2.4.1
+Date: Mon, 15 Jul 2024 06:10:09 +0000
+Message-ID: <327269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327257#pullrequestreview-2176914329
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327269
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #326617.
 
-LGTM
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327269
+base-commit: c377d8d39b25bbb60246a1a6360598803c4b3996

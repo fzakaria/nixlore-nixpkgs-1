@@ -1,40 +1,98 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] vimPlugins.codeium-nvim: 1.8.25 -> 1.8.80
-Date: Mon, 15 Jul 2024 13:39:52 +0000
-Message-ID: <327372.patch.7274c986df5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] cot: mark as broken on Python 3.12 or superior
+Date: Mon, 15 Jul 2024 13:39:53 +0000
+Message-ID: <327372.patch.f2e2fdcd961f@nixpkgs.nixlore.dev>
 In-Reply-To: <327372@nixpkgs.nixlore.dev>
 References: <327372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/7274c986df5f46d5047d07232e0e93035b63ab1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/f2e2fdcd961fc5430ab1b833ee81540454a8897c
 X-GitHub-Login: mindstorms6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/plugins/overrides.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../python-modules/cot/default.nix            | 33 ++++++++++---------
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 2 files changed, 18 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 3b8f4ca5a3d1..101e8392098c 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -335,12 +335,12 @@
+diff --git a/pkgs/development/python-modules/cot/default.nix b/pkgs/development/python-modules/cot/default.nix
+index a007283c43d6..4bf8d775131e 100644
+--- a/pkgs/development/python-modules/cot/default.nix
++++ b/pkgs/development/python-modules/cot/default.nix
+@@ -1,19 +1,20 @@
+ {
+   lib,
+-  stdenv,
+   buildPythonPackage,
+-  fetchPypi,
+-  pythonOlder,
+   colorlog,
+-  pyvmomi,
+-  requests,
+-  verboselogs,
+-  pyopenssl,
+-  setuptools,
++  fetchPypi,
+   mock,
++  pyopenssl,
+   pytest-mock,
+   pytestCheckHook,
++  pythonAtLeast,
++  pythonOlder,
++  pyvmomi,
+   qemu,
++  requests,
++  setuptools,
++  stdenv,
++  verboselogs,
+ }:
  
-   codeium-nvim = let
-     # Update according to https://github.com/Exafunction/codeium.nvim/blob/main/lua/codeium/versions.json
--    codeiumVersion = "1.8.25";
-+    codeiumVersion = "1.8.80";
-     codeiumHashes = {
--      x86_64-linux = "sha256-6sIYDI6+1/p54Af+E/GmRAFlfDYJVwxhn0qF47ZH+Zg=";
--      aarch64-linux = "sha256-1ImcjAqCZm5KZZYHWhG1eO7ipAdrP4Qjj2eBxTst++s=";
--      x86_64-darwin = "sha256-yHthItxZYFejJlwJJ7BrM2csnLsZXjy/IbzF1iaCCyI=";
--      aarch64-darwin = "sha256-GIx0yABISj/rH/yVkkx6NBs5qF0P8nhpMyvnzXJ92mA=";
-+      x86_64-linux = "sha256-ULHO7NrbW0DDlOYiSHGXwJ+NOa68Ma+HMHgq2WyAKBA=";
-+      aarch64-linux = "sha256-WVqPV/D9jPADkxt5XmydqXjSG8461URPsk1+W/kyZV0=";
-+      x86_64-darwin = "sha256-0P/eYZp0Wieza0btOA+yxqKtoIYlUN6MhN0dI6R8GEg=";
-+      aarch64-darwin = "sha256-2Cv22+Ii+otKLDQ404l9R/x42PkKTEzPB72/gc9wfig=";
-     };
+ buildPythonPackage rec {
+@@ -21,8 +22,6 @@ buildPythonPackage rec {
+   version = "2.2.1";
+   format = "setuptools";
  
-     codeium' = codeium.overrideAttrs rec {
+-  disabled = pythonOlder "3.7";
+-
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-9LNVNBX5DarGVvidPoLnmz11F5Mjm7FzpoO0zAzrJjU=";
+@@ -75,15 +74,17 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "COT" ];
+ 
+-  meta = with lib; {
++  meta = {
++    homepage = "https://github.com/glennmatthews/cot";
+     description = "Common OVF Tool";
+     mainProgram = "cot";
+     longDescription = ''
+-      COT (the Common OVF Tool) is a tool for editing Open Virtualization Format (.ovf, .ova) virtual appliances,
+-      with a focus on virtualized network appliances such as the Cisco CSR 1000V and Cisco IOS XRv platforms.
++      COT (the Common OVF Tool) is a tool for editing Open Virtualization Format
++      (.ovf, .ova) virtual appliances, with a focus on virtualized network
++      appliances such as the Cisco CSR 1000V and Cisco IOS XRv platforms.
+     '';
+-    homepage = "https://github.com/glennmatthews/cot";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ evanjs ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ evanjs ];
++    broken = pythonAtLeast "3.12"; # Because it requires packages removed from 3.12 onwards
+   };
+ }
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fbc820b34823..e6b0da130ca3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2530,7 +2530,7 @@ self: super: with self; {
+   cose = callPackage ../development/python-modules/cose { };
+ 
+   cot = callPackage ../development/python-modules/cot {
+-    qemu = pkgs.qemu;
++    inherit (pkgs) qemu;
+   };
+ 
+   courlan = callPackage ../development/python-modules/courlan { };

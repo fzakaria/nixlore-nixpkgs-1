@@ -1,47 +1,97 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfce4-embed-plugin: remove
-Date: Mon, 15 Jul 2024 08:12:04 +0000
-Message-ID: <327303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce4-embed-plugin: remove
+Date: Mon, 15 Jul 2024 08:12:05 +0000
+Message-ID: <327303.patch.f94485456883@nixpkgs.nixlore.dev>
+In-Reply-To: <327303@nixpkgs.nixlore.dev>
+References: <327303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327303/commits/f944854568835643e5462d86125c47d1dfb4152e
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/xfce/default.nix                |  4 +-
+ .../xfce4-embed-plugin/default.nix            | 49 -------------------
+ 2 files changed, 2 insertions(+), 51 deletions(-)
+ delete mode 100644 pkgs/desktops/xfce/panel-plugins/xfce4-embed-plugin/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327303
-base-commit: a532aa909067485cb35a0b3eedbe3f2150982b0d
+diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
+index 0de704176ec9..5d0efd28bfe9 100644
+--- a/pkgs/desktops/xfce/default.nix
++++ b/pkgs/desktops/xfce/default.nix
+@@ -125,8 +125,6 @@ makeScopeWithSplicing' {
+ 
+       xfce4-docklike-plugin = callPackage ./panel-plugins/xfce4-docklike-plugin { };
+ 
+-      xfce4-embed-plugin = callPackage ./panel-plugins/xfce4-embed-plugin { };
+-
+       xfce4-eyes-plugin = callPackage ./panel-plugins/xfce4-eyes-plugin { };
+ 
+       xfce4-fsguard-plugin = callPackage ./panel-plugins/xfce4-fsguard-plugin { };
+@@ -174,6 +172,8 @@ makeScopeWithSplicing' {
+ 
+       thunar-bare = self.thunar.override { thunarPlugins = [ ]; }; # added 2019-11-04
+ 
++      xfce4-embed-plugin = throw "xfce4-embed-plugin has been removed, as it was broken"; # Added 2024-07-15
++
+       xfce4-hardware-monitor-plugin = throw "xfce.xfce4-hardware-monitor-plugin has been removed: abandoned by upstream and does not build"; # added 2023-01-15
+       xfce4-namebar-plugin = throw "xfce.xfce4-namebar-plugin has been removed: abandoned by upstream and does not build"; # added 2024-05-08
+     });
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-embed-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-embed-plugin/default.nix
+deleted file mode 100644
+index 6d8e1199b99b..000000000000
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-embed-plugin/default.nix
++++ /dev/null
+@@ -1,49 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, pkg-config
+-, intltool
+-, libxfce4util
+-, xfce4-panel
+-, libxfce4ui
+-, gtk2
+-, gitUpdater
+-}:
+-
+-let
+-  category = "panel-plugins";
+-in stdenv.mkDerivation rec {
+-  pname  = "xfce4-embed-plugin";
+-  version = "1.6.0";
+-
+-  src = fetchurl {
+-    url = "mirror://xfce/src/${category}/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-x2ffY2DoGUsyvCSCPdAAl17boMr+Ulwj14VAKTWe4ig=";
+-  };
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-    intltool
+-  ];
+-
+-  buildInputs = [
+-    libxfce4util
+-    libxfce4ui
+-    xfce4-panel
+-    gtk2
+-  ];
+-
+-  passthru.updateScript = gitUpdater {
+-    url = "https://gitlab.xfce.org/panel-plugins/${pname}";
+-    rev-prefix = "${pname}-";
+-  };
+-
+-  meta = with lib;{
+-    homepage = "https://docs.xfce.org/panel-plugins/xfce4-embed-plugin";
+-    description = "Embed arbitrary app windows on Xfce panel";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.linux;
+-    broken = true; # unmaintained plugin; no longer compatible with xfce 4.16
+-    maintainers = with maintainers; [ ] ++ teams.xfce.members;
+-  };
+-}

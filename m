@@ -1,184 +1,388 @@
 From: "Michael 'ASAP' Weinrich" <michael@a5ap.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/19] squash! refactor local CA scripts
-Date: Mon, 15 Jul 2024 22:26:48 +0000
-Message-ID: <327498.patch.057bbfd83e98@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/19] squash! nixos/security: add certificates module
+Date: Mon, 15 Jul 2024 22:26:49 +0000
+Message-ID: <327498.patch.7ff0561dab82@nixpkgs.nixlore.dev>
 In-Reply-To: <327498@nixpkgs.nixlore.dev>
 References: <327498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327498/commits/057bbfd83e98861568a14bdc7d841a44dacd619e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327498/commits/7ff0561dab82ab45834dfac78f26e9695145c858
 X-GitHub-Login: MadnessASAP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+moved certificate specification to seperate file
 ---
- nixos/modules/security/certificates/local.nix | 108 +++++++++++++-----
- 1 file changed, 78 insertions(+), 30 deletions(-)
+ .../modules/security/certificates/default.nix | 180 +++---------------
+ .../security/certificates/specification.nix   | 148 ++++++++++++++
+ 2 files changed, 171 insertions(+), 157 deletions(-)
+ create mode 100644 nixos/modules/security/certificates/specification.nix
 
-diff --git a/nixos/modules/security/certificates/local.nix b/nixos/modules/security/certificates/local.nix
-index 3937de4e213c..a29c320c8f6d 100644
---- a/nixos/modules/security/certificates/local.nix
-+++ b/nixos/modules/security/certificates/local.nix
-@@ -8,11 +8,12 @@ let
-     filterAttrs
-     mapAttrs
-     mapAttrsToList
--    mkAfter
-     mkMerge
-     mkOption
-     optional
-+    optionals
-     pipe
-+    stringLength
+diff --git a/nixos/modules/security/certificates/default.nix b/nixos/modules/security/certificates/default.nix
+index a11418995f9f..4f050a9d4198 100644
+--- a/nixos/modules/security/certificates/default.nix
++++ b/nixos/modules/security/certificates/default.nix
+@@ -9,161 +9,17 @@ let
      types;
-   cfg = config.security.certificates.authorities.local;
-   modules = with types; {
-@@ -89,6 +90,8 @@ in
-             cfg.roots
-           )
-         ));
-+      mkCommand = cmd: args: concatStringsSep " " ([ cmd ] ++ args);
-+      openssl = mkCommand "openssl";
-       # Helper to create an appropriate install line
-       install =
-         src:
-@@ -97,9 +100,17 @@ in
-         , group ? "$(id -g)"
-         , mode ? "0600"
-         }:
--        "${pkgs.coreutils}/bin/install"
--        + " -Dv -o ${owner} -g ${group} -m ${mode}"
--        + " ${escapeShellArg src} ${escapeShellArg path}";
-+        mkCommand "${pkgs.coreutils}/bin/install" [
-+          "-Dv"
-+          "-o"
-+          owner
-+          "-g"
-+          group
-+          "-m"
-+          mode
-+          (escapeShellArg src)
-+          (escapeShellArg path)
-+        ];
-       # Generate install lines for all needed files
-       installs =
-         { certificate
-@@ -125,7 +136,10 @@ in
-       # base service config
-       baseService = {
-         wantedBy = [ "multi-user.target" ];
--        path = [ pkgs.openssl ];
-+        path = [
-+          pkgs.openssl
-+          pkgs.util-linux
-+        ];
-         serviceConfig = rec {
-           User = "cert-local";
-           DynamicUser = true;
-@@ -149,15 +163,17 @@ in
-                   mkdir -m 0700 -p ./${name}
-                   touch ./${name}/index.txt
-                   echo 00 > ./${name}/serial
--                  openssl req                   \
--                    -config ${opensslCfg}       \
--                    -x509                       \
--                    -nodes                      \
--                    -days 365                   \
--                    -newkey rsa:2048            \
--                    -keyout ${name}/ca.key.pem  \
--                    -out ${name}/ca.cert.pem    \
--                    -subj "/CN=${root.CN}"      \
-+                  ${openssl [
-+                    "req"
-+                    "-config" "${opensslCfg}"
-+                    "-x509"
-+                    "-nodes"
-+                    "-days"   "365"
-+                    "-newkey" "rsa:2048"
-+                    "-keyout" "${name}/ca.key.pem"
-+                    "-out"    "${name}/ca.cert.pem"
-+                    "-subj"   (escapeShellArg "/CN=${root.CN}")
-+                  ]}
-                 '';
-               }
-             ];
-@@ -177,6 +193,45 @@ in
-                   map (dns: "DNS:" + dns) request.hosts.dns
-                   ++ map (ip: "IP:" + ip) request.hosts.ip
-                 );
-+                subjNameStr = pipe
-+                  (request.names // { inherit (request) CN; })
-+                  [
-+                    (mapAttrsToList (type: value: "${type}=${value}"))
-+                    (concatStringsSep "/")
-+                    (str: "/${str}")
-+                    escapeShellArg
-+                  ];
-+                genRequest = openssl ([
-+                  "req"
-+                  "-config"
-+                  "${opensslCfg}"
-+                  "-noenc"
-+                  "-newkey"
-+                  "rsa:2048"
-+                  "-keyout"
-+                  (path "key.pem")
-+                  "-subj"
-+                  subjNameStr
-+                ] ++ (
-+                  if ((stringLength SAN) > 0)
-+                  then [
-+                    "-addext"
-+                    (escapeShellArg "subjectAltName=${SAN}")
-+                  ]
-+                  else [ ]
-+                ));
-+                signRequest = openssl [
-+                  "ca"
-+                  "-batch"
-+                  "-config"
-+                  "${opensslCfg}"
-+                  "-name"
-+                  authority.local.root
-+                  "-out"
-+                  (path "cert.pem")
-+                  "-in"
-+                  "-"
-+                ];
-               in
-               {
-                 "${service}" = mkMerge [
-@@ -186,23 +241,16 @@ in
-                     after = [ "certificate-local@${root}.service" ];
-                     script = ''
-                       mkdir -m 0700 -p ${path ""}
--                      openssl req                         \
--                        -config ${opensslCfg}             \
--                        -noenc                            \
--                        -newkey rsa:2048                  \
--                        -keyout ${path "key.pem"}         \
--                        -addext "subjectAltName=${SAN}"   \
--                        -subj "/CN=${request.CN}"         |\
--                      openssl ca                          \
--                        -batch                            \
--                        -config ${opensslCfg}             \
--                        -name ${authority.local.root}  \
--                        -out ${path "cert.pem"}           \
--                        -in -
-+                      (
-+                        flock 99
-+                        ${genRequest} | ${signRequest}
-+                      ) 99> ./lock
-                     '';
--                    serviceConfig.ExecStart = mkAfter (map
--                      (line: "+${line}")
--                      (installs spec));
-+                    serviceConfig.ExecStartPost = (
-+                      map
-+                        (line: "+${line}")
-+                        (installs spec)
-+                    );
-                   }
-                 ];
-               }
+   # TODO: option names could probably be changed
+   top = options.security.certificates;
+-  modules = with types; rec {
+-    # Module of options for generated certificate files
+-    file = {
+-      options = {
+-        path = mkOption {
+-          type = path;
+-          description = "The path to create the file at.";
+-          example = "/var/lib/myservice/cert.pem";
+-        };
+-        owner = mkOption {
+-          type = str;
+-          description = "Owner of the created file";
+-          default = "root";
+-        };
+-        group = mkOption {
+-          type = str;
+-          description = "Group of the created file";
+-          default = "root";
+-        };
+-        mode = mkOption {
+-          type = str;
+-          description = "Octal permissions for the created file";
+-          default = "0400";
+-          example = "0440";
+-        };
+-      };
+-    };
+-    # Options for generated certificate
+-    request = {
+-      options = {
+-        CN = mkOption {
+-          type = str;
+-          description = "Certificate Common Name";
+-          example = "host.network.example";
+-        };
+-        hosts = mkOption {
+-          description = ''
+-            Subject Alternate Names for the certificate, can be provided as either
+-            a list of host names or specified by type.
+-          '';
+-          type = coercedTo
+-            (listOf str)
+-            (hosts: { dns = hosts; })
+-            (submodule {
+-              options = {
+-                dns = mkOption {
+-                  type = listOf str;
+-                  description =
+-                    "DNS SANs.";
+-                  default = [ ];
+-                };
+-                ip = mkOption {
+-                  type = listOf str;
+-                  description =
+-                    "IP SANs.";
+-                  default = [ ];
+-                };
+-              };
+-            });
+-          default = { };
+-        };
+-        key = {
+-          algo = mkOption {
+-            type = enum [ "rsa" "ecdsa" ];
+-            description = "Key algorithim used to generate private key.";
+-            defaultText = "Provider dependent";
+-          };
+-          size = mkOption {
+-            type = ints.positive;
+-            description = "Key length in bits";
+-            defaultText = "Provider dependent";
+-          };
+-        };
+-        names = mkOption {
+-          type = attrsOf str;
+-          description = "Additional X.509 Subject fields.";
+-          example = ''
+-            {
+-              O = "Example Ltd";
+-              C = "My Country";
+-              S = "My State or Province";
+-            }
+-          '';
+-          default = { };
+-        };
+-      };
+-    };
+-    # collect all the authorities defined under 
+-    # `security.certificates.authorities` and map to their settings
+-    authorities = lib.pipe
+-      (evalModules {
+-        modules = top.authorities.type.getSubModules;
+-      }).options
+-      [
+-        (lib.filterAttrs (name: _: name != "_module"))
+-        (mapAttrs (_: value: value.settings or (mkOption { })))
+-      ];
+-    # top certificate specification option
+-    specification = { name, ... }: {
+-      options = {
+-        service = mkOption {
+-          type = str;
+-          description = ''
+-            The systemd service that will become `active` once the certificate is
+-            installed and ready for use.
+-            ::: {.note}
+-            This option is generally set by the authority and should not be 
+-            changed by the user.
+-            :::  
+-          '';
+-          default = "certificate@${name}";
+-        };
+ 
+-        request = mkOption {
+-          type = submodule request;
+-          description = ''
+-            Certificate specification.
+-            ::: {.note}
+-            Not all authorities will support all options.
+-            :::
+-          '';
+-        };
+-
+-        authority = mkOption {
+-          type = attrTag authorities;
+-          description = ''
+-            Authority used to provide the certificate.
+-          '';
+-          default = config.security.certificates.defaultAuthority;
+-        };
+-
+-        certificate = mkOption {
+-          type = submodule file;
+-          description = ''
+-            File to place the public certificate at.
+-          '';
+-        };
+-
+-        private_key = mkOption {
+-          type = submodule file;
+-          description = ''
+-            File to place the private key at.
+-          '';
+-        };
+-
+-        ca = mkOption {
+-          type = nullOr (submodule file);
+-          description = ''
+-            File to place the issuers public certificate at at.
+-          '';
+-          default = null;
+-        };
+-      };
+-    };
+-  };
++  # collect all the authorities defined under 
++  # `security.certificates.authorities` and map to their settings
++  authorities = lib.pipe
++    (evalModules {
++      modules = top.authorities.type.getSubModules;
++    }).options
++    [
++      (lib.filterAttrs (name: _: name != "_module"))
++      (mapAttrs (_: value: value.settings or (mkOption { })))
++    ];
+ in
+ {
+   options.security.certificates =
+@@ -174,7 +30,17 @@ in
+           Certificate specifications, certificates defined within here will be 
+           generated and installed on the host at run time.
+         '';
+-        type = attrsOf (submodule modules.specification);
++        type = attrsOf (submoduleWith {
++          modules = [
++            (import ./specification.nix)
++            {
++              config._module.args = { 
++                inherit (config.security.certificates) defaultAuthority;
++                inherit authorities;
++              };
++            }
++          ];
++        });
+         default = { };
+       };
+ 
+@@ -199,7 +65,7 @@ in
+       # TODO: Is this a good way to do this? Is a enum str (attrNames authorities)
+       # a better way to do this?
+       defaultAuthority = mkOption {
+-        type = attrTag modules.authorities;
++        type = attrTag authorities;
+         description = ''
+           Default certificate authority to use
+         '';
+@@ -224,7 +90,7 @@ in
+               a option
+             '';
+           })
+-          modules.authorities
++          authorities
+       );
+ 
+       systemd.targets = {
+diff --git a/nixos/modules/security/certificates/specification.nix b/nixos/modules/security/certificates/specification.nix
+new file mode 100644
+index 000000000000..6deda27c1e95
+--- /dev/null
++++ b/nixos/modules/security/certificates/specification.nix
+@@ -0,0 +1,148 @@
++{ lib, name, authorities, defaultAuthority, ... }:
++let
++  inherit (lib)
++    mkOption
++    types;
++  # Module of options for generated certificate files
++  file = with types; {
++    options = {
++      path = mkOption {
++        type = path;
++        description = "The path to create the file at.";
++        example = "/var/lib/myservice/cert.pem";
++      };
++      owner = mkOption {
++        type = str;
++        description = "Owner of the created file";
++        default = "root";
++      };
++      group = mkOption {
++        type = str;
++        description = "Group of the created file";
++        default = "root";
++      };
++      mode = mkOption {
++        type = str;
++        description = "Octal permissions for the created file";
++        default = "0400";
++        example = "0440";
++      };
++    };
++  };
++  # Options for generated certificate
++  request = with types; {
++    options = {
++      CN = mkOption {
++        type = str;
++        description = "Certificate Common Name";
++        example = "host.network.example";
++      };
++      hosts = mkOption {
++        description = ''
++          Subject Alternate Names for the certificate, can be provided as either
++          a list of host names or specified by type.
++        '';
++        type = coercedTo
++          (listOf str)
++          (hosts: { dns = hosts; })
++          (submodule {
++            options = {
++              dns = mkOption {
++                type = listOf str;
++                description =
++                  "DNS SANs.";
++                default = [ ];
++              };
++              ip = mkOption {
++                type = listOf str;
++                description =
++                  "IP SANs.";
++                default = [ ];
++              };
++            };
++          });
++        default = { };
++      };
++      key = {
++        algo = mkOption {
++          type = enum [ "rsa" "ecdsa" ];
++          description = "Key algorithim used to generate private key.";
++          defaultText = "Provider dependent";
++        };
++        size = mkOption {
++          type = ints.positive;
++          description = "Key length in bits";
++          defaultText = "Provider dependent";
++        };
++      };
++      names = mkOption {
++        type = attrsOf str;
++        description = "Additional X.509 Subject fields.";
++        example = ''
++          {
++            O = "Example Ltd";
++            C = "My Country";
++            S = "My State or Province";
++          }
++        '';
++        default = { };
++      };
++    };
++  };
++in
++{
++  options = with types; {
++    service = mkOption {
++      type = str;
++      description = ''
++        The systemd service that will become `active` once the certificate is
++        installed and ready for use.
++        ::: {.note}
++        This option is generally set by the authority and should not be 
++        changed by the user.
++        :::  
++      '';
++      default = "certificate@${name}";
++    };
++
++    request = mkOption {
++      type = submodule request;
++      description = ''
++        Certificate specification.
++        ::: {.note}
++        Not all authorities will support all options.
++        :::
++      '';
++    };
++
++    authority = mkOption {
++      type = attrTag authorities;
++      description = ''
++        Authority used to provide the certificate.
++      '';
++      default = defaultAuthority;
++    };
++
++    certificate = mkOption {
++      type = submodule file;
++      description = ''
++        File to place the public certificate at.
++      '';
++    };
++
++    private_key = mkOption {
++      type = submodule file;
++      description = ''
++        File to place the private key at.
++      '';
++    };
++
++    ca = mkOption {
++      type = nullOr (submodule file);
++      description = ''
++        File to place the issuers public certificate at at.
++      '';
++      default = null;
++    };
++  };
++}

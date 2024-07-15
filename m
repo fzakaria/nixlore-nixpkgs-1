@@ -1,31 +1,31 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegram-macos: init at 10.15.2-265540
-Date: Mon, 15 Jul 2024 07:05:31 +0000
-Message-ID: <326770.rc1677390107@nixpkgs.nixlore.dev>
-In-Reply-To: <326770.rc1676800227@nixpkgs.nixlore.dev>
-References: <326770@nixpkgs.nixlore.dev> <326770.rc1676800227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stp: fix setuptools dependency
+Date: Mon, 15 Jul 2024 07:10:20 +0000
+Message-ID: <327037.rc1677394217@nixpkgs.nixlore.dev>
+In-Reply-To: <327037.rc1677335848@nixpkgs.nixlore.dev>
+References: <327037@nixpkgs.nixlore.dev> <327037.rc1677335848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326770#discussion_r1677390107
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327037#discussion_r1677394217
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/telegram-macos/package.nix b/pkgs/by-name/te/telegram-macos/package.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/applications/science/logic/stp/default.nix b/pkgs/applications/science/logic/stp/default.nix
+> @@ -26,7 +37,13 @@ stdenv.mkDerivation rec {
 > [...]
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out/Applications
-> +    cp -r Telegram.app $out/Applications
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
+> 
+> -  buildInputs = [ boost zlib minisat cryptominisat python3 ];
+> +  buildInputs = [
+> +    boost
+> +    zlib
+> +    minisat
+> +    cryptominisat
+> +    (python3Packages.python.withPackages (p: [ p.setuptools ]))
 
-I'm not sure why @SuperSandro2000 doesn't like setting hydraPlatforms empty, an explanation might be enligtening.
+IMHO with `python_install_dir` passed to CMake, we should be able to skip firing up Python:
 
-It's not about the license being redistributable or not. As you point out, unfree licensed software is already not built and cached by Hydra. It's about not wasting Hydra cycles on fetching and unpacking an upstream archive to then repack it into a NAR and take up binary cache space basically forever under the current retention policy. Cache sponsorship is contingent on keeping growth under control and this is an incredibly easy way to do so.
+https://github.com/stp/stp/blob/2.3.3/bindings/python/stp/CMakeLists.txt#L47-L61
 
-Keep in mind that Hydra wouldn't cache this per upstream version (and old versions of chat apps tend to not be supported by the client-server protocols for all that long anyway) but per version, per stdenv, per gnused...
+The same for Z3 I suppose.

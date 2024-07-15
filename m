@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_vscode-langservers-extracted:_avoid_vscodium_ru?= =?utf-8?q?ntime_dependencies_by_=E2=80=A6?=
-Date: Mon, 15 Jul 2024 14:35:09 +0000
-Message-ID: <326571.c2228656818@nixpkgs.nixlore.dev>
-In-Reply-To: <326571@nixpkgs.nixlore.dev>
-References: <326571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/37] move all packages from budgie & budgiePlugins scopes
+Date: Mon, 15 Jul 2024 14:41:49 +0000
+Message-ID: <326687.c2228670994@nixpkgs.nixlore.dev>
+In-Reply-To: <326687@nixpkgs.nixlore.dev>
+References: <326687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326571#issuecomment-2228656818
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326687#issuecomment-2228670994
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Lord-Valen can you test darwin again? ofborg is taking its good time
+Welcome to the budgie maintainers team :-)

@@ -1,78 +1,66 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] thunderbird: cleanup patch filenames
-Date: Mon, 15 Jul 2024 13:38:47 +0000
-Message-ID: <327372.patch.7f0ad3fc6129@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] h5dump: use finalAttrs, hash instead of sha256, remove with lib
+Date: Mon, 15 Jul 2024 13:38:48 +0000
+Message-ID: <327372.patch.bbfdcf9a9ff2@nixpkgs.nixlore.dev>
 In-Reply-To: <327372@nixpkgs.nixlore.dev>
 References: <327372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/7f0ad3fc6129df66273aebc674100475d11e8ea0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/bbfdcf9a9ff29c4e2900393df9c6f9d817454260
 X-GitHub-Login: mindstorms6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- drop old no-buildconfig.patch, forgotten from thunderbird 102
-- rename the -115 version to no-buildconfig.patch (without changes)
 ---
- .../thunderbird/no-buildconfig-115.patch            | 13 -------------
- .../mailreaders/thunderbird/no-buildconfig.patch    | 10 +++++-----
- .../networking/mailreaders/thunderbird/packages.nix |  2 +-
- 3 files changed, 6 insertions(+), 19 deletions(-)
- delete mode 100644 pkgs/applications/networking/mailreaders/thunderbird/no-buildconfig-115.patch
+ pkgs/tools/misc/h5utils/default.nix | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/no-buildconfig-115.patch b/pkgs/applications/networking/mailreaders/thunderbird/no-buildconfig-115.patch
-deleted file mode 100644
-index f386ee5a5d7f..000000000000
---- a/pkgs/applications/networking/mailreaders/thunderbird/no-buildconfig-115.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--Remove about:buildconfig.  If used as-is, it would add unnecessary runtime dependencies.
----- a/comm/mail/base/jar.mn
--+++ b/comm/mail/base/jar.mn
--@@ -120,9 +120,6 @@
-- % override chrome://mozapps/content/profile/profileDowngrade.js chrome://messenger/content/profileDowngrade.js
-- % override chrome://mozapps/content/profile/profileDowngrade.xhtml chrome://messenger/content/profileDowngrade.xhtml
--
---*   content/messenger/buildconfig.html              (content/buildconfig.html)
---% override chrome://global/content/buildconfig.html chrome://messenger/content/buildconfig.html
---
-- comm.jar:
-- % content communicator %content/communicator/
--    content/communicator/contentAreaClick.js         (content/contentAreaClick.js)
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/no-buildconfig.patch b/pkgs/applications/networking/mailreaders/thunderbird/no-buildconfig.patch
-index c4e29f6355cf..f386ee5a5d7f 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/no-buildconfig.patch
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/no-buildconfig.patch
-@@ -1,13 +1,13 @@
- Remove about:buildconfig.  If used as-is, it would add unnecessary runtime dependencies.
- --- a/comm/mail/base/jar.mn
- +++ b/comm/mail/base/jar.mn
--@@ -119,9 +119,6 @@ messenger.jar:
-+@@ -120,9 +120,6 @@
-  % override chrome://mozapps/content/profile/profileDowngrade.js chrome://messenger/content/profileDowngrade.js
-  % override chrome://mozapps/content/profile/profileDowngrade.xhtml chrome://messenger/content/profileDowngrade.xhtml
-- 
-+
- -*   content/messenger/buildconfig.html              (content/buildconfig.html)
- -% override chrome://global/content/buildconfig.html chrome://messenger/content/buildconfig.html
- -
-- # L10n resources and overrides.
-- % override chrome://mozapps/locale/profile/profileDowngrade.dtd chrome://messenger/locale/profileDowngrade.dtd
-- % override chrome://global/locale/netError.dtd chrome://messenger/locale/netError.dtd
-+ comm.jar:
-+ % content communicator %content/communicator/
-+    content/communicator/contentAreaClick.js         (content/contentAreaClick.js)
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index 01ba91f43e1d..a3307782b9d1 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -13,7 +13,7 @@ let
-     };
-     extraPatches = [
-       # The file to be patched is different from firefox's `no-buildconfig-ffx90.patch`.
--      ./no-buildconfig-115.patch
-+      ./no-buildconfig.patch
-     ];
+diff --git a/pkgs/tools/misc/h5utils/default.nix b/pkgs/tools/misc/h5utils/default.nix
+index 90f9b48dd118..917313a0cb4f 100644
+--- a/pkgs/tools/misc/h5utils/default.nix
++++ b/pkgs/tools/misc/h5utils/default.nix
+@@ -4,15 +4,15 @@
+ , libmatheval ? null
+ }:
  
-     meta = with lib; {
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   version = "1.13.2";
+   pname = "h5utils";
+ 
+   # fetchurl is used instead of fetchFromGitHub because the git repo version requires
+   # additional tools to build compared to the tarball release; see the README for details.
+   src = fetchurl {
+-    url = "https://github.com/stevengj/h5utils/releases/download/${version}/h5utils-${version}.tar.gz";
+-    sha256 = "sha256-7qeFWoI1+st8RU5hEDCY5VZY2g3fS23luCqZLl8CQ1E=";
++    url = "https://github.com/stevengj/h5utils/releases/download/${finalAttrs.version}/h5utils-${finalAttrs.version}.tar.gz";
++    hash = "sha256-7qeFWoI1+st8RU5hEDCY5VZY2g3fS23luCqZLl8CQ1E=";
+   };
+ 
+   # libdf is an alternative name for libhdf (hdf4)
+@@ -22,18 +22,17 @@ stdenv.mkDerivation rec {
+     --replace "-ldf" "-lhdf" \
+   '';
+ 
+-  preBuild = lib.optionalString hdf5.mpiSupport "export CC=${hdf5.mpi}/bin/mpicc";
++  preBuild = lib.optionalString hdf5.mpiSupport "export CC=${lib.getBin hdf5.mpi}/mpicc";
+ 
+-  buildInputs = with lib; [ hdf5 libjpeg libpng ] ++ optional hdf5.mpiSupport hdf5.mpi
+-    ++ optional (hdf4 != null) hdf4
+-    ++ optional (libmatheval != null) libmatheval;
++  buildInputs = [ hdf5 libjpeg libpng ] ++ lib.optional hdf5.mpiSupport hdf5.mpi
++    ++ lib.optional (hdf4 != null) hdf4
++    ++ lib.optional (libmatheval != null) libmatheval;
+ 
+   meta = with lib; {
+     description = "Set of utilities for visualization and conversion of scientific data in the free, portable HDF5 format";
+     homepage = "https://github.com/stevengj/h5utils";
+-    changelog = "https://github.com/NanoComp/h5utils/releases/tag/${version}";
++    changelog = "https://github.com/NanoComp/h5utils/releases/tag/${finalAttrs.version}";
+     license = with licenses; [ mit gpl2Plus ];
+     maintainers = with maintainers; [ sfrijters ];
+   };
+-
+-}
++})

@@ -1,15 +1,23 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] echidna: 2.2.2 -> 2.2.3
-Date: Mon, 15 Jul 2024 23:53:55 +0000
-Message-ID: <327511.c2229639901@nixpkgs.nixlore.dev>
-In-Reply-To: <327511@nixpkgs.nixlore.dev>
-References: <327511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-desktop: 2024.6.4 -> 2024.7.0
+Date: Mon, 15 Jul 2024 23:55:09 +0000
+Message-ID: <327501.rc1678514651@nixpkgs.nixlore.dev>
+In-Reply-To: <327501.rc1678497118@nixpkgs.nixlore.dev>
+References: <327501@nixpkgs.nixlore.dev> <327501.rc1678497118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327511#issuecomment-2229639901
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327501#discussion_r1678514651
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build echidna
+> diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
+> @@ -90,7 +90,7 @@ in buildNpmPackage rec {
+>      moreutils
+>      napi-rs-cli
+>      pkg-config
+> -    python3
+> +    python311
+
+It builds, yes, but I’m now seeing a problem I didn’t when testing earlier, see other comment.

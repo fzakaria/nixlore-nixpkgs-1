@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] geographiclib: 2.3 -> 2.4
-Date: Mon, 15 Jul 2024 15:38:26 +0000
-Message-ID: <327402.patch.db27ef752da7@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] abracadabra: 2.5.0 -> 2.5.1
+Date: Mon, 15 Jul 2024 15:38:27 +0000
+Message-ID: <327402.patch.0b5fb2f36b02@nixpkgs.nixlore.dev>
 In-Reply-To: <327402@nixpkgs.nixlore.dev>
 References: <327402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327402/commits/db27ef752da7bc6f2815f8a1bfb566fdf4f598af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327402/commits/0b5fb2f36b025a1096e7cbfd73c02b099651d3fa
 X-GitHub-Login: Montmorency
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/geographiclib/default.nix | 4 ++--
+ pkgs/applications/radio/abracadabra/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/geographiclib/default.nix b/pkgs/development/libraries/geographiclib/default.nix
-index 70eba2c3a384..cb733559ccb7 100644
---- a/pkgs/development/libraries/geographiclib/default.nix
-+++ b/pkgs/development/libraries/geographiclib/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/radio/abracadabra/default.nix b/pkgs/applications/radio/abracadabra/default.nix
+index a9de02d1fa80..f1177fe5419e 100644
+--- a/pkgs/applications/radio/abracadabra/default.nix
++++ b/pkgs/applications/radio/abracadabra/default.nix
+@@ -6,13 +6,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "geographiclib";
--  version = "2.3";
-+  version = "2.4";
+   pname = "abracadabra";
+-  version = "2.5.0";
++  version = "2.5.1";
  
    src = fetchFromGitHub {
-     owner = "geographiclib";
-     repo = "geographiclib";
+     owner = "KejPi";
+     repo = "AbracaDABra";
      rev = "v${version}";
--    hash = "sha256-FVA2y1q0WjRSCltCN2qntWC//Zj94TXO/fTebFfQ9NY=";
-+    hash = "sha256-1CuB3H4KFFRo8wdFaa9NQLBdT8HxK2AdiVkEhbeYagM=";
+-    hash = "sha256-w/WAcTorLCzqHLwQjbZwaHGytLXHr4eW7Yx768on67Q=";
++    hash = "sha256-EaHVHfyhQTxxLtb3wsJV7Fea2jyENnfn6Lv/3GwAKdk=";
    };
  
-   nativeBuildInputs = [ cmake doxygen ];
+   nativeBuildInputs = [

@@ -1,34 +1,20 @@
-From: "joshua-smart" <joshua-smart@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: netExtender
-Date: Mon, 15 Jul 2024 18:32:16 +0000
-Message-ID: <327447@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-24.05] electron: 29.4.2 -> 29.4.4, 30.1.1 -> 30.2.0
+Date: Mon, 15 Jul 2024 18:34:47 +0000
+Message-ID: <327448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327447
-X-GitHub-Login: joshua-smart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327448
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Bot-based backport to `release-24.05`, triggered by a label in #327068.
 
-SonicWall NetExtender
-
-"SonicWall’s SSL VPN NetExtender allows you to provide easy and secure access to Windows and Linux users. This transparent software enables remote users to securely connect and run any application on  the company network. Users can upload and download files, mount network drives, and access resources as if they were on the local network."
-
-**Metadata**
-
-* homepage URL: https://www.sonicwall.com/products/remote-access/vpn-clients/
-* source URL: https://software.sonicwall.com/NetExtender/NetExtender.Linux-10.2.850.x86_64.tgz
-* license: unfree
-* platforms: linux
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/327447
+GitHub: https://github.com/NixOS/nixpkgs/pull/327448
+base-commit: be45415f0f321f030f8c76723fd15d4b0f3a02fb

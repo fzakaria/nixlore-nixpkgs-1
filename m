@@ -1,15 +1,27 @@
-From: "Tochiaha" <Tochiaha@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ophcrack-cli: refactor to use ophcrack
-Date: Mon, 15 Jul 2024 23:35:51 +0000
-Message-ID: <327030.c2229620937@nixpkgs.nixlore.dev>
-In-Reply-To: <327030@nixpkgs.nixlore.dev>
-References: <327030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pysolfc: 2.21.0 -> 3.0.0
+Date: Mon, 15 Jul 2024 23:42:25 +0000
+Message-ID: <326917.rc1678508197@nixpkgs.nixlore.dev>
+In-Reply-To: <326917.rc1677165686@nixpkgs.nixlore.dev>
+References: <326917@nixpkgs.nixlore.dev> <326917.rc1677165686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327030#issuecomment-2229620937
-X-GitHub-Login: Tochiaha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326917#discussion_r1678508197
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so the order of the commit should be just like yours correct?
+> diff --git a/pkgs/by-name/py/pysolfc/sources.nix b/pkgs/by-name/py/pysolfc/sources.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +        owner = "shlomif";
+> +        repo = "PysolFC";
+> +        rev = "pysolfc-${self.version}";
+> +        hash = "sha256-i87sx4ir+XWk7RxF9B/R4DoOcZLVN3L1INF4hAnxWyQ=";
+> +      };
+> +    };
+> +  in
+> +    self;
+
+I am avoiding rec.

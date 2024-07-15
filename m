@@ -1,15 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] aflplusplus: 4.10c -> 4.20c
-Date: Mon, 15 Jul 2024 21:34:56 +0000
-Message-ID: <305773.c2229480929@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jul 2024 21:48:13 +0000
+Message-ID: <305773.r2178735262@nixpkgs.nixlore.dev>
 In-Reply-To: <305773@nixpkgs.nixlore.dev>
 References: <305773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305773#issuecomment-2229480929
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305773#pullrequestreview-2178735262
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One of the changes is `sha` -> `hash`, so i keep the commit after to avoid the conflict
+If you are attempting to modernize this, how about go all the way? :)
+
+Use `nixfmt` (from package `nixfmt-rfc-style`), and use `finalAttrs` (function argument to `mkDerivation`). You can put each step in a dedicated PR.
+
+Bonus: https://github.com/NixOS/nixpkgs/issues/208242 .

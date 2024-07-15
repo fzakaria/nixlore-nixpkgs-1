@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.homematicip: 1.1.1 -> 1.1.2
-Date: Mon, 15 Jul 2024 00:47:16 +0000
-Message-ID: <327229.patch.7d968d346faf@nixpkgs.nixlore.dev>
-In-Reply-To: <327229@nixpkgs.nixlore.dev>
-References: <327229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flameshot: 12.1.0 -> 12.1.0-unstable-2024-07-02; allow enabling wlroots support
+Date: Mon, 15 Jul 2024 00:50:27 +0000
+Message-ID: <327228.c2227551122@nixpkgs.nixlore.dev>
+In-Reply-To: <327228@nixpkgs.nixlore.dev>
+References: <327228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327229/commits/7d968d346faf58cc06f53ede287a361871ebf955
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327228#issuecomment-2227551122
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/homematicip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/homematicip/default.nix b/pkgs/development/python-modules/homematicip/default.nix
-index f4aa29cfcb8d..28a7cfb3b969 100644
---- a/pkgs/development/python-modules/homematicip/default.nix
-+++ b/pkgs/development/python-modules/homematicip/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "homematicip";
--  version = "1.1.1";
-+  version = "1.1.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "hahn-th";
-     repo = "homematicip-rest-api";
-     rev = "refs/tags/${version}";
--    hash = "sha256-VMHInAmNO0Nw0ohZnIJ9c77h35YSSNNnPNYaUpBlKOQ=";
-+    hash = "sha256-f1KjBYwLqQbA6TbQ3ZZ8TgvGe1USbYYNjsni2vsnTP8=";
-   };
- 
-   build-system = [
+On the fence if I should add a new attr `flameshot-wlr` or something, or enable wlr support by default (not sure if enabling the grim flag will break anything for non-wlr users?). I've tested with wlr support on sway, and screenshots appear to work as hoped.

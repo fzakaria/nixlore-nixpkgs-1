@@ -1,289 +1,53 @@
-From: "Francesco Zanini" <francesco@zanini.me>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] argyllcms: refactor and fix build on darwin
-Date: Mon, 15 Jul 2024 09:38:15 +0000
-Message-ID: <327321.patch.ce54abfe00b1@nixpkgs.nixlore.dev>
-In-Reply-To: <327321@nixpkgs.nixlore.dev>
-References: <327321@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.with-utf8: fix build on x86 darwin.
+Date: Mon, 15 Jul 2024 09:39:45 +0000
+Message-ID: <327322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327321/commits/ce54abfe00b1cb4dcd268089ba1a0c7c015c5fcd
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327322
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/argyllcms/default.nix | 213 +++++++++++-----------
- 1 file changed, 103 insertions(+), 110 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/graphics/argyllcms/default.nix b/pkgs/tools/graphics/argyllcms/default.nix
-index d7ff4c790cc4..cf9333cc6408 100644
---- a/pkgs/tools/graphics/argyllcms/default.nix
-+++ b/pkgs/tools/graphics/argyllcms/default.nix
-@@ -1,28 +1,47 @@
- {
-+  lib,
-   stdenv,
-   fetchzip,
-   jam,
-   unzip,
-+  # writeText,
-+  buildPackages,
-+  substituteAll,
-+  writeScript,
-+
-+  # Common deps
-+  openssl,
-+  libtiff,
-+  libjpeg,
-+  libpng,
-+  libusb1,
-+
-+  # Linux specific
-   libX11,
-   libXxf86vm,
-   libXrandr,
-   libXinerama,
-   libXrender,
-   libXext,
--  libtiff,
--  libjpeg,
--  libpng,
-   libXScrnSaver,
--  writeText,
-   libXdmcp,
-   libXau,
--  lib,
--  openssl,
--  buildPackages,
--  substituteAll,
--  writeScript,
-+
-+  # MacOS specific
-+  darwin,
- }:
- 
-+let
-+  inherit (darwin.apple_sdk.frameworks)
-+    AppKit
-+    AudioToolbox
-+    Carbon
-+    Cocoa
-+    CoreFoundation
-+    IOKit
-+    ;
-+in
-+
- stdenv.mkDerivation rec {
-   pname = "argyllcms";
-   version = "3.2.0";
-@@ -39,6 +58,41 @@ stdenv.mkDerivation rec {
-     unzip
-   ];
- 
-+  buildInputs =
-+    [
-+      libtiff
-+      libjpeg
-+      libpng
-+      openssl
-+      libusb1
-+    ]
-+    ++ lib.optionals stdenv.isLinux [
-+      libX11
-+      libXxf86vm
-+      libXrandr
-+      libXinerama
-+      libXext
-+      libXrender
-+      libXScrnSaver
-+      libXdmcp
-+      libXau
-+    ]
-+    ++ lib.optionals stdenv.isDarwin [
-+      AppKit
-+      AudioToolbox
-+      Carbon
-+      Cocoa
-+      CoreFoundation
-+      IOKit
-+    ];
-+
-+  buildFlags = [ "all" ];
-+
-+  makeFlags = [
-+    "DESTDIR=${placeholder "out"}"
-+    "REFSUBDIR=share/argyllcms"
-+  ];
-+
-   patches = lib.optional (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) (
-     # Build process generates files by compiling and then invoking an executable.
-     substituteAll {
-@@ -47,120 +101,60 @@ stdenv.mkDerivation rec {
-     }
-   );
- 
--  postPatch = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
--    substituteInPlace Jambase \
--      --replace "-m64" ""
--  '';
--
--  preConfigure =
--    let
--      # The contents of this file comes from the Jamtop file from the
--      # root of the ArgyllCMS distribution, rewritten to pick up Nixpkgs
--      # library paths. When ArgyllCMS is updated, make sure that changes
--      # in that file is reflected here.
--      jamTop = writeText "argyllcms_jamtop" ''
--        DESTDIR = "/" ;
--        REFSUBDIR = "share/argyllcms" ;
--
--        # Keep this DESTDIR anchored to Jamtop. PREFIX is used literally
--        ANCHORED_PATH_VARS = DESTDIR ;
--
--        # Tell standalone libraries that they are part of Argyll:
--        DEFINES += ARGYLLCMS ;
--
--        # enable serial instruments & support
--        USE_SERIAL = true ;
--
--        # enable fast serial instruments & support
--        USE_FAST_SERIAL = true ;                # (Implicit in USE_SERIAL too)
--
--        # enable USB instruments & support
--        USE_USB = true ;
--
--        # enable dummy Demo Instrument (only if code is available)
--        USE_DEMOINST = true ;
--
--        # enable Video Test Patch Generator and 3DLUT device support
--        # (V2.0.0 and above)
--        USE_VTPGLUT = false ;
--
--        # enable Printer device support
--        USE_PRINTER = false ;
--
--        # enable CMF Measurement device and accessory support (if present)
--        USE_CMFM = false ;
--
--        # Use ArgyllCMS version of libusb (deprecated - don't use)
--        USE_LIBUSB = false ;
-+  postPatch = ''
-+      substituteInPlace Makefile --replace-fail "-j 3" "-j $NIX_BUILD_CORES"
-+      substituteInPlace Jamtop --replace-fail "EXIT Unable" "ECHO Unable"
- 
--        # Compile in graph plotting code (Not fully implemented)
--        USE_PLOT = true ;		# [true]
-+      # Keep udev rules
-+      mkdir udev-rules
-+      mv usb/*.rules udev-rules
- 
--        JPEGLIB = ;
--        JPEGINC = ;
--        HAVE_JPEG = true ;
-+      # Remove bundled libraries, making the build fail if not provided externally
-+      rm -rf tiff jpeg png usb zlib
- 
--        TIFFLIB = ;
--        TIFFINC = ;
--        HAVE_TIFF = true ;
--
--        PNGLIB = ;
--        PNGINC = ;
--        HAVE_PNG = true ;
--
--        ZLIB = ;
--        ZINC = ;
--        HAVE_Z = true ;
-+      export AR="$AR rusc"
- 
--        SSLLIB = ;
--        SSLINC = ;
--        HAVE_SSL = true ;
-+      cat "$extraJamtopPath" >> Jamtop
-+  '' + lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
-+    substituteInPlace Jambase --replace-fail "-m64" ""
-+  '';
- 
--        LINKFLAGS +=
--          ${lib.concatStringsSep " " (map (x: "-L${x}/lib") buildInputs)}
--          -lrt -lX11 -lXext -lXxf86vm -lXinerama -lXrandr -lXau -lXdmcp -lXss
--          -ljpeg -ltiff -lpng -lssl ;
-+  extraJamtop =
-+    let
-+      commonLinkFlags = "-ljpeg -lpng -ltiff -lusb-1.0 -lz -lssl";
-+      markPresent = name: ''
-+        HAVE_${name} = true ;
-+        ${name}INC = ;
-+        ${name}LIB = ;
-       '';
-     in
-     ''
--      cp ${jamTop} Jamtop
--      substituteInPlace Makefile --replace "-j 3" "-j $NIX_BUILD_CORES"
--      # Remove tiff, jpg and png to be sure the nixpkgs-provided ones are used
--      rm -rf tiff jpg png
--
--      export AR="$AR rusc"
-+      ${markPresent "JPEG"}
-+      ${markPresent "PNG"}
-+      ${markPresent "SSL"}
-+      ${markPresent "TIFF"}
-+      ${markPresent "Z"}
-+      ${markPresent "ZLIB"}
-+
-+      ${lib.optionalString stdenv.isLinux ''
-+        LINKFLAGS = ${lib.concatMapStringsSep " " (dep: "-L${lib.getOutput "lib" dep}/lib") buildInputs} ;
-+        LINKFLAGS += -ldl -lrt ${commonLinkFlags} ;
-+        GUILINKFLAGS = -lX11 -lXext -lXxf86vm -lXinerama -lXrandr -lXau -lXdmcp -lXss ;
-+      ''}
-+
-+      ${lib.optionalString stdenv.isDarwin ''
-+        LINKFLAGS += ${commonLinkFlags} ;
-+      ''}
-     '';
- 
--  buildInputs = [
--    libtiff
--    libjpeg
--    libpng
--    libX11
--    libXxf86vm
--    libXrandr
--    libXinerama
--    libXext
--    libXrender
--    libXScrnSaver
--    libXdmcp
--    libXau
--    openssl
--  ];
--
--  buildFlags = [ "all" ];
--
--  makeFlags = [ "PREFIX=${placeholder "out"}" ];
-+  passAsFile = [ "extraJamtop" ];
- 
--  # Install udev rules, but remove lines that set up the udev-acl
--  # stuff, since that is handled by udev's own rules (70-udev-acl.rules)
-   postInstall = ''
--    rm -v $out/bin/License.txt
--    mkdir -p $out/etc/udev/rules.d
--    sed -i '/udev-acl/d' usb/55-Argyll.rules
--    cp -v usb/55-Argyll.rules $out/etc/udev/rules.d/
--
-     sed -i -e 's/^CREATED .*/CREATED "'"$(date -d @$SOURCE_DATE_EPOCH)"'"/g' $out/share/argyllcms/RefMediumGamut.gam
- 
-+    ${lib.optionalString stdenv.isLinux ''
-+      install -Dm444 udev-rules/55-Argyll.rules $out/etc/udev/rules.d/55-Argyll.rules
-+    ''}
-   '';
- 
-   passthru = {
-@@ -182,6 +176,5 @@ stdenv.mkDerivation rec {
-     description = "Color management system (compatible with ICC)";
-     license = licenses.gpl3;
-     maintainers = [ ];
--    platforms = platforms.linux;
-   };
- }
+Messed up my rebase onto `haskell-updates` in https://github.com/NixOS/nixpkgs/pull/327204 and triggered a mass notification :flushed:. Resubmitting here with the correct diff.
+
+This should fix a build error (missing libchatset.h) for with-utf8 that manifests on x86 darwin only ([hydra](https://hydra.nixos.org/build/264593770). The first build that started failing here was [#259447667](https://hydra.nixos.org/build/259447667), which contains some changes to the libiconv package (https://github.com/NixOS/nixpkgs/pull/301354) that may be the root cause of the regression.
+
+The pr here simply conditionaly adds libiconv to extraLibraries for with-utf8 on x86 darwin only, and doesn't dig deeper into the stdenv changes (which are unfortunately a little out of my league).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327322
+base-commit: 045bcdb2fac06dba59b18635f534e7a558d8b8cb

@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `Cargo.lock` considered harmful
-Date: Mon, 15 Jul 2024 16:03:15 +0000
-Message-ID: <327063.c2228860515@nixpkgs.nixlore.dev>
-In-Reply-To: <327063@nixpkgs.nixlore.dev>
-References: <327063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arc-browser: 1.49.1-51495 -> 1.51.0-51691
+Date: Mon, 15 Jul 2024 16:33:24 +0000
+Message-ID: <327081.r2178190259@nixpkgs.nixlore.dev>
+In-Reply-To: <327081@nixpkgs.nixlore.dev>
+References: <327081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327063#issuecomment-2228860515
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327081#pullrequestreview-2178190259
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We used to do this and stopped.  I don't know why.
+Approved.
+
+LGTM
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

@@ -1,49 +1,99 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] or-tools: 9.7 -> 9.11
-Date: Mon, 15 Jul 2024 23:24:53 +0000
-Message-ID: <327509@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python312Packages.pybind11-abseil: init at 202402.0
+Date: Mon, 15 Jul 2024 23:24:54 +0000
+Message-ID: <327509.patch.15fd26619edf@nixpkgs.nixlore.dev>
+In-Reply-To: <327509@nixpkgs.nixlore.dev>
+References: <327509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327509/commits/15fd26619edfa264c029344b005ccbe03ed1cf88
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/google/or-tools/releases/tag/v9.11
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../pybind11-abseil/default.nix               | 60 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pybind11-abseil/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327509
-base-commit: 3a593e6b5a2f66e15c249a72cac030734aa2949e
+diff --git a/pkgs/development/python-modules/pybind11-abseil/default.nix b/pkgs/development/python-modules/pybind11-abseil/default.nix
+new file mode 100644
+index 000000000000..de497d6eec18
+--- /dev/null
++++ b/pkgs/development/python-modules/pybind11-abseil/default.nix
+@@ -0,0 +1,60 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  fetchpatch,
++  cmake,
++  abseil-cpp,
++  pybind11,
++  python,
++}:
++
++buildPythonPackage rec {
++  pname = "pybind11-abseil";
++  version = "202402.0";
++  pyproject = false;
++
++  src = fetchFromGitHub {
++    owner = "pybind";
++    repo = "pybind11_abseil";
++    rev = "v${version}";
++    hash = "sha256-hFVuGzEFqAEm2p2RmfhFtLB6qOqNuVNcwcLh8dIWi0k=";
++  };
++
++  patches = [
++    (fetchpatch {
++      name = "pybind11_abseil.patch";
++      url = "https://build.opensuse.org/public/source/openSUSE:Factory/pybind11-abseil/pybind11_abseil.patch?rev=2";
++      hash = "sha256-zwxCIhYMvexdSUmKM22OMBMEo0NRDgMtSVMDySFCn6U=";
++    })
++    (fetchpatch {
++      name = "use-system-packages-if-possible.patch";
++      url = "https://build.opensuse.org/public/source/openSUSE:Factory/pybind11-abseil/use-system-packages-if-possible.patch?rev=2";
++      hash = "sha256-CLHOSni2ej6ICtvMtBoCIpR9CNPPibwIS+hYbOCAwBE=";
++    })
++    (fetchpatch {
++      name = "0001-Install-headers-and-CMake-development-files.patch";
++      url = "https://build.opensuse.org/public/source/openSUSE:Factory/pybind11-abseil/0001-Install-headers-and-CMake-development-files.patch?rev=2";
++      hash = "sha256-TU9AzvF83aROY4gwys2ITOcdtjEm4x2IbhX4cHNWp0M=";
++    })
++  ];
++
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = [
++    abseil-cpp
++    pybind11
++  ];
++
++  cmakeFlags = [
++    (lib.cmakeFeature "CMAKE_INSTALL_PYDIR" "${placeholder "out"}/${python.sitePackages}")
++    (lib.cmakeFeature "Python_EXECUTABLE" python.interpreter)
++  ];
++
++  meta = {
++    description = "Pybind11 bindings for the Abseil C++ Common Libraries";
++    homepage = "https://github.com/pybind/pybind11_abseil";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ wegank ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 91c1643f8a60..2e21198bb84d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11750,6 +11750,8 @@ self: super: with self; {
+ 
+   pybind11 = callPackage ../development/python-modules/pybind11 { };
+ 
++  pybind11-abseil = callPackage ../development/python-modules/pybind11-abseil { };
++
+   pybind11-stubgen = callPackage ../development/python-modules/pybind11-stubgen { };
+ 
+   pybindgen = callPackage ../development/python-modules/pybindgen { };

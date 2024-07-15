@@ -1,27 +1,20 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] i3pystatus: unstable-2020-06-12 -> 3.35-unstable-2024-06-13, fix tests, move to by-name
-Date: Mon, 15 Jul 2024 18:05:51 +0000
-Message-ID: <327430.rc1678211566@nixpkgs.nixlore.dev>
-In-Reply-To: <327430.patch.ef1a647f32a3@nixpkgs.nixlore.dev>
-References: <327430@nixpkgs.nixlore.dev> <327430.patch.ef1a647f32a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] pyinotify: patch for python 3.12 support
+Date: Mon, 15 Jul 2024 18:07:22 +0000
+Message-ID: <327443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327430#discussion_r1678211566
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327443
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/i3/i3pystatus/package.nix b/pkgs/by-name/i3/i3pystatus/package.nix
-> @@ -0,0 +1,96 @@
-> [...]
-> +  extraLibs ? [ ],
-> +}:
-> +
-> +python3Packages.buildPythonApplication rec {
-> +  # i3pystatus moved to rolling release:
-> +  # https://github.com/enkore/i3pystatus/issues/584
-> +  version = "3.35-unstable-2024-06-13";
-> +  pname = "i3pystatus";
+Bot-based backport to `release-24.05`, triggered by a label in #325685.
 
-Please set `pyproject = true;` and add `build-system = [ python3Packages.setuptools ];` (and whatever else needed to build).
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327443
+base-commit: be45415f0f321f030f8c76723fd15d4b0f3a02fb

@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "t4ccer" <t4ccer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] kyverno: 1.12.4 -> 1.12.5 (#326612)
-Date: Mon, 15 Jul 2024 19:18:29 +0000
-Message-ID: <327463.patch.8f4567a448a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] Merge pull request #326611 from r-ryantm/auto-update/nomad-driver-podman
+Date: Mon, 15 Jul 2024 19:18:30 +0000
+Message-ID: <327463.patch.5594b9a75dcc@nixpkgs.nixlore.dev>
 In-Reply-To: <327463@nixpkgs.nixlore.dev>
 References: <327463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327463/commits/8f4567a448a115c6abd799bad70024ae4ebc3fc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327463/commits/5594b9a75dcce666a29b993231cd81e4e5060f1e
 X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kyverno/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/kyverno/default.nix b/pkgs/applications/networking/cluster/kyverno/default.nix
-index f9becbdf5bad..0e4b11a8f918 100644
---- a/pkgs/applications/networking/cluster/kyverno/default.nix
-+++ b/pkgs/applications/networking/cluster/kyverno/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "kyverno";
--  version = "1.12.4";
-+  version = "1.12.5";
- 
-   src = fetchFromGitHub {
-     owner = "kyverno";
-     repo = "kyverno";
-     rev = "v${version}";
--    hash = "sha256-TVtE1mdOai2G2+KCp9r5G+E9QhGQ5TmUFCN9x5EKM7o=";
-+    hash = "sha256-j6/x0fITP6FbI7LvaaB+Dwg9ewFjZ/eqjG0TzQeDsmI=";
-   };
- 
-   ldflags = [
+[nixlore: commit 5594b9a75dcce666a29b993231cd81e4e5060f1e is a merge and has no patch of its own.]

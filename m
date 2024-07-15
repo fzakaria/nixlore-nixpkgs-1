@@ -1,32 +1,73 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Julien76" <Julien76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ponyc: 0.54.0 -> 0.58.5
-Date: Mon, 15 Jul 2024 02:28:45 +0000
-Message-ID: <322726.c2227609062@nixpkgs.nixlore.dev>
-In-Reply-To: <322726@nixpkgs.nixlore.dev>
-References: <322726@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_teams-for-linux_1.4.27_=E2=86=92_1.7.4?=
+Date: Mon, 15 Jul 2024 09:15:18 +0000
+Message-ID: <322636.c2228042102@nixpkgs.nixlore.dev>
+In-Reply-To: <322636@nixpkgs.nixlore.dev>
+References: <322636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322726#issuecomment-2227609062
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322636#issuecomment-2228042102
+X-GitHub-Login: Julien76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 322726` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+@ShamrockLee,
+I tried building using npm or converting the npm lock file to a yarn.lock but every time the build was failing due to some electron dependency issues.
 
-  2 packages failed to build:
+So in the end, I built it against the appImage as follow:
 
-- pony-corral
-- ponyc
+```nix
+{
+  pkgs,
+  lib,
+  ...
+}: let
+  teams-for-linux-updated = pkgs.appimageTools.wrapType2 rec {
+    name = "teams-for-linux";
+    src = pkgs.fetchurl {
+      url = "https://github.com/IsmaelMartinez/teams-for-linux/releases/download/v1.7.4/teams-for-linux-1.7.4.AppImage";
+      hash = "sha256-A4RgpUeC8W5aHEZ/CrjZIVYvkynpfs015Kxo2XlNtlE=";
+    };
+
+    desktopItems = [
+      (pkgs.makeDesktopItem {
+        inherit name;
+        exec = name;
+        icon = name;
+        desktopName = "Microsoft Teams for Linux";
+        comment = meta.description;
+        categories = ["Network" "InstantMessaging" "Chat"];
+      })
+    ];
+
+    meta = {
+      description = "Unofficial Microsoft Teams client for Linux";
+      mainProgram = name;
+      homepage = "https://github.com/IsmaelMartinez/teams-for-linux";
+      license = lib.licenses.gpl3Only;
+      maintainers = with lib.maintainers; [muscaln lilyinstarlight qjoly chvp];
+      platforms = lib.platforms.unix;
+    };
+  };
+in {
+  home.packages = with pkgs; [
+    teams-for-linux-updated
+  ];
+
+  xdg.desktopEntries."teams-for-linux" = {
+    name = "Microsoft Teams for Linux";
+    comment = "Team communication and collaboration software";
+    icon = "teams-for-linux";
+    type = "Application";
+    exec = ''env XDG_CURRENT_DESKTOP="" ${pkgs.teams-for-linux}/bin/teams-for-linux %U'';
+    categories = ["Network" "InstantMessaging" "Chat"];
+    terminal = true;
+  };
+
+  # Add the configuration file for teams-for-linux
+  xdg.configFile."teams-for-linux/config.json".source = ./config.json;
+}
 ```
-Running phase: patchPhase
-applying patch /nix/store/aqx8g4bvh8izji9wvkf408k60fbvc10d-disable-tests.patch
-patching file packages/net/_test.pony
-applying patch /nix/store/fqbbb9blmdjf03qh97z5j8ay331jdayf-make-safe-for-sandbox.patch
-patching file lib/CMakeLists.txt
-applying patch /nix/store/3vn29gi9gx7xf9cbx3czfh8kkcmnikb0-fix-darwin-build.patch
-patching file src/libponyc/codegen/genexe.c
-Hunk #1 FAILED at 296.
-1 out of 1 hunk FAILED -- saving rejects to file src/libponyc/codegen/genexe.c.rej
-```
-Logs: https://termbin.com/m6qv
+
+please not that I'm quite new to Nix and I might have done something wrong while trying to build with npm or yarn. Also I used this expression with home-manager so I'm not sure how it'll work without it.

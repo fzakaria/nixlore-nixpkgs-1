@@ -1,49 +1,49 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] buildHomeAssistantComponent: catch invalid requirements
-Date: Mon, 15 Jul 2024 21:57:19 +0000
-Message-ID: <327487.patch.9f03c0e1906f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] home-assistant-custom-components.indego: 5.5.0 -> 5.7.2
+Date: Mon, 15 Jul 2024 21:57:20 +0000
+Message-ID: <327487.patch.a5e3f9ca8531@nixpkgs.nixlore.dev>
 In-Reply-To: <327487@nixpkgs.nixlore.dev>
 References: <327487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327487/commits/9f03c0e1906f698e04d35c5e5cc6a180ae49d6c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327487/commits/a5e3f9ca8531d5061bda061356c93feca3548ca6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Catch, log and ignore requirement specifiers that cannot be parsed.
+https://github.com/jm-73/Indego/releases/tag/5.7.2
 ---
- .../build-custom-component/check_manifest.py         | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ .../home-assistant/custom-components/indego/default.nix    | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/build-custom-component/check_manifest.py b/pkgs/servers/home-assistant/build-custom-component/check_manifest.py
-index 463a7579763d..a8fd9505e52f 100644
---- a/pkgs/servers/home-assistant/build-custom-component/check_manifest.py
-+++ b/pkgs/servers/home-assistant/build-custom-component/check_manifest.py
-@@ -5,17 +5,21 @@ import os
- import sys
+diff --git a/pkgs/servers/home-assistant/custom-components/indego/default.nix b/pkgs/servers/home-assistant/custom-components/indego/default.nix
+index 657d8b80a862..607590e5bc3d 100644
+--- a/pkgs/servers/home-assistant/custom-components/indego/default.nix
++++ b/pkgs/servers/home-assistant/custom-components/indego/default.nix
+@@ -8,13 +8,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "jm-73";
+   domain = "indego";
+-  version = "5.5.0";
++  version = "5.7.2";
  
- import importlib_metadata
--from packaging.requirements import Requirement
-+from packaging.requirements import InvalidRequirement, Requirement
+   src = fetchFromGitHub {
+     owner = "jm-73";
+     repo = "Indego";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-ur6KOqU6KAseABL0ibpGJ6109wSSZq9HWSVbMIrRSqc=";
++    hash = "sha256-9q8aHbAMIA2xKhZl/CDXWSV1ylDCEVkpL8OUlELoG0Q=";
+   };
  
- 
--def error(msg: str) -> None:
-+def error(msg: str, ret: bool = False) -> None:
-     print(f"  - {msg}", file=sys.stderr)
--    return False
-+    return ret
- 
- 
- def check_requirement(req: str):
-     # https://packaging.pypa.io/en/stable/requirements.html
--    requirement = Requirement(req)
-+    try:
-+        requirement = Requirement(req)
-+    except InvalidRequirement:
-+        return error(f"{req} could not be parsed", ret=True)
-+
-     try:
-         version = importlib_metadata.distribution(requirement.name).version
-     except importlib_metadata.PackageNotFoundError:
+   dependencies = [ pyindego ];
+@@ -23,8 +23,7 @@ buildHomeAssistantComponent rec {
+     description = "Bosch Indego lawn mower component";
+     changelog = "https://github.com/jm-73/Indego/releases/tag/${version}";
+     homepage = "https://github.com/jm-73/Indego";
+-    # https://github.com/jm-73/pyIndego/issues/125
+-    license = licenses.unfree;
++    license = licenses.asl20;
+     maintainers = with maintainers; [ hexa ];
+   };
+ }

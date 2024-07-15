@@ -1,21 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] redmine: 5.1.2 -> 5.1.3
-Date: Mon, 15 Jul 2024 20:02:57 +0000
-Message-ID: <325349.c2229284804@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jul 2024 20:07:11 +0000
+Message-ID: <325349.c2229300290@nixpkgs.nixlore.dev>
 In-Reply-To: <325349@nixpkgs.nixlore.dev>
 References: <325349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325349#issuecomment-2229284804
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325349#issuecomment-2229300290
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-awesome
+> is any additional detail needed in the commit message?
 
-yes, security label is always helpful, and i see you already marked for backport :heavy_check_mark:
+Hmm... It's actually not needed. I'm just picky about my own commit messages :)
 
-looking good, thanks
-
-is any additional detail needed in the commit message?
+Anyway, if you think this is ready then let's get it in as soon as the CI is ready.

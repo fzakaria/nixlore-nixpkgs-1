@@ -1,18 +1,29 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.busylight-for-humans: init at 0.32.0
-Date: Mon, 15 Jul 2024 15:24:35 +0000
-Message-ID: <307469.c2228771216@nixpkgs.nixlore.dev>
-In-Reply-To: <307469@nixpkgs.nixlore.dev>
-References: <307469@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jul 2024 15:36:58 +0000
+Message-ID: <307469.rc1678029046@nixpkgs.nixlore.dev>
+In-Reply-To: <307469.patch.78df97642439@nixpkgs.nixlore.dev>
+References: <307469@nixpkgs.nixlore.dev> <307469.patch.78df97642439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307469#issuecomment-2228771216
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307469#discussion_r1678029046
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Scriptkiddi merge not permitted (#305350): 
-pkgs/development/python-modules/bitvector-for-humans/default.nix is not in pkgs/by-name/
-pkgs/development/python-modules/busylight-for-humans/default.nix is not in pkgs/by-name/
-pkgs/top-level/python-packages.nix is not in pkgs/by-name/
+> diff --git a/pkgs/development/python-modules/bitvector-for-humans/default.nix b/pkgs/development/python-modules/bitvector-for-humans/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  fetchFromGitHub,
+> +  poetry-core,
+> +  pytestCheckHook,
+> +}:
+> +buildPythonPackage rec {
+> +  pname = "bitvector-for-humans";
+> +  version = "0.14.1";
+> +  format = "pyproject";
+
+```suggestion
+  pyproject = true
+```

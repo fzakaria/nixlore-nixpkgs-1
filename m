@@ -1,20 +1,37 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] freeradius: 3.2.3 -> 3.2.4
-Date: Mon, 15 Jul 2024 15:12:13 +0000
-Message-ID: <327395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freeradius: 3.2.3 -> 3.2.4
+Date: Mon, 15 Jul 2024 15:12:14 +0000
+Message-ID: <327395.patch.e447407f399a@nixpkgs.nixlore.dev>
+In-Reply-To: <327395@nixpkgs.nixlore.dev>
+References: <327395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327395/commits/e447407f399a3be22f5361a8acf72a5cfeb857e2
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #316138.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit ea648db7e0f1669b052946efe6457c52232efb7d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/327395
-base-commit: f00dc14a28f32b5a18daac8b9b2f73cda4f4105f
+ pkgs/servers/freeradius/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/freeradius/default.nix b/pkgs/servers/freeradius/default.nix
+index 7dfd0ceb8c47..e95f403095c0 100644
+--- a/pkgs/servers/freeradius/default.nix
++++ b/pkgs/servers/freeradius/default.nix
+@@ -24,11 +24,11 @@ assert withRest -> withJson;
+ 
+ stdenv.mkDerivation rec {
+   pname = "freeradius";
+-  version = "3.2.3";
++  version = "3.2.4";
+ 
+   src = fetchurl {
+     url = "ftp://ftp.freeradius.org/pub/freeradius/freeradius-server-${version}.tar.gz";
+-    hash = "sha256-S94EcSLliMY/4tWZpz96uahjgG+ecW6Io9dwgLSCxXc=";
++    hash = "sha256-/dR2lJ88mRwZ8U73GZtSLlIEiW0TnGmUY4Hc6biSKUE=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];

@@ -1,15 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] incus: 6.2.0 -> 6.3.0
-Date: Mon, 15 Jul 2024 18:51:07 +0000
-Message-ID: <326620.c2229168667@nixpkgs.nixlore.dev>
-In-Reply-To: <326620@nixpkgs.nixlore.dev>
-References: <326620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-stage-1: put mount helpers in /sbin
+Date: Mon, 15 Jul 2024 18:56:55 +0000
+Message-ID: <326855.c2229178781@nixpkgs.nixlore.dev>
+In-Reply-To: <326855@nixpkgs.nixlore.dev>
+References: <326855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326620#issuecomment-2229168667
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326855#issuecomment-2229178781
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks everyone!
+just open a PR, yeah

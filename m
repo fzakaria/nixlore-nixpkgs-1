@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kavita: 0.8.1 -> 0.8.2
-Date: Mon, 15 Jul 2024 18:58:33 +0000
-Message-ID: <325288.c2229181381@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jul 2024 19:01:19 +0000
+Message-ID: <325288.merged.1721070079@nixpkgs.nixlore.dev>
 In-Reply-To: <325288@nixpkgs.nixlore.dev>
 References: <325288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325288#issuecomment-2229181381
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325288
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4261
+Merged into master as 2c7c2901b1c7be3f6747cd947f7c29b01fc6b195.

@@ -1,36 +1,31 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] bdf2psf: 1.228 -> 1.229
-Date: Mon, 15 Jul 2024 13:38:29 +0000
-Message-ID: <327372.patch.76bebd5e3419@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] teamspeak5_client: add mesa dependency
+Date: Mon, 15 Jul 2024 13:38:30 +0000
+Message-ID: <327372.patch.7a8868319e68@nixpkgs.nixlore.dev>
 In-Reply-To: <327372@nixpkgs.nixlore.dev>
 References: <327372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/76bebd5e3419314bc97db073b389704eface57ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/7a8868319e6873be10ab495aef67daed7c0fe945
 X-GitHub-Login: mindstorms6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It doesn't require mesa.drivers, but it does require libgbm
 ---
- pkgs/tools/misc/bdf2psf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/instant-messengers/teamspeak/client5.nix          | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/misc/bdf2psf/default.nix b/pkgs/tools/misc/bdf2psf/default.nix
-index da5be8a6ce09..7daaa02fb215 100644
---- a/pkgs/tools/misc/bdf2psf/default.nix
-+++ b/pkgs/tools/misc/bdf2psf/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bdf2psf";
--  version = "1.228";
-+  version = "1.229";
- 
-   src = fetchurl {
-     url = "mirror://debian/pool/main/c/console-setup/bdf2psf_${version}_all.deb";
--    sha256 = "sha256-wx6JRblOsMcI/1UN0FaN41vc/lVC1lOPMHt90JVf3Vo=";
-+    sha256 = "sha256-RQz3ny2a77jzR4wrGpXOl7Gvkw2dGae4xwnwu3EeeeY=";
-   };
- 
-   nativeBuildInputs = [ dpkg ];
+diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/client5.nix b/pkgs/applications/networking/instant-messengers/teamspeak/client5.nix
+index e577aa110fc9..c66c765a5038 100644
+--- a/pkgs/applications/networking/instant-messengers/teamspeak/client5.nix
++++ b/pkgs/applications/networking/instant-messengers/teamspeak/client5.nix
+@@ -52,6 +52,7 @@ stdenv.mkDerivation rec {
+     libnotify
+     libpulseaudio
+     libxkbcommon
++    mesa
+     nss
+     xorg.libX11
+     xorg.libXScrnSaver

@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] electron: 29.4.2 -> 29.4.4, 30.1.1 -> 30.2.0
-Date: Mon, 15 Jul 2024 18:34:48 +0000
-Message-ID: <327068.c2229139618@nixpkgs.nixlore.dev>
-In-Reply-To: <327068@nixpkgs.nixlore.dev>
-References: <327068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bmake: 20240625 -> 20240711
+Date: Mon, 15 Jul 2024 18:43:35 +0000
+Message-ID: <327235.c2229153944@nixpkgs.nixlore.dev>
+In-Reply-To: <327235@nixpkgs.nixlore.dev>
+References: <327235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327068#issuecomment-2229139618
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327235#issuecomment-2229153944
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #327448
+@NixOS/nixpkgs-merge-bot merge

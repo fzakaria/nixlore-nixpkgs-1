@@ -1,47 +1,124 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitcoin-unlimited: remove
-Date: Mon, 15 Jul 2024 07:05:14 +0000
-Message-ID: <327281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] {bitcoin-unlimited, bitcoind-unlimited}: remove
+Date: Mon, 15 Jul 2024 07:05:15 +0000
+Message-ID: <327281.patch.c1e3f47f9abd@nixpkgs.nixlore.dev>
+In-Reply-To: <327281@nixpkgs.nixlore.dev>
+References: <327281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327281/commits/c1e3f47f9abdc9a64dc99d7f33dbf43f921f1a39
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../blockchains/bitcoin-unlimited/default.nix | 64 -------------------
+ pkgs/top-level/aliases.nix                    |  2 +
+ pkgs/top-level/all-packages.nix               |  9 ---
+ 3 files changed, 2 insertions(+), 73 deletions(-)
+ delete mode 100644 pkgs/applications/blockchains/bitcoin-unlimited/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327281
-base-commit: 6ad9edd932998f47ad46cb620e75ecae9de70a56
+diff --git a/pkgs/applications/blockchains/bitcoin-unlimited/default.nix b/pkgs/applications/blockchains/bitcoin-unlimited/default.nix
+deleted file mode 100644
+index 4cd60294a81d..000000000000
+--- a/pkgs/applications/blockchains/bitcoin-unlimited/default.nix
++++ /dev/null
+@@ -1,64 +0,0 @@
+-{ lib, stdenv, fetchFromGitLab, pkg-config, autoreconfHook, openssl, db48, boost
+-, zlib, miniupnpc, util-linux, protobuf, qrencode, libevent, python3
+-, withGui, wrapQtAppsHook ? null, qtbase ? null, qttools ? null
+-, Foundation, ApplicationServices, AppKit }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "bitcoin" + lib.optionalString (!withGui) "d" + "-unlimited";
+-  version = "1.10.0.0";
+-
+-  src = fetchFromGitLab {
+-    owner = "bitcoinunlimited";
+-    repo = "BCHUnlimited";
+-    rev = "BCHunlimited${version}";
+-    hash = "sha256-d+giTXq/6HpysRAPT7yOl/B1x4zie9irs4O7cJsBqHg=";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config autoreconfHook python3 ]
+-    ++ lib.optionals withGui [ wrapQtAppsHook qttools ];
+-  buildInputs = [ openssl db48 boost zlib
+-                  miniupnpc util-linux protobuf libevent ]
+-                  ++ lib.optionals withGui [ qtbase qttools qrencode ]
+-                  ++ lib.optionals stdenv.isDarwin [ Foundation ApplicationServices AppKit ];
+-
+-  configureFlags = [ "--with-boost-libdir=${boost.out}/lib" ]
+-                     ++ lib.optionals withGui [ "--with-gui=qt5"
+-                                            "--with-qt-bindir=${qtbase.dev}/bin:${qttools.dev}/bin"
+-                                          ];
+-  enableParallelBuilding = true;
+-
+-  meta = with lib; {
+-    description = "Peer-to-peer electronic cash system (Unlimited client)";
+-    longDescription= ''
+-      Bitcoin is a free open source peer-to-peer electronic cash system that is
+-      completely decentralized, without the need for a central server or trusted
+-      parties. Users hold the crypto keys to their own money and transact directly
+-      with each other, with the help of a P2P network to check for double-spending.
+-
+-      The Bitcoin Unlimited (BU) project seeks to provide a voice to all
+-      stakeholders in the Bitcoin ecosystem.
+-
+-      Every node operator or miner can currently choose their own blocksize limit
+-      by modifying their client. Bitcoin Unlimited makes the process easier by
+-      providing a configurable option for the accepted and generated blocksize via
+-      a GUI menu. Bitcoin Unlimited further provides a user-configurable failsafe
+-      setting allowing you to accept a block larger than your maximum accepted
+-      blocksize if it reaches a certain number of blocks deep in the chain.
+-
+-      The Bitcoin Unlimited client is not a competitive block scaling proposal
+-      like BIP-101, BIP-102, etc. Instead it tracks consensus. This means that it
+-      tracks the blockchain that the hash power majority follows, irrespective of
+-      blocksize, and signals its ability to accept larger blocks via protocol and
+-      block versioning fields.
+-
+-      If you support an increase in the blocksize limit by any means - or just
+-      support Bitcoin conflict resolution as originally envisioned by its founder -
+-      consider running a Bitcoin Unlimited client.
+-    '';
+-    homepage = "https://www.bitcoinunlimited.info/";
+-    maintainers = with maintainers; [ DmitryTsygankov ];
+-    license = licenses.mit;
+-    broken = true;
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index c531a2a06b4c..28c12de5a3a3 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -131,6 +131,8 @@ mapAliases ({
+   bee-unstable = throw "bee-unstable has been removed, use 'bee' instead"; # Added 2024-02-12
+   bee-clef = throw "bee-clef has been removed as the upstream project was archived"; # Added 2024-02-12
+   beignet = throw "beignet was removed as it was never ported from old llvmPackages_6 upstream"; # added 2024-01-08
++  bitcoin-unlimited = throw "bitcoin-unlimited has been removed as it was broken and unmaintained"; # Added 2024-07-15
++  bitcoind-unlimited = throw "bitcoind-unlimited has been removed as it was broken and unmaintained"; # Added 2024-07-15
+   binance = throw "binance has been removed, because it depends on a very outdated and insecure version of electron"; # Added 2023-11-09
+   bird2 = bird; # Added 2022-02-21
+   bitwarden = bitwarden-desktop; # Added 2024-02-25
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 384d75d0214a..11e8e58f8c9a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35565,15 +35565,6 @@ with pkgs;
+     withGui = false;
+   };
+ 
+-  bitcoin-unlimited  = libsForQt5.callPackage ../applications/blockchains/bitcoin-unlimited {
+-    inherit (darwin.apple_sdk.frameworks) Foundation ApplicationServices AppKit;
+-    withGui = true;
+-  };
+-  bitcoind-unlimited = callPackage ../applications/blockchains/bitcoin-unlimited {
+-    inherit (darwin.apple_sdk.frameworks) Foundation ApplicationServices AppKit;
+-    withGui = false;
+-  };
+-
+   btcpayserver = callPackage ../applications/blockchains/btcpayserver { };
+ 
+   btcpayserver-altcoins = callPackage ../applications/blockchains/btcpayserver { altcoinSupport = true; };

@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wireshark: 4.2.5 -> 4.2.6
-Date: Mon, 15 Jul 2024 13:10:37 +0000
-Message-ID: <326487.merged.1721049037@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jul 2024 13:11:08 +0000
+Message-ID: <326487.c2228472755@nixpkgs.nixlore.dev>
 In-Reply-To: <326487@nixpkgs.nixlore.dev>
 References: <326487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326487
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326487#issuecomment-2228472755
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a3a6e356eb71d25fdf598e5804777b088db2c19.
+Successfully created backport PR for `release-24.05`:
+- #327367

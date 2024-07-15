@@ -1,19 +1,20 @@
-From: "florian-sanders-cc" <florian-sanders-cc@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clever-tools: fix cleanup for cross compilation
-Date: Mon, 15 Jul 2024 06:47:30 +0000
-Message-ID: <327207.r2176959959@nixpkgs.nixlore.dev>
-In-Reply-To: <327207@nixpkgs.nixlore.dev>
-References: <327207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.05] thunderbird-128: init at 128.0esr (+refactor)
+Date: Mon, 15 Jul 2024 06:49:36 +0000
+Message-ID: <327278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327207#pullrequestreview-2176959959
-X-GitHub-Login: florian-sanders-cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327278
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #326873.
 
-@SFrijters Sorry you didn't get the chance to raise this issue (or that I did not handle this properly) before it got merged but thanks a lot for handling this :+1:
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: florian-sanders-cc <florian-sanders-cc@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327278
+base-commit: c377d8d39b25bbb60246a1a6360598803c4b3996

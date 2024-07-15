@@ -1,15 +1,38 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] Merge pull request #327263 from r-ryantm/auto-update/tinymist
-Date: Mon, 15 Jul 2024 19:18:28 +0000
-Message-ID: <327463.patch.1660aa9a971e@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] kyverno: 1.12.4 -> 1.12.5 (#326612)
+Date: Mon, 15 Jul 2024 19:18:29 +0000
+Message-ID: <327463.patch.8f4567a448a1@nixpkgs.nixlore.dev>
 In-Reply-To: <327463@nixpkgs.nixlore.dev>
 References: <327463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327463/commits/1660aa9a971e84fc9eebe5f660d0846787a9b7f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327463/commits/8f4567a448a115c6abd799bad70024ae4ebc3fc9
 X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1660aa9a971e84fc9eebe5f660d0846787a9b7f7 is a merge and has no patch of its own.]
+---
+ pkgs/applications/networking/cluster/kyverno/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/kyverno/default.nix b/pkgs/applications/networking/cluster/kyverno/default.nix
+index f9becbdf5bad..0e4b11a8f918 100644
+--- a/pkgs/applications/networking/cluster/kyverno/default.nix
++++ b/pkgs/applications/networking/cluster/kyverno/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "kyverno";
+-  version = "1.12.4";
++  version = "1.12.5";
+ 
+   src = fetchFromGitHub {
+     owner = "kyverno";
+     repo = "kyverno";
+     rev = "v${version}";
+-    hash = "sha256-TVtE1mdOai2G2+KCp9r5G+E9QhGQ5TmUFCN9x5EKM7o=";
++    hash = "sha256-j6/x0fITP6FbI7LvaaB+Dwg9ewFjZ/eqjG0TzQeDsmI=";
+   };
+ 
+   ldflags = [

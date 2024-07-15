@@ -1,15 +1,15 @@
-From: "litchipi" <litchipi@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_mealie_1.9.0_=E2=86=92_1.10.2?=
-Date: Mon, 15 Jul 2024 07:36:09 +0000
-Message-ID: <325120.c2227869273@nixpkgs.nixlore.dev>
-In-Reply-To: <325120@nixpkgs.nixlore.dev>
-References: <325120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pykeepass: 4.0.7 -> 4.1.0
+Date: Mon, 15 Jul 2024 09:18:58 +0000
+Message-ID: <325515.merged.1721035138@nixpkgs.nixlore.dev>
+In-Reply-To: <325515@nixpkgs.nixlore.dev>
+References: <325515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325120#issuecomment-2227869273
-X-GitHub-Login: litchipi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325515
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the build for mealie `1.10.2` on python `3.11`, because of an out of date dependency (see PR https://github.com/NixOS/nixpkgs/pull/327291), should be able to get an updated mealie soon
+Merged into master as f0a375cf7d1d33b2aa8264c4f8a0864f82fdebf2.

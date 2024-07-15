@@ -1,22 +1,26 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verilog: rename to actual name iverilog
-Date: Mon, 15 Jul 2024 08:11:52 +0000
-Message-ID: <326966.rc1677455351@nixpkgs.nixlore.dev>
-In-Reply-To: <326966.patch.61f0a17d3c74@nixpkgs.nixlore.dev>
-References: <326966@nixpkgs.nixlore.dev> <326966.patch.61f0a17d3c74@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stp: fix setuptools dependency
+Date: Mon, 15 Jul 2024 08:36:07 +0000
+Message-ID: <327037.r2177145579@nixpkgs.nixlore.dev>
+In-Reply-To: <327037@nixpkgs.nixlore.dev>
+References: <327037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326966#discussion_r1677455351
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327037#pullrequestreview-2177145579
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -13917,8 +13917,6 @@ with pkgs;
->  
->    verilator = callPackage ../applications/science/electronics/verilator { };
->  
-> -  verilog = callPackage ../applications/science/electronics/verilog { };
+Changes requested.
 
-Please add an alias in top-level/aliases.nix
+The Python package seems to need https://github.com/stp/stp/pull/455 to work:
+```
+>>> import stp
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/nix/store/n09cfnslrhcs2rrxsgj3hssz94k320pf-stp-2.3.3/lib/python3.12/site-packages/stp/__init__.py", line 23, in <module>
+    from .stp import Expr, Solver, stp, add, bitvec, bitvecs, check, model
+  File "/nix/store/n09cfnslrhcs2rrxsgj3hssz94k320pf-stp-2.3.3/lib/python3.12/site-packages/stp/stp.py", line 45, in <module>
+    from library_path import PATHS
+```

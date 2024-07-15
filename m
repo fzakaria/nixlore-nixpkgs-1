@@ -1,19 +1,17 @@
-From: "Mastermindaxe" <Mastermindaxe@users.noreply.github.com>
+From: "Jason-nz" <Jason-nz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi: 3.99.0 -> 3.122.0
-Date: Mon, 15 Jul 2024 07:25:59 +0000
-Message-ID: <325527.r2177020777@nixpkgs.nixlore.dev>
-In-Reply-To: <325527@nixpkgs.nixlore.dev>
-References: <325527@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_mealie_1.9.0_=E2=86=92_1.10.2?=
+Date: Mon, 15 Jul 2024 07:29:14 +0000
+Message-ID: <325120.c2227858859@nixpkgs.nixlore.dev>
+In-Reply-To: <325120@nixpkgs.nixlore.dev>
+References: <325120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325527#pullrequestreview-2177020777
-X-GitHub-Login: Mastermindaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325120#issuecomment-2227858859
+X-GitHub-Login: Jason-nz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+A PR for python-ldap 3.12 is already open
 
-LGTM. The darwin build issue should not be part of this PR/code change imo. I'm in favour of moving this along
-
-Reviewed-by: Mastermindaxe <Mastermindaxe@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/pull/326321

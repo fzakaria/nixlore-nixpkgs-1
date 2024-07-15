@@ -1,15 +1,18 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helmfile: 0.165.0 -> 0.166.0
-Date: Mon, 15 Jul 2024 14:38:06 +0000
-Message-ID: <326506.merged.1721054286@nixpkgs.nixlore.dev>
-In-Reply-To: <326506@nixpkgs.nixlore.dev>
-References: <326506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/alsa: kill sound.enable and friends with fire
+Date: Mon, 15 Jul 2024 14:39:40 +0000
+Message-ID: <326262.c2228666400@nixpkgs.nixlore.dev>
+In-Reply-To: <326262@nixpkgs.nixlore.dev>
+References: <326262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326506
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326262#issuecomment-2228666400
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f81dd33023c6304c7fb82e4c835e4e1e31d3da0b.
+> (as they should, generally)
+
+Forget about the actkbd which has very limited use. Why should people be removing this module from their configuration?
+If you use ALSA you would like to have a single toggle to install alsa-utils, setup the udev rules to restore the card settings and maybe even a toggle for the OSS compatibility (it's useful for BSD programs or old games).

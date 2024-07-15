@@ -1,51 +1,175 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] i3pystatus: unstable-2020-06-12 -> 3.35-unstable-2024-06-13, fix tests, move to by-name
-Date: Mon, 15 Jul 2024 17:30:44 +0000
-Message-ID: <327430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] i3pystatus: move to by-name
+Date: Mon, 15 Jul 2024 17:30:45 +0000
+Message-ID: <327430.patch.60e8be0f59a6@nixpkgs.nixlore.dev>
+In-Reply-To: <327430@nixpkgs.nixlore.dev>
+References: <327430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327430/commits/60e8be0f59a60c9a311e3929988ae4247174db10
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- **i3pystatus: move to by-name**
-- **i3pystatus: unstable-2020-06-12 -> 3.35-unstable-2024-06-13**
-- **i3pystatus: fix tests**
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
+ .../window-managers/i3/pystatus.nix           | 62 ------------------
+ pkgs/by-name/i3/i3pystatus/package.nix        | 65 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 65 insertions(+), 64 deletions(-)
+ delete mode 100644 pkgs/applications/window-managers/i3/pystatus.nix
+ create mode 100644 pkgs/by-name/i3/i3pystatus/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327430
-base-commit: 033c4a555f9cacbe6836a4c076c1a701b2d43d18
+diff --git a/pkgs/applications/window-managers/i3/pystatus.nix b/pkgs/applications/window-managers/i3/pystatus.nix
+deleted file mode 100644
+index 66450eec6c32..000000000000
+--- a/pkgs/applications/window-managers/i3/pystatus.nix
++++ /dev/null
+@@ -1,62 +0,0 @@
+-{ lib
+-, fetchFromGitHub
+-, libpulseaudio
+-, libnotify
+-, gobject-introspection
+-, python3Packages
+-, extraLibs ? [] }:
+-
+-python3Packages.buildPythonApplication rec {
+-  # i3pystatus moved to rolling release:
+-  # https://github.com/enkore/i3pystatus/issues/584
+-  version = "unstable-2020-06-12";
+-  pname = "i3pystatus";
+-
+-  src = fetchFromGitHub {
+-    owner = "enkore";
+-    repo = "i3pystatus";
+-    rev = "dad5eb0c5c8a2ecd20c37ade4732586c6e53f44b";
+-    sha256 = "18ygvkl92yr69kxsym57k1mc90asdxpz4b943i61qr0s4fc5n4mq";
+-  };
+-
+-  nativeBuildInputs = [
+-    gobject-introspection
+-  ];
+-
+-  buildInputs = [ libpulseaudio libnotify ];
+-
+-  propagatedBuildInputs = with python3Packages; [
+-    keyring colour netifaces psutil basiciw pygobject3
+-  ] ++ extraLibs;
+-
+-  makeWrapperArgs = [
+-    # LC_TIME != C results in locale.Error: unsupported locale setting
+-    "--set" "LC_TIME" "C"
+-    "--suffix" "LD_LIBRARY_PATH" ":" "${lib.makeLibraryPath [ libpulseaudio ]}"
+-  ];
+-
+-  postPatch = ''
+-    makeWrapperArgs+=(--set GI_TYPELIB_PATH "$GI_TYPELIB_PATH")
+-  '';
+-
+-  postInstall = ''
+-    makeWrapper ${python3Packages.python.interpreter} $out/bin/${pname}-python-interpreter \
+-      --prefix PYTHONPATH : "$PYTHONPATH" \
+-      ''${makeWrapperArgs[@]}
+-  '';
+-
+-  # no tests in tarball
+-  doCheck = false;
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/enkore/i3pystatus";
+-    description = "Complete replacement for i3status";
+-    longDescription = ''
+-      i3pystatus is a growing collection of python scripts for status output compatible
+-      to i3status / i3bar of the i3 window manager.
+-    '';
+-    license = licenses.mit;
+-    platforms = platforms.linux;
+-    maintainers = [ maintainers.igsha ];
+-  };
+-}
+diff --git a/pkgs/by-name/i3/i3pystatus/package.nix b/pkgs/by-name/i3/i3pystatus/package.nix
+new file mode 100644
+index 000000000000..b19ab6abb70a
+--- /dev/null
++++ b/pkgs/by-name/i3/i3pystatus/package.nix
+@@ -0,0 +1,65 @@
++{ lib
++, fetchFromGitHub
++, libpulseaudio
++, libnotify
++, gobject-introspection
++, python3Packages
++, unstableGitUpdater
++, extraLibs ? [] }:
++
++python3Packages.buildPythonApplication rec {
++  # i3pystatus moved to rolling release:
++  # https://github.com/enkore/i3pystatus/issues/584
++  version = "unstable-2020-06-12";
++  pname = "i3pystatus";
++
++  src = fetchFromGitHub {
++    owner = "enkore";
++    repo = "i3pystatus";
++    rev = "dad5eb0c5c8a2ecd20c37ade4732586c6e53f44b";
++    sha256 = "18ygvkl92yr69kxsym57k1mc90asdxpz4b943i61qr0s4fc5n4mq";
++  };
++
++  nativeBuildInputs = [
++    gobject-introspection
++  ];
++
++  buildInputs = [ libpulseaudio libnotify ];
++
++  propagatedBuildInputs = with python3Packages; [
++    keyring colour netifaces psutil basiciw pygobject3
++  ] ++ extraLibs;
++
++  makeWrapperArgs = [
++    # LC_TIME != C results in locale.Error: unsupported locale setting
++    "--set" "LC_TIME" "C"
++    "--suffix" "LD_LIBRARY_PATH" ":" "${lib.makeLibraryPath [ libpulseaudio ]}"
++  ];
++
++  postPatch = ''
++    makeWrapperArgs+=(--set GI_TYPELIB_PATH "$GI_TYPELIB_PATH")
++  '';
++
++  postInstall = ''
++    makeWrapper ${python3Packages.python.interpreter} $out/bin/${pname}-python-interpreter \
++      --prefix PYTHONPATH : "$PYTHONPATH" \
++      ''${makeWrapperArgs[@]}
++  '';
++
++  # no tests in tarball
++  doCheck = false;
++
++  passthru.updateScript = unstableGitUpdater {};
++
++  meta = with lib; {
++    homepage = "https://github.com/enkore/i3pystatus";
++    description = "Complete replacement for i3status";
++    longDescription = ''
++      i3pystatus is a growing collection of python scripts for status output compatible
++      to i3status / i3bar of the i3 window manager.
++    '';
++    license = licenses.mit;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.igsha maintainers.lucasew ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8e1c0e799088..c0977a27adea 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31429,8 +31429,6 @@ with pkgs;
+ 
+   i3nator = callPackage ../tools/misc/i3nator { };
+ 
+-  i3pystatus = callPackage ../applications/window-managers/i3/pystatus.nix { };
+-
+   i3status = callPackage ../applications/window-managers/i3/status.nix { };
+ 
+   i3status-rust = callPackage ../applications/window-managers/i3/status-rust.nix { };

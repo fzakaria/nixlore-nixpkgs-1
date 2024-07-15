@@ -1,25 +1,17 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking issue: trivialBuild should retire in favor of melpaBuild
-Date: Mon, 15 Jul 2024 07:24:34 +0000
-Message-ID: <278925.c2227851632@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jul 2024 12:29:16 +0000
+Message-ID: <278925.c2228390474@nixpkgs.nixlore.dev>
 In-Reply-To: <278925@nixpkgs.nixlore.dev>
 References: <278925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278925#issuecomment-2227851632
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278925#issuecomment-2228390474
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How do you use melpaBuild to create very simple in-line packages?
+@hraban you can look at https://github.com/NixOS/nixpkgs/pull/325168 to take some inspiration.
 
-```
-          (e.trivialBuild {
-            pname = "foo";
-            version = "2024-07-15";
-            src = builtins.toFile "foo.el" ''(defun foo-three () 3) (provide 'foo)'';
-          })
-```
-
-I use this to create light-weight emacs plugins from my Nix config, it's a neat way to integrate the broader system config into Emacs.
+The problem is that maybe melpaBuild is a bit stricter, since it transfers control to Emacs build system.

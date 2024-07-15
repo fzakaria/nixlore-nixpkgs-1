@@ -1,26 +1,27 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pastescript: remove nose dependency
-Date: Mon, 15 Jul 2024 09:38:12 +0000
-Message-ID: <327246.rc1677559731@nixpkgs.nixlore.dev>
-In-Reply-To: <327246.patch.e426922e8162@nixpkgs.nixlore.dev>
-References: <327246@nixpkgs.nixlore.dev> <327246.patch.e426922e8162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mackup: remove nose dependency and modernize
+Date: Mon, 15 Jul 2024 09:40:16 +0000
+Message-ID: <327240.rc1677562092@nixpkgs.nixlore.dev>
+In-Reply-To: <327240.patch.f68963c3648c@nixpkgs.nixlore.dev>
+References: <327240@nixpkgs.nixlore.dev> <327240.patch.f68963c3648c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327246#discussion_r1677559731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327240#discussion_r1677562092
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pastescript/default.nix b/pkgs/development/python-modules/pastescript/default.nix
-> @@ -33,10 +34,7 @@ buildPythonPackage rec {
->    # test suite seems to unset PYTHONPATH
->    doCheck = false;
->  
-> -  nativeCheckInputs = [
+> diff --git a/pkgs/by-name/ma/mackup/package.nix b/pkgs/by-name/ma/mackup/package.nix
+> @@ -21,21 +21,20 @@ python3Packages.buildPythonApplication rec {
+> [...]
+> +  build-system = with python3Packages; [
+>      poetry-core
 > -    nose
-> -    pytestCheckHook
-> -  ];
-> +  nativeCheckInputs = [ pytestCheckHook ];
+>    ];
+>  
+> -  propagatedBuildInputs = with python3Packages; [
+> +  dependencies = with python3Packages; [
+>      six
 
-The tests are still broken, I guess?
+The `six` dependency was also removed upstream.

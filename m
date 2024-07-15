@@ -1,32 +1,38 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] nextcloud-client: only update after official release
-Date: Mon, 15 Jul 2024 13:39:43 +0000
-Message-ID: <327372.patch.e457cc52f9df@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] abracadabra: 2.5.0 -> 2.5.1
+Date: Mon, 15 Jul 2024 13:39:44 +0000
+Message-ID: <327372.patch.daaa743dc015@nixpkgs.nixlore.dev>
 In-Reply-To: <327372@nixpkgs.nixlore.dev>
 References: <327372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/e457cc52f9dfac9b23e4fd139a09b2e547e6000a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/daaa743dc0156d5d3c752ca9d891b4fc9f60d009
 X-GitHub-Login: mindstorms6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/nextcloud-client/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/applications/radio/abracadabra/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
-index 88e53389598a..5c0cdf4455a8 100644
---- a/pkgs/applications/networking/nextcloud-client/default.nix
-+++ b/pkgs/applications/networking/nextcloud-client/default.nix
-@@ -26,6 +26,9 @@
+diff --git a/pkgs/applications/radio/abracadabra/default.nix b/pkgs/applications/radio/abracadabra/default.nix
+index a9de02d1fa80..f1177fe5419e 100644
+--- a/pkgs/applications/radio/abracadabra/default.nix
++++ b/pkgs/applications/radio/abracadabra/default.nix
+@@ -6,13 +6,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "nextcloud-client";
-+  # make sure an official release has been published on
-+  # https://github.com/nextcloud-releases/desktop/releases and re-check the
-+  # hash afterwards
-   version = "3.13.2";
+   pname = "abracadabra";
+-  version = "2.5.0";
++  version = "2.5.1";
  
-   outputs = [ "out" "dev" ];
+   src = fetchFromGitHub {
+     owner = "KejPi";
+     repo = "AbracaDABra";
+     rev = "v${version}";
+-    hash = "sha256-w/WAcTorLCzqHLwQjbZwaHGytLXHr4eW7Yx768on67Q=";
++    hash = "sha256-EaHVHfyhQTxxLtb3wsJV7Fea2jyENnfn6Lv/3GwAKdk=";
+   };
+ 
+   nativeBuildInputs = [

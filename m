@@ -1,27 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mujoco: 3.1.6 -> 3.2.0
-Date: Mon, 15 Jul 2024 23:28:00 +0000
-Message-ID: <327508.c2229613792@nixpkgs.nixlore.dev>
-In-Reply-To: <327508@nixpkgs.nixlore.dev>
-References: <327508@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] redmine: 5.1.2 -> 5.1.3
+Date: Mon, 15 Jul 2024 23:29:38 +0000
+Message-ID: <327510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327508#issuecomment-2229613792
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327510
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 327508` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-24.05`, triggered by a label in #325349.
 
-  9 packages marked as broken and skipped:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- mujoco
-- python311Packages.dm-control
-- python311Packages.dm-control.dist
-- python311Packages.mujoco
-- python311Packages.mujoco.dist
-- python311Packages.shimmy
-- python311Packages.shimmy.dist
-- python312Packages.mujoco
-- python312Packages.mujoco.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327510
+base-commit: 732b4f3a3afdfe6a6c4fcb2511e529588d4e5ccd

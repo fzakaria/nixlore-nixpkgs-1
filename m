@@ -1,17 +1,20 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oboete: 0.1.4 -> 0.1.5
-Date: Mon, 15 Jul 2024 05:47:41 +0000
-Message-ID: <327265.r2176894130@nixpkgs.nixlore.dev>
-In-Reply-To: <327265@nixpkgs.nixlore.dev>
-References: <327265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinymist: 0.11.14 -> 0.11.15
+Date: Mon, 15 Jul 2024 05:50:02 +0000
+Message-ID: <327263.c2227742007@nixpkgs.nixlore.dev>
+In-Reply-To: <327263@nixpkgs.nixlore.dev>
+References: <327263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327265#pullrequestreview-2176894130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327263#issuecomment-2227742007
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 327263` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+  2 packages built:
+
+- tinymist
+- vscode-extensions.myriad-dreamin.tinymist

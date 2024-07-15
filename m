@@ -1,22 +1,19 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verilog: rename to actual name iverilog
-Date: Mon, 15 Jul 2024 15:37:23 +0000
-Message-ID: <326966.rc1678029571@nixpkgs.nixlore.dev>
-In-Reply-To: <326966.rc1677455351@nixpkgs.nixlore.dev>
-References: <326966@nixpkgs.nixlore.dev> <326966.rc1677455351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] earthly: 0.8.14 -> 0.8.15
+Date: Mon, 15 Jul 2024 15:51:30 +0000
+Message-ID: <326733.r2178100491@nixpkgs.nixlore.dev>
+In-Reply-To: <326733@nixpkgs.nixlore.dev>
+References: <326733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326966#discussion_r1678029571
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326733#pullrequestreview-2178100491
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -13917,8 +13917,6 @@ with pkgs;
->  
->    verilator = callPackage ../applications/science/electronics/verilator { };
->  
-> -  verilog = callPackage ../applications/science/electronics/verilog { };
+Approved.
 
-Done.
+did build x86_64-darwin locally, builds and runs fine
+
+Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>

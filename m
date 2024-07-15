@@ -1,70 +1,35 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] k3s: document onboarding maintainer
-Date: Mon, 15 Jul 2024 13:38:53 +0000
-Message-ID: <327372.patch.c647f5e2e404@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] k3s_1_29: 1.29.6+k3s1 -> 1.29.6+k3s2
+Date: Mon, 15 Jul 2024 13:38:54 +0000
+Message-ID: <327372.patch.ce35c7232794@nixpkgs.nixlore.dev>
 In-Reply-To: <327372@nixpkgs.nixlore.dev>
 References: <327372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/c647f5e2e40486398572a1b992c1227250be139e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/ce35c72327943b0fcce66304304d603d20c24af1
 X-GitHub-Login: mindstorms6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cluster/k3s/docs/ONBOARDING_MAINTAINER.md | 45 +++++++++++++++++++
- 1 file changed, 45 insertions(+)
- create mode 100644 pkgs/applications/networking/cluster/k3s/docs/ONBOARDING_MAINTAINER.md
+ .../applications/networking/cluster/k3s/1_29/versions.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/k3s/docs/ONBOARDING_MAINTAINER.md b/pkgs/applications/networking/cluster/k3s/docs/ONBOARDING_MAINTAINER.md
-new file mode 100644
-index 000000000000..3ee0897b5768
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/k3s/docs/ONBOARDING_MAINTAINER.md
-@@ -0,0 +1,45 @@
-+# Onboarding Maintainer
-+
-+Anyone willing can become a maintainer, no pre-requisite knowledge is required. Willingness to learn is enough.
-+
-+A K3s maintainer, maintains K3s's:
-+
-+- [documentation](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/cluster/k3s/README.md)
-+- [issues](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+k3s)
-+- [pull requests](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%226.topic%3A+k3s%22)
-+- [NixOS tests](https://github.com/NixOS/nixpkgs/tree/master/nixos/tests/k3s)
-+- [NixOS service module](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/cluster/k3s/default.nix)
-+- [update script](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/cluster/k3s/update-script.sh) (the process of updating)
-+- updates (the act of updating) and [r-ryantm bot logs](https://r.ryantm.com/log/k3s/)
-+- deprecations
-+- CVEs
-+- NixOS releases
-+- dependencies (runc, containerd, ipset)
-+
-+Anything that is due, basically.
-+
-+As a maintainer, feel free to improve anything and everything at your discretion. Meaning, at your pace and according to your capabilities and interests.
-+
-+Only consensus is required to move forward any proposal. Consensus meaning the approval of others.
-+
-+If you cause a regression (we've all been there), you are responsible for fixing it, but in case you can't fix it (it happens), feel free to ask for help. That's fine, just let us know.
-+
-+To merge code, you need to be a commiter, or use the merge-bot, but currently the merge-bot only works for packages located at `pkgs/by-name/`, which means, K3s still need to be migrated there before you can use merge-bot for merging. As a non-commiter, once you have approved a PR you need to forward the request to a commiter. For deciding which commiter, give preference initially to K3s commiters, but any commiter can commit. A commiter usually has a green approval in PRs.
-+
-+K3s's commiters currently are: superherointj, marcusramberg, Mic92.
-+
-+@euank is often silent but still active and has always handled anything dreadful, internal parts of K3s/Kubernetes or architecture things, he initially packaged K3s for nixpkgs, think of him as a last resort, when we fail to accomplish a fix, he comes to rescue us from ourselves.
-+
-+@mic92 stepped up when @superherointj stepped down a time ago, as Mic92 has a broad responsibility in nixpkgs (he is responsible for far too many things already, nixpkgs-reviews, sops-nix, release manager, bot-whatever), we avoid giving him chore work for `nixos-unstable`, only pick him as commiter last. As Mic92 runs K3s in a `nixos-stable` setting, he might help in testing stable backports.
-+
-+On how to handle requests, it's the usual basics, such as, when reviewing PRs, issues, be welcoming, helpful, provide hints whenever possible, try to move things forward, assume good will, ignore [as don't react to] any negativity [since it spirals badly], delay and sort any (severe) disagreement in private. Even on disagrements, be thankful to people for their dedicated time, no matter what happens. In essence, on any unfortunate event, **always put people over code**.
-+
-+Dumbshit happens, we make mistakes, the CI, reviews, fellow maintainers are there to nudge us on a better direction, no need to over think interactions, if a problem happens, we'll handle it.
-+
-+We should optimize for maintainers satisfaction, because it is maintainers that make the service great. The best kind of win we have is when someone new steps up for being a maintainer. This multiplies our capabilities of doing meaningful work and increases our knowledge pool.
-+
-+Know that your participation matters most for us. And we thank you for stepping up. It's good to have you here!
-+
-+We welcome you and wish you the best in this new journey!
-+
-+K3s Maintainers
+diff --git a/pkgs/applications/networking/cluster/k3s/1_29/versions.nix b/pkgs/applications/networking/cluster/k3s/1_29/versions.nix
+index 6e07b2658c00..73d9f0587e73 100644
+--- a/pkgs/applications/networking/cluster/k3s/1_29/versions.nix
++++ b/pkgs/applications/networking/cluster/k3s/1_29/versions.nix
+@@ -1,8 +1,8 @@
+ {
+-  k3sVersion = "1.29.6+k3s1";
+-  k3sCommit = "83ae095ab9197f168a6bd3f6bd355f89bce39a9c";
+-  k3sRepoSha256 = "0gv7xh08mhgc2cyzpsvdi69xknifcpdy6znbim6r3r4lbcw2bkl9";
+-  k3sVendorHash = "sha256-OiZLUjQUCwso+NHg3aOrXx6/HSFOfwtzwVmLr/Fjfpw=";
++  k3sVersion = "1.29.6+k3s2";
++  k3sCommit = "b4b156d9d14eeb475e789718b3a6b78aba00019e";
++  k3sRepoSha256 = "0wagfh4vbvyi62np6zx7b4p6myn0xavw691y78rnbl32jckiy14f";
++  k3sVendorHash = "sha256-o36gf3q7Vv+RoY681cL44rU2QFrdFW3EbRpw3dLcVTI=";
+   chartVersions = import ./chart-versions.nix;
+   k3sRootVersion = "0.13.0";
+   k3sRootSha256 = "1jq5f0lm08abx5ikarf92z56fvx4kjpy2nmzaazblb34lajw87vj";

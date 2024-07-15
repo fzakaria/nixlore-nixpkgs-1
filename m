@@ -1,22 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] etebase-server: use buildPythonApplication, default to withLdap = false
-Date: Mon, 15 Jul 2024 11:20:18 +0000
-Message-ID: <326398.rc1677669409@nixpkgs.nixlore.dev>
-In-Reply-To: <326398.rc1677618690@nixpkgs.nixlore.dev>
-References: <326398@nixpkgs.nixlore.dev> <326398.rc1677618690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feed2imap-go: 1.7.0 -> 1.7.2
+Date: Mon, 15 Jul 2024 12:17:47 +0000
+Message-ID: <326412.merged.1721045867@nixpkgs.nixlore.dev>
+In-Reply-To: <326412@nixpkgs.nixlore.dev>
+References: <326412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326398#discussion_r1677669409
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326412
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/etebase/default.nix b/pkgs/servers/etebase/default.nix
-> @@ -1,6 +1,6 @@
->  { lib
->  , fetchFromGitHub
-> -, withLdap ? true
-> +, withLdap ? false
-
-Ah right, Thank you! I just removed the python package, wrote 2 sentences of release notes, squashed and rebased.
+Merged into master as 8890a0c357392e3ba5a48bfa041dff3d0e9632c5.

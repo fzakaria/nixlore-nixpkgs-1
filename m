@@ -1,20 +1,52 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-24.05] electron: 29.4.2 -> 29.4.4, 30.1.1 -> 30.2.0
-Date: Mon, 15 Jul 2024 18:34:47 +0000
-Message-ID: <327448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] electron_29-bin: 29.4.2 -> 29.4.4
+Date: Mon, 15 Jul 2024 18:34:48 +0000
+Message-ID: <327448.patch.ca20c56eb1d4@nixpkgs.nixlore.dev>
+In-Reply-To: <327448@nixpkgs.nixlore.dev>
+References: <327448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327448/commits/ca20c56eb1d469f9760fbede978a7ec927f3f8ae
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #327068.
+- Changelog: https://github.com/electron/electron/releases/tag/v29.4.4
+- Diff: https://github.com/electron/electron/compare/refs/tags/v29.4.2...v29.4.4
+- Fixes CVE-2024-6290
+- Fixes CVE-2024-6291
+- Fixes CVE-2024-6292
+- Fixes CVE-2024-6293
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit d8b61cd06ed85c8bbc1b76a37d0708a04bb70912)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/327448
-base-commit: be45415f0f321f030f8c76723fd15d4b0f3a02fb
+ pkgs/development/tools/electron/binary/info.json | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
+index d5760841b2e2..0707737a555d 100644
+--- a/pkgs/development/tools/electron/binary/info.json
++++ b/pkgs/development/tools/electron/binary/info.json
+@@ -34,14 +34,14 @@
+     },
+     "29": {
+         "hashes": {
+-            "aarch64-darwin": "e9934a8eaecaab05dcc572b47576cdba78491c144c19348c9c9e9524c8c5917b",
+-            "aarch64-linux": "a5c2bc148d3f6c3ee2bd15289243a1b75093afde3753d0aa1125d2cb621f5b59",
+-            "armv7l-linux": "a75e2487ea1a1b292fbc160618167c204f161c602780f2b997b75d6ef5bbe539",
+-            "headers": "0z4n8c95z48n54d1fph2p2i6cb43gk202zg09vmv168ajpspi2rr",
+-            "x86_64-darwin": "b875c884efe86eb2e1922781f55193d82520e923510f19af87a58dfe07d21562",
+-            "x86_64-linux": "eb07a8137fde970450242c51e0c2f8ef6556f377a21c357584aa2632ee9e1d3f"
++            "aarch64-darwin": "07cb1c196db721f2094930e672cede0e55cbb2249d61bf856d98972e4dfb396b",
++            "aarch64-linux": "2d48177564b32b7a747798b4a10e8d8b65bc66d607be17910016d9edd40050cc",
++            "armv7l-linux": "d99590901a11e665c5d40cc2b7f11b151d4be47210ee7eea7ff732f807e63058",
++            "headers": "194vq6lcppf76ly7cz4b1299h8wfw6xvwfgfndqsqm1sg6g1hrmg",
++            "x86_64-darwin": "6ba1127154c444c1dee32872efb6f183659634a1ccae627fb0142f744938b3aa",
++            "x86_64-linux": "85ab5686909f131061d4a20f14f5bc2e95abe2aa51babcf90a2d54b60fe759d4"
+         },
+-        "version": "29.4.2"
++        "version": "29.4.4"
+     },
+     "30": {
+         "hashes": {

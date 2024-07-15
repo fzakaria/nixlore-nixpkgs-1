@@ -1,47 +1,173 @@
-From: "Montmorency" <Montmorency@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Update With utf8 darwin packages to link with libcharset.
-Date: Mon, 15 Jul 2024 15:37:53 +0000
-Message-ID: <327402@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] budgie-desktop-view: move from budgie scope to top-level
+Date: Mon, 15 Jul 2024 15:37:54 +0000
+Message-ID: <327402.patch.9bfabc5a06a1@nixpkgs.nixlore.dev>
+In-Reply-To: <327402@nixpkgs.nixlore.dev>
+References: <327402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327402/commits/9bfabc5a06a13cf02fda8a5b3bddb2aef86e5862
 X-GitHub-Login: Montmorency
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ x] x86_64-darwin
-  - [ x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../services/x11/desktop-managers/budgie.nix  |  4 +-
+ .../bu/budgie-desktop-view/package.nix        | 52 +++++++++++++++++++
+ .../budgie/budgie-desktop-view/default.nix    | 52 -------------------
+ pkgs/desktops/budgie/default.nix              |  1 -
+ 4 files changed, 54 insertions(+), 55 deletions(-)
+ create mode 100644 pkgs/by-name/bu/budgie-desktop-view/package.nix
+ delete mode 100644 pkgs/desktops/budgie/budgie-desktop-view/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327402
-base-commit: 48fb94927e7dc09205996c5a568b87ce277f1783
+diff --git a/nixos/modules/services/x11/desktop-managers/budgie.nix b/nixos/modules/services/x11/desktop-managers/budgie.nix
+index 777ae096fc81..64ef6e4f4b30 100644
+--- a/nixos/modules/services/x11/desktop-managers/budgie.nix
++++ b/nixos/modules/services/x11/desktop-managers/budgie.nix
+@@ -104,7 +104,7 @@ in {
+       cursorTheme = mkDefault { name = "Qogir"; package = pkgs.qogir-icon-theme; };
+     };
+ 
+-    services.xserver.desktopManager.budgie.sessionPath = [ pkgs.budgie.budgie-desktop-view ];
++    services.xserver.desktopManager.budgie.sessionPath = [ pkgs.budgie-desktop-view ];
+ 
+     environment.extraInit = ''
+       ${concatMapStrings (p: ''
+@@ -124,7 +124,7 @@ in {
+         budgie-backgrounds
+         budgie-control-center'
+         (budgie-desktop-with-plugins.override { plugins = cfg.extraPlugins; })
+-        budgie.budgie-desktop-view
++        budgie-desktop-view
+         budgie.budgie-screensaver
+         budgie.budgie-session
+ 
+diff --git a/pkgs/by-name/bu/budgie-desktop-view/package.nix b/pkgs/by-name/bu/budgie-desktop-view/package.nix
+new file mode 100644
+index 000000000000..4c822e94e2f2
+--- /dev/null
++++ b/pkgs/by-name/bu/budgie-desktop-view/package.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  desktop-file-utils,
++  glib,
++  gtk3,
++  intltool,
++  meson,
++  ninja,
++  pkg-config,
++  vala,
++  wrapGAppsHook3,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "budgie-desktop-view";
++  version = "1.3";
++
++  src = fetchFromGitHub {
++    owner = "BuddiesOfBudgie";
++    repo = "budgie-desktop-view";
++    rev = "v${finalAttrs.version}";
++    sha256 = "sha256-k6VfAGWvUarhBFnREasOvWH3M9uuT5SFUpMFmKo1fmE=";
++  };
++
++  nativeBuildInputs = [
++    desktop-file-utils
++    intltool
++    meson
++    ninja
++    pkg-config
++    vala
++    wrapGAppsHook3
++  ];
++
++  buildInputs = [
++    glib
++    gtk3
++  ];
++
++  mesonFlags = [ (lib.mesonBool "werror" false) ];
++
++  meta = {
++    description = "Official Budgie desktop icons application/implementation";
++    homepage = "https://github.com/BuddiesOfBudgie/budgie-desktop-view";
++    mainProgram = "org.buddiesofbudgie.budgie-desktop-view";
++    license = lib.licenses.asl20;
++    platforms = lib.platforms.linux;
++    maintainers = lib.teams.budgie.members;
++  };
++})
+diff --git a/pkgs/desktops/budgie/budgie-desktop-view/default.nix b/pkgs/desktops/budgie/budgie-desktop-view/default.nix
+deleted file mode 100644
+index 4c822e94e2f2..000000000000
+--- a/pkgs/desktops/budgie/budgie-desktop-view/default.nix
++++ /dev/null
+@@ -1,52 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  desktop-file-utils,
+-  glib,
+-  gtk3,
+-  intltool,
+-  meson,
+-  ninja,
+-  pkg-config,
+-  vala,
+-  wrapGAppsHook3,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "budgie-desktop-view";
+-  version = "1.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "BuddiesOfBudgie";
+-    repo = "budgie-desktop-view";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-k6VfAGWvUarhBFnREasOvWH3M9uuT5SFUpMFmKo1fmE=";
+-  };
+-
+-  nativeBuildInputs = [
+-    desktop-file-utils
+-    intltool
+-    meson
+-    ninja
+-    pkg-config
+-    vala
+-    wrapGAppsHook3
+-  ];
+-
+-  buildInputs = [
+-    glib
+-    gtk3
+-  ];
+-
+-  mesonFlags = [ (lib.mesonBool "werror" false) ];
+-
+-  meta = {
+-    description = "Official Budgie desktop icons application/implementation";
+-    homepage = "https://github.com/BuddiesOfBudgie/budgie-desktop-view";
+-    mainProgram = "org.buddiesofbudgie.budgie-desktop-view";
+-    license = lib.licenses.asl20;
+-    platforms = lib.platforms.linux;
+-    maintainers = lib.teams.budgie.members;
+-  };
+-})
+diff --git a/pkgs/desktops/budgie/default.nix b/pkgs/desktops/budgie/default.nix
+index 033db368e653..3561dce0b61e 100644
+--- a/pkgs/desktops/budgie/default.nix
++++ b/pkgs/desktops/budgie/default.nix
+@@ -6,7 +6,6 @@ lib.makeScope newScope (
+     inherit (self) callPackage;
+   in
+   {
+-    budgie-desktop-view = callPackage ./budgie-desktop-view { };
+     budgie-gsettings-overrides = callPackage ./budgie-gsettings-overrides { };
+     budgie-screensaver = callPackage ./budgie-screensaver { };
+     budgie-session = callPackage ./budgie-session { };

@@ -1,47 +1,56 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "arthsmn" <arthsmn@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xwayland-run: 0.0.3 -> 0.0.4
-Date: Mon, 15 Jul 2024 13:40:38 +0000
-Message-ID: <327373@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xwayland-run: 0.0.3 -> 0.0.4
+Date: Mon, 15 Jul 2024 13:40:39 +0000
+Message-ID: <327373.patch.6492c4ee6413@nixpkgs.nixlore.dev>
+In-Reply-To: <327373@nixpkgs.nixlore.dev>
+References: <327373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327373/commits/6492c4ee641378f1e0dcf9adb5fe3c79685d4ec7
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/xw/xwayland-run/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327373
-base-commit: 507d59f7cd89ecc99c537bb756922d9ebb4eb64e
+diff --git a/pkgs/by-name/xw/xwayland-run/package.nix b/pkgs/by-name/xw/xwayland-run/package.nix
+index b229c66df918..9b5b4a514e64 100644
+--- a/pkgs/by-name/xw/xwayland-run/package.nix
++++ b/pkgs/by-name/xw/xwayland-run/package.nix
+@@ -20,14 +20,14 @@ let
+ in
+ python3.pkgs.buildPythonApplication rec {
+   pname = "xwayland-run";
+-  version = "0.0.3";
++  version = "0.0.4";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+     owner = "ofourdan";
+     repo = "xwayland-run";
+     rev = version;
+-    hash = "sha256-yYULbbcFDT1zRFn1UWS0dyuchGYnOZypDmxqc14RYF4=";
++    hash = "sha256-FP/2KNPehZEGKXr+fKdVj4DXzRMpfc3x7K6vH6ZsGdo=";
+   };
+ 
+   pyproject = false;
+@@ -48,12 +48,12 @@ python3.pkgs.buildPythonApplication rec {
+       --prefix PATH : ${lib.makeBinPath (compositors ++ [ xwayland xorg.xauth ])}
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     changelog = "https://gitlab.freedesktop.org/ofourdan/xwayland-run/-/releases/${src.rev}";
+     description = "Set of small utilities revolving around running Xwayland and various Wayland compositor headless";
+     homepage = "https://gitlab.freedesktop.org/ofourdan/xwayland-run";
+-    license = licenses.gpl2Only;
+-    maintainers = with maintainers; [ arthsmn ];
+-    platforms = platforms.linux;
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [ arthsmn ];
++    platforms = lib.platforms.linux;
+   };
+ }

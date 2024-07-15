@@ -1,42 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Siddarth Kumar" <siddarthkay@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] nomad-driver-podman: 0.5.2 -> 0.6.0
-Date: Mon, 15 Jul 2024 13:38:38 +0000
-Message-ID: <327372.patch.0070c215cbbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] xcbeautify: 1.4.0 -> 2.4.1
+Date: Mon, 15 Jul 2024 13:38:39 +0000
+Message-ID: <327372.patch.c817c48d6242@nixpkgs.nixlore.dev>
 In-Reply-To: <327372@nixpkgs.nixlore.dev>
 References: <327372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/0070c215cbbccff83c0ba269cf08854d7bc87bc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/c817c48d624297b050407f6bae35857892da5db5
 X-GitHub-Login: mindstorms6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/nomad-driver-podman/default.nix      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/xc/xcbeautify/package.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/nomad-driver-podman/default.nix b/pkgs/applications/networking/cluster/nomad-driver-podman/default.nix
-index 8eb6a4656318..11f6d7461d4a 100644
---- a/pkgs/applications/networking/cluster/nomad-driver-podman/default.nix
-+++ b/pkgs/applications/networking/cluster/nomad-driver-podman/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/by-name/xc/xcbeautify/package.nix b/pkgs/by-name/xc/xcbeautify/package.nix
+index 5ad33771d358..fb0cea984670 100644
+--- a/pkgs/by-name/xc/xcbeautify/package.nix
++++ b/pkgs/by-name/xc/xcbeautify/package.nix
+@@ -6,13 +6,13 @@
  
- buildGoModule rec {
-   pname = "nomad-driver-podman";
--  version = "0.5.2";
-+  version = "0.6.0";
+ stdenv.mkDerivation rec {
+   pname = "xcbeautify";
+-  version = "1.4.0";
++  version = "2.4.1";
  
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-L2OnnSTrr49THE2ZQpuHagTjcg3/pt/ydivGmWZSvas=";
-+    sha256 = "sha256-cM/bu8d39mY85XtHJNIp9h0U3kzviSe87c2CQs9vVTA=";
+   src = fetchurl {
+     url = "https://github.com/cpisciotta/xcbeautify/releases/download/${version}/xcbeautify-${version}-${stdenv.hostPlatform.darwinArch}-apple-macosx.zip";
+     hash = lib.getAttr stdenv.hostPlatform.darwinArch {
+-      arm64 = "sha256-4b4mXT5IfNOS8iOrZASDhTrmOehG4mePcoiKxR+IdZk=";
+-      x86_64 = "sha256-adEfAK7n3Q/Yd1deyJx7htX7hZaGDztEeBv4z2A0wzg=";
++      arm64 = "sha256-EjBhpw9qsOEweXOepQVPNL/hCxj12Z5gyvv7neNEeMU=";
++      x86_64 = "sha256-Zb54g0cMWB6ouzLPUd+VTCicp+bVb5aDKxNSB3eGaZU=";
+     };
    };
  
--  vendorHash = "sha256-0a8wnwyquDrEnPlR337uCxMzuc/9MjgGUsDd+xIfPhw=";
-+  vendorHash = "sha256-BdCcFR5vWXbZ+yumRdpozfuB3fqzVifErRQ7RAfdco8=";
+@@ -30,12 +30,13 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
  
-   subPackages = [ "." ];
- 
+-  meta = with lib; {
++  meta = {
+     description = "Little beautifier tool for xcodebuild";
+     homepage = "https://github.com/cpisciotta/xcbeautify";
+-    license = licenses.mit;
+-    platforms = platforms.darwin;
++    license = lib.licenses.mit;
++    platforms = lib.platforms.darwin;
+     mainProgram = "xcbeautify";
+-    maintainers = with maintainers; [ siddarthkay ];
++    maintainers = with lib.maintainers; [ siddarthkay ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+   };
+ }

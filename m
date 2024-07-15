@@ -1,15 +1,15 @@
-From: "MrQubo" <MrQubo@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ananicy-cpp service failure on hardened kernel
-Date: Mon, 15 Jul 2024 19:11:53 +0000
-Message-ID: <327382.c2229203010@nixpkgs.nixlore.dev>
-In-Reply-To: <327382@nixpkgs.nixlore.dev>
-References: <327382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] openmpi: 4.1.6 -> 5.0.3
+Date: Mon, 15 Jul 2024 19:15:56 +0000
+Message-ID: <327438.c2229209399@nixpkgs.nixlore.dev>
+In-Reply-To: <327438@nixpkgs.nixlore.dev>
+References: <327438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327382#issuecomment-2229203010
-X-GitHub-Login: MrQubo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327438#issuecomment-2229209399
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't check 6.9 because I'm on zfs. With 6.8 hardened the error is still there.
+Duplicate of https://github.com/NixOS/nixpkgs/pull/275796

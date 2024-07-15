@@ -1,242 +1,127 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/20] openmpi: another nixfmt-rfc-style
-Date: Mon, 15 Jul 2024 17:47:32 +0000
-Message-ID: <327438.patch.75897919c757@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/20] openmpi: 4.1.6 -> 5.0.3
+Date: Mon, 15 Jul 2024 17:47:33 +0000
+Message-ID: <327438.patch.bf35ff5b8c1d@nixpkgs.nixlore.dev>
 In-Reply-To: <327438@nixpkgs.nixlore.dev>
 References: <327438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327438/commits/75897919c7575d17563bc77235994c7c8245b572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327438/commits/bf35ff5b8c1d5c999437b96de4ad4c317d293bb9
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://docs.open-mpi.org/en/v5.0.x/release-notes/changelog/v5.0.x.html
+
+Make build reproducible in a different, nicer manner
+
+Co-authored-by: Markus Kowalewski <markus.kowalewski@gmail.com>
 ---
- .../development/libraries/openmpi/default.nix | 207 +++++++++---------
- 1 file changed, 104 insertions(+), 103 deletions(-)
+ .../development/libraries/openmpi/default.nix | 44 ++++++++++---------
+ 1 file changed, 23 insertions(+), 21 deletions(-)
 
 diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
-index 9d3eed1a8dbf..690d4ddf3e44 100644
+index 690d4ddf3e44..0460b90cea51 100644
 --- a/pkgs/development/libraries/openmpi/default.nix
 +++ b/pkgs/development/libraries/openmpi/default.nix
-@@ -107,115 +107,116 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -17,6 +17,7 @@
+   pmix,
+   ucx,
+   ucc,
++  prrte,
+   makeWrapper,
+   config,
+   # Enable CUDA support
+@@ -34,24 +35,25 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "openmpi";
+-  version = "4.1.6";
++  version = "5.0.3";
+ 
+   src = fetchurl {
+     url = "https://www.open-mpi.org/software/ompi/v${lib.versions.majorMinor finalAttrs.version}/downloads/${finalAttrs.pname}-${finalAttrs.version}.tar.bz2";
+-    sha256 = "sha256-90CZRIVRbetjtTEa8SLCZRefUyig2FelZ7hdsAsR5BU=";
++    sha256 = "sha256-mQWC8gazqzLpOKoxu/B8Y5No5EBdyhlvq+fw927tqQs=";
+   };
+ 
+   postPatch = ''
+     patchShebangs ./
+-
+-    # Ensure build is reproducible
+-    ts=`date -d @$SOURCE_DATE_EPOCH`
+-    sed -i 's/OPAL_CONFIGURE_USER=.*/OPAL_CONFIGURE_USER="nixbld"/' configure
+-    sed -i 's/OPAL_CONFIGURE_HOST=.*/OPAL_CONFIGURE_HOST="localhost"/' configure
+-    sed -i "s/OPAL_CONFIGURE_DATE=.*/OPAL_CONFIGURE_DATE=\"$ts\"/" configure
+-    find -name "Makefile.in" -exec sed -i "s/\`date\`/$ts/" \{} \;
+   '';
+ 
++  # Ensure build is reproducible according to manual
++  # https://docs.open-mpi.org/en/v5.0.x/release-notes/general.html#general-notes
++  env = {
++    USER = "nixbld";
++    HOSTNAME = "localhost";
++    SOURCE_DATE_EPOCH = "0";
++  };
++
+   outputs = [
+     "out"
+     "man"
+@@ -70,6 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
+       pmix
+       ucx
+       ucc
++      prrte
+     ]
+     ++ lib.optionals cudaSupport [ cudaPackages.cuda_cudart ]
+     ++ lib.optionals (stdenv.isLinux || stdenv.isFreeBSD) [ rdma-core ]
+@@ -93,7 +96,8 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.withFeatureAs stdenv.isLinux "libnl" (lib.getDev libnl))
+     (lib.withFeatureAs stdenv.isLinux "pmix" (lib.getDev pmix))
+     (lib.withFeatureAs stdenv.isLinux "pmix-libdir" "${lib.getLib pmix}/lib")
+-    (lib.enableFeature stdenv.isLinux "mpi-cxx")
++    # Puts a "default OMPI_PRTERUN" value to mpirun / mpiexec executables
++    (lib.withFeatureAs stdenv.isLinux "prrte" (lib.getBin prrte))
+     (lib.withFeature enableSGE "sge")
+     (lib.enableFeature enablePrefix "mpirun-prefix-by-default")
+     # TODO: add UCX support, which is recommended to use with cuda for the most robust OpenMPI build
+@@ -102,7 +106,8 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.withFeatureAs cudaSupport "cuda" (lib.getDev cudaPackages.cuda_cudart))
+     (lib.enableFeature cudaSupport "dlopen")
+     (lib.withFeatureAs fabricSupport "psm2" (lib.getDev libpsm2))
+-    (lib.withFeatureAs fabricSupport "libfabric" (lib.getDev libfabric))
++    (lib.withFeatureAs fabricSupport "ofi" (lib.getDev libfabric))
++    (lib.withFeatureAs fabricSupport "ofi-libdir" "${lib.getLib libfabric}/lib")
+   ];
  
    enableParallelBuilding = true;
- 
--  postInstall = let
--    # The file names we need to iterate are a combination of ${p}${s}, and there
--    # are 7x3 such options. We use lib.mapCartesianProduct to iterate them all.
--    fileNamesToIterate = {
--      p = [
--        "mpi"
--        "shmem"
--        "osh"
--      ];
--      s =
--        [
--          "CC"
--          "c++"
--          "cxx"
--          "cc"
--        ]
--        ++ lib.optionals fortranSupport [
--          "f77"
--          "f90"
--          "fort"
-+  postInstall =
-+    let
-+      # The file names we need to iterate are a combination of ${p}${s}, and there
-+      # are 7x3 such options. We use lib.mapCartesianProduct to iterate them all.
-+      fileNamesToIterate = {
-+        p = [
-+          "mpi"
-+          "shmem"
-+          "osh"
-         ];
--    };
--    wrapperDataSubstitutions =
--      {
--        # The attr key is the filename prefix. The list's 1st value is the
--        # compiler=_ line that should be replaced by a compiler=#2 string, where
--        # #2 is the 2nd value in the list.
--        "cc" = [
--          "gcc"
--          "${targetPackages.stdenv.cc}/bin/${targetPackages.stdenv.cc.targetPrefix}cc"
--        ];
--        "c++" = [
--          "g++"
--          "${targetPackages.stdenv.cc}/bin/${targetPackages.stdenv.cc.targetPrefix}c++"
--        ];
--      }
--      // lib.optionalAttrs fortranSupport {
--        "fort" = [
--          "gfortran"
--          "${targetPackages.gfortran}/bin/${targetPackages.gfortran.targetPrefix}gfortran"
-+        s =
-+          [
-+            "CC"
-+            "c++"
-+            "cxx"
-+            "cc"
-+          ]
-+          ++ lib.optionals fortranSupport [
-+            "f77"
-+            "f90"
-+            "fort"
-+          ];
-+      };
-+      wrapperDataSubstitutions =
-+        {
-+          # The attr key is the filename prefix. The list's 1st value is the
-+          # compiler=_ line that should be replaced by a compiler=#2 string, where
-+          # #2 is the 2nd value in the list.
-+          "cc" = [
-+            "gcc"
-+            "${targetPackages.stdenv.cc}/bin/${targetPackages.stdenv.cc.targetPrefix}cc"
-+          ];
-+          "c++" = [
-+            "g++"
-+            "${targetPackages.stdenv.cc}/bin/${targetPackages.stdenv.cc.targetPrefix}c++"
-+          ];
-+        }
-+        // lib.optionalAttrs fortranSupport {
-+          "fort" = [
-+            "gfortran"
-+            "${targetPackages.gfortran}/bin/${targetPackages.gfortran.targetPrefix}gfortran"
-+          ];
-+        };
-+      # The -wrapper-data.txt files that are not symlinks, need to be iterated as
-+      # well, here they start withw ${part1}${part2}, and we use
-+      # lib.mapCartesianProduct as well.
-+      wrapperDataFileNames = {
-+        part1 = [
-+          "mpi"
-+          "shmem"
-         ];
-+        part2 = builtins.attrNames wrapperDataSubstitutions;
-       };
--    # The -wrapper-data.txt files that are not symlinks, need to be iterated as
--    # well, here they start withw ${part1}${part2}, and we use
--    # lib.mapCartesianProduct as well.
--    wrapperDataFileNames = {
--      part1 = [
--        "mpi"
--        "shmem"
--      ];
--      part2 = builtins.attrNames wrapperDataSubstitutions;
--    };
--  in ''
--    find $out/lib/ -name "*.la" -exec rm -f \{} \;
+@@ -193,21 +198,18 @@ stdenv.mkDerivation (finalAttrs: {
+         ))
+         (lib.concatStringsSep "\n")
+       ]}
+-      # ortecc's files don't have c++ and fort companions so it is handled
+-      # outside the Nix concatenations above.
+-      moveToOutput "bin/ortecc" "''${!outputDev}"
+-      moveToOutput "share/openmpi/ortecc-wrapper-data.txt" "''${!outputDev}"
+-      substituteInPlace "''${!outputDev}/share/openmpi/ortecc-wrapper-data.txt" \
+-        --replace-fail \
+-          compiler=${lib.elemAt wrapperDataSubstitutions.cc 0} \
+-          compiler=${lib.elemAt wrapperDataSubstitutions.cc 1}
 -
--    # The main wrapper that all the rest of the commonly used binaries are
--    # symlinked to
--    moveToOutput "bin/opal_wrapper" "''${!outputDev}"
--    # All of the following files are symlinks to opal_wrapper
--    ${lib.pipe fileNamesToIterate [
--      (lib.mapCartesianProduct (
--        { p, s }:
--        ''
--          echo "handling ${p}${s}"
--          moveToOutput "bin/${p}${s}" "''${!outputDev}"
--          moveToOutput "share/openmpi/${p}${s}-wrapper-data.txt" "''${!outputDev}"
--        ''
--      ))
--      (lib.concatStringsSep "\n")
--    ]}
--    # default compilers should be indentical to the
--    # compilers at build time
--    ${lib.pipe wrapperDataFileNames [
--      (lib.mapCartesianProduct (
--        { part1, part2 }:
--        ''
--          substituteInPlace "''${!outputDev}/share/openmpi/${part1}${part2}-wrapper-data.txt" \
--            --replace-fail \
--              compiler=${lib.elemAt wrapperDataSubstitutions.${part2} 0} \
--              compiler=${lib.elemAt wrapperDataSubstitutions.${part2} 1}
--        ''
--      ))
--      (lib.concatStringsSep "\n")
--    ]}
--    # ortecc's files don't have c++ and fort companions so it is handled
--    # outside the Nix concatenations above.
--    moveToOutput "bin/ortecc" "''${!outputDev}"
--    moveToOutput "share/openmpi/ortecc-wrapper-data.txt" "''${!outputDev}"
--    substituteInPlace "''${!outputDev}/share/openmpi/ortecc-wrapper-data.txt" \
--      --replace-fail \
--        compiler=${lib.elemAt wrapperDataSubstitutions.cc 0} \
--        compiler=${lib.elemAt wrapperDataSubstitutions.cc 1}
--
--    for i in orte-info ompi_info oshmem_info; do
--      moveToOutput "bin/$i" "''${!outputDev}"
--    done
--  '';
--
--  postFixup =
-+    in
-     ''
--      remove-references-to -t "''${!outputDev}" $(readlink -f $out/lib/libopen-pal${stdenv.hostPlatform.extensions.sharedLibrary})
--      remove-references-to -t "''${!outputMan}" $(readlink -f $out/lib/libopen-pal${stdenv.hostPlatform.extensions.sharedLibrary})
--
--      # The path to the wrapper is hard coded in libopen-pal.so, which we just cleared.
--      wrapProgram "''${!outputDev}/bin/opal_wrapper" \
--        --set OPAL_INCLUDEDIR "''${!outputDev}/include" \
--        --set OPAL_PKGDATADIR "''${!outputDev}/share/openmpi"
-+      find $out/lib/ -name "*.la" -exec rm -f \{} \;
+-      for i in orte-info ompi_info oshmem_info; do
++      # A symlink to ${lib.getDev pmix}/bin/pmixcc upstreeam puts here as well
++      # from some reason.
++      moveToOutput "bin/pcc" "''${!outputDev}"
 +
-+      # The main wrapper that all the rest of the commonly used binaries are
-+      # symlinked to
-+      moveToOutput "bin/opal_wrapper" "''${!outputDev}"
-+      # All of the following files are symlinks to opal_wrapper
-+      ${lib.pipe fileNamesToIterate [
-+        (lib.mapCartesianProduct (
-+          { p, s }:
-+          ''
-+            echo "handling ${p}${s}"
-+            moveToOutput "bin/${p}${s}" "''${!outputDev}"
-+            moveToOutput "share/openmpi/${p}${s}-wrapper-data.txt" "''${!outputDev}"
-+          ''
-+        ))
-+        (lib.concatStringsSep "\n")
-+      ]}
-+      # default compilers should be indentical to the
-+      # compilers at build time
-+      ${lib.pipe wrapperDataFileNames [
-+        (lib.mapCartesianProduct (
-+          { part1, part2 }:
-+          ''
-+            substituteInPlace "''${!outputDev}/share/openmpi/${part1}${part2}-wrapper-data.txt" \
-+              --replace-fail \
-+                compiler=${lib.elemAt wrapperDataSubstitutions.${part2} 0} \
-+                compiler=${lib.elemAt wrapperDataSubstitutions.${part2} 1}
-+          ''
-+        ))
-+        (lib.concatStringsSep "\n")
-+      ]}
-+      # ortecc's files don't have c++ and fort companions so it is handled
-+      # outside the Nix concatenations above.
-+      moveToOutput "bin/ortecc" "''${!outputDev}"
-+      moveToOutput "share/openmpi/ortecc-wrapper-data.txt" "''${!outputDev}"
-+      substituteInPlace "''${!outputDev}/share/openmpi/ortecc-wrapper-data.txt" \
-+        --replace-fail \
-+          compiler=${lib.elemAt wrapperDataSubstitutions.cc 0} \
-+          compiler=${lib.elemAt wrapperDataSubstitutions.cc 1}
-+
-+      for i in orte-info ompi_info oshmem_info; do
-+        moveToOutput "bin/$i" "''${!outputDev}"
-+      done
++      # Handle informative binaries about the compilation
++      for i in {prte,ompi,oshmem}_info; do
+         moveToOutput "bin/$i" "''${!outputDev}"
+       done
      '';
  
-+  postFixup = ''
-+    remove-references-to -t "''${!outputDev}" $(readlink -f $out/lib/libopen-pal${stdenv.hostPlatform.extensions.sharedLibrary})
-+    remove-references-to -t "''${!outputMan}" $(readlink -f $out/lib/libopen-pal${stdenv.hostPlatform.extensions.sharedLibrary})
-+
-+    # The path to the wrapper is hard coded in libopen-pal.so, which we just cleared.
-+    wrapProgram "''${!outputDev}/bin/opal_wrapper" \
-+      --set OPAL_INCLUDEDIR "''${!outputDev}/include" \
-+      --set OPAL_PKGDATADIR "''${!outputDev}/share/openmpi"
-+  '';
-+
-   doCheck = true;
+   postFixup = ''
++    remove-references-to -t "''${!outputDev}" $out/bin/mpirun
+     remove-references-to -t "''${!outputDev}" $(readlink -f $out/lib/libopen-pal${stdenv.hostPlatform.extensions.sharedLibrary})
+     remove-references-to -t "''${!outputMan}" $(readlink -f $out/lib/libopen-pal${stdenv.hostPlatform.extensions.sharedLibrary})
  
-   passthru = {

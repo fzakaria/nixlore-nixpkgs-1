@@ -1,24 +1,20 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "flandweber" <flandweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rust: make pkgsCross.wasi32.rustPlatform.buildRustPackage work
-Date: Mon, 15 Jul 2024 07:54:19 +0000
-Message-ID: <323161.rc1677436382@nixpkgs.nixlore.dev>
-In-Reply-To: <323161.patch.b843ef10197f@nixpkgs.nixlore.dev>
-References: <323161@nixpkgs.nixlore.dev> <323161.patch.b843ef10197f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] myrescue: add myrescue-bitmap2ppm, myrescue-stat
+Date: Mon, 15 Jul 2024 08:19:34 +0000
+Message-ID: <323193.c2227941152@nixpkgs.nixlore.dev>
+In-Reply-To: <323193@nixpkgs.nixlore.dev>
+References: <323193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323161#discussion_r1677436382
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323193#issuecomment-2227941152
+X-GitHub-Login: flandweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/lib/default.nix b/pkgs/build-support/rust/lib/default.nix
-> @@ -23,8 +23,9 @@ rec {
->  
->      ccForHost = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc";
->      cxxForHost = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}c++";
-> -    linkerForHost = if shouldUseLLD stdenv.targetPlatform
-> -      && !stdenv.cc.bintools.isLLVM
-> +    # For wasi: rustc passes lld-flavored args unless the compiler is named "clang". So use lld.
+> Correct me if I'm wrong, but isn't [TestDisk](https://www.cgsecurity.org/wiki/TestDisk) better in every way?
 
-Do you know which code in rustc does this check?
+I dont know TestDisk but it looks like it'd mainly operate on file systems.
+
+myrescue is only used for copying as many blocks as possible.
+Recreating broken files needs to be done by a different tool (like testdisk)

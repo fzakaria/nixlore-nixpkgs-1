@@ -1,19 +1,15 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chawan: 0-unstable-2024-03-01 -> 0-unstable-2024-07-14; set updateScript
-Date: Mon, 15 Jul 2024 21:08:56 +0000
-Message-ID: <327421.r2178672253@nixpkgs.nixlore.dev>
-In-Reply-To: <327421@nixpkgs.nixlore.dev>
-References: <327421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/k3s: accept a list of extraFlags
+Date: Mon, 15 Jul 2024 21:11:01 +0000
+Message-ID: <327476.c2229446985@nixpkgs.nixlore.dev>
+In-Reply-To: <327476@nixpkgs.nixlore.dev>
+References: <327476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327421#pullrequestreview-2178672253
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327476#issuecomment-2229446985
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Works well, thank you!
-
-Reviewed-by: jtbx <jtbx@users.noreply.github.com>
+@ofborg build k3s.passthru.tests.single-node passthru.tests.multi-node passthru.tests.etcd passthru.tests.auto-deploy

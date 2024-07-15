@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mastermindaxe" <Mastermindaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] workout-tracker: 1.15.2 -> 1.16.1
-Date: Mon, 15 Jul 2024 12:02:25 +0000
-Message-ID: <327341.patch.de3f7651625b@nixpkgs.nixlore.dev>
-In-Reply-To: <327341@nixpkgs.nixlore.dev>
-References: <327341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Added an error message when using enableFakechroot under darwin
+Date: Mon, 15 Jul 2024 12:04:30 +0000
+Message-ID: <327336.rc1677719870@nixpkgs.nixlore.dev>
+In-Reply-To: <327336.rc1677696425@nixpkgs.nixlore.dev>
+References: <327336@nixpkgs.nixlore.dev> <327336.rc1677696425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327341/commits/de3f7651625b5b065a5aa386dadcd5b85267292b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327336#discussion_r1677719870
+X-GitHub-Login: Mastermindaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wo/workout-tracker/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/build-helpers/images/dockertools.section.md b/doc/build-helpers/images/dockertools.section.md
+> @@ -561,6 +561,8 @@ This allows the function to produce reproducible images.
+>    This allows scripts that perform installation in `/` to work as expected.
+>    This can be seen as an equivalent of `RUN ...` in a `Dockerfile`.
+>  
+> +This does not work under `darwin`!
 
-diff --git a/pkgs/by-name/wo/workout-tracker/package.nix b/pkgs/by-name/wo/workout-tracker/package.nix
-index ad5cb683c4ce..41aec58d70f0 100644
---- a/pkgs/by-name/wo/workout-tracker/package.nix
-+++ b/pkgs/by-name/wo/workout-tracker/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "workout-tracker";
--  version = "1.15.2";
-+  version = "1.16.1";
- 
-   src = fetchFromGitHub {
-     owner = "jovandeginste";
-     repo = "workout-tracker";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-NYRoIfhdOjyC9WPp3hsHFZWpAsDjbMk2vLn79PixhvE=";
-+    hash = "sha256-A5HmNKRiHwo7aPrhQWHjPZUT29zaxCN6z4SR8jR9jOg=";
-   };
- 
-   vendorHash = null;
+@NixOS/documentation-team Do you guys have input on this? Is there a convention we're not aware of? And would you think this is fitting? Any input is appreciated! 🫶

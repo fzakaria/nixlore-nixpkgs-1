@@ -1,51 +1,54 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] mujoco: 3.1.6 -> 3.2.0
-Date: Mon, 15 Jul 2024 23:23:37 +0000
-Message-ID: <327508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mujoco: 3.1.6 -> 3.2.0
+Date: Mon, 15 Jul 2024 23:23:38 +0000
+Message-ID: <327508.patch.560a3b59b503@nixpkgs.nixlore.dev>
+In-Reply-To: <327508@nixpkgs.nixlore.dev>
+References: <327508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327508/commits/560a3b59b5035a5c230fcfe758604d189c16260a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/google-deepmind/mujoco/compare/refs/tags/3.1.6...3.2.0
 
 Changelog: https://github.com/google-deepmind/mujoco/releases/tag/3.2.0
-
-cc @tmplt @samuela
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/robotics/mujoco/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327508
-base-commit: 7a14a916f856dc4acda391a9febc3bfb37f2a732
+diff --git a/pkgs/applications/science/robotics/mujoco/default.nix b/pkgs/applications/science/robotics/mujoco/default.nix
+index d4a7a961d398..ba79ddb237a4 100644
+--- a/pkgs/applications/science/robotics/mujoco/default.nix
++++ b/pkgs/applications/science/robotics/mujoco/default.nix
+@@ -34,8 +34,8 @@ let
+     eigen3 = fetchFromGitLab {
+       owner = "libeigen";
+       repo = "eigen";
+-      rev = "2a9055b50ed22101da7d77e999b90ed50956fe0b";
+-      hash = "sha256-tx/XR7xJ7IMh5RMvL8wRo/g+dfD3xcjZkLPSY4D9HaY=";
++      rev = "33d0937c6bdf5ec999939fb17f2a553183d14a74";
++      hash = "sha256-qmFsmFEQCDH+TRFc8+5BsYAG1ybL08fWhn8NpM6H6xY=";
+     };
+     googletest = fetchFromGitHub {
+       owner = "google";
+@@ -129,7 +129,7 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "mujoco";
+-  version = "3.1.6";
++  version = "3.2.0";
+ 
+   # Bumping version? Make sure to look though the MuJoCo's commit
+   # history for bumped dependency pins!
+@@ -137,7 +137,7 @@ in stdenv.mkDerivation rec {
+     owner = "google-deepmind";
+     repo = "mujoco";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-64zUplr1E5WSb5RpTW9La1zKVT67a1VrftiUqc2SHlU=";
++    hash = "sha256-BCvWVOpViEhwvlBzXuj0hoN6W4z5vC8MeO91SsdQ+x4=";
+   };
+ 
+   patches = [ ./mujoco-system-deps-dont-fetch.patch ];

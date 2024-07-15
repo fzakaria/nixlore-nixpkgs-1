@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oboete: 0.1.4 -> 0.1.5
-Date: Mon, 15 Jul 2024 06:35:08 +0000
-Message-ID: <327265.r2176944390@nixpkgs.nixlore.dev>
-In-Reply-To: <327265@nixpkgs.nixlore.dev>
-References: <327265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pacman: 6.1.0 -> 7.0.0
+Date: Mon, 15 Jul 2024 06:35:23 +0000
+Message-ID: <327082.merged.1721025323@nixpkgs.nixlore.dev>
+In-Reply-To: <327082@nixpkgs.nixlore.dev>
+References: <327082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327265#pullrequestreview-2176944390
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327082
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. I tested it locally and it seems to work fine.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as 9a10c288f61e1ed728808c780e0f6813d8b6d7dc.

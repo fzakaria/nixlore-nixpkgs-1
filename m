@@ -1,69 +1,99 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python311Packages.dm-control: 1.0.20 -> 1.0.21
-Date: Mon, 15 Jul 2024 23:23:40 +0000
-Message-ID: <327508.patch.3b959ec00fe2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python312Packages.dm-tree: fix hashes
+Date: Mon, 15 Jul 2024 23:23:41 +0000
+Message-ID: <327508.patch.627a9c727b1f@nixpkgs.nixlore.dev>
 In-Reply-To: <327508@nixpkgs.nixlore.dev>
 References: <327508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327508/commits/3b959ec00fe2553ab7d3c5d2bbaf36027cfed1b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327508/commits/627a9c727b1f4659d715b11e268d46af1c7378dc
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/google-deepmind/dm_control/compare/1.0.20...1.0.21
-
-Changelog:
-https://github.com/google-deepmind/dm_control/releases/tag/1.0.21
 ---
- pkgs/development/python-modules/dm-control/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../python-modules/dm-tree/default.nix        | 36 ++++++++++++-------
+ 1 file changed, 24 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dm-control/default.nix b/pkgs/development/python-modules/dm-control/default.nix
-index af8c7bdbee7f..2704f6094154 100644
---- a/pkgs/development/python-modules/dm-control/default.nix
-+++ b/pkgs/development/python-modules/dm-control/default.nix
-@@ -3,11 +3,14 @@
-   buildPythonPackage,
-   pythonOlder,
-   fetchFromGitHub,
+diff --git a/pkgs/development/python-modules/dm-tree/default.nix b/pkgs/development/python-modules/dm-tree/default.nix
+index b7e1a7c3660a..6062d202a3ce 100644
+--- a/pkgs/development/python-modules/dm-tree/default.nix
++++ b/pkgs/development/python-modules/dm-tree/default.nix
+@@ -1,33 +1,42 @@
+ {
++  lib,
++  buildPythonPackage,
++  fetchpatch,
++  fetchFromGitHub,
+   stdenv,
++
++  # nativeBuildInputs
++  cmake,
++  pybind11,
++
++  # buildInputs
+   abseil-cpp,
 +
 +  # build-system
-   absl-py,
-   mujoco,
-   pyparsing,
-   setuptools,
--  wheel,
++  setuptools,
 +
-+  # dependencies
-   dm-env,
-   dm-tree,
-   fsspec,
-@@ -29,7 +32,7 @@
- 
- buildPythonPackage rec {
-   pname = "dm-control";
--  version = "1.0.20";
-+  version = "1.0.21";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -38,7 +41,7 @@ buildPythonPackage rec {
-     owner = "google-deepmind";
-     repo = "dm_control";
-     rev = "refs/tags/${version}";
--    hash = "sha256-huXvfQz7E+OCqRrhLC5dUaG/A2PQXrPBzseIFx7ZIeE=";
-+    hash = "sha256-yY75QpvZ0fAW2W0GVM7fzmXKmTdDyukCVC/1cyU5IjQ=";
++  # checks
+   absl-py,
+   attrs,
+-  buildPythonPackage,
+-  cmake,
+-  fetchpatch,
+-  fetchFromGitHub,
+-  lib,
+   numpy,
+-  pybind11,
+   wrapt,
+ }:
+ let
+   patchCMakeAbseil = fetchpatch {
+     name = "0001-don-t-rebuild-abseil.patch";
+     url = "https://raw.githubusercontent.com/conda-forge/dm-tree-feedstock/93a91aa2c13240cecf88133e2885ade9121b464a/recipe/patches/0001-don-t-rebuild-abseil.patch";
+-    hash = "sha256-mCnyAaHBCZJBogGfl0Hx+hocmtFg13RAIUbEy93z2CE=";
++    hash = "sha256-bho7lXAV5xHkPmWy94THJtx+6i+px5w6xKKfThvBO/M=";
    };
+   patchCMakePybind = fetchpatch {
+     name = "0002-don-t-fetch-pybind11.patch";
+     url = "https://raw.githubusercontent.com/conda-forge/dm-tree-feedstock/93a91aa2c13240cecf88133e2885ade9121b464a/recipe/patches/0002-don-t-fetch-pybind11.patch";
+-    hash = "sha256-zGgeAhIMHA238vESWb+44s9p0QjQxnpgMAGv88uYGMU=";
++    hash = "sha256-41XIouQ4Fm1yewaxK9erfcnkGBS6vgdvMm/DyF0rsKg=";
+   };
+ in
+ buildPythonPackage rec {
+   pname = "dm-tree";
+   version = "0.1.8";
+-  format = "setuptools";
++  pyproject = true;
  
-   build-system = [
-@@ -46,7 +49,6 @@ buildPythonPackage rec {
-     mujoco
-     pyparsing
-     setuptools
--    wheel
+   src = fetchFromGitHub {
+     owner = "deepmind";
+@@ -53,6 +62,8 @@ buildPythonPackage rec {
+     pybind11
    ];
  
-   pythonRemoveDeps = [
++  build-system = [ setuptools ];
++
+   nativeCheckInputs = [
+     absl-py
+     attrs
+@@ -62,11 +73,12 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "tree" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Tree is a library for working with nested data structures";
+     homepage = "https://github.com/deepmind/tree";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [
++    changelog = "https://github.com/google-deepmind/tree/releases/tag/${version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [
+       samuela
+       ndl
+     ];

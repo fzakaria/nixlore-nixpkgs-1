@@ -1,48 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.lightning-utilities: 0.11.3.post0 -> 0.11.4 + fix on python 3.12
-Date: Mon, 15 Jul 2024 11:23:34 +0000
-Message-ID: <327202.c2228269906@nixpkgs.nixlore.dev>
-In-Reply-To: <327202@nixpkgs.nixlore.dev>
-References: <327202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] networkd-notify: fix gobject-introspection typelib lookup
+Date: Mon, 15 Jul 2024 11:29:37 +0000
+Message-ID: <327285.rc1677678778@nixpkgs.nixlore.dev>
+In-Reply-To: <327285.patch.5a210c86b869@nixpkgs.nixlore.dev>
+References: <327285@nixpkgs.nixlore.dev> <327285.patch.5a210c86b869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327202#issuecomment-2228269906
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327285#discussion_r1677678778
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 327202` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/networking/networkd-notify/default.nix b/pkgs/tools/networking/networkd-notify/default.nix
+> @@ -20,6 +21,9 @@ buildPythonApplication rec {
+>      hash = "sha256-fanP1EWERT2Jy4OnMo8OMdR9flginYUgMw+XgmDve3o=";
+>    };
+>  
+> +  nativeBuildInputs = [
+> +    wrapGAppsNoGuiHook
+> +  ];
 
-  2 packages marked as broken and skipped:
+```suggestion
+  ];
 
-- piper-train
-- piper-train.dist
-
-  6 packages failed to build:
-
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.rising
-- python312Packages.rising.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-
-  16 packages built:
-
-- python311Packages.lightning-utilities
-- python311Packages.lightning-utilities.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.pytorch-lightning
-- python311Packages.pytorch-lightning.dist
-- python311Packages.rising
-- python311Packages.rising.dist
-- python311Packages.torchmetrics
-- python311Packages.torchmetrics.dist
-- python312Packages.lightning-utilities
-- python312Packages.lightning-utilities.dist
-- python312Packages.pytorch-lightning
-- python312Packages.pytorch-lightning.dist
-- python312Packages.torchmetrics
-- python312Packages.torchmetrics.dist
+```

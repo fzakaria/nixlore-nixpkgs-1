@@ -1,33 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "coffeeispower" <coffeeispower@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop-beta: 7.15.0-beta.1 -> 7.16.0-beta.1
-Date: Mon, 15 Jul 2024 15:14:59 +0000
-Message-ID: <327396.patch.39de806bcc07@nixpkgs.nixlore.dev>
-In-Reply-To: <327396@nixpkgs.nixlore.dev>
-References: <327396@nixpkgs.nixlore.dev>
+Subject: cpupower-gui is broken
+Date: Mon, 15 Jul 2024 15:19:05 +0000
+Message-ID: <327397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327396/commits/39de806bcc07c08c4bf8272491df0d7da3d751e0
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327397
+X-GitHub-Login: coffeeispower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3c4dc205fe56b307750a3e0e0f34ff4528db1dcd)
----
- .../instant-messengers/signal-desktop/signal-desktop-beta.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+cpupower-gui just doesn't start at all after adding to configuration and rebuilding. It seems like it relies on a systemd service called `cpupower-gui-helper`, however it doesn't appear on `systemctl list-units` at all and you can't start it.
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-beta.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-beta.nix
-index d6a543b77adb..6779149a5607 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-beta.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-beta.nix
-@@ -2,7 +2,7 @@
- callPackage ./generic.nix { } rec {
-   pname = "signal-desktop-beta";
-   dir = "Signal Beta";
--  version = "7.15.0-beta.1";
-+  version = "7.16.0-beta.1";
-   url = "https://updates.signal.org/desktop/apt/pool/s/signal-desktop-beta/signal-desktop-beta_${version}_amd64.deb";
--  hash = "sha256-RnaYRd7hKTazh0dEX3wv0fFsdbYv0aqNJtswv8/f+YU=";
-+  hash = "sha256-FaQhinUylZesX0gIFA1CynirLRxOw2P0IdZBjEPEo1U=";
- }
+### Screenshots
+![imagem](https://github.com/user-attachments/assets/82f2bedd-450d-4c14-88b4-9980f0eeb73b)
+
+### Notify maintainers
+@unode
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+nix-configuration on  flakes [$!] via ❄️  impure (nix-shell-env) 
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.9.3, NixOS, 24.05 (Uakari), 24.05.20240609.2819fff`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.22.1`
+ - channels(root): `"nixos-23.11"`
+ - nixpkgs: `/nix/store/giq1qbcwfx5gq0g9jf6id0b3m55a860j-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/327397

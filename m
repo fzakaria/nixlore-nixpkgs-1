@@ -1,20 +1,26 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tuifimanager: 4.0.6 -> 4.1.7
-Date: Mon, 15 Jul 2024 04:13:01 +0000
-Message-ID: <326616.c2227671251@nixpkgs.nixlore.dev>
-In-Reply-To: <326616@nixpkgs.nixlore.dev>
-References: <326616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_13.compiler-rt-libc: fix python3 setuptools dependency
+Date: Mon, 15 Jul 2024 04:26:04 +0000
+Message-ID: <327038.c2227679649@nixpkgs.nixlore.dev>
+In-Reply-To: <327038@nixpkgs.nixlore.dev>
+References: <327038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326616#issuecomment-2227671251
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327038#issuecomment-2227679649
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 326616` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Got the PR down to just the fix for 13. 12 and 14 are all right.
 
-  2 packages built:
+Merging in #327037 to test:
 
-- tuifimanager
-- tuifimanager.dist
+```
+nix-build -E 'with (import ./. {}); klee.override { llvmPackages = llvmPackages_12; }'
+/nix/store/9ljqkj2c1y8p3vl52fmx9xysw09fvmlg-klee-3.1
+nix-build -E 'with (import ./. {}); klee.override { llvmPackages = llvmPackages_13; }'
+/nix/store/8n7d7gl6vpv1lab18yj4gghgnpmj3815-klee-3.1
+nix-build -E 'with (import ./. {}); klee.override { llvmPackages = llvmPackages_14; }'
+/nix/store/07lp006mbzghbg8pm9livgh12za7isza-klee-3.1
+```

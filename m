@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] spot: adopt; refactor; add missing deps
-Date: Mon, 15 Jul 2024 07:53:14 +0000
-Message-ID: <322529.merged.1721029994@nixpkgs.nixlore.dev>
-In-Reply-To: <322529@nixpkgs.nixlore.dev>
-References: <322529@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_lighthouse:_4.6.0_=E2=86=92_5.2.0?=
+Date: Mon, 15 Jul 2024 14:21:56 +0000
+Message-ID: <322106.merged.1721053316@nixpkgs.nixlore.dev>
+In-Reply-To: <322106@nixpkgs.nixlore.dev>
+References: <322106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322529
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322106
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50417bcb442c88910f3e501c8c7fa7ef84a95980.
+Merged into master as 97381b7b831bca00e2beb0cdd3cbe47d98ad643f.

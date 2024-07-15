@@ -1,15 +1,23 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "MrQubo" <MrQubo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] graalvm-ce: 22.0.0 -> 22.0.1; graalvmCEPackages.{graaljs,graalnodejs}: 23.1.0 -> 24.0.1
-Date: Mon, 15 Jul 2024 14:31:52 +0000
-Message-ID: <327385.c2228649460@nixpkgs.nixlore.dev>
-In-Reply-To: <327385@nixpkgs.nixlore.dev>
-References: <327385@nixpkgs.nixlore.dev>
+Subject: Re: ananicy-cpp service failure on hardened kernel
+Date: Mon, 15 Jul 2024 14:32:02 +0000
+Message-ID: <327382.c2228649863@nixpkgs.nixlore.dev>
+In-Reply-To: <327382@nixpkgs.nixlore.dev>
+References: <327382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327385#issuecomment-2228649460
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327382#issuecomment-2228649863
+X-GitHub-Login: MrQubo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @bennyandresen @hlolli @glittershark @ericdallo.
+This also works fine:
+```nix
+boot.kernelPackages = pkgs.linuxPackages_hardened;
+services.ananicy = {
+  enable = true;
+  package = pkgs.ananicy;
+};
+```
+Seems like the issue is with ananicy-cpp.

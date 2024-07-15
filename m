@@ -1,84 +1,98 @@
-From: "Smaug123" <Smaug123@users.noreply.github.com>
+From: "Smaug123" <3138005+Smaug123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dotnet: write content hash in fetchNuget
-Date: Mon, 15 Jul 2024 21:00:37 +0000
-Message-ID: <327475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dotnet: write content hash in fetchNuget
+Date: Mon, 15 Jul 2024 21:00:38 +0000
+Message-ID: <327475.patch.b4ebeb6dd6a0@nixpkgs.nixlore.dev>
+In-Reply-To: <327475@nixpkgs.nixlore.dev>
+References: <327475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327475/commits/b4ebeb6dd6a0cf84276bfa4b1a73f80a84c49859
 X-GitHub-Login: Smaug123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Ref: #326345
-
-Should I run this to regenerate all the deps files in nixpkgs? I tried it on azure-functions-core-tools, [which failed](https://github.com/NixOS/nixpkgs/issues/327489) for unrelated reasons; I tried it on jackett and that seems to have worked.
-
-The diff to one of my tiny projects after this change (after autoformatting) is:
-```diff
-diff --git a/nix/deps.nix b/nix/deps.nix
-index 97c5136..158c7c2 100644
---- a/nix/deps.nix
-+++ b/nix/deps.nix
-@@ -4,21 +4,25 @@
-   (fetchNuGet {
-     pname = "fantomas";
-     version = "6.3.9";
-+    source_independent_hash = "sha256-5Vjr3VzqjQPsej3QpHF6QanPoG0Kgu0whJyFj5i3hCc=";
-     hash = "sha256-XRPC5cXMoTJLLHe3f5A3+uXakbL+D7DlX0sA52KMZKw=";
-   })
-   (fetchNuGet {
-     pname = "fsharp-analyzers";
-     version = "0.26.0";
-+    source_independent_hash = "sha256-adYPDOiZGJx/BCo21YZX1hlnigoZGJmaIZTraawGQ+w=";
-     hash = "sha256-60Bl36LOb/zVNdH2SBSuQ5O41lP9dKTNZbs5vvYs+3U=";
-   })
-   (fetchNuGet {
-     pname = "Newtonsoft.Json";
-     version = "13.0.3";
-+    source_independent_hash = "sha256-kKY5BSeoECWzt+AymGOI4vovLnMgqU+Tty7ELJN8O+4=";
-     hash = "sha256-hy/BieY4qxBWVVsDqqOPaLy1QobiIapkbrESm6v2PHc=";
-   })
-   (fetchNuGet {
-     pname = "WoofWare.Test.Thing";
-     version = "0.0.4";
-+    source_independent_hash = "sha256-mb75OrLfvHuLBZGDGY3/tF91ucmqR+df2Cxm21XDWrs=";
-     hash = "sha256-UIG6tpyG5f+qcuPCczlJm1OgBiLy/INMVnpzEtHQ2kk=";
-   })
- ]
-```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../dotnet/make-nuget-deps/default.nix        |  3 ++-
+ .../dotnet/nuget-to-nix/default.nix           |  2 ++
+ .../dotnet/nuget-to-nix/nuget-to-nix.sh       | 19 ++++++++++++++++---
+ 3 files changed, 20 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327475
-base-commit: c15e510e6b89af58b6e1065e8008672ad0066822
+diff --git a/pkgs/build-support/dotnet/make-nuget-deps/default.nix b/pkgs/build-support/dotnet/make-nuget-deps/default.nix
+index a89771eea112..d0e4cd8b5044 100644
+--- a/pkgs/build-support/dotnet/make-nuget-deps/default.nix
++++ b/pkgs/build-support/dotnet/make-nuget-deps/default.nix
+@@ -2,7 +2,8 @@
+ { name, nugetDeps ? import sourceFile, sourceFile ? null }:
+ linkFarmFromDrvs "${name}-nuget-deps" (nugetDeps {
+   fetchNuGet = { pname, version, sha256 ? "", hash ? ""
+-    , url ? "https://www.nuget.org/api/v2/package/${pname}/${version}" }:
++    , url ? "https://www.nuget.org/api/v2/package/${pname}/${version}"
++    , ... }:
+     let
+       src = fetchurl {
+         name = "${pname}.${version}.nupkg";
+diff --git a/pkgs/build-support/dotnet/nuget-to-nix/default.nix b/pkgs/build-support/dotnet/nuget-to-nix/default.nix
+index 3fdda4ac68d3..e436030177b5 100644
+--- a/pkgs/build-support/dotnet/nuget-to-nix/default.nix
++++ b/pkgs/build-support/dotnet/nuget-to-nix/default.nix
+@@ -9,6 +9,7 @@
+ , curl
+ , gnugrep
+ , gawk
++, zip
+ , dotnet-sdk
+ }:
+ 
+@@ -26,6 +27,7 @@ runCommandLocal "nuget-to-nix" {
+       gnugrep
+       gawk
+       dotnet-sdk
++      zip
+     ];
+   };
+ 
+diff --git a/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh b/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
+index 92b0200ec034..ec9dbac2f378 100755
+--- a/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
++++ b/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
+@@ -1,4 +1,5 @@
+ #!@runtimeShell@
++# shellcheck shell=bash
+ 
+ set -euo pipefail
+ shopt -s nullglob
+@@ -31,7 +32,7 @@ for index in "${sources[@]}"; do
+         continue
+     fi
+ 
+-    remote_sources+=($index)
++    remote_sources+=("$index")
+ 
+     base_address=$(
+     curl --compressed --netrc -fsL "$index" | \
+@@ -91,10 +92,22 @@ for package in *; do
+       exit 1
+     fi
+ 
++    source_independent_hash=""
++    nupkg_file=$(echo "$version/$package.$version.nupkg" | tr '[:upper:]' '[:lower:]')
++    stripped_file=$(mktemp tmp-XXXXXXXX.zip)
++    if zip --quiet "$nupkg_file" --output-file "$stripped_file" --temp-path "$TMPDIR" --delete .signature.p7s ; then
++        source_independent_hash=$(nix-hash --type sha256 --sri "$stripped_file")
++        rm "$stripped_file"
++    else
++        rm "$stripped_file"
++        (( $? == 12 ))
++        source_independent_hash=$(nix-hash --type sha256 --sri "$nupkg_file")
++    fi
++
+     if [[ "$source" != https://api.nuget.org/v3/index.json ]]; then
+-      echo "  (fetchNuGet { pname = \"$id\"; version = \"$version\"; hash = \"$hash\"; url = \"$url\"; })"
++      echo "  (fetchNuGet { pname = \"$id\"; version = \"$version\"; hash = \"$hash\"; sourceIndependentHash = \"$source_independent_hash\"; url = \"$url\"; })"
+     else
+-      echo "  (fetchNuGet { pname = \"$id\"; version = \"$version\"; hash = \"$hash\"; })"
++      echo "  (fetchNuGet { pname = \"$id\"; version = \"$version\"; sourceIndependentHash = \"$source_independent_hash\"; hash = \"$hash\"; })"
+     fi
+   done
+   cd ..

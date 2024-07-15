@@ -1,27 +1,15 @@
-From: "evris99" <evris99@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] timew-sync-client: init at 1.0.1-unstable-2024-08-05
-Date: Mon, 15 Jul 2024 17:47:34 +0000
-Message-ID: <326945.rc1678192479@nixpkgs.nixlore.dev>
-In-Reply-To: <326945.rc1677117918@nixpkgs.nixlore.dev>
-References: <326945@nixpkgs.nixlore.dev> <326945.rc1677117918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] maven: stop overwriting maven to change jdk, use headless jdk to avoid GUI dependencies
+Date: Mon, 15 Jul 2024 18:28:16 +0000
+Message-ID: <326566.c2229127961@nixpkgs.nixlore.dev>
+In-Reply-To: <326566@nixpkgs.nixlore.dev>
+References: <326566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326945#discussion_r1678192479
-X-GitHub-Login: evris99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326566#issuecomment-2229127961
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/timew-sync-client/default.nix b/pkgs/applications/misc/timew-sync-client/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    six
-> +    colorama
-> +  ];
-> +
-> +  # no tests
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-
-Done
+@ofborg build runelite

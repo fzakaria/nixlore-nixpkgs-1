@@ -1,20 +1,32 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Robert James Hernandez" <rob@sarcasticadmin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.05] pyinotify: patch for python 3.12 support
-Date: Mon, 15 Jul 2024 18:07:22 +0000
-Message-ID: <327443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pyinotify: add pythonImportsCheck for itself
+Date: Mon, 15 Jul 2024 18:07:23 +0000
+Message-ID: <327443.patch.bed74be6136d@nixpkgs.nixlore.dev>
+In-Reply-To: <327443@nixpkgs.nixlore.dev>
+References: <327443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327443/commits/bed74be6136d1e5038f0dcbcfe7d193f07a5032b
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #325685.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit adb0bda124e17e7bc81bd02f257de92517ae12f0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/327443
-base-commit: be45415f0f321f030f8c76723fd15d4b0f3a02fb
+ pkgs/development/python-modules/pyinotify/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pyinotify/default.nix b/pkgs/development/python-modules/pyinotify/default.nix
+index 4fbb435db53b..5d0b22bfe31f 100644
+--- a/pkgs/development/python-modules/pyinotify/default.nix
++++ b/pkgs/development/python-modules/pyinotify/default.nix
+@@ -17,6 +17,8 @@ buildPythonPackage rec {
+   # No tests distributed
+   doCheck = false;
+ 
++  pythonImportsCheck = [ "pyinotify" ];
++
+   meta = with lib; {
+     homepage = "https://github.com/seb-m/pyinotify/wiki";
+     description = "Monitor filesystems events on Linux platforms with inotify";

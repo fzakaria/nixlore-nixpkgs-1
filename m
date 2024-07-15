@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/btrbk: undeprecate extraPackages
-Date: Sun, 14 Jul 2024 19:28:54 +0000
-Message-ID: <318897.c2227459765@nixpkgs.nixlore.dev>
-In-Reply-To: <318897@nixpkgs.nixlore.dev>
-References: <318897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.finetuning-scheduler: init at 2.3.3
+Date: Mon, 15 Jul 2024 01:31:17 +0000
+Message-ID: <318695.c2227572998@nixpkgs.nixlore.dev>
+In-Reply-To: <318695@nixpkgs.nixlore.dev>
+References: <318695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318897#issuecomment-2227459765
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318695#issuecomment-2227572998
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thank you!
+@ofborg build python311Packages.finetuning-scheduler

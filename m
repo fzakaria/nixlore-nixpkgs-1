@@ -1,17 +1,27 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrct2: 0.4.11 -> 0.4.12
-Date: Mon, 15 Jul 2024 06:39:20 +0000
-Message-ID: <326950.c2227792672@nixpkgs.nixlore.dev>
-In-Reply-To: <326950@nixpkgs.nixlore.dev>
-References: <326950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] thunderbird-128: init at 128.0esr (+refactor)
+Date: Mon, 15 Jul 2024 06:40:07 +0000
+Message-ID: <326873.rc1677368043@nixpkgs.nixlore.dev>
+In-Reply-To: <326873.rc1677018274@nixpkgs.nixlore.dev>
+References: <326873@nixpkgs.nixlore.dev> <326873.rc1677018274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326950#issuecomment-2227792672
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326873#discussion_r1677368043
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for creating this PR. I am trying to test it this evening (UTC +02:00).
+> diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+> @@ -1,17 +1,15 @@
+> [...]
+>      binaryName = pname;
+>      src = fetchurl {
+>        url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
+> -      sha512 = "182f35e8e5ece98d18dfefe106c73bc97fbc619f59772d9b3455b7c8af412021ecc5eae97a12515224e91deb814abb7a6ef7f538c450e9e77fdfd84078678038";
+> +      inherit sha512;
+>      };
+>      extraPatches = [
+>        # The file to be patched is different from firefox's `no-buildconfig-ffx90.patch`.
 
-After the PR got merged upstream, this might close #315875.
+It's rust, gcc, two clangs and more ... insane bloat.

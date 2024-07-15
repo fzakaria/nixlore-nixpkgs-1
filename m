@@ -1,41 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jonas-w" <jonas-w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.uplc: 0.6.9 -> 1.0.3
-Date: Mon, 15 Jul 2024 20:10:57 +0000
-Message-ID: <327468.patch.de1cafcded3a@nixpkgs.nixlore.dev>
-In-Reply-To: <327468@nixpkgs.nixlore.dev>
-References: <327468@nixpkgs.nixlore.dev>
+Subject: Package request: scale
+Date: Mon, 15 Jul 2024 20:13:13 +0000
+Message-ID: <327469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327468/commits/de1cafcded3a4209379da9c8fb1e6697da14b5f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327469
+X-GitHub-Login: jonas-w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/uplc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/python-modules/uplc/default.nix b/pkgs/development/python-modules/uplc/default.nix
-index 8d93cd592626..586e0de55eb7 100644
---- a/pkgs/development/python-modules/uplc/default.nix
-+++ b/pkgs/development/python-modules/uplc/default.nix
-@@ -15,15 +15,15 @@
- 
- buildPythonPackage rec {
-   pname = "uplc";
--  version = "0.6.9";
-+  version = "1.0.3";
- 
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "OpShin";
-     repo = "uplc";
--    rev = version;
--    hash = "sha256-djJMNXijMVzMVzw8NZSe3YFRGyAPqdvr0P374Za5XkU=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-t1X2qdr6GNfSqy8PtDjR2U977xSFrloqUkbOi0o7Jak=";
-   };
- 
- 
+SCALE is a GPGPU programming toolkit that allows CUDA applications to be natively compiled for AMD GPUs.
+
+SCALE does not require the CUDA program or its build system to be modified.
+
+Support for more GPU vendors and CUDA APIs is in development.
+
+**Metadata**
+
+* homepage URL: https://docs.scale-lang.com/
+* source URL: closed source
+* license: https://docs.scale-lang.com/licensing/
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/327469

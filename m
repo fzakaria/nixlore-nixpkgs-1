@@ -1,17 +1,26 @@
-From: "LuNeder" <LuNeder@users.noreply.github.com>
+From: "evris99" <evris99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: emojione
-Date: Mon, 15 Jul 2024 17:41:30 +0000
-Message-ID: <326959.c2229049518@nixpkgs.nixlore.dev>
-In-Reply-To: <326959@nixpkgs.nixlore.dev>
-References: <326959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] timew-sync-client: init at 1.0.1-unstable-2024-08-05
+Date: Mon, 15 Jul 2024 17:47:20 +0000
+Message-ID: <326945.rc1678192231@nixpkgs.nixlore.dev>
+In-Reply-To: <326945.rc1677117845@nixpkgs.nixlore.dev>
+References: <326945@nixpkgs.nixlore.dev> <326945.rc1677117845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326959#issuecomment-2229049518
-X-GitHub-Login: LuNeder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326945#discussion_r1678192231
+X-GitHub-Login: evris99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Potentially related: #325909 and #253751
+> diff --git a/pkgs/applications/misc/timew-sync-client/default.nix b/pkgs/applications/misc/timew-sync-client/default.nix
+> @@ -0,0 +1,41 @@
+> +{ lib
+> +, fetchFromGitHub
+> +, python3Packages
+> +}:
+> +
+> +python3Packages.buildPythonApplication {
+> +  pname = "timew-sync-client";
+> +  version = "1.0.1";
 
-Potential fix: https://github.com/NixOS/nixpkgs/pull/325909/files or #325773
+Done

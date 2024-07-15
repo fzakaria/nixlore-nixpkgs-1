@@ -1,65 +1,30 @@
 From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] librime-lua: init at 0-unstable-2024-05-19
-Date: Mon, 15 Jul 2024 13:38:19 +0000
-Message-ID: <327372.patch.bdec5a33ea6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] librime: add librime-lua plugin by default following Arch Linux
+Date: Mon, 15 Jul 2024 13:38:20 +0000
+Message-ID: <327372.patch.7974e4621a92@nixpkgs.nixlore.dev>
 In-Reply-To: <327372@nixpkgs.nixlore.dev>
 References: <327372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/bdec5a33ea6d07ec2cde9f96a4be4c33d1d40ca2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/7974e4621a922cb9d4ea81b7b5db08f9fb8d0ea6
 X-GitHub-Login: mindstorms6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://gitlab.archlinux.org/archlinux/packaging/packages/librime/-/blob/0da73fbd402865409d0f4ef186fb763e9b4523e2/PKGBUILD#L22
 ---
- pkgs/by-name/li/librime-lua/package.nix | 40 +++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/li/librime-lua/package.nix
+ pkgs/development/libraries/librime/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/li/librime-lua/package.nix b/pkgs/by-name/li/librime-lua/package.nix
-new file mode 100644
-index 000000000000..887ec14ff0f4
---- /dev/null
-+++ b/pkgs/by-name/li/librime-lua/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  unstableGitUpdater,
-+  lua,
-+}:
-+
-+stdenvNoCC.mkDerivation {
-+  pname = "librime-lua";
-+  version = "0-unstable-2024-05-19";
-+
-+  src = fetchFromGitHub {
-+    owner = "hchunhui";
-+    repo = "librime-lua";
-+    rev = "7be6974b6d81c116bba39f6707dc640f6636fa4e";
-+    hash = "sha256-jsrnAFE99d0U0LdddTL7G1p416qJfSNR935TZFH3Swk=";
-+  };
-+
-+  propagatedBuildInputs = [ lua ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir $out
-+    cp --archive --verbose src/ $out
-+    install --mode=644 --verbose --target-directory=$out CMakeLists.txt  LICENSE  README.md
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
-+
-+  meta = {
-+    description = "Extending RIME with Lua scripts";
-+    homepage = "https://github.com/hchunhui/librime-lua";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ linj xddxdd ];
-+  };
-+}
+diff --git a/pkgs/development/libraries/librime/default.nix b/pkgs/development/libraries/librime/default.nix
+index 4a95915d4205..73c335d00e15 100644
+--- a/pkgs/development/libraries/librime/default.nix
++++ b/pkgs/development/libraries/librime/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchFromGitHub, cmake, boost, glog, leveldb, marisa, opencc,
+-  yaml-cpp, gtest, capnproto, pkg-config, plugins ? [ ] }:
++  yaml-cpp, gtest, capnproto, pkg-config, librime-lua, plugins ? [ librime-lua ] }:
+ 
+ let
+   copySinglePlugin = plug: "cp -r ${plug} plugins/${plug.name}";

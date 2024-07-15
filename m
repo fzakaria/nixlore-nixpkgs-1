@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libsForQt5.qwt: 6.2.0 -> 6.3.0
-Date: Thu, 11 Jul 2024 12:09:09 +0000
-Message-ID: <312289.c2222764913@nixpkgs.nixlore.dev>
-In-Reply-To: <312289@nixpkgs.nixlore.dev>
-References: <312289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] package overrides using a mini module system
+Date: Mon, 15 Jul 2024 06:38:51 +0000
+Message-ID: <312432.c2227792135@nixpkgs.nixlore.dev>
+In-Reply-To: <312432@nixpkgs.nixlore.dev>
+References: <312432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312289#issuecomment-2222764913
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312432#issuecomment-2227792135
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Upcoming Gnuradio 3.10.11.0 should support qwt 6.3.0](https://github.com/gnuradio/gnuradio/releases/tag/v3.10.11.0-rc1). When that will be released, we can switch to that, and the rest of the packages could switch to `qwt6_1`.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/need-for-coorinated-enforced-boolean-switch-arguments-in-nixpkgs/48948/5

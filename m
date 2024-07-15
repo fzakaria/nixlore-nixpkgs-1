@@ -1,19 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgs/README: Adjust version digit requirement from must to should
-Date: Mon, 15 Jul 2024 00:11:46 +0000
-Message-ID: <327160.c2227531742@nixpkgs.nixlore.dev>
-In-Reply-To: <327160@nixpkgs.nixlore.dev>
-References: <327160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake-lint: remove nose dependency
+Date: Mon, 15 Jul 2024 00:27:07 +0000
+Message-ID: <327220.c2227539737@nixpkgs.nixlore.dev>
+In-Reply-To: <327220@nixpkgs.nixlore.dev>
+References: <327220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327160#issuecomment-2227531742
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327220#issuecomment-2227539737
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One massive example: nixpkgs-update / r-ryantm does a version comparison between old and new, if the version isn't increasing it won't send a PR.
+> No strong opinions about the coverage testing (is there an obstacle to just running the unmodified test suite?) but this looks good to me; upstream doesn’t mention nose at all any more. I wonder how many totally unused Python dependencies we have in tree…
 
-And the noncompliant packages should be fixed.
-
-Finally, there's no upside that I can see here; if we allow letters and so on, all we get in return is more confusing versioning for end users that have little idea if they are on a recent version or not.
+There's no obstacle(afaik) to running it besides adding the pytest-cov dependency to nativeCheckInputs, it's just not useful to run them in Nix checks.

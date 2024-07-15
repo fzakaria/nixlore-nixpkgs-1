@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.stripe: 9.12.0 -> 10.3.0
-Date: Mon, 15 Jul 2024 19:39:26 +0000
-Message-ID: <327434.merged.1721072366@nixpkgs.nixlore.dev>
-In-Reply-To: <327434@nixpkgs.nixlore.dev>
-References: <327434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bearer: 1.45.0 -> 1.45.1
+Date: Mon, 15 Jul 2024 19:40:04 +0000
+Message-ID: <327428.r2178507206@nixpkgs.nixlore.dev>
+In-Reply-To: <327428@nixpkgs.nixlore.dev>
+References: <327428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327428#pullrequestreview-2178507206
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff3c96ff1ffa1578103945a5964f5ceb3551a0b8.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

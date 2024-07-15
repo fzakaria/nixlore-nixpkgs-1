@@ -1,15 +1,15 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] util-linux: add /bin to fs paths
-Date: Mon, 15 Jul 2024 18:57:03 +0000
-Message-ID: <326871.closed.1721069823@nixpkgs.nixlore.dev>
-In-Reply-To: <326871@nixpkgs.nixlore.dev>
-References: <326871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stp: fix setuptools dependency
+Date: Mon, 15 Jul 2024 19:02:39 +0000
+Message-ID: <327037.c2229187839@nixpkgs.nixlore.dev>
+In-Reply-To: <327037@nixpkgs.nixlore.dev>
+References: <327037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326871
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327037#issuecomment-2229187839
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks. I was going to add a checkPhase/installCheckPhase when I bump the version so we catch things like this.

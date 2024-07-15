@@ -1,20 +1,26 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] vimPlugins.url-open: init at 2024-02-03
-Date: Mon, 15 Jul 2024 09:32:53 +0000
-Message-ID: <327083.c2228075110@nixpkgs.nixlore.dev>
-In-Reply-To: <327083@nixpkgs.nixlore.dev>
-References: <327083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pastescript: remove nose dependency
+Date: Mon, 15 Jul 2024 09:38:12 +0000
+Message-ID: <327246.rc1677559731@nixpkgs.nixlore.dev>
+In-Reply-To: <327246.patch.e426922e8162@nixpkgs.nixlore.dev>
+References: <327246@nixpkgs.nixlore.dev> <327246.patch.e426922e8162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327083#issuecomment-2228075110
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327246#discussion_r1677559731
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs-review gives me 
-```
-3 packages failed to build:
-vimPlugins.LeaderF vimPlugins.codeium-nvim vimPlugins.nvim-spectre
-```
-for spectre it's probably because the cargo hash needs updating, for the others I dont know. Maybe just revert their changes so we can merge.
+> diff --git a/pkgs/development/python-modules/pastescript/default.nix b/pkgs/development/python-modules/pastescript/default.nix
+> @@ -33,10 +34,7 @@ buildPythonPackage rec {
+>    # test suite seems to unset PYTHONPATH
+>    doCheck = false;
+>  
+> -  nativeCheckInputs = [
+> -    nose
+> -    pytestCheckHook
+> -  ];
+> +  nativeCheckInputs = [ pytestCheckHook ];
+
+The tests are still broken, I guess?

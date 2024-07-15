@@ -1,15 +1,27 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.orftvthek: 0.12.12 -> 1.0.2+matrix.1
-Date: Mon, 15 Jul 2024 06:34:07 +0000
-Message-ID: <325934.c2227786851@nixpkgs.nixlore.dev>
-In-Reply-To: <325934@nixpkgs.nixlore.dev>
-References: <325934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wcurl: init at 2024.07.10
+Date: Mon, 15 Jul 2024 08:01:56 +0000
+Message-ID: <325779.rc1677444557@nixpkgs.nixlore.dev>
+In-Reply-To: <325779.patch.206d68e865a6@nixpkgs.nixlore.dev>
+References: <325779@nixpkgs.nixlore.dev> <325779.patch.206d68e865a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325934#issuecomment-2227786851
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325779#discussion_r1677444557
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse (as it might have gone unnoticed).
+> diff --git a/pkgs/by-name/wc/wcurl/package.nix b/pkgs/by-name/wc/wcurl/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  strictDeps = true;
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  dontBuild = true;
+> +
+> +  postPatch = ''
+> +    # prevent .wcurl-wrapped from appearing in the help output
+
+Better to put comment outside

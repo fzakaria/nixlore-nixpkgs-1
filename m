@@ -1,15 +1,26 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.binance-connector: 3.7.0 -> 3.8.0
-Date: Mon, 15 Jul 2024 12:45:04 +0000
-Message-ID: <327216.merged.1721047504@nixpkgs.nixlore.dev>
-In-Reply-To: <327216@nixpkgs.nixlore.dev>
-References: <327216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pastescript: remove nose dependency
+Date: Mon, 15 Jul 2024 12:45:34 +0000
+Message-ID: <327246.rc1677772870@nixpkgs.nixlore.dev>
+In-Reply-To: <327246.rc1677559731@nixpkgs.nixlore.dev>
+References: <327246@nixpkgs.nixlore.dev> <327246.rc1677559731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327216
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327246#discussion_r1677772870
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 422885e2039f324b2f67bf0cf39be1f2550d3710.
+> diff --git a/pkgs/development/python-modules/pastescript/default.nix b/pkgs/development/python-modules/pastescript/default.nix
+> @@ -33,10 +34,7 @@ buildPythonPackage rec {
+>    # test suite seems to unset PYTHONPATH
+>    doCheck = false;
+>  
+> -  nativeCheckInputs = [
+> -    nose
+> -    pytestCheckHook
+> -  ];
+> +  nativeCheckInputs = [ pytestCheckHook ];
+
+Uh, wow, okay!

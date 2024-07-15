@@ -1,32 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "dunxen" <dunxen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperlib: init at 3.1.6
-Date: Mon, 15 Jul 2024 18:39:35 +0000
-Message-ID: <323958.rc1678245683@nixpkgs.nixlore.dev>
-In-Reply-To: <323958.patch.d4c29687cbd2@nixpkgs.nixlore.dev>
-References: <323958@nixpkgs.nixlore.dev> <323958.patch.d4c29687cbd2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lianad: init at 6.0
+Date: Mon, 15 Jul 2024 19:22:09 +0000
+Message-ID: <323696.r2178480055@nixpkgs.nixlore.dev>
+In-Reply-To: <323696@nixpkgs.nixlore.dev>
+References: <323696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323958#discussion_r1678245683
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323696#pullrequestreview-2178480055
+X-GitHub-Login: dunxen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/paperlib/package.nix b/pkgs/by-name/pa/paperlib/package.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +  lib,
-> +  stdenv,
-> +  fetchurl,
-> +  appimageTools,
-> +  undmg,
-> +}:
-> +let
-> +  pname = "paperlib-bin";
+Changes requested.
 
-I'm very sorry for not elaborating it enough.
-
-By renaming the package to paperlib-bin, I mean moving `pkgs/by-name/pa/paperlib` to `pkg/by-name/pa/paperlib-bin`. You can still keep `pname = "paperlib"` unchanged.
-
-Reference: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming
-> The pname attribute *should* be identical to the upstream package name.
+You also have to have an entry for yourself, `plebhash` in https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix. That's what is causing the last breaking check. :)

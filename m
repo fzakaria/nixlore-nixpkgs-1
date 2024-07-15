@@ -1,115 +1,179 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python312Packages.pybind11-protobuf: init at 0-unstable-2024-01-04
-Date: Mon, 15 Jul 2024 23:24:55 +0000
-Message-ID: <327509.patch.d3b2ce22eb05@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] or-tools: 9.7 -> 9.9
+Date: Mon, 15 Jul 2024 23:24:56 +0000
+Message-ID: <327509.patch.aef59d4ff54f@nixpkgs.nixlore.dev>
 In-Reply-To: <327509@nixpkgs.nixlore.dev>
 References: <327509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327509/commits/d3b2ce22eb05070557f8703d3dde4b08234e5360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327509/commits/aef59d4ff54f5da3697d6f74be89a02adb9d02be
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pybind11-protobuf/default.nix             | 76 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 78 insertions(+)
- create mode 100644 pkgs/development/python-modules/pybind11-protobuf/default.nix
+ .../science/math/or-tools/default.nix         | 43 ++++++++-----------
+ .../science/math/or-tools/offline.patch       | 16 -------
+ pkgs/top-level/all-packages.nix               | 11 ++---
+ 3 files changed, 23 insertions(+), 47 deletions(-)
+ delete mode 100644 pkgs/development/libraries/science/math/or-tools/offline.patch
 
-diff --git a/pkgs/development/python-modules/pybind11-protobuf/default.nix b/pkgs/development/python-modules/pybind11-protobuf/default.nix
-new file mode 100644
-index 000000000000..c8acae9e45b4
---- /dev/null
-+++ b/pkgs/development/python-modules/pybind11-protobuf/default.nix
-@@ -0,0 +1,76 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
+diff --git a/pkgs/development/libraries/science/math/or-tools/default.nix b/pkgs/development/libraries/science/math/or-tools/default.nix
+index 3c3fac71a1e4..496511252247 100644
+--- a/pkgs/development/libraries/science/math/or-tools/default.nix
++++ b/pkgs/development/libraries/science/math/or-tools/default.nix
+@@ -7,7 +7,7 @@
+   eigen,
+   ensureNewerSourcesForZipFilesHook,
+   fetchFromGitHub,
+-  replaceVars,
 +  fetchpatch,
-+  cmake,
-+  abseil-cpp_202301,
-+  protobuf_23,
-+  pybind11,
-+}:
-+
-+buildPythonPackage {
-+  pname = "pybind11-protobuf";
-+  version = "0-unstable-2024-01-04";
-+  pyproject = false;
-+
-+  src = fetchFromGitHub {
-+    owner = "pybind";
-+    repo = "pybind11_protobuf";
-+    rev = "3b11990a99dea5101799e61d98a82c4737d240cc";
-+    hash = "sha256-saeBxffAbDoHI/YvLatSubpdch9vb5DAfp/Bz3MC8ps=";
-+  };
-+
-+  patches = [
-+    (fetchpatch {
-+      name = "0001-Make-protobuf-python_api-fully-optional.patch";
-+      url = "https://build.opensuse.org/public/source/openSUSE:Factory/pybind11_protobuf/0001-Make-protobuf-python_api-fully-optional.patch?rev=1";
-+      hash = "sha256-gUeM/7R2kC5DaGKtot9AyG9CyCUHZt5s88dfEtj4b5E=";
-+    })
-+    (fetchpatch {
-+      name = "0002-Add-ENABLE_PYPROTO_API-option-to-CMake-build-clean-u.patch";
-+      url = "https://build.opensuse.org/public/source/openSUSE:Factory/pybind11_protobuf/0002-Add-ENABLE_PYPROTO_API-option-to-CMake-build-clean-u.patch?rev=1";
-+      hash = "sha256-2Wh8XxVXD/RBmkVP4XTJt8gCWrn/zII9h2Cjo6n6dI0=";
-+    })
-+    (fetchpatch {
-+      name = "0003-Make-the-pybind11_-_proto_caster-libraries-STATIC.patch";
-+      url = "https://build.opensuse.org/public/source/openSUSE:Factory/pybind11_protobuf/0003-Make-the-pybind11_-_proto_caster-libraries-STATIC.patch?rev=1";
-+      hash = "sha256-4sa3TD9qjEjHFhxZa/87fiWLJhehNYY2xc3i0jeSHeA=";
-+    })
-+    (fetchpatch {
-+      name = "0004-Fix-handling-of-external-dependencies-allow-forcing-.patch";
-+      url = "https://build.opensuse.org/public/source/openSUSE:Factory/pybind11_protobuf/0004-Fix-handling-of-external-dependencies-allow-forcing-.patch?rev=1";
-+      hash = "sha256-ifqOVU/Lzed+B+8rL6u12TjopA3iYPYDW05QV6W9SAQ=";
-+    })
-+    (fetchpatch {
-+      name = "0005-Build-and-run-the-test-cases.patch";
-+      url = "https://build.opensuse.org/public/source/openSUSE:Factory/pybind11_protobuf/0005-Build-and-run-the-test-cases.patch?rev=1";
-+      hash = "sha256-xTiTGS6AsXCJBcyno7IfQd7P7wH51XoeMCEiT6OcUUY=";
-+    })
-+    (fetchpatch {
-+      name = "0006-Add-install-target-for-CMake-builds.patch";
-+      url = "https://build.opensuse.org/public/source/openSUSE:Factory/pybind11_protobuf/0006-Add-install-target-for-CMake-builds.patch?rev=1";
-+      hash = "sha256-2gJgQGFMB7ihftv4vKEe+ES0wofwaCSzsQm3cAAzXrg=";
-+    })
-+    (fetchpatch {
-+      name = "0007-CMake-Use-Python-Module.patch";
-+      url = "https://build.opensuse.org/public/source/openSUSE:Factory/pybind11_protobuf/0007-CMake-Use-Python-Module.patch?rev=1";
-+      hash = "sha256-A1dhfh31FMBHBdCfoYmQrInZvO/DeuVMUL57PpUHYfA=";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  buildInputs = [
-+    abseil-cpp_202301
-+    protobuf_23
-+    pybind11
-+  ];
-+
-+  meta = {
-+    description = "Pybind11 bindings for Google's Protocol Buffers";
-+    homepage = "https://github.com/pybind/pybind11_protobuf";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ wegank ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2e21198bb84d..fbf0110b67ab 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11752,6 +11752,8 @@ self: super: with self; {
+   glpk,
+   lib,
+   pkg-config,
+@@ -20,28 +20,27 @@
+   zlib,
+ }:
  
-   pybind11-abseil = callPackage ../development/python-modules/pybind11-abseil { };
+-let
+-  pybind11_protobuf = fetchFromGitHub {
+-    owner = "pybind";
+-    repo = "pybind11_protobuf";
+-    rev = "b713501f1da56d9b76c42f89efd00b97c26c9eac";
+-    hash = "sha256-f6pzRWextH+7lm1xzyhx98wCIWH3lbhn59gSCcjsBVw=";
+-  };
+-in
+ stdenv.mkDerivation rec {
+   pname = "or-tools";
+-  version = "9.7";
++  version = "9.9";
  
-+  pybind11-protobuf = callPackage ../development/python-modules/pybind11-protobuf { };
-+
-   pybind11-stubgen = callPackage ../development/python-modules/pybind11-stubgen { };
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "or-tools";
+     rev = "v${version}";
+-    hash = "sha256-eHukf6TbY2dx7iEf8WfwfWsjDEubPtRO02ju0kHtASo=";
++    hash = "sha256-Ip2mKl+MuzOPaF1a2FTubqT0tA4gzDnD8dR7dLaHHo8=";
+   };
  
-   pybindgen = callPackage ../development/python-modules/pybindgen { };
+   patches = [
+-    (replaceVars ./offline.patch {
+-      pybind11_protobuf = "../../pybind11_protobuf";
++    (fetchpatch {
++      name = "0001-Allow-to-use-pybind11-system-packages.patch";
++      url = "https://build.opensuse.org/public/source/science/google-or-tools/0001-Allow-to-use-pybind11-system-packages.patch?rev=18";
++      hash = "sha256-+hFgZt9G0EMpMMXA/qnHjOdk6+eIlgV6T0qu36s4Z/Y=";
++    })
++    (fetchpatch {
++      name = "0001-Do-not-try-to-copy-pybind11_abseil-status-extension-.patch";
++      url = "https://build.opensuse.org/public/source/science/google-or-tools/0001-Do-not-try-to-copy-pybind11_abseil-status-extension-.patch?rev=18";
++      hash = "sha256-vAjxUW1SjHRG2mpyjHjrAkyoix1BnGCxzvFDMzRp3Bk=";
+     })
+   ];
+ 
+@@ -49,16 +48,12 @@ stdenv.mkDerivation rec {
+   # cross-compiling. Instead, just tell it where to find protoc.
+   postPatch = ''
+     echo "set(PROTOC_PRG $(type -p protoc))" > cmake/host.cmake
+-
+-    cp -R ${pybind11_protobuf} pybind11_protobuf
+-    chmod -R u+w pybind11_protobuf
+   '';
+ 
+   cmakeFlags = [
+     "-DBUILD_DEPS=OFF"
+     "-DBUILD_PYTHON=ON"
+     "-DBUILD_pybind11=OFF"
+-    "-DBUILD_pybind11_protobuf=ON"
+     "-DCMAKE_INSTALL_BINDIR=bin"
+     "-DCMAKE_INSTALL_INCLUDEDIR=include"
+     "-DCMAKE_INSTALL_LIBDIR=lib"
+@@ -95,6 +90,8 @@ stdenv.mkDerivation rec {
+     glpk
+     python.pkgs.absl-py
+     python.pkgs.pybind11
++    python.pkgs.pybind11-abseil
++    python.pkgs.pybind11-protobuf
+     python.pkgs.pytest
+     python.pkgs.scipy
+     python.pkgs.setuptools
+@@ -107,20 +104,14 @@ stdenv.mkDerivation rec {
+     protobuf
+     (python.pkgs.protobuf4.override { protobuf = protobuf; })
+     python.pkgs.numpy
++    python.pkgs.pandas
++    python.pkgs.immutabledict
+   ];
+   nativeCheckInputs = [
+     python.pkgs.matplotlib
+-    python.pkgs.pandas
+     python.pkgs.virtualenv
+   ];
+ 
+-  env.NIX_CFLAGS_COMPILE = toString [
+-    # fatal error: 'python/google/protobuf/proto_api.h' file not found
+-    "-I${protobuf.src}"
+-    # fatal error: 'pybind11_protobuf/native_proto_caster.h' file not found
+-    "-I${pybind11_protobuf}"
+-  ];
+-
+   # some tests fail on linux and hang on darwin
+   doCheck = false;
+ 
+@@ -149,7 +140,7 @@ stdenv.mkDerivation rec {
+     description = ''
+       Google's software suite for combinatorial optimization.
+     '';
+-    mainProgram = "fzn-ortools";
++    mainProgram = "fzn-cp-sat";
+     maintainers = with maintainers; [ andersk ];
+     platforms = with platforms; linux ++ darwin;
+   };
+diff --git a/pkgs/development/libraries/science/math/or-tools/offline.patch b/pkgs/development/libraries/science/math/or-tools/offline.patch
+deleted file mode 100644
+index 1a2a4dbe3631..000000000000
+--- a/pkgs/development/libraries/science/math/or-tools/offline.patch
++++ /dev/null
+@@ -1,16 +0,0 @@
+-diff --git a/cmake/dependencies/CMakeLists.txt b/cmake/dependencies/CMakeLists.txt
+-index af3a28c113..ba92c3c55e 100644
+---- a/cmake/dependencies/CMakeLists.txt
+-+++ b/cmake/dependencies/CMakeLists.txt
+-@@ -177,9 +177,8 @@ if(BUILD_PYTHON AND BUILD_pybind11_protobuf)
+-   list(APPEND CMAKE_MESSAGE_INDENT "  ")
+-   FetchContent_Declare(
+-     pybind11_protobuf
+--    GIT_REPOSITORY "https://github.com/pybind/pybind11_protobuf.git"
+--    GIT_TAG "main"
+--    PATCH_COMMAND git apply --ignore-whitespace "${CMAKE_CURRENT_LIST_DIR}/../../patches/pybind11_protobuf.patch"
+-+    SOURCE_DIR @pybind11_protobuf@
+-+    PATCH_COMMAND patch -p1 < "${CMAKE_CURRENT_LIST_DIR}/../../patches/pybind11_protobuf.patch"
+-   )
+-   FetchContent_MakeAvailable(pybind11_protobuf)
+-   list(POP_BACK CMAKE_MESSAGE_INDENT)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 093dff485087..dffb731ff43f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16814,14 +16814,15 @@ with pkgs;
+ 
+   or-tools = callPackage ../development/libraries/science/math/or-tools {
+     inherit (darwin) DarwinTools;
+-    stdenv = if stdenv.hostPlatform.isDarwin then overrideSDK stdenv "11.0" else stdenv;
+     python = python3;
+-    protobuf = protobuf_23;
+-    # or-tools builds with -std=c++20, so abseil-cpp must
++    protobuf = protobuf_25.override {
++      abseil-cpp = abseil-cpp_202401;
++    };
++    # or-tools builds with -std=c++17, so abseil-cpp must
+     # also be built that way
+-    abseil-cpp = abseil-cpp_202301.override {
++    abseil-cpp = abseil-cpp_202401.override {
+       static = true;
+-      cxxStandard = "20";
++      cxxStandard = "17";
+     };
+   };
+ 

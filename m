@@ -1,44 +1,58 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "YvanDaSilva" <YvanDaSilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: chawan
-Date: Mon, 15 Jul 2024 15:48:01 +0000
-Message-ID: <327404@nixpkgs.nixlore.dev>
+Subject: buildGoModule: `dontStrip = true` for go binary dependent on external binaries and libraries crashes on darwin
+Date: Mon, 15 Jul 2024 15:49:09 +0000
+Message-ID: <327405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327404
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327405
+X-GitHub-Login: YvanDaSilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+### Describe the bug
+A clear and concise description of what the bug is.
+
 ### Steps To Reproduce
-
 Steps to reproduce the behavior:
-1. build *chawan* (4f7221b0e20daf9282024d00fb8463f6973441b7)
+1. On a darwin system ( aarch64 )
+2. clone the following branch: https://github.com/NixOS/nixpkgs/pull/327390
+3. remove dontStrip = isDarwin from https://github.com/NixOS/nixpkgs/pull/327390
+4. export your NIXPKGS folder
+5. nix-build $NIXPKGS -A kcl
+6. Run kcl `result/bin/kcl`
 
-### Build log
-```
-nim c --nimcache:".obj/release/cha" -d:libexecPath='${%CHA_BIN_DIR}/../libexec/chawan' \
-        -d:release -d:strip -d:lto -o:"target/release/bin/cha" src/main.nim
-Hint: used config file '/nix/store/k0apz12k1a4j1yp21qm8wn5amdn80p4a-x86_64-unknown-linux-gnu-nim-wrapper-2.0.8/etc/nim/nim.cfg' [Conf]
-Hint: used config file '/nix/store/k0apz12k1a4j1yp21qm8wn5amdn80p4a-x86_64-unknown-linux-gnu-nim-wrapper-2.0.8/etc/nim/config.nims' [Conf]
-Hint: used config file '/build/source/nim.cfg' [Conf]
-............................................................................................................................
-/build/source/src/bindings/quickjs.nim(64, 28) Error: object with '{.union.}' pragmas is not supported by VM
-make: *** [Makefile:54: target/release/bin/cha] Error 1
-lines 385-420/420 (END)
-```
-Related to https://github.com/nim-lang/Nim/pull/23362
+The process will be instantly killed. See screenshots.
+
+### Expected behavior
+The binary runs as expected and doesn't crash.
+
+### Screenshots
+
+Go Binary crashes:
+![image](https://github.com/user-attachments/assets/dec295c4-e5d5-4bf8-b8c2-8a5eef8bdf66)
+
+Rust Binary works just fine:
+![image](https://github.com/user-attachments/assets/2c56c6d4-bcb1-45f7-8e65-f1159207a1a8)
 
 ### Additional context
 
-Add any other context about the problem here.
+If you try to execute the binary with dlv ( Go debugger ) `dlv exec restul/bin/.kclwrapped` it will work fine even when built with `dontStrip` enabled by default.
+
+The whole kcl setup is composed of the following:
+- kclvm ( a library )
+- kclvm_cli ( a rust CLI )
+- kcl ( a go library )
+
+You can learn more about kcl here:
+- https://www.kcl-lang.io/
+- https://github.com/kcl-lang/kcl
 
 ### Notify maintainers
 
-@jtbx
+@Peefy @selfuryon
 
 ### Metadata
-
 Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 ```console
 [user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
@@ -52,4 +66,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/327404
+GitHub: https://github.com/NixOS/nixpkgs/issues/327405

@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kodiPackages.sendtokodi: requires insecure youtube-dl, breaks stable
-Date: Mon, 15 Jul 2024 21:23:23 +0000
-Message-ID: <326548.c2229465732@nixpkgs.nixlore.dev>
-In-Reply-To: <326548@nixpkgs.nixlore.dev>
-References: <326548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] nixVersions.nix_2_18: 2.18.4 -> 2.18.5
+Date: Mon, 15 Jul 2024 21:37:55 +0000
+Message-ID: <326302.merged.1721079475@nixpkgs.nixlore.dev>
+In-Reply-To: <326302@nixpkgs.nixlore.dev>
+References: <326302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326548#issuecomment-2229465732
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326302
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-right, i sorta glossed over that part
-
-we should see if upstream wants to drop `youtube-dl` backend or not i suppose
+Merged into release-24.05 as 732b4f3a3afdfe6a6c4fcb2511e529588d4e5ccd.

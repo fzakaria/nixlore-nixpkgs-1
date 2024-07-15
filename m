@@ -1,17 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] gradle: add setup hook
-Date: Mon, 15 Jul 2024 15:10:49 +0000
-Message-ID: <272380.c2228736634@nixpkgs.nixlore.dev>
-In-Reply-To: <272380@nixpkgs.nixlore.dev>
-References: <272380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] or-tools: 9.4 -> 9.7
+Date: Mon, 15 Jul 2024 23:12:28 +0000
+Message-ID: <272425.c2229600211@nixpkgs.nixlore.dev>
+In-Reply-To: <272425@nixpkgs.nixlore.dev>
+References: <272425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272380#issuecomment-2228736634
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272425#issuecomment-2229600211
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the `pkgs/by-name` check failure, [this](https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name#recommendation-for-new-packages-with-multiple-versions) would've been an option (cc @roberth). Not a big deal though, the CI failure [pointed out](https://github.com/NixOS/nixpkgs/actions/runs/9909638002/job/27378142129) that it wouldn't break other PRs:
-
-> This PR introduces additional instances of discouraged patterns as listed above. Merging is discouraged but would not break the base branch.
+Reopening the PR as or-tools is [failing on master](https://hydra.nixos.org/job/nixpkgs/trunk/or-tools.x86_64-linux). I'll do the next bump to 9.9 in other PR, whose diff is way more significant.

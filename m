@@ -1,13 +1,13 @@
-From: "jasonodoom" <jasonodoom@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.dmt-core: init at 2.1.0
-Date: Mon, 15 Jul 2024 00:31:53 +0000
-Message-ID: <320189.rc1677238052@nixpkgs.nixlore.dev>
-In-Reply-To: <320189.rc1672010238@nixpkgs.nixlore.dev>
-References: <320189@nixpkgs.nixlore.dev> <320189.rc1672010238@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jul 2024 00:32:51 +0000
+Message-ID: <320189.rc1677238300@nixpkgs.nixlore.dev>
+In-Reply-To: <320189.rc1672118152@nixpkgs.nixlore.dev>
+References: <320189@nixpkgs.nixlore.dev> <320189.rc1672118152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320189#discussion_r1677238052
-X-GitHub-Login: jasonodoom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320189#discussion_r1677238300
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    description =
 > +      "Python tool to help modeling engineers extract model parameters, run circuit and TCAD simulations and automate infrastructure.";
 
-I wonder if `nixfmt` installs `nixfmt-classic`. I see there's a specific `nixfmt-rfc-style` which I'll have to make use of.
+In any case, it shouldn't end with a period: https://nixos.org/manual/nixpkgs/unstable/#var-meta-description
+
+hence my requested change above.

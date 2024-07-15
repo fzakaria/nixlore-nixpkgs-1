@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] discourse: 3.2.3 -> 3.2.4
-Date: Mon, 15 Jul 2024 23:00:06 +0000
-Message-ID: <327374.merged.1721084406@nixpkgs.nixlore.dev>
-In-Reply-To: <327374@nixpkgs.nixlore.dev>
-References: <327374@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.05] discourse: 3.2.3 -> 3.2.4
+Date: Mon, 15 Jul 2024 23:00:38 +0000
+Message-ID: <327504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327374
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327504
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 039ab755a21a58d5b5df5722ae68186c14d4b021.
+Bot-based backport to `release-24.05`, triggered by a label in #327374.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327504
+base-commit: 732b4f3a3afdfe6a6c4fcb2511e529588d4e5ccd

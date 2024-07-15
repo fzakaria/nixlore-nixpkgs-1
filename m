@@ -1,43 +1,40 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pinta: reformat for RFC166
-Date: Mon, 15 Jul 2024 13:45:35 +0000
-Message-ID: <327375.patch.684bb61aec12@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] pinta: add meta.changelog
+Date: Mon, 15 Jul 2024 13:45:36 +0000
+Message-ID: <327375.patch.1cfa22198266@nixpkgs.nixlore.dev>
 In-Reply-To: <327375@nixpkgs.nixlore.dev>
 References: <327375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327375/commits/684bb61aec1286a5013053f4c8856f587fa4c999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327375/commits/1cfa221982663dc3f9707df6ca90273b68b8ce2e
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pi/pinta/package.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ pkgs/by-name/pi/pinta/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/pi/pinta/package.nix b/pkgs/by-name/pi/pinta/package.nix
-index ea8ff4ec20b8..8dce17f0ac78 100644
+index 8dce17f0ac78..d6d27d09ce80 100644
 --- a/pkgs/by-name/pi/pinta/package.nix
 +++ b/pkgs/by-name/pi/pinta/package.nix
-@@ -1,11 +1,12 @@
--{ lib
--, buildDotnetModule
--, dotnetCorePackages
--, fetchFromGitHub
--, glibcLocales
--, gtk3
--, intltool
--, wrapGAppsHook3
-+{
-+  lib,
-+  buildDotnetModule,
-+  dotnetCorePackages,
-+  fetchFromGitHub,
-+  glibcLocales,
-+  gtk3,
-+  intltool,
-+  wrapGAppsHook3,
- }:
+@@ -80,12 +80,13 @@ buildDotnetModule rec {
+       -p:InstallPrefix="$out"
+   '';
  
- buildDotnetModule rec {
+-  meta = with lib; {
++  meta = {
+     homepage = "https://www.pinta-project.com/";
+     description = "Drawing/editing program modeled after Paint.NET";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ thiagokokada ];
+-    platforms = with platforms; linux;
++    changelog = "https://github.com/PintaProject/Pinta/releases/tag/${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ thiagokokada ];
++    platforms = lib.platforms.linux;
+     mainProgram = "pinta";
+   };
+ }

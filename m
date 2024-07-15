@@ -1,47 +1,97 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aeon: remove
-Date: Mon, 15 Jul 2024 06:59:34 +0000
-Message-ID: <327280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aeon: remove
+Date: Mon, 15 Jul 2024 06:59:35 +0000
+Message-ID: <327280.patch.fe5958dd08b3@nixpkgs.nixlore.dev>
+In-Reply-To: <327280@nixpkgs.nixlore.dev>
+References: <327280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327280/commits/fe5958dd08b355872a13a53cde5f29edda306ad2
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../applications/blockchains/aeon/default.nix | 45 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 1 insertion(+), 47 deletions(-)
+ delete mode 100644 pkgs/applications/blockchains/aeon/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327280
-base-commit: 1e7c214f4708858300a92182e78fd836010e1416
+diff --git a/pkgs/applications/blockchains/aeon/default.nix b/pkgs/applications/blockchains/aeon/default.nix
+deleted file mode 100644
+index b380af13663a..000000000000
+--- a/pkgs/applications/blockchains/aeon/default.nix
++++ /dev/null
+@@ -1,45 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, git, doxygen, graphviz
+-, boost, miniupnpc, openssl, unbound, cppzmq
+-, pcsclite, readline, libsodium
+-}:
+-
+-let
+-  version = "0.14.2.2";
+-in
+-stdenv.mkDerivation {
+-  pname = "aeon";
+-  inherit version;
+-
+-  src = fetchFromGitHub {
+-    owner = "aeonix";
+-    repo = "aeon";
+-    rev = "v${version}-aeon";
+-    fetchSubmodules = true;
+-    hash = "sha256-2MptLS12CUm9eUKm+V+yYpbLVwNyZeZ5HvAFyjEc4R4=";
+-  };
+-
+-  nativeBuildInputs = [ cmake pkg-config git doxygen graphviz ];
+-
+-  buildInputs = [
+-    boost miniupnpc openssl unbound
+-    cppzmq pcsclite readline libsodium
+-  ];
+-
+-  cmakeFlags = [
+-    "-DBUILD_GUI_DEPS=ON"
+-    "-DReadline_ROOT_DIR=${readline.dev}"
+-  ];
+-
+-  hardeningDisable = [ "fortify" ];
+-
+-  meta = with lib; {
+-    # Does not build against gcc-13. No development activity upstream
+-    # for past few years.
+-    broken = true;
+-    description = "Private, secure, untraceable currency";
+-    homepage = "http://www.aeon.cash/";
+-    license = licenses.bsd3;
+-    maintainers = [ maintainers.aij ];
+-    platforms = [ "x86_64-linux" ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index c531a2a06b4c..8939696e7b8a 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -70,6 +70,7 @@ mapAliases ({
+   adom = throw "'adom' has been removed, as it was broken and unmaintained"; # added 2024-05-09
+   advcpmv = throw "'advcpmv' has been removed, as it is not being actively maintained and break recent coreutils."; # Added 2024-03-29
+   aether = throw "aether has been removed from nixpkgs; upstream unmaintained, security issues"; # Added 2023-10-03
++  aeon = throw "aeon has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2024-07-15
+   afl = throw "afl has been removed as the upstream project was archived. Consider using 'aflplusplus'"; # Added 2024-04-21
+   agda-pkg = throw "agda-pkg has been removed due to being unmaintained"; # Added 2024-09-10"
+   agebox = throw "agebox has been removed due to lack of upstream maintenance"; # Added 2024-07-13
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6dcc91394192..2d1e4f1de38a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35519,8 +35519,6 @@ with pkgs;
+ 
+   ### BLOCKCHAINS / CRYPTOCURRENCIES / WALLETS
+ 
+-  aeon = callPackage ../applications/blockchains/aeon { };
+-
+   alfis = callPackage ../applications/blockchains/alfis {
+     inherit (darwin.apple_sdk.frameworks) Cocoa Security WebKit;
+   };

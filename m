@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.twitchapi: 4.2.0 -> 4.2.1
-Date: Mon, 15 Jul 2024 05:54:56 +0000
-Message-ID: <327259.merged.1721022896@nixpkgs.nixlore.dev>
-In-Reply-To: <327259@nixpkgs.nixlore.dev>
-References: <327259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_git: 19.0.0-git-2024-07-08 -> 19.0.0-git-2024-07-14
+Date: Mon, 15 Jul 2024 05:59:20 +0000
+Message-ID: <327255.c2227750234@nixpkgs.nixlore.dev>
+In-Reply-To: <327255@nixpkgs.nixlore.dev>
+References: <327255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327259
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327255#issuecomment-2227750234
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffda0af8966a2779e1a359cce16a38b7fdf11df5.
+@ofborg build llvmPackages_git.clang

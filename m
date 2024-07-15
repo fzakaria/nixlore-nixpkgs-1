@@ -1,53 +1,281 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] pinta: 2.1.1 -> 2.1.2
-Date: Mon, 15 Jul 2024 13:45:32 +0000
-Message-ID: <327375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pinta: move to pkgs/by-name
+Date: Mon, 15 Jul 2024 13:45:33 +0000
+Message-ID: <327375.patch.3ec86ec2a908@nixpkgs.nixlore.dev>
+In-Reply-To: <327375@nixpkgs.nixlore.dev>
+References: <327375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327375/commits/3ec86ec2a9086b91b924d9baec0118400f491a32
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Pinta 2.1.2 release notes: https://www.pinta-project.com/releases/2-1-2.
-
-- Move to `pkgs/by-name`
-- Reformat with RFC166
-- Add `meta.changelog`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/pinta/default.nix | 90 --------------------
+ pkgs/applications/graphics/pinta/deps.nix    | 19 -----
+ pkgs/by-name/pi/pinta/deps.nix               | 19 +++++
+ pkgs/by-name/pi/pinta/package.nix            | 90 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 -
+ 5 files changed, 109 insertions(+), 111 deletions(-)
+ delete mode 100644 pkgs/applications/graphics/pinta/default.nix
+ delete mode 100644 pkgs/applications/graphics/pinta/deps.nix
+ create mode 100644 pkgs/by-name/pi/pinta/deps.nix
+ create mode 100644 pkgs/by-name/pi/pinta/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327375
-base-commit: 258921d6071ceacdce0541711a8fca354183c707
+diff --git a/pkgs/applications/graphics/pinta/default.nix b/pkgs/applications/graphics/pinta/default.nix
+deleted file mode 100644
+index 7f9c815eff1f..000000000000
+--- a/pkgs/applications/graphics/pinta/default.nix
++++ /dev/null
+@@ -1,90 +0,0 @@
+-{ lib
+-, buildDotnetModule
+-, dotnetCorePackages
+-, fetchFromGitHub
+-, glibcLocales
+-, gtk3
+-, intltool
+-, wrapGAppsHook3
+-}:
+-
+-buildDotnetModule rec {
+-  pname = "Pinta";
+-  version = "2.1.1";
+-
+-  nativeBuildInputs = [
+-    intltool
+-    wrapGAppsHook3
+-  ];
+-
+-  dotnet-sdk = dotnetCorePackages.sdk_7_0;
+-  dotnet-runtime = dotnetCorePackages.runtime_7_0;
+-
+-  runtimeDeps = [ gtk3 ];
+-  buildInputs = runtimeDeps;
+-
+-  # How-to update deps:
+-  # $ nix-build -A pinta.fetch-deps
+-  # $ ./result
+-  # TODO: create update script
+-  nugetDeps = ./deps.nix;
+-
+-  projectFile = "Pinta";
+-
+-  src = fetchFromGitHub {
+-    owner = "PintaProject";
+-    repo = "Pinta";
+-    rev = version;
+-    hash = "sha256-sdSGBf/dk+3Oy/aCfmIDuymwXQZwnth923Wdggir/Q0=";
+-  };
+-
+-  # https://github.com/NixOS/nixpkgs/issues/38991
+-  # bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+-  LOCALE_ARCHIVE = "${glibcLocales}/lib/locale/locale-archive";
+-
+-  # Do the autoreconf/Makefile job manually
+-  # TODO: use upstream build system
+-  postBuild = ''
+-    # Substitute translation placeholders
+-    intltool-merge -x po/ xdg/pinta.appdata.xml.in xdg/pinta.appdata.xml
+-    intltool-merge -d po/ xdg/pinta.desktop.in xdg/pinta.desktop
+-
+-    # Build translations
+-    dotnet build Pinta \
+-      -p:ContinuousIntegrationBuild=true \
+-      -p:Deterministic=true \
+-      -target:CompileTranslations,PublishTranslations \
+-      -p:BuildTranslations=true \
+-      -p:PublishDir="$NIX_BUILD_TOP/source/publish"
+-  '';
+-
+-  postFixup = ''
+-    # Rename the binary
+-    mv "$out/bin/Pinta" "$out/bin/pinta"
+-
+-    # Copy runtime icons
+-    for i in "Pinta.Resources/icons/hicolor/"*; do
+-      res="$(basename $i)"
+-      mkdir -p "$out/share/icons/hicolor/$res"
+-      cp -rv "Pinta.Resources/icons/hicolor/$res/"* "$out/share/icons/hicolor/$res/"
+-    done
+-
+-    # Install
+-    dotnet build installer/linux/install.proj \
+-      -target:Install \
+-      -p:ContinuousIntegrationBuild=true \
+-      -p:Deterministic=true \
+-      -p:SourceDir="$NIX_BUILD_TOP/source" \
+-      -p:PublishDir="$NIX_BUILD_TOP/source/publish" \
+-      -p:InstallPrefix="$out"
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://www.pinta-project.com/";
+-    description = "Drawing/editing program modeled after Paint.NET";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ thiagokokada ];
+-    platforms = with platforms; linux;
+-    mainProgram = "pinta";
+-  };
+-}
+diff --git a/pkgs/applications/graphics/pinta/deps.nix b/pkgs/applications/graphics/pinta/deps.nix
+deleted file mode 100644
+index 5f637d347f5c..000000000000
+--- a/pkgs/applications/graphics/pinta/deps.nix
++++ /dev/null
+@@ -1,19 +0,0 @@
+-# This file was automatically generated by passthru.fetch-deps.
+-# Please dont edit it manually, your changes might get overwritten!
+-
+-{ fetchNuGet }: [
+-  (fetchNuGet { pname = "AtkSharp"; version = "3.24.24.38"; sha256 = "12dv3j8nzhjb5c0093djajdnv8n7m0q7vq2d5ry2v4xk9wqzxpr7"; })
+-  (fetchNuGet { pname = "CairoSharp"; version = "3.24.24.38"; sha256 = "0n3y5w088k81apxik9amfvjdwcic4k2ixxvnrk9cw6d2wh1d5r8d"; })
+-  (fetchNuGet { pname = "GdkSharp"; version = "3.24.24.38"; sha256 = "0c5gzg106bnnc4wwwhch6lja68623a9hk8r2sjcv35hl5dh21616"; })
+-  (fetchNuGet { pname = "GioSharp"; version = "3.24.24.38"; sha256 = "1b3irarxjbbpf24fw2avdglcslb5653gn6m829yhlcm5ay37pds4"; })
+-  (fetchNuGet { pname = "GLibSharp"; version = "3.24.24.38"; sha256 = "1a0ixdq1gdb46gkb2nnlydsi10bjrbd3risfyaphsy8fbsyzrzvm"; })
+-  (fetchNuGet { pname = "GtkSharp"; version = "3.24.24.38"; sha256 = "0cn8aggci6n088y5giiaxmyzv01rcz37r8pm738q2bsb57zppz2j"; })
+-  (fetchNuGet { pname = "Microsoft.Bcl.AsyncInterfaces"; version = "6.0.0"; sha256 = "15gqy2m14fdlvy1g59207h5kisznm355kbw010gy19vh47z8gpz3"; })
+-  (fetchNuGet { pname = "NGettext"; version = "0.6.7"; sha256 = "1lnq1lgd80xqn80qwq5ipfjnd7nl1ghinjc3krnd546r0c7hwqky"; })
+-  (fetchNuGet { pname = "PangoSharp"; version = "3.24.24.38"; sha256 = "0cma8j4cy4j3fw0nvsxlqi0azjkvfjsw0wb6k6b2k21rdpy5rbbn"; })
+-  (fetchNuGet { pname = "ParagonClipper"; version = "6.4.2"; sha256 = "0pam44f7iayqjz8nh1x29gxdd4dj00i7m5883cpa64i192pgl94c"; })
+-  (fetchNuGet { pname = "SharpZipLib"; version = "1.4.1"; sha256 = "1dh1jhgzc9bzd2hvyjp2nblavf0619djniyzalx7kvrbsxhrdjb6"; })
+-  (fetchNuGet { pname = "System.Reflection.Emit"; version = "4.7.0"; sha256 = "121l1z2ypwg02yz84dy6gr82phpys0njk7yask3sihgy214w43qp"; })
+-  (fetchNuGet { pname = "System.Security.Principal.Windows"; version = "4.7.0"; sha256 = "1a56ls5a9sr3ya0nr086sdpa9qv0abv31dd6fp27maqa9zclqq5d"; })
+-  (fetchNuGet { pname = "Tmds.DBus"; version = "0.11.0"; sha256 = "067s9i5mjxlmw0nid3fblr9d0hy1b6zrjzhhi48rf4cs2j72pl64"; })
+-]
+diff --git a/pkgs/by-name/pi/pinta/deps.nix b/pkgs/by-name/pi/pinta/deps.nix
+new file mode 100644
+index 000000000000..5f637d347f5c
+--- /dev/null
++++ b/pkgs/by-name/pi/pinta/deps.nix
+@@ -0,0 +1,19 @@
++# This file was automatically generated by passthru.fetch-deps.
++# Please dont edit it manually, your changes might get overwritten!
++
++{ fetchNuGet }: [
++  (fetchNuGet { pname = "AtkSharp"; version = "3.24.24.38"; sha256 = "12dv3j8nzhjb5c0093djajdnv8n7m0q7vq2d5ry2v4xk9wqzxpr7"; })
++  (fetchNuGet { pname = "CairoSharp"; version = "3.24.24.38"; sha256 = "0n3y5w088k81apxik9amfvjdwcic4k2ixxvnrk9cw6d2wh1d5r8d"; })
++  (fetchNuGet { pname = "GdkSharp"; version = "3.24.24.38"; sha256 = "0c5gzg106bnnc4wwwhch6lja68623a9hk8r2sjcv35hl5dh21616"; })
++  (fetchNuGet { pname = "GioSharp"; version = "3.24.24.38"; sha256 = "1b3irarxjbbpf24fw2avdglcslb5653gn6m829yhlcm5ay37pds4"; })
++  (fetchNuGet { pname = "GLibSharp"; version = "3.24.24.38"; sha256 = "1a0ixdq1gdb46gkb2nnlydsi10bjrbd3risfyaphsy8fbsyzrzvm"; })
++  (fetchNuGet { pname = "GtkSharp"; version = "3.24.24.38"; sha256 = "0cn8aggci6n088y5giiaxmyzv01rcz37r8pm738q2bsb57zppz2j"; })
++  (fetchNuGet { pname = "Microsoft.Bcl.AsyncInterfaces"; version = "6.0.0"; sha256 = "15gqy2m14fdlvy1g59207h5kisznm355kbw010gy19vh47z8gpz3"; })
++  (fetchNuGet { pname = "NGettext"; version = "0.6.7"; sha256 = "1lnq1lgd80xqn80qwq5ipfjnd7nl1ghinjc3krnd546r0c7hwqky"; })
++  (fetchNuGet { pname = "PangoSharp"; version = "3.24.24.38"; sha256 = "0cma8j4cy4j3fw0nvsxlqi0azjkvfjsw0wb6k6b2k21rdpy5rbbn"; })
++  (fetchNuGet { pname = "ParagonClipper"; version = "6.4.2"; sha256 = "0pam44f7iayqjz8nh1x29gxdd4dj00i7m5883cpa64i192pgl94c"; })
++  (fetchNuGet { pname = "SharpZipLib"; version = "1.4.1"; sha256 = "1dh1jhgzc9bzd2hvyjp2nblavf0619djniyzalx7kvrbsxhrdjb6"; })
++  (fetchNuGet { pname = "System.Reflection.Emit"; version = "4.7.0"; sha256 = "121l1z2ypwg02yz84dy6gr82phpys0njk7yask3sihgy214w43qp"; })
++  (fetchNuGet { pname = "System.Security.Principal.Windows"; version = "4.7.0"; sha256 = "1a56ls5a9sr3ya0nr086sdpa9qv0abv31dd6fp27maqa9zclqq5d"; })
++  (fetchNuGet { pname = "Tmds.DBus"; version = "0.11.0"; sha256 = "067s9i5mjxlmw0nid3fblr9d0hy1b6zrjzhhi48rf4cs2j72pl64"; })
++]
+diff --git a/pkgs/by-name/pi/pinta/package.nix b/pkgs/by-name/pi/pinta/package.nix
+new file mode 100644
+index 000000000000..7f9c815eff1f
+--- /dev/null
++++ b/pkgs/by-name/pi/pinta/package.nix
+@@ -0,0 +1,90 @@
++{ lib
++, buildDotnetModule
++, dotnetCorePackages
++, fetchFromGitHub
++, glibcLocales
++, gtk3
++, intltool
++, wrapGAppsHook3
++}:
++
++buildDotnetModule rec {
++  pname = "Pinta";
++  version = "2.1.1";
++
++  nativeBuildInputs = [
++    intltool
++    wrapGAppsHook3
++  ];
++
++  dotnet-sdk = dotnetCorePackages.sdk_7_0;
++  dotnet-runtime = dotnetCorePackages.runtime_7_0;
++
++  runtimeDeps = [ gtk3 ];
++  buildInputs = runtimeDeps;
++
++  # How-to update deps:
++  # $ nix-build -A pinta.fetch-deps
++  # $ ./result
++  # TODO: create update script
++  nugetDeps = ./deps.nix;
++
++  projectFile = "Pinta";
++
++  src = fetchFromGitHub {
++    owner = "PintaProject";
++    repo = "Pinta";
++    rev = version;
++    hash = "sha256-sdSGBf/dk+3Oy/aCfmIDuymwXQZwnth923Wdggir/Q0=";
++  };
++
++  # https://github.com/NixOS/nixpkgs/issues/38991
++  # bash: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
++  LOCALE_ARCHIVE = "${glibcLocales}/lib/locale/locale-archive";
++
++  # Do the autoreconf/Makefile job manually
++  # TODO: use upstream build system
++  postBuild = ''
++    # Substitute translation placeholders
++    intltool-merge -x po/ xdg/pinta.appdata.xml.in xdg/pinta.appdata.xml
++    intltool-merge -d po/ xdg/pinta.desktop.in xdg/pinta.desktop
++
++    # Build translations
++    dotnet build Pinta \
++      -p:ContinuousIntegrationBuild=true \
++      -p:Deterministic=true \
++      -target:CompileTranslations,PublishTranslations \
++      -p:BuildTranslations=true \
++      -p:PublishDir="$NIX_BUILD_TOP/source/publish"
++  '';
++
++  postFixup = ''
++    # Rename the binary
++    mv "$out/bin/Pinta" "$out/bin/pinta"
++
++    # Copy runtime icons
++    for i in "Pinta.Resources/icons/hicolor/"*; do
++      res="$(basename $i)"
++      mkdir -p "$out/share/icons/hicolor/$res"
++      cp -rv "Pinta.Resources/icons/hicolor/$res/"* "$out/share/icons/hicolor/$res/"
++    done
++
++    # Install
++    dotnet build installer/linux/install.proj \
++      -target:Install \
++      -p:ContinuousIntegrationBuild=true \
++      -p:Deterministic=true \
++      -p:SourceDir="$NIX_BUILD_TOP/source" \
++      -p:PublishDir="$NIX_BUILD_TOP/source/publish" \
++      -p:InstallPrefix="$out"
++  '';
++
++  meta = with lib; {
++    homepage = "https://www.pinta-project.com/";
++    description = "Drawing/editing program modeled after Paint.NET";
++    license = licenses.mit;
++    maintainers = with maintainers; [ thiagokokada ];
++    platforms = with platforms; linux;
++    mainProgram = "pinta";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1e361ef82213..fa00018dae2a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33336,8 +33336,6 @@ with pkgs;
+ 
+   pinpoint = callPackage ../applications/office/pinpoint { };
+ 
+-  pinta = callPackage ../applications/graphics/pinta { };
+-
+   pistol = callPackage ../tools/misc/pistol { };
+ 
+   piston-cli = callPackage ../tools/misc/piston-cli { };

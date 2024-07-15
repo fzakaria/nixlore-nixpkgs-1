@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "t4ccer" <t4ccer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php81Packages.phpspy: 0.6.0 -> 0.7.0
-Date: Mon, 15 Jul 2024 18:37:38 +0000
-Message-ID: <326419.c2229144289@nixpkgs.nixlore.dev>
-In-Reply-To: <326419@nixpkgs.nixlore.dev>
-References: <326419@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: dante
+Date: Mon, 15 Jul 2024 18:44:30 +0000
+Message-ID: <326307.c2229155352@nixpkgs.nixlore.dev>
+In-Reply-To: <326307@nixpkgs.nixlore.dev>
+References: <326307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326419#issuecomment-2229144289
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326307#issuecomment-2229155352
+X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not very familiar with php packages.
-
-In the way it is handled in Nix, it is very similar to Python, NodeJS, etc etc...
+Fixed in https://github.com/NixOS/nixpkgs/commit/c5ff20436ef4483e4bf903ff51bff16e82c09560, builds on master as of now (56d6da9252d433938ad9ae53b7c50f8bab10482e)

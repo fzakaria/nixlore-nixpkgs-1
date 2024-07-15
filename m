@@ -1,31 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.holoviews: fix build
-Date: Mon, 15 Jul 2024 13:46:44 +0000
-Message-ID: <326103.c2228548098@nixpkgs.nixlore.dev>
-In-Reply-To: <326103@nixpkgs.nixlore.dev>
-References: <326103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/alsa: kill sound.enable and friends with fire
+Date: Mon, 15 Jul 2024 14:03:10 +0000
+Message-ID: <326262.c2228584441@nixpkgs.nixlore.dev>
+In-Reply-To: <326262@nixpkgs.nixlore.dev>
+References: <326262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326103#issuecomment-2228548098
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326262#issuecomment-2228584441
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 326103` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+I'm really not happy about this change: why did you have to completely remove the module? A simple rename to "hardware.alsa" would have been enough to clear any possible confusion. The migration instructions are basically "you can reimplement it in your own configuration". By this logic NixOS could just drop every niche module, afterall you can just do it yourself, no?
 
-  4 packages failed to build:
-
-- python311Packages.hvplot
-- python311Packages.hvplot.dist
-- python311Packages.intake
-- python311Packages.intake.dist
-
-  6 packages built:
-
-- python311Packages.datashader
-- python311Packages.datashader.dist
-- python311Packages.holoviews
-- python311Packages.holoviews.dist
-- python311Packages.nbsmoke
-- python311Packages.nbsmoke.dist
+Also, you removed alsa-utils from the environment, which is another undocumented breaking change.

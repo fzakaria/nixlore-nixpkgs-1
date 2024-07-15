@@ -1,36 +1,24 @@
-From: "jonas-w" <jonas-w@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: scale
-Date: Mon, 15 Jul 2024 20:13:13 +0000
-Message-ID: <327469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencomposite: fix build
+Date: Mon, 15 Jul 2024 20:17:35 +0000
+Message-ID: <327442.r2178567149@nixpkgs.nixlore.dev>
+In-Reply-To: <327442@nixpkgs.nixlore.dev>
+References: <327442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327469
-X-GitHub-Login: jonas-w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327442#pullrequestreview-2178567149
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-SCALE is a GPGPU programming toolkit that allows CUDA applications to be natively compiled for AMD GPUs.
+Result of `nixpkgs-review pr 327442` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-SCALE does not require the CUDA program or its build system to be modified.
+  2 packages built:
 
-Support for more GPU vendors and CUDA APIs is in development.
+- opencomposite
+- opencomposite-helper
 
-**Metadata**
-
-* homepage URL: https://docs.scale-lang.com/
-* source URL: closed source
-* license: https://docs.scale-lang.com/licensing/
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/327469
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

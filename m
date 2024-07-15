@@ -1,50 +1,83 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs.pkgs.org: remove old patches
-Date: Mon, 15 Jul 2024 17:57:33 +0000
-Message-ID: <327440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs.pkgs.org: remove old patches
+Date: Mon, 15 Jul 2024 17:57:34 +0000
+Message-ID: <327440.patch.f0e0fd63f2c6@nixpkgs.nixlore.dev>
+In-Reply-To: <327440@nixpkgs.nixlore.dev>
+References: <327440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327440/commits/f0e0fd63f2c68b0a32ebb15ffc40af8a8b576ccc
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Org is newer than 9.7.5 in the staging branch, so this patch is not needed any more.
-
-related: https://github.com/NixOS/nixpkgs/pull/325055
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Org is newer than 9.7.5 in the staging branch, so this patch is not
+needed any more.
 ---
+ .../elisp-packages/elpa-devel-packages.nix    | 20 -------------------
+ .../emacs/elisp-packages/elpa-packages.nix    | 20 -------------------
+ 2 files changed, 40 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327440
-base-commit: 924367a5f731db266bd39fe97fe6c0d9291dfd51
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix
+index f02b98e5f22d..d9373db18935 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix
+@@ -64,26 +64,6 @@ self: let
+         '';
+       });
+ 
+-      org = super.org.overrideAttrs (old: {
+-        dontUnpack = false;
+-        patches = old.patches or [ ] ++ lib.optionals (lib.versionOlder old.version "9.7.5") [
+-          # security fix backported from 9.7.5
+-          (pkgs.fetchpatch {
+-            url = "https://git.savannah.gnu.org/cgit/emacs/org-mode.git/patch/?id=f4cc61636947b5c2f0afc67174dd369fe3277aa8";
+-            hash = "sha256-bGgsnTSn6SMu1J8P2BfJjrKx2845FCsUB2okcIrEjDg=";
+-            stripLen = 1;
+-          })
+-        ];
+-        postPatch = old.postPatch or "" + "\n" + ''
+-          pushd ..
+-          local content_directory=${old.ename}-${old.version}
+-          src=$PWD/$content_directory.tar
+-          tar --create --verbose --file=$src $content_directory
+-          popd
+-        '';
+-        dontBuild = true;
+-      });
+-
+       pq = super.pq.overrideAttrs (old: {
+         buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.postgresql ];
+       });
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
+index 4f3bdc44eb61..22b71e5c03e4 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
+@@ -141,26 +141,6 @@ self: let
+         };
+       });
+ 
+-      org = super.org.overrideAttrs (old: {
+-        dontUnpack = false;
+-        patches = old.patches or [ ] ++ lib.optionals (lib.versionOlder old.version "9.7.5") [
+-          # security fix backported from 9.7.5
+-          (pkgs.fetchpatch {
+-            url = "https://git.savannah.gnu.org/cgit/emacs/org-mode.git/patch/?id=f4cc61636947b5c2f0afc67174dd369fe3277aa8";
+-            hash = "sha256-bGgsnTSn6SMu1J8P2BfJjrKx2845FCsUB2okcIrEjDg=";
+-            stripLen = 1;
+-          })
+-        ];
+-        postPatch = old.postPatch or "" + "\n" + ''
+-          pushd ..
+-          local content_directory=${old.ename}-${old.version}
+-          src=$PWD/$content_directory.tar
+-          tar --create --verbose --file=$src $content_directory
+-          popd
+-        '';
+-        dontBuild = true;
+-      });
+-
+       plz = super.plz.overrideAttrs (
+         old: {
+           dontUnpack = false;

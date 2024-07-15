@@ -1,12 +1,12 @@
 From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: provide debug symbols on darwin
-Date: Mon, 15 Jul 2024 01:54:05 +0000
-Message-ID: <327136.rc1677257198@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jul 2024 01:55:28 +0000
+Message-ID: <327136.rc1677257623@nixpkgs.nixlore.dev>
 In-Reply-To: <327136.rc1677167312@nixpkgs.nixlore.dev>
 References: <327136@nixpkgs.nixlore.dev> <327136.rc1677167312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327136#discussion_r1677257198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327136#discussion_r1677257623
 X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  '';
 > +  RUSTFLAGS = (args.RUSTFLAGS or "") + lib.optionalString isDarwinDebug "-C split-debuginfo=packed";
 
-How is that? I never see all-caps arguments, so I imagine it might be a style issue or perhaps a "`substitute` needs a lower-case initial letter" issue.
+Hmmm, might be a problem with sysroot. I need to read more about what sysroot is all about (something about `no_std` development?).

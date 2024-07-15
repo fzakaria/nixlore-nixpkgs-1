@@ -1,30 +1,19 @@
-From: "Aidan Gauland" <aidalgol@fastmail.net>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] heroic: add icu to FHS env
-Date: Mon, 15 Jul 2024 06:17:39 +0000
-Message-ID: <327273.patch.e98a08f632f2@nixpkgs.nixlore.dev>
-In-Reply-To: <327273@nixpkgs.nixlore.dev>
-References: <327273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPluginsUpdater: allow development with `nix develop`
+Date: Mon, 15 Jul 2024 06:18:50 +0000
+Message-ID: <327211.r2176924756@nixpkgs.nixlore.dev>
+In-Reply-To: <327211@nixpkgs.nixlore.dev>
+References: <327211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327273/commits/e98a08f632f236544b908a43cb24c1713a0aa21d
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327211#pullrequestreview-2176924756
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/heroic/fhsenv.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/games/heroic/fhsenv.nix b/pkgs/games/heroic/fhsenv.nix
-index 2d1b8f079d2f..54732d0e87d5 100644
---- a/pkgs/games/heroic/fhsenv.nix
-+++ b/pkgs/games/heroic/fhsenv.nix
-@@ -78,6 +78,7 @@ buildFHSEnv {
-     glib
-     gnutls
-     gtk3
-+    icu
-     lcms2
-     libevdev
-     libgcrypt
+Diff LGTM, thanks for this nice improvement !
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

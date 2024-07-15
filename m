@@ -1,29 +1,29 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.dmt-core: init at 2.1.0
-Date: Mon, 15 Jul 2024 00:32:51 +0000
-Message-ID: <320189.rc1677238300@nixpkgs.nixlore.dev>
-In-Reply-To: <320189.rc1672118152@nixpkgs.nixlore.dev>
-References: <320189@nixpkgs.nixlore.dev> <320189.rc1672118152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.python-ffmpeg: init at 2.0.12
+Date: Mon, 15 Jul 2024 14:52:18 +0000
+Message-ID: <320185.rc1677963164@nixpkgs.nixlore.dev>
+In-Reply-To: <320185.patch.6e98dfa9f877@nixpkgs.nixlore.dev>
+References: <320185@nixpkgs.nixlore.dev> <320185.patch.6e98dfa9f877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320189#discussion_r1677238300
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320185#discussion_r1677963164
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dmt-core/default.nix b/pkgs/development/python-modules/dmt-core/default.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/development/python-modules/python-ffmpeg/default.nix b/pkgs/development/python-modules/python-ffmpeg/default.nix
+> @@ -0,0 +1,30 @@
 > [...]
 > +
-> +  nativeBuildInputs = [ pytest ];
+> +  propagatedBuildInputs = [ pyee ];
+> +
+> +  nativeBuildInputs = [ setuptools-scm ];
+> +  pythonImportCheck = [ "ffmpeg" ];
 > +
 > +  meta = {
-> +    changelog =
-> +      "https://gitlab.com/dmt-development/dmt-core/-/blob/Version_${version}/CHANGELOG?ref_type=tags";
-> +    description =
-> +      "Python tool to help modeling engineers extract model parameters, run circuit and TCAD simulations and automate infrastructure.";
+> +    homepage = " https://github.com/jonghwanhyeon/python-ffmpeg";
 
-In any case, it shouldn't end with a period: https://nixos.org/manual/nixpkgs/unstable/#var-meta-description
-
-hence my requested change above.
+```suggestion
+    homepage = "https://github.com/jonghwanhyeon/python-ffmpeg";
+```

@@ -1,23 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] linux_6_10: init at 6.10
-Date: Mon, 15 Jul 2024 09:24:34 +0000
-Message-ID: <327275.rc1677541627@nixpkgs.nixlore.dev>
-In-Reply-To: <327275.rc1677524959@nixpkgs.nixlore.dev>
-References: <327275@nixpkgs.nixlore.dev> <327275.rc1677524959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] NWJS OSX ARM cpu support
+Date: Mon, 15 Jul 2024 09:25:15 +0000
+Message-ID: <327195.c2228059904@nixpkgs.nixlore.dev>
+In-Reply-To: <327195@nixpkgs.nixlore.dev>
+References: <327195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327275#discussion_r1677541627
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327195#issuecomment-2228059904
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/perf/default.nix b/pkgs/os-specific/linux/kernel/perf/default.nix
-> @@ -60,6 +61,15 @@ stdenv.mkDerivation {
->  
->    inherit (kernel) src;
->  
-> +  patches = lib.optionals (lib.versionAtLeast kernel.version "6.10") [
-> +    # Revert patch that breaks build horribly.
+Thank you for the contribution. 
 
-OK, had to pick up another patch but it seems to build now.
+Please squash all your commits to one commit and then only change what's relevant to support Darwin. (Remove the formatting changes) ☺️

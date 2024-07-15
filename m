@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teamspeak5_client: add mesa dependency
-Date: Mon, 15 Jul 2024 05:53:48 +0000
-Message-ID: <327186.merged.1721022828@nixpkgs.nixlore.dev>
-In-Reply-To: <327186@nixpkgs.nixlore.dev>
-References: <327186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.twitchapi: 4.2.0 -> 4.2.1
+Date: Mon, 15 Jul 2024 05:54:56 +0000
+Message-ID: <327259.merged.1721022896@nixpkgs.nixlore.dev>
+In-Reply-To: <327259@nixpkgs.nixlore.dev>
+References: <327259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327186
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327259
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6fedd10b1769d8e5a9028353f0c8b6047c0a9b65.
+Merged into master as ffda0af8966a2779e1a359cce16a38b7fdf11df5.

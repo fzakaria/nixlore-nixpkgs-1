@@ -1,72 +1,27 @@
-From: "Pyrox" <pyrox@pyrox.dev>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mackup: drop nose and six dependencies; modernize
-Date: Mon, 15 Jul 2024 01:37:23 +0000
-Message-ID: <327240.patch.f68963c3648c@nixpkgs.nixlore.dev>
-In-Reply-To: <327240@nixpkgs.nixlore.dev>
-References: <327240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs/README: Adjust version digit requirement from must to should
+Date: Mon, 15 Jul 2024 01:41:16 +0000
+Message-ID: <327160.c2227578657@nixpkgs.nixlore.dev>
+In-Reply-To: <327160@nixpkgs.nixlore.dev>
+References: <327160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327240/commits/f68963c3648ccf2dedddc6c3d50eb4e030813d83
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327160#issuecomment-2227578657
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mackup/package.nix | 28 ++++++++++++++++------------
- 1 file changed, 16 insertions(+), 12 deletions(-)
+> One massive example: nixpkgs-update / r-ryantm does a version comparison between old and new, if the version isn't increasing it won't send a PR.
 
-diff --git a/pkgs/by-name/ma/mackup/package.nix b/pkgs/by-name/ma/mackup/package.nix
-index 1e75c0cefcb6..56b90a35fd7e 100644
---- a/pkgs/by-name/ma/mackup/package.nix
-+++ b/pkgs/by-name/ma/mackup/package.nix
-@@ -3,6 +3,7 @@
-   python3Packages,
-   fetchFromGitHub,
-   procps,
-+  fetchpatch2,
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "mackup";
-@@ -16,26 +17,29 @@ python3Packages.buildPythonApplication rec {
-     hash = "sha256-hAIl9nGFRaROlt764IZg4ejw+b1dpnYpiYq4CB9dJqQ=";
-   };
- 
-+  patches = [
-+    (fetchpatch2 {
-+      name = "remove-six.patch";
-+      url = "https://github.com/lra/mackup/commit/31ae717d40360e2e9d2d46518f57dcdc95b165ca.patch";
-+      hash = "sha256-M2gtY03SOlPefsHREPmeajhnfmIoHbNYjm+W4YZqwKM=";
-+      excludes = [ "CHANGELOG.md" ];
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace mackup/utils.py \
--      --replace-fail '"/usr/bin/pgrep"' '"${lib.getExe' procps "pgrep"}"'
-+      --replace-fail '"/usr/bin/pgrep"' '"${lib.getExe' procps "pgrep"}"' \
-   '';
- 
--  nativeBuildInputs = with python3Packages; [
--    poetry-core
--    nose
--  ];
-+  build-system = with python3Packages; [ poetry-core ];
- 
--  propagatedBuildInputs = with python3Packages; [
--    six
--    docopt
--  ];
-+  dependencies = with python3Packages; [ docopt ];
- 
-   pythonImportsCheck = [ "mackup" ];
- 
--  checkPhase = ''
--    nosetests
--  '';
-+  nativeCheckInputs = with python3Packages; [ pytestCheckHook ];
-+
-+  pytestFlagsArray = [ "tests/*.py" ];
- 
-   meta = {
-     description = "A tool to keep your application settings in sync (OS X/Linux)";
+For packages where the version could reasonably not start with a digit (i.e. pass the "should" bar), neither script would work anyway, right?
+
+> And the noncompliant packages should be fixed.
+
+I agree wholeheartedly with this. Out of curiosity (since it's not like I'll be able to review it), is there a PR to fix this issue treewide?
+
+> Finally, there's no upside that I can see here; if we allow letters and so on, all we get in return is more confusing versioning for end users that have little idea if they are on a recent version or not.
+
+Not really. See https://github.com/NixOS/nixpkgs/pull/311463/files#diff-9142932a559ca73958acafa0a6aac853e9347800d10bf95db3e63b9c8e4b6434R15, one of the reasons I opened this PR. They don't use semantic versioning; instead, the version is `<Month Abbreviation><Year>_<ProjectName>_<Year><Month Number, two digits>`. This is the versioning that its dependency expects, so I have to manually strip the `0-` from `finalAttrs.version`. The versioning is perfectly clear: they are on a recent version if the version's date is recent.
+
+"Should," while weaker than "must," is still a high bar to clear. There are very few packages where it makes more sense to not start with a digit. But for those packages, it's nice not to have that hard requirement. `Jun23_CHOCOPhlAnSGB_202307` is just that bit nicer than `0-Jun23_CHOCOPhlAnSGB_202307`.

@@ -1,27 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Create ansible gendoc
-Date: Mon, 15 Jul 2024 14:54:58 +0000
-Message-ID: <327352.rc1677967472@nixpkgs.nixlore.dev>
-In-Reply-To: <327352.patch.c8f8f51f493b@nixpkgs.nixlore.dev>
-References: <327352@nixpkgs.nixlore.dev> <327352.patch.c8f8f51f493b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] graalvm-ce: 22.0.0 -> 22.0.1; graalvmCEPackages.{graaljs,graalnodejs}: 23.1.0 -> 24.0.1
+Date: Mon, 15 Jul 2024 14:57:11 +0000
+Message-ID: <327385.r2177954377@nixpkgs.nixlore.dev>
+In-Reply-To: <327385@nixpkgs.nixlore.dev>
+References: <327385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327352#discussion_r1677967472
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327385#pullrequestreview-2177954377
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ansible-gendoc/default.nix b/pkgs/development/python-modules/ansible-gendoc/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +    gitpython
-> +    typer
-> +    giturlparse
-> +  ];
-> +
-> +  doCheck = false;
-> +
-> +  postInstall = ''
+Approved.
 
-See https://github.com/NixOS/nixpkgs/issues/308283
+Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>

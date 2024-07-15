@@ -1,51 +1,65 @@
-From: "mindstorms6" <mindstorms6@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] python3Pakcages.pid: remove nose dependency
-Date: Mon, 15 Jul 2024 13:38:18 +0000
-Message-ID: <327372@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] librime-lua: init at 0-unstable-2024-05-19
+Date: Mon, 15 Jul 2024 13:38:19 +0000
+Message-ID: <327372.patch.bdec5a33ea6d@nixpkgs.nixlore.dev>
+In-Reply-To: <327372@nixpkgs.nixlore.dev>
+References: <327372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/bdec5a33ea6d07ec2cde9f96a4be4c33d1d40ca2
 X-GitHub-Login: mindstorms6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-pid package no longer needs `nose` as of [this commit](https://github.com/trbs/pid/pull/36/files) - remove `nose` dependency.
-
-Addresses https://github.com/NixOS/nixpkgs/issues/326513.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/librime-lua/package.nix | 40 +++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/li/librime-lua/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327372
-base-commit: 1ad352fd9ea96cebc7862782fa8d0d295c68ff15
+diff --git a/pkgs/by-name/li/librime-lua/package.nix b/pkgs/by-name/li/librime-lua/package.nix
+new file mode 100644
+index 000000000000..887ec14ff0f4
+--- /dev/null
++++ b/pkgs/by-name/li/librime-lua/package.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  unstableGitUpdater,
++  lua,
++}:
++
++stdenvNoCC.mkDerivation {
++  pname = "librime-lua";
++  version = "0-unstable-2024-05-19";
++
++  src = fetchFromGitHub {
++    owner = "hchunhui";
++    repo = "librime-lua";
++    rev = "7be6974b6d81c116bba39f6707dc640f6636fa4e";
++    hash = "sha256-jsrnAFE99d0U0LdddTL7G1p416qJfSNR935TZFH3Swk=";
++  };
++
++  propagatedBuildInputs = [ lua ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir $out
++    cp --archive --verbose src/ $out
++    install --mode=644 --verbose --target-directory=$out CMakeLists.txt  LICENSE  README.md
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
++
++  meta = {
++    description = "Extending RIME with Lua scripts";
++    homepage = "https://github.com/hchunhui/librime-lua";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ linj xddxdd ];
++  };
++}

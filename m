@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmer: 4.3.3 -> 4.3.4
-Date: Mon, 15 Jul 2024 19:50:35 +0000
-Message-ID: <327238.merged.1721073035@nixpkgs.nixlore.dev>
-In-Reply-To: <327238@nixpkgs.nixlore.dev>
-References: <327238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: switch to cargoHash
+Date: Mon, 15 Jul 2024 19:55:51 +0000
+Message-ID: <327127.merged.1721073351@nixpkgs.nixlore.dev>
+In-Reply-To: <327127@nixpkgs.nixlore.dev>
+References: <327127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327238
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327127
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86b5992604f2085eb9b8e8c18ed399a21f0136fc.
+Merged into master as d582f13e5e6f68b6207a5ad8ba3a3ade470fefae.

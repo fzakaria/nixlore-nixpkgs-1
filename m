@@ -1,13 +1,13 @@
-From: "dsommers" <dsommers@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] openvpn3: v20 -> v23
-Date: Mon, 15 Jul 2024 09:27:38 +0000
-Message-ID: <326623.rc1677545595@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jul 2024 09:40:09 +0000
+Message-ID: <326623.rc1677561971@nixpkgs.nixlore.dev>
 In-Reply-To: <326623.rc1676325712@nixpkgs.nixlore.dev>
 References: <326623@nixpkgs.nixlore.dev> <326623.rc1676325712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326623#discussion_r1677545595
-X-GitHub-Login: dsommers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326623#discussion_r1677561971
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,14 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    system.activationScripts.openvpn3-admin-init-config = ''
 
-In regards to moving it to `ExecStartPre` .... OpenVPN 3 Linux does not ship any systemd unit files for the main services.  The `openvpn3-admin` is a stand-alone binary used for management purposes only.  In some cases it doesn't even depend on the OpenVPN 3 Linux services running (like the `openvpn3-admin journal` command).
+Thanks a lot for your detailed answer!
 
-The only unit file which is provided is `openvpn3-session@.service`.  That unit is just a wrapper around the `openvpn3-systemd` script to start VPN sessions via systemd (typically during boot).  This unit and the `openvpn3-systemd` script should not have any ties to the OpenVPN 3 Linux services other than being a consumer of the services provided by that stack.  It should definitely not configure the OpenVPN 3 Linux services.
+In this case, I would currently stick to the approach in which the config is re-created (`--force`) on `nixos-rebuild` since it will allow it to pick changes in things like `resolved` (it can be changed via NixOS config). If any user-configurable options will appear in the future, it will probably be possible to expose them via module configuration.
 
-Calling `openvpn3-admin init-config` frequently, outside of package install/updates, is not the intended purpose and I cannot guarantee unexpected behaviours by doing that.  Like the `openvpn3-service-netcfg` and `openvpn3-service-log` processes needing a hard restart to pick up changes.  And doing an `openvpn3-admin log-service` operation will change the run-time behaviour *and* save the current run-config to disk in some cases - thus overwriting an `openvpn3-admin init-config` run in between.  Also some changes to the `openvpn3-service-log` service will require a hard-restart of the service to pick up config changes (like switching between file, syslog and journald logging)
+In this case, would you please take a look at the corresponding systemd service in `nixos/modules/programs/openvpn3.nix` (permalink for the current commit):
+
+https://github.com/NixOS/nixpkgs/blob/08d153fb197741c90f93be53510d6f863f9e2f94/nixos/modules/programs/openvpn3.nix#L40-L54
+
+It does not currently work https://cdn2.tgramsearch.com/images/3/2/329cb400773f4a0f0c0e64fa29bda178.jpg but I am working on it, so if there are any advice on it then it would be appreciated.
+
+AFAIKS, being a soft dependency of `openvpn3-session@.service` is not right (it does not get activated when needed) so I am thinking on a better trigger for it.

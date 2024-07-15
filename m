@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-deb: 2.4.0 -> 2.5.0
-Date: Mon, 15 Jul 2024 19:43:26 +0000
-Message-ID: <327412.merged.1721072606@nixpkgs.nixlore.dev>
-In-Reply-To: <327412@nixpkgs.nixlore.dev>
-References: <327412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starboard: 0.15.20 -> 0.15.21
+Date: Mon, 15 Jul 2024 19:43:59 +0000
+Message-ID: <327409.r2178513406@nixpkgs.nixlore.dev>
+In-Reply-To: <327409@nixpkgs.nixlore.dev>
+References: <327409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327409#pullrequestreview-2178513406
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f57a19565a007f3d067948cfc45a2ab674f7f5ab.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

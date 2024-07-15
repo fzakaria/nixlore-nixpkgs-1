@@ -1,53 +1,54 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lemminx: use minimal jre
-Date: Mon, 15 Jul 2024 22:18:12 +0000
-Message-ID: <327497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lemminx: use minimal jre
+Date: Mon, 15 Jul 2024 22:18:13 +0000
+Message-ID: <327497.patch.da0b044b928a@nixpkgs.nixlore.dev>
+In-Reply-To: <327497@nixpkgs.nixlore.dev>
+References: <327497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327497/commits/da0b044b928a1f30da5dc8dfa7011f2dc1f90a41
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Still works in my vim config as before but is much smaller as the full openjdk headless.
-```
- ➜ command nix store diff-closures /nix/var/nix/profiles/system-1-link/ /nix/var/nix/profiles/system-2-link/
-openjdk-headless: 21.0.3+9 → ∅, -579387.4 KiB
-openjdk-headless-minimal-jre: ∅ → 21.0.3+9, +64542.6 KiB
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/le/lemminx/package.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327497
-base-commit: 3d1c1c0fceff9c91ec88ca56d58d340bf0c91439
+diff --git a/pkgs/by-name/le/lemminx/package.nix b/pkgs/by-name/le/lemminx/package.nix
+index e4c17d6e2daf..cb7a089947b9 100644
+--- a/pkgs/by-name/le/lemminx/package.nix
++++ b/pkgs/by-name/le/lemminx/package.nix
+@@ -2,11 +2,22 @@
+ , fetchFromGitHub
+ , makeWrapper
+ , jre_headless
++, jre_minimal
+ , maven
+ , writeScript
+ , lemminx
+ }:
+ 
++let
++  jre = jre_minimal.override {
++    modules = [
++      "java.base"
++      "java.logging"
++      "java.xml"
++    ];
++    jdk = jre_headless;
++  };
++in
+ maven.buildMavenPackage rec {
+   pname = "lemminx";
+   version = "0.27.0";
+@@ -67,7 +78,7 @@ maven.buildMavenPackage rec {
+     install -Dm644 org.eclipse.lemminx/target/org.eclipse.lemminx-uber.jar \
+       $out/share
+ 
+-    makeWrapper ${jre_headless}/bin/java $out/bin/lemminx \
++    makeWrapper ${jre}/bin/java $out/bin/lemminx \
+       --add-flags "-jar $out/share/org.eclipse.lemminx-uber.jar"
+ 
+     runHook postInstall

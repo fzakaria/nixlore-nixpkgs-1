@@ -1,39 +1,15 @@
-From: "4ever2" <3417013+4ever2@users.noreply.github.com>
+From: "Montmorency" <Montmorency@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_coqPackages.ssprove:_0.2.0_=E2=86=92_0.2.1?=
-Date: Mon, 15 Jul 2024 15:34:40 +0000
-Message-ID: <327401.patch.963553b30e64@nixpkgs.nixlore.dev>
-In-Reply-To: <327401@nixpkgs.nixlore.dev>
-References: <327401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trying libiconv add library for with-utf8 packages on darwin.
+Date: Mon, 15 Jul 2024 15:35:33 +0000
+Message-ID: <327399.closed.1721057733@nixpkgs.nixlore.dev>
+In-Reply-To: <327399@nixpkgs.nixlore.dev>
+References: <327399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327401/commits/963553b30e6498910006dea4cbfb5eee546e7029
-X-GitHub-Login: 4ever2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327399
+X-GitHub-Login: Montmorency
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/ssprove/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/coq-modules/ssprove/default.nix b/pkgs/development/coq-modules/ssprove/default.nix
-index 714872170c3b..5b762ec36e8c 100644
---- a/pkgs/development/coq-modules/ssprove/default.nix
-+++ b/pkgs/development/coq-modules/ssprove/default.nix
-@@ -12,7 +12,7 @@
- 
-   inherit version;
-   defaultVersion = with lib.versions; lib.switch [coq.coq-version mathcomp-ssreflect.version] [
--    { cases = [(range "8.18" "8.19") (range "2.1.0" "2.2.0")]; out = "0.2.0"; }
-+    { cases = [(range "8.18" "8.19") (range "2.1.0" "2.2.0")]; out = "0.2.1"; }
-     # This is the original dependency:
-     # { cases = ["8.17" "1.18.0"]; out = "0.1.0"; }
-     # But it is not loadable. The math-comp nixpkgs configuration
-@@ -25,6 +25,7 @@
- 
-   releaseRev = v: "v${v}";
- 
-+  release."0.2.1".sha256 = "sha256-X00q5QFxdcGWeNqOV/PLTOqQyyfqFEinbGUTO7q8bC4=";
-   release."0.2.0".sha256 = "sha256-GDkWH0LUsW165vAUoYC5of9ndr0MbfBtmrPhsJVXi3o=";
-   release."0.1.0".sha256 = "sha256-Yj+k+mBsudi3d6bRVlZLyM4UqQnzAX5tHvxtKoIuNTE=";
- 
+Closed without merging.

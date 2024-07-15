@@ -1,54 +1,53 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "Matteo Pacini" <matteo@codecraft.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nzbhydra2: 7.2.3 -> 7.3.0
-Date: Mon, 15 Jul 2024 22:57:43 +0000
-Message-ID: <327502@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nzbhydra2: 7.2.3 -> 7.3.0
+Date: Mon, 15 Jul 2024 22:57:44 +0000
+Message-ID: <327502.patch.8f0ca4cdf427@nixpkgs.nixlore.dev>
+In-Reply-To: <327502@nixpkgs.nixlore.dev>
+References: <327502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327502/commits/8f0ca4cdf42739df6751fd54f9f4db9795594941
 X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updated the package to version 7.3.0.
-
-Changelog:
-```
-v7.3.0 (2024-07-13)
-Feature Add support for the appropriately named WtfNzb. Only query based searches are supported. See #275 
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/nzbhydra2/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327502
-base-commit: e038288e1dfad8af0b33eddbdee9083d199527b1
+diff --git a/pkgs/servers/nzbhydra2/default.nix b/pkgs/servers/nzbhydra2/default.nix
+index ab51aebed1be..080a147931ed 100644
+--- a/pkgs/servers/nzbhydra2/default.nix
++++ b/pkgs/servers/nzbhydra2/default.nix
+@@ -9,11 +9,11 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "nzbhydra2";
+-  version = "7.2.3";
++  version = "7.3.0";
+ 
+   src = fetchzip {
+     url = "https://github.com/theotherp/${pname}/releases/download/v${version}/${pname}-${version}-generic.zip";
+-    hash = "sha256-gGTEOqqnVSgsKvEjd6b5aG8EM2M8u0FdpIebYNQFP50=";
++    hash = "sha256-ybI6nCw8yY2XceXiMkION7/p7gl58lrAPpUq6EpManU=";
+     stripRoot = false;
+   };
+ 
+@@ -37,12 +37,12 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Usenet meta search";
+     homepage = "https://github.com/theotherp/nzbhydra2";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ matteopacini ];
+-    platforms = with platforms; linux;
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ matteopacini ];
++    platforms = lib.platforms.linux;
+     mainProgram = "nzbhydra2";
+   };
+ }

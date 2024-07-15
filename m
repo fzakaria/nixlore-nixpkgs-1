@@ -1,78 +1,64 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] python3Packages.twitter-common-options: remove
-Date: Mon, 15 Jul 2024 13:39:16 +0000
-Message-ID: <327372.patch.2f2f2ca8933c@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] nixos-alsa: remove `with lib;`, fix undefined references
+Date: Mon, 15 Jul 2024 13:39:17 +0000
+Message-ID: <327372.patch.6717e1b298da@nixpkgs.nixlore.dev>
 In-Reply-To: <327372@nixpkgs.nixlore.dev>
 References: <327372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/2f2f2ca8933c0ad26ab1964326a62c1980b96053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/6717e1b298dad0ec7ea4c25ee6b36b5be93f8027
 X-GitHub-Login: mindstorms6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-twitter-common-options has been removed because it is abandoned and
-unmaintained
-
-https://github.com/twitter-archive/commons
 ---
- .../twitter-common-options/default.nix        | 22 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 --
- 3 files changed, 1 insertion(+), 24 deletions(-)
- delete mode 100644 pkgs/development/python-modules/twitter-common-options/default.nix
+ nixos/modules/services/audio/alsa.nix | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/twitter-common-options/default.nix b/pkgs/development/python-modules/twitter-common-options/default.nix
-deleted file mode 100644
-index 47aa9e70824e..000000000000
---- a/pkgs/development/python-modules/twitter-common-options/default.nix
-+++ /dev/null
-@@ -1,22 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchPypi,
--}:
--
--buildPythonPackage rec {
--  pname = "twitter.common.options";
--  version = "0.3.11";
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "a495bcdffc410039bc4166f1a30c2caa3c92769d7a161a4a39d3651836dd27e1";
--  };
--
--  meta = with lib; {
--    description = "Twitter's optparse wrapper";
--    homepage = "https://twitter.github.io/commons/";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ copumpkin ];
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index b102f5f74367..34fa065b9945 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -568,6 +568,7 @@ mapAliases ({
-   twitter-common-dirutil = throw "twitter-common-dirutil has been removed because it is abandoned and unmaintained"; # added 2024-07-14
-   twitter-common-lang = throw "twitter-common-lang has been removed because it is abandoned and unmaintained"; # added 2024-07-14
-   twitter-common-log = throw "twitter-common-log has been removed because it is abandoned and unmaintained"; # added 2024-07-14
-+  twitter-common-options = throw "twitter-common-options has been removed because it is abandoned and unmaintained"; # added 2024-07-14
-   types-cryptography = throw "types-cryptography has been removed because it is obsolete since cryptography version 3.4.4."; # added 2022-05-30
-   types-paramiko = throw "types-paramiko has been removed because it was unused."; # added 2022-05-30
-   ufoLib2 = ufolib2; # added 2024-01-07
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2756db3917e8..fbc820b34823 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15752,8 +15752,6 @@ self: super: with self; {
+diff --git a/nixos/modules/services/audio/alsa.nix b/nixos/modules/services/audio/alsa.nix
+index 47cf094d8c74..fac0012b666d 100644
+--- a/nixos/modules/services/audio/alsa.nix
++++ b/nixos/modules/services/audio/alsa.nix
+@@ -1,15 +1,13 @@
+ # ALSA sound support.
+ { config, lib, pkgs, ... }:
  
-   twitter = callPackage ../development/python-modules/twitter { };
- 
--  twitter-common-options = callPackage ../development/python-modules/twitter-common-options { };
+-with lib;
 -
-   twitterapi = callPackage ../development/python-modules/twitterapi { };
+ {
+   imports = [
+-    (mkRemovedOptionModule [ "sound" ] "The option was heavily overloaded and can be removed from most configurations.")
++    (lib.mkRemovedOptionModule [ "sound" ] "The option was heavily overloaded and can be removed from most configurations.")
+   ];
  
-   twofish = callPackage ../development/python-modules/twofish { };
+-  options.hardware.alsa.enablePersistence = mkOption {
+-    type = types.bool;
++  options.hardware.alsa.enablePersistence = lib.mkOption {
++    type = lib.types.bool;
+     default = false;
+     description = ''
+       Whether to enable ALSA sound card state saving on shutdown.
+@@ -17,9 +15,9 @@ with lib;
+     '';
+   };
+ 
+-  config = mkIf config.hardware.alsa.enablePersistence {
++  config = lib.mkIf config.hardware.alsa.enablePersistence {
+     # ALSA provides a udev rule for restoring volume settings.
+-    services.udev.packages = [ alsa-utils ];
++    services.udev.packages = [ pkgs.alsa-utils ];
+ 
+     systemd.services.alsa-store = {
+       description = "Store Sound Card State";
+@@ -32,8 +30,8 @@ with lib;
+         Type = "oneshot";
+         RemainAfterExit = true;
+         ExecStartPre = "${pkgs.coreutils}/bin/mkdir -p /var/lib/alsa";
+-        ExecStart = "${alsa-utils}/sbin/alsactl restore --ignore";
+-        ExecStop = "${alsa-utils}/sbin/alsactl store --ignore";
++        ExecStart = "${pkgs.alsa-utils}/sbin/alsactl restore --ignore";
++        ExecStop = "${pkgs.alsa-utils}/sbin/alsactl store --ignore";
+       };
+     };
+   };

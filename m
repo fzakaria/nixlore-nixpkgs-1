@@ -1,49 +1,36 @@
-From: "max-privatevoid" <max-privatevoid@users.noreply.github.com>
+From: "Max" <max@privatevoid.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: add max
-Date: Mon, 15 Jul 2024 22:15:19 +0000
-Message-ID: <327496@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: add max
+Date: Mon, 15 Jul 2024 22:15:20 +0000
+Message-ID: <327496.patch.94a133b22ef3@nixpkgs.nixlore.dev>
+In-Reply-To: <327496@nixpkgs.nixlore.dev>
+References: <327496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327496/commits/94a133b22ef34b73eaf75f7712146fb5837ddd2f
 X-GitHub-Login: max-privatevoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-For @Gerg-L
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327496
-base-commit: 3d1c1c0fceff9c91ec88ca56d58d340bf0c91439
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e906187a9152..ec92f8cba451 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12660,6 +12660,13 @@
+     name = "Matthias Wimmer";
+     keys = [ { fingerprint = "CAEC A12D CE23 37A6 6DFD  17B0 7AC7 631D 70D6 C898"; } ];
+   };
++  max = {
++    email = "max+nixpkgs@privatevoid.net";
++    matrix = "@max:privatevoid.net";
++    github = "max-privatevoid";
++    githubId = 55053574;
++    name = "Max Headroom";
++  };
+   max-amb = {
+     email = "max_a@e.email";
+     github = "max-amb";

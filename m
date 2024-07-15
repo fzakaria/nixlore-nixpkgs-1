@@ -1,44 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mastermindaxe" <Mastermindaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] azure-storage-azcopy: 10.25.0 -> 10.25.1
-Date: Mon, 15 Jul 2024 11:09:31 +0000
-Message-ID: <327334.patch.0084fdcf8fd2@nixpkgs.nixlore.dev>
-In-Reply-To: <327334@nixpkgs.nixlore.dev>
-References: <327334@nixpkgs.nixlore.dev>
+Subject: Re: `enableFakechroot` doesn't work on darwin
+Date: Mon, 15 Jul 2024 11:18:48 +0000
+Message-ID: <327311.c2228262058@nixpkgs.nixlore.dev>
+In-Reply-To: <327311@nixpkgs.nixlore.dev>
+References: <327311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327334/commits/0084fdcf8fd2eb69041ffad1a19c4c34ad33b730
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327311#issuecomment-2228262058
+X-GitHub-Login: Mastermindaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/azcopy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@the-sun-will-rise-tomorrow Works like a charm under darwin:
+```
+error:
+       … while calling the 'derivationStrict' builtin
 
-diff --git a/pkgs/development/tools/azcopy/default.nix b/pkgs/development/tools/azcopy/default.nix
-index cfe38faafc45..773648fe2a4f 100644
---- a/pkgs/development/tools/azcopy/default.nix
-+++ b/pkgs/development/tools/azcopy/default.nix
-@@ -5,18 +5,18 @@
- 
- buildGoModule rec {
-   pname = "azure-storage-azcopy";
--  version = "10.25.0";
-+  version = "10.25.1";
- 
-   src = fetchFromGitHub {
-     owner = "Azure";
-     repo = "azure-storage-azcopy";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-OjNezXjC9SyRV+8CDkKtIm7Mzks+Quuj92M7tR0LZX0=";
-+    hash = "sha256-ELxTe1+wfQ813ah2ZHLojVYSRgQ4kW97gEfjEK0Ipkc=";
-   };
- 
-   subPackages = [ "." ];
- 
--  vendorHash = "sha256-/SNQl80szkOZwtRHVxyAmapCFxDwQBM0Go6p0ILrKRM=";
-+  vendorHash = "sha256-96lyOX7v453A24ZO4xl9jA0pNuNavB0ibEEoS6x9ha0=";
- 
-   doCheck = false;
- 
+         at /builtin/derivation.nix:9:12: (source not available)
+
+       … while evaluating derivation 'enableFacechroot-doesn-t-work-on-darwin-.tar.gz'
+         whose name attribute is located at /nix/store/mm46ykxk6nfggnfbhnry3lhi9zd9cfq3-source/pkgs/stdenv/generic/make-derivation.nix:334:7
+
+       … while evaluating attribute 'buildCommand' of derivation 'enableFacechroot-doesn-t-work-on-darwin-.tar.gz'
+
+         at /nix/store/mm46ykxk6nfggnfbhnry3lhi9zd9cfq3-source/pkgs/build-support/trivial-builders/default.nix:68:16:
+
+           67|         enableParallelBuilding = true;
+           68|         inherit buildCommand name;
+             |                ^
+           69|         passAsFile = [ "buildCommand" ]
+
+       error: cannot use enableFakechroot on Darwin
+```

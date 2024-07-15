@@ -1,13 +1,13 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] etebase-server: use buildPythonApplication, default to withLdap = false
-Date: Mon, 15 Jul 2024 10:52:00 +0000
-Message-ID: <326398.rc1677640377@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jul 2024 11:20:18 +0000
+Message-ID: <326398.rc1677669409@nixpkgs.nixlore.dev>
 In-Reply-To: <326398.rc1677618690@nixpkgs.nixlore.dev>
 References: <326398@nixpkgs.nixlore.dev> <326398.rc1677618690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326398#discussion_r1677640377
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326398#discussion_r1677669409
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 > -, withLdap ? true
 > +, withLdap ? false
 
-This should probably be mentioned in the release notes. And we might as well remove the python module then.
+Ah right, Thank you! I just removed the python package, wrote 2 sentences of release notes, squashed and rebased.

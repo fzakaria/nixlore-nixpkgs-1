@@ -1,15 +1,17 @@
-From: "qlexqndru" <qlexqndru@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to use fingerprint for reader `10a5:9800`
-Date: Mon, 15 Jul 2024 09:54:18 +0000
-Message-ID: <324624.c2228114981@nixpkgs.nixlore.dev>
-In-Reply-To: <324624@nixpkgs.nixlore.dev>
-References: <324624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] `devShellTools`: add environment functions
+Date: Mon, 15 Jul 2024 11:23:24 +0000
+Message-ID: <324789.c2228269608@nixpkgs.nixlore.dev>
+In-Reply-To: <324789@nixpkgs.nixlore.dev>
+References: <324789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324624#issuecomment-2228114981
-X-GitHub-Login: qlexqndru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324789#issuecomment-2228269608
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! I will keep digging then, there is always a solution. So far, the fpcmoh sounds like the only lead
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/2024-07-08-nix-team-meeting-minutes/49099/1

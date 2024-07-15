@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] stats: 2.10.19 -> 2.11.1
-Date: Mon, 15 Jul 2024 16:35:41 +0000
-Message-ID: <327414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stats: 2.10.19 -> 2.11.1
+Date: Mon, 15 Jul 2024 16:35:42 +0000
+Message-ID: <327414.patch.d3004e92e10e@nixpkgs.nixlore.dev>
+In-Reply-To: <327414@nixpkgs.nixlore.dev>
+References: <327414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327414/commits/d3004e92e10eac48e7f0bd422e1ea7aa07bc333e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #327148.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Changelog: https://github.com/exelban/stats/releases/tag/v2.11.1
+Diff: https://github.com/exelban/stats/compare/v2.10.19...v2.11.1
+(cherry picked from commit 7423c47d8609a6ee2c1eb81759b923b45a9cf850)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/327414
-base-commit: be45415f0f321f030f8c76723fd15d4b0f3a02fb
+ pkgs/by-name/st/stats/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/st/stats/package.nix b/pkgs/by-name/st/stats/package.nix
+index d03e07ffc12e..21590c5b9ef8 100644
+--- a/pkgs/by-name/st/stats/package.nix
++++ b/pkgs/by-name/st/stats/package.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "stats";
+-  version = "2.10.19";
++  version = "2.11.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/exelban/stats/releases/download/v${finalAttrs.version}/Stats.dmg";
+-    hash = "sha256-1mmKpcJJdEiX/KZkE/VnL/xMrNzlq1LSAr5z3CdoPMI=";
++    hash = "sha256-/6QFchDpWrJZEKuIsQi6FcGprVOa8J8THJ9Kt3ESrwY=";
+   };
+ 
+   sourceRoot = ".";

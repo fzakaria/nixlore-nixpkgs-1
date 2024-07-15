@@ -1,15 +1,23 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tumpa: remove
-Date: Mon, 15 Jul 2024 09:17:37 +0000
-Message-ID: <327294.merged.1721035057@nixpkgs.nixlore.dev>
-In-Reply-To: <327294@nixpkgs.nixlore.dev>
-References: <327294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] linux_6_10: init at 6.10
+Date: Mon, 15 Jul 2024 09:18:09 +0000
+Message-ID: <327275.rc1677534022@nixpkgs.nixlore.dev>
+In-Reply-To: <327275.rc1677524959@nixpkgs.nixlore.dev>
+References: <327275@nixpkgs.nixlore.dev> <327275.rc1677524959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327294
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327275#discussion_r1677534022
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72631815eb5867b71f6bb66e1c4e35934eb00db8.
+> diff --git a/pkgs/os-specific/linux/kernel/perf/default.nix b/pkgs/os-specific/linux/kernel/perf/default.nix
+> @@ -60,6 +61,15 @@ stdenv.mkDerivation {
+>  
+>    inherit (kernel) src;
+>  
+> +  patches = lib.optionals (lib.versionAtLeast kernel.version "6.10") [
+> +    # Revert patch that breaks build horribly.
+
+They're not in the main tree yet but we can try.

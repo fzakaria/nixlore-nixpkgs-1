@@ -1,15 +1,23 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rspamd: 3.8.4 -> 3.9.0, fmt: init at 11.0.1
-Date: Mon, 15 Jul 2024 13:45:45 +0000
-Message-ID: <326829.merged.1721051145@nixpkgs.nixlore.dev>
-In-Reply-To: <326829@nixpkgs.nixlore.dev>
-References: <326829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyinfra: 2.9.2 -> 3.0
+Date: Mon, 15 Jul 2024 14:09:39 +0000
+Message-ID: <326585.rc1677895185@nixpkgs.nixlore.dev>
+In-Reply-To: <326585.patch.2b6b0c2a8755@nixpkgs.nixlore.dev>
+References: <326585@nixpkgs.nixlore.dev> <326585.patch.2b6b0c2a8755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326829
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326585#discussion_r1677895185
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bf92d39878ea0416ee52e922942b01be1a80711.
+> diff --git a/pkgs/development/python-modules/pyinfra/default.nix b/pkgs/development/python-modules/pyinfra/default.nix
+> @@ -6,43 +6,52 @@
+>    configparser,
+>    distro,
+>    fetchFromGitHub,
+> +  fetchpatch,
+
+```suggestion
+```

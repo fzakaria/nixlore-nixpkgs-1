@@ -1,47 +1,139 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pivxd: remove
-Date: Mon, 15 Jul 2024 07:35:29 +0000
-Message-ID: <327292@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pivxd: remove
+Date: Mon, 15 Jul 2024 07:35:30 +0000
+Message-ID: <327292.patch.1369570e0623@nixpkgs.nixlore.dev>
+In-Reply-To: <327292@nixpkgs.nixlore.dev>
+References: <327292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327292/commits/1369570e0623401fae166c48e7c32341e842e6f0
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../applications/blockchains/pivx/default.nix | 79 -------------------
+ pkgs/top-level/aliases.nix                    |  2 +
+ pkgs/top-level/all-packages.nix               |  9 ---
+ 3 files changed, 2 insertions(+), 88 deletions(-)
+ delete mode 100644 pkgs/applications/blockchains/pivx/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327292
-base-commit: b16c18742b3d3d9a7d7040054836cc99916b2c26
+diff --git a/pkgs/applications/blockchains/pivx/default.nix b/pkgs/applications/blockchains/pivx/default.nix
+deleted file mode 100644
+index 9e6894d760d4..000000000000
+--- a/pkgs/applications/blockchains/pivx/default.nix
++++ /dev/null
+@@ -1,79 +0,0 @@
+-{ fetchFromGitHub
+-, lib
+-, stdenv
+-, pkg-config
+-, autoreconfHook
+-, wrapQtAppsHook
+-, openssl
+-, db48
+-, boost
+-, zlib
+-, miniupnpc
+-, gmp
+-, qrencode
+-, glib
+-, protobuf
+-, yasm
+-, libevent
+-, util-linux
+-, qtbase
+-, qttools
+-, enableUpnp ? false
+-, disableWallet ? false
+-, disableDaemon ? false
+-, withGui ? false
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "pivx";
+-  version = "4.1.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "PIVX-Project";
+-    repo = "PIVX";
+-    rev = "v${version}";
+-    sha256 = "03ndk46h6093v8s18d5iffz48zhlshq7jrk6vgpjfs6z2iqgd2sy";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config autoreconfHook ]
+-    ++ lib.optionals withGui [ wrapQtAppsHook ];
+-
+-  buildInputs = [ glib gmp openssl db48 yasm boost zlib libevent miniupnpc protobuf util-linux ]
+-    ++ lib.optionals withGui [ qtbase qttools qrencode ];
+-
+-  configureFlags = [ "--with-boost-libdir=${boost.out}/lib" ]
+-    ++ lib.optional enableUpnp "--enable-upnp-default"
+-    ++ lib.optional disableWallet "--disable-wallet"
+-    ++ lib.optional disableDaemon "--disable-daemon"
+-    ++ lib.optionals withGui [
+-    "--with-gui=yes"
+-    "--with-qt-bindir=${lib.getDev qtbase}/bin:${lib.getDev qttools}/bin"
+-  ];
+-
+-  enableParallelBuilding = true;
+-  doCheck = true;
+-  postBuild = ''
+-    mkdir -p $out/share/applications $out/share/icons
+-    cp contrib/debian/pivx-qt.desktop $out/share/applications/
+-    cp share/pixmaps/*128.png $out/share/icons/
+-  '';
+-
+-  doInstallCheck = true;
+-  installCheckPhase = ''
+-    $out/bin/test_pivx
+-  '';
+-
+-  meta = with lib; {
+-    broken = true;
+-    description = "Open source crypto-currency focused on fast private transactions";
+-    longDescription = ''
+-      PIVX is an MIT licensed, open source, blockchain-based cryptocurrency with
+-      ultra fast transactions, low fees, high network decentralization, and
+-      Zero Knowledge cryptography proofs for industry-leading transaction anonymity.
+-    '';
+-    license = licenses.mit;
+-    homepage = "https://pivx.org";
+-    maintainers = with maintainers; [ ];
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index c531a2a06b4c..baf9bff769f2 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1114,6 +1114,8 @@ mapAliases ({
+   pinentry_gtk2 = throw "'pinentry_gtk2' has been renamed to/replaced by 'pinentry-gtk2'"; # Converted to throw 2023-09-10
+   pinentry_qt = throw "'pinentry_qt' has been renamed to/replaced by 'pinentry-qt'"; # Converted to throw 2023-09-10
+   pinentry_qt5 = pinentry-qt; # Added 2020-02-11
++  pivx = throw "pivx has been removed as it was marked as broken"; # Added 2024-07-15
++  pivxd = throw "pivxd has been removed as it was marked as broken"; # Added 2024-07-15
+ 
+   PlistCpp = plistcpp; # Added 2024-01-05
+   pocket-updater-utility = pupdate; # Added 2024-01-25
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 384d75d0214a..b9bf07daef13 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35685,15 +35685,6 @@ with pkgs;
+ 
+   nbxplorer = callPackage ../applications/blockchains/nbxplorer { };
+ 
+-  pivx = libsForQt5.callPackage ../applications/blockchains/pivx { withGui = true; };
+-  pivxd = callPackage ../applications/blockchains/pivx {
+-    withGui = false;
+-    qtbase = null;
+-    qttools = null;
+-    wrapQtAppsHook = null;
+-    autoreconfHook = buildPackages.autoreconfHook269;
+-  };
+-
+   ethabi = callPackage ../applications/blockchains/ethabi { };
+ 
+   pycoin = with python3Packages; toPythonApplication pycoin;

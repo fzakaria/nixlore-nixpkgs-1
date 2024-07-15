@@ -1,15 +1,23 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pylink-square: 1.2.0 -> 1.2.1
-Date: Mon, 15 Jul 2024 04:59:47 +0000
-Message-ID: <326627.merged.1721019587@nixpkgs.nixlore.dev>
-In-Reply-To: <326627@nixpkgs.nixlore.dev>
-References: <326627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pkgsCross.mingwW64.libimobiledevice: fix build
+Date: Mon, 15 Jul 2024 05:10:49 +0000
+Message-ID: <326880.rc1677317306@nixpkgs.nixlore.dev>
+In-Reply-To: <326880.rc1676905362@nixpkgs.nixlore.dev>
+References: <326880@nixpkgs.nixlore.dev> <326880.rc1676905362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326627
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326880#discussion_r1677317306
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f193f9477c985215795687b43a2788ee85ff86b6.
+> diff --git a/pkgs/development/libraries/libgcrypt/default.nix b/pkgs/development/libraries/libgcrypt/default.nix
+> @@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
+>    # aarch64
+>    configurePlatforms = [ "host" "build" ];
+>  
+> -  postConfigure = ''
+> +  postConfigure = lib.optionalString (!stdenv.hostPlatform.isMinGW) ''
+
+You won't have to :p Just ran a little test in another devshell, `$LD -z noexecstack` failed with "unrecognized option '-z'"

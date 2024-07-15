@@ -1,27 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegram-macos: init at 10.15.2-265540
-Date: Mon, 15 Jul 2024 07:00:27 +0000
-Message-ID: <326770.rc1677385853@nixpkgs.nixlore.dev>
-In-Reply-To: <326770.rc1676800360@nixpkgs.nixlore.dev>
-References: <326770@nixpkgs.nixlore.dev> <326770.rc1676800360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-pass: 1.19.2 -> 1.20.1
+Date: Mon, 15 Jul 2024 07:02:29 +0000
+Message-ID: <327054.merged.1721026949@nixpkgs.nixlore.dev>
+In-Reply-To: <327054@nixpkgs.nixlore.dev>
+References: <327054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326770#discussion_r1677385853
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327054
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/telegram-macos/package.nix b/pkgs/by-name/te/telegram-macos/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    hash = "sha256-ne087xxFihsv+3UMFFk3zGzaweRG9o8mVwXkMIwH/9Y=";
-> +  };
-> +
-> +  sourceRoot = ".";
-> +
-> +  nativeBuildInputs = [ unzip ];
-> +
-> +  installPhase = ''
-
-Is there a naming conflict with other projects named `telegram-swift` that do work on Linux? Otherwise I'd say just go with the upstream name, the `meta` attribute should indicate Linux incompatibility.
+Merged into master as 6ad9edd932998f47ad46cb620e75ecae9de70a56.

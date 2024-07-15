@@ -1,23 +1,30 @@
 From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bitwarden-desktop: 2024.6.4 -> 2024.7.0
-Date: Mon, 15 Jul 2024 23:55:09 +0000
-Message-ID: <327501.rc1678514651@nixpkgs.nixlore.dev>
-In-Reply-To: <327501.rc1678497118@nixpkgs.nixlore.dev>
-References: <327501@nixpkgs.nixlore.dev> <327501.rc1678497118@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jul 2024 23:55:57 +0000
+Message-ID: <327501.c2229648267@nixpkgs.nixlore.dev>
+In-Reply-To: <327501@nixpkgs.nixlore.dev>
+References: <327501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327501#discussion_r1678514651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327501#issuecomment-2229648267
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bitwarden-desktop/package.nix b/pkgs/by-name/bi/bitwarden-desktop/package.nix
-> @@ -90,7 +90,7 @@ in buildNpmPackage rec {
->      moreutils
->      napi-rs-cli
->      pkg-config
-> -    python3
-> +    python311
-
-It builds, yes, but I’m now seeing a problem I didn’t when testing earlier, see other comment.
+Now I’m seeing crash on launch with logs:
+```
+App threw an error during load
+Error: /nix/store/mbs369drmrqv0nwrjlb0fkllilq1ddmc-bitwarden-desktop-2024.7.0/opt/Bitwarden/resources/app.asar.unpacked/node_modules/argon2/build/Release/argon2.node: undefined symbol: argon2_ctx
+    at process.func [as dlopen] (node:electron/js2c/node_init:2:2214)
+    at Module._extensions..node (node:internal/modules/cjs/loader:1470:18)
+    at Object.func [as .node] (node:electron/js2c/node_init:2:2441)
+    at Module.load (node:internal/modules/cjs/loader:1215:32)
+    at Module._load (node:internal/modules/cjs/loader:1031:12)
+    at c._load (node:electron/js2c/node_init:2:13801)
+    at Module.require (node:internal/modules/cjs/loader:1240:19)
+    at require (node:internal/modules/helpers:179:18)
+    at load (/nix/store/mbs369drmrqv0nwrjlb0fkllilq1ddmc-bitwarden-desktop-2024.7.0/opt/Bitwarden/resources/app.asar/node_modules/node-gyp-build/node-gyp-build.js:22:10)
+    at Object.<anonymous> (/nix/store/mbs369drmrqv0nwrjlb0fkllilq1ddmc-bitwarden-desktop-2024.7.0/opt/Bitwarden/resources/app.asar/node_modules/argon2/argon2.cjs:7:32)
+```
+whereas I wasn’t when I tested earlier—not sure what changed. Marking as draft in the interim.

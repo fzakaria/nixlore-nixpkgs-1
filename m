@@ -1,37 +1,90 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] warp-terminal: 0.2024.06.25.08.02.stable_01 -> 0.2024.07.09.08.01.stable_00
-Date: Mon, 15 Jul 2024 13:39:30 +0000
-Message-ID: <327372.patch.a788461ff43b@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] linux_6_10: init at 6.10
+Date: Mon, 15 Jul 2024 13:39:31 +0000
+Message-ID: <327372.patch.84c8fe856684@nixpkgs.nixlore.dev>
 In-Reply-To: <327372@nixpkgs.nixlore.dev>
 References: <327372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/a788461ff43ba1775856bd9a44d0935729de0bd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/84c8fe856684f6f67ab13088b2e532e20edf7773
 X-GitHub-Login: mindstorms6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wa/warp-terminal/versions.json | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/kernel/kernels-org.json |  4 ++++
+ pkgs/top-level/aliases.nix                     |  2 ++
+ pkgs/top-level/linux-kernels.nix               | 11 ++++++++++-
+ 3 files changed, 16 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/wa/warp-terminal/versions.json b/pkgs/by-name/wa/warp-terminal/versions.json
-index 18904753ae59..f8e8d51256b8 100644
---- a/pkgs/by-name/wa/warp-terminal/versions.json
-+++ b/pkgs/by-name/wa/warp-terminal/versions.json
-@@ -1,10 +1,10 @@
- {
-   "darwin": {
--    "hash": "sha256-vogQAVbtiw2/U3oJrTj8SUexkEsEfYvmGq50nzy5aYo=",
--    "version": "0.2024.06.25.08.02.stable_01"
-+    "hash": "sha256-ku1zQLrRDCvw8RJueWQb8rFJneW943mcPUJ5QB4SXzg=",
-+    "version": "0.2024.07.09.08.01.stable_00"
-   },
-   "linux": {
--    "hash": "sha256-Fc48bZzFBw9p636Mr8R+W/d1B3kIcOAu/Gd17nbzNfI=",
--    "version": "0.2024.06.25.08.02.stable_01"
-+    "hash": "sha256-EZrANAhkXukquQuCmfA/bIhQnJExE003WZuKU/axr98=",
-+    "version": "0.2024.07.09.08.01.stable_00"
-   }
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index c64356df9c08..849cbef19396 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -34,5 +34,9 @@
+     "6.9": {
+         "version": "6.9.9",
+         "hash": "sha256:1f8y88rif3z5lp1bq00g66fd0xs1227qlqkxd2zs6fdjgr45pq1b"
++    },
++    "6.10": {
++        "version": "6.10",
++        "hash": "sha256:09p2z3z8c3aq6ipqdc58x6s52sy0cmyg6mj4f0g5yk755r19hikp"
+     }
  }
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 8ab369ee5b3c..bdf1ad1f6c12 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -769,6 +769,7 @@ mapAliases ({
+   linuxPackages_6_7 = linuxKernel.packages.linux_6_7;
+   linuxPackages_6_8 = linuxKernel.packages.linux_6_8;
+   linuxPackages_6_9 = linuxKernel.packages.linux_6_9;
++  linuxPackages_6_10 = linuxKernel.packages.linux_6_10;
+   linuxPackages_rpi0 = linuxKernel.packages.linux_rpi1;
+   linuxPackages_rpi02w = linuxKernel.packages.linux_rpi3;
+   linuxPackages_rpi1 = linuxKernel.packages.linux_rpi1;
+@@ -797,6 +798,7 @@ mapAliases ({
+   linux_6_7 = linuxKernel.kernels.linux_6_7;
+   linux_6_8 = linuxKernel.kernels.linux_6_8;
+   linux_6_9 = linuxKernel.kernels.linux_6_9;
++  linux_6_10 = linuxKernel.kernels.linux_6_10;
+   linux_rpi0 = linuxKernel.kernels.linux_rpi1;
+   linux_rpi02w = linuxKernel.kernels.linux_rpi3;
+   linux_rpi1 = linuxKernel.kernels.linux_rpi1;
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index bc80ec658846..b28b9884b587 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -208,6 +208,14 @@ in {
+       ];
+     };
+ 
++    linux_6_10 = callPackage ../os-specific/linux/kernel/mainline.nix {
++      branch = "6.10";
++      kernelPatches = [
++        kernelPatches.bridge_stp_helper
++        kernelPatches.request_key_helper
++      ];
++    };
++
+     linux_testing = let
+       testing = callPackage ../os-specific/linux/kernel/mainline.nix {
+         # A special branch that tracks the kernel under the release process
+@@ -620,6 +628,7 @@ in {
+     linux_6_6 = recurseIntoAttrs (packagesFor kernels.linux_6_6);
+     linux_6_8 = recurseIntoAttrs (packagesFor kernels.linux_6_8);
+     linux_6_9 = recurseIntoAttrs (packagesFor kernels.linux_6_9);
++    linux_6_10 = recurseIntoAttrs (packagesFor kernels.linux_6_10);
+     __attrsFailEvaluation = true;
+   } // lib.optionalAttrs config.allowAliases {
+     linux_4_9 = throw "linux 4.9 was removed because it will reach its end of life within 22.11"; # Added 2022-11-08
+@@ -689,7 +698,7 @@ in {
+   packageAliases = {
+     linux_default = packages.linux_6_6;
+     # Update this when adding the newest kernel major version!
+-    linux_latest = packages.linux_6_9;
++    linux_latest = packages.linux_6_10;
+     linux_mptcp = throw "'linux_mptcp' has been moved to https://github.com/teto/mptcp-flake";
+     linux_rt_default = packages.linux_rt_5_15;
+     linux_rt_latest = packages.linux_rt_6_6;

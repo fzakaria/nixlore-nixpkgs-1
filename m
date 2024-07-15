@@ -1,12 +1,12 @@
 From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] i3pystatus: fix tests
-Date: Mon, 15 Jul 2024 17:30:47 +0000
-Message-ID: <327430.patch.4613bc2e2af2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] i3pystatus: nixfmt-rfc-style
+Date: Mon, 15 Jul 2024 17:30:48 +0000
+Message-ID: <327430.patch.fce975cf98ab@nixpkgs.nixlore.dev>
 In-Reply-To: <327430@nixpkgs.nixlore.dev>
 References: <327430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327430/commits/4613bc2e2af2aef58ea82f40950527367f036d82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327430/commits/fce975cf98ab0e4199f0d7afd704889a3b7d21d8
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,61 +14,92 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
- pkgs/by-name/i3/i3pystatus/package.nix | 23 +++++++++++++++++++----
- 1 file changed, 19 insertions(+), 4 deletions(-)
+ pkgs/by-name/i3/i3pystatus/package.nix | 54 +++++++++++++++++---------
+ 1 file changed, 35 insertions(+), 19 deletions(-)
 
 diff --git a/pkgs/by-name/i3/i3pystatus/package.nix b/pkgs/by-name/i3/i3pystatus/package.nix
-index e22911769d7d..b3a9e75b6fcb 100644
+index b3a9e75b6fcb..b2655e34beea 100644
 --- a/pkgs/by-name/i3/i3pystatus/package.nix
 +++ b/pkgs/by-name/i3/i3pystatus/package.nix
-@@ -5,6 +5,7 @@
- , gobject-introspection
- , python3Packages
- , unstableGitUpdater
-+, fetchpatch
- , extraLibs ? [] }:
+@@ -1,12 +1,14 @@
+-{ lib
+-, fetchFromGitHub
+-, libpulseaudio
+-, libnotify
+-, gobject-introspection
+-, python3Packages
+-, unstableGitUpdater
+-, fetchpatch
+-, extraLibs ? [] }:
++{
++  lib,
++  fetchFromGitHub,
++  libpulseaudio,
++  libnotify,
++  gobject-introspection,
++  python3Packages,
++  unstableGitUpdater,
++  fetchpatch,
++  extraLibs ? [ ],
++}:
  
  python3Packages.buildPythonApplication rec {
-@@ -20,11 +21,27 @@ python3Packages.buildPythonApplication rec {
-     sha256 = "3AGREY+elHQk8kaoFp8AHEzk2jNC/ICGYPh2hXo2G/w=";
-   };
- 
-+  patches = [
-+    # absolutifies the path to the test data in buds test so it can be run from anywhere
-+    (fetchpatch {
-+      url = "https://patch-diff.githubusercontent.com/raw/enkore/i3pystatus/pull/869.patch";
-+      hash = "sha256-irrD+yQui9GV+tnsDD3Gr9zJNJxWtvMIw+Hm0cUt7og=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     gobject-introspection
-+    python3Packages.pytestCheckHook
-+  ];
-+
-+  buildInputs = [
-+    libpulseaudio
-+    libnotify
+   # i3pystatus moved to rolling release:
+@@ -39,18 +41,29 @@ python3Packages.buildPythonApplication rec {
+     libnotify
    ];
  
--  buildInputs = [ libpulseaudio libnotify ];
-+  checkInputs = [
-+    python3Packages.requests
-+  ];
+-  checkInputs = [
+-    python3Packages.requests
+-  ];
++  checkInputs = [ python3Packages.requests ];
  
-   propagatedBuildInputs = with python3Packages; [
-     keyring colour netifaces psutil basiciw pygobject3
-@@ -46,12 +63,10 @@ python3Packages.buildPythonApplication rec {
+-  propagatedBuildInputs = with python3Packages; [
+-    keyring colour netifaces psutil basiciw pygobject3
+-  ] ++ extraLibs;
++  propagatedBuildInputs =
++    with python3Packages;
++    [
++      keyring
++      colour
++      netifaces
++      psutil
++      basiciw
++      pygobject3
++    ]
++    ++ extraLibs;
+ 
+   makeWrapperArgs = [
+     # LC_TIME != C results in locale.Error: unsupported locale setting
+-    "--set" "LC_TIME" "C"
+-    "--suffix" "LD_LIBRARY_PATH" ":" "${lib.makeLibraryPath [ libpulseaudio ]}"
++    "--set"
++    "LC_TIME"
++    "C"
++    "--suffix"
++    "LD_LIBRARY_PATH"
++    ":"
++    "${lib.makeLibraryPath [ libpulseaudio ]}"
+   ];
+ 
+   postPatch = ''
+@@ -63,7 +76,7 @@ python3Packages.buildPythonApplication rec {
        ''${makeWrapperArgs[@]}
    '';
  
--  # no tests in tarball
--  doCheck = false;
--
-   passthru.updateScript = unstableGitUpdater {};
+-  passthru.updateScript = unstableGitUpdater {};
++  passthru.updateScript = unstableGitUpdater { };
  
    meta = with lib; {
-+    mainProgram = "i3pystatus";
-     homepage = "https://github.com/enkore/i3pystatus";
-     description = "Complete replacement for i3status";
-     longDescription = ''
+     mainProgram = "i3pystatus";
+@@ -75,6 +88,9 @@ python3Packages.buildPythonApplication rec {
+     '';
+     license = licenses.mit;
+     platforms = platforms.linux;
+-    maintainers = [ maintainers.igsha maintainers.lucasew ];
++    maintainers = [
++      maintainers.igsha
++      maintainers.lucasew
++    ];
+   };
+ }

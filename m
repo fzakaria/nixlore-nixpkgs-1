@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: onionshare
-Date: Mon, 15 Jul 2024 14:33:29 +0000
-Message-ID: <325498.closed.1721054009@nixpkgs.nixlore.dev>
-In-Reply-To: <325498@nixpkgs.nixlore.dev>
-References: <325498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] petsc: 3.21.0 -> 3.21.3
+Date: Mon, 15 Jul 2024 14:46:54 +0000
+Message-ID: <325138.c2228683088@nixpkgs.nixlore.dev>
+In-Reply-To: <325138@nixpkgs.nixlore.dev>
+References: <325138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325498
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325138#issuecomment-2228683088
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 325138` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- precice
+- python311Packages.pyprecice
+- python311Packages.pyprecice.dist
+- python312Packages.pyprecice
+- python312Packages.pyprecice.dist

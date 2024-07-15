@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "meir" <meir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdt: init at 0.8.1
-Date: Mon, 15 Jul 2024 08:09:23 +0000
-Message-ID: <315942.merged.1721030963@nixpkgs.nixlore.dev>
-In-Reply-To: <315942@nixpkgs.nixlore.dev>
-References: <315942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goread: init at 1.6.5
+Date: Mon, 15 Jul 2024 08:43:45 +0000
+Message-ID: <315903.closed.1721033025@nixpkgs.nixlore.dev>
+In-Reply-To: <315903@nixpkgs.nixlore.dev>
+References: <315903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315942
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315903
+X-GitHub-Login: meir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b14c54413ea75d606620df05da20f7714944f3b2.
+Closed without merging.

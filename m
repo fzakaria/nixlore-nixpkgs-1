@@ -1,15 +1,17 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: spiped module: error in default configuration
-Date: Sun, 14 Jul 2024 12:04:54 +0000
-Message-ID: <306789.closed.1720958694@nixpkgs.nixlore.dev>
-In-Reply-To: <306789@nixpkgs.nixlore.dev>
-References: <306789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron-mail: 5.1.8 -> 5.2.2
+Date: Mon, 15 Jul 2024 18:21:23 +0000
+Message-ID: <306893.c2229116377@nixpkgs.nixlore.dev>
+In-Reply-To: <306893@nixpkgs.nixlore.dev>
+References: <306893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306789
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306893#issuecomment-2229116377
+X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> This has merge conflicts and should be rebased against master.
+
+Fixed! Thanks.

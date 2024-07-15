@@ -1,81 +1,81 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python3Packages.twitter-common-confluence: remove
-Date: Mon, 15 Jul 2024 13:39:12 +0000
-Message-ID: <327372.patch.005a9af48e6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python3Packages.twitter-common-dirutil: remove
+Date: Mon, 15 Jul 2024 13:39:13 +0000
+Message-ID: <327372.patch.f4f8f546b76e@nixpkgs.nixlore.dev>
 In-Reply-To: <327372@nixpkgs.nixlore.dev>
 References: <327372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/005a9af48e6b735beb2943c2a9075f3fbf6fe84b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/f4f8f546b76e6defa896a4de976cbd63390b17de
 X-GitHub-Login: mindstorms6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-twitter-common-confluence has been removed because it is abandoned and
+twitter-common-dirutil has been removed because it is abandoned and
 unmaintained
 
 https://github.com/twitter-archive/commons
 ---
- .../twitter-common-confluence/default.nix     | 25 -------------------
+ .../twitter-common-dirutil/default.nix        | 25 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 --
  3 files changed, 1 insertion(+), 27 deletions(-)
- delete mode 100644 pkgs/development/python-modules/twitter-common-confluence/default.nix
+ delete mode 100644 pkgs/development/python-modules/twitter-common-dirutil/default.nix
 
-diff --git a/pkgs/development/python-modules/twitter-common-confluence/default.nix b/pkgs/development/python-modules/twitter-common-confluence/default.nix
+diff --git a/pkgs/development/python-modules/twitter-common-dirutil/default.nix b/pkgs/development/python-modules/twitter-common-dirutil/default.nix
 deleted file mode 100644
-index f7b900f2ca11..000000000000
---- a/pkgs/development/python-modules/twitter-common-confluence/default.nix
+index 10043c7ead8f..000000000000
+--- a/pkgs/development/python-modules/twitter-common-dirutil/default.nix
 +++ /dev/null
 @@ -1,25 +0,0 @@
 -{
 -  lib,
 -  buildPythonPackage,
 -  fetchPypi,
--  twitter-common-log,
+-  twitter-common-lang,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "twitter.common.confluence";
+-  pname = "twitter.common.dirutil";
 -  version = "0.3.11";
 -
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "323dde2c519f85020569d7a343432f3aac16bce6ebe5e34774dbde557296697c";
+-    sha256 = "49aeecad2434ac23c16abbfc1fccffd3790c056a9eb01468ec26c83e65a10119";
 -  };
 -
--  propagatedBuildInputs = [ twitter-common-log ];
+-  propagatedBuildInputs = [ twitter-common-lang ];
 -
 -  meta = with lib; {
--    description = "Twitter's API to the confluence wiki";
+-    description = "Utilities for manipulating and finding files and directories";
 -    homepage = "https://twitter.github.io/commons/";
 -    license = licenses.asl20;
 -    maintainers = with maintainers; [ copumpkin ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 185110624bdd..44acb379dcc0 100644
+index 44acb379dcc0..b3732a3d0ea7 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -564,6 +564,7 @@ mapAliases ({
-   tvdb_api = tvdb-api; # added 2023-10-20
+@@ -565,6 +565,7 @@ mapAliases ({
    tvnamer = throw "tvnamer was moved to pkgs.tvnamer"; # added 2021-07-05
    twitter-common-collections = throw "twitter-common-collections has been removed because it is abandoned and unmaintained"; # added 2024-07-14
-+  twitter-common-confluence = throw "twitter-common-confluence has been removed because it is abandoned and unmaintained"; # added 2024-07-14
+   twitter-common-confluence = throw "twitter-common-confluence has been removed because it is abandoned and unmaintained"; # added 2024-07-14
++  twitter-common-dirutil = throw "twitter-common-dirutil has been removed because it is abandoned and unmaintained"; # added 2024-07-14
    types-cryptography = throw "types-cryptography has been removed because it is obsolete since cryptography version 3.4.4."; # added 2022-05-30
    types-paramiko = throw "types-paramiko has been removed because it was unused."; # added 2022-05-30
    ufoLib2 = ufolib2; # added 2024-01-07
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4151e3c6c05c..7a6a1c0b4b50 100644
+index 7a6a1c0b4b50..45b31cbeaea7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -15752,8 +15752,6 @@ self: super: with self; {
  
    twitter = callPackage ../development/python-modules/twitter { };
  
--  twitter-common-confluence = callPackage ../development/python-modules/twitter-common-confluence { };
+-  twitter-common-dirutil = callPackage ../development/python-modules/twitter-common-dirutil { };
 -
-   twitter-common-dirutil = callPackage ../development/python-modules/twitter-common-dirutil { };
- 
    twitter-common-lang = callPackage ../development/python-modules/twitter-common-lang { };
+ 
+   twitter-common-log = callPackage ../development/python-modules/twitter-common-log { };

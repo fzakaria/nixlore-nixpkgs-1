@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql_jdbc: 8.4.0 -> 9.0.0
-Date: Mon, 15 Jul 2024 14:37:44 +0000
-Message-ID: <324517.merged.1721054264@nixpkgs.nixlore.dev>
-In-Reply-To: <324517@nixpkgs.nixlore.dev>
-References: <324517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 86Box: Add optional wayland support
+Date: Mon, 15 Jul 2024 14:57:06 +0000
+Message-ID: <324217.r2177954201@nixpkgs.nixlore.dev>
+In-Reply-To: <324217@nixpkgs.nixlore.dev>
+References: <324217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324517
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324217#pullrequestreview-2177954201
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f81dd33023c6304c7fb82e4c835e4e1e31d3da0b.
+Approved.
+
+Please reword commit to `_86box: Add optional wayland support`
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

@@ -1,19 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpftrace: 0.20.4 -> 0.21.2
-Date: Mon, 15 Jul 2024 15:03:32 +0000
-Message-ID: <327053.r2177970686@nixpkgs.nixlore.dev>
-In-Reply-To: <327053@nixpkgs.nixlore.dev>
-References: <327053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.free-proxy: correct src and dependencies
+Date: Mon, 15 Jul 2024 15:07:27 +0000
+Message-ID: <327014.rc1677986152@nixpkgs.nixlore.dev>
+In-Reply-To: <327014.rc1677975531@nixpkgs.nixlore.dev>
+References: <327014@nixpkgs.nixlore.dev> <327014.rc1677975531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327053#pullrequestreview-2177970686
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327014#discussion_r1677986152
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/free-proxy/default.nix b/pkgs/development/python-modules/free-proxy/default.nix
+> @@ -12,16 +13,16 @@ buildPythonPackage rec {
+> [...]
+>  
+> -  src = fetchFromGitHub {
+> -    owner = "jundymerk";
+> -    repo = "free-proxy";
+> -    rev = "refs/tags/v${version}";
+> -    hash = "sha256-1hTOMbsL1089/yPZbAIs5OgjtEzCBlFv2hGi+u4hV/k=";
+> +  src = fetchurl {
+> +    # using fetchurl to avoid failed to find mirror error using fetchFromGitHub.
 
-LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+That sounds like something wrong with their network, really. It builds on hydra. https://hydra.nixos.org/build/266126852

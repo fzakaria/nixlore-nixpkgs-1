@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] aflplusplus: 4.10c -> 4.20c
-Date: Mon, 15 Jul 2024 19:05:54 +0000
-Message-ID: <305773.rc1678274141@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jul 2024 19:06:29 +0000
+Message-ID: <305773.rc1678274797@nixpkgs.nixlore.dev>
 In-Reply-To: <305773.rc1677203569@nixpkgs.nixlore.dev>
 References: <305773@nixpkgs.nixlore.dev> <305773.rc1677203569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305773#discussion_r1678274141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305773#discussion_r1678274797
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -    sha256 = "sha256-HLlOHqT2vrHjHyu4n83IzVzKv9ErinephLLev1E10nM=";
 > +    rev = "40033af00c4c5de172ed4fe60c21b9edbd2c189d";
 
-I think this is this: https://github.com/AFLplusplus/AFLplusplus/commits/stable/qemu_mode/QEMUAFL_VERSION
+This commit https://github.com/AFLplusplus/AFLplusplus/commit/07bc202e0ad940e0cc7c8770f69ceb32ed851384 sets it to `40033af00c`

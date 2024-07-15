@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.kserve: fix build relax psutil
-Date: Mon, 15 Jul 2024 11:46:33 +0000
-Message-ID: <325423.r2177494334@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jul 2024 11:49:14 +0000
+Message-ID: <325423.c2228313972@nixpkgs.nixlore.dev>
 In-Reply-To: <325423@nixpkgs.nixlore.dev>
 References: <325423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325423#pullrequestreview-2177494334
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325423#issuecomment-2228313972
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+@GaetanLepage thank you for clarification

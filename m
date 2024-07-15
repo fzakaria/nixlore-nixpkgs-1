@@ -1,64 +1,139 @@
-From: "K900" <me@0upti.me>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] nixos-alsa: remove `with lib;`, fix undefined references
-Date: Mon, 15 Jul 2024 15:39:21 +0000
-Message-ID: <327402.patch.c3391ff0010e@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] pivxd: remove
+Date: Mon, 15 Jul 2024 15:39:22 +0000
+Message-ID: <327402.patch.1369570e0623@nixpkgs.nixlore.dev>
 In-Reply-To: <327402@nixpkgs.nixlore.dev>
 References: <327402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327402/commits/c3391ff0010eff82470a3ad2ca34068ff4526b88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327402/commits/1369570e0623401fae166c48e7c32341e842e6f0
 X-GitHub-Login: Montmorency
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/audio/alsa.nix | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+ .../applications/blockchains/pivx/default.nix | 79 -------------------
+ pkgs/top-level/aliases.nix                    |  2 +
+ pkgs/top-level/all-packages.nix               |  9 ---
+ 3 files changed, 2 insertions(+), 88 deletions(-)
+ delete mode 100644 pkgs/applications/blockchains/pivx/default.nix
 
-diff --git a/nixos/modules/services/audio/alsa.nix b/nixos/modules/services/audio/alsa.nix
-index 47cf094d8c74..fac0012b666d 100644
---- a/nixos/modules/services/audio/alsa.nix
-+++ b/nixos/modules/services/audio/alsa.nix
-@@ -1,15 +1,13 @@
- # ALSA sound support.
- { config, lib, pkgs, ... }:
- 
--with lib;
+diff --git a/pkgs/applications/blockchains/pivx/default.nix b/pkgs/applications/blockchains/pivx/default.nix
+deleted file mode 100644
+index 9e6894d760d4..000000000000
+--- a/pkgs/applications/blockchains/pivx/default.nix
++++ /dev/null
+@@ -1,79 +0,0 @@
+-{ fetchFromGitHub
+-, lib
+-, stdenv
+-, pkg-config
+-, autoreconfHook
+-, wrapQtAppsHook
+-, openssl
+-, db48
+-, boost
+-, zlib
+-, miniupnpc
+-, gmp
+-, qrencode
+-, glib
+-, protobuf
+-, yasm
+-, libevent
+-, util-linux
+-, qtbase
+-, qttools
+-, enableUpnp ? false
+-, disableWallet ? false
+-, disableDaemon ? false
+-, withGui ? false
+-}:
 -
- {
-   imports = [
--    (mkRemovedOptionModule [ "sound" ] "The option was heavily overloaded and can be removed from most configurations.")
-+    (lib.mkRemovedOptionModule [ "sound" ] "The option was heavily overloaded and can be removed from most configurations.")
-   ];
+-stdenv.mkDerivation rec {
+-  pname = "pivx";
+-  version = "4.1.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "PIVX-Project";
+-    repo = "PIVX";
+-    rev = "v${version}";
+-    sha256 = "03ndk46h6093v8s18d5iffz48zhlshq7jrk6vgpjfs6z2iqgd2sy";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config autoreconfHook ]
+-    ++ lib.optionals withGui [ wrapQtAppsHook ];
+-
+-  buildInputs = [ glib gmp openssl db48 yasm boost zlib libevent miniupnpc protobuf util-linux ]
+-    ++ lib.optionals withGui [ qtbase qttools qrencode ];
+-
+-  configureFlags = [ "--with-boost-libdir=${boost.out}/lib" ]
+-    ++ lib.optional enableUpnp "--enable-upnp-default"
+-    ++ lib.optional disableWallet "--disable-wallet"
+-    ++ lib.optional disableDaemon "--disable-daemon"
+-    ++ lib.optionals withGui [
+-    "--with-gui=yes"
+-    "--with-qt-bindir=${lib.getDev qtbase}/bin:${lib.getDev qttools}/bin"
+-  ];
+-
+-  enableParallelBuilding = true;
+-  doCheck = true;
+-  postBuild = ''
+-    mkdir -p $out/share/applications $out/share/icons
+-    cp contrib/debian/pivx-qt.desktop $out/share/applications/
+-    cp share/pixmaps/*128.png $out/share/icons/
+-  '';
+-
+-  doInstallCheck = true;
+-  installCheckPhase = ''
+-    $out/bin/test_pivx
+-  '';
+-
+-  meta = with lib; {
+-    broken = true;
+-    description = "Open source crypto-currency focused on fast private transactions";
+-    longDescription = ''
+-      PIVX is an MIT licensed, open source, blockchain-based cryptocurrency with
+-      ultra fast transactions, low fees, high network decentralization, and
+-      Zero Knowledge cryptography proofs for industry-leading transaction anonymity.
+-    '';
+-    license = licenses.mit;
+-    homepage = "https://pivx.org";
+-    maintainers = with maintainers; [ ];
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index c531a2a06b4c..baf9bff769f2 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1114,6 +1114,8 @@ mapAliases ({
+   pinentry_gtk2 = throw "'pinentry_gtk2' has been renamed to/replaced by 'pinentry-gtk2'"; # Converted to throw 2023-09-10
+   pinentry_qt = throw "'pinentry_qt' has been renamed to/replaced by 'pinentry-qt'"; # Converted to throw 2023-09-10
+   pinentry_qt5 = pinentry-qt; # Added 2020-02-11
++  pivx = throw "pivx has been removed as it was marked as broken"; # Added 2024-07-15
++  pivxd = throw "pivxd has been removed as it was marked as broken"; # Added 2024-07-15
  
--  options.hardware.alsa.enablePersistence = mkOption {
--    type = types.bool;
-+  options.hardware.alsa.enablePersistence = lib.mkOption {
-+    type = lib.types.bool;
-     default = false;
-     description = ''
-       Whether to enable ALSA sound card state saving on shutdown.
-@@ -17,9 +15,9 @@ with lib;
-     '';
-   };
+   PlistCpp = plistcpp; # Added 2024-01-05
+   pocket-updater-utility = pupdate; # Added 2024-01-25
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 384d75d0214a..b9bf07daef13 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35685,15 +35685,6 @@ with pkgs;
  
--  config = mkIf config.hardware.alsa.enablePersistence {
-+  config = lib.mkIf config.hardware.alsa.enablePersistence {
-     # ALSA provides a udev rule for restoring volume settings.
--    services.udev.packages = [ alsa-utils ];
-+    services.udev.packages = [ pkgs.alsa-utils ];
+   nbxplorer = callPackage ../applications/blockchains/nbxplorer { };
  
-     systemd.services.alsa-store = {
-       description = "Store Sound Card State";
-@@ -32,8 +30,8 @@ with lib;
-         Type = "oneshot";
-         RemainAfterExit = true;
-         ExecStartPre = "${pkgs.coreutils}/bin/mkdir -p /var/lib/alsa";
--        ExecStart = "${alsa-utils}/sbin/alsactl restore --ignore";
--        ExecStop = "${alsa-utils}/sbin/alsactl store --ignore";
-+        ExecStart = "${pkgs.alsa-utils}/sbin/alsactl restore --ignore";
-+        ExecStop = "${pkgs.alsa-utils}/sbin/alsactl store --ignore";
-       };
-     };
-   };
+-  pivx = libsForQt5.callPackage ../applications/blockchains/pivx { withGui = true; };
+-  pivxd = callPackage ../applications/blockchains/pivx {
+-    withGui = false;
+-    qtbase = null;
+-    qttools = null;
+-    wrapQtAppsHook = null;
+-    autoreconfHook = buildPackages.autoreconfHook269;
+-  };
+-
+   ethabi = callPackage ../applications/blockchains/ethabi { };
+ 
+   pycoin = with python3Packages; toPythonApplication pycoin;

@@ -1,15 +1,27 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "nyadiia" <nyadiia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] krb5: merge krb5 and libkrb5 with krb5.lib output
-Date: Mon, 15 Jul 2024 21:49:44 +0000
-Message-ID: <325926.c2229498502@nixpkgs.nixlore.dev>
-In-Reply-To: <325926@nixpkgs.nixlore.dev>
-References: <325926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azuki: init at 0-unstable-2021-07-02
+Date: Mon, 15 Jul 2024 22:56:50 +0000
+Message-ID: <325611.rc1678484486@nixpkgs.nixlore.dev>
+In-Reply-To: <325611.rc1677460642@nixpkgs.nixlore.dev>
+References: <325611@nixpkgs.nixlore.dev> <325611.rc1677460642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325926#issuecomment-2229498502
-X-GitHub-Login: de11n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325611#discussion_r1678484486
+X-GitHub-Login: nyadiia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 I'd happily remove the tree-wide commit, but I heard from someone else that Nixpkgs would not be happy with the use of an alias in-tree. What do you recommend?
+> diff --git a/pkgs/by-name/az/azuki-b/package.nix b/pkgs/by-name/az/azuki-b/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +stdenvNoCC.mkDerivation rec {
+> +  pname = "azuki-b";
+> +  version = "1.20";
+> +  downloadVersion = "B120";
+> +
+> +  src = fetchzip {
+> +    url = "https://azukifont.com/font/azukifont${downloadVersion}.zip";
+
+It's all different files.. I could remake it to download all 6 variations into the same package if you think that would be better but then I don't know how best to version it.

@@ -1,26 +1,37 @@
-From: "fin444" <fin444@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klaus: patch for python 3.12
-Date: Mon, 15 Jul 2024 11:17:52 +0000
-Message-ID: <327203.rc1677666833@nixpkgs.nixlore.dev>
-In-Reply-To: <327203.rc1677499994@nixpkgs.nixlore.dev>
-References: <327203@nixpkgs.nixlore.dev> <327203.rc1677499994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.lightning-utilities: 0.11.3.post0 -> 0.11.4 + fix on python 3.12
+Date: Mon, 15 Jul 2024 11:22:17 +0000
+Message-ID: <327202.c2228267739@nixpkgs.nixlore.dev>
+In-Reply-To: <327202@nixpkgs.nixlore.dev>
+References: <327202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327203#discussion_r1677666833
-X-GitHub-Login: fin444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327202#issuecomment-2228267739
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/klaus/default.nix b/pkgs/development/python-modules/klaus/default.nix
-> @@ -52,6 +53,15 @@ buildPythonPackage rec {
->    # Needs to set up some git repos
->    doCheck = false;
->  
-> +  # TODO: remove when this is upstreamed
-> +  patches = [
-> +    (fetchpatch {
-> +      name = "distutils.patch";
-> +      url = "https://github.com/jonashaag/klaus/commit/d50d2aab97fd86c11f3b5a4c1ecbcf1e085f395f.patch";
+Result of `nixpkgs-review pr 327202` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-PR has been merged, now it's just next release. Comment updated.
+  2 packages failed to build:
+
+- python312Packages.rising
+- python312Packages.rising.dist
+
+  14 packages built:
+
+- python311Packages.lightning-utilities
+- python311Packages.lightning-utilities.dist
+- python311Packages.pytorch-lightning
+- python311Packages.pytorch-lightning.dist
+- python311Packages.rising
+- python311Packages.rising.dist
+- python311Packages.torchmetrics
+- python311Packages.torchmetrics.dist
+- python312Packages.lightning-utilities
+- python312Packages.lightning-utilities.dist
+- python312Packages.pytorch-lightning
+- python312Packages.pytorch-lightning.dist
+- python312Packages.torchmetrics
+- python312Packages.torchmetrics.dist

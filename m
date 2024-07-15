@@ -1,15 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pivxd: remove
-Date: Mon, 15 Jul 2024 08:57:15 +0000
-Message-ID: <327292.merged.1721033835@nixpkgs.nixlore.dev>
-In-Reply-To: <327292@nixpkgs.nixlore.dev>
-References: <327292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] linux_6_10: init at 6.10
+Date: Mon, 15 Jul 2024 09:10:37 +0000
+Message-ID: <327275.rc1677524959@nixpkgs.nixlore.dev>
+In-Reply-To: <327275.patch.40ebc3096e11@nixpkgs.nixlore.dev>
+References: <327275@nixpkgs.nixlore.dev> <327275.patch.40ebc3096e11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327292
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327275#discussion_r1677524959
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 709f544df6f8391df5405ba3b5990bf6a891c270.
+> diff --git a/pkgs/os-specific/linux/kernel/perf/default.nix b/pkgs/os-specific/linux/kernel/perf/default.nix
+> @@ -60,6 +61,15 @@ stdenv.mkDerivation {
+>  
+>    inherit (kernel) src;
+>  
+> +  patches = lib.optionals (lib.versionAtLeast kernel.version "6.10") [
+> +    # Revert patch that breaks build horribly.
+
+What's the plan for this?  Has it been reported upstream?

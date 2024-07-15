@@ -1,43 +1,47 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Revert "python3Packages.tuya-device-sharing-sdk: 0.1.9 -> 0.2.0"
-Date: Mon, 15 Jul 2024 21:57:21 +0000
-Message-ID: <327487.patch.ad66fdb84488@nixpkgs.nixlore.dev>
-In-Reply-To: <327487@nixpkgs.nixlore.dev>
-References: <327487@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.asvetliakov.vscode-neovim: 1.17.2 -> 1.18.4
+Date: Mon, 15 Jul 2024 21:57:52 +0000
+Message-ID: <327488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327487/commits/ad66fdb844883bd9516e926ed71d57741c073366
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327488
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 7942f69fa18783077851ba7fc61d566098b94591.
+## Description of changes
 
-This version is not compatible with the tuya_local component, its only
-reverse dependency.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/tuya-device-sharing-sdk/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tuya-device-sharing-sdk/default.nix b/pkgs/development/python-modules/tuya-device-sharing-sdk/default.nix
-index 3179f22b5a5e..c831f7a0108c 100644
---- a/pkgs/development/python-modules/tuya-device-sharing-sdk/default.nix
-+++ b/pkgs/development/python-modules/tuya-device-sharing-sdk/default.nix
-@@ -9,14 +9,14 @@
- }:
- let
-   pname = "tuya-device-sharing-sdk";
--  version = "0.2.0";
-+  version = "0.1.9";
- in
- buildPythonPackage {
-   inherit pname version;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-fu8zh59wlnxtstNbNL8mIm10tiXy22oPbi6oUy5x8c8=";
-+    hash = "sha256-mBKR+ttBo0VF33pEmYdjbyM4bGgyDiYexIIsf8mXZW4=";
-   };
- 
-   # workaround needed, upstream issue: https://github.com/tuya/tuya-device-sharing-sdk/issues/10
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327488
+base-commit: 3d1c1c0fceff9c91ec88ca56d58d340bf0c91439

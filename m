@@ -1,36 +1,38 @@
 From: "Ivan Petkov" <ivanppetkov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] tandoor-recipes: pin to python311
-Date: Mon, 15 Jul 2024 13:38:55 +0000
-Message-ID: <327372.patch.7d8dd960903c@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] tandoor-recipes: pin lxml to 5.1.0
+Date: Mon, 15 Jul 2024 13:38:56 +0000
+Message-ID: <327372.patch.820ac1612100@nixpkgs.nixlore.dev>
 In-Reply-To: <327372@nixpkgs.nixlore.dev>
 References: <327372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/7d8dd960903c3077905a2829ec5354bfb4492924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/820ac161210064ea86634eaab253d17fb5836aee
 X-GitHub-Login: mindstorms6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/tandoor-recipes/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/tandoor-recipes/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/applications/misc/tandoor-recipes/default.nix b/pkgs/applications/misc/tandoor-recipes/default.nix
-index b2bda05d5496..d4e453897889 100644
+index d4e453897889..7114cbb3cf76 100644
 --- a/pkgs/applications/misc/tandoor-recipes/default.nix
 +++ b/pkgs/applications/misc/tandoor-recipes/default.nix
-@@ -1,10 +1,11 @@
- { callPackage
- , nixosTests
--, python3
-+, python311
- , fetchFromGitHub
- }:
- let
--  python = python3.override {
-+  # python-ldap-3.4.4 does not work with python3(12)
-+  python = python311.override {
-     packageOverrides = self: super: {
-       validators = super.validators.overridePythonAttrs (_: rec {
-         version = "0.20.0";
+@@ -29,6 +29,15 @@ let
+           pytest-django
+         ];
+       });
++
++      # python3.11-extruct-0.16.0 doesn't work with lxml-5.2.2
++      lxml = super.lxml.overridePythonAttrs (oldAttrs: rec {
++        version = "5.1.0";
++        src = oldAttrs.src.override {
++          rev = version;
++          hash = "sha256-eWLYzZWatYDmhuBTZynsdytlNFKKmtWQ1XIyzVD8sDY=";
++        };
++      });
+     };
+   };
+ 

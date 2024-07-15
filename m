@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos: drop scripted initrd networking
-Date: Mon, 15 Jul 2024 02:50:54 +0000
-Message-ID: <287043.c2227621637@nixpkgs.nixlore.dev>
-In-Reply-To: <287043@nixpkgs.nixlore.dev>
-References: <287043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkl: init at 0.26.2
+Date: Mon, 15 Jul 2024 19:26:31 +0000
+Message-ID: <286658.c2229226963@nixpkgs.nixlore.dev>
+In-Reply-To: <286658@nixpkgs.nixlore.dev>
+References: <286658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287043#issuecomment-2227621637
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286658#issuecomment-2229226963
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, the issue was that udev link files are always copied into stage 1. I've made an issue for this, because it isn't clear to me if this is actually needed anymore. https://github.com/NixOS/nixpkgs/issues/326685. We should do some testing and figure out if it can be removed.
+https://github.com/NixOS/nixpkgs/pull/272380 got merged, so you can give this a second shot now! See https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/gradle.section.md

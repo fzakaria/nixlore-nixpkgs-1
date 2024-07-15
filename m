@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openscap: init at 1.3.10
-Date: Mon, 15 Jul 2024 13:22:07 +0000
-Message-ID: <326745.rc1677823623@nixpkgs.nixlore.dev>
-In-Reply-To: <326745.rc1677166972@nixpkgs.nixlore.dev>
-References: <326745@nixpkgs.nixlore.dev> <326745.rc1677166972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ios-webkit-debug-proxy: 1.9.0 -> 1.9.1 + other changes
+Date: Mon, 15 Jul 2024 13:25:18 +0000
+Message-ID: <326897.merged.1721049918@nixpkgs.nixlore.dev>
+In-Reply-To: <326897@nixpkgs.nixlore.dev>
+References: <326897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326745#discussion_r1677823623
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326897
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openscap/package.nix b/pkgs/by-name/op/openscap/package.nix
-> @@ -0,0 +1,155 @@
-> [...]
-> +
-> +  buildPhase = ''
-> +    make
-> +    make docs
-> +  '';
-> +
-> +  installPhase = ''
-> +    make install PREFIX=$out
-
-merged :)
+Merged into master as 68725ccda04b19035df4be3206725d4fc17275d6.

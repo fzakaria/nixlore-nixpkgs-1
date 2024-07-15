@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.orftvthek: 0.12.12 -> 1.0.2+matrix.1
-Date: Mon, 15 Jul 2024 19:51:49 +0000
-Message-ID: <325934.merged.1721073109@nixpkgs.nixlore.dev>
-In-Reply-To: <325934@nixpkgs.nixlore.dev>
-References: <325934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qnial: 6.3 -> 6.3_1
+Date: Mon, 15 Jul 2024 21:00:32 +0000
+Message-ID: <325870.r2178653175@nixpkgs.nixlore.dev>
+In-Reply-To: <325870@nixpkgs.nixlore.dev>
+References: <325870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325934
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325870#pullrequestreview-2178653175
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23a62d05e269bf5363205aef91f95cb857b2b01e.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

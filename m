@@ -1,152 +1,49 @@
-From: "Alexis Hildebrandt" <afh@surryhill.net>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] appflowy: format using nixfmt
-Date: Mon, 15 Jul 2024 22:06:32 +0000
-Message-ID: <327491.patch.4767d299767f@nixpkgs.nixlore.dev>
-In-Reply-To: <327491@nixpkgs.nixlore.dev>
-References: <327491@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] marwaita-mint: 20.2-unstable-2024-07-01 -> 20.3.1
+Date: Mon, 15 Jul 2024 22:07:18 +0000
+Message-ID: <327492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327491/commits/4767d299767f0e0e26373c6d50f9179990939e33
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327492
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/appflowy/default.nix | 101 +++++++++---------
- 1 file changed, 53 insertions(+), 48 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/office/appflowy/default.nix b/pkgs/applications/office/appflowy/default.nix
-index 4f2abef92bae..4d5e23b12205 100644
---- a/pkgs/applications/office/appflowy/default.nix
-+++ b/pkgs/applications/office/appflowy/default.nix
-@@ -1,28 +1,31 @@
--{ stdenvNoCC
--, lib
--, fetchzip
--, autoPatchelfHook
--, makeWrapper
--, copyDesktopItems
--, makeDesktopItem
--, gtk3
--, xdg-user-dirs
--, keybinder3
--, libnotify
-+{
-+  stdenvNoCC,
-+  lib,
-+  fetchzip,
-+  autoPatchelfHook,
-+  makeWrapper,
-+  copyDesktopItems,
-+  makeDesktopItem,
-+  gtk3,
-+  xdg-user-dirs,
-+  keybinder3,
-+  libnotify,
- }:
- 
- let
--  dist = rec {
--    x86_64-linux = {
--      urlSuffix = "linux-x86_64.tar.gz";
--      hash = "sha256-PVlHPjr6aUkTp9x4MVC8cgebmdaUQXX6eV0/LfAmiJc=";
--    };
--    x86_64-darwin = {
--      urlSuffix = "macos-universal.zip";
--      hash = "sha256-gx+iMo2611uoR549gpBoHlp2h6zQtugPZnU9qbH6VIQ=";
--    };
--    aarch64-darwin = x86_64-darwin;
--  }."${stdenvNoCC.hostPlatform.system}";
-+  dist =
-+    rec {
-+      x86_64-linux = {
-+        urlSuffix = "linux-x86_64.tar.gz";
-+        hash = "sha256-PVlHPjr6aUkTp9x4MVC8cgebmdaUQXX6eV0/LfAmiJc=";
-+      };
-+      x86_64-darwin = {
-+        urlSuffix = "macos-universal.zip";
-+        hash = "sha256-gx+iMo2611uoR549gpBoHlp2h6zQtugPZnU9qbH6VIQ=";
-+      };
-+      aarch64-darwin = x86_64-darwin;
-+    }
-+    ."${stdenvNoCC.hostPlatform.system}";
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "appflowy";
-@@ -37,9 +40,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     makeWrapper
-     copyDesktopItems
--  ] ++ lib.optionals stdenvNoCC.isLinux [
--    autoPatchelfHook
--  ];
-+  ] ++ lib.optionals stdenvNoCC.isLinux [ autoPatchelfHook ];
- 
-   buildInputs = [
-     gtk3
-@@ -50,37 +51,41 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   dontBuild = true;
-   dontConfigure = true;
- 
--  installPhase = lib.optionalString stdenvNoCC.isLinux ''
--    runHook preInstall
-+  installPhase =
-+    lib.optionalString stdenvNoCC.isLinux ''
-+      runHook preInstall
- 
--    cd AppFlowy/
-+      cd AppFlowy/
- 
--    mkdir -p $out/{bin,opt}
-+      mkdir -p $out/{bin,opt}
- 
--    # Copy archive contents to the outpout directory
--    cp -r ./* $out/opt/
-+      # Copy archive contents to the outpout directory
-+      cp -r ./* $out/opt/
- 
--    # Copy icon
--    install -Dm444 data/flutter_assets/assets/images/flowy_logo.svg $out/share/icons/hicolor/scalable/apps/appflowy.svg
-+      # Copy icon
-+      install -Dm444 data/flutter_assets/assets/images/flowy_logo.svg $out/share/icons/hicolor/scalable/apps/appflowy.svg
- 
--    runHook postInstall
--  '' + lib.optionalString stdenvNoCC.isDarwin ''
--    runHook preInstall
-+      runHook postInstall
-+    ''
-+    + lib.optionalString stdenvNoCC.isDarwin ''
-+      runHook preInstall
- 
--    mkdir -p $out/{Applications,bin}
--    cp -r ./AppFlowy.app $out/Applications/
-+      mkdir -p $out/{Applications,bin}
-+      cp -r ./AppFlowy.app $out/Applications/
- 
--    runHook postInstall
--  '';
-+      runHook postInstall
-+    '';
- 
--  preFixup = lib.optionalString stdenvNoCC.isLinux ''
--    # Add missing libraries to appflowy using the ones it comes with
--    makeWrapper $out/opt/AppFlowy $out/bin/appflowy \
--      --set LD_LIBRARY_PATH "$out/opt/lib/" \
--      --prefix PATH : "${lib.makeBinPath [ xdg-user-dirs ]}"
--  '' + lib.optionalString stdenvNoCC.isDarwin ''
--    makeWrapper $out/Applications/AppFlowy.app/Contents/MacOS/AppFlowy $out/bin/appflowy
--  '';
-+  preFixup =
-+    lib.optionalString stdenvNoCC.isLinux ''
-+      # Add missing libraries to appflowy using the ones it comes with
-+      makeWrapper $out/opt/AppFlowy $out/bin/appflowy \
-+        --set LD_LIBRARY_PATH "$out/opt/lib/" \
-+        --prefix PATH : "${lib.makeBinPath [ xdg-user-dirs ]}"
-+    ''
-+    + lib.optionalString stdenvNoCC.isDarwin ''
-+      makeWrapper $out/Applications/AppFlowy.app/Contents/MacOS/AppFlowy $out/bin/appflowy
-+    '';
- 
-   desktopItems = lib.optionals stdenvNoCC.isLinux [
-     (makeDesktopItem {
+Diff: https://github.com/darkomarko42/marwaita-mint/compare/ecdb79b45937466b7d8377d294838da3e8f4e61a...20.3.1
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327492
+base-commit: 3d1c1c0fceff9c91ec88ca56d58d340bf0c91439

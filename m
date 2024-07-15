@@ -1,32 +1,31 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] ntpd-rs: disable testsuite, too flaky
-Date: Mon, 15 Jul 2024 17:58:20 +0000
-Message-ID: <327441.patch.f2a6b12af7bb@nixpkgs.nixlore.dev>
-In-Reply-To: <327441@nixpkgs.nixlore.dev>
-References: <327441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] i3pystatus: unstable-2020-06-12 -> 3.35-unstable-2024-06-13, fix tests, move to by-name
+Date: Mon, 15 Jul 2024 17:59:46 +0000
+Message-ID: <327430.rc1678205163@nixpkgs.nixlore.dev>
+In-Reply-To: <327430.patch.ef1a647f32a3@nixpkgs.nixlore.dev>
+References: <327430@nixpkgs.nixlore.dev> <327430.patch.ef1a647f32a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327441/commits/f2a6b12af7bb1160c214b83aa3ecd9a73dd2cba3
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327430#discussion_r1678205163
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nt/ntpd-rs/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/by-name/i3/i3pystatus/package.nix b/pkgs/by-name/i3/i3pystatus/package.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +    rev = "f3c539ad78ad1c54fc36e8439bf3905a784ccb34";
+> +    sha256 = "3AGREY+elHQk8kaoFp8AHEzk2jNC/ICGYPh2hXo2G/w=";
+> +  };
+> +
+> +  patches = [
+> +    # absolutifies the path to the test data in buds test so it can be run from anywhere
+> +    (fetchpatch {
+> +      url = "https://patch-diff.githubusercontent.com/raw/enkore/i3pystatus/pull/869.patch";
 
-diff --git a/pkgs/by-name/nt/ntpd-rs/package.nix b/pkgs/by-name/nt/ntpd-rs/package.nix
-index 055ec97b491b..3e7c35227c33 100644
---- a/pkgs/by-name/nt/ntpd-rs/package.nix
-+++ b/pkgs/by-name/nt/ntpd-rs/package.nix
-@@ -40,6 +40,9 @@ rustPlatform.buildRustPackage rec {
-     source utils/generate-man.sh
-   '';
- 
-+  # lots of flaky tests
-+  doCheck = false;
-+
-   checkFlags = [
-     # doesn't find the testca
-     "--skip=daemon::keyexchange::tests"
+This is not a stable path, can you change to this one instead?
+
+https://github.com/enkore/i3pystatus/commit/7a39c3527566411eb1b3e4f79191839ac4b0424e.patch
+
+Also please add the link for the PR that this patch refers too.

@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] linux_6_10: init at 6.10
-Date: Mon, 15 Jul 2024 10:06:49 +0000
-Message-ID: <327275.merged.1721038009@nixpkgs.nixlore.dev>
-In-Reply-To: <327275@nixpkgs.nixlore.dev>
-References: <327275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] xcbeautify: 1.4.0 -> 2.4.1
+Date: Mon, 15 Jul 2024 10:07:01 +0000
+Message-ID: <327269.merged.1721038021@nixpkgs.nixlore.dev>
+In-Reply-To: <327269@nixpkgs.nixlore.dev>
+References: <327269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327275
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327269
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b2946c9689413e78ef779caf40281cbb85713d8.
+Merged into release-24.05 as 45d3949282714a8db6a91b3bc8fbbd7c772e3755.

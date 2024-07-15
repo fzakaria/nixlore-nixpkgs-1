@@ -1,47 +1,46 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] hadolint-sarif: add updateScript
-Date: Mon, 15 Jul 2024 18:48:31 +0000
-Message-ID: <327455.patch.8960ca71be59@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] hadolint-sarif: testers.testVersion -> versionCheckHook
+Date: Mon, 15 Jul 2024 18:48:32 +0000
+Message-ID: <327455.patch.9cb1661a00e5@nixpkgs.nixlore.dev>
 In-Reply-To: <327455@nixpkgs.nixlore.dev>
 References: <327455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327455/commits/8960ca71be59d29e9920160806f9cae7b929cf2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327455/commits/9cb1661a00e58d7760e400313e237f4a19133a5a
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+this results in less ugly recursion
 ---
- pkgs/by-name/ha/hadolint-sarif/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/ha/hadolint-sarif/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ha/hadolint-sarif/package.nix b/pkgs/by-name/ha/hadolint-sarif/package.nix
-index 926d459dbab5..5996be333c13 100644
+index 5996be333c13..870d3d833acc 100644
 --- a/pkgs/by-name/ha/hadolint-sarif/package.nix
 +++ b/pkgs/by-name/ha/hadolint-sarif/package.nix
-@@ -3,6 +3,7 @@
+@@ -2,9 +2,8 @@
+   lib,
    fetchCrate,
    rustPlatform,
-   hadolint-sarif,
-+  nix-update-script,
-   testers,
+-  hadolint-sarif,
+   nix-update-script,
+-  testers,
++  versionCheckHook,
  }:
  rustPlatform.buildRustPackage rec {
-@@ -18,13 +19,14 @@ rustPlatform.buildRustPackage rec {
+   pname = "hadolint-sarif";
+@@ -17,8 +16,10 @@ rustPlatform.buildRustPackage rec {
  
+   cargoHash = "sha256-bwEQ9lZXvZL6JN24N8gRdbV5gcFiH1fQ59PQILfW1z8=";
+ 
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
    passthru = {
-     tests.version = testers.testVersion { package = hadolint-sarif; };
-+    updateScript = nix-update-script { };
+-    tests.version = testers.testVersion { package = hadolint-sarif; };
+     updateScript = nix-update-script { };
    };
  
-   meta = {
-     description = "A CLI tool to convert hadolint diagnostics into SARIF";
-     homepage = "https://psastras.github.io/sarif-rs";
--    mainProgram = "hadolint-sarif";
--    maintainers = with lib.maintainers; [ getchoo ];
-     license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ getchoo ];
-+    mainProgram = "hadolint-sarif";
-   };
- }

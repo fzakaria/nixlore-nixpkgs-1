@@ -1,15 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-swift: init at 1.28.2
-Date: Mon, 15 Jul 2024 18:42:40 +0000
-Message-ID: <321607.c2229152545@nixpkgs.nixlore.dev>
-In-Reply-To: <321607@nixpkgs.nixlore.dev>
-References: <321607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix switch-to-configuration-ng on WSL
+Date: Mon, 15 Jul 2024 22:53:54 +0000
+Message-ID: <321662.c2229572266@nixpkgs.nixlore.dev>
+In-Reply-To: <321662@nixpkgs.nixlore.dev>
+References: <321662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321607#issuecomment-2229152545
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321662#issuecomment-2229572266
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+@dasj could I get a review from you on this one? I apologize as I realize you're not directly tied to the maintenance of this, but there isn't really any once else I can think of to pull in and review this one.

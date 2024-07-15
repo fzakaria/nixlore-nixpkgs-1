@@ -1,54 +1,27 @@
-From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/virtualbox-host: remove obsolete warnings
-Date: Mon, 15 Jul 2024 14:06:42 +0000
-Message-ID: <327380.patch.f6a8567aac90@nixpkgs.nixlore.dev>
-In-Reply-To: <327380@nixpkgs.nixlore.dev>
-References: <327380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] birdtray: fix PATH handling, move to by-name
+Date: Mon, 15 Jul 2024 14:07:39 +0000
+Message-ID: <327363.rc1677892476@nixpkgs.nixlore.dev>
+In-Reply-To: <327363.rc1677836889@nixpkgs.nixlore.dev>
+References: <327363@nixpkgs.nixlore.dev> <327363.rc1677836889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327380/commits/f6a8567aac907cff29833be6058149cdb86e31f0
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327363#discussion_r1677892476
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version 20240617 of the KVM patch allows for turning hardening on in
-VirtualBox.
+> diff --git a/pkgs/by-name/bi/birdtray/package.nix b/pkgs/by-name/bi/birdtray/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "birdtray";
+> +  version = "1.11.4";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "gyunaev";
+> +    repo = pname;
 
-(cherry picked from commit 9cec4b55f69077d9e6d3d938fec055be54745020)
----
- nixos/modules/virtualisation/virtualbox-host.nix | 14 +-------------
- 1 file changed, 1 insertion(+), 13 deletions(-)
-
-diff --git a/nixos/modules/virtualisation/virtualbox-host.nix b/nixos/modules/virtualisation/virtualbox-host.nix
-index a34fe132ba7e..4808652a542a 100644
---- a/nixos/modules/virtualisation/virtualbox-host.nix
-+++ b/nixos/modules/virtualisation/virtualbox-host.nix
-@@ -89,7 +89,7 @@ in
-         Enable KVM support for VirtualBox. This increases compatibility with Linux kernel versions, because the VirtualBox kernel modules
-         are not required.
- 
--        This option is incompatible with `enableHardening` and `addNetworkInterface`.
-+        This option is incompatible with `addNetworkInterface`.
- 
-         Note: This is experimental. Please check https://github.com/cyberus-technology/virtualbox-kvm/issues.
-       '';
-@@ -136,18 +136,6 @@ in
-         assertion = !cfg.addNetworkInterface;
-         message = "VirtualBox KVM only supports standard NAT networking for VMs. Please turn off virtualisation.virtualbox.host.addNetworkInterface.";
-       }
--
--      {
--        assertion = !cfg.enableHardening;
--        message = "VirtualBox KVM is not compatible with hardening: Please turn off virtualisation.virtualbox.host.enableHardening.";
--      }
--    ];
--
--    warnings = [
--      ''
--        KVM support in VirtualBox is experimental. Not all security features are available yet.
--        See: https://github.com/cyberus-technology/virtualbox-kvm/issues/12
--      ''
-     ];
-   }) (mkIf (!cfg.enableKvm) {
-     boot.kernelModules = [ "vboxdrv" "vboxnetadp" "vboxnetflt" ];
+I dont :-)

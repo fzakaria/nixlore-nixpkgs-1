@@ -1,41 +1,54 @@
-From: "squalus" <squalus@squalus.net>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] osquery: restore tests in passthru
-Date: Mon, 15 Jul 2024 13:38:59 +0000
-Message-ID: <327372.patch.9c2ad8af27b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] obconf: use finalAttrs, hash instead of sha256
+Date: Mon, 15 Jul 2024 13:39:00 +0000
+Message-ID: <327372.patch.982c9422859c@nixpkgs.nixlore.dev>
 In-Reply-To: <327372@nixpkgs.nixlore.dev>
 References: <327372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/9c2ad8af27b37ce765544428abbcf76107ff4a48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/982c9422859cdd60c1c69ac2fea628cfab4b224b
 X-GitHub-Login: mindstorms6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-previous update accidentally removed the tests
 ---
- pkgs/tools/system/osquery/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/tools/X11/obconf/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/system/osquery/default.nix b/pkgs/tools/system/osquery/default.nix
-index 1946a6f82005..4c9d5b54cb0f 100644
---- a/pkgs/tools/system/osquery/default.nix
-+++ b/pkgs/tools/system/osquery/default.nix
-@@ -12,6 +12,7 @@
- , writeShellApplication
- , jq
- , removeReferencesTo
-+, nixosTests
+diff --git a/pkgs/tools/X11/obconf/default.nix b/pkgs/tools/X11/obconf/default.nix
+index 02fe2663b002..aade67270152 100644
+--- a/pkgs/tools/X11/obconf/default.nix
++++ b/pkgs/tools/X11/obconf/default.nix
+@@ -12,14 +12,14 @@
+ , openbox
  }:
  
- let
-@@ -118,6 +119,9 @@ stdenvNoCC.mkDerivation rec {
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "obconf";
+   version = "unstable-2015-02-13";
  
-   passthru = {
-     inherit extractOpensslInfo opensslSrc toolchain;
-+    tests = {
-+      inherit (nixosTests) osquery;
-+    };
+   src = fetchgit {
+     url = "git://git.openbox.org/dana/obconf";
+     rev = "63ec47c5e295ad4f09d1df6d92afb7e10c3fec39";
+-    sha256 = "sha256-qwm66VA/ueRMFtSUcrmuObNkz+KYgWRnmR7TnQwpxiE=";
++    hash = "sha256-qwm66VA/ueRMFtSUcrmuObNkz+KYgWRnmR7TnQwpxiE=";
    };
  
-   meta = with lib; {
+   nativeBuildInputs = [
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   postPatch = ''
+-    substituteInPlace configure.ac --replace 2.0.4 ${version}
++    substituteInPlace configure.ac --replace 2.0.4 ${finalAttrs.version}
+   '';
+ 
+   meta = {
+@@ -50,4 +50,4 @@ stdenv.mkDerivation rec {
+     platforms = lib.platforms.linux;
+     mainProgram = "obconf";
+   };
+-}
++})

@@ -1,92 +1,47 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python311Packages.lightning-utilities: 0.11.3.post0 -> 0.11.5
-Date: Mon, 15 Jul 2024 13:39:58 +0000
-Message-ID: <327372.patch.79507b86aad3@nixpkgs.nixlore.dev>
-In-Reply-To: <327372@nixpkgs.nixlore.dev>
-References: <327372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xwayland-run: 0.0.3 -> 0.0.4
+Date: Mon, 15 Jul 2024 13:40:38 +0000
+Message-ID: <327373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/79507b86aad3634a2672db9d2bc7282be42c097f
-X-GitHub-Login: mindstorms6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327373
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/Lightning-AI/utilities/compare/refs/tags/v0.11.3.post0...v0.11.5
+## Description of changes
 
-Changelog:
-https://github.com/Lightning-AI/utilities/releases/tag/v0.11.5
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../lightning-utilities/default.nix           | 22 ++++++++++---------
- 1 file changed, 12 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lightning-utilities/default.nix b/pkgs/development/python-modules/lightning-utilities/default.nix
-index 504b5e616c12..c35d839b0600 100644
---- a/pkgs/development/python-modules/lightning-utilities/default.nix
-+++ b/pkgs/development/python-modules/lightning-utilities/default.nix
-@@ -1,13 +1,14 @@
- {
-   lib,
-   buildPythonPackage,
-+  pythonOlder,
-   fetchFromGitHub,
--  pythonAtLeast,
- 
-   # build
-   setuptools,
- 
-   # runtime
-+  looseversion,
-   packaging,
-   typing-extensions,
- 
-@@ -18,19 +19,27 @@
- 
- buildPythonPackage rec {
-   pname = "lightning-utilities";
--  version = "0.11.3.post0";
-+  version = "0.11.5";
-   pyproject = true;
- 
-+  disabled = pythonOlder "3.8";
-+
-   src = fetchFromGitHub {
-     owner = "Lightning-AI";
-     repo = "utilities";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-pOy8BCNwuPcM6cvUl295y+0QrcWOq2rT9iZMKyBxpqg=";
-+    hash = "sha256-Ia+NF9WHU1rJHV/j3tRiqudK3TJNEolNKShFfUehxHU=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace src/lightning_utilities/install/requirements.py \
-+      --replace-fail "from distutils.version import LooseVersion" "from looseversion import LooseVersion"
-+  '';
-+
-   build-system = [ setuptools ];
- 
-   dependencies = [
-+    looseversion
-     packaging
-     typing-extensions
-   ];
-@@ -61,18 +70,11 @@ buildPythonPackage rec {
-     "src/lightning_utilities/install/requirements.py"
-   ];
- 
--  pytestFlagsArray = [
--    # warns about distutils removal in python 3.12
--    "-W"
--    "ignore::DeprecationWarning"
--  ];
--
-   meta = {
-     changelog = "https://github.com/Lightning-AI/utilities/releases/tag/v${version}";
-     description = "Common Python utilities and GitHub Actions in Lightning Ecosystem";
-     homepage = "https://github.com/Lightning-AI/utilities";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
--    broken = pythonAtLeast "3.12";
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327373
+base-commit: 507d59f7cd89ecc99c537bb756922d9ebb4eb64e

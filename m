@@ -1,58 +1,20 @@
-From: "Siddarth Kumar" <siddarthkay@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xcbeautify: 1.4.0 -> 2.4.1
-Date: Mon, 15 Jul 2024 06:10:10 +0000
-Message-ID: <327269.patch.967bb187d4cc@nixpkgs.nixlore.dev>
-In-Reply-To: <327269@nixpkgs.nixlore.dev>
-References: <327269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] unison-ucm: 0.5.22 -> 0.5.24
+Date: Mon, 15 Jul 2024 06:10:25 +0000
+Message-ID: <327270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327269/commits/967bb187d4cc8fa7911f7d3c269afaa7df985cbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327270
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 03d18400251f981ec34f69e80f3206626cbec5b2)
----
- pkgs/by-name/xc/xcbeautify/package.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #326594.
 
-diff --git a/pkgs/by-name/xc/xcbeautify/package.nix b/pkgs/by-name/xc/xcbeautify/package.nix
-index 5ad33771d358..fb0cea984670 100644
---- a/pkgs/by-name/xc/xcbeautify/package.nix
-+++ b/pkgs/by-name/xc/xcbeautify/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xcbeautify";
--  version = "1.4.0";
-+  version = "2.4.1";
- 
-   src = fetchurl {
-     url = "https://github.com/cpisciotta/xcbeautify/releases/download/${version}/xcbeautify-${version}-${stdenv.hostPlatform.darwinArch}-apple-macosx.zip";
-     hash = lib.getAttr stdenv.hostPlatform.darwinArch {
--      arm64 = "sha256-4b4mXT5IfNOS8iOrZASDhTrmOehG4mePcoiKxR+IdZk=";
--      x86_64 = "sha256-adEfAK7n3Q/Yd1deyJx7htX7hZaGDztEeBv4z2A0wzg=";
-+      arm64 = "sha256-EjBhpw9qsOEweXOepQVPNL/hCxj12Z5gyvv7neNEeMU=";
-+      x86_64 = "sha256-Zb54g0cMWB6ouzLPUd+VTCicp+bVb5aDKxNSB3eGaZU=";
-     };
-   };
- 
-@@ -30,12 +30,13 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Little beautifier tool for xcodebuild";
-     homepage = "https://github.com/cpisciotta/xcbeautify";
--    license = licenses.mit;
--    platforms = platforms.darwin;
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.darwin;
-     mainProgram = "xcbeautify";
--    maintainers = with maintainers; [ siddarthkay ];
-+    maintainers = with lib.maintainers; [ siddarthkay ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-   };
- }
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327270
+base-commit: c377d8d39b25bbb60246a1a6360598803c4b3996

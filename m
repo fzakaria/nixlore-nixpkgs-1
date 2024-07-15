@@ -1,36 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] emuflight-configurator: 0.4.1 -> 0.4.3
-Date: Mon, 15 Jul 2024 13:38:40 +0000
-Message-ID: <327372.patch.f9559a7620aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] unison-ucm: 0.5.22 -> 0.5.24
+Date: Mon, 15 Jul 2024 13:38:41 +0000
+Message-ID: <327372.patch.107b58c71a1e@nixpkgs.nixlore.dev>
 In-Reply-To: <327372@nixpkgs.nixlore.dev>
 References: <327372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/f9559a7620aa4116856aa3e5beb70361f9cbc0d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/107b58c71a1e20ddc8f8e1037f3a8a7059162769
 X-GitHub-Login: mindstorms6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/robotics/emuflight-configurator/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/unison/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/science/robotics/emuflight-configurator/default.nix b/pkgs/applications/science/robotics/emuflight-configurator/default.nix
-index 9669d48e744e..66b9cf0efa8e 100644
---- a/pkgs/applications/science/robotics/emuflight-configurator/default.nix
-+++ b/pkgs/applications/science/robotics/emuflight-configurator/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/compilers/unison/default.nix b/pkgs/development/compilers/unison/default.nix
+index 587ca9d7f35e..67dbb9e57677 100644
+--- a/pkgs/development/compilers/unison/default.nix
++++ b/pkgs/development/compilers/unison/default.nix
+@@ -13,17 +13,17 @@
  
- stdenv.mkDerivation rec {
-   pname = "emuflight-configurator";
--  version = "0.4.1";
-+  version = "0.4.3";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "unison-code-manager";
+-  version = "0.5.22";
++  version = "0.5.24";
  
-   src = fetchurl {
-     url = "https://github.com/emuflight/EmuConfigurator/releases/download/${version}/emuflight-configurator_${version}_linux64.zip";
--    sha256 = "sha256-e4HNg5yr9V5LyT0hYP6gzw0tZm4dLidJg5MQtH3L3JI=";
-+    sha256 = "sha256-7NcN1wF3BUClJBVm13VnV80N/+a2jAEIRqB/x9+GDEg=";
-   };
+   src = if stdenv.isDarwin then
+     fetchurl {
+       url = "https://github.com/unisonweb/unison/releases/download/release/${finalAttrs.version}/ucm-macos.tar.gz";
+-      hash = "sha256-Exgi0eKk+ZngpnbfY/btHf+uiXcmummnWKfmCUESWgc=";
++      hash = "sha256-5LVcN7ly0n68DFqIjA8EJabZa3WwJf1ueqgJ+gPHNbA=";
+     }
+   else
+     fetchurl {
+       url = "https://github.com/unisonweb/unison/releases/download/release/${finalAttrs.version}/ucm-linux.tar.gz";
+-      hash = "sha256-EWfyqaFtGJJ5GE0mRTtNC9hHOzbqG9MsvRh5sFq5pRY=";
++      hash = "sha256-nCNmUYkBWhXL2eN+uQblf7oPkiVwfAKi6v+Cb9Co19g=";
+     };
  
-   nativeBuildInputs = [ wrapGAppsHook3 unzip copyDesktopItems ];
+   # The tarball is just the prebuilt binary, in the archive root.

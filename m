@@ -1,15 +1,15 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emscripten: 3.1.51 -> 3.1.55
-Date: Fri, 12 Jul 2024 19:37:22 +0000
-Message-ID: <315402.c2226241647@nixpkgs.nixlore.dev>
-In-Reply-To: <315402@nixpkgs.nixlore.dev>
-References: <315402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Librenms sql socket
+Date: Mon, 15 Jul 2024 14:30:57 +0000
+Message-ID: <315390.c2228647277@nixpkgs.nixlore.dev>
+In-Reply-To: <315390@nixpkgs.nixlore.dev>
+References: <315390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315402#issuecomment-2226241647
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315390#issuecomment-2228647277
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gracicot update to 3.1.63 (with backport to LLVM) at #326633
+@ofborg build librenms librenms.passthru.tests

@@ -1,35 +1,37 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] llvmPackages_git: 19.0.0-git-2024-07-08 -> 19.0.0-git-2024-07-14
-Date: Mon, 15 Jul 2024 19:18:13 +0000
-Message-ID: <327463.patch.d94a7ad3484f@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] warp-terminal: 0.2024.06.25.08.02.stable_01 -> 0.2024.07.09.08.01.stable_00
+Date: Mon, 15 Jul 2024 19:18:14 +0000
+Message-ID: <327463.patch.5db33d7d00cc@nixpkgs.nixlore.dev>
 In-Reply-To: <327463@nixpkgs.nixlore.dev>
 References: <327463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327463/commits/d94a7ad3484f11f966a1b69449e447938e94570c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327463/commits/5db33d7d00cca9cf160792b37f0f1a59b3790f66
 X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/llvm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/wa/warp-terminal/versions.json | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
-index ea0bba9d6ff3..f6f96c04ae35 100644
---- a/pkgs/development/compilers/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/default.nix
-@@ -23,9 +23,9 @@ let
-     "17.0.6".officialRelease.sha256 = "sha256-8MEDLLhocshmxoEBRSKlJ/GzJ8nfuzQ8qn0X/vLA+ag=";
-     "18.1.8".officialRelease.sha256 = "sha256-iiZKMRo/WxJaBXct9GdAcAT3cz9d9pnAcO1mmR6oPNE=";
-     "19.0.0-git".gitRelease = {
--      rev = "3f83a69bcb2c6b5fa3efbc41d1822e6fa69a6620";
--      rev-version = "19.0.0-unstable-2024-07-08";
--      sha256 = "sha256-nAKAm2sQrwOT+IKnKTv53O8QBm0iNF/j257OVRwjVXU=";
-+      rev = "8da3852f44c64ac4535128741695b9e9d8ee27ef";
-+      rev-version = "19.0.0-unstable-2024-07-14";
-+      sha256 = "sha256-yGmbzueu1kkfGbQaIG+ImnpIS+RwaUl/Gx/+1w6SHRc=";
-     };
-   } // llvmVersions;
- 
+diff --git a/pkgs/by-name/wa/warp-terminal/versions.json b/pkgs/by-name/wa/warp-terminal/versions.json
+index 18904753ae59..f8e8d51256b8 100644
+--- a/pkgs/by-name/wa/warp-terminal/versions.json
++++ b/pkgs/by-name/wa/warp-terminal/versions.json
+@@ -1,10 +1,10 @@
+ {
+   "darwin": {
+-    "hash": "sha256-vogQAVbtiw2/U3oJrTj8SUexkEsEfYvmGq50nzy5aYo=",
+-    "version": "0.2024.06.25.08.02.stable_01"
++    "hash": "sha256-ku1zQLrRDCvw8RJueWQb8rFJneW943mcPUJ5QB4SXzg=",
++    "version": "0.2024.07.09.08.01.stable_00"
+   },
+   "linux": {
+-    "hash": "sha256-Fc48bZzFBw9p636Mr8R+W/d1B3kIcOAu/Gd17nbzNfI=",
+-    "version": "0.2024.06.25.08.02.stable_01"
++    "hash": "sha256-EZrANAhkXukquQuCmfA/bIhQnJExE003WZuKU/axr98=",
++    "version": "0.2024.07.09.08.01.stable_00"
+   }
+ }

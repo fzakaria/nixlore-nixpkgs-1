@@ -1,23 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] maven: stop overwriting maven to change jdk, use headless jdk to avoid GUI dependencies
-Date: Mon, 15 Jul 2024 13:16:44 +0000
-Message-ID: <326566.rc1677813292@nixpkgs.nixlore.dev>
-In-Reply-To: <326566.rc1676023487@nixpkgs.nixlore.dev>
-References: <326566@nixpkgs.nixlore.dev> <326566.rc1676023487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openscap: init at 1.3.10
+Date: Mon, 15 Jul 2024 13:22:07 +0000
+Message-ID: <326745.rc1677823623@nixpkgs.nixlore.dev>
+In-Reply-To: <326745.rc1677166972@nixpkgs.nixlore.dev>
+References: <326745@nixpkgs.nixlore.dev> <326745.rc1677166972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326566#discussion_r1677813292
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326745#discussion_r1677823623
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/maven/package.nix b/pkgs/by-name/ma/maven/package.nix
-> @@ -2,13 +2,13 @@
->    lib,
->    callPackage,
->    fetchurl,
-> -  jdk,
-> +  jdk_headless,
+> diff --git a/pkgs/by-name/op/openscap/package.nix b/pkgs/by-name/op/openscap/package.nix
+> @@ -0,0 +1,155 @@
+> [...]
+> +
+> +  buildPhase = ''
+> +    make
+> +    make docs
+> +  '';
+> +
+> +  installPhase = ''
+> +    make install PREFIX=$out
 
-I agree.
+merged :)

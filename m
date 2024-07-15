@@ -1,23 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.finetuning-scheduler: init at 2.3.3
-Date: Mon, 15 Jul 2024 03:15:50 +0000
-Message-ID: <318695.c2227635718@nixpkgs.nixlore.dev>
-In-Reply-To: <318695@nixpkgs.nixlore.dev>
-References: <318695@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nodejs cross compiling for raspberry pi armv6l
+Date: Mon, 15 Jul 2024 05:58:04 +0000
+Message-ID: <319036.c2227749078@nixpkgs.nixlore.dev>
+In-Reply-To: <319036@nixpkgs.nixlore.dev>
+References: <319036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318695#issuecomment-2227635718
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319036#issuecomment-2227749078
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 318695` at 0b308faa run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- python312Packages.finetuning-scheduler
-
-  1 package failed to build:
-
-- python311Packages.finetuning-scheduler <https://gist.github.com/natsukium/300eca2d2e4558e7e6017779648ce0bd>
+I think PR #220204 addresses this issue.

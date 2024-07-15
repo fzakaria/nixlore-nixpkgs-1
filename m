@@ -1,15 +1,21 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.dukpy: init at 0.4.0
-Date: Mon, 15 Jul 2024 01:55:18 +0000
-Message-ID: <326984.merged.1721008518@nixpkgs.nixlore.dev>
-In-Reply-To: <326984@nixpkgs.nixlore.dev>
-References: <326984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] librime-lua: init at 0-unstable-2024-05-19
+Date: Mon, 15 Jul 2024 02:05:03 +0000
+Message-ID: <326836.rc1677260156@nixpkgs.nixlore.dev>
+In-Reply-To: <326836.patch.2bbfe90eee01@nixpkgs.nixlore.dev>
+References: <326836@nixpkgs.nixlore.dev> <326836.patch.2bbfe90eee01@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326984
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326836#discussion_r1677260156
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30bdff1c6b99aa7a5daadd7745f9011120b4b475.
+> diff --git a/pkgs/development/libraries/librime/default.nix b/pkgs/development/libraries/librime/default.nix
+> @@ -1,5 +1,5 @@
+>  { lib, stdenv, fetchFromGitHub, cmake, boost, glog, leveldb, marisa, opencc,
+> -  yaml-cpp, gtest, capnproto, pkg-config, plugins ? [ ] }:
+> +  yaml-cpp, gtest, capnproto, pkg-config, librime-lua, plugins ? [ librime-lua ] }:
+
+Is `librime-lua` really used by most user? Should it be the default plugin?

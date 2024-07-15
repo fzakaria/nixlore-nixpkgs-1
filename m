@@ -1,73 +1,97 @@
-From: "aleksana" <me@aleksana.moe>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] greetd.dlm: remove
-Date: Mon, 15 Jul 2024 19:18:47 +0000
-Message-ID: <327463.patch.4ba3b6339c1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] aeon: remove
+Date: Mon, 15 Jul 2024 19:18:48 +0000
+Message-ID: <327463.patch.fe5958dd08b3@nixpkgs.nixlore.dev>
 In-Reply-To: <327463@nixpkgs.nixlore.dev>
 References: <327463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327463/commits/4ba3b6339c1d208f423ce855b9de2067a2114dd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327463/commits/fe5958dd08b355872a13a53cde5f29edda306ad2
 X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found this package while cleaning cargoSha256. Its cargoSha256 was
-actually wrong and included git dependencies, but it has never been
-corrected. I tried fixing it in
-https://github.com/NixOS/nixpkgs/pull/324316 and requested a maintainer
-review, but the maintainer didn't respond to me for the next two weeks.
-Upstream was last updated four years ago. Considering we now have much
-better login managers for greetd, we should no longer need this package.
 ---
- .../display-managers/greetd/dlm.nix           | 27 -------------------
- pkgs/top-level/all-packages.nix               |  2 +-
- 2 files changed, 1 insertion(+), 28 deletions(-)
- delete mode 100644 pkgs/applications/display-managers/greetd/dlm.nix
+ .../applications/blockchains/aeon/default.nix | 45 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 1 insertion(+), 47 deletions(-)
+ delete mode 100644 pkgs/applications/blockchains/aeon/default.nix
 
-diff --git a/pkgs/applications/display-managers/greetd/dlm.nix b/pkgs/applications/display-managers/greetd/dlm.nix
+diff --git a/pkgs/applications/blockchains/aeon/default.nix b/pkgs/applications/blockchains/aeon/default.nix
 deleted file mode 100644
-index a73a96c779a8..000000000000
---- a/pkgs/applications/display-managers/greetd/dlm.nix
+index b380af13663a..000000000000
+--- a/pkgs/applications/blockchains/aeon/default.nix
 +++ /dev/null
-@@ -1,27 +0,0 @@
--{ lib
--, rustPlatform
--, fetchFromSourcehut
+@@ -1,45 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, git, doxygen, graphviz
+-, boost, miniupnpc, openssl, unbound, cppzmq
+-, pcsclite, readline, libsodium
 -}:
 -
--rustPlatform.buildRustPackage rec {
--  pname = "dlm";
--  version = "2020-01-07";
+-let
+-  version = "0.14.2.2";
+-in
+-stdenv.mkDerivation {
+-  pname = "aeon";
+-  inherit version;
 -
--  src = fetchFromSourcehut {
--    owner = "~kennylevinsen";
--    repo = pname;
--    rev = "6b0e11c4f453b1a4d7a32019227539a980b7ce66";
--    sha256 = "1r3w7my0g3v2ya317qnvjx8wnagjahpj7yx72a65hf2pjbf5x42p";
+-  src = fetchFromGitHub {
+-    owner = "aeonix";
+-    repo = "aeon";
+-    rev = "v${version}-aeon";
+-    fetchSubmodules = true;
+-    hash = "sha256-2MptLS12CUm9eUKm+V+yYpbLVwNyZeZ5HvAFyjEc4R4=";
 -  };
 -
--  cargoSha256 = "01a8k60qnx2pgxb2adgw30c2hjb60w6230khm5hyqgmp7z4rm8k8";
+-  nativeBuildInputs = [ cmake pkg-config git doxygen graphviz ];
+-
+-  buildInputs = [
+-    boost miniupnpc openssl unbound
+-    cppzmq pcsclite readline libsodium
+-  ];
+-
+-  cmakeFlags = [
+-    "-DBUILD_GUI_DEPS=ON"
+-    "-DReadline_ROOT_DIR=${readline.dev}"
+-  ];
+-
+-  hardeningDisable = [ "fortify" ];
 -
 -  meta = with lib; {
--    description = "Stupid simple graphical login manager";
--    mainProgram = "dlm";
--    homepage = "https://git.sr.ht/~kennylevinsen/dlm";
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ luc65r ];
--    platforms = platforms.linux;
+-    # Does not build against gcc-13. No development activity upstream
+-    # for past few years.
+-    broken = true;
+-    description = "Private, secure, untraceable currency";
+-    homepage = "http://www.aeon.cash/";
+-    license = licenses.bsd3;
+-    maintainers = [ maintainers.aij ];
+-    platforms = [ "x86_64-linux" ];
 -  };
 -}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index c531a2a06b4c..8939696e7b8a 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -70,6 +70,7 @@ mapAliases ({
+   adom = throw "'adom' has been removed, as it was broken and unmaintained"; # added 2024-05-09
+   advcpmv = throw "'advcpmv' has been removed, as it is not being actively maintained and break recent coreutils."; # Added 2024-03-29
+   aether = throw "aether has been removed from nixpkgs; upstream unmaintained, security issues"; # Added 2023-10-03
++  aeon = throw "aeon has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2024-07-15
+   afl = throw "afl has been removed as the upstream project was archived. Consider using 'aflplusplus'"; # Added 2024-04-21
+   agda-pkg = throw "agda-pkg has been removed due to being unmaintained"; # Added 2024-09-10"
+   agebox = throw "agebox has been removed due to lack of upstream maintenance"; # Added 2024-07-13
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e74e5060f2e7..fb1087f2778f 100644
+index 6dcc91394192..2d1e4f1de38a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -30532,7 +30532,7 @@ with pkgs;
-   };
+@@ -35519,8 +35519,6 @@ with pkgs;
  
-   greetd = recurseIntoAttrs {
--    dlm = callPackage ../applications/display-managers/greetd/dlm.nix { };
-+    dlm = throw "greetd.dlm has been removed as it is broken and abandoned upstream"; #Added 2024-07-15
-     greetd = callPackage ../applications/display-managers/greetd { };
-     gtkgreet = callPackage ../applications/display-managers/greetd/gtkgreet.nix { };
-     regreet = callPackage ../applications/display-managers/greetd/regreet.nix { };
+   ### BLOCKCHAINS / CRYPTOCURRENCIES / WALLETS
+ 
+-  aeon = callPackage ../applications/blockchains/aeon { };
+-
+   alfis = callPackage ../applications/blockchains/alfis {
+     inherit (darwin.apple_sdk.frameworks) Cocoa Security WebKit;
+   };

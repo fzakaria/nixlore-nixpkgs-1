@@ -1,17 +1,22 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_13.compiler-rt-libc: fix python3 setuptools dependency
-Date: Mon, 15 Jul 2024 04:32:27 +0000
-Message-ID: <327038.c2227683786@nixpkgs.nixlore.dev>
-In-Reply-To: <327038@nixpkgs.nixlore.dev>
-References: <327038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cot: mark as broken on Python 3.12 or superior
+Date: Mon, 15 Jul 2024 04:33:05 +0000
+Message-ID: <326930.rc1677302522@nixpkgs.nixlore.dev>
+In-Reply-To: <326930.rc1677126273@nixpkgs.nixlore.dev>
+References: <326930@nixpkgs.nixlore.dev> <326930.rc1677126273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327038#issuecomment-2227683786
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326930#discussion_r1677302522
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated comment with: 
+> diff --git a/pkgs/development/python-modules/cot/default.nix b/pkgs/development/python-modules/cot/default.nix
+> @@ -85,5 +85,6 @@ buildPythonPackage rec {
+>      homepage = "https://github.com/glennmatthews/cot";
+>      license = licenses.mit;
+>      maintainers = with maintainers; [ evanjs ];
+> +    broken = !pythonOlder "3.12"; # Does not build
 
-> Seems to only be used in v13 though it's present in v12 and v14, and dropped in v15.
+You mean `3,11` I guess 😉

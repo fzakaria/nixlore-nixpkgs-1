@@ -1,43 +1,48 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "SamLukeYes" <samlukeyes123@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] unison-ucm: 0.5.22 -> 0.5.24
-Date: Mon, 15 Jul 2024 13:38:41 +0000
-Message-ID: <327372.patch.107b58c71a1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] pacman: 6.1.0 -> 7.0.0
+Date: Mon, 15 Jul 2024 13:38:42 +0000
+Message-ID: <327372.patch.a6df47158066@nixpkgs.nixlore.dev>
 In-Reply-To: <327372@nixpkgs.nixlore.dev>
 References: <327372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/107b58c71a1e20ddc8f8e1037f3a8a7059162769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/a6df47158066d5c219a6e103a1c1fc0a2a44b5bc
 X-GitHub-Login: mindstorms6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/unison/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/package-management/pacman/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/unison/default.nix b/pkgs/development/compilers/unison/default.nix
-index 587ca9d7f35e..67dbb9e57677 100644
---- a/pkgs/development/compilers/unison/default.nix
-+++ b/pkgs/development/compilers/unison/default.nix
-@@ -13,17 +13,17 @@
+diff --git a/pkgs/tools/package-management/pacman/default.nix b/pkgs/tools/package-management/pacman/default.nix
+index 7a5fc098bb2c..d1ef5a778063 100644
+--- a/pkgs/tools/package-management/pacman/default.nix
++++ b/pkgs/tools/package-management/pacman/default.nix
+@@ -40,14 +40,14 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "unison-code-manager";
--  version = "0.5.22";
-+  version = "0.5.24";
+ stdenv.mkDerivation (final: {
+   pname = "pacman";
+-  version = "6.1.0";
++  version = "7.0.0";
  
-   src = if stdenv.isDarwin then
-     fetchurl {
-       url = "https://github.com/unisonweb/unison/releases/download/release/${finalAttrs.version}/ucm-macos.tar.gz";
--      hash = "sha256-Exgi0eKk+ZngpnbfY/btHf+uiXcmummnWKfmCUESWgc=";
-+      hash = "sha256-5LVcN7ly0n68DFqIjA8EJabZa3WwJf1ueqgJ+gPHNbA=";
-     }
-   else
-     fetchurl {
-       url = "https://github.com/unisonweb/unison/releases/download/release/${finalAttrs.version}/ucm-linux.tar.gz";
--      hash = "sha256-EWfyqaFtGJJ5GE0mRTtNC9hHOzbqG9MsvRh5sFq5pRY=";
-+      hash = "sha256-nCNmUYkBWhXL2eN+uQblf7oPkiVwfAKi6v+Cb9Co19g=";
-     };
+   src = fetchFromGitLab {
+     domain = "gitlab.archlinux.org";
+     owner = "pacman";
+     repo = "pacman";
+     rev = "v${final.version}";
+-    hash = "sha256-uHBq1A//YSqFATlyqjC5ZgmvPkNKqp7sVew+nbmLH78=";
++    hash = "sha256-ejOBxN2HjV4dZwFA7zvPz3JUJa0xiJ/jZ+evEQYG1Mc=";
+   };
  
-   # The tarball is just the prebuilt binary, in the archive root.
+   strictDeps = true;
+@@ -107,8 +107,6 @@ stdenv.mkDerivation (final: {
+     "--localstatedir=/var"
+   ];
+ 
+-  hardeningDisable = [ "fortify3" ];
+-
+   postInstall = ''
+     installShellCompletion --bash scripts/pacman --zsh scripts/_pacman
+     wrapProgram $out/bin/makepkg \

@@ -1,18 +1,16 @@
-From: "nazarewk" <nazarewk@users.noreply.github.com>
+From: "jys1670" <jys1670@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/hardware.display: init module
-Date: Mon, 15 Jul 2024 12:13:14 +0000
-Message-ID: <279789.c2228359080@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jul 2024 12:59:10 +0000
+Message-ID: <279789.c2228448167@nixpkgs.nixlore.dev>
 In-Reply-To: <279789@nixpkgs.nixlore.dev>
 References: <279789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279789#issuecomment-2228359080
-X-GitHub-Login: nazarewk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279789#issuecomment-2228448167
+X-GitHub-Login: jys1670
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, so I have:
-- dropped the runtime apply
-- kept the `edido` script (can still be useful for reverting configs and changing them during runtime)
-- [confirmed it's working](https://github.com/nazarewk-iac/nix-configs/commit/255e6213de9686bccc6ef016438faa7c40dce30e) with USB-C <> DP adapter in my laptop
+Thanks! Updated stuff works fine on latest unstable in my use case (tiansu monitors connected via usb4 <> dp adapter)
+Let's poke @K900 once again to speed things up

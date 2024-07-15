@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opera: 111.0.5168.43 -> 111.0.5168.61
-Date: Mon, 15 Jul 2024 14:23:49 +0000
-Message-ID: <325132.c2228630834@nixpkgs.nixlore.dev>
-In-Reply-To: <325132@nixpkgs.nixlore.dev>
-References: <325132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ugs: 2.1.7 -> 2.1.8
+Date: Mon, 15 Jul 2024 14:25:42 +0000
+Message-ID: <325073.c2228635117@nixpkgs.nixlore.dev>
+In-Reply-To: <325073@nixpkgs.nixlore.dev>
+References: <325073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325132#issuecomment-2228630834
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325073#issuecomment-2228635117
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #327383
+Result of `nixpkgs-review pr 325073` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ugs

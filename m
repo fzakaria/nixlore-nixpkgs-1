@@ -1,37 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freeradius: 3.2.3 -> 3.2.4
-Date: Mon, 15 Jul 2024 15:12:14 +0000
-Message-ID: <327395.patch.e447407f399a@nixpkgs.nixlore.dev>
-In-Reply-To: <327395@nixpkgs.nixlore.dev>
-References: <327395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdal: disable flaky tests
+Date: Mon, 15 Jul 2024 15:14:22 +0000
+Message-ID: <327323.c2228747182@nixpkgs.nixlore.dev>
+In-Reply-To: <327323@nixpkgs.nixlore.dev>
+References: <327323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327395/commits/e447407f399a3be22f5361a8acf72a5cfeb857e2
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327323#issuecomment-2228747182
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ea648db7e0f1669b052946efe6457c52232efb7d)
----
- pkgs/servers/freeradius/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@imincik We should probably add the 2 tests here that failed on Hydra:
 
-diff --git a/pkgs/servers/freeradius/default.nix b/pkgs/servers/freeradius/default.nix
-index 7dfd0ceb8c47..e95f403095c0 100644
---- a/pkgs/servers/freeradius/default.nix
-+++ b/pkgs/servers/freeradius/default.nix
-@@ -24,11 +24,11 @@ assert withRest -> withJson;
- 
- stdenv.mkDerivation rec {
-   pname = "freeradius";
--  version = "3.2.3";
-+  version = "3.2.4";
- 
-   src = fetchurl {
-     url = "ftp://ftp.freeradius.org/pub/freeradius/freeradius-server-${version}.tar.gz";
--    hash = "sha256-S94EcSLliMY/4tWZpz96uahjgG+ecW6Io9dwgLSCxXc=";
-+    hash = "sha256-/dR2lJ88mRwZ8U73GZtSLlIEiW0TnGmUY4Hc6biSKUE=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
+https://github.com/OSGeo/gdal/issues/9887#issuecomment-2225823879
+
+```
+=========================== short test summary info ============================
+FAILED gcore/vsiaz.py::test_vsiaz_fake_write - TypeError: Failed expected string as 'msg' parameter, got 'int' instead.
+FAILED gcore/vsioss.py::test_vsioss_6 - AssertionError: (1, 2)
+
+```

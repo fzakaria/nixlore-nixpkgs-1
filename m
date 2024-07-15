@@ -1,148 +1,47 @@
-From: "D3vil0p3r" <vozaanthony@gmail.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-gtk-theme: init at 0-unstable-2024-07-22
-Date: Mon, 15 Jul 2024 17:33:06 +0000
-Message-ID: <327431.patch.0d1c5ff307c2@nixpkgs.nixlore.dev>
-In-Reply-To: <327431@nixpkgs.nixlore.dev>
-References: <327431@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rav1e: add updateScript
+Date: Mon, 15 Jul 2024 17:33:12 +0000
+Message-ID: <327432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327431/commits/0d1c5ff307c29d06a0ca06b8b5e66b2fb4c5353e
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327432
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/matrix-gtk-theme/package.nix | 123 +++++++++++++++++++
- 1 file changed, 123 insertions(+)
- create mode 100644 pkgs/by-name/ma/matrix-gtk-theme/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/ma/matrix-gtk-theme/package.nix b/pkgs/by-name/ma/matrix-gtk-theme/package.nix
-new file mode 100644
-index 000000000000..77283781bcaa
---- /dev/null
-+++ b/pkgs/by-name/ma/matrix-gtk-theme/package.nix
-@@ -0,0 +1,123 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  gnome,
-+  sassc,
-+  gnome-themes-extra,
-+  gtk-engine-murrine,
-+  unstableGitUpdater,
-+  colorVariants ? [ ],
-+  sizeVariants ? [ ],
-+  themeVariants ? [ ],
-+  tweakVariants ? [ ],
-+  iconVariants ? [ ],
-+}:
-+
-+let
-+  pname = "matrix-gtk-theme";
-+  colorVariantList = [
-+    "dark"
-+    "light"
-+  ];
-+  sizeVariantList = [
-+    "compact"
-+    "standard"
-+  ];
-+  themeVariantList = [
-+    "default"
-+    "green"
-+    "grey"
-+    "orange"
-+    "pink"
-+    "purple"
-+    "red"
-+    "teal"
-+    "yellow"
-+    "all"
-+  ];
-+  tweakVariantList = [
-+    "neo"
-+    "trinity"
-+    "black"
-+    "float"
-+    "outline"
-+    "macos"
-+  ];
-+  iconVariantList = [
-+    "Dark"
-+    "Light"
-+    "Sweet"
-+  ];
-+in
-+lib.checkListOfEnum "${pname}: colorVariants" colorVariantList colorVariants lib.checkListOfEnum
-+  "${pname}: sizeVariants"
-+  sizeVariantList
-+  sizeVariants
-+  lib.checkListOfEnum
-+  "${pname}: themeVariants"
-+  themeVariantList
-+  themeVariants
-+  lib.checkListOfEnum
-+  "${pname}: tweakVariants"
-+  tweakVariantList
-+  tweakVariants
-+  lib.checkListOfEnum
-+  "${pname}: iconVariants"
-+  iconVariantList
-+  iconVariants
-+
-+  stdenvNoCC.mkDerivation
-+  {
-+    inherit pname;
-+    version = "0-unstable-2024-07-22";
-+
-+    src = fetchFromGitHub {
-+      owner = "D3vil0p3r";
-+      repo = "Matrix-GTK-Theme";
-+      rev = "f453093dffa0f46596b325c6a760afd6ea6cd810";
-+      hash = "sha256-DfM4nsJZvcNyUUn0opu3OM46sxhsjeeyuUuliQPrU0I=";
-+    };
-+
-+    propagatedUserEnvPkgs = [ gtk-engine-murrine ];
-+
-+    nativeBuildInputs = [
-+      gnome.gnome-shell
-+      sassc
-+    ];
-+    buildInputs = [ gnome-themes-extra ];
-+
-+    dontBuild = true;
-+
-+    passthru.updateScript = unstableGitUpdater { };
-+
-+    postPatch = ''
-+      patchShebangs themes/install.sh
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+      mkdir -p $out/share/themes
-+      cd themes
-+      ./install.sh -n Matrix \
-+      ${lib.optionalString (colorVariants != [ ]) "-c " + toString colorVariants} \
-+      ${lib.optionalString (sizeVariants != [ ]) "-s " + toString sizeVariants} \
-+      ${lib.optionalString (themeVariants != [ ]) "-t " + toString themeVariants} \
-+      ${lib.optionalString (tweakVariants != [ ]) "--tweaks " + toString tweakVariants} \
-+      -d "$out/share/themes"
-+      cd ../icons
-+      ${lib.optionalString (iconVariants != [ ]) ''
-+        mkdir -p $out/share/icons
-+        cp -a ${toString (map (v: "Matrix-${v}") iconVariants)} $out/share/icons/
-+      ''}
-+      runHook postInstall
-+    '';
-+
-+    meta = {
-+      description = "GTK theme based on the Matrix colour palette";
-+      homepage = "https://github.com/D3vil0p3r/Matrix-GTK-Theme";
-+      license = lib.licenses.gpl3Plus;
-+      maintainers = with lib.maintainers; [ d3vil0p3r ];
-+      platforms = lib.platforms.unix;
-+    };
-+  }
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327432
+base-commit: 56d6da9252d433938ad9ae53b7c50f8bab10482e

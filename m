@@ -1,86 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.miniaudio: 1.59 -> 1.60
-Date: Mon, 15 Jul 2024 08:02:44 +0000
-Message-ID: <327301.patch.4a5cc1d9aef7@nixpkgs.nixlore.dev>
-In-Reply-To: <327301@nixpkgs.nixlore.dev>
-References: <327301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tabula: remove
+Date: Mon, 15 Jul 2024 08:05:51 +0000
+Message-ID: <327282.r2177089388@nixpkgs.nixlore.dev>
+In-Reply-To: <327282@nixpkgs.nixlore.dev>
+References: <327282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327301/commits/4a5cc1d9aef7d01db529ac01603cff81efedcc15
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327282#pullrequestreview-2177089388
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/irmen/pyminiaudio/compare/refs/tags/v1.59...v1.60
+Approved.
 
-Changelog: https://github.com/irmen/pyminiaudio/releases/tag/v1.60
----
- .../python-modules/miniaudio/default.nix      | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/development/python-modules/miniaudio/default.nix b/pkgs/development/python-modules/miniaudio/default.nix
-index ce4638f6e3ba..527bd34728e8 100644
---- a/pkgs/development/python-modules/miniaudio/default.nix
-+++ b/pkgs/development/python-modules/miniaudio/default.nix
-@@ -2,8 +2,8 @@
-   lib,
-   stdenv,
-   buildPythonPackage,
--  pythonOlder,
-   fetchFromGitHub,
-+  setuptools,
-   miniaudio,
-   cffi,
-   pytestCheckHook,
-@@ -24,41 +24,41 @@ let
- in
- buildPythonPackage rec {
-   pname = "miniaudio";
--  version = "1.59";
--
--  disabled = pythonOlder "3.6";
--
--  format = "setuptools";
-+  version = "1.60";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "irmen";
-     repo = "pyminiaudio";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-tMQOGqEThtownW3cnNpCzWye0Uo/Es7E8abVySo1QnQ=";
-+    hash = "sha256-Bw9zq98RJmfp6KoZ43SNsh7vVrhUe6GNzcM4flxPJ60=";
-   };
- 
-   postPatch = ''
-     rm -r miniaudio
-     ln -s ${miniaudio'} miniaudio
-     substituteInPlace build_ffi_module.py \
--      --replace "miniaudio/stb_vorbis.c" "miniaudio/extras/stb_vorbis.c";
-+      --replace-fail "miniaudio/stb_vorbis.c" "miniaudio/extras/stb_vorbis.c";
-     substituteInPlace miniaudio.c \
--      --replace "miniaudio/stb_vorbis.c" "miniaudio/extras/stb_vorbis.c";
-+      --replace-fail "miniaudio/stb_vorbis.c" "miniaudio/extras/stb_vorbis.c";
-   '';
- 
-+  build-system = [ setuptools ];
-+
-   buildInputs = lib.optionals stdenv.isDarwin [
-     AudioToolbox
-     CoreAudio
-   ];
- 
-   propagatedNativeBuildInputs = [ cffi ];
--  propagatedBuildInputs = [ cffi ];
-+  dependencies = [ cffi ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   pythonImportsCheck = [ "miniaudio" ];
- 
-   meta = with lib; {
-+    changelog = "https://github.com/irmen/pyminiaudio/releases/tag/v${version}";
-     description = "Python bindings for the miniaudio library and its decoders";
-     homepage = "https://github.com/irmen/pyminiaudio";
-     license = licenses.mit;
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

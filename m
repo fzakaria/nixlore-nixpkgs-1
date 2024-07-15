@@ -1,19 +1,19 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: vimPlugins.windows-nvim: dependency not found
-Date: Mon, 15 Jul 2024 11:03:46 +0000
-Message-ID: <312050.c2228237579@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jul 2024 15:27:03 +0000
+Message-ID: <312050.c2228776447@nixpkgs.nixlore.dev>
 In-Reply-To: <312050@nixpkgs.nixlore.dev>
 References: <312050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312050#issuecomment-2228237579
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312050#issuecomment-2228776447
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Either you convert luaPackages.middleclass to a neovim plugin...
+if you look at maintainers/scripts/luarocks-packages.csv, you will see there are already several neovim plugins packaged as luarocks plugins. And the approach seems to gain traction. I've edited the landing page of https://github.com/nvim-neorocks/ to explain what we want to achieve at neorocks. 
 
-@teto thanks this worked well, I updated #312311.
-
-NURR seems interesting, I will look into it later. If this will be the preferred way of packaging neovim plugins with dependencies, should we start migrating plugins to luarocks?
+Adding the plugins to nurr is as easy as https://github.com/nvim-neorocks/nurr/pull/14/files It would be best if the plugin author would take that task upon themselves via https://github.com/nvim-neorocks/luarocks-tag-release/ as described in my previous comment's link but that might be too early (do you think winmdows-nvim author would welcome the idea to put his plugin on luarocks ?).
+Then the luarocks packages can be added to maintainers/scripts/luarocks-packages.csv and the luarocks package set updated as per the documentation.
+Then as you did in your PR, you can add in vim/overrides.nix `windows-nvim = buildNeovimPlugin { luaAttr = "windows-nvim"; }`. The nixpkgs side of things could be made less redundant I admit.

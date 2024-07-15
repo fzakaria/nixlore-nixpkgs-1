@@ -1,27 +1,23 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] vimPlugins.url-open: init at 2024-02-03
-Date: Mon, 15 Jul 2024 09:14:11 +0000
-Message-ID: <327083.rc1677529237@nixpkgs.nixlore.dev>
-In-Reply-To: <327083.rc1677459380@nixpkgs.nixlore.dev>
-References: <327083@nixpkgs.nixlore.dev> <327083.rc1677459380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] linux_6_10: init at 6.10
+Date: Mon, 15 Jul 2024 09:14:37 +0000
+Message-ID: <327275.rc1677529791@nixpkgs.nixlore.dev>
+In-Reply-To: <327275.rc1677524959@nixpkgs.nixlore.dev>
+References: <327275@nixpkgs.nixlore.dev> <327275.rc1677524959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327083#discussion_r1677529237
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327275#discussion_r1677529791
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
-> @@ -226,18 +226,18 @@ Some plugins require overrides in order to function properly. Overrides are plac
-> [...]
+> diff --git a/pkgs/os-specific/linux/kernel/perf/default.nix b/pkgs/os-specific/linux/kernel/perf/default.nix
+> @@ -60,6 +61,15 @@ stdenv.mkDerivation {
 >  
->  ## Updating plugins in nixpkgs {#updating-plugins-in-nixpkgs}
+>    inherit (kernel) src;
 >  
->  Run the update script with a GitHub API token that has at least `public_repo` access. Running the script without the token is likely to result in rate-limiting (429 errors). For steps on creating an API token, please refer to [GitHub's token documentation](https://docs.github.com/en/free-pro-team@latest/github/authenticating-to-github/creating-a-personal-access-token).
->  
->  ```sh
-> -GITHUB_API_TOKEN=my_token ./pkgs/applications/editors/vim/plugins/update.py
-> +GITHUB_API_TOKEN=my_token nix-shell -p vimPluginsUpdater --run vim-plugins-updater
+> +  patches = lib.optionals (lib.versionAtLeast kernel.version "6.10") [
+> +    # Revert patch that breaks build horribly.
 
-wouldn't `--github-token=$GITHUB_API_TOKEN` keep the best of both worlds ?
+Gentoo people submitted a patch upstream to actually hold pkg-config correctly: https://lore.kernel.org/linux-perf-users/20240606153625.2255470-2-amadio@gentoo.org/

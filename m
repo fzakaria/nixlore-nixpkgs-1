@@ -1,27 +1,23 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.finetuning-scheduler: init at 2.3.3
-Date: Mon, 15 Jul 2024 02:02:01 +0000
-Message-ID: <318695.rc1677259326@nixpkgs.nixlore.dev>
-In-Reply-To: <318695.rc1677256099@nixpkgs.nixlore.dev>
-References: <318695@nixpkgs.nixlore.dev> <318695.rc1677256099@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jul 2024 03:15:50 +0000
+Message-ID: <318695.c2227635718@nixpkgs.nixlore.dev>
+In-Reply-To: <318695@nixpkgs.nixlore.dev>
+References: <318695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318695#discussion_r1677259326
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318695#issuecomment-2227635718
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/finetuning-scheduler/default.nix b/pkgs/development/python-modules/finetuning-scheduler/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +    hash = "sha256-Nci+NcfcaZV3NH3MTCyr8PwPdDykJTdq8+CmtngWdiM=";
-> +  };
-> +
-> +  build-system = [
-> +    setuptools
-> +  ];
-> +
-> +  propagatedBuildInputs = [
+Result of `nixpkgs-review pr 318695` at 0b308faa run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Done, sorry.
+  1 package marked as broken and skipped:
+
+- python312Packages.finetuning-scheduler
+
+  1 package failed to build:
+
+- python311Packages.finetuning-scheduler <https://gist.github.com/natsukium/300eca2d2e4558e7e6017779648ce0bd>

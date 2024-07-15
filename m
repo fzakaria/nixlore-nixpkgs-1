@@ -1,50 +1,54 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] binary: 0.3 -> 0.3.1
-Date: Mon, 15 Jul 2024 17:09:07 +0000
-Message-ID: <327423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] binary: 0.3 -> 0.3.1
+Date: Mon, 15 Jul 2024 17:09:08 +0000
+Message-ID: <327423.patch.e259e0aec6a2@nixpkgs.nixlore.dev>
+In-Reply-To: <327423@nixpkgs.nixlore.dev>
+References: <327423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327423/commits/e259e0aec6a228b0d291fd9423d65d035677d2fa
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Changelog: https://github.com/fizzyizzy05/binary/releases/tag/0.3.1
 Diff: https://github.com/fizzyizzy05/binary/compare/0.3...0.3.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bi/binary/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327423
-base-commit: 819835ba3bc003422dbcd3b6f37a78042cfad481
+diff --git a/pkgs/by-name/bi/binary/package.nix b/pkgs/by-name/bi/binary/package.nix
+index 1a908e526565..fef93db98987 100644
+--- a/pkgs/by-name/bi/binary/package.nix
++++ b/pkgs/by-name/bi/binary/package.nix
+@@ -3,6 +3,7 @@
+   fetchFromGitHub,
+   python3Packages,
+   appstream,
++  blueprint-compiler,
+   desktop-file-utils,
+   glib,
+   gobject-introspection,
+@@ -15,18 +16,19 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "binary";
+-  version = "0.3";
++  version = "0.3.1";
+   format = "other";
+ 
+   src = fetchFromGitHub {
+     owner = "fizzyizzy05";
+     repo = "binary";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-bR0oCqbnyUTCueT4f0Ij7qbwjNnN4eMDAOUK9MnCEJ0=";
++    hash = "sha256-4Ep7d5grMXCCy9tL8wquJsx13jVIp+piDPeJh6mYFpI=";
+   };
+ 
+   nativeBuildInputs = [
+     appstream
++    blueprint-compiler
+     desktop-file-utils
+     glib # need glib-compile-schemas
+     gobject-introspection

@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pylint: 3.2.3 -> 3.2.5
-Date: Mon, 15 Jul 2024 10:47:32 +0000
-Message-ID: <327330.patch.9c28d412460b@nixpkgs.nixlore.dev>
-In-Reply-To: <327330@nixpkgs.nixlore.dev>
-References: <327330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprspace: remove
+Date: Mon, 15 Jul 2024 10:54:35 +0000
+Message-ID: <327300.c2228221718@nixpkgs.nixlore.dev>
+In-Reply-To: <327300@nixpkgs.nixlore.dev>
+References: <327300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327330/commits/9c28d412460bb72d0040baadae220c7cdbfd3c85
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327300#issuecomment-2228221718
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'd note that this is NO WAY related to `Hyprland`. (for me and other reviewers)
 
-diff --git a/pkgs/development/python-modules/pylint/default.nix b/pkgs/development/python-modules/pylint/default.nix
-index 01491a2a619a..125e8ae3ed70 100644
---- a/pkgs/development/python-modules/pylint/default.nix
-+++ b/pkgs/development/python-modules/pylint/default.nix
-@@ -23,7 +23,7 @@
- 
- buildPythonPackage rec {
-   pname = "pylint";
--  version = "3.2.3";
-+  version = "3.2.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-     owner = "pylint-dev";
-     repo = "pylint";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-J+68YwjVhaMPlvLCMI/BdnUCQPDYU9u0pIvOYlbzWvs=";
-+    hash = "sha256-b3KkSgTmN6ojMJaVQGwvHIa41M2eZS9prxcL5peX/xU=";
-   };
- 
-   build-system = [ setuptools ];
+```log
+Building from the upstream repo works fine.
+❯  nix build github:hyprspace/hyprspace#hyprspace --print-out-paths
+/nix/store/7pp0pwbmjkqvkmf6l9m554ycsbpfgi0g-hyprspace-0.10.1
+```
+
+CC: @Gerg-L @max-privatevoid

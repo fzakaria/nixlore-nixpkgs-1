@@ -1,47 +1,107 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bibata-extra-cursors: remove
-Date: Mon, 15 Jul 2024 07:56:09 +0000
-Message-ID: <327299@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bibata-extra-cursors: remove
+Date: Mon, 15 Jul 2024 07:56:10 +0000
+Message-ID: <327299.patch.184016cf9f93@nixpkgs.nixlore.dev>
+In-Reply-To: <327299@nixpkgs.nixlore.dev>
+References: <327299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327299/commits/184016cf9f9381ac7c25b583b05de5a5da36189e
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/data/icons/bibata-cursors/extra.nix | 56 ------------------------
+ pkgs/top-level/aliases.nix               |  1 +
+ pkgs/top-level/all-packages.nix          |  1 -
+ 3 files changed, 1 insertion(+), 57 deletions(-)
+ delete mode 100644 pkgs/data/icons/bibata-cursors/extra.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327299
-base-commit: f0a375cf7d1d33b2aa8264c4f8a0864f82fdebf2
+diff --git a/pkgs/data/icons/bibata-cursors/extra.nix b/pkgs/data/icons/bibata-cursors/extra.nix
+deleted file mode 100644
+index ed9a70a6d321..000000000000
+--- a/pkgs/data/icons/bibata-cursors/extra.nix
++++ /dev/null
+@@ -1,56 +0,0 @@
+-{ lib
+-, stdenvNoCC
+-, fetchFromGitHub
+-, fetchurl
+-, clickgen
+-, unzip
+-}:
+-
+-stdenvNoCC.mkDerivation rec {
+-  pname = "bibata-extra-cursors";
+-  version = "1.0.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "ful1e5";
+-    repo = "Bibata_Extra_Cursor";
+-    rev = "v${version}";
+-    sha256 = "0wndl4c547k99y0gq922hn7z1mwdgxvvyjfm6757g6shfbcmkz7m";
+-  };
+-
+-  bitmaps = fetchurl {
+-    url = "https://github.com/ful1e5/Bibata_Extra_Cursor/releases/download/v${version}/bitmaps.zip";
+-    sha256 = "0vf14ln53wigaq3dkqdk5avarqplsq751nlv72da04ms6gqjfhdl";
+-  };
+-
+-  nativeBuildInputs = [ unzip ];
+-
+-  buildInputs = [ clickgen ];
+-
+-  buildPhase = ''
+-    mkdir bitmaps
+-    unzip $bitmaps -d bitmaps
+-    rm -rf themes
+-    cd builder && make build_unix
+-  '';
+-
+-  installPhase = ''
+-    install -dm 0755 $out/share/icons
+-    cd ../
+-    cp -rf themes/* $out/share/icons/
+-  '';
+-
+-  postPatch = ''
+-    substituteInPlace "builder/Makefile" \
+-      --replace "/bin/bash" "bash"
+-  '';
+-
+-  meta = with lib; {
+-    description = "Material Based Cursor Theme";
+-    homepage = "https://github.com/ful1e5/Bibata_Extra_Cursor";
+-    license = licenses.gpl3;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ dtzWill AdsonCicilioti ];
+-    # unmaintained as of Nov 9, 2022. unable to be build with clickgen version 2.x
+-    broken = true;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 8ab369ee5b3c..de57b82b3083 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -132,6 +132,7 @@ mapAliases ({
+   bee-unstable = throw "bee-unstable has been removed, use 'bee' instead"; # Added 2024-02-12
+   bee-clef = throw "bee-clef has been removed as the upstream project was archived"; # Added 2024-02-12
+   beignet = throw "beignet was removed as it was never ported from old llvmPackages_6 upstream"; # added 2024-01-08
++  bibata-extra-cursors = throw "bibata-cursors has been removed as it was broken"; # Added 2024-07-15
+   bitcoin-unlimited = throw "bitcoin-unlimited has been removed as it was broken and unmaintained"; # Added 2024-07-15
+   bitcoind-unlimited = throw "bitcoind-unlimited has been removed as it was broken and unmaintained"; # Added 2024-07-15
+   binance = throw "binance has been removed, because it depends on a very outdated and insecure version of electron"; # Added 2023-11-09
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 13a3a9dbb8e2..d441af35e552 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27974,7 +27974,6 @@ with pkgs;
+ 
+   bgnet = callPackage ../data/documentation/bgnet { };
+ 
+-  bibata-extra-cursors = callPackage ../data/icons/bibata-cursors/extra.nix { };
+   bibata-cursors-translucent = callPackage ../data/icons/bibata-cursors/translucent.nix { };
+ 
+   apple-cursor = callPackage ../data/icons/apple-cursor { };

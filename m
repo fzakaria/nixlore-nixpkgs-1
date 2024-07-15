@@ -1,266 +1,124 @@
-From: "Matthieu C." <886074+teto@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] vimPluginsUpdater: make development easier
-Date: Mon, 15 Jul 2024 13:39:22 +0000
-Message-ID: <327372.patch.6400b9e23e16@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] {bitcoin-unlimited, bitcoind-unlimited}: remove
+Date: Mon, 15 Jul 2024 13:39:23 +0000
+Message-ID: <327372.patch.6377072f58f9@nixpkgs.nixlore.dev>
 In-Reply-To: <327372@nixpkgs.nixlore.dev>
 References: <327372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/6400b9e23e16caedb778f745fa82343fbcd40e7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372/commits/6377072f58f9de0c3637cc2a3a89748b44fe98fe
 X-GitHub-Login: mindstorms6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix develop .#vimPluginsUpdater` now lets you enter a shell where you
-can run `pkgs/applications/editors/vim/plugins/update.py` and
-iteratively develop !
-
-- removed `warn` warning from python by using `warning` instead
-- `plugin2nix` was calling the same bit of code over and over thus
-  slowing down the generator by a lot
 ---
- maintainers/scripts/__init__.py               |  0
- maintainers/scripts/pluginupdate.py           | 14 +++--
- .../editors/vim/plugins/update.py             | 56 +++++++++++--------
- .../editors/vim/plugins/updater.nix           | 16 +++---
- .../lua-modules/updater/updater.py            |  2 +-
- 5 files changed, 52 insertions(+), 36 deletions(-)
- create mode 100644 maintainers/scripts/__init__.py
+ .../blockchains/bitcoin-unlimited/default.nix | 64 -------------------
+ pkgs/top-level/aliases.nix                    |  2 +
+ pkgs/top-level/all-packages.nix               |  9 ---
+ 3 files changed, 2 insertions(+), 73 deletions(-)
+ delete mode 100644 pkgs/applications/blockchains/bitcoin-unlimited/default.nix
 
-diff --git a/maintainers/scripts/__init__.py b/maintainers/scripts/__init__.py
-new file mode 100644
-index 000000000000..e69de29bb2d1
-diff --git a/maintainers/scripts/pluginupdate.py b/maintainers/scripts/pluginupdate.py
-index ce4f55ae1e3c..2e38023301a0 100644
---- a/maintainers/scripts/pluginupdate.py
-+++ b/maintainers/scripts/pluginupdate.py
-@@ -142,7 +142,7 @@ class Repo:
-         return loaded
- 
-     def prefetch(self, ref: Optional[str]) -> str:
--        print("Prefetching")
-+        print("Prefetching %s", self.uri)
-         loaded = self._prefetch(ref)
-         return loaded["sha256"]
- 
-@@ -266,6 +266,7 @@ class PluginDesc:
- 
-     @staticmethod
-     def load_from_csv(config: FetchConfig, row: Dict[str, str]) -> "PluginDesc":
-+        log.debug("Loading row %s", row)
-         branch = row["branch"]
-         repo = make_repo(row["repo"], branch.strip())
-         repo.token = config.github_token
-@@ -328,7 +329,7 @@ def load_plugins_from_csv(
- 
- 
- 
--def run_nix_expr(expr, nixpkgs: str):
-+def run_nix_expr(expr, nixpkgs: str, **args):
-     '''
-     :param expr nix expression to fetch current plugins
-     :param nixpkgs Path towards a nixpkgs checkout
-@@ -347,7 +348,7 @@ def run_nix_expr(expr, nixpkgs: str):
-             nix_path,
-         ]
-         log.debug("Running command: %s", " ".join(cmd))
--        out = subprocess.check_output(cmd, timeout=90)
-+        out = subprocess.check_output(cmd, **args)
-         data = json.loads(out)
-         return data
- 
-@@ -736,6 +737,7 @@ def rewrite_input(
-     redirects: Redirects = {},
-     append: List[PluginDesc] = [],
- ):
-+    log.info("Rewriting input file %s", input_file)
-     plugins = load_plugins_from_csv(
-         config,
-         input_file,
-@@ -744,10 +746,14 @@ def rewrite_input(
-     plugins.extend(append)
- 
-     if redirects:
-+        log.debug("Dealing with deprecated plugins listed in %s", deprecated)
-+
-         cur_date_iso = datetime.now().strftime("%Y-%m-%d")
-         with open(deprecated, "r") as f:
-             deprecations = json.load(f)
-+        # TODO parallelize this step
-         for pdesc, new_repo in redirects.items():
-+            log.info("Rewriting input file %s", input_file)
-             new_pdesc = PluginDesc(new_repo, pdesc.branch, pdesc.alias)
-             old_plugin, _ = prefetch_plugin(pdesc)
-             new_plugin, _ = prefetch_plugin(new_pdesc)
-@@ -791,7 +797,7 @@ def update_plugins(editor: Editor, args):
-     start_time = time.time()
-     redirects = update()
-     duration = time.time() - start_time
--    print(f"The plugin update took {duration}s.")
-+    print(f"The plugin update took {duration:.2f}s.")
-     editor.rewrite_input(fetch_config, args.input_file, editor.deprecated, redirects)
- 
-     autocommit = not args.no_commit
-diff --git a/pkgs/applications/editors/vim/plugins/update.py b/pkgs/applications/editors/vim/plugins/update.py
-index e7e50c21d475..a8525b9018b5 100755
---- a/pkgs/applications/editors/vim/plugins/update.py
-+++ b/pkgs/applications/editors/vim/plugins/update.py
-@@ -40,7 +40,9 @@ ROOT = Path(os.path.dirname(os.path.abspath(inspect.getfile(inspect.currentframe
- import pluginupdate
- import importlib
- from pluginupdate import run_nix_expr, PluginDesc
--import treesitter
-+
-+treesitter = importlib.import_module('nvim-treesitter.update')
-+
- 
- 
- HEADER = (
-@@ -54,14 +56,37 @@ class VimEditor(pluginupdate.Editor):
-     nvim_treesitter_updated = False
- 
-     def generate_nix(
--        self, plugins: List[Tuple[PluginDesc, pluginupdate.Plugin]], outfile: str
-+        self,
-+        plugins: List[Tuple[PluginDesc, pluginupdate.Plugin]],
-+        outfile: str
-     ):
-+        log.info("Generating nix code")
-         sorted_plugins = sorted(plugins, key=lambda v: v[0].name.lower())
-+        log.debug("Loading nvim-treesitter revision from nix...")
-         nvim_treesitter_rev = pluginupdate.run_nix_expr(
--            "(import <localpkgs> { }).vimPlugins.nvim-treesitter.src.rev", self.nixpkgs
-+            "(import <localpkgs> { }).vimPlugins.nvim-treesitter.src.rev",
-+            self.nixpkgs,
-+            timeout=10
-         )
- 
-+        GET_PLUGINS_LUA = """
-+        with import <localpkgs> {};
-+        lib.attrNames lua51Packages"""
-+        log.debug("Loading list of lua plugins...")
-+        luaPlugins = run_nix_expr(GET_PLUGINS_LUA, self.nixpkgs, timeout=30)
-+
-+        def _isNeovimPlugin(plug: pluginupdate.Plugin) -> bool:
-+            """
-+            Whether it's a neovim-only plugin
-+            We can check if it's available in lua packages
-+            """
-+            if plug.normalized_name in luaPlugins:
-+                log.debug("%s is a neovim plugin", plug)
-+                return True
-+            return False
-+
-         with open(outfile, "w+") as f:
-+            log.debug("Writing to %s", outfile)
-             f.write(HEADER)
-             f.write(
-                 textwrap.dedent(
-@@ -74,7 +99,7 @@ class VimEditor(pluginupdate.Editor):
-                 )
-             )
-             for pdesc, plugin in sorted_plugins:
--                content = self.plugin2nix(pdesc, plugin)
-+                content = self.plugin2nix(pdesc, plugin, _isNeovimPlugin(plugin))
-                 f.write(content)
-                 if (
-                     plugin.name == "nvim-treesitter"
-@@ -84,27 +109,10 @@ class VimEditor(pluginupdate.Editor):
-             f.write("\n}\n")
-         print(f"updated {outfile}")
- 
--    def plugin2nix(self, pdesc: PluginDesc, plugin: pluginupdate.Plugin) -> str:
--        GET_PLUGINS_LUA = """
--        with import <localpkgs> {};
--        lib.attrNames lua51Packages"""
--        luaPlugins = run_nix_expr(GET_PLUGINS_LUA, self.nixpkgs)
-+    def plugin2nix(self, pdesc: PluginDesc, plugin: pluginupdate.Plugin, isNeovim: bool) -> str:
- 
-         repo = pdesc.repo
- 
--        def _isNeovimPlugin(plug: pluginupdate.Plugin) -> bool:
--            """
--            Whether it's a neovim-only plugin
--            We can check if it's available in lua packages
--            """
--            # global luaPlugins
--            if plug.normalized_name in luaPlugins:
--                log.debug("%s is a neovim plugin", plug)
--                return True
--            return False
+diff --git a/pkgs/applications/blockchains/bitcoin-unlimited/default.nix b/pkgs/applications/blockchains/bitcoin-unlimited/default.nix
+deleted file mode 100644
+index 4cd60294a81d..000000000000
+--- a/pkgs/applications/blockchains/bitcoin-unlimited/default.nix
++++ /dev/null
+@@ -1,64 +0,0 @@
+-{ lib, stdenv, fetchFromGitLab, pkg-config, autoreconfHook, openssl, db48, boost
+-, zlib, miniupnpc, util-linux, protobuf, qrencode, libevent, python3
+-, withGui, wrapQtAppsHook ? null, qtbase ? null, qttools ? null
+-, Foundation, ApplicationServices, AppKit }:
 -
--        isNeovim = _isNeovimPlugin(plugin)
+-stdenv.mkDerivation rec {
+-  pname = "bitcoin" + lib.optionalString (!withGui) "d" + "-unlimited";
+-  version = "1.10.0.0";
 -
-         content = f"  {plugin.normalized_name} = "
-         src_nix = repo.as_nix(plugin)
-         content += """{buildFn} {{
-@@ -159,8 +167,8 @@ class VimEditor(pluginupdate.Editor):
- def main():
-     global luaPlugins
+-  src = fetchFromGitLab {
+-    owner = "bitcoinunlimited";
+-    repo = "BCHUnlimited";
+-    rev = "BCHunlimited${version}";
+-    hash = "sha256-d+giTXq/6HpysRAPT7yOl/B1x4zie9irs4O7cJsBqHg=";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config autoreconfHook python3 ]
+-    ++ lib.optionals withGui [ wrapQtAppsHook qttools ];
+-  buildInputs = [ openssl db48 boost zlib
+-                  miniupnpc util-linux protobuf libevent ]
+-                  ++ lib.optionals withGui [ qtbase qttools qrencode ]
+-                  ++ lib.optionals stdenv.isDarwin [ Foundation ApplicationServices AppKit ];
+-
+-  configureFlags = [ "--with-boost-libdir=${boost.out}/lib" ]
+-                     ++ lib.optionals withGui [ "--with-gui=qt5"
+-                                            "--with-qt-bindir=${qtbase.dev}/bin:${qttools.dev}/bin"
+-                                          ];
+-  enableParallelBuilding = true;
+-
+-  meta = with lib; {
+-    description = "Peer-to-peer electronic cash system (Unlimited client)";
+-    longDescription= ''
+-      Bitcoin is a free open source peer-to-peer electronic cash system that is
+-      completely decentralized, without the need for a central server or trusted
+-      parties. Users hold the crypto keys to their own money and transact directly
+-      with each other, with the help of a P2P network to check for double-spending.
+-
+-      The Bitcoin Unlimited (BU) project seeks to provide a voice to all
+-      stakeholders in the Bitcoin ecosystem.
+-
+-      Every node operator or miner can currently choose their own blocksize limit
+-      by modifying their client. Bitcoin Unlimited makes the process easier by
+-      providing a configurable option for the accepted and generated blocksize via
+-      a GUI menu. Bitcoin Unlimited further provides a user-configurable failsafe
+-      setting allowing you to accept a block larger than your maximum accepted
+-      blocksize if it reaches a certain number of blocks deep in the chain.
+-
+-      The Bitcoin Unlimited client is not a competitive block scaling proposal
+-      like BIP-101, BIP-102, etc. Instead it tracks consensus. This means that it
+-      tracks the blockchain that the hash power majority follows, irrespective of
+-      blocksize, and signals its ability to accept larger blocks via protocol and
+-      block versioning fields.
+-
+-      If you support an increase in the blocksize limit by any means - or just
+-      support Bitcoin conflict resolution as originally envisioned by its founder -
+-      consider running a Bitcoin Unlimited client.
+-    '';
+-    homepage = "https://www.bitcoinunlimited.info/";
+-    maintainers = with maintainers; [ DmitryTsygankov ];
+-    license = licenses.mit;
+-    broken = true;
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index d59992da0c0f..dd66d8211343 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -131,6 +131,8 @@ mapAliases ({
+   bee-unstable = throw "bee-unstable has been removed, use 'bee' instead"; # Added 2024-02-12
+   bee-clef = throw "bee-clef has been removed as the upstream project was archived"; # Added 2024-02-12
+   beignet = throw "beignet was removed as it was never ported from old llvmPackages_6 upstream"; # added 2024-01-08
++  bitcoin-unlimited = throw "bitcoin-unlimited has been removed as it was broken and unmaintained"; # Added 2024-07-15
++  bitcoind-unlimited = throw "bitcoind-unlimited has been removed as it was broken and unmaintained"; # Added 2024-07-15
+   binance = throw "binance has been removed, because it depends on a very outdated and insecure version of electron"; # Added 2023-11-09
+   bird2 = bird; # Added 2022-02-21
+   bitwarden = bitwarden-desktop; # Added 2024-02-25
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1cce1238762c..8118ba634be5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35559,15 +35559,6 @@ with pkgs;
+     withGui = false;
+   };
  
--    log.debug(f"Loading from {ROOT}/../get-plugins.nix")
--    with open(f"{ROOT}/../get-plugins.nix") as f:
-+    log.debug(f"Loading from {ROOT}/get-plugins.nix")
-+    with open(f"{ROOT}/get-plugins.nix") as f:
-         GET_PLUGINS = f.read()
-     editor = VimEditor(
-         "vim", Path("pkgs/applications/editors/vim/plugins"), GET_PLUGINS
-diff --git a/pkgs/applications/editors/vim/plugins/updater.nix b/pkgs/applications/editors/vim/plugins/updater.nix
-index afa245d9be9e..00fb8b8dedc5 100644
---- a/pkgs/applications/editors/vim/plugins/updater.nix
-+++ b/pkgs/applications/editors/vim/plugins/updater.nix
-@@ -7,14 +7,14 @@
- , nurl
+-  bitcoin-unlimited  = libsForQt5.callPackage ../applications/blockchains/bitcoin-unlimited {
+-    inherit (darwin.apple_sdk.frameworks) Foundation ApplicationServices AppKit;
+-    withGui = true;
+-  };
+-  bitcoind-unlimited = callPackage ../applications/blockchains/bitcoin-unlimited {
+-    inherit (darwin.apple_sdk.frameworks) Foundation ApplicationServices AppKit;
+-    withGui = false;
+-  };
+-
+   btcpayserver = callPackage ../applications/blockchains/btcpayserver { };
  
- # optional
--, vimPlugins
--, neovim
-+, neovim-unwrapped
- }:
- buildPythonApplication {
--  format = "other";
-   pname = "vim-plugins-updater";
-   version = "0.1";
- 
-+  format = "other";
-+
-   nativeBuildInputs = [
-     makeWrapper
-     python3Packages.wrapPython
-@@ -29,16 +29,18 @@ buildPythonApplication {
-   installPhase = ''
-     mkdir -p $out/bin $out/lib
-     cp ${./update.py} $out/bin/vim-plugins-updater
--    cp ${./get-plugins.nix} $out/get-plugins.nix
--    cp ${./nvim-treesitter/update.py} $out/lib/treesitter.py
--    cp ${../../../../../maintainers/scripts/pluginupdate.py} $out/lib/pluginupdate.py
-+    cp ${./get-plugins.nix} $out/bin/get-plugins.nix
- 
-     # wrap python scripts
-     makeWrapperArgs+=( --prefix PATH : "${lib.makeBinPath [
--      nix nix-prefetch-git neovim nurl ]}" --prefix PYTHONPATH : "$out/lib" )
-+      nix nix-prefetch-git neovim-unwrapped nurl ]}" --prefix PYTHONPATH : "${./.}:${../../../../../maintainers/scripts}" )
-     wrapPythonPrograms
-   '';
- 
-+  shellHook = ''
-+    export PYTHONPATH=pkgs/applications/editors/vim/plugins:maintainers/scripts:$PYTHONPATH
-+    '';
-+
-   meta.mainProgram = "vim-plugins-updater";
- }
- 
-diff --git a/pkgs/development/lua-modules/updater/updater.py b/pkgs/development/lua-modules/updater/updater.py
-index f0a91a313919..335e15c44427 100755
---- a/pkgs/development/lua-modules/updater/updater.py
-+++ b/pkgs/development/lua-modules/updater/updater.py
-@@ -177,7 +177,7 @@ def generate_pkg_nix(plug: LuaPlugin):
-                 "'version' and 'ref' will be ignored as the rockspec is hardcoded for package %s"
-                 % plug.name
-             )
--            log.warn(msg)
-+            log.warning(msg)
- 
-         log.debug("Updating from rockspec %s", plug.rockspec)
-         cmd.append(plug.rockspec)
+   btcpayserver-altcoins = callPackage ../applications/blockchains/btcpayserver { altcoinSupport = true; };

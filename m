@@ -1,21 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spglib: fix hash
-Date: Tue, 16 Jul 2024 19:50:21 +0000
-Message-ID: <327727.rc1679990492@nixpkgs.nixlore.dev>
-In-Reply-To: <327727.rc1679988758@nixpkgs.nixlore.dev>
-References: <327727@nixpkgs.nixlore.dev> <327727.rc1679988758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dotnet: use unpacked packages in store
+Date: Tue, 16 Jul 2024 19:51:13 +0000
+Message-ID: <327651.rc1679991377@nixpkgs.nixlore.dev>
+In-Reply-To: <327651.rc1679953565@nixpkgs.nixlore.dev>
+References: <327651@nixpkgs.nixlore.dev> <327651.rc1679953565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327727#discussion_r1679990492
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327651#discussion_r1679991377
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/spglib/default.nix b/pkgs/development/libraries/spglib/default.nix
-> @@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
->      owner = "spglib";
->      repo = "spglib";
->      rev = "v${version}";
+> diff --git a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-check-hook.sh b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-check-hook.sh
+> @@ -42,24 +42,26 @@ dotnetCheckHook() {
+> [...]
+> -    local projectFile
+> +    local projectFile runtimeId
+>      for projectFile in "${dotnetTestProjectFilesArray[@]-${dotnetProjectFilesArray[@]}}"; do
+> -        local runtimeIdFlagsArray=()
+> -        if [[ $projectFile == *.csproj ]]; then
+> -            runtimeIdFlagsArray=("--runtime" "$dotnetRuntimeId")
+> -        fi
+> +        for runtimeId in "${dotnetRuntimeIdsArray[@]}"; do
 
-Why?
+it was for completeness, but in theory you could run multiple cpu archs on the same OS

@@ -1,39 +1,62 @@
-From: "Popa Ioan Alexandru" <alexioanpopa11@gmail.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] themechanger: 0.11.1 -> 0.12.0
-Date: Tue, 16 Jul 2024 14:24:20 +0000
-Message-ID: <327666.patch.397fd60d3710@nixpkgs.nixlore.dev>
-In-Reply-To: <327666@nixpkgs.nixlore.dev>
-References: <327666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd: {version,pname} -> finalAttrs.{version,pname}
+Date: Tue, 16 Jul 2024 14:26:06 +0000
+Message-ID: <327667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327666/commits/397fd60d3710a9ce2f2886d5bb7109a12bc37e58
-X-GitHub-Login: ALEX11BR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327667
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/themechanger/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/misc/themechanger/default.nix b/pkgs/applications/misc/themechanger/default.nix
-index 98f6b6183a33..2f569b4dc90b 100644
---- a/pkgs/applications/misc/themechanger/default.nix
-+++ b/pkgs/applications/misc/themechanger/default.nix
-@@ -15,14 +15,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "themechanger";
--  version = "0.11.1";
-+  version = "0.12.0";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "ALEX11BR";
-     repo = "ThemeChanger";
-     rev = "v${version}";
--    sha256 = "sha256-zSbh+mqCKquOyQASwVUW6hghmUc37nTuoa8pWCHM/a8=";
-+    hash = "sha256-/quCi2srn9XlhJQKYNkOaZDHTwdciB9SAlF/RML0q+M=";
-   };
- 
-   nativeBuildInputs = [
+By using `finalAttrs` here it becomes easier for people to override systemd.
+
+Without this patch
+```
+  systemd.package = pkgs.systemd.overrideAttrs (finalAttrs: previousAttrs: {
+    version = "255.9";
+    src = pkgs.fetchFromGitHub {
+      inherit (previousAttrs.src) owner repo;
+      rev = "v${finalAttrs.version}";
+      hash = "sha256-fnMvBYyMRQrP2x//8ntGTSwoHOtFk2TQ4S5fwcsSLDU=";
+    };
+  });
+```
+would incorrectly report version `255.6` in `systemctl --version`
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327667
+base-commit: 52a4f0073ba3003be3c87d3ea7c55913ae5f45ff

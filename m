@@ -1,44 +1,49 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Mini-RFC: Tagging GNOME collection for updating purposes
-Date: Tue, 16 Jul 2024 06:39:11 +0000
-Message-ID: <327572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] musikcube: 3.0.3 -> 3.0.4
+Date: Tue, 16 Jul 2024 06:39:49 +0000
+Message-ID: <327573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327572
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327573
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+## Description of changes
 
-GNOME makes a release twice a year, which includes the releases of packages outside of the `gnome` scope (such as `glib` or `gtk4` or [more](https://github.com/NixOS/nixpkgs/pull/319659#issuecomment-2168078414)). To run GNOME updates, we currently query packages based on update script:
+ℹ️ Change ffmpeg dependency back to nix default (as of this writing 6.x) as [musikcube 3.0.4](https://github.com/clangen/musikcube/releases/tag/3.0.4) adds ffmpeg 6.x backwards compatibility
 
-https://github.com/NixOS/nixpkgs/blob/45eb64faac1a6fb88d5304bd8f7e8d9e9a4dd442/maintainers/scripts/update.nix#L166-L166
+## Things done
 
-But this this does not find packages that do not use update script so it is a lot of manual work. Also, for point releases, we want to separate updates targetting staging, again requiring manual filtering.
-
-## Proposal
-
-I propose we add `passthru.updateCollections` attribute, which will contain a list of strings. For our use case, we would use the values `"gnome"` and `"staging"`.
-
-Additionally, we would add support for this to `maintainers/scripts/update.nix`.
-
-## Alternatives
-
-- Using [RFC 146: `meta.categories`](https://github.com/NixOS/rfcs/pull/146)
-  - That is more for user-facing categories `meta.tags` was not approved.
-  - Since GNOME 47 is approaching quickly, I would go with an interim `passthru.updateCollections` for now and migrate to a global solution later, if one emerges.
-- Having a attribute list somewhere in Nixpkgs
-  - This would be faster to evaluate but that’s probably not an issue for updating.
-  - It would be easy to forget to add stuff.
-- Modifying maintainer teams infrastructure so that `update.nix` can detect `lib.teams.gnome`
-  - Would not handle `staging` distinction.
-  - Not clear how to do that in a backwards compatible way.
-
-Not going through the RFC process since this would only affect GNOME packages and I feel like these kind of local changes are better to evolve organically.
-
-cc @bobby285271 @getchoo @doronbehar
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/327572
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327573
+base-commit: 25855cff6f9424d1279cef919a57d1fd379f1568

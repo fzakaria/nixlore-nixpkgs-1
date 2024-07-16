@@ -1,27 +1,27 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] vcpkg{,-tool}: miscellaneous fixups
-Date: Tue, 16 Jul 2024 18:35:54 +0000
-Message-ID: <323866.rc1679886615@nixpkgs.nixlore.dev>
-In-Reply-To: <323866.rc1666215789@nixpkgs.nixlore.dev>
-References: <323866@nixpkgs.nixlore.dev> <323866.rc1666215789@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jul 2024 18:37:13 +0000
+Message-ID: <323866.rc1679889690@nixpkgs.nixlore.dev>
+In-Reply-To: <323866.rc1679848691@nixpkgs.nixlore.dev>
+References: <323866@nixpkgs.nixlore.dev> <323866.rc1679848691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323866#discussion_r1679886615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323866#discussion_r1679889690
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vc/vcpkg/package.nix b/pkgs/by-name/vc/vcpkg/package.nix
-> @@ -16,27 +16,29 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/vc/vcpkg-tool/package.nix b/pkgs/by-name/vc/vcpkg-tool/package.nix
+> @@ -47,31 +51,139 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +  postPatch = ''
-> +    substituteInPlace scripts/toolchains/linux.cmake \
-> +      --replace-fail "aarch64-linux-gnu-as"  "aarch64-unknown-linux-gnu-as" \
-> +      --replace-fail "aarch64-linux-gnu-gcc" "aarch64-unknown-linux-gnu-gcc" \
-> +      --replace-fail "aarch64-linux-gnu-g++" "aarch64-unknown-linux-gnu-g++" \
-> +      --replace-fail "arm-linux-gnueabihf-as"  "armv7l-unknown-linux-gnueabihf-as" \
-> +      --replace-fail "arm-linux-gnueabihf-gcc" "armv7l-unknown-linux-gnueabihf-gcc" \
-> +      --replace-fail "arm-linux-gnueabihf-g++" "armv7l-unknown-linux-gnueabihf-g++"
+> +    if [ "''${NIX_VCPKG_DEBUG_PRINT_ENVVARS-'false'}" = 'true' ]; then
+> +      ${lib.concatMapStringsSep "\n" ({ env, ... }: "  " + ''echo "${env} = ''$${env}"'') argsWithDefault}
+> +      echo ""
+> +    fi
+> +
+> +    exec -a "$0" "${placeholder "out"}/bin/.vcpkg-wrapped" \
+> +    ${lib.concatMapStringsSep "\n" ({ arg, env, ... }: "  " + ''${arg}="''$${env}" \'') argsWithDefault}
+> +      "$FINAL_NONMODIFIED_ARGS"
 
-While the binary names might not be nixpkgs-only, I believe they differ from most distros. Ubuntu at least uses the ones specified upstream. I think we should leave them be.
+Thanks for looking into it. I'll have a closer look soon to see if we can make the proposed changes work somehow

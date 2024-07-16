@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] openmpi: 4.1.6 -> 5.0.3
-Date: Tue, 16 Jul 2024 20:24:12 +0000
-Message-ID: <327438.c2231766243@nixpkgs.nixlore.dev>
-In-Reply-To: <327438@nixpkgs.nixlore.dev>
-References: <327438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2ray-domain-list-community: 20240707162925 -> 20240713050854
+Date: Tue, 16 Jul 2024 20:44:25 +0000
+Message-ID: <327478.merged.1721162665@nixpkgs.nixlore.dev>
+In-Reply-To: <327478@nixpkgs.nixlore.dev>
+References: <327478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327438#issuecomment-2231766243
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327478
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> mpi4py requires a test to be disabled: [c2e58ed](https://github.com/NixOS/nixpkgs/commit/c2e58ed8de03d1146267299445ccd5c9d8fe0a6e) btw: mpi4py is the reason the openmpi update was blocked for so long. Otherwise, we could have merged the other PR 6 months ago.
-
-@markuskowa thanks for explaining. Indeed mpi4py was is in a problematic state. Let's deal with that in https://github.com/NixOS/nixpkgs/pull/327444 .
+Merged into master as 853b07855df9a65499d83bbcebfd4b4e82bdfebb.

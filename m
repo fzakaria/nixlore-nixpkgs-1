@@ -1,19 +1,15 @@
-From: "JManch" <JManch@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shoutrrr: init at 0.8.0
-Date: Tue, 16 Jul 2024 19:14:56 +0000
-Message-ID: <327445.rc1679951687@nixpkgs.nixlore.dev>
-In-Reply-To: <327445.rc1679924480@nixpkgs.nixlore.dev>
-References: <327445@nixpkgs.nixlore.dev> <327445.rc1679924480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.2.1 -> 0.2.5
+Date: Tue, 16 Jul 2024 19:15:02 +0000
+Message-ID: <327505.merged.1721157302@nixpkgs.nixlore.dev>
+In-Reply-To: <327505@nixpkgs.nixlore.dev>
+References: <327505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327445#discussion_r1679951687
-X-GitHub-Login: JManch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327505
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/shoutrrr/package.nix b/pkgs/by-name/sh/shoutrrr/package.nix
-> @@ -0,0 +1,29 @@
-> +{ lib
-
-sorry I wasn't aware of that nixfmt version
+Merged into master as 28d8f79a66ef25651008a6f0905d8c97c19f2a32.

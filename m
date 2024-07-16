@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dohq-artifactory: init at 0.10.0
-Date: Tue, 16 Jul 2024 13:36:55 +0000
-Message-ID: <323846.merged.1721137015@nixpkgs.nixlore.dev>
-In-Reply-To: <323846@nixpkgs.nixlore.dev>
-References: <323846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperlib: init at 3.1.6
+Date: Tue, 16 Jul 2024 15:02:16 +0000
+Message-ID: <323958.merged.1721142136@nixpkgs.nixlore.dev>
+In-Reply-To: <323958@nixpkgs.nixlore.dev>
+References: <323958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323846
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323958
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de7452d3fbdf50f6fcb9a598c6e71154b9bcbc95.
+Merged into master as df4355e70dde6749ac8cb2a4248ce3daa86ce0dd.

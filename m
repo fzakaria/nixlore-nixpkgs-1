@@ -1,27 +1,44 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pytensor: 2.25.1 -> 2.25.2
-Date: Tue, 16 Jul 2024 06:38:36 +0000
-Message-ID: <327569.c2230133831@nixpkgs.nixlore.dev>
-In-Reply-To: <327569@nixpkgs.nixlore.dev>
-References: <327569@nixpkgs.nixlore.dev>
+Subject: Mini-RFC: Tagging GNOME collection for updating purposes
+Date: Tue, 16 Jul 2024 06:39:11 +0000
+Message-ID: <327572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327569#issuecomment-2230133831
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327572
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 327569` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Issue description
 
-  2 packages marked as broken and skipped:
+GNOME makes a release twice a year, which includes the releases of packages outside of the `gnome` scope (such as `glib` or `gtk4` or [more](https://github.com/NixOS/nixpkgs/pull/319659#issuecomment-2168078414)). To run GNOME updates, we currently query packages based on update script:
 
-- python311Packages.bambi
-- python311Packages.bambi.dist
+https://github.com/NixOS/nixpkgs/blob/45eb64faac1a6fb88d5304bd8f7e8d9e9a4dd442/maintainers/scripts/update.nix#L166-L166
 
-  4 packages built:
+But this this does not find packages that do not use update script so it is a lot of manual work. Also, for point releases, we want to separate updates targetting staging, again requiring manual filtering.
 
-- python311Packages.pymc
-- python311Packages.pymc.dist
-- python311Packages.pytensor
-- python311Packages.pytensor.dist
+## Proposal
+
+I propose we add `passthru.updateCollections` attribute, which will contain a list of strings. For our use case, we would use the values `"gnome"` and `"staging"`.
+
+Additionally, we would add support for this to `maintainers/scripts/update.nix`.
+
+## Alternatives
+
+- Using [RFC 146: `meta.categories`](https://github.com/NixOS/rfcs/pull/146)
+  - That is more for user-facing categories `meta.tags` was not approved.
+  - Since GNOME 47 is approaching quickly, I would go with an interim `passthru.updateCollections` for now and migrate to a global solution later, if one emerges.
+- Having a attribute list somewhere in Nixpkgs
+  - This would be faster to evaluate but that’s probably not an issue for updating.
+  - It would be easy to forget to add stuff.
+- Modifying maintainer teams infrastructure so that `update.nix` can detect `lib.teams.gnome`
+  - Would not handle `staging` distinction.
+  - Not clear how to do that in a backwards compatible way.
+
+Not going through the RFC process since this would only affect GNOME packages and I feel like these kind of local changes are better to evolve organically.
+
+cc @bobby285271 @getchoo @doronbehar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/327572

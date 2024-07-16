@@ -1,15 +1,20 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lan-mouse: switch to cargoHash
-Date: Tue, 16 Jul 2024 11:23:13 +0000
-Message-ID: <327610.merged.1721128993@nixpkgs.nixlore.dev>
-In-Reply-To: <327610@nixpkgs.nixlore.dev>
-References: <327610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] programs.ydotool: remove invalid systemd directive
+Date: Tue, 16 Jul 2024 11:25:16 +0000
+Message-ID: <327625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327610
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327625
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7fc5793c7d0a385d47d7c23433f0b13d8828f67f.
+Bot-based backport to `release-24.05`, triggered by a label in #327324.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327625
+base-commit: b1999f118de5a8a43c511fa081a50702e6211b72

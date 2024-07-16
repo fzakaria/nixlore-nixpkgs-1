@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tsandrini" <tsandrini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plex-desktop: init at 1.96.0
-Date: Tue, 16 Jul 2024 09:25:10 +0000
-Message-ID: <323397.rc1679059826@nixpkgs.nixlore.dev>
-In-Reply-To: <323397.patch.101f71dce0a2@nixpkgs.nixlore.dev>
-References: <323397@nixpkgs.nixlore.dev> <323397.patch.101f71dce0a2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mqtt-explorer: init at 0.4.0-beta.6
+Date: Tue, 16 Jul 2024 14:30:09 +0000
+Message-ID: <323143.c2231068934@nixpkgs.nixlore.dev>
+In-Reply-To: <323143@nixpkgs.nixlore.dev>
+References: <323143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323397#discussion_r1679059826
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323143#issuecomment-2231068934
+X-GitHub-Login: tsandrini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pl/plex-desktop/update.sh b/pkgs/by-name/pl/plex-desktop/update.sh
-> @@ -0,0 +1,84 @@
-> [...]
-> +  -e 's/version\s*=\s*".*"\s*;/version = "'"${upstream_version}"'";/' \
-> +  -i "$plex_nix"
-> +
-> +#
-> +# try to build the updated version
-> +#
-> +
-> +export NIXPKGS_ALLOW_UNFREE=1
-
-```suggestion
-```
-users should set this explicitly
+@sikmir replaced cd with pushd, popd as you suggested. Can we get this merged somehow? :thinking:

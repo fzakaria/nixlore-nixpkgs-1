@@ -1,20 +1,58 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] imagemagick: 7.1.1-32 -> 7.1.1-33
-Date: Tue, 16 Jul 2024 12:34:09 +0000
-Message-ID: <327636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imagemagick: 7.1.1-32 -> 7.1.1-33
+Date: Tue, 16 Jul 2024 12:34:10 +0000
+Message-ID: <327636.patch.92d1aff9711b@nixpkgs.nixlore.dev>
+In-Reply-To: <327636@nixpkgs.nixlore.dev>
+References: <327636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327636/commits/92d1aff9711be6935a4097ee3ecb1990206c968b
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #321849.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 429e84cd05af588024eeca6ac51aa8944949c10b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/327636
-base-commit: ba51c35583e5f48c55be7416e07cb30a5bd6e56d
+ pkgs/applications/graphics/ImageMagick/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
+index 608e7bc50612..9c2fb668f1cc 100644
+--- a/pkgs/applications/graphics/ImageMagick/default.nix
++++ b/pkgs/applications/graphics/ImageMagick/default.nix
+@@ -34,6 +34,7 @@
+ , nixos-icons
+ , perlPackages
+ , python3
++, fetchpatch
+ }:
+ 
+ assert libXtSupport -> libX11Support;
+@@ -50,15 +51,24 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "imagemagick";
+-  version = "7.1.1-32";
++  version = "7.1.1-33";
+ 
+   src = fetchFromGitHub {
+     owner = "ImageMagick";
+     repo = "ImageMagick";
+     rev = finalAttrs.version;
+-    hash = "sha256-9pDxnUNMmrwnP4rrR41OSZOJZjQnlVvedpLvMZJJnJo=";
++    hash = "sha256-URGcJDgvRdpYZoECyVeSd0ut1Nkl0Sx2pDhYpi8Yf6o=";
+   };
+ 
++  patches = [
++    # Fixes 7.1.1-32 -> 7.1.1-33 regression that, notably, affects
++    # perlPackages.ImageMagick tests. Should be in the next release.
++    (fetchpatch {
++      url = "https://github.com/ImageMagick/ImageMagick/commit/bdc6c09cec64fd8e1570ee3edf5647acde336272.patch";
++      hash = "sha256-cfmti9DXFhvn0UasmW0vwrNp+Lfepyrnp6ijk+1sJo8=";
++    })
++  ];
++
+   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+   outputMan = "out"; # it's tiny
+ 

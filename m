@@ -1,49 +1,53 @@
-From: "cgevans" <cgevans@users.noreply.github.com>
+From: "Constantine Evans" <const@costi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: remove cge
-Date: Tue, 16 Jul 2024 16:51:39 +0000
-Message-ID: <327697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: remove cge
+Date: Tue, 16 Jul 2024 16:51:40 +0000
+Message-ID: <327697.patch.577b6a4fc32f@nixpkgs.nixlore.dev>
+In-Reply-To: <327697@nixpkgs.nixlore.dev>
+References: <327697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327697/commits/577b6a4fc32fd55c3664e604eb4f35d3370825af
 X-GitHub-Login: cgevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I haven't been using or maintaining the Gwyddion package for some time, and haven't been using Nix for a while; my primary use for the Gwyddion package was Python 2.7 support (Gwyddion's developers have strong opinions on Gtk 3/4 and thus Python 3).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix                        | 10 ----------
+ .../science/chemistry/gwyddion/default.nix             |  2 +-
+ 2 files changed, 1 insertion(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327697
-base-commit: 6ecabf9e3f617aeec1a23a27d0080cab066a9d5b
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 71b77206588d..b2c502d5f237 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3402,16 +3402,6 @@
+     githubId = 5949913;
+     name = "Carlos Fernandez Sanz";
+   };
+-  cge = {
+-    email = "cevans@evanslabs.org";
+-    github = "cgevans";
+-    githubId = 2054509;
+-    name = "Constantine Evans";
+-    keys = [
+-      { fingerprint = "32B1 6EE7 DBA5 16DE 526E  4C5A B67D B1D2 0A93 A9F9"; }
+-      { fingerprint = "669C 1D24 5A87 DB34 6BE4  3216 1A1D 58B8 6AE2 AABD"; }
+-    ];
+-  };
+   Ch1keen = {
+     email = "gihoong7@gmail.com";
+     github = "Ch1keen";
+diff --git a/pkgs/applications/science/chemistry/gwyddion/default.nix b/pkgs/applications/science/chemistry/gwyddion/default.nix
+index c379e432bdeb..b7f06898504f 100644
+--- a/pkgs/applications/science/chemistry/gwyddion/default.nix
++++ b/pkgs/applications/science/chemistry/gwyddion/default.nix
+@@ -59,7 +59,7 @@ stdenv.mkDerivation rec {
+     '';
+     license = lib.licenses.gpl2;
+     platforms = with lib.platforms; linux ++ darwin;
+-    maintainers = [ lib.maintainers.cge ];
++    maintainers = [ ];
+     # never built on aarch64-darwin since first introduction in nixpkgs
+     broken = stdenv.isDarwin && stdenv.isAarch64;
+   };

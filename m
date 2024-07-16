@@ -1,31 +1,24 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] openmpi: 4.1.6 -> 5.0.3
-Date: Tue, 16 Jul 2024 09:35:10 +0000
-Message-ID: <327438.rc1679075217@nixpkgs.nixlore.dev>
-In-Reply-To: <327438.rc1679029160@nixpkgs.nixlore.dev>
-References: <327438@nixpkgs.nixlore.dev> <327438.rc1679029160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd: let systemd setup /etc/machine-id
+Date: Tue, 16 Jul 2024 09:42:33 +0000
+Message-ID: <327552.rc1679085789@nixpkgs.nixlore.dev>
+In-Reply-To: <327552.rc1678861575@nixpkgs.nixlore.dev>
+References: <327552@nixpkgs.nixlore.dev> <327552.rc1678861575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327438#discussion_r1679075217
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327552#discussion_r1679085789
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
-> @@ -1,136 +1,247 @@
-> [...]
-> -    ++ lib.optionals cudaSupport [ "--with-cuda=${lib.getDev cudaPackages.cuda_cudart}" "--enable-dlopen" ]
-> -    ++ lib.optionals fabricSupport [ "--with-psm2=${lib.getDev libpsm2}" "--with-libfabric=${lib.getDev libfabric}" ]
-> -    ;
-> +    (lib.withFeatureAs cudaSupport "cuda" (lib.getDev cudaPackages.cuda_cudart))
-> +    (lib.enableFeature cudaSupport "dlopen")
-> +    (lib.withFeatureAs fabricSupport "psm2" (lib.getDev libpsm2))
-> +    (lib.withFeatureAs fabricSupport "ofi" (lib.getDev libfabric))
-> +    (lib.withFeatureAs fabricSupport "ofi-libdir" "${lib.getLib libfabric}/lib")
+> diff --git a/nixos/modules/system/boot/stage-2-init.sh b/nixos/modules/system/boot/stage-2-init.sh
+> @@ -125,14 +125,6 @@ ln -sfn "$systemConfig" /run/booted-system
+>  @shell@ @postBootCommands@
+>  
+>  
+> -# Ensure systemd doesn't try to populate /etc, by forcing its first-boot
 
-> > configure: error: "yes" or "no" are not valid arguments for --with-ofi-libdir
-> 
-> on aarch64-linux this seems to yield "yes" or "no" !?
+> The [systemd(1)](https://www.man7.org/linux/man-pages/man1/systemd.1.html) manager itself will initialize [machine-id(5)](https://www.man7.org/linux/man-pages/man5/machine-id.5.html) and preset all units, enabling or disabling them according to the [systemd.preset(5)](https://www.man7.org/linux/man-pages/man5/systemd.preset.5.html) settings.
 
-No, but the configure script parses `--without-ofi-libdir` in an equivalent way to `--with-ofi-libdir=no` which apparently is not supported.. I switched to using `lib.optionals` only for this option.
+So it sounds like we'll want to make sure there are no unintended side effects of unit presets, and that the system manager doesn't get confused / make bogus errors because of our readonly `/etc/systemd/system` directory.

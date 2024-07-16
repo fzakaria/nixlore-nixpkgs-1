@@ -1,15 +1,27 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blender: 4.1.1 -> 4.2.0
-Date: Tue, 16 Jul 2024 17:06:55 +0000
-Message-ID: <326534.c2231417715@nixpkgs.nixlore.dev>
-In-Reply-To: <326534@nixpkgs.nixlore.dev>
-References: <326534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Prevent some rebuilds for future Nix reformats
+Date: Tue, 16 Jul 2024 17:24:48 +0000
+Message-ID: <326430.rc1679792445@nixpkgs.nixlore.dev>
+In-Reply-To: <326430.rc1676973306@nixpkgs.nixlore.dev>
+References: <326430@nixpkgs.nixlore.dev> <326430.rc1676973306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326534#issuecomment-2231417715
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326430#discussion_r1679792445
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Blender 4.2 has been released. PR has been updated accordingly and is now ready for review.
+> diff --git a/pkgs/test/haskell/cabalSdist/default.nix b/pkgs/test/haskell/cabalSdist/default.nix
+> @@ -1,7 +1,18 @@
+> [...]
+> +      ./local/CHANGELOG.md
+> +      ./local/local.cabal
+> +    ];
+> +  };
+> +  # This prevents the source from depending on the formatting of the ./local/generated.nix file
+> +  localRaw = haskell.lib.compose.overrideSrc {
+> +    inherit src;
+> +  } (haskellPackages.callPackage ./local/generated.nix {});
+
+It's named as such but is in no way generated.

@@ -1,55 +1,39 @@
 From: "Wroclaw" <wroclaw223@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] lib/version-info-fixup: create
-Date: Tue, 16 Jul 2024 20:50:16 +0000
-Message-ID: <327740.patch.74a1ff8f036a@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/15] lib/flake-version-info: use version-info-fixup
+Date: Tue, 16 Jul 2024 20:50:17 +0000
+Message-ID: <327740.patch.93f340d1031d@nixpkgs.nixlore.dev>
 In-Reply-To: <327740@nixpkgs.nixlore.dev>
 References: <327740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327740/commits/74a1ff8f036aa823cddc0571f4a2a6e22f4202f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327740/commits/93f340d1031d8af226b7ff70325e82bc2b4438ed
 X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there must be a way to fix versionSuffix for non-flake environments
 ---
- lib/version-info-fixup.nix | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
- create mode 100644 lib/version-info-fixup.nix
+ lib/flake-version-info.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/lib/version-info-fixup.nix b/lib/version-info-fixup.nix
-new file mode 100644
-index 000000000000..367a6e2b968b
---- /dev/null
-+++ b/lib/version-info-fixup.nix
-@@ -0,0 +1,29 @@
-+# This function produces a lib overlay to be used by the nixpkgs
-+# & nixpkgs/lib to provide meaningful values for
-+# `lib.trivial.version` et al..
-+#
-+# Internal and subject to change, don't use this anywhere else!
-+
-+# from caller
-+{
-+  # finalLib -> string
-+  # or string
-+  versionSuffix,
-+  # default -> string
-+  # or string
-+  revision ? null,
-+}:
-+
-+finalLib: prevLib: # lib overlay
-+
-+{
-+  trivial = prevLib.trivial // {
-+    versionSuffix =
-+      if finalLib.isFunction versionSuffix then versionSuffix finalLib
-+      else versionSuffix;
-+    revisionWithDefault =
-+      if finalLib.isFunction revision then revision
-+      else if finalLib.isString revision then _: revision
-+      else default: default;
-+  };
-+}
+diff --git a/lib/flake-version-info.nix b/lib/flake-version-info.nix
+index de15be94bee8..d6033d163980 100644
+--- a/lib/flake-version-info.nix
++++ b/lib/flake-version-info.nix
+@@ -9,12 +9,8 @@
+ 
+ self: # from the flake
+ 
+-finalLib: prevLib: # lib overlay
+-
+-{
+-  trivial = prevLib.trivial // {
+-    versionSuffix =
+-      ".${finalLib.substring 0 8 (self.lastModifiedDate or "19700101")}.${self.shortRev or "dirty"}";
+-    revisionWithDefault = default: self.rev or default;
+-  };
++import ./version-info-fixup.nix {
++  versionSuffix = lib:
++    ".${lib.substring 0 8 (self.lastModifiedDate or "19700101")}.${self.shortRev or "dirty"}";
++  revision = default: self.rev or default;
+ }

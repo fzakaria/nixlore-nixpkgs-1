@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rollf" <rollf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] borgmatic-exporter: init at 0.2.5
-Date: Mon, 15 Jul 2024 12:10:16 +0000
-Message-ID: <290452.c2228353798@nixpkgs.nixlore.dev>
-In-Reply-To: <290452@nixpkgs.nixlore.dev>
-References: <290452@nixpkgs.nixlore.dev>
+Subject: Re: Corretto build fails on macos
+Date: Tue, 16 Jul 2024 06:36:09 +0000
+Message-ID: <290341.c2230130415@nixpkgs.nixlore.dev>
+In-Reply-To: <290341@nixpkgs.nixlore.dev>
+References: <290341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290452#issuecomment-2228353798
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290341#issuecomment-2230130415
+X-GitHub-Login: rollf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1825
+@icorbett and others: Please have a look into the linked [PR](https://github.com/NixOS/nixpkgs/pull/290808) for any updates. I'm happy to give access to anyone who wants to join.

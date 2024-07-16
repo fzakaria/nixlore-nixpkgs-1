@@ -1,15 +1,31 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papermc: 1.21-40 -> 1.21-62
-Date: Tue, 16 Jul 2024 12:46:50 +0000
-Message-ID: <326076.merged.1721134010@nixpkgs.nixlore.dev>
-In-Reply-To: <326076@nixpkgs.nixlore.dev>
-References: <326076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.colored-traceback: 0.3.0 -> 0.4.2
+Date: Tue, 16 Jul 2024 12:58:53 +0000
+Message-ID: <326133.c2230829713@nixpkgs.nixlore.dev>
+In-Reply-To: <326133@nixpkgs.nixlore.dev>
+References: <326133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326133#issuecomment-2230829713
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b43c9bf9d58cacd6448b5c4bdb6dce32a57df117.
+Result of `nixpkgs-review pr 326133` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  13 packages built:
+
+- pwndbg
+- pwntools (python312Packages.pwntools)
+- pwntools.dist (python312Packages.pwntools.dist)
+- python311Packages.colored-traceback
+- python311Packages.colored-traceback.dist
+- python311Packages.pwndbg
+- python311Packages.pwndbg.dist
+- python311Packages.pwntools
+- python311Packages.pwntools.dist
+- python312Packages.colored-traceback
+- python312Packages.colored-traceback.dist
+- python312Packages.pwndbg
+- python312Packages.pwndbg.dist

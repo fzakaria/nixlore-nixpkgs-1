@@ -1,51 +1,34 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] php84Extensions.pdo_odbc: add `unixODBC` build input
-Date: Tue, 16 Jul 2024 18:15:34 +0000
-Message-ID: <327711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] php84Extensions.pdo_odbc: add `unixODBC` buildInput
+Date: Tue, 16 Jul 2024 18:15:35 +0000
+Message-ID: <327711.patch.5a8fa32afff5@nixpkgs.nixlore.dev>
+In-Reply-To: <327711@nixpkgs.nixlore.dev>
+References: <327711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327711/commits/5a8fa32afff53eb9ba049b5a828d130a02fd8120
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR fix the `pdo_odbc` for `php84` that will be merged soon.
+Since this commit, the `buildInputs` is required now:
+https://github.com/php/php-src/commit/6635948b7ab709a488fc686dabd160b617ed7984
 
-Context: since this commit, the `buildInputs` is required now: https://github.com/php/php-src/commit/6635948b7ab709a488fc686dabd160b617ed7984
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 5073ae476cb9c95234075ce7709a78029437ba81)
 ---
+ pkgs/top-level/php-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327711
-base-commit: 6ecabf9e3f617aeec1a23a27d0080cab066a9d5b
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 7377f60da7d3..23adb1c18dfe 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -548,6 +548,7 @@ in {
+         {
+           name = "pdo_odbc";
+           internalDeps = [ php.extensions.pdo ];
++          buildInputs = [ unixODBC ];
+           configureFlags = [ "--with-pdo-odbc=unixODBC,${unixODBC}" ];
+           doCheck = false;
+         }

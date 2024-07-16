@@ -1,17 +1,29 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: disable JS test suite on Darwin
-Date: Tue, 16 Jul 2024 11:33:49 +0000
-Message-ID: <325844.c2230668802@nixpkgs.nixlore.dev>
-In-Reply-To: <325844@nixpkgs.nixlore.dev>
-References: <325844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.humanize: 4.9.0 -> 4.10.0
+Date: Tue, 16 Jul 2024 11:55:34 +0000
+Message-ID: <325958.rc1679260630@nixpkgs.nixlore.dev>
+In-Reply-To: <325958.patch.f32988a3bcf6@nixpkgs.nixlore.dev>
+References: <325958@nixpkgs.nixlore.dev> <325958.patch.f32988a3bcf6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325844#issuecomment-2230668802
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325958#discussion_r1679260630
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A separate derivation would be nice, considering how slow the build is already. If you want to PR a less blunt fix I’m happy to review and test it, but I’m not sure I have the cycles to actively make the changes myself right now. Obviously avoiding the rebuild at all would be preferable to making the checks slower, but I couldn’t really figure out what was going on.
+> diff --git a/pkgs/development/python-modules/humanize/default.nix b/pkgs/development/python-modules/humanize/default.nix
+> @@ -35,12 +37,13 @@ buildPythonPackage rec {
+> [...]
+> -    cp -r 'src/humanize/locale' "$out/lib/"*'/site-packages/humanize/'
+> +    cp -r 'src/humanize/locale' "$out/${python3.sitePackages}/humanize/"
+>    '';
+>  
+>    nativeCheckInputs = [
+>      freezegun
+>      pytestCheckHook
+> +    pytest-cov
 
-The 22 test suite will also separate need fixes for Python 3.12, by the way. There was a warning about calling `fork` in a multi‐threaded program triggering on a test helper script that didn’t seem to spawn threads at all, probably because macOS system libraries like to spawn threads in the background and 3.12 added that warning.
+```suggestion
+```
+collecting cov is pointless for us and only slows things down

@@ -1,27 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "the-sun-will-rise-tomorrow" <the-sun-will-rise-tomorrow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] axis2: remove legacy builder.sh, make deterministic
-Date: Mon, 15 Jul 2024 21:49:35 +0000
-Message-ID: <294597.rc1678434476@nixpkgs.nixlore.dev>
-In-Reply-To: <294597.rc1678340832@nixpkgs.nixlore.dev>
-References: <294597@nixpkgs.nixlore.dev> <294597.rc1678340832@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_Fix_failing_Skopeo_dockerTools.pullImage_when_/?= =?utf-8?q?run/containers_is_not_=E2=80=A6?=
+Date: Tue, 16 Jul 2024 08:00:18 +0000
+Message-ID: <294849.c2230266577@nixpkgs.nixlore.dev>
+In-Reply-To: <294849@nixpkgs.nixlore.dev>
+References: <294849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294597#discussion_r1678434476
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294849#issuecomment-2230266577
+X-GitHub-Login: the-sun-will-rise-tomorrow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/tomcat/axis2/default.nix b/pkgs/servers/http/tomcat/axis2/default.nix
-> @@ -1,25 +1,51 @@
-> [...]
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    install -Dm644 dist/axis2.war -t $out/webapps
-> +    unzip $out/webapps/axis2.war -d $out/webapps/axis2
-> +
-> +    runHook postInstall
-> +  '';
+Is the issue that `XDG_RUNTIME_DIR` points to a non-accessible directory in GitHub Actions, or that it's unset and Skopeo is defaulting to `/run`?
 
-Thanks
+`XDG_RUNTIME_DIR` is used for a lot of things; is there a more fine grained way to tell Skopeo where to put temporary files?

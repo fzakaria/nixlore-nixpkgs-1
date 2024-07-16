@@ -1,17 +1,19 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scope-tui: 0-unstable-2024-03-16 -> 0.3.0-unstable-2024-05-06
-Date: Tue, 16 Jul 2024 10:12:11 +0000
-Message-ID: <327601.r2179822967@nixpkgs.nixlore.dev>
-In-Reply-To: <327601@nixpkgs.nixlore.dev>
-References: <327601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsproxy: 0.71.2 -> 0.72.0
+Date: Tue, 16 Jul 2024 10:17:29 +0000
+Message-ID: <327581.r2179833709@nixpkgs.nixlore.dev>
+In-Reply-To: <327581@nixpkgs.nixlore.dev>
+References: <327581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327601#pullrequestreview-2179822967
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327581#pullrequestreview-2179833709
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: iynaix <iynaix@users.noreply.github.com>
+Tested basic functionality
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>

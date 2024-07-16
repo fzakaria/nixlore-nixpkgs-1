@@ -1,19 +1,27 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sssd: fix KCM to use new krb5 settings
-Date: Tue, 16 Jul 2024 14:25:27 +0000
-Message-ID: <327032.r2180429790@nixpkgs.nixlore.dev>
-In-Reply-To: <327032@nixpkgs.nixlore.dev>
-References: <327032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pysolfc: 2.21.0 -> 3.0.0
+Date: Tue, 16 Jul 2024 14:53:21 +0000
+Message-ID: <326917.rc1679564513@nixpkgs.nixlore.dev>
+In-Reply-To: <326917.rc1677165562@nixpkgs.nixlore.dev>
+References: <326917@nixpkgs.nixlore.dev> <326917.rc1677165562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327032#pullrequestreview-2180429790
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326917#discussion_r1679564513
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/py/pysolfc/package.nix b/pkgs/by-name/py/pysolfc/package.nix
+> @@ -0,0 +1,108 @@
+> [...]
+> +    postPatch = ''
+> +      desktop-file-edit \
+> +        --set-key Icon \
+> +        --set-value ${placeholder "out"}/share/icons/pysol01.png data/pysol.desktop
+> +    '';
+> +
+> +    preBuild = ''
+> +      export OLD_PYTHONPATH=''${PYTHONPATH}
 
-Damn it, I was just about to do it!
-
-Reviewed-by: minijackson <minijackson@users.noreply.github.com>
+`${}` is a bit safer for reading vars in Bash.

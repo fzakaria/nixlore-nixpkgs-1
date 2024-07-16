@@ -1,33 +1,34 @@
-From: "bl0v3" <bl0v3@bl0v3.mailme.at.bl0v3_followed_by_dot_and_com>
+From: "bolives-hax" <bolives-hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/binfmt: added s390x option type via magic attributes
-Date: Tue, 16 Jul 2024 14:21:27 +0000
-Message-ID: <327665.patch.e83fc891118e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] added s390x option type via magic attributes
+Date: Tue, 16 Jul 2024 14:24:16 +0000
+Message-ID: <327665.c2231055526@nixpkgs.nixlore.dev>
 In-Reply-To: <327665@nixpkgs.nixlore.dev>
 References: <327665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327665/commits/e83fc891118e5e5660ccca000040e33b0a0a3080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327665#issuecomment-2231055526
 X-GitHub-Login: bolives-hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/binfmt.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+### how to use this before the change gets merged:
+ofc you can just use this pr's nixpkgs but if you want to stick to a release rather than
+using master (which you should do even if using unstable usually) you can do something like:
+```nix
 
-diff --git a/nixos/modules/system/boot/binfmt.nix b/nixos/modules/system/boot/binfmt.nix
-index 1d702442f7f6..a0ef92c0505f 100644
---- a/nixos/modules/system/boot/binfmt.nix
-+++ b/nixos/modules/system/boot/binfmt.nix
-@@ -141,6 +141,10 @@ let
-       magicOrExtension = ''\x00asm'';
-       mask = ''\xff\xff\xff\xff'';
-     };
-+    s390x-linux = {
-+      magicOrExtension = ''\x7fELF\x02\x02\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x16'';
-+      mask = ''\xff\xff\xff\xff\xff\xff\xff\x00\xff\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff'';
-+    };
-     x86_64-windows.magicOrExtension = "MZ";
-     i686-windows.magicOrExtension = "MZ";
-   };
+inputs.nixpkgs-s390x = {
+  url = "github:bolives-hax/nixpkgs/add-qemu-s390x-binfmt";
+};
+```
+```nix
+# assuming nixpkgs-s390x is this pr defined like above
+({...}: {
+  disabledModules = [ 
+      "system/boot/binfmt.nix"
+  ];
+  imports = [ 
+    "${nixpkgs-s390x}/nixos/modules/system/boot/binfmt.nix" 
+  ];
+})
+```

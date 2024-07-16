@@ -1,27 +1,23 @@
-From: "gracicot" <gracicot@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] vcpkg{,-tool}: miscellaneous fixups
-Date: Tue, 16 Jul 2024 18:44:31 +0000
-Message-ID: <323866.rc1679905748@nixpkgs.nixlore.dev>
-In-Reply-To: <323866.rc1679848691@nixpkgs.nixlore.dev>
-References: <323866@nixpkgs.nixlore.dev> <323866.rc1679848691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nix-channel: do not set empty nix-path when disabling channels
+Date: Tue, 16 Jul 2024 19:46:46 +0000
+Message-ID: <323613.r2181178810@nixpkgs.nixlore.dev>
+In-Reply-To: <323613@nixpkgs.nixlore.dev>
+References: <323613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323866#discussion_r1679905748
-X-GitHub-Login: gracicot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323613#pullrequestreview-2181178810
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vc/vcpkg-tool/package.nix b/pkgs/by-name/vc/vcpkg-tool/package.nix
-> @@ -47,31 +51,139 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    if [ "''${NIX_VCPKG_DEBUG_PRINT_ENVVARS-'false'}" = 'true' ]; then
-> +      ${lib.concatMapStringsSep "\n" ({ env, ... }: "  " + ''echo "${env} = ''$${env}"'') argsWithDefault}
-> +      echo ""
-> +    fi
-> +
-> +    exec -a "$0" "${placeholder "out"}/bin/.vcpkg-wrapped" \
-> +    ${lib.concatMapStringsSep "\n" ({ arg, env, ... }: "  " + ''${arg}="''$${env}" \'') argsWithDefault}
-> +      "$FINAL_NONMODIFIED_ARGS"
+Approved.
 
-Yes! I'm really looking forward those. It's a good cleanup that was overdue.
+I've adjusted the warnings a bit (plus added the infra to make it nice; sorry for the scope creep), and I've done some testing, with the NixOS test as well as manually with a VM.
+
+I think we may have an issue, which is that since recently NixOS sets a `NIX_PATH=nixpkgs=flake:nixpkgs` anyway, which I think is really bad, but that's a separate issue.
+
+This PR is good now! :rocket:
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>

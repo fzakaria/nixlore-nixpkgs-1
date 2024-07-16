@@ -1,15 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: disable JS test suite on Darwin
-Date: Tue, 16 Jul 2024 09:57:05 +0000
-Message-ID: <325844.c2230495353@nixpkgs.nixlore.dev>
-In-Reply-To: <325844@nixpkgs.nixlore.dev>
-References: <325844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] box64: 0.2.8 -> 0.3.0
+Date: Tue, 16 Jul 2024 09:59:01 +0000
+Message-ID: <326034.c2230499162@nixpkgs.nixlore.dev>
+In-Reply-To: <326034@nixpkgs.nixlore.dev>
+References: <326034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325844#issuecomment-2230495353
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326034#issuecomment-2230499162
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, the default one certainly was breaking.
+Result of `nixpkgs-review pr 326034` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- rkboot
+
+  1 package built:
+
+- box64

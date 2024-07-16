@@ -1,27 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] appflowy: add support for darwin, modernize package and format using nixfmt
-Date: Tue, 16 Jul 2024 07:08:03 +0000
-Message-ID: <327491.rc1678869429@nixpkgs.nixlore.dev>
-In-Reply-To: <327491.rc1678836047@nixpkgs.nixlore.dev>
-References: <327491@nixpkgs.nixlore.dev> <327491.rc1678836047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redocly: 1.17.0 -> 1.18.0
+Date: Tue, 16 Jul 2024 07:11:11 +0000
+Message-ID: <327548.c2230182971@nixpkgs.nixlore.dev>
+In-Reply-To: <327548@nixpkgs.nixlore.dev>
+References: <327548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327491#discussion_r1678869429
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327548#issuecomment-2230182971
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/appflowy/default.nix b/pkgs/applications/office/appflowy/default.nix
-> @@ -1,31 +1,49 @@
-> [...]
-> +        urlSuffix = "linux-x86_64.tar.gz";
-> +        hash = "sha256-u8Y676sBLDI57z7Zpe72ELaibe83EFwB0oq+ondRIcU=";
-> +      };
-> +      x86_64-darwin = {
-> +        urlSuffix = "macos-universal.zip";
-> +        hash = "sha256-muTmxNm3dFDeBzYyZZD1GiaHYuy427tqhxz2bL3Umis=";
-> +      };
-> +      aarch64-darwin = {
-
-Thanks for the suggestion, @jopejoe1, yet that results in `error: infinite recursion encountered` for me. What am I doing wrong?
+@NixOS/nixpkgs-merge-bot merge

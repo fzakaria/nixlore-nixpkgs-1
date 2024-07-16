@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] i3pystatus: unstable-2020-06-12 -> 3.35-unstable-2024-06-13, fix tests, move to by-name
-Date: Tue, 16 Jul 2024 17:12:00 +0000
-Message-ID: <327430.merged.1721149920@nixpkgs.nixlore.dev>
-In-Reply-To: <327430@nixpkgs.nixlore.dev>
-References: <327430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goperf: 0-unstable-2024-06-04 -> 0-unstable-2024-07-07
+Date: Tue, 16 Jul 2024 17:43:21 +0000
+Message-ID: <327335.merged.1721151801@nixpkgs.nixlore.dev>
+In-Reply-To: <327335@nixpkgs.nixlore.dev>
+References: <327335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327430
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327335
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccc07541494ccc004173db35e7b17e9d6369d3c5.
+Merged into master as d9a71b5511a54ebdabdfec841b310c1102d83e30.

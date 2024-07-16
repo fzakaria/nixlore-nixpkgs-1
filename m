@@ -1,22 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.localstack: fix build
-Date: Tue, 16 Jul 2024 09:14:48 +0000
-Message-ID: <327392.c2230411497@nixpkgs.nixlore.dev>
-In-Reply-To: <327392@nixpkgs.nixlore.dev>
-References: <327392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.05] electron: 29.4.2 -> 29.4.4, 30.1.1 -> 30.2.0
+Date: Tue, 16 Jul 2024 09:20:22 +0000
+Message-ID: <327448.r2179689473@nixpkgs.nixlore.dev>
+In-Reply-To: <327448@nixpkgs.nixlore.dev>
+References: <327448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327392#issuecomment-2230411497
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327448#pullrequestreview-2179689473
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 327392` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- localstack (python312Packages.localstack)
-- localstack.dist (python312Packages.localstack.dist)
-- python311Packages.localstack
-- python311Packages.localstack.dist
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

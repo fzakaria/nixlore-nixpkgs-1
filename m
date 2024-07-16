@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kdePackages.kirigami: hack to propagate qqc2-desktop-style
-Date: Tue, 16 Jul 2024 13:48:38 +0000
-Message-ID: <327657.c2230943105@nixpkgs.nixlore.dev>
-In-Reply-To: <327657@nixpkgs.nixlore.dev>
-References: <327657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages: Plasma 6.1.2 -> 6.1.3
+Date: Tue, 16 Jul 2024 13:48:49 +0000
+Message-ID: <327658.r2180311027@nixpkgs.nixlore.dev>
+In-Reply-To: <327658@nixpkgs.nixlore.dev>
+References: <327658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327657#issuecomment-2230943105
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327658#pullrequestreview-2180311027
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possibly. We'd have to check (and I haven't yet).
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

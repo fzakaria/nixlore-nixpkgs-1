@@ -1,25 +1,29 @@
 From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.openai: 1.35.13 -> 1.35.14
-Date: Tue, 16 Jul 2024 23:27:08 +0000
-Message-ID: <327744.c2231979740@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jul 2024 23:36:53 +0000
+Message-ID: <327744.c2231990360@nixpkgs.nixlore.dev>
 In-Reply-To: <327744@nixpkgs.nixlore.dev>
 References: <327744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327744#issuecomment-2231979740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327744#issuecomment-2231990360
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 327744` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 327744` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  72 packages marked as broken and skipped:
+  78 packages marked as broken and skipped:
 
 - chatgpt-retrieval-plugin
 - chatgpt-retrieval-plugin.dist
 - khoj
 - khoj.dist
+- open-webui
+- open-webui.dist
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
 - python311Packages.llama-index
 - python311Packages.llama-index-agent-openai
 - python311Packages.llama-index-agent-openai.dist
@@ -88,15 +92,15 @@ Result of `nixpkgs-review pr 327744` run on x86_64-darwin [1](https://github.com
 - python311Packages.llama-parse.dist
 - python311Packages.private-gpt
 - python311Packages.private-gpt.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
 
-  12 packages failed to build:
+  10 packages failed to build:
 
 - checkov
 - checkov.dist
 - open-interpreter (python312Packages.open-interpreter)
 - open-interpreter.dist (python312Packages.open-interpreter.dist)
-- open-webui
-- open-webui.dist
 - python311Packages.llmx
 - python311Packages.llmx.dist
 - python311Packages.open-interpreter
@@ -104,10 +108,11 @@ Result of `nixpkgs-review pr 327744` run on x86_64-darwin [1](https://github.com
 - python312Packages.llmx
 - python312Packages.llmx.dist
 
-  55 packages built:
+  52 packages built:
 
 - chatblade
 - chatblade.dist
+- home-assistant-component-tests.openai_conversation
 - imaginer
 - llm (python312Packages.llm)
 - llm.dist (python312Packages.llm.dist)
@@ -120,8 +125,6 @@ Result of `nixpkgs-review pr 327744` run on x86_64-darwin [1](https://github.com
 - python311Packages.instructor
 - python311Packages.instructor.dist
 - python311Packages.langchain
-- python311Packages.langchain-chroma
-- python311Packages.langchain-chroma.dist
 - python311Packages.langchain-community
 - python311Packages.langchain-community.dist
 - python311Packages.langchain-core
@@ -142,8 +145,6 @@ Result of `nixpkgs-review pr 327744` run on x86_64-darwin [1](https://github.com
 - python312Packages.instructor
 - python312Packages.instructor.dist
 - python312Packages.langchain
-- python312Packages.langchain-chroma
-- python312Packages.langchain-chroma.dist
 - python312Packages.langchain-community
 - python312Packages.langchain-community.dist
 - python312Packages.langchain-core

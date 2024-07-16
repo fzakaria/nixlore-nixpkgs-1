@@ -1,27 +1,16 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nodejs: use ninja for build
-Date: Tue, 16 Jul 2024 23:18:59 +0000
-Message-ID: <327653.rc1680161586@nixpkgs.nixlore.dev>
-In-Reply-To: <327653.rc1680160722@nixpkgs.nixlore.dev>
-References: <327653@nixpkgs.nixlore.dev> <327653.rc1680160722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang_27: 27.0.1 -> 27.0
+Date: Tue, 16 Jul 2024 23:39:13 +0000
+Message-ID: <327631.c2231992618@nixpkgs.nixlore.dev>
+In-Reply-To: <327631@nixpkgs.nixlore.dev>
+References: <327631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327653#discussion_r1680161586
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327631#issuecomment-2231992618
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-> @@ -229,20 +343,9 @@ let
-> [...]
-> -          ar -cqs $libv8/lib/libv8.a @files
-> -        else
-> -          cat files | while read -r file; do
-> -            ar -cqS $libv8/lib/libv8.a $file
-> -          done
-> -        fi
-> -      ''}
-> +      $AR -cqs $libv8/lib/libv8.a @files
-
-In the future, ideally, we should update v8 package and avoid using nodejs as v8 library provider.
+I would say leaving the glue code is fine then (just ny personal opinion, im happy to let you decide what you like best)
+Thank you for taking the time to make a PR and investigate !

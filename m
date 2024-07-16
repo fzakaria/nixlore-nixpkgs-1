@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] lib.warn: Use or behave like builtins.warn
-Date: Tue, 16 Jul 2024 13:59:30 +0000
-Message-ID: <306481.rc1679456918@nixpkgs.nixlore.dev>
-In-Reply-To: <306481.patch.bc556c56864a@nixpkgs.nixlore.dev>
-References: <306481@nixpkgs.nixlore.dev> <306481.patch.bc556c56864a@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jul 2024 14:02:33 +0000
+Message-ID: <306481.rc1679463946@nixpkgs.nixlore.dev>
+In-Reply-To: <306481.rc1679456918@nixpkgs.nixlore.dev>
+References: <306481@nixpkgs.nixlore.dev> <306481.rc1679456918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306481#discussion_r1679456918
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306481#discussion_r1679463946
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          if mustAbort
 > +          then builtins.trace "[1;31mevaluation warning:[0m ${msg}" (abort "NIX_ABORT_ON_WARN=true; warnings are treated as unrecoverable errors.")
 
-This one's still red, which I think is appropriate because it is fatal.
+Yeah, fair

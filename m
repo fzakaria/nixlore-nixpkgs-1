@@ -1,19 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_Fix_failing_Skopeo_dockerTools.pullImage_when_/?= =?utf-8?q?run/containers_is_not_=E2=80=A6?=
-Date: Tue, 16 Jul 2024 09:46:46 +0000
-Message-ID: <294849.r2179750573@nixpkgs.nixlore.dev>
-In-Reply-To: <294849@nixpkgs.nixlore.dev>
-References: <294849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] axis2: remove legacy builder.sh, make deterministic
+Date: Tue, 16 Jul 2024 15:15:38 +0000
+Message-ID: <294597.merged.1721142938@nixpkgs.nixlore.dev>
+In-Reply-To: <294597@nixpkgs.nixlore.dev>
+References: <294597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294849#pullrequestreview-2179750573
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294597
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Lgtm, rationale makes sense.
-
-Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
+Merged into master as 36d1047ddd7c94a52676662a453cd3d150879d2a.

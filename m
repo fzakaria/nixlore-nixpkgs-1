@@ -1,38 +1,43 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] metasploit-env: avoid top-level with in shell.nix
-Date: Tue, 16 Jul 2024 04:41:18 +0000
-Message-ID: <327553.patch.147d5ef2347c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] convert-to-import-cargo-lock: avoid top-level with in shell.nix
+Date: Tue, 16 Jul 2024 04:41:19 +0000
+Message-ID: <327553.patch.825d9efd23c6@nixpkgs.nixlore.dev>
 In-Reply-To: <327553@nixpkgs.nixlore.dev>
 References: <327553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327553/commits/147d5ef2347c618371335d4010d4b5bba265bff8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327553/commits/825d9efd23c617ee25194ef981689851db02b860
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/metasploit/shell.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../convert-to-import-cargo-lock/shell.nix     | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/metasploit/shell.nix b/pkgs/tools/security/metasploit/shell.nix
-index ccd510f63af2..407620581539 100644
---- a/pkgs/tools/security/metasploit/shell.nix
-+++ b/pkgs/tools/security/metasploit/shell.nix
-@@ -1,9 +1,11 @@
- # Env to update Gemfile.lock / gemset.nix
--with import <nixpkgs> {};
--stdenv.mkDerivation {
+diff --git a/maintainers/scripts/convert-to-import-cargo-lock/shell.nix b/maintainers/scripts/convert-to-import-cargo-lock/shell.nix
+index 8e913fdcd8be..fc2e2348309d 100644
+--- a/maintainers/scripts/convert-to-import-cargo-lock/shell.nix
++++ b/maintainers/scripts/convert-to-import-cargo-lock/shell.nix
+@@ -1,5 +1,17 @@
+-with import ../../../. { };
+-
 +{
-+  pkgs ? import ../../../.. { },
++  pkgs ? import ../../.. { },
 +}:
-+pkgs.stdenv.mkDerivation {
-   name = "env";
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [
-+  nativeBuildInputs = [ pkgs.pkg-config ];
-+  buildInputs = with pkgs; [
-     bundix
-     git
-     libiconv
++let
++  inherit (pkgs) lib stdenv mkShell;
++in
+ mkShell {
+-  packages = [ rustc cargo clippy rustfmt ] ++ lib.optional stdenv.isDarwin libiconv;
++  packages =
++    with pkgs;
++    [
++      rustc
++      cargo
++      clippy
++      rustfmt
++    ]
++    ++ lib.optional stdenv.isDarwin pkgs.libiconv;
+ }

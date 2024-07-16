@@ -1,37 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] visualvm: 2.1.8 -> 2.1.9
-Date: Tue, 16 Jul 2024 17:05:53 +0000
-Message-ID: <327699.patch.821d27e0c969@nixpkgs.nixlore.dev>
-In-Reply-To: <327699@nixpkgs.nixlore.dev>
-References: <327699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] @angular/cli: install shell completions
+Date: Tue, 16 Jul 2024 17:07:56 +0000
+Message-ID: <327583.r2180841945@nixpkgs.nixlore.dev>
+In-Reply-To: <327583@nixpkgs.nixlore.dev>
+References: <327583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327699/commits/821d27e0c969fc2012705240d78f618590d30bff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327583#pullrequestreview-2180841945
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/java/visualvm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/java/visualvm/default.nix b/pkgs/development/tools/java/visualvm/default.nix
-index c7207a686ca7..6e2829da77de 100644
---- a/pkgs/development/tools/java/visualvm/default.nix
-+++ b/pkgs/development/tools/java/visualvm/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchzip, lib, makeWrapper, makeDesktopItem, jdk, gawk }:
- 
- stdenv.mkDerivation rec {
--  version = "2.1.8";
-+  version = "2.1.9";
-   pname = "visualvm";
- 
-   src = fetchzip {
-     url = "https://github.com/visualvm/visualvm.src/releases/download/${version}/visualvm_${builtins.replaceStrings ["."] [""]  version}.zip";
--    sha256 = "sha256-yWSB8mqcOG7xd4/8YjPXzGvl7BgyOLdIoyAs69+/kv4=";
-+    sha256 = "sha256-q1oIxdeCQq7JdVskjvF2KAFzFGrowRHjkvst3ukXSyY=";
-   };
- 
-   desktopItem = makeDesktopItem {
+Reviewed-by: SFrijters <SFrijters@users.noreply.github.com>

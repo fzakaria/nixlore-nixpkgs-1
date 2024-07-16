@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dns-root-data: add DS for the new KSK-2024
-Date: Tue, 16 Jul 2024 06:45:40 +0000
-Message-ID: <321303.merged.1721112340@nixpkgs.nixlore.dev>
-In-Reply-To: <321303@nixpkgs.nixlore.dev>
-References: <321303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] talecast: init at 0.1.39
+Date: Tue, 16 Jul 2024 09:26:45 +0000
+Message-ID: <321113.r2179703676@nixpkgs.nixlore.dev>
+In-Reply-To: <321113@nixpkgs.nixlore.dev>
+References: <321113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321303
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321113#pullrequestreview-2179703676
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7fed2c83f731619a619bb0ccdbad080f6d4e62bf.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

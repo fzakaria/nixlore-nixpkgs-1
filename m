@@ -1,17 +1,27 @@
-From: "detroyejr" <detroyejr@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plex-desktop: init at 1.96.0
-Date: Tue, 16 Jul 2024 16:47:20 +0000
-Message-ID: <323397.c2231384467@nixpkgs.nixlore.dev>
-In-Reply-To: <323397@nixpkgs.nixlore.dev>
-References: <323397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mqtt-explorer: init at 0.4.0-beta.6
+Date: Tue, 16 Jul 2024 17:05:53 +0000
+Message-ID: <323143.rc1679771034@nixpkgs.nixlore.dev>
+In-Reply-To: <323143@nixpkgs.nixlore.dev>
+References: <323143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323397#issuecomment-2231384467
-X-GitHub-Login: detroyejr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323143#discussion_r1679771034
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Thank you for taking the time to review this! I appreciate the work you and everyone on the team does to keep nix going.
+> diff --git a/pkgs/by-name/mq/MQTT-Explorer/package.nix b/pkgs/by-name/mq/MQTT-Explorer/package.nix
+> @@ -0,0 +1,181 @@
+> [...]
+> +    })
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "An all-round MQTT client that provides a structured topic overview";
+> +    homepage = "https://github.com/thomasnordquist/MQTT-Explorer";
+> +    changelog = "https://github.com/thomasnordquist/MQTT-Explorer/releases/tag/v${version}";
+> +    license = licenses.cc-by-nc-nd-40;
 
-I've gone through and accepted most of your suggested changes and made some additions based on your comments. Let me know if I can do anything else.
+Upstream states "CC-BY-ND-4.0" (https://github.com/thomasnordquist/MQTT-Explorer/blob/03ba43038cb43d267371f36d46d0ce8769dd1072/package.json#L77C15-L77C27), but there is no `cc-by-nd-40` one in licenses, perhaps it should be added.

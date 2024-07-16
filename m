@@ -1,15 +1,19 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fantomas: 6.3.9 -> 6.3.10
-Date: Tue, 16 Jul 2024 18:54:20 +0000
-Message-ID: <327485.merged.1721156060@nixpkgs.nixlore.dev>
-In-Reply-To: <327485@nixpkgs.nixlore.dev>
-References: <327485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shoutrrr: init at 0.8.0
+Date: Tue, 16 Jul 2024 18:54:56 +0000
+Message-ID: <327445.rc1679924480@nixpkgs.nixlore.dev>
+In-Reply-To: <327445.patch.ec62c958b51f@nixpkgs.nixlore.dev>
+References: <327445@nixpkgs.nixlore.dev> <327445.patch.ec62c958b51f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327445#discussion_r1679924480
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c93657c0b33cb3448954aa545677dc6a155ff4f9.
+> diff --git a/pkgs/by-name/sh/shoutrrr/package.nix b/pkgs/by-name/sh/shoutrrr/package.nix
+> @@ -0,0 +1,29 @@
+> +{ lib
+
+have you passed this new file through `nixfmt-rfc-style` ?

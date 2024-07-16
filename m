@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.types-protobuf: 5.26.0.20240422 -> 5.27.0.20240626
-Date: Tue, 16 Jul 2024 13:22:28 +0000
-Message-ID: <326009.merged.1721136148@nixpkgs.nixlore.dev>
-In-Reply-To: <326009@nixpkgs.nixlore.dev>
-References: <326009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mercurial: 6.7.4 -> 6.8
+Date: Tue, 16 Jul 2024 13:49:43 +0000
+Message-ID: <325603.r2180313651@nixpkgs.nixlore.dev>
+In-Reply-To: <325603@nixpkgs.nixlore.dev>
+References: <325603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326009
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325603#pullrequestreview-2180313651
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f32c64f252ca5fafd88c46f8604f0a177a8cd00.
+Approved.
+
+Thank you @pacien <3
+I was able to confirm ofborg results for aarch64 linux, and will hopefully be able to run similar tests on Darwin later today.
+
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>

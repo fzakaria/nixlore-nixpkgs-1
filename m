@@ -1,19 +1,29 @@
-From: "Rutherther" <Rutherther@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mautrix-meta: add defaults for messenger
-Date: Tue, 16 Jul 2024 18:56:43 +0000
-Message-ID: <307803.r2181063538@nixpkgs.nixlore.dev>
-In-Reply-To: <307803@nixpkgs.nixlore.dev>
-References: <307803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] cctools: 973.0.1 -> 1010.6
+Date: Tue, 16 Jul 2024 23:38:49 +0000
+Message-ID: <307880.rc1680174188@nixpkgs.nixlore.dev>
+In-Reply-To: <307880.rc1676981523@nixpkgs.nixlore.dev>
+References: <307880@nixpkgs.nixlore.dev> <307880.rc1676981523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307803#pullrequestreview-2181063538
-X-GitHub-Login: Rutherther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307880#discussion_r1680174188
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
+> @@ -151,19 +151,12 @@ let
+> [...]
+>  
+>          otool = cc.bintools.bintools;
+> +        install_name_tool = cc.bintools.bintools;
+>  
+> -        # GHC needs install_name_tool on all darwin platforms. On aarch64-darwin it is
+> -        # part of the bintools wrapper (due to codesigning requirements), but not on
+> -        # x86_64-darwin. We decide based on target platform to have consistent tools
+> -        # across all GHC stages.
 
-The idea behind exposing `facebook` and `instagram` by default was that people are not so unlikely to use the bot for both `facebook`, and `instagram`. Whereas I imagined it's unlikely people would use both `facebook` and `messenger`. The idea was for people that want to use the type `messenger` to use `facebook` instance, but change the type of it in the configuration of the bot.
+We want to use the wrapper if possible, *but* unfortunately it is kind of difficult to know when we can use it. I think the `TODO` is about the fact that you can sort of bodge detect GNU binutils using `linker == "gold" || linker == "bfd"` which means there's a wrapper (like on aarch64-darwin and now x86_64-darwin). IIRC there's no wrapper if bintools come from LLVM, so that's a case you'd need to guard against.
 
-Have you considered it? Is your use case to use both `facebook` and `instagram` at the same time? Or do you know of people with such use case? Am I missing something?
+I think I never really attempted to improve it since the wrapper is inconsequential for GHC itself and I was dissatisfied with the detectability. I think this mess ought to be cleaned up in a different way, i.e. just symlinking from the wrapper to the unwrapped derivation if an unwrapped bintool is available.

@@ -1,17 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] realm-studio: init at 15.2.1
-Date: Tue, 16 Jul 2024 19:59:21 +0000
-Message-ID: <327633.r2181200519@nixpkgs.nixlore.dev>
-In-Reply-To: <327633@nixpkgs.nixlore.dev>
-References: <327633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wkhtmltopdf: unbreak package
+Date: Tue, 16 Jul 2024 19:59:48 +0000
+Message-ID: <327641.c2231728797@nixpkgs.nixlore.dev>
+In-Reply-To: <327641@nixpkgs.nixlore.dev>
+References: <327641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327633#pullrequestreview-2181200519
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327641#issuecomment-2231728797
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>
+I've seen it; it's more for a dev setup than to deploy Odoo.

@@ -1,17 +1,19 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] redmine: 5.1.2 -> 5.1.3
-Date: Tue, 16 Jul 2024 01:51:56 +0000
-Message-ID: <327510.r2179039307@nixpkgs.nixlore.dev>
-In-Reply-To: <327510@nixpkgs.nixlore.dev>
-References: <327510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mujoco: 3.1.6 -> 3.2.0
+Date: Tue, 16 Jul 2024 01:54:23 +0000
+Message-ID: <327508.r2179042362@nixpkgs.nixlore.dev>
+In-Reply-To: <327508@nixpkgs.nixlore.dev>
+References: <327508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327510#pullrequestreview-2179039307
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327508#pullrequestreview-2179042362
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: felixsinger <felixsinger@users.noreply.github.com>
+diff lgtm
+
+Reviewed-by: samuela <samuela@users.noreply.github.com>

@@ -1,50 +1,46 @@
 From: "Sirio Balmelli" <sirio@b-ad.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] modules/odoo: add autoInitExtraFlags
-Date: Tue, 16 Jul 2024 19:57:00 +0000
-Message-ID: <327729.patch.85761ade56b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] tests/odoo: replace db init workaround with services.odoo.autoInit
+Date: Tue, 16 Jul 2024 19:57:01 +0000
+Message-ID: <327729.patch.c2b4c0e51d84@nixpkgs.nixlore.dev>
 In-Reply-To: <327729@nixpkgs.nixlore.dev>
 References: <327729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327729/commits/85761ade56b0a99bee38cccb5c05f83077ab7521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327729/commits/c2b4c0e51d84370db640e331a60888ddaaf13486
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allow module user to specify additional flags to be passed on autoInit
-
 Signed-off-by: Sirio Balmelli <sirio@b-ad.ch>
 ---
- nixos/modules/services/finance/odoo.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ nixos/tests/odoo.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
 
-diff --git a/nixos/modules/services/finance/odoo.nix b/nixos/modules/services/finance/odoo.nix
-index 6185695288d9..074617d35e3d 100644
---- a/nixos/modules/services/finance/odoo.nix
-+++ b/nixos/modules/services/finance/odoo.nix
-@@ -22,6 +22,15 @@ in
+diff --git a/nixos/tests/odoo.nix b/nixos/tests/odoo.nix
+index 45ec7b7d7a6b..d3764cbc9f0b 100644
+--- a/nixos/tests/odoo.nix
++++ b/nixos/tests/odoo.nix
+@@ -12,20 +12,10 @@ import ./make-test-python.nix ({ pkgs, lib, package ? pkgs.odoo, ...} : {
+       services.odoo = {
+         enable = true;
+         package = package;
++        autoInit = true;
++        autoInitExtraFlags = [ "--without-demo=all" ];
+         domain = "localhost";
+       };
+-
+-      # odoo does not automatically initialize its database,
+-      # even if passing what _should_ be the equivalent of these options:
+-      #  settings = {
+-      #    options = {
+-      #      database = "odoo";
+-      #      init = "base";
+-      #    };
+-      #  };
+-      systemd.services.odoo.preStart = ''
+-        HOME=$STATE_DIRECTORY ${package}/bin/odoo -d odoo -i base --stop-after-init --without-demo all
+-      '';
+     };
+   };
  
-       autoInit = mkEnableOption "automatically initialize the DB";
- 
-+      autoInitExtraFlags = mkOption {
-+        type = with types; listOf str;
-+        default = [ ];
-+        example = literalExpression /*nix*/ ''
-+          [ "--without-demo=all" ]
-+        '';
-+        description = "Extra flags passed to odoo when run for the first time by autoInit";
-+      };
-+
-       settings = mkOption {
-         type = format.type;
-         default = {};
-@@ -128,7 +137,7 @@ in
-           echo "pre-start: auto-init"
-           INITIALIZED="${cfg.settings.options.data_dir}/.odoo.initialized"
-           if [ ! -e "$INITIALIZED" ]; then
--            ${cfg.package}/bin/odoo  --init=INIT --database=odoo --db_user=odoo --stop-after-init
-+            ${cfg.package}/bin/odoo  --init=INIT --database=odoo --db_user=odoo --stop-after-init ${concatStringsSep " " cfg.autoInitExtraFlags}
-             touch "$INITIALIZED"
-           fi
-           '')

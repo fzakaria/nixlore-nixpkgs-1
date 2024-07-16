@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] empty-epsilon: 2024.05.16 -> 2024.06.20
-Date: Tue, 16 Jul 2024 17:42:32 +0000
-Message-ID: <327183.merged.1721151752@nixpkgs.nixlore.dev>
-In-Reply-To: <327183@nixpkgs.nixlore.dev>
-References: <327183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/goatcounter: init
+Date: Tue, 16 Jul 2024 18:54:36 +0000
+Message-ID: <327184.rc1679923903@nixpkgs.nixlore.dev>
+In-Reply-To: <327184.patch.aebb3d347467@nixpkgs.nixlore.dev>
+References: <327184@nixpkgs.nixlore.dev> <327184.patch.aebb3d347467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327183
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327184#discussion_r1679923903
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9bfdaef55cd5cbb6a4db082e2f112ac3bc2b2f47.
+> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+> @@ -12,6 +12,8 @@
+>  
+>  ## New Services {#sec-release-24.11-new-services}
+>  
+> +- [Goatcounter](https://www.goatcounter.com/), Easy web analytics. No tracking of personal data. Available as [services.goatcounter](options.html#opt-services.goatcocunter).
+
+```suggestion
+- [Goatcounter](https://www.goatcounter.com/), Easy web analytics. No tracking of personal data. Available as [services.goatcounter](options.html#opt-services.goatcocunter.enable).
+```

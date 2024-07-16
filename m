@@ -1,27 +1,20 @@
-From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `services.gitlab`: Allow using `services.gitlab.registry` without specifying certificate
-Date: Tue, 16 Jul 2024 12:33:56 +0000
-Message-ID: <327635.c2230776578@nixpkgs.nixlore.dev>
-In-Reply-To: <327635@nixpkgs.nixlore.dev>
-References: <327635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] imagemagick: 7.1.1-32 -> 7.1.1-33
+Date: Tue, 16 Jul 2024 12:34:09 +0000
+Message-ID: <327636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327635#issuecomment-2230776578
-X-GitHub-Login: Chaostheorie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327636
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As an example of running a registry locally with HTTP, an excerpt from an omnibus config for the registry:
+Bot-based backport to `release-24.05`, triggered by a label in #321849.
 
-```ruby
-registry_external_url 'https://registry.gitlab.cobalt.rocks'
-gitlab_rails['registry_enabled'] = true
-gitlab_rails['registry_host'] = "registry.gitlab.cobalt.rocks"
-gitlab_rails['registry_port'] = 443
-gitlab_rails['registry_api_url'] = "http://127.0.0.1:6050"
-registry['registry_http_addr'] = "127.0.0.1:6050"
-registry['debug_addr'] = "127.0.0.1:6037"
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Edit: To clarify, this is what I would expect to be possible with the `services.gitlab` module. The configuration above is taken from the live setup used for `gitlab.cobalt.rocks` with a TLS-terminating NGINX.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327636
+base-commit: ba51c35583e5f48c55be7416e07cb30a5bd6e56d

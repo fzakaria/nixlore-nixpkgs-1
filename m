@@ -1,59 +1,76 @@
 From: "Michael Glass" <me@mike.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] perlModules.PerconaToolkit: add meta.changelog
-Date: Tue, 16 Jul 2024 13:08:44 +0000
-Message-ID: <327647.patch.245230e640d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] percona-toolkit: init at 3.2.0
+Date: Tue, 16 Jul 2024 13:08:45 +0000
+Message-ID: <327647.patch.6ab1c5291d8c@nixpkgs.nixlore.dev>
 In-Reply-To: <327647@nixpkgs.nixlore.dev>
 References: <327647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327647/commits/245230e640d080aa6616a6876ec7bd7c18776e79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327647/commits/6ab1c5291d8c691c57e4bacb6b0b24beba692fdb
 X-GitHub-Login: michaelglass
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../perl-modules/Percona-Toolkit/default.nix  | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+ pkgs/by-name/pe/percona-toolkit/package.nix | 51 +++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/pe/percona-toolkit/package.nix
 
-diff --git a/pkgs/development/perl-modules/Percona-Toolkit/default.nix b/pkgs/development/perl-modules/Percona-Toolkit/default.nix
-index 6a115732e710..8a86295dc45c 100644
---- a/pkgs/development/perl-modules/Percona-Toolkit/default.nix
-+++ b/pkgs/development/perl-modules/Percona-Toolkit/default.nix
-@@ -1,5 +1,12 @@
--{ lib, fetchFromGitHub, buildPerlPackage, shortenPerlShebang
--, DBDmysql, DBI, IOSocketSSL, TermReadKey
+diff --git a/pkgs/by-name/pe/percona-toolkit/package.nix b/pkgs/by-name/pe/percona-toolkit/package.nix
+new file mode 100644
+index 000000000000..e544bfef1710
+--- /dev/null
++++ b/pkgs/by-name/pe/percona-toolkit/package.nix
+@@ -0,0 +1,51 @@
 +{
++  stdenv,
 +  lib,
-+  fetchFromGitHub,
-+  buildPerlPackage,
-+  shortenPerlShebang,
-+  DBDmysql,
-+  DBI,
-+  IOSocketSSL,
-+  TermReadKey,
- }:
- 
- buildPerlPackage rec {
-@@ -17,7 +24,12 @@ buildPerlPackage rec {
- 
-   nativeBuildInputs = [ shortenPerlShebang ];
- 
--  buildInputs = [ DBDmysql DBI IOSocketSSL TermReadKey ];
-+  buildInputs = [
-+    DBDmysql
-+    DBI
-+    IOSocketSSL
-+    TermReadKey
-+  ];
- 
-   postInstall = ''
-     shortenPerlShebang $(grep -l "/bin/env perl" $out/bin/*)
-@@ -26,6 +38,7 @@ buildPerlPackage rec {
-   meta = {
-     description = "Collection of advanced command-line tools to perform a variety of MySQL and system tasks";
-     homepage = "https://www.percona.com/software/database-tools/percona-toolkit";
-+    changelog = "https://docs.percona.com/percona-toolkit/release_notes.html";
-     license = with lib.licenses; [ gpl2Only ];
-     maintainers = with lib.maintainers; [ izorkin ];
-   };
++  perlPackages,
++  makeWrapper,
++}:
++
++let
++  perconaToolkit = perlPackages.PerconaToolkit;
++in
++
++stdenv.mkDerivation {
++  pname = perconaToolkit.name;
++  version = perconaToolkit.version;
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  src = perconaToolkit;
++  dontBuild = true;
++
++  installPhase = ''
++    mkdir -p $out/bin
++    # make sure dest already exists before symlink
++    # this prevents installing a broken link into the path
++    ln -s ${perconaToolkit}/lib $out/lib
++    ln -s ${perconaToolkit}/share $out/share
++
++    for cmd in ${perconaToolkit}/bin/*; do
++        ln -s $cmd $out/bin
++    done
++  '';
++
++  dontStrip = true;
++  postFixup = ''
++    for cmd in $out/bin/*; do
++        wrapProgram $cmd --prefix PERL5LIB
++    done
++  '';
++
++  meta = {
++    inherit (perconaToolkit.meta)
++      description
++      homepage
++      license
++      platforms
++      changelog
++      ;
++
++    maintainers = with lib.maintainers; [ michaelglass ];
++  };
++}

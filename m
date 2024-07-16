@@ -1,13 +1,13 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Prevent some rebuilds for future Nix reformats
-Date: Tue, 16 Jul 2024 17:24:48 +0000
-Message-ID: <326430.rc1679792445@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jul 2024 17:46:01 +0000
+Message-ID: <326430.rc1679815797@nixpkgs.nixlore.dev>
 In-Reply-To: <326430.rc1676973306@nixpkgs.nixlore.dev>
 References: <326430@nixpkgs.nixlore.dev> <326430.rc1676973306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326430#discussion_r1679792445
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326430#discussion_r1679815797
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    inherit src;
 > +  } (haskellPackages.callPackage ./local/generated.nix {});
 
-It's named as such but is in no way generated.
+I'm pretty sure it was generated using `cabal2nix`, e.g. check see [here](https://github.com/NixOS/cabal2nix/blob/92c93710247e6a4a827515caee778f8c8b3b24ea/cabal2nix/README.md?plain=1#L44-L56), but I guess that's not very relevant at this point anyways

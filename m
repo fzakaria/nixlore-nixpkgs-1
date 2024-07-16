@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add multiple GPIO related packages by @joan2937
-Date: Tue, 16 Jul 2024 15:35:23 +0000
-Message-ID: <316936.c2231249838@nixpkgs.nixlore.dev>
-In-Reply-To: <316936@nixpkgs.nixlore.dev>
-References: <316936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dediprog-sf100: init at 1.14.20.x
+Date: Tue, 16 Jul 2024 18:29:17 +0000
+Message-ID: <316718.merged.1721154557@nixpkgs.nixlore.dev>
+In-Reply-To: <316718@nixpkgs.nixlore.dev>
+References: <316718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316936#issuecomment-2231249838
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316718
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/packaging-the-lgpio-python-package/49165/2
+Merged into master as a24b49991e56a5c18ebc25bcb50fefd72a17046a.

@@ -1,49 +1,63 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] faiss: add support for Python 3.12
-Date: Tue, 16 Jul 2024 22:01:17 +0000
-Message-ID: <327752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] faiss: add support for Python 3.12
+Date: Tue, 16 Jul 2024 22:01:18 +0000
+Message-ID: <327752.patch.c7ea3795b8cb@nixpkgs.nixlore.dev>
+In-Reply-To: <327752@nixpkgs.nixlore.dev>
+References: <327752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327752/commits/c7ea3795b8cbfd96f70141fcedf11d2b246a0f7f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Gets us a working faiss for 3.12, while #313192 is blocked.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/science/math/faiss/default.nix        | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327752
-base-commit: 272c628ffab186120f70b3da36af759051ac2e59
+diff --git a/pkgs/development/libraries/science/math/faiss/default.nix b/pkgs/development/libraries/science/math/faiss/default.nix
+index 1dfe81442788..9b7b4d268197 100644
+--- a/pkgs/development/libraries/science/math/faiss/default.nix
++++ b/pkgs/development/libraries/science/math/faiss/default.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , config
+ , fetchFromGitHub
+-, symlinkJoin
++, fetchpatch2
+ , stdenv
+ , cmake
+ , cudaPackages ? { }
+@@ -9,7 +9,6 @@
+ , pythonSupport ? true
+ , pythonPackages
+ , llvmPackages
+-, boost
+ , blas
+ , swig
+ , addOpenGLRunpath
+@@ -55,6 +54,15 @@ stdenv.mkDerivation {
+     hash = "sha256-WSce9X6sLZmGM5F0ZkK54VqpIy8u1VB0e9/l78co29M=";
+   };
+ 
++  patches = [
++    (fetchpatch2 {
++      # Replace distutils with packaging for version checks
++      url = "https://github.com/facebookresearch/faiss/commit/c540e762ca0ecf8f43da0bfc215da148c5cf420e.patch";
++      includes = [ "faiss/python/loader.py" ];
++      hash = "sha256-yMHAXo0+oDXknSpv1fxUgil3R/WG1+vTLyxvwVR3VtE=";
++    })
++  ];
++
+   buildInputs = [
+     blas
+     swig
+@@ -68,6 +76,7 @@ stdenv.mkDerivation {
+ 
+   propagatedBuildInputs = lib.optionals pythonSupport [
+     pythonPackages.numpy
++    pythonPackages.packaging
+   ];
+ 
+   nativeBuildInputs = [ cmake ] ++ lib.optionals cudaSupport [

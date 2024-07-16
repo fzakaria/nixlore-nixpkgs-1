@@ -1,24 +1,31 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "k3d3" <k3d3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] orca-slicer: 2.0.0 -> 2.1.1
-Date: Tue, 16 Jul 2024 13:52:00 +0000
-Message-ID: <324086.c2230950441@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jul 2024 14:03:46 +0000
+Message-ID: <324086.c2230979741@nixpkgs.nixlore.dev>
 In-Reply-To: <324086@nixpkgs.nixlore.dev>
 References: <324086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324086#issuecomment-2230950441
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324086#issuecomment-2230979741
+X-GitHub-Login: k3d3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I try to start it with gdb, it prints `Failed to get GBM device` a hundred times and works without crashing. When I try to start it normally it crashes. And for some reason the coredump doesn't have a lot of information about the true cause:
+> It started crashing for me too, on nixos-unstable. Was working fine before, I can even start it but about 10 seconds into using it it crashes with only `Segmentation Fault` printed to the terminal. @oddlama how did you try to debug with gdb?
+> 
+> EDIT:
+> 
+> So I guess something to do with webkitgtk2?
 
-```
-#0  0x0000000000000000 in ??? ()
-#1  0x00007fe93d7b461c in ??? () at /nix/store/gyl7pz5wh7bqh3v8icva2b0790gbxj54-nvidia-x11-555.58.02-6.8.12/lib/libnvidia-tls.so.555.58.02
-#2  0x00007ffdd8303730 in ??? ()
-#3  0x0000000000000000 in ??? ()
-```
+Yep, webkit2 is broken, and the cause is the device tab. My workaround is to set the Device UI value in the printer settings to 127.0.0.1:
 
-Maybe the stack was corrupted.
+![image](https://github.com/user-attachments/assets/95717aa8-cc77-4bde-8614-8d3bdec02deb)
+
+If you can't access that dialog because it crashes too quickly, it can be set in the `~/.config/OrcaSlicer/user/default/machine/(printer name)` directly:
+
+![image](https://github.com/user-attachments/assets/cc474371-c8f1-4235-a8fc-4b7cc1a5b7ca)
+
+Obviously this isn't a solution to the problem, but hopefully it's a helpful workaround.
+
+(as a side note, 192.168.999.999 isn't my printer's real address, in case it needs to be said)

@@ -1,41 +1,37 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.huggingface-hub: 0.23.4 -> 0.23.5
-Date: Tue, 16 Jul 2024 13:18:08 +0000
-Message-ID: <327637.c2230870434@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jul 2024 13:18:29 +0000
+Message-ID: <327637.c2230871172@nixpkgs.nixlore.dev>
 In-Reply-To: <327637@nixpkgs.nixlore.dev>
 References: <327637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327637#issuecomment-2230870434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327637#issuecomment-2230871172
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 327637` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 327637` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  22 packages marked as broken and skipped:
+  18 packages marked as broken and skipped:
 
 - khoj
 - khoj.dist
-- libretranslate
-- libretranslate.dist
-- python311Packages.cleanlab
-- python311Packages.cleanlab.dist
+- open-webui
+- open-webui.dist
+- python311Packages.chromadb
+- python311Packages.chromadb.dist
 - python311Packages.haystack-ai
 - python311Packages.haystack-ai.dist
-- python311Packages.libretranslate
-- python311Packages.libretranslate.dist
-- python311Packages.tinygrad
-- python311Packages.tinygrad.dist
-- python311Packages.vqgan-jax
-- python311Packages.vqgan-jax.dist
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
+- python312Packages.chromadb
+- python312Packages.chromadb.dist
 - python312Packages.haystack-ai
 - python312Packages.haystack-ai.dist
-- python312Packages.libretranslate
-- python312Packages.libretranslate.dist
-- python312Packages.tinygrad
-- python312Packages.tinygrad.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
 - python312Packages.txtai
 - python312Packages.txtai.dist
 
@@ -62,14 +58,14 @@ Result of `nixpkgs-review pr 327637` run on aarch64-darwin [1](https://github.co
 - whisper-ctranslate2
 - whisper-ctranslate2.dist
 
-  166 packages built:
+  162 packages built:
 
 - datatrove
 - datatrove.dist
+- libretranslate (python312Packages.libretranslate)
+- libretranslate.dist (python312Packages.libretranslate.dist)
 - mokuro
 - mokuro.dist
-- open-webui
-- open-webui.dist
 - pentestgpt
 - pentestgpt.dist
 - python311Packages.accelerate
@@ -80,8 +76,8 @@ Result of `nixpkgs-review pr 327637` run on aarch64-darwin [1](https://github.co
 - python311Packages.argos-translate-files.dist
 - python311Packages.argostranslate
 - python311Packages.argostranslate.dist
-- python311Packages.chromadb
-- python311Packages.chromadb.dist
+- python311Packages.cleanlab
+- python311Packages.cleanlab.dist
 - python311Packages.ctranslate2
 - python311Packages.ctranslate2.dist
 - python311Packages.datasets
@@ -92,8 +88,6 @@ Result of `nixpkgs-review pr 327637` run on aarch64-darwin [1](https://github.co
 - python311Packages.effdet.dist
 - python311Packages.evaluate
 - python311Packages.evaluate.dist
-- python311Packages.fastembed
-- python311Packages.fastembed.dist
 - python311Packages.faster-whisper
 - python311Packages.faster-whisper.dist
 - python311Packages.gradio
@@ -107,8 +101,6 @@ Result of `nixpkgs-review pr 327637` run on aarch64-darwin [1](https://github.co
 - python311Packages.instructor
 - python311Packages.instructor.dist
 - python311Packages.langchain
-- python311Packages.langchain-chroma
-- python311Packages.langchain-chroma.dist
 - python311Packages.langchain-community
 - python311Packages.langchain-community.dist
 - python311Packages.langchain-core
@@ -118,6 +110,8 @@ Result of `nixpkgs-review pr 327637` run on aarch64-darwin [1](https://github.co
 - python311Packages.langchain.dist
 - python311Packages.langsmith
 - python311Packages.langsmith.dist
+- python311Packages.libretranslate
+- python311Packages.libretranslate.dist
 - python311Packages.litellm
 - python311Packages.litellm.dist
 - python311Packages.manga-ocr
@@ -140,6 +134,8 @@ Result of `nixpkgs-review pr 327637` run on aarch64-darwin [1](https://github.co
 - python311Packages.stanza.dist
 - python311Packages.timm
 - python311Packages.timm.dist
+- python311Packages.tinygrad
+- python311Packages.tinygrad.dist
 - python311Packages.tokenizers
 - python311Packages.tokenizers.dist
 - python311Packages.torchinfo
@@ -158,8 +154,6 @@ Result of `nixpkgs-review pr 327637` run on aarch64-darwin [1](https://github.co
 - python312Packages.argos-translate-files.dist
 - python312Packages.argostranslate
 - python312Packages.argostranslate.dist
-- python312Packages.chromadb
-- python312Packages.chromadb.dist
 - python312Packages.ctranslate2
 - python312Packages.ctranslate2.dist
 - python312Packages.datasets
@@ -170,8 +164,6 @@ Result of `nixpkgs-review pr 327637` run on aarch64-darwin [1](https://github.co
 - python312Packages.effdet.dist
 - python312Packages.evaluate
 - python312Packages.evaluate.dist
-- python312Packages.fastembed
-- python312Packages.fastembed.dist
 - python312Packages.faster-whisper
 - python312Packages.faster-whisper.dist
 - python312Packages.gradio
@@ -185,8 +177,6 @@ Result of `nixpkgs-review pr 327637` run on aarch64-darwin [1](https://github.co
 - python312Packages.instructor
 - python312Packages.instructor.dist
 - python312Packages.langchain
-- python312Packages.langchain-chroma
-- python312Packages.langchain-chroma.dist
 - python312Packages.langchain-community
 - python312Packages.langchain-community.dist
 - python312Packages.langchain-core
@@ -216,6 +206,8 @@ Result of `nixpkgs-review pr 327637` run on aarch64-darwin [1](https://github.co
 - python312Packages.stanza.dist
 - python312Packages.timm
 - python312Packages.timm.dist
+- python312Packages.tinygrad
+- python312Packages.tinygrad.dist
 - python312Packages.tokenizers
 - python312Packages.tokenizers.dist
 - python312Packages.torchinfo

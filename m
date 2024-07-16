@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixtract: init at 0.3.0
-Date: Tue, 16 Jul 2024 18:51:25 +0000
-Message-ID: <327689.r2181068586@nixpkgs.nixlore.dev>
-In-Reply-To: <327689@nixpkgs.nixlore.dev>
-References: <327689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.av: fix build
+Date: Tue, 16 Jul 2024 18:53:40 +0000
+Message-ID: <327626.c2231612305@nixpkgs.nixlore.dev>
+In-Reply-To: <327626@nixpkgs.nixlore.dev>
+References: <327626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327689#pullrequestreview-2181068586
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327626#issuecomment-2231612305
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This breaks Home Assistant’s weird PyAV fork thing… I’ll look into it tomorrow.

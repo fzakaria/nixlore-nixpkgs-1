@@ -1,19 +1,26 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.aerosandbox: init at 4.2.5; python312Packages.neurafoil: init at 0.2.3
-Date: Tue, 16 Jul 2024 19:05:39 +0000
-Message-ID: <326696.r2181098799@nixpkgs.nixlore.dev>
-In-Reply-To: <326696@nixpkgs.nixlore.dev>
-References: <326696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poptracker: add XDG desktop file and format with nixfmt-rfc-style
+Date: Tue, 16 Jul 2024 19:06:59 +0000
+Message-ID: <326697.rc1679938227@nixpkgs.nixlore.dev>
+In-Reply-To: <326697.rc1676857168@nixpkgs.nixlore.dev>
+References: <326697@nixpkgs.nixlore.dev> <326697.rc1676857168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326696#pullrequestreview-2181098799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326697#discussion_r1679938227
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/po/poptracker/package.nix b/pkgs/by-name/po/poptracker/package.nix
+> @@ -26,14 +29,15 @@ stdenv.mkDerivation (finalAttrs: {
+>    patches = [ ./assets-path.diff ];
+>  
+>    postPatch = ''
+> -     substituteInPlace src/poptracker.cpp --replace "@assets@" "$out/share/$pname/"
+> +    substituteInPlace src/poptracker.cpp --replace "@assets@" "$out/share/$pname/"
 
-Diff LGTM
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Yes, `pname` shouldn't be reused somewhere else actually. Please use a string literal.
+```suggestion
+    substituteInPlace src/poptracker.cpp --replace "@assets@" "$out/share/poptracker/"
+```

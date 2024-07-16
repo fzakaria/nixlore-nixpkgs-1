@@ -1,15 +1,19 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "the-sun-will-rise-tomorrow" <the-sun-will-rise-tomorrow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.prophet: use new python naming scheme, format with nixfmt
-Date: Mon, 15 Jul 2024 20:04:01 +0000
-Message-ID: <308892.closed.1721073841@nixpkgs.nixlore.dev>
-In-Reply-To: <308892@nixpkgs.nixlore.dev>
-References: <308892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dockerTools: fixup proot/fakeroot code - exclude also dev
+Date: Tue, 16 Jul 2024 07:55:46 +0000
+Message-ID: <308603.r2179497182@nixpkgs.nixlore.dev>
+In-Reply-To: <308603@nixpkgs.nixlore.dev>
+References: <308603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308892
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308603#pullrequestreview-2179497182
+X-GitHub-Login: the-sun-will-rise-tomorrow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+I've run into this as well. :+1:
+
+Reviewed-by: the-sun-will-rise-tomorrow <the-sun-will-rise-tomorrow@users.noreply.github.com>

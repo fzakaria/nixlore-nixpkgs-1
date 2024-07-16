@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] oidc-agent: init at 5.1.0
-Date: Tue, 16 Jul 2024 11:44:12 +0000
-Message-ID: <320214.rc1679245772@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jul 2024 11:44:41 +0000
+Message-ID: <320214.rc1679246277@nixpkgs.nixlore.dev>
 In-Reply-To: <320214.patch.fbe054e363f5@nixpkgs.nixlore.dev>
 References: <320214@nixpkgs.nixlore.dev> <320214.patch.fbe054e363f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320214#discussion_r1679245772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320214#discussion_r1679246277
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,20 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/oi/oidc-agent/package.nix b/pkgs/by-name/oi/oidc-agent/package.nix
 > @@ -0,0 +1,61 @@
 > [...]
-> +  };
-> +
-> +  buildInputs = [
-> +    pkg-config
-> +    help2man
+> +    libsodium
 > +  ];
 > +
-> +  nativeBuildInputs = [
+> +  enableParallelBuilding = true;
+> +
+> +  makeFlags = [ "PREFIX=$(out)" "BIN_PATH=$(out)" "LIB_PATH=$(out)/lib" ];
+> +
+> +  installTargets = "install_bin install_lib install_conf";
 
 ```suggestion
-  nativeBuildInputs = [
-    pkg-config
-    help2man
-  ];
-
-  buildInputs = [
+  installTargets = [ "install_bin" "install_lib" "install_conf" ];
 ```

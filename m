@@ -1,15 +1,27 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urh: Only pull in qtwayland on Linux
-Date: Tue, 16 Jul 2024 07:04:22 +0000
-Message-ID: <327406.c2230171819@nixpkgs.nixlore.dev>
-In-Reply-To: <327406@nixpkgs.nixlore.dev>
-References: <327406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] appflowy: add support for darwin, modernize package and format using nixfmt
+Date: Tue, 16 Jul 2024 07:08:03 +0000
+Message-ID: <327491.rc1678869429@nixpkgs.nixlore.dev>
+In-Reply-To: <327491.rc1678836047@nixpkgs.nixlore.dev>
+References: <327491@nixpkgs.nixlore.dev> <327491.rc1678836047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327406#issuecomment-2230171819
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327491#discussion_r1678869429
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry I caused the breakage 😞
+> diff --git a/pkgs/applications/office/appflowy/default.nix b/pkgs/applications/office/appflowy/default.nix
+> @@ -1,31 +1,49 @@
+> [...]
+> +        urlSuffix = "linux-x86_64.tar.gz";
+> +        hash = "sha256-u8Y676sBLDI57z7Zpe72ELaibe83EFwB0oq+ondRIcU=";
+> +      };
+> +      x86_64-darwin = {
+> +        urlSuffix = "macos-universal.zip";
+> +        hash = "sha256-muTmxNm3dFDeBzYyZZD1GiaHYuy427tqhxz2bL3Umis=";
+> +      };
+> +      aarch64-darwin = {
+
+Thanks for the suggestion, @jopejoe1, yet that results in `error: infinite recursion encountered` for me. What am I doing wrong?

@@ -1,50 +1,51 @@
-From: "nicoo" <nicoo@mur.at>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nix-channel: don't set `nix-path`
-Date: Tue, 16 Jul 2024 15:39:58 +0000
-Message-ID: <327683.patch.61ef53b88c3d@nixpkgs.nixlore.dev>
-In-Reply-To: <327683@nixpkgs.nixlore.dev>
-References: <327683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mailmanPackages.postorius: use optional-dependencies
+Date: Tue, 16 Jul 2024 15:46:20 +0000
+Message-ID: <327684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327683/commits/61ef53b88c3da128632ff522034233914af20c8b
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327684
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise, the empty path in `nix.conf` takes precedence over `NIX_PATH`,
-and by extension the `nix.nixPath` configuration option.
+## Description of changes
 
-Introduced in 61afc4d1662fe426f02b28e386f2e053f887b6d6.
+We have a mechanism for this — we don't need an overlay hack.
+
+@fpletz could you please test this still works for you?
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/doc/manual/release-notes/rl-2411.section.md | 3 +++
- nixos/modules/config/nix-channel.nix              | 2 --
- 2 files changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index 7e1127ba6cb1..636fd36b33f7 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -247,6 +247,9 @@
-   {option}`services.gitlab-runner.services.<name>.authenticationTokenConfigFile` instead of the former
-   {option}`services.gitlab-runner.services.<name>.registrationConfigFile` option.
- 
-+- `nix.channel.enable = false` no longer implies `nix.settings.nix-path = []`.
-+  Since Nix 2.13, a `nix-path` set in `nix.conf` cannot be overriden by the `NIX_PATH` configuration variable.
-+
- ## Detailed migration information {#sec-release-24.11-migration}
- 
- ### `sound` options removal {#sec-release-24.11-migration-sound}
-diff --git a/nixos/modules/config/nix-channel.nix b/nixos/modules/config/nix-channel.nix
-index 6498ce6c469c..3cdd1d1b6366 100644
---- a/nixos/modules/config/nix-channel.nix
-+++ b/nixos/modules/config/nix-channel.nix
-@@ -94,8 +94,6 @@ in
-       NIX_PATH = cfg.nixPath;
-     };
- 
--    nix.settings.nix-path = mkIf (! cfg.channel.enable) (mkDefault "");
--
-     systemd.tmpfiles.rules = lib.mkIf cfg.channel.enable [
-       ''f /root/.nix-channels - - - - ${config.system.defaultChannel} nixos\n''
-     ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327684
+base-commit: 36d1047ddd7c94a52676662a453cd3d150879d2a

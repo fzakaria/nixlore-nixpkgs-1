@@ -1,19 +1,19 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scope-tui: 0-unstable-2024-03-16 -> 0.3.0-unstable-2024-05-06
-Date: Tue, 16 Jul 2024 10:11:34 +0000
-Message-ID: <327601.c2230525408@nixpkgs.nixlore.dev>
-In-Reply-To: <327601@nixpkgs.nixlore.dev>
-References: <327601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubescape: 3.0.13 -> 3.0.14
+Date: Tue, 16 Jul 2024 10:11:44 +0000
+Message-ID: <327563.r2179822053@nixpkgs.nixlore.dev>
+In-Reply-To: <327563@nixpkgs.nixlore.dev>
+References: <327563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327601#issuecomment-2230525408
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327563#pullrequestreview-2179822053
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 327601` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Change looks good to me.
 
-- scope-tui
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nix-channel: do not set empty nix-path when disabling channels
-Date: Tue, 16 Jul 2024 19:50:24 +0000
-Message-ID: <323613.rc1679990530@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jul 2024 19:52:29 +0000
+Message-ID: <323613.rc1679992601@nixpkgs.nixlore.dev>
 In-Reply-To: <323613.rc1679989137@nixpkgs.nixlore.dev>
 References: <323613@nixpkgs.nixlore.dev> <323613.rc1679989137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323613#discussion_r1679990530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323613#discussion_r1679992601
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                warn "$home/.nix-defexpr/channels exists, but channels have been disabled." 1>&2
 > +                explainChannelWarning=1
 
-ohh..
-I was only able to shellcheck a small part.
-It'd be good to shellcheck the whole activation script, but that's a much larger exercise
+I'll put this string in a file. Let's see

@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] or-tools: 9.4 -> 9.7
-Date: Tue, 16 Jul 2024 10:39:02 +0000
-Message-ID: <272425.merged.1721126342@nixpkgs.nixlore.dev>
-In-Reply-To: <272425@nixpkgs.nixlore.dev>
-References: <272425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildPythonPackage: Add support for running tests in a separate derivation
+Date: Tue, 16 Jul 2024 12:51:26 +0000
+Message-ID: <272177.r2180144650@nixpkgs.nixlore.dev>
+In-Reply-To: <272177@nixpkgs.nixlore.dev>
+References: <272177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272425
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272177#pullrequestreview-2180144650
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c09edc5c5e56b2503f002555eda18a1f56fc712.
+Approved.
+
+I love it!
+
+Reviewed-by: yajo <yajo@users.noreply.github.com>

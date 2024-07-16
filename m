@@ -1,65 +1,52 @@
-From: "HurricanePootis" <HurricanePootis@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: KDE PartitionManager SMART reporting does not work
-Date: Tue, 16 Jul 2024 05:09:49 +0000
-Message-ID: <327561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] GNOME updates 16-07-2024
+Date: Tue, 16 Jul 2024 05:18:00 +0000
+Message-ID: <327562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327561
-X-GitHub-Login: HurricanePootis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327562
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Whenever launching `kdePackages.partitionmanager` from the terminal, the following errors are outputed on the unstable channel for every storage/swap device:
-```
-"Device found: Samsung SSD 980 500GB"
-smartctl initialization failed for  "/dev/nvme0n1" :  No such file or directory
-error during smart output parsing for  "/dev/nvme0n1" :  No such file or directory
-"Device found: WDC WD30EZRZ-22Z5HB0"
-smartctl initialization failed for  "/dev/sda" :  No such file or directory
-error during smart output parsing for  "/dev/sda" :  No such file or directory
-"Device found: ST3000DM008-2DM166"
-smartctl initialization failed for  "/dev/sdb" :  No such file or directory
-error during smart output parsing for  "/dev/sdb" :  No such file or directory
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install `kdePackages.partitionmanager`
-2. Run the program
-3. Try to view SMART report in the GUI
+## Description of changes
 
-### Expected behavior
-For the program to be able to use smartctl to provide a report as intended.
+- gnome-keyring: 46.1 -> 46.2
+- gvfs: 1.54.1 -> 1.54.2
+- Adwaita icon theme not updated as there is a draft PR #316416
 
-### Additional context
-Running `smartctl` by itself without `sudo` gives the following error:
-```
-Smartctl open device: /dev/sdc failed: Permission denied
-```
-May be related or not?
+## Things done
 
-### Notify maintainers
-@peterhoeg @oxalica
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
-[hurricane@TheCloutPCNix:~/nixpkgs/pkgs/applications/kde/partitionmanager]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.9.9, NixOS, 24.11 (Vicuna), 24.11pre652902.693bc46d169f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/327561
+GitHub: https://github.com/NixOS/nixpkgs/pull/327562
+base-commit: ad0b5eed1b6031efaed382844806550c3dcb4206

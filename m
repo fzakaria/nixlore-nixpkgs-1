@@ -1,49 +1,75 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] autorecon: init at 0-unstable-2024-06-11
-Date: Tue, 16 Jul 2024 05:08:12 +0000
-Message-ID: <327560@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] net-snmp: support darwin
+Date: Tue, 16 Jul 2024 05:08:13 +0000
+Message-ID: <327560.patch.6baad7b96288@nixpkgs.nixlore.dev>
+In-Reply-To: <327560@nixpkgs.nixlore.dev>
+References: <327560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327560/commits/6baad7b96288b44bc98a201cdeabbf89a065cc3f
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Network reconnaissance tool which performs automated enumeration of services https://github.com/Tib3rius/AutoRecon
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/monitoring/net-snmp/default.nix | 11 ++++++++++-
+ pkgs/top-level/all-packages.nix              |  4 +++-
+ 2 files changed, 13 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327560
-base-commit: 9aa6aef6677e352bed16add36e524364c67986da
+diff --git a/pkgs/servers/monitoring/net-snmp/default.nix b/pkgs/servers/monitoring/net-snmp/default.nix
+index 66085a04babd..1f9a21c7f3c5 100644
+--- a/pkgs/servers/monitoring/net-snmp/default.nix
++++ b/pkgs/servers/monitoring/net-snmp/default.nix
+@@ -1,5 +1,6 @@
+ { lib, stdenv, fetchurl
+ , file, openssl, perl, nettools
++, CoreFoundation, CoreServices, DiskArbitration, IOKit, ApplicationServices
+ , withPerlTools ? false }: let
+ 
+   perlWithPkgs = perl.withPackages (ps: with ps; [
+@@ -26,6 +27,13 @@ in stdenv.mkDerivation rec {
+     (fetchAlpinePatch "fix-includes.patch" "0zpkbb6k366qpq4dax5wknwprhwnhighcp402mlm7950d39zfa3m")
+     (fetchAlpinePatch "netsnmp-swinst-crash.patch" "0gh164wy6zfiwiszh58fsvr25k0ns14r3099664qykgpmickkqid")
+     (fetchAlpinePatch "fix-fd_mask.patch" "/i9ve61HjDzqZt+u1wajNtSQoizl+KePvhcAt24HKd0=")
++    # Fix -flat_namespace being used on x86_64 Big Sur and later.
++    # https://github.com/Homebrew/homebrew-core/blob/cd3f1f2362ec45d0123def97411bda8ae6414347/Formula/n/net-snmp.rb#L36
++    (fetchurl {
++      name = "configure-big_sur.diff";
++      url = "https://raw.githubusercontent.com/Homebrew/formula-patches/03cf8088210822aa2c1ab544ed58ea04c897d9c4/libtool/configure-big_sur.diff";
++      hash = "sha256-NazWrrwZhD8aKzpj6IC6zrD1J4qxrOZh5XpQLZ14yTw=";
++    })
+   ];
+ 
+   outputs = [ "bin" "out" "dev" "lib" ];
+@@ -54,6 +62,7 @@ in stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ nettools file ];
+   buildInputs = [ openssl ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [ CoreFoundation CoreServices DiskArbitration IOKit ApplicationServices ]
+     ++ lib.optional withPerlTools perlWithPkgs;
+ 
+   enableParallelBuilding = true;
+@@ -74,6 +83,6 @@ in stdenv.mkDerivation rec {
+     description = "Clients and server for the SNMP network monitoring protocol";
+     homepage = "http://www.net-snmp.org/";
+     license = licenses.bsd3;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3e631b0ffbeb..d9a4f396da7f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25955,7 +25955,9 @@ with pkgs;
+ 
+   check-esxi-hardware = callPackage ../servers/monitoring/plugins/esxi.nix { };
+ 
+-  net-snmp = callPackage ../servers/monitoring/net-snmp { };
++  net-snmp = callPackage ../servers/monitoring/net-snmp {
++    inherit (darwin.apple_sdk.frameworks) CoreFoundation CoreServices DiskArbitration IOKit ApplicationServices;
++  };
+ 
+   newrelic-sysmond = callPackage ../servers/monitoring/newrelic-sysmond { };
+ 

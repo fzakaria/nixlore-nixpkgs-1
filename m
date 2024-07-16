@@ -1,31 +1,20 @@
-From: "Markus Scherer" <markus.f.scherer@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] souffle: add markusscherer as maintainer
-Date: Tue, 16 Jul 2024 10:26:26 +0000
-Message-ID: <327617.patch.a3843ad030f1@nixpkgs.nixlore.dev>
-In-Reply-To: <327617@nixpkgs.nixlore.dev>
-References: <327617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] freeradius: 3.2.4 -> 3.2.5
+Date: Tue, 16 Jul 2024 10:32:15 +0000
+Message-ID: <327618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327617/commits/a3843ad030f1141aac25ed2848b4d83b34273fb5
-X-GitHub-Login: markusscherer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327618
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/souffle/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-24.05`, triggered by a label in #325997.
 
-diff --git a/pkgs/development/compilers/souffle/default.nix b/pkgs/development/compilers/souffle/default.nix
-index dd6c11120e4d..b1ba785ab8d3 100644
---- a/pkgs/development/compilers/souffle/default.nix
-+++ b/pkgs/development/compilers/souffle/default.nix
-@@ -48,7 +48,7 @@ stdenv.mkDerivation rec {
-     description = "Translator of declarative Datalog programs into the C++ language";
-     homepage    = "https://souffle-lang.github.io/";
-     platforms   = platforms.unix;
--    maintainers = with maintainers; [ thoughtpolice copumpkin wchresta ];
-+    maintainers = with maintainers; [ thoughtpolice copumpkin wchresta markusscherer ];
-     license     = licenses.upl;
-   };
- }
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327618
+base-commit: b1999f118de5a8a43c511fa081a50702e6211b72

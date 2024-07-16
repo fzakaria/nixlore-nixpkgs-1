@@ -1,27 +1,33 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/by-name: `testVersion` -> `versionCheckHook` where applicable
-Date: Tue, 16 Jul 2024 06:31:37 +0000
-Message-ID: <327517.c2230124310@nixpkgs.nixlore.dev>
-In-Reply-To: <327517@nixpkgs.nixlore.dev>
-References: <327517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] appflowy: add support for darwin, modernize package and format using nixfmt
+Date: Tue, 16 Jul 2024 06:38:02 +0000
+Message-ID: <327491.rc1678836047@nixpkgs.nixlore.dev>
+In-Reply-To: <327491.patch.4767d299767f@nixpkgs.nixlore.dev>
+References: <327491@nixpkgs.nixlore.dev> <327491.patch.4767d299767f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327517#issuecomment-2230124310
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327491#discussion_r1678836047
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I object to a treewide mass rebuild PR that uses it if it's not a net benefit.
+> diff --git a/pkgs/applications/office/appflowy/default.nix b/pkgs/applications/office/appflowy/default.nix
+> @@ -1,31 +1,49 @@
+> [...]
+> +        urlSuffix = "linux-x86_64.tar.gz";
+> +        hash = "sha256-u8Y676sBLDI57z7Zpe72ELaibe83EFwB0oq+ondRIcU=";
+> +      };
+> +      x86_64-darwin = {
+> +        urlSuffix = "macos-universal.zip";
+> +        hash = "sha256-muTmxNm3dFDeBzYyZZD1GiaHYuy427tqhxz2bL3Umis=";
+> +      };
+> +      aarch64-darwin = {
 
-I partially agree with this argument, but not exactly with how it is phrased: We have a `staging` branch specifically to not really trigger mass rebuilds, because the `staging` receives all the time changes that trigger such mass rebuilds, and sometimes even basic stuff like compilers and `zlib` don't build on it, and eventually in a `staging-next` cycle things stabilize.
+> ❓ I dislike that url and hash are duplicated for the darwin platform in dist. Can someone think of a more elegant way to do this?
 
-I do agree that in terms of potential `master` -> `staging` merge conflicts issues, and also because this PR is so big, it'd be better to only touch here leaf packages that don't trigger mass rebuilds. Also we should remember the main motivation for creating the hook was especially significant for leaf packages:
+You could set `aarch64-darwin` to `dist.x86_64-darwin`
 
-https://github.com/NixOS/nixpkgs/blob/716331fb51dea939278290ea2b22f5a47cb46104/doc/stdenv/passthru.chapter.md?plain=1#L86-L88
-
-Additionally, running a nixpkgs-review on this PR would be easier if only leaf packages would be touched. Perhaps we should limit this to less then 200 rebuilds? The hard part would be to filter out from the current PR the mass rebuild triggering packages...
-
-See also discussion that started here (which was the seed for the idea of this hook):
-
-https://discourse.nixos.org/t/improve-the-jdk-infrastructure-on-nixpkgs/45678/7
+```suggestion
+      aarch64-darwin = dist.x86_64-darwin;
+```

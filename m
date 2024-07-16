@@ -1,47 +1,15 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-fprintd: add gapps wrapper
-Date: Tue, 16 Jul 2024 13:39:33 +0000
-Message-ID: <327656.patch.2b5a6f021e30@nixpkgs.nixlore.dev>
-In-Reply-To: <327656@nixpkgs.nixlore.dev>
-References: <327656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: bambu-studio: 01.09.00.70 -> 01.09.03.50
+Date: Tue, 16 Jul 2024 13:39:34 +0000
+Message-ID: <327652.closed.1721137174@nixpkgs.nixlore.dev>
+In-Reply-To: <327652@nixpkgs.nixlore.dev>
+References: <327652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327656/commits/2b5a6f021e304de84401c1cc548d26e3d50c932a
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327652
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/open-fprintd/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/op/open-fprintd/package.nix b/pkgs/by-name/op/open-fprintd/package.nix
-index b8c8b765d550..45aac839e399 100644
---- a/pkgs/by-name/op/open-fprintd/package.nix
-+++ b/pkgs/by-name/op/open-fprintd/package.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, python3Packages }:
-+{ lib, fetchFromGitHub, python3Packages, gobject-introspection, wrapGAppsNoGuiHook }:
- 
- python3Packages.buildPythonPackage rec {
-   pname = "open-fprintd";
-@@ -11,6 +11,8 @@ python3Packages.buildPythonPackage rec {
-     sha256 = "sha256-uVFuwtsmR/9epoqot3lJ/5v5OuJjuRjL7FJF7oXNDzU=";
-   };
- 
-+  nativeBuildInputs = [ wrapGAppsNoGuiHook gobject-introspection ];
-+
-   propagatedBuildInputs = with python3Packages; [ dbus-python pygobject3 ];
- 
-   checkInputs = with python3Packages; [ dbus-python ];
-@@ -30,6 +32,9 @@ python3Packages.buildPythonPackage rec {
-       --replace /usr/lib/open-fprintd "$out/lib/open-fprintd"
-   '';
- 
-+  dontWrapGApps = true;
-+  makeWrapperArgs = [ "\${gappsWrapperArgs[@]}" ];
-+
-   postFixup = ''
-     wrapPythonProgramsIn "$out/lib/open-fprintd" "$out $pythonPath"
-   '';
+Closed without merging.

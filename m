@@ -1,24 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Nishimara" <Nishimara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] botan2: 2.19.4 -> 2.19.5; botan3: 3.4.0 -> 3.5.0
-Date: Tue, 16 Jul 2024 15:15:15 +0000
-Message-ID: <327621.c2231193595@nixpkgs.nixlore.dev>
-In-Reply-To: <327621@nixpkgs.nixlore.dev>
-References: <327621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zapret: init as 0-unstable-2024-07-16
+Date: Tue, 16 Jul 2024 15:15:46 +0000
+Message-ID: <327675.rc1679603947@nixpkgs.nixlore.dev>
+In-Reply-To: <327675.rc1679589429@nixpkgs.nixlore.dev>
+References: <327675@nixpkgs.nixlore.dev> <327675.rc1679589429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327621#issuecomment-2231193595
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327675#discussion_r1679603947
+X-GitHub-Login: Nishimara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/za/zapret/package.nix b/pkgs/by-name/za/zapret/package.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +    cp $src/init.d/sysv/functions $out/usr/share/zapret/init.d/sysv/functions
+> +    cp $src/init.d/sysv/zapret $out/usr/share/zapret/init.d/sysv/init.d
+> +
+> +    substituteInPlace $out/usr/share/zapret/init.d/sysv/functions \
+> +      --replace "ZAPRET_BASE=\$(readlink -f \"\$EXEDIR/../..\")" "ZAPRET_BASE=$out/usr/share/zapret"
+> +
+> +    # i think the most of it can be overrided by env
+> +    cp $src/config $out/usr/share/zapret
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-327621-to-release-24.05 origin/release-24.05
-cd .worktree/backport-327621-to-release-24.05
-git switch --create backport-327621-to-release-24.05
-git cherry-pick -x a54456637b96bfa7cd2d3ca837c67bdc0c913b51 4e5416b094a0c64e6c9ab97891247f06e42519c1
-```
+Indeed, it is. I will remove config and sourcing config from source file

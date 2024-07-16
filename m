@@ -1,15 +1,20 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: 1.4.1 -> 1.5.0
-Date: Tue, 16 Jul 2024 18:39:18 +0000
-Message-ID: <326187.c2231573465@nixpkgs.nixlore.dev>
-In-Reply-To: <326187@nixpkgs.nixlore.dev>
-References: <326187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Prevent some rebuilds for future Nix reformats
+Date: Tue, 16 Jul 2024 18:39:31 +0000
+Message-ID: <326430.r2181021441@nixpkgs.nixlore.dev>
+In-Reply-To: <326430@nixpkgs.nixlore.dev>
+References: <326430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326187#issuecomment-2231573465
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326430#pullrequestreview-2181021441
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build meson
+Approved.
+
+Not happy about the formatting at all, but I don't want to block the process of implementing formatting, because that would be even worse.
+:+1: from me.
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>

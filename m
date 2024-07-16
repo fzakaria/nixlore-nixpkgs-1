@@ -1,121 +1,50 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "lluchs" <lluchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Lemmy-ui core dump on service start
-Date: Tue, 16 Jul 2024 21:09:04 +0000
-Message-ID: <327742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/dokuwiki: Don't force http with Caddy
+Date: Tue, 16 Jul 2024 21:17:28 +0000
+Message-ID: <327743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327742
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327743
+X-GitHub-Login: lluchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I have lemmy running on a server (relevant configuration below):
 
-```nix
-{ pkgs, ...}:
+## Description of changes
 
-{
-  services.lemmy = {
-    enable = true;
-    nginx.enable = true;
-    settings = {
-      hostname = "lemmy.mariusdavid.fr";
-    };
-    database.createLocally = true;
-    database.uri = "postgres:///lemmy?host=/run/postgresql&user=lemmy";
-  };
+Caddy usually expects just a hostname without scheme to do its automatic HTTPS. The dokuwiki plugin always adds `http://` to the hostname, which is surprising and probably not what most users want. It is possible to get the old behavior (only HTTP) by setting `services.caddy.virtualHosts.<host>.hostName`.
 
-  # ... SSL via nginx ...
+## Things done
 
-  services.pict-rs.port = 5934;
-}
-``` 
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install lemmy-ui on a server
-2. Run it
-3. Observe it perform a core-dump in systemd log with `journalctl -u lemmy -f`
-
-(such as)
-```
-juil. 16 21:08:26 scrogne systemd[1]: lemmy-ui.service: Main process exited, code=dumped, status=4/ILL
-juil. 16 21:08:26 scrogne systemd[1]: lemmy-ui.service: Failed with result 'core-dump'.
-```
-
-### Expected behavior
-Lemmy-ui does not crash, and I can access the web interface via http (here via a reverse HTTPS nginx proxy)
-
-
-### Additional context
-lemmy-server, in rust, continue working, and I can access it via an app that does not use the web UI.
-
-The core dump generated indicate this trace:
-
-```
-(gdb) bt
-#0  0x00007f0e8a93333c in ?? ()
-   from /nix/store/bdsv99pwm7ida3hnchhk533c0w5w4ffn-lemmy-ui-0.19.5/node_modules/.pnpm/@img+sharp-linux-x64@0.33.4/node_modules/@img/sharp-linux-x64/lib/../../sharp-libvips-linux-x64/lib/libvips-cpp.so.42
-#1  0x69eb88400ae12900 in ?? ()
-#2  0xc2a163c8ab82234a in ?? ()
-#3  0x7ff8000000000000 in ?? ()
-#4  0x000000000569ec00 in ?? ()
-#5  0x00007f0e8b1392a4 in ?? ()
-   from /nix/store/bdsv99pwm7ida3hnchhk533c0w5w4ffn-lemmy-ui-0.19.5/node_modules/.pnpm/@img+sharp-linux-x64@0.33.4/node_modules/@img/sharp-linux-x64/lib/../../sharp-libvips-linux-x64/lib/libvips-cpp.so.42
-#6  0x00007ffde5af8a08 in ?? ()
-#7  0x00007ffde5af8a20 in ?? ()
-#8  0x00007f0e8b49bcd0 in ?? ()
-   from /nix/store/bdsv99pwm7ida3hnchhk533c0w5w4ffn-lemmy-ui-0.19.5/node_modules/.pnpm/@img+sharp-linux-x64@0.33.4/node_modules/@img/sharp-linux-x64/lib/../../sharp-libvips-linux-x64/lib/libvips-cpp.so.42
-#9  0x0000000000000000 in ?? ()
-```
-
-I took a look, and the file at `/nix/store/bdsv99pwm7ida3hnchhk533c0w5w4ffn-lemmy-ui-0.19.5/node_modules/.pnpm/@img+sharp-linux-x64@0.33.4/node_modules/@img/sharp-libvips-linux-x64/lib/libvips-cpp.so.42` have a different hash than the file of the same name in the input vips at `/nix/store/psydiwy0fxhiv00s2hbq40lkdn0nhicj-vips-8.15.2/lib/libvips-cpp.so.42`.
-
-It happened on revision d4a44155a436c52c5554ec1df7965cf72c19ed4e
-
-It also worked well in the past.
-
-I’ll probably try working on it tomorrow, as it’s getting late, but I’m still making an issue, knowing my nasty habits to leaves things half finished and to not a PR. For now, I’m especially interested to know if that is a problem for someone else.
-
-### Notify maintainers
-
-@happysalada @billewanick @georgyo 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result. (ran on the server running lemmy, but I use flake and push from a PC)
-
-```console
-[user@scrogne:~]$ nix-shell -p nix-info --run "nix-info -m"
-these 6 paths will be fetched (0.76 MiB download, 10.21 MiB unpacked):
-  /nix/store/mhk0cm9nrjs855aq1vcivra9z9g9hn44-file-5.45
-  /nix/store/5x2mvs15awr8jc1pl03cxr58c07h52dp-gnu-config-2024-01-01
-  /nix/store/m9288777y854d5k0xkxgacc8rslrhb8r-gnumake-4.4.1
-  /nix/store/yq6n8b0mnk0qxzbs3ajsjcp8ziwqylrl-patchelf-0.15.0
-  /nix/store/5r0df66ikad3xw06azlqvswcvncll8wa-stdenv-linux
-  /nix/store/iks1pihvbilsh5sy8qvpd638k422w9i8-update-autotools-gnu-config-scripts-hook
-copying path '/nix/store/5x2mvs15awr8jc1pl03cxr58c07h52dp-gnu-config-2024-01-01' from 'https://cache.nixos.org'...
-copying path '/nix/store/mhk0cm9nrjs855aq1vcivra9z9g9hn44-file-5.45' from 'https://cache.nixos.org'...
-copying path '/nix/store/m9288777y854d5k0xkxgacc8rslrhb8r-gnumake-4.4.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/yq6n8b0mnk0qxzbs3ajsjcp8ziwqylrl-patchelf-0.15.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/iks1pihvbilsh5sy8qvpd638k422w9i8-update-autotools-gnu-config-scripts-hook' from 'https://cache.nixos.org'...
-copying path '/nix/store/5r0df66ikad3xw06azlqvswcvncll8wa-stdenv-linux' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.37, NixOS, 24.11 (Vicuna), 24.11.20240716.d4a4415`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.16.1`
- - channels(root): `"nixos-22.11"`
- - nixpkgs: `/nix/store/3hl62p91s5kbn24r6yrsgv03ag252z2y-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/327742
+GitHub: https://github.com/NixOS/nixpkgs/pull/327743
+base-commit: 3ef3f6f430b1ee5ccbf93b1cf182dfe843967efa

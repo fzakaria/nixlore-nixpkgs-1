@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalapack: fix build by suppressing implicit function warnings
-Date: Tue, 16 Jul 2024 10:20:58 +0000
-Message-ID: <326684.c2230542094@nixpkgs.nixlore.dev>
-In-Reply-To: <326684@nixpkgs.nixlore.dev>
-References: <326684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] ffmpeg_5: drop
+Date: Tue, 16 Jul 2024 11:06:36 +0000
+Message-ID: <326618.merged.1721127996@nixpkgs.nixlore.dev>
+In-Reply-To: <326618@nixpkgs.nixlore.dev>
+References: <326618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326684#issuecomment-2230542094
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326618
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build scalapack
+Merged into staging as aba669227b257b626bd352a90eba77abb4cbb1c6.

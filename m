@@ -1,27 +1,31 @@
-From: "plebhash" <plebhash@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lianad: init at 6.0
-Date: Mon, 15 Jul 2024 22:02:31 +0000
-Message-ID: <323696.rc1678444844@nixpkgs.nixlore.dev>
-In-Reply-To: <323696.rc1677181242@nixpkgs.nixlore.dev>
-References: <323696@nixpkgs.nixlore.dev> <323696.rc1677181242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperlib: init at 3.1.6
+Date: Tue, 16 Jul 2024 04:16:48 +0000
+Message-ID: <323958.rc1678733260@nixpkgs.nixlore.dev>
+In-Reply-To: <323958.r2179177535@nixpkgs.nixlore.dev>
+References: <323958@nixpkgs.nixlore.dev> <323958.r2179177535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323696#discussion_r1678444844
-X-GitHub-Login: plebhash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323958#discussion_r1678733260
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/lianad/package.nix b/pkgs/by-name/li/lianad/package.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/pkgs/by-name/pa/paperlib-bin/package.nix b/pkgs/by-name/pa/paperlib-bin/package.nix
+> @@ -0,0 +1,75 @@
 > [...]
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-> +    mainProgram = "lianad";
-> +    description = "A Bitcoin wallet leveraging on-chain timelocks for safety and recovery";
-> +    homepage = "https://wizardsardine.com/liana";
-> +    license = licenses.bsd3;
-> +    maintainers = with maintainers; [ dunxen plebhash ];
+> +let
+> +  pname = "paperlib";
+> +  version = "3.1.6";
+> +  src =
+> +    fetchurl
+> +      {
+> +        x86_64-darwin = {
+> +          url = "https://github.com/Future-Scholars/${pname}/releases/download/release-electron-${version}/Paperlib_${version}.dmg";
 
-done
+```suggestion
+          url = "https://github.com/Future-Scholars/paperlib/releases/download/release-electron-${version}/Paperlib_${version}.dmg";
+```
+
+directly using `pname` is discouraged unless it's a derivation with multiple similar packages. This just makes the derivation breakable where if `pname` is changed url or other stuff is broken.

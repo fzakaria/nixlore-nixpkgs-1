@@ -1,15 +1,15 @@
-From: "chiroptical" <chiroptical@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang_27: 27.0.1 -> 27.0
-Date: Tue, 16 Jul 2024 20:38:41 +0000
-Message-ID: <327631.c2231788109@nixpkgs.nixlore.dev>
-In-Reply-To: <327631@nixpkgs.nixlore.dev>
-References: <327631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.av: fix build
+Date: Tue, 16 Jul 2024 20:38:46 +0000
+Message-ID: <327626.c2231788387@nixpkgs.nixlore.dev>
+In-Reply-To: <327626@nixpkgs.nixlore.dev>
+References: <327626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327631#issuecomment-2231788109
-X-GitHub-Login: chiroptical
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327626#issuecomment-2231788387
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I dropped the erlang 25 change, updated to a single commit that I _believe_ follows the contributing guidelines (I've never done a revert). If anyone has any thoughts on why this would fail **only** on Linux I would love to hear it.
+Alright, this has no regressions vs. Hydra on `master` (except `whisper-ctranslate2` which doesn’t look related so it’s probably an issue with my regression testing methodology?). Should be good to merge.

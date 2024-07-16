@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graylog-6_0: init at 6.0.4
-Date: Tue, 16 Jul 2024 12:24:22 +0000
-Message-ID: <324698.merged.1721132662@nixpkgs.nixlore.dev>
-In-Reply-To: <324698@nixpkgs.nixlore.dev>
-References: <324698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] xen: 4.15 -> {4.16,4.17,4.18,4.19}
+Date: Tue, 16 Jul 2024 13:38:13 +0000
+Message-ID: <324693.c2230918601@nixpkgs.nixlore.dev>
+In-Reply-To: <324693@nixpkgs.nixlore.dev>
+References: <324693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324698
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324693#issuecomment-2230918601
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0397741f8ab7737befd75017a2d5f0d6fcc935f4.
+Patched for XSA-458: Double unlock in x86 guest IRQ handling. (https://xenbits.xenproject.org/xsa/advisory-458.html)
+
+XSA-459 affects XAPI, not Xen.

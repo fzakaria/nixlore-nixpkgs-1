@@ -1,19 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shoutrrr: init at 0.8.0
-Date: Tue, 16 Jul 2024 18:54:56 +0000
-Message-ID: <327445.rc1679924480@nixpkgs.nixlore.dev>
-In-Reply-To: <327445.patch.ec62c958b51f@nixpkgs.nixlore.dev>
-References: <327445@nixpkgs.nixlore.dev> <327445.patch.ec62c958b51f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka-bin: 30.3.1 -> 30.3.2
+Date: Tue, 16 Jul 2024 18:56:11 +0000
+Message-ID: <327340.merged.1721156171@nixpkgs.nixlore.dev>
+In-Reply-To: <327340@nixpkgs.nixlore.dev>
+References: <327340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327445#discussion_r1679924480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327340
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/shoutrrr/package.nix b/pkgs/by-name/sh/shoutrrr/package.nix
-> @@ -0,0 +1,29 @@
-> +{ lib
-
-have you passed this new file through `nixfmt-rfc-style` ?
+Merged into master as 99d4eee068e3effd435a011c2e6a1d01792efcac.

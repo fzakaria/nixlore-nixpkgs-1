@@ -1,54 +1,17 @@
-From: "Matias Zwinger" <matias.zwinger@protonmail.com>
+From: "inclyc" <inclyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] posy-cursors: init at 1.6
-Date: Tue, 16 Jul 2024 15:19:44 +0000
-Message-ID: <327678.patch.31213332e027@nixpkgs.nixlore.dev>
-In-Reply-To: <327678@nixpkgs.nixlore.dev>
-References: <327678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixd: 2.2.2 -> 2.2.3
+Date: Tue, 16 Jul 2024 15:19:57 +0000
+Message-ID: <327661.r2180584450@nixpkgs.nixlore.dev>
+In-Reply-To: <327661@nixpkgs.nixlore.dev>
+References: <327661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327678/commits/31213332e0275f2b68ee1b95b557f352137f8b6e
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327661#pullrequestreview-2180584450
+X-GitHub-Login: inclyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5ce2354724a0e58b36902f17082604ab591c2fa2)
----
- pkgs/by-name/po/posy-cursors/package.nix | 28 ++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/po/posy-cursors/package.nix
+Approved.
 
-diff --git a/pkgs/by-name/po/posy-cursors/package.nix b/pkgs/by-name/po/posy-cursors/package.nix
-new file mode 100644
-index 000000000000..1b607569198a
---- /dev/null
-+++ b/pkgs/by-name/po/posy-cursors/package.nix
-@@ -0,0 +1,28 @@
-+{ lib, stdenvNoCC, fetchFromGitHub }:
-+
-+stdenvNoCC.mkDerivation rec {
-+  pname = "posy-cursors";
-+  version = "1.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "simtrami";
-+    repo = "posy-improved-cursor-linux";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-i0N/QB5uzqHapMCDl6h6PWPJ4GOAyB1ds9qlqmZacLY=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/share/icons
-+    cp -r Posy_Cursor* $out/share/icons
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Posy's Improved Cursors for Linux";
-+    homepage = "https://github.com/simtrami/posy-improved-cursor-linux";
-+    platforms = platforms.unix;
-+    license = licenses.unfree;
-+    maintainers = with maintainers; [ mkez ];
-+  };
-+}
+Reviewed-by: inclyc <inclyc@users.noreply.github.com>

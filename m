@@ -1,90 +1,44 @@
-From: "tahanonu" <tochipreciousahan@gmail.com>
+From: =?utf-8?q?=E2=9D=84=EF=B8=8F?= <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] unhide: init at 20220611
-Date: Tue, 16 Jul 2024 04:58:31 +0000
-Message-ID: <327557.patch.fd13b0bb2622@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] unhide: order attributes by phases order
+Date: Tue, 16 Jul 2024 04:58:32 +0000
+Message-ID: <327557.patch.2db866dfa5e3@nixpkgs.nixlore.dev>
 In-Reply-To: <327557@nixpkgs.nixlore.dev>
 References: <327557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327557/commits/fd13b0bb2622d7a1fb0f74c693ace0e780268c90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327557/commits/2db866dfa5e3a08770844b88fa9a7bf83b1c5177
 X-GitHub-Login: Tochiaha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/YJesus/Unhide/releases/tag/v20220611
 ---
- pkgs/by-name/un/unhide/package.nix | 64 ++++++++++++++++++++++++++++++
- 1 file changed, 64 insertions(+)
- create mode 100755 pkgs/by-name/un/unhide/package.nix
+ pkgs/by-name/un/unhide/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/un/unhide/package.nix b/pkgs/by-name/un/unhide/package.nix
-new file mode 100755
-index 000000000000..0cc2084ed78a
---- /dev/null
+index 0cc2084ed78a..e6dd2c8ec8aa 100755
+--- a/pkgs/by-name/un/unhide/package.nix
 +++ b/pkgs/by-name/un/unhide/package.nix
-@@ -0,0 +1,64 @@
-+{
-+  cmake,
-+  fetchFromGitHub,
-+  fetchurl,
-+  iproute2,
-+  lib,
-+  lsof,
-+  nettools,
-+  pkg-config,
-+  procps,
-+  psmisc,
-+  stdenv,
-+}:
-+
-+let
-+  makefile = fetchurl {
-+    url = "https://gitlab.archlinux.org/archlinux/packaging/packages/unhide/-/raw/27c25ad5e1c6123e89f1f35423a0d50742ae69e9/Makefile";
-+    hash = "sha256-bSo3EzpcsFmVvwyPgjCCDOJLbzNpxJ6Eptp2hNK7ZXk=";
-+  };
-+in
-+stdenv.mkDerivation rec {
-+  pname = "unhide";
-+  version = "20220611";
-+
-+  src = fetchFromGitHub {
-+    owner = "YJesus";
-+    repo = "Unhide";
-+    rev = "v${version}";
-+    hash = "sha256-v4otbDhKKRLywH6aP+mbMR0olHbW+jk4TXTBY+iaxdo=";
-+  };
-+
-+  postPatch = ''
-+    cp ${makefile} Makefile
-+  '';
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    iproute2
-+    lsof
-+    nettools
-+    procps
-+    psmisc
-+  ];
-+
+@@ -33,6 +33,10 @@ stdenv.mkDerivation rec {
+     cp ${makefile} Makefile
+   '';
+ 
 +  dontConfigure = true;
 +
 +  makeFlags = [ "PREFIX=${placeholder "out"}" ];
 +
-+  meta = {
-+    description = "Forensic tool to find hidden processes and TCP/UDP ports by rootkits/LKMs";
-+    homepage = "https://github.com/YJesus/Unhide";
-+    changelog = "https://github.com/YJesus/Unhide/blob/${src.rev}/NEWS";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ tochiaha ];
-+    mainProgram = "unhide";
-+    platforms = lib.platforms.all;
-+  };
-+}
+   strictDeps = true;
+ 
+   nativeBuildInputs = [
+@@ -48,10 +52,6 @@ stdenv.mkDerivation rec {
+     psmisc
+   ];
+ 
+-  dontConfigure = true;
+-
+-  makeFlags = [ "PREFIX=${placeholder "out"}" ];
+-
+   meta = {
+     description = "Forensic tool to find hidden processes and TCP/UDP ports by rootkits/LKMs";
+     homepage = "https://github.com/YJesus/Unhide";

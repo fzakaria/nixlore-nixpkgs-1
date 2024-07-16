@@ -1,46 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mautrix-meta: 0.3.1 -> 0.3.2
-Date: Tue, 16 Jul 2024 15:26:44 +0000
-Message-ID: <327682.patch.60d476866758@nixpkgs.nixlore.dev>
-In-Reply-To: <327682@nixpkgs.nixlore.dev>
-References: <327682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nix-channel: don't set `nix-path`
+Date: Tue, 16 Jul 2024 15:39:57 +0000
+Message-ID: <327683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327682/commits/60d476866758f95a616a0a5f464341bb2ae7e147
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327683
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mautrix-meta/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/ma/mautrix-meta/package.nix b/pkgs/by-name/ma/mautrix-meta/package.nix
-index a49dd7df9ccc..8a82adf188fd 100644
---- a/pkgs/by-name/ma/mautrix-meta/package.nix
-+++ b/pkgs/by-name/ma/mautrix-meta/package.nix
-@@ -8,7 +8,7 @@
- 
- buildGoModule rec {
-   pname = "mautrix-meta";
--  version = "0.3.1";
-+  version = "0.3.2";
- 
-   subPackages = [ "." ];
- 
-@@ -16,12 +16,12 @@ buildGoModule rec {
-     owner = "mautrix";
-     repo = "meta";
-     rev = "v${version}";
--    hash = "sha256-zU8c/ZAKTKd4dbG056gOCiPzvPNS5/KEkJ2fw48oV00=";
-+    hash = "sha256-whBqhdB2FSFfrbtGtq8v3pjXW7QMt+I0baHTXVGPWVg=";
-   };
- 
-   buildInputs = [ olm ];
- 
--  vendorHash = "sha256-uwprj4G7HI87ZGr+6Bqkp77nzW6kgV3S5j4NGjbtOwQ=";
-+  vendorHash = "sha256-rP9wvF6yYW0TdQ+vQV6ZcVMxnCtqz8xRcd9v+4pYYio=";
- 
-   passthru = {
-     tests = {
+Do not set an empty `nix-path` (in `nix.conf`) when `! nix.channel.enable`.
+
+Otherwise, `nix` will ignore the `NIX_PATH` environment variable, and by extension the `nix.nixPath` NixOS option.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) : `activation-nix-channel` ;
+- [x] Tested compilation of all packages that depend on this change using `nixpkgs-review`
+  Only `nixos-install-tools` would be rebuilt, but it is blacklisted in `nixpkgs-review`.
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [x] (Module updates) Added a release notes entry if the change is significant
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327683
+base-commit: 36d1047ddd7c94a52676662a453cd3d150879d2a

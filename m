@@ -1,31 +1,26 @@
-From: "Honnip" <me@honnip.page>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libreoffice: add Korean language pack
-Date: Tue, 16 Jul 2024 05:05:26 +0000
-Message-ID: <327558.patch.6af0e1855f23@nixpkgs.nixlore.dev>
-In-Reply-To: <327558@nixpkgs.nixlore.dev>
-References: <327558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/amazon-image: remove top-level `with lib`
+Date: Tue, 16 Jul 2024 05:05:28 +0000
+Message-ID: <327559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327558/commits/6af0e1855f2360472604b88b319eeb26da4c8bf7
-X-GitHub-Login: honnip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327559
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/libreoffice/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+- #208242 
 
-diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
-index b48bd3347ead..b6dd98d4cae1 100644
---- a/pkgs/applications/office/libreoffice/default.nix
-+++ b/pkgs/applications/office/libreoffice/default.nix
-@@ -98,7 +98,7 @@
- , libetonyek
- , liborcus
- , libpng
--, langs ? [ "ar" "ca" "cs" "da" "de" "en-GB" "en-US" "eo" "es" "fi" "fr" "hu" "it" "ja" "nl" "pl" "pt" "pt-BR" "ro" "ru" "sk" "sl" "tr" "uk" "zh-CN" ]
-+, langs ? [ "ar" "ca" "cs" "da" "de" "en-GB" "en-US" "eo" "es" "fi" "fr" "hu" "it" "ja" "ko" "nl" "pl" "pt" "pt-BR" "ro" "ru" "sk" "sl" "tr" "uk" "zh-CN" ]
- , withHelp ? true
- , kdeIntegration ? false
- , qtbase ? null
+## Description of changes
+
+Removed top-level `with lib` and replaced with equivalent code. Pretty boring.
+
+## Things done
+
+- [x] `nix-build nixos/release.nix -A manual.x86_64-linux` (which evaluates these files)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327559
+base-commit: 690ebc7acf38aebf428ec3327e48543058e33c5d

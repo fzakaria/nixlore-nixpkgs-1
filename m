@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] worker: 5.0.2 -> 5.1.0
-Date: Tue, 16 Jul 2024 22:33:23 +0000
-Message-ID: <327356.c2231929380@nixpkgs.nixlore.dev>
-In-Reply-To: <327356@nixpkgs.nixlore.dev>
-References: <327356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xemu: 0.7.127 -> 0.7.128
+Date: Tue, 16 Jul 2024 22:34:02 +0000
+Message-ID: <327389.c2231929995@nixpkgs.nixlore.dev>
+In-Reply-To: <327389@nixpkgs.nixlore.dev>
+References: <327389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327356#issuecomment-2231929380
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327389#issuecomment-2231929995
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+@NixOS/nixpkgs-merge-bot merge

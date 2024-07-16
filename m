@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] ffmpeg_5: drop
-Date: Tue, 16 Jul 2024 11:20:45 +0000
-Message-ID: <326618.c2230647109@nixpkgs.nixlore.dev>
-In-Reply-To: <326618@nixpkgs.nixlore.dev>
-References: <326618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby_3_3: 3.3.3 -> 3.3.4
+Date: Tue, 16 Jul 2024 11:25:52 +0000
+Message-ID: <326608.c2230655365@nixpkgs.nixlore.dev>
+In-Reply-To: <326608@nixpkgs.nixlore.dev>
+References: <326608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326618#issuecomment-2230647109
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326608#issuecomment-2230655365
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uh, I actually found out that fixing the PyAV update breaks the build and was working on fixing it, oops. I’ll open another PR ASAP.
+This could have gone straight to master tbh.

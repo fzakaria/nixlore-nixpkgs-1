@@ -1,92 +1,70 @@
 From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nodejs: allow building for vfpv2
-Date: Tue, 16 Jul 2024 13:21:48 +0000
-Message-ID: <327653.patch.3cf3f6ae23b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nodejs: fix tests and disable parallel checking
+Date: Tue, 16 Jul 2024 13:21:49 +0000
+Message-ID: <327653.patch.d7f46fbb5c40@nixpkgs.nixlore.dev>
 In-Reply-To: <327653@nixpkgs.nixlore.dev>
 References: <327653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327653/commits/3cf3f6ae23b0173acaa37bc3ba23031f9a60c0c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327653/commits/d7f46fbb5c40e7e9a165adf4f82669ae35c5b055
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../web/nodejs/configure-armv6-vfpv2.patch        | 15 +++++++++++++++
- pkgs/development/web/nodejs/nodejs.nix            |  1 +
- pkgs/development/web/nodejs/v18.nix               |  1 +
- pkgs/development/web/nodejs/v20.nix               |  1 +
- pkgs/development/web/nodejs/v22.nix               |  1 +
- 5 files changed, 19 insertions(+)
- create mode 100644 pkgs/development/web/nodejs/configure-armv6-vfpv2.patch
+ pkgs/development/web/nodejs/nodejs.nix | 20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/configure-armv6-vfpv2.patch b/pkgs/development/web/nodejs/configure-armv6-vfpv2.patch
-new file mode 100644
-index 000000000000..0bb7c8160249
---- /dev/null
-+++ b/pkgs/development/web/nodejs/configure-armv6-vfpv2.patch
-@@ -0,0 +1,15 @@
-+Allows ARM FPU to be set to vfpv2, e.g. for Raspberry Pi.
-+
-+See https://github.com/nodejs/node/issues/44357#issuecomment-1235821878
-+
-+--- a/configure.py
-++++ b/configure.py
-+@@ -50,7 +50,7 @@
-+ valid_arch = ('arm', 'arm64', 'ia32', 'mips', 'mipsel', 'mips64el', 'ppc',
-+               'ppc64', 'x64', 'x86', 'x86_64', 's390x', 'riscv64', 'loong64')
-+ valid_arm_float_abi = ('soft', 'softfp', 'hard')
-+-valid_arm_fpu = ('vfp', 'vfpv3', 'vfpv3-d16', 'neon')
-++valid_arm_fpu = ('vfp', 'vfpv2', 'vfpv3', 'vfpv3-d16', 'neon')
-+ valid_mips_arch = ('loongson', 'r1', 'r2', 'r6', 'rx')
-+ valid_mips_fpu = ('fp32', 'fp64', 'fpxx')
-+ valid_mips_float_abi = ('soft', 'hard')
 diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-index cda26e84ab30..dbb7bee53179 100644
+index dbb7bee53179..93421c709c43 100644
 --- a/pkgs/development/web/nodejs/nodejs.nix
 +++ b/pkgs/development/web/nodejs/nodejs.nix
-@@ -75,6 +75,7 @@ let
-     if platform.isAarch32 && platform ? gcc.fpu then
-       lib.throwIfNot (builtins.elem platform.gcc.fpu [
-         "vfp"
-+        "vfpv2"
-         "vfpv3"
-         "vfpv3-d16"
-         "neon"
-diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
-index b69f92d51c3a..e5343b17c0e0 100644
---- a/pkgs/development/web/nodejs/v18.nix
-+++ b/pkgs/development/web/nodejs/v18.nix
-@@ -27,6 +27,7 @@ buildNodejs {
-   sha256 = "sha256-p2x+oblq62ljoViAYmDICUtiRNZKaWUp0CBUe5qVyio=";
-   patches = [
-     ./configure-emulator-node18.patch
-+    ./configure-armv6-vfpv2.patch
-     ./disable-darwin-v8-system-instrumentation.patch
-     ./bypass-darwin-xcrun-node16.patch
-     ./revert-arm64-pointer-auth.patch
-diff --git a/pkgs/development/web/nodejs/v20.nix b/pkgs/development/web/nodejs/v20.nix
-index ced82cb0d7ee..e9a769d8911c 100644
---- a/pkgs/development/web/nodejs/v20.nix
-+++ b/pkgs/development/web/nodejs/v20.nix
-@@ -16,6 +16,7 @@ buildNodejs {
-   sha256 = "sha256-/dU6VynZNmkaKhFRBG+0iXchy4sPyir5V4I6m0D+DDQ=";
-   patches = [
-     ./configure-emulator.patch
-+    ./configure-armv6-vfpv2.patch
-     ./disable-darwin-v8-system-instrumentation-node19.patch
-     ./bypass-darwin-xcrun-node16.patch
-     ./node-npm-build-npm-package-logic.patch
-diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
-index 58a34f8aff2a..b51e0275af7a 100644
---- a/pkgs/development/web/nodejs/v22.nix
-+++ b/pkgs/development/web/nodejs/v22.nix
-@@ -16,6 +16,7 @@ buildNodejs {
-   sha256 = "sha256-ZfyFf1qoJWqvyQCzRMARXJrq4loCVB/Vzg29Tf0cX7k=";
-   patches = [
-     ./configure-emulator.patch
-+    ./configure-armv6-vfpv2.patch
-     ./disable-darwin-v8-system-instrumentation-node19.patch
-     ./bypass-darwin-xcrun-node16.patch
-     ./node-npm-build-npm-package-logic.patch
+@@ -134,7 +134,14 @@ let
+ 
+     strictDeps = true;
+ 
+-    env = lib.optionalAttrs (stdenv.isDarwin && stdenv.isx86_64) {
++    env = {
++      # Tell ninja to avoid ANSI sequences, otherwise we don’t see build
++      # progress in Nix logs.
++      #
++      # Note: do not set TERM=dumb environment variable globally, it is used in
++      # test-ci-js test suite to skip tests that otherwise run fine.
++      NINJA = "TERM=dumb ninja";
++    } // lib.optionalAttrs (stdenv.isDarwin && stdenv.isx86_64) {
+       # Make sure libc++ uses `posix_memalign` instead of `aligned_alloc` on x86_64-darwin.
+       # Otherwise, nodejs would require the 11.0 SDK and macOS 10.15+.
+       NIX_CFLAGS_COMPILE = "-D__ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__=101300";
+@@ -216,12 +223,6 @@ let
+ 
+     enableParallelBuilding = true;
+ 
+-    makeFlags = [
+-      # Tell ninja to avoid ANSI sequences, otherwise we don’t see build
+-      # progress in Nix logs.
+-      "TERM=dumb"
+-    ];
+-
+     # Don't allow enabling content addressed conversion as `nodejs`
+     # checksums it's image before conversion happens and image loading
+     # breaks:
+@@ -246,6 +247,9 @@ let
+ 
+     doCheck = canExecute;
+ 
++    # See https://github.com/nodejs/node/issues/22006
++    enableParallelChecking = false;
++
+     # Some dependencies required for tools/doc/node_modules (and therefore
+     # test-addons, jstest and others) target are not included in the tarball.
+     # Run test targets that do not require network access.
+@@ -260,8 +264,6 @@ let
+       # than a year (Node.js 18 will be EOL at 2025-04-30). Note that these
+       # failures are specific to Nix sandbox on macOS and should not affect
+       # actual functionality.
+-    ] ++ lib.optionals (!stdenv.isDarwin) [
+-      # TODO: JS test suite is too flaky on Darwin; revisit at a later date.
+       "test-ci-js"
+     ]);
+ 

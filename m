@@ -1,27 +1,19 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Prevent some rebuilds for future Nix reformats
-Date: Tue, 16 Jul 2024 16:30:58 +0000
-Message-ID: <326430.rc1679723420@nixpkgs.nixlore.dev>
-In-Reply-To: <326430.rc1676972957@nixpkgs.nixlore.dev>
-References: <326430@nixpkgs.nixlore.dev> <326430.rc1676972957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Enforce nixfmt on new files and changed files that were already formatted
+Date: Tue, 16 Jul 2024 16:52:39 +0000
+Message-ID: <326407.c2231392817@nixpkgs.nixlore.dev>
+In-Reply-To: <326407@nixpkgs.nixlore.dev>
+References: <326407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326430#discussion_r1679723420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326407#issuecomment-2231392817
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/make-binary-wrapper/default.nix b/pkgs/test/make-binary-wrapper/default.nix
-> @@ -15,16 +15,25 @@ let
-> [...]
-> +    source=${lib.fileset.toSource {
-> +      root = ./.;
-> +      fileset = lib.fileset.unions [
-> +        (./. + "/${testname}.cmdline")
-> +        (./. + "/${testname}.c")
-> +        (lib.fileset.maybeMissing (./. + "/${testname}.env"))
-> +      ];
-> +    }}
+@Pandapip1 If we first require all new/changed files to be formatted without doing the treewide format, anybody branching off master would have to format all of the files they're touching to make their PR valid.
 
-I think this is fine, I don't think much is gained from having an intermediate Nix binding (we already assign it to a bash variable here)
+The other way around is also not entirely great, because we shouldn't merge PRs that mess up the newly-formatted files either.
+
+Really, these two PRs should be merged around the same time so that both of these problems can be avoided. Splitting it into two PRs is mainly done to make reviewing easier, because the other one is so big (and entirely automated), whereas this one is more tricky.

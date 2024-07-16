@@ -1,179 +1,19 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd: let systemd setup /etc/machine-id
-Date: Tue, 16 Jul 2024 08:09:17 +0000
-Message-ID: <327552.rc1678951167@nixpkgs.nixlore.dev>
-In-Reply-To: <327552.rc1678861575@nixpkgs.nixlore.dev>
-References: <327552@nixpkgs.nixlore.dev> <327552.rc1678861575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodiPackages.inputstreamhelper: fix compatibility with Python 3.12
+Date: Tue, 16 Jul 2024 08:10:30 +0000
+Message-ID: <327479.r2179530285@nixpkgs.nixlore.dev>
+In-Reply-To: <327479@nixpkgs.nixlore.dev>
+References: <327479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327552#discussion_r1678951167
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327479#pullrequestreview-2179530285
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/stage-2-init.sh b/nixos/modules/system/boot/stage-2-init.sh
-> @@ -125,14 +125,6 @@ ln -sfn "$systemConfig" /run/booted-system
->  @shell@ @postBootCommands@
->  
->  
-> -# Ensure systemd doesn't try to populate /etc, by forcing its first-boot
+Approved.
 
-AFAICT, the only difference is that `/etc/machine-id` is created by systemd instead of us. Doing a quick list of files under etc after boot on `master` and on this branch result in the exact same list of files:
-```
-vm-test-run-systemd> /etc
-vm-test-run-systemd> /etc/.clean
-vm-test-run-systemd> /etc/.updated
-vm-test-run-systemd> /etc/NIXOS
-vm-test-run-systemd> /etc/X11
-vm-test-run-systemd> /etc/X11/xorg.conf.d
-vm-test-run-systemd> /etc/X11/xorg.conf.d/00-keyboard.conf
-vm-test-run-systemd> /etc/X11/xorg.conf.d/10-evdev.conf
-vm-test-run-systemd> /etc/X11/xorg.conf.d/40-libinput.conf
-vm-test-run-systemd> /etc/bashrc
-vm-test-run-systemd> /etc/binfmt.d
-vm-test-run-systemd> /etc/binfmt.d/nixos.conf
-vm-test-run-systemd> /etc/dbus-1
-vm-test-run-systemd> /etc/default
-vm-test-run-systemd> /etc/default/useradd
-vm-test-run-systemd> /etc/dhcpcd.conf
-vm-test-run-systemd> /etc/fonts
-vm-test-run-systemd> /etc/fstab
-vm-test-run-systemd> /etc/fuse.conf
-vm-test-run-systemd> /etc/group
-vm-test-run-systemd> /etc/host.conf
-vm-test-run-systemd> /etc/hostname
-vm-test-run-systemd> /etc/hosts
-vm-test-run-systemd> /etc/inputrc
-vm-test-run-systemd> /etc/issue
-vm-test-run-systemd> /etc/kbd
-vm-test-run-systemd> /etc/lightdm
-vm-test-run-systemd> /etc/lightdm/lightdm-gtk-greeter.conf
-vm-test-run-systemd> /etc/lightdm/lightdm.conf
-vm-test-run-systemd> /etc/lightdm/users.conf
-vm-test-run-systemd> /etc/locale.conf
-vm-test-run-systemd> /etc/login.defs
-vm-test-run-systemd> /etc/lsb-release
-vm-test-run-systemd> /etc/lvm
-vm-test-run-systemd> /etc/lvm/lvm.conf
-vm-test-run-systemd> /etc/machine-id
-vm-test-run-systemd> /etc/man_db.conf
-vm-test-run-systemd> /etc/modprobe.d
-vm-test-run-systemd> /etc/modprobe.d/debian.conf
-vm-test-run-systemd> /etc/modprobe.d/firmware.conf
-vm-test-run-systemd> /etc/modprobe.d/nixos.conf
-vm-test-run-systemd> /etc/modprobe.d/systemd.conf
-vm-test-run-systemd> /etc/modprobe.d/ubuntu.conf
-vm-test-run-systemd> /etc/modules-load.d
-vm-test-run-systemd> /etc/modules-load.d/nixos.conf
-vm-test-run-systemd> /etc/mtab
-vm-test-run-systemd> /etc/nanorc
-vm-test-run-systemd> /etc/netgroup
-vm-test-run-systemd> /etc/nix
-vm-test-run-systemd> /etc/nix/nix.conf
-vm-test-run-systemd> /etc/nix/registry.json
-vm-test-run-systemd> /etc/nixos
-vm-test-run-systemd> /etc/nscd.conf
-vm-test-run-systemd> /etc/nsswitch.conf
-vm-test-run-systemd> /etc/os-release
-vm-test-run-systemd> /etc/pam
-vm-test-run-systemd> /etc/pam.d
-vm-test-run-systemd> /etc/pam.d/chfn
-vm-test-run-systemd> /etc/pam.d/chpasswd
-vm-test-run-systemd> /etc/pam.d/chsh
-vm-test-run-systemd> /etc/pam.d/groupadd
-vm-test-run-systemd> /etc/pam.d/groupdel
-vm-test-run-systemd> /etc/pam.d/groupmems
-vm-test-run-systemd> /etc/pam.d/groupmod
-vm-test-run-systemd> /etc/pam.d/i3lock
-vm-test-run-systemd> /etc/pam.d/i3lock-color
-vm-test-run-systemd> /etc/pam.d/lightdm
-vm-test-run-systemd> /etc/pam.d/lightdm-autologin
-vm-test-run-systemd> /etc/pam.d/lightdm-greeter
-vm-test-run-systemd> /etc/pam.d/login
-vm-test-run-systemd> /etc/pam.d/other
-vm-test-run-systemd> /etc/pam.d/passwd
-vm-test-run-systemd> /etc/pam.d/polkit-1
-vm-test-run-systemd> /etc/pam.d/runuser
-vm-test-run-systemd> /etc/pam.d/runuser-l
-vm-test-run-systemd> /etc/pam.d/su
-vm-test-run-systemd> /etc/pam.d/sudo
-vm-test-run-systemd> /etc/pam.d/systemd-user
-vm-test-run-systemd> /etc/pam.d/useradd
-vm-test-run-systemd> /etc/pam.d/userdel
-vm-test-run-systemd> /etc/pam.d/usermod
-vm-test-run-systemd> /etc/pam.d/vlock
-vm-test-run-systemd> /etc/pam.d/xlock
-vm-test-run-systemd> /etc/pam.d/xscreensaver
-vm-test-run-systemd> /etc/pam/environment
-vm-test-run-systemd> /etc/passwd
-vm-test-run-systemd> /etc/pki
-vm-test-run-systemd> /etc/pki/tls
-vm-test-run-systemd> /etc/pki/tls/certs
-vm-test-run-systemd> /etc/pki/tls/certs/ca-bundle.crt
-vm-test-run-systemd> /etc/polkit-1
-vm-test-run-systemd> /etc/polkit-1/rules.d
-vm-test-run-systemd> /etc/polkit-1/rules.d/10-nixos.rules
-vm-test-run-systemd> /etc/profile
-vm-test-run-systemd> /etc/protocols
-vm-test-run-systemd> /etc/resolv.conf
-vm-test-run-systemd> /etc/resolvconf.conf
-vm-test-run-systemd> /etc/rpc
-vm-test-run-systemd> /etc/services
-vm-test-run-systemd> /etc/set-environment
-vm-test-run-systemd> /etc/shadow
-vm-test-run-systemd> /etc/shells
-vm-test-run-systemd> /etc/ssh
-vm-test-run-systemd> /etc/ssh/ssh_config
-vm-test-run-systemd> /etc/ssh/ssh_known_hosts
-vm-test-run-systemd> /etc/ssl
-vm-test-run-systemd> /etc/ssl/certs
-vm-test-run-systemd> /etc/ssl/certs/ca-bundle.crt
-vm-test-run-systemd> /etc/ssl/certs/ca-certificates.crt
-vm-test-run-systemd> /etc/ssl/trust-source
-vm-test-run-systemd> /etc/static
-vm-test-run-systemd> /etc/subgid
-vm-test-run-systemd> /etc/subuid
-vm-test-run-systemd> /etc/sudoers
-vm-test-run-systemd> /etc/sysctl.d
-vm-test-run-systemd> /etc/sysctl.d/50-coredump.conf
-vm-test-run-systemd> /etc/sysctl.d/50-default.conf
-vm-test-run-systemd> /etc/sysctl.d/60-nixos.conf
-vm-test-run-systemd> /etc/systemd
-vm-test-run-systemd> /etc/systemd/coredump.conf
-vm-test-run-systemd> /etc/systemd/journald.conf
-vm-test-run-systemd> /etc/systemd/logind.conf
-vm-test-run-systemd> /etc/systemd/network
-vm-test-run-systemd> /etc/systemd/network/40-eth1.link
-vm-test-run-systemd> /etc/systemd/oomd.conf
-vm-test-run-systemd> /etc/systemd/sleep.conf
-vm-test-run-systemd> /etc/systemd/system
-vm-test-run-systemd> /etc/systemd/system-generators
-vm-test-run-systemd> /etc/systemd/system-shutdown
-vm-test-run-systemd> /etc/systemd/system.conf
-vm-test-run-systemd> /etc/systemd/user
-vm-test-run-systemd> /etc/systemd/user-generators
-vm-test-run-systemd> /etc/systemd/user.conf
-vm-test-run-systemd> /etc/terminfo
-vm-test-run-systemd> /etc/tmpfiles.d
-vm-test-run-systemd> /etc/tmpfiles.d/00-nixos.conf
-vm-test-run-systemd> /etc/tmpfiles.d/graphics-driver.conf
-vm-test-run-systemd> /etc/tmpfiles.d/home.conf
-vm-test-run-systemd> /etc/tmpfiles.d/journal-nocow.conf
-vm-test-run-systemd> /etc/tmpfiles.d/lvm2.conf
-vm-test-run-systemd> /etc/tmpfiles.d/nix-daemon.conf
-vm-test-run-systemd> /etc/tmpfiles.d/portables.conf
-vm-test-run-systemd> /etc/tmpfiles.d/static-nodes-permissions.conf
-vm-test-run-systemd> /etc/tmpfiles.d/systemd-nologin.conf
-vm-test-run-systemd> /etc/tmpfiles.d/systemd-nspawn.conf
-vm-test-run-systemd> /etc/tmpfiles.d/systemd-tmp.conf
-vm-test-run-systemd> /etc/tmpfiles.d/systemd.conf
-vm-test-run-systemd> /etc/tmpfiles.d/tmp.conf
-vm-test-run-systemd> /etc/tmpfiles.d/var.conf
-vm-test-run-systemd> /etc/tmpfiles.d/x11.conf
-vm-test-run-systemd> /etc/udev
-vm-test-run-systemd> /etc/udev/hwdb.bin
-vm-test-run-systemd> /etc/udev/rules.d
-vm-test-run-systemd> /etc/vconsole.conf
-vm-test-run-systemd> /etc/zoneinfo
-```
+thank you!
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>

@@ -1,17 +1,19 @@
-From: "Rutherther" <Rutherther@users.noreply.github.com>
+From: "bolives-hax" <bolives-hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-meta: 0.3.1 -> 0.3.2
-Date: Tue, 16 Jul 2024 18:33:21 +0000
-Message-ID: <327682.r2181011698@nixpkgs.nixlore.dev>
-In-Reply-To: <327682@nixpkgs.nixlore.dev>
-References: <327682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bootstrap-tools-cross: add s390x to make-bootstrap-tools-cross.nix
+Date: Tue, 16 Jul 2024 18:35:39 +0000
+Message-ID: <327715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327682#pullrequestreview-2181011698
-X-GitHub-Login: Rutherther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327715
+X-GitHub-Login: bolives-hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Description of changes
 
-Reviewed-by: Rutherther <Rutherther@users.noreply.github.com>
+adding s390x to make-bootstrap-tools-cross.nix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327715
+base-commit: a24b49991e56a5c18ebc25bcb50fefd72a17046a

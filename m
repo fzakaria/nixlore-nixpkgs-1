@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: swift-5.8
-Date: Tue, 16 Jul 2024 11:56:22 +0000
-Message-ID: <320900.c2230706925@nixpkgs.nixlore.dev>
-In-Reply-To: <320900@nixpkgs.nixlore.dev>
-References: <320900@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_lemmy-{server,ui}_0.19.3_=E2=86=92_0.19.4?=
+Date: Tue, 16 Jul 2024 20:43:56 +0000
+Message-ID: <320849.c2231795879@nixpkgs.nixlore.dev>
+In-Reply-To: <320849@nixpkgs.nixlore.dev>
+References: <320849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320900#issuecomment-2230706925
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320849#issuecomment-2231795879
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/how-to-debug-nix-cache-misses/49151/4
+This PR upgraded lemmy to 0.19.5, so this issue may be closed. https://github.com/NixOS/nixpkgs/pull/325683

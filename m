@@ -1,52 +1,97 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] krr: 1.7.1 -> 1.11.0
-Date: Tue, 16 Jul 2024 13:42:34 +0000
-Message-ID: <327659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3.prometrix: 0.1.18-unstable-2024-04-30 -> 0.1.18
+Date: Tue, 16 Jul 2024 13:42:35 +0000
+Message-ID: <327659.patch.29edb28c9703@nixpkgs.nixlore.dev>
+In-Reply-To: <327659@nixpkgs.nixlore.dev>
+References: <327659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327659/commits/29edb28c9703a64e8d744f5e4bc01ee4d4495f5a
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- **python3.prometrix: 0.1.18-unstable-2024-04-30 -> 0.1.18**
-- **krr: 1.7.1 -> 1.11.0**
-
-Fixes: #327629
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/prometrix/default.nix      | 31 ++++++-------------
+ 1 file changed, 10 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327659
-base-commit: d46ea5f4ed39a3d7c6381f806aa9afb91b8874df
+diff --git a/pkgs/development/python-modules/prometrix/default.nix b/pkgs/development/python-modules/prometrix/default.nix
+index 52e0621136c7..b6874d4c3794 100644
+--- a/pkgs/development/python-modules/prometrix/default.nix
++++ b/pkgs/development/python-modules/prometrix/default.nix
+@@ -1,40 +1,36 @@
+ {
+-  lib,
+   boto3,
+   botocore,
+   buildPythonPackage,
+   dateparser,
+-  fetchFromGitHub,
++  fetchPypi,
++  lib,
+   matplotlib,
+   numpy,
+   pandas,
+   poetry-core,
+   prometheus-api-client,
+-  pydantic,
++  pydantic_1,
+   requests,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "prometrix";
+-  version = "0.1.18-unstable-2024-04-30";
++  version = "0.1.18";
+   pyproject = true;
+ 
+-  src = fetchFromGitHub {
+-    owner = "robusta-dev";
+-    repo = "prometrix";
+-    # https://github.com/robusta-dev/prometrix/issues/19
+-    rev = "35128847d46016b88455e0a98f0eeec08d042107";
+-    hash = "sha256-g8ZqgL9ETVwpKLMQS7s7A4GpSGfaFEDLOr8JBvFl2C4=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-PqV0zMFmBPcLPn2YexIJZ7f2IDPJBumu843rLnTBXpI=";
+   };
+ 
++  build-system = [ poetry-core ];
++
+   pythonRelaxDeps = [
+     "pydantic"
+     "urllib3"
+   ];
+ 
+-  build-system = [ poetry-core ];
+-
+-
+   dependencies = [
+     boto3
+     botocore
+@@ -43,14 +39,10 @@ buildPythonPackage rec {
+     numpy
+     pandas
+     prometheus-api-client
+-    pydantic
++    pydantic_1
+     requests
+   ];
+ 
+-  # Fixture is missing
+-  # https://github.com/robusta-dev/prometrix/issues/9
+-  doCheck = false;
+-
+   pythonImportsCheck = [ "prometrix" ];
+ 
+   meta = with lib; {
+@@ -62,8 +54,5 @@ buildPythonPackage rec {
+     homepage = "https://github.com/robusta-dev/prometrix";
+     license = licenses.mit;
+     maintainers = with maintainers; [ azahi ];
+-    # prometheus-api-client 0.5.5 is not working
+-    # https://github.com/robusta-dev/prometrix/issues/14
+-    broken = versionAtLeast prometheus-api-client.version "0.5.3";
+   };
+ }

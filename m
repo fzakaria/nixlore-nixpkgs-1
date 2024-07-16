@@ -1,63 +1,49 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "cluther" <cluther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faiss: add support for Python 3.12
-Date: Tue, 16 Jul 2024 22:01:18 +0000
-Message-ID: <327752.patch.c7ea3795b8cb@nixpkgs.nixlore.dev>
-In-Reply-To: <327752@nixpkgs.nixlore.dev>
-References: <327752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ulauncher: add pyasyncore for Python 3.12 compat
+Date: Tue, 16 Jul 2024 22:05:17 +0000
+Message-ID: <327753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327752/commits/c7ea3795b8cbfd96f70141fcedf11d2b246a0f7f
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327753
+X-GitHub-Login: cluther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/science/math/faiss/default.nix        | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+asyncore has been removed from Python 3.12. For applications that still
+need it, the pyasyncore dependency can be explicitly added. So that's
+what we'll do.
 
-diff --git a/pkgs/development/libraries/science/math/faiss/default.nix b/pkgs/development/libraries/science/math/faiss/default.nix
-index 1dfe81442788..9b7b4d268197 100644
---- a/pkgs/development/libraries/science/math/faiss/default.nix
-+++ b/pkgs/development/libraries/science/math/faiss/default.nix
-@@ -1,7 +1,7 @@
- { lib
- , config
- , fetchFromGitHub
--, symlinkJoin
-+, fetchpatch2
- , stdenv
- , cmake
- , cudaPackages ? { }
-@@ -9,7 +9,6 @@
- , pythonSupport ? true
- , pythonPackages
- , llvmPackages
--, boost
- , blas
- , swig
- , addOpenGLRunpath
-@@ -55,6 +54,15 @@ stdenv.mkDerivation {
-     hash = "sha256-WSce9X6sLZmGM5F0ZkK54VqpIy8u1VB0e9/l78co29M=";
-   };
- 
-+  patches = [
-+    (fetchpatch2 {
-+      # Replace distutils with packaging for version checks
-+      url = "https://github.com/facebookresearch/faiss/commit/c540e762ca0ecf8f43da0bfc215da148c5cf420e.patch";
-+      includes = [ "faiss/python/loader.py" ];
-+      hash = "sha256-yMHAXo0+oDXknSpv1fxUgil3R/WG1+vTLyxvwVR3VtE=";
-+    })
-+  ];
-+
-   buildInputs = [
-     blas
-     swig
-@@ -68,6 +76,7 @@ stdenv.mkDerivation {
- 
-   propagatedBuildInputs = lib.optionals pythonSupport [
-     pythonPackages.numpy
-+    pythonPackages.packaging
-   ];
- 
-   nativeBuildInputs = [ cmake ] ++ lib.optionals cudaSupport [
+After nixpkgs updated to Python 3.12, I began getting the following
+traceback when starting ulauncher.
+
+    Traceback (most recent call last):
+      File "/nix/store/rcqlxcr07aylib5sa7v38b4ba92jzxx4-ulauncher-5.15.7/bin/.ulauncher-wrapped", line 28, in <module>
+        from ulauncher.main import main
+      File "/nix/store/rcqlxcr07aylib5sa7v38b4ba92jzxx4-ulauncher-5.15.7/lib/python3.12/site-packages/ulauncher/main.py", line 25, in <module>
+        from ulauncher.ui.windows.UlauncherWindow import UlauncherWindow
+      File "/nix/store/rcqlxcr07aylib5sa7v38b4ba92jzxx4-ulauncher-5.15.7/lib/python3.12/site-packages/ulauncher/ui/windows/UlauncherWindow.py", line 37, in <module>
+        from ulauncher.search.apps.app_watcher import start as start_app_watcher
+      File "/nix/store/rcqlxcr07aylib5sa7v38b4ba92jzxx4-ulauncher-5.15.7/lib/python3.12/site-packages/ulauncher/search/apps/app_watcher.py", line 7, in <module>
+        import pyinotify
+      File "/nix/store/8bxngdzbnzig8ddw0ypdg1plsmrpqmi2-python3.12-pyinotify-0.9.6/lib/python3.12/site-packages/pyinotify.py", line 71, in <module>
+        import asyncore
+    ModuleNotFoundError: No module named 'asyncore'
+
+Adding pyasyncore to propagatedBuildInputs solves this and ulauncher
+functions normally with no errors logged.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`.
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327753
+base-commit: 272c628ffab186120f70b3da36af759051ac2e59

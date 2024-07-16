@@ -1,23 +1,15 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chirp: 0.4.0-unstable-2024-05-24 -> 0.4.0-unstable-2024-07-05, python311Packages.suds: init at 1.1.2
-Date: Tue, 16 Jul 2024 09:14:59 +0000
-Message-ID: <326171.r2179677527@nixpkgs.nixlore.dev>
-In-Reply-To: <326171@nixpkgs.nixlore.dev>
-References: <326171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next-24.05 iteration 2 - 2024-07-11
+Date: Tue, 16 Jul 2024 09:22:18 +0000
+Message-ID: <326357.c2230426365@nixpkgs.nixlore.dev>
+In-Reply-To: <326357@nixpkgs.nixlore.dev>
+References: <326357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326171#pullrequestreview-2179677527
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326357#issuecomment-2230426365
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- [x] builds on NixOS unstable
-```
-/nix/store/qv7cdiix42i8dhxda7324a01928l3awl-chirp-0.4.0-unstable-2024-07-05
-```
-- [x] binary works by loading my baofeng config
-
-Reviewed-by: Emantor <Emantor@users.noreply.github.com>
+I'm not sure.  At this point we have almost all *-linux binaries, so that would mean dropping at least 40k successful builds and redo them, I think.

@@ -1,19 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] localsend: 1.14.0 -> 1.15.0
-Date: Tue, 16 Jul 2024 20:09:53 +0000
-Message-ID: <327639.c2231744086@nixpkgs.nixlore.dev>
-In-Reply-To: <327639@nixpkgs.nixlore.dev>
-References: <327639@nixpkgs.nixlore.dev>
+Subject: Re: Package request: no-more-secrets
+Date: Tue, 16 Jul 2024 20:22:22 +0000
+Message-ID: <327709.c2231763585@nixpkgs.nixlore.dev>
+In-Reply-To: <327709@nixpkgs.nixlore.dev>
+References: <327709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327639#issuecomment-2231744086
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327709#issuecomment-2231763585
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 327639` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+@bonds it's already in Nixpkgs:
 
-  1 package built:
+https://github.com/NixOS/nixpkgs/blob/nixos-24.05/pkgs/tools/misc/nms/default.nix#L19
 
-- localsend
+https://search.nixos.org/packages?type=packages&query=nms

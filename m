@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.cohere: 5.5.8 -> 5.6.0; fix
-Date: Tue, 16 Jul 2024 16:12:03 +0000
-Message-ID: <327690.c2231323294@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jul 2024 16:12:25 +0000
+Message-ID: <327690.c2231323970@nixpkgs.nixlore.dev>
 In-Reply-To: <327690@nixpkgs.nixlore.dev>
 References: <327690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327690#issuecomment-2231323294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327690#issuecomment-2231323970
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 327690` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 327690` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   8 packages built:
 

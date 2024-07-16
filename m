@@ -1,23 +1,27 @@
-From: "brenix" <brenix@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doppler: fix build failure with shell completion
-Date: Tue, 16 Jul 2024 03:10:54 +0000
-Message-ID: <326008.rc1678695527@nixpkgs.nixlore.dev>
-In-Reply-To: <326008.rc1671810152@nixpkgs.nixlore.dev>
-References: <326008@nixpkgs.nixlore.dev> <326008.rc1671810152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wcurl: init at 2024.07.10
+Date: Tue, 16 Jul 2024 04:31:21 +0000
+Message-ID: <325779.rc1678742387@nixpkgs.nixlore.dev>
+In-Reply-To: <325779.rc1678691032@nixpkgs.nixlore.dev>
+References: <325779@nixpkgs.nixlore.dev> <325779.rc1678691032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326008#discussion_r1678695527
-X-GitHub-Login: brenix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325779#discussion_r1678742387
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/doppler/package.nix b/pkgs/by-name/do/doppler/package.nix
-> @@ -26,8 +27,10 @@ buildGoModule rec {
->  
->    nativeBuildInputs = [ installShellFiles ];
->  
-> -  postInstall = ''
-> +  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+> diff --git a/pkgs/by-name/wc/wcurl/package.nix b/pkgs/by-name/wc/wcurl/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    substituteInPlace wcurl \
+> +      --replace-fail '"curl "' '"${curl}/bin/curl "'
+> +  '';
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    install -D wcurl -t $out/bin
 
-Moved it down
+Also maybe we can run tests in `checkPhase` since we do have shutil2

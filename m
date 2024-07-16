@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pitkling" <pitkling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/prometheus-snmp-exporter: add environmentFile option
-Date: Sun, 14 Jul 2024 14:17:06 +0000
-Message-ID: <317488.merged.1720966626@nixpkgs.nixlore.dev>
-In-Reply-To: <317488@nixpkgs.nixlore.dev>
-References: <317488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/espanso: fix wayland option
+Date: Tue, 16 Jul 2024 13:45:09 +0000
+Message-ID: <317457.c2230935531@nixpkgs.nixlore.dev>
+In-Reply-To: <317457@nixpkgs.nixlore.dev>
+References: <317457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317488
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317457#issuecomment-2230935531
+X-GitHub-Login: pitkling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f24fa52bbe93aa5b84847647ca1c53980f0eb43.
+Was there a race condition between this PR and commit 7f447ce0f88323cc61ce43e538a62379baa2b608 (by @michaelBelsanti)? The latter removed the `mkIf` that was referencing the (at the time of the commit non-existent) `wayland` option. Shortly after, this PR introduced the option, which now is not used at all in the current `master` branch.

@@ -1,15 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] erlang: 25.3.2.12 -> 25.3.2.13; erlang_27: 27.0 -> 27.0.1
-Date: Tue, 16 Jul 2024 02:44:40 +0000
-Message-ID: <326403.c2229894839@nixpkgs.nixlore.dev>
-In-Reply-To: <326403@nixpkgs.nixlore.dev>
-References: <326403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdxgen: 10.5.2 -> 10.8.1
+Date: Tue, 16 Jul 2024 05:29:43 +0000
+Message-ID: <326449.rc1678778330@nixpkgs.nixlore.dev>
+In-Reply-To: <326449.patch.af9f09f87e47@nixpkgs.nixlore.dev>
+References: <326449@nixpkgs.nixlore.dev> <326449.patch.af9f09f87e47@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326403#issuecomment-2229894839
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326449#discussion_r1678778330
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chiroptical eould you mind making a PR to revert the erlang 27 change ?
+> diff --git a/pkgs/tools/security/cdxgen/default.nix b/pkgs/tools/security/cdxgen/default.nix
+> @@ -1,26 +1,66 @@
+> [...]
+> -, fetchFromGitHub
+> -, buildNpmPackage
+> +{ fetchFromGitHub
+> +, lib
+> +, makeWrapper
+> +, nodejs
+> +, nodePackages
+> +, pnpm
+
+I think it has been customary to specify it as `pnpm_9` in existing packages.

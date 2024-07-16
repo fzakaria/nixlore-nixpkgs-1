@@ -1,19 +1,27 @@
-From: "the-sun-will-rise-tomorrow" <the-sun-will-rise-tomorrow@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dockerTools: fixup proot/fakeroot code - exclude also dev
-Date: Tue, 16 Jul 2024 07:55:46 +0000
-Message-ID: <308603.r2179497182@nixpkgs.nixlore.dev>
-In-Reply-To: <308603@nixpkgs.nixlore.dev>
-References: <308603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] creality-print: init at 4.3.7
+Date: Tue, 16 Jul 2024 20:34:03 +0000
+Message-ID: <308854.rc1680033746@nixpkgs.nixlore.dev>
+In-Reply-To: <308854.patch.61775cb455f7@nixpkgs.nixlore.dev>
+References: <308854@nixpkgs.nixlore.dev> <308854.patch.61775cb455f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308603#pullrequestreview-2179497182
-X-GitHub-Login: the-sun-will-rise-tomorrow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308854#discussion_r1680033746
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/cr/creality-print/package.nix b/pkgs/by-name/cr/creality-print/package.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +    desktopItems = [
+> +      (makeDesktopItem {
+> +        name = "creality-print";
+> +        exec = "creality-print";
+> +        terminal = false;
+> +        desktopName = "Creality Print";
+> +        comment = meta.description;
+> +        categories = [ "Utility" ];
 
-I've run into this as well. :+1:
-
-Reviewed-by: the-sun-will-rise-tomorrow <the-sun-will-rise-tomorrow@users.noreply.github.com>
+any icon?

@@ -1,22 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "chiroptical" <chiroptical@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] etebase-server: use buildPythonApplication, default to withLdap = false
-Date: Tue, 16 Jul 2024 14:34:05 +0000
-Message-ID: <326398.rc1679533641@nixpkgs.nixlore.dev>
-In-Reply-To: <326398.rc1678001285@nixpkgs.nixlore.dev>
-References: <326398@nixpkgs.nixlore.dev> <326398.rc1678001285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] erlang: 25.3.2.12 -> 25.3.2.13; erlang_27: 27.0 -> 27.0.1
+Date: Tue, 16 Jul 2024 14:36:02 +0000
+Message-ID: <326403.c2231084677@nixpkgs.nixlore.dev>
+In-Reply-To: <326403@nixpkgs.nixlore.dev>
+References: <326403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326398#discussion_r1679533641
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326403#issuecomment-2231084677
+X-GitHub-Login: chiroptical
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -3974,8 +3974,6 @@ self: super: with self; {
->      inherit (pkgs.darwin.apple_sdk.frameworks) Security;
->    };
->  
-> -  etebase-server = callPackage ../servers/etebase { };
+I can reproduce this on Linux, but I can't reproduce it building OTP 27.0.1 directly... 
 
-We always add an entry there except for extra versions. Then we can also drop the release notes entry.
+It is really weird that it works on OSX but not Linux...

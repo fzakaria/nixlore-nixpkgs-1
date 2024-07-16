@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dunxen" <dunxen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] gepetto-viewer: init at 5.1.0
-Date: Tue, 16 Jul 2024 12:23:11 +0000
-Message-ID: <324018.c2230756457@nixpkgs.nixlore.dev>
-In-Reply-To: <324018@nixpkgs.nixlore.dev>
-References: <324018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lianad: init at 6.0
+Date: Tue, 16 Jul 2024 12:49:22 +0000
+Message-ID: <323696.r2180139744@nixpkgs.nixlore.dev>
+In-Reply-To: <323696@nixpkgs.nixlore.dev>
+References: <323696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324018#issuecomment-2230756457
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323696#pullrequestreview-2180139744
+X-GitHub-Login: dunxen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess `darwin.autoSignDarwinBinariesHook` is needed somewhere. Does the issue occur on x86_64-darwin?
+Approved.
+
+Reviewed-by: dunxen <dunxen@users.noreply.github.com>

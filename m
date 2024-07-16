@@ -1,17 +1,22 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] openmpi: 4.1.6 -> 5.0.3
-Date: Tue, 16 Jul 2024 08:58:13 +0000
-Message-ID: <327438.c2230378238@nixpkgs.nixlore.dev>
-In-Reply-To: <327438@nixpkgs.nixlore.dev>
-References: <327438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.localstack: fix build
+Date: Tue, 16 Jul 2024 09:00:40 +0000
+Message-ID: <327392.c2230383159@nixpkgs.nixlore.dev>
+In-Reply-To: <327392@nixpkgs.nixlore.dev>
+References: <327392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327438#issuecomment-2230378238
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327392#issuecomment-2230383159
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar thanks for integrating my changes in this PR. This looks pretty good now. Let me run nixpkgs-review on it to make sure we have everything covered.
+Result of `nixpkgs-review pr 327392` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-On request: please put the reformatting in its own commit (i.e. put "and more" in a separate commit). That makes the changes easier to read.
+  4 packages built:
+
+- localstack (python312Packages.localstack)
+- localstack.dist (python312Packages.localstack.dist)
+- python311Packages.localstack
+- python311Packages.localstack.dist

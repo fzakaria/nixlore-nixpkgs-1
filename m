@@ -1,49 +1,85 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixtract: init at 0.3.0
-Date: Tue, 16 Jul 2024 16:04:00 +0000
-Message-ID: <327689@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixtract: init at 0.3.0
+Date: Tue, 16 Jul 2024 16:04:01 +0000
+Message-ID: <327689.patch.4d36c7a6c7fa@nixpkgs.nixlore.dev>
+In-Reply-To: <327689@nixpkgs.nixlore.dev>
+References: <327689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327689/commits/4d36c7a6c7fafe5916a154d9ca76bb9a8c417534
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Tested with `./result/bin/nixtract --target-flake-ref github:tweag/nixtract`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ni/nixtract/package.nix | 60 ++++++++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+ create mode 100644 pkgs/by-name/ni/nixtract/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327689
-base-commit: 72e7fd797e15eaf3f13d3c1d4e80a1e3dfb0ecdf
+diff --git a/pkgs/by-name/ni/nixtract/package.nix b/pkgs/by-name/ni/nixtract/package.nix
+new file mode 100644
+index 000000000000..e046e49d84f4
+--- /dev/null
++++ b/pkgs/by-name/ni/nixtract/package.nix
+@@ -0,0 +1,60 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  openssl,
++  stdenv,
++  libiconv,
++  darwin,
++  nix,
++  testers,
++  nixtract,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "nixtract";
++  version = "0.3.0";
++
++  src = fetchFromGitHub {
++    owner = "tweag";
++    repo = "nixtract";
++    rev = "v${version}";
++    hash = "sha256-36ciPNSlB1LU+UXP8MLakrBRRqbyiVFN8Jp/JbCe1OY=";
++  };
++
++  cargoHash = "sha256-fawBRIVcOhtDxxRYCf+HWYadoSB/ENKguTbS0M4odVU=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs =
++    [ openssl ]
++    ++ lib.optionals stdenv.isDarwin [
++      libiconv
++      darwin.apple_sdk.frameworks.SystemConfiguration
++    ];
++
++  nativeCheckInputs = [ nix ];
++
++  checkFlags = [
++    # Requiring network access
++    "--skip=nix::narinfo::tests::test_fetch"
++    "--skip=nix::substituters::tests::test_from_flake_ref"
++    # Requiring write to `/nix/var`
++    "--skip=nix::substituters::tests::test_get_substituters"
++    "--skip=tests::test_main_fixtures"
++  ];
++
++  passthru.tests.version = testers.testVersion { package = nixtract; };
++
++  meta = {
++    description = "CLI tool to extract the graph of derivations from a Nix flake";
++    homepage = "https://github.com/tweag/nixtract";
++    license = with lib.licenses; [
++      mit # or
++      asl20
++    ];
++    mainProgram = "nixtract";
++    maintainers = with lib.maintainers; [ aleksana ];
++  };
++}

@@ -1,39 +1,32 @@
-From: "techknowlogick" <techknowlogick@gitea.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitea: disable pamSupport on darwin
-Date: Tue, 16 Jul 2024 17:52:58 +0000
-Message-ID: <327705.patch.2802d73beeb2@nixpkgs.nixlore.dev>
-In-Reply-To: <327705@nixpkgs.nixlore.dev>
-References: <327705@nixpkgs.nixlore.dev>
+Subject: Package request: toolong
+Date: Tue, 16 Jul 2024 17:55:44 +0000
+Message-ID: <327706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327705/commits/2802d73beeb26dede3749f42b4c88d31148276e0
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327706
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitea/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/by-name/gi/gitea/package.nix b/pkgs/by-name/gi/gitea/package.nix
-index cbafff78bc39..4bb7c0014c0d 100644
---- a/pkgs/by-name/gi/gitea/package.nix
-+++ b/pkgs/by-name/gi/gitea/package.nix
-@@ -11,7 +11,7 @@
- , openssh
- , pam
- , sqliteSupport ? true
--, pamSupport ? true
-+, pamSupport ? stdenv.hostPlatform.isLinux
- , runCommand
- , brotli
- , xorg
-@@ -112,7 +112,6 @@ in buildGoModule rec {
-     homepage = "https://about.gitea.com";
-     license = licenses.mit;
-     maintainers = with maintainers; [ ma27 techknowlogick SuperSandro2000 ];
--    broken = stdenv.isDarwin;
-     mainProgram = "gitea";
-   };
- }
+A terminal application to view, tail, merge, and search log files (plus JSONL). 
+
+**Metadata**
+
+* homepage URL: https://github.com/Textualize/toolong
+* source URL: https://github.com/Textualize/toolong
+* license: MIT
+* platforms: Linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/327706

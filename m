@@ -1,16 +1,26 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nn: init at 2.0.8-unstable-2024-04-08
-Date: Tue, 16 Jul 2024 15:20:23 +0000
-Message-ID: <325507.c2231212710@nixpkgs.nixlore.dev>
-In-Reply-To: <325507@nixpkgs.nixlore.dev>
-References: <325507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pinocchio: 3.0.0 -> 3.1.0
+Date: Tue, 16 Jul 2024 18:18:26 +0000
+Message-ID: <325214.c2231530558@nixpkgs.nixlore.dev>
+In-Reply-To: <325214@nixpkgs.nixlore.dev>
+References: <325214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325507#issuecomment-2231212710
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325214#issuecomment-2231530558
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #327680
+Result of `nixpkgs-review pr 325214` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- crocoddyl
+- pinocchio
+- python311Packages.crocoddyl
+- python311Packages.example-robot-data
+- python311Packages.pinocchio
+- python312Packages.crocoddyl
+- python312Packages.example-robot-data
+- python312Packages.pinocchio

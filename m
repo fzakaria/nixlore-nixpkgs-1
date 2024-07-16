@@ -1,15 +1,22 @@
-From: "amozeo" <amozeo@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] Merge pr github.com/nixos/nixpkgs/333788
-Date: Tue, 16 Jul 2024 20:50:28 +0000
-Message-ID: <327740.patch.fe0ee379dbf0@nixpkgs.nixlore.dev>
-In-Reply-To: <327740@nixpkgs.nixlore.dev>
-References: <327740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2024-07-01 -> 2024-07-15
+Date: Tue, 16 Jul 2024 20:56:52 +0000
+Message-ID: <327739.c2231814696@nixpkgs.nixlore.dev>
+In-Reply-To: <327739@nixpkgs.nixlore.dev>
+References: <327739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327740/commits/fe0ee379dbf0e623f19821a8b6f4e81c01940c99
-X-GitHub-Login: amozeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327739#issuecomment-2231814696
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit fe0ee379dbf0e623f19821a8b6f4e81c01940c99 is a merge and has no patch of its own.]
+Result of `nixpkgs-review pr 327739` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- ra-multiplex
+- rust-analyzer
+- rust-analyzer-unwrapped
+- vscode-extensions.rust-lang.rust-analyzer

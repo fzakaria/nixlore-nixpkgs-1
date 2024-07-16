@@ -1,224 +1,67 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.huggingface-hub: 0.23.4 -> 0.23.5
-Date: Tue, 16 Jul 2024 13:18:29 +0000
-Message-ID: <327637.c2230871172@nixpkgs.nixlore.dev>
-In-Reply-To: <327637@nixpkgs.nixlore.dev>
-References: <327637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] dotnet: use unpacked packages in store
+Date: Tue, 16 Jul 2024 13:19:28 +0000
+Message-ID: <327651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327637#issuecomment-2230871172
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327651
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 327637` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  18 packages marked as broken and skipped:
+This is still a bit of a WIP, although it does pass nixpkgs-review on linux and darwin, and fetch-deps works on everything in nixpkgs.  I mostly just want to do some more cleanup passes and pull out some incidental changes into separate commits.
 
-- khoj
-- khoj.dist
-- open-webui
-- open-webui.dist
-- python311Packages.chromadb
-- python311Packages.chromadb.dist
-- python311Packages.haystack-ai
-- python311Packages.haystack-ai.dist
-- python311Packages.langchain-chroma
-- python311Packages.langchain-chroma.dist
-- python312Packages.chromadb
-- python312Packages.chromadb.dist
-- python312Packages.haystack-ai
-- python312Packages.haystack-ai.dist
-- python312Packages.langchain-chroma
-- python312Packages.langchain-chroma.dist
-- python312Packages.txtai
-- python312Packages.txtai.dist
+The idea here is that we keep packages in `$out/share/nuget/packages/[name]/[version]`, unpacked, in a structure that's compatible with what you'd have in `~/.nuget/packages`.  Then in a hook, we point `$NUGET_FALLBACK_PACKAGES` at all the dependencies.  We also create a source, which contains 'stub' `.nupkg` files, containing only the `.nuspec`, and add it to the root `nuget.config`.
 
-  20 packages failed to build:
+There are still some rough edges.  For example, `dotnet tool restore` doesn't really play nice with `$NUGET_PACKAGES`, and we still need to treat the package directory as a 'source' for projects that don't have locked dependencies.  In order to deal with this, we pass `installable = true` to `mkNugetDeps`, which tells it to create full `.nupkg` files instead of stubs.
 
-- open-interpreter (python312Packages.open-interpreter)
-- open-interpreter.dist (python312Packages.open-interpreter.dist)
-- python311Packages.cohere
-- python311Packages.cohere.dist
-- python311Packages.llmx
-- python311Packages.llmx.dist
-- python311Packages.open-interpreter
-- python311Packages.open-interpreter.dist
-- python311Packages.outlines
-- python311Packages.outlines.dist
-- python312Packages.cohere
-- python312Packages.cohere.dist
-- python312Packages.llmx
-- python312Packages.llmx.dist
-- python312Packages.outlines
-- python312Packages.outlines.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
+Other highlights:
 
-  162 packages built:
+- we patch (e.g. interpreter, rpaths, shebangs) all packages in nix-store, rather than after restore
+- fetch-deps is now more closely based on the package derivation
+- we strip existing nuget.config files (except in fetch-deps), and create a new one in the build root
+- output packages are always unpacked (even if a .nupkg also exists), which stops runtime dependencies from being obfuscated
+- `projectReferences` is now obsolete, and packages can be used from any build input
 
-- datatrove
-- datatrove.dist
-- libretranslate (python312Packages.libretranslate)
-- libretranslate.dist (python312Packages.libretranslate.dist)
-- mokuro
-- mokuro.dist
-- pentestgpt
-- pentestgpt.dist
-- python311Packages.accelerate
-- python311Packages.accelerate.dist
-- python311Packages.anthropic
-- python311Packages.anthropic.dist
-- python311Packages.argos-translate-files
-- python311Packages.argos-translate-files.dist
-- python311Packages.argostranslate
-- python311Packages.argostranslate.dist
-- python311Packages.cleanlab
-- python311Packages.cleanlab.dist
-- python311Packages.ctranslate2
-- python311Packages.ctranslate2.dist
-- python311Packages.datasets
-- python311Packages.datasets.dist
-- python311Packages.diffusers
-- python311Packages.diffusers.dist
-- python311Packages.effdet
-- python311Packages.effdet.dist
-- python311Packages.evaluate
-- python311Packages.evaluate.dist
-- python311Packages.faster-whisper
-- python311Packages.faster-whisper.dist
-- python311Packages.gradio
-- python311Packages.gradio-client
-- python311Packages.gradio-client.dist
-- python311Packages.gradio-pdf
-- python311Packages.gradio-pdf.dist
-- python311Packages.gradio.dist
-- python311Packages.huggingface-hub
-- python311Packages.huggingface-hub.dist
-- python311Packages.instructor
-- python311Packages.instructor.dist
-- python311Packages.langchain
-- python311Packages.langchain-community
-- python311Packages.langchain-community.dist
-- python311Packages.langchain-core
-- python311Packages.langchain-core.dist
-- python311Packages.langchain-text-splitters
-- python311Packages.langchain-text-splitters.dist
-- python311Packages.langchain.dist
-- python311Packages.langsmith
-- python311Packages.langsmith.dist
-- python311Packages.libretranslate
-- python311Packages.libretranslate.dist
-- python311Packages.litellm
-- python311Packages.litellm.dist
-- python311Packages.manga-ocr
-- python311Packages.manga-ocr.dist
-- python311Packages.manifest-ml
-- python311Packages.manifest-ml.dist
-- python311Packages.open-clip-torch
-- python311Packages.open-clip-torch.dist
-- python311Packages.optimum
-- python311Packages.optimum.dist
-- python311Packages.peft
-- python311Packages.peft.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.sentence-transformers
-- python311Packages.sentence-transformers.dist
-- python311Packages.speechbrain
-- python311Packages.speechbrain.dist
-- python311Packages.stanza
-- python311Packages.stanza.dist
-- python311Packages.timm
-- python311Packages.timm.dist
-- python311Packages.tinygrad
-- python311Packages.tinygrad.dist
-- python311Packages.tokenizers
-- python311Packages.tokenizers.dist
-- python311Packages.torchinfo
-- python311Packages.torchinfo.dist
-- python311Packages.transformers
-- python311Packages.transformers.dist
-- python311Packages.translatehtml
-- python311Packages.translatehtml.dist
-- python311Packages.txtai
-- python311Packages.txtai.dist
-- python312Packages.accelerate
-- python312Packages.accelerate.dist
-- python312Packages.anthropic
-- python312Packages.anthropic.dist
-- python312Packages.argos-translate-files
-- python312Packages.argos-translate-files.dist
-- python312Packages.argostranslate
-- python312Packages.argostranslate.dist
-- python312Packages.ctranslate2
-- python312Packages.ctranslate2.dist
-- python312Packages.datasets
-- python312Packages.datasets.dist
-- python312Packages.diffusers
-- python312Packages.diffusers.dist
-- python312Packages.effdet
-- python312Packages.effdet.dist
-- python312Packages.evaluate
-- python312Packages.evaluate.dist
-- python312Packages.faster-whisper
-- python312Packages.faster-whisper.dist
-- python312Packages.gradio
-- python312Packages.gradio-client
-- python312Packages.gradio-client.dist
-- python312Packages.gradio-pdf
-- python312Packages.gradio-pdf.dist
-- python312Packages.gradio.dist
-- python312Packages.huggingface-hub
-- python312Packages.huggingface-hub.dist
-- python312Packages.instructor
-- python312Packages.instructor.dist
-- python312Packages.langchain
-- python312Packages.langchain-community
-- python312Packages.langchain-community.dist
-- python312Packages.langchain-core
-- python312Packages.langchain-core.dist
-- python312Packages.langchain-text-splitters
-- python312Packages.langchain-text-splitters.dist
-- python312Packages.langchain.dist
-- python312Packages.langsmith
-- python312Packages.langsmith.dist
-- python312Packages.litellm
-- python312Packages.litellm.dist
-- python312Packages.manga-ocr
-- python312Packages.manga-ocr.dist
-- python312Packages.manifest-ml
-- python312Packages.manifest-ml.dist
-- python312Packages.open-clip-torch
-- python312Packages.open-clip-torch.dist
-- python312Packages.optimum
-- python312Packages.optimum.dist
-- python312Packages.peft
-- python312Packages.peft.dist
-- python312Packages.sentence-transformers
-- python312Packages.sentence-transformers.dist
-- python312Packages.speechbrain
-- python312Packages.speechbrain.dist
-- python312Packages.stanza
-- python312Packages.stanza.dist
-- python312Packages.timm
-- python312Packages.timm.dist
-- python312Packages.tinygrad
-- python312Packages.tinygrad.dist
-- python312Packages.tokenizers
-- python312Packages.tokenizers.dist
-- python312Packages.torchinfo
-- python312Packages.torchinfo.dist
-- python312Packages.transformers
-- python312Packages.transformers.dist
-- python312Packages.translatehtml
-- python312Packages.translatehtml.dist
-- rclip
-- rclip.dist
-- shell-gpt
-- shell-gpt.dist
-- wyoming-faster-whisper
-- wyoming-faster-whisper.dist
+FYI @NixOS/dotnet @Smaug123 (aside: would you like to be added to the dotnet team?)
+
+Questions:
+
+- should we leave `.nupkg` generation for (dependent) build time, and keep them out of the store altogether?
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327651
+base-commit: bd230b5c3f38a7ce0825dfd941284289115b3edb

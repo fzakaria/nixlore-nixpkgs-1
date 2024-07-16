@@ -1,15 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-manager: 0-unstable-2024-07-05 -> 0-unstable-2024-07-11
-Date: Tue, 16 Jul 2024 18:56:27 +0000
-Message-ID: <327328.merged.1721156187@nixpkgs.nixlore.dev>
-In-Reply-To: <327328@nixpkgs.nixlore.dev>
-References: <327328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] openmpi: 4.1.6 -> 5.0.3
+Date: Tue, 16 Jul 2024 19:02:25 +0000
+Message-ID: <327438.c2231633834@nixpkgs.nixlore.dev>
+In-Reply-To: <327438@nixpkgs.nixlore.dev>
+References: <327438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327328
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327438#issuecomment-2231633834
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3453a438b052f0306ead7ca4008ad116c95272bb.
+mpi4py requires a test to be disabled: https://github.com/NixOS/nixpkgs/pull/275796/commits/c2e58ed8de03d1146267299445ccd5c9d8fe0a6e
+btw: mpi4py is the reason the openmpi update was blocked for so long. Otherwise, we could have merged the other PR 6 months ago.

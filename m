@@ -1,19 +1,19 @@
-From: "seqizz" <seqizz@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinentry-rofi: 2.1.1 -> 2.2.0
-Date: Tue, 16 Jul 2024 10:17:58 +0000
-Message-ID: <327546.r2179834700@nixpkgs.nixlore.dev>
-In-Reply-To: <327546@nixpkgs.nixlore.dev>
-References: <327546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] openmpi: 4.1.6 -> 5.0.3
+Date: Tue, 16 Jul 2024 10:23:31 +0000
+Message-ID: <327438.c2230546674@nixpkgs.nixlore.dev>
+In-Reply-To: <327438@nixpkgs.nixlore.dev>
+References: <327438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327546#pullrequestreview-2179834700
-X-GitHub-Login: seqizz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327438#issuecomment-2230546674
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > On request: please put the reformatting in its own commit (i.e. put "and more" in a separate commit). That makes the changes easier to read.
+> 
+> Working on it now.
 
-LGTM, binary seem to work
-
-Reviewed-by: seqizz <seqizz@users.noreply.github.com>
+Done.

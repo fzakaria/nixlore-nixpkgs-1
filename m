@@ -1,94 +1,49 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.xsdata: 24.2.1 -> 24.6.1
-Date: Tue, 16 Jul 2024 21:20:36 +0000
-Message-ID: <327745.patch.e1cfd72c0bb2@nixpkgs.nixlore.dev>
-In-Reply-To: <327745@nixpkgs.nixlore.dev>
-References: <327745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libnftnl: 1.2.6 -> 1.2.7
+Date: Tue, 16 Jul 2024 21:31:27 +0000
+Message-ID: <327746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327745/commits/e1cfd72c0bb2b56442f4fa62a4ac783a606b1d40
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327746
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tefra/xsdata/compare/refs/tags/v24.2.1...v24.6.1
+While at it added a trivial updater and enabled parallel builds.
 
-Changelog: https://github.com/tefra/xsdata/blob/refs/tags/v24.6.1/CHANGES.md
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/xsdata/default.nix         | 10 ++++----
- .../python-modules/xsdata/paths.patch         | 24 ++++++++++++-------
- 2 files changed, 21 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xsdata/default.nix b/pkgs/development/python-modules/xsdata/default.nix
-index a9a1ed7a5e6d..568ef51a9e05 100644
---- a/pkgs/development/python-modules/xsdata/default.nix
-+++ b/pkgs/development/python-modules/xsdata/default.nix
-@@ -19,7 +19,7 @@
- 
- buildPythonPackage rec {
-   pname = "xsdata";
--  version = "24.2.1";
-+  version = "24.6.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "tefra";
-     repo = "xsdata";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-o3G0isXShwNHaOiA4TNml0IhStB3X4jB9CgrVKViBlY=";
-+    hash = "sha256-ijXV7ZKIKg44OhySBwfQ8s5IFaLZKM3oBgXeLAr9wiM=";
-   };
- 
-   patches = [
-@@ -40,12 +40,12 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace "--benchmark-skip" ""
-+      --replace-fail "--benchmark-skip" ""
-   '';
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [ typing-extensions ];
-+  dependencies = [ typing-extensions ];
- 
-   passthru.optional-dependencies = {
-     cli = [
-diff --git a/pkgs/development/python-modules/xsdata/paths.patch b/pkgs/development/python-modules/xsdata/paths.patch
-index aad522371322..162936d4df1a 100644
---- a/pkgs/development/python-modules/xsdata/paths.patch
-+++ b/pkgs/development/python-modules/xsdata/paths.patch
-@@ -1,13 +1,21 @@
--diff --git a/xsdata/codegen/writer.py b/xsdata/codegen/writer.py
--index 0301631f..3185c526 100644
----- a/xsdata/codegen/writer.py
--+++ b/xsdata/codegen/writer.py
--@@ -73,7 +73,7 @@ class CodeWriter:
--         """Run ruff format on the src code."""
-+diff --git a/xsdata/formats/dataclass/generator.py b/xsdata/formats/dataclass/generator.py
-+index 1c155836..43506818 100644
-+--- a/xsdata/formats/dataclass/generator.py
-++++ b/xsdata/formats/dataclass/generator.py
-+@@ -240,14 +240,14 @@ class DataclassGenerator(AbstractGenerator):
-+         """
-          commands = [
-              [
- -                "ruff",
- +                "@ruff@",
-                  "format",
--                 "--stdin-filename",
--                 str(file_path),
-+                 "--line-length",
-+                 str(self.config.output.max_line_length),
-+                 *file_paths,
-+             ],
-+             [
-+-                "ruff",
-++                "@ruff@",
-+                 "check",
-+                 "--line-length",
-+                 str(self.config.output.max_line_length),
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327746
+base-commit: 8f8c3c9c3b26c8e5d4ef3571d7867bc0210a1f6d

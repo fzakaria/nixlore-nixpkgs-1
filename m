@@ -1,32 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "luochen1990" <luochen1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wcurl: init at 2024.07.10
-Date: Tue, 16 Jul 2024 03:02:01 +0000
-Message-ID: <325779.rc1678691032@nixpkgs.nixlore.dev>
-In-Reply-To: <325779.patch.206d68e865a6@nixpkgs.nixlore.dev>
-References: <325779@nixpkgs.nixlore.dev> <325779.patch.206d68e865a6@nixpkgs.nixlore.dev>
+Subject: Re: Open WebUI: Web Search use Google PSE causes core dump
+Date: Tue, 16 Jul 2024 03:05:59 +0000
+Message-ID: <325673.c2229914020@nixpkgs.nixlore.dev>
+In-Reply-To: <325673@nixpkgs.nixlore.dev>
+References: <325673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325779#discussion_r1678691032
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325673#issuecomment-2229914020
+X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wc/wcurl/package.nix b/pkgs/by-name/wc/wcurl/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    substituteInPlace wcurl \
-> +      --replace-fail '"curl "' '"${curl}/bin/curl "'
-> +  '';
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    install -D wcurl -t $out/bin
-
-```suggestion
-    install -D wcurl -t $out/bin
-    installManPage wcurl.1
-```
-
-(This needs `installShellFiles` in `nativeBuildInputs`)
+Maybe we should close this issue now, this issue seems fixed in Open-WebUI 0.3.8, and the new issue is not related, and already reported to upstream (not taking enough attention but I did what I can)

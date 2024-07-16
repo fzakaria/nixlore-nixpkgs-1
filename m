@@ -1,25 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.humanize: 4.9.0 -> 4.10.0
-Date: Tue, 16 Jul 2024 11:55:55 +0000
-Message-ID: <325958.rc1679261089@nixpkgs.nixlore.dev>
-In-Reply-To: <325958.patch.f32988a3bcf6@nixpkgs.nixlore.dev>
-References: <325958@nixpkgs.nixlore.dev> <325958.patch.f32988a3bcf6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] realm-studio: init at 15.2.1
+Date: Tue, 16 Jul 2024 12:23:11 +0000
+Message-ID: <325967.rc1679295365@nixpkgs.nixlore.dev>
+In-Reply-To: <325967.patch.416ce2c4fbd4@nixpkgs.nixlore.dev>
+References: <325967@nixpkgs.nixlore.dev> <325967.patch.416ce2c4fbd4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325958#discussion_r1679261089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325967#discussion_r1679295365
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/humanize/default.nix b/pkgs/development/python-modules/humanize/default.nix
-> @@ -35,12 +37,13 @@ buildPythonPackage rec {
->    '';
->  
->    postInstall = ''
-> -    cp -r 'src/humanize/locale' "$out/lib/"*'/site-packages/humanize/'
-> +    cp -r 'src/humanize/locale' "$out/${python3.sitePackages}/humanize/"
+> diff --git a/pkgs/by-name/re/realm-studio/package.nix b/pkgs/by-name/re/realm-studio/package.nix
+> @@ -0,0 +1,36 @@
+> +{
+> +  stdenvNoCC,
+> +  lib,
+> +  fetchurl,
+> +  unzip,
+> +}:
+> +stdenvNoCC.mkDerivation (finalAttrs: {
+> +
 
 ```suggestion
-    cp -r 'src/humanize/locale' "$out/${python.sitePackages}/humanize/"
 ```

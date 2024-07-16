@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unhide: init at 20220611
-Date: Tue, 16 Jul 2024 17:18:14 +0000
-Message-ID: <327557.merged.1721150294@nixpkgs.nixlore.dev>
-In-Reply-To: <327557@nixpkgs.nixlore.dev>
-References: <327557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] posy-cursors: init at 1.6
+Date: Tue, 16 Jul 2024 17:18:23 +0000
+Message-ID: <327678.c2231435910@nixpkgs.nixlore.dev>
+In-Reply-To: <327678@nixpkgs.nixlore.dev>
+References: <327678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327557
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327678#issuecomment-2231435910
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 648a848a9e75103864fda21dc29a98b53c3e7575.
+Needed for #327679 and #327680

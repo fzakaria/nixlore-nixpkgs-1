@@ -1,34 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick: drop unused arguments
-Date: Tue, 16 Jul 2024 19:08:50 +0000
-Message-ID: <327720.patch.6d2349ba77a8@nixpkgs.nixlore.dev>
-In-Reply-To: <327720@nixpkgs.nixlore.dev>
-References: <327720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dotnet: use unpacked packages in store
+Date: Tue, 16 Jul 2024 19:10:23 +0000
+Message-ID: <327651.rc1679941590@nixpkgs.nixlore.dev>
+In-Reply-To: <327651.patch.d3ca5027fabc@nixpkgs.nixlore.dev>
+References: <327651@nixpkgs.nixlore.dev> <327651.patch.d3ca5027fabc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327720/commits/6d2349ba77a86da9583c924adc895117aa1e3263
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327651#discussion_r1679941590
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/ImageMagick/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+> diff --git a/pkgs/build-support/dotnet/build-dotnet-module/fetch-deps.sh b/pkgs/build-support/dotnet/build-dotnet-module/fetch-deps.sh
+> @@ -1,111 +1,22 @@
+> [...]
+> -export DOTNET_CLI_TELEMETRY_OPTOUT=1
+> +phases="
+> +    ${prePhases[*]:-}
+> +    unpackPhase
+> +    patchPhase
+> +    ${preConfigurePhases[*]:-}
+> +    configurePhase
+> +" genericBuild
 
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index 0819a314bd27..cc612d4f45c0 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -30,11 +30,9 @@
- , ApplicationServices
- , Foundation
- , testers
--, imagemagick
- , nixos-icons
- , perlPackages
- , python3
--, fetchpatch
- }:
- 
- assert libXtSupport -> libX11Support;
+Are these phases coming from the derivation you pass to the nix-shell?

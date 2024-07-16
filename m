@@ -1,16 +1,24 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] openmpi: 4.1.6 -> 5.0.3
-Date: Tue, 16 Jul 2024 08:50:48 +0000
-Message-ID: <327438.c2230362524@nixpkgs.nixlore.dev>
-In-Reply-To: <327438@nixpkgs.nixlore.dev>
-References: <327438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 7.1.1-34 -> 7.1.1-35
+Date: Tue, 16 Jul 2024 08:51:11 +0000
+Message-ID: <327307.c2230363312@nixpkgs.nixlore.dev>
+In-Reply-To: <327307@nixpkgs.nixlore.dev>
+References: <327307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327438#issuecomment-2230362524
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327307#issuecomment-2230363312
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.meep
-@GrahamcOfBorg test slurm
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-327307-to-release-24.05 origin/release-24.05
+cd .worktree/backport-327307-to-release-24.05
+git switch --create backport-327307-to-release-24.05
+git cherry-pick -x b05c8baed0f3a4e5310755b3790b9f855a1ac54b
+```

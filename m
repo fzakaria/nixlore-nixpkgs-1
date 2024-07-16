@@ -1,15 +1,19 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "JManch" <JManch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plumed: allow for ILP64 builds
-Date: Tue, 16 Jul 2024 19:04:52 +0000
-Message-ID: <327503.c2231638175@nixpkgs.nixlore.dev>
-In-Reply-To: <327503@nixpkgs.nixlore.dev>
-References: <327503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shoutrrr: init at 0.8.0
+Date: Tue, 16 Jul 2024 19:14:56 +0000
+Message-ID: <327445.rc1679951687@nixpkgs.nixlore.dev>
+In-Reply-To: <327445.rc1679924480@nixpkgs.nixlore.dev>
+References: <327445@nixpkgs.nixlore.dev> <327445.rc1679924480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327503#issuecomment-2231638175
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327445#discussion_r1679951687
+X-GitHub-Login: JManch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was a byproduct. I wanted to remove that commit anyway. I may have become outdated in the last 8 months. I guess we can close this PR.
+> diff --git a/pkgs/by-name/sh/shoutrrr/package.nix b/pkgs/by-name/sh/shoutrrr/package.nix
+> @@ -0,0 +1,29 @@
+> +{ lib
+
+sorry I wasn't aware of that nixfmt version

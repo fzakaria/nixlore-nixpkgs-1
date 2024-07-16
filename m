@@ -1,19 +1,15 @@
-From: "Quince-Pie" <Quince-Pie@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdxgen: 10.5.2 -> 10.8.1
-Date: Tue, 16 Jul 2024 06:23:26 +0000
-Message-ID: <326449.c2230114301@nixpkgs.nixlore.dev>
-In-Reply-To: <326449@nixpkgs.nixlore.dev>
-References: <326449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg_4: fix build issue introduced by texinfo 7.1 update
+Date: Tue, 16 Jul 2024 07:26:16 +0000
+Message-ID: <326249.c2230207078@nixpkgs.nixlore.dev>
+In-Reply-To: <326249@nixpkgs.nixlore.dev>
+References: <326249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326449#issuecomment-2230114301
-X-GitHub-Login: Quince-Pie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326249#issuecomment-2230207078
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 326449` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- cdxgen
+ℹ️ I've requested access to nixos-community builders in order to move forward here, unfortunately my workstation does not seem capable enough to be up for the task.

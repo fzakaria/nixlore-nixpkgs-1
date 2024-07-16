@@ -1,15 +1,15 @@
-From: "DrymarchonShaun" <DrymarchonShaun@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arma3-unix-launcher: init at 413
-Date: Mon, 15 Jul 2024 21:04:29 +0000
-Message-ID: <324452.c2229432861@nixpkgs.nixlore.dev>
-In-Reply-To: <324452@nixpkgs.nixlore.dev>
-References: <324452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] collector: init at 1.0.1
+Date: Tue, 16 Jul 2024 04:29:03 +0000
+Message-ID: <324165.merged.1721104143@nixpkgs.nixlore.dev>
+In-Reply-To: <324165@nixpkgs.nixlore.dev>
+References: <324165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324452#issuecomment-2229432861
-X-GitHub-Login: DrymarchonShaun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324165
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version was updated as a few of my pull requests were merged upstream, one of which makes the dayz version build without requiring a patch.
+Merged into master as e3be8609968e2def7f0007fa23a75395b3af34b2.

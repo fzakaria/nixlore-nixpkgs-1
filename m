@@ -1,15 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blender: 4.1.1 -> 4.2.0
-Date: Tue, 16 Jul 2024 19:15:23 +0000
-Message-ID: <326534.merged.1721157323@nixpkgs.nixlore.dev>
-In-Reply-To: <326534@nixpkgs.nixlore.dev>
-References: <326534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fcgiwrap: fix doc for socket owner defaults
+Date: Tue, 16 Jul 2024 19:28:50 +0000
+Message-ID: <326298.c2231683107@nixpkgs.nixlore.dev>
+In-Reply-To: <326298@nixpkgs.nixlore.dev>
+References: <326298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326534
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326298#issuecomment-2231683107
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b861154047b6249c40c1eaf1cb604f260a877ba.
+Closing this in favour of https://github.com/NixOS/nixpkgs/pull/326315,
+which I think is a better solution.

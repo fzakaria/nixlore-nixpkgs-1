@@ -1,24 +1,32 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "thibaultmol" <thibaultmol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pytensor: 2.25.1 -> 2.25.2
-Date: Tue, 16 Jul 2024 06:15:53 +0000
-Message-ID: <327569.c2230105580@nixpkgs.nixlore.dev>
-In-Reply-To: <327569@nixpkgs.nixlore.dev>
-References: <327569@nixpkgs.nixlore.dev>
+Subject: Package request: Discord-History-Tracker
+Date: Tue, 16 Jul 2024 06:32:45 +0000
+Message-ID: <327570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327569#issuecomment-2230105580
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327570
+X-GitHub-Login: thibaultmol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 327569` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  6 packages marked as broken and skipped:
+Desktop app & browser script that saves Discord chat history into a file, and an offline viewer that displays the file. 
 
-- python311Packages.bambi
-- python311Packages.bambi.dist
-- python311Packages.pymc
-- python311Packages.pymc.dist
-- python311Packages.pytensor
-- python311Packages.pytensor.dist
+**Metadata**
+
+* homepage URL: https://dht.chylex.com/
+* source URL: https://github.com/chylex/Discord-History-Tracker
+* license: mit
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/327570

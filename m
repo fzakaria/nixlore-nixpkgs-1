@@ -1,97 +1,115 @@
 From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3.prometrix: 0.1.18-unstable-2024-04-30 -> 0.1.18
-Date: Tue, 16 Jul 2024 13:42:35 +0000
-Message-ID: <327659.patch.29edb28c9703@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] krr: 1.7.1 -> 1.11.0
+Date: Tue, 16 Jul 2024 13:42:36 +0000
+Message-ID: <327659.patch.8b04020ca2b8@nixpkgs.nixlore.dev>
 In-Reply-To: <327659@nixpkgs.nixlore.dev>
 References: <327659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327659/commits/29edb28c9703a64e8d744f5e4bc01ee4d4495f5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327659/commits/8b04020ca2b87d88f087b29bfee0d50fd73e9507
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/prometrix/default.nix      | 31 ++++++-------------
- 1 file changed, 10 insertions(+), 21 deletions(-)
+ pkgs/by-name/kr/krr/package.nix | 72 +++++++++++++++++----------------
+ 1 file changed, 38 insertions(+), 34 deletions(-)
 
-diff --git a/pkgs/development/python-modules/prometrix/default.nix b/pkgs/development/python-modules/prometrix/default.nix
-index 52e0621136c7..b6874d4c3794 100644
---- a/pkgs/development/python-modules/prometrix/default.nix
-+++ b/pkgs/development/python-modules/prometrix/default.nix
-@@ -1,40 +1,36 @@
- {
--  lib,
-   boto3,
-   botocore,
-   buildPythonPackage,
-   dateparser,
--  fetchFromGitHub,
-+  fetchPypi,
+diff --git a/pkgs/by-name/kr/krr/package.nix b/pkgs/by-name/kr/krr/package.nix
+index f919f8c0d226..6e924c82c1c6 100644
+--- a/pkgs/by-name/kr/krr/package.nix
++++ b/pkgs/by-name/kr/krr/package.nix
+@@ -1,54 +1,58 @@
+-{ lib
+-, python3
+-, fetchFromGitHub
+-, testers
+-, krr
++{
++  fetchFromGitHub,
++  krr,
 +  lib,
-   matplotlib,
-   numpy,
-   pandas,
-   poetry-core,
-   prometheus-api-client,
--  pydantic,
-+  pydantic_1,
-   requests,
++  python3,
++  testers,
  }:
  
- buildPythonPackage rec {
-   pname = "prometrix";
--  version = "0.1.18-unstable-2024-04-30";
-+  version = "0.1.18";
+ python3.pkgs.buildPythonPackage rec {
+   pname = "krr";
+-  version = "1.7.1";
++  version = "1.11.0";
    pyproject = true;
  
--  src = fetchFromGitHub {
--    owner = "robusta-dev";
--    repo = "prometrix";
--    # https://github.com/robusta-dev/prometrix/issues/19
--    rev = "35128847d46016b88455e0a98f0eeec08d042107";
--    hash = "sha256-g8ZqgL9ETVwpKLMQS7s7A4GpSGfaFEDLOr8JBvFl2C4=";
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-PqV0zMFmBPcLPn2YexIJZ7f2IDPJBumu843rLnTBXpI=";
+   src = fetchFromGitHub {
+     owner = "robusta-dev";
+     repo = "krr";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-Bc1Ql3z/UmOXE2RJYC5/sE4a3MFdE06I3HwKY+SdSlk=";
++    hash = "sha256-CKOkwk5vvRtwAenmuoMCIce87f/0Tv+vQzPG1ebh4/4=";
    };
  
-+  build-system = [ poetry-core ];
+-  postPatch = ''
+-    substituteInPlace robusta_krr/__init__.py \
+-      --replace-warn '1.7.0-dev' '${version}'
++  pythonRelaxDeps = [
++    "kubernetes"
++    "prometheus-api-client"
++    "pydantic"
++    "requests"
++    "typer"
++    "typing-extensions"
++  ];
+ 
+-    substituteInPlace pyproject.toml \
+-      --replace-warn '1.7.0-dev' '${version}' \
+-      --replace-fail 'aiostream = "^0.4.5"' 'aiostream = "*"' \
+-      --replace-fail 'kubernetes = "^26.1.0"' 'kubernetes = "*"' \
+-      --replace-fail 'pydantic = "1.10.7"' 'pydantic = "*"' \
+-      --replace-fail 'typer = { extras = ["all"], version = "^0.7.0" }' 'typer = { extras = ["all"], version = "*" }'
++  postPatch = ''
++    sed -i pyproject.toml -e 's/^version =.*/version = \"${version}\"/'
++    sed -i robusta_krr/__init__.py -e 's/^__version__ =.*/__version__ = \"${version}\"/'
+   '';
+ 
+-  propagatedBuildInputs = with python3.pkgs; [
+-    aiostream
+-    alive-progress
+-    kubernetes
+-    numpy
+-    poetry-core
+-    prometheus-api-client
+-    prometrix
+-    pydantic_1
+-    slack-sdk
+-    typer
+-  ] ++ typer.optional-dependencies.all;
++  propagatedBuildInputs =
++    with python3.pkgs;
++    [
++      alive-progress
++      kubernetes
++      numpy
++      poetry-core
++      prometheus-api-client
++      prometrix
++      pydantic_1
++      slack-sdk
++      typer
++    ]
++    ++ typer.optional-dependencies.all;
+ 
+-  nativeCheckInputs = with python3.pkgs; [
+-    pytestCheckHook
+-  ];
++  nativeCheckInputs = with python3.pkgs; [ pytestCheckHook ];
+ 
+-  pythonImportsCheck = [
+-    "robusta_krr"
+-  ];
++  pythonImportsCheck = [ "robusta_krr" ];
 +
-   pythonRelaxDeps = [
-     "pydantic"
-     "urllib3"
-   ];
++  # They just fail.
++  doCheck = false;
  
--  build-system = [ poetry-core ];
--
--
-   dependencies = [
-     boto3
-     botocore
-@@ -43,14 +39,10 @@ buildPythonPackage rec {
-     numpy
-     pandas
-     prometheus-api-client
--    pydantic
-+    pydantic_1
-     requests
-   ];
- 
--  # Fixture is missing
--  # https://github.com/robusta-dev/prometrix/issues/9
--  doCheck = false;
--
-   pythonImportsCheck = [ "prometrix" ];
- 
-   meta = with lib; {
-@@ -62,8 +54,5 @@ buildPythonPackage rec {
-     homepage = "https://github.com/robusta-dev/prometrix";
-     license = licenses.mit;
-     maintainers = with maintainers; [ azahi ];
--    # prometheus-api-client 0.5.5 is not working
--    # https://github.com/robusta-dev/prometrix/issues/14
--    broken = versionAtLeast prometheus-api-client.version "0.5.3";
-   };
- }
+   passthru.tests.version = testers.testVersion {
+     package = krr;

@@ -1,15 +1,24 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harec: 0.24.0 -> 0.24.2-rc2
-Date: Tue, 16 Jul 2024 10:59:26 +0000
-Message-ID: <327614.closed.1721127566@nixpkgs.nixlore.dev>
-In-Reply-To: <327614@nixpkgs.nixlore.dev>
-References: <327614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lan-mouse: switch to cargoHash
+Date: Tue, 16 Jul 2024 11:00:41 +0000
+Message-ID: <327610.r2179919255@nixpkgs.nixlore.dev>
+In-Reply-To: <327610@nixpkgs.nixlore.dev>
+References: <327610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327614
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327610#pullrequestreview-2179919255
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+```
+╰─λ ./results/lan-mouse/bin/lan-mouse --version
+lan-mouse 0.8.0
+```
+
+Thanks, I forgot to remove this when I didn't need to pin git stuff anymore.
+
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>

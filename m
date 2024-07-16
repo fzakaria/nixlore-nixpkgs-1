@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "chiroptical" <chiroptical@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: {pname,version} -> finalAttrs.{pname,version}
-Date: Tue, 16 Jul 2024 20:34:53 +0000
-Message-ID: <327722.merged.1721162093@nixpkgs.nixlore.dev>
-In-Reply-To: <327722@nixpkgs.nixlore.dev>
-References: <327722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang_27: 27.0.1 -> 27.0
+Date: Tue, 16 Jul 2024 20:38:41 +0000
+Message-ID: <327631.c2231788109@nixpkgs.nixlore.dev>
+In-Reply-To: <327631@nixpkgs.nixlore.dev>
+References: <327631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327722
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327631#issuecomment-2231788109
+X-GitHub-Login: chiroptical
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9b9e4f244a99d0d4b3df0a6b1c75fa4a196eeae.
+Okay, I dropped the erlang 25 change, updated to a single commit that I _believe_ follows the contributing guidelines (I've never done a revert). If anyone has any thoughts on why this would fail **only** on Linux I would love to hear it.

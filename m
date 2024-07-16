@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "crabdancing" <crabdancing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kent: 467 -> 468
-Date: Tue, 16 Jul 2024 04:07:34 +0000
-Message-ID: <327543.patch.5c3ad3f8954d@nixpkgs.nixlore.dev>
-In-Reply-To: <327543@nixpkgs.nixlore.dev>
-References: <327543@nixpkgs.nixlore.dev>
+Subject: Package request: circuitjs1
+Date: Tue, 16 Jul 2024 04:07:38 +0000
+Message-ID: <327544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327543/commits/5c3ad3f8954df4e54ba1798ca573c1f325171720
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327544
+X-GitHub-Login: crabdancing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/kent/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/applications/science/biology/kent/default.nix b/pkgs/applications/science/biology/kent/default.nix
-index f30a6725bb47..7d73ed90856d 100644
---- a/pkgs/applications/science/biology/kent/default.nix
-+++ b/pkgs/applications/science/biology/kent/default.nix
-@@ -13,13 +13,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "kent";
--  version = "467";
-+  version = "468";
- 
-   src = fetchFromGitHub {
-     owner = "ucscGenomeBrowser";
-     repo = pname;
-     rev = "v${version}_base";
--    hash = "sha256-Y8iHSo70nsPZwVy8ZiiqjU3mGrPOyPQkW0VpLS+ulGE=";
-+    hash = "sha256-OM/noraW2X8WV5wqWEFiI5/JPOBmsp0fTeDdcZoXxAA=";
-   };
- 
-   buildInputs = [ libpng libuuid zlib bzip2 xz openssl curl libmysqlclient ];
+A standalone, offline version of the [falstad circuit applet](https://www.falstad.com/circuit/). Offers decent simulations of a number of electronic phenomena and a wide range of circuit designs, and includes a detailed visualization of current flow.
+
+**Metadata**
+
+* homepage URL: https://github.com/SEVA77/circuitjs1
+* source URL: https://github.com/SEVA77/circuitjs1
+* license: gplv3
+* platforms: x86-64_linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/327544

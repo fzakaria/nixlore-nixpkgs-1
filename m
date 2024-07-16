@@ -1,52 +1,95 @@
-From: "Chet Luther" <chet.luther@gmail.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ulauncher: add pyasyncore for Python 3.12 compat
-Date: Tue, 16 Jul 2024 22:05:18 +0000
-Message-ID: <327753.patch.a4d0901d06b9@nixpkgs.nixlore.dev>
-In-Reply-To: <327753@nixpkgs.nixlore.dev>
-References: <327753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.openai: 1.35.13 -> 1.35.14
+Date: Tue, 16 Jul 2024 22:05:34 +0000
+Message-ID: <327744.c2231901013@nixpkgs.nixlore.dev>
+In-Reply-To: <327744@nixpkgs.nixlore.dev>
+References: <327744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327753/commits/a4d0901d06b978ca72643e9a5e420d4341f6c2dc
-X-GitHub-Login: cluther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327744#issuecomment-2231901013
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-asyncore has been removed from Python 3.12. For applications that still
-need it, the pyasyncore dependency can be explicitly added. So that's
-what we'll do.
+Result of `nixpkgs-review pr 327744` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-After nixpkgs updated to Python 3.12, I began getting the following
-traceback when starting ulauncher.
+  4 packages marked as broken and skipped:
 
-    Traceback (most recent call last):
-      File "/nix/store/rcqlxcr07aylib5sa7v38b4ba92jzxx4-ulauncher-5.15.7/bin/.ulauncher-wrapped", line 28, in <module>
-        from ulauncher.main import main
-      File "/nix/store/rcqlxcr07aylib5sa7v38b4ba92jzxx4-ulauncher-5.15.7/lib/python3.12/site-packages/ulauncher/main.py", line 25, in <module>
-        from ulauncher.ui.windows.UlauncherWindow import UlauncherWindow
-      File "/nix/store/rcqlxcr07aylib5sa7v38b4ba92jzxx4-ulauncher-5.15.7/lib/python3.12/site-packages/ulauncher/ui/windows/UlauncherWindow.py", line 37, in <module>
-        from ulauncher.search.apps.app_watcher import start as start_app_watcher
-      File "/nix/store/rcqlxcr07aylib5sa7v38b4ba92jzxx4-ulauncher-5.15.7/lib/python3.12/site-packages/ulauncher/search/apps/app_watcher.py", line 7, in <module>
-        import pyinotify
-      File "/nix/store/8bxngdzbnzig8ddw0ypdg1plsmrpqmi2-python3.12-pyinotify-0.9.6/lib/python3.12/site-packages/pyinotify.py", line 71, in <module>
-        import asyncore
-    ModuleNotFoundError: No module named 'asyncore'
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+- khoj
+- khoj.dist
 
-Adding pyasyncore to propagatedBuildInputs solves this and ulauncher
-functions normally with no errors logged.
----
- pkgs/applications/misc/ulauncher/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+  10 packages failed to build:
 
-diff --git a/pkgs/applications/misc/ulauncher/default.nix b/pkgs/applications/misc/ulauncher/default.nix
-index 438277bc98cd..2687fe38d1fe 100644
---- a/pkgs/applications/misc/ulauncher/default.nix
-+++ b/pkgs/applications/misc/ulauncher/default.nix
-@@ -54,6 +54,7 @@ python3Packages.buildPythonApplication rec {
-     pygobject3
-     pyinotify
-     levenshtein
-+    pyasyncore
-     pyxdg
-     pycairo
-     requests
+- checkov
+- checkov.dist
+- open-interpreter (python312Packages.open-interpreter)
+- open-interpreter.dist (python312Packages.open-interpreter.dist)
+- python311Packages.llmx
+- python311Packages.llmx.dist
+- python311Packages.open-interpreter
+- python311Packages.open-interpreter.dist
+- python312Packages.llmx
+- python312Packages.llmx.dist
+
+  57 packages built:
+
+- chatblade
+- chatblade.dist
+- imaginer
+- llm (python312Packages.llm)
+- llm.dist (python312Packages.llm.dist)
+- open-webui
+- open-webui.dist
+- openai (python312Packages.openai)
+- openai.dist (python312Packages.openai.dist)
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.guidance
+- python311Packages.guidance.dist
+- python311Packages.instructor
+- python311Packages.instructor.dist
+- python311Packages.langchain
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python311Packages.litellm
+- python311Packages.litellm.dist
+- python311Packages.llm
+- python311Packages.llm.dist
+- python311Packages.openai
+- python311Packages.openai.dist
+- python312Packages.guidance
+- python312Packages.guidance.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.langchain
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.litellm
+- python312Packages.litellm.dist
+- shell-genie
+- shell-genie.dist
+- shell-gpt
+- shell-gpt.dist
+- sploitscan
+- sploitscan.dist

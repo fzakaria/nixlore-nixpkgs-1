@@ -1,24 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.1.1-34 -> 7.1.1-35
-Date: Tue, 16 Jul 2024 08:51:11 +0000
-Message-ID: <327307.c2230363312@nixpkgs.nixlore.dev>
-In-Reply-To: <327307@nixpkgs.nixlore.dev>
-References: <327307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] openmpi: 4.1.6 -> 5.0.3
+Date: Tue, 16 Jul 2024 08:58:13 +0000
+Message-ID: <327438.c2230378238@nixpkgs.nixlore.dev>
+In-Reply-To: <327438@nixpkgs.nixlore.dev>
+References: <327438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327307#issuecomment-2230363312
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327438#issuecomment-2230378238
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+@doronbehar thanks for integrating my changes in this PR. This looks pretty good now. Let me run nixpkgs-review on it to make sure we have everything covered.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-327307-to-release-24.05 origin/release-24.05
-cd .worktree/backport-327307-to-release-24.05
-git switch --create backport-327307-to-release-24.05
-git cherry-pick -x b05c8baed0f3a4e5310755b3790b9f855a1ac54b
-```
+On request: please put the reformatting in its own commit (i.e. put "and more" in a separate commit). That makes the changes easier to read.

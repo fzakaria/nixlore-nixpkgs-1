@@ -1,69 +1,47 @@
-From: "Lunaphied" <Lunaphied@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: linuxKernel.kernels.linux_lqx
-Date: Tue, 16 Jul 2024 19:07:08 +0000
-Message-ID: <327719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imagemagick: drop unused arguments
+Date: Tue, 16 Jul 2024 19:08:49 +0000
+Message-ID: <327720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327719
-X-GitHub-Login: Lunaphied
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327720
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. build `linuxKernel.kernels.linux_lqx` on x86_64 system
+## Things done
 
-### Build log
-
-```
-error:
-       … while evaluating 'strict' to select 'drvPath' on it
-         at /builtin/derivation.nix:1:552:
-       … while calling the 'derivationStrict' builtin
-         at /builtin/derivation.nix:1:208:
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: The option `settings.RCU_LAZY.tristate' has conflicting definition values:
-       - In `pkgs/os-specific/linux/kernel/common-config.nix': "y"
-       - In `structuredExtraConfig': "n"
-       Use `lib.mkForce value` or `lib.mkDefault value` to change the priority on any of these definitions.
-```
-
-### Notify maintainers
-
-@thiagokokada @JerrySM64 
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-lunaphied@Ran ~/.config (main) @ nix-shell -p nix-info --run "nix-info -m"
-fetching path input 'path:/nix/store/qmh8bas1qni03drm0lnjas2azh7h87cn-source'
- - system: `"x86_64-linux"`
- - host os: `Linux 6.9.7-lqx1, NixOS, 24.11 (Vicuna), 24.11.20240712.7e7c39e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.91.0-dev-pre20240714-1eb5d22
-System type: x86_64-linux
-Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
-Features: gc, signed-caches
-System configuration file: /etc/nix/nix.conf
-User configuration files: /home/lunaphied/.config/nix/nix.conf:/nix/store/xqa85cyjmzdf9qdsr86067h5qk37m5n5-plasma-workspace-6.1.2/etc/xdg/nix/nix.conf:/nix/store/h0kgx04wlq9sfq9dc7b1v2bz1wl67k6w-kglobalacceld-6.1.2/etc/xdg/nix/nix.conf:/nix/store/ssx596fk30m7yv0jgdf46mic5sbzm946-baloo-6.3.0/etc/xdg/nix/nix.conf:/home/lunaphied/.config/kdedefaults/nix/nix.conf:/nix/store/xqa85cyjmzdf9qdsr86067h5qk37m5n5-plasma-workspace-6.1.2/etc/xdg/nix/nix.conf:/nix/store/h0kgx04wlq9sfq9dc7b1v2bz1wl67k6w-kglobalacceld-6.1.2/etc/xdg/nix/nix.conf:/nix/store/ssx596fk30m7yv0jgdf46mic5sbzm946-baloo-6.3.0/etc/xdg/nix/nix.conf:/nix/store/xqa85cyjmzdf9qdsr86067h5qk37m5n5-plasma-workspace-6.1.2/etc/xdg/nix/nix.conf:/nix/store/h0kgx04wlq9sfq9dc7b1v2bz1wl67k6w-kglobalacceld-6.1.2/etc/xdg/nix/nix.conf:/nix/store/ssx596fk30m7yv0jgdf46mic5sbzm946-baloo-6.3.0/etc/xdg/nix/nix.conf:/home/lunaphied/.config/kdedefaults/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/lunaphied/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/lunaphied/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/lunaphied/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
-Store directory: /nix/store
-State directory: /nix/var/nix
-Data directory: /nix/store/xm6a3lckvhc2q30wcl2914a8478hbl6f-lix-2.91.0-dev-pre20240714-1eb5d22/share`
- - nixpkgs: `/nix/store/qmh8bas1qni03drm0lnjas2azh7h87cn-source`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/327719
+GitHub: https://github.com/NixOS/nixpkgs/pull/327720
+base-commit: fbb1e53251db17bc04d526c5a540dd3721e07a78

@@ -1,20 +1,33 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Zitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] programs.ydotool: remove invalid systemd directive
-Date: Tue, 16 Jul 2024 11:25:16 +0000
-Message-ID: <327625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] programs.ydotool: remove invalid systemd directive
+Date: Tue, 16 Jul 2024 11:25:17 +0000
+Message-ID: <327625.patch.651684c92bcd@nixpkgs.nixlore.dev>
+In-Reply-To: <327625@nixpkgs.nixlore.dev>
+References: <327625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327625/commits/651684c92bcd858f284104c5d9b4a7861ebf6003
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #327324.
+fixes #327156
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 10c8868b7fa7fb6c5f0ffc5a88bf09a9e6cc2e54)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/327625
-base-commit: b1999f118de5a8a43c511fa081a50702e6211b72
+ nixos/modules/programs/ydotool.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/nixos/modules/programs/ydotool.nix b/nixos/modules/programs/ydotool.nix
+index f639e9283de4..cb8b0e9db21f 100644
+--- a/nixos/modules/programs/ydotool.nix
++++ b/nixos/modules/programs/ydotool.nix
+@@ -59,7 +59,6 @@ in
+         ProtectKernelTunables = true;
+         ProtectProc = "invisible";
+         ProtectSystem = "strict";
+-        ProtectUser = true;
+         RestrictNamespaces = true;
+         RestrictRealtime = true;
+         RestrictSUIDSGID = true;

@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] virtualboxGuestAdditions: cleanup
-Date: Tue, 16 Jul 2024 12:28:35 +0000
-Message-ID: <327378.merged.1721132915@nixpkgs.nixlore.dev>
-In-Reply-To: <327378@nixpkgs.nixlore.dev>
-References: <327378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] i3pystatus: unstable-2020-06-12 -> 3.35-unstable-2024-06-13, fix tests, move to by-name
+Date: Tue, 16 Jul 2024 12:37:47 +0000
+Message-ID: <327430.rc1679315232@nixpkgs.nixlore.dev>
+In-Reply-To: <327430.rc1679179675@nixpkgs.nixlore.dev>
+References: <327430@nixpkgs.nixlore.dev> <327430.rc1679179675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327378
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327430#discussion_r1679315232
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as ba51c35583e5f48c55be7416e07cb30a5bd6e56d.
+> diff --git a/pkgs/by-name/i3/i3pystatus/package.nix b/pkgs/by-name/i3/i3pystatus/package.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +    "--set"
+> +    "LC_TIME"
+> +    "C"
+> +    "--suffix"
+> +    "LD_LIBRARY_PATH"
+> +    ":"
+> +    "${lib.makeLibraryPath [ libpulseaudio ]}"
+> +  ];
+
+This was done by the formatter

@@ -1,15 +1,15 @@
-From: "Smaug123" <Smaug123@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dotnet: fix fetchDeps null handling
-Date: Tue, 16 Jul 2024 17:51:30 +0000
-Message-ID: <327590.c2231488124@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jul 2024 17:52:33 +0000
+Message-ID: <327590.merged.1721152353@nixpkgs.nixlore.dev>
 In-Reply-To: <327590@nixpkgs.nixlore.dev>
 References: <327590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327590#issuecomment-2231488124
-X-GitHub-Login: Smaug123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327590
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh yeah, I'm pretty sure I didn't break that here.
+Merged into master as c82d9d313d5107c6ad3a92fc7d20343f45fa5ace.

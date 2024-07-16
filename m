@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lcrq: 0.1.2 -> 0.2.1
-Date: Tue, 16 Jul 2024 21:47:07 +0000
-Message-ID: <327042.merged.1721166427@nixpkgs.nixlore.dev>
-In-Reply-To: <327042@nixpkgs.nixlore.dev>
-References: <327042@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_vscode-langservers-extracted:_avoid_vscodium_ru?= =?utf-8?q?ntime_dependencies_by_=E2=80=A6?=
+Date: Tue, 16 Jul 2024 22:47:53 +0000
+Message-ID: <326571.c2231944084@nixpkgs.nixlore.dev>
+In-Reply-To: <326571@nixpkgs.nixlore.dev>
+References: <326571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327042
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326571#issuecomment-2231944084
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 272c628ffab186120f70b3da36af759051ac2e59.
+The path you're looking for is:
+
+```
+../VSCodium.app/Contents/Resources/app/extensions
+```

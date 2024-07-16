@@ -1,13 +1,13 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] i3pystatus: unstable-2020-06-12 -> 3.35-unstable-2024-06-13, fix tests, move to by-name
-Date: Tue, 16 Jul 2024 12:37:47 +0000
-Message-ID: <327430.rc1679315232@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jul 2024 12:39:20 +0000
+Message-ID: <327430.rc1679317250@nixpkgs.nixlore.dev>
 In-Reply-To: <327430.rc1679179675@nixpkgs.nixlore.dev>
 References: <327430@nixpkgs.nixlore.dev> <327430.rc1679179675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327430#discussion_r1679315232
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327430#discussion_r1679317250
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "${lib.makeLibraryPath [ libpulseaudio ]}"
 > +  ];
 
-This was done by the formatter
+I know, this is why I made the suggestion to make the formatter not do this.

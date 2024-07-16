@@ -1,27 +1,15 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lemminx: use minimal jre
-Date: Tue, 16 Jul 2024 14:36:35 +0000
-Message-ID: <327497.rc1679538127@nixpkgs.nixlore.dev>
-In-Reply-To: <327497.rc1678844143@nixpkgs.nixlore.dev>
-References: <327497@nixpkgs.nixlore.dev> <327497.rc1678844143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] nixos/duplicity: Add support for --include-filelist / --exclude-filelist
+Date: Tue, 16 Jul 2024 14:38:22 +0000
+Message-ID: <327386.merged.1721140702@nixpkgs.nixlore.dev>
+In-Reply-To: <327386@nixpkgs.nixlore.dev>
+References: <327386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327497#discussion_r1679538127
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327386
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/le/lemminx/package.nix b/pkgs/by-name/le/lemminx/package.nix
-> @@ -2,11 +2,22 @@
-> [...]
-> +let
-> +  jre = jre_minimal.override {
-> +    modules = [
-> +      "java.base"
-> +      "java.logging"
-> +      "java.xml"
-> +    ];
-> +    jdk = jre_headless;
-
-@SuperSandro2000 I see. Does the closure size also differ whether you use `jdk = jre_headless` or if you omit it completely? It is only a buildInput at the moment so it should not matter. If it does not matter then I would just omit it.
+Merged into release-24.05 as 18e1e8ec7c06065939fa6fe153f5744d981fca87.

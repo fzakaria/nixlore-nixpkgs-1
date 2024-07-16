@@ -1,26 +1,37 @@
-From: "dani0854" <dani0854@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slither-analyzer: 0.10.2 -> 0.10.3
-Date: Tue, 16 Jul 2024 19:01:02 +0000
-Message-ID: <327193.c2231630964@nixpkgs.nixlore.dev>
-In-Reply-To: <327193@nixpkgs.nixlore.dev>
-References: <327193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/goatcounter: init
+Date: Tue, 16 Jul 2024 19:01:19 +0000
+Message-ID: <327184.rc1679932512@nixpkgs.nixlore.dev>
+In-Reply-To: <327184.patch.aebb3d347467@nixpkgs.nixlore.dev>
+References: <327184@nixpkgs.nixlore.dev> <327184.patch.aebb3d347467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327193#issuecomment-2231630964
-X-GitHub-Login: dani0854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327184#discussion_r1679932512
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 327193` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/web-apps/goatcounter.nix b/nixos/modules/services/web-apps/goatcounter.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    systemd.services.goatcounter = {
+> +      description = "Easy web analytics. No tracking of personal data.";
+> +      wantedBy = [ "multi-user.target" ];
+> +      serviceConfig = {
+> +        ExecStart =
+> +          "${lib.getExe cfg.package} serve -listen ${cfg.address}:${toString cfg.port}" + lib.strings.optionalString cfg.proxy " -tls proxy";
 
-  1 package failed to build:
-
-- echidna
-
-  4 packages built:
-
-- python311Packages.slither-analyzer
-- python311Packages.slither-analyzer.dist
-- slither-analyzer (python312Packages.slither-analyzer)
-- slither-analyzer.dist (python312Packages.slither-analyzer.dist)
+```suggestion
+        ExecStart = lib.escapeShellArgs ([
+          (lib.getExe cfg.package)
+          "serve"
+          "-listen" 
+          "${cfg.address}:${toString cfg.port}"
+        ] ++ lib.strings.optionals cfg.proxy [
+          "-tls" 
+          "proxy"
+        ]);
+```

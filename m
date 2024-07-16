@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] themechanger: 0.11.1 -> 0.12.0
-Date: Tue, 16 Jul 2024 21:11:17 +0000
-Message-ID: <327666.r2181318384@nixpkgs.nixlore.dev>
-In-Reply-To: <327666@nixpkgs.nixlore.dev>
-References: <327666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove cge
+Date: Tue, 16 Jul 2024 21:16:58 +0000
+Message-ID: <327697.merged.1721164618@nixpkgs.nixlore.dev>
+In-Reply-To: <327697@nixpkgs.nixlore.dev>
+References: <327697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327666#pullrequestreview-2181318384
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327697
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into master as 2988cc63965775b8ea9d9459122189267f07cae6.

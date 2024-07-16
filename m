@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add linkwarden
-Date: Sun, 14 Jul 2024 19:57:52 +0000
-Message-ID: <297619.c2227466704@nixpkgs.nixlore.dev>
-In-Reply-To: <297619@nixpkgs.nixlore.dev>
-References: <297619@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_swift_5.8_=E2=86=92_5.10?=
+Date: Tue, 16 Jul 2024 11:56:23 +0000
+Message-ID: <297655.c2230706943@nixpkgs.nixlore.dev>
+In-Reply-To: <297655@nixpkgs.nixlore.dev>
+References: <297655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297619#issuecomment-2227466704
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297655#issuecomment-2230706943
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you still working on this?
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/how-to-debug-nix-cache-misses/49151/4

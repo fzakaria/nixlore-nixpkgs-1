@@ -1,27 +1,19 @@
-From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
+From: "Guekka" <Guekka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperlib: init at 3.1.6
-Date: Tue, 16 Jul 2024 06:42:36 +0000
-Message-ID: <323958.rc1678841481@nixpkgs.nixlore.dev>
-In-Reply-To: <323958.rc1678735277@nixpkgs.nixlore.dev>
-References: <323958@nixpkgs.nixlore.dev> <323958.rc1678735277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] vcpkg{,-tool}: miscellaneous fixups
+Date: Tue, 16 Jul 2024 07:07:55 +0000
+Message-ID: <323866.r2179392150@nixpkgs.nixlore.dev>
+In-Reply-To: <323866@nixpkgs.nixlore.dev>
+References: <323866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323958#discussion_r1678841481
-X-GitHub-Login: ByteSudoer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323866#pullrequestreview-2179392150
+X-GitHub-Login: Guekka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/paperlib-bin/package.nix b/pkgs/by-name/pa/paperlib-bin/package.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +      pname
-> +      version
-> +      src
-> +      meta
-> +      passthru
-> +      ;
-> +
-> +    sourceRoot = ".";
+Approved.
 
-Absolutely right. not required
+Looks good to me, thank you!
+
+Reviewed-by: Guekka <Guekka@users.noreply.github.com>

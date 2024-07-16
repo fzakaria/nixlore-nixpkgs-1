@@ -1,17 +1,15 @@
-From: "totoroot" <totoroot@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libfprint-2-tod1-broadcom: init at 5.12.018
-Date: Tue, 16 Jul 2024 09:27:25 +0000
-Message-ID: <326272.r2179705185@nixpkgs.nixlore.dev>
-In-Reply-To: <326272@nixpkgs.nixlore.dev>
-References: <326272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chirp: 0.4.0-unstable-2024-05-24 -> 0.4.0-unstable-2024-07-05, python311Packages.suds: init at 1.1.2
+Date: Tue, 16 Jul 2024 10:37:22 +0000
+Message-ID: <326171.merged.1721126242@nixpkgs.nixlore.dev>
+In-Reply-To: <326171@nixpkgs.nixlore.dev>
+References: <326171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326272#pullrequestreview-2179705185
-X-GitHub-Login: totoroot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326171
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: totoroot <totoroot@users.noreply.github.com>
+Merged into master as 9fff5d5f583d820083cbf423ae34c7c855d5e24c.

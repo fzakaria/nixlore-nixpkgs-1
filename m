@@ -1,13 +1,13 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "tsandrini" <tsandrini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mqtt-explorer: init at 0.4.0-beta.6
-Date: Tue, 16 Jul 2024 17:18:45 +0000
-Message-ID: <323143.rc1679785540@nixpkgs.nixlore.dev>
-In-Reply-To: <323143@nixpkgs.nixlore.dev>
-References: <323143@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jul 2024 19:52:32 +0000
+Message-ID: <323143.rc1679992646@nixpkgs.nixlore.dev>
+In-Reply-To: <323143.rc1679785540@nixpkgs.nixlore.dev>
+References: <323143@nixpkgs.nixlore.dev> <323143.rc1679785540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323143#discussion_r1679785540
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323143#discussion_r1679992646
+X-GitHub-Login: tsandrini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +stdenv.mkDerivation rec {
 > +  pname = "MQTT-Explorer";
 
-See https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming
-> The pname and the version attribute must not contain uppercase letters — e.g., "mplayer" instead of "MPlayer".
+Should I `s/MQTT-Explorer/mqtt-explorer/g`? The official full name of the app is `MQTT-Explorer` so I am not really entirely sure about this... or just the `pname`?

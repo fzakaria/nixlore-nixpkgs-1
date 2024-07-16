@@ -1,27 +1,23 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dotnet: use unpacked packages in store
-Date: Tue, 16 Jul 2024 19:52:19 +0000
-Message-ID: <327651.rc1679992456@nixpkgs.nixlore.dev>
-In-Reply-To: <327651.rc1679953565@nixpkgs.nixlore.dev>
-References: <327651@nixpkgs.nixlore.dev> <327651.rc1679953565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spglib: fix hash
+Date: Tue, 16 Jul 2024 19:53:15 +0000
+Message-ID: <327727.rc1679993554@nixpkgs.nixlore.dev>
+In-Reply-To: <327727.rc1679988758@nixpkgs.nixlore.dev>
+References: <327727@nixpkgs.nixlore.dev> <327727.rc1679988758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327651#discussion_r1679992456
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327727#discussion_r1679993554
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-check-hook.sh b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-check-hook.sh
-> @@ -42,24 +42,26 @@ dotnetCheckHook() {
-> [...]
-> -    local projectFile
-> +    local projectFile runtimeId
->      for projectFile in "${dotnetTestProjectFilesArray[@]-${dotnetProjectFilesArray[@]}}"; do
-> -        local runtimeIdFlagsArray=()
-> -        if [[ $projectFile == *.csproj ]]; then
-> -            runtimeIdFlagsArray=("--runtime" "$dotnetRuntimeId")
-> -        fi
-> +        for runtimeId in "${dotnetRuntimeIdsArray[@]}"; do
+> diff --git a/pkgs/development/libraries/spglib/default.nix b/pkgs/development/libraries/spglib/default.nix
+> @@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
+>      owner = "spglib";
+>      repo = "spglib";
+>      rev = "v${version}";
 
-I see, hadn't thought of that, my bad!
+It's generally better to explicitly mention that it is a tag, else  if there is a branch with the same name in upstream, it would fetch from that instead, creating unstable hashes and unreproducibility.
+
+For this problem particularly though, I am not sure how the hash have changed in a tag, perhaps it was force pushed and recreated?

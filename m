@@ -1,73 +1,20 @@
-From: "Matias Zwinger" <matias.zwinger@csc.fi>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hypre: init at 2.31.0
-Date: Tue, 16 Jul 2024 15:20:11 +0000
-Message-ID: <327679.patch.873bd46583a0@nixpkgs.nixlore.dev>
-In-Reply-To: <327679@nixpkgs.nixlore.dev>
-References: <327679@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] nn: init at 2.0.8-unstable-2024-04-08
+Date: Tue, 16 Jul 2024 15:20:22 +0000
+Message-ID: <327680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327679/commits/873bd46583a0cde8f1d0d38b7545bdd6a75c5427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327680
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4d4223abc26533cfe4a1f0d5eae056a519251727)
----
- pkgs/by-name/hy/hypre/package.nix | 47 +++++++++++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/hy/hypre/package.nix
+Bot-based backport to `release-24.05`, triggered by a label in #325507.
 
-diff --git a/pkgs/by-name/hy/hypre/package.nix b/pkgs/by-name/hy/hypre/package.nix
-new file mode 100644
-index 000000000000..1b5c918bee45
---- /dev/null
-+++ b/pkgs/by-name/hy/hypre/package.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  mpi,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  name = "hypre";
-+  version = "2.31.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "hypre-space";
-+    repo = "hypre";
-+    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-eFOyM3IzQUNm7cSnORA3NrKYotEBmLKC8mi+fcwPMQA=";
-+  };
-+
-+  sourceRoot = "${finalAttrs.src.name}/src";
-+
-+  buildInputs = [ mpi ];
-+
-+  configureFlags = [
-+    "--enable-mpi"
-+    "--enable-shared"
-+  ];
-+
-+  preBuild = ''
-+    makeFlagsArray+=(AR="ar -rcu")
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/{include,lib}
-+    cp -r hypre/include/* $out/include
-+    cp -r hypre/lib/* $out/lib
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Parallel solvers for sparse linear systems featuring multigrid methods.";
-+    homepage = "https://computing.llnl.gov/projects/hypre-scalable-linear-solvers-multigrid-methods";
-+    platforms = platforms.unix;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ mkez ];
-+  };
-+})
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327680
+base-commit: 18e1e8ec7c06065939fa6fe153f5744d981fca87

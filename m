@@ -1,40 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.python-homeassistant-analytics: 0.6.0 -> 0.7.0
-Date: Tue, 16 Jul 2024 02:24:43 +0000
-Message-ID: <327519.patch.8089b842079a@nixpkgs.nixlore.dev>
-In-Reply-To: <327519@nixpkgs.nixlore.dev>
-References: <327519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/by-name: `testVersion` -> `versionCheckHook` where applicable
+Date: Tue, 16 Jul 2024 02:27:58 +0000
+Message-ID: <327517.c2229881878@nixpkgs.nixlore.dev>
+In-Reply-To: <327517@nixpkgs.nixlore.dev>
+References: <327517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327519/commits/8089b842079a3d46285f76108ce1ffcf87157f5a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327517#issuecomment-2229881878
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-homeassistant-analytics/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Two issues I see:
+* This gets executed in the build environment rather than a separate test eevironment.
+* This basically breaks cross-compilation unless you also have binfmt set up, which in turn further restricts the platforms these packages can be built on (and you have to deal with emulation, which presumably you wanted to avoid in the first place if you were cross-compiling...)
 
-diff --git a/pkgs/development/python-modules/python-homeassistant-analytics/default.nix b/pkgs/development/python-modules/python-homeassistant-analytics/default.nix
-index 4af23c95cc61..b4626a8d02db 100644
---- a/pkgs/development/python-modules/python-homeassistant-analytics/default.nix
-+++ b/pkgs/development/python-modules/python-homeassistant-analytics/default.nix
-@@ -22,7 +22,7 @@
- 
- buildPythonPackage rec {
-   pname = "python-homeassistant-analytics";
--  version = "0.6.0";
-+  version = "0.7.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     owner = "joostlek";
-     repo = "python-homeassistant-analytics";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-uGi72UCIIvb5XZl7RkiAiR/TS+5VCpyvZfBsmlPzQEs=";
-+    hash = "sha256-HPimk401tRBwszWvkyUEAcuLeYeEu0JUld16PESXkbo=";
-   };
- 
-   postPatch = ''
+And to respond to the "pro" list:
+
+> * Simplify expressions
+
+Simplification shouldn't introduce incorrect designs
+
+> * Reduce (some) repition/workarounds
+
+Unclear
+
+> * Improve automated testing by making these checks a requirement to  build
+
+Probably the only benefit, except r-ryantm and ofborg already build the tests anyway.
+
+> * Maintain consistency between which of these version check
+>   implementations are used across pkgs/by-name
+
+We should consistently use `testVersion` imo
+
+> * Provide more real-world examples of this newly added hook
+
+Not really a "pro"
+
+> * Avoid https://github.com/NixOS/nixpkgs/issues/312345 in many places
+
+Those builders should be fixed instead

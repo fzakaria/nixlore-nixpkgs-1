@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "gracicot" <gracicot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkl: fix self-inclusive test src
-Date: Tue, 16 Jul 2024 16:43:41 +0000
-Message-ID: <323634.merged.1721148221@nixpkgs.nixlore.dev>
-In-Reply-To: <323634@nixpkgs.nixlore.dev>
-References: <323634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] vcpkg{,-tool}: miscellaneous fixups
+Date: Tue, 16 Jul 2024 17:53:43 +0000
+Message-ID: <323866.c2231491682@nixpkgs.nixlore.dev>
+In-Reply-To: <323866@nixpkgs.nixlore.dev>
+References: <323866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323634
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323866#issuecomment-2231491682
+X-GitHub-Login: gracicot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d24eef8b92ac862121eda0046b765464b57f35f6.
+Overlay triplets doesn't seem to work for me. I'm investigating

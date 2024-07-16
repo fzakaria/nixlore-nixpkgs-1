@@ -1,17 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] openmpi: 4.1.6 -> 5.0.3
-Date: Tue, 16 Jul 2024 09:58:29 +0000
-Message-ID: <327438.c2230498128@nixpkgs.nixlore.dev>
-In-Reply-To: <327438@nixpkgs.nixlore.dev>
-References: <327438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.govee-ble: 0.31.3 -> 0.33.1
+Date: Tue, 16 Jul 2024 10:12:15 +0000
+Message-ID: <327542.r2179823092@nixpkgs.nixlore.dev>
+In-Reply-To: <327542@nixpkgs.nixlore.dev>
+References: <327542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327438#issuecomment-2230498128
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327542#pullrequestreview-2179823092
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> On request: please put the reformatting in its own commit (i.e. put "and more" in a separate commit). That makes the changes easier to read.
+Approved.
 
-Working on it now.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

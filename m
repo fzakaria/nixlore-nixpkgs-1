@@ -1,10 +1,12 @@
-From: "cluther" <cluther@users.noreply.github.com>
+From: "Chet Luther" <chet.luther@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ulauncher: add pyasyncore for Python 3.12 compat
-Date: Tue, 16 Jul 2024 22:05:17 +0000
-Message-ID: <327753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ulauncher: add pyasyncore for Python 3.12 compat
+Date: Tue, 16 Jul 2024 22:05:18 +0000
+Message-ID: <327753.patch.a4d0901d06b9@nixpkgs.nixlore.dev>
+In-Reply-To: <327753@nixpkgs.nixlore.dev>
+References: <327753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327753/commits/a4d0901d06b978ca72643e9a5e420d4341f6c2dc
 X-GitHub-Login: cluther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -32,18 +34,19 @@ traceback when starting ulauncher.
 
 Adding pyasyncore to propagatedBuildInputs solves this and ulauncher
 functions normally with no errors logged.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`.
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/327753
-base-commit: 272c628ffab186120f70b3da36af759051ac2e59
+ pkgs/applications/misc/ulauncher/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/misc/ulauncher/default.nix b/pkgs/applications/misc/ulauncher/default.nix
+index 438277bc98cd..2687fe38d1fe 100644
+--- a/pkgs/applications/misc/ulauncher/default.nix
++++ b/pkgs/applications/misc/ulauncher/default.nix
+@@ -54,6 +54,7 @@ python3Packages.buildPythonApplication rec {
+     pygobject3
+     pyinotify
+     levenshtein
++    pyasyncore
+     pyxdg
+     pycairo
+     requests

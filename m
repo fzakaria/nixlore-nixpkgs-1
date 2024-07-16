@@ -1,29 +1,22 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] openmpi: 4.1.6 -> 5.0.3
-Date: Tue, 16 Jul 2024 09:03:17 +0000
-Message-ID: <327438.rc1679029160@nixpkgs.nixlore.dev>
-In-Reply-To: <327438.patch.da423c7975b4@nixpkgs.nixlore.dev>
-References: <327438@nixpkgs.nixlore.dev> <327438.patch.da423c7975b4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.localstack: fix build
+Date: Tue, 16 Jul 2024 09:14:48 +0000
+Message-ID: <327392.c2230411497@nixpkgs.nixlore.dev>
+In-Reply-To: <327392@nixpkgs.nixlore.dev>
+References: <327392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327438#discussion_r1679029160
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327392#issuecomment-2230411497
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
-> @@ -1,136 +1,247 @@
-> [...]
-> -    ++ lib.optionals cudaSupport [ "--with-cuda=${lib.getDev cudaPackages.cuda_cudart}" "--enable-dlopen" ]
-> -    ++ lib.optionals fabricSupport [ "--with-psm2=${lib.getDev libpsm2}" "--with-libfabric=${lib.getDev libfabric}" ]
-> -    ;
-> +    (lib.withFeatureAs cudaSupport "cuda" (lib.getDev cudaPackages.cuda_cudart))
-> +    (lib.enableFeature cudaSupport "dlopen")
-> +    (lib.withFeatureAs fabricSupport "psm2" (lib.getDev libpsm2))
-> +    (lib.withFeatureAs fabricSupport "ofi" (lib.getDev libfabric))
-> +    (lib.withFeatureAs fabricSupport "ofi-libdir" "${lib.getLib libfabric}/lib")
+Result of `nixpkgs-review pr 327392` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
- > configure: error: "yes" or "no" are not valid arguments for --with-ofi-libdir
+  4 packages built:
 
-on aarch64-linux this seems to yield "yes" or "no" !?
+- localstack (python312Packages.localstack)
+- localstack.dist (python312Packages.localstack.dist)
+- python311Packages.localstack
+- python311Packages.localstack.dist

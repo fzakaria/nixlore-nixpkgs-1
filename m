@@ -1,53 +1,33 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "errnoh" <errnoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metadata-cleaner: 2.5.5 -> 2.5.6
-Date: Wed, 17 Jul 2024 15:50:38 +0000
-Message-ID: <327953.patch.9cb9b9842f16@nixpkgs.nixlore.dev>
-In-Reply-To: <327953@nixpkgs.nixlore.dev>
-References: <327953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SCALE: init at 1.0.0.0
+Date: Wed, 17 Jul 2024 15:50:42 +0000
+Message-ID: <327950.c2233645975@nixpkgs.nixlore.dev>
+In-Reply-To: <327950@nixpkgs.nixlore.dev>
+References: <327950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327953/commits/9cb9b9842f166fb195177c787bf88e60908f67ca
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327950#issuecomment-2233645975
+X-GitHub-Login: errnoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/rmnvgr/metadata-cleaner/-/compare/v2.5.5...v2.5.6
+Some comments:
+- Binaries at least run, but I haven't tested functionality yet
+- Haven't thought how this would be used in actual use cases
+- Would this need to be flagged as unfree?
 
-Changelog: https://gitlab.com/rmnvgr/metadata-cleaner/-/blob/v2.5.6/CHANGELOG.md
----
- pkgs/applications/misc/metadata-cleaner/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Overall: help appreciated.
 
-diff --git a/pkgs/applications/misc/metadata-cleaner/default.nix b/pkgs/applications/misc/metadata-cleaner/default.nix
-index df172cdb1502..9c596eef9cd4 100644
---- a/pkgs/applications/misc/metadata-cleaner/default.nix
-+++ b/pkgs/applications/misc/metadata-cleaner/default.nix
-@@ -18,15 +18,15 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "metadata-cleaner";
--  version = "2.5.5";
-+  version = "2.5.6";
- 
-   format = "other";
- 
-   src = fetchFromGitLab {
-     owner = "rmnvgr";
--    repo = pname;
-+    repo = "metadata-cleaner";
-     rev = "v${version}";
--    hash = "sha256-0DaQvVG19X9mMYZeYBz0t/DEx4MACLMjTOGMkUv9OQg=";
-+    hash = "sha256-J+nwgLbAFoh1gq3J4cqQEShZJCSZesyCjT9DfkCWIHs=";
-   };
- 
-   nativeBuildInputs = [
-@@ -50,7 +50,7 @@ python3.pkgs.buildPythonApplication rec {
-     poppler_gi
-   ];
- 
--  propagatedBuildInputs = with python3.pkgs; [
-+  dependencies = with python3.pkgs; [
-     mat2
-     pygobject3
-   ];
+So far closest to testing this has been this:
+```
+[scale-docs/examples/src/basic]$ nvcc -I${rocm-llvm-runtimes}/include/c++/v1 -I${glibc}/include -L${gcclib}/lib basic.cu`
+/nix/store/7v7g86ml0ri171gfcrs1d442px5bi1p3-binutils-2.41/bin/ld: cannot find Scrt1.o: No such file or directory
+/nix/store/7v7g86ml0ri171gfcrs1d442px5bi1p3-binutils-2.41/bin/ld: cannot find crti.o: No such file or directory
+/nix/store/7v7g86ml0ri171gfcrs1d442px5bi1p3-binutils-2.41/bin/ld: cannot find crtbeginS.o: No such file or directory
+nvcc: error: linker command failed with exit code 1 (use -v to see invocation)
+```
+
+- `-L${gcclib}/lib` fixes `-lstdc++` requirement
+- `-I${glibc}/include` fixes `fatal error: 'features.h' file not found`
+- `-I${rocm-llvm-runtimes}/include/c++/v1` fixes `'cstddef' file not found`

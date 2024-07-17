@@ -1,38 +1,23 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-mail: Enable tests
-Date: Wed, 17 Jul 2024 10:28:11 +0000
-Message-ID: <326842.c2232972620@nixpkgs.nixlore.dev>
-In-Reply-To: <326842@nixpkgs.nixlore.dev>
-References: <326842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] cc-wrapper: add support for `shadowstack` hardening flag
+Date: Wed, 17 Jul 2024 11:07:38 +0000
+Message-ID: <326819.c2233043028@nixpkgs.nixlore.dev>
+In-Reply-To: <326819@nixpkgs.nixlore.dev>
+References: <326819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326842#issuecomment-2232972620
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326819#issuecomment-2233043028
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR causes a build failure on aarch64-linux and darwin. 
+All packages I mentioned in the last PR as well as the ones you suggested on Matrix (in total: ffmpeg, fish, lix, nginx, nsncd, openssh, polkit, postgresql_16, python3Packages.scipy, tmux) have been built now on the latest state. LLVM builds now, and the following failures have been observed:
+* `lix` still fails the tests because they segfault, disabling `shadowstack` hardening works around.
+* `postgresql_16` has a very non-informative test suite failure that is **not** worked around by disabling `shadowstack`:
+  ```
+  not ok 199   + xml                                      1339 ms
+  ```
+* The `python3Packages.pytest-timeout` and `python3Packages.pytest-xdist` tests have exhibited flakiness, but the root cause may be race conditions exposed by high system load instead of something shadow stack-related (as they did build successfully on a second try).
 
-On aarch64-linux theses tests are failing: 
-```
-    smtp::inbound::antispam::antispam
-    smtp::inbound::dmarc::dmarc
-    smtp::inbound::milter::milter_session
-    smtp::inbound::milter::mta_hook_session
-    smtp::inbound::sign::sign_and_seal
-    smtp::inbound::throttle::throttle_inbound
-    smtp::management::queue::manage_queue
-    smtp::outbound::dane::dane_verify
-    smtp::outbound::extensions::extensions
-    smtp::outbound::fallback_relay::fallback_relay
-    smtp::outbound::ip_lookup::ip_lookup_strategy
-    smtp::outbound::lmtp::lmtp_delivery
-    smtp::outbound::mta_sts::mta_sts_verify
-    smtp::outbound::throttle::throttle_outbound
-    smtp::outbound::tls::starttls_optional
-    smtp::queue::concurrent::concurrent_queue
-    smtp::queue::dsn::generate_dsn
-    smtp::reporting::analyze::report_analyze
-```
-Hydra build log: https://hydra.nixos.org/build/266356242/nixlog/1
+No other build failures have been observed, in particular `python3Packages.execnet` succeeds now without further changes.

@@ -1,24 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] odoo fixes
-Date: Wed, 17 Jul 2024 11:41:22 +0000
-Message-ID: <327729.rc1680904635@nixpkgs.nixlore.dev>
-In-Reply-To: <327729.rc1680615902@nixpkgs.nixlore.dev>
-References: <327729@nixpkgs.nixlore.dev> <327729.rc1680615902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse: 24.3.2.23-lts -> 24.3.5.46-lts
+Date: Wed, 17 Jul 2024 11:43:02 +0000
+Message-ID: <327714.merged.1721216582@nixpkgs.nixlore.dev>
+In-Reply-To: <327714@nixpkgs.nixlore.dev>
+References: <327714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327729#discussion_r1680904635
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327714
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/finance/odoo.nix b/nixos/modules/services/finance/odoo.nix
-> @@ -113,7 +115,9 @@ in
->            "HOME=%S/odoo"
->            "ODOO_RC=${cfgFile}"
->          ];
-> -      };
-> +      } // (lib.optionalAttrs cfg.autoInit {
-> +        ExecStartPre = "${cfg.package}/bin/odoo --init=INIT --database=odoo --db_user=odoo --stop-after-init";
-
-:+1: It seems to work, but better safe than sorry.
+Merged into master as f4dd708ff444f6d7865dbd96697f3b18d3922fc7.

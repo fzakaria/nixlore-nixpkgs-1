@@ -1,28 +1,35 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Prevent some rebuilds for future Nix reformats
-Date: Wed, 17 Jul 2024 08:57:46 +0000
-Message-ID: <326430.rc1680692108@nixpkgs.nixlore.dev>
-In-Reply-To: <326430.rc1679889039@nixpkgs.nixlore.dev>
-References: <326430@nixpkgs.nixlore.dev> <326430.rc1679889039@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jul 2024 09:13:03 +0000
+Message-ID: <326430.c2232825749@nixpkgs.nixlore.dev>
+In-Reply-To: <326430@nixpkgs.nixlore.dev>
+References: <326430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326430#discussion_r1680692108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326430#issuecomment-2232825749
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/tests/modules/declaration-positions.nix b/lib/tests/modules/declaration-positions.nix
-> @@ -27,23 +25,25 @@ assert builtins.unsafeGetAttrPos "a" (discardPositions { a = true; }) == null;
->      }
->    ];
->  
-> -  options.nested.nestedLine30 = lib.mkOption {
-> -    type = lib.types.int;
-> -  };
-> +  options.nested.nestedLine30 = lib.mkOption { type = lib.types.int; };
+> Even if the formatting isn't perfect, having a standard enforced formatting is better
 
-I figured it might not be as bad.
+As you've read, I agreed with this part.
+However, considering that this aspect of the formatter is still subject to change, it seems that you have the priority inversed:
 
-Sometimes I start out with only a `description` or only a `type` if it's more "technical" like testing or trying something out.
-I do anticipate the other attrs, which is why this stood out to me.
+> than the current churn.
+
+Unnecessary formatter-induced churn is not ok. If the formatter doesn't behave correctly, or some aspects of it are still in development, don't both users with it.
+I'm glad we've found this issue early, so that we can resolve it before bothering others with bad layouts and unnecessary churn.
+
+> I don't think we need to block on this.
+
+So I think we should block on this, fix the formatter, and do another pass.
+
+
+
+> Considering that these cases you highlighted are somewhat rare
+
+I assume you haven't run nixfmt on the whole repo.
+There's two of them in this small PR, and I would expect more `runCommand` calls to be affected, because often it's just a single  `nativeBuildInputs` for simple tests.
+But you're right, we should be doing more testing ;)

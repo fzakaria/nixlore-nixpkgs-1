@@ -1,72 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.uvcclient: 0.11.0 -> 0.11.1
-Date: Wed, 17 Jul 2024 22:26:15 +0000
-Message-ID: <328041.patch.c47294a99e6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.uiprotect: 5.2.2 -> 5.3.0
+Date: Wed, 17 Jul 2024 22:26:16 +0000
+Message-ID: <328041.patch.0e029f1d19e8@nixpkgs.nixlore.dev>
 In-Reply-To: <328041@nixpkgs.nixlore.dev>
 References: <328041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328041/commits/c47294a99e6cc5b2f4919e43783e1fc4798f60bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328041/commits/0e029f1d19e88e8feb291acd6433c60e81f4c81f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kk7ds/uvcclient/compare/0.11.0...0.11.1
+https://github.com/uilibs/uiprotect/blob/refs/tags/v5.3.0/CHANGELOG.md
 ---
- .../python-modules/uvcclient/default.nix      | 21 +++++++------------
- 1 file changed, 8 insertions(+), 13 deletions(-)
+ pkgs/development/python-modules/uiprotect/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uvcclient/default.nix b/pkgs/development/python-modules/uvcclient/default.nix
-index c884e3a02926..42f89f8d02fa 100644
---- a/pkgs/development/python-modules/uvcclient/default.nix
-+++ b/pkgs/development/python-modules/uvcclient/default.nix
-@@ -2,21 +2,21 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  pythonOlder,
--  nose,
-+  setuptools,
-   mock,
-+  pytestCheckHook
- }:
+diff --git a/pkgs/development/python-modules/uiprotect/default.nix b/pkgs/development/python-modules/uiprotect/default.nix
+index ccbd1a82f1c6..826f5fd4fcb8 100644
+--- a/pkgs/development/python-modules/uiprotect/default.nix
++++ b/pkgs/development/python-modules/uiprotect/default.nix
+@@ -37,7 +37,7 @@
  
  buildPythonPackage rec {
-   pname = "uvcclient";
--  version = "0.11.0";
--  format = "setuptools";
-+  version = "0.11.1";
-+  pyproject = true;
+   pname = "uiprotect";
+-  version = "5.2.2";
++  version = "5.3.0";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "kk7ds";
-     repo = pname;
--    rev = "58e7a53815482b7778481f81cde95f53a60bb6f6";
--    sha256 = "0k8aswrk1n08w6pi6dg0zdzsmk23cafihkrss9ywg3i85w7q43x2";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-0OUdBygL2AAtccL5hdyL+0PIRK4o+lNN3droWDysDeI=";
+   disabled = pythonOlder "3.10";
+@@ -46,7 +46,7 @@ buildPythonPackage rec {
+     owner = "uilibs";
+     repo = "uiprotect";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-XWsb/sEXJynb8NEdSm9LMPKTZbacwYHHTUaol1nR3kM=";
++    hash = "sha256-3+et24rvB9wh1cvUOXtgeDkh+SI0+dOrEnFBH5g735o=";
    };
  
    postPatch = ''
-@@ -24,18 +24,13 @@ buildPythonPackage rec {
-       --replace-fail "assertEquals" "assertEqual"
-   '';
- 
--  # tests rely on nose
--  doCheck = pythonOlder "3.12";
-+  build-system = [ setuptools ];
- 
-   nativeCheckInputs = [
--    nose
-     mock
-+    pytestCheckHook
-   ];
- 
--  checkPhase = ''
--    nosetests
--  '';
--
-   meta = with lib; {
-     description = "Client for Ubiquiti's Unifi Camera NVR";
-     mainProgram = "uvc";

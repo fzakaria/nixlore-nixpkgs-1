@@ -1,27 +1,15 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] flaresolverr: init at 3.3.21 + nixos/flaresolverr: initial commit
-Date: Wed, 17 Jul 2024 09:51:34 +0000
-Message-ID: <324894.rc1680768857@nixpkgs.nixlore.dev>
-In-Reply-To: <324894.rc1680668305@nixpkgs.nixlore.dev>
-References: <324894@nixpkgs.nixlore.dev> <324894.rc1680668305@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jul 2024 12:10:55 +0000
+Message-ID: <324894.c2233170533@nixpkgs.nixlore.dev>
+In-Reply-To: <324894@nixpkgs.nixlore.dev>
+References: <324894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324894#discussion_r1680768857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324894#issuecomment-2233170533
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/un/undetected-chromedriver/package.nix b/pkgs/by-name/un/undetected-chromedriver/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  pname = "undetected-chromedriver";
-> +
-> +  nativeBuildInputs = old.nativeBuildInputs ++ [
-> +    (python3.withPackages (ps: [ ps.undetected-chromedriver ]))
-> +  ];
-> +
-> +  postPatch = ''
-> +    export HOME=$(mktemp -d)
-
-(also that requires https://github.com/NixOS/nixpkgs/commit/174cc2e35c951b4f31449ca9adb4b91561611891)
+I now have a branch with all of those changes and chromedriver building from source, which lets flaresolverr run and (somewhat) work on aarch64-linux: https://github.com/K900/nixpkgs/tree/flaresolverr

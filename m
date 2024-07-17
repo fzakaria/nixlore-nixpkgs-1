@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mroi" <mroi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] friction-graphics: init at 1.0.0-rc.3
-Date: Wed, 17 Jul 2024 13:57:50 +0000
-Message-ID: <322957.c2233395372@nixpkgs.nixlore.dev>
-In-Reply-To: <322957@nixpkgs.nixlore.dev>
-References: <322957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcode-wrapper: allow xcodebuild to fail in version check
+Date: Wed, 17 Jul 2024 15:21:44 +0000
+Message-ID: <322641.c2233584796@nixpkgs.nixlore.dev>
+In-Reply-To: <322641@nixpkgs.nixlore.dev>
+References: <322641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322957#issuecomment-2233395372
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322641#issuecomment-2233584796
+X-GitHub-Login: mroi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4271
+Just to clarify: In my view, this is not a deficiency of the Xcode beta. It is my understanding now that the construction of a prematurely terminating pipe together with `pipefail` can always be racy and can always trigger such failures.

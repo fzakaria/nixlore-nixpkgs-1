@@ -1,25 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.tensorflow-bin: 2.16.1 -> 2.17.0
-Date: Wed, 17 Jul 2024 07:32:06 +0000
-Message-ID: <327844.c2232626113@nixpkgs.nixlore.dev>
-In-Reply-To: <327844@nixpkgs.nixlore.dev>
-References: <327844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evil-helix: 20240618 -> 20240716
+Date: Wed, 17 Jul 2024 07:33:13 +0000
+Message-ID: <327766.r2182130164@nixpkgs.nixlore.dev>
+In-Reply-To: <327766@nixpkgs.nixlore.dev>
+References: <327766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327844#issuecomment-2232626113
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327766#pullrequestreview-2182130164
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 327844` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages marked as broken and skipped:
-
-- python312Packages.tensorflow-bin
-- python312Packages.tensorflow-bin.dist
-
-  2 packages built:
-
-- python311Packages.tensorflow-bin
-- python311Packages.tensorflow-bin.dist
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

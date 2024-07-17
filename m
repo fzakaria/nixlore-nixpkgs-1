@@ -1,13 +1,13 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] brainflow: init at 5.12.1
-Date: Wed, 17 Jul 2024 04:16:47 +0000
-Message-ID: <324462.rc1680381801@nixpkgs.nixlore.dev>
-In-Reply-To: <324462.patch.98978743f31e@nixpkgs.nixlore.dev>
-References: <324462@nixpkgs.nixlore.dev> <324462.patch.98978743f31e@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jul 2024 13:10:33 +0000
+Message-ID: <324462.rc1681025474@nixpkgs.nixlore.dev>
+In-Reply-To: <324462.rc1680381801@nixpkgs.nixlore.dev>
+References: <324462@nixpkgs.nixlore.dev> <324462.rc1680381801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324462#discussion_r1680381801
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324462#discussion_r1681025474
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ++ lib.optional (buildBluetooth || buildBluetoothLowEnergy) bluez
 > +    ++ lib.optional useLibFTDI libftdi1;
 
-```suggestion
-    ++ lib.optionals (buildBluetooth || buildBluetoothLowEnergy) [ bluez ]
-    ++ lib.optionals useLibFTDI [ libftdi1 ];
-```
-
-Let's not use `optional` here.
+I don't see a compelling reason to make this change. Would you mind explaining why?

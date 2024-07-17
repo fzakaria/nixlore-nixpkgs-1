@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] azure-cli-extensions.bastion: 1.0.1 -> 1.0.2
-Date: Wed, 17 Jul 2024 16:15:14 +0000
-Message-ID: <327959.patch.aec6996d82c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] azure-cli-extensions.monitor-control-service: 1.1.0 -> 1.2.0
+Date: Wed, 17 Jul 2024 16:15:15 +0000
+Message-ID: <327959.patch.638c5aa86cca@nixpkgs.nixlore.dev>
 In-Reply-To: <327959@nixpkgs.nixlore.dev>
 References: <327959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327959/commits/aec6996d82c1dc1123e1f3f58a611bbc92df9293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327959/commits/638c5aa86cca9d81b30c6a59c6e9e9cc29f53498
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,18 +18,18 @@ Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.nix b/pkgs/by-name/az/azure-cli/extensions-generated.nix
-index f80c2c906d2b..a197ddacd23e 100644
+index a197ddacd23e..59ae9ea88796 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.nix
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.nix
-@@ -171,9 +171,9 @@
+@@ -682,9 +682,9 @@
    };
-   bastion = mkAzExtension rec {
-     pname = "bastion";
--    version = "1.0.1";
-+    version = "1.0.2";
-     url = "https://azcliprod.blob.core.windows.net/cli-extensions/bastion-${version}-py3-none-any.whl";
--    sha256 = "dbeef63e7b5c45028b7362709f9b41b250fe8d611b21baa00b8839d86848dc3e";
-+    sha256 = "1637b37374e8956d555ee89e005ceb952aed4e754b93a8ec887a4f90ce4e36f8";
-     description = "Microsoft Azure Command-Line Tools Bastion Extension";
+   monitor-control-service = mkAzExtension rec {
+     pname = "monitor-control-service";
+-    version = "1.1.0";
++    version = "1.2.0";
+     url = "https://azcliprod.blob.core.windows.net/cli-extensions/monitor_control_service-${version}-py3-none-any.whl";
+-    sha256 = "d155c671cd3ba0799c7ecba590804c557e832f3714f7ce247fc1e34fa61f2225";
++    sha256 = "3151a341845d053a4be45d9b7c04e1e15b88503ab6b110163a12b9aee6fd3cd9";
+     description = "Microsoft Azure Command-Line Tools MonitorClient Extension";
    };
-   billing-benefits = mkAzExtension rec {
+   network-analytics = mkAzExtension rec {

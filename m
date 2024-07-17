@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.rust-lang.rust-analyzer: 0.3.1850 -> 0.3.2029
-Date: Wed, 17 Jul 2024 15:55:48 +0000
-Message-ID: <326268.merged.1721231748@nixpkgs.nixlore.dev>
-In-Reply-To: <326268@nixpkgs.nixlore.dev>
-References: <326268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson: 1.4.1 -> 1.5.0
+Date: Wed, 17 Jul 2024 16:02:08 +0000
+Message-ID: <326187.c2233669761@nixpkgs.nixlore.dev>
+In-Reply-To: <326187@nixpkgs.nixlore.dev>
+References: <326187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326268
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326187#issuecomment-2233669761
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e366d1e56802c18828cb2cc2fba2668c61588b5a.
+meson builds just fine (2h38m49s) on aarch64-darwin, still building zathura

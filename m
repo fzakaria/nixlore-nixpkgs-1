@@ -1,47 +1,93 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nodejs_22: 22.4.1 -> 22.5.1
-Date: Wed, 17 Jul 2024 16:31:04 +0000
-Message-ID: <327967@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nodejs: use upstream patch instead of custom one
+Date: Wed, 17 Jul 2024 16:31:05 +0000
+Message-ID: <327967.patch.f75d50324faf@nixpkgs.nixlore.dev>
+In-Reply-To: <327967@nixpkgs.nixlore.dev>
+References: <327967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327967/commits/f75d50324faf773abf9c66c04fa1ff1fe2bf0919
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../web/nodejs/use-correct-env-in-tests.patch            | 7 -------
+ pkgs/development/web/nodejs/v18.nix                      | 9 +++++++++
+ pkgs/development/web/nodejs/v20.nix                      | 8 ++++++++
+ pkgs/development/web/nodejs/v22.nix                      | 8 ++++++++
+ 4 files changed, 25 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327967
-base-commit: 3c247e4d29902229477fe9aaa7393f98ad25b6ab
+diff --git a/pkgs/development/web/nodejs/use-correct-env-in-tests.patch b/pkgs/development/web/nodejs/use-correct-env-in-tests.patch
+index d2fda8d2cead..070d0e1ddfc3 100644
+--- a/pkgs/development/web/nodejs/use-correct-env-in-tests.patch
++++ b/pkgs/development/web/nodejs/use-correct-env-in-tests.patch
+@@ -1,12 +1,5 @@
+ `/usr/bin/env` is not available.
+ 
+---- old/test/common/assertSnapshot.js
+-+++ new/test/common/assertSnapshot.js
+-@@ -81,2 +81,2 @@ async function spawnAndAssert(filename, transform = (x) => x, { tty = false, ...
+--  const executable = tty ? 'tools/pseudo-tty.py' : process.execPath;
+--  const args = tty ? [process.execPath, ...flags, filename] : [...flags, filename];
+-+  const executable = tty ? 'python3' : process.execPath;
+-+  const args = tty ? ['tools/pseudo-tty.py', process.execPath, ...flags, filename] : [...flags, filename];
+ --- old/test/parallel/test-child-process-default-options.js
+ +++ new/test/parallel/test-child-process-default-options.js
+ @@ -35 +35 @@ if (isWindows) {
+diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
+index 1101fbdf725d..ab2edcf5e8c9 100644
+--- a/pkgs/development/web/nodejs/v18.nix
++++ b/pkgs/development/web/nodejs/v18.nix
+@@ -37,5 +37,14 @@ buildNodejs {
+       url = "https://github.com/nodejs/node/commit/534c122de166cb6464b489f3e6a9a544ceb1c913.patch";
+       hash = "sha256-4q4LFsq4yU1xRwNsM1sJoNVphJCnxaVe2IyL6AeHJ/I=";
+     })
++    (fetchpatch2 {
++      url = "https://github.com/nodejs/node/commit/87598d4b63ef2c827a2bebdfa0f1540c35718519.patch";
++      hash = "sha256-JJi8z9aaWnu/y3nZGOSUfeNzNSCYzD9dzoHXaGkeaEA=";
++      includes = ["test/common/assertSnapshot.js"];
++    })
++    (fetchpatch2 {
++      url = "https://github.com/nodejs/node/commit/d0a6b605fba6cd69a82e6f12ff0363eef8fe1ee9.patch";
++      hash = "sha256-TfYal/PikRZHL6zpAlC3SmkYXCe+/8Gs83dLX/X/P/k=";
++    })
+   ] ++ gypPatches;
+ }
+diff --git a/pkgs/development/web/nodejs/v20.nix b/pkgs/development/web/nodejs/v20.nix
+index bf0e2f7feffb..1688eca1d2da 100644
+--- a/pkgs/development/web/nodejs/v20.nix
++++ b/pkgs/development/web/nodejs/v20.nix
+@@ -27,5 +27,13 @@ buildNodejs {
+       url = "https://github.com/nodejs/node/commit/14863e80584e579fd48c55f6373878c821c7ff7e.patch";
+       hash = "sha256-I7Wjc7DE059a/ZyXAvAqEGvDudPjxQqtkBafckHCFzo=";
+     })
++    (fetchpatch2 {
++      url = "https://github.com/nodejs/node/commit/87598d4b63ef2c827a2bebdfa0f1540c35718519.patch";
++      hash = "sha256-efRJ2nN9QXaT91SQTB+ESkHvXtBq30Cb9BEDEZU9M/8=";
++    })
++    (fetchpatch2 {
++      url = "https://github.com/nodejs/node/commit/d0a6b605fba6cd69a82e6f12ff0363eef8fe1ee9.patch";
++      hash = "sha256-TfYal/PikRZHL6zpAlC3SmkYXCe+/8Gs83dLX/X/P/k=";
++    })
+   ] ++ gypPatches;
+ }
+diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
+index 44737d2ba8ec..6d34a1907263 100644
+--- a/pkgs/development/web/nodejs/v22.nix
++++ b/pkgs/development/web/nodejs/v22.nix
+@@ -20,5 +20,13 @@ buildNodejs {
+     ./node-npm-build-npm-package-logic.patch
+     ./use-correct-env-in-tests.patch
+     ./bin-sh-node-run-v22.patch
++    (fetchpatch2 {
++      url = "https://github.com/nodejs/node/commit/87598d4b63ef2c827a2bebdfa0f1540c35718519.patch";
++      hash = "sha256-efRJ2nN9QXaT91SQTB+ESkHvXtBq30Cb9BEDEZU9M/8=";
++    })
++    (fetchpatch2 {
++      url = "https://github.com/nodejs/node/commit/d0a6b605fba6cd69a82e6f12ff0363eef8fe1ee9.patch";
++      hash = "sha256-TfYal/PikRZHL6zpAlC3SmkYXCe+/8Gs83dLX/X/P/k=";
++    })
+   ] ++ gypPatches;
+ }

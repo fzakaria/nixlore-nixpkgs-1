@@ -1,27 +1,17 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] r2r,pythonPackages311.{flupy,vecs}: init at 0.2.51
-Date: Wed, 17 Jul 2024 12:10:58 +0000
-Message-ID: <326237.rc1680943202@nixpkgs.nixlore.dev>
-In-Reply-To: <326237.rc1676070833@nixpkgs.nixlore.dev>
-References: <326237@nixpkgs.nixlore.dev> <326237.rc1676070833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg_4: fix build issue introduced by texinfo 7.1 update
+Date: Wed, 17 Jul 2024 12:14:58 +0000
+Message-ID: <326249.r2182750670@nixpkgs.nixlore.dev>
+In-Reply-To: <326249@nixpkgs.nixlore.dev>
+References: <326249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326237#discussion_r1680943202
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326249#pullrequestreview-2182750670
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/flupy/default.nix b/pkgs/development/python-modules/flupy/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    inherit pname version;
-> +    sha256 = "sha256-Ekh6AI6XRM010PbqPPoG9LKyfLE4v1fQeI9cJuV6/mk=";
-> +  };
-> +
-> +  build-system = [ setuptools ];
-> +
-> +  buildInputs = [ typing-extensions ];
-> +
+Approved.
 
-There's something weird about this package, can't get the tests to start. I'll leave it at import check only.
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>

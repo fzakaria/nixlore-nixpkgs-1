@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] any-nix-shell: 1.2.1 -> 2.0.0
-Date: Wed, 17 Jul 2024 10:11:28 +0000
-Message-ID: <327866.rc1680795946@nixpkgs.nixlore.dev>
-In-Reply-To: <327866.patch.54ca7f915496@nixpkgs.nixlore.dev>
-References: <327866@nixpkgs.nixlore.dev> <327866.patch.54ca7f915496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [24.05] botan2: 2.19.4 -> 2.19.5; botan3: 3.4.0 -> 3.5.0
+Date: Wed, 17 Jul 2024 10:15:44 +0000
+Message-ID: <327865.merged.1721211344@nixpkgs.nixlore.dev>
+In-Reply-To: <327865@nixpkgs.nixlore.dev>
+References: <327865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327866#discussion_r1680795946
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327865
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/any-nix-shell/package.nix b/pkgs/by-name/an/any-nix-shell/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +    }
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "fish, xonsh and zsh support for nix-shell";
-> +    license = licenses.mit;
-> +    homepage = "https://github.com/haslersn/any-nix-shell";
-> +    maintainers = with maintainers; [ haslersn ];
-
-Is theey active??
+Merged into release-24.05 as e343afb693c603222a92f8e94ffc77395809573e.

@@ -1,40 +1,62 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fontforge: disable for python 3.9 and older
-Date: Wed, 17 Jul 2024 11:37:17 +0000
-Message-ID: <327893.patch.c43fbe04740d@nixpkgs.nixlore.dev>
-In-Reply-To: <327893@nixpkgs.nixlore.dev>
-References: <327893@nixpkgs.nixlore.dev>
+Subject: Static libcurl cannot be linked by itself
+Date: Wed, 17 Jul 2024 11:39:58 +0000
+Message-ID: <327894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327893/commits/c43fbe04740d55cea37470498c6042aa94f340d8
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327894
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addresses https://github.com/NixOS/nixpkgs/issues/327819
----
- pkgs/top-level/python-packages.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eab52aa3d6b1..a6c1fbace970 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4538,10 +4538,12 @@ self: super: with self; {
- 
-   fontfeatures = callPackage ../development/python-modules/fontfeatures { };
- 
--  fontforge = toPythonModule (pkgs.fontforge.override {
--    withPython = true;
--    inherit python;
--  });
-+  fontforge = disabledIf
-+    (pythonOlder "3.10")
-+    (toPythonModule (pkgs.fontforge.override {
-+      withPython = true;
-+      inherit python;
-+    }));
- 
-   fontmath = callPackage ../development/python-modules/fontmath { };
- 
+Trying to link against `libcurl` from `pkgsStatic.curl` with only `-lcurl` will fail with lots of linking error, because the link-time dependencies are not correctly propagated.
+
+### Steps To Reproduce
+```nix
+{ pkgs ? import <nixpkgs> {} }:
+with pkgs;
+runCommandCC "test" { buildInputs = [ pkgsStatic.curl ]; } ''
+  cat <<EOF >test.c
+  char curl_global_init ();
+  int main(void) {
+      return curl_global_init ();
+  }
+  EOF
+  gcc test.c -lcurl # -lnghttp2 -lssl -lcrypto -lssh2 -lz -lzstd -lpsl -lidn2 -lunistring
+  cp a.out $out
+''
+```
+### Expected behavior
+
+`gcc test.c -lcurl` should just work without having to specify all the transitive dependencies.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.9.8-200.fc40.x86_64, Fedora Linux, 40 (Workstation Edition), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.21.0`
+ - nixpkgs: `/etc/nixpkgs`
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/327894

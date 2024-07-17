@@ -1,34 +1,49 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lemminx: clean up jdk and jre confusion
-Date: Wed, 17 Jul 2024 14:18:05 +0000
-Message-ID: <327915.c2233443400@nixpkgs.nixlore.dev>
-In-Reply-To: <327915@nixpkgs.nixlore.dev>
-References: <327915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Move some removal notice to aliases
+Date: Wed, 17 Jul 2024 14:18:59 +0000
+Message-ID: <327929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327915#issuecomment-2233443400
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327929
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As already explained here https://github.com/NixOS/nixpkgs/pull/327497#discussion_r1680920537 previously, this is required to get the full affect and the effects are quite big:
+## Description of changes
 
-without headless:
+to avoid the broken windows effect
 
-```
- ➜ nix path-info -Sh ./result
-/nix/store/29x2krdp8mp4naibigv3xg2vniainmsl-lemminx-0.27.0       453.2 MiB
-```
-with headless:
-```
- ➜ nix path-info -Sh ./result
-/nix/store/jk5l41918vdhjklqc6nwmlg5xdf68rph-lemminx-0.27.0       113.6 MiB
-```
+## Things done
 
-Please read up in the docs https://github.com/NixOS/nixpkgs/blob/60de3306b0170a11da90e23207baa2eda27b7fc3/doc/languages-frameworks/java.section.md#:~:text=modules%20parameter%20on-,jre_minimal,-to%20build%20a
- 
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-See my other comment here https://github.com/NixOS/nixpkgs/pull/327497#discussion_r1681149172
+---
 
-The current change is correct and your suggestion here would undo half of the effect previously done.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327929
+base-commit: 60de3306b0170a11da90e23207baa2eda27b7fc3

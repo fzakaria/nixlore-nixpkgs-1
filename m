@@ -1,48 +1,65 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs.pkgs.agda-input: remove
-Date: Wed, 17 Jul 2024 20:29:35 +0000
-Message-ID: <328016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacsPackages.agda-input: remove
+Date: Wed, 17 Jul 2024 20:29:36 +0000
+Message-ID: <328016.patch.08ccbb452819@nixpkgs.nixlore.dev>
+In-Reply-To: <328016@nixpkgs.nixlore.dev>
+References: <328016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328016/commits/08ccbb452819a5382bc77d8cce672ec6915ec50a
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-related: https://github.com/NixOS/nixpkgs/issues/278925
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../emacs/elisp-packages/manual-packages.nix   |  3 +--
+ .../manual-packages/agda-input/default.nix     | 18 ------------------
+ 2 files changed, 1 insertion(+), 20 deletions(-)
+ delete mode 100644 pkgs/applications/editors/emacs/elisp-packages/manual-packages/agda-input/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328016
-base-commit: 03c7f5b7a568a90a952ceeecd4c697000c3eee05
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+index bd489d7820d8..d5758e178319 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+@@ -11,8 +11,6 @@ in
+ 
+   acm-terminal = callPackage ./manual-packages/acm-terminal { };
+ 
+-  agda-input = callPackage ./manual-packages/agda-input { };
+-
+   agda2-mode = callPackage ./manual-packages/agda2-mode { };
+ 
+   beancount = callPackage ./manual-packages/beancount { };
+@@ -122,6 +120,7 @@ in
+ }
+ ### Aliases
+ // lib.optionalAttrs pkgs.config.allowAliases {
++  agda-input = throw "emacsPackages.agda-input is contained in emacsPackages.agda2-mode, please use that instead."; # Added 2024-07-17
+   ess-R-object-popup = throw "emacsPackages.ess-R-object-popup was deleted, since the upstream repo looks abandoned."; # Added 2024-07-15
+   ghc-mod = throw "emacsPackages.ghc-mod was deleted because it is deprecated, use haskell-language-server instead."; # Added 2024-07-17
+   haskell-unicode-input-method = throw "emacsPackages.haskell-unicode-input-method is contained in emacsPackages.haskell-mode, please use that instead."; # Added 2024-07-17
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/agda-input/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/agda-input/default.nix
+deleted file mode 100644
+index a3c820fac6e7..000000000000
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/agda-input/default.nix
++++ /dev/null
+@@ -1,18 +0,0 @@
+-{ trivialBuild
+-, haskellPackages
+-}:
+-
+-trivialBuild {
+-  pname = "agda-input";
+-
+-  inherit (haskellPackages.Agda) src version;
+-
+-  postUnpack = ''
+-    mv $sourceRoot/src/data/emacs-mode/agda-input.el $sourceRoot
+-  '';
+-
+-  meta = {
+-    inherit (haskellPackages.Agda.meta) homepage license;
+-    description = "Standalone package providing the agda-input method without building Agda";
+-  };
+-}

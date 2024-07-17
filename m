@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] python312Packages.nose: fix build
-Date: Wed, 17 Jul 2024 16:23:21 +0000
-Message-ID: <325968.c2233710862@nixpkgs.nixlore.dev>
-In-Reply-To: <325968@nixpkgs.nixlore.dev>
-References: <325968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maelstrom-clj: init at 0.2.3
+Date: Wed, 17 Jul 2024 17:19:42 +0000
+Message-ID: <325642.merged.1721236782@nixpkgs.nixlore.dev>
+In-Reply-To: <325642@nixpkgs.nixlore.dev>
+References: <325642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325968#issuecomment-2233710862
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325642
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change has to pass through staging first. Check back in two weeks.
-
-https://github.com/NixOS/rfcs/blob/master/rfcs/0026-staging-workflow.md
+Merged into master as 35a24e21b5d0fc7aa528f061ffdc68b16d45d596.

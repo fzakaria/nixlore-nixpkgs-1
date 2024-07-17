@@ -1,47 +1,287 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wkhtmltopdf: resolve wkhtmltopdf-bin alias
-Date: Wed, 17 Jul 2024 11:19:41 +0000
-Message-ID: <327890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wkhtmltopdf: resolve wkhtmltopdf-bin alias
+Date: Wed, 17 Jul 2024 11:19:42 +0000
+Message-ID: <327890.patch.c9c125dcaf3e@nixpkgs.nixlore.dev>
+In-Reply-To: <327890@nixpkgs.nixlore.dev>
+References: <327890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327890/commits/c9c125dcaf3ea5f7184d004f023f499b14ae384b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../graphics/wkhtmltopdf-bin/default.nix      | 113 ------------------
+ pkgs/tools/graphics/wkhtmltopdf/default.nix   | 113 ++++++++++++++++++
+ pkgs/top-level/aliases.nix                    |   1 +
+ pkgs/top-level/all-packages.nix               |   3 +-
+ 4 files changed, 115 insertions(+), 115 deletions(-)
+ delete mode 100644 pkgs/tools/graphics/wkhtmltopdf-bin/default.nix
+ create mode 100644 pkgs/tools/graphics/wkhtmltopdf/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327890
-base-commit: 7edc243443b44444eba596557de03ee52beca2eb
+diff --git a/pkgs/tools/graphics/wkhtmltopdf-bin/default.nix b/pkgs/tools/graphics/wkhtmltopdf-bin/default.nix
+deleted file mode 100644
+index f63022a9a7c2..000000000000
+--- a/pkgs/tools/graphics/wkhtmltopdf-bin/default.nix
++++ /dev/null
+@@ -1,113 +0,0 @@
+-{ lib
+-, autoPatchelfHook
+-, cpio
+-, freetype
+-, zlib
+-, openssl
+-, fetchurl
+-, dpkg
+-, gcc-unwrapped
+-, libjpeg
+-, libpng
+-, fontconfig
+-, stdenv
+-, xar
+-, xorg
+-}:
+-
+-let
+-  darwinAttrs = rec {
+-    version = "0.12.6-2";
+-    src = fetchurl {
+-      url = "https://github.com/wkhtmltopdf/packaging/releases/download/${version}/wkhtmltox-${version}.macos-cocoa.pkg";
+-      sha256 = "sha256-gaZrd7UI/t6NvKpnEnIDdIN2Vos2c6F/ZhG21R6YlPg=";
+-    };
+-
+-    nativeBuildInputs = [ xar cpio ];
+-
+-    unpackPhase = ''
+-      xar -xf $src
+-      zcat Payload | cpio -i
+-      tar -xf usr/local/share/wkhtmltox-installer/wkhtmltox.tar.gz
+-    '';
+-
+-    installPhase = ''
+-      runHook preInstall
+-      mkdir -p $out
+-      cp -r bin include lib share $out/
+-      runHook postInstall
+-    '';
+-  };
+-
+-  linuxAttrs = rec {
+-    version = "0.12.6.1-3";
+-    src = fetchurl {
+-      url = "https://github.com/wkhtmltopdf/packaging/releases/download/${version}/wkhtmltox_${version}.bookworm_amd64.deb";
+-      hash = "sha256-mLoNFXtQ028jvQ3t9MCqKMewxQ/NzcVKpba7uoGjlB0=";
+-    };
+-
+-    nativeBuildInputs = [ dpkg autoPatchelfHook ];
+-
+-    buildInputs = [
+-      xorg.libXext
+-      xorg.libXrender
+-
+-      freetype
+-      openssl
+-      zlib
+-
+-      (lib.getLib fontconfig)
+-      (lib.getLib gcc-unwrapped)
+-      (lib.getLib libjpeg)
+-      (lib.getLib libpng)
+-    ];
+-
+-    unpackPhase = ''
+-      runHook preUnpack
+-
+-      mkdir pkg
+-      dpkg-deb -x $src pkg
+-
+-      runHook postUnpack
+-    '';
+-
+-    installPhase = ''
+-      runHook preInstall
+-
+-      cp -r pkg/usr/local $out
+-
+-      runHook postInstall
+-    '';
+-  };
+-in
+-stdenv.mkDerivation ({
+-  pname = "wkhtmltopdf-bin";
+-
+-  dontStrip = true;
+-
+-  doInstallCheck = true;
+-
+-  installCheckPhase = ''
+-    $out/bin/wkhtmltopdf --version
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://wkhtmltopdf.org/";
+-    description =
+-      "Tools for rendering web pages to PDF or images (binary package)";
+-    longDescription = ''
+-      wkhtmltopdf and wkhtmltoimage are open source (LGPL) command line tools
+-      to render HTML into PDF and various image formats using the QT Webkit
+-      rendering engine. These run entirely "headless" and do not require a
+-      display or display service.
+-
+-      There is also a C library, if you're into that kind of thing.
+-    '';
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ nbr kalbasit ];
+-    platforms = [ "x86_64-darwin" "x86_64-linux" ];
+-  };
+-}
+-// lib.optionalAttrs (stdenv.hostPlatform.isDarwin) darwinAttrs
+-// lib.optionalAttrs (stdenv.hostPlatform.isLinux) linuxAttrs
+-)
+diff --git a/pkgs/tools/graphics/wkhtmltopdf/default.nix b/pkgs/tools/graphics/wkhtmltopdf/default.nix
+new file mode 100644
+index 000000000000..36c220557cdc
+--- /dev/null
++++ b/pkgs/tools/graphics/wkhtmltopdf/default.nix
+@@ -0,0 +1,113 @@
++{ lib
++, autoPatchelfHook
++, cpio
++, freetype
++, zlib
++, openssl
++, fetchurl
++, dpkg
++, gcc-unwrapped
++, libjpeg
++, libpng
++, fontconfig
++, stdenv
++, xar
++, xorg
++}:
++
++let
++  darwinAttrs = rec {
++    version = "0.12.6-2";
++    src = fetchurl {
++      url = "https://github.com/wkhtmltopdf/packaging/releases/download/${version}/wkhtmltox-${version}.macos-cocoa.pkg";
++      sha256 = "sha256-gaZrd7UI/t6NvKpnEnIDdIN2Vos2c6F/ZhG21R6YlPg=";
++    };
++
++    nativeBuildInputs = [ xar cpio ];
++
++    unpackPhase = ''
++      xar -xf $src
++      zcat Payload | cpio -i
++      tar -xf usr/local/share/wkhtmltox-installer/wkhtmltox.tar.gz
++    '';
++
++    installPhase = ''
++      runHook preInstall
++      mkdir -p $out
++      cp -r bin include lib share $out/
++      runHook postInstall
++    '';
++  };
++
++  linuxAttrs = rec {
++    version = "0.12.6.1-3";
++    src = fetchurl {
++      url = "https://github.com/wkhtmltopdf/packaging/releases/download/${version}/wkhtmltox_${version}.bookworm_amd64.deb";
++      hash = "sha256-mLoNFXtQ028jvQ3t9MCqKMewxQ/NzcVKpba7uoGjlB0=";
++    };
++
++    nativeBuildInputs = [ dpkg autoPatchelfHook ];
++
++    buildInputs = [
++      xorg.libXext
++      xorg.libXrender
++
++      freetype
++      openssl
++      zlib
++
++      (lib.getLib fontconfig)
++      (lib.getLib gcc-unwrapped)
++      (lib.getLib libjpeg)
++      (lib.getLib libpng)
++    ];
++
++    unpackPhase = ''
++      runHook preUnpack
++
++      mkdir pkg
++      dpkg-deb -x $src pkg
++
++      runHook postUnpack
++    '';
++
++    installPhase = ''
++      runHook preInstall
++
++      cp -r pkg/usr/local $out
++
++      runHook postInstall
++    '';
++  };
++in
++stdenv.mkDerivation ({
++  pname = "wkhtmltopdf";
++
++  dontStrip = true;
++
++  doInstallCheck = true;
++
++  installCheckPhase = ''
++    $out/bin/wkhtmltopdf --version
++  '';
++
++  meta = with lib; {
++    homepage = "https://wkhtmltopdf.org/";
++    description =
++      "Tools for rendering web pages to PDF or images (binary package)";
++    longDescription = ''
++      wkhtmltopdf and wkhtmltoimage are open source (LGPL) command line tools
++      to render HTML into PDF and various image formats using the QT Webkit
++      rendering engine. These run entirely "headless" and do not require a
++      display or display service.
++
++      There is also a C library, if you're into that kind of thing.
++    '';
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ nbr kalbasit ];
++    platforms = [ "x86_64-darwin" "x86_64-linux" ];
++  };
++}
++// lib.optionalAttrs (stdenv.hostPlatform.isDarwin) darwinAttrs
++// lib.optionalAttrs (stdenv.hostPlatform.isLinux) linuxAttrs
++)
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index c8d3d9f3112a..43043656b594 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1476,6 +1476,7 @@ mapAliases ({
+   win-qemu = throw "'win-qemu' has been replaced by 'virtio-win'"; # Added 2023-08-16
+   win-virtio = virtio-win; # Added 2023-10-17
+   win-signed-gplpv-drivers = throw "win-signed-gplpv-drivers has been removed from nixpkgs, as it's unmaintained: https://help.univention.com/t/installing-signed-gplpv-drivers/21828"; # Added 2023-08-17
++  wkhtmltopdf-bin = wkhtmltopdf; # Added 2024-07-17
+   wlroots_0_14 = throw "'wlroots_0_14' has been removed in favor of newer versions"; # Added 2023-07-29
+   wlroots_0_15 = throw "'wlroots_0_15' has been removed in favor of newer versions"; # Added 2024-03-28
+   wordpress6_1 = throw "'wordpress6_1' has been removed in favor of the latest version"; # Added 2023-10-10
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b8140fa21b1e..bb632fbdc7e9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14434,8 +14434,7 @@ with pkgs;
+ 
+   wireguard-go = callPackage ../tools/networking/wireguard-go { };
+ 
+-  wkhtmltopdf-bin = callPackage ../tools/graphics/wkhtmltopdf-bin { };
+-  wkhtmltopdf = wkhtmltopdf-bin;
++  wkhtmltopdf = callPackage ../tools/graphics/wkhtmltopdf { };
+ 
+   wml = callPackage ../development/web/wml { };
+ 

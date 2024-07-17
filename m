@@ -1,121 +1,53 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnuastro: migrate to by-name
-Date: Wed, 17 Jul 2024 00:54:21 +0000
-Message-ID: <327773.patch.f4cbe8e67a16@nixpkgs.nixlore.dev>
-In-Reply-To: <327773@nixpkgs.nixlore.dev>
-References: <327773@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?parsedmarc:_Runtime_error_=E2=80=9CNo_module_named_'google.auth?= =?utf-8?q?'=E2=80=9D?=
+Date: Wed, 17 Jul 2024 00:57:48 +0000
+Message-ID: <327774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327773/commits/f4cbe8e67a163dc68adc1fc9b1cd73715bc5e476
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327774
+X-GitHub-Login: AndrewKvalheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/astronomy/gnuastro/default.nix    | 37 -------------------
- pkgs/by-name/gn/gnuastro/package.nix          | 37 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 37 insertions(+), 39 deletions(-)
- delete mode 100644 pkgs/applications/science/astronomy/gnuastro/default.nix
- create mode 100644 pkgs/by-name/gn/gnuastro/package.nix
+### Describe the bug
 
-diff --git a/pkgs/applications/science/astronomy/gnuastro/default.nix b/pkgs/applications/science/astronomy/gnuastro/default.nix
-deleted file mode 100644
-index a7ad1342eec0..000000000000
---- a/pkgs/applications/science/astronomy/gnuastro/default.nix
-+++ /dev/null
-@@ -1,37 +0,0 @@
--{ lib, stdenv, fetchurl, libtool
--, cfitsio, curl, ghostscript, gsl, libgit2, libjpeg, libtiff, lzlib, wcslib }:
--
--stdenv.mkDerivation rec {
--  pname = "gnuastro";
--  version = "0.23";
--
--  src = fetchurl {
--    url = "mirror://gnu/gnuastro/gnuastro-${version}.tar.gz";
--    sha256 = "sha256-+X53X/tZgcY/it++lY/Ov5FHwT8OfpZAfd398zs/dwI=";
--  };
--
--  nativeBuildInputs = [ libtool ];
--
--  buildInputs = [
--    cfitsio
--    curl
--    ghostscript
--    gsl
--    libgit2
--    libjpeg
--    libtiff
--    lzlib
--    wcslib
--  ];
--
--  enableParallelBuilding = true;
--
--  meta = with lib; {
--    description = "GNU astronomy utilities and library";
--    homepage = "https://www.gnu.org/software/gnuastro/";
--    changelog = "https://git.savannah.gnu.org/cgit/gnuastro.git/plain/NEWS?id=gnuastro_v${version}";
--    license = licenses.gpl3Plus;
--    platforms = platforms.unix;
--    maintainers = with maintainers; [ sikmir ];
--  };
--}
-diff --git a/pkgs/by-name/gn/gnuastro/package.nix b/pkgs/by-name/gn/gnuastro/package.nix
-new file mode 100644
-index 000000000000..a7ad1342eec0
---- /dev/null
-+++ b/pkgs/by-name/gn/gnuastro/package.nix
-@@ -0,0 +1,37 @@
-+{ lib, stdenv, fetchurl, libtool
-+, cfitsio, curl, ghostscript, gsl, libgit2, libjpeg, libtiff, lzlib, wcslib }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "gnuastro";
-+  version = "0.23";
-+
-+  src = fetchurl {
-+    url = "mirror://gnu/gnuastro/gnuastro-${version}.tar.gz";
-+    sha256 = "sha256-+X53X/tZgcY/it++lY/Ov5FHwT8OfpZAfd398zs/dwI=";
-+  };
-+
-+  nativeBuildInputs = [ libtool ];
-+
-+  buildInputs = [
-+    cfitsio
-+    curl
-+    ghostscript
-+    gsl
-+    libgit2
-+    libjpeg
-+    libtiff
-+    lzlib
-+    wcslib
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with lib; {
-+    description = "GNU astronomy utilities and library";
-+    homepage = "https://www.gnu.org/software/gnuastro/";
-+    changelog = "https://git.savannah.gnu.org/cgit/gnuastro.git/plain/NEWS?id=gnuastro_v${version}";
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ sikmir ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index afdbcbf9cc11..e63d3e4312e4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8478,8 +8478,6 @@ with pkgs;
- 
-   gpp = callPackage ../development/tools/gpp { };
- 
--  gnuastro = callPackage ../applications/science/astronomy/gnuastro { };
--
-   gpredict = callPackage ../applications/science/astronomy/gpredict {
-     hamlib = hamlib_4;
-   };
+parsedmarc fails to run with a `ModuleNotFoundError`:
+```console
+$ nix-shell --packages 'parsedmarc' --run 'parsedmarc --help'
+Traceback (most recent call last):
+  File "/nix/store/nmhb6blcf8bqj8j88qyyy9n6qhrrjiyh-python3.11-parsedmarc-8.11.0/bin/.parsedmarc-wrapped", line 6, in <module>
+    from parsedmarc.cli import _main
+  File "/nix/store/nmhb6blcf8bqj8j88qyyy9n6qhrrjiyh-python3.11-parsedmarc-8.11.0/lib/python3.11/site-packages/parsedmarc/__init__.py", line 31, in <module>
+    from parsedmarc.mail import MailboxConnection
+  File "/nix/store/nmhb6blcf8bqj8j88qyyy9n6qhrrjiyh-python3.11-parsedmarc-8.11.0/lib/python3.11/site-packages/parsedmarc/mail/__init__.py", line 3, in <module>
+    from parsedmarc.mail.gmail import GmailConnection
+  File "/nix/store/nmhb6blcf8bqj8j88qyyy9n6qhrrjiyh-python3.11-parsedmarc-8.11.0/lib/python3.11/site-packages/parsedmarc/mail/gmail.py", line 7, in <module>
+    from google.auth.transport.requests import Request
+ModuleNotFoundError: No module named 'google.auth'
+```
+### Notify maintainers
+
+@talyz
+
+### Metadata
+```console
+$ nix-shell --packages 'nix-info' --run 'nix-info --markdown'
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.39, NixOS, 24.05 (Uakari), 24.05.2780.53e81e790209`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.4`
+ - channels(root): `"nix-math, nixos-24.05, nixos-hardware, nixseparatedebuginfod"`
+ - channels(ak): `"community-vscode-extensions, home-manager-23.11.tar.gz, nix-colors, rust-overlay, unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/327774

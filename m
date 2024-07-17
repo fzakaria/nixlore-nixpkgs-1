@@ -1,57 +1,115 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] quickemu: 4.9.5 -> 4.9.6
-Date: Wed, 17 Jul 2024 09:20:09 +0000
-Message-ID: <327867@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] quickemu: 4.9.5 -> 4.9.6
+Date: Wed, 17 Jul 2024 09:20:10 +0000
+Message-ID: <327867.patch.4494b6d93e73@nixpkgs.nixlore.dev>
+In-Reply-To: <327867@nixpkgs.nixlore.dev>
+References: <327867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327867/commits/4494b6d93e734879b1e637bcbb5074543207ecab
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 https://github.com/quickemu-project/quickemu/releases/tag/4.9.6
 https://github.com/quickemu-project/quickemu/compare/4.9.5...4.9.6
-
-## Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- quickemu
-- quickgui
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/qu/quickemu/package.nix | 57 +++++++++++++---------------
+ 1 file changed, 27 insertions(+), 30 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327867
-base-commit: f322e8f25cd0a539d1f306b22fd3c3260e8cb461
+diff --git a/pkgs/by-name/qu/quickemu/package.nix b/pkgs/by-name/qu/quickemu/package.nix
+index 1f8e0cf07118..a97fcb46727d 100644
+--- a/pkgs/by-name/qu/quickemu/package.nix
++++ b/pkgs/by-name/qu/quickemu/package.nix
+@@ -10,7 +10,6 @@
+   gnugrep,
+   gnused,
+   jq,
+-  ncurses,
+   pciutils,
+   procps,
+   python3,
+@@ -26,45 +25,45 @@
+   zsync,
+   OVMF,
+   OVMFFull,
+-  quickemu,
+   testers,
+   installShellFiles,
+ }:
+ let
+-  runtimePaths = [
+-    cdrtools
+-    curl
+-    gawk
+-    gnugrep
+-    gnused
+-    jq
+-    ncurses
+-    pciutils
+-    procps
+-    python3
+-    qemu_full
+-    socat
+-    swtpm
+-    util-linux
+-    unzip
+-    xrandr
+-    zsync
+-  ] ++ lib.optionals stdenv.isLinux [
+-    glxinfo
+-    usbutils
+-    xdg-user-dirs
+-  ];
++  runtimePaths =
++    [
++      cdrtools
++      curl
++      gawk
++      gnugrep
++      gnused
++      jq
++      pciutils
++      procps
++      python3
++      qemu_full
++      socat
++      swtpm
++      util-linux
++      unzip
++      xrandr
++      zsync
++    ]
++    ++ lib.optionals stdenv.isLinux [
++      glxinfo
++      usbutils
++      xdg-user-dirs
++    ];
+ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "quickemu";
+-  version = "4.9.5";
++  version = "4.9.6";
+ 
+   src = fetchFromGitHub {
+     owner = "quickemu-project";
+     repo = "quickemu";
+     rev = finalAttrs.version;
+-    hash = "sha256-UlpNujF2E8H1zcWTen8D29od60pY8FaGueviT0iwupQ=";
++    hash = "sha256-VaA39QNZNaomvSBMzJMjYN0KOTwWw2798KE8VnM+1so=";
+   };
+ 
+   postPatch = ''
+@@ -99,9 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
+-  passthru.tests = testers.testVersion {
+-    package = quickemu;
+-  };
++  passthru.tests = testers.testVersion { package = finalAttrs.finalPackage; };
+ 
+   meta = {
+     description = "Quickly create and run optimised Windows, macOS and Linux virtual machines";

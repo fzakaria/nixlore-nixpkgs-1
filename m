@@ -1,31 +1,15 @@
-From: "roblabla" <roblabla@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ghidra package isn't running on macOS?
-Date: Wed, 17 Jul 2024 20:56:42 +0000
-Message-ID: <327500.c2234267604@nixpkgs.nixlore.dev>
-In-Reply-To: <327500@nixpkgs.nixlore.dev>
-References: <327500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] echidna: 2.2.2 -> 2.2.3
+Date: Wed, 17 Jul 2024 21:10:52 +0000
+Message-ID: <327511.merged.1721250652@nixpkgs.nixlore.dev>
+In-Reply-To: <327511@nixpkgs.nixlore.dev>
+References: <327511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327500#issuecomment-2234267604
-X-GitHub-Login: roblabla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327511
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Ghidra.app file works on my machine, running `open /nix/store/rmbsmd5ir3p7ynjl4lqglddjjbhr725w-ghidra-11.1.1/Applications/Ghidra.app` does open Ghidra.
-
-It's worth noting though that the binary it runs is actually just a symlink for the `ghidraRun` script:
-
-```
-$ ls -la /nix/store/rmbsmd5ir3p7ynjl4lqglddjjbhr725w-ghidra-11.1.1/Applications/Ghidra.app/Contents/MacOS/Ghidra
-/nix/store/rmbsmd5ir3p7ynjl4lqglddjjbhr725w-ghidra-11.1.1/Applications/Ghidra.app/Contents/MacOS/Ghidra -> ../../../../lib/ghidra/ghidraRun
-```
-
-This is the same script run by the ghidra binary:
-
-```
-$ ls -la /nix/store/rmbsmd5ir3p7ynjl4lqglddjjbhr725w-ghidra-11.1.1/bin/ghidra
-lrwxr-xr-x  1 root  nixbld  23  1 jan  1970 /nix/store/rmbsmd5ir3p7ynjl4lqglddjjbhr725w-ghidra-11.1.1/bin/ghidra -> ../lib/ghidra/ghidraRun
-```
-
-So that's kinda strange. I'm on an M1 mac, running macOS 14.5
+Merged into master as 19107c7bd401785b6bce2117caf94528a0e32a8e.

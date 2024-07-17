@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: 1.4.1 -> 1.5.0
-Date: Tue, 16 Jul 2024 21:23:46 +0000
-Message-ID: <326187.c2231851411@nixpkgs.nixlore.dev>
-In-Reply-To: <326187@nixpkgs.nixlore.dev>
-References: <326187@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages: get rid of uses of nose
+Date: Wed, 17 Jul 2024 00:40:43 +0000
+Message-ID: <326513.c2232073669@nixpkgs.nixlore.dev>
+In-Reply-To: <326513@nixpkgs.nixlore.dev>
+References: <326513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326187#issuecomment-2231851411
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326513#issuecomment-2232073669
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@stepbrobd try now?
+I am not a package maintainer of any of the mentioned packages, may I still help?

@@ -1,85 +1,137 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.vulkan: init at 1.3.275.1
-Date: Wed, 17 Jul 2024 13:29:11 +0000
-Message-ID: <327919.patch.6883507e9d10@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] upscayl-ncnn: init at 20240601-103425
+Date: Wed, 17 Jul 2024 13:29:12 +0000
+Message-ID: <327919.patch.28ff185db16d@nixpkgs.nixlore.dev>
 In-Reply-To: <327919@nixpkgs.nixlore.dev>
 References: <327919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327919/commits/6883507e9d10c74629ed423493816ec3278e70a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327919/commits/28ff185db16df4261348dd73e3f56973024bb521
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/vulkan/default.nix         | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/vulkan/default.nix
+ .../fix_deprecated_glslang_include.patch      | 38 +++++++++++
+ pkgs/by-name/up/upscayl-ncnn/package.nix      | 66 +++++++++++++++++++
+ 2 files changed, 104 insertions(+)
+ create mode 100644 pkgs/by-name/up/upscayl-ncnn/fix_deprecated_glslang_include.patch
+ create mode 100644 pkgs/by-name/up/upscayl-ncnn/package.nix
 
-diff --git a/pkgs/development/python-modules/vulkan/default.nix b/pkgs/development/python-modules/vulkan/default.nix
+diff --git a/pkgs/by-name/up/upscayl-ncnn/fix_deprecated_glslang_include.patch b/pkgs/by-name/up/upscayl-ncnn/fix_deprecated_glslang_include.patch
 new file mode 100644
-index 000000000000..7b057ee8296d
+index 000000000000..2bd5c7833818
 --- /dev/null
-+++ b/pkgs/development/python-modules/vulkan/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/by-name/up/upscayl-ncnn/fix_deprecated_glslang_include.patch
+@@ -0,0 +1,38 @@
++diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
++index 7e4da27..0cd566d 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -98,28 +98,12 @@ else()
++ endif()
++ 
++ if(USE_SYSTEM_NCNN)
++-    set(GLSLANG_TARGET_DIR "GLSLANG-NOTFOUND" CACHE PATH "Absolute path to glslangTargets.cmake directory")
++-    if(NOT GLSLANG_TARGET_DIR AND NOT DEFINED ENV{GLSLANG_TARGET_DIR})
++-        message(WARNING "GLSLANG_TARGET_DIR must be defined! USE_SYSTEM_NCNN will be turned off.")
+++    find_package(glslang)
+++    add_library(SPIRV ALIAS glslang::SPIRV)
+++    add_library(glslang ALIAS glslang::glslang)
+++    if (NOT TARGET glslang OR NOT TARGET SPIRV)
+++        message(WARNING "glslang or SPIRV target not found! USE_SYSTEM_NCNN will be turned off.")
++         set(USE_SYSTEM_NCNN OFF)
++-    else()
++-        message(STATUS "Using glslang install located at ${GLSLANG_TARGET_DIR}")
++-
++-        find_package(Threads)
++-
++-        include("${GLSLANG_TARGET_DIR}/OSDependentTargets.cmake")
++-        include("${GLSLANG_TARGET_DIR}/OGLCompilerTargets.cmake")
++-        if(EXISTS "${GLSLANG_TARGET_DIR}/HLSLTargets.cmake")
++-            # hlsl support can be optional
++-            include("${GLSLANG_TARGET_DIR}/HLSLTargets.cmake")
++-        endif()
++-        include("${GLSLANG_TARGET_DIR}/glslangTargets.cmake")
++-        include("${GLSLANG_TARGET_DIR}/SPIRVTargets.cmake")
++-
++-        if (NOT TARGET glslang OR NOT TARGET SPIRV)
++-            message(WARNING "glslang or SPIRV target not found! USE_SYSTEM_NCNN will be turned off.")
++-            set(USE_SYSTEM_NCNN OFF)
++-        endif()
++     endif()
++ endif()
++ 
+diff --git a/pkgs/by-name/up/upscayl-ncnn/package.nix b/pkgs/by-name/up/upscayl-ncnn/package.nix
+new file mode 100644
+index 000000000000..3d50df7a2ce3
+--- /dev/null
++++ b/pkgs/by-name/up/upscayl-ncnn/package.nix
+@@ -0,0 +1,66 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  fetchPypi,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  ncnn,
++  glslang,
++  libwebp,
++  vulkan-headers,
 +  vulkan-loader,
-+  pysdl2,
-+  jinja2,
-+  inflection,
-+  xmltodict,
-+  cffi,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "vulkan";
-+  version = "1.3.275.1";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "upscayl-ncnn";
++  version = "20240601-103425";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-XPeWHLSk5g0GPrgVFHwiiSRFdbdaRRIInMboqVm5ltI=";
++  src = fetchFromGitHub {
++    owner = "upscayl";
++    repo = "upscayl-ncnn";
++    rev = "refs/tags/${finalAttrs.version}";
++    hash = "sha256-rGnjL+sU5x3VXHnvuYXVdxGmHdj9eBkIZK3CwL89lN0=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace vulkan/_vulkan.py \
-+      --replace-fail 'lib = ffi.dlopen(name)' 'lib = ffi.dlopen("${vulkan-loader}/lib/" + name)'
-+  '';
-+
-+  dependencies = [
-+    pysdl2
-+    jinja2
-+    inflection
-+    xmltodict
-+    cffi
++  patches = [
++    # those cmake files used are deprecated by glslang
++    # and have invalid paths when built by Nix
++    # https://github.com/upscayl/upscayl-ncnn/pull/5
++    ./fix_deprecated_glslang_include.patch
 +  ];
 +
-+  # Not needed as we already patched pysdl2 with our SDL path
-+  pythonRemoveDeps = [ "pysdl2-dll" ];
++  sourceRoot = "${finalAttrs.src.name}/src";
 +
-+  pythonImportsCheck = [ "vulkan" ];
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  buildInputs = [
++    ncnn
++    glslang
++    libwebp
++    vulkan-headers
++    vulkan-loader
++  ];
++
++  cmakeFlags = [
++    (lib.cmakeBool "USE_SYSTEM_NCNN" true)
++    (lib.cmakeBool "USE_SYSTEM_WEBP" true)
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 upscayl-bin $out/bin/upscayl-ncnn
++
++    runHook postInstall
++  '';
 +
 +  meta = {
-+    description = "Ultimate Python binding for Vulkan API";
-+    homepage = "https://github.com/realitix/vulkan";
-+    license = lib.licenses.asl20;
++    description = "Upscayl backend powered by the NCNN framework and Real-ESRGAN architecture";
++    homepage = "https://github.com/upscayl/upscayl-ncnn";
++    license = lib.licenses.agpl3Only;
++    mainProgram = "upscayl-ncnn";
 +    maintainers = with lib.maintainers; [ aleksana ];
++    platforms = lib.platforms.all;
 +  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 09df81c93322..bdbd879860cb 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17503,6 +17503,8 @@ self: super: with self; {
- 
-   vulcan-api = callPackage ../development/python-modules/vulcan-api { };
- 
-+  vulkan = callPackage ../development/python-modules/vulkan { };
-+
-   vultr = callPackage ../development/python-modules/vultr { };
- 
-   vulture = callPackage ../development/python-modules/vulture { };
++})

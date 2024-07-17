@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mcmah309" <mcmah309@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk3: fix waylandSupported=false to actually disable wayland
-Date: Mon, 15 Jul 2024 15:14:59 +0000
-Message-ID: <277807.c2228749355@nixpkgs.nixlore.dev>
-In-Reply-To: <277807@nixpkgs.nixlore.dev>
-References: <277807@nixpkgs.nixlore.dev>
+Subject: Re: dockerTools.buildImage Cannot Append to Environment Variables
+Date: Wed, 17 Jul 2024 12:26:59 +0000
+Message-ID: <277750.c2233201377@nixpkgs.nixlore.dev>
+In-Reply-To: <277750@nixpkgs.nixlore.dev>
+References: <277750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277807#issuecomment-2228749355
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277750#issuecomment-2233201377
+X-GitHub-Login: mcmah309
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/need-for-coorinated-enforced-boolean-switch-arguments-in-nixpkgs/48948/9
+This issue may have been missed since it was posted around the holidays, re-pinging, ignore otherwise
+@roberth  @infinisil @nlewo @lucabrunox @risicle @PigeonF  @utdemir @the-sun-will-rise-tomorrow @Mic92

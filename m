@@ -1,51 +1,114 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] emacsPackages.lsp-bridge: clean
-Date: Wed, 17 Jul 2024 12:28:40 +0000
-Message-ID: <327901@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] emacsPackages.lsp-bridge: clean
+Date: Wed, 17 Jul 2024 12:28:41 +0000
+Message-ID: <327901.patch.8386a426f82c@nixpkgs.nixlore.dev>
+In-Reply-To: <327901@nixpkgs.nixlore.dev>
+References: <327901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327901/commits/8386a426f82c1937a95ee0a63c0e35cb1f8b0ef5
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Also reformat.
-
 Related: https://github.com/NixOS/nixpkgs/issues/278925
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual-packages/lsp-bridge/default.nix    | 51 +++++--------------
+ 1 file changed, 14 insertions(+), 37 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327901
-base-commit: ff58909840fff737630dfdf3fecf64db6934742a
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
+index 453afa049e26..be44e8c8b7dd 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
+@@ -11,12 +11,10 @@
+ , pyright
+ , ruff
+ , tempel
+-, writeScript
+-, writeText
++, unstableGitUpdater
+ }:
+ 
+ let
+-  rev = "9e88e660d717ba597d9fe9366cf4278674734410";
+   python = python3.withPackages (ps: with ps; [
+     epc
+     orjson
+@@ -29,17 +27,15 @@ let
+ in
+ melpaBuild {
+   pname = "lsp-bridge";
+-  version = "20240629.1404";
++  version = "0-unstable-2024-06-29";
+ 
+   src = fetchFromGitHub {
+     owner = "manateelazycat";
+     repo = "lsp-bridge";
+-    inherit rev;
++    rev = "9e88e660d717ba597d9fe9366cf4278674734410";
+     hash = "sha256-qpetTKZDQjoofp8ggothYALQBpwLjuNxCq46Pe4oZZA=";
+   };
+ 
+-  commit = rev;
+-
+   patches = [
+     # Hardcode the python dependencies needed for lsp-bridge, so users
+     # don't have to modify their global environment
+@@ -64,17 +60,13 @@ melpaBuild {
+     tempel
+   ];
+ 
+-  recipe = writeText "recipe" ''
+-    (lsp-bridge
+-      :repo "manateelazycat/lsp-bridge"
+-      :fetcher github
+-      :files
+-      ("*.el"
+-       "lsp_bridge.py"
+-       "core"
+-       "langserver"
+-       "multiserver"
+-       "resources"))
++  files = ''
++    ("*.el"
++     "lsp_bridge.py"
++     "core"
++     "langserver"
++     "multiserver"
++     "resources")
+   '';
+ 
+   doCheck = true;
+@@ -91,27 +83,12 @@ melpaBuild {
+ 
+   __darwinAllowLocalNetworking = true;
+ 
+-  passthru.updateScript = writeScript "update.sh" ''
+-    #!/usr/bin/env nix-shell
+-    #!nix-shell -i bash -p common-updater-scripts coreutils git gnused
+-    set -eu -o pipefail
+-
+-    tmpdir="$(mktemp -d)"
+-    git clone --depth=1 https://github.com/manateelazycat/lsp-bridge.git "$tmpdir"
+-
+-    pushd "$tmpdir"
+-    commit=$(git show -s --pretty='format:%H')
+-    # Based on: https://github.com/melpa/melpa/blob/2d8716906a0c9e18d6c979d8450bf1d15dd785eb/package-build/package-build.el#L523-L533
+-    version=$(TZ=UTC git show -s --pretty='format:%cd' --date='format-local:%Y%m%d.%H%M' | sed 's|\.0*|.|')
+-    popd
+-
+-    update-source-version emacsPackages.lsp-bridge $version --rev="$commit"
+-  '';
++  passthru.updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Blazingly fast LSP client for Emacs";
+     homepage = "https://github.com/manateelazycat/lsp-bridge";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ fxttr kira-bruneau ];
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ fxttr kira-bruneau ];
+   };
+ }

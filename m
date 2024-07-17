@@ -1,12 +1,12 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] flaresolverr: init at 3.3.21 + nixos/flaresolverr: initial commit
-Date: Wed, 17 Jul 2024 09:11:59 +0000
-Message-ID: <324894.rc1680712923@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jul 2024 09:51:34 +0000
+Message-ID: <324894.rc1680768857@nixpkgs.nixlore.dev>
 In-Reply-To: <324894.rc1680668305@nixpkgs.nixlore.dev>
 References: <324894@nixpkgs.nixlore.dev> <324894.rc1680668305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324894#discussion_r1680712923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324894#discussion_r1680768857
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch = ''
 > +    export HOME=$(mktemp -d)
 
-Tried it, seems to work fine: https://github.com/K900/nixpkgs/commit/cee4c004cd8cb46b5a5cbddf2735d6d008453b25
+(also that requires https://github.com/NixOS/nixpkgs/commit/174cc2e35c951b4f31449ca9adb4b91561611891)

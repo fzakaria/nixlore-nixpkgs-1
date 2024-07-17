@@ -1,17 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pysmi: 0.3.4 -> 1.4.4; python312Packages.pysnmp: 4.4.2 -> 6.2.2
-Date: Wed, 17 Jul 2024 23:24:13 +0000
-Message-ID: <328047.c2234672724@nixpkgs.nixlore.dev>
-In-Reply-To: <328047@nixpkgs.nixlore.dev>
-References: <328047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.uvcclient: 0.11.0 -> 0.11.1; python312Packages.uiprotect: 5.2.2 -> 5.3.0
+Date: Wed, 17 Jul 2024 23:24:23 +0000
+Message-ID: <328041.merged.1721258663@nixpkgs.nixlore.dev>
+In-Reply-To: <328041@nixpkgs.nixlore.dev>
+References: <328041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328047#issuecomment-2234672724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328041
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Routersploit is blocked by the removal of the sync high-level API.
-
-https://github.com/threat9/routersploit/issues/819
+Merged into master as ede8a2b8473fae013cfc0cca9400a8fcbd7cc021.

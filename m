@@ -1,47 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.cvxpy: 1.4.3 -> 1.5.2
-Date: Wed, 17 Jul 2024 07:39:35 +0000
-Message-ID: <325493.c2232639175@nixpkgs.nixlore.dev>
-In-Reply-To: <325493@nixpkgs.nixlore.dev>
-References: <325493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pinocchio: 3.0.0 -> 3.1.0
+Date: Wed, 17 Jul 2024 07:47:27 +0000
+Message-ID: <325214.c2232653195@nixpkgs.nixlore.dev>
+In-Reply-To: <325214@nixpkgs.nixlore.dev>
+References: <325214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325493#issuecomment-2232639175
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325214#issuecomment-2232653195
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325493` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 325214` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
+  8 packages built:
 
-- python311Packages.bambi
-- python311Packages.bambi.dist
-
-  24 packages built:
-
-- python311Packages.blackjax
-- python311Packages.blackjax.dist
-- python311Packages.cvxpy
-- python311Packages.cvxpy.dist
-- python311Packages.jaxopt
-- python311Packages.jaxopt.dist
-- python311Packages.qpsolvers
-- python311Packages.qpsolvers.dist
-- python311Packages.qutip
-- python311Packages.qutip.dist
-- python311Packages.scs
-- python311Packages.scs.dist
-- python312Packages.blackjax
-- python312Packages.blackjax.dist
-- python312Packages.cvxpy
-- python312Packages.cvxpy.dist
-- python312Packages.jaxopt
-- python312Packages.jaxopt.dist
-- python312Packages.qpsolvers
-- python312Packages.qpsolvers.dist
-- python312Packages.qutip
-- python312Packages.qutip.dist
-- python312Packages.scs
-- python312Packages.scs.dist
+- crocoddyl
+- pinocchio
+- python311Packages.crocoddyl
+- python311Packages.example-robot-data
+- python311Packages.pinocchio
+- python312Packages.crocoddyl
+- python312Packages.example-robot-data
+- python312Packages.pinocchio

@@ -1,65 +1,76 @@
 From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] blend2d: init at 0.10
-Date: Wed, 17 Jul 2024 10:22:05 +0000
-Message-ID: <327880.patch.562fe949e72f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pdf4qt: 1.3.7 -> 1.4.0.0
+Date: Wed, 17 Jul 2024 10:22:06 +0000
+Message-ID: <327880.patch.491127d8f801@nixpkgs.nixlore.dev>
 In-Reply-To: <327880@nixpkgs.nixlore.dev>
 References: <327880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327880/commits/562fe949e72f35a5f9eb734cd155827111a91e91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327880/commits/491127d8f80153c1fd0344962c6044625df99721
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5bbbca9a0c94e84c9d20f5c8598d1d3a481c6f96)
+(cherry picked from commit 0ba61ba45f3ab67c6e422c5d7550e4ff7061ed16)
 ---
- pkgs/by-name/bl/blend2d/package.nix | 39 +++++++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/bl/blend2d/package.nix
+ pkgs/by-name/pd/pdf4qt/package.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/bl/blend2d/package.nix b/pkgs/by-name/bl/blend2d/package.nix
-new file mode 100644
-index 000000000000..dd5867950e9c
---- /dev/null
-+++ b/pkgs/by-name/bl/blend2d/package.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  asmjit,
-+}:
+diff --git a/pkgs/by-name/pd/pdf4qt/package.nix b/pkgs/by-name/pd/pdf4qt/package.nix
+index fd87006b8bd1..ff9aa46666cf 100644
+--- a/pkgs/by-name/pd/pdf4qt/package.nix
++++ b/pkgs/by-name/pd/pdf4qt/package.nix
+@@ -6,19 +6,21 @@
+ , cmake
+ , pkg-config
+ , qt6
++, wrapGAppsHook3
+ , openjpeg
+ , tbb_2021_11
++, blend2d
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pdf4qt";
+-  version = "1.3.7";
++  version = "1.4.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "JakubMelka";
+     repo = "PDF4QT";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-wZJDMLEaHGBPSToQ+ObSfB5tw/fTIX1i5tmNPmIa7Ck=";
++    hash = "sha256-NlIy/C4uHRG5wwXPuqCShe113qhhsQ5jp50zrOLLA2c=";
+   };
+ 
+   patches = [
+@@ -33,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+     qt6.qttools
+     qt6.wrapQtAppsHook
++    # GLib-GIO-ERROR: No GSettings schemas are installed on the system
++    wrapGAppsHook3
+   ];
+ 
+   buildInputs = [
+@@ -43,12 +47,19 @@ stdenv.mkDerivation (finalAttrs: {
+     lcms
+     openjpeg
+     tbb_2021_11
++    blend2d
+   ];
+ 
+   cmakeFlags = [
+     (lib.cmakeBool "PDF4QT_INSTALL_TO_USR" false)
+   ];
+ 
++  dontWrapGApps = true;
 +
-+stdenv.mkDerivation {
-+  pname = "blend2d";
-+  # Note: this is an outdated version for pdf4qt, but vcpkg also uses it
-+  # See 'Commit Hashes' in https://blend2d.com/download.html for newest
-+  # If the newest version is needed, we can rename this package.
-+  version = "0.10";
++  preFixup = ''
++    qtWrapperArgs+=(''${gappsWrapperArgs[@]})
++  '';
 +
-+  src = fetchFromGitHub {
-+    owner = "blend2d";
-+    repo = "blend2d";
-+    rev = "452d549751188b04367b5af46c040cb737f5f76c";
-+    hash = "sha256-LDhnXsp/V1A3YqVyjBVaL7/V6Nhts/1E9hRhl2P293o=";
-+  };
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  cmakeFlags = [ (lib.cmakeFeature "ASMJIT_DIR" (toString asmjit.src)) ];
-+
-+  meta = {
-+    description = "2D Vector Graphics Engine Powered by a JIT Compiler";
-+    homepage = "https://blend2d.com";
-+    license = lib.licenses.zlib;
-+    maintainers = with lib.maintainers; [ aleksana ];
-+    platforms = lib.platforms.all;
-+  };
-+}
+   meta = {
+     description = "Open source PDF editor";
+     longDescription = ''

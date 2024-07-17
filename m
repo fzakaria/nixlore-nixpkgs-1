@@ -1,35 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Prevent some rebuilds for future Nix reformats
-Date: Wed, 17 Jul 2024 09:13:03 +0000
-Message-ID: <326430.c2232825749@nixpkgs.nixlore.dev>
-In-Reply-To: <326430@nixpkgs.nixlore.dev>
-References: <326430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/gotenberg: init
+Date: Wed, 17 Jul 2024 09:21:50 +0000
+Message-ID: <326372.rc1680726840@nixpkgs.nixlore.dev>
+In-Reply-To: <326372.rc1680647303@nixpkgs.nixlore.dev>
+References: <326372@nixpkgs.nixlore.dev> <326372.rc1680647303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326430#issuecomment-2232825749
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326372#discussion_r1680726840
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Even if the formatting isn't perfect, having a standard enforced formatting is better
+> diff --git a/pkgs/by-name/go/gotenberg/package.nix b/pkgs/by-name/go/gotenberg/package.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +    # LibreOffice needs all of these set to work properly
+> +    export LIBREOFFICE_BIN_PATH=${libreoffice'}
+> +    export FONTCONFIG_FILE=${fontsConf}
+> +    export HOME=$(mktemp -d)
+> +    export JAVA_HOME=${jre'}
+> +  '';
+> +
+> +  # These tests fail with a panic, so disable them.
 
-As you've read, I agreed with this part.
-However, considering that this aspect of the formatter is still subject to change, it seems that you have the priority inversed:
-
-> than the current churn.
-
-Unnecessary formatter-induced churn is not ok. If the formatter doesn't behave correctly, or some aspects of it are still in development, don't both users with it.
-I'm glad we've found this issue early, so that we can resolve it before bothering others with bad layouts and unnecessary churn.
-
-> I don't think we need to block on this.
-
-So I think we should block on this, fix the formatter, and do another pass.
-
-
-
-> Considering that these cases you highlighted are somewhat rare
-
-I assume you haven't run nixfmt on the whole repo.
-There's two of them in this small PR, and I would expect more `runCommand` calls to be affected, because often it's just a single  `nativeBuildInputs` for simple tests.
-But you're right, we should be doing more testing ;)
+I tried to debug it locally and couldn't figure it out. Probably something related to the sandbox details. Maybe the chromium sandbox binary is not working or so?

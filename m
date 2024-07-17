@@ -1,32 +1,19 @@
-From: "Alexnortung" <Alexnortung@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Sherloq
-Date: Wed, 17 Jul 2024 12:41:37 +0000
-Message-ID: <327905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klog-time-tracker: 6.3 -> 6.4
+Date: Wed, 17 Jul 2024 12:42:00 +0000
+Message-ID: <327776.c2233230728@nixpkgs.nixlore.dev>
+In-Reply-To: <327776@nixpkgs.nixlore.dev>
+References: <327776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327905
-X-GitHub-Login: Alexnortung
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327776#issuecomment-2233230728
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 327776` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
- An open-source digital image forensic toolset 
+  1 package built:
 
-**Metadata**
-
-* homepage URL:https://github.com/GuidoBartoli/sherloq
-* source URL:https://github.com/GuidoBartoli/sherloq
-* license: gpl3
-* platforms: linux + windows
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/327905
+- klog-time-tracker

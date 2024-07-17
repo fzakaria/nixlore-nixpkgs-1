@@ -1,15 +1,15 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "theoparis" <theoparis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dediprog-sf100: init at 1.14.20.x
-Date: Tue, 16 Jul 2024 18:29:17 +0000
-Message-ID: <316718.merged.1721154557@nixpkgs.nixlore.dev>
-In-Reply-To: <316718@nixpkgs.nixlore.dev>
-References: <316718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] llvmPackages_{12,13,14,15,16,17,18,git}.libclang: Build libclang.a
+Date: Wed, 17 Jul 2024 01:04:30 +0000
+Message-ID: <316785.closed.1721178270@nixpkgs.nixlore.dev>
+In-Reply-To: <316785@nixpkgs.nixlore.dev>
+References: <316785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316718
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316785
+X-GitHub-Login: theoparis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a24b49991e56a5c18ebc25bcb50fefd72a17046a.
+Closed without merging.

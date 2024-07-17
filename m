@@ -1,15 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] replay-sorcery: remove as it is unmaintained upstream
-Date: Wed, 17 Jul 2024 18:37:52 +0000
-Message-ID: <326894.merged.1721241472@nixpkgs.nixlore.dev>
-In-Reply-To: <326894@nixpkgs.nixlore.dev>
-References: <326894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree: 2.1.2 -> 2.1.3
+Date: Wed, 17 Jul 2024 20:48:41 +0000
+Message-ID: <326651.merged.1721249321@nixpkgs.nixlore.dev>
+In-Reply-To: <326651@nixpkgs.nixlore.dev>
+References: <326651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326894
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326651
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b37088de746d20f60d2e5ba236c40ff99d4f7f8a.
+Merged into master as 6ee3894260b0b11f2a160bbf687c20ad810f78f8.

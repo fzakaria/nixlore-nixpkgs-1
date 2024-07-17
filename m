@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Tochiaha" <Tochiaha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.qtile-extras: 0.26.0 -> 0.27.0
-Date: Wed, 17 Jul 2024 02:02:08 +0000
-Message-ID: <326730.merged.1721181728@nixpkgs.nixlore.dev>
-In-Reply-To: <326730@nixpkgs.nixlore.dev>
-References: <326730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openscap: init at 1.3.10
+Date: Wed, 17 Jul 2024 04:39:56 +0000
+Message-ID: <326745.rc1680396023@nixpkgs.nixlore.dev>
+In-Reply-To: <326745.rc1677166972@nixpkgs.nixlore.dev>
+References: <326745@nixpkgs.nixlore.dev> <326745.rc1677166972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326730
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326745#discussion_r1680396023
+X-GitHub-Login: Tochiaha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0357fb27e4936c81af82a3f95efcfd3219ded56e.
+> diff --git a/pkgs/by-name/op/openscap/package.nix b/pkgs/by-name/op/openscap/package.nix
+> @@ -0,0 +1,155 @@
+> [...]
+> +
+> +  buildPhase = ''
+> +    make
+> +    make docs
+> +  '';
+> +
+> +  installPhase = ''
+> +    make install PREFIX=$out
+
+openscap ready for merge now

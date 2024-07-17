@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kyverno-chainsaw: add shell completion, version test, update script
-Date: Wed, 17 Jul 2024 15:21:08 +0000
-Message-ID: <326857.merged.1721229668@nixpkgs.nixlore.dev>
-In-Reply-To: <326857@nixpkgs.nixlore.dev>
-References: <326857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] azure-cli: remove unnecessary pins
+Date: Wed, 17 Jul 2024 15:25:11 +0000
+Message-ID: <326840.c2233592085@nixpkgs.nixlore.dev>
+In-Reply-To: <326840@nixpkgs.nixlore.dev>
+References: <326840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326857
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326840#issuecomment-2233592085
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7fa2934a518bc7895387b819ed027f7290085c94.
+Result of `nixpkgs-review pr 326840` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- azure-cli
+- azure-cli.dist
+- python311Packages.azure-monitor-query
+- python311Packages.azure-monitor-query.dist
+- python312Packages.azure-monitor-query
+- python312Packages.azure-monitor-query.dist

@@ -1,51 +1,94 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nrfutil: reinit at 7.11.1
-Date: Wed, 17 Jul 2024 15:13:01 +0000
-Message-ID: <327945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nrfutil: drop
+Date: Wed, 17 Jul 2024 15:13:02 +0000
+Message-ID: <327945.patch.6a3eb966a433@nixpkgs.nixlore.dev>
+In-Reply-To: <327945@nixpkgs.nixlore.dev>
+References: <327945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327945/commits/6a3eb966a43346b5b5f21f62a54a0daa165d8401
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The current `nrfutil` package is deprecated, and is very different from the modern cli tool with the same name. This PR drops the current package in favor of the new one.
-
-@gebner: would you like to stay maintainer of the new package, or should I drop you? I see that the last commit you made was in late february of 2023, so I've left you out of the maintainer field for now, expecting "no" as the answer.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/misc/nrfutil/default.nix            | 55 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 2 files changed, 57 deletions(-)
+ delete mode 100644 pkgs/development/tools/misc/nrfutil/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327945
-base-commit: 1b9ca99f5a500b1feeb79efad794bb38c62959a6
+diff --git a/pkgs/development/tools/misc/nrfutil/default.nix b/pkgs/development/tools/misc/nrfutil/default.nix
+deleted file mode 100644
+index 0249c098de5c..000000000000
+--- a/pkgs/development/tools/misc/nrfutil/default.nix
++++ /dev/null
+@@ -1,55 +0,0 @@
+-{
+-  lib,
+-  fetchFromGitHub,
+-  python3,
+-}:
+-
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "nrfutil";
+-  version = "6.1.7";
+-
+-  src = fetchFromGitHub {
+-    owner = "NordicSemiconductor";
+-    repo = "pc-nrfutil";
+-    rev = "refs/tags/v${version}";
+-    sha256 = "sha256-WiXqeQObhXszDcLxJN8ABd2ZkxsOUvtZQSVP8cYlT2M=";
+-  };
+-
+-  propagatedBuildInputs = with python3.pkgs; [
+-    click
+-    crcmod
+-    ecdsa
+-    libusb1
+-    intelhex
+-    pc-ble-driver-py
+-    piccata
+-    protobuf
+-    pyserial
+-    pyspinel
+-    pyyaml
+-    tqdm
+-  ];
+-
+-  nativeCheckInputs = with python3.pkgs; [
+-    behave
+-    pytestCheckHook
+-  ];
+-
+-  # Workaround: pythonRelaxDepsHook doesn't work for this.
+-  postPatch = ''
+-    mkdir test-reports
+-    substituteInPlace requirements.txt \
+-      --replace "libusb1==1.9.3" "libusb1" \
+-      --replace "protobuf >=3.17.3, < 4.0.0" "protobuf"
+-    substituteInPlace nordicsemi/dfu/tests/test_signing.py \
+-      --replace "self.assertEqual(expected_vk_pem, vk_pem)" ""
+-  '';
+-
+-  meta = {
+-    description = "Device Firmware Update tool for nRF chips";
+-    homepage = "https://github.com/NordicSemiconductor/pc-nrfutil";
+-    license = lib.licenses.unfreeRedistributable;
+-    platforms = lib.platforms.unix;
+-    maintainers = with lib.maintainers; [ gebner ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9f5a5ece5be8..9b34b485fd56 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18310,8 +18310,6 @@ with pkgs;
+ 
+   nrf5-sdk = callPackage ../development/libraries/nrf5-sdk { };
+ 
+-  nrfutil = callPackage ../development/tools/misc/nrfutil { };
+-
+   obelisk = callPackage ../development/tools/ocaml/obelisk { menhir = ocamlPackages.menhir; };
+ 
+   obuild = callPackage ../development/tools/ocaml/obuild { };

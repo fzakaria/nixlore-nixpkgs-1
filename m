@@ -1,17 +1,22 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] azure-cli: remove unnecessary pins
-Date: Wed, 17 Jul 2024 12:15:34 +0000
-Message-ID: <326840.c2233179276@nixpkgs.nixlore.dev>
-In-Reply-To: <326840@nixpkgs.nixlore.dev>
-References: <326840@nixpkgs.nixlore.dev>
+Subject: Re: cloudcompare: cannot mix incompatible Qt library
+Date: Wed, 17 Jul 2024 12:23:37 +0000
+Message-ID: <326802.c2233195054@nixpkgs.nixlore.dev>
+In-Reply-To: <326802@nixpkgs.nixlore.dev>
+References: <326802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326840#issuecomment-2233179276
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326802#issuecomment-2233195054
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks fine for me beside the extension update commit. (If you lack the time, you can drop it and I will do that update in a separate PR).
+I have `QT_PLUGIN_PATH=/home/imincik/.nix-profile/lib/qt-5.15.12/plugins:/home/imincik/.nix-profile/lib/qt-6/plugins` environment variable set in my environment by default. The issue doesn't occur if I unset this variable.
 
-Thanks. I was planning to come back to this. Just couldn't yet.
+With this fix, cloudcompare works:
+```
+$ unset QT_PLUGIN_PATH
+
+$ ./result/bin/CloudCompare
+```

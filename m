@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tart: 2.13.0 -> 2.14.0
-Date: Wed, 17 Jul 2024 20:35:58 +0000
-Message-ID: <327974.merged.1721248558@nixpkgs.nixlore.dev>
-In-Reply-To: <327974@nixpkgs.nixlore.dev>
-References: <327974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.django-modeltranslation: 0.19.3 -> 0.19.5
+Date: Wed, 17 Jul 2024 20:36:57 +0000
+Message-ID: <327963.r2183988062@nixpkgs.nixlore.dev>
+In-Reply-To: <327963@nixpkgs.nixlore.dev>
+References: <327963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327963#pullrequestreview-2183988062
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec65fe34a416807cb0e4392bddae36178761f3eb.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

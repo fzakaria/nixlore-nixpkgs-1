@@ -1,44 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shellhub-agent: 0.15.1 -> 0.16.0
-Date: Wed, 17 Jul 2024 10:51:51 +0000
-Message-ID: <327884.patch.ac9d4dadd70b@nixpkgs.nixlore.dev>
-In-Reply-To: <327884@nixpkgs.nixlore.dev>
-References: <327884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix: restore xorgserver dep to herbstluftwm
+Date: Wed, 17 Jul 2024 10:53:04 +0000
+Message-ID: <327875.r2182574345@nixpkgs.nixlore.dev>
+In-Reply-To: <327875@nixpkgs.nixlore.dev>
+References: <327875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327884/commits/ac9d4dadd70b3d8d43edc14bb698ffb93690968e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327875#pullrequestreview-2182574345
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/shellhub-agent/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/shellhub-agent/default.nix b/pkgs/applications/networking/shellhub-agent/default.nix
-index 9a50dcb17f17..192f8f02c71c 100644
---- a/pkgs/applications/networking/shellhub-agent/default.nix
-+++ b/pkgs/applications/networking/shellhub-agent/default.nix
-@@ -11,18 +11,18 @@
- 
- buildGoModule rec {
-   pname = "shellhub-agent";
--  version = "0.15.1";
-+  version = "0.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "shellhub-io";
-     repo = "shellhub";
-     rev = "v${version}";
--    hash = "sha256-QwbxGym0eesCzrT//1+Hcr15B4nFck5u1VNRU8xE3Qo=";
-+    hash = "sha256-CJ9ZkoQmZlDI9mgZkEOWuJn66Dvt2f1DjPGf140qJDg=";
-   };
- 
-   modRoot = "./agent";
- 
--  vendorHash = "sha256-JlfQRYdmxghGrKGwrn8jK1m32EhskmhMiyxNHZma0N0=";
-+  vendorHash = "sha256-QWscqQlkvpfvJnI4C74qqD2P9V7ZAY29kCLF1WTTJ7Q=";
- 
-   ldflags = [ "-s" "-w" "-X main.AgentVersion=v${version}" ];
- 
+Thank you!
+
+Reviewed-by: timokau <timokau@users.noreply.github.com>

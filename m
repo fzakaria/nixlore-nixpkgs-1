@@ -1,15 +1,27 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Mastermindaxe" <Mastermindaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-mail: Enable tests
-Date: Wed, 17 Jul 2024 12:54:45 +0000
-Message-ID: <326842.c2233255633@nixpkgs.nixlore.dev>
-In-Reply-To: <326842@nixpkgs.nixlore.dev>
-References: <326842@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_vscode-langservers-extracted:_avoid_vscodium_ru?= =?utf-8?q?ntime_dependencies_by_=E2=80=A6?=
+Date: Wed, 17 Jul 2024 13:14:46 +0000
+Message-ID: <326571.rc1681032326@nixpkgs.nixlore.dev>
+In-Reply-To: <326571.rc1680927647@nixpkgs.nixlore.dev>
+References: <326571@nixpkgs.nixlore.dev> <326571.rc1680927647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326842#issuecomment-2233255633
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326571#discussion_r1681032326
+X-GitHub-Login: Mastermindaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-or we could disable tests for that specific platforms until someone has the time to test and make a PR?
+> diff --git a/pkgs/development/tools/language-servers/vscode-langservers-extracted/default.nix b/pkgs/development/tools/language-servers/vscode-langservers-extracted/default.nix
+> @@ -1,24 +1,31 @@
+> [...]
+> +
+>    buildPhase =
+>      let
+>        extensions =
+>          if stdenv.isDarwin
+> -        then "${vscodium}/Applications/VSCodium.app/Contents/Resources/app/extensions"
+> -        else "${vscodium}/lib/vscode/resources/app/extensions";
+> +        then "../Contents/Resources/app/extensions"
+
+Same 👍

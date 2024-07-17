@@ -1,17 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "21CSM" <21CSM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.langchain, langchain-core, etc. builds don't match the version number
-Date: Wed, 17 Jul 2024 22:15:13 +0000
-Message-ID: <328033.c2234434331@nixpkgs.nixlore.dev>
-In-Reply-To: <328033@nixpkgs.nixlore.dev>
-References: <328033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.fill-labs.dependi: init at 0.7.2
+Date: Wed, 17 Jul 2024 22:16:18 +0000
+Message-ID: <327812.rc1681830818@nixpkgs.nixlore.dev>
+In-Reply-To: <327812.rc1681299872@nixpkgs.nixlore.dev>
+References: <327812@nixpkgs.nixlore.dev> <327812.rc1681299872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328033#issuecomment-2234434331
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327812#discussion_r1681830818
+X-GitHub-Login: 21CSM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was part of a bulk update of python packages, and the version was determined programmatically from the update script used for all Python packages.
+> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+> @@ -1814,6 +1814,23 @@ let
+>          };
+>        };
+>  
+> +      fill-labs.dependi = buildVscodeMarketplaceExtension {
+> +        mktplcRef = {
+> +          name = "dependi";
+> +          publisher = "fill-labs";
+> +          version = "0.7.1";
 
-I'll leave this with the maintainer.
+Thanks, I have updated the PR. Let me know if anything needs to be modified.

@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "kiike" <kiike@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsPackages.elisp-ffi: clean
-Date: Wed, 17 Jul 2024 16:14:27 +0000
-Message-ID: <327942.r2183401891@nixpkgs.nixlore.dev>
-In-Reply-To: <327942@nixpkgs.nixlore.dev>
-References: <327942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basedpyright: 1.13.2 -> 1.14.0
+Date: Wed, 17 Jul 2024 16:14:35 +0000
+Message-ID: <327958.closed.1721232875@nixpkgs.nixlore.dev>
+In-Reply-To: <327958@nixpkgs.nixlore.dev>
+References: <327958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327942#pullrequestreview-2183401891
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327958
+X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+Closed without merging.

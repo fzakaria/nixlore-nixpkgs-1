@@ -1,35 +1,52 @@
-From: "Yash-Garg" <me@yashgarg.dev>
+From: "Yash Garg" <me@yashgarg.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add yash-garg
-Date: Wed, 17 Jul 2024 19:12:42 +0000
-Message-ID: <327997.patch.8a7c4073e2c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] termsnap: init at 0.3.0
+Date: Wed, 17 Jul 2024 19:12:43 +0000
+Message-ID: <327997.patch.61c406bef524@nixpkgs.nixlore.dev>
 In-Reply-To: <327997@nixpkgs.nixlore.dev>
 References: <327997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327997/commits/8a7c4073e2c3fb979f3eab5758f6d7b17fe4e285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327997/commits/61c406bef52470fecd5eebbd79511da174393837
 X-GitHub-Login: yash-garg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/te/termsnap/package.nix | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 pkgs/by-name/te/termsnap/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 10c8b75638a9..f983ef8a5259 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -22164,6 +22164,12 @@
-     githubId = 3705333;
-     name = "Dmitry V.";
-   };
-+  yash-garg = {
-+    email = "me@yashgarg.dev";
-+    github = "yash-garg";
-+    githubId = 33605526;
-+    name = "Yash Garg";
+diff --git a/pkgs/by-name/te/termsnap/package.nix b/pkgs/by-name/te/termsnap/package.nix
+new file mode 100644
+index 000000000000..55648f690d14
+--- /dev/null
++++ b/pkgs/by-name/te/termsnap/package.nix
+@@ -0,0 +1,27 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "termsnap";
++  version = "0.3.0";
++
++  src = fetchFromGitHub {
++    owner = "tomcur";
++    repo = "termsnap";
++    rev = "termsnap-v${version}";
++    sha256 = "sha256-FTgbbiDlHXGjkv3a2TAxjAqdClWkuteyUrtjQ8fMSIs=";
 +  };
-   yavko = {
-     name = "Yavor Kolev";
-     email = "yavornkolev@gmail.com";
++
++  cargoSha256 = "sha256-hXlRkqcMHFEAnm883Q8sR8gcEbSNMutoJQsMW2M5wOY=";
++
++  meta = with lib; {
++    description = "Create SVGs from terminal output";
++    homepage = "https://github.com/tomcur/termsnap";
++    license = licenses.mit;
++    maintainers = with maintainers; [ yash-garg ];
++    mainProgram = "termsnap";
++  };
++}

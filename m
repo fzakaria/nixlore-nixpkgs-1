@@ -1,52 +1,202 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.pysmi: 0.3.4 -> 1.4.4; python312Packages.pysnmp: 4.4.2 -> 6.2.2
-Date: Wed, 17 Jul 2024 23:04:01 +0000
-Message-ID: <328047@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.pysmi: 0.3.4 -> 1.4.4
+Date: Wed, 17 Jul 2024 23:04:02 +0000
+Message-ID: <328047.patch.ee092285e676@nixpkgs.nixlore.dev>
+In-Reply-To: <328047@nixpkgs.nixlore.dev>
+References: <328047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328047/commits/ee092285e676502e094d6b4c4c34a0c8d1464369
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removes the lextudio forks, which now have become the canonical pysmi/pysnmp source.
+https://github.com/lextudio/pysmi/blob/v1.4.4/CHANGES.rst
 
-https://github.com/lextudio/pysmi/compare/refs/tags/v0.3.4...v1.4.4
-https://github.com/lextudio/pysnmp/blob/v6.2.2/CHANGES.rst
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Absorbs pysmi-lextudio, since the author of pysmi has passed away and
+the lextudio fork has now become pysmi.
 ---
+ .../python-modules/pysmi-lextudio/default.nix | 46 ----------------
+ .../python-modules/pysmi/default.nix          | 54 ++++++++++++++-----
+ .../pysnmp-lextudio/default.nix               |  4 +-
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 5 files changed, 45 insertions(+), 62 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pysmi-lextudio/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328047
-base-commit: 358d937536279d27793b3cf12a9686c14254cc26
+diff --git a/pkgs/development/python-modules/pysmi-lextudio/default.nix b/pkgs/development/python-modules/pysmi-lextudio/default.nix
+deleted file mode 100644
+index 1b6225c3f8bf..000000000000
+--- a/pkgs/development/python-modules/pysmi-lextudio/default.nix
++++ /dev/null
+@@ -1,46 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  jinja2,
+-  ply,
+-  poetry-core,
+-  pythonOlder,
+-  requests,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "pysmi-lextudio";
+-  version = "1.4.3";
+-  pyproject = true;
+-
+-  disabled = pythonOlder "3.7";
+-
+-  src = fetchFromGitHub {
+-    owner = "lextudio";
+-    repo = "pysmi";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-JrWVoK7fqESUIJeprjB28iaqOEWgsTpTqUEmSZp9XDk=";
+-  };
+-
+-  nativeBuildInputs = [ poetry-core ];
+-
+-  propagatedBuildInputs = [
+-    jinja2
+-    ply
+-    requests
+-  ];
+-
+-  # Circular dependency on pysnmp-lextudio
+-  doCheck = false;
+-
+-  pythonImportsCheck = [ "pysmi" ];
+-
+-  meta = with lib; {
+-    description = "SNMP MIB parser";
+-    homepage = "https://github.com/lextudio/pysmi";
+-    changelog = "https://github.com/lextudio/pysmi/blob/v${version}/CHANGES.rst";
+-    license = licenses.bsd2;
+-    maintainers = with maintainers; [ fab ];
+-  };
+-}
+diff --git a/pkgs/development/python-modules/pysmi/default.nix b/pkgs/development/python-modules/pysmi/default.nix
+index 0d268a6c63ad..936c55b4d69b 100644
+--- a/pkgs/development/python-modules/pysmi/default.nix
++++ b/pkgs/development/python-modules/pysmi/default.nix
+@@ -1,29 +1,59 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
++
++  # build-system
++  poetry-core,
++
++  # dependencies
+   ply,
++  jinja2,
++  requests,
++
++  # tests
++  pysnmp,
++  pytestCheckHook,
+ }:
+ 
+-buildPythonPackage rec {
+-  version = "0.3.4";
+-  format = "setuptools";
++let self = buildPythonPackage rec {
++  version = "1.4.4";
+   pname = "pysmi";
++  pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "bd15a15020aee8376cab5be264c26330824a8b8164ed0195bd402dd59e4e8f7c";
++  src = fetchFromGitHub {
++    owner = "lextudio";
++    repo = "pysmi";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-9ArKo1UT4g+H8Z51NZ6rHlOhyz2grAc1V8Xl+ztfYic=";
+   };
+ 
+-  propagatedBuildInputs = [ ply ];
++  build-system = [ poetry-core ];
++
++  dependencies = [
++    ply
++    jinja2
++    requests
++  ];
+ 
+   # Tests require pysnmp, which in turn requires pysmi => infinite recursion
+   doCheck = false;
+ 
++  nativeCheckInputs = [
++    pysnmp
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "pysmi" ];
++
++  passthru.tests.pytest = self.overridePythonAttrs { doCheck = true; };
++
+   meta = with lib; {
+-    homepage = "http://pysmi.sf.net";
+-    description = "SNMP SMI/MIB Parser";
++    description = "SNMP MIB parser";
++    homepage = "https://github.com/lextudio/pysmi";
++    changelog = "https://github.com/lextudio/pysmi/blob/v${version}/CHANGES.rst";
+     license = licenses.bsd2;
+-    maintainers = with maintainers; [ koral ];
++    maintainers = with maintainers; [ fab ];
+   };
+-}
++};
++in self
+diff --git a/pkgs/development/python-modules/pysnmp-lextudio/default.nix b/pkgs/development/python-modules/pysnmp-lextudio/default.nix
+index d8df1a72c5c4..abca059a59a2 100644
+--- a/pkgs/development/python-modules/pysnmp-lextudio/default.nix
++++ b/pkgs/development/python-modules/pysnmp-lextudio/default.nix
+@@ -8,7 +8,7 @@
+ 
+   # dependencies
+   pyasn1,
+-  pysmi-lextudio,
++  pysmi,
+   pysnmpcrypto,
+ 
+   # tests
+@@ -32,7 +32,7 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [
+     pyasn1
+-    pysmi-lextudio
++    pysmi
+     pysnmpcrypto
+   ];
+ 
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index bd76f21132c1..fd9be8f4ebf6 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -461,6 +461,7 @@ mapAliases ({
+   pysha3 = throw "pysha3 has been removed, use safe-pysha3 instead"; # added 2023-05-20
+   pysmart-smartx = pysmart; # added 2021-10-22
+   pySmartDL = pysmartdl; # added 2023-10-11
++  pysmi-lextudio = pysmi; # added 2024-07-18
+   pysparse = throw "pysparse has been abandoned upstream."; # added 2023-02-28
+   pyspotify = throw "pyspotify has been removed because Spotify stopped supporting libspotify"; # added 2022-05-29
+   PyStemmer = pystemmer; # added 2023-02-19
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1760c713dc13..d1f661b36baf 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12423,8 +12423,6 @@ self: super: with self; {
+ 
+   pysmi = callPackage ../development/python-modules/pysmi { };
+ 
+-  pysmi-lextudio = callPackage ../development/python-modules/pysmi-lextudio { };
+-
+   pysml = callPackage ../development/python-modules/pysml { };
+ 
+   pysmlight = callPackage ../development/python-modules/pysmlight { };

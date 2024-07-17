@@ -1,50 +1,68 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] emacsPackages.elisp-ffi: clean
-Date: Wed, 17 Jul 2024 14:57:51 +0000
-Message-ID: <327942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] emacsPackages.elisp-ffi: clean
+Date: Wed, 17 Jul 2024 14:57:52 +0000
+Message-ID: <327942.patch.359166a810aa@nixpkgs.nixlore.dev>
+In-Reply-To: <327942@nixpkgs.nixlore.dev>
+References: <327942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327942/commits/359166a810aa5b103730c0e52e1bf655c745374e
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-related: https://github.com/NixOS/nixpkgs/issues/278925
-
-This package probably have been broken for a long time because there is no built binary in the result package.  However, fixing that is not in the scope of this PR.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual-packages/elisp-ffi/default.nix     | 19 +++++--------------
+ 1 file changed, 5 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327942
-base-commit: 88fe9aab601a1599431eb664bd29b7a824914113
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/elisp-ffi/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/elisp-ffi/default.nix
+index 74b829701b0b..5a562acf25a3 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/elisp-ffi/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/elisp-ffi/default.nix
+@@ -3,22 +3,17 @@
+ , fetchFromGitHub
+ , pkg-config
+ , libffi
+-, writeText
+ }:
+ 
+-let
+-  rev = "da37c516a0e59bdce63fb2dc006a231dee62a1d9";
+-in melpaBuild {
++melpaBuild {
+   pname = "elisp-ffi";
+-  version = "20170518.0";
+-
+-  commit = rev;
++  version = "1.0.0-unstable-2017-05-18";
+ 
+   src = fetchFromGitHub {
+     owner = "skeeto";
+     repo = "elisp-ffi";
+-    inherit rev;
+-    sha256 = "sha256-StOezQEnNTjRmjY02ub5FRh59aL6gWfw+qgboz0wF94=";
++    rev = "da37c516a0e59bdce63fb2dc006a231dee62a1d9";
++    hash = "sha256-StOezQEnNTjRmjY02ub5FRh59aL6gWfw+qgboz0wF94=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+@@ -30,10 +25,6 @@ in melpaBuild {
+     make
+  '';
+ 
+-  recipe = writeText "recipe" ''
+-   (elisp-ffi :repo "skeeto/elisp-ffi" :fetcher github)
+-  '';
+-
+   meta = {
+     description = "Emacs Lisp Foreign Function Interface";
+     longDescription = ''
+@@ -42,6 +33,6 @@ in melpaBuild {
+         driving a subprocess to do the heavy lifting, passing result
+         values on to Emacs.
+       '';
+-    license = lib.licenses.publicDomain;
++    license = lib.licenses.unlicense;
+   };
+ }

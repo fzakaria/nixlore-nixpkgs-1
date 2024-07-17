@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fichub-cli: init at 0.10.3
-Date: Wed, 17 Jul 2024 17:07:18 +0000
-Message-ID: <325173.rc1681401769@nixpkgs.nixlore.dev>
-In-Reply-To: <325173.patch.aca2ed897385@nixpkgs.nixlore.dev>
-References: <325173@nixpkgs.nixlore.dev> <325173.patch.aca2ed897385@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jul 2024 18:03:51 +0000
+Message-ID: <325173.rc1681488760@nixpkgs.nixlore.dev>
+In-Reply-To: <325173.rc1681401769@nixpkgs.nixlore.dev>
+References: <325173@nixpkgs.nixlore.dev> <325173.rc1681401769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325173#discussion_r1681401769
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325173#discussion_r1681488760
+X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "test_cli_infile"
 > +  ];
 
-```suggestion
-  disabledTestPaths = [
-    # Loading tests tries to download something from pypi.org
-    "tests/test_cli.py"
-  ];
-```
+The reason I disabled those tests individually and not the entire file is that there is one test in that file that doesn't try to access the network and thus succeeds (even though all it is doing is checking the version). Did you mean to disable that as well?

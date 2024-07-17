@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] poptracker: add XDG desktop file and format with nixfmt-rfc-style
-Date: Wed, 17 Jul 2024 18:20:31 +0000
-Message-ID: <326697.merged.1721240431@nixpkgs.nixlore.dev>
-In-Reply-To: <326697@nixpkgs.nixlore.dev>
-References: <326697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] replay-sorcery: remove as it is unmaintained upstream
+Date: Wed, 17 Jul 2024 18:37:52 +0000
+Message-ID: <326894.merged.1721241472@nixpkgs.nixlore.dev>
+In-Reply-To: <326894@nixpkgs.nixlore.dev>
+References: <326894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326697
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326894
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7da38c621046f8624d96688415bb8c2840ae879.
+Merged into master as b37088de746d20f60d2e5ba236c40ff99d4f7f8a.

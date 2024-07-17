@@ -1,15 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] amdgpu_top: 0.8.2 -> 0.8.5
-Date: Wed, 17 Jul 2024 13:56:03 +0000
-Message-ID: <325549.merged.1721224563@nixpkgs.nixlore.dev>
-In-Reply-To: <325549@nixpkgs.nixlore.dev>
-References: <325549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] mini-treewide: use melpabuild in some Elisp packages
+Date: Wed, 17 Jul 2024 14:02:22 +0000
+Message-ID: <325168.rc1681115971@nixpkgs.nixlore.dev>
+In-Reply-To: <325168.patch.92b5736994c4@nixpkgs.nixlore.dev>
+References: <325168@nixpkgs.nixlore.dev> <325168.patch.92b5736994c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325549
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325168#discussion_r1681115971
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as dc698a042a588d2131e9ad4709ff4da55dc33897.
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/acm-terminal/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/acm-terminal/default.nix
+> @@ -1,55 +1,34 @@
+> [...]
+> -, writeScript
+> +{
+> +  lib,
+> +  acm,
+> +  fetchFromGitHub,
+> +  melpaBuild,
+> +  popon,
+> +  unstableGitUpdater,
+
+Just a nit, but for the packages I maintain I prefer to keep these in the same order they're used rather than alphabetical order (with lib & stdenv as an exception).

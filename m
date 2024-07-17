@@ -1,15 +1,27 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rhoas: fix shell completion install
-Date: Wed, 17 Jul 2024 08:32:41 +0000
-Message-ID: <327130.c2232742999@nixpkgs.nixlore.dev>
-In-Reply-To: <327130@nixpkgs.nixlore.dev>
-References: <327130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/frr: refactor
+Date: Wed, 17 Jul 2024 09:25:53 +0000
+Message-ID: <327099.rc1680733115@nixpkgs.nixlore.dev>
+In-Reply-To: <327099.patch.ecdfb14ef92a@nixpkgs.nixlore.dev>
+References: <327099@nixpkgs.nixlore.dev> <327099.patch.ecdfb14ef92a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327130#issuecomment-2232742999
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327099#discussion_r1680733115
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested with `nix build .#rhoas` and `nix build .#pkgsCross.aarch64-multiplatform.rhoas`.
+> diff --git a/nixos/modules/services/networking/frr.nix b/nixos/modules/services/networking/frr.nix
+> @@ -25,210 +69,260 @@ let
+> [...]
+> +          Type = "forking";
+> +          NotifyAccess = "all";
+> +          StartLimitBurst = "3";
+> +          TimeoutSec = 120;
+> +          WatchdogSec = 60;
+> +          RestartSec = 5;
+> +          Restart = "always";
+> +          LimitNOFILE = 1024;
+
+Please add a comment here, that this should be increased, in setups with many routing peers (e.g. BGP) and/or management connections.

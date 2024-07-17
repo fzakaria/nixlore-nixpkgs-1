@@ -1,26 +1,32 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.fill-labs.dependi: init at 0.7.2
-Date: Wed, 17 Jul 2024 16:33:45 +0000
-Message-ID: <327812.rc1681359042@nixpkgs.nixlore.dev>
-In-Reply-To: <327812.rc1681299872@nixpkgs.nixlore.dev>
-References: <327812@nixpkgs.nixlore.dev> <327812.rc1681299872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] azure-cli-extensions: update package set
+Date: Wed, 17 Jul 2024 16:35:14 +0000
+Message-ID: <327959.c2233732114@nixpkgs.nixlore.dev>
+In-Reply-To: <327959@nixpkgs.nixlore.dev>
+References: <327959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327812#discussion_r1681359042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327959#issuecomment-2233732114
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-> @@ -1814,6 +1814,23 @@ let
->          };
->        };
->  
-> +      fill-labs.dependi = buildVscodeMarketplaceExtension {
-> +        mktplcRef = {
-> +          name = "dependi";
-> +          publisher = "fill-labs";
-> +          version = "0.7.1";
+Result of `nixpkgs-review pr 327959` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Yes. Title needs to be updated. And it should be a single commit for extension.
+  14 packages built:
+
+- azure-cli-extensions.acat
+- azure-cli-extensions.acat.dist
+- azure-cli-extensions.aks-preview
+- azure-cli-extensions.aks-preview.dist
+- azure-cli-extensions.bastion
+- azure-cli-extensions.bastion.dist
+- azure-cli-extensions.informatica
+- azure-cli-extensions.informatica.dist
+- azure-cli-extensions.monitor-control-service
+- azure-cli-extensions.monitor-control-service.dist
+- azure-cli-extensions.redisenterprise
+- azure-cli-extensions.redisenterprise.dist
+- azure-cli-extensions.vm-repair
+- azure-cli-extensions.vm-repair.dist

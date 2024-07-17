@@ -1,30 +1,20 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spice-autorandr: add all linux platforms
-Date: Wed, 17 Jul 2024 20:40:43 +0000
-Message-ID: <328018.patch.c994033a5e62@nixpkgs.nixlore.dev>
-In-Reply-To: <328018@nixpkgs.nixlore.dev>
-References: <328018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] brainflow: init at 5.12.1
+Date: Wed, 17 Jul 2024 20:52:13 +0000
+Message-ID: <328019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328018/commits/c994033a5e62e17097a87070531e69c6c3ab504f
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328019
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spice-autorandr/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-24.05`, triggered by a label in #324462.
 
-diff --git a/pkgs/by-name/sp/spice-autorandr/package.nix b/pkgs/by-name/sp/spice-autorandr/package.nix
-index bcb063b9dd1a..4e3ba971fd02 100644
---- a/pkgs/by-name/sp/spice-autorandr/package.nix
-+++ b/pkgs/by-name/sp/spice-autorandr/package.nix
-@@ -46,6 +46,6 @@ stdenv.mkDerivation  {
-     maintainers = with lib.maintainers; [
-       dmytrokyrychuk
-     ];
--    platforms = [ "x86_64-linux" ];
-+    platforms = lib.platforms.linux;
-   };
- }
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/328019
+base-commit: c716603a63aca44f39bef1986c13402167450e0a

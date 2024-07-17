@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] borgmatic-exporter: init at 0.2.5
-Date: Wed, 17 Jul 2024 17:08:29 +0000
-Message-ID: <290452.merged.1721236109@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jul 2024 17:09:05 +0000
+Message-ID: <290452.c2233792036@nixpkgs.nixlore.dev>
 In-Reply-To: <290452@nixpkgs.nixlore.dev>
 References: <290452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290452
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290452#issuecomment-2233792036
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1607a42b498bfbc12472bcf5558f44006219afa9.
+Successfully created backport PR for `release-24.05`:
+- #327975

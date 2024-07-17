@@ -1,32 +1,21 @@
-From: "tm-drtina" <tm-drtina@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql: add `upgrade.*` options
-Date: Wed, 17 Jul 2024 17:35:16 +0000
-Message-ID: <327966.rc1681444904@nixpkgs.nixlore.dev>
-In-Reply-To: <327966.rc1681383826@nixpkgs.nixlore.dev>
-References: <327966@nixpkgs.nixlore.dev> <327966.rc1681383826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/users-groups: avoid top level `with lib`; use `lib` before `builtins`
+Date: Wed, 17 Jul 2024 17:35:28 +0000
+Message-ID: <327757.r2183580409@nixpkgs.nixlore.dev>
+In-Reply-To: <327757@nixpkgs.nixlore.dev>
+References: <327757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327966#discussion_r1681444904
-X-GitHub-Login: tm-drtina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327757#pullrequestreview-2183580409
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-> @@ -631,6 +744,48 @@ in
-> [...]
-> +              echo "Cannot detect old PostgreSQL data dir!"
-> +              return
-> +            fi
-> +            old_bin=$(export $prev_postgresql_env; command -v postgres)
-> +            if [[ -z "$old_bin" ]]; then
-> +              echo "Cannot detect old PostgreSQL binary!"
-> +              return
-> +            fi
+Approved.
 
-The idea was to specify only the "final state" and let the system figure out how to do the upgrade.
-This was one of the main points in the original PR discussion.
+As discussed, we may want to reduce amount of boilerplate a bit, and either have smaller local `let` blocks where they're needed or (*gasp*) use `with lib;` for small scopes.
 
-Also this is only one-time script, when the 'current' symlink does not exist and will never run again. And as mentiond above, I expect for most people it will never run.
+@philiptaron I'm sure you inspected this file and found that it's not worth doing that right here right now. If there is potential though, you could add a `# XXX: ...` comment to the big block so the next person can pick it up. Otherwise, let's make it more readable for all those beginners reading NixOS code for the first time.
 
-e.g. we are upgrading from an unsupported version, which we cannot reference from the nixpkgs
+Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>

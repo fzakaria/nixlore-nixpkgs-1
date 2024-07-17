@@ -1,30 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.cf-xarray: 0.9.3 -> 0.9.4
-Date: Wed, 17 Jul 2024 11:49:24 +0000
-Message-ID: <327892.c2233125530@nixpkgs.nixlore.dev>
-In-Reply-To: <327892@nixpkgs.nixlore.dev>
-References: <327892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.vscoq-language-server: 2.1.2 -> 2.1.4
+Date: Wed, 17 Jul 2024 11:51:25 +0000
+Message-ID: <327737.merged.1721217085@nixpkgs.nixlore.dev>
+In-Reply-To: <327737@nixpkgs.nixlore.dev>
+References: <327737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327892#issuecomment-2233125530
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327737
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 327892` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  12 packages built:
-
-- python311Packages.cf-xarray
-- python311Packages.cf-xarray.dist
-- python311Packages.qcodes
-- python311Packages.qcodes-contrib-drivers
-- python311Packages.qcodes-contrib-drivers.dist
-- python311Packages.qcodes.dist
-- python312Packages.cf-xarray
-- python312Packages.cf-xarray.dist
-- python312Packages.qcodes
-- python312Packages.qcodes-contrib-drivers
-- python312Packages.qcodes-contrib-drivers.dist
-- python312Packages.qcodes.dist
+Merged into master as 8b7d5e1d6df034339b657eb688708c803e80afa7.

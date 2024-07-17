@@ -1,15 +1,20 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] Packages too important to be orphaned
-Date: Wed, 17 Jul 2024 12:46:37 +0000
-Message-ID: <327779.c2233239712@nixpkgs.nixlore.dev>
-In-Reply-To: <327779@nixpkgs.nixlore.dev>
-References: <327779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tabiew: 0.4.1 -> 0.6.0
+Date: Wed, 17 Jul 2024 12:46:48 +0000
+Message-ID: <327841.c2233240101@nixpkgs.nixlore.dev>
+In-Reply-To: <327841@nixpkgs.nixlore.dev>
+References: <327841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327779#issuecomment-2233239712
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327841#issuecomment-2233240101
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah I see 😅
+Result of `nixpkgs-review pr 327841` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- tabiew
+- tabiew.man

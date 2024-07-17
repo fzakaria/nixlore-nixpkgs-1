@@ -1,19 +1,25 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] wrapCC, wrapBintools: use absolute paths
-Date: Wed, 17 Jul 2024 04:42:13 +0000
-Message-ID: <314920.c2232402337@nixpkgs.nixlore.dev>
-In-Reply-To: <314920@nixpkgs.nixlore.dev>
-References: <314920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] qemu: add user space emulator only variant
+Date: Wed, 17 Jul 2024 07:37:07 +0000
+Message-ID: <314998.rc1680572957@nixpkgs.nixlore.dev>
+In-Reply-To: <314998.patch.451812fb8263@nixpkgs.nixlore.dev>
+References: <314998@nixpkgs.nixlore.dev> <314998.patch.451812fb8263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314920#issuecomment-2232402337
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314998#discussion_r1680572957
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Why not to generalize it? Regardless the need of absolute paths, I think we should begin to treat cross-compilation as first class and native compilation as a particular case of it.
+> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+> @@ -208,6 +227,11 @@ stdenv.mkDerivation (finalAttrs: {
+>      for f in $out/bin/qemu-system-*; do
+>        wrapGApp $f
+>      done
+> +  '' + lib.optionalString stdenv.hostPlatform.isStatic ''
+> +    # HACK: Otherwise the result will have the entire buildinput closure
 
-Yes, I completely agree with this! Unfortunately, GCC and the existing C ecosystem makes it much harder than it should be, and potentially having multiple matching binaries on the search path doesn’t help that…
-
-On that note, we’ve had several PRs recently that added useful information to the stdenv (e.g. #290081), so perhaps we can also warn about binaries under the same name present in multiple PATH entries 🤔
+```suggestion
+    # HACK: Otherwise the result will have the entire buildInputs closure
+```

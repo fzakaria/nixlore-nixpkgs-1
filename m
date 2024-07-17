@@ -1,15 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/swap: avoid top-level `with` expressions
-Date: Wed, 17 Jul 2024 18:23:15 +0000
-Message-ID: <327991.merged.1721240595@nixpkgs.nixlore.dev>
-In-Reply-To: <327991@nixpkgs.nixlore.dev>
-References: <327991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lollypop: 1.4.39 -> 1.4.40
+Date: Wed, 17 Jul 2024 18:26:54 +0000
+Message-ID: <327988.c2233978827@nixpkgs.nixlore.dev>
+In-Reply-To: <327988@nixpkgs.nixlore.dev>
+References: <327988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327991
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327988#issuecomment-2233978827
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33a4732e46b4f669822e4ee81e74efb28e29075c.
+Could you, in a separate commit, also move the file to `pkgs/by-name`?

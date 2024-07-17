@@ -1,17 +1,17 @@
-From: "haslersn" <haslersn@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] any-nix-shell: 1.2.1 -> 2.0.0
-Date: Wed, 17 Jul 2024 10:30:16 +0000
-Message-ID: <327866.c2232976263@nixpkgs.nixlore.dev>
-In-Reply-To: <327866@nixpkgs.nixlore.dev>
-References: <327866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] python311Packages.manifestoo-core: 1.5 -> 1.6
+Date: Wed, 17 Jul 2024 10:32:35 +0000
+Message-ID: <327881.r2182532783@nixpkgs.nixlore.dev>
+In-Reply-To: <327881@nixpkgs.nixlore.dev>
+References: <327881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327866#issuecomment-2232976263
-X-GitHub-Login: haslersn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327881#pullrequestreview-2182532783
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The [current](https://github.com/haslersn/any-nix-shell/releases/tag/v1.2.1) stable version is more than 3 years old, and is missing some important fixes, especially [this](https://github.com/haslersn/any-nix-shell/pull/13) one that adds support to `nix run` and fixes `nix shell`.
+Approved.
 
-You could have just requested a new release at the https://github.com/haslersn/any-nix-shell repo.
+Reviewed-by: yajo <yajo@users.noreply.github.com>

@@ -1,19 +1,23 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_vscode-langservers-extracted:_avoid_vscodium_ru?= =?utf-8?q?ntime_dependencies_by_=E2=80=A6?=
-Date: Tue, 16 Jul 2024 22:47:53 +0000
-Message-ID: <326571.c2231944084@nixpkgs.nixlore.dev>
-In-Reply-To: <326571@nixpkgs.nixlore.dev>
-References: <326571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poptracker: add XDG desktop file and format with nixfmt-rfc-style
+Date: Wed, 17 Jul 2024 01:15:08 +0000
+Message-ID: <326697.rc1680235323@nixpkgs.nixlore.dev>
+In-Reply-To: <326697.rc1676857168@nixpkgs.nixlore.dev>
+References: <326697@nixpkgs.nixlore.dev> <326697.rc1676857168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326571#issuecomment-2231944084
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326697#discussion_r1680235323
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The path you're looking for is:
+> diff --git a/pkgs/by-name/po/poptracker/package.nix b/pkgs/by-name/po/poptracker/package.nix
+> @@ -26,14 +29,15 @@ stdenv.mkDerivation (finalAttrs: {
+>    patches = [ ./assets-path.diff ];
+>  
+>    postPatch = ''
+> -     substituteInPlace src/poptracker.cpp --replace "@assets@" "$out/share/$pname/"
+> +    substituteInPlace src/poptracker.cpp --replace "@assets@" "$out/share/$pname/"
 
-```
-../VSCodium.app/Contents/Resources/app/extensions
-```
+Fixed

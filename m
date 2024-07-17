@@ -1,49 +1,64 @@
-From: "21CSM" <21CSM@users.noreply.github.com>
+From: "21CSM" <81891917+21CSM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.fill-labs.dependi: init at 0.7.1
-Date: Wed, 17 Jul 2024 04:53:31 +0000
-Message-ID: <327809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.fill-labs.dependi: init at 0.7.1
+Date: Wed, 17 Jul 2024 04:53:32 +0000
+Message-ID: <327809.patch.6b4a39197159@nixpkgs.nixlore.dev>
+In-Reply-To: <327809@nixpkgs.nixlore.dev>
+References: <327809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327809/commits/6b4a39197159e8b412be730c265b19bb5600f923
 X-GitHub-Login: 21CSM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds [dependi](https://marketplace.visualstudio.com/items?itemName=fill-labs.dependi), which is a new extension that deprecates [crates](https://marketplace.visualstudio.com/items?itemName=serayuzgur.crates).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix                 |  6 ++++++
+ .../editors/vscode/extensions/default.nix       | 17 +++++++++++++++++
+ 2 files changed, 23 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327809
-base-commit: 7936809dd445f54a61c8191a7948d73e17884d53
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bf82513ba005..6c3453cdd403 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -159,6 +159,12 @@
+     github = "13r0ck";
+     githubId = 58987761;
+   };
++  _21CSM = {
++    name = "21CSM";
++    email = "21CSM@tutanota.com";
++    github = "21CSM";
++    githubId = 81891917;
++  };
+   _21eleven = {
+     name = "Noah Lidell";
+     email = "noahlidell@gmail.com";
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index e11d3dd2febe..1480ed2bf956 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -1814,6 +1814,23 @@ let
+         };
+       };
+ 
++      fill-labs.dependi = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "dependi";
++          publisher = "fill-labs";
++          version = "0.7.1";
++          hash = "sha256-RCEh3cy4JVwdEEY3LVAj+0yDQ/6KgvL3QvQEbU5EfYw=";
++        };
++        meta = {
++          changelog = "https://marketplace.visualstudio.com/items/fill-labs.dependi/changelog";
++          description = "Empowers developers to efficiently manage dependencies and address vulnerabilities in Rust, Go, JavaScript, and Python projects.";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=fill-labs.dependi";
++          homepage = "https://github.com/filllabs/dependi";
++          license = lib.licenses.unfree;
++          maintainers = [ lib.maintainers._21CSM ];
++        };
++      };
++
+       firefox-devtools.vscode-firefox-debug = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "vscode-firefox-debug";

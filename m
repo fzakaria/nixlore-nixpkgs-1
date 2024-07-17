@@ -1,19 +1,19 @@
-From: "rinx" <rinx@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regal: 0.23.1 -> 0.24.0
-Date: Wed, 17 Jul 2024 06:49:48 +0000
-Message-ID: <327824.r2182044703@nixpkgs.nixlore.dev>
-In-Reply-To: <327824@nixpkgs.nixlore.dev>
-References: <327824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnuastro: 0.22 -> 0.23
+Date: Wed, 17 Jul 2024 06:51:22 +0000
+Message-ID: <327773.c2232558843@nixpkgs.nixlore.dev>
+In-Reply-To: <327773@nixpkgs.nixlore.dev>
+References: <327773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327824#pullrequestreview-2182044703
-X-GitHub-Login: rinx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327773#issuecomment-2232558843
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 327773` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I've tested on darwin/arm64. LGTM :+1:
+  1 package built:
 
-Reviewed-by: rinx <rinx@users.noreply.github.com>
+- gnuastro

@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcsfuse: 2.3.1 -> 2.3.2
-Date: Wed, 17 Jul 2024 20:33:38 +0000
-Message-ID: <327934.r2183982576@nixpkgs.nixlore.dev>
-In-Reply-To: <327934@nixpkgs.nixlore.dev>
-References: <327934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages.elisp-ffi: clean
+Date: Wed, 17 Jul 2024 20:33:41 +0000
+Message-ID: <327942.merged.1721248421@nixpkgs.nixlore.dev>
+In-Reply-To: <327942@nixpkgs.nixlore.dev>
+References: <327942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327934#pullrequestreview-2183982576
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327942
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 2e4f6a752fb08587c17cdec28bebddf6fd14c90d.

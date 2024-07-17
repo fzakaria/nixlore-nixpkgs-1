@@ -1,51 +1,156 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Swift: remove dtzwill and create team
-Date: Wed, 17 Jul 2024 16:16:35 +0000
-Message-ID: <327960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] treewide: remove dtzWill as maintainer [no orphans]
+Date: Wed, 17 Jul 2024 16:16:36 +0000
+Message-ID: <327960.patch.c9f7d60011d6@nixpkgs.nixlore.dev>
+In-Reply-To: <327960@nixpkgs.nixlore.dev>
+References: <327960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327960/commits/c9f7d60011d69933fa103cf4bbdbc9c9bd05bd5a
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Since theey is not active in a long span of time.
 
-Marking @dtzWill
+None of the packages in this commit are orphan.
 
-Related to https://github.com/NixOS/nixpkgs/issues/290642
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+All the packages listed here are related to Swift programming language compiler
+suite.
 ---
+ pkgs/development/compilers/swift/compiler/default.nix      | 2 +-
+ pkgs/development/compilers/swift/foundation/default.nix    | 2 +-
+ pkgs/development/compilers/swift/libdispatch/default.nix   | 2 +-
+ pkgs/development/compilers/swift/sourcekit-lsp/default.nix | 2 +-
+ pkgs/development/compilers/swift/swift-docc/default.nix    | 2 +-
+ pkgs/development/compilers/swift/swift-driver/default.nix  | 2 +-
+ pkgs/development/compilers/swift/swift-format/default.nix  | 2 +-
+ pkgs/development/compilers/swift/swiftpm/default.nix       | 2 +-
+ pkgs/development/compilers/swift/xctest/default.nix        | 2 +-
+ pkgs/development/tools/swiftpm2nix/default.nix             | 2 +-
+ 10 files changed, 10 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327960
-base-commit: 521d48afa9ae596930a95325529df27fa7135ff5
+diff --git a/pkgs/development/compilers/swift/compiler/default.nix b/pkgs/development/compilers/swift/compiler/default.nix
+index c00b93ac48f5..ffd1b27f14c5 100644
+--- a/pkgs/development/compilers/swift/compiler/default.nix
++++ b/pkgs/development/compilers/swift/compiler/default.nix
+@@ -702,7 +702,7 @@ in stdenv.mkDerivation {
+   meta = {
+     description = "Swift Programming Language";
+     homepage = "https://github.com/apple/swift";
+-    maintainers = with lib.maintainers; [ dtzWill trepetti dduan trundle stephank ];
++    maintainers = with lib.maintainers; [ trepetti dduan trundle stephank ];
+     license = lib.licenses.asl20;
+     platforms = with lib.platforms; linux ++ darwin;
+     # Swift doesn't support 32-bit Linux, unknown on other platforms.
+diff --git a/pkgs/development/compilers/swift/foundation/default.nix b/pkgs/development/compilers/swift/foundation/default.nix
+index eab509c5aaa1..99e6553d48b3 100644
+--- a/pkgs/development/compilers/swift/foundation/default.nix
++++ b/pkgs/development/compilers/swift/foundation/default.nix
+@@ -67,6 +67,6 @@ in stdenv.mkDerivation {
+     homepage = "https://github.com/apple/swift-corelibs-foundation";
+     platforms = lib.platforms.linux;
+     license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ dtzWill trepetti dduan trundle stephank ];
++    maintainers = with lib.maintainers; [ trepetti dduan trundle stephank ];
+   };
+ }
+diff --git a/pkgs/development/compilers/swift/libdispatch/default.nix b/pkgs/development/compilers/swift/libdispatch/default.nix
+index 4a0616ded5ac..92c30cf70502 100644
+--- a/pkgs/development/compilers/swift/libdispatch/default.nix
++++ b/pkgs/development/compilers/swift/libdispatch/default.nix
+@@ -37,6 +37,6 @@ in stdenv.mkDerivation {
+     homepage = "https://github.com/apple/swift-corelibs-libdispatch";
+     platforms = lib.platforms.linux;
+     license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ cmm dtzWill trepetti dduan trundle stephank ];
++    maintainers = with lib.maintainers; [ cmm trepetti dduan trundle stephank ];
+   };
+ }
+diff --git a/pkgs/development/compilers/swift/sourcekit-lsp/default.nix b/pkgs/development/compilers/swift/sourcekit-lsp/default.nix
+index ec05eea01bf4..be8fd39a5289 100644
+--- a/pkgs/development/compilers/swift/sourcekit-lsp/default.nix
++++ b/pkgs/development/compilers/swift/sourcekit-lsp/default.nix
+@@ -76,6 +76,6 @@ stdenv.mkDerivation {
+     homepage = "https://github.com/apple/sourcekit-lsp";
+     platforms = with lib.platforms; linux ++ darwin;
+     license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ dtzWill trepetti dduan trundle stephank ];
++    maintainers = with lib.maintainers; [ trepetti dduan trundle stephank ];
+   };
+ }
+diff --git a/pkgs/development/compilers/swift/swift-docc/default.nix b/pkgs/development/compilers/swift/swift-docc/default.nix
+index 5dec14eb475d..3ee6e461fab2 100644
+--- a/pkgs/development/compilers/swift/swift-docc/default.nix
++++ b/pkgs/development/compilers/swift/swift-docc/default.nix
+@@ -55,6 +55,6 @@ stdenv.mkDerivation {
+     homepage = "https://github.com/apple/swift-docc";
+     platforms = with lib.platforms; linux ++ darwin;
+     license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ dtzWill trepetti dduan trundle stephank ];
++    maintainers = with lib.maintainers; [ trepetti dduan trundle stephank ];
+   };
+ }
+diff --git a/pkgs/development/compilers/swift/swift-driver/default.nix b/pkgs/development/compilers/swift/swift-driver/default.nix
+index 3245fa1d8787..74ebdd5920f0 100644
+--- a/pkgs/development/compilers/swift/swift-driver/default.nix
++++ b/pkgs/development/compilers/swift/swift-driver/default.nix
+@@ -79,6 +79,6 @@ stdenv.mkDerivation {
+     homepage = "https://github.com/apple/swift-driver";
+     platforms = with lib.platforms; linux ++ darwin;
+     license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ dtzWill trepetti dduan trundle stephank ];
++    maintainers = with lib.maintainers; [ trepetti dduan trundle stephank ];
+   };
+ }
+diff --git a/pkgs/development/compilers/swift/swift-format/default.nix b/pkgs/development/compilers/swift/swift-format/default.nix
+index a3d939b85cbd..624c45d745c5 100644
+--- a/pkgs/development/compilers/swift/swift-format/default.nix
++++ b/pkgs/development/compilers/swift/swift-format/default.nix
+@@ -43,7 +43,7 @@ stdenv.mkDerivation {
+     homepage = "https://github.com/apple/swift-format";
+     platforms = with lib.platforms; linux ++ darwin;
+     license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ dtzWill trepetti dduan trundle stephank ];
++    maintainers = with lib.maintainers; [ trepetti dduan trundle stephank ];
+     mainProgram = "swift-format";
+   };
+ }
+diff --git a/pkgs/development/compilers/swift/swiftpm/default.nix b/pkgs/development/compilers/swift/swiftpm/default.nix
+index ff4f5f1e1b10..bc45fa86dd63 100644
+--- a/pkgs/development/compilers/swift/swiftpm/default.nix
++++ b/pkgs/development/compilers/swift/swiftpm/default.nix
+@@ -459,6 +459,6 @@ in stdenv.mkDerivation (commonAttrs // {
+     homepage = "https://github.com/apple/swift-package-manager";
+     platforms = with lib.platforms; linux ++ darwin;
+     license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ dtzWill trepetti dduan trundle stephank ];
++    maintainers = with lib.maintainers; [ trepetti dduan trundle stephank ];
+   };
+ })
+diff --git a/pkgs/development/compilers/swift/xctest/default.nix b/pkgs/development/compilers/swift/xctest/default.nix
+index c8003d8486f1..6cd956b1d2c2 100644
+--- a/pkgs/development/compilers/swift/xctest/default.nix
++++ b/pkgs/development/compilers/swift/xctest/default.nix
+@@ -50,6 +50,6 @@ in stdenv.mkDerivation {
+     homepage = "https://github.com/apple/swift-corelibs-xctest";
+     platforms = lib.platforms.all;
+     license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ dtzWill trepetti dduan trundle stephank ];
++    maintainers = with lib.maintainers; [ trepetti dduan trundle stephank ];
+   };
+ }
+diff --git a/pkgs/development/tools/swiftpm2nix/default.nix b/pkgs/development/tools/swiftpm2nix/default.nix
+index d9f50cb801d5..559671d3431e 100644
+--- a/pkgs/development/tools/swiftpm2nix/default.nix
++++ b/pkgs/development/tools/swiftpm2nix/default.nix
+@@ -20,7 +20,7 @@ stdenv.mkDerivation {
+   meta = {
+     description = "Generate a Nix expression to fetch swiftpm dependencies";
+     mainProgram = "swiftpm2nix";
+-    maintainers = with lib.maintainers; [ dtzWill trepetti dduan trundle stephank ];
++    maintainers = with lib.maintainers; [ trepetti dduan trundle stephank ];
+     platforms = lib.platforms.all;
+   };
+ }

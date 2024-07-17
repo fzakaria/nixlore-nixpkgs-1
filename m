@@ -1,40 +1,61 @@
-From: "Ivan Trubach" <mr.trubach@icloud.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib/systems: set gcc.arch = "armv6kz", gcc.fpu = "vfpv2" for raspberryPi
-Date: Wed, 17 Jul 2024 01:24:26 +0000
-Message-ID: <327778.patch.7c410c4e8028@nixpkgs.nixlore.dev>
-In-Reply-To: <327778@nixpkgs.nixlore.dev>
-References: <327778@nixpkgs.nixlore.dev>
+Subject: [Tracking] Packages too important to be orphaned
+Date: Wed, 17 Jul 2024 01:24:52 +0000
+Message-ID: <327779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327778/commits/7c410c4e8028cd427044f0c189db4522d67854b0
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327779
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->The CPU in the Raspberry Pi 1 and Zero implements the ARMv6 ISA (with VFP2)
-https://wiki.debian.org/RaspberryPi#:~:text=The%20CPU%20in%20the%20Raspberry%20Pi,VFP2%29
+## Issue description
 
-See also
-- https://en.wikipedia.org/wiki/Raspberry_Pi#Specifications
-- https://github.com/NixOS/nixpkgs/issues/319036#issuecomment-2232108373
+As the issue says, there are too many packages in Nixpkgs that are being maintained by no one [*] and are too important, in the sense that nothing can be done without them.
+Things like GNU Make, some networking libraries etc.
+
+[*] "no one" here has two more or less equivalent meanings: 
+- "absolutely no one", an empty maintainers list; and
+- no active maintainer - there are maintainers but all were retired
+
+Related Links:
+
+https://github.com/NixOS/rfcs/pull/180
+https://github.com/NixOS/rfcs/pull/127
+
+https://github.com/NixOS/nixpkgs/issues/290642
+
+### Steps to reproduce
+
+1. Some magic command to seek for empty maintainers list:
+
+```shell
+$> grep -rP "maintainers\s*=\s*(with\s*(lib.)?maintainers;)?\s*\[\s*\]\s*;" $(pwd)
+```
+(thanks Sigmanificient)
+
+```shell
+$> nix-env \
+--extra-experimental-features no-url-literals \
+--option system x86_64-linux \
+-f ./. -qaP \
+--json \
+--meta \
+ --show-trace \
+--no-allow-import-from-derivation | \
+jq 'to_entries[] | select(.value.meta.maintainers == []) | .key' -r
+```
+
+(thanks pbsds)
+
+2. Sort the results by seriousness
+3. Redo 1 including silently-retired maintainers
+
+
+## Technical Details
+
+Please cite this issue (`#327779`) when you bump such cases.
+
 ---
- lib/systems/platforms.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
-index 403ffc028f0b..873c3c7fc7f5 100644
---- a/lib/systems/platforms.nix
-+++ b/lib/systems/platforms.nix
-@@ -201,8 +201,9 @@ rec {
-       target = "zImage";
-     };
-     gcc = {
--      arch = "armv6";
--      fpu = "vfp";
-+      # https://en.wikipedia.org/wiki/Raspberry_Pi#Specifications
-+      arch = "armv6kz";
-+      fpu = "vfpv2";
-     };
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/issues/327779

@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python311Packages.cvxpy: 1.4.3 -> 1.5.2
-Date: Wed, 17 Jul 2024 07:19:13 +0000
-Message-ID: <325493.c2232603958@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jul 2024 07:19:56 +0000
+Message-ID: <325493.c2232605080@nixpkgs.nixlore.dev>
 In-Reply-To: <325493@nixpkgs.nixlore.dev>
 References: <325493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325493#issuecomment-2232603958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325493#issuecomment-2232605080
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325493` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 325493` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   10 packages marked as broken and skipped:
 

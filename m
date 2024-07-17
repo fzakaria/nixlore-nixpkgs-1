@@ -1,17 +1,15 @@
-From: "affhp" <affhp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] find-my-device-server: init at 0.5.0-unstable-2024-07-17
-Date: Wed, 17 Jul 2024 22:18:01 +0000
-Message-ID: <326998.c2234438198@nixpkgs.nixlore.dev>
-In-Reply-To: <326998@nixpkgs.nixlore.dev>
-References: <326998@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_vscode-langservers-extracted:_avoid_vscodium_ru?= =?utf-8?q?ntime_dependencies_by_=E2=80=A6?=
+Date: Wed, 17 Jul 2024 23:09:55 +0000
+Message-ID: <326571.merged.1721257795@nixpkgs.nixlore.dev>
+In-Reply-To: <326571@nixpkgs.nixlore.dev>
+References: <326571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326998#issuecomment-2234438198
-X-GitHub-Login: affhp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326571
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, thanks for writing the fmd init!
-I've just noticed that they are deprecating objectbox and replacing it with sqlite in the next release, good news!
-https://gitlab.com/Nulide/findmydeviceserver/-/commit/2bedda7f14c832735b7d0dac5a5d01c43637a5e9
+Merged into master as 3441e4e7bb224d64b809596b905c0221b2ce67a0.

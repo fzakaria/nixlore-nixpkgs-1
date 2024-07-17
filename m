@@ -1,19 +1,15 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] Packages too important to be orphaned
-Date: Wed, 17 Jul 2024 12:34:17 +0000
-Message-ID: <327779.c2233215515@nixpkgs.nixlore.dev>
-In-Reply-To: <327779@nixpkgs.nixlore.dev>
-References: <327779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gwe: add setuptools for python 3.12
+Date: Wed, 17 Jul 2024 12:35:58 +0000
+Message-ID: <327870.merged.1721219758@nixpkgs.nixlore.dev>
+In-Reply-To: <327870@nixpkgs.nixlore.dev>
+References: <327870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327779#issuecomment-2233215515
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327870
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh wow it captures twice as much packages, I wonder where they come from
-
-About 1250 are duplicates, namely:
-
-`python311Packages.XYZ` and `python312Packages.XYZ`
+Merged into master as 427b04347502b85f7c1d40c8eed290e776ab0156.

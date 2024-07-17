@@ -1,17 +1,27 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gradle:_8.8_=E2=86=92_8.10?=
-Date: Wed, 17 Jul 2024 08:04:39 +0000
-Message-ID: <327853.r2182207166@nixpkgs.nixlore.dev>
-In-Reply-To: <327853@nixpkgs.nixlore.dev>
-References: <327853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.blackjax: 1.2.1 -> 1.2.2
+Date: Wed, 17 Jul 2024 08:04:55 +0000
+Message-ID: <327852.c2232687933@nixpkgs.nixlore.dev>
+In-Reply-To: <327852@nixpkgs.nixlore.dev>
+References: <327852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327853#pullrequestreview-2182207166
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327852#issuecomment-2232687933
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 327852` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: liff <liff@users.noreply.github.com>
+  2 packages marked as broken and skipped:
+
+- python311Packages.bambi
+- python311Packages.bambi.dist
+
+  4 packages built:
+
+- python311Packages.blackjax
+- python311Packages.blackjax.dist
+- python312Packages.blackjax
+- python312Packages.blackjax.dist

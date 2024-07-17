@@ -1,37 +1,32 @@
 From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] emacsPackages.el-easydraw: format using nixfmt-rfc-style
-Date: Wed, 17 Jul 2024 12:57:32 +0000
-Message-ID: <327907.patch.04c28f25a4e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] emacsPackages.el-easydraw: move gzip to propagatedUserEnvPkgs
+Date: Wed, 17 Jul 2024 12:57:33 +0000
+Message-ID: <327907.patch.ac8eb050fa42@nixpkgs.nixlore.dev>
 In-Reply-To: <327907@nixpkgs.nixlore.dev>
 References: <327907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327907/commits/04c28f25a4e596eabcda1a71f2755cb0daec1d63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327907/commits/ac8eb050fa426fdb4946b0f6c23811ea6c3d7165
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+gzip is only needed at runtime.  It is not needed at build time.
 ---
- .../manual-packages/el-easydraw/default.nix           | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ .../elisp-packages/manual-packages/el-easydraw/default.nix      | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/el-easydraw/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/el-easydraw/default.nix
-index e22f8adb5bf4..c72a4778f7de 100644
+index c72a4778f7de..448eb01f802a 100644
 --- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/el-easydraw/default.nix
 +++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/el-easydraw/default.nix
-@@ -1,8 +1,9 @@
--{ lib
--, melpaBuild
--, fetchFromGitHub
--, gzip
--, unstableGitUpdater
-+{
-+  lib,
-+  melpaBuild,
-+  fetchFromGitHub,
-+  gzip,
-+  unstableGitUpdater,
- }:
+@@ -17,7 +17,7 @@ melpaBuild {
+     hash = "sha256-CbcI1mmghc3HObg80bjScVDcJ1DHx9aX1WP2HlhAshs=";
+   };
  
- melpaBuild {
+-  packageRequires = [ gzip ];
++  propagatedUserEnvPkgs = [ gzip ];
+ 
+   files = ''(:defaults "msg")'';
+ 

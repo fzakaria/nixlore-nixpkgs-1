@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-credential-oauth: 0.12.1 -> 0.13.0
-Date: Wed, 17 Jul 2024 12:39:02 +0000
-Message-ID: <327710.merged.1721219942@nixpkgs.nixlore.dev>
-In-Reply-To: <327710@nixpkgs.nixlore.dev>
-References: <327710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rnp: use botan3
+Date: Wed, 17 Jul 2024 12:43:24 +0000
+Message-ID: <327620.merged.1721220204@nixpkgs.nixlore.dev>
+In-Reply-To: <327620@nixpkgs.nixlore.dev>
+References: <327620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327620
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 887588023cdfa6b47d3907008ee1dc58f60fa965.
+Merged into master as 77df08a2a265c69f7048852bf57c2f28f8396ab7.

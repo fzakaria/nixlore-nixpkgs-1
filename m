@@ -1,48 +1,49 @@
-From: "jkachmar" <git@jkachmar.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add jkachmar as a maintainer
-Date: Wed, 17 Jul 2024 03:26:20 +0000
-Message-ID: <327800.patch.3b0fd8372b10@nixpkgs.nixlore.dev>
-In-Reply-To: <327800@nixpkgs.nixlore.dev>
-References: <327800@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: remove unused lib (and other) arguments
+Date: Wed, 17 Jul 2024 03:27:30 +0000
+Message-ID: <327801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327800/commits/3b0fd8372b10b6f982eebfb1416de742ee5e13d9
-X-GitHub-Login: jkachmar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327801
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix                          | 5 +++++
- pkgs/development/python-modules/llm-claude-3/default.nix | 3 +--
- 2 files changed, 6 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3bcf22eb0a1c..17baa80a41df 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9470,6 +9470,11 @@
-     githubId = 9866621;
-     name = "Jack";
-   };
-+  jkachmar = {
-+    github = "jkachmar";
-+    githubId = 8461423;
-+    name = "jkachmar";
-+  };
-   jkarlson = {
-     email = "jekarlson@gmail.com";
-     github = "ethorsoe";
-diff --git a/pkgs/development/python-modules/llm-claude-3/default.nix b/pkgs/development/python-modules/llm-claude-3/default.nix
-index b69b218e2969..07902b414938 100644
---- a/pkgs/development/python-modules/llm-claude-3/default.nix
-+++ b/pkgs/development/python-modules/llm-claude-3/default.nix
-@@ -43,7 +43,6 @@ buildPythonPackage rec {
-     description = "LLM plugin for interacting with the Claude 3 family of models";
-     homepage = "https://github.com/simonw/llm-claude-3";
-     license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ ];
-+    maintainers = with lib.maintainers; [ jkachmar ];
-   };
- }
--
+- #313981
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327801
+base-commit: 349c98e888361f9b95484a53260afeefed584c39

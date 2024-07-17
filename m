@@ -1,51 +1,69 @@
-From: "aktaboot" <aktaboot@users.noreply.github.com>
+From: "aktaboot" <akhtaboot@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bcachefs-tools: install fish,bash,zsh shell completions, added version test
-Date: Wed, 17 Jul 2024 18:44:01 +0000
-Message-ID: <327994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bcachefs-tools: add fish,bash,zsh completions
+Date: Wed, 17 Jul 2024 18:44:02 +0000
+Message-ID: <327994.patch.6caafcba3bdc@nixpkgs.nixlore.dev>
+In-Reply-To: <327994@nixpkgs.nixlore.dev>
+References: <327994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327994/commits/6caafcba3bdccda8cf32eeef91a23d323b42c797
 X-GitHub-Login: aktaboot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Added fish,bash,zsh shell completions
-- Added meta.mainProgram
-- Added version-test
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bc/bcachefs-tools/package.nix | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327994
-base-commit: 5531c06469fe2a1f2a351ee26b2cf6cb99388e97
+diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
+index f145834ba7e8..7794c2bab876 100644
+--- a/pkgs/by-name/bc/bcachefs-tools/package.nix
++++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
+@@ -22,6 +22,7 @@
+   nix-update-script,
+   python3,
+   fetchpatch,
++  installShellFiles,
+   fuseSupport ? false,
+ }:
+ 
+@@ -43,6 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
+     rustPlatform.cargoSetupHook
+     rustPlatform.bindgenHook
+     makeWrapper
++    installShellFiles
+   ];
+ 
+   buildInputs = [
+@@ -94,10 +96,17 @@ stdenv.mkDerivation (finalAttrs: {
+     "PKGCONFIG_UDEVDIR=$(out)/lib/udev"
+   ];
+ 
+-  postInstall = ''
+-    substituteInPlace $out/libexec/bcachefsck_all \
+-      --replace-fail "/usr/bin/python3" "${python3}/bin/python3"
+-  '';
++  postInstall =
++    ''
++      substituteInPlace $out/libexec/bcachefsck_all \
++        --replace-fail "/usr/bin/python3" "${python3}/bin/python3"
++    ''
++    + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++      installShellCompletion --cmd bcachefs \
++        --bash <($out/sbin/bcachefs completions bash) \
++        --zsh  <($out/sbin/bcachefs completions zsh) \
++        --fish <($out/sbin/bcachefs completions fish)
++    '';
+ 
+   passthru = {
+     tests = {
+@@ -105,7 +114,7 @@ stdenv.mkDerivation (finalAttrs: {
+       inherit (nixosTests.installer) bcachefsSimple bcachefsEncrypted bcachefsMulti;
+     };
+ 
+-    updateScript = nix-update-script {};
++    updateScript = nix-update-script { };
+   };
+ 
+   enableParallelBuilding = true;

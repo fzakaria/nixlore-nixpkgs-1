@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lokalise2-cli: 3.0.0 -> 3.0.1
-Date: Wed, 17 Jul 2024 04:41:35 +0000
-Message-ID: <327808.patch.a676cbbf8c74@nixpkgs.nixlore.dev>
-In-Reply-To: <327808@nixpkgs.nixlore.dev>
-References: <327808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] delve: 1.22.1 -> 1.23.0
+Date: Wed, 17 Jul 2024 04:48:44 +0000
+Message-ID: <327775.r2181871881@nixpkgs.nixlore.dev>
+In-Reply-To: <327775@nixpkgs.nixlore.dev>
+References: <327775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327808/commits/a676cbbf8c7451ea6f6ca102ad9d0ad95a4eb55c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327775#pullrequestreview-2181871881
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/lokalise2-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/misc/lokalise2-cli/default.nix b/pkgs/tools/misc/lokalise2-cli/default.nix
-index 9ee54115e693..f62edf73e407 100644
---- a/pkgs/tools/misc/lokalise2-cli/default.nix
-+++ b/pkgs/tools/misc/lokalise2-cli/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "lokalise2-cli";
--  version = "3.0.0";
-+  version = "3.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "lokalise";
-     repo = "lokalise-cli-2-go";
-     rev = "v${version}";
--    sha256 = "sha256-kCD7PovmEU27q9zhXypOHiCy3tHipvuCLVHRcxjHObM=";
-+    sha256 = "sha256-woRFrw51F9f+dGTkEPuN9ushGfEDwR59uqZIv78PLHE=";
-   };
- 
-   vendorHash = "sha256-SDI36+35yFy7Fp+VrnQMyIDUY1kM2tylwdS3I9E2vyk=";
+Result of `nixpkgs-review pr 327775` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- delve
+- vimPlugins.vim-go
+
+Built & launched executable.
+
+Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>

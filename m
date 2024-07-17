@@ -1,27 +1,22 @@
-From: "Mastermindaxe" <Mastermindaxe@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_vscode-langservers-extracted:_avoid_vscodium_ru?= =?utf-8?q?ntime_dependencies_by_=E2=80=A6?=
-Date: Wed, 17 Jul 2024 13:14:46 +0000
-Message-ID: <326571.rc1681032326@nixpkgs.nixlore.dev>
-In-Reply-To: <326571.rc1680927647@nixpkgs.nixlore.dev>
-References: <326571@nixpkgs.nixlore.dev> <326571.rc1680927647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] maven: stop overwriting maven to change jdk, use headless jdk to avoid GUI dependencies
+Date: Wed, 17 Jul 2024 14:25:44 +0000
+Message-ID: <326566.rc1681154839@nixpkgs.nixlore.dev>
+In-Reply-To: <326566.rc1678240008@nixpkgs.nixlore.dev>
+References: <326566@nixpkgs.nixlore.dev> <326566.rc1678240008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326571#discussion_r1681032326
-X-GitHub-Login: Mastermindaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326566#discussion_r1681154839
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/language-servers/vscode-langservers-extracted/default.nix b/pkgs/development/tools/language-servers/vscode-langservers-extracted/default.nix
-> @@ -1,24 +1,31 @@
-> [...]
-> +
->    buildPhase =
->      let
->        extensions =
->          if stdenv.isDarwin
-> -        then "${vscodium}/Applications/VSCodium.app/Contents/Resources/app/extensions"
-> -        else "${vscodium}/lib/vscode/resources/app/extensions";
-> +        then "../Contents/Resources/app/extensions"
+> diff --git a/pkgs/by-name/ma/maven/build-maven-package.nix b/pkgs/by-name/ma/maven/build-maven-package.nix
+> @@ -32,6 +34,8 @@ let
+>        maven
+>      ] ++ args.nativeBuildInputs or [ ];
+>  
+> +    JAVA_HOME = mvnJdk;
 
-Same 👍
+oh, yeah, ofc. I didn't use env because the all derivations using the wrapper must use it or things break.

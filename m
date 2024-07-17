@@ -1,18 +1,32 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ghidra package isn't running on macOS?
-Date: Wed, 17 Jul 2024 21:21:18 +0000
-Message-ID: <327500.c2234338934@nixpkgs.nixlore.dev>
-In-Reply-To: <327500@nixpkgs.nixlore.dev>
-References: <327500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] non: fix outdated waf
+Date: Wed, 17 Jul 2024 22:32:57 +0000
+Message-ID: <327467.r2184205254@nixpkgs.nixlore.dev>
+In-Reply-To: <327467@nixpkgs.nixlore.dev>
+References: <327467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327500#issuecomment-2234338934
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327467#pullrequestreview-2184205254
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Out of curiosity, @roblabla, do you have Rosetta 2 installed?
+Approved.
 
-If I'm not mistaken running `pgrep -q oahd` and `arch -arch x86_64 uname -o -m` would be good indicators.
-On my machine without Rosetta `pgrep` does not return a PID and arch errors with `arch: posix_spawnp: uname: Bad CPU type in executable`
+Thanks for the fix, again!  :)
+
+Result of `nixpkgs-review pr 327467` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- artyFX
+- infamousPlugins
+- luppp
+- non
+- ntk
+- sorcer
+- zynaddsubfx-ntk
+- zynaddsubfx-ntk.doc
+
+Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>

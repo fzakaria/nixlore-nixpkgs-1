@@ -1,19 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/users-groups: avoid top level `with lib`; use `lib` before `builtins`
-Date: Wed, 17 Jul 2024 17:58:57 +0000
-Message-ID: <327757.c2233900233@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jul 2024 18:00:55 +0000
+Message-ID: <327757.merged.1721239255@nixpkgs.nixlore.dev>
 In-Reply-To: <327757@nixpkgs.nixlore.dev>
 References: <327757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327757#issuecomment-2233900233
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327757
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm sure you inspected this file and found that it's not worth doing that right here right now.
-
-Quite so. This is one of the larger and more complicated NixOS modules, and other than switching all the way to `lib.thing` style, which ~40% of the file uses, nothing felt right. So I went with the `inherit` route.
-
-When this file along with the rest of nixpkgs gets `nixfmt`'d, I think it'll make the choice to switch to `lib.thing` really obvious and straightforward.
+Merged into master as 1438803fb5b6797869f6663e8fb35f833607e53e.

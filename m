@@ -1,45 +1,49 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treewide: use apache mirror where possible
-Date: Wed, 17 Jul 2024 09:23:20 +0000
-Message-ID: <327868.patch.60362b173eb6@nixpkgs.nixlore.dev>
-In-Reply-To: <327868@nixpkgs.nixlore.dev>
-References: <327868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yt-dlp: 2024.7.9 -> 2024.7.16
+Date: Wed, 17 Jul 2024 09:24:42 +0000
+Message-ID: <327869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327868/commits/60362b173eb6a719ec30be4932f6bc58062d59f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327869
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/mxnet/default.nix      | 2 +-
- pkgs/servers/ldap/apache-directory-server/default.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+Changelog: https://github.com/yt-dlp/yt-dlp/releases/tag/2024.7.16
 
-diff --git a/pkgs/applications/science/math/mxnet/default.nix b/pkgs/applications/science/math/mxnet/default.nix
-index 839537438962..880caaff5afb 100644
---- a/pkgs/applications/science/math/mxnet/default.nix
-+++ b/pkgs/applications/science/math/mxnet/default.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     name = "apache-mxnet-src-${version}-incubating.tar.gz";
--    url = "https://dlcdn.apache.org/incubator/mxnet/${version}/apache-mxnet-src-${version}-incubating.tar.gz";
-+    url = "mirror://apache/incubator/mxnet/${version}/apache-mxnet-src-${version}-incubating.tar.gz";
-     hash = "sha256-EephMoF02MKblvNBl34D3rC/Sww3rOZY+T442euMkyI=";
-   };
- 
-diff --git a/pkgs/servers/ldap/apache-directory-server/default.nix b/pkgs/servers/ldap/apache-directory-server/default.nix
-index a945c321af86..4b7fb4086fba 100644
---- a/pkgs/servers/ldap/apache-directory-server/default.nix
-+++ b/pkgs/servers/ldap/apache-directory-server/default.nix
-@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
-   version = "2.0.0.AM26";
- 
-   src = fetchzip {
--    url = "https://dlcdn.apache.org//directory/apacheds/dist/${version}/apacheds-${version}.zip";
-+    url = "mirror://apache/directory/apacheds/dist/${version}/apacheds-${version}.zip";
-     sha256 = "sha256-36kDvfSy5rt/3+nivEFTepnIKf6sX0NTgPRm28M+1v4=";
-   };
- 
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327869
+base-commit: 30725518861554fe4f28aad5de854ead6f930896

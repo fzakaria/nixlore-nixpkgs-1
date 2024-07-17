@@ -1,51 +1,34 @@
-From: "richiejp" <richiejp@users.noreply.github.com>
+From: "Richard Palethorpe" <io@richiejp.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pipreqs: Pin to python311 because of nose.
-Date: Wed, 17 Jul 2024 14:45:22 +0000
-Message-ID: <327937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pipreqs: Pin to python311 because of nose.
+Date: Wed, 17 Jul 2024 14:45:23 +0000
+Message-ID: <327937.patch.244b22c32097@nixpkgs.nixlore.dev>
+In-Reply-To: <327937@nixpkgs.nixlore.dev>
+References: <327937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327937/commits/244b22c3209784df0079f50f2d33a0f924194bed
 X-GitHub-Login: richiejp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nose 1.3.7 not supported for 3.12. Also it is not clear to me that pipreqs 0.4.13 supports Python 3.12 in general. Version 0.5.0 of pipreqs exists, but still appears to use nose.
-
-## Description of changes
-
-Only pins python3 to python311 due to the problem described here: https://discourse.nixos.org/t/error-nose-1-3-7-not-supported-for-interpreter-python3-12/48703
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+nose 1.3.7 not supported for 3.12. Also it is not clear to me that
+pipreqs 0.4.13 supports Python 3.12 in general. Version 0.5.0 of
+pipreqs exists, but still appears to use nose.
 ---
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327937
-base-commit: 36790de412c3df0770c25a4b69d67d460f331f13
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 25eddfb2b7ec..86d722cf14f3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11655,7 +11655,7 @@ with pkgs;
+ 
+   pipr = callPackage ../applications/misc/pipr { };
+ 
+-  pipreqs = callPackage ../tools/misc/pipreqs { };
++  pipreqs = callPackage ../tools/misc/pipreqs { python3 = python311; };
+ 
+   pius = callPackage ../tools/security/pius { };
+ 

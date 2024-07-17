@@ -1,42 +1,70 @@
-From: "McSinyx" <McSinyx@users.noreply.github.com>
+From: =?utf-8?q?Nguy=E1=BB=85n_Gia_Phong?= <cnx@loang.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phylactery: 0.1.2 -> 0.2.0
-Date: Wed, 17 Jul 2024 17:34:43 +0000
-Message-ID: <327979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phylactery: 0.1.2 -> 0.2.0
+Date: Wed, 17 Jul 2024 17:34:44 +0000
+Message-ID: <327979.patch.02449742b77e@nixpkgs.nixlore.dev>
+In-Reply-To: <327979@nixpkgs.nixlore.dev>
+References: <327979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327979/commits/02449742b77e64e0d27d5fa055d2468af60eada6
 X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-New version add (hidden) Atom feed support and go.mod.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/327979
-base-commit: 81c68106d33d40db7cf08c31be51ea78bf854575
+ pkgs/servers/web-apps/phylactery/default.nix | 18 ++++++------------
+ pkgs/servers/web-apps/phylactery/go.mod      |  3 ---
+ 2 files changed, 6 insertions(+), 15 deletions(-)
+ delete mode 100644 pkgs/servers/web-apps/phylactery/go.mod
+
+diff --git a/pkgs/servers/web-apps/phylactery/default.nix b/pkgs/servers/web-apps/phylactery/default.nix
+index 2dfccdabbb98..43c6032f101f 100644
+--- a/pkgs/servers/web-apps/phylactery/default.nix
++++ b/pkgs/servers/web-apps/phylactery/default.nix
+@@ -1,22 +1,16 @@
+-{ lib, buildGoModule, fetchFromSourcehut, nixosTests }:
++{ lib, buildGoModule, fetchzip, nixosTests }:
+ 
+ buildGoModule rec {
+   pname = "phylactery";
+-  version = "0.1.2";
++  version = "0.2.0";
+ 
+-  src = fetchFromSourcehut {
+-    owner = "~cnx";
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-HQN6wJ/4YeuQaDcNgdHj0RgYnn2NxXGRfxybmv60EdQ=";
++  src = fetchzip {
++    url = "https://trong.loang.net/phylactery/snapshot/phylactery-${version}.tar.gz";
++    hash = "sha256-UokK6rVjpzbcKOkZteo5kU7rFMm1meBUM4bkYAYM8rI=";
+   };
+ 
+   vendorHash = null;
+ 
+-  preBuild = ''
+-    cp ${./go.mod} go.mod
+-  '';
+-
+   ldflags = [ "-s" "-w" ];
+ 
+   passthru.tests.phylactery = nixosTests.phylactery;
+@@ -24,7 +18,7 @@ buildGoModule rec {
+   meta = with lib; {
+     description = "Old school comic web server";
+     mainProgram = "phylactery";
+-    homepage = "https://git.sr.ht/~cnx/phylactery";
++    homepage = "https://trong.loang.net/phylactery/about";
+     license = licenses.agpl3Plus;
+     maintainers = with maintainers; [ McSinyx ];
+     platforms = platforms.all;
+diff --git a/pkgs/servers/web-apps/phylactery/go.mod b/pkgs/servers/web-apps/phylactery/go.mod
+deleted file mode 100644
+index 4ec9652e23fe..000000000000
+--- a/pkgs/servers/web-apps/phylactery/go.mod
++++ /dev/null
+@@ -1,3 +0,0 @@
+-module git.sr.ht/~cnx/phylactery
+-
+-go 1.18

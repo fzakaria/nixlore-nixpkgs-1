@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.blackjax: 1.2.1 -> 1.2.2
-Date: Wed, 17 Jul 2024 08:04:55 +0000
-Message-ID: <327852.c2232687933@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jul 2024 08:11:19 +0000
+Message-ID: <327852.merged.1721203879@nixpkgs.nixlore.dev>
 In-Reply-To: <327852@nixpkgs.nixlore.dev>
 References: <327852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327852#issuecomment-2232687933
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327852
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 327852` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- python311Packages.bambi
-- python311Packages.bambi.dist
-
-  4 packages built:
-
-- python311Packages.blackjax
-- python311Packages.blackjax.dist
-- python312Packages.blackjax
-- python312Packages.blackjax.dist
+Merged into master as bbc11e3c63fa0feaaf982b47608cb4a89991dab5.

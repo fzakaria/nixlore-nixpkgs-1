@@ -1,15 +1,31 @@
-From: "Nishimara" <Nishimara@users.noreply.github.com>
+From: "IbrahimOuhamou" <ouhamouy10@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/18] Merge branch 'master' into init-service-zapret
+Subject: [PATCH 3/6] changed all-packages.nix to call popping-dikr/package.nix directly
 Date: Wed, 17 Jul 2024 12:34:02 +0000
-Message-ID: <327903.patch.dc1d8bf1e737@nixpkgs.nixlore.dev>
-In-Reply-To: <327903@nixpkgs.nixlore.dev>
-References: <327903@nixpkgs.nixlore.dev>
+Message-ID: <327904.patch.1f942b77fb54@nixpkgs.nixlore.dev>
+In-Reply-To: <327904@nixpkgs.nixlore.dev>
+References: <327904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327903/commits/dc1d8bf1e737dbc545b0d341f87e5108e9998ef4
-X-GitHub-Login: Nishimara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327904/commits/1f942b77fb549028bc66c24eeaebf93e75d5a71c
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit dc1d8bf1e737dbc545b0d341f87e5108e9998ef4 is a merge and has no patch of its own.]
+---
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5e30c50ab3e7..beb0672791c5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30884,7 +30884,7 @@ with pkgs;
+   gum = callPackage ../applications/misc/gum { };
+   pop = callPackage ../applications/misc/pop { };
+ 
+-  popping-dikr = callPackage ../by-name/po/popping-dikr { };
++  popping-dikr = callPackage ../by-name/po/popping-dikr/package.nix { };
+ 
+   hydrus = python3Packages.callPackage ../applications/graphics/hydrus {
+     inherit miniupnpc swftools;

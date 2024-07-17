@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qwerty-fr: init at 0.7.3
-Date: Tue, 16 Jul 2024 09:25:41 +0000
-Message-ID: <313260.merged.1721121941@nixpkgs.nixlore.dev>
-In-Reply-To: <313260@nixpkgs.nixlore.dev>
-References: <313260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pass: add `extraExtensions` argument
+Date: Wed, 17 Jul 2024 02:11:00 +0000
+Message-ID: <313420.c2232211065@nixpkgs.nixlore.dev>
+In-Reply-To: <313420@nixpkgs.nixlore.dev>
+References: <313420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313260
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313420#issuecomment-2232211065
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0db4dfd388c59aef00a50bc187cc6f09dbf87f79.
+Fixed the merge conflicts, @SuperSandro2000.

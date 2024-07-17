@@ -1,15 +1,22 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `ModuleNotFoundError: No module named 'asyncore'` when using auto-cpufreq
-Date: Wed, 17 Jul 2024 15:00:16 +0000
-Message-ID: <327754.c2233537935@nixpkgs.nixlore.dev>
-In-Reply-To: <327754@nixpkgs.nixlore.dev>
-References: <327754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreddit: remove as unmaintained upstream
+Date: Wed, 17 Jul 2024 15:01:15 +0000
+Message-ID: <327939.rc1681217135@nixpkgs.nixlore.dev>
+In-Reply-To: <327939.rc1681209839@nixpkgs.nixlore.dev>
+References: <327939@nixpkgs.nixlore.dev> <327939.rc1681209839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327754#issuecomment-2233537935
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327939#discussion_r1681217135
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You have to wait for the branch to advance, see nixpk.gs to know when it does
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -729,6 +729,7 @@ mapAliases ({
+>    librdf = lrdf; # Added 2020-03-22
+>    LibreArp = librearp; # Added 2024-06-12
+>    LibreArp-lv2 = librearp-lv2; # Added 2024-06-12
+> +  libreddit = throw "'libreddit' has been removed because it is unmaintained upstream. Consider using 'redlib', a maintained fork"; # Added 2023-09-07"
+
+Actually, gotta also fix the date :facepalm:

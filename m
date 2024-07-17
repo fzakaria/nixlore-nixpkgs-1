@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wkhtmltopdf: unbreak package
-Date: Wed, 17 Jul 2024 11:19:52 +0000
-Message-ID: <327641.rc1680879372@nixpkgs.nixlore.dev>
-In-Reply-To: <327641.rc1679464910@nixpkgs.nixlore.dev>
-References: <327641@nixpkgs.nixlore.dev> <327641.rc1679464910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] odoo fixes
+Date: Wed, 17 Jul 2024 11:40:56 +0000
+Message-ID: <327729.c2233110205@nixpkgs.nixlore.dev>
+In-Reply-To: <327729@nixpkgs.nixlore.dev>
+References: <327729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327641#discussion_r1680879372
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327729#issuecomment-2233110205
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -14433,6 +14433,7 @@ with pkgs;
->    wireguard-go = callPackage ../tools/networking/wireguard-go { };
->  
->    wkhtmltopdf-bin = callPackage ../tools/graphics/wkhtmltopdf-bin { };
-> +  wkhtmltopdf = wkhtmltopdf-bin;
-
-#327890
+Thanks, that's good feedback. I will stop force-pushing if you want to add your changes on top. Otherwise I'll get back to it tomorrow.

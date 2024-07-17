@@ -1,17 +1,25 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tippecanoe: 2.55.0 -> 2.56.0
-Date: Wed, 17 Jul 2024 07:41:15 +0000
-Message-ID: <327828.r2182154048@nixpkgs.nixlore.dev>
-In-Reply-To: <327828@nixpkgs.nixlore.dev>
-References: <327828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.tensorflow-bin: 2.16.1 -> 2.17.0
+Date: Wed, 17 Jul 2024 07:41:49 +0000
+Message-ID: <327844.c2232643186@nixpkgs.nixlore.dev>
+In-Reply-To: <327844@nixpkgs.nixlore.dev>
+References: <327844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327828#pullrequestreview-2182154048
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327844#issuecomment-2232643186
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 327844` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+  2 packages marked as broken and skipped:
+
+- python312Packages.tensorflow-bin
+- python312Packages.tensorflow-bin.dist
+
+  2 packages built:
+
+- python311Packages.tensorflow-bin
+- python311Packages.tensorflow-bin.dist

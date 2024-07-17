@@ -1,27 +1,27 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clash-verge-rev: 1.6.6 -> 1.7.5
-Date: Wed, 17 Jul 2024 15:16:09 +0000
-Message-ID: <324244.rc1681242179@nixpkgs.nixlore.dev>
-In-Reply-To: <324244.rc1681179797@nixpkgs.nixlore.dev>
-References: <324244@nixpkgs.nixlore.dev> <324244.rc1681179797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brainflow: init at 5.12.1
+Date: Wed, 17 Jul 2024 18:51:21 +0000
+Message-ID: <324462.rc1681578301@nixpkgs.nixlore.dev>
+In-Reply-To: <324462.rc1680381801@nixpkgs.nixlore.dev>
+References: <324462@nixpkgs.nixlore.dev> <324462.rc1680381801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324244#discussion_r1681242179
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324462#discussion_r1681578301
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clash-verge-rev/package.nix b/pkgs/by-name/cl/clash-verge-rev/package.nix
-> @@ -1,19 +1,67 @@
+> diff --git a/pkgs/by-name/br/brainflow/package.nix b/pkgs/by-name/br/brainflow/package.nix
+> @@ -0,0 +1,86 @@
 > [...]
-> +    wrapGAppsHook3
-> +    autoPatchelfHook
+> +    (cmakeBool "BUILD_BLE" buildBluetoothLowEnergy)
+> +    (cmakeBool "BUILD_ONNX" buildONNX)
 > +  ];
 > +
-> +  buildInputs = [
-> +    openssl
-> +    webkitgtk
-> +    stdenv.cc.cc
+> +  buildInputs =
+> +    [ dbus ]
+> +    ++ lib.optional (buildBluetooth || buildBluetoothLowEnergy) bluez
+> +    ++ lib.optional useLibFTDI libftdi1;
 
-I copied them from clash-verge. https://github.com/NixOS/nixpkgs/blob/aeda87464f545fbe4ebb26a79e547b097b04789a/pkgs/by-name/cl/clash-verge/package.nix#L33
+I don't find that to be a particularly compelling reason, and would prefer to keep it this way. Is that okay with you?

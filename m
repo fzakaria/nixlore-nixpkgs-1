@@ -1,33 +1,27 @@
-From: "errnoh" <errnoh@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SCALE: init at 1.0.0.0
-Date: Wed, 17 Jul 2024 15:50:42 +0000
-Message-ID: <327950.c2233645975@nixpkgs.nixlore.dev>
-In-Reply-To: <327950@nixpkgs.nixlore.dev>
-References: <327950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages.ligo-mode: clean
+Date: Wed, 17 Jul 2024 15:51:23 +0000
+Message-ID: <327909.rc1681298006@nixpkgs.nixlore.dev>
+In-Reply-To: <327909.rc1681289969@nixpkgs.nixlore.dev>
+References: <327909@nixpkgs.nixlore.dev> <327909.rc1681289969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327950#issuecomment-2233645975
-X-GitHub-Login: errnoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327909#discussion_r1681298006
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some comments:
-- Binaries at least run, but I haven't tested functionality yet
-- Haven't thought how this would be used in actual use cases
-- Would this need to be flagged as unfree?
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ligo-mode/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/ligo-mode/default.nix
+> @@ -1,36 +1,22 @@
+> [...]
+> -  checkInputs = [ ];
+> -
+> -  recipe = writeText "recipe" ''
+> -    (ligo-mode :fetcher gitlab
+> -               :repo "ligolang/ligo"
+> -               :files ("tools/emacs/ligo-mode.el"))
+> -  '';
+> +  files = ''("tools/emacs/ligo-mode.el")'';
 
-Overall: help appreciated.
-
-So far closest to testing this has been this:
-```
-[scale-docs/examples/src/basic]$ nvcc -I${rocm-llvm-runtimes}/include/c++/v1 -I${glibc}/include -L${gcclib}/lib basic.cu`
-/nix/store/7v7g86ml0ri171gfcrs1d442px5bi1p3-binutils-2.41/bin/ld: cannot find Scrt1.o: No such file or directory
-/nix/store/7v7g86ml0ri171gfcrs1d442px5bi1p3-binutils-2.41/bin/ld: cannot find crti.o: No such file or directory
-/nix/store/7v7g86ml0ri171gfcrs1d442px5bi1p3-binutils-2.41/bin/ld: cannot find crtbeginS.o: No such file or directory
-nvcc: error: linker command failed with exit code 1 (use -v to see invocation)
-```
-
-- `-L${gcclib}/lib` fixes `-lstdc++` requirement
-- `-I${glibc}/include` fixes `fatal error: 'features.h' file not found`
-- `-I${rocm-llvm-runtimes}/include/c++/v1` fixes `'cstddef' file not found`
+`:files` can also have non-string elements such as `:defaults`, `(TARGET-DIR SOURCE-PATH ...)` and `(:exclude SOURCE-PATH ...)`.  I would say the current implementation is good enough.

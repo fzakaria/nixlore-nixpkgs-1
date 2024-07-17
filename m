@@ -1,50 +1,66 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "techie2000" <techie2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wechat-uos: cannot launch: Segmentation fault
-Date: Wed, 17 Jul 2024 16:17:36 +0000
-Message-ID: <327860.c2233700670@nixpkgs.nixlore.dev>
-In-Reply-To: <327860@nixpkgs.nixlore.dev>
-References: <327860@nixpkgs.nixlore.dev>
+Subject: cowsay: -l option not handled in perl-5.38.2
+Date: Wed, 17 Jul 2024 16:21:37 +0000
+Message-ID: <327961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327860#issuecomment-2233700670
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327961
+X-GitHub-Login: techie2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can determine that 655a58a72a6601292512670343087c2d75d859c1 is bad and  00d80d13810dbfea8ab4ed1009b09100cca86ba8 is good.
+### Describe the bug
+Executing `cowsay` with the `-l` option results `Use of uninitialized value $tail in join or string at /nix/store/b1n6f1pvkycj24warny93spccbnj9bx3-perl-5.38.2/lib/perl5/5.38.2/Text/Wrap.pm line 34.` (but does still seemingly list the available cows).
 
-Since there is a Python package build failure between these two commits, bisect is almost impossible.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. nix-shell -p cowsay
+2. cowsay -l
+3. observe erroneous message on line 3 of output
 
-`strace` result seems to not support missing `libxcb-icccm.so.4`
+### Expected behavior
+A list of cows with no python related output.
 
-coredump backtrace:
+### Screenshots
+```console
+[nix-shell:~/nixos]$ cowsay -l
+Listing cowfiles in pretty format
+Cow files in /nix/store/yqz388r6bjfkp3736inwzc5j4v9n4zba-cowsay-3.7.0/share/cowsay/site-cows:
+Use of uninitialized value $tail in join or string at /nix/store/b1n6f1pvkycj24warny93spccbnj9bx3-perl-5.38.2/lib/perl5/5.38.2/Text/Wrap.pm line 34.
+
+
+Cow files in /nix/store/yqz388r6bjfkp3736inwzc5j4v9n4zba-cowsay-3.7.0/share/cowsay/cows:
+DragonAndCow Example Frogs MechAndCow Stegosaurus TextBalloon TuxStab
+beavis.zen blowfish bong bud-frogs bunny cheese cower daemon default dragon
+dragon-and-cow elephant elephant-in-snake eyes flaming-sheep ghostbusters
+head-in hellokitty kiss kitty koala kosh llama luke-koala meow milk moofasa
+moose mutilated ren satanic sheep skeleton small sodomized stegosaurus
+stimpy supermilker surgery telebears three-eyes turkey turtle tux udder
+vader vader-koala www
 ```
-#0  __strlen_evex () at ../sysdeps/x86_64/multiarch/strlen-evex-base.S:81
-No locals.
-#1  0x000063592f4f027c in ?? ()
-No symbol table info available.
-#2  0x000063592f4f2c56 in ?? ()
-No symbol table info available.
-#3  0x000063592f4f92b9 in ?? ()
-No symbol table info available.
-#4  0x000063592f1f1ce3 in ?? ()
-No symbol table info available.
-#5  0x000063592f1f32f5 in ?? ()
-No symbol table info available.
-#6  0x000063592efedeb6 in ?? ()
-No symbol table info available.
-#7  0x000063592edbcf33 in ?? ()
-No symbol table info available.
-#8  0x00007b2fa5c74a42 in start_thread (arg=<optimized out>) at pthread_create.c:447
-        ret = <optimized out>
-        pd = <optimized out>
-        out = <optimized out>
-        unwind_buf = {cancel_jmp_buf = {{jmp_buf = {135443649660608, -4459628139538850994, -1176, 
-                0, 135443660137296, 135444594868224, 3765830529785748302, 3765990445290052430}, 
-              mask_was_saved = 0}}, priv = {pad = {0x0, 0x0, 0x0, 0x0}, data = {prev = 0x0, 
-              cleanup = 0x0, canceltype = 0}}}
-        not_first_call = <optimized out>
-#9  0x00007b2fa5cf405c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
-No locals.
+### Additional context
+I have looked to see if there are any related issues or pull requests on the underlying project [https://github.com/cowsay-org/cowsay](https://github.com/cowsay-org/cowsay) but don't see anything reported there, i.e. an issue with the underlying release (3.7) rather than the nixos wrapper itself.
+
+### Notify maintainers
+@rbvermaa @anthonyroussel
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.36, NixOS, 24.05 (Uakari), 24.05.20240714.53e81e7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.4`
+ - nixpkgs: `/nix/store/hkv63lvykwr520xf8yv2gcw3s78fjfpd-source`
 ```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/327961

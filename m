@@ -1,15 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "augustebaum" <augustebaum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] govulncheck: 1.1.2 -> 1.1.3
-Date: Wed, 17 Jul 2024 08:21:02 +0000
-Message-ID: <327782.merged.1721204462@nixpkgs.nixlore.dev>
-In-Reply-To: <327782@nixpkgs.nixlore.dev>
-References: <327782@nixpkgs.nixlore.dev>
+Subject: Package request: posting
+Date: Wed, 17 Jul 2024 08:27:38 +0000
+Message-ID: <327855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327782
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327855
+X-GitHub-Login: augustebaum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78bb273d303050620abf6b932853ea15f0120727.
+**Project description**
+
+A TUI API client.
+
+**Metadata**
+
+* source URL: https://github.com/darrenburns/posting
+* license: asl2
+* platforms: unix, linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/327855

@@ -1,17 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "f2k1de" <f2k1de@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nodejs: use ninja for build
-Date: Wed, 17 Jul 2024 22:03:54 +0000
-Message-ID: <327653.c2234414372@nixpkgs.nixlore.dev>
-In-Reply-To: <327653@nixpkgs.nixlore.dev>
-References: <327653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [24.05] librewolf-unwrapped: 126.0-1 -> 128.0-2
+Date: Wed, 17 Jul 2024 22:08:43 +0000
+Message-ID: <327723.r2184173572@nixpkgs.nixlore.dev>
+In-Reply-To: <327723@nixpkgs.nixlore.dev>
+References: <327723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327653#issuecomment-2234414372
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327723#pullrequestreview-2184173572
+X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Do you think there’s any chance of splitting off the tests into a separate derivation like you suggested? Maybe that should wait for a second PR…
+Approved.
 
-I can test this on `x86_64-darwin` if it’s ready.
+Reviewed-by: f2k1de <f2k1de@users.noreply.github.com>

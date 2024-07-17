@@ -1,17 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supabase-cli: 1.183.0 -> 1.187.2
-Date: Wed, 17 Jul 2024 21:33:14 +0000
-Message-ID: <327985.r2184123085@nixpkgs.nixlore.dev>
-In-Reply-To: <327985@nixpkgs.nixlore.dev>
-References: <327985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar: 0.10.3 -> 0.10.4
+Date: Wed, 17 Jul 2024 21:33:34 +0000
+Message-ID: <328028.c2234359058@nixpkgs.nixlore.dev>
+In-Reply-To: <328028@nixpkgs.nixlore.dev>
+References: <328028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327985#pullrequestreview-2184123085
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328028#issuecomment-2234359058
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+Result of `nixpkgs-review pr 328028` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)

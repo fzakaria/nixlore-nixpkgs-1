@@ -1,19 +1,17 @@
-From: "ravenjoad" <ravenjoad@users.noreply.github.com>
+From: "frederictobiasc" <frederictobiasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octavePackages.statistics: 1.6.0 -> 1.6.7
-Date: Tue, 16 Jul 2024 04:35:16 +0000
-Message-ID: <319391.r2179194094@nixpkgs.nixlore.dev>
-In-Reply-To: <319391@nixpkgs.nixlore.dev>
-References: <319391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTest: Introduce IPv6
+Date: Wed, 17 Jul 2024 10:33:31 +0000
+Message-ID: <319308.c2232982162@nixpkgs.nixlore.dev>
+In-Reply-To: <319308@nixpkgs.nixlore.dev>
+References: <319308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319391#pullrequestreview-2179194094
-X-GitHub-Login: ravenjoad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319308#issuecomment-2232982162
+X-GitHub-Login: frederictobiasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Can you please drop the formatting changes from this PR? I agree with them but it makes this PR rather big and hard to review and I kinda got lost in them.
 
-One final tiny nitpick. Please remove the trailing period on `meta.description`. https://nixos.org/manual/nixpkgs/stable/#var-meta-description
-
-Once that is done, I will be more than happy to approve this.
+@SuperSandro2000  Done!

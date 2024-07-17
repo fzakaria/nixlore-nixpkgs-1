@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "freyacodes" <freyacodes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: buildComposerProject fails due to a missing plug-in
-Date: Wed, 17 Jul 2024 06:26:24 +0000
-Message-ID: <326835.c2232524825@nixpkgs.nixlore.dev>
-In-Reply-To: <326835@nixpkgs.nixlore.dev>
-References: <326835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poptracker: add XDG desktop file and format with nixfmt-rfc-style
+Date: Wed, 17 Jul 2024 07:48:54 +0000
+Message-ID: <326697.r2182171797@nixpkgs.nixlore.dev>
+In-Reply-To: <326697@nixpkgs.nixlore.dev>
+References: <326697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326835#issuecomment-2232524825
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326697#pullrequestreview-2182171797
+X-GitHub-Login: freyacodes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar Are you OK if I close this issue now?
+Approved.
+
+Reviewed-by: freyacodes <freyacodes@users.noreply.github.com>

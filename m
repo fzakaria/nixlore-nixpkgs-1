@@ -1,27 +1,21 @@
-From: "nicomem" <nicomem@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] authelia: 4.37.5 -> 4.38.9
-Date: Sat, 13 Jul 2024 14:55:21 +0000
-Message-ID: <299309.c2226941289@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jul 2024 14:42:26 +0000
+Message-ID: <299309.c2233497462@nixpkgs.nixlore.dev>
 In-Reply-To: <299309@nixpkgs.nixlore.dev>
 References: <299309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299309#issuecomment-2226941289
-X-GitHub-Login: nicomem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299309#issuecomment-2233497462
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finally found a way to make the default value of `address` work with `host`/`port`/`path`!!!
+Tested and works. Thanks @nicomem, for all your work and being receptive to feedback!
 
-Instead of trying to modify whether we set the default value of `address` depending on whether the others have been set, we can instead take the `instance.settings` attribute set and remove the `address` value if the others have been set, before passing it to the YAML formatter.
+I would merge this right now, except it feels like this should be something done by package maintainers. @06kellyjac and @dit7ya don't seem to have participated so far. Let's wait for the weekend, if they get around, otherwise I'll merge.
 
-This seems to work well:
-- Setting any of the old settings displays a warning, and `address` does not appear in the config file
-  - The warning is per-instance (i.e. only the instances that use the old settings will trigger a warning, one for each)
-  - The warning indicates which instance defines the old settings (e.g. `Please replace services.authelia.instances.main.settings.{host,port,path} with services.authelia.instances.main.settings.address, before release 5.0.0`)
-- Not specifying the old settings, and either setting or leaving as default `address` does not display any warning, and the value is set in the config file
+> may I ask if you have any ETA in mind for this PR ?
 
-This now means that this PR now does not bring any breaking change!
-
-Thanks again @bendlas for all the comments and ideas to make this work
+@dimakow Generally, there are no ETAs, as NixOS is volunteer work. A more productive way to ask something like this, is to pick the PR onto your branch, try it out, and provide feedback based on your experience, or simply ask if there is any way to help move this along.

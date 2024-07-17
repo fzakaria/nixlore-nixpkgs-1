@@ -1,23 +1,27 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] progress-tracker: 1.5.1 -> 1.5.2
-Date: Wed, 17 Jul 2024 10:05:37 +0000
-Message-ID: <327242.r2182479412@nixpkgs.nixlore.dev>
-In-Reply-To: <327242@nixpkgs.nixlore.dev>
-References: <327242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/frr: refactor
+Date: Wed, 17 Jul 2024 11:54:32 +0000
+Message-ID: <327099.rc1680921137@nixpkgs.nixlore.dev>
+In-Reply-To: <327099.rc1680733115@nixpkgs.nixlore.dev>
+References: <327099@nixpkgs.nixlore.dev> <327099.rc1680733115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327242#pullrequestreview-2182479412
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327099#discussion_r1680921137
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/networking/frr.nix b/nixos/modules/services/networking/frr.nix
+> @@ -25,210 +69,260 @@ let
+> [...]
+> +          Type = "forking";
+> +          NotifyAccess = "all";
+> +          StartLimitBurst = "3";
+> +          TimeoutSec = 120;
+> +          WatchdogSec = 60;
+> +          RestartSec = 5;
+> +          Restart = "always";
+> +          LimitNOFILE = 1024;
 
-Result of `nixpkgs-review pr 327242` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- progress-tracker
-
-Reviewed-by: Guanran928 <Guanran928@users.noreply.github.com>
+or even make a `services.frr` option out of this?

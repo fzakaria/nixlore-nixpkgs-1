@@ -1,50 +1,52 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.pytest-asyncio: 0.23.6 -> 0.23.7
-Date: Wed, 17 Jul 2024 07:29:27 +0000
-Message-ID: <327845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.pytest-asyncio: 0.23.6 -> 0.23.7
+Date: Wed, 17 Jul 2024 07:29:28 +0000
+Message-ID: <327845.patch.d7f917fc14c1@nixpkgs.nixlore.dev>
+In-Reply-To: <327845@nixpkgs.nixlore.dev>
+References: <327845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327845/commits/d7f917fc14c1f863990e43e3ec20f726e45ac1e6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Diff: https://github.com/pytest-dev/pytest-asyncio/compare/refs/tags/v0.23.6...v0.23.7
 
 Changelog: https://github.com/pytest-dev/pytest-asyncio/blob/v0.23.7/docs/source/reference/changelog.rst
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pytest-asyncio/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327845
-base-commit: c3c5870e96be2e7ac7db4b70d94ae0a9f88df3e2
+diff --git a/pkgs/development/python-modules/pytest-asyncio/default.nix b/pkgs/development/python-modules/pytest-asyncio/default.nix
+index ef428705d758..d54b8ce66343 100644
+--- a/pkgs/development/python-modules/pytest-asyncio/default.nix
++++ b/pkgs/development/python-modules/pytest-asyncio/default.nix
+@@ -10,7 +10,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytest-asyncio";
+-  version = "0.23.6"; # N.B.: when updating, tests bleak and aioesphomeapi tests
++  version = "0.23.7"; # N.B.: when updating, tests bleak and aioesphomeapi tests
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "pytest-dev";
+     repo = "pytest-asyncio";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-+kyKcVzW05kqtLeC81rk3fJpOtyW3xSYshgl5gqIddE=";
++    hash = "sha256-WmkZi3bBr3ExBWgA2aDvR+epGyWx63nWfhmI9APrjP0=";
+   };
+ 
+   outputs = [
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     "testout"
+   ];
+ 
+-  nativeBuildInputs = [ setuptools-scm ];
++  build-system = [ setuptools-scm ];
+ 
+   buildInputs = [ pytest ];
+ 

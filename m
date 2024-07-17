@@ -1,57 +1,95 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "Markus Theil" <theil.markus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [24.05] botan2: 2.19.4 -> 2.19.5; botan3: 3.4.0 -> 3.5.0
-Date: Wed, 17 Jul 2024 09:04:35 +0000
-Message-ID: <327865@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] botan3: fix build on MacOS with SDK 10.12
+Date: Wed, 17 Jul 2024 09:04:36 +0000
+Message-ID: <327865.patch.682201628f2d@nixpkgs.nixlore.dev>
+In-Reply-To: <327865@nixpkgs.nixlore.dev>
+References: <327865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327865/commits/682201628f2d9ea6da5902a8409ce4708a63dd8e
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+MacOS with an older SDK < 10.14 did not build botan3.
+Add the missing error/success code include. Can be removed
+again, when most users updated to a more recent SDK.
 
-Fixes CVEs:
-- CVE-2024-34702: Fix a DoS caused by excessive name constraints.
-- CVE-2024-39312: Fix a name constraint processing error, where if permitted and excluded rules both applied to a certificate, only the permitted rules would be checked. (GH #4187)
-
-Changelogs:
-v3: https://botan.randombit.net/news.html#version-3-5-0-2024-07-08
-v2: https://botan.randombit.net/news.html#version-2-19-5-2024-07-08
-
-I also added a cherry-pick of the MacOS build fix to enable automatic backporting for 24.05 again.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Markus Theil <theil.markus@gmail.com>
+(cherry picked from commit 2411e7cb6d7d438e637cd4677040750af0c03a1e)
 ---
+ pkgs/development/libraries/botan/3.0.nix      |  4 +-
+ .../libraries/botan/botan3-macos.patch        | 48 +++++++++++++++++++
+ 2 files changed, 51 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/botan/botan3-macos.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327865
-base-commit: d38b156ac7cdc53e2cb9e7bc8beb062ef50a4f59
+diff --git a/pkgs/development/libraries/botan/3.0.nix b/pkgs/development/libraries/botan/3.0.nix
+index d55d7edfb74c..d3cd0ece00df 100644
+--- a/pkgs/development/libraries/botan/3.0.nix
++++ b/pkgs/development/libraries/botan/3.0.nix
+@@ -1,7 +1,9 @@
+-{ callPackage, ... } @ args:
++{ callPackage, stdenv, lib, ... } @ args:
+ 
+ callPackage ./generic.nix (args // {
+   baseVersion = "3.4";
+   revision = "0";
+   hash = "sha256-cYQ6/MCixYX48z+jBPC1iuS5xdgwb4lGZ7N0YEQndVc=";
++  # this patch fixes build errors on MacOS with SDK 10.12, recheck to remove this again
++  extraPatches = lib.optionals stdenv.hostPlatform.isDarwin [ ./botan3-macos.patch ];
+ })
+diff --git a/pkgs/development/libraries/botan/botan3-macos.patch b/pkgs/development/libraries/botan/botan3-macos.patch
+new file mode 100644
+index 000000000000..4fde08c32d3f
+--- /dev/null
++++ b/pkgs/development/libraries/botan/botan3-macos.patch
+@@ -0,0 +1,48 @@
++diff --git a/src/lib/prov/commoncrypto/commoncrypto_block.cpp b/src/lib/prov/commoncrypto/commoncrypto_block.cpp
++index a07fe118d..f059ee497 100644
++--- a/src/lib/prov/commoncrypto/commoncrypto_block.cpp
+++++ b/src/lib/prov/commoncrypto/commoncrypto_block.cpp
++@@ -11,6 +11,7 @@
++ #include <botan/hex.h>
++ #include <botan/internal/commoncrypto_utils.h>
++ 
+++#include <CommonCrypto/CommonCryptoError.h>
++ #include <CommonCrypto/CommonCrypto.h>
++ 
++ namespace Botan {
++diff --git a/src/lib/prov/commoncrypto/commoncrypto_hash.cpp b/src/lib/prov/commoncrypto/commoncrypto_hash.cpp
++index 1fb79c419..faf9575c2 100644
++--- a/src/lib/prov/commoncrypto/commoncrypto_hash.cpp
+++++ b/src/lib/prov/commoncrypto/commoncrypto_hash.cpp
++@@ -11,6 +11,7 @@
++ #include <botan/internal/stl_util.h>
++ #include <unordered_map>
++ 
+++#include <CommonCrypto/CommonCryptoError.h>
++ #include <CommonCrypto/CommonCrypto.h>
++ 
++ namespace Botan {
++diff --git a/src/lib/prov/commoncrypto/commoncrypto_utils.h b/src/lib/prov/commoncrypto/commoncrypto_utils.h
++index b1c7411fd..9becab2d1 100644
++--- a/src/lib/prov/commoncrypto/commoncrypto_utils.h
+++++ b/src/lib/prov/commoncrypto/commoncrypto_utils.h
++@@ -10,6 +10,7 @@
++ 
++ #include <botan/sym_algo.h>
++ 
+++#include <CommonCrypto/CommonCryptoError.h>
++ #include <CommonCrypto/CommonCrypto.h>
++ 
++ namespace Botan {
++diff --git a/src/lib/rng/system_rng/system_rng.cpp b/src/lib/rng/system_rng/system_rng.cpp
++index b2f7b4c45..f4933b1e3 100644
++--- a/src/lib/rng/system_rng/system_rng.cpp
+++++ b/src/lib/rng/system_rng/system_rng.cpp
++@@ -20,6 +20,7 @@
++    #include <bcrypt.h>
++    #include <windows.h>
++ #elif defined(BOTAN_TARGET_OS_HAS_CCRANDOM)
+++   #include <CommonCrypto/CommonCryptoError.h>
++    #include <CommonCrypto/CommonRandom.h>
++ #elif defined(BOTAN_TARGET_OS_HAS_ARC4RANDOM)
++    #include <stdlib.h>

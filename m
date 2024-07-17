@@ -1,40 +1,51 @@
-From: "Redyf" <mateusalvespereira7@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] commitizen: 3.27.0 -> 3.28.0
-Date: Wed, 17 Jul 2024 23:10:19 +0000
-Message-ID: <328049.patch.f2dcde06684d@nixpkgs.nixlore.dev>
-In-Reply-To: <328049@nixpkgs.nixlore.dev>
-References: <328049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pysmi: 0.3.4 -> 1.4.4; python312Packages.pysnmp: 4.4.2 -> 6.2.2
+Date: Wed, 17 Jul 2024 23:12:26 +0000
+Message-ID: <328047.c2234612632@nixpkgs.nixlore.dev>
+In-Reply-To: <328047@nixpkgs.nixlore.dev>
+References: <328047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328049/commits/f2dcde06684db255771597f280a6069a692199c6
-X-GitHub-Login: redyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328047#issuecomment-2234612632
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/commitizen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 328047` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/version-management/commitizen/default.nix b/pkgs/applications/version-management/commitizen/default.nix
-index 10a2ad2adcbe..472a0e04b8c6 100644
---- a/pkgs/applications/version-management/commitizen/default.nix
-+++ b/pkgs/applications/version-management/commitizen/default.nix
-@@ -11,7 +11,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "commitizen";
--  version = "3.27.0";
-+  version = "3.28.0";
-   format = "pyproject";
- 
-   disabled = python3.pythonOlder "3.8";
-@@ -20,7 +20,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "commitizen-tools";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Bfz9MBpFsbAcsyQ7CYyObE14q7UE9ZyeY1GVFb9maKk=";
-+    hash = "sha256-Z/L8TvMoee3qB+P6HUJEQxqw3nDEbBQabQOUyx0iugw=";
-   };
- 
-   pythonRelaxDeps = [
+  5 packages failed to build:
+
+- blocksat-cli (python312Packages.blocksat-cli)
+- blocksat-cli.dist (python312Packages.blocksat-cli.dist)
+- home-assistant-component-tests.snmp
+- routersploit
+- routersploit.dist
+
+  25 packages built:
+
+- glances
+- glances.dist
+- home-assistant-component-tests.brother
+- python311Packages.atenpdu
+- python311Packages.atenpdu.dist
+- python311Packages.blocksat-cli
+- python311Packages.blocksat-cli.dist
+- python311Packages.brother
+- python311Packages.brother.dist
+- python311Packages.patator
+- python311Packages.patator.dist
+- python311Packages.pysmi
+- python311Packages.pysmi.dist
+- python311Packages.pysnmp
+- python311Packages.pysnmp.dist
+- python312Packages.atenpdu
+- python312Packages.atenpdu.dist
+- python312Packages.brother
+- python312Packages.brother.dist
+- python312Packages.patator
+- python312Packages.patator.dist
+- python312Packages.pysmi
+- python312Packages.pysmi.dist
+- python312Packages.pysnmp
+- python312Packages.pysnmp.dist

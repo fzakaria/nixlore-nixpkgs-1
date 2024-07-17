@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "thedavidmeister" <thedavidmeister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "python312Packages.robomachine: normalize pname"
-Date: Thu, 04 Jul 2024 06:02:14 +0000
-Message-ID: <296048.closed.1720072934@nixpkgs.nixlore.dev>
-In-Reply-To: <296048@nixpkgs.nixlore.dev>
-References: <296048@nixpkgs.nixlore.dev>
+Subject: Re: cargo-tauri package can not be used to build appimages for tauri apps
+Date: Wed, 17 Jul 2024 10:45:41 +0000
+Message-ID: <295720.c2233004323@nixpkgs.nixlore.dev>
+In-Reply-To: <295720@nixpkgs.nixlore.dev>
+References: <295720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296048
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295720#issuecomment-2233004323
+X-GitHub-Login: thedavidmeister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+i'm seeing similar issues here https://github.com/rainlanguage/rain.orderbook/actions/runs/9970405092/job/27549240522?pr=721

@@ -1,79 +1,48 @@
-From: "Lin Jian" <me@linj.tech>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacsPackages.haskell-unicode-input-method: remove
-Date: Wed, 17 Jul 2024 14:07:31 +0000
-Message-ID: <327926.patch.c07a6ebcb55c@nixpkgs.nixlore.dev>
-In-Reply-To: <327926@nixpkgs.nixlore.dev>
-References: <327926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacsPackages.ebuild-mode: clean
+Date: Wed, 17 Jul 2024 14:11:39 +0000
+Message-ID: <327927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327926/commits/c07a6ebcb55c13a65c5871b96a14d97d7f1f31b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327927
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../emacs/elisp-packages/manual-packages.nix  |  3 +-
- .../haskell-unicode-input-method/default.nix  | 34 -------------------
- 2 files changed, 1 insertion(+), 36 deletions(-)
- delete mode 100644 pkgs/applications/editors/emacs/elisp-packages/manual-packages/haskell-unicode-input-method/default.nix
+## Description of changes
+related: https://github.com/NixOS/nixpkgs/issues/278925
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-index c172bcebc19f..8c22d2ca520e 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-@@ -47,8 +47,6 @@ in
- 
-   grid = callPackage ./manual-packages/grid { };
- 
--  haskell-unicode-input-method = callPackage ./manual-packages/haskell-unicode-input-method { };
--
-   helm-words = callPackage ./manual-packages/helm-words { };
- 
-   idris2-mode = callPackage ./manual-packages/idris2-mode { };
-@@ -128,4 +126,5 @@ in
- // lib.optionalAttrs pkgs.config.allowAliases {
-   ess-R-object-popup = throw "emacsPackages.ess-R-object-popup was deleted, since the upstream repo looks abandoned."; # Added 2024-07-15
-   ghc-mod = throw "emacsPackages.ghc-mod was deleted because it is deprecated, use haskell-language-server instead."; # Added 2024-07-17
-+  haskell-unicode-input-method = throw "emacsPackages.haskell-unicode-input-method is contained in emacsPackages.haskell-mode, please use that instead."; # Added 2024-07-17
- }
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/haskell-unicode-input-method/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/haskell-unicode-input-method/default.nix
-deleted file mode 100644
-index 1d9fa6a0c084..000000000000
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/haskell-unicode-input-method/default.nix
-+++ /dev/null
-@@ -1,34 +0,0 @@
--{ lib
--, melpaBuild
--, fetchFromGitHub
--, writeText
--}:
--
--let
--  rev = "d8d168148c187ed19350bb7a1a190217c2915a63";
--in melpaBuild {
--  pname = "haskell-unicode-input-method";
--  version = "20110905.2307";
--
--  commit = rev;
--
--  src = fetchFromGitHub {
--    owner = "roelvandijk";
--    repo = "emacs-haskell-unicode-input-method";
--    inherit rev;
--    sha256 = "09b7bg2s9aa4s8f2kdqs4xps3jxkq5wsvbi87ih8b6id38blhf78";
--  };
--
--  recipe = writeText "recipe" ''
--      (haskell-unicode-input-method
--       :repo "roelvandijk/emacs-haskell-unicode-input-method"
--       :fetcher github)
--    '';
--
--  packageRequires = [];
--
--  meta = {
--    homepage = "https://melpa.org/#haskell-unicode-input-method/";
--    license = lib.licenses.free;
--  };
--}
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327927
+base-commit: 3a4373efe2a0a9182bd1f4a2318a145bd915d101

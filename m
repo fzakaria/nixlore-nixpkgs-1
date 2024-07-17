@@ -1,31 +1,35 @@
-From: "Nishimara" <admin@abdulakh.fun>
+From: "IbrahimOuhamou" <ouhamouy10@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/18] fix formatting
+Subject: [PATCH 5/6] added 'IbrahimOuhamou' to 'maintainer-list.nix'
 Date: Wed, 17 Jul 2024 12:34:04 +0000
-Message-ID: <327903.patch.45cee2fb57aa@nixpkgs.nixlore.dev>
-In-Reply-To: <327903@nixpkgs.nixlore.dev>
-References: <327903@nixpkgs.nixlore.dev>
+Message-ID: <327904.patch.10d63006533c@nixpkgs.nixlore.dev>
+In-Reply-To: <327904@nixpkgs.nixlore.dev>
+References: <327904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327903/commits/45cee2fb57aa8512e46b0feff30f32286bbaab0d
-X-GitHub-Login: Nishimara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327904/commits/10d63006533c4f97a3319b56603fded31685f143
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/zapret.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/nixos/modules/services/networking/zapret.nix b/nixos/modules/services/networking/zapret.nix
-index 826d41418bf0..e6ff82d07710 100644
---- a/nixos/modules/services/networking/zapret.nix
-+++ b/nixos/modules/services/networking/zapret.nix
-@@ -20,7 +20,7 @@ in {
-       '';
- 
-       description = "
--        Rules for zapret to work. Run ```bash nix-shell -p zapret --command blockcheck``` to get values to pass here.
-+        Rules for zapret to work. Run ```nix-shell -p zapret --command blockcheck``` to get values to pass here.
- 
-         Config example can be found here https://github.com/bol-van/zapret/blob/master/config
-       ";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 907b68d41bc9..75f25f1a395f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8449,6 +8449,12 @@
+     githubId = 3661115;
+     name = "Ingo Blechschmidt";
+   };
++  IbrahimOuhamou = {
++    name = "Ibrahim Ouhamou";
++    email = "ouhamouy10@gmail.com";
++    github = "IbrahimOuhamou";
++    githubId = "130257576";
++  };
+   icewind1991 = {
+     name = "Robin Appelman";
+     email = "robin@icewind.nl";

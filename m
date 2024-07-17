@@ -1,41 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "21CSM" <21CSM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.uiprotect: 5.2.2 -> 5.3.0
-Date: Wed, 17 Jul 2024 22:26:16 +0000
-Message-ID: <328041.patch.0e029f1d19e8@nixpkgs.nixlore.dev>
-In-Reply-To: <328041@nixpkgs.nixlore.dev>
-References: <328041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.fill-labs.dependi: init at 0.7.2
+Date: Wed, 17 Jul 2024 22:28:58 +0000
+Message-ID: <327812.rc1681841747@nixpkgs.nixlore.dev>
+In-Reply-To: <327812.rc1681834827@nixpkgs.nixlore.dev>
+References: <327812@nixpkgs.nixlore.dev> <327812.rc1681834827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328041/commits/0e029f1d19e88e8feb291acd6433c60e81f4c81f
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327812#discussion_r1681841747
+X-GitHub-Login: 21CSM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/uilibs/uiprotect/blob/refs/tags/v5.3.0/CHANGELOG.md
----
- pkgs/development/python-modules/uiprotect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+> @@ -1814,6 +1814,23 @@ let
+> [...]
+> +          name = "dependi";
+> +          publisher = "fill-labs";
+> +          version = "0.7.2";
+> +          hash = "sha256-S3R1oLk7facP5Rn9czmHlffhMtLNrSaGYbaU3/x6/aM=";
+> +        };
+> +        meta = {
+> +          changelog = "https://marketplace.visualstudio.com/items/fill-labs.dependi/changelog";
+> +          description = "VSCode extension for managing dependencies and address vulnerabilities in Rust, Go, JavaScript, and Python projects.";
 
-diff --git a/pkgs/development/python-modules/uiprotect/default.nix b/pkgs/development/python-modules/uiprotect/default.nix
-index ccbd1a82f1c6..826f5fd4fcb8 100644
---- a/pkgs/development/python-modules/uiprotect/default.nix
-+++ b/pkgs/development/python-modules/uiprotect/default.nix
-@@ -37,7 +37,7 @@
- 
- buildPythonPackage rec {
-   pname = "uiprotect";
--  version = "5.2.2";
-+  version = "5.3.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -46,7 +46,7 @@ buildPythonPackage rec {
-     owner = "uilibs";
-     repo = "uiprotect";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-XWsb/sEXJynb8NEdSm9LMPKTZbacwYHHTUaol1nR3kM=";
-+    hash = "sha256-3+et24rvB9wh1cvUOXtgeDkh+SI0+dOrEnFBH5g735o=";
-   };
- 
-   postPatch = ''
+My bad, missed that in the last review comment. Addressed.

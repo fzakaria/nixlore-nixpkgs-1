@@ -1,17 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "Khenziii" <Khenziii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chicken: 5.3.0 -> 5.4.0
-Date: Wed, 17 Jul 2024 17:14:28 +0000
-Message-ID: <327769.r2183527454@nixpkgs.nixlore.dev>
-In-Reply-To: <327769@nixpkgs.nixlore.dev>
-References: <327769@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Sherloq
+Date: Wed, 17 Jul 2024 17:18:39 +0000
+Message-ID: <327905.c2233813114@nixpkgs.nixlore.dev>
+In-Reply-To: <327905@nixpkgs.nixlore.dev>
+References: <327905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327769#pullrequestreview-2183527454
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327905#issuecomment-2233813114
+X-GitHub-Login: Khenziii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: corngood <corngood@users.noreply.github.com>
+:raising_hand: I'm going to give this a try.

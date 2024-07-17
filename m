@@ -1,27 +1,34 @@
-From: "jkachmar" <jkachmar@users.noreply.github.com>
+From: "tm-drtina" <tm-drtina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.llm-claude-3: init at v0.4
-Date: Wed, 17 Jul 2024 17:22:35 +0000
-Message-ID: <327800.rc1681423577@nixpkgs.nixlore.dev>
-In-Reply-To: <327800.rc1680555808@nixpkgs.nixlore.dev>
-References: <327800@nixpkgs.nixlore.dev> <327800.rc1680555808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postgresql: add `upgrade.*` options
+Date: Wed, 17 Jul 2024 17:28:05 +0000
+Message-ID: <327966.rc1681431923@nixpkgs.nixlore.dev>
+In-Reply-To: <327966.rc1681387300@nixpkgs.nixlore.dev>
+References: <327966@nixpkgs.nixlore.dev> <327966.rc1681387300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327800#discussion_r1681423577
-X-GitHub-Login: jkachmar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327966#discussion_r1681431923
+X-GitHub-Login: tm-drtina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/llm-claude-3/default.nix b/pkgs/development/python-modules/llm-claude-3/default.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+> @@ -451,7 +486,47 @@ in
 > [...]
-> +    updateScript = nix-update-script { };
-> +  };
+> +      };
 > +
-> +  meta = with lib; {
-> +    description = "LLM plugin for interacting with the Claude 3 family of models";
-> +    homepage = "https://github.com/simonw/llm-claude-3";
-> +    license = licenses.asl20;
-> +    maintainers = builtins.attrValues { inherit (maintainers) jkachmar; };
+> +      upgrade = mkOption {
+> +        type = types.submodule {
+> +          options = {
+> +            enable = mkEnableOption "Major version automatic upgrades";
+> +
+> +            enablePreviousInstallationAutodetection = lib.mkOption {
 
-why? i've generally tended away from `with` (i missed the earlier `with` in a comment you made above so i'll fix that)
+I wanted to avoid accidental "upgrades", which would start new fresh DB instead of actually upgrading. 
+I found it quite difficult to distinguish clean install from upgrade and missing 'current' symlink in databaseDir.
+
+This tries to avoid the situation, where someone upgrades the major version, but haven't run the DB at least once with this feature merged and thus not having the symlink. I expect in most cases the activation script would exit early, because the symlink exists, this just handles the one edge-case
+
+I think the assertion is too strict and can be simplified, but I wanted to have more opinions on this before doing so
+
+naming is pain 😅

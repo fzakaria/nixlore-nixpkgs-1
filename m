@@ -1,15 +1,30 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.stamina: init at 24.2.0
-Date: Wed, 17 Jul 2024 11:41:43 +0000
-Message-ID: <327861.merged.1721216503@nixpkgs.nixlore.dev>
-In-Reply-To: <327861@nixpkgs.nixlore.dev>
-References: <327861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.cf-xarray: 0.9.3 -> 0.9.4
+Date: Wed, 17 Jul 2024 11:42:30 +0000
+Message-ID: <327892.c2233113145@nixpkgs.nixlore.dev>
+In-Reply-To: <327892@nixpkgs.nixlore.dev>
+References: <327892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327861
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327892#issuecomment-2233113145
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2dc809d7193924686694535861ff62efc4eb1517.
+Result of `nixpkgs-review pr 327892` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  12 packages built:
+
+- python311Packages.cf-xarray
+- python311Packages.cf-xarray.dist
+- python311Packages.qcodes
+- python311Packages.qcodes-contrib-drivers
+- python311Packages.qcodes-contrib-drivers.dist
+- python311Packages.qcodes.dist
+- python312Packages.cf-xarray
+- python312Packages.cf-xarray.dist
+- python312Packages.qcodes
+- python312Packages.qcodes-contrib-drivers
+- python312Packages.qcodes-contrib-drivers.dist
+- python312Packages.qcodes.dist

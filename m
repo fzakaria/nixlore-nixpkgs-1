@@ -1,40 +1,27 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "konst-aa" <konst-aa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] koboldcpp: 1.69.1 -> 1.70.1
-Date: Wed, 17 Jul 2024 21:06:06 +0000
-Message-ID: <328022.patch.67f9b2849cd9@nixpkgs.nixlore.dev>
-In-Reply-To: <328022@nixpkgs.nixlore.dev>
-References: <328022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chicken: 5.3.0 -> 5.4.0
+Date: Wed, 17 Jul 2024 21:06:28 +0000
+Message-ID: <327769.c2234292022@nixpkgs.nixlore.dev>
+In-Reply-To: <327769@nixpkgs.nixlore.dev>
+References: <327769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328022/commits/67f9b2849cd992716834f78815b13c91b263f269
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327769#issuecomment-2234292022
+X-GitHub-Login: konst-aa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/LostRuins/koboldcpp/releases/tag/v1.70.1
-Diff: https://github.com/LostRuins/koboldcpp/compare/v1.69.1...v1.70.1
----
- pkgs/by-name/ko/koboldcpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bumping the package versions helped out somewhat; it got `r7rs` to build, and now, out of the 26 broken packages, six are failing:
 
-diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
-index 23b0f21bdac8..996afba2ed51 100644
---- a/pkgs/by-name/ko/koboldcpp/package.nix
-+++ b/pkgs/by-name/ko/koboldcpp/package.nix
-@@ -44,13 +44,13 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "koboldcpp";
--  version = "1.69.1";
-+  version = "1.70.1";
- 
-   src = fetchFromGitHub {
-     owner = "LostRuins";
-     repo = "koboldcpp";
-     rev = "refs/tags/v${finalAttrs.version}";
--    sha256 = "sha256-808HyqrB9/cFJU7nq7Cm5Fm4OFPML4oQtnv0hystwAg=";
-+    sha256 = "sha256-wtSkmjx5mzESMvIflqH+QEavH5oeBgKBz8/JjU+CASo=";
-   };
- 
-   enableParallelBuilding = true;
+```
+chickenPackages_5.chickenEggs.dbus:  failed to build
+chickenPackages_5.chickenEggs.math:  failed to build
+chickenPackages_5.chickenEggs.socket:  failed to build
+chickenPackages_5.chickenEggs.spiffy-cgi-handlers:  failed to build
+chickenPackages_5.chickenEggs.tcp6:  failed to build
+chickenPackages_5.chickenEggs.udp6:  failed to build
+```
+`tcp6`, `udp6`, and `spiffy-cgi-handlers`, all depend on `socket`, which I'm looking at rn
+
+I have a draft PR here with the version bump: #328009

@@ -1,15 +1,29 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.ghc-mod: remove
-Date: Wed, 17 Jul 2024 15:32:02 +0000
-Message-ID: <327944.merged.1721230322@nixpkgs.nixlore.dev>
-In-Reply-To: <327944@nixpkgs.nixlore.dev>
-References: <327944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages.elisp-ffi: clean
+Date: Wed, 17 Jul 2024 15:32:18 +0000
+Message-ID: <327942.rc1681267012@nixpkgs.nixlore.dev>
+In-Reply-To: <327942.patch.d4dca99880ec@nixpkgs.nixlore.dev>
+References: <327942@nixpkgs.nixlore.dev> <327942.patch.d4dca99880ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327944
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327942#discussion_r1681267012
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89e6cfbd0646a8c5a3286bcbee93ab571d65c376.
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/elisp-ffi/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/elisp-ffi/default.nix
+> @@ -1,23 +1,19 @@
+> [...]
+> +  version = "1.0.0-unstable-2017-05-18";
+>  
+>    src = fetchFromGitHub {
+>      owner = "skeeto";
+>      repo = "elisp-ffi";
+> -    inherit rev;
+> +    rev = "da37c516a0e59bdce63fb2dc006a231dee62a1d9";
+>      sha256 = "sha256-StOezQEnNTjRmjY02ub5FRh59aL6gWfw+qgboz0wF94=";
+
+```suggestion
+    hash = "sha256-StOezQEnNTjRmjY02ub5FRh59aL6gWfw+qgboz0wF94=";
+```

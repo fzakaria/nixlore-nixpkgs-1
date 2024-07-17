@@ -1,25 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: argc-completions
-Date: Wed, 17 Jul 2024 22:47:28 +0000
-Message-ID: <328045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar: 0.10.3 -> 0.10.4
+Date: Wed, 17 Jul 2024 22:51:08 +0000
+Message-ID: <328028.c2234525107@nixpkgs.nixlore.dev>
+In-Reply-To: <328028@nixpkgs.nixlore.dev>
+References: <328028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328045
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328028#issuecomment-2234525107
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 328028` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Bash, ZSH, Fish, PowerShell and NuShell completions for 1000+ commands.
+  1 package built:
 
-**Metadata**
-
-* homepage URL: https://github.com/sigoden/argc-completions
-* source URL: https://github.com/sigoden/argc-completions
-* license: mit
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/328045
+- waybar

@@ -1,52 +1,45 @@
-From: "m010-cpu" <m010-cpu@users.noreply.github.com>
+From: "m010-cpu" <81363508+m010-cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/proxmox-image: update pve-qemu 8.1.5 -> 9.0.0
-Date: Wed, 17 Jul 2024 16:53:45 +0000
-Message-ID: <327971@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/proxmox-image: update pve-qemu 8.1.5 -> 9.0.0
+Date: Wed, 17 Jul 2024 16:53:46 +0000
+Message-ID: <327971.patch.9e4d3ea0847b@nixpkgs.nixlore.dev>
+In-Reply-To: <327971@nixpkgs.nixlore.dev>
+References: <327971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327971/commits/9e4d3ea0847be8cd15d2e606231b0bb5de1b519a
 X-GitHub-Login: m010-cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update pve-qemu version from 8.1.5 -> 9.0.0 because of dependencies issues while trying to generate proxmox images with `proxmox-image.nix` module.
-
-https://wiki.qemu.org/ChangeLog/9.0
-https://github.com/proxmox/pve-qemu/commit/14afbdd55f04d250bd679ca1ad55d3f47cd9d4c8
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/virtualisation/proxmox-image.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327971
-base-commit: de02e640d0e7787441326133b6de1b44b2d3865f
+diff --git a/nixos/modules/virtualisation/proxmox-image.nix b/nixos/modules/virtualisation/proxmox-image.nix
+index 01ad86c08cd7..d390c78432ae 100644
+--- a/nixos/modules/virtualisation/proxmox-image.nix
++++ b/nixos/modules/virtualisation/proxmox-image.nix
+@@ -243,18 +243,18 @@ with lib;
+         }).overrideAttrs ( super: rec {
+           # Check https://github.com/proxmox/pve-qemu/tree/master for the version
+           # of qemu and patch to use
+-          version = "8.1.5";
++          version = "9.0.0";
+           src = pkgs.fetchurl {
+             url = "https://download.qemu.org/qemu-${version}.tar.xz";
+-            hash = "sha256-l2Ox7+xP1JeWtQgNCINRLXDLY4nq1lxmHMNoalIjKJY=";
++            hash = "sha256-MnCKxmww2MiSYz6paMdxwcdtWX1w3erSGg0izPOG2mk=";
+           };
+           patches = [
+             # Proxmox' VMA tool is published as a particular patch upon QEMU
+             "${pkgs.fetchFromGitHub {
+               owner = "proxmox";
+               repo = "pve-qemu";
+-              rev = "71dd2d48f9122e60e4c0a8480122a27aab15dc70";
+-              hash = "sha256-Q8AxNv4geDdlbVIWphRO5P3ESo0SGgvUpVPmPJzubJM=";
++              rev = "14afbdd55f04d250bd679ca1ad55d3f47cd9d4c8";
++              hash = "sha256-lSJQA5SHIHfxJvMLIID2drv2H43crTPMNIlIT37w9Nc=";
+             }}/debian/patches/pve/0027-PVE-Backup-add-vma-backup-format-code.patch"
+           ];
+ 

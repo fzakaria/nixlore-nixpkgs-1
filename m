@@ -1,46 +1,55 @@
-From: "Markus Theil" <theil.markus@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] botan2: 2.19.4 -> 2.19.5
-Date: Wed, 17 Jul 2024 09:04:38 +0000
-Message-ID: <327865.patch.3fd3ce5c7db3@nixpkgs.nixlore.dev>
-In-Reply-To: <327865@nixpkgs.nixlore.dev>
-References: <327865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] any-nix-shell: 1.2.1 -> 2.0.0
+Date: Wed, 17 Jul 2024 09:08:03 +0000
+Message-ID: <327866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327865/commits/3fd3ce5c7db3fd9c14ab7c970a39f432467ecc1a
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327866
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://botan.randombit.net/news.html#version-2-19-5-2024-07-08
+## Description of changes
 
-CVEs fixed:
-- CVE-2024-34702: Fix a DoS caused by excessive name constraints. (GH #4187)
-- CVE-2024-39312: Fix a name constraint processing error, where if permitted
-  and excluded rules both applied to a certificate, only the permitted rules would be checked. (GH #4187)
+~~The [current](https://github.com/haslersn/any-nix-shell/releases/tag/v1.2.1) stable version is more than 3 years old, and is missing some important fixes, especially [this](https://github.com/haslersn/any-nix-shell/pull/13) one that adds support to `nix run` and fixes `nix shell`.~~
 
-Other changes:
-- Fix a crash in OCB
+~~Also backport PR [34](https://github.com/haslersn/any-nix-shell/pull/34), that adds support to `nix develop`.~~
 
-The authors of botan also added the following to the changelog:
-"A reminder that Botan2 reaches end of life at the end of 2024"
+New stable release: https://github.com/haslersn/any-nix-shell/releases/tag/v2.0.0
 
-Signed-off-by: Markus Theil <theil.markus@gmail.com>
-(cherry picked from commit 4e5416b094a0c64e6c9ab97891247f06e42519c1)
+Misc changes include moving to `pkgs/by-name`, formatting it accordingly to RFC166, and adding missing dependencies to the package (e.g.: GNU sed).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/botan/2.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/botan/2.0.nix b/pkgs/development/libraries/botan/2.0.nix
-index c9a45218dfb4..c14fdb4cef1f 100644
---- a/pkgs/development/libraries/botan/2.0.nix
-+++ b/pkgs/development/libraries/botan/2.0.nix
-@@ -2,6 +2,6 @@
- 
- callPackage ./generic.nix (args // {
-   baseVersion = "2.19";
--  revision = "4";
--  hash = "sha256-WjqI72Qz6XvKsO+h7WDGGX5K2p2dMLwcR0N7+JuX8nY=";
-+  revision = "5";
-+  hash = "sha256-3+6g4KbybWckxK8B2pp7iEh62y2Bunxy/K9S21IsmtQ=";
- })
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327866
+base-commit: 35ed1f1d35b8dbe78c1847b5ead8e2968df79bf7

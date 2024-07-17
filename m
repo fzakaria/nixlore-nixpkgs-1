@@ -1,69 +1,17 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bcachefs-tools: add version-test and mainProgram
-Date: Wed, 17 Jul 2024 18:44:03 +0000
-Message-ID: <327994.patch.989666769f56@nixpkgs.nixlore.dev>
-In-Reply-To: <327994@nixpkgs.nixlore.dev>
-References: <327994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basedpyright: 1.13.2 -> 1.14.0
+Date: Wed, 17 Jul 2024 18:56:31 +0000
+Message-ID: <327958.c2234029416@nixpkgs.nixlore.dev>
+In-Reply-To: <327958@nixpkgs.nixlore.dev>
+References: <327958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327994/commits/989666769f5635f965851e654d77e26ca6144224
-X-GitHub-Login: aktaboot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327958#issuecomment-2234029416
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and more cleanup
----
- pkgs/by-name/bc/bcachefs-tools/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+hi @kiike why was this closed? is there another PR we need to check instead? 
 
-diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-index 7794c2bab876..3f37b633f9ee 100644
---- a/pkgs/by-name/bc/bcachefs-tools/package.nix
-+++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
-@@ -13,7 +13,6 @@
-   lz4,
-   attr,
-   udev,
--  nixosTests,
-   fuse3,
-   cargo,
-   rustc,
-@@ -21,7 +20,8 @@
-   makeWrapper,
-   nix-update-script,
-   python3,
--  fetchpatch,
-+  testers,
-+  nixosTests,
-   installShellFiles,
-   fuseSupport ? false,
- }:
-@@ -99,7 +99,7 @@ stdenv.mkDerivation (finalAttrs: {
-   postInstall =
-     ''
-       substituteInPlace $out/libexec/bcachefsck_all \
--        --replace-fail "/usr/bin/python3" "${python3}/bin/python3"
-+        --replace-fail "/usr/bin/python3" "${python3.interpreter}"
-     ''
-     + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-       installShellCompletion --cmd bcachefs \
-@@ -110,6 +110,11 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     tests = {
-+      version = testers.testVersion {
-+        package = finalAttrs.finalPackage;
-+        command = "${finalAttrs.meta.mainProgram} version";
-+        version = "${finalAttrs.version}";
-+      };
-       smoke-test = nixosTests.bcachefs;
-       inherit (nixosTests.installer) bcachefsSimple bcachefsEncrypted bcachefsMulti;
-     };
-@@ -129,5 +134,6 @@ stdenv.mkDerivation (finalAttrs: {
-       Madouura
-     ];
-     platforms = lib.platforms.linux;
-+    mainProgram = "bcachefs";
-   };
- })
+Edit: I found it already

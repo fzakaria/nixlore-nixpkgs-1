@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jkachmar" <jkachmar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mov-cli: 4.4.5 -> 4.4.7
-Date: Wed, 17 Jul 2024 03:37:10 +0000
-Message-ID: <327802.patch.8006a879f3e2@nixpkgs.nixlore.dev>
-In-Reply-To: <327802@nixpkgs.nixlore.dev>
-References: <327802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.llm-claude-3: init at v0.4
+Date: Wed, 17 Jul 2024 03:40:01 +0000
+Message-ID: <327800.c2232308368@nixpkgs.nixlore.dev>
+In-Reply-To: <327800@nixpkgs.nixlore.dev>
+References: <327800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327802/commits/8006a879f3e267a75fc6283d4c8cdbe0671bc360
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327800#issuecomment-2232308368
+X-GitHub-Login: jkachmar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mov-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+hmm... i added myself as a maintainer but i'm actually kind of iffy on that. i don't know if i'll use this, i just figured if i was going to go through the trouble of putting together a package i might as well PR it upstream.
 
-diff --git a/pkgs/by-name/mo/mov-cli/package.nix b/pkgs/by-name/mo/mov-cli/package.nix
-index 1a00f4ba019a..ebc0f8938c4f 100644
---- a/pkgs/by-name/mo/mov-cli/package.nix
-+++ b/pkgs/by-name/mo/mov-cli/package.nix
-@@ -8,7 +8,7 @@
- 
- let
-   pname = "mov-cli";
--  version = "4.4.5";
-+  version = "4.4.7";
- in
- python3.pkgs.buildPythonPackage {
-   inherit pname version;
-@@ -17,8 +17,8 @@ python3.pkgs.buildPythonPackage {
-   src = fetchFromGitHub {
-     owner = "mov-cli";
-     repo = "mov-cli";
--    rev = version;
--    hash = "sha256-Q5fzxdMEUDL1VgeTTgU76z0nksocgjyonAroP/m/Q+0=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-wbzgTtRMDx9WpILzOGNvTrxj+wN6QzRCUNsc7PfwzJk=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+i guess if i decide later that i don't care to maintain the package i can just remove myself?

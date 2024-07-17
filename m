@@ -1,17 +1,27 @@
-From: "freyacodes" <freyacodes@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] poptracker: add XDG desktop file and format with nixfmt-rfc-style
-Date: Wed, 17 Jul 2024 07:48:54 +0000
-Message-ID: <326697.r2182171797@nixpkgs.nixlore.dev>
-In-Reply-To: <326697@nixpkgs.nixlore.dev>
-References: <326697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vaultwarden.webvault: unbreak on aarch64
+Date: Wed, 17 Jul 2024 07:55:03 +0000
+Message-ID: <327019.rc1680602239@nixpkgs.nixlore.dev>
+In-Reply-To: <327019@nixpkgs.nixlore.dev>
+References: <327019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326697#pullrequestreview-2182171797
-X-GitHub-Login: freyacodes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327019#discussion_r1680602239
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/security/vaultwarden/default.nix b/pkgs/tools/security/vaultwarden/default.nix
+> @@ -1,10 +1,10 @@
+> [...]
+>  , pkg-config, openssl
+>  , libiconv, Security, CoreServices, SystemConfiguration
+> -, dbBackend ? "sqlite", libmysqlclient, postgresql }:
+> +, dbBackend ? "sqlite", libmysqlclient, postgresql, python3 }:
+>  
+>  let
+> -  webvault = callPackage ./webvault.nix {};
+> +  webvault = callPackage ./webvault.nix { inherit python3; };
 
-Reviewed-by: freyacodes <freyacodes@users.noreply.github.com>
+We don't need to pass python through here and it kinda hides why we actually need to overwrite it.

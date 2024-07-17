@@ -1,17 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "21CSM" <21CSM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsPackages.copilot: trivialBuild -> melpaBuild
-Date: Wed, 17 Jul 2024 22:08:29 +0000
-Message-ID: <327952.r2184173339@nixpkgs.nixlore.dev>
-In-Reply-To: <327952@nixpkgs.nixlore.dev>
-References: <327952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.fill-labs.dependi: init at 0.7.2
+Date: Wed, 17 Jul 2024 22:08:52 +0000
+Message-ID: <327812.rc1681825237@nixpkgs.nixlore.dev>
+In-Reply-To: <327812.rc1681298611@nixpkgs.nixlore.dev>
+References: <327812@nixpkgs.nixlore.dev> <327812.rc1681298611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327952#pullrequestreview-2184173339
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327812#discussion_r1681825237
+X-GitHub-Login: 21CSM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+> @@ -1814,6 +1814,23 @@ let
+> [...]
+> +          name = "dependi";
+> +          publisher = "fill-labs";
+> +          version = "0.7.1";
+> +          hash = "sha256-RCEh3cy4JVwdEEY3LVAj+0yDQ/6KgvL3QvQEbU5EfYw=";
+> +        };
+> +        meta = {
+> +          changelog = "https://marketplace.visualstudio.com/items/fill-labs.dependi/changelog";
+> +          description = "Empowers developers to efficiently manage dependencies and address vulnerabilities in Rust, Go, JavaScript, and Python projects.";
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+Thanks for the feedback, addressed it.

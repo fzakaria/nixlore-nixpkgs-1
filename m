@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kkoniuszy" <kkoniuszy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basedpyright: 1.13.3 -> 1.14.0
-Date: Wed, 17 Jul 2024 12:10:15 +0000
-Message-ID: <327896.c2233169278@nixpkgs.nixlore.dev>
-In-Reply-To: <327896@nixpkgs.nixlore.dev>
-References: <327896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6packages.qtwayland: pull upstream fixes for crashes on screen changes
+Date: Wed, 17 Jul 2024 12:15:33 +0000
+Message-ID: <327833.c2233179247@nixpkgs.nixlore.dev>
+In-Reply-To: <327833@nixpkgs.nixlore.dev>
+References: <327833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327896#issuecomment-2233169278
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327833#issuecomment-2233179247
+X-GitHub-Login: kkoniuszy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 327896` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- basedpyright
+@K900 Qt 6.7.3 is scheduled for release on 30.08.2024 and this bug affects basically every plasma+wayland user. It also might affect users of KDE/Qt apps on other DEs, for example someone mentioned krunner crashing even under Sway. It might be worth backporting.

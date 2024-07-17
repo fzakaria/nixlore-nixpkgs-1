@@ -1,24 +1,31 @@
-From: "Mastermindaxe" <Mastermindaxe@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Added an error message when using enableFakechroot under darwin
-Date: Wed, 17 Jul 2024 07:48:39 +0000
-Message-ID: <327336.rc1680590458@nixpkgs.nixlore.dev>
-In-Reply-To: <327336.rc1677696425@nixpkgs.nixlore.dev>
-References: <327336@nixpkgs.nixlore.dev> <327336.rc1677696425@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jul 2024 08:02:09 +0000
+Message-ID: <327336.rc1680612457@nixpkgs.nixlore.dev>
+In-Reply-To: <327336.patch.65edd2da9864@nixpkgs.nixlore.dev>
+References: <327336@nixpkgs.nixlore.dev> <327336.patch.65edd2da9864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327336#discussion_r1680590458
-X-GitHub-Login: Mastermindaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327336#discussion_r1680612457
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/build-helpers/images/dockertools.section.md b/doc/build-helpers/images/dockertools.section.md
-> @@ -561,6 +561,8 @@ This allows the function to produce reproducible images.
->    This allows scripts that perform installation in `/` to work as expected.
->    This can be seen as an equivalent of `RUN ...` in a `Dockerfile`.
->  
-> +This does not work under `darwin`!
+> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+> @@ -922,6 +923,9 @@ rec {
+>        assert
+>        (lib.assertMsg (maxLayers > 1)
+>          "the maxLayers argument of dockerTools.buildLayeredImage function must be greather than 1 (current value: ${toString maxLayers})");
+> +      assert
+> +      (lib.assertMsg (enableFakechroot -> !stdenv.isDarwin)
+> +        "cannot use enableFakechroot on Darwin. You can work around this by just using `fakeRootCommands` or cross-compiling/using a VM. There is no alternative for the package proot on darwin. See #327311");
 
-I've removed the documentation part and have added a bit more text to the assert error message. Thanks for the input!
-
-Really helpful to get those kind of insights when only starting the journey of contributing. Thank you!
+```suggestion
+      (lib.assertMsg (enableFakechroot -> !stdenv.isDarwin) ''
+        cannot use `enableFakechroot` because `proot` is not portable to Darwin. Workarounds:
+              - use `fakeRootCommands` with the restricted `fakeroot` environment
+              - cross-compile your packages
+              - run your packages in a virtual machine
+              Discussion: https://github.com/NixOS/nixpkgs/issues/327311'');
+```

@@ -1,22 +1,25 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.nodriver: init at 0.34
-Date: Wed, 17 Jul 2024 08:10:17 +0000
-Message-ID: <326242.c2232698658@nixpkgs.nixlore.dev>
-In-Reply-To: <326242@nixpkgs.nixlore.dev>
-References: <326242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] etebase-server: use buildPythonApplication, default to withLdap = false
+Date: Wed, 17 Jul 2024 08:22:40 +0000
+Message-ID: <326398.rc1680640773@nixpkgs.nixlore.dev>
+In-Reply-To: <326398.patch.c437fb23e125@nixpkgs.nixlore.dev>
+References: <326398@nixpkgs.nixlore.dev> <326398.patch.c437fb23e125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326242#issuecomment-2232698658
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326398#discussion_r1680640773
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 326242` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -158,6 +158,7 @@ mapAliases ({
+>    email_validator = email-validator; # added 2022-06-22
+>    enhancements = throw "enhancements is unmaintained upstream and has therefore been removed"; # added 2023-10-27
+>    et_xmlfile = et-xmlfile; # added 2023-10-16
+> +  etebase-server = throw "pkgs.python3.etebase-server has been removed, use pkgs.etebase-server"; # added 2024-07-16
 
-  4 packages built:
-
-- python311Packages.nodriver
-- python311Packages.nodriver.dist
-- python312Packages.nodriver
-- python312Packages.nodriver.dist
+```suggestion
+  etebase-server = pkgs.etebase-server; # added 2024-07-16
+```
+that should also just work

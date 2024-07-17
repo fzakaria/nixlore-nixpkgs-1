@@ -1,24 +1,31 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python311Packages: Add a few -numpy_2 packages
-Date: Wed, 17 Jul 2024 01:09:38 +0000
-Message-ID: <327437.rc1680228187@nixpkgs.nixlore.dev>
-In-Reply-To: <327437.patch.bd5e710dcd63@nixpkgs.nixlore.dev>
-References: <327437@nixpkgs.nixlore.dev> <327437.patch.bd5e710dcd63@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.pythonqwt: init at 0.12.7
+Date: Wed, 17 Jul 2024 01:12:56 +0000
+Message-ID: <327446.rc1680232600@nixpkgs.nixlore.dev>
+In-Reply-To: <327446.patch.fbfa8e21e6e5@nixpkgs.nixlore.dev>
+References: <327446@nixpkgs.nixlore.dev> <327446.patch.fbfa8e21e6e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327437#discussion_r1680228187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327446#discussion_r1680232600
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
-> @@ -55,10 +55,12 @@ let
->        sha256 = hash;
->      }
->    ) datasetsHashes;
-> +  isNumpy2 = (lib.versions.major numpy.version) == "2";
-> +  numpyCoreDir = "${lib.optionalString isNumpy2 "_"}core";
+> diff --git a/pkgs/development/python-modules/guidata/default.nix b/pkgs/development/python-modules/guidata/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "PlotPyStack";
+> +    repo = "guidata";
+> +    rev = "v${version}";
+> +    hash = "sha256-zxP92BrUNmX4GjsNRuRO7UH29/HPHShSKniTYIqP148=";
+> +  };
 
-When numpy 1 and 2 coexist, it is hard to do such a hack for every downstream package.
-Could we add `dev` to outputs to integrate the differences?
+```suggestion
+  };
+  
+  build-system = [ setuptools ];
+```

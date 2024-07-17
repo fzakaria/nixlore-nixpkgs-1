@@ -1,35 +1,15 @@
-From: "IbrahimOuhamou" <ouhamouy10@gmail.com>
+From: "Nishimara" <Nishimara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] added 'IbrahimOuhamou' to 'maintainer-list.nix'
-Date: Wed, 17 Jul 2024 12:34:04 +0000
-Message-ID: <327904.patch.10d63006533c@nixpkgs.nixlore.dev>
-In-Reply-To: <327904@nixpkgs.nixlore.dev>
-References: <327904@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/18] Merge branch 'master' into init-service-zapret
+Date: Wed, 17 Jul 2024 12:34:05 +0000
+Message-ID: <327903.patch.6556680948b2@nixpkgs.nixlore.dev>
+In-Reply-To: <327903@nixpkgs.nixlore.dev>
+References: <327903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327904/commits/10d63006533c4f97a3319b56603fded31685f143
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327903/commits/6556680948b2df94eb7c233c9c728c1201ea423e
+X-GitHub-Login: Nishimara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 907b68d41bc9..75f25f1a395f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8449,6 +8449,12 @@
-     githubId = 3661115;
-     name = "Ingo Blechschmidt";
-   };
-+  IbrahimOuhamou = {
-+    name = "Ibrahim Ouhamou";
-+    email = "ouhamouy10@gmail.com";
-+    github = "IbrahimOuhamou";
-+    githubId = "130257576";
-+  };
-   icewind1991 = {
-     name = "Robin Appelman";
-     email = "robin@icewind.nl";
+[nixlore: commit 6556680948b2df94eb7c233c9c728c1201ea423e is a merge and has no patch of its own.]

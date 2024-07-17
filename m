@@ -1,58 +1,57 @@
 From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] emacsPackages.acm: clean
-Date: Wed, 17 Jul 2024 14:16:06 +0000
-Message-ID: <327928.patch.0c364da3bdbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] emacsPackages.acm: format using nixfmt-rfc-style
+Date: Wed, 17 Jul 2024 14:16:07 +0000
+Message-ID: <327928.patch.72357dfdaa4b@nixpkgs.nixlore.dev>
 In-Reply-To: <327928@nixpkgs.nixlore.dev>
 References: <327928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327928/commits/0c364da3bdbd67dc8a0ed5cbc455932b89a9a32e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327928/commits/72357dfdaa4ba4d831adc97b63ded7b4f6abe14a
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual-packages/acm/default.nix               | 15 ++++-----------
- 1 file changed, 4 insertions(+), 11 deletions(-)
+ .../manual-packages/acm/default.nix            | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/acm/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/acm/default.nix
-index 5879865c901e..01de5a356796 100644
+index 01de5a356796..1e411af1a871 100644
 --- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/acm/default.nix
 +++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/acm/default.nix
-@@ -2,7 +2,6 @@
- , melpaBuild
- , lsp-bridge
- , yasnippet
--, writeText
+@@ -1,7 +1,8 @@
+-{ lib
+-, melpaBuild
+-, lsp-bridge
+-, yasnippet
++{
++  lib,
++  melpaBuild,
++  lsp-bridge,
++  yasnippet,
  }:
  
  melpaBuild {
-@@ -10,23 +9,17 @@ melpaBuild {
-   version = lsp-bridge.version;
+@@ -10,9 +11,7 @@ melpaBuild {
  
    src = lsp-bridge.src;
--  commit = lsp-bridge.src.rev;
  
-   packageRequires = [
-     yasnippet
-   ];
+-  packageRequires = [
+-    yasnippet
+-  ];
++  packageRequires = [ yasnippet ];
  
--  recipe = writeText "recipe" ''
--    (acm
--      :repo "manateelazycat/lsp-bridge"
--      :fetcher github
--      :files ("acm/*.el" "acm/icons"))
--  '';
-+  files = ''("acm/*.el" "acm/icons")'';
+   files = ''("acm/*.el" "acm/icons")'';
  
--  meta = with lib; {
-+  meta = {
+@@ -20,6 +19,9 @@ melpaBuild {
      description = "Asynchronous Completion Menu";
      homepage = "https://github.com/manateelazycat/lsp-bridge";
--    license = licenses.gpl3Only;
--    maintainers = with maintainers; [ fxttr kira-bruneau ];
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ fxttr kira-bruneau ];
+     license = lib.licenses.gpl3Only;
+-    maintainers = with lib.maintainers; [ fxttr kira-bruneau ];
++    maintainers = with lib.maintainers; [
++      fxttr
++      kira-bruneau
++    ];
    };
  }

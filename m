@@ -1,37 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iproute2: 6.9.0 -> 6.10.0
-Date: Wed, 17 Jul 2024 20:56:06 +0000
-Message-ID: <328021.patch.68f49a066193@nixpkgs.nixlore.dev>
-In-Reply-To: <328021@nixpkgs.nixlore.dev>
-References: <328021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.ghc-mod: remove
+Date: Wed, 17 Jul 2024 20:58:10 +0000
+Message-ID: <327944.c2234269767@nixpkgs.nixlore.dev>
+In-Reply-To: <327944@nixpkgs.nixlore.dev>
+References: <327944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328021/commits/68f49a06619380d9dc6b0271f3323da28517218c
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327944#issuecomment-2234269767
+X-GitHub-Login: Lord-Valen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/iproute2/iproute2/compare/v6.9.0...v6.10.0
----
- pkgs/os-specific/linux/iproute/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
-index 15b8987b8cc0..ab34f0f13a25 100644
---- a/pkgs/os-specific/linux/iproute/default.nix
-+++ b/pkgs/os-specific/linux/iproute/default.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "iproute2";
--  version = "6.9.0";
-+  version = "6.10.0";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/utils/net/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-L2Q9CeoRpKKgQ8kuK0abX3MijL8kGugGdgKW7Q7EE9A=";
-+    hash = "sha256-kaYvgnN7RJBaAPqAM2nER9VJ6RTpoqQBj911sdVOjc4=";
-   };
- 
-   postPatch = ''
+So... this broke OfBorg. @grahamc

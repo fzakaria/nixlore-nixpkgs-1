@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 3328 -> 3403
-Date: Wed, 17 Jul 2024 18:22:32 +0000
-Message-ID: <327735.merged.1721240552@nixpkgs.nixlore.dev>
-In-Reply-To: <327735@nixpkgs.nixlore.dev>
-References: <327735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/swap: avoid top-level `with` expressions
+Date: Wed, 17 Jul 2024 18:22:52 +0000
+Message-ID: <327991.c2233970012@nixpkgs.nixlore.dev>
+In-Reply-To: <327991@nixpkgs.nixlore.dev>
+References: <327991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327735
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327991#issuecomment-2233970012
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86abf2f88ba95f6ccc9a82ec4b0a3e8eb7bc3fb7.
+@fricklerhandwerk: on this one, I decided to try `lib.` in front of each usage except for pervasive usages.

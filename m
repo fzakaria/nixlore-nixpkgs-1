@@ -1,49 +1,65 @@
-From: "samemrecebi" <samemrecebi@users.noreply.github.com>
+From: "Emre Cebi" <emre@cebi.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] objects-rotator: init at 0.1.40
-Date: Wed, 17 Jul 2024 15:03:17 +0000
-Message-ID: <327943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] objects-rotator: init at 0.1.40
+Date: Wed, 17 Jul 2024 15:03:18 +0000
+Message-ID: <327943.patch.bd1d3215a037@nixpkgs.nixlore.dev>
+In-Reply-To: <327943@nixpkgs.nixlore.dev>
+References: <327943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327943/commits/bd1d3215a03714d80b50b6f6d67d0b8db361cf8a
 X-GitHub-Login: samemrecebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/KacperMachaj1/ObjectsRotator
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ob/objects-rotator/package.nix | 40 +++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/ob/objects-rotator/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327943
-base-commit: aeda87464f545fbe4ebb26a79e547b097b04789a
+diff --git a/pkgs/by-name/ob/objects-rotator/package.nix b/pkgs/by-name/ob/objects-rotator/package.nix
+new file mode 100644
+index 000000000000..38d553942230
+--- /dev/null
++++ b/pkgs/by-name/ob/objects-rotator/package.nix
+@@ -0,0 +1,40 @@
++{
++  stdenv,
++  fetchFromGitHub,
++  lib,
++  gcc,
++  SDL2,
++}:
++stdenv.mkDerivation rec {
++  pname = "objectsRotator";
++  version = "0.1.40";
++
++  src = fetchFromGitHub {
++    owner = "KacperMachaj1";
++    repo = "ObjectsRotator";
++    rev = "a5b0ec2f66066cc6ed26df839020d6e55d54b1c8";
++    hash = "sha256-Nq+EfRrbFd7uQ0Aq8CXKbmAYrm4PUMsvVUz8/2u8hhk=";
++  };
++
++  meta = with lib; {
++    description = "Objects Rotator is a handy app designed to display and rotate 3D objects efficiently ";
++    homepage = "https://github.com/KacperMachaj1/ObjectsRotator";
++    license = licenses.eupl12;
++    platforms = lib.platforms.all;
++    maintainers = [maintainers.samemrecebi];
++  };
++
++  buildInputs = [
++    gcc
++    SDL2
++  ];
++
++  buildPhase = ''
++    make
++  '';
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp objectsRotator $out/bin/
++  '';
++}

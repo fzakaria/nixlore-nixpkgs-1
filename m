@@ -1,55 +1,70 @@
-From: "fredrikaverpil" <fredrikaverpil@users.noreply.github.com>
+From: "root" <root@015a2f5927c5>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.neotest-golang: init at 2024-07-17
-Date: Wed, 17 Jul 2024 19:13:37 +0000
-Message-ID: <327998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.neotest-golang: init at 2024-07-17
+Date: Wed, 17 Jul 2024 19:13:38 +0000
+Message-ID: <327998.patch.0ea295b0fe0f@nixpkgs.nixlore.dev>
+In-Reply-To: <327998@nixpkgs.nixlore.dev>
+References: <327998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327998/commits/0ea295b0fe0f9d61027e38b6954cfd5d028e0119
 X-GitHub-Login: fredrikaverpil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This adds the Neotest adapter for running Go tests: https://github.com/fredrikaverpil/neotest-golang
-
-I'm following the instructions here: https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/vim.section.md#adding-new-plugins-to-nixpkgs-adding-new-plugins-to-nixpkgs
-```bash
-docker run -it --rm -v $(pwd):/workspace -w /workspace -e GITHUB_API_TOKEN=$GITHUB_API_TOKEN nixos/nix:latest nix-shell -p vimPluginsUpdater --run 'vim-plugins-updater add "fredrikaverpil/neotest-golang"'
-
-docker run -it --rm -v $(pwd):/workspace -w /workspace -e GITHUB_API_TOKEN=$GITHUB_API_TOKEN nixos/nix:latest nix-shell -p vimPluginsUpdater --run vim-plugins-updater
-```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix  |  4 ++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 3 files changed, 17 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/327998
-base-commit: 839825739c9d7a654f425a345deacfd597a816d8
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index cbf0b1aeb7c9..0435691bd939 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -6950,6 +6950,18 @@ final: prev:
+     meta.homepage = "https://github.com/nvim-neotest/neotest-go/";
+   };
+ 
++  neotest-golang = buildVimPlugin {
++    pname = "neotest-golang";
++    version = "2024-07-17";
++    src = fetchFromGitHub {
++      owner = "fredrikaverpil";
++      repo = "neotest-golang";
++      rev = "f6657d875e9046e2f215c5480c62105dd8002f94";
++      sha256 = "1xsizbmryhac8iw7r8zs4mjycakzanq5bfdpfcl289d52rl92y0l";
++    };
++    meta.homepage = "https://github.com/fredrikaverpil/neotest-golang/";
++  };
++
+   neotest-gradle = buildVimPlugin {
+     pname = "neotest-gradle";
+     version = "2023-12-05";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 6cf4dca3ddf7..ce08f575cdf5 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -1083,6 +1083,10 @@
+     dependencies = [ self.telescope-nvim ];
+   };
+ 
++  neotest-golang = super.neotest-golang.overrideAttrs {
++    dependencies = [ self.nvim-dap-go ];
++  };
++
+   neo-tree-nvim = super.neo-tree-nvim.overrideAttrs {
+     dependencies = with self; [ plenary-nvim nui-nvim ];
+   };
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index e166e17ca37c..7afe53b8ea61 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -583,6 +583,7 @@ https://github.com/Issafalcon/neotest-dotnet/,HEAD,
+ https://github.com/jfpedroza/neotest-elixir/,HEAD,
+ https://github.com/llllvvuu/neotest-foundry/,HEAD,
+ https://github.com/nvim-neotest/neotest-go/,HEAD,
++https://github.com/fredrikaverpil/neotest-golang/,HEAD,
+ https://github.com/weilbith/neotest-gradle/,HEAD,
+ https://github.com/alfaix/neotest-gtest/,HEAD,
+ https://github.com/MrcJkb/neotest-haskell/,HEAD,

@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] typstyle: 0.11.29 -> 0.11.30
-Date: Wed, 17 Jul 2024 06:09:05 +0000
-Message-ID: <327821.c2232502204@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jul 2024 06:09:15 +0000
+Message-ID: <327821.merged.1721196555@nixpkgs.nixlore.dev>
 In-Reply-To: <327821@nixpkgs.nixlore.dev>
 References: <327821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327821#issuecomment-2232502204
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327821
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 327821` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- typstyle
+Merged into master as 010d10159651a6596cb06491e93cbc1a7afe9fab.

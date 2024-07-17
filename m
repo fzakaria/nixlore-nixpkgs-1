@@ -1,15 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "0x61nas" <0x61nas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix: restore xorgserver dep to herbstluftwm
-Date: Wed, 17 Jul 2024 10:53:09 +0000
-Message-ID: <327875.merged.1721213589@nixpkgs.nixlore.dev>
-In-Reply-To: <327875@nixpkgs.nixlore.dev>
-References: <327875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tabiew: 0.4.1 -> 0.6.0
+Date: Wed, 17 Jul 2024 10:57:34 +0000
+Message-ID: <327841.r2182582665@nixpkgs.nixlore.dev>
+In-Reply-To: <327841@nixpkgs.nixlore.dev>
+References: <327841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327875
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327841#pullrequestreview-2182582665
+X-GitHub-Login: 0x61nas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 568d1edad71b00775b3aa51ae7b0a13097ff10b1.
+Approved.
+
+Reviewed-by: 0x61nas <0x61nas@users.noreply.github.com>

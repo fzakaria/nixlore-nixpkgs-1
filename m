@@ -1,20 +1,18 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "jollheef" <jollheef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.spsdk 2.1.1 -> 2.2.0
-Date: Wed, 17 Jul 2024 18:48:08 +0000
-Message-ID: <321158.r2183782289@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jul 2024 19:17:10 +0000
+Message-ID: <321158.c2234062617@nixpkgs.nixlore.dev>
 In-Reply-To: <321158@nixpkgs.nixlore.dev>
 References: <321158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321158#pullrequestreview-2183782289
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321158#issuecomment-2234062617
+X-GitHub-Login: jollheef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 321158` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 321158` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   22 packages built:
 
@@ -40,5 +38,3 @@ Result of `nixpkgs-review pr 321158` run on x86_64-linux [1](https://github.com/
 - python312Packages.pyocd-pemicro.dist
 - python312Packages.spsdk
 - python312Packages.spsdk.dist
-
-Reviewed-by: panicgh <panicgh@users.noreply.github.com>

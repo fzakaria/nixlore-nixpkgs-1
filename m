@@ -1,69 +1,53 @@
-From: "Jonathan Zielinski" <jozi@dbc.dk>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nvidia-container-toolkit: add device-name-strategy option
-Date: Wed, 17 Jul 2024 13:20:40 +0000
-Message-ID: <327914.patch.42e7fd46e76d@nixpkgs.nixlore.dev>
-In-Reply-To: <327914@nixpkgs.nixlore.dev>
-References: <327914@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lemminx: clean up jdk and jre confusion
+Date: Wed, 17 Jul 2024 13:21:39 +0000
+Message-ID: <327915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327914/commits/42e7fd46e76d48d07874635d1873c72dee3ebd72
-X-GitHub-Login: 0z13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327915
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Containerd will fail to inject CDI devices if you've been using the
-uuid naming strategy rather than the default one.
----
- .../nvidia-container-toolkit/cdi-generate.nix        |  2 ++
- .../hardware/nvidia-container-toolkit/default.nix    | 12 ++++++++++++
- 2 files changed, 14 insertions(+)
+## Description of changes
 
-diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit/cdi-generate.nix b/nixos/modules/services/hardware/nvidia-container-toolkit/cdi-generate.nix
-index ca769cc44e5c..360a832e28cb 100644
---- a/nixos/modules/services/hardware/nvidia-container-toolkit/cdi-generate.nix
-+++ b/nixos/modules/services/hardware/nvidia-container-toolkit/cdi-generate.nix
-@@ -1,4 +1,5 @@
- {
-+  deviceNameStrategy,
-   glibc,
-   jq,
-   lib,
-@@ -25,6 +26,7 @@ writeScriptBin "nvidia-cdi-generator"
- function cdiGenerate {
-   ${lib.getExe' nvidia-container-toolkit "nvidia-ctk"} cdi generate \
-     --format json \
-+    --device-name-strategy ${deviceNameStrategy} \
-     --ldconfig-path ${lib.getExe' glibc "ldconfig"} \
-     --library-search-path ${lib.getLib nvidia-driver}/lib \
-     --nvidia-ctk-path ${lib.getExe' nvidia-container-toolkit "nvidia-ctk"}
-diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
-index bd12667a5647..fe4999bfbdbb 100644
---- a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
-+++ b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
-@@ -52,6 +52,17 @@
-         '';
-       };
- 
-+      device-name-strategy = lib.mkOption {
-+        default = "index";
-+        type = lib.types.enum [ "index" "uuid" "type-index" ];
-+        description = ''
-+          Specify the strategy for generating device names,
-+          passed to `nvidia-ctk cdi generate`. This will affect how
-+          you reference the device using `nvidia.com/gpu=` in
-+          the container runtime.
-+        '';
-+      };
-+
-       mount-nvidia-docker-1-directories = lib.mkOption {
-         default = true;
-         type = lib.types.bool;
-@@ -119,6 +130,7 @@
-             script = pkgs.callPackage ./cdi-generate.nix {
-               inherit (config.hardware.nvidia-container-toolkit) mounts;
-               nvidia-driver = config.hardware.nvidia.package;
-+              deviceNameStrategy = config.hardware.nvidia-container-toolkit.device-name-strategy;
-             };
-           in
-           lib.getExe script;
+With https://github.com/NixOS/nixpkgs/pull/327497/ we switched to a custom minimal jre to reduce the lemminx closure size. The pr, however, introduced a confusing and unecessary `jdk = jre_headless;` assignment because in general you always need a jdk to build a custom jre, e.g. you cannot build a jre with just a jre.
+
+This only works right now because the jre_headless is equal to the jdk_headless: https://github.com/NixOS/nixpkgs/blob/7edc243443b44444eba596557de03ee52beca2eb/pkgs/top-level/all-packages.nix#L15911-L15919
+
+This pr cleans that up.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/327915
+base-commit: 8c5146b191d2c08f0a66d2a3c5f994993f02d2a7

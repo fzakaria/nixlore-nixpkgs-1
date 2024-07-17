@@ -1,15 +1,27 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: make shell.nix files not use top-level `with` statement
-Date: Wed, 17 Jul 2024 14:32:52 +0000
-Message-ID: <327553.c2233476312@nixpkgs.nixlore.dev>
-In-Reply-To: <327553@nixpkgs.nixlore.dev>
-References: <327553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] appflowy: add support for darwin, modernize package and format using nixfmt
+Date: Wed, 17 Jul 2024 14:38:45 +0000
+Message-ID: <327491.r2183133160@nixpkgs.nixlore.dev>
+In-Reply-To: <327491@nixpkgs.nixlore.dev>
+References: <327491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327553#issuecomment-2233476312
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327491#pullrequestreview-2183133160
+X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will work for `nix-shell` and `nix-build` due to their "autocall" semantics, but will break setups where people import `shell.nix` from some other expression. @philiptaron please find and ask maintainers who use this whether this change is okay, or refactor the change such that the code doesn't become a function.
+Approved.
+
+Still works just fine
+
+---
+
+Result of `nixpkgs-review pr 327491` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- appflowy
+
+Reviewed-by: DarkOnion0 <DarkOnion0@users.noreply.github.com>

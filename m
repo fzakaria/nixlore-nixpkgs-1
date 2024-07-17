@@ -1,152 +1,98 @@
 From: "TheRealGramdalf" <gramdalftech@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/pgadmin: remove with lib
-Date: Wed, 17 Jul 2024 22:30:51 +0000
-Message-ID: <328042.patch.d798f11100cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/pgadmin: don't assume creation of user
+Date: Wed, 17 Jul 2024 22:30:52 +0000
+Message-ID: <328042.patch.94cefc9b15e2@nixpkgs.nixlore.dev>
 In-Reply-To: <328042@nixpkgs.nixlore.dev>
 References: <328042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328042/commits/d798f11100cb721ade0ee7947e6f2ad7f6a5c78c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328042/commits/94cefc9b15e2f60c8aa7826cdbafd8c43caea24a
 X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/admin/pgadmin.nix | 43 +++++++++++++-----------
- 1 file changed, 24 insertions(+), 19 deletions(-)
+ nixos/modules/services/admin/pgadmin.nix | 47 +++++++++++++++++++-----
+ 1 file changed, 38 insertions(+), 9 deletions(-)
 
 diff --git a/nixos/modules/services/admin/pgadmin.nix b/nixos/modules/services/admin/pgadmin.nix
-index 9c430bd05e71..748929c59956 100644
+index 748929c59956..1d7fdc3d7da5 100644
 --- a/nixos/modules/services/admin/pgadmin.nix
 +++ b/nixos/modules/services/admin/pgadmin.nix
-@@ -1,12 +1,17 @@
--{ config, lib, pkgs, ... }:
--
--with lib;
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
- 
- let
-   cfg = config.services.pgadmin;
-+  inherit (lib.types) int bool str oneOf listOf attrsOf port path nullOr;
-+  inherit (lib) mkEnableOption mkOption mkPackageOption mkDefault mkForce mkIf mapAttrsToList concatStringsSep optional optionalAttrs optionalString escapeShellArg;
- 
--  _base = with types; [ int bool str ];
--  base = with types; oneOf ([ (listOf (oneOf _base)) (attrsOf (oneOf _base)) ] ++ _base);
-+  _base = [ int bool str ];
-+  base = oneOf ([ (listOf (oneOf _base)) (attrsOf (oneOf _base)) ] ++ _base);
- 
-   formatAttrset = attr:
-     "{${concatStringsSep "\n" (mapAttrsToList (key: value: "${builtins.toJSON key}: ${formatPyValue value},") attr)}}";
-@@ -23,7 +28,7 @@ let
-   formatPy = attrs:
-     concatStringsSep "\n" (mapAttrsToList (key: value: "${key} = ${formatPyValue value}") attrs);
- 
--  pyType = with types; attrsOf (oneOf [ (attrsOf base) (listOf base) base ]);
-+  pyType = attrsOf (oneOf [ (attrsOf base) (listOf base) base ]);
- in
- {
-   options.services.pgadmin = {
-@@ -31,7 +36,7 @@ in
- 
-     port = mkOption {
-       description = "Port for pgadmin4 to run on";
--      type = types.port;
-+      type = port;
-       default = 5050;
+@@ -121,6 +121,33 @@ in
+       type = pyType;
+       default = { };
      };
- 
-@@ -39,7 +44,7 @@ in
- 
-     initialEmail = mkOption {
-       description = "Initial email for the pgAdmin account";
--      type = types.str;
++    user = mkOption {
++      default = "pgadmin";
 +      type = str;
-     };
++      description = ''
++        Group under which pgadmin runs.
++
++        ::: {.note}
++        If left as the default value this user will automatically be created
++        on system activation, otherwise you are responsible for
++        ensuring the user exists before the pgadmin service starts.
++        :::
++      '';
++    };
++
++    group = mkOption {
++      default = "pgadmin";
++      type = str;
++      description = ''
++        Primary group under which pgadmin runs.
++
++        ::: {.note}
++        If left as the default value this group will automatically be created
++        on system activation, otherwise you are responsible for
++        ensuring the group exists before the pgadmin service starts.
++        :::
++      '';
++    };
+   };
  
-     initialPasswordFile = mkOption {
-@@ -48,12 +53,12 @@ in
-         Please see `services.pgadmin.minimumPasswordLength`.
-         NOTE: Should be string not a store path, to prevent the password from being world readable
-       '';
--      type = types.path;
-+      type = path;
-     };
+   config = mkIf (cfg.enable) {
+@@ -182,8 +209,9 @@ in
+       ];
  
-     minimumPasswordLength = mkOption {
-       description = "Minimum length of the password";
--      type = types.int;
-+      type = int;
-       default = 6;
-     };
- 
-@@ -62,39 +67,39 @@ in
-         description = ''
-           Enable SMTP email server. This is necessary, if you want to use password recovery or change your own password
-         '';
--        type = types.bool;
-+        type = bool;
-         default = false;
-       };
-       address = mkOption {
-         description = "SMTP server for email delivery";
--        type = types.str;
-+        type = str;
-         default = "localhost";
-       };
-       port = mkOption {
-         description = "SMTP server port for email delivery";
--        type = types.port;
-+        type = port;
-         default = 25;
-       };
-       useSSL = mkOption {
-         description = "SMTP server should use SSL";
--        type = types.bool;
-+        type = bool;
-         default = false;
-       };
-       useTLS = mkOption {
-         description = "SMTP server should use TLS";
--        type = types.bool;
-+        type = bool;
-         default = false;
-       };
-       username = mkOption {
-         description = "SMTP server username for email delivery";
--        type = types.nullOr types.str;
-+        type = nullOr str;
-         default = null;
-       };
-       sender = mkOption {
-         description = ''
-           SMTP server sender email for email delivery. Some servers require this to be a valid email address from that server
-         '';
--        type = types.str;
-+        type = str;
-         example = "noreply@example.com";
-       };
-       passwordFile = mkOption {
-@@ -102,7 +107,7 @@ in
-           Password for SMTP email account.
-           NOTE: Should be string not a store path, to prevent the password from being world readable
-         '';
--        type = types.path;
-+        type = path;
+       serviceConfig = {
+-        User = "pgadmin";
+-        DynamicUser = true;
++        User = cfg.user;
++        Group = cfg.group;
++        DynamicUser = mkIf (cfg.user == "pgadmin" && cfg.group == "pgadmin") true;
+         LogsDirectory = "pgadmin";
+         StateDirectory = "pgadmin";
+         ExecStart = "${cfg.package}/bin/pgadmin4";
+@@ -192,12 +220,13 @@ in
        };
      };
  
-@@ -195,7 +200,7 @@ in
-     users.groups.pgadmin = { };
+-    users.users.pgadmin = {
+-      isSystemUser = true;
+-      group = "pgadmin";
++    users.users = mkIf (cfg.user == "pgadmin") {
++      pgadmin = {
++        group = cfg.group;
++        isSystemUser = true;
++      };
+     };
+-
+-    users.groups.pgadmin = { };
++    users.groups = mkIf (cfg.group == "pgadmin") { pgadmin = { }; };
  
      environment.etc."pgadmin/config_system.py" = {
--      text = lib.optionalString cfg.emailServer.enable ''
-+      text = optionalString cfg.emailServer.enable ''
-         import os
-         with open(os.path.join(os.environ['CREDENTIALS_DIRECTORY'], 'email_password')) as f:
-           pw = f.read()
+       text = optionalString cfg.emailServer.enable ''
+@@ -207,8 +236,8 @@ in
+         MAIL_PASSWORD = pw
+       '' + formatPy cfg.settings;
+       mode = "0600";
+-      user = "pgadmin";
+-      group = "pgadmin";
++      user = cfg.user;
++      group = cfg.group;
+     };
+   };
+ }

@@ -1,27 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Prevent some rebuilds for future Nix reformats
-Date: Wed, 17 Jul 2024 11:20:55 +0000
-Message-ID: <326430.c2233066956@nixpkgs.nixlore.dev>
-In-Reply-To: <326430@nixpkgs.nixlore.dev>
-References: <326430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg_4: fix build issue introduced by texinfo 7.1 update
+Date: Wed, 17 Jul 2024 11:52:16 +0000
+Message-ID: <326249.c2233130414@nixpkgs.nixlore.dev>
+In-Reply-To: <326249@nixpkgs.nixlore.dev>
+References: <326249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326430#issuecomment-2233066956
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326249#issuecomment-2233130414
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I assume you haven't run nixfmt on the whole repo.
-> 
-> Complete opposite!
+Thanks for the quick and affirmative response, @alyssais 🙂
 
-Ah sorry, I was unclear. I meant to refer to this PR specifically, which I conclude is not tree-wide.
-
-
-
-> > doesn't behave correctly
-
-Oh, that was a bit harsh maybe, out of context at least. I meant to refer to your judgement that this may not be the desired behavior.
-
-Anyway, I think we're on the same page now, and I'd really like to thank you for the effort you're putting into this!
+I'd appreciate an official approval if that's something you feel comfortable with, if not that's perfectly alright with me. Your comments have already been very helpful to assess and scrutinise the situation and have helped me gain a better understanding in general and confidence in the refactoring changes and the ones proposed here.

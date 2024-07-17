@@ -1,15 +1,25 @@
-From: "matteo4375" <matteo4375@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft: use fhsenv to fix minecraft >1.19 and unmark as broken
-Date: Wed, 17 Jul 2024 16:42:03 +0000
-Message-ID: <326374.c2233743750@nixpkgs.nixlore.dev>
-In-Reply-To: <326374@nixpkgs.nixlore.dev>
-References: <326374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.wxpython: fix build
+Date: Wed, 17 Jul 2024 17:36:42 +0000
+Message-ID: <326142.rc1681446492@nixpkgs.nixlore.dev>
+In-Reply-To: <326142.patch.441304966497@nixpkgs.nixlore.dev>
+References: <326142@nixpkgs.nixlore.dev> <326142.patch.441304966497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326374#issuecomment-2233743750
-X-GitHub-Login: matteo4375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326142#discussion_r1681446492
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Aleksanaa can you review this pr again?
+> diff --git a/pkgs/development/python-modules/wxpython/4.2.nix b/pkgs/development/python-modules/wxpython/4.2.nix
+> @@ -61,6 +67,15 @@ buildPythonPackage rec {
+>      })
+>    ];
+>  
+> +  postPatch = lib.optionalString (pythonAtLeast "3.12") ''
+
+```suggestion
+  postPatch = ''
+```
+Please do this unconditional so that we spot issues easier

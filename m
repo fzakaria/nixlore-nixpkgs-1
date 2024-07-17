@@ -1,29 +1,35 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] xen: 4.15 -> {4.16,4.17,4.18,4.19}
-Date: Wed, 17 Jul 2024 21:42:14 +0000
-Message-ID: <324693.c2234371351@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jul 2024 22:41:55 +0000
+Message-ID: <324693.c2234496411@nixpkgs.nixlore.dev>
 In-Reply-To: <324693@nixpkgs.nixlore.dev>
 References: <324693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324693#issuecomment-2234371351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324693#issuecomment-2234496411
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I feel that is a missunderstanding of how nixpkgs work.. Nixpkgs seems to in general have a very fast response to security issues (often faster than other distros) which is why [Nixium]{https://github.com/NiXium-org/NiXIum) is currently using that in tasks that are considered mission-critical on high-security environment.
+> There is, trusted community members have access to security briefings before the embargo on these is lifted which is handled on invidual bases through the package upstreams e.g. pre-disclosure lists as you mentioned.
 > 
-> It's true that it might take X time for packages to be updated, but security is prioritized and afaik worst case you if the cache can't be built fast enough you will have to compile the package yourself.
+Source? I was told that NixOS has been denied access to pre-disclosure lists, such as OpenWall's distros list, as we have no way to build security patches in secret.
+> NixOS in general seems very flexible for major changes to be implemented, infrastructure is code and open-source and RFC is usually the way for distribution-wide changes, but i would suggest discussing this on the forums, though i currently don't see any issue from those described to be actionable and feel that you are missunderstanding the nixpkgs's management.
 > 
-> So please don't treat nixpkgs are inherently insecure [...]
+I was told that the current governance issues make it effectively impossible to make any sort of "official" major change. To do something as complex as set up a private build server and rewrite the channel update system to accept these pre-built security patches when the embargo ends would be impossible without an "official" undertaking from NixOS, and the way I understood it, nothing of the sort can be done until the constitutional assembly finishes their work and the security team prepares the infrastructure required to get on the distros list.
+> I would prefer the wasted time over missing a major/critical vulnerability and deploying that to potentially thousands of users.
 > 
-Nixpkgs is not inherently insecure, but as you stated, we have no way to upload security fixes without waiting for a channel rebuild. Security fixes are indeed merged remarkably quickly, but the issue is in the time between PR merged and channel updated. As there is no way to respond to security issues without waiting for the embargo to end and produce a PR with a security fix, Nixpkgs lags behind other distros who have access to pre-disclosure lists and can provide pre-built security patches when the embargo ends.
-> [...] and treat the Xen Security more seriously.. Reading the Xen source code and security recommendations from upstream there seems to be a potential for us to miss something critical so i would prefer Xen upstream involved.
+> I don't expect them to learn Nix i expect them to look at the changes to see what is it doing, they don't really need to know Nix to be able to tell what the merge request is doing, i don't expect them to be an expert on Nix to be able to understand potential problems with the implementation of Nix what i care about is if we are missing some critical patches and configuration and why is it important that we do them.
 > 
-While security is paramount for Xen, I'm not sure this is feasible. As I stated, improved security workflows would require major changes to the current Nixpkgs packaging process, and the best we can do is patch this derivation as soon as the embargo ends.
+I feel like you're misunderstanding the Xen packaging process. It's hard to build an insecure Xen; just use the latest release and check the dates for any XSA patches that were announced between the last git tag and $CURRENT_DATE. I truly doubt there is a critical vulnerability in a simple package build derivation.
 
-I'm still not convinced how the upstream developers can help us here, though. I feel like we'd be wasting their time.
-> In terms of Nix i don't think it's difficult language to read and understand (never seemed to have been an issue for other devs for my things as it's basically just shell scripting with JSON around it that is unimportant), but it is a difficult language to write and master.. So i don't think that the language is a barrier if needs be it can be explained to them what we are doing and why.
+I still feel no need to bother them, but if you would like, you can send a message in their mailing lists or matrix rooms, asking for help. I personally believe that this derivation follows all documented upstream recommendations, however.
+> Securing downstream implementation especially one that potentially affects significant amount of Xen users as NixOS is a major distribution is almost always part of the job description for devs who get paid by major companies to work on software.. at least from my experience working on mission critical software, some are assholes who will refuse to help but Open-Source developers like to cooperate together as it quickly becames very disfunctional otherwise.
 > 
-But why exactly would they want to be taught Nix? Packaging is historically a downstream concern, and this Xen does follow all of the security recommendations that were documented, as far as I'm aware. Most of the Xen developers are employees of big companies paid to work on the hypervisor, and I doubt they'd be willing to review PRs for us; at least until we become a major distro for Xen dom0s.
+Uh, no, it most certainly is not part of their job description. Any work they do towards NixOS/nixpkgs comes from their own good will; they will not be paid for their volunteer help here, as it isn't part of their jobs.
+
+Also, I'd like to ask you to avoid using profanities; the Xen people dislike it. Let us keep this a professional environment.
+> Additional Note: Open-Source Development is an acadamic discourse as long as you remain on a relevant subject and know how the generic rules of discussing subjects (in general don't be an asshole who forces their opinions on people and stay open-minded and let people contribute to the discussion without restrictions) everyone will be happy to help you.
+> 
+I hope our discussion hasn't derailed into incivility. If you feel I have been disrespectful, I'd like to assure you it was not my intention.

@@ -1,17 +1,15 @@
-From: "the-sun-will-rise-tomorrow" <the-sun-will-rise-tomorrow@users.noreply.github.com>
+From: "jukremer" <jukremer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failing to create a docker image with runAsRoot
-Date: Wed, 17 Jul 2024 08:13:11 +0000
-Message-ID: <325308.c2232704031@nixpkgs.nixlore.dev>
-In-Reply-To: <325308@nixpkgs.nixlore.dev>
-References: <325308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] prettier-plugin-go-template: add package
+Date: Wed, 17 Jul 2024 08:47:56 +0000
+Message-ID: <325309.c2232773727@nixpkgs.nixlore.dev>
+In-Reply-To: <325309@nixpkgs.nixlore.dev>
+References: <325309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325308#issuecomment-2232704031
-X-GitHub-Login: the-sun-will-rise-tomorrow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325309#issuecomment-2232773727
+X-GitHub-Login: jukremer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> clone [this repo](https://github.com/RAD-Development/nix-dotfiles)
-
-Could you please prepare a minimal (or, at least, more reduced) test case, this is a bit too much to work with.
+#324008

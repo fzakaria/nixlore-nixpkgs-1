@@ -1,15 +1,19 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "Daru-san" <Daru-san@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] wpsoffice: 11.1.0.11719 -> 11.1.0.11720
-Date: Wed, 17 Jul 2024 03:54:46 +0000
-Message-ID: <327736.merged.1721188486@nixpkgs.nixlore.dev>
-In-Reply-To: <327736@nixpkgs.nixlore.dev>
-References: <327736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lexido: 1.4.2 -> 1.4.3
+Date: Wed, 17 Jul 2024 04:02:30 +0000
+Message-ID: <327767.c2232341266@nixpkgs.nixlore.dev>
+In-Reply-To: <327767@nixpkgs.nixlore.dev>
+References: <327767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327736
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327767#issuecomment-2232341266
+X-GitHub-Login: Daru-san
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 50a5bef72eecf24c0f176ed6d3ce856077e1f61a.
+Result of `nixpkgs-review pr 327767` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- lexido

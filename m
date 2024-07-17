@@ -1,16 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-mail: Enable tests
-Date: Wed, 17 Jul 2024 15:53:32 +0000
-Message-ID: <326842.c2233652197@nixpkgs.nixlore.dev>
-In-Reply-To: <326842@nixpkgs.nixlore.dev>
-References: <326842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] azure-cli: remove unnecessary pins
+Date: Wed, 17 Jul 2024 15:57:05 +0000
+Message-ID: <326840.c2233659860@nixpkgs.nixlore.dev>
+In-Reply-To: <326840@nixpkgs.nixlore.dev>
+References: <326840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326842#issuecomment-2233652197
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326840#issuecomment-2233659860
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disabling tests on other platform sounds good to me.
-If you have time to make the PR, im happy to get it merged
+Thanks for the great refactoring work! :)

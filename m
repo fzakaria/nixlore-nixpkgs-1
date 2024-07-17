@@ -1,19 +1,27 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nodejs: use ninja for build
-Date: Wed, 17 Jul 2024 14:38:07 +0000
-Message-ID: <327653.c2233487993@nixpkgs.nixlore.dev>
-In-Reply-To: <327653@nixpkgs.nixlore.dev>
-References: <327653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dotnet: use unpacked packages in store
+Date: Wed, 17 Jul 2024 15:12:46 +0000
+Message-ID: <327651.rc1681236789@nixpkgs.nixlore.dev>
+In-Reply-To: <327651.rc1679941590@nixpkgs.nixlore.dev>
+References: <327651@nixpkgs.nixlore.dev> <327651.rc1679941590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327653#issuecomment-2233487993
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327651#discussion_r1681236789
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Do you know if this fixes the weird double‐compilation test race condition, or is that still yet to be diagnosed?
+> diff --git a/pkgs/build-support/dotnet/build-dotnet-module/fetch-deps.sh b/pkgs/build-support/dotnet/build-dotnet-module/fetch-deps.sh
+> @@ -1,111 +1,22 @@
+> [...]
+> -export DOTNET_CLI_TELEMETRY_OPTOUT=1
+> +phases="
+> +    ${prePhases[*]:-}
+> +    unpackPhase
+> +    patchPhase
+> +    ${preConfigurePhases[*]:-}
+> +    configurePhase
+> +" genericBuild
 
-Not yet, but I think Node.js had the same issue that they fixed by limiting Make parallelism: https://github.com/nodejs/node/issues/22006#issuecomment-408697797
-
-We are not using `test-ci` target since _IIRC_ that never worked in Nix sandbox and requires network access, but we should be able to apply the Nix equivalent of the upstream fix, that is, `enableParallelChecking = false`.
+Oh I see, my knowledge in nix was lacking on this, pretty interesting approach to avoid code duplication

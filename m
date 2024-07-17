@@ -1,92 +1,49 @@
-From: "L1Z3" <L1Z3@users.noreply.github.com>
+From: "yash-garg" <yash-garg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: easytether
-Date: Wed, 17 Jul 2024 19:11:27 +0000
-Message-ID: <327996@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] termsnap: init at 0.3.0
+Date: Wed, 17 Jul 2024 19:12:41 +0000
+Message-ID: <327997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327996
-X-GitHub-Login: L1Z3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327997
+X-GitHub-Login: yash-garg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Driver for the EasyTether Android app, which allows sharing an internet connection from Android to PC without additional tethering fees.
+## Description of changes
 
-**Metadata**
+Added [termsnap](https://github.com/tomcur/termsnap) package which is used to create SVGs from terminal output.
 
-* homepage URL: http://www.mobile-stream.com/easytether/drivers.html
-* source URL: N/A
-* license: proprietary
-* platforms: linux, darwin
+## Things done
 
-I tried my hand at packaging it myself, but I am new to Nix and so could not get it working. Upon trying to run any of the binaries, it prints `_easytether: unknown` and fails to run. Below is my attempt to package it if anyone wants to build upon it.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  First pass packaging attempt```nix
-  {
-    stdenv,
-    lib,
-    fetchzip,
-    autoPatchelfHook,
-    openssl_1_1,
-    bluez,
-  }:
-  stdenv.mkDerivation rec {
-    pname = "easytether";
-    version = "0.8.9";
-
-    src = fetchzip {
-      url = "http://www.mobile-stream.com/beta/arch/${pname}-${version}-1-x86_64.pkg.tar.xz";
-      sha256 = "sha256-3dL5tNxa1hou0SunXOcf0Wkh//hNfzbuI2Dnmk/ibns=";
-      stripRoot = false;
-    };
-
-    nativeBuildInputs = [
-      autoPatchelfHook
-    ];
-
-    buildInputs = [
-      openssl_1_1
-      bluez
-    ];
-
-    runtimeInputs = [openssl_1_1];
-
-    installPhase = ''
-      runHook preInstall
-
-      mkdir -p "$out/bin"
-      mkdir -p "$out/lib"
-      install -m755 -D usr/bin/${pname}-usb $out/bin/${pname}-usb
-      install -m755 -D usr/bin/${pname}-bluetooth $out/bin/${pname}-bluetooth
-      install -m755 -D usr/bin/${pname}-local $out/bin/${pname}-local
-
-      cp -r usr/lib/* "$out/lib"
-
-      runHook postInstall
-    '';
-
-    extraInstallCommands = ''
-      install -m 444 \
-        -D usr/lib/99-easytether-usb.rules \
-        -t $out/lib/udev/rules.d
-    '';
-
-    meta = with lib; {
-      description = "Program to share internet connection from Android to PC";
-      homepage = "http://www.mobile-stream.com/easytether";
-      # license = with licenses; [ ... ];
-      # platforms = platforms.linux;
-      # maintainers = with maintainers; [ ... ];
-    };
-  }
-  ```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/327996
+GitHub: https://github.com/NixOS/nixpkgs/pull/327997
+base-commit: 45a1b61e24b1bd4ba2972445473672ae3e36da41

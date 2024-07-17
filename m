@@ -1,34 +1,41 @@
-From: "Dan Callaghan" <djc@djc.id.au>
+From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/sssd: fix KCM to use new krb5 settings
-Date: Wed, 17 Jul 2024 14:29:40 +0000
-Message-ID: <327930.patch.645052a47311@nixpkgs.nixlore.dev>
-In-Reply-To: <327930@nixpkgs.nixlore.dev>
-References: <327930@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_fakeroot_1.29_=E2=86=92_1.35.1?=
+Date: Wed, 17 Jul 2024 14:30:07 +0000
+Message-ID: <327931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327930/commits/645052a47311e0e5b2a5daa608ca5237ec162055
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327931
+X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-krb5.libdefaults moved to security.krb5.settings.libdefaults in PR #243169.
+- Package name: fakeroot
+- Latest released version: 1.35.1
 
-(cherry picked from commit 375ef3c12778f0e04177c83c76cd803d2a1e4cc5)
+- Current version on the unstable channel: 1.29
+- Current version on the stable/release channel: 1.29
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+https://github.com/NixOS/nixpkgs/pull/271462 updates to 1.32.2 but appears to be stalled.
+
+The sources and patches for 1.29 do not exist anymore.
+
+**Notify maintainers**
+@viric
+@Trundle
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
 ---
- nixos/modules/services/misc/sssd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/misc/sssd.nix b/nixos/modules/services/misc/sssd.nix
-index 4429b20174d9..f2798c1f30b4 100644
---- a/nixos/modules/services/misc/sssd.nix
-+++ b/nixos/modules/services/misc/sssd.nix
-@@ -145,7 +145,7 @@ in {
-         # https://github.com/krb5/krb5/blob/krb5-1.19.3-final/src/include/kcm.h#L43
-         listenStreams = [ "/var/run/.heim_org.h5l.kcm-socket" ];
-       };
--      krb5.libdefaults.default_ccache_name = "KCM:";
-+      security.krb5.settings.libdefaults.default_ccache_name = "KCM:";
-     })
- 
-     (mkIf cfg.sshAuthorizedKeysIntegration {
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/327931

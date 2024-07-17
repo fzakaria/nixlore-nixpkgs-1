@@ -1,57 +1,34 @@
-From: "Lin Jian" <me@linj.tech>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] emacsPackages.acm: format using nixfmt-rfc-style
-Date: Wed, 17 Jul 2024 14:16:07 +0000
-Message-ID: <327928.patch.72357dfdaa4b@nixpkgs.nixlore.dev>
-In-Reply-To: <327928@nixpkgs.nixlore.dev>
-References: <327928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lemminx: clean up jdk and jre confusion
+Date: Wed, 17 Jul 2024 14:18:05 +0000
+Message-ID: <327915.c2233443400@nixpkgs.nixlore.dev>
+In-Reply-To: <327915@nixpkgs.nixlore.dev>
+References: <327915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327928/commits/72357dfdaa4ba4d831adc97b63ded7b4f6abe14a
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327915#issuecomment-2233443400
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual-packages/acm/default.nix            | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+As already explained here https://github.com/NixOS/nixpkgs/pull/327497#discussion_r1680920537 previously, this is required to get the full affect and the effects are quite big:
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/acm/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/acm/default.nix
-index 01de5a356796..1e411af1a871 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/acm/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/acm/default.nix
-@@ -1,7 +1,8 @@
--{ lib
--, melpaBuild
--, lsp-bridge
--, yasnippet
-+{
-+  lib,
-+  melpaBuild,
-+  lsp-bridge,
-+  yasnippet,
- }:
+without headless:
+
+```
+ ➜ nix path-info -Sh ./result
+/nix/store/29x2krdp8mp4naibigv3xg2vniainmsl-lemminx-0.27.0       453.2 MiB
+```
+with headless:
+```
+ ➜ nix path-info -Sh ./result
+/nix/store/jk5l41918vdhjklqc6nwmlg5xdf68rph-lemminx-0.27.0       113.6 MiB
+```
+
+Please read up in the docs https://github.com/NixOS/nixpkgs/blob/60de3306b0170a11da90e23207baa2eda27b7fc3/doc/languages-frameworks/java.section.md#:~:text=modules%20parameter%20on-,jre_minimal,-to%20build%20a
  
- melpaBuild {
-@@ -10,9 +11,7 @@ melpaBuild {
- 
-   src = lsp-bridge.src;
- 
--  packageRequires = [
--    yasnippet
--  ];
-+  packageRequires = [ yasnippet ];
- 
-   files = ''("acm/*.el" "acm/icons")'';
- 
-@@ -20,6 +19,9 @@ melpaBuild {
-     description = "Asynchronous Completion Menu";
-     homepage = "https://github.com/manateelazycat/lsp-bridge";
-     license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ fxttr kira-bruneau ];
-+    maintainers = with lib.maintainers; [
-+      fxttr
-+      kira-bruneau
-+    ];
-   };
- }
+
+See my other comment here https://github.com/NixOS/nixpkgs/pull/327497#discussion_r1681149172
+
+The current change is correct and your suggestion here would undo half of the effect previously done.

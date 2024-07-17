@@ -1,23 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.wxpython: fix build
-Date: Wed, 17 Jul 2024 17:39:24 +0000
-Message-ID: <326142.rc1681449329@nixpkgs.nixlore.dev>
-In-Reply-To: <326142.rc1681447077@nixpkgs.nixlore.dev>
-References: <326142@nixpkgs.nixlore.dev> <326142.rc1681447077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson: 1.4.1 -> 1.5.0
+Date: Wed, 17 Jul 2024 17:46:44 +0000
+Message-ID: <326187.c2233867045@nixpkgs.nixlore.dev>
+In-Reply-To: <326187@nixpkgs.nixlore.dev>
+References: <326187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326142#discussion_r1681449329
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326187#issuecomment-2233867045
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wxpython/4.2.nix b/pkgs/development/python-modules/wxpython/4.2.nix
-> @@ -40,11 +41,16 @@
->    six,
->  }:
->  
-> +let
-> +  waf_2_0_25 = fetchurl {
-
-Yes, but 2.1.2 is too recent, wxPython doesn't build with it.
+zathura ✅

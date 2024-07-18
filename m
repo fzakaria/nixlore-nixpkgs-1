@@ -1,49 +1,33 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: remove adamlwgriffiths
-Date: Thu, 18 Jul 2024 16:58:41 +0000
-Message-ID: <328225.patch.24096e9fb34c@nixpkgs.nixlore.dev>
-In-Reply-To: <328225@nixpkgs.nixlore.dev>
-References: <328225@nixpkgs.nixlore.dev>
+Subject: john: Missing AVX2 support
+Date: Thu, 18 Jul 2024 17:00:49 +0000
+Message-ID: <328226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328225/commits/24096e9fb34ccc5a4ee625eaceb2cf2048d2e978
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328226
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix               | 6 ------
- pkgs/development/libraries/raylib/default.nix | 2 +-
- 2 files changed, 1 insertion(+), 7 deletions(-)
+It was [brought to my attention](https://github.com/openwall/john/issues/5513#issuecomment-2236594571) we do not compile `john` with AVX2 support, which might have significant negative performance effects.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 5716dc7a271c..88a1332eab09 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -490,12 +490,6 @@
-     githubId = 2071575;
-     name = "Adam C. Stephens";
-   };
--  adamlwgriffiths = {
--    email = "adam.lw.griffiths@gmail.com";
--    github = "adamlwgriffiths";
--    githubId = 1239156;
--    name = "Adam Griffiths";
--  };
-   adamt = {
-     email = "mail@adamtulinius.dk";
-     github = "adamtulinius";
-diff --git a/pkgs/development/libraries/raylib/default.nix b/pkgs/development/libraries/raylib/default.nix
-index 64e327ec34af..ddc14bcc98b4 100644
---- a/pkgs/development/libraries/raylib/default.nix
-+++ b/pkgs/development/libraries/raylib/default.nix
-@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Simple and easy-to-use library to enjoy videogames programming";
-     homepage = "https://www.raylib.com/";
-     license = licenses.zlib;
--    maintainers = with maintainers; [ adamlwgriffiths ];
-+    maintainers = with maintainers; [ ];
-     platforms = platforms.all;
-     changelog = "https://github.com/raysan5/raylib/blob/${finalAttrs.version}/CHANGELOG";
-   };
+### Additional context
+
+Apparently, `john` uses auto-detection, which we [disabled](https://github.com/NixOS/nixpkgs/commit/73cf5d961bcd06d3aa73ab7066cd59049eff8e7f) for compatibility and reproducibility.
+
+Arch builds the project multiple times with different levels of CPU features ~~so that user can choose between performance and compatibility~~: https://gitlab.archlinux.org/archlinux/packaging/packages/john/-/blob/66e5e2c28aaaed440029c73190802cd26e7440ad/PKGBUILD#L75-80
+
+### Notify maintainers
+
+cc @offlinehacker @matthewbauer @CherryKitten @CyberShadow 
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/328226

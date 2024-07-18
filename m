@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] axis2: remove legacy builder.sh, make deterministic
-Date: Tue, 16 Jul 2024 15:15:38 +0000
-Message-ID: <294597.merged.1721142938@nixpkgs.nixlore.dev>
-In-Reply-To: <294597@nixpkgs.nixlore.dev>
-References: <294597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.xsdata: 24.2.1 -> 24.3.1
+Date: Thu, 18 Jul 2024 09:36:52 +0000
+Message-ID: <294799.closed.1721295412@nixpkgs.nixlore.dev>
+In-Reply-To: <294799@nixpkgs.nixlore.dev>
+References: <294799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294597
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294799
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36d1047ddd7c94a52676662a453cd3d150879d2a.
+Closed without merging.

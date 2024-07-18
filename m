@@ -1,15 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg_4: fix build issue introduced by texinfo 7.1 update
-Date: Thu, 18 Jul 2024 19:22:57 +0000
-Message-ID: <326249.c2237366634@nixpkgs.nixlore.dev>
-In-Reply-To: <326249@nixpkgs.nixlore.dev>
-References: <326249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exim: 4.97.1 -> 4.98
+Date: Thu, 18 Jul 2024 19:46:58 +0000
+Message-ID: <326418.c2237421949@nixpkgs.nixlore.dev>
+In-Reply-To: <326418@nixpkgs.nixlore.dev>
+References: <326418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326249#issuecomment-2237366634
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326418#issuecomment-2237421949
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Glad to see this got merged. Thanks everyone for you help on this, _very_ much appreciated! 🥳
+Includes the fix for CVE-2024-39929 (https://bugs.exim.org/show_bug.cgi?id=3099)

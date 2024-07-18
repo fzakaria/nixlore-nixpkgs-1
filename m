@@ -1,15 +1,22 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "adrlau" <adrlau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mricron: init at 1.0.20190902
-Date: Thu, 18 Jul 2024 18:44:01 +0000
-Message-ID: <301030.r2186598099@nixpkgs.nixlore.dev>
-In-Reply-To: <301030@nixpkgs.nixlore.dev>
-References: <301030@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jul 2024 18:50:20 +0000
+Message-ID: <301030.rc1683335267@nixpkgs.nixlore.dev>
+In-Reply-To: <301030.rc1683314265@nixpkgs.nixlore.dev>
+References: <301030@nixpkgs.nixlore.dev> <301030.rc1683314265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301030#pullrequestreview-2186598099
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301030#discussion_r1683335267
+X-GitHub-Login: adrlau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/mr/mricron/package.nix b/pkgs/by-name/mr/mricron/package.nix
+> @@ -0,0 +1,61 @@
+> +{ lib, stdenv, fetchurl, makeWrapper, unzip, autoPatchelfHook, makeDesktopItem, copyDesktopItems
+> +, gtk2, glib, gdk-pixbuf, pango, cairo, atk
+> +, freetype, fontconfig, xorg, zlib
+> +}:
+
+Sure ill make a pass.

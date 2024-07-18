@@ -1,17 +1,15 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] stdenv/freebsd: revive
-Date: Wed, 17 Jul 2024 18:41:10 +0000
-Message-ID: <311795.c2234005071@nixpkgs.nixlore.dev>
-In-Reply-To: <311795@nixpkgs.nixlore.dev>
-References: <311795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] music-assistant: init at 2.0.7
+Date: Thu, 18 Jul 2024 00:31:18 +0000
+Message-ID: <311927.merged.1721262678@nixpkgs.nixlore.dev>
+In-Reply-To: <311927@nixpkgs.nixlore.dev>
+References: <311927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795#issuecomment-2234005071
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311927
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed the requested fixes, including wiring it up (I think?) to the hydra build jobs.
-
-This now depends on https://github.com/NixOS/nixpkgs/pull/327815, so it won't build for a sec, but please take a look at the new commit.
+Merged into master as bf8439efaebcaffcee3471e1fe6095b063dce4a1.

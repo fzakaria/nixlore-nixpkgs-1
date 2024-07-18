@@ -1,17 +1,19 @@
 From: "redyf" <redyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turso-cli: 0.96.0 -> 0.96.2
-Date: Thu, 18 Jul 2024 15:37:35 +0000
-Message-ID: <328104.r2186215237@nixpkgs.nixlore.dev>
-In-Reply-To: <328104@nixpkgs.nixlore.dev>
-References: <328104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.67.123 -> 1.67.134
+Date: Thu, 18 Jul 2024 15:39:03 +0000
+Message-ID: <328109.c2236886280@nixpkgs.nixlore.dev>
+In-Reply-To: <328109@nixpkgs.nixlore.dev>
+References: <328109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328104#pullrequestreview-2186215237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328109#issuecomment-2236886280
 X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 328109` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: redyf <redyf@users.noreply.github.com>
+  1 package built:
+
+- brave

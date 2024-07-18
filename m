@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raylib: fix missing sound
-Date: Thu, 18 Jul 2024 18:29:26 +0000
-Message-ID: <327948.c2237237606@nixpkgs.nixlore.dev>
-In-Reply-To: <327948@nixpkgs.nixlore.dev>
-References: <327948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bcachefs-tools: install fish,bash,zsh shell completions, added version test
+Date: Thu, 18 Jul 2024 18:53:15 +0000
+Message-ID: <327994.merged.1721328795@nixpkgs.nixlore.dev>
+In-Reply-To: <327994@nixpkgs.nixlore.dev>
+References: <327994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327948#issuecomment-2237237606
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327994
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe I should've waited on Darwin, but hopefully it's all ok.
+Merged into master as 58d95a99e1a9574523c3bd1f4f3951c694ac9a06.

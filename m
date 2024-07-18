@@ -1,15 +1,22 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.bonsai: 1.5.2 -> 1.5.3
-Date: Thu, 18 Jul 2024 10:29:10 +0000
-Message-ID: <328126.merged.1721298550@nixpkgs.nixlore.dev>
-In-Reply-To: <328126@nixpkgs.nixlore.dev>
-References: <328126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyhanko: 0.21.0 -> 0.25.1
+Date: Thu, 18 Jul 2024 10:29:41 +0000
+Message-ID: <328129.c2236168136@nixpkgs.nixlore.dev>
+In-Reply-To: <328129@nixpkgs.nixlore.dev>
+References: <328129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328129#issuecomment-2236168136
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47efcfd75f43a0f6f5f6c0a7a5a8595ba699d503.
+Result of `nixpkgs-review pr 328129` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist

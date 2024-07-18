@@ -1,34 +1,15 @@
-From: "Boris Petrov" <boris.v.petrov@proton.me>
+From: "truh" <truh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] pixelorama: copy icon during install phase
-Date: Thu, 18 Jul 2024 11:21:04 +0000
-Message-ID: <328150.patch.9c27e1d6fdb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] Merge pull request #325199 from NixOS/backport-323742-to-release-24.05
+Date: Thu, 18 Jul 2024 11:21:05 +0000
+Message-ID: <328150.patch.46a0fead5693@nixpkgs.nixlore.dev>
 In-Reply-To: <328150@nixpkgs.nixlore.dev>
 References: <328150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/9c27e1d6fdb1b4df873fce9400a50cd52c9e8f0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/46a0fead569355196b4382228349a494f6f23feb
 X-GitHub-Login: truh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Copying the icon to `share/icons` allows for DEs such as KDE or
-GNOME to pick it up and show it in desktop entries.
-
-(cherry picked from commit 3cfacf288ac55ea44d0d9d73ac55de6d87804319)
----
- pkgs/applications/editors/pixelorama/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/editors/pixelorama/default.nix b/pkgs/applications/editors/pixelorama/default.nix
-index b4719dcd4fbb..9f9900a092a7 100644
---- a/pkgs/applications/editors/pixelorama/default.nix
-+++ b/pkgs/applications/editors/pixelorama/default.nix
-@@ -69,6 +69,7 @@ in stdenv.mkDerivation (finalAttrs: {
-     install -D -m 755 -t $out/libexec ./build/pixelorama
-     install -D -m 644 -t $out/libexec ./build/pixelorama.pck
-     install -D -m 644 -t $out/share/applications ./Misc/Linux/com.orama_interactive.Pixelorama.desktop
-+    install -D -m 644 -T ./assets/graphics/icons/icon.png $out/share/icons/hicolor/256x256/apps/pixelorama.png
-     install -d -m 755 $out/bin
-     ln -s $out/libexec/pixelorama $out/bin/pixelorama
- 
+[nixlore: commit 46a0fead569355196b4382228349a494f6f23feb is a merge and has no patch of its own.]

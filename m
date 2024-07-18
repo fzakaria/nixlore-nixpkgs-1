@@ -1,15 +1,51 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashmq: 1.15.3 -> 1.15.4
-Date: Thu, 18 Jul 2024 21:00:07 +0000
-Message-ID: <328251.merged.1721336407@nixpkgs.nixlore.dev>
-In-Reply-To: <328251@nixpkgs.nixlore.dev>
-References: <328251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.langchain-openai: init at 0.1.17
+Date: Thu, 18 Jul 2024 21:00:55 +0000
+Message-ID: <328207.c2237575781@nixpkgs.nixlore.dev>
+In-Reply-To: <328207@nixpkgs.nixlore.dev>
+References: <328207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328251
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328207#issuecomment-2237575781
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af83418e2fa4744e03b94518351fd13d60f68efe.
+Result of `nixpkgs-review pr 328207` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+
+  28 packages failed to build:
+
+- open-webui
+- open-webui.dist
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.langchain
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-openai
+- python311Packages.langchain-openai.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python312Packages.langchain
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-openai
+- python312Packages.langchain-openai.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist

@@ -1,53 +1,45 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librdf_raptor2: use curl HTTP backend
-Date: Thu, 18 Jul 2024 18:39:32 +0000
-Message-ID: <328243@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librdf_raptor2: use curl HTTP backend
+Date: Thu, 18 Jul 2024 18:39:33 +0000
+Message-ID: <328243.patch.e7e6af675cef@nixpkgs.nixlore.dev>
+In-Reply-To: <328243@nixpkgs.nixlore.dev>
+References: <328243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328243/commits/e7e6af675cef16a6e1ecad97ca43a63e0b62df1c
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-libxml2 2.13 has disabled HTTP support by default. Switching to curl since it is the default HTTP implementation in raptor.
-
-Closure impact 33.7M → 56.4M
-
-Fixes build on `staging`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+libxml2 2.13 has disabled HTTP support by default.
+Switching to curl since it is the default HTTP implementation in raptor.
 ---
+ pkgs/development/libraries/librdf/raptor2.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328243
-base-commit: 0890ec88ecdd5680d4f695f6ca870884d18a600d
+diff --git a/pkgs/development/libraries/librdf/raptor2.nix b/pkgs/development/libraries/librdf/raptor2.nix
+index 424022b7ab4b..a747ad8eb8de 100644
+--- a/pkgs/development/libraries/librdf/raptor2.nix
++++ b/pkgs/development/libraries/librdf/raptor2.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , libxml2
++, curl
+ , libxslt
+ , pkg-config
+ , cmake
+@@ -45,7 +46,11 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   nativeBuildInputs = [ pkg-config cmake perl bison flex ];
+-  buildInputs = [ libxml2 libxslt ];
++  buildInputs = [
++    curl
++    libxml2
++    libxslt
++  ];
+ 
+   meta = {
+     description = "RDF Parser Toolkit";

@@ -1,24 +1,30 @@
 From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] argyllcms: refactor and fix build on darwin
-Date: Thu, 18 Jul 2024 16:53:22 +0000
-Message-ID: <327321.c2237075476@nixpkgs.nixlore.dev>
-In-Reply-To: <327321@nixpkgs.nixlore.dev>
-References: <327321@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jul 2024 17:00:20 +0000
+Message-ID: <327321.rc1683205758@nixpkgs.nixlore.dev>
+In-Reply-To: <327321.patch.ce54abfe00b1@nixpkgs.nixlore.dev>
+References: <327321@nixpkgs.nixlore.dev> <327321.patch.ce54abfe00b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327321#issuecomment-2237075476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327321#discussion_r1683205758
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 327321` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/graphics/argyllcms/default.nix b/pkgs/tools/graphics/argyllcms/default.nix
+> @@ -15,7 +53,45 @@ stdenv.mkDerivation rec {
+> [...]
+> +    [
+> +      libtiff
+> +      libjpeg
+> +      libpng
+> +      openssl
+> +      libusb1
+> +    ]
+> +    ++ (lib.optionals stdenv.isLinux [
 
-  6 packages marked as broken and skipped:
-
-- gruvbox-gtk-theme
-- mojave-gtk-theme
-- nightfox-gtk-theme
-- tokyonight-gtk-theme
-- vimix-gtk-themes
-- whitesur-gtk-theme
+nit: If I'm not mistaken the parenthesis can be omitted:
+```suggestion
+    ++ lib.optionals stdenv.isLinux [
+```

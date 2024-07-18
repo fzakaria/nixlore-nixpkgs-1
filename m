@@ -1,49 +1,127 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "isabel" <isabel@isabelroses.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mangal: fix build; modernize
-Date: Thu, 18 Jul 2024 23:10:11 +0000
-Message-ID: <328284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mangal: move to by-name
+Date: Thu, 18 Jul 2024 23:10:12 +0000
+Message-ID: <328284.patch.4bcfdfd27158@nixpkgs.nixlore.dev>
+In-Reply-To: <328284@nixpkgs.nixlore.dev>
+References: <328284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328284/commits/4bcfdfd271587d2ada5e17fe967035bda1254085
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-closes https://github.com/NixOS/nixpkgs/issues/328283
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/mangal/default.nix | 40 -----------------------
+ pkgs/by-name/ma/mangal/package.nix        | 40 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 --
+ 3 files changed, 40 insertions(+), 42 deletions(-)
+ delete mode 100644 pkgs/applications/misc/mangal/default.nix
+ create mode 100644 pkgs/by-name/ma/mangal/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328284
-base-commit: 7de14a06e37ac5331b43c254c1afee908b70705f
+diff --git a/pkgs/applications/misc/mangal/default.nix b/pkgs/applications/misc/mangal/default.nix
+deleted file mode 100644
+index cc485d84e8e0..000000000000
+--- a/pkgs/applications/misc/mangal/default.nix
++++ /dev/null
+@@ -1,40 +0,0 @@
+-{ lib, stdenv, buildGoModule, fetchFromGitHub, installShellFiles }:
+-
+-buildGoModule rec {
+-  pname = "mangal";
+-  version = "4.0.6";
+-
+-  src = fetchFromGitHub {
+-    owner = "metafates";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-nbJdePlzZFM2ihbvFIMKyYZ9C0uKjU3TE5VLduLvtKE=";
+-  };
+-
+-  proxyVendor = true;
+-  vendorHash = null;
+-
+-  ldflags = [ "-s" "-w" ];
+-
+-  nativeBuildInputs = [ installShellFiles ];
+-
+-  postInstall = lib.optionalString (stdenv.hostPlatform == stdenv.buildPlatform) ''
+-    # Mangal creates a config file in the folder ~/.config/mangal and fails if not possible
+-    export MANGAL_CONFIG_PATH=`mktemp -d`
+-    installShellCompletion --cmd mangal \
+-      --bash <($out/bin/mangal completion bash) \
+-      --zsh <($out/bin/mangal completion zsh) \
+-      --fish <($out/bin/mangal completion fish)
+-  '';
+-
+-  doCheck = false; # test fail because of sandbox
+-
+-  meta = with lib; {
+-    description =
+-      "A fancy CLI app written in Go which scrapes, downloads and packs manga into different formats";
+-    homepage = "https://github.com/metafates/mangal";
+-    license = licenses.mit;
+-    maintainers = [ maintainers.bertof ];
+-    mainProgram = "mangal";
+-  };
+-}
+diff --git a/pkgs/by-name/ma/mangal/package.nix b/pkgs/by-name/ma/mangal/package.nix
+new file mode 100644
+index 000000000000..cc485d84e8e0
+--- /dev/null
++++ b/pkgs/by-name/ma/mangal/package.nix
+@@ -0,0 +1,40 @@
++{ lib, stdenv, buildGoModule, fetchFromGitHub, installShellFiles }:
++
++buildGoModule rec {
++  pname = "mangal";
++  version = "4.0.6";
++
++  src = fetchFromGitHub {
++    owner = "metafates";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-nbJdePlzZFM2ihbvFIMKyYZ9C0uKjU3TE5VLduLvtKE=";
++  };
++
++  proxyVendor = true;
++  vendorHash = null;
++
++  ldflags = [ "-s" "-w" ];
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = lib.optionalString (stdenv.hostPlatform == stdenv.buildPlatform) ''
++    # Mangal creates a config file in the folder ~/.config/mangal and fails if not possible
++    export MANGAL_CONFIG_PATH=`mktemp -d`
++    installShellCompletion --cmd mangal \
++      --bash <($out/bin/mangal completion bash) \
++      --zsh <($out/bin/mangal completion zsh) \
++      --fish <($out/bin/mangal completion fish)
++  '';
++
++  doCheck = false; # test fail because of sandbox
++
++  meta = with lib; {
++    description =
++      "A fancy CLI app written in Go which scrapes, downloads and packs manga into different formats";
++    homepage = "https://github.com/metafates/mangal";
++    license = licenses.mit;
++    maintainers = [ maintainers.bertof ];
++    mainProgram = "mangal";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b2018bdc1ec2..77bbede50cef 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1001,8 +1001,6 @@ with pkgs;
+ 
+   graph-easy = callPackage ../tools/graphics/graph-easy { };
+ 
+-  mangal = callPackage ../applications/misc/mangal { };
+-
+   mermaid-filter = callPackage ../tools/misc/mermaid-filter { };
+ 
+   graphw00f = callPackage ../tools/security/graphw00f { };

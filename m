@@ -1,51 +1,61 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] testers.testEqualContents: use diffoscope instead of diffing find output
-Date: Thu, 18 Jul 2024 15:45:39 +0000
-Message-ID: <328208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] test.testers: add failing tests for testers.testEqualContents
+Date: Thu, 18 Jul 2024 15:45:40 +0000
+Message-ID: <328208.patch.b63136687006@nixpkgs.nixlore.dev>
+In-Reply-To: <328208@nixpkgs.nixlore.dev>
+References: <328208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328208/commits/b63136687006c38e1cc5ea9c57a9466379eea9f1
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Current implementation of `testers.testEqualContents` is borked in some cases (e.g. see 7671505abc42a02bc4821007119a6c29172e838e). This PR changes it to use [diffoscope](https://diffoscope.org) instead of diff‘ing find output to compare file mode 🫠
-
-Tested with `nix build --file . tests.testers.testEqualContents`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This change adds tests for tests.testEqualContents to demonstrate that
+the current implementation is failing in some cases.
 ---
+ pkgs/build-support/testers/test/default.nix | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328208
-base-commit: 8a6b6167bbf6178f9ff150025a4f06a48b02f039
+diff --git a/pkgs/build-support/testers/test/default.nix b/pkgs/build-support/testers/test/default.nix
+index a815fe63e416..ae7bbe810fa9 100644
+--- a/pkgs/build-support/testers/test/default.nix
++++ b/pkgs/build-support/testers/test/default.nix
+@@ -99,19 +99,35 @@ lib.recurseIntoAttrs {
+   };
+ 
+   testEqualContents = lib.recurseIntoAttrs {
+-    happy = testers.testEqualContents {
++    equalDir = testers.testEqualContents {
+       assertion = "The same directory contents at different paths are recognized as equal";
+       expected = runCommand "expected" {} ''
+         mkdir -p $out/c
+         echo a >$out/a
+         echo b >$out/b
+         echo d >$out/c/d
++        echo e >$out/e
++        chmod a+x $out/e
+       '';
+       actual = runCommand "actual" {} ''
+         mkdir -p $out/c
+         echo a >$out/a
+         echo b >$out/b
+         echo d >$out/c/d
++        echo e >$out/e
++        chmod a+x $out/e
++      '';
++    };
++
++    equalExe = testers.testEqualContents {
++      assertion = "The same executable file contents at different paths are recognized as equal";
++      expected = runCommand "expected" { } ''
++        echo test >$out
++        chmod a+x $out
++      '';
++      actual = runCommand "actual" { } ''
++        echo test >$out
++        chmod a+x $out
+       '';
+     };
+ 

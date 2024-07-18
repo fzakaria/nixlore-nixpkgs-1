@@ -1,15 +1,15 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.uplc: 0.6.9 -> 1.0.3
-Date: Thu, 18 Jul 2024 08:01:50 +0000
-Message-ID: <327468.closed.1721289710@nixpkgs.nixlore.dev>
-In-Reply-To: <327468@nixpkgs.nixlore.dev>
-References: <327468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-cli: 2024.6.1 -> 2024.7.0
+Date: Thu, 18 Jul 2024 08:34:29 +0000
+Message-ID: <327554.c2235942214@nixpkgs.nixlore.dev>
+In-Reply-To: <327554@nixpkgs.nixlore.dev>
+References: <327554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327468
-X-GitHub-Login: t4ccer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327554#issuecomment-2235942214
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm reverting because the tag was yanked.

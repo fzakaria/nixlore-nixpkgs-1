@@ -1,56 +1,53 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] python312Packages.recurring-ical-events: 3.3.0 -> 3.3.2
-Date: Thu, 18 Jul 2024 17:04:36 +0000
-Message-ID: <328227.patch.7e4c6016a082@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] xandikos: fix compatibility with icalendar v6
+Date: Thu, 18 Jul 2024 17:04:37 +0000
+Message-ID: <328227.patch.828ad80e8f5b@nixpkgs.nixlore.dev>
 In-Reply-To: <328227@nixpkgs.nixlore.dev>
 References: <328227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328227/commits/7e4c6016a082970a91bd3f0dd62ebde47f7a16a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328227/commits/828ad80e8f5bb4fde4a048edbfb997743b200b8c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/niccokunzmann/python-recurring-ical-events/compare/v3.3.0...v3.3.2
-
-Changelog: https://github.com/niccokunzmann/python-recurring-ical-events/blob/v3.3.2/README.rst#changelog
 ---
- .../python-modules/recurring-ical-events/default.nix   | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/servers/xandikos/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/development/python-modules/recurring-ical-events/default.nix b/pkgs/development/python-modules/recurring-ical-events/default.nix
-index 3be853d2fc5e..de3e2f377d88 100644
---- a/pkgs/development/python-modules/recurring-ical-events/default.nix
-+++ b/pkgs/development/python-modules/recurring-ical-events/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "recurring-ical-events";
--  version = "3.3.0";
-+  version = "3.3.2";
- 
-   disabled = pythonOlder "3.8";
- 
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "niccokunzmann";
-     repo = "python-recurring-ical-events";
-     rev = "v${version}";
--    hash = "sha256-1Ggxi61epge6Rxc/vJ7OuuNjjeaQYReEPeOZV8DLghk=";
-+    hash = "sha256-1cWjOaL+STrHMux/fc+FaRVQIOMcseznNRcghsV+DtM=";
+diff --git a/pkgs/servers/xandikos/default.nix b/pkgs/servers/xandikos/default.nix
+index c22db465b223..c393f48ef9e9 100644
+--- a/pkgs/servers/xandikos/default.nix
++++ b/pkgs/servers/xandikos/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , fetchFromGitHub
++, fetchpatch2
+ , python3Packages
+ , nixosTests
+ }:
+@@ -18,6 +19,15 @@ python3Packages.buildPythonApplication rec {
+     hash = "sha256-cBsceJ6tib8OYx5L2Hv2AqRS+ADRSLIuJGIULNpAmEI=";
    };
  
-   build-system = [ setuptools ];
-@@ -47,12 +47,6 @@ buildPythonPackage rec {
-     pygments
++  patches = [
++    (fetchpatch2 {
++      name = "fix-compatibility-with-icalendar-v6.patch";
++      url = "https://github.com/jelmer/xandikos/commit/ae8924c374ed86b2efde5bfbc75e56f6d8318086.patch";
++      excludes = [ "requirements.txt" ];
++      hash = "sha256-PCKo5C6Ejw9ZsFFLAMw1ZtMoCq9gJxR65K7CM6RUYwU=";
++    })
++  ];
++
+   nativeBuildInputs = with python3Packages; [
+     setuptools
+     wheel
+@@ -31,6 +41,7 @@ python3Packages.buildPythonApplication rec {
+     icalendar
+     jinja2
+     multidict
++    pytz
+     vobject
    ];
  
--  disabledTests = lib.optionals (lib.versionOlder icalendar.version "6") [
--    # ModuleNotFoundError: No module named 'icalendar.timezone'
--    "test_can_import_zoneinfo"
--    "test_documentation_file"
--  ];
--
-   pythonImportsCheck = [ "recurring_ical_events" ];
- 
-   meta = {

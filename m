@@ -1,21 +1,27 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ryujinx hangs intermittently during testing
-Date: Thu, 18 Jul 2024 20:58:39 +0000
-Message-ID: <325857.c2237568708@nixpkgs.nixlore.dev>
-In-Reply-To: <325857@nixpkgs.nixlore.dev>
-References: <325857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xonsh: fix wrapper, 0.17.0 -> 0.18.2
+Date: Thu, 18 Jul 2024 22:23:41 +0000
+Message-ID: <325813.rc1683566625@nixpkgs.nixlore.dev>
+In-Reply-To: <325813.patch.633da8f7a0a0@nixpkgs.nixlore.dev>
+References: <325813@nixpkgs.nixlore.dev> <325813.patch.633da8f7a0a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325857#issuecomment-2237568708
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325813#discussion_r1683566625
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just wanted to confirm that the last test printed seems to vary:
+> diff --git a/pkgs/by-name/xo/xonsh/unwrapped.nix b/pkgs/by-name/xo/xonsh/unwrapped.nix
+> @@ -0,0 +1,124 @@
+> [...]
+> +      changelog = "https://github.com/xonsh/xonsh/raw/main/CHANGELOG.rst";
+> +      license = with lib.licenses; [ bsd3 ];
+> +      mainProgram = "xonsh";
+> +      maintainers = with lib.maintainers; [ samlukeyes123 ];
+> +    };
+> +  };
+> +in
+> +pythonPackages.buildPythonPackage argset
 
-```
-  Passed Clz_V_2S_4S(uint.MinValue,1,ulong.MaxValue,315169952998864231UL,1) [48 ms]
-  Passed Clz_V_2S_4S(uint.MinValue,uint.MinValue,ulong.MaxValue,244065777259583624UL,1) [11 ms]
-The active test run was aborted. Reason: Test host process crashed
-```
+why the let-in instead of defining it directly?

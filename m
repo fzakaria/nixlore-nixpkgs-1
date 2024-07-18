@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_libxml2:_2.12.7_=E2=86=92_2.13.2?=
-Date: Thu, 18 Jul 2024 18:40:31 +0000
-Message-ID: <326637.c2237259871@nixpkgs.nixlore.dev>
-In-Reply-To: <326637@nixpkgs.nixlore.dev>
-References: <326637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fedimint: 0.3.2-rc.0 -> 0.3.2
+Date: Thu, 18 Jul 2024 19:32:47 +0000
+Message-ID: <326693.c2237380500@nixpkgs.nixlore.dev>
+In-Reply-To: <326693@nixpkgs.nixlore.dev>
+References: <326693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326637#issuecomment-2237259871
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326693#issuecomment-2237380500
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixing libraptor in https://github.com/NixOS/nixpkgs/pull/328243
-
-Tried to apply the patch with libxml2 fix but that breaks tests: https://gitlab.gnome.org/GNOME/libxml2/-/issues/772#note_2171538
+it seems we still keep 12 around, but if you're able try out and use a newer one then it would be much appreceated

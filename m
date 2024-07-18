@@ -1,45 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "truh" <truh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] viceroy: 0.9.7 -> 0.10.0
-Date: Thu, 18 Jul 2024 11:20:45 +0000
-Message-ID: <328150.patch.6db47412aefe@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] Merge pull request #326404 from NixOS/backport-326007-to-release-24.05
+Date: Thu, 18 Jul 2024 11:20:46 +0000
+Message-ID: <328150.patch.dd9851f861e7@nixpkgs.nixlore.dev>
 In-Reply-To: <328150@nixpkgs.nixlore.dev>
 References: <328150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/6db47412aefe0ea28bd37b3d84c93bf9c2bcb0e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/dd9851f861e761aed6275ac5d3d607e86dccc422
 X-GitHub-Login: truh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7395889fffc74397270774669f53834339b26ad3)
----
- pkgs/development/tools/viceroy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/viceroy/default.nix b/pkgs/development/tools/viceroy/default.nix
-index e4aa62b99ff3..94e861ce4ea3 100644
---- a/pkgs/development/tools/viceroy/default.nix
-+++ b/pkgs/development/tools/viceroy/default.nix
-@@ -2,18 +2,18 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "viceroy";
--  version = "0.9.7";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "fastly";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-oPeHu/EVcGFE7sSwmMWHnT+xAxayZlfyIk/sM64Q+Hw=";
-+    hash = "sha256-/B07J1VVrg8kqvJSEWaWbvAu1/3Xr4g1j4uLjuUdCh8=";
-   };
- 
-   buildInputs = lib.optional stdenv.isDarwin Security;
- 
--  cargoHash = "sha256-z24qvgej2bWq0T4OgRnALJda4xGf5/s1O4ij2igCeyU=";
-+  cargoHash = "sha256-k/BYHbZb0lfHDSXXApcM/BiAJByeH3dwrn71i9b8Aqs=";
- 
-   cargoTestFlags = [
-     "--package viceroy-lib"
+[nixlore: commit dd9851f861e761aed6275ac5d3d607e86dccc422 is a merge and has no patch of its own.]

@@ -1,15 +1,45 @@
-From: "truh" <truh@users.noreply.github.com>
+From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] Merge pull request #326207 from NixOS/backport-321003-to-release-24.05
-Date: Thu, 18 Jul 2024 11:20:17 +0000
-Message-ID: <328150.patch.47c71d41a111@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_043/100]_prometheus:_2.53.0_=E2=86=92_2.53.1?=
+Date: Thu, 18 Jul 2024 11:20:18 +0000
+Message-ID: <328150.patch.d0ffbb70f153@nixpkgs.nixlore.dev>
 In-Reply-To: <328150@nixpkgs.nixlore.dev>
 References: <328150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/47c71d41a11104e76d093e3de99eb9dd39b6fe47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/d0ffbb70f153fa2797edf15f141ac7a35c4d8bfd
 X-GitHub-Login: truh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 47c71d41a11104e76d093e3de99eb9dd39b6fe47 is a merge and has no patch of its own.]
+(cherry picked from commit d0a0a11d0b3761503a3664ef5f82b71fcb1a7f40)
+---
+ pkgs/servers/monitoring/prometheus/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/prometheus/default.nix b/pkgs/servers/monitoring/prometheus/default.nix
+index 9229eb4546a2..420d2c39000e 100644
+--- a/pkgs/servers/monitoring/prometheus/default.nix
++++ b/pkgs/servers/monitoring/prometheus/default.nix
+@@ -31,10 +31,10 @@
+ }:
+ 
+ let
+-  version = "2.53.0";
++  version = "2.53.1";
+   webUiStatic = fetchurl {
+     url = "https://github.com/prometheus/prometheus/releases/download/v${version}/prometheus-web-ui-${version}.tar.gz";
+-    hash = "sha256-oGhVpr47+blG7udu4Pcd+4Ndn0U+R47i69nheauDDoo=";
++    hash = "sha256-V13YfSEm0PMYvX13W3lahNSdDJ2oLnDr1VderLEEwyM=";
+   };
+ in
+ buildGoModule rec {
+@@ -47,7 +47,7 @@ buildGoModule rec {
+     owner = "prometheus";
+     repo = "prometheus";
+     rev = "v${version}";
+-    hash = "sha256-clI8/P6Gdl8WSK1DsXUj+M9f/h35GX961QtpyvGNxUY=";
++    hash = "sha256-7A3UJNA045l5oWLcTeEw+X/YNjeeNOvqdh/CudplLSM=";
+   };
+ 
+   vendorHash = "sha256-0TR0jFEY+ls8C9EJEhSl2vX5VVZqZ8jGWDUalOddUPM=";

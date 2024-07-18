@@ -1,24 +1,92 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Why is the default docker version still at 24?
-Date: Thu, 18 Jul 2024 22:20:35 +0000
-Message-ID: <328275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] testers.testEqualContents: use diffoscope instead of diffing find output
+Date: Thu, 18 Jul 2024 22:24:00 +0000
+Message-ID: <328208.rc1683566765@nixpkgs.nixlore.dev>
+In-Reply-To: <328208.rc1683371044@nixpkgs.nixlore.dev>
+References: <328208@nixpkgs.nixlore.dev> <328208.rc1683371044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328275
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328208#discussion_r1683566765
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/build-support/testers/test/default.nix b/pkgs/build-support/testers/test/default.nix
+> @@ -99,117 +99,116 @@ lib.recurseIntoAttrs {
+> [...]
+>            set -x
+> -          grep -F -- "Contents must be equal but were not" $log/testBuildFailure.log
+> -          grep -E -- 'Only in .*-expected: b' $log/testBuildFailure.log
+> +          grep -F -- "Contents must be equal, but were not!" "$log/testBuildFailure.log" &&
+> +          grep -E -- '\+\+\+ .*-expected/b/c' "$log/testBuildFailure.log" &&
+> +          grep -E -- '--- .*-actual/b/c' "$log/testBuildFailure.log" &&
+> +          grep -F -- "-ACTUAL" "$log/testBuildFailure.log" &&
+> +          grep -F -- "+EXPECTED" "$log/testBuildFailure.log"
 
-Today one of my containers wouldn't start after I updated the docker-compose file and it was due to the docker engine being too old to support a certain feature.
+>Aren't we in `set -e` mode, `errexit`?
 
-Easy enough to fix in config but is there a specific reason the `docker` attribute points at `docker_24` rather than `docker_27`?
+And even `inherit_errexit` from stdenv. Bash is being grumpy. This is either a bug or a known quirk, I’m not really sure—`dash` has the same behavior.
 
-Last time the attr was touched was https://github.com/NixOS/nixpkgs/commit/2318de70529d5b15293037943e470c1d77c4cb2c
+- Case 1, works as expected.
+  ```bash
+  set -e -u
+  shopt -s inherit_errexit
 
-@offlinehacker @vdemeester @periklis @teutat3s @otavio @guoard
+  # Case 1.
+  (
+  	set -x
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/328275
+  	false
+
+  	# OK, this is not reachable.
+  	echo unreachable
+  )
+  ```
+  ```
+  + false
+  ```
+
+- Case 2 (old test). Never trust errexit when pipes or subshells are involved.
+  ```bash
+  set -e -u
+  shopt -s inherit_errexit
+
+  # Case 2.
+  (
+  	set -x
+  	# optionally, explicitly set errexit
+  	# (e.g. dash does not support setting inherit_errexit via shopt)
+  	set -e
+
+  	false
+
+  	echo FAIL
+  ) || {
+  	echo oh no
+  }
+  ```
+  ```
+  + set -e
+  + false
+  + echo FAIL
+  FAIL
+  ```
+
+- Case 3 (updated test).
+  ```bash
+  set -e -u
+  shopt -s inherit_errexit
+
+  # Case 3.
+  (
+  	set -x
+  	false && echo OK
+  ) || {
+  	echo fails as expected
+  }
+  ```
+  ```
+  + false
+  fails as expected
+  ```

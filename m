@@ -1,49 +1,81 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] android-studio-tools: init at 11076708
-Date: Thu, 18 Jul 2024 10:18:39 +0000
-Message-ID: <328137@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] android-studio-tools: init at 11076708
+Date: Thu, 18 Jul 2024 10:18:40 +0000
+Message-ID: <328137.patch.a137a798dc40@nixpkgs.nixlore.dev>
+In-Reply-To: <328137@nixpkgs.nixlore.dev>
+References: <328137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328137/commits/a137a798dc40f85c5bc757aa4d0cfb8e04981596
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Packages the "Command-line tools only" from https://developer.android.com/studio
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../an/android-studio-tools/package.nix       | 56 +++++++++++++++++++
+ 1 file changed, 56 insertions(+)
+ create mode 100644 pkgs/by-name/an/android-studio-tools/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328137
-base-commit: bfb339b377e531fb54401676870872bb9e2ea84f
+diff --git a/pkgs/by-name/an/android-studio-tools/package.nix b/pkgs/by-name/an/android-studio-tools/package.nix
+new file mode 100644
+index 000000000000..06af624a8e26
+--- /dev/null
++++ b/pkgs/by-name/an/android-studio-tools/package.nix
+@@ -0,0 +1,56 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchzip,
++  makeWrapper,
++  openjdk,
++}:
++
++stdenvNoCC.mkDerivation {
++  pname = "android-studio-tools";
++  version = "11076708";
++
++  src = fetchzip {
++    # The only difference between the Linux and Mac versions is a single comment at the top of all the scripts
++    # Therefore, we will use the Linux version and just patch the comment
++    url = "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip";
++    hash = "sha256-NjxJzHRT2/zZ9YzzjqaMVxpOELkDneQgc1/y1GUnZow=";
++  };
++
++  postPatch = ''
++    find . -type f -not -path "./bin/*" -exec chmod -x {} \;
++  '' + lib.optionalString stdenvNoCC.isDarwin ''
++    for f in cmdline-tools/bin/*; do
++      sed -i 's|start up script for Linux|start up script for Mac|' $f
++    done
++  '';
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out
++    cp -r . $out
++
++    for f in $out/bin/*; do
++      wrapProgram $f --set JAVA_HOME "${openjdk}"
++    done
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Android Studio CLI Tools";
++    homepage = "https://developer.android.com/studio";
++    downloadPage = "https://developer.android.com/studio";
++    changelog = "https://developer.android.com/studio/releases";
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [ pandapip1 ];
++    platforms = lib.platforms.all;
++    sourceProvenance = with lib.sourceTypes; [ fromSource ]; # The 'binaries' are actually shell scripts
++  };
++}

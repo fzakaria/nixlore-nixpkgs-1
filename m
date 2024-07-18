@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "abysssol" <abysssol@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] open62541: 1.4.1 -> 1.4.2
-Date: Thu, 18 Jul 2024 11:19:51 +0000
-Message-ID: <328150.patch.eb72e90f0b3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] [24.05] nixos/ollama: make overrides compatible with unstable package
+Date: Thu, 18 Jul 2024 11:19:52 +0000
+Message-ID: <328150.patch.f95457b3e891@nixpkgs.nixlore.dev>
 In-Reply-To: <328150@nixpkgs.nixlore.dev>
 References: <328150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/eb72e90f0b3dc3faec478d1d037aa7e2ac0eaedf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/f95457b3e8910c0073aa069443488ca2c907b0d1
 X-GitHub-Login: truh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3fbbebe17b21849402162eb6a1c8b08c940cbed4)
+The unstable package no longer uses `linuxPackages` for nvidia/cuda,
+so when `services.ollama.package = unstable.ollama;` is set,
+the unstable package is overridden with `linuxPackages` causing a build failure.
 ---
- pkgs/by-name/op/open62541/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/misc/ollama.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/op/open62541/package.nix b/pkgs/by-name/op/open62541/package.nix
-index 49099e7b0e73..832d376145e1 100644
---- a/pkgs/by-name/op/open62541/package.nix
-+++ b/pkgs/by-name/op/open62541/package.nix
-@@ -30,13 +30,13 @@ in
+diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
+index c0341984aa35..ee2580268831 100644
+--- a/nixos/modules/services/misc/ollama.nix
++++ b/nixos/modules/services/misc/ollama.nix
+@@ -3,12 +3,14 @@ let
+   inherit (lib) types;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "open62541";
--  version = "1.4.1";
-+  version = "1.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "open62541";
-     repo = "open62541";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-An8Yg6VSelNV/7poLEOjeiIb0+eMoQWG7sYqhytEKMA=";
-+    hash = "sha256-ziKtRojc/MqRPG//HPESzJa0W0YaHOlz2Mi35UujOkU=";
-     fetchSubmodules = true;
-   };
- 
+   cfg = config.services.ollama;
+-  ollamaPackage = cfg.package.override {
++
++  ollamaPackage = cfg.package.override (prevArgs: {
+     inherit (cfg) acceleration;
++  } // lib.optionalAttrs (prevArgs ? linuxPackages) {
+     linuxPackages = config.boot.kernelPackages // {
+       nvidia_x11 = config.hardware.nvidia.package;
+     };
+-  };
++  });
+ in
+ {
+   options = {

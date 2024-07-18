@@ -1,27 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libfprint-2-tod1-broadcom: init at 5.12.018
-Date: Thu, 18 Jul 2024 09:34:40 +0000
-Message-ID: <326272.rc1682527489@nixpkgs.nixlore.dev>
-In-Reply-To: <326272.patch.e6e55fbe78f0@nixpkgs.nixlore.dev>
-References: <326272@nixpkgs.nixlore.dev> <326272.patch.e6e55fbe78f0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix Python venv creation
+Date: Thu, 18 Jul 2024 09:47:12 +0000
+Message-ID: <326094.rc1682547356@nixpkgs.nixlore.dev>
+In-Reply-To: <326094.patch.2472acfa2b23@nixpkgs.nixlore.dev>
+References: <326094@nixpkgs.nixlore.dev> <326094.patch.2472acfa2b23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326272#discussion_r1682527489
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326094#discussion_r1682547356
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libfprint-2-tod1-broadcom/package.nix b/pkgs/by-name/li/libfprint-2-tod1-broadcom/package.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +  pname = "libfprint-2-tod1-broadcom";
-> +  inherit src version;
+> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+> @@ -566,8 +566,7 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
+>      # Strip tests
+>      rm -R $out/lib/python*/test $out/lib/python*/**/test{,s}
+>      '' + optionalString includeSiteCustomize ''
+> -    # Include a sitecustomize.py file
+> -    cp ${../sitecustomize.py} $out/${sitePackages}/sitecustomize.py
 > +
-> +  buildInputs       = [ libfprint-tod openssl wrapperLib ];
-> +  nativeBuildInputs = [ autoPatchelfHook ];
-> +
-> +  installPhase = ''
-> +    install -D -t "$out/lib/libfprint-2/tod-1/" -m 644 -v usr/lib/x86_64-linux-gnu/libfprint-2/tod-1/libfprint-2-tod-1-broadcom.so
 
-Hardcoding x86_64-linux here is not very cross friendly
+There's an empty string left here, I think that's not needed?

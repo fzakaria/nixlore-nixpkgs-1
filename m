@@ -1,62 +1,52 @@
-From: "Alexis Hildebrandt" <afh@surryhill.net>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] tio: format using nixfmt
-Date: Thu, 18 Jul 2024 23:53:58 +0000
-Message-ID: <328294.patch.62a830865a57@nixpkgs.nixlore.dev>
-In-Reply-To: <328294@nixpkgs.nixlore.dev>
-References: <328294@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] turbo: 1.13.2 -> 2.0.11; modernize; adopt
+Date: Thu, 18 Jul 2024 23:56:38 +0000
+Message-ID: <328295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328294/commits/62a830865a5763fd3d9acfed1f0370addb4e163a
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328295
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tio/package.nix | 28 ++++++++++++++++++++++++----
- 1 file changed, 24 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/ti/tio/package.nix b/pkgs/by-name/ti/tio/package.nix
-index d7de1ce210fc..1c2b45c2efd4 100644
---- a/pkgs/by-name/ti/tio/package.nix
-+++ b/pkgs/by-name/ti/tio/package.nix
-@@ -1,4 +1,16 @@
--{ lib, stdenv, fetchFromGitHub, meson, ninja, pkg-config, glib, inih, lua, bash-completion, darwin }:
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  glib,
-+  inih,
-+  lua,
-+  bash-completion,
-+  darwin,
-+}:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tio";
-@@ -13,10 +25,18 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   strictDeps = true;
- 
--  buildInputs = [ inih lua glib ]
--    ++ lib.optionals (stdenv.hostPlatform.isDarwin) [ darwin.apple_sdk.frameworks.IOKit ];
-+  buildInputs = [
-+    inih
-+    lua
-+    glib
-+  ] ++ lib.optionals (stdenv.hostPlatform.isDarwin) [ darwin.apple_sdk.frameworks.IOKit ];
- 
--  nativeBuildInputs = [ meson ninja pkg-config bash-completion ];
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    bash-completion
-+  ];
- 
-   meta = with lib; {
-     description = "Serial console TTY";
+Fixes #330110
+
+Changelog: https://github.com/vercel/turbo/releases/tag/v2.0.7
+Diff: https://github.com/vercel/turbo/compare/v1.13.2...v2.0.7
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/328295
+base-commit: e613f95098aac764082992819e0f8e80164a493f

@@ -1,30 +1,50 @@
-From: "Matteo Pacini" <matteo@codecraft.it>
+From: "eminarican" <eminarican@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] augustus: add matteopacini as darwin maintainer
+Subject: [PATCH 0/1] colloid-icon-theme: new scheme variants
 Date: Thu, 18 Jul 2024 23:25:48 +0000
-Message-ID: <328285.patch.24600e3c3835@nixpkgs.nixlore.dev>
-In-Reply-To: <328285@nixpkgs.nixlore.dev>
-References: <328285@nixpkgs.nixlore.dev>
+Message-ID: <328286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328285/commits/24600e3c3835ce3618ec94494c0658373f41abb4
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328286
+X-GitHub-Login: eminarican
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/augustus/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/games/augustus/default.nix b/pkgs/games/augustus/default.nix
-index d86e822a04cb..bf141b819361 100644
---- a/pkgs/games/augustus/default.nix
-+++ b/pkgs/games/augustus/default.nix
-@@ -38,6 +38,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/Keriew/augustus";
-     license = licenses.agpl3Only;
-     platforms = platforms.unix;
--    maintainers = with maintainers; [ Thra11 ];
-+    maintainers = with maintainers; [ Thra11 matteopacini ];
-   };
- }
+Adds the new scheme variants Gruvbox, Everforest and Catppuccin for colloid-icon-theme.
+(https://github.com/vinceliuice/Colloid-icon-theme/blob/main/install.sh)
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/328286
+base-commit: 4d2cb2b75ee615dcb077873919cc0221ced37779

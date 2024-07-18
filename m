@@ -1,15 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-desktop: 2024.6.4 -> 2024.7.0
-Date: Thu, 18 Jul 2024 08:41:07 +0000
-Message-ID: <327501.closed.1721292067@nixpkgs.nixlore.dev>
-In-Reply-To: <327501@nixpkgs.nixlore.dev>
-References: <327501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-gtk-theme: init at 0-unstable-2024-07-22
+Date: Thu, 18 Jul 2024 08:52:16 +0000
+Message-ID: <327431.c2235976606@nixpkgs.nixlore.dev>
+In-Reply-To: <327431@nixpkgs.nixlore.dev>
+References: <327431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327501
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327431#issuecomment-2235976606
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+doesn't build
+
+```
+/nix/store/z004gzhs1p6z755lrq4qzvzrp9b0r8xb-stdenv-linux/setup: line 1652: /nix/store/7yl49vbb62620lkl7zwicyzvls1jnmsz-matrix-gtk-theme-0-unstable-2024-07-15/share/icons/: No such file or directory
+
+```

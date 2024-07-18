@@ -1,51 +1,43 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] brainflow: Remove with lib
-Date: Thu, 18 Jul 2024 09:38:32 +0000
-Message-ID: <328128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] brainflow: Remove with lib
+Date: Thu, 18 Jul 2024 09:38:33 +0000
+Message-ID: <328128.patch.878d821e4611@nixpkgs.nixlore.dev>
+In-Reply-To: <328128@nixpkgs.nixlore.dev>
+References: <328128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328128/commits/878d821e461170ea0a884f22f076399272ebd0af
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Removes a `with lib;` (https://github.com/NixOS/nixpkgs/pull/328019#discussion_r1681827669).
-
-CC @AndersonTorres
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/br/brainflow/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328128
-base-commit: 9826e9eabb133e89c0fe30b15ea56a9b78907daf
+diff --git a/pkgs/by-name/br/brainflow/package.nix b/pkgs/by-name/br/brainflow/package.nix
+index a2f43ab9005f..0c7f03ec4aad 100644
+--- a/pkgs/by-name/br/brainflow/package.nix
++++ b/pkgs/by-name/br/brainflow/package.nix
+@@ -47,13 +47,13 @@ stdenv.mkDerivation (finalAttrs: {
+     })
+   ];
+ 
+-  cmakeFlags = with lib; [
+-    (cmakeBool "USE_LIBFTDI" useLibFTDI)
+-    (cmakeBool "USE_OPENMP" useOpenMP)
+-    (cmakeBool "BUILD_OYMOTION_SDK" false) # Needs a "GFORCE_SDK"
+-    (cmakeBool "BUILD_BLUETOOTH" buildBluetooth)
+-    (cmakeBool "BUILD_BLE" buildBluetoothLowEnergy)
+-    (cmakeBool "BUILD_ONNX" buildONNX)
++  cmakeFlags = [
++    (lib.cmakeBool "USE_LIBFTDI" useLibFTDI)
++    (lib.cmakeBool "USE_OPENMP" useOpenMP)
++    (lib.cmakeBool "BUILD_OYMOTION_SDK" false) # Needs a "GFORCE_SDK"
++    (lib.cmakeBool "BUILD_BLUETOOTH" buildBluetooth)
++    (lib.cmakeBool "BUILD_BLE" buildBluetoothLowEnergy)
++    (lib.cmakeBool "BUILD_ONNX" buildONNX)
+   ];
+ 
+   buildInputs =

@@ -1,39 +1,41 @@
-From: "Redyf" <mateusalvespereira7@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] yt-dlp: 2024.7.7 -> 2024.7.9
-Date: Thu, 18 Jul 2024 11:19:54 +0000
-Message-ID: <328150.patch.81e97042bb7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] exiv2: 0.28.2 -> 0.28.3
+Date: Thu, 18 Jul 2024 11:19:55 +0000
+Message-ID: <328150.patch.dfeac33400eb@nixpkgs.nixlore.dev>
 In-Reply-To: <328150@nixpkgs.nixlore.dev>
 References: <328150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/81e97042bb7a86a4a040266c0e3fdc12a9efde74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/dfeac33400eb9d273e130bff9299cc6af97ac868
 X-GitHub-Login: truh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 41427e38084c5aae53fcfce75d057342d1e593fa)
+(cherry picked from commit 67c485796cb2152e029ba01e855391e91476b6ed)
 ---
- pkgs/tools/misc/yt-dlp/default.nix | 4 ++--
+ pkgs/development/libraries/exiv2/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/yt-dlp/default.nix b/pkgs/tools/misc/yt-dlp/default.nix
-index b8951f613c2d..473aa0e950a6 100644
---- a/pkgs/tools/misc/yt-dlp/default.nix
-+++ b/pkgs/tools/misc/yt-dlp/default.nix
-@@ -26,13 +26,13 @@ buildPythonPackage rec {
-   # The websites yt-dlp deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2024.7.7";
-+  version = "2024.7.9";
-   pyproject = true;
+diff --git a/pkgs/development/libraries/exiv2/default.nix b/pkgs/development/libraries/exiv2/default.nix
+index 0ef833b8aa23..5cd9ea1a30e9 100644
+--- a/pkgs/development/libraries/exiv2/default.nix
++++ b/pkgs/development/libraries/exiv2/default.nix
+@@ -20,7 +20,7 @@
  
-   src = fetchPypi {
-     inherit version;
-     pname = "yt_dlp";
--    hash = "sha256-Kg+JQj0l1H25SZJdtb0sb2UZYK6T279bPtYc86QHjOU=";
-+    hash = "sha256-4Z8A+eVekLyhyUvK+AmqM+UWNL6fDeLfhKctMgaTT5Q=";
+ stdenv.mkDerivation rec {
+   pname = "exiv2";
+-  version = "0.28.2";
++  version = "0.28.3";
+ 
+   outputs = [ "out" "lib" "dev" "doc" "man" ];
+ 
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+     owner = "exiv2";
+     repo = "exiv2";
+     rev = "v${version}";
+-    hash = "sha256-0TgvIiuHMeohStIwmHOq4yvTj2H07wyx4w3iIdkrLTc=";
++    hash = "sha256-KD3kkIQXPcjCVZZrmbn93xYbJ8ryG0mLFbkO5AVqnTw=";
    };
  
-   build-system = [
+   nativeBuildInputs = [

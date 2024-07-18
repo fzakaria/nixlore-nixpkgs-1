@@ -1,59 +1,45 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] coredns: 1.11.1 -> 1.11.3
-Date: Thu, 18 Jul 2024 11:20:01 +0000
-Message-ID: <328150.patch.2fafa4b5f364@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] coredns: add nixosTests.kubernetes dns tests to passthru.tests
+Date: Thu, 18 Jul 2024 11:20:02 +0000
+Message-ID: <328150.patch.c23dba8fcf32@nixpkgs.nixlore.dev>
 In-Reply-To: <328150@nixpkgs.nixlore.dev>
 References: <328150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/2fafa4b5f3643052a627031fe1042de6c6fa344f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/c23dba8fcf323852be9b733b2a7cf3b9c04b9c57
 X-GitHub-Login: truh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a2bbafe80837f46d6812616cbb06dee2420afc34)
+these tests appear to use coredns
+
+(cherry picked from commit ceeb0dc940d12944721e6d3ffe7cc214be100f41)
 ---
- pkgs/servers/dns/coredns/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/servers/dns/coredns/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/servers/dns/coredns/default.nix b/pkgs/servers/dns/coredns/default.nix
-index 994b584232ae..fc99dd9078e1 100644
+index fc99dd9078e1..e7e4136fe3af 100644
 --- a/pkgs/servers/dns/coredns/default.nix
 +++ b/pkgs/servers/dns/coredns/default.nix
-@@ -4,7 +4,7 @@
+@@ -3,6 +3,7 @@
+ , buildGoModule
  , fetchFromGitHub
  , installShellFiles
++, nixosTests
  , externalPlugins ? []
--, vendorHash ? "sha256-tp22jj6DNnYFQhtAFW2uLo10ty//dyNqIDH2egDgbOw="
-+, vendorHash ? "sha256-mp+0/DQTNsgAZTnLqcQq1HVLAfKr5vUGYSZlIvM7KpE="
+ , vendorHash ? "sha256-mp+0/DQTNsgAZTnLqcQq1HVLAfKr5vUGYSZlIvM7KpE="
  }:
- 
- let
-@@ -14,13 +14,13 @@ let
-     builtins.map ({name, repo, version}: "${repo}@${version}") attrs;
- in buildGoModule rec {
-   pname = "coredns";
--  version = "1.11.1";
-+  version = "1.11.3";
- 
-   src = fetchFromGitHub {
-     owner = "coredns";
-     repo = "coredns";
-     rev = "v${version}";
--    sha256 = "sha256-XZoRN907PXNKV2iMn51H/lt8yPxhPupNfJ49Pymdm9Y=";
-+    sha256 = "sha256-8LZMS1rAqEZ8k1IWSRkQ2O650oqHLP0P31T8oUeE4fw=";
-   };
- 
-   inherit vendorHash;
-@@ -64,6 +64,10 @@ in buildGoModule rec {
-   '' + lib.optionalString stdenv.isDarwin ''
-     # loopback interface is lo0 on macos
-     sed -E -i 's/\blo\b/lo0/' plugin/bind/setup_test.go
-+
-+    # test is apparently outdated but only exhibits this on darwin
-+    substituteInPlace test/corefile_test.go \
-+      --replace "TestCorefile1" "SkipCorefile1"
+@@ -74,6 +75,11 @@ in buildGoModule rec {
+     installManPage man/*
    '';
  
-   postInstall = ''
++  passthru.tests = {
++    kubernetes-single-node = nixosTests.kubernetes.dns-single-node;
++    kubernetes-multi-node = nixosTests.kubernetes.dns-multi-node;
++  };
++
+   meta = with lib; {
+     homepage = "https://coredns.io";
+     description = "A DNS server that runs middleware";

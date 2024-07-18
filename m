@@ -1,27 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.cuda_gdb: fix libexpat.so.1 on aarch64
-Date: Thu, 18 Jul 2024 12:02:12 +0000
-Message-ID: <326247.rc1682719129@nixpkgs.nixlore.dev>
-In-Reply-To: <326247.rc1673421692@nixpkgs.nixlore.dev>
-References: <326247@nixpkgs.nixlore.dev> <326247.rc1673421692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] coqPackages.elm-extraction: init at 0.1.0
+Date: Thu, 18 Jul 2024 12:46:51 +0000
+Message-ID: <326305.rc1682777221@nixpkgs.nixlore.dev>
+In-Reply-To: <326305.patch.2a6802e59615@nixpkgs.nixlore.dev>
+References: <326305@nixpkgs.nixlore.dev> <326305.patch.2a6802e59615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326247#discussion_r1682719129
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326305#discussion_r1682777221
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/cuda/overrides.nix b/pkgs/development/cuda-modules/cuda/overrides.nix
-> @@ -156,13 +156,17 @@ filterAndCreateOverrides {
+> diff --git a/pkgs/development/coq-modules/elm-extraction/default.nix b/pkgs/development/coq-modules/elm-extraction/default.nix
+> @@ -0,0 +1,31 @@
 > [...]
->      prevAttrs: {
->        buildInputs =
->          prevAttrs.buildInputs
->          # x86_64 only needs gmp from 12.0 and on
-> -        ++ lib.lists.optionals (cudaAtLeast "12.0") [ gmp ];
-> +        ++ lib.lists.optionals (cudaAtLeast "12.0") [ gmp ]
-> +        # aarch64,sbsa needs expat
-> +        ++ lib.lists.optionals (stdenv.hostPlatform.isAarch64) [ expat ];
+> +  defaultVersion = with versions; switch [coq.coq-version metacoq.version] [
+> +    { cases = ["8.17" "1.3.1-8.17"]; out = "0.1.0"; }
+> +    { cases = ["8.18" "1.3.1-8.18"]; out = "0.1.0"; }
+> +    { cases = ["8.19" "1.3.1-8.19"]; out = "0.1.0"; }
+> +  ] null;
+> +
+> +  release."0.1.0".sha256 = "EWjubBHsxAl2HuRAfJI3B9qzP2mj89eh0CUc8y7/7Ds=";
+> +  release."0.1.0".rev = "v0.1.0";
 
-Might as well ask for `hostPlatform` from `callPackage` but this looks good as is, thanks
+This line is redundant with the generic rule given by `releaseRev`.

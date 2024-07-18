@@ -1,39 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vim: 9.1.0509 -> 9.1.0595
-Date: Thu, 18 Jul 2024 10:20:40 +0000
-Message-ID: <328138.patch.6ac037b1b54a@nixpkgs.nixlore.dev>
-In-Reply-To: <328138@nixpkgs.nixlore.dev>
-References: <328138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regreet: add options for controlling theming
+Date: Thu, 18 Jul 2024 10:20:52 +0000
+Message-ID: <328130.rc1682595979@nixpkgs.nixlore.dev>
+In-Reply-To: <328130.patch.ab65220a1af2@nixpkgs.nixlore.dev>
+References: <328130@nixpkgs.nixlore.dev> <328130.patch.ab65220a1af2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328138/commits/6ac037b1b54a7a44787f0596798d1aeaf335eae8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328130#discussion_r1682595979
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/programs/regreet.nix b/nixos/modules/programs/regreet.nix
+> @@ -58,9 +58,100 @@ in
+> [...]
+> +      package = lib.mkOption {
+> +        type = lib.types.package;
+> +        default = pkgs.gnome-themes-extra;
+> +        defaultText = lib.literalExpression "pkgs.gnome-themes-extra";
+> +        description = ''
+> +          The package that provides the theme given in the name option.
+> +        '';
+> +      };
 
-diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
-index 50de9c6bfb79..50857ed1592b 100644
---- a/pkgs/applications/editors/vim/common.nix
-+++ b/pkgs/applications/editors/vim/common.nix
-@@ -1,6 +1,6 @@
- { lib, fetchFromGitHub }:
- rec {
--  version = "9.1.0509";
-+  version = "9.1.0595";
- 
-   outputs = [ "out" "xxd" ];
- 
-@@ -8,7 +8,7 @@ rec {
-     owner = "vim";
-     repo = "vim";
-     rev = "v${version}";
--    hash = "sha256-CATjUalRjvVjEfWT5evFAk//Oj4iB1fDBsRU5MhDyn4=";
-+    hash = "sha256-v8xVP1WuvE9XdQl1LDIq3pjaKyqPWM0fsFKcpIwPbNA=";
-   };
- 
-   enableParallelBuilding = true;
+```suggestion
+    theme = {
+      package = lib.mkPackageOption pkgs "gnome-themes-extra" { } // {
+        description = ''
+          The package that provides the theme given in the name option.
+        '';
+      };
+```
+Package options should use `mkPackageOption`.

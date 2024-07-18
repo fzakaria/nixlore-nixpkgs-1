@@ -1,15 +1,28 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcamera: fix cross-bits cross
-Date: Thu, 18 Jul 2024 18:45:46 +0000
-Message-ID: <328245.c2237280933@nixpkgs.nixlore.dev>
-In-Reply-To: <328245@nixpkgs.nixlore.dev>
-References: <328245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.langchain-openai: init at 0.1.17
+Date: Thu, 18 Jul 2024 18:51:09 +0000
+Message-ID: <328207.c2237318749@nixpkgs.nixlore.dev>
+In-Reply-To: <328207@nixpkgs.nixlore.dev>
+References: <328207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328245#issuecomment-2237280933
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328207#issuecomment-2237318749
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-SGTM.
+Apologies for how many loops we're performing.
+
+If you run `nix-build -A python312Packages.langchain-community` you'll see that the checkout fails and falls back on langchain==0.2.9.
+
+I had to look back in the commit history to find the correct fix:
+
+```nix
+    rev = "langchain-community==${version}";
+    hash = "sha256-r0YSJkYPcwjHyw1xST5Zrgg9USjN9GOsvhV97imSFCQ=";
+```
+
+There was a broad change a month ago that started checking out `refs/tags/langchain-community==...` and that was the start of the breakage.
+
+I tested my suggestion and it builds and checks properly. (Now if I only could figure out suggesting changes in a PR...)

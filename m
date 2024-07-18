@@ -1,92 +1,27 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] testers.testEqualContents: use diffoscope instead of diffing find output
-Date: Thu, 18 Jul 2024 22:24:00 +0000
-Message-ID: <328208.rc1683566765@nixpkgs.nixlore.dev>
-In-Reply-To: <328208.rc1683371044@nixpkgs.nixlore.dev>
-References: <328208@nixpkgs.nixlore.dev> <328208.rc1683371044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rPackages: migrate code generation to use JSON
+Date: Thu, 18 Jul 2024 22:27:33 +0000
+Message-ID: <328272.rc1683568977@nixpkgs.nixlore.dev>
+In-Reply-To: <328272.rc1683564319@nixpkgs.nixlore.dev>
+References: <328272@nixpkgs.nixlore.dev> <328272.rc1683564319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328208#discussion_r1683566765
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328272#discussion_r1683568977
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/testers/test/default.nix b/pkgs/build-support/testers/test/default.nix
-> @@ -99,117 +99,116 @@ lib.recurseIntoAttrs {
+> diff --git a/pkgs/development/r-modules/bioc-annotation-packages.nix b/pkgs/development/r-modules/bioc-annotation-packages.nix
+> @@ -1,1032 +1,11 @@
 > [...]
->            set -x
-> -          grep -F -- "Contents must be equal but were not" $log/testBuildFailure.log
-> -          grep -E -- 'Only in .*-expected: b' $log/testBuildFailure.log
-> +          grep -F -- "Contents must be equal, but were not!" "$log/testBuildFailure.log" &&
-> +          grep -E -- '\+\+\+ .*-expected/b/c' "$log/testBuildFailure.log" &&
-> +          grep -E -- '--- .*-actual/b/c' "$log/testBuildFailure.log" &&
-> +          grep -F -- "-ACTUAL" "$log/testBuildFailure.log" &&
-> +          grep -F -- "+EXPECTED" "$log/testBuildFailure.log"
+> +  derive,
+> +}:
+> +let
+> +  derive2 = derive { biocVersion = "3.19"; };
+> +in
+> +lib.mapAttrs (k: v: derive2 (v // { depends = lib.map (name: self.${name}) v.depends; })) (
+> +  lib.importJSON ./bioc-annotation-packages.json
+> +)
 
->Aren't we in `set -e` mode, `errexit`?
-
-And even `inherit_errexit` from stdenv. Bash is being grumpy. This is either a bug or a known quirk, I’m not really sure—`dash` has the same behavior.
-
-- Case 1, works as expected.
-  ```bash
-  set -e -u
-  shopt -s inherit_errexit
-
-  # Case 1.
-  (
-  	set -x
-
-  	false
-
-  	# OK, this is not reachable.
-  	echo unreachable
-  )
-  ```
-  ```
-  + false
-  ```
-
-- Case 2 (old test). Never trust errexit when pipes or subshells are involved.
-  ```bash
-  set -e -u
-  shopt -s inherit_errexit
-
-  # Case 2.
-  (
-  	set -x
-  	# optionally, explicitly set errexit
-  	# (e.g. dash does not support setting inherit_errexit via shopt)
-  	set -e
-
-  	false
-
-  	echo FAIL
-  ) || {
-  	echo oh no
-  }
-  ```
-  ```
-  + set -e
-  + false
-  + echo FAIL
-  FAIL
-  ```
-
-- Case 3 (updated test).
-  ```bash
-  set -e -u
-  shopt -s inherit_errexit
-
-  # Case 3.
-  (
-  	set -x
-  	false && echo OK
-  ) || {
-  	echo fails as expected
-  }
-  ```
-  ```
-  + false
-  fails as expected
-  ```
+One thing is that we don't have access to `lib.` in that outer scope. Though we can just chain `builtins.readFile` and `builtins.fromJSON` to not have to depend on lib.

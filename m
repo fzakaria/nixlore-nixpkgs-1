@@ -1,17 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bcachefs-tools: install fish,bash,zsh shell completions, added version test
-Date: Thu, 18 Jul 2024 16:40:55 +0000
-Message-ID: <327994.c2237055850@nixpkgs.nixlore.dev>
-In-Reply-To: <327994@nixpkgs.nixlore.dev>
-References: <327994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raylib: fix missing sound
+Date: Thu, 18 Jul 2024 16:42:08 +0000
+Message-ID: <327948.r2186390322@nixpkgs.nixlore.dev>
+In-Reply-To: <327948@nixpkgs.nixlore.dev>
+References: <327948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327994#issuecomment-2237055850
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327948#pullrequestreview-2186390322
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @JohnRTitor If you're tweaking stuff anyway, maybe also `${python3}/bin/python3` -> `${python3.interpreter}`?
+Approved.
 
-Sure
+I used `wave_collector` from `raylib-games` as a test for this change, and confirmed that audio works.
+
+Reviewed-by: emmanuelrosa <emmanuelrosa@users.noreply.github.com>

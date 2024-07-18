@@ -1,45 +1,35 @@
-From: "Jonathan Davies" <jpds@protonmail.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_043/100]_prometheus:_2.53.0_=E2=86=92_2.53.1?=
-Date: Thu, 18 Jul 2024 11:20:18 +0000
-Message-ID: <328150.patch.d0ffbb70f153@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] nixVersions.nix_2_19: 2.19.5 -> 2.19.6
+Date: Thu, 18 Jul 2024 11:20:19 +0000
+Message-ID: <328150.patch.32de9875b3d6@nixpkgs.nixlore.dev>
 In-Reply-To: <328150@nixpkgs.nixlore.dev>
 References: <328150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/d0ffbb70f153fa2797edf15f141ac7a35c4d8bfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/32de9875b3d683b64bf10249956dfddfc696cf54
 X-GitHub-Login: truh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d0a0a11d0b3761503a3664ef5f82b71fcb1a7f40)
+Diff: https://github.com/NixOS/nix/compare/2.19.5...2.19.6
+(cherry picked from commit 0916bdf8c3e80b916709a972a13081862723a40a)
 ---
- pkgs/servers/monitoring/prometheus/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/package-management/nix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/prometheus/default.nix b/pkgs/servers/monitoring/prometheus/default.nix
-index 9229eb4546a2..420d2c39000e 100644
---- a/pkgs/servers/monitoring/prometheus/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/default.nix
-@@ -31,10 +31,10 @@
- }:
- 
- let
--  version = "2.53.0";
-+  version = "2.53.1";
-   webUiStatic = fetchurl {
-     url = "https://github.com/prometheus/prometheus/releases/download/v${version}/prometheus-web-ui-${version}.tar.gz";
--    hash = "sha256-oGhVpr47+blG7udu4Pcd+4Ndn0U+R47i69nheauDDoo=";
-+    hash = "sha256-V13YfSEm0PMYvX13W3lahNSdDJ2oLnDr1VderLEEwyM=";
-   };
- in
- buildGoModule rec {
-@@ -47,7 +47,7 @@ buildGoModule rec {
-     owner = "prometheus";
-     repo = "prometheus";
-     rev = "v${version}";
--    hash = "sha256-clI8/P6Gdl8WSK1DsXUj+M9f/h35GX961QtpyvGNxUY=";
-+    hash = "sha256-7A3UJNA045l5oWLcTeEw+X/YNjeeNOvqdh/CudplLSM=";
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index 0715d39dad4d..3e3762943f9d 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -153,8 +153,8 @@ in lib.makeExtensible (self: ({
    };
  
-   vendorHash = "sha256-0TR0jFEY+ls8C9EJEhSl2vX5VVZqZ8jGWDUalOddUPM=";
+   nix_2_19 = common {
+-    version = "2.19.5";
+-    hash = "sha256-n4efeDi8KtLgkAKl5kBQ4svmdxfnRp8KrSZGrlFsr/E=";
++    version = "2.19.6";
++    hash = "sha256-XT5xiwOLgXf+TdyOjbJVOl992wu9mBO25WXHoyli/Tk=";
+     self_attribute_name = "nix_2_19";
+   };
+ 

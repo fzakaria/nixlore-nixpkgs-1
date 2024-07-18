@@ -1,91 +1,51 @@
-From: "mourogurt" <mourogurt@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: renderdoc
-Date: Thu, 18 Jul 2024 17:24:16 +0000
-Message-ID: <328230@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_apacheKafka:_3.7.0_=E2=86=92_3.7.1?=
+Date: Thu, 18 Jul 2024 17:29:46 +0000
+Message-ID: <328231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328230
-X-GitHub-Login: mourogurt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328231
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-`nix-shell -p renderdoc`
+* https://downloads.apache.org/kafka/3.7.1/RELEASE_NOTES.html
 
-### Build log
+Also pending is #317496 - which I've also tested against this version.
 
-```
-error:
-       … while calling the 'derivationStrict' builtin
+## Things done
 
-         at /builtin/derivation.nix:9:12: (source not available)
-
-       … while evaluating derivation 'shell'
-         whose name attribute is located at /nix/store/17yva4wrhsh8i272jpswrkjgg7nj87wn-nixos/nixos/pkgs/stdenv/generic/make-derivation.nix:334:7
-
-       … while evaluating attribute 'buildInputs' of derivation 'shell'
-
-         at /nix/store/17yva4wrhsh8i272jpswrkjgg7nj87wn-nixos/nixos/pkgs/stdenv/generic/make-derivation.nix:381:7:
-
-          380|       depsHostHost                = elemAt (elemAt dependencies 1) 0;
-          381|       buildInputs                 = elemAt (elemAt dependencies 1) 1;
-             |       ^
-          382|       depsTargetTarget            = elemAt (elemAt dependencies 2) 0;
-
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: Package ‘shiboken2-5.15.11’ in /nix/store/17yva4wrhsh8i272jpswrkjgg7nj87wn-nixos/nixos/pkgs/development/python-modules/shiboken2/default.nix:54 is marked as broken, refusing to evaluate.
-
-       a) To temporarily allow broken packages, you can use an environment variable
-          for a single invocation of the nix tools.
-
-            $ export NIXPKGS_ALLOW_BROKEN=1
-
-          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
-                then pass `--impure` in order to allow use of environment variables.
-
-       b) For `nixos-rebuild` you can set
-         { nixpkgs.config.allowBroken = true; }
-       in configuration.nix to override this.
-
-       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-         { allowBroken = true; }
-       to ~/.config/nixpkgs/config.nix.
-```
-
-### Additional context
-
-Maybe related to [#325832](https://github.com/NixOS/nixpkgs/issues/325832)
-
-### Notify maintainers
-
-This package has no maintainers.
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-~> nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.9.9, NixOS, 24.11 (Vicuna), 24.11pre652902.693bc46d169f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - channels(root): `"nixos, nixos-master"`
- - channels(zatm8): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/328230
+GitHub: https://github.com/NixOS/nixpkgs/pull/328231
+base-commit: ceabda68f924d06653949a72d6dd69bb46714c70

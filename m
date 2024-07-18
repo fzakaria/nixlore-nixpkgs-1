@@ -1,15 +1,45 @@
-From: "truh" <truh@users.noreply.github.com>
+From: "Naxdy" <naxdy@naxdy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] Merge pull request #325201 from NixOS/backport-323486-to-release-24.05
-Date: Thu, 18 Jul 2024 11:19:49 +0000
-Message-ID: <328150.patch.f694c70847df@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] qt6packages.qtwayland: pull pending upstream fix for popup parents
+Date: Thu, 18 Jul 2024 11:19:50 +0000
+Message-ID: <328150.patch.4b8ce6a575e4@nixpkgs.nixlore.dev>
 In-Reply-To: <328150@nixpkgs.nixlore.dev>
 References: <328150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/f694c70847dff1a24c29d2ff6b90966fe5619729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/4b8ce6a575e495fb87fd6fc3bbe413e9f24eef51
 X-GitHub-Login: truh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f694c70847dff1a24c29d2ff6b90966fe5619729 is a merge and has no patch of its own.]
+(cherry picked from commit c9dfa5fc25c3104f938b86888778c6aa759dc0bc)
+---
+ pkgs/development/libraries/qt-6/modules/qtwayland.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/libraries/qt-6/modules/qtwayland.nix b/pkgs/development/libraries/qt-6/modules/qtwayland.nix
+index b5f1c71fdd75..82b683d53463 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtwayland.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtwayland.nix
+@@ -4,6 +4,7 @@
+ , wayland
+ , pkg-config
+ , libdrm
++, fetchpatch
+ }:
+ 
+ qtModule {
+@@ -11,4 +12,13 @@ qtModule {
+   propagatedBuildInputs = [ qtbase qtdeclarative ];
+   buildInputs = [ wayland libdrm ];
+   nativeBuildInputs = [ pkg-config ];
++
++  patches = [
++    # Included in qtwayland 6.7.3
++    # Fixes https://bugs.kde.org/show_bug.cgi?id=489259
++    (fetchpatch {
++      url = "https://invent.kde.org/qt/qt/qtwayland/-/commit/92bcb8f6b7a852c7a5d662fc34de561692a7a454.diff";
++      sha256 = "sha256-XgGO8VnmQHLhUxTGf9CniwkCr5FsFiuUbnVP0NLNekI=";
++    })
++  ];
+ }

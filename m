@@ -1,15 +1,128 @@
-From: "truh" <truh@users.noreply.github.com>
+From: "D3vil0p3r" <vozaanthony@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] Merge pull request #325672 from mweinelt/24.05/firefox-128.0
-Date: Thu, 18 Jul 2024 11:19:47 +0000
-Message-ID: <328150.patch.abd29679271a@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] gruvbox-gtk-theme: 0-unstable-2023-05-28 -> 0-unstable-2024-06-27
+Date: Thu, 18 Jul 2024 11:19:48 +0000
+Message-ID: <328150.patch.53427bd097af@nixpkgs.nixlore.dev>
 In-Reply-To: <328150@nixpkgs.nixlore.dev>
 References: <328150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/abd29679271a9fbcffe1dd640fc6c2a77957f5ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/53427bd097af8e6eca557d390cd40b2017b9b382
 X-GitHub-Login: truh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit abd29679271a9fbcffe1dd640fc6c2a77957f5ed is a merge and has no patch of its own.]
+(cherry picked from commit ea19ca0205651a8eb54597bd511146df95ecd90a)
+---
+ pkgs/by-name/gr/gruvbox-gtk-theme/package.nix | 98 ++++++++++++-------
+ 1 file changed, 62 insertions(+), 36 deletions(-)
+
+diff --git a/pkgs/by-name/gr/gruvbox-gtk-theme/package.nix b/pkgs/by-name/gr/gruvbox-gtk-theme/package.nix
+index 042f23bebba3..17992ff8db33 100644
+--- a/pkgs/by-name/gr/gruvbox-gtk-theme/package.nix
++++ b/pkgs/by-name/gr/gruvbox-gtk-theme/package.nix
+@@ -1,42 +1,68 @@
+-{ lib
+-, stdenvNoCC
+-, fetchFromGitHub
+-, gnome-themes-extra
+-, gtk-engine-murrine
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  gnome,
++  sassc,
++  gnome-themes-extra,
++  gtk-engine-murrine,
++  colorVariants ? [ ], # default: install all icons
+ }:
+-stdenvNoCC.mkDerivation {
++
++let
+   pname = "gruvbox-gtk-theme";
+-  version = "unstable-2023-05-28";
++  colorVariantList = [
++    "dark"
++    "light"
++  ];
+ 
+-  src = fetchFromGitHub {
+-    owner = "Fausto-Korpsvart";
+-    repo = "Gruvbox-GTK-Theme";
+-    rev = "c0b7fb501938241a3b6b5734f8cb1f0982edc6b4";
+-    hash = "sha256-Y+6HuWaVkNqlYc+w5wLkS2LpKcDtpeOpdHnqBmShm5Q=";
+-  };
++in
++lib.checkListOfEnum "${pname}: colorVariants" colorVariantList colorVariants
+ 
+-  propagatedUserEnvPkgs = [
+-    gtk-engine-murrine
+-  ];
++  stdenvNoCC.mkDerivation
++  {
++    inherit pname;
++    version = "0-unstable-2024-06-27";
++    src = fetchFromGitHub {
++      owner = "Fausto-Korpsvart";
++      repo = "Gruvbox-GTK-Theme";
++      rev = "f568ccd7bf7570d8a27feb62e318b07b88e24b94";
++      hash = "sha256-4vGwPggHdNjtQ03UFgN4OH5+ZEkdIlivCdYuZ0Dsd5Q=";
++    };
+ 
+-  buildInputs = [
+-    gnome-themes-extra
+-  ];
++    propagatedUserEnvPkgs = [ gtk-engine-murrine ];
++
++    nativeBuildInputs = [
++      gnome.gnome-shell
++      sassc
++    ];
++    buildInputs = [ gnome-themes-extra ];
++
++    dontBuild = true;
++
++    postPatch = ''
++      patchShebangs themes/install.sh
++    '';
++
++    installPhase = ''
++      runHook preInstall
++      mkdir -p $out/share/themes
++      cd themes
++      ./install.sh -n Gruvbox -c ${
++        lib.concatStringsSep " " (if colorVariants != [ ] then colorVariants else colorVariantList)
++      } --tweaks macos -d "$out/share/themes"
++      runHook postInstall
++    '';
+ 
+-  dontBuild = true;
+-
+-  installPhase = ''
+-    runHook preInstall
+-    mkdir -p $out/share/themes
+-    cp -a themes/* $out/share/themes
+-    runHook postInstall
+-  '';
+-
+-  meta = with lib; {
+-    description = "A Gtk theme based on the Gruvbox colour pallete";
+-    homepage = "https://www.pling.com/p/1681313/";
+-    license = licenses.gpl3Only;
+-    platforms = platforms.unix;
+-    maintainers = [ maintainers.math-42 ];
+-  };
+-}
++    meta = {
++      description = "GTK theme based on the Gruvbox colour palette";
++      homepage = "https://github.com/Fausto-Korpsvart/Gruvbox-GTK-Theme";
++      license = lib.licenses.gpl3Plus;
++      platforms = lib.platforms.unix;
++      maintainers = with lib.maintainers; [
++        luftmensch-luftmensch
++        math-42
++        d3vil0p3r
++      ];
++    };
++  }

@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] scram_2, scram_3: init
-Date: Thu, 18 Jul 2024 20:56:02 +0000
-Message-ID: <267306.rc1683494200@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jul 2024 20:56:22 +0000
+Message-ID: <267306.rc1683494497@nixpkgs.nixlore.dev>
 In-Reply-To: <267306.patch.5ce3308e6c25@nixpkgs.nixlore.dev>
 References: <267306@nixpkgs.nixlore.dev> <267306.patch.5ce3308e6c25@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267306#discussion_r1683494200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267306#discussion_r1683494497
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,130 @@
 > [...]
 > +
-> +  postPatch = ''
-> +    # Ignore the specified version for the test_require packages
-> +    sed -E -i "s/^([ ]*')(pytest|mock|flake8)==[a-z0-9\\.\\-]+(',)\$/\\1\\2\\3/" setup.py
+> +  # Seems like the upstream hasn't made the checks pass
+> +  doCheck = false;
 > +
-> +    # Use usual string literals instead of byte strings
-> +    substituteInPlace setup.py \
-> +      --replace "filename.endswith(b'.py')" "filename.endswith('.py')"
+> +  nativeCheckInputs = (
+> +    with python.pkgs;
+> +    [
+> +      flake8
 
-Please use --replace-fail
+We don't want to run linters

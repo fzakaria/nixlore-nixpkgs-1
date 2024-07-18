@@ -1,34 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Clean pylsp packages
-Date: Thu, 18 Jul 2024 14:29:11 +0000
-Message-ID: <328188.c2236703576@nixpkgs.nixlore.dev>
-In-Reply-To: <328188@nixpkgs.nixlore.dev>
-References: <328188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brainflow: Remove with lib
+Date: Thu, 18 Jul 2024 14:29:14 +0000
+Message-ID: <328128.merged.1721312954@nixpkgs.nixlore.dev>
+In-Reply-To: <328128@nixpkgs.nixlore.dev>
+References: <328128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328188#issuecomment-2236703576
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328128
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 328188` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  16 packages built:
-
-- python311Packages.pyls-isort
-- python311Packages.pyls-isort.dist
-- python311Packages.pyls-memestra
-- python311Packages.pyls-memestra.dist
-- python311Packages.pylsp-rope
-- python311Packages.pylsp-rope.dist
-- python311Packages.python-lsp-ruff
-- python311Packages.python-lsp-ruff.dist
-- python312Packages.pyls-isort
-- python312Packages.pyls-isort.dist
-- python312Packages.pyls-memestra
-- python312Packages.pyls-memestra.dist
-- python312Packages.pylsp-rope
-- python312Packages.pylsp-rope.dist
-- python312Packages.python-lsp-ruff
-- python312Packages.python-lsp-ruff.dist
+Merged into master as 22ac105836f9438a75ab8e3f96d021b9a57515ae.

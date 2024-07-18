@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Clean pylsp packages
-Date: Thu, 18 Jul 2024 14:33:18 +0000
-Message-ID: <328188.c2236734214@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jul 2024 14:33:22 +0000
+Message-ID: <328188.c2236734454@nixpkgs.nixlore.dev>
 In-Reply-To: <328188@nixpkgs.nixlore.dev>
 References: <328188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328188#issuecomment-2236734214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328188#issuecomment-2236734454
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 328188` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 328188` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   16 packages built:
 

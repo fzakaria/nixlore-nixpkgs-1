@@ -1,49 +1,75 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "t4ccer" <t4ccer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ingen: unstable-2019-12-09 -> 0-unstable-2024-07-13, fix build
-Date: Thu, 18 Jul 2024 07:41:40 +0000
-Message-ID: <328112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] raul: unstable-2019-12-09 -> 2.0.0-unstable-2024-07-04
+Date: Thu, 18 Jul 2024 07:41:41 +0000
+Message-ID: <328112.patch.07e723bdfd79@nixpkgs.nixlore.dev>
+In-Reply-To: <328112@nixpkgs.nixlore.dev>
+References: <328112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328112/commits/07e723bdfd79fd54cf957f2d3f0a60d263c621e5
 X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Unbreaks the build of `ingen` and its dependencies, bump to latest `master` to remove dependency on `waf` build system (doesn't work well with new python, new versions use meson)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/audio/raul/default.nix          | 40 ++++++++++++-------
+ 1 file changed, 25 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328112
-base-commit: 8e4972d63fc6395914c171abf1a21eb21ed5be75
+diff --git a/pkgs/development/libraries/audio/raul/default.nix b/pkgs/development/libraries/audio/raul/default.nix
+index cd8c3d3a70f3..0a246c708b57 100644
+--- a/pkgs/development/libraries/audio/raul/default.nix
++++ b/pkgs/development/libraries/audio/raul/default.nix
+@@ -1,27 +1,37 @@
+-{ lib, stdenv, fetchgit, boost, gtk2, pkg-config, python3, wafHook }:
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  meson,
++  ninja,
++}:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "raul";
+-  version = "unstable-2019-12-09";
+-  name = "${pname}-${version}";
++  version = "2.0.0-unstable-2024-07-04";
+ 
+-  src = fetchgit {
+-    url = "https://gitlab.com/drobilla/raul.git";
+-    fetchSubmodules = true;
+-    rev = "e87bb398f025912fb989a09f1450b838b251aea1";
+-    sha256 = "1z37jb6ghc13b8nv8a8hcg669gl8vh4ni9djvfgga9vcz8rmcg8l";
++  src = fetchFromGitLab {
++    owner = "drobilla";
++    repo = "raul";
++    rev = "9097952a918f8330a5db9039ad390fc2457f841d";
++    hash = "sha256-k+EU3ROVJyjJPAtNxPmRXp9DALpUHzohCLL6Xe3NUxk=";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config wafHook python3 ];
+-  buildInputs = [ boost gtk2 ];
++  nativeBuildInputs = [
++    meson
++    ninja
++  ];
+ 
+   strictDeps = true;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "C++ utility library primarily aimed at audio/musical applications";
+     homepage = "http://drobilla.net/software/raul";
+-    license = licenses.gpl3;
+-    maintainers = [ maintainers.goibhniu ];
+-    platforms = platforms.unix;
++    license = lib.licenses.gpl3;
++    maintainers = with lib.maintainers; [
++      goibhniu
++      t4ccer
++    ];
++    platforms = lib.platforms.unix;
+   };
+ }

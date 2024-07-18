@@ -1,19 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "jackyliu16" <jackyliu16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waybar: 0.10.3 -> 0.10.4
-Date: Thu, 18 Jul 2024 13:05:11 +0000
-Message-ID: <328028.c2236445527@nixpkgs.nixlore.dev>
-In-Reply-To: <328028@nixpkgs.nixlore.dev>
-References: <328028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] popping-dikr: init at 1.1.2
+Date: Thu, 18 Jul 2024 13:16:03 +0000
+Message-ID: <327904.c2236479863@nixpkgs.nixlore.dev>
+In-Reply-To: <327904@nixpkgs.nixlore.dev>
+References: <327904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328028#issuecomment-2236445527
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327904#issuecomment-2236479863
+X-GitHub-Login: jackyliu16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 328028` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 327904` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- waybar
+- popping-dikr

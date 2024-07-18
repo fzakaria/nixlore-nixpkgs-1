@@ -1,20 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-gtk-theme: init at 0-unstable-2024-07-22
-Date: Thu, 18 Jul 2024 08:52:16 +0000
-Message-ID: <327431.c2235976606@nixpkgs.nixlore.dev>
-In-Reply-To: <327431@nixpkgs.nixlore.dev>
-References: <327431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scrcpy: 2.4 -> 2.5
+Date: Thu, 18 Jul 2024 09:06:14 +0000
+Message-ID: <327484.c2236005452@nixpkgs.nixlore.dev>
+In-Reply-To: <327484@nixpkgs.nixlore.dev>
+References: <327484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327431#issuecomment-2235976606
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327484#issuecomment-2236005452
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-doesn't build
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```
-/nix/store/z004gzhs1p6z755lrq4qzvzrp9b0r8xb-stdenv-linux/setup: line 1652: /nix/store/7yl49vbb62620lkl7zwicyzvls1jnmsz-matrix-gtk-theme-0-unstable-2024-07-15/share/icons/: No such file or directory
-
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4274

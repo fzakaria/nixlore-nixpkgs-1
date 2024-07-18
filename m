@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fnott: 1.5.0 -> 1.6.0
-Date: Wed, 17 Jul 2024 23:56:12 +0000
-Message-ID: <318401.merged.1721260572@nixpkgs.nixlore.dev>
-In-Reply-To: <318401@nixpkgs.nixlore.dev>
-References: <318401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/zabbixWeb: Add nginx as webserver, add zabbix 6.4
+Date: Thu, 18 Jul 2024 01:22:13 +0000
+Message-ID: <318285.merged.1721265733@nixpkgs.nixlore.dev>
+In-Reply-To: <318285@nixpkgs.nixlore.dev>
+References: <318285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318401
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318285
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90cd4f994122989c84abf1b0fca1aef9217cc40c.
+Merged into master as 2e930eafb96fa1ed223c9665d96a44ff7529f386.

@@ -1,36 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cmake: 3.29.6 -> 3.30.4
-Date: Thu, 18 Jul 2024 20:10:57 +0000
-Message-ID: <328256.patch.adc685078e82@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cmake-minimal: fix patch on darwin
+Date: Thu, 18 Jul 2024 20:10:58 +0000
+Message-ID: <328256.patch.b3238d53569e@nixpkgs.nixlore.dev>
 In-Reply-To: <328256@nixpkgs.nixlore.dev>
 References: <328256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328256/commits/adc685078e82d9eff2d5e0cdb994313f6ae37654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328256/commits/b3238d53569ec9ca2217f488b6782d79e9d85e4a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cm/cmake/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../005-remove-systemconfiguration-dep.diff   | 22 ++++++++++---------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/cm/cmake/package.nix b/pkgs/by-name/cm/cmake/package.nix
-index 82563e56c2b0..985b07cfb8a6 100644
---- a/pkgs/by-name/cm/cmake/package.nix
-+++ b/pkgs/by-name/cm/cmake/package.nix
-@@ -48,11 +48,11 @@ stdenv.mkDerivation (finalAttrs: {
-     + lib.optionalString isMinimalBuild "-minimal"
-     + lib.optionalString cursesUI "-cursesUI"
-     + lib.optionalString qt5UI "-qt5UI";
--  version = "3.29.6";
-+  version = "3.30.4";
- 
-   src = fetchurl {
-     url = "https://cmake.org/files/v${lib.versions.majorMinor finalAttrs.version}/cmake-${finalAttrs.version}.tar.gz";
--    hash = "sha256-E5ExMAO4PUjiqxFai1JaVX942MFURhi0jR2QGEoQ8K8=";
-+    hash = "sha256-x1nJcnTx56qq/LHw0mH53pvzpdbst+LfYWMkpG/nBLI=";
-   };
- 
-   patches = [
+diff --git a/pkgs/by-name/cm/cmake/005-remove-systemconfiguration-dep.diff b/pkgs/by-name/cm/cmake/005-remove-systemconfiguration-dep.diff
+index 16bcbbd02fda..742b80c4f9d1 100644
+--- a/pkgs/by-name/cm/cmake/005-remove-systemconfiguration-dep.diff
++++ b/pkgs/by-name/cm/cmake/005-remove-systemconfiguration-dep.diff
+@@ -1,7 +1,8 @@
+-diff -Naur cmake-3.28.2/Utilities/cmcurl/CMakeLists.txt cmake-3.28.2-new/Utilities/cmcurl/CMakeLists.txt
+---- cmake-3.28.2/Utilities/cmcurl/CMakeLists.txt	2024-01-29 23:01:32.000000000 +0300
+-+++ cmake-3.28.2-new/Utilities/cmcurl/CMakeLists.txt	2024-02-16 13:09:40.805479195 +0300
+-@@ -470,13 +470,6 @@
++diff --git a/Utilities/cmcurl/CMakeLists.txt b/Utilities/cmcurl/CMakeLists.txt
++index b766aee425..ad50e64ce6 100644
++--- a/Utilities/cmcurl/CMakeLists.txt
+++++ b/Utilities/cmcurl/CMakeLists.txt
++@@ -466,13 +466,6 @@ if(ENABLE_IPV6 AND NOT WIN32)
+  
+    if(CMAKE_SYSTEM_NAME STREQUAL "Darwin" AND NOT ENABLE_ARES)
+      set(use_core_foundation_and_core_services ON)
+@@ -14,18 +15,19 @@ diff -Naur cmake-3.28.2/Utilities/cmcurl/CMakeLists.txt cmake-3.28.2-new/Utiliti
+ -    list(APPEND CURL_LIBS "-framework SystemConfiguration")
+    endif()
+  endif()
+- 
+-diff -Naur cmake-3.28.2/Utilities/cmcurl/lib/curl_setup.h cmake-3.28.2-new/Utilities/cmcurl/lib/curl_setup.h
+---- cmake-3.28.2/Utilities/cmcurl/lib/curl_setup.h	2024-01-29 23:01:32.000000000 +0300
+-+++ cmake-3.28.2-new/Utilities/cmcurl/lib/curl_setup.h	2024-02-16 13:10:38.822445566 +0300
+-@@ -255,12 +255,6 @@
++ if(ENABLE_IPV6)
++diff --git a/Utilities/cmcurl/lib/curl_setup.h b/Utilities/cmcurl/lib/curl_setup.h
++index f7ba7e92a5..e4663cbf36 100644
++--- a/Utilities/cmcurl/lib/curl_setup.h
+++++ b/Utilities/cmcurl/lib/curl_setup.h
++@@ -316,12 +316,6 @@
+   * performing this task will result in a synthesized IPv6 address.
+   */
+  #if defined(__APPLE__) && !defined(USE_ARES)
+ -#include <TargetConditionals.h>
+ -#define USE_RESOLVE_ON_IPS 1
+ -#  if TARGET_OS_MAC && !(defined(TARGET_OS_IPHONE) && TARGET_OS_IPHONE) && \
+--     defined(ENABLE_IPV6)
++-     defined(USE_IPV6)
+ -#    define CURL_MACOS_CALL_COPYPROXIES 1
+ -#  endif
+  #endif

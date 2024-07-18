@@ -1,19 +1,27 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.git: pre20240709_142e566a -> pre20240717_464e5925
-Date: Thu, 18 Jul 2024 10:41:43 +0000
-Message-ID: <327940.r2185441394@nixpkgs.nixlore.dev>
-In-Reply-To: <327940@nixpkgs.nixlore.dev>
-References: <327940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] popping-dikr: init at 1.1.2
+Date: Thu, 18 Jul 2024 10:42:01 +0000
+Message-ID: <327904.rc1682623341@nixpkgs.nixlore.dev>
+In-Reply-To: <327904.rc1682353450@nixpkgs.nixlore.dev>
+References: <327904@nixpkgs.nixlore.dev> <327904.rc1682353450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327940#pullrequestreview-2185441394
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327904#discussion_r1682623341
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/po/popping-dikr/package.nix b/pkgs/by-name/po/popping-dikr/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    SDL2_ttf
+> +    zig.hook
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Dikr app that shows itself every now and then";
+> +    homepage = "https://github.com/muslimDevCommunity/PoppingDikr";
+> +    # license = licenses.mit;
 
-Tested the :doc stuff, looks really good :)
-
-Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
+it's open source just the license was not decided yet

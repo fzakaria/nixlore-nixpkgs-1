@@ -1,21 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.langchain-openai: init at 0.1.17
-Date: Thu, 18 Jul 2024 21:39:23 +0000
-Message-ID: <328207.r2186959679@nixpkgs.nixlore.dev>
-In-Reply-To: <328207@nixpkgs.nixlore.dev>
-References: <328207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] slskd: 0.19.5 -> 0.21.1
+Date: Thu, 18 Jul 2024 21:40:02 +0000
+Message-ID: <328260.r2186960416@nixpkgs.nixlore.dev>
+In-Reply-To: <328260@nixpkgs.nixlore.dev>
+References: <328260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328207#pullrequestreview-2186959679
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328260#pullrequestreview-2186960416
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM. All builds and checks pass. 
-
-A heroic effort!
-
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

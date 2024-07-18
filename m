@@ -1,80 +1,49 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] arrow-cpp: 16.0.0 -> 17.0.0
-Date: Thu, 18 Jul 2024 15:13:49 +0000
-Message-ID: <328203.patch.3666c4592b9f@nixpkgs.nixlore.dev>
-In-Reply-To: <328203@nixpkgs.nixlore.dev>
-References: <328203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boost: fix build for s390
+Date: Thu, 18 Jul 2024 15:17:07 +0000
+Message-ID: <328204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328203/commits/3666c4592b9ffd42490996111cbbf3909e9e8f72
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328204
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/arrow-cpp/package.nix         | 20 ++++++++++---------
- .../python-modules/pyarrow/default.nix        |  2 +-
- 2 files changed, 12 insertions(+), 10 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/ar/arrow-cpp/package.nix b/pkgs/by-name/ar/arrow-cpp/package.nix
-index 4cec34a0f7f5..1cc21b5b56dc 100644
---- a/pkgs/by-name/ar/arrow-cpp/package.nix
-+++ b/pkgs/by-name/ar/arrow-cpp/package.nix
-@@ -65,8 +65,8 @@ let
-     name = "arrow-testing";
-     owner = "apache";
-     repo = "arrow-testing";
--    rev = "25d16511e8d42c2744a1d94d90169e3a36e92631";
--    hash = "sha256-fXeWM/8jBfJY7KL6PVfRbzB8i4sp6PHsnMSHCX5kzfI=";
-+    rev = "735ae7128d571398dd798d7ff004adebeb342883";
-+    hash = "sha256-67KwnSt+EeEDvk+9kxR51tErL2wJqEPRITKb/dN+HMQ=";
-   };
- 
-   parquet-testing = fetchFromGitHub {
-@@ -80,14 +80,16 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "arrow-cpp";
--  version = "16.0.0";
-+  version = "17.0.0";
- 
--  src = fetchurl {
--    url = "mirror://apache/arrow/arrow-${finalAttrs.version}/apache-arrow-${finalAttrs.version}.tar.gz";
--    hash = "sha256-n0BRrpRzyXmR2a+AHi+UrjRVBncZyn+QuBN/nppwC40=";
-+  src = fetchFromGitHub {
-+    owner = "apache";
-+    repo = "arrow";
-+    rev = "apache-arrow-17.0.0";
-+    hash = "sha256-ZQqi1RFb4Ey0A0UVCThuIxM7DoFfkLwaeRAc2z8u9so=";
-   };
- 
--  sourceRoot = "apache-arrow-${finalAttrs.version}/cpp";
-+  sourceRoot = "source/cpp";
- 
-   # versions are all taken from
-   # https://github.com/apache/arrow/blob/apache-arrow-${version}/cpp/thirdparty/versions.txt
-@@ -110,8 +112,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ARROW_XSIMD_URL = fetchFromGitHub {
-     owner = "xtensor-stack";
-     repo = "xsimd";
--    rev = "9.0.1";
--    hash = "sha256-onALN6agtrHWigtFlCeefD9CiRZI4Y690XTzy2UDnrk=";
-+    rev = "13.0.0";
-+    hash = "sha256-qElJYW5QDj3s59L3NgZj5zkhnUMzIP2mBa1sPks3/CE=";
-   };
- 
-   ARROW_SUBSTRAIT_URL = fetchFromGitHub {
-diff --git a/pkgs/development/python-modules/pyarrow/default.nix b/pkgs/development/python-modules/pyarrow/default.nix
-index d275e44f649d..5c90ed002745 100644
---- a/pkgs/development/python-modules/pyarrow/default.nix
-+++ b/pkgs/development/python-modules/pyarrow/default.nix
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
- 
-   disabled = pythonOlder "3.7";
- 
--  sourceRoot = "apache-arrow-${version}/python";
-+  sourceRoot = "source/python";
- 
-   nativeBuildInputs = [
-     cmake
+Boost seems to call both S390 and S390x "s390x".  At least that's [how Conan does it](https://github.com/conan-io/conan-center-index/pull/8282).
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/328204
+base-commit: 39ac682f102d4c4bb6440ce2f6c9ffb88d930d8e

@@ -1,21 +1,20 @@
-From: "solardiz" <solardiz@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: john: Missing AVX2 support
-Date: Thu, 18 Jul 2024 20:28:53 +0000
-Message-ID: <328226.c2237505992@nixpkgs.nixlore.dev>
-In-Reply-To: <328226@nixpkgs.nixlore.dev>
-References: <328226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] slskd: 0.19.5 -> 0.21.1
+Date: Thu, 18 Jul 2024 20:33:20 +0000
+Message-ID: <328260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328226#issuecomment-2237505992
-X-GitHub-Login: solardiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328260
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> this will require building John 14 times (7 x 2). There isn't really a short-cut around that, is there?
+Bot-based backport to `release-24.05`, triggered by a label in #323871.
 
-No shortcut other than deciding not to build some of these. For example, you could omit `avx512f`, which is basically only needed for Xeon Phi 2nd gen - I guess anyone who still has those (or newly acquired as they're dirt cheap now) would do their own build. On typical CPUs, it's sufficient to have `avx512bw` with fallback to `avx2`. OTOH, you could maybe add `sse4.1` and `ssse3`.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-> Each build takes like 10 minutes on my threadripper even if I re-enable parallel building (which looks like it works fine now?).
-
-That's weird. It takes under 1 minute on a quad-core laptop for me. Of course, parallel building. I'm not aware of it ever having been broken - we've been using it all the time.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/328260
+base-commit: 232edbd4b6d9fba4017359dc5f23765e94370c7c

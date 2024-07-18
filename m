@@ -1,27 +1,29 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] musl: 1.2.3 -> 1.2.5
-Date: Thu, 18 Jul 2024 12:58:30 +0000
-Message-ID: <328072.rc1682793261@nixpkgs.nixlore.dev>
-In-Reply-To: <328072.rc1682423278@nixpkgs.nixlore.dev>
-References: <328072@nixpkgs.nixlore.dev> <328072.rc1682423278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jinja-lsp: init at 0.1.81
+Date: Thu, 18 Jul 2024 13:01:16 +0000
+Message-ID: <328144.rc1682797374@nixpkgs.nixlore.dev>
+In-Reply-To: <328144.patch.b07d6ee28f64@nixpkgs.nixlore.dev>
+References: <328144@nixpkgs.nixlore.dev> <328144.patch.b07d6ee28f64@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328072#discussion_r1682793261
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328144#discussion_r1682797374
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/musl/package.nix b/pkgs/by-name/mu/musl/package.nix
-> @@ -0,0 +1,177 @@
+> diff --git a/pkgs/by-name/ji/jinja-lsp/package.nix b/pkgs/by-name/ji/jinja-lsp/package.nix
+> @@ -0,0 +1,27 @@
 > [...]
-> +  linuxHeaders,
-> +  stdenv,
-> +  # Boolean flags
-> +  hasLinuxHeaders ? true,
-> +  useBSDCompatHeaders ? true,
-> +}:
-> +let
-> +  _sources = callPackage ./sources.nix { };
+> +rustPlatform.buildRustPackage {
+> +  pname = "jinja-lsp";
+> +  version = "0.1.81";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "uros-5";
+> +    repo = "jinja-lsp";
+> +    rev = "ce972c4bf3fad4da5a91b50610dd40823119ddd0";
 
-`sourceInputs`?
+```suggestion
+    rev = "v${version}";
+```

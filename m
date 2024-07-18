@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud{28,29}Packages: update; revamp generation script
-Date: Thu, 18 Jul 2024 12:19:56 +0000
-Message-ID: <326947.merged.1721305196@nixpkgs.nixlore.dev>
-In-Reply-To: <326947@nixpkgs.nixlore.dev>
-References: <326947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nightfox-gtk-theme: 0-unstable-2024-06-27 -> 0-unstable-2024-07-22
+Date: Thu, 18 Jul 2024 12:54:16 +0000
+Message-ID: <326681.c2236424384@nixpkgs.nixlore.dev>
+In-Reply-To: <326681@nixpkgs.nixlore.dev>
+References: <326681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326947
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326681#issuecomment-2236424384
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f033e5f12339083e9b0e0b0fd9e5e7ab4139d4cf.
+> doesn't build
+> 
+> https://github.com/NixOS/nixpkgs/pull/326681/checks?check_run_id=27406435644
+
+Fixed

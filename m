@@ -1,30 +1,101 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] todoman: depends on pytz
-Date: Thu, 18 Jul 2024 17:04:39 +0000
-Message-ID: <328227.patch.504d32e69985@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] todoman: modernize
+Date: Thu, 18 Jul 2024 17:04:40 +0000
+Message-ID: <328227.patch.0a3284c46c46@nixpkgs.nixlore.dev>
 In-Reply-To: <328227@nixpkgs.nixlore.dev>
 References: <328227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328227/commits/504d32e69985ee156c39276cd5730fbd77f4ebbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328227/commits/0a3284c46c46f0d6044cb2f8aaacea1a6f725200
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/todoman/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/office/todoman/default.nix | 38 ++++++++++----------
+ 1 file changed, 20 insertions(+), 18 deletions(-)
 
 diff --git a/pkgs/applications/office/todoman/default.nix b/pkgs/applications/office/todoman/default.nix
-index eae9e424857f..f5f18b7b66b0 100644
+index f5f18b7b66b0..75adb0425cc9 100644
 --- a/pkgs/applications/office/todoman/default.nix
 +++ b/pkgs/applications/office/todoman/default.nix
-@@ -34,6 +34,7 @@ python3.pkgs.buildPythonApplication rec {
-     parsedatetime
-     python-dateutil
-     pyxdg
-+    pytz
-     tabulate
-     urwid
+@@ -1,30 +1,32 @@
+-{ lib
+-, fetchFromGitHub
+-, glibcLocales
+-, installShellFiles
+-, jq
+-, python3
++{
++  fetchFromGitHub,
++  installShellFiles,
++  jq,
++  lib,
++  python3,
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "todoman";
+   version = "4.4.0";
+-  format = "pyproject";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pimutils";
+-    repo = pname;
++    repo = "todoman";
+     rev = "refs/tags/v${version}";
+     hash = "sha256-5tQaNT6QVN9mxa9t6OvMux4ZGy4flUqszTAwet2QL0w=";
+   };
+ 
+   nativeBuildInputs = [
+     installShellFiles
+-  ] ++ (with python3.pkgs; [
++  ];
++
++  build-system = with python3.pkgs; [
+     setuptools-scm
+-  ]);
++  ];
+ 
+-  propagatedBuildInputs = with python3.pkgs; [
++  dependencies = with python3.pkgs; [
+     atomicwrites
+     click
+     click-log
+@@ -40,17 +42,12 @@ python3.pkgs.buildPythonApplication rec {
    ];
+ 
+   nativeCheckInputs = with python3.pkgs; [
+-    flake8
+-    flake8-import-order
+     freezegun
+     hypothesis
+     pytestCheckHook
+-    glibcLocales
+     pytest-cov-stub
+   ];
+ 
+-  LC_ALL = "en_US.UTF-8";
+-
+   postInstall = ''
+     installShellCompletion --bash contrib/completion/bash/_todo
+     substituteInPlace contrib/completion/zsh/_todo --replace "jq " "${lib.getExe jq} "
+@@ -88,9 +85,14 @@ python3.pkgs.buildPythonApplication rec {
+       now.
+       Unsupported fields may not be shown but are never deleted or altered.
+     '';
+-    changelog = "https://todoman.readthedocs.io/en/stable/changelog.html#v${builtins.replaceStrings ["."] ["-"] version}";
++    changelog = "https://todoman.readthedocs.io/en/stable/changelog.html#v${
++      builtins.replaceStrings [ "." ] [ "-" ] version
++    }";
+     license = lib.licenses.isc;
+-    maintainers = with lib.maintainers; [ leenaars antonmosich ];
++    maintainers = with lib.maintainers; [
++      leenaars
++      antonmosich
++    ];
+     mainProgram = "todo";
+   };
+ }

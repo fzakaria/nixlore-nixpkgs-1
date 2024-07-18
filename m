@@ -1,84 +1,80 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python311Packages.python-lsp-black: clean package
-Date: Thu, 18 Jul 2024 14:22:48 +0000
-Message-ID: <328188.patch.4a4c5ac18c5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python311Packages.pylsp-rope: clean package
+Date: Thu, 18 Jul 2024 14:22:49 +0000
+Message-ID: <328188.patch.cd01f0fd9859@nixpkgs.nixlore.dev>
 In-Reply-To: <328188@nixpkgs.nixlore.dev>
 References: <328188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328188/commits/4a4c5ac18c5cd8bd329798638ff576b17787ba7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328188/commits/cd01f0fd9859be2b98624bdcfaca302d4e653a73
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-lsp-black/default.nix              | 29 ++++++++++++-------
- 1 file changed, 18 insertions(+), 11 deletions(-)
+ .../python-modules/pylsp-rope/default.nix     | 32 +++++++++++--------
+ 1 file changed, 19 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-lsp-black/default.nix b/pkgs/development/python-modules/python-lsp-black/default.nix
-index efa83fe40d54..821d6e2e39c3 100644
---- a/pkgs/development/python-modules/python-lsp-black/default.nix
-+++ b/pkgs/development/python-modules/python-lsp-black/default.nix
-@@ -1,20 +1,27 @@
+diff --git a/pkgs/development/python-modules/pylsp-rope/default.nix b/pkgs/development/python-modules/pylsp-rope/default.nix
+index 9556670a85c1..b6baeb4934f3 100644
+--- a/pkgs/development/python-modules/pylsp-rope/default.nix
++++ b/pkgs/development/python-modules/pylsp-rope/default.nix
+@@ -1,23 +1,28 @@
  {
    lib,
--  pythonOlder,
    buildPythonPackage,
+-  fetchPypi,
 +  pythonOlder,
-   fetchFromGitHub,
++  fetchFromGitHub,
++
+   rope,
 -  pytestCheckHook,
-   black,
--  python-lsp-server,
-+  fetchpatch,
-+
-+  # build-system
-   setuptools,
-+
-+  # dependencies
-+  python-lsp-server,
-   tomli,
--  fetchpatch,
+   python-lsp-server,
+-  pythonOlder,
 +
 +  # checks
 +  pytestCheckHook,
  }:
  
  buildPythonPackage rec {
-   pname = "python-lsp-black";
-   version = "2.0.0";
-   pyproject = true;
-+
-   disabled = pythonOlder "3.8";
+   pname = "pylsp-rope";
+   version = "0.1.16";
+-  format = "setuptools";
++  pyproject = true;
  
-   src = fetchFromGitHub {
-@@ -38,22 +45,22 @@ buildPythonPackage rec {
-       hash = "sha256-4u0VIS7eidVEiKRW2wc8lJVkJwhzJD/M+uuqmTtiZ7E=";
-     });
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.6";
  
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-1oC2iMYKQCV6iELsgIpuDeFZakelMA8irs/caVVQIKc=";
++  src = fetchFromGitHub {
++    owner = "python-rope";
++    repo = "pylsp-rope";
++    rev = "refs/tags/${version}";
++    hash = "sha256-Mr+mWRvOXoy7+SosMae80o0V1jBMn1dEoGmaR/BGHrc=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -25,14 +30,15 @@ buildPythonPackage rec {
+     python-lsp-server
+   ];
  
 -  nativeCheckInputs = [ pytestCheckHook ];
 -
--  propagatedBuildInputs = [
-+  dependencies = [
-     black
-     python-lsp-server
-   ] ++ lib.optionals (pythonOlder "3.11") [ tomli ];
- 
-   pythonImportsCheck = [ "pylsp_black" ];
+   pythonImportsCheck = [ "pylsp_rope" ];
  
 -  meta = with lib; {
 +  nativeCheckInputs = [ pytestCheckHook ];
 +
 +  meta = {
-     homepage = "https://github.com/python-lsp/python-lsp-black";
-     description = "Black plugin for the Python LSP Server";
-     changelog = "https://github.com/python-lsp/python-lsp-black/blob/${src.rev}/CHANGELOG.md";
+     description = "Extended refactoring capabilities for Python LSP Server using Rope";
+     homepage = "https://github.com/python-rope/pylsp-rope";
 -    license = licenses.mit;
--    maintainers = with maintainers; [ cpcloud ];
+-    maintainers = with maintainers; [ GaetanLepage ];
++    changelog = "https://github.com/python-rope/pylsp-rope/releases/tag/${version}";
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ cpcloud ];
++    maintainers = with lib.maintainers; [ GaetanLepage ];
    };
  }

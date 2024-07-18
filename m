@@ -1,27 +1,19 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "redyf" <redyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regreet: add options for controlling theming
-Date: Thu, 18 Jul 2024 15:29:27 +0000
-Message-ID: <328130.rc1683055704@nixpkgs.nixlore.dev>
-In-Reply-To: <328130.rc1682597916@nixpkgs.nixlore.dev>
-References: <328130@nixpkgs.nixlore.dev> <328130.rc1682597916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goflow2: 2.1.3 -> 2.1.5
+Date: Thu, 18 Jul 2024 15:34:01 +0000
+Message-ID: <328184.c2236875599@nixpkgs.nixlore.dev>
+In-Reply-To: <328184@nixpkgs.nixlore.dev>
+References: <328184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328130#discussion_r1683055704
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328184#issuecomment-2236875599
+X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/regreet.nix b/nixos/modules/programs/regreet.nix
-> @@ -58,9 +58,100 @@ in
-> [...]
-> +        description = ''
-> +          The package that provides the font given in the name option.
-> +        '';
-> +      };
-> +
-> +      name = lib.mkOption {
-> +        type = lib.types.str;
-> +        default = "Cantarell 16";
+Result of `nixpkgs-review pr 328184` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fixed :+1:
+  1 package built:
+
+- goflow2

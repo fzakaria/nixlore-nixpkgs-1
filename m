@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "KoviRobi" <KoviRobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] maven: stop overwriting maven to change jdk, use headless jdk to avoid GUI dependencies
-Date: Thu, 18 Jul 2024 09:14:06 +0000
-Message-ID: <326566.merged.1721294046@nixpkgs.nixlore.dev>
-In-Reply-To: <326566@nixpkgs.nixlore.dev>
-References: <326566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix-ld: Support 32-bit portability
+Date: Thu, 18 Jul 2024 10:19:46 +0000
+Message-ID: <326948.c2236150596@nixpkgs.nixlore.dev>
+In-Reply-To: <326948@nixpkgs.nixlore.dev>
+References: <326948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326566
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326948#issuecomment-2236150596
+X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7617f4753f76d128b1ffa3dfc5e4bcce41e47b8.
+Thank you, I think I understand what you are saying, I'll have to try it out. I just haven't had the time/energy to do so yet, but it's not abandoned. And yes I think it'll help with non-Intel/AMD architectures e.g. https://github.com/Mic92/nix-ld/issues/27

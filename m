@@ -1,27 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mingtest: init at 0.1.9
-Date: Thu, 18 Jul 2024 14:37:52 +0000
-Message-ID: <327902.rc1682969855@nixpkgs.nixlore.dev>
-In-Reply-To: <327902.patch.33bcb49957ec@nixpkgs.nixlore.dev>
-References: <327902@nixpkgs.nixlore.dev> <327902.patch.33bcb49957ec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] delve: 1.22.1 -> 1.23.0
+Date: Thu, 18 Jul 2024 14:37:53 +0000
+Message-ID: <327775.merged.1721313473@nixpkgs.nixlore.dev>
+In-Reply-To: <327775@nixpkgs.nixlore.dev>
+References: <327775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327902#discussion_r1682969855
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327775
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/mingtest/package.nix b/pkgs/by-name/mi/mingtest/package.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +
-> +  postPatch = ''
-> +    sed -i -e 's$include(CDeploy)$$' CMakeLists.txt
-> +    sed -i -e 's$install_deploy_export()$$' CMakeLists.txt
-> +  '';
-> +
-> +  buildInputs = [
-> +    cmake
-
-This should be in `nativeBuildInputs`
+Merged into master as 170e8ec509b6dad6743ec9ffad2e0f25c4191c48.

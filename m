@@ -1,31 +1,27 @@
-From: =?utf-8?q?Emin_Ar=C4=B1can?= <emin.arican@outlook.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update default.nix
-Date: Thu, 18 Jul 2024 22:37:07 +0000
-Message-ID: <328276.patch.504430c6fe1a@nixpkgs.nixlore.dev>
-In-Reply-To: <328276@nixpkgs.nixlore.dev>
-References: <328276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] centrifugo: 5.4.1 -> 5.4.2
+Date: Thu, 18 Jul 2024 22:40:14 +0000
+Message-ID: <328252.r2187020257@nixpkgs.nixlore.dev>
+In-Reply-To: <328252@nixpkgs.nixlore.dev>
+References: <328252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328276/commits/504430c6fe1a3468f75b24a9fdc2d52a7c3e10a7
-X-GitHub-Login: eminarican
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328252#pullrequestreview-2187020257
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/icons/colloid-icon-theme/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/data/icons/colloid-icon-theme/default.nix b/pkgs/data/icons/colloid-icon-theme/default.nix
-index 1e14e7112955..17debd4132a4 100644
---- a/pkgs/data/icons/colloid-icon-theme/default.nix
-+++ b/pkgs/data/icons/colloid-icon-theme/default.nix
-@@ -13,7 +13,7 @@ let
-   pname = "colloid-icon-theme";
- 
- in
--lib.checkListOfEnum "${pname}: scheme variants" [ "default" "nord" "dracula" "all" ] schemeVariants
-+lib.checkListOfEnum "${pname}: scheme variants" [ "default" "nord" "dracula" "gruvbox" "everforest" "catppuccin" "all" ] schemeVariants
- lib.checkListOfEnum "${pname}: color variants" [ "default" "purple" "pink" "red" "orange" "yellow" "green" "teal" "grey" "all" ] colorVariants
- 
- stdenvNoCC.mkDerivation rec {
+LGTM on `aarch64-linux`, not sure why bot couldn’t build the tests.
+
+```
+% git rev-parse HEAD
+7ede72fd0b1655ab7f3f239357788677e389a25a
+% nix build --print-out-paths --print-build-logs --file . centrifugo.tests
+/nix/store/a79i8pf2ryc0c4fzgiadcrn5mcy154wg-vm-test-run-centrifugo
+/nix/store/s8xisnx8zabvqajr1rcgipy8yvwyhrxy-centrifugo-5.4.2-test-version
+```
+
+Reviewed-by: tie <tie@users.noreply.github.com>

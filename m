@@ -1,27 +1,23 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] arrow-cpp: 16.0.0 -> 17.0.0
-Date: Thu, 18 Jul 2024 19:27:40 +0000
-Message-ID: <328203.rc1683373305@nixpkgs.nixlore.dev>
-In-Reply-To: <328203.patch.3666c4592b9f@nixpkgs.nixlore.dev>
-References: <328203@nixpkgs.nixlore.dev> <328203.patch.3666c4592b9f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.captcha: 0.5.0 -> 0.6.0
+Date: Thu, 18 Jul 2024 19:29:30 +0000
+Message-ID: <328198.rc1683375103@nixpkgs.nixlore.dev>
+In-Reply-To: <328198.patch.6565ff4c1572@nixpkgs.nixlore.dev>
+References: <328198@nixpkgs.nixlore.dev> <328198.patch.6565ff4c1572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328203#discussion_r1683373305
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328198#discussion_r1683375103
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/arrow-cpp/package.nix b/pkgs/by-name/ar/arrow-cpp/package.nix
-> @@ -80,14 +80,16 @@ let
-> [...]
->    pname = "arrow-cpp";
-> -  version = "16.0.0";
-> +  version = "17.0.0";
->  
-> -  src = fetchurl {
-> -    url = "mirror://apache/arrow/arrow-${finalAttrs.version}/apache-arrow-${finalAttrs.version}.tar.gz";
-> -    hash = "sha256-n0BRrpRzyXmR2a+AHi+UrjRVBncZyn+QuBN/nppwC40=";
-> +  src = fetchFromGitHub {
+> diff --git a/pkgs/development/python-modules/captcha/default.nix b/pkgs/development/python-modules/captcha/default.nix
+> @@ -18,8 +18,8 @@ buildPythonPackage rec {
+>    src = fetchFromGitHub {
+>      owner = "lepture";
+>      repo = pname;
 
-Tarballs are better because they get backed up to tarballs.nixos.org
+```suggestion
+    repo = "captcha";
+```

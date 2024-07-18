@@ -1,53 +1,50 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "Michael Hoang" <enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gparted: fix GParted not running on Wayland
-Date: Thu, 18 Jul 2024 04:20:02 +0000
-Message-ID: <328086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gparted: fix GParted not running on Wayland
+Date: Thu, 18 Jul 2024 04:20:03 +0000
+Message-ID: <328086.patch.b10c9c482403@nixpkgs.nixlore.dev>
+In-Reply-To: <328086@nixpkgs.nixlore.dev>
+References: <328086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328086/commits/b10c9c4824039b6b1fa57c2f4d246d710e5e9f81
 X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-As GParted needs to run as `root`, `xhost` needs to be invoked to allow `root` to connect to the XWayland server 
-
-https://gparted.org/news.php?item=214
-
 Fixes https://github.com/NixOS/nixpkgs/issues/299729
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/gparted/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328086
-base-commit: 320b9df8d7232c917c74ee9f8487daf79bfefeab
+diff --git a/pkgs/tools/misc/gparted/default.nix b/pkgs/tools/misc/gparted/default.nix
+index eef6062c73a5..9f5192c6d996 100644
+--- a/pkgs/tools/misc/gparted/default.nix
++++ b/pkgs/tools/misc/gparted/default.nix
+@@ -2,7 +2,7 @@
+ , adwaita-icon-theme
+ , gnugrep, parted, glib, libuuid, pkg-config, gtkmm3, libxml2
+ , gpart, hdparm, procps, util-linux, polkit, wrapGAppsHook3, substituteAll
+-, mtools, dosfstools
++, mtools, dosfstools, xhost
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  configureFlags = [ "--disable-doc" ];
++  configureFlags = [ "--disable-doc" "--enable-xhost-root" ];
+ 
+   buildInputs = [ parted glib libuuid gtkmm3 libxml2 polkit.bin adwaita-icon-theme  ];
+   nativeBuildInputs = [ gettext pkg-config wrapGAppsHook3 ];
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+ 
+   preFixup = ''
+     gappsWrapperArgs+=(
+-       --prefix PATH : "${lib.makeBinPath [ gpart hdparm util-linux procps coreutils gnused gnugrep mtools dosfstools ]}"
++       --prefix PATH : "${lib.makeBinPath [ gpart hdparm util-linux procps coreutils gnused gnugrep mtools dosfstools xhost ]}"
+     )
+   '';
+ 

@@ -1,15 +1,39 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.grpcio-health-checking: 1.64.1 -> 1.65.1
-Date: Thu, 18 Jul 2024 23:04:27 +0000
-Message-ID: <328174.merged.1721343867@nixpkgs.nixlore.dev>
-In-Reply-To: <328174@nixpkgs.nixlore.dev>
-References: <328174@nixpkgs.nixlore.dev>
+Subject: Package request: Materialious
+Date: Thu, 18 Jul 2024 23:04:36 +0000
+Message-ID: <328282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328174
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328282
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f8c41c1bee4918867104fbb60ce63aa58e46aa3.
+**Project description**
+
+Materialious is an alternative frontend for Invidious. It's a webapp that's normally deployed via docker.
+
+On top of the re-styled interface, it also adds a few features that would normally be added by browser extensions or third-party websites:
+
+- Return YT Dislikes (Estimate number of dislikes)
+- Syncious (Watch videos synchronized with other people)
+- Sponsorblock (Skip sponsored segments)
+- DeArrow (Replace clickbait thumbnails and titles)
+
+**Metadata**
+
+* homepage URL: https://materialio.us/
+* source URL: https://github.com/Materialious/Materialious
+* license: AGPL-3.0
+* platforms: unix probably
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/328282

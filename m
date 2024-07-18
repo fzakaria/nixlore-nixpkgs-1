@@ -1,19 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] testers.testEqualContents: use diffoscope instead of diffing find output
-Date: Thu, 18 Jul 2024 19:31:54 +0000
-Message-ID: <328208.r2186691443@nixpkgs.nixlore.dev>
-In-Reply-To: <328208@nixpkgs.nixlore.dev>
-References: <328208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.triton*: 2.1.0 -> 3.0.0
+Date: Thu, 18 Jul 2024 19:36:34 +0000
+Message-ID: <328247.rc1683382716@nixpkgs.nixlore.dev>
+In-Reply-To: <328247@nixpkgs.nixlore.dev>
+References: <328247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328208#pullrequestreview-2186691443
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328247#discussion_r1683382716
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/openai-triton/default.nix b/pkgs/development/python-modules/openai-triton/default.nix
+> @@ -30,24 +30,19 @@ let
+> [...]
+> +    rev = "91f24d87e50cb748b121a6c24e65a01187699c22";
+> +    hash = "sha256-L5KqiR+TgSyKjEBlkE0yOU1pemMHFk2PhEmxLdbbxUU=";
+>    };
+>  
+>    patches =
+>      [
+> -      # fix overflow error
+> -      (fetchpatch {
 
-Nice cleanup! I didn't know it could do that.
-
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+Please remove the unused fetchpatch from inputs.

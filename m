@@ -1,8 +1,8 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] musl: 1.2.3 -> 1.2.5
-Date: Thu, 18 Jul 2024 11:30:03 +0000
-Message-ID: <328072.closed.1721302203@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jul 2024 11:30:13 +0000
+Message-ID: <328072.reopened.1721302213@nixpkgs.nixlore.dev>
 In-Reply-To: <328072@nixpkgs.nixlore.dev>
 References: <328072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

@@ -1,23 +1,15 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tree-wide: use top-level cctools
-Date: Thu, 18 Jul 2024 08:41:24 +0000
-Message-ID: <328077.rc1682452287@nixpkgs.nixlore.dev>
-In-Reply-To: <328077.rc1682351241@nixpkgs.nixlore.dev>
-References: <328077@nixpkgs.nixlore.dev> <328077.rc1682351241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "bitwarden-cli: 2024.6.1 -> 2024.7.0"
+Date: Thu, 18 Jul 2024 08:41:48 +0000
+Message-ID: <328117.merged.1721292108@nixpkgs.nixlore.dev>
+In-Reply-To: <328117@nixpkgs.nixlore.dev>
+References: <328117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328077#discussion_r1682452287
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328117
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/base16-builder/node-packages.nix b/pkgs/misc/base16-builder/node-packages.nix
-> @@ -12,7 +12,7 @@ let
->    nodeEnv = import ../../development/node-packages/node-env.nix {
->      inherit (pkgs) stdenv lib python2 runCommand writeTextFile writeShellScript;
->      inherit pkgs nodejs;
-> -    libtool = if pkgs.stdenv.isDarwin then pkgs.darwin.cctools else null;
-> +    libtool = if pkgs.stdenv.isDarwin then pkgs.cctools or pkgs.darwin.cctools else null;
-
-good spot -- pkgs.darwin.cctools is now an alias so these should all be removed, i think. there are a number of them.
+Merged into master as 1c1fb7c4783c2bce7ca9c55a33871dc77ba375bb.

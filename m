@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] awscli2: 2.17.5 -> 2.17.13
-Date: Thu, 18 Jul 2024 07:13:47 +0000
-Message-ID: <328108.patch.866f468a2b06@nixpkgs.nixlore.dev>
-In-Reply-To: <328108@nixpkgs.nixlore.dev>
-References: <328108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3*: apply backport fix to ppc64 as well
+Date: Thu, 18 Jul 2024 07:20:48 +0000
+Message-ID: <328091.r2184929918@nixpkgs.nixlore.dev>
+In-Reply-To: <328091@nixpkgs.nixlore.dev>
+References: <328091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328108/commits/866f468a2b06742b06bacb99fb8c592d9e6d0cf3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328091#pullrequestreview-2184929918
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aw/awscli2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/aw/awscli2/package.nix b/pkgs/by-name/aw/awscli2/package.nix
-index ff441ea316c6..4ba5c6cfc162 100644
---- a/pkgs/by-name/aw/awscli2/package.nix
-+++ b/pkgs/by-name/aw/awscli2/package.nix
-@@ -59,14 +59,14 @@ let
- in
- py.pkgs.buildPythonApplication rec {
-   pname = "awscli2";
--  version = "2.17.5"; # N.B: if you change this, check if overrides are still up-to-date
-+  version = "2.17.13"; # N.B: if you change this, check if overrides are still up-to-date
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "aws-cli";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Y8qXAKEDW82dZSNx88X2PSPY88VkBgwK67Ya0hHk3tU=";
-+    hash = "sha256-hnD+2NE7gqbe99UQmRlHoPGdWZj0o2Buvk3kRR15tgI=";
-   };
- 
-   postPatch = ''
+Note this already is unconditional on staging though.
+
+Reviewed-by: flokli <flokli@users.noreply.github.com>

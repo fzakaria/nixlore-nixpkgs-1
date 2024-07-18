@@ -1,15 +1,15 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atlauncher: build from source
-Date: Thu, 18 Jul 2024 13:48:40 +0000
-Message-ID: <327592.c2236579180@nixpkgs.nixlore.dev>
-In-Reply-To: <327592@nixpkgs.nixlore.dev>
-References: <327592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages: fix `regenerate-hackage-packages.sh`, and `Cabal_3_12_1_0`
+Date: Thu, 18 Jul 2024 13:54:55 +0000
+Message-ID: <327556.c2236594124@nixpkgs.nixlore.dev>
+In-Reply-To: <327556@nixpkgs.nixlore.dev>
+References: <327556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327592#issuecomment-2236579180
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327556#issuecomment-2236594124
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah okay, that's what I was doing initially anyway. I'll do that again in a bit.
+The problem is, that that script does not work if there are to heinous eval errors. (Not sure which are a problem and which aren’t. :D )

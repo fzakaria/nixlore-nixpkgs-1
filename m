@@ -1,15 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "deviantsemicolon" <deviantsemicolon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: add fromHexString
-Date: Sat, 13 Jul 2024 09:06:26 +0000
-Message-ID: <266705.closed.1720861586@nixpkgs.nixlore.dev>
-In-Reply-To: <266705@nixpkgs.nixlore.dev>
-References: <266705@nixpkgs.nixlore.dev>
+Subject: Re: systemd-stage-1/plymouth: Password prompt takes a long time to appear
+Date: Thu, 18 Jul 2024 00:59:25 +0000
+Message-ID: <266804.c2234967117@nixpkgs.nixlore.dev>
+In-Reply-To: <266804@nixpkgs.nixlore.dev>
+References: <266804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266705
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266804#issuecomment-2234967117
+X-GitHub-Login: deviantsemicolon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I've also noticed this. it isn't a big deal. just annoying

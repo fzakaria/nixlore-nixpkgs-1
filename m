@@ -1,43 +1,22 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "sebastianrasor" <sebastianrasor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.pyquil: 4.13.0 -> 4.14.1
-Date: Thu, 18 Jul 2024 17:38:00 +0000
-Message-ID: <328234.patch.618c95b2aa9b@nixpkgs.nixlore.dev>
-In-Reply-To: <328234@nixpkgs.nixlore.dev>
-References: <328234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubikey-touch-detector - Remove opinionated --libnotify in systemd service unit
+Date: Thu, 18 Jul 2024 17:40:06 +0000
+Message-ID: <328095.c2237147362@nixpkgs.nixlore.dev>
+In-Reply-To: <328095@nixpkgs.nixlore.dev>
+References: <328095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328234/commits/618c95b2aa9b7f491e9976db197228e38ba515aa
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328095#issuecomment-2237147362
+X-GitHub-Login: sebastianrasor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rigetti/pyquil/compare/refs/tags/v4.13.0...v4.14.1
+I would be opposed to removing the service output entirely, here's how I use it currently:
+https://github.com/sebastianrasor/nix-config/blob/main/modules%2Fhome-manager%2Fyubikey-touch-detector.nix
 
-Changelog: https://github.com/rigetti/pyquil/blob/v4.14.1/CHANGELOG.md
----
- pkgs/development/python-modules/pyquil/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+~~I also don't really think that we should be making configuration decisions for this program at all. As far as I can tell, this program doesn't have options in NixOS or Home Manager. I would say it would be better to leave out any additional logic for enabling this single configuration option and let people configure it using `$XDG_CONFIG_HOME/yubikey-touch-detector/service.conf`.~~
 
-diff --git a/pkgs/development/python-modules/pyquil/default.nix b/pkgs/development/python-modules/pyquil/default.nix
-index 657215e62ed2..64c7769fc9e1 100644
---- a/pkgs/development/python-modules/pyquil/default.nix
-+++ b/pkgs/development/python-modules/pyquil/default.nix
-@@ -25,7 +25,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyquil";
--  version = "4.13.0";
-+  version = "4.14.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -34,7 +34,7 @@ buildPythonPackage rec {
-     owner = "rigetti";
-     repo = "pyquil";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-tfneoRtBOHPHWqeajpr+m0jDhtcl6+ReQNl2kt3ymUc=";
-+    hash = "sha256-PmzzYhnbNdb3nl51awpxftSeW93vo3exHJxdZ+sgwZs=";
-   };
- 
-   pythonRelaxDeps = [
+~~Of course I wouldn't be opposed to implementing options in Home Manager for this, but I think that's outside the scope of this repo (I could be mistaken about that though)~~
+
+Adding configuration options to the `programs.yubikey-touch-detector` module would be the best solution, however in the short term I don't think there's any reason the program should come packaged with an opinionated default which prevents the ability to configure it yourself.

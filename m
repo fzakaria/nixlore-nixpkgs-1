@@ -1,17 +1,17 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turso-cli: 0.96.0 -> 0.96.2
-Date: Thu, 18 Jul 2024 08:33:40 +0000
-Message-ID: <328104.r2185111066@nixpkgs.nixlore.dev>
-In-Reply-To: <328104@nixpkgs.nixlore.dev>
-References: <328104@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "bitwarden-cli: 2024.6.1 -> 2024.7.0"
+Date: Thu, 18 Jul 2024 08:35:06 +0000
+Message-ID: <328117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328104#pullrequestreview-2185111066
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328117
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Reverts NixOS/nixpkgs#327554 because the tag was yanked.
 
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/328117
+base-commit: 6af07f66608ab150d96866686fa3892901f31bac

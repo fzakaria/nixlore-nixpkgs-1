@@ -1,15 +1,15 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-rpi: 6.1.63-stable_20231123 -> 6.1.73-stable_20240124
-Date: Sat, 06 Jul 2024 21:39:31 +0000
-Message-ID: <291044.closed.1720301971@nixpkgs.nixlore.dev>
-In-Reply-To: <291044@nixpkgs.nixlore.dev>
-References: <291044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] qemu-vm.nix refactoring
+Date: Thu, 18 Jul 2024 17:34:51 +0000
+Message-ID: <290730.merged.1721324091@nixpkgs.nixlore.dev>
+In-Reply-To: <290730@nixpkgs.nixlore.dev>
+References: <290730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291044
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290730
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as a62c421981c870b686ceeee05d98f5360b1b1625.

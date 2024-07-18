@@ -1,26 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pinocchio: 3.0.0 -> 3.1.0
-Date: Thu, 18 Jul 2024 09:55:25 +0000
-Message-ID: <325214.c2236103272@nixpkgs.nixlore.dev>
-In-Reply-To: <325214@nixpkgs.nixlore.dev>
-References: <325214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update kubernetes proxy.nix to use fqdn for default hostname
+Date: Thu, 18 Jul 2024 10:37:55 +0000
+Message-ID: <325372.c2236182445@nixpkgs.nixlore.dev>
+In-Reply-To: <325372@nixpkgs.nixlore.dev>
+References: <325372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325214#issuecomment-2236103272
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325372#issuecomment-2236182445
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325214` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages built:
-
-- crocoddyl
-- pinocchio
-- python311Packages.crocoddyl
-- python311Packages.example-robot-data
-- python311Packages.pinocchio
-- python312Packages.crocoddyl
-- python312Packages.example-robot-data
-- python312Packages.pinocchio
+Does this need a release note?

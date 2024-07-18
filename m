@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages: move __attrsFailEvaluation to allow deeper inspection
-Date: Thu, 18 Jul 2024 19:20:19 +0000
-Message-ID: <324685.merged.1721330419@nixpkgs.nixlore.dev>
-In-Reply-To: <324685@nixpkgs.nixlore.dev>
-References: <324685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutterPackages-source: disable old version sources, fix update hashes
+Date: Thu, 18 Jul 2024 20:26:33 +0000
+Message-ID: <324717.c2237501514@nixpkgs.nixlore.dev>
+In-Reply-To: <324717@nixpkgs.nixlore.dev>
+References: <324717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324685
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324717#issuecomment-2237501514
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef3c8f0837cc90759e75fbc4f8217ed585cab524.
+@ofborg build flutterPackages-source.v3_13.engine flutterPackages-source.v3_16.engine flutterPackages-source.v3_19.engine flutterPackages-source.v3_22.engine flutterPackages-source.v3_23.engine

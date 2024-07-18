@@ -1,15 +1,15 @@
-From: "theoparis" <theoparis@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] llvmPackages_{12,13,14,15,16,17,18,git}.libclang: Build libclang.a
-Date: Wed, 17 Jul 2024 01:04:30 +0000
-Message-ID: <316785.closed.1721178270@nixpkgs.nixlore.dev>
-In-Reply-To: <316785@nixpkgs.nixlore.dev>
-References: <316785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ld-wrapper: use a temporary file for reponse file
+Date: Thu, 18 Jul 2024 04:39:23 +0000
+Message-ID: <316743.c2235317050@nixpkgs.nixlore.dev>
+In-Reply-To: <316743@nixpkgs.nixlore.dev>
+References: <316743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316785
-X-GitHub-Login: theoparis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316743#issuecomment-2235317050
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Obsoleted by https://github.com/NixOS/nixpkgs/pull/307880/commits/1cb1853573de833ff506579c8ece3d1f896e15d8.

@@ -1,39 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cosmic-icons: 0-unstable-2024-05-21 -> 0-unstable-2024-07-17
-Date: Thu, 18 Jul 2024 22:16:40 +0000
-Message-ID: <328274.patch.5199655527e9@nixpkgs.nixlore.dev>
-In-Reply-To: <328274@nixpkgs.nixlore.dev>
-References: <328274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rPackages: migrate code generation to use JSON
+Date: Thu, 18 Jul 2024 22:19:27 +0000
+Message-ID: <328272.rc1683564319@nixpkgs.nixlore.dev>
+In-Reply-To: <328272.patch.d0dd8b9ff24d@nixpkgs.nixlore.dev>
+References: <328272@nixpkgs.nixlore.dev> <328272.patch.d0dd8b9ff24d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328274/commits/5199655527e93d696f568b8a7858560ccb665889
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328272#discussion_r1683564319
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cosmic-icons/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/r-modules/bioc-annotation-packages.nix b/pkgs/development/r-modules/bioc-annotation-packages.nix
+> @@ -1,1032 +1,11 @@
+> [...]
+> +  derive,
+> +}:
+> +let
+> +  derive2 = derive { biocVersion = "3.19"; };
+> +in
+> +lib.mapAttrs (k: v: derive2 (v // { depends = lib.map (name: self.${name}) v.depends; })) (
+> +  lib.importJSON ./bioc-annotation-packages.json
+> +)
 
-diff --git a/pkgs/by-name/co/cosmic-icons/package.nix b/pkgs/by-name/co/cosmic-icons/package.nix
-index 40fbd905de84..4af5db06b4ac 100644
---- a/pkgs/by-name/co/cosmic-icons/package.nix
-+++ b/pkgs/by-name/co/cosmic-icons/package.nix
-@@ -8,13 +8,13 @@
- }:
- stdenvNoCC.mkDerivation rec {
-   pname = "cosmic-icons";
--  version = "0-unstable-2024-05-21";
-+  version = "0-unstable-2024-07-17";
- 
-   src = fetchFromGitHub {
-     owner = "pop-os";
-     repo = pname;
--    rev = "9aad1ab6d5538938e69955b5f74576ac020be425";
--    sha256 = "sha256-ln2spVA8dlXi/B0ro/FIoWiIClPmwH9E9IqhrKPedys=";
-+    rev = "73be037ba266b08a2fa7b544d78e7f143a2894c5";
-+    sha256 = "sha256-Lyn9VneGr7RcfMPREOs3tP/HzpoRcnmw/nyo7kzOKCw=";
-   };
- 
-   nativeBuildInputs = [ just ];
+This is non-trivial, but one gotcha with doing it via JSON is that special care needs to be taken to avoid parsing it multiple times in a single evaluation. We can do this using a combination of Nix's import-value cache (which does eval caching from `import`ed files to their Nix values), and a thunk (defined in the `let in`). This is also how `pkgs/by-name` is [only read once](https://github.com/NixOS/nixpkgs/blob/cfa5366588c940ab6ee3bee399b337175545c664/pkgs/top-level/stage.nix#L11-L17), and if you want to learn more, I made [a Nix Hour](https://www.youtube.com/watch?v=WzCHnM_vsMk&list=PLyzwHTVJlRc8yjlx4VR4LU5A5O44og9in&index=43&t=1099s) about this topic :smiley: 
+
+```suggestion
+let
+  # This value gets reused even if this file is imported multiple times,
+  # thanks to Nix's import-value cache.
+  generated = lib.importJSON ./bioc-annotation-packages.json;
+in
+{
+  self,
+  lib,
+  derive,
+}:
+let
+  derive2 = derive { biocVersion = "3.19"; };
+in
+lib.mapAttrs (k: v: derive2 (v // { depends = lib.map (name: self.${name}) v.depends; })) generated
+```
+
+---
+
+While this doesn't actually matter unless the file is called multiple times in a single evaluation, it's hard to know in general, but you could also test that:
+
+```suggestion
+{
+  self,
+  lib,
+  derive,
+}:
+let
+  derive2 = derive { biocVersion = "3.19"; };
+in
+lib.mapAttrs (k: v: derive2 (v // { depends = lib.map (name: self.${name}) v.depends; })) (
+  builtins.trace "bioc-annotation-packages.json parsed!"
+  (lib.importJSON ./bioc-annotation-packages.json)
+)
+```

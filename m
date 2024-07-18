@@ -1,15 +1,27 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotenberg: init at 7.9.2
-Date: Wed, 17 Jul 2024 15:59:40 +0000
-Message-ID: <267419.closed.1721231980@nixpkgs.nixlore.dev>
-In-Reply-To: <267419@nixpkgs.nixlore.dev>
-References: <267419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scram_2, scram_3: init
+Date: Thu, 18 Jul 2024 20:56:02 +0000
+Message-ID: <267306.rc1683494200@nixpkgs.nixlore.dev>
+In-Reply-To: <267306.patch.5ce3308e6c25@nixpkgs.nixlore.dev>
+References: <267306@nixpkgs.nixlore.dev> <267306.patch.5ce3308e6c25@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267419
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267306#discussion_r1683494200
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/scram/default.nix b/pkgs/development/python-modules/scram/default.nix
+> @@ -0,0 +1,130 @@
+> [...]
+> +
+> +  postPatch = ''
+> +    # Ignore the specified version for the test_require packages
+> +    sed -E -i "s/^([ ]*')(pytest|mock|flake8)==[a-z0-9\\.\\-]+(',)\$/\\1\\2\\3/" setup.py
+> +
+> +    # Use usual string literals instead of byte strings
+> +    substituteInPlace setup.py \
+> +      --replace "filename.endswith(b'.py')" "filename.endswith('.py')"
+
+Please use --replace-fail

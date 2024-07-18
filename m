@@ -1,49 +1,407 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] arrow-cpp: 16.0.0 -> 17.0.0
-Date: Thu, 18 Jul 2024 15:13:46 +0000
-Message-ID: <328203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] arrow-cpp: reformat
+Date: Thu, 18 Jul 2024 15:13:47 +0000
+Message-ID: <328203.patch.aa91bca6f17a@nixpkgs.nixlore.dev>
+In-Reply-To: <328203@nixpkgs.nixlore.dev>
+References: <328203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328203/commits/aa91bca6f17a42df33988dc68ebf91f289b82230
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://arrow.apache.org/release/17.0.0.html
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ar/arrow-cpp/package.nix | 332 ++++++++++++++------------
+ 1 file changed, 179 insertions(+), 153 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328203
-base-commit: 39ac682f102d4c4bb6440ce2f6c9ffb88d930d8e
+diff --git a/pkgs/by-name/ar/arrow-cpp/package.nix b/pkgs/by-name/ar/arrow-cpp/package.nix
+index 534c5f243057..14e6d4968e39 100644
+--- a/pkgs/by-name/ar/arrow-cpp/package.nix
++++ b/pkgs/by-name/ar/arrow-cpp/package.nix
+@@ -1,11 +1,12 @@
+-{ stdenv
+-, lib
+-, fetchurl
+-, fetchFromGitHub
+-, fixDarwinDylibNames
+-, autoconf
+-, aws-sdk-cpp
+-, aws-sdk-cpp-arrow ? aws-sdk-cpp.override {
++{
++  stdenv,
++  lib,
++  fetchurl,
++  fetchFromGitHub,
++  fixDarwinDylibNames,
++  autoconf,
++  aws-sdk-cpp,
++  aws-sdk-cpp-arrow ? aws-sdk-cpp.override {
+     apis = [
+       "cognito-identity"
+       "config"
+@@ -14,50 +15,51 @@
+       "sts"
+       "transfer"
+     ];
+-  }
+-, boost
+-, brotli
+-, bzip2
+-, c-ares
+-, cmake
+-, crc32c
+-, curl
+-, flatbuffers
+-, gflags
+-, glog
+-, google-cloud-cpp
+-, grpc
+-, gtest
+-, libbacktrace
+-, lz4
+-, minio
+-, ninja
+-, nlohmann_json
+-, openssl
+-, perl
+-, protobuf
+-, python3
+-, rapidjson
+-, re2
+-, snappy
+-, sqlite
+-, thrift
+-, tzdata
+-, utf8proc
+-, which
+-, zlib
+-, zstd
+-, testers
+-, enableShared ? !stdenv.hostPlatform.isStatic
+-, enableFlight ? true
+-, enableJemalloc ? !stdenv.isDarwin
+-, enableS3 ? true
+-, enableGcs ? !stdenv.isDarwin
++  },
++  boost,
++  brotli,
++  bzip2,
++  c-ares,
++  cmake,
++  crc32c,
++  curl,
++  flatbuffers,
++  gflags,
++  glog,
++  google-cloud-cpp,
++  grpc,
++  gtest,
++  libbacktrace,
++  lz4,
++  minio,
++  ninja,
++  nlohmann_json,
++  openssl,
++  perl,
++  protobuf,
++  python3,
++  rapidjson,
++  re2,
++  snappy,
++  sqlite,
++  thrift,
++  tzdata,
++  utf8proc,
++  which,
++  zlib,
++  zstd,
++  testers,
++  enableShared ? !stdenv.hostPlatform.isStatic,
++  enableFlight ? true,
++  enableJemalloc ? !stdenv.isDarwin,
++  enableS3 ? true,
++  enableGcs ? !stdenv.isDarwin,
+ }:
+ 
+-assert lib.asserts.assertMsg
+-  ((enableS3 && stdenv.isDarwin) -> (lib.versionOlder boost.version "1.69" || lib.versionAtLeast boost.version "1.70"))
+-  "S3 on Darwin requires Boost != 1.69";
++assert lib.asserts.assertMsg (
++  (enableS3 && stdenv.isDarwin)
++  -> (lib.versionOlder boost.version "1.69" || lib.versionAtLeast boost.version "1.70")
++) "S3 on Darwin requires Boost != 1.69";
+ 
+ let
+   arrow-testing = fetchFromGitHub {
+@@ -126,38 +128,44 @@ stdenv.mkDerivation (finalAttrs: {
+     autoconf # for vendored jemalloc
+     flatbuffers
+   ] ++ lib.optional stdenv.isDarwin fixDarwinDylibNames;
+-  buildInputs = [
+-    boost
+-    brotli
+-    bzip2
+-    flatbuffers
+-    gflags
+-    glog
+-    gtest
+-    libbacktrace
+-    lz4
+-    nlohmann_json # alternative JSON parser to rapidjson
+-    protobuf # substrait requires protobuf
+-    rapidjson
+-    re2
+-    snappy
+-    thrift
+-    utf8proc
+-    zlib
+-    zstd
+-  ] ++ lib.optionals enableFlight [
+-    grpc
+-    openssl
+-    protobuf
+-    sqlite
+-  ] ++ lib.optionals enableS3 [ aws-sdk-cpp-arrow openssl ]
+-  ++ lib.optionals enableGcs [
+-    crc32c
+-    curl
+-    google-cloud-cpp
+-    grpc
+-    nlohmann_json
+-  ];
++  buildInputs =
++    [
++      boost
++      brotli
++      bzip2
++      flatbuffers
++      gflags
++      glog
++      gtest
++      libbacktrace
++      lz4
++      nlohmann_json # alternative JSON parser to rapidjson
++      protobuf # substrait requires protobuf
++      rapidjson
++      re2
++      snappy
++      thrift
++      utf8proc
++      zlib
++      zstd
++    ]
++    ++ lib.optionals enableFlight [
++      grpc
++      openssl
++      protobuf
++      sqlite
++    ]
++    ++ lib.optionals enableS3 [
++      aws-sdk-cpp-arrow
++      openssl
++    ]
++    ++ lib.optionals enableGcs [
++      crc32c
++      curl
++      google-cloud-cpp
++      grpc
++      nlohmann_json
++    ];
+ 
+   preConfigure = ''
+     patchShebangs build-support/
+@@ -165,53 +173,57 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace 'discover_tz_dir();' '"${tzdata}/share/zoneinfo";'
+   '';
+ 
+-  cmakeFlags = [
+-    "-DCMAKE_FIND_PACKAGE_PREFER_CONFIG=ON"
+-    "-DARROW_BUILD_SHARED=${if enableShared then "ON" else "OFF"}"
+-    "-DARROW_BUILD_STATIC=${if enableShared then "OFF" else "ON"}"
+-    "-DARROW_BUILD_TESTS=ON"
+-    "-DARROW_BUILD_INTEGRATION=ON"
+-    "-DARROW_BUILD_UTILITIES=ON"
+-    "-DARROW_EXTRA_ERROR_CONTEXT=ON"
+-    "-DARROW_VERBOSE_THIRDPARTY_BUILD=ON"
+-    "-DARROW_DEPENDENCY_SOURCE=SYSTEM"
+-    "-Dxsimd_SOURCE=AUTO"
+-    "-DARROW_DEPENDENCY_USE_SHARED=${if enableShared then "ON" else "OFF"}"
+-    "-DARROW_COMPUTE=ON"
+-    "-DARROW_CSV=ON"
+-    "-DARROW_DATASET=ON"
+-    "-DARROW_FILESYSTEM=ON"
+-    "-DARROW_FLIGHT_SQL=${if enableFlight then "ON" else "OFF"}"
+-    "-DARROW_HDFS=ON"
+-    "-DARROW_IPC=ON"
+-    "-DARROW_JEMALLOC=${if enableJemalloc then "ON" else "OFF"}"
+-    "-DARROW_JSON=ON"
+-    "-DARROW_USE_GLOG=ON"
+-    "-DARROW_WITH_BACKTRACE=ON"
+-    "-DARROW_WITH_BROTLI=ON"
+-    "-DARROW_WITH_BZ2=ON"
+-    "-DARROW_WITH_LZ4=ON"
+-    "-DARROW_WITH_NLOHMANN_JSON=ON"
+-    "-DARROW_WITH_SNAPPY=ON"
+-    "-DARROW_WITH_UTF8PROC=ON"
+-    "-DARROW_WITH_ZLIB=ON"
+-    "-DARROW_WITH_ZSTD=ON"
+-    "-DARROW_MIMALLOC=ON"
+-    "-DARROW_SUBSTRAIT=ON"
+-    "-DARROW_FLIGHT=${if enableFlight then "ON" else "OFF"}"
+-    "-DARROW_FLIGHT_TESTING=${if enableFlight then "ON" else "OFF"}"
+-    "-DARROW_S3=${if enableS3 then "ON" else "OFF"}"
+-    "-DARROW_GCS=${if enableGcs then "ON" else "OFF"}"
+-    # Parquet options:
+-    "-DARROW_PARQUET=ON"
+-    "-DPARQUET_BUILD_EXECUTABLES=ON"
+-    "-DPARQUET_REQUIRE_ENCRYPTION=ON"
+-  ] ++ lib.optionals (!enableShared) [
+-    "-DARROW_TEST_LINKAGE=static"
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    "-DCMAKE_INSTALL_RPATH=@loader_path/../lib" # needed for tools executables
+-  ] ++ lib.optionals (!stdenv.isx86_64) [ "-DARROW_USE_SIMD=OFF" ]
+-  ++ lib.optionals enableS3 [ "-DAWSSDK_CORE_HEADER_FILE=${aws-sdk-cpp-arrow}/include/aws/core/Aws.h" ];
++  cmakeFlags =
++    [
++      "-DCMAKE_FIND_PACKAGE_PREFER_CONFIG=ON"
++      "-DARROW_BUILD_SHARED=${if enableShared then "ON" else "OFF"}"
++      "-DARROW_BUILD_STATIC=${if enableShared then "OFF" else "ON"}"
++      "-DARROW_BUILD_TESTS=ON"
++      "-DARROW_BUILD_INTEGRATION=ON"
++      "-DARROW_BUILD_UTILITIES=ON"
++      "-DARROW_EXTRA_ERROR_CONTEXT=ON"
++      "-DARROW_VERBOSE_THIRDPARTY_BUILD=ON"
++      "-DARROW_DEPENDENCY_SOURCE=SYSTEM"
++      "-Dxsimd_SOURCE=AUTO"
++      "-DARROW_DEPENDENCY_USE_SHARED=${if enableShared then "ON" else "OFF"}"
++      "-DARROW_COMPUTE=ON"
++      "-DARROW_CSV=ON"
++      "-DARROW_DATASET=ON"
++      "-DARROW_FILESYSTEM=ON"
++      "-DARROW_FLIGHT_SQL=${if enableFlight then "ON" else "OFF"}"
++      "-DARROW_HDFS=ON"
++      "-DARROW_IPC=ON"
++      "-DARROW_JEMALLOC=${if enableJemalloc then "ON" else "OFF"}"
++      "-DARROW_JSON=ON"
++      "-DARROW_USE_GLOG=ON"
++      "-DARROW_WITH_BACKTRACE=ON"
++      "-DARROW_WITH_BROTLI=ON"
++      "-DARROW_WITH_BZ2=ON"
++      "-DARROW_WITH_LZ4=ON"
++      "-DARROW_WITH_NLOHMANN_JSON=ON"
++      "-DARROW_WITH_SNAPPY=ON"
++      "-DARROW_WITH_UTF8PROC=ON"
++      "-DARROW_WITH_ZLIB=ON"
++      "-DARROW_WITH_ZSTD=ON"
++      "-DARROW_MIMALLOC=ON"
++      "-DARROW_SUBSTRAIT=ON"
++      "-DARROW_FLIGHT=${if enableFlight then "ON" else "OFF"}"
++      "-DARROW_FLIGHT_TESTING=${if enableFlight then "ON" else "OFF"}"
++      "-DARROW_S3=${if enableS3 then "ON" else "OFF"}"
++      "-DARROW_GCS=${if enableGcs then "ON" else "OFF"}"
++      # Parquet options:
++      "-DARROW_PARQUET=ON"
++      "-DPARQUET_BUILD_EXECUTABLES=ON"
++      "-DPARQUET_REQUIRE_ENCRYPTION=ON"
++    ]
++    ++ lib.optionals (!enableShared) [ "-DARROW_TEST_LINKAGE=static" ]
++    ++ lib.optionals stdenv.isDarwin [
++      "-DCMAKE_INSTALL_RPATH=@loader_path/../lib" # needed for tools executables
++    ]
++    ++ lib.optionals (!stdenv.isx86_64) [ "-DARROW_USE_SIMD=OFF" ]
++    ++ lib.optionals enableS3 [
++      "-DAWSSDK_CORE_HEADER_FILE=${aws-sdk-cpp-arrow}/include/aws/core/Aws.h"
++    ];
+ 
+   doInstallCheck = true;
+   ARROW_TEST_DATA = lib.optionalString finalAttrs.doInstallCheck "${arrow-testing}/data";
+@@ -219,33 +231,38 @@ stdenv.mkDerivation (finalAttrs: {
+   GTEST_FILTER =
+     let
+       # Upstream Issue: https://issues.apache.org/jira/browse/ARROW-11398
+-      filteredTests = lib.optionals stdenv.hostPlatform.isAarch64 [
+-        "TestFilterKernelWithNumeric/3.CompareArrayAndFilterRandomNumeric"
+-        "TestFilterKernelWithNumeric/7.CompareArrayAndFilterRandomNumeric"
+-        "TestCompareKernel.PrimitiveRandomTests"
+-      ] ++ lib.optionals enableS3 [
+-        "S3OptionsTest.FromUri"
+-        "S3RegionResolutionTest.NonExistentBucket"
+-        "S3RegionResolutionTest.PublicBucket"
+-        "S3RegionResolutionTest.RestrictedBucket"
+-        "TestMinioServer.Connect"
+-        "TestS3FS.*"
+-        "TestS3FSGeneric.*"
+-      ] ++ lib.optionals stdenv.isDarwin [
+-        # TODO: revisit at 12.0.0 or when
+-        # https://github.com/apache/arrow/commit/295c6644ca6b67c95a662410b2c7faea0920c989
+-        # is available, see
+-        # https://github.com/apache/arrow/pull/15288#discussion_r1071244661
+-        "ExecPlanExecution.StressSourceSinkStopped"
+-      ];
++      filteredTests =
++        lib.optionals stdenv.hostPlatform.isAarch64 [
++          "TestFilterKernelWithNumeric/3.CompareArrayAndFilterRandomNumeric"
++          "TestFilterKernelWithNumeric/7.CompareArrayAndFilterRandomNumeric"
++          "TestCompareKernel.PrimitiveRandomTests"
++        ]
++        ++ lib.optionals enableS3 [
++          "S3OptionsTest.FromUri"
++          "S3RegionResolutionTest.NonExistentBucket"
++          "S3RegionResolutionTest.PublicBucket"
++          "S3RegionResolutionTest.RestrictedBucket"
++          "TestMinioServer.Connect"
++          "TestS3FS.*"
++          "TestS3FSGeneric.*"
++        ]
++        ++ lib.optionals stdenv.isDarwin [
++          # TODO: revisit at 12.0.0 or when
++          # https://github.com/apache/arrow/commit/295c6644ca6b67c95a662410b2c7faea0920c989
++          # is available, see
++          # https://github.com/apache/arrow/pull/15288#discussion_r1071244661
++          "ExecPlanExecution.StressSourceSinkStopped"
++        ];
+     in
+     lib.optionalString finalAttrs.doInstallCheck "-${lib.concatStringsSep ":" filteredTests}";
+ 
+   __darwinAllowLocalNetworking = true;
+ 
+-  nativeInstallCheckInputs = [ perl which sqlite ]
+-    ++ lib.optionals enableS3 [ minio ]
+-    ++ lib.optionals enableFlight [ python3 ];
++  nativeInstallCheckInputs = [
++    perl
++    which
++    sqlite
++  ] ++ lib.optionals enableS3 [ minio ] ++ lib.optionals enableFlight [ python3 ];
+ 
+   installCheckPhase =
+     let
+@@ -270,7 +287,11 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://arrow.apache.org/docs/cpp/";
+     license = licenses.asl20;
+     platforms = platforms.unix;
+-    maintainers = with maintainers; [ tobim veprbl cpcloud ];
++    maintainers = with maintainers; [
++      tobim
++      veprbl
++      cpcloud
++    ];
+     pkgConfigModules = [
+       "arrow"
+       "arrow-acero"
+@@ -288,7 +309,12 @@ stdenv.mkDerivation (finalAttrs: {
+     ];
+   };
+   passthru = {
+-    inherit enableFlight enableJemalloc enableS3 enableGcs;
++    inherit
++      enableFlight
++      enableJemalloc
++      enableS3
++      enableGcs
++      ;
+     tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+   };
+ })

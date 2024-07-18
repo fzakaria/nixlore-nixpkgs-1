@@ -1,24 +1,27 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.node2nix: use top-level cctools in generated files
-Date: Thu, 18 Jul 2024 19:26:38 +0000
-Message-ID: <328167.rc1683372217@nixpkgs.nixlore.dev>
-In-Reply-To: <328167.rc1682800051@nixpkgs.nixlore.dev>
-References: <328167@nixpkgs.nixlore.dev> <328167.rc1682800051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] arrow-cpp: 16.0.0 -> 17.0.0
+Date: Thu, 18 Jul 2024 19:27:40 +0000
+Message-ID: <328203.rc1683373305@nixpkgs.nixlore.dev>
+In-Reply-To: <328203.patch.3666c4592b9f@nixpkgs.nixlore.dev>
+References: <328203@nixpkgs.nixlore.dev> <328203.patch.3666c4592b9f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328167#discussion_r1683372217
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328203#discussion_r1683373305
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/overrides.nix b/pkgs/development/node-packages/overrides.nix
-> @@ -196,6 +196,11 @@ final: prev: {
->            url = "https://github.com/svanderburg/node2nix/commit/3b63e735458947ef39aca247923f8775633363e5.patch";
->            hash = "sha256-pe8Xm4mjPh9oKXugoMY6pRl8YYgtdw0sRXN+TienalU=";
->          })
-> +        # Use top-level cctools in generated files - PR svanderburg/node2nix#334
-> +        (fetchpatch {
-> +          url = "https://github.com/svanderburg/node2nix/pull/334/commits/31c308bba5f39ea0105f66b9f40dbe57fed7a292.patch";
+> diff --git a/pkgs/by-name/ar/arrow-cpp/package.nix b/pkgs/by-name/ar/arrow-cpp/package.nix
+> @@ -80,14 +80,16 @@ let
+> [...]
+>    pname = "arrow-cpp";
+> -  version = "16.0.0";
+> +  version = "17.0.0";
+>  
+> -  src = fetchurl {
+> -    url = "mirror://apache/arrow/arrow-${finalAttrs.version}/apache-arrow-${finalAttrs.version}.tar.gz";
+> -    hash = "sha256-n0BRrpRzyXmR2a+AHi+UrjRVBncZyn+QuBN/nppwC40=";
+> +  src = fetchFromGitHub {
 
-Thanks. It’s fixed in the force-push.
+Tarballs are better because they get backed up to tarballs.nixos.org

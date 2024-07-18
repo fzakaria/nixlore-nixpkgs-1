@@ -1,17 +1,15 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gns3-gui: fix build by pinning python to 3.11, update sip
-Date: Thu, 18 Jul 2024 14:44:58 +0000
-Message-ID: <326646.r2186064445@nixpkgs.nixlore.dev>
-In-Reply-To: <326646@nixpkgs.nixlore.dev>
-References: <326646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] verilator: 5.022 -> 5.026
+Date: Thu, 18 Jul 2024 15:12:09 +0000
+Message-ID: <326895.c2236827331@nixpkgs.nixlore.dev>
+In-Reply-To: <326895@nixpkgs.nixlore.dev>
+References: <326895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326646#pullrequestreview-2186064445
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326895#issuecomment-2236827331
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: vifino <vifino@users.noreply.github.com>
+Ready to merge ?

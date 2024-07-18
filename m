@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.git: pre20240709_142e566a -> pre20240717_464e5925
-Date: Thu, 18 Jul 2024 09:25:21 +0000
-Message-ID: <327940.c2236042664@nixpkgs.nixlore.dev>
-In-Reply-To: <327940@nixpkgs.nixlore.dev>
-References: <327940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] brainflow: init at 5.12.1
+Date: Thu, 18 Jul 2024 09:35:07 +0000
+Message-ID: <328019.r2185248408@nixpkgs.nixlore.dev>
+In-Reply-To: <328019@nixpkgs.nixlore.dev>
+References: <328019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327940#issuecomment-2236042664
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328019#pullrequestreview-2185248408
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/2024-07-15-nix-team-meeting-minutes-161/49228/2
++1 from me, as the person that added the backport label in the first place
+
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>

@@ -1,37 +1,24 @@
-From: "Guanran Wang" <guanran928@outlook.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] element-desktop: 1.11.70 -> 1.11.71
-Date: Thu, 18 Jul 2024 03:20:42 +0000
-Message-ID: <328079.patch.d7324f039ab5@nixpkgs.nixlore.dev>
-In-Reply-To: <328079@nixpkgs.nixlore.dev>
-References: <328079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emacswiki snippets: cleanup
+Date: Thu, 18 Jul 2024 03:20:47 +0000
+Message-ID: <328074.rc1682047311@nixpkgs.nixlore.dev>
+In-Reply-To: <328074@nixpkgs.nixlore.dev>
+References: <328074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328079/commits/d7324f039ab568c9295506f1f19d3e63944a190f
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328074#discussion_r1682047311
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/element/pin.nix      | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+> @@ -7,6 +7,8 @@ in
+>  {
+>    inherit (pkgs) emacspeak;
+>  
+> +  emacswiki = callPackage ./manual-packages/emacswiki { };
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/pin.nix b/pkgs/applications/networking/instant-messengers/element/pin.nix
-index 0a9d9402d052..18da218ebec9 100644
---- a/pkgs/applications/networking/instant-messengers/element/pin.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/pin.nix
-@@ -1,9 +1,9 @@
- {
--  "version" = "1.11.70";
-+  "version" = "1.11.71";
-   "hashes" = {
--    "desktopSrcHash" = "sha256-BLRblkBcl7wGU/sJpvdvRFD0/qBaql0wqJBSZlDkXRw=";
--    "desktopYarnHash" = "1nrnqlvilgs7xzwn1xkx3yh3rwsca47r1rmbzhyylq00bqaym1wf";
--    "webSrcHash" = "sha256-kx6xQIuYSXkkBTYb+fZLL3cuHFcNj7RkC60o6Fyp8LI=";
--    "webYarnHash" = "1pqcdlgwrrjjmmd9ds8dxjb04b2bv0r230dicmbihs719yjrpwmb";
-+    "desktopSrcHash" = "sha256-eS2GU6LRn/697Z4KmBSeYhKT/Bvh2IptbqZ4x7iMj3A=";
-+    "desktopYarnHash" = "0s51309ndra50h08ga1hm0ldmnrqadsm74s6k4hnn7pmb20av0as";
-+    "webSrcHash" = "sha256-UzSqChCa94LqaQpMzwQGPX3G2xxOpP3jp5OvR1iBzRs=";
-+    "webYarnHash" = "096bl6hgxg9xmqfgmdff4cdh6cpzgk7k9gyv2549dgkvvi95709k";
-   };
- }
+What is the motivation/benefit of adding `emacswiki`?
+
+One disadvantage is that one package, e.g., `yes-no`, may remains the same even if its version changes.

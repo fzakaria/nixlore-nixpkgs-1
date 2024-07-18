@@ -1,29 +1,27 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] python3Packages.vllm: 0.3.3->0.5.2
-Date: Thu, 18 Jul 2024 22:04:07 +0000
-Message-ID: <328258.rc1683554772@nixpkgs.nixlore.dev>
-In-Reply-To: <328258@nixpkgs.nixlore.dev>
-References: <328258@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jul 2024 22:04:53 +0000
+Message-ID: <328258.rc1683555262@nixpkgs.nixlore.dev>
+In-Reply-To: <328258.patch.17a50f14daaf@nixpkgs.nixlore.dev>
+References: <328258@nixpkgs.nixlore.dev> <328258.patch.17a50f14daaf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328258#discussion_r1683554772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328258#discussion_r1683555262
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/prometheus-fastapi-instrumentator/default.nix b/pkgs/development/python-modules/prometheus-fastapi-instrumentator/default.nix
-> @@ -0,0 +1,39 @@
+> diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
+> @@ -62,51 +78,42 @@ buildPythonPackage rec {
 > [...]
-> +  pname = "prometheus-fastapi-instrumentator";
-> +  version = "7.0.0";
-> +  format = "pyproject";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "trallnag";
-> +    repo = pname;
-> +    rev = "v${version}";
+>      packaging
+>      setuptools
+>      torch
+>      wheel
+>      which
+> +    cmake
+> +    ninja
+> +    pythonRelaxDepsHook #unclear why this is needed, but it seems to be
 
-```suggestion
-    rev = "refs/tags/v${version}";
-```
+why not maintain alphabetical order?

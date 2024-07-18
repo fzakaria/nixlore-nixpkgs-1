@@ -1,19 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk3: 3.24.42 -> 3.24.43
-Date: Thu, 18 Jul 2024 21:58:52 +0000
-Message-ID: <328259.r2186982577@nixpkgs.nixlore.dev>
-In-Reply-To: <328259@nixpkgs.nixlore.dev>
-References: <328259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubikey-touch-detector - Remove opinionated --libnotify in systemd service unit
+Date: Thu, 18 Jul 2024 22:00:09 +0000
+Message-ID: <328095.r2186984025@nixpkgs.nixlore.dev>
+In-Reply-To: <328095@nixpkgs.nixlore.dev>
+References: <328095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328259#pullrequestreview-2186982577
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328095#pullrequestreview-2186984025
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Changelog loos okay.
+This makes sense to me. Curious to hear @peterhoeg's opinion, since he was the one who added the service definition.
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Reviewed-by: sumnerevans <sumnerevans@users.noreply.github.com>

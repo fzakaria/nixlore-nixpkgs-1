@@ -1,17 +1,20 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "jackyliu16" <jackyliu16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] wolfssl: 5.7.0 -> 5.7.2
-Date: Thu, 18 Jul 2024 07:13:59 +0000
-Message-ID: <328046.r2184917242@nixpkgs.nixlore.dev>
-In-Reply-To: <328046@nixpkgs.nixlore.dev>
-References: <328046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] popping-dikr: init at 1.1.2
+Date: Thu, 18 Jul 2024 07:32:31 +0000
+Message-ID: <327904.rc1682350827@nixpkgs.nixlore.dev>
+In-Reply-To: <327904.patch.923dadfb6587@nixpkgs.nixlore.dev>
+References: <327904@nixpkgs.nixlore.dev> <327904.patch.923dadfb6587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328046#pullrequestreview-2184917242
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327904#discussion_r1682350827
+X-GitHub-Login: jackyliu16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/po/popping-dikr/package.nix b/pkgs/by-name/po/popping-dikr/package.nix
+> @@ -0,0 +1,38 @@
+> +# بسم الله الرحمن الرحيم
+> +# la ilaha illa Allah Mohammed Rassoul Allah
 
-Reviewed-by: vifino <vifino@users.noreply.github.com>
+I dont kown what is the means of it, but just dont add comment not in english and meanless.

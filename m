@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook: 0.4.37 -> 0.4.40
-Date: Wed, 17 Jul 2024 13:57:51 +0000
-Message-ID: <312342.closed.1721224671@nixpkgs.nixlore.dev>
-In-Reply-To: <312342@nixpkgs.nixlore.dev>
-References: <312342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] lvm2: 2.03.23 -> 2.03.25
+Date: Thu, 18 Jul 2024 18:31:35 +0000
+Message-ID: <312314.r2186584934@nixpkgs.nixlore.dev>
+In-Reply-To: <312314@nixpkgs.nixlore.dev>
+References: <312314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312342
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312314#pullrequestreview-2186584934
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>

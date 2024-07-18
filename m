@@ -1,116 +1,50 @@
-From: "Colin" <colin@uninsane.org>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treewide: fix broken references to doc/build-helpers
-Date: Thu, 18 Jul 2024 10:01:29 +0000
-Message-ID: <328133.patch.8280c6c8def4@nixpkgs.nixlore.dev>
-In-Reply-To: <328133@nixpkgs.nixlore.dev>
-References: <328133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.unasync: 0.5.0 -> 0.6.0
+Date: Thu, 18 Jul 2024 10:02:38 +0000
+Message-ID: <328134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328133/commits/8280c6c8def431a56e793f275db3f44c8f6ab238
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328134
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/testers/default.nix         | 18 +++++++++---------
- pkgs/build-support/testers/lychee.nix          |  2 +-
- .../build-support/trivial-builders/default.nix |  2 +-
- 3 files changed, 11 insertions(+), 11 deletions(-)
+## Description of changes
+Diff: https://github.com/python-trio/unasync/compare/v0.5.0...v0.6.0
 
-diff --git a/pkgs/build-support/testers/default.nix b/pkgs/build-support/testers/default.nix
-index dbf9a6d6cb05..32d79fa7cb11 100644
---- a/pkgs/build-support/testers/default.nix
-+++ b/pkgs/build-support/testers/default.nix
-@@ -1,12 +1,12 @@
- { pkgs, pkgsLinux, buildPackages, lib, callPackage, runCommand, stdenv, substituteAll, testers }:
--# Documentation is in doc/builders/testers.chapter.md
-+# Documentation is in doc/build-helpers/testers.chapter.md
- {
-   # See https://nixos.org/manual/nixpkgs/unstable/#tester-lycheeLinkCheck
--  # or doc/builders/testers.chapter.md
-+  # or doc/build-helpers/testers.chapter.md
-   inherit (callPackage ./lychee.nix {}) lycheeLinkCheck;
- 
-   # See https://nixos.org/manual/nixpkgs/unstable/#tester-testBuildFailure
--  # or doc/builders/testers.chapter.md
-+  # or doc/build-helpers/testers.chapter.md
-   testBuildFailure = drv: drv.overrideAttrs (orig: {
-     builder = buildPackages.bash;
-     args = [
-@@ -16,11 +16,11 @@
-   });
- 
-   # See https://nixos.org/manual/nixpkgs/unstable/#tester-testEqualDerivation
--  # or doc/builders/testers.chapter.md
-+  # or doc/build-helpers/testers.chapter.md
-   testEqualDerivation = callPackage ./test-equal-derivation.nix { };
- 
-   # See https://nixos.org/manual/nixpkgs/unstable/#tester-testEqualContents
--  # or doc/builders/testers.chapter.md
-+  # or doc/build-helpers/testers.chapter.md
-   testEqualContents = {
-     assertion,
-     actual,
-@@ -58,7 +58,7 @@
-   '';
- 
-   # See https://nixos.org/manual/nixpkgs/unstable/#tester-testVersion
--  # or doc/builders/testers.chapter.md
-+  # or doc/build-helpers/testers.chapter.md
-   testVersion =
-     { package,
-       command ? "${package.meta.mainProgram or package.pname or package.name} --version",
-@@ -81,7 +81,7 @@
-       fi
-     '';
- 
--  # See doc/builders/testers.chapter.md or
-+  # See doc/build-helpers/testers.chapter.md or
-   # https://nixos.org/manual/nixpkgs/unstable/#tester-invalidateFetcherByDrvHash
-   invalidateFetcherByDrvHash = f: args:
-     let
-@@ -98,7 +98,7 @@
-         else salted;
-     in checked;
- 
--  # See doc/builders/testers.chapter.md or
-+  # See doc/build-helpers/testers.chapter.md or
-   # https://nixos.org/manual/nixpkgs/unstable/#tester-runNixOSTest
-   runNixOSTest =
-     let nixos = import ../../../nixos/lib {
-@@ -114,7 +114,7 @@
-           node.pkgs = pkgsLinux;
-         };
- 
--  # See doc/builders/testers.chapter.md or
-+  # See doc/build-helpers/testers.chapter.md or
-   # https://nixos.org/manual/nixpkgs/unstable/#tester-invalidateFetcherByDrvHash
-   nixosTest =
-     let
-diff --git a/pkgs/build-support/testers/lychee.nix b/pkgs/build-support/testers/lychee.nix
-index 80088dc4f963..ba22ba856973 100644
---- a/pkgs/build-support/testers/lychee.nix
-+++ b/pkgs/build-support/testers/lychee.nix
-@@ -19,7 +19,7 @@ let
-     '';
- 
-   # See https://nixos.org/manual/nixpkgs/unstable/#tester-lycheeLinkCheck
--  # or doc/builders/testers.chapter.md
-+  # or doc/build-helpers/testers.chapter.md
-   lycheeLinkCheck = {
-     site,
-     remap ? { },
-diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-index 1625b0c96719..2a887721d81f 100644
---- a/pkgs/build-support/trivial-builders/default.nix
-+++ b/pkgs/build-support/trivial-builders/default.nix
-@@ -586,7 +586,7 @@ rec {
-   '';
- 
- 
--  # Docs in doc/builders/special/makesetuphook.section.md
-+  # Docs in doc/build-helpers/special/makesetuphook.section.md
-   # See https://nixos.org/manual/nixpkgs/unstable/#sec-pkgs.makeSetupHook
-   makeSetupHook =
-     { name ? lib.warn "calling makeSetupHook without passing a name is deprecated." "hook"
+Changelog: https://github.com/python-trio/unasync/releases/tag/v0.6.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/328134
+base-commit: bfb339b377e531fb54401676870872bb9e2ea84f

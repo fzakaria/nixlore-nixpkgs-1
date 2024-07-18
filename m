@@ -1,15 +1,20 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "nwellnhof" <nwellnhof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] cc-wrapper: add support for `shadowstack` hardening flag
-Date: Thu, 18 Jul 2024 17:40:41 +0000
-Message-ID: <326819.c2237148309@nixpkgs.nixlore.dev>
-In-Reply-To: <326819@nixpkgs.nixlore.dev>
-References: <326819@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_libxml2:_2.12.7_=E2=86=92_2.13.2?=
+Date: Thu, 18 Jul 2024 17:50:01 +0000
+Message-ID: <326637.c2237162698@nixpkgs.nixlore.dev>
+In-Reply-To: <326637@nixpkgs.nixlore.dev>
+References: <326637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326819#issuecomment-2237148309
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326637#issuecomment-2237162698
+X-GitHub-Login: nwellnhof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I regret that I have to inform you that the `libxcrypt` test failure was caused by a seccomp filter blocking access to the `map_shadow_stack` system call. Since this filter is not present in upstream software, the `hardeningDisable` on libxcrypt can be removed again (and it's stdenv rebuild time once again).
+```
+raptor2-unstable> /build/source/src/raptor_www_libxml.c:43:3: warning: implicit declaration of function 'xmlNanoHTTPInit' [8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wimplicit-function-declaration-Wimplicit-function-declaration8;;]
+raptor2-unstable>    43 |   xmlNanoHTTPInit();
+```
+
+You either have to build libxml2 with HTTP or legacy support or build raptor without "www" support.

@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sof-tools: 2.9 -> 2.10
-Date: Thu, 18 Jul 2024 15:08:46 +0000
-Message-ID: <328202.patch.3d6784a1adcd@nixpkgs.nixlore.dev>
-In-Reply-To: <328202@nixpkgs.nixlore.dev>
-References: <328202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofi-emoji: 3.3.0 -> 3.4.0
+Date: Thu, 18 Jul 2024 15:11:58 +0000
+Message-ID: <328190.rc1683026641@nixpkgs.nixlore.dev>
+In-Reply-To: <328190.patch.f1eb0feecf01@nixpkgs.nixlore.dev>
+References: <328190@nixpkgs.nixlore.dev> <328190.patch.f1eb0feecf01@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328202/commits/3d6784a1adcdc90bfc37fa6d2a3253651e257ac1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328190#discussion_r1683026641
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/sof-tools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/rofi-emoji/default.nix b/pkgs/applications/misc/rofi-emoji/default.nix
+> @@ -22,13 +22,13 @@
+> [...]
+> +  version = "3.4.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "Mange";
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "sha256-Y+E5TViKFVtqXMLVEcq1VMLPzG04vfZyThUM7a/fFGM=";
+> +    sha256 = "sha256-tF3yAKRUix+if+45rxg5vq83Pu33TQ6oUKWPIs/l4X0=";
 
-diff --git a/pkgs/by-name/so/sof-tools/package.nix b/pkgs/by-name/so/sof-tools/package.nix
-index 179210da93e3..e7a591849f07 100644
---- a/pkgs/by-name/so/sof-tools/package.nix
-+++ b/pkgs/by-name/so/sof-tools/package.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sof-tools";
--  version = "2.9";
-+  version = "2.10";
- 
-   src = fetchFromGitHub {
-     owner = "thesofproject";
-     repo = "sof";
-     rev = "v${version}";
--    hash = "sha256-AOBJtC40Lu1gWM8w/Vs/nc540bisg58m+qH16F1e6jY=";
-+    hash = "sha256-VmP0z3q1P8LqQ+ELZGkI7lEXGiMYdAPvS8Lbwv6dUyk=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+```suggestion
+    hash = "sha256-tF3yAKRUix+if+45rxg5vq83Pu33TQ6oUKWPIs/l4X0=";
+```
+
+Thx

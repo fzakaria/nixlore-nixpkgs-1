@@ -1,15 +1,33 @@
-From: "truh" <truh@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] Merge pull request #326300 from NixOS/backport-326185-to-release-24.05
-Date: Thu, 18 Jul 2024 11:20:25 +0000
-Message-ID: <328150.patch.50ea933e42e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] linux_testing: 6.10-rc6 -> 6.10-rc7
+Date: Thu, 18 Jul 2024 11:20:26 +0000
+Message-ID: <328150.patch.9b876f3bb364@nixpkgs.nixlore.dev>
 In-Reply-To: <328150@nixpkgs.nixlore.dev>
 References: <328150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/50ea933e42e887d0b89de6d1e92d424f67d44316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/9b876f3bb364963e705719be866ad311ec366d12
 X-GitHub-Login: truh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 50ea933e42e887d0b89de6d1e92d424f67d44316 is a merge and has no patch of its own.]
+(cherry picked from commit 8ee0a2c46c9129974697225a2546152ba193c356)
+---
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index e45449d20e60..01512205ab35 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -1,7 +1,7 @@
+ {
+     "testing": {
+-        "version": "6.10-rc6",
+-        "hash": "sha256:0ajhx148rrk26mhcv03g2gdy0s9hv0vp95rvwfwsjkb0iwm0nfvy"
++        "version": "6.10-rc7",
++        "hash": "sha256:0i29ga9lzqd4zcsbr4bbb122i8nyfhcalihnq3bgsg04dwb36s19"
+     },
+     "6.1": {
+         "version": "6.1.97",

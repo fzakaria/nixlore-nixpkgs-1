@@ -1,23 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tree-wide: use top-level cctools
-Date: Thu, 18 Jul 2024 07:32:51 +0000
-Message-ID: <328077.rc1682351241@nixpkgs.nixlore.dev>
-In-Reply-To: <328077.patch.f9b7f4ec0977@nixpkgs.nixlore.dev>
-References: <328077@nixpkgs.nixlore.dev> <328077.patch.f9b7f4ec0977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitkraken: 10.1.0 -> 10.1.1
+Date: Thu, 18 Jul 2024 07:39:41 +0000
+Message-ID: <328106.r2184978632@nixpkgs.nixlore.dev>
+In-Reply-To: <328106@nixpkgs.nixlore.dev>
+References: <328106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328077#discussion_r1682351241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328106#pullrequestreview-2184978632
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/base16-builder/node-packages.nix b/pkgs/misc/base16-builder/node-packages.nix
-> @@ -12,7 +12,7 @@ let
->    nodeEnv = import ../../development/node-packages/node-env.nix {
->      inherit (pkgs) stdenv lib python2 runCommand writeTextFile writeShellScript;
->      inherit pkgs nodejs;
-> -    libtool = if pkgs.stdenv.isDarwin then pkgs.darwin.cctools else null;
-> +    libtool = if pkgs.stdenv.isDarwin then pkgs.cctools or pkgs.darwin.cctools else null;
+Approved.
 
-Do we really need the or here?
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

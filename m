@@ -1,33 +1,19 @@
-From: "Kartik Gokte" <ksgokte@gmail.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafanaPlugins.grafana-oncall-app: 1.7.1 -> 1.8.5
-Date: Thu, 18 Jul 2024 12:09:34 +0000
-Message-ID: <328156.patch.b60a7dae44a8@nixpkgs.nixlore.dev>
-In-Reply-To: <328156@nixpkgs.nixlore.dev>
-References: <328156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osu-lazer{,-bin}: 2024.625.2 -> 2024.718.0
+Date: Thu, 18 Jul 2024 12:13:40 +0000
+Message-ID: <328145.c2236345614@nixpkgs.nixlore.dev>
+In-Reply-To: <328145@nixpkgs.nixlore.dev>
+References: <328145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328156/commits/b60a7dae44a879e9c3f569eab37c252b050e9fba
-X-GitHub-Login: NukaDuka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328145#issuecomment-2236345614
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../monitoring/grafana/plugins/grafana-oncall-app/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 328145` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-oncall-app/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-oncall-app/default.nix
-index 893a46e87f78..a1d67c5283a5 100644
---- a/pkgs/servers/monitoring/grafana/plugins/grafana-oncall-app/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/grafana-oncall-app/default.nix
-@@ -3,8 +3,8 @@
- grafanaPlugin {
-   pname = "grafana-oncall-app";
-   versionPrefix = "v";
--  version = "1.7.1";
--  zipHash = "sha256-G3QZq26fzv6sJ5j7QKdPPXhEj95iounZO+Ak8cXZDLc=";
-+  version = "1.8.5";
-+  zipHash = "sha256-HuZYHPTWm0EPKQbmapALK2j+PzM+J7gcWM9w8vU2yI0=";
-   meta = with lib; {
-     description = "Developer-friendly incident response for Grafana";
-     license = licenses.agpl3Only;
+  1 package built:
+
+- osu-lazer-bin

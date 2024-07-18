@@ -1,50 +1,91 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "mourogurt" <mourogurt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `Sourcing setup hook *default hook*` spam in writers/trivial builders
-Date: Thu, 18 Jul 2024 17:22:37 +0000
-Message-ID: <328229@nixpkgs.nixlore.dev>
+Subject: Build failure: renderdoc
+Date: Thu, 18 Jul 2024 17:24:16 +0000
+Message-ID: <328230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328229
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328230
+X-GitHub-Login: mourogurt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+### Steps To Reproduce
 
-Thousands of lines of sourcing the default hooks during system upgrades
+Steps to reproduce the behavior:
+`nix-shell -p renderdoc`
+
+### Build log
+
+```
+error:
+       … while calling the 'derivationStrict' builtin
+
+         at /builtin/derivation.nix:9:12: (source not available)
+
+       … while evaluating derivation 'shell'
+         whose name attribute is located at /nix/store/17yva4wrhsh8i272jpswrkjgg7nj87wn-nixos/nixos/pkgs/stdenv/generic/make-derivation.nix:334:7
+
+       … while evaluating attribute 'buildInputs' of derivation 'shell'
+
+         at /nix/store/17yva4wrhsh8i272jpswrkjgg7nj87wn-nixos/nixos/pkgs/stdenv/generic/make-derivation.nix:381:7:
+
+          380|       depsHostHost                = elemAt (elemAt dependencies 1) 0;
+          381|       buildInputs                 = elemAt (elemAt dependencies 1) 1;
+             |       ^
+          382|       depsTargetTarget            = elemAt (elemAt dependencies 2) 0;
+
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: Package ‘shiboken2-5.15.11’ in /nix/store/17yva4wrhsh8i272jpswrkjgg7nj87wn-nixos/nixos/pkgs/development/python-modules/shiboken2/default.nix:54 is marked as broken, refusing to evaluate.
+
+       a) To temporarily allow broken packages, you can use an environment variable
+          for a single invocation of the nix tools.
+
+            $ export NIXPKGS_ALLOW_BROKEN=1
+
+          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
+                then pass `--impure` in order to allow use of environment variables.
+
+       b) For `nixos-rebuild` you can set
+         { nixpkgs.config.allowBroken = true; }
+       in configuration.nix to override this.
+
+       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+         { allowBroken = true; }
+       to ~/.config/nixpkgs/config.nix.
 ```
 
-building '/nix/store/d9cbm028l5i1fgk2zflqw41f5cfcsv1s-50-coredump.conf.drv'...
-sourcing setup hook '/nix/store/yq6n8b0mnk0qxzbs3ajsjcp8ziwqylrl-patchelf-0.15.0/nix-support/setup-hook'
-sourcing setup hook '/nix/store/iks1pihvbilsh5sy8qvpd638k422w9i8-update-autotools-gnu-config-scripts-hook/nix-support/setup-hook'
-sourcing setup hook '/nix/store/h9lc1dpi14z7is86ffhl3ld569138595-audit-tmpdir.sh'
-sourcing setup hook '/nix/store/m54bmrhj6fqz8nds5zcj97w9s9bckc9v-compress-man-pages.sh'
-sourcing setup hook '/nix/store/wgrbkkaldkrlrni33ccvm3b6vbxzb656-make-symlinks-relative.sh'
-sourcing setup hook '/nix/store/5yzw0vhkyszf2d179m0qfkgxmp5wjjx4-move-docs.sh'
-sourcing setup hook '/nix/store/fyaryjvghbkpfnsyw97hb3lyb37s1pd6-move-lib64.sh'
-sourcing setup hook '/nix/store/kd4xwxjpjxi71jkm6ka0np72if9rm3y0-move-sbin.sh'
-sourcing setup hook '/nix/store/pag6l61paj1dc9sv15l7bm5c17xn5kyk-move-systemd-user-units.sh'
-sourcing setup hook '/nix/store/jivxp510zxakaaic7qkrb7v1dd2rdbw9-multiple-outputs.sh'
-sourcing setup hook '/nix/store/ilaf1w22bxi6jsi45alhmvvdgy4ly3zs-patch-shebangs.sh'
-sourcing setup hook '/nix/store/cickvswrvann041nqxb0rxilc46svw1n-prune-libtool-files.sh'
-sourcing setup hook '/nix/store/xyff06pkhki3qy1ls77w10s0v79c9il0-reproducible-builds.sh'
-sourcing setup hook '/nix/store/ngg1cv31c8c7bcm2n8ww4g06nq7s4zhm-set-source-date-epoch-to-latest.sh'
-sourcing setup hook '/nix/store/gps9qrh99j7g02840wv5x78ykmz30byp-strip.sh'
-building '/nix/store/cn0ybnlsililnkkzqfs9pi6cvn9plxhf-tmpfiles.d.drv'...
-sourcing setup hook '/nix/store/yq6n8b0mnk0qxzbs3ajsjcp8ziwqylrl-patchelf-0.15.0/nix-support/setup-hook'
-sourcing setup hook '/nix/store/iks1pihvbilsh5sy8qvpd638k422w9i8-update-autotools-gnu-config-scripts-hook/nix-support/setup-hook'
-sourcing setup hook '/nix/store/h9lc1dpi14z7is86ffhl3ld569138595-audit-tmpdir.sh'
-sourcing setup hook '/nix/store/m54bmrhj6fqz8nds5zcj97w9s9bckc9v-compress-man-pages.sh'
-sourcing setup hook '/nix/store/wgrbkkaldkrlrni33ccvm3b6vbxzb656-make-symlink
-...
+### Additional context
+
+Maybe related to [#325832](https://github.com/NixOS/nixpkgs/issues/325832)
+
+### Notify maintainers
+
+This package has no maintainers.
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+~> nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.9.9, NixOS, 24.11 (Vicuna), 24.11pre652902.693bc46d169f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `"nixos, nixos-master"`
+ - channels(zatm8): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
-
-https://github.com/NixOS/nixpkgs/pull/310387
-
-
-CC 
-@Qyriad @philiptaron
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/328229
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/328230

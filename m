@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitkraken: 10.1.0 -> 10.1.1
-Date: Thu, 18 Jul 2024 07:39:56 +0000
-Message-ID: <328106.merged.1721288396@nixpkgs.nixlore.dev>
-In-Reply-To: <328106@nixpkgs.nixlore.dev>
-References: <328106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] python3Packages.timy: init at 0.4.2
+Date: Thu, 18 Jul 2024 07:40:05 +0000
+Message-ID: <328110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328106
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328110
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad8e011cb82776a72e5ace563df878d5a4d16477.
+Bot-based backport to `release-24.05`, triggered by a label in #290173.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/328110
+base-commit: c716603a63aca44f39bef1986c13402167450e0a

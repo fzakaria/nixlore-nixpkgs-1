@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ifm: init at 4.0.2
-Date: Thu, 18 Jul 2024 18:32:49 +0000
-Message-ID: <328205.c2237242848@nixpkgs.nixlore.dev>
-In-Reply-To: <328205@nixpkgs.nixlore.dev>
-References: <328205@nixpkgs.nixlore.dev>
+Subject: Re: Carla package segfault
+Date: Thu, 18 Jul 2024 18:33:43 +0000
+Message-ID: <328241.c2237244091@nixpkgs.nixlore.dev>
+In-Reply-To: <328241@nixpkgs.nixlore.dev>
+References: <328241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328205#issuecomment-2237242848
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328241#issuecomment-2237244091
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+If you have the same segfault as me, this is most likely due to https://github.com/NixOS/nixpkgs/issues/326333, which is fixed by https://github.com/NixOS/nixpkgs/pull/325893, which hasn't reached `master` or `nixos-unstable`, yet.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4279
+Doing a `strace` of `nix run 'nixpkgs/master#carla'` on my system, I don't see the failing `mkdir`, but with GDB I can see that the segfault comes from PyQt 5.15.9 code.
+
+Is that the same for you?

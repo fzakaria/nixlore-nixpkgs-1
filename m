@@ -1,19 +1,19 @@
-From: "luisnquin" <luisnquin@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: encore
-Date: Thu, 18 Jul 2024 22:13:14 +0000
-Message-ID: <327520.c2237712409@nixpkgs.nixlore.dev>
-In-Reply-To: <327520@nixpkgs.nixlore.dev>
-References: <327520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql80: 8.0.37 -> 8.0.38
+Date: Thu, 18 Jul 2024 23:54:52 +0000
+Message-ID: <327365.r2187074173@nixpkgs.nixlore.dev>
+In-Reply-To: <327365@nixpkgs.nixlore.dev>
+References: <327365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327520#issuecomment-2237712409
-X-GitHub-Login: luisnquin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327365#pullrequestreview-2187074173
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm currently working on this.
+Approved.
 
-The following projects will need to be packaged:
-https://github.com/encoredev/go
-https://github.com/encoredev/encore
+`nixpkgs-review` happy, macos 12 x86_64 & nixos x86_64. `passthru.tests` pass.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

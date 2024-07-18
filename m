@@ -1,15 +1,16 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "jackyliu16" <jackyliu16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mingtest: init at 0.1.9
-Date: Thu, 18 Jul 2024 14:44:49 +0000
-Message-ID: <327902.r2186032074@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jul 2024 15:02:03 +0000
+Message-ID: <327902.c2236804814@nixpkgs.nixlore.dev>
 In-Reply-To: <327902@nixpkgs.nixlore.dev>
 References: <327902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327902#pullrequestreview-2186032074
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327902#issuecomment-2236804814
+X-GitHub-Login: jackyliu16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears to be a dynamic link library that can be used by gtest, but it contains the gtest header itself. Maybe we should use the gtest header in nixpkgs instead, so that it works with our gtest.
+BTW, You may want to squash those commit update the version into one (and remove you update rev operation)
+Nixpkgs normally follow a specify release(if release existed), rather than a commit.

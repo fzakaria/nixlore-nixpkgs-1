@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "aij" <aij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lerc: expose available pkg-config modules via meta
-Date: Thu, 18 Jul 2024 15:52:21 +0000
-Message-ID: <327213.merged.1721317941@nixpkgs.nixlore.dev>
-In-Reply-To: <327213@nixpkgs.nixlore.dev>
-References: <327213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aeon: remove
+Date: Thu, 18 Jul 2024 23:57:12 +0000
+Message-ID: <327280.c2237789830@nixpkgs.nixlore.dev>
+In-Reply-To: <327280@nixpkgs.nixlore.dev>
+References: <327280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327213
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327280#issuecomment-2237789830
+X-GitHub-Login: aij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab294b56c9cf54283448d218dfa8b153d5a2efb3.
+LGTM. I'm not even sure when the last time I used it was. 😅

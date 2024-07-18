@@ -1,17 +1,15 @@
-From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_xanmod: 6.6.39 -> 6.6.40
-Date: Thu, 18 Jul 2024 07:32:24 +0000
-Message-ID: <327698.r2184964307@nixpkgs.nixlore.dev>
-In-Reply-To: <327698@nixpkgs.nixlore.dev>
-References: <327698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: disable pamSupport on darwin
+Date: Thu, 18 Jul 2024 07:40:36 +0000
+Message-ID: <327705.merged.1721288436@nixpkgs.nixlore.dev>
+In-Reply-To: <327705@nixpkgs.nixlore.dev>
+References: <327705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327698#pullrequestreview-2184964307
-X-GitHub-Login: zzzsyyy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327705
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: zzzsyyy <zzzsyyy@users.noreply.github.com>
+Merged into master as 8e4972d63fc6395914c171abf1a21eb21ed5be75.

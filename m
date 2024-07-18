@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] yle-dl: 20240130 -> 20240706
-Date: Thu, 18 Jul 2024 22:56:24 +0000
-Message-ID: <328035.merged.1721343384@nixpkgs.nixlore.dev>
-In-Reply-To: <328035@nixpkgs.nixlore.dev>
-References: <328035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtail: 3.0.5 -> 3.0.7
+Date: Thu, 18 Jul 2024 22:57:18 +0000
+Message-ID: <328026.r2187033079@nixpkgs.nixlore.dev>
+In-Reply-To: <328026@nixpkgs.nixlore.dev>
+References: <328026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328026#pullrequestreview-2187033079
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 71abf252cd9403be2333eef35ebe07cafad1bff5.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

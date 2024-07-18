@@ -1,27 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "lutzberger" <lutzberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] popping-dikr: init at 1.1.2
-Date: Thu, 18 Jul 2024 10:42:01 +0000
-Message-ID: <327904.rc1682623341@nixpkgs.nixlore.dev>
-In-Reply-To: <327904.rc1682353450@nixpkgs.nixlore.dev>
-References: <327904@nixpkgs.nixlore.dev> <327904.rc1682353450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mingtest: init at 0.1.9
+Date: Thu, 18 Jul 2024 11:01:05 +0000
+Message-ID: <327902.rc1682648139@nixpkgs.nixlore.dev>
+In-Reply-To: <327902.rc1682410400@nixpkgs.nixlore.dev>
+References: <327902@nixpkgs.nixlore.dev> <327902.rc1682410400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327904#discussion_r1682623341
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327902#discussion_r1682648139
+X-GitHub-Login: lutzberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/popping-dikr/package.nix b/pkgs/by-name/po/popping-dikr/package.nix
-> @@ -0,0 +1,38 @@
+> diff --git a/pkgs/by-name/mi/mingtest/package.nix b/pkgs/by-name/mi/mingtest/package.nix
+> @@ -0,0 +1,25 @@
 > [...]
-> +    SDL2_ttf
-> +    zig.hook
-> +  ];
+> +     sed -i -e 's$include(CDeploy)$$' CMakeLists.txt
+> +     sed -i -e 's$install_deploy_export()$$' CMakeLists.txt
+> +  '';
 > +
-> +  meta = with lib; {
-> +    description = "Dikr app that shows itself every now and then";
-> +    homepage = "https://github.com/muslimDevCommunity/PoppingDikr";
-> +    # license = licenses.mit;
+> +  buildPhase =''
+> +  '';
+> +
+> +  buildInputs = [ cmake texliveFull ];
 
-it's open source just the license was not decided yet
+Ok, I tryed to load limited packages for texlive, but still stylefiles was missing. I will try to strip it down. In the fist run, it was the fastest to get it running with texlifvFull.

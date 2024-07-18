@@ -1,45 +1,39 @@
-From: "Naxdy" <naxdy@naxdy.org>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] qt6packages.qtwayland: pull pending upstream fix for popup parents
-Date: Thu, 18 Jul 2024 11:19:50 +0000
-Message-ID: <328150.patch.4b8ce6a575e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] open62541: 1.4.1 -> 1.4.2
+Date: Thu, 18 Jul 2024 11:19:51 +0000
+Message-ID: <328150.patch.eb72e90f0b3d@nixpkgs.nixlore.dev>
 In-Reply-To: <328150@nixpkgs.nixlore.dev>
 References: <328150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/4b8ce6a575e495fb87fd6fc3bbe413e9f24eef51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/eb72e90f0b3dc3faec478d1d037aa7e2ac0eaedf
 X-GitHub-Login: truh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c9dfa5fc25c3104f938b86888778c6aa759dc0bc)
+(cherry picked from commit 3fbbebe17b21849402162eb6a1c8b08c940cbed4)
 ---
- pkgs/development/libraries/qt-6/modules/qtwayland.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/op/open62541/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtwayland.nix b/pkgs/development/libraries/qt-6/modules/qtwayland.nix
-index b5f1c71fdd75..82b683d53463 100644
---- a/pkgs/development/libraries/qt-6/modules/qtwayland.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtwayland.nix
-@@ -4,6 +4,7 @@
- , wayland
- , pkg-config
- , libdrm
-+, fetchpatch
- }:
+diff --git a/pkgs/by-name/op/open62541/package.nix b/pkgs/by-name/op/open62541/package.nix
+index 49099e7b0e73..832d376145e1 100644
+--- a/pkgs/by-name/op/open62541/package.nix
++++ b/pkgs/by-name/op/open62541/package.nix
+@@ -30,13 +30,13 @@ in
  
- qtModule {
-@@ -11,4 +12,13 @@ qtModule {
-   propagatedBuildInputs = [ qtbase qtdeclarative ];
-   buildInputs = [ wayland libdrm ];
-   nativeBuildInputs = [ pkg-config ];
-+
-+  patches = [
-+    # Included in qtwayland 6.7.3
-+    # Fixes https://bugs.kde.org/show_bug.cgi?id=489259
-+    (fetchpatch {
-+      url = "https://invent.kde.org/qt/qt/qtwayland/-/commit/92bcb8f6b7a852c7a5d662fc34de561692a7a454.diff";
-+      sha256 = "sha256-XgGO8VnmQHLhUxTGf9CniwkCr5FsFiuUbnVP0NLNekI=";
-+    })
-+  ];
- }
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "open62541";
+-  version = "1.4.1";
++  version = "1.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "open62541";
+     repo = "open62541";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-An8Yg6VSelNV/7poLEOjeiIb0+eMoQWG7sYqhytEKMA=";
++    hash = "sha256-ziKtRojc/MqRPG//HPESzJa0W0YaHOlz2Mi35UujOkU=";
+     fetchSubmodules = true;
+   };
+ 

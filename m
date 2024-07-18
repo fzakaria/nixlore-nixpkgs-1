@@ -1,19 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bcachefs-tools: install fish,bash,zsh shell completions, added version test
-Date: Thu, 18 Jul 2024 13:26:02 +0000
-Message-ID: <327994.c2236520868@nixpkgs.nixlore.dev>
-In-Reply-To: <327994@nixpkgs.nixlore.dev>
-References: <327994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 24.1.3 -> 24.1.4
+Date: Thu, 18 Jul 2024 13:42:55 +0000
+Message-ID: <328006.merged.1721310175@nixpkgs.nixlore.dev>
+In-Reply-To: <328006@nixpkgs.nixlore.dev>
+References: <328006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327994#issuecomment-2236520868
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328006
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 327994` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- bcachefs-tools
+Merged into staging as 7050d966d07d41f2f30540ec657651e70052da3d.

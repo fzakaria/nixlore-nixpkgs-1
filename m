@@ -1,31 +1,20 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vmagent: dont update via nixpkgs-update
-Date: Thu, 18 Jul 2024 05:54:25 +0000
-Message-ID: <328097.patch.4811b4cbb1f0@nixpkgs.nixlore.dev>
-In-Reply-To: <328097@nixpkgs.nixlore.dev>
-References: <328097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] apacheHttpd: 2.4.61 -> 2.4.62
+Date: Thu, 18 Jul 2024 06:00:07 +0000
+Message-ID: <328098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328097/commits/4811b4cbb1f0ad1923196b9ebb0b8f86808e143b
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328098
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vm/vmagent/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Bot-based backport to `release-24.05`, triggered by a label in #328011.
 
-diff --git a/pkgs/by-name/vm/vmagent/package.nix b/pkgs/by-name/vm/vmagent/package.nix
-index de62ddd2d386..f31526026319 100644
---- a/pkgs/by-name/vm/vmagent/package.nix
-+++ b/pkgs/by-name/vm/vmagent/package.nix
-@@ -1,4 +1,8 @@
- { lib, victoriametrics }:
-+
-+# This package is build out of the victoriametrics package.
-+# so no separat update prs are needed for vmagent
-+# nixpkgs-update: no auto update
- lib.addMetaAttrs { mainProgram = "vmagent"; } (
-   victoriametrics.override {
-     withServer = false;
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/328098
+base-commit: c716603a63aca44f39bef1986c13402167450e0a

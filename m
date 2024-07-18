@@ -1,41 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "truh" <truh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] exiv2: 0.28.2 -> 0.28.3
-Date: Thu, 18 Jul 2024 11:19:55 +0000
-Message-ID: <328150.patch.dfeac33400eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] Merge pull request #326108 from NixOS/backport-325964-to-release-24.05
+Date: Thu, 18 Jul 2024 11:19:56 +0000
+Message-ID: <328150.patch.af6ebe11b6ff@nixpkgs.nixlore.dev>
 In-Reply-To: <328150@nixpkgs.nixlore.dev>
 References: <328150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/dfeac33400eb9d273e130bff9299cc6af97ac868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/af6ebe11b6fff8cbaee5d3196f28201ececeef32
 X-GitHub-Login: truh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 67c485796cb2152e029ba01e855391e91476b6ed)
----
- pkgs/development/libraries/exiv2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/exiv2/default.nix b/pkgs/development/libraries/exiv2/default.nix
-index 0ef833b8aa23..5cd9ea1a30e9 100644
---- a/pkgs/development/libraries/exiv2/default.nix
-+++ b/pkgs/development/libraries/exiv2/default.nix
-@@ -20,7 +20,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "exiv2";
--  version = "0.28.2";
-+  version = "0.28.3";
- 
-   outputs = [ "out" "lib" "dev" "doc" "man" ];
- 
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
-     owner = "exiv2";
-     repo = "exiv2";
-     rev = "v${version}";
--    hash = "sha256-0TgvIiuHMeohStIwmHOq4yvTj2H07wyx4w3iIdkrLTc=";
-+    hash = "sha256-KD3kkIQXPcjCVZZrmbn93xYbJ8ryG0mLFbkO5AVqnTw=";
-   };
- 
-   nativeBuildInputs = [
+[nixlore: commit af6ebe11b6fff8cbaee5d3196f28201ececeef32 is a merge and has no patch of its own.]

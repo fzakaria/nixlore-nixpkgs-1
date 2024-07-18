@@ -1,31 +1,39 @@
-From: "Naxdy" <naxdy@naxdy.org>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] neothesia: install icon
-Date: Thu, 18 Jul 2024 11:20:12 +0000
-Message-ID: <328150.patch.356cab293f35@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] pt2-clone: fix NixOS test failure due to whitespace in icon name
+Date: Thu, 18 Jul 2024 11:20:13 +0000
+Message-ID: <328150.patch.23b501cb602d@nixpkgs.nixlore.dev>
 In-Reply-To: <328150@nixpkgs.nixlore.dev>
 References: <328150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/356cab293f359e6f9eca5127ece92e447340b33a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/23b501cb602d63b4ac896b76de9a124dc7c0a17d
 X-GitHub-Login: truh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a5c328c16855dde6a4ba73c887cad6fda89743e2)
+(cherry picked from commit 6ac1f552bae09bbf4c19eccf47583a58cc2738bd)
 ---
- pkgs/by-name/ne/neothesia/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/audio/pt2-clone/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ne/neothesia/package.nix b/pkgs/by-name/ne/neothesia/package.nix
-index 9169d9cabaf2..fbf3624ee0f6 100644
---- a/pkgs/by-name/ne/neothesia/package.nix
-+++ b/pkgs/by-name/ne/neothesia/package.nix
-@@ -51,6 +51,7 @@ rustPlatform.buildRustPackage {
+diff --git a/pkgs/applications/audio/pt2-clone/default.nix b/pkgs/applications/audio/pt2-clone/default.nix
+index 975b44866e81..aa600a87be08 100644
+--- a/pkgs/applications/audio/pt2-clone/default.nix
++++ b/pkgs/applications/audio/pt2-clone/default.nix
+@@ -22,9 +22,13 @@ stdenv.mkDerivation (finalAttrs: {
+ 
    postInstall = ''
-     wrapProgram $out/bin/neothesia --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ wayland libxkbcommon vulkan-loader xorg.libX11 xorg.libXcursor xorg.libXi xorg.libXrender ]}"
-     install -Dm 644 flatpak/com.github.polymeilex.neothesia.desktop $out/share/applications/com.github.polymeilex.neothesia.desktop
-+    install -Dm 644 flatpak/com.github.polymeilex.neothesia.png $out/share/icons/hicolor/256x256/apps/com.github.polymeilex.neothesia.png
+     install -Dm444 "$src/release/other/Freedesktop.org Resources/ProTracker 2 clone.desktop" \
+-      -t $out/share/applications
++      $out/share/applications/pt2-clone.desktop
+     install -Dm444 "$src/release/other/Freedesktop.org Resources/ProTracker 2 clone.png" \
+-      -t $out/share/icons/hicolor/512x512/apps
++      $out/share/icons/hicolor/512x512/apps/pt2-clone.png
++    # gtk-update-icon-cache does not like whitespace. Note that removing this
++    # will not make the build fail, but it will make the NixOS test fail.
++    substituteInPlace $out/share/applications/pt2-clone.desktop \
++      --replace-fail "Icon=ProTracker 2 clone" Icon=pt2-clone
    '';
  
-   env = {
+   passthru.tests = {

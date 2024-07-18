@@ -1,52 +1,15 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "truh" <truh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] .gitignore: ignore .direnv
-Date: Thu, 18 Jul 2024 11:21:10 +0000
-Message-ID: <328150.patch.fe656cbe3216@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_096/100]_Merge_pull_request_#325082_from_LeSuisse/opente?= =?utf-8?q?lemetry-collector-CVE-=E2=80=A6?=
+Date: Thu, 18 Jul 2024 11:21:11 +0000
+Message-ID: <328150.patch.f12ee5f64c6a@nixpkgs.nixlore.dev>
 In-Reply-To: <328150@nixpkgs.nixlore.dev>
 References: <328150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/fe656cbe321651ab51215197e9174594c5a2ea06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/f12ee5f64c6a09995e71c9626d88c4efa983b488
 X-GitHub-Login: truh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a rule to .gitignore to exclude .direnv, the name of the temporary
-directory created by direnv, from the source tree.
-
-Commit f0160baa7af8 (".envrc: init for new shell.nix") is introduced to
-the "master" branch, invoking an official .envrc direnv configuration
-when a developer enters the Nixpkgs source directory.
-
-When checking out the stable-release branches, the rule to exclude the
-temporary directory .direnv got lost from .gitignore, and the temporary
-directory became visible to source control, creating a risk of polluting
-the source tree.
-
-This patch backports the .gitignore rule against .direnv to the stable
-release branch and eliminates such risk of pollution.
-
-Even though the necessity of .envrc inside the source tree is under
-debate, the opinions from both sides support the non-negligible use of
-direct as a developer tool by Nixpkgs contributors, and it would be
-beneficial to have a .gitignore rule to exclude the corresponding
-temporary files whether we have an official .envrc or not.
-
-Partially backport f0160baa7af871ec9fed4e9ec6758104e6c8e0a0
----
- .gitignore | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/.gitignore b/.gitignore
-index 2753c9073832..db5517cfde91 100644
---- a/.gitignore
-+++ b/.gitignore
-@@ -19,6 +19,7 @@ tags
- /doc/manual.pdf
- /source/
- .version-suffix
-+.direnv
- 
- .DS_Store
- .mypy_cache
+[nixlore: commit f12ee5f64c6a09995e71c9626d88c4efa983b488 is a merge and has no patch of its own.]

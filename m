@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.tsc: clean
-Date: Thu, 18 Jul 2024 00:40:49 +0000
-Message-ID: <327946.r2184345585@nixpkgs.nixlore.dev>
-In-Reply-To: <327946@nixpkgs.nixlore.dev>
-References: <327946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.ebuild-mode: clean
+Date: Thu, 18 Jul 2024 00:41:03 +0000
+Message-ID: <327927.r2184345741@nixpkgs.nixlore.dev>
+In-Reply-To: <327927@nixpkgs.nixlore.dev>
+References: <327927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327946#pullrequestreview-2184345585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327927#pullrequestreview-2184345741
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

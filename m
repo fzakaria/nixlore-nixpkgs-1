@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-dist: 0.18.0 -> 0.19.1
-Date: Thu, 18 Jul 2024 05:11:48 +0000
-Message-ID: <328093.patch.93682f498bf3@nixpkgs.nixlore.dev>
-In-Reply-To: <328093@nixpkgs.nixlore.dev>
-References: <328093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gparted: fix GParted not running on Wayland
+Date: Thu, 18 Jul 2024 05:14:34 +0000
+Message-ID: <328086.c2235369763@nixpkgs.nixlore.dev>
+In-Reply-To: <328086@nixpkgs.nixlore.dev>
+References: <328086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328093/commits/93682f498bf33b27fee7523b2a814cf82c4b7a8c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328086#issuecomment-2235369763
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-dist/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hmm, it's still not working for me (on GNOME Wayland):
 
-diff --git a/pkgs/development/tools/rust/cargo-dist/default.nix b/pkgs/development/tools/rust/cargo-dist/default.nix
-index e8a97f906d05..9da50e4ac64a 100644
---- a/pkgs/development/tools/rust/cargo-dist/default.nix
-+++ b/pkgs/development/tools/rust/cargo-dist/default.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-dist";
--  version = "0.18.0";
-+  version = "0.19.1";
- 
-   src = fetchFromGitHub {
-     owner = "axodotdev";
-     repo = "cargo-dist";
-     rev = "v${version}";
--    hash = "sha256-r7f4Ev/ucOFo4cu8zy+UDb2aJh35IMjgwuQ96j0pnw8=";
-+    hash = "sha256-7+z9TVeSwyYwdP+qlvm5CIiDcRGXsM+AyyZnugd3Xk8=";
-   };
- 
--  cargoHash = "sha256-GvzYoCbpn/q+jXyIfNgZ7j0cyCiJk7ipICAeGgMfkyw=";
-+  cargoHash = "sha256-BgU99C0SJuxEOmIYRX/iy4243tiMeKCvCwc0AvKMhsk=";
- 
-   nativeBuildInputs = [
-     pkg-config
+```
+.cache/nixpkgs-review/pr-328086 via  impure (review-shell) took 2s 
+❯ results/gparted/bin/gparted 
+localuser:root being added to access control list
+
+(gpartedbin:201395): Gtk-WARNING **: 13:14:04.020: cannot open display: 
+localuser:root being removed from access control list
+
+.cache/nixpkgs-review/pr-328086 via  impure (review-shell) took 3s 
+❯ echo $WAYLAND_DISPLAY $DISPLAY 
+wayland-0 :0
+```

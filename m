@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Vinetos" <Vinetos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libheif: 1.17.6 -> 1.18.0
-Date: Thu, 18 Jul 2024 14:03:02 +0000
-Message-ID: <326431.merged.1721311382@nixpkgs.nixlore.dev>
-In-Reply-To: <326431@nixpkgs.nixlore.dev>
-References: <326431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.doc8: fix build by pinning docutils to 0.20.x
+Date: Thu, 18 Jul 2024 14:03:57 +0000
+Message-ID: <326279.closed.1721311437@nixpkgs.nixlore.dev>
+In-Reply-To: <326279@nixpkgs.nixlore.dev>
+References: <326279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326431
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326279
+X-GitHub-Login: Vinetos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0b540f1cecd813db2428f4495cab80f62e48e352.
+Closed without merging.

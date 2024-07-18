@@ -1,22 +1,23 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cmsdials: init at 1.2.0
-Date: Thu, 18 Jul 2024 20:27:51 +0000
-Message-ID: <326255.c2237504001@nixpkgs.nixlore.dev>
-In-Reply-To: <326255@nixpkgs.nixlore.dev>
-References: <326255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix Python venv creation
+Date: Thu, 18 Jul 2024 21:49:31 +0000
+Message-ID: <326094.rc1683545195@nixpkgs.nixlore.dev>
+In-Reply-To: <326094.patch.2472acfa2b23@nixpkgs.nixlore.dev>
+References: <326094@nixpkgs.nixlore.dev> <326094.patch.2472acfa2b23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326255#issuecomment-2237504001
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326094#discussion_r1683545195
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/interpreters/python/sitecustomize.py b/pkgs/development/interpreters/python/sitecustomize.py
+> @@ -1,39 +0,0 @@
+> -"""
+> -This is a Nix-specific module for discovering modules built with Nix.
+> -
+> -The module recursively adds paths that are on `NIX_PYTHONPATH` to `sys.path`. In
+> -order to process possible `.pth` files `site.addsitedir` is used.
 
-  4 packages built:
-
-- python311Packages.cmsdials
-- python311Packages.cmsdials.dist
-- python312Packages.cmsdials
-- python312Packages.cmsdials.dist
+Does dropping `sitecustomize.py` mean that packages whose correct behavior relies on `.pth` files (like `setuptools` as discovered in https://github.com/NixOS/nixpkgs/pull/326321#discussion_r1675743173) would be broken? Or have I overthought this?

@@ -1,34 +1,15 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "truh" <truh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] vscode-extensions.phind.phind: 0.22.2 -> 0.25.3
-Date: Thu, 18 Jul 2024 11:20:59 +0000
-Message-ID: <328150.patch.a05370c8c5a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] Merge pull request #325778 from NixOS/backport-316166-to-release-24.05
+Date: Thu, 18 Jul 2024 11:21:00 +0000
+Message-ID: <328150.patch.ed8250902108@nixpkgs.nixlore.dev>
 In-Reply-To: <328150@nixpkgs.nixlore.dev>
 References: <328150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/a05370c8c5a4e185a5fcbdddae2cbeb7cd04363e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/ed8250902108a84946c62bcf8e37327d9f2de011
 X-GitHub-Login: truh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bd3e369cd7f3d6621d467a9c3742a5fe3cc58958)
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 3c15c90f4f0c..b4e636e8e80f 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3363,8 +3363,8 @@ let
-         mktplcRef = {
-           name = "phind";
-           publisher = "phind";
--          version = "0.22.2";
--          hash = "sha256-nN/7IVa4WaA5V39CHx0nrvWBmBNtISvAINTQzk02x1w=";
-+          version = "0.25.3";
-+          hash = "sha256-GPFeI7tVLfzlGyal2LbsyTgPkWY/nPWnXtS38S9pvxo=";
-         };
-         meta = {
-           description = "Using Phind AI service to provide answers based on the code context";
+[nixlore: commit ed8250902108a84946c62bcf8e37327d9f2de011 is a merge and has no patch of its own.]

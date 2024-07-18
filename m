@@ -1,17 +1,19 @@
-From: "ri-char" <ri-char@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] affine: 0.15.2 -> 0.15.6
-Date: Thu, 18 Jul 2024 15:25:01 +0000
-Message-ID: <327672.r2186185220@nixpkgs.nixlore.dev>
-In-Reply-To: <327672@nixpkgs.nixlore.dev>
-References: <327672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.devito: fix hash
+Date: Thu, 18 Jul 2024 15:36:31 +0000
+Message-ID: <327643.r2186212898@nixpkgs.nixlore.dev>
+In-Reply-To: <327643@nixpkgs.nixlore.dev>
+References: <327643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327672#pullrequestreview-2186185220
-X-GitHub-Login: ri-char
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327643#pullrequestreview-2186212898
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ri-char <ri-char@users.noreply.github.com>
+Sorry for having introduced it... Thanks for the fix !
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

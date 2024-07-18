@@ -1,22 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] playwright: package with buildNpmPackage
-Date: Mon, 15 Jul 2024 18:12:08 +0000
-Message-ID: <302759.r2177401462@nixpkgs.nixlore.dev>
-In-Reply-To: <302759@nixpkgs.nixlore.dev>
-References: <302759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kakoune-lsp: 16.0.0 -> 17.1.1
+Date: Thu, 18 Jul 2024 12:15:23 +0000
+Message-ID: <302761.c2236348687@nixpkgs.nixlore.dev>
+In-Reply-To: <302761@nixpkgs.nixlore.dev>
+References: <302761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302759#pullrequestreview-2177401462
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302761#issuecomment-2236348687
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-* I built this successfully on `aarch64-darwin`, with a disabled sandbox - but that's already been needed before that PR on darwin.
-* Some smaller style-related comments regarding update.sh. I also think that the update script could maybe be moved to `pkgs/development/web/playwright`, as it's mostly affecting the driver.nix file there?
-* I think the bundling solution works well, Thanks :)
-* As this PR is more up-to-date now, I'll re-base & update https://github.com/NixOS/nixpkgs/pull/298944 once this one got merged.
-
-Reviewed-by: phaer <phaer@users.noreply.github.com>
+what's blocking this from being merged?

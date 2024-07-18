@@ -1,35 +1,35 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] nixVersions.nix_2_21: 2.21.3 -> 2.21.4
-Date: Thu, 18 Jul 2024 11:20:21 +0000
-Message-ID: <328150.patch.3819697a6ba8@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] nixVersions.nix_2_22: 2.22.2 -> 2.22.3
+Date: Thu, 18 Jul 2024 11:20:22 +0000
+Message-ID: <328150.patch.68fdfb07f57d@nixpkgs.nixlore.dev>
 In-Reply-To: <328150@nixpkgs.nixlore.dev>
 References: <328150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/3819697a6ba8b9ff56c98cba277d14ccdc0c6317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/68fdfb07f57dc1e8a9abd99f0c68dff7f61c7fe9
 X-GitHub-Login: truh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/NixOS/nix/compare/2.21.3...2.21.4
-(cherry picked from commit f3f9b31b68c6842803d971269a8e522d20d518cf)
+Diff: https://github.com/NixOS/nix/compare/2.22.2...2.22.3
+(cherry picked from commit 993ef543734f7bdb6b2103a3fdad3b7e8dfac045)
 ---
  pkgs/tools/package-management/nix/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index bd5e01b30223..4bc11933bdfe 100644
+index 4bc11933bdfe..a5901f92cb1b 100644
 --- a/pkgs/tools/package-management/nix/default.nix
 +++ b/pkgs/tools/package-management/nix/default.nix
-@@ -165,8 +165,8 @@ in lib.makeExtensible (self: ({
+@@ -171,8 +171,8 @@ in lib.makeExtensible (self: ({
    };
  
-   nix_2_21 = common {
--    version = "2.21.3";
--    hash = "sha256-oaRT9rGrYKxebZ6aiBFTx2OwcIDQthkzRdeez3EARH4=";
-+    version = "2.21.4";
-+    hash = "sha256-c6nVZ0pSrfhFX3eVKqayS+ioqyAGp3zG9ZPO5rkXFRQ=";
-     self_attribute_name = "nix_2_21";
+   nix_2_22 = common {
+-    version = "2.22.2";
+-    hash = "sha256-/ABtOUnfN6od/MtLxO5cJX90Ags/vOBQav6MyhKy4r4=";
++    version = "2.22.3";
++    hash = "sha256-l04csH5rTWsK7eXPWVxJBUVRPMZXllFoSkYFTq/i8WU=";
+     self_attribute_name = "nix_2_22";
    };
  

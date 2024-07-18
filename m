@@ -1,19 +1,17 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "mistydemeo" <mistydemeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] regreet: add options for controlling theming
-Date: Thu, 18 Jul 2024 16:09:04 +0000
-Message-ID: <328130.r2186315786@nixpkgs.nixlore.dev>
-In-Reply-To: <328130@nixpkgs.nixlore.dev>
-References: <328130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-dist: 0.18.0 -> 0.19.1
+Date: Thu, 18 Jul 2024 16:10:21 +0000
+Message-ID: <328093.r2186318832@nixpkgs.nixlore.dev>
+In-Reply-To: <328093@nixpkgs.nixlore.dev>
+References: <328093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328130#pullrequestreview-2186315786
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328093#pullrequestreview-2186318832
+X-GitHub-Login: mistydemeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM!
-
-Reviewed-by: fufexan <fufexan@users.noreply.github.com>
+Reviewed-by: mistydemeo <mistydemeo@users.noreply.github.com>

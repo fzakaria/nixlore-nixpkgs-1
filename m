@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "frogamic" <frogamic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] man-pages: 6.9 -> 6.9.1
-Date: Thu, 18 Jul 2024 00:18:41 +0000
-Message-ID: <321326.merged.1721261921@nixpkgs.nixlore.dev>
-In-Reply-To: <321326@nixpkgs.nixlore.dev>
-References: <321326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.spsdk 2.1.1 -> 2.2.0
+Date: Thu, 18 Jul 2024 06:53:45 +0000
+Message-ID: <321158.c2235760726@nixpkgs.nixlore.dev>
+In-Reply-To: <321158@nixpkgs.nixlore.dev>
+References: <321158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321326
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321158#issuecomment-2235760726
+X-GitHub-Login: frogamic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68dca26db6b10faed031b0902b856ab83276fcb7.
+@NixOS/nixpkgs-merge-bot merge

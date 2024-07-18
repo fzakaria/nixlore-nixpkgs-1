@@ -1,15 +1,34 @@
-From: "truh" <truh@users.noreply.github.com>
+From: "Boris Petrov" <boris.v.petrov@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_088/100]_Merge_pull_request_#326589_from_Shawn8901/backp?= =?utf-8?q?ort-325904-to-release-=E2=80=A6?=
-Date: Thu, 18 Jul 2024 11:21:03 +0000
-Message-ID: <328150.patch.9b665d7b30bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] pixelorama: copy icon during install phase
+Date: Thu, 18 Jul 2024 11:21:04 +0000
+Message-ID: <328150.patch.9c27e1d6fdb1@nixpkgs.nixlore.dev>
 In-Reply-To: <328150@nixpkgs.nixlore.dev>
 References: <328150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/9b665d7b30bb1cc47356d04d9e16b5c47a38652c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/9c27e1d6fdb1b4df873fce9400a50cd52c9e8f0f
 X-GitHub-Login: truh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 9b665d7b30bb1cc47356d04d9e16b5c47a38652c is a merge and has no patch of its own.]
+Copying the icon to `share/icons` allows for DEs such as KDE or
+GNOME to pick it up and show it in desktop entries.
+
+(cherry picked from commit 3cfacf288ac55ea44d0d9d73ac55de6d87804319)
+---
+ pkgs/applications/editors/pixelorama/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/editors/pixelorama/default.nix b/pkgs/applications/editors/pixelorama/default.nix
+index b4719dcd4fbb..9f9900a092a7 100644
+--- a/pkgs/applications/editors/pixelorama/default.nix
++++ b/pkgs/applications/editors/pixelorama/default.nix
+@@ -69,6 +69,7 @@ in stdenv.mkDerivation (finalAttrs: {
+     install -D -m 755 -t $out/libexec ./build/pixelorama
+     install -D -m 644 -t $out/libexec ./build/pixelorama.pck
+     install -D -m 644 -t $out/share/applications ./Misc/Linux/com.orama_interactive.Pixelorama.desktop
++    install -D -m 644 -T ./assets/graphics/icons/icon.png $out/share/icons/hicolor/256x256/apps/pixelorama.png
+     install -d -m 755 $out/bin
+     ln -s $out/libexec/pixelorama $out/bin/pixelorama
+ 

@@ -1,40 +1,63 @@
-From: =?utf-8?q?W=C3=B6lfchen?= <115360611+W-lfchen@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obsidian: 1.6.5 -> 1.6.7
-Date: Thu, 18 Jul 2024 21:50:14 +0000
-Message-ID: <328271.patch.a8c8ce96d18e@nixpkgs.nixlore.dev>
-In-Reply-To: <328271@nixpkgs.nixlore.dev>
-References: <328271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.langchain-openai: init at 0.1.17
+Date: Thu, 18 Jul 2024 21:50:20 +0000
+Message-ID: <328207.c2237681763@nixpkgs.nixlore.dev>
+In-Reply-To: <328207@nixpkgs.nixlore.dev>
+References: <328207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328271/commits/a8c8ce96d18e189950e454cae99ac3b93e846d7d
-X-GitHub-Login: w-lfchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328207#issuecomment-2237681763
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/obsidian/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 328207` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
-index 9ca05a653a35..f3bd7ef37bad 100644
---- a/pkgs/applications/misc/obsidian/default.nix
-+++ b/pkgs/applications/misc/obsidian/default.nix
-@@ -13,7 +13,7 @@
- let
-   inherit (stdenv.hostPlatform) system;
-   pname = "obsidian";
--  version = "1.6.5";
-+  version = "1.6.7";
-   appname = "Obsidian";
-   meta = with lib; {
-     description = "Powerful knowledge base that works on top of a local folder of plain text Markdown files";
-@@ -26,7 +26,7 @@ let
-   filename = if stdenv.isDarwin then "Obsidian-${version}.dmg" else "obsidian-${version}.tar.gz";
-   src = fetchurl {
-     url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/${filename}";
--    hash = if stdenv.isDarwin then "sha256-gA6FkCalGw0pgnCbOJliItLzMGr+CG9r6mSMdvVUAoQ=" else "sha256-9goJnKOgJk5TrFUNz4vff8704cvHfqZpGL/iBkcU2GY=";
-+    hash = if stdenv.isDarwin then "sha256-rFXmhlxXlVz5nCrXMmfYGaxe4/wnBRdFxsfiwiIDHgw=" else "sha256-ok1fedN8+OXBisFpVXbKRW2OhE4o9MC9lJmtMMST6V8=";
-   };
- 
-   icon = fetchurl {
+  2 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+
+  40 packages built:
+
+- open-webui
+- open-webui.dist
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.langchain
+- python311Packages.langchain-azure-dynamic-sessions
+- python311Packages.langchain-azure-dynamic-sessions.dist
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-huggingface
+- python311Packages.langchain-huggingface.dist
+- python311Packages.langchain-mongodb
+- python311Packages.langchain-mongodb.dist
+- python311Packages.langchain-openai
+- python311Packages.langchain-openai.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python312Packages.langchain
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-azure-dynamic-sessions.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+- python312Packages.langchain-openai
+- python312Packages.langchain-openai.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist

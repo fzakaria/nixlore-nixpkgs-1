@@ -1,34 +1,21 @@
-From: "danilopedraza" <danilopedraza@users.noreply.github.com>
+From: "solardiz" <solardiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_wasm-pack_0.12.1_=E2=86=92_0.13.0?=
-Date: Thu, 18 Jul 2024 17:09:00 +0000
-Message-ID: <328228@nixpkgs.nixlore.dev>
+Subject: Re: john: Missing AVX2 support
+Date: Thu, 18 Jul 2024 17:11:12 +0000
+Message-ID: <328226.c2237103625@nixpkgs.nixlore.dev>
+In-Reply-To: <328226@nixpkgs.nixlore.dev>
+References: <328226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328228
-X-GitHub-Login: danilopedraza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328226#issuecomment-2237103625
+X-GitHub-Login: solardiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: wasm-pack
-- Latest released version: 0.13.0
+> Arch builds the project multiple times with different levels of CPU features
 
-- Current version on the unstable channel: 0.12.1
-- Current version on the stable/release channel: 0.12.1
+Yes, but upon a closer look at the commit you referenced, apparently they only build up to AVX/XOP at best, not including AVX2 and AVX512BW. Something they could want to fix. cc: @anthraxx
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+> so that user can choose between performance and compatibility
 
-**Notify maintainers**
-
-@dhl
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-I just tried to make a PR with the change, but I got [this error](https://github.com/rust-lang/cmake-rs/issues/118) when I tried to build (while compiling `libz-ng-sys v1.1.15`), and `nixpkgs-review rev HEAD` used all of my RAM while running (it did not finish). I'm using a x86-64 machine with Debian.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/328228
+No, so that our automatic CPU fallback feature works (progressively invoking a less capable binary until the CPU requirement check passes, which is transparent to the user).

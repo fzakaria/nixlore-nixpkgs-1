@@ -1,29 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] changeme: init at 1.2.3
-Date: Thu, 18 Jul 2024 09:20:26 +0000
-Message-ID: <325188.rc1682507514@nixpkgs.nixlore.dev>
-In-Reply-To: <325188.patch.e04f1a7f3d60@nixpkgs.nixlore.dev>
-References: <325188@nixpkgs.nixlore.dev> <325188.patch.e04f1a7f3d60@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pinocchio: 3.0.0 -> 3.1.0
+Date: Thu, 18 Jul 2024 09:27:14 +0000
+Message-ID: <325214.c2236046400@nixpkgs.nixlore.dev>
+In-Reply-To: <325214@nixpkgs.nixlore.dev>
+References: <325214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325188#discussion_r1682507514
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325214#issuecomment-2236046400
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/changeme/package.nix b/pkgs/by-name/ch/changeme/package.nix
-> @@ -0,0 +1,98 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "A default credential scanner";
-> +    homepage = "https://github.com/ztgrace/changeme";
-> +    license = lib.licenses.gpl3Only;
-> +    maintainers = with lib.maintainers; [ tochiaha ];
-> +    mainProgram = "changeme";
-> +    platforms = lib.platforms.all;
+Result of `nixpkgs-review pr 325214` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-```
-defaults to unix here already
+  8 packages built:
+
+- crocoddyl
+- pinocchio
+- python311Packages.crocoddyl
+- python311Packages.example-robot-data
+- python311Packages.pinocchio
+- python312Packages.crocoddyl
+- python312Packages.example-robot-data
+- python312Packages.pinocchio

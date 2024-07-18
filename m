@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "zoechi" <zoechi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verilog: rename to actual name iverilog
-Date: Thu, 18 Jul 2024 04:39:18 +0000
-Message-ID: <326966.merged.1721277558@nixpkgs.nixlore.dev>
-In-Reply-To: <326966@nixpkgs.nixlore.dev>
-References: <326966@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: routersploit
+Date: Thu, 18 Jul 2024 06:05:47 +0000
+Message-ID: <326970.c2235695138@nixpkgs.nixlore.dev>
+In-Reply-To: <326970@nixpkgs.nixlore.dev>
+References: <326970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326966
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326970#issuecomment-2235695138
+X-GitHub-Login: zoechi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87cb6e7002e2f7bdf66b4a046b60f0d97dbec31a.
+I get the error `ModuleNotFoundError: No module named 'asyncore'` with the `auto-cpufreq` when executing `auto-cpufreq`. Might be a wider Python 12 issue

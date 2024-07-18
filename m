@@ -1,49 +1,55 @@
-From: "balacij" <balacij@users.noreply.github.com>
+From: "Jason Balaci" <jason@balaci.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vikunja: 0.24.0 -> 0.24.1
-Date: Thu, 18 Jul 2024 18:23:09 +0000
-Message-ID: <328240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vikunja: 0.24.0 -> 0.24.1
+Date: Thu, 18 Jul 2024 18:23:10 +0000
+Message-ID: <328240.patch.ee51a9e129b2@nixpkgs.nixlore.dev>
+In-Reply-To: <328240@nixpkgs.nixlore.dev>
+References: <328240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328240/commits/ee51a9e129b2247a52aec3da129808c56327b0db
 X-GitHub-Login: balacij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[Vikunja 0.24.1 changelog](https://vikunja.io/changelog/vikunja-v0.24.1-was-released)
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/vi/vikunja/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328240
-base-commit: ff5889a84c9a0a1465d26045efcf375230d37c37
+diff --git a/pkgs/by-name/vi/vikunja/package.nix b/pkgs/by-name/vi/vikunja/package.nix
+index baf2d46e36c9..9af6170d5663 100644
+--- a/pkgs/by-name/vi/vikunja/package.nix
++++ b/pkgs/by-name/vi/vikunja/package.nix
+@@ -1,12 +1,12 @@
+ { lib, fetchFromGitHub, stdenv, nodejs, pnpm, buildGoModule, mage, writeShellScriptBin, nixosTests }:
+ 
+ let
+-  version = "0.24.0";
++  version = "0.24.1";
+   src = fetchFromGitHub {
+     owner = "go-vikunja";
+     repo = "vikunja";
+     rev = "v${version}";
+-    hash = "sha256-KbtyDGuJN63mFEhAPCqV0tajAq1ZIR3CmN9Deb5XWcU=";
++    hash = "sha256-39S7Xl8He+unIkAZ9GnjqWHBOfdDj4rSUmrExB+Q6Vc=";
+   };
+ 
+   frontend = stdenv.mkDerivation (finalAttrs: {
+@@ -17,7 +17,7 @@ let
+ 
+     pnpmDeps = pnpm.fetchDeps {
+       inherit (finalAttrs) pname version src sourceRoot;
+-      hash = "sha256-KmeZlvt7DA5uDFSkYS71k8qCaHRw3sSTn1NfJPCJxpA=";
++      hash = "sha256-iEcic/oQ33IO9tWqIQGfyjSY4YpJ8FckaI59qTgdq3c=";
+     };
+ 
+     nativeBuildInputs = [
+@@ -67,7 +67,7 @@ buildGoModule {
+     in
+     [ fakeGit mage ];
+ 
+-  vendorHash = "sha256-SnVCc6SWG6LH2ZzKV1A2dvO9/4wYzwnINO1Kyz1+3kg=";
++  vendorHash = "sha256-oOa9qTy5jNYq05Tbp9hI4L0OBtKtglhk6Uz380nZH1Y=";
+ 
+   inherit frontend;
+ 

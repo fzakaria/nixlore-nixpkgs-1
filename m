@@ -1,15 +1,15 @@
-From: "jackyliu16" <jackyliu16@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] popping-dikr: init at 1.1.2
-Date: Thu, 18 Jul 2024 07:40:51 +0000
-Message-ID: <327904.c2235837687@nixpkgs.nixlore.dev>
-In-Reply-To: <327904@nixpkgs.nixlore.dev>
-References: <327904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vmagent: 1.101.0 -> 1.102.0
+Date: Thu, 18 Jul 2024 07:42:24 +0000
+Message-ID: <328048.c2235840195@nixpkgs.nixlore.dev>
+In-Reply-To: <328048@nixpkgs.nixlore.dev>
+References: <328048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327904#issuecomment-2235837687
-X-GitHub-Login: jackyliu16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328048#issuecomment-2235840195
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And you should consider to add yourself as maintainers, just check maintainers/maintainers-list file and make some change.
+https://github.com/NixOS/nixpkgs/pull/328097

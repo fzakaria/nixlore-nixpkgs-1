@@ -1,27 +1,27 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "4ever2" <4ever2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg_4: fix build issue introduced by texinfo 7.1 update
-Date: Thu, 18 Jul 2024 15:33:32 +0000
-Message-ID: <326249.rc1683061492@nixpkgs.nixlore.dev>
-In-Reply-To: <326249.rc1681055181@nixpkgs.nixlore.dev>
-References: <326249@nixpkgs.nixlore.dev> <326249.rc1681055181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] coqPackages.elm-extraction: init at 0.1.0
+Date: Thu, 18 Jul 2024 15:54:13 +0000
+Message-ID: <326305.rc1683090923@nixpkgs.nixlore.dev>
+In-Reply-To: <326305.rc1682781171@nixpkgs.nixlore.dev>
+References: <326305@nixpkgs.nixlore.dev> <326305.rc1682781171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326249#discussion_r1683061492
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326305#discussion_r1683090923
+X-GitHub-Login: 4ever2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-> @@ -761,7 +761,9 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    strictDeps = true;
->  
-> -  nativeBuildInputs = [ removeReferencesTo addDriverRunpath perl pkg-config texinfo yasm ]
-> +  nativeBuildInputs = [ removeReferencesTo addDriverRunpath perl pkg-config yasm ]
-> +  # Texinfo version 7 introduced breaking changes, which older versions of ffmpeg do not handle.
+> diff --git a/pkgs/development/coq-modules/elm-extraction/default.nix b/pkgs/development/coq-modules/elm-extraction/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  domain = "github.com";
+> +
+> +  inherit version;
+> +  defaultVersion = with versions; switch [coq.coq-version metacoq.version] [
+> +    { cases = ["8.17" "1.3.1-8.17"]; out = "0.1.0"; }
+> +    { cases = ["8.18" "1.3.1-8.18"]; out = "0.1.0"; }
+> +    { cases = ["8.19" "1.3.1-8.19"]; out = "0.1.0"; }
+> +  ] null;
 
-Thanks for the clarification, @Atemu, I haven't found a definite answer on that (yet).
-
-What is left to do on this PR in order to move forward? 🙂 
-Just the comment change requested above?
+We need to check the `metacoq` version as this release is only compatible with version 1.3.1 but maybe it is possible to turn it into one case using `range`?

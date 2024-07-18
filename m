@@ -1,15 +1,16 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readeck: init at 0.14.0
-Date: Wed, 17 Jul 2024 03:43:21 +0000
-Message-ID: <315096.c2232311307@nixpkgs.nixlore.dev>
-In-Reply-To: <315096@nixpkgs.nixlore.dev>
-References: <315096@nixpkgs.nixlore.dev>
+Subject: Re: blueman: blueman-manager fails to activate via D-BUS
+Date: Thu, 18 Jul 2024 13:38:23 +0000
+Message-ID: <315173.c2236547893@nixpkgs.nixlore.dev>
+In-Reply-To: <315173@nixpkgs.nixlore.dev>
+References: <315173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315096#issuecomment-2232311307
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315173#issuecomment-2236547893
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A lot of interest, but no time in the near future. If you want to package it yourself, feel free to do so. I'll close this MR in that case
+Consider checking if [Bluetooth](https://wiki.gentoo.org/wiki/Bluetooth) driver is initializing correctly at `dmesg` and `hciconfig`.
+On my case, it wasn't. (I had to manually enable the driver for my motherboard.)

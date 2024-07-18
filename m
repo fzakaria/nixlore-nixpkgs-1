@@ -1,34 +1,32 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] linux_latest-libre: 19584 -> 19597
-Date: Thu, 18 Jul 2024 11:20:31 +0000
-Message-ID: <328150.patch.896a260d9a85@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] linux/hardened: fix syntax in update-script
+Date: Thu, 18 Jul 2024 11:20:32 +0000
+Message-ID: <328150.patch.0a1933676580@nixpkgs.nixlore.dev>
 In-Reply-To: <328150@nixpkgs.nixlore.dev>
 References: <328150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/896a260d9a851b18dad3a6d2cc1cb8e304f176fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/0a193367658061914e877c4373fc3885cd8d0a05
 X-GitHub-Login: truh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c63531f954b6cd76c298d09aebdb52e10d0b0f0a)
+(cherry picked from commit 161aa16c6d292122f7b55647ae9b39381e1aff43)
 ---
- pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/hardened/update.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
-index 3571d3453aca..280b8cdb879f 100644
---- a/pkgs/os-specific/linux/kernel/linux-libre.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
-@@ -1,8 +1,8 @@
- { stdenv, lib, fetchsvn, linux
- , scripts ? fetchsvn {
-     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/branches/";
--    rev = "19584";
--    sha256 = "1vhk4jnx8f98lkj2isrms2jm9c5qrpgayxbhawslqrprq1pmzlif";
-+    rev = "19597";
-+    sha256 = "0bxljx9dgz23ax2pjvx07sqks4s7al2qhn3zcjyxfqv69a0awa8w";
-   }
- , ...
- }:
+diff --git a/pkgs/os-specific/linux/kernel/hardened/update.py b/pkgs/os-specific/linux/kernel/hardened/update.py
+index 1e34ca209aa9..8b46137afb37 100755
+--- a/pkgs/os-specific/linux/kernel/hardened/update.py
++++ b/pkgs/os-specific/linux/kernel/hardened/update.py
+@@ -158,7 +158,7 @@ def fetch_patch(*, name: str, release_info: ReleaseInfo) -> Optional[Patch]:
+ 
+ def parse_version(version_str: str) -> Version:
+     version: Version = []
+-    for component in re.split('\.|\-', version_str):
++    for component in re.split(r'\.|\-', version_str):
+         try:
+             version.append(int(component))
+         except ValueError:

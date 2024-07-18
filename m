@@ -1,58 +1,15 @@
-From: "Charles Hall" <charles@computer.surgery>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-llvm-cov: 0.6.10 -> 0.6.11
-Date: Thu, 18 Jul 2024 23:29:15 +0000
-Message-ID: <328287.patch.c07cdd34deca@nixpkgs.nixlore.dev>
-In-Reply-To: <328287@nixpkgs.nixlore.dev>
-References: <328287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpf-linker: 0.9.5 -> 0.9.12
+Date: Thu, 18 Jul 2024 23:29:36 +0000
+Message-ID: <328224.c2237773092@nixpkgs.nixlore.dev>
+In-Reply-To: <328224@nixpkgs.nixlore.dev>
+References: <328224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328287/commits/c07cdd34decacb4cac467962b20c94b3670d89a0
-X-GitHub-Login: CobaltCause
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328224#issuecomment-2237773092
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-llvm-cov/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
-index 5bced7f36e9c..5c9ac80d56e7 100644
---- a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
-+++ b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
-@@ -26,7 +26,7 @@
- 
- let
-   pname = "cargo-llvm-cov";
--  version = "0.6.10";
-+  version = "0.6.11";
- 
-   owner = "taiki-e";
-   homepage = "https://github.com/${owner}/${pname}";
-@@ -37,7 +37,7 @@ let
-   cargoLock = fetchurl {
-     name = "Cargo.lock";
-     url = "https://crates.io/api/v1/crates/${pname}/${version}/download";
--    sha256 = "sha256-mlmvM/7FQkhSjLtueEJqZU3D86lL8Kf1EFXiY1+b/Oo=";
-+    sha256 = "sha256-/PwzG+Erz1aMDg50glZBP7mNHzuvvn2Dn+dicMG2ouo=";
-     downloadToTemp = true;
-     postFetch = ''
-       tar xzf $downloadedFile ${pname}-${version}/Cargo.lock
-@@ -55,7 +55,7 @@ rustPlatform.buildRustPackage {
-     inherit owner;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-yF4i1V50TpR3pEqHQfAK4VTUW+GmT+XU6WVTWMzCUwo=";
-+    sha256 = "sha256-1HZNYC7bMG7olnZH4oOC/fXOAF9qt7MYhlQbaOKDmvg=";
-   };
- 
-   # Upstream doesn't include the lockfile so we need to add it back
-@@ -63,7 +63,7 @@ rustPlatform.buildRustPackage {
-     cp ${cargoLock} source/Cargo.lock
-   '';
- 
--  cargoSha256 = "sha256-6VQEu38g5a8bfbs8P/nOa3Zg2bSYnEOClzoMF95LAHI=";
-+  cargoSha256 = "sha256-sN3vNZgi45pcDXI8kQ0L/r6HCDGs8l2VMwI+LHjwZ6Q=";
- 
-   # `cargo-llvm-cov` reads these environment variables to find these binaries,
-   # which are needed to run the tests
+Really hate to see more vendored Cargo.lock.... https://github.com/NixOS/nixpkgs/issues/327063

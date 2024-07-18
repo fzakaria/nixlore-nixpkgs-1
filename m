@@ -1,49 +1,84 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "Dennis Wuitz" <dennish@wuitz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python3Packages.triton*: 2.1.0 -> 3.0.0
-Date: Thu, 18 Jul 2024 19:01:48 +0000
-Message-ID: <328247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python312Packages.openai-triton: 2.1.0 -> 3.0.0, update links to repository
+Date: Thu, 18 Jul 2024 19:01:49 +0000
+Message-ID: <328247.patch.b8e222185975@nixpkgs.nixlore.dev>
+In-Reply-To: <328247@nixpkgs.nixlore.dev>
+References: <328247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328247/commits/b8e2221859757e0491a7fd5cb5f54064b7087d55
 X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-fixes pyTorch (torch.compile and ROCm)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/triton/default.nix         | 21 +++++++------------
+ 1 file changed, 8 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328247
-base-commit: f490aba9999744d0ecb5e5594760a606de441ad6
+diff --git a/pkgs/development/python-modules/triton/default.nix b/pkgs/development/python-modules/triton/default.nix
+index 98585b850e91..b8c2624981dc 100644
+--- a/pkgs/development/python-modules/triton/default.nix
++++ b/pkgs/development/python-modules/triton/default.nix
+@@ -4,7 +4,6 @@
+   addDriverRunpath,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  fetchpatch,
+   setuptools,
+   cmake,
+   ninja,
+@@ -30,24 +29,19 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "triton";
+-  version = "2.1.0";
++  version = "3.0.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+-    owner = "openai";
++    owner = "triton-lang";
+     repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-8UTUwLH+SriiJnpejdrzz9qIquP2zBp1/uwLdHmv0XQ=";
++    # latest branch commit from https://github.com/triton-lang/triton/commits/release/3.0.x/
++    rev = "91f24d87e50cb748b121a6c24e65a01187699c22";
++    hash = "sha256-L5KqiR+TgSyKjEBlkE0yOU1pemMHFk2PhEmxLdbbxUU=";
+   };
+ 
+   patches =
+     [
+-      # fix overflow error
+-      (fetchpatch {
+-        url = "https://github.com/openai/triton/commit/52c146f66b79b6079bcd28c55312fc6ea1852519.patch";
+-        hash = "sha256-098/TCQrzvrBAbQiaVGCMaF3o5Yc3yWDxzwSkzIuAtY=";
+-      })
+-
+       # Upstream startded pinning CUDA version and falling back to downloading from Conda
+       # in https://github.com/triton-lang/triton/pull/1574/files#diff-eb8b42d9346d0a5d371facf21a8bfa2d16fb49e213ae7c21f03863accebe0fcfR120-R123
+       ./0000-dont-download-ptxas.patch
+@@ -208,7 +202,7 @@ buildPythonPackage rec {
+   };
+ 
+   pythonRemoveDeps = [
+-    # Circular dependency, cf. https://github.com/openai/triton/issues/1374
++    # Circular dependency, cf. https://github.com/triton-lang/triton/issues/1374
+     "torch"
+ 
+     # CLI tools without dist-info
+@@ -218,12 +212,13 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Language and compiler for writing highly efficient custom Deep-Learning primitives";
+-    homepage = "https://github.com/openai/triton";
++    homepage = "https://github.com/triton-lang/triton";
+     platforms = platforms.linux;
+     license = licenses.mit;
+     maintainers = with maintainers; [
+       SomeoneSerge
+       Madouura
++      derdennisop
+     ];
+   };
+ }

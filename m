@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Kernel updates for 2024-07-18
-Date: Thu, 18 Jul 2024 14:32:16 +0000
-Message-ID: <328179.c2236723767@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jul 2024 14:32:18 +0000
+Message-ID: <328179.c2236724170@nixpkgs.nixlore.dev>
 In-Reply-To: <328179@nixpkgs.nixlore.dev>
 References: <328179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328179#issuecomment-2236723767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328179#issuecomment-2236724170
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

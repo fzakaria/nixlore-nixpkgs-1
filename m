@@ -1,15 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tflint: 0.51.2 -> 0.52.0
-Date: Thu, 18 Jul 2024 19:54:43 +0000
-Message-ID: <328125.merged.1721332483@nixpkgs.nixlore.dev>
-In-Reply-To: <328125@nixpkgs.nixlore.dev>
-References: <328125@nixpkgs.nixlore.dev>
+Subject: Re: `Sourcing setup hook *default hook*` spam in writers/trivial builders
+Date: Thu, 18 Jul 2024 19:54:48 +0000
+Message-ID: <328229.c2237455069@nixpkgs.nixlore.dev>
+In-Reply-To: <328229@nixpkgs.nixlore.dev>
+References: <328229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328125
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328229#issuecomment-2237455069
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a5dd42ea569f183359666ade652f3c668578907.
+Yeah, I really like the hook-logging PR, but it _is_ too much spam at the moment.
+
+There are essentially two ways to go, as I see it.
+
+1. Revert https://github.com/NixOS/nixpkgs/pull/310387 and leave a stub with a pointer to it in the stdenv -- "if you're interested in getting more logging, try this!". This is the easy option.
+2. Keep the hook logging under some other Nix environment variable. `NIX_DEBUG` was suggested on Matrix. I don't have a good sense for what the right choice is, and what's exposed through all the various ways Nix derivations are realized.
+
+Any others?

@@ -1,15 +1,45 @@
-From: "truh" <truh@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] Merge pull request #326165 from NixOS/backport-325373-to-release-24.05
-Date: Thu, 18 Jul 2024 11:20:07 +0000
-Message-ID: <328150.patch.90d9aac22b6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] python312Packages.django_5: 5.0.5 -> 5.0.7
+Date: Thu, 18 Jul 2024 11:20:08 +0000
+Message-ID: <328150.patch.d93d40d89a65@nixpkgs.nixlore.dev>
 In-Reply-To: <328150@nixpkgs.nixlore.dev>
 References: <328150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/90d9aac22b6f9660d9a4aae22a40bdb96458c34f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/d93d40d89a65adcf03d5c34b2bcb2fd676b4322f
 X-GitHub-Login: truh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 90d9aac22b6f9660d9a4aae22a40bdb96458c34f is a merge and has no patch of its own.]
+https://docs.djangoproject.com/en/5.0/releases/5.0.7/
+https://www.djangoproject.com/weblog/2024/jul/09/security-releases/
+
+Fixes: CVE-2024-38875, CVE-2024-39329, CVE-2024-39330, CVE-2024-39614
+(cherry picked from commit e8e6d48cfd7b436ba1c90031169d1b943fb4e4ff)
+---
+ pkgs/development/python-modules/django/5.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django/5.nix b/pkgs/development/python-modules/django/5.nix
+index ba599684fd71..805fbe0e9fa0 100644
+--- a/pkgs/development/python-modules/django/5.nix
++++ b/pkgs/development/python-modules/django/5.nix
+@@ -45,7 +45,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "django";
+-  version = "5.0.5";
++  version = "5.0.7";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.10";
+@@ -54,7 +54,7 @@ buildPythonPackage rec {
+     owner = "django";
+     repo = "django";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-0/AbPmTl38E9BpHVKs0r79fISjEa1d4XO/se1pA7zxg=";
++    hash = "sha256-g2Y8kcfYUjykZ7Y6JEsNW/jw6chMLLYpQlgdTFt7HmM=";
+   };
+ 
+   patches =

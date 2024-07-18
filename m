@@ -1,19 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wivrn: init at 0.19
-Date: Thu, 18 Jul 2024 10:51:40 +0000
-Message-ID: <316975.r2185433985@nixpkgs.nixlore.dev>
-In-Reply-To: <316975@nixpkgs.nixlore.dev>
-References: <316975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.openafs: Patch for Linux kernel 6.9, 6.10
+Date: Thu, 18 Jul 2024 20:19:22 +0000
+Message-ID: <317045.c2237490163@nixpkgs.nixlore.dev>
+In-Reply-To: <317045@nixpkgs.nixlore.dev>
+References: <317045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975#pullrequestreview-2185433985
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317045#issuecomment-2237490163
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-LGTM, despite the nits
-
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4280

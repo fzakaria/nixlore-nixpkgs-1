@@ -1,30 +1,28 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.langchain-openai: init at 0.1.17
-Date: Thu, 18 Jul 2024 18:54:13 +0000
-Message-ID: <328207.c2237323438@nixpkgs.nixlore.dev>
-In-Reply-To: <328207@nixpkgs.nixlore.dev>
-References: <328207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ifm: init at 4.0.2
+Date: Thu, 18 Jul 2024 18:54:27 +0000
+Message-ID: <328205.rc1683339610@nixpkgs.nixlore.dev>
+In-Reply-To: <328205.patch.0fb7268b9bc3@nixpkgs.nixlore.dev>
+References: <328205@nixpkgs.nixlore.dev> <328205.patch.0fb7268b9bc3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328207#issuecomment-2237323438
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328205#discussion_r1683339610
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Apologies for how many loops we're performing.
-> 
-> If you run `nix-build -A python312Packages.langchain-community` you'll see that the checkout fails and falls back on langchain==0.2.9.
-> 
-> I had to look back in the commit history to find the correct fix:
-> 
-> ```nix
->     rev = "langchain-community==${version}";
->     hash = "sha256-r0YSJkYPcwjHyw1xST5Zrgg9USjN9GOsvhV97imSFCQ=";
-> ```
-> 
-> There was a broad change a month ago that started checking out `refs/tags/langchain-community==...` and that was the start of the breakage.
-> 
-> I tested my suggestion and it builds and checks properly. (Now if I only could figure out suggesting changes in a PR...)
+> diff --git a/nixos/modules/services/web-apps/ifm.nix b/nixos/modules/services/web-apps/ifm.nix
+> @@ -0,0 +1,84 @@
+> +{ config, lib, pkgs, ...}:
+> +let
+> +  cfg = config.services.ifm;
+> +
+> +  version = "4.0.2";
+> +  src = pkgs.fetchurl {
+> +    url = "https://github.com/misterunknown/ifm/releases/download/v${version}/cdn.ifm.php";
+> +    sha256 = "sha256-37WbRM6D7JGmd//06zMhxMGIh8ioY8vRUmxX4OHgqBE=";
 
-But isn't all of this fixed in https://github.com/NixOS/nixpkgs/pull/328207/commits/0d32e0b76ab441c0b797fc035950824cd068cc88 ?
+```suggestion
+    hash = "sha256-37WbRM6D7JGmd//06zMhxMGIh8ioY8vRUmxX4OHgqBE=";
+```

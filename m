@@ -1,38 +1,33 @@
 From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ci/update-pinned-nixpkgs.sh: Allow setting the rev
-Date: Thu, 18 Jul 2024 21:43:07 +0000
-Message-ID: <328270.patch.1fa6df80783b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ci/pinned-nixpkgs.json: update
+Date: Thu, 18 Jul 2024 21:43:08 +0000
+Message-ID: <328270.patch.18bf3998d54a@nixpkgs.nixlore.dev>
 In-Reply-To: <328270@nixpkgs.nixlore.dev>
 References: <328270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328270/commits/1fa6df80783b3c59ece002509cf2ac08d02fc940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328270/commits/18bf3998d54adb80dc55b7c6c9134e4a5789b556
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This script only needs to make sure that the revision has the relevant
-packages built, it doesn't necessarily need to be a channel version.
-This commit makes it possible to set the revision explicitly when
-calling the update script.
+Update it to https://hydra.nixos.org/eval/1807730#tabs-inputs, which
+notably contains some fixes for nixfmt: https://github.com/NixOS/nixfmt/pull/215
 
-(cherry picked from commit 545eb50c7df9973afebdfdeac350481bf6eeb81e)
+(cherry picked from commit 8e1b9b9eb38108a7eac6d683a2121fc9134eb0f7)
 ---
- ci/update-pinned-nixpkgs.sh | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ ci/pinned-nixpkgs.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/ci/update-pinned-nixpkgs.sh b/ci/update-pinned-nixpkgs.sh
-index 776558130057..d44b59d80ede 100755
---- a/ci/update-pinned-nixpkgs.sh
-+++ b/ci/update-pinned-nixpkgs.sh
-@@ -10,7 +10,8 @@ repo=https://github.com/nixos/nixpkgs
- branch=nixpkgs-unstable
- file=$SCRIPT_DIR/pinned-nixpkgs.json
- 
--rev=$(git ls-remote "$repo" refs/heads/"$branch" | cut -f1)
-+defaultRev=$(git ls-remote "$repo" refs/heads/"$branch" | cut -f1)
-+rev=${1:-$defaultRev}
- sha256=$(nix-prefetch-url --unpack "$repo/archive/$rev.tar.gz" --name source)
- 
- jq -n --arg rev "$rev" --arg sha256 "$sha256" '$ARGS.named' | tee /dev/stderr > $file
+diff --git a/ci/pinned-nixpkgs.json b/ci/pinned-nixpkgs.json
+index 29af1b022581..b32545b900a5 100644
+--- a/ci/pinned-nixpkgs.json
++++ b/ci/pinned-nixpkgs.json
+@@ -1,4 +1,4 @@
+ {
+-  "rev": "cfb89a95f19bea461fc37228dc4d07b22fe617c2",
+-  "sha256": "1yhsacvry6j8r02lk70p9dphjpi8lpzgq2qay8hiy4nqlys0mrch"
++  "rev": "521d48afa9ae596930a95325529df27fa7135ff5",
++  "sha256": "0a1pa5azw990narsfipdli1wng4nc3vhvrp00hb8v1qfchcq7dc9"
+ }

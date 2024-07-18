@@ -1,27 +1,15 @@
 From: "jackyliu16" <jackyliu16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mingtest: init at 0.1.9
-Date: Thu, 18 Jul 2024 08:15:19 +0000
-Message-ID: <327902.rc1682411150@nixpkgs.nixlore.dev>
-In-Reply-To: <327902.patch.33bcb49957ec@nixpkgs.nixlore.dev>
-References: <327902@nixpkgs.nixlore.dev> <327902.patch.33bcb49957ec@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jul 2024 08:15:39 +0000
+Message-ID: <327902.r2185062561@nixpkgs.nixlore.dev>
+In-Reply-To: <327902@nixpkgs.nixlore.dev>
+References: <327902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327902#discussion_r1682411150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327902#pullrequestreview-2185062561
 X-GitHub-Login: jackyliu16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/mingtest/package.nix b/pkgs/by-name/mi/mingtest/package.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  postPatch = ''
-> +     sed -i -e 's$include(CDeploy)$$' CMakeLists.txt
-> +     sed -i -e 's$install_deploy_export()$$' CMakeLists.txt
-> +  '';
-> +
-> +  buildPhase =''
-> +  '';
-> +
-
-Just add something to build it or remove it.
+Changes requested.

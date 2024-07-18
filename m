@@ -1,39 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zig-shell-completions: 0-unstable-2023-11-18 -> 0-unstable-2024-07-08
-Date: Thu, 18 Jul 2024 21:30:37 +0000
-Message-ID: <328268.patch.0923381380f6@nixpkgs.nixlore.dev>
-In-Reply-To: <328268@nixpkgs.nixlore.dev>
-References: <328268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.langchain-openai: init at 0.1.17
+Date: Thu, 18 Jul 2024 21:37:10 +0000
+Message-ID: <328207.c2237665382@nixpkgs.nixlore.dev>
+In-Reply-To: <328207@nixpkgs.nixlore.dev>
+References: <328207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328268/commits/0923381380f6c5ff686a2a54628cb5d36887c312
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328207#issuecomment-2237665382
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zi/zig-shell-completions/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 328207` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/zi/zig-shell-completions/package.nix b/pkgs/by-name/zi/zig-shell-completions/package.nix
-index f9ba4d0886ba..54839e16eddc 100644
---- a/pkgs/by-name/zi/zig-shell-completions/package.nix
-+++ b/pkgs/by-name/zi/zig-shell-completions/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zig-shell-completions";
--  version = "0-unstable-2023-11-18";
-+  version = "0-unstable-2024-07-08";
- 
-   src = fetchFromGitHub {
-     owner = "ziglang";
-     repo = "shell-completions";
--    rev = "31d3ad12890371bf467ef7143f5c2f31cfa7b7c1";
--    hash = "sha256-ID/K0vdg7BTKGgozISk/X4RBxCVfhSkVD6GSZUoP9Ls=";
-+    rev = "8d3db71e9a0497de98946b2ca2ee7e87d106607e";
-+    hash = "sha256-iil6M59S94f9SojTnwdWGOlIO/QOV77fJOUjyBa7jMk=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+  2 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+
+  40 packages built:
+
+- open-webui
+- open-webui.dist
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.langchain
+- python311Packages.langchain-azure-dynamic-sessions
+- python311Packages.langchain-azure-dynamic-sessions.dist
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-huggingface
+- python311Packages.langchain-huggingface.dist
+- python311Packages.langchain-mongodb
+- python311Packages.langchain-mongodb.dist
+- python311Packages.langchain-openai
+- python311Packages.langchain-openai.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python312Packages.langchain
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-azure-dynamic-sessions.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+- python312Packages.langchain-openai
+- python312Packages.langchain-openai.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist

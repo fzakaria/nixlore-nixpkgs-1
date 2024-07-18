@@ -1,49 +1,28 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.python-rapidjson: 1.16 -> 1.18
-Date: Thu, 18 Jul 2024 16:35:22 +0000
-Message-ID: <328194.c2237043658@nixpkgs.nixlore.dev>
-In-Reply-To: <328194@nixpkgs.nixlore.dev>
-References: <328194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pynitrokey: 0.4.47 -> 0.4.49
+Date: Thu, 18 Jul 2024 16:39:04 +0000
+Message-ID: <328197.r2186384707@nixpkgs.nixlore.dev>
+In-Reply-To: <328197@nixpkgs.nixlore.dev>
+References: <328197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328194#issuecomment-2237043658
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328197#pullrequestreview-2186384707
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 328194` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  8 packages marked as broken and skipped:
+Result of `nixpkgs-review pr 328197` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- python311Packages.cirq
-- python311Packages.cirq-rigetti
-- python311Packages.cirq-rigetti.dist
-- python311Packages.cirq.dist
-- python312Packages.cirq
-- python312Packages.cirq-rigetti
-- python312Packages.cirq-rigetti.dist
-- python312Packages.cirq.dist
+  6 packages built:
 
-  20 packages built:
+- nitrokey-app2
+- nitrokey-app2.dist
+- pynitrokey (python312Packages.pynitrokey)
+- pynitrokey.dist (python312Packages.pynitrokey.dist)
+- python311Packages.pynitrokey
+- python311Packages.pynitrokey.dist
 
-- python311Packages.clarifai
-- python311Packages.clarifai.dist
-- python311Packages.pyquil
-- python311Packages.pyquil.dist
-- python311Packages.python-rapidjson
-- python311Packages.python-rapidjson.dist
-- python311Packages.rpcq
-- python311Packages.rpcq.dist
-- python311Packages.tritonclient
-- python311Packages.tritonclient.dist
-- python312Packages.clarifai
-- python312Packages.clarifai.dist
-- python312Packages.pyquil
-- python312Packages.pyquil.dist
-- python312Packages.python-rapidjson
-- python312Packages.python-rapidjson.dist
-- python312Packages.rpcq
-- python312Packages.rpcq.dist
-- python312Packages.tritonclient
-- python312Packages.tritonclient.dist
+all packages build just fine, but running either pynitrokey or nitrokey-app2 results in `AttributeError: module 'cryptography.hazmat.bindings._rust.openssl' has no attribute 'hashes'`

@@ -1,424 +1,343 @@
 From: "SomeoneSerge" <else+aalto@someonex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.triton: fix cuda (ptxas, cudart paths)
-Date: Thu, 18 Jul 2024 19:01:52 +0000
-Message-ID: <328247.patch.ae560061d89a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.triton.tests.axpy-cuda: init
+Date: Thu, 18 Jul 2024 19:01:53 +0000
+Message-ID: <328247.patch.2aa951facd53@nixpkgs.nixlore.dev>
 In-Reply-To: <328247@nixpkgs.nixlore.dev>
 References: <328247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328247/commits/ae560061d89acf618097a27a73d9b05ba8fadcab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328247/commits/2aa951facd53b1887d1885bbad15a0be67817321
 X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../0001-_build-allow-extra-cc-flags.patch    |  35 +++++
- ...driver-short-circuit-before-ldconfig.patch |  70 +++++++++
- .../0003-nvidia-cudart-a-systempath.patch     |  46 ++++++
- .../0004-nvidia-allow-static-ptxas-path.patch |  26 ++++
- .../python-modules/triton/default.nix         | 134 +++++++++++-------
- 5 files changed, 260 insertions(+), 51 deletions(-)
- create mode 100644 pkgs/development/python-modules/triton/0001-_build-allow-extra-cc-flags.patch
- create mode 100644 pkgs/development/python-modules/triton/0002-nvidia-amd-driver-short-circuit-before-ldconfig.patch
- create mode 100644 pkgs/development/python-modules/triton/0003-nvidia-cudart-a-systempath.patch
- create mode 100644 pkgs/development/python-modules/triton/0004-nvidia-allow-static-ptxas-path.patch
+ ...ropagate-cmakeFlags-from-environment.patch |  29 +++++
+ .../python-modules/torch/default.nix          |  56 ++++++++--
+ .../python-modules/triton/default.nix         | 103 +++++++++++++++---
+ pkgs/top-level/python-packages.nix            |   8 +-
+ 4 files changed, 164 insertions(+), 32 deletions(-)
+ create mode 100644 pkgs/development/python-modules/torch/0001-cmake.py-propagate-cmakeFlags-from-environment.patch
 
-diff --git a/pkgs/development/python-modules/triton/0001-_build-allow-extra-cc-flags.patch b/pkgs/development/python-modules/triton/0001-_build-allow-extra-cc-flags.patch
+diff --git a/pkgs/development/python-modules/torch/0001-cmake.py-propagate-cmakeFlags-from-environment.patch b/pkgs/development/python-modules/torch/0001-cmake.py-propagate-cmakeFlags-from-environment.patch
 new file mode 100644
-index 000000000000..1e473dc59f46
+index 000000000000..e30f6449c7bc
 --- /dev/null
-+++ b/pkgs/development/python-modules/triton/0001-_build-allow-extra-cc-flags.patch
-@@ -0,0 +1,35 @@
-+From 2751c5de5c61c90b56e3e392a41847f4c47258fd Mon Sep 17 00:00:00 2001
++++ b/pkgs/development/python-modules/torch/0001-cmake.py-propagate-cmakeFlags-from-environment.patch
+@@ -0,0 +1,29 @@
++From c5d4087519eae6f41c80bbd8ffbcc9390db44c7f Mon Sep 17 00:00:00 2001
 +From: SomeoneSerge <else+aalto@someonex.net>
-+Date: Sun, 13 Oct 2024 14:16:48 +0000
-+Subject: [PATCH 1/3] _build: allow extra cc flags
++Date: Thu, 10 Oct 2024 19:19:18 +0000
++Subject: [PATCH] cmake.py: propagate cmakeFlags from environment
 +
 +---
-+ python/triton/runtime/build.py | 10 +++++++++-
-+ 1 file changed, 9 insertions(+), 1 deletion(-)
++ tools/setup_helpers/cmake.py | 6 ++++++
++ 1 file changed, 6 insertions(+)
 +
-+diff --git a/python/triton/runtime/build.py b/python/triton/runtime/build.py
-+index d7baeb286..d334dce77 100644
-+--- a/python/triton/runtime/build.py
-++++ b/python/triton/runtime/build.py
-+@@ -42,9 +42,17 @@ def _build(name, src, srcdir, library_dirs, include_dirs, libraries):
-+     py_include_dir = sysconfig.get_paths(scheme=scheme)["include"]
-+     include_dirs = include_dirs + [srcdir, py_include_dir]
-+     cc_cmd = [cc, src, "-O3", "-shared", "-fPIC", "-o", so]
++diff --git a/tools/setup_helpers/cmake.py b/tools/setup_helpers/cmake.py
++index 4b605fe5975..ea1d6a1ef46 100644
++--- a/tools/setup_helpers/cmake.py
+++++ b/tools/setup_helpers/cmake.py
++@@ -332,6 +332,12 @@ class CMake:
++                         file=sys.stderr,
++                     )
++                     print(e, file=sys.stderr)
 ++
-++    # Nixpkgs support branch
-++    # Allows passing e.g. extra -Wl,-rpath
-++    cc_cmd_extra_flags = "@ccCmdExtraFlags@"
-++    if cc_cmd_extra_flags != ("@" + "ccCmdExtraFlags@"): # substituteAll hack
-++        import shlex
-++        cc_cmd.extend(shlex.split(cc_cmd_extra_flags))
+++        # Nixpkgs compat:
+++        if "cmakeFlags" in os.environ:
+++            import shlex
+++            args.extend(shlex.split(os.environ["cmakeFlags"]))
 ++
-+     cc_cmd += [f'-l{lib}' for lib in libraries]
-+     cc_cmd += [f"-L{dir}" for dir in library_dirs]
-+-    cc_cmd += [f"-I{dir}" for dir in include_dirs]
-++    cc_cmd += [f"-I{dir}" for dir in include_dirs if dir is not None]
-+     ret = subprocess.check_call(cc_cmd)
-+     if ret == 0:
-+         return so
++         # According to the CMake manual, we should pass the arguments first,
++         # and put the directory as the last element. Otherwise, these flags
++         # may not be passed correctly.
 +-- 
 +2.46.0
 +
-diff --git a/pkgs/development/python-modules/triton/0002-nvidia-amd-driver-short-circuit-before-ldconfig.patch b/pkgs/development/python-modules/triton/0002-nvidia-amd-driver-short-circuit-before-ldconfig.patch
-new file mode 100644
-index 000000000000..aa65cad58ed8
---- /dev/null
-+++ b/pkgs/development/python-modules/triton/0002-nvidia-amd-driver-short-circuit-before-ldconfig.patch
-@@ -0,0 +1,70 @@
-+From 7407cb03eec82768e333909d87b7668b633bfe86 Mon Sep 17 00:00:00 2001
-+From: SomeoneSerge <else+aalto@someonex.net>
-+Date: Sun, 13 Oct 2024 14:28:48 +0000
-+Subject: [PATCH 2/3] {nvidia,amd}/driver: short-circuit before ldconfig
+diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+index 7b5b8e9f6726..00a2a6607267 100644
+--- a/pkgs/development/python-modules/torch/default.nix
++++ b/pkgs/development/python-modules/torch/default.nix
+@@ -35,10 +35,8 @@
+   removeReferencesTo,
+ 
+   # Build inputs
++  darwin,
+   numactl,
+-  Accelerate,
+-  CoreServices,
+-  libobjc,
+ 
+   # Propagated build inputs
+   astunparse,
+@@ -56,6 +54,17 @@
+   tritonSupport ? (!stdenv.hostPlatform.isDarwin),
+   triton,
+ 
++  # TODO: 1. callPackage needs to learn to distinguish between the task
++  #          of "asking for an attribute from the parent scope" and
++  #          the task of "exposing a formal parameter in .override".
++  # TODO: 2. We should probably abandon attributes such as `torchWithCuda` (etc.)
++  #          as they routinely end up consuming the wrong arguments\
++  #          (dependencies without cuda support).
++  #          Instead we should rely on overlays and nixpkgsFun.
++  # (@SomeoneSerge)
++  _tritonEffective ? if cudaSupport then triton-cuda else triton,
++  triton-cuda,
 +
-+---
-+ python/triton/runtime/build.py       | 6 +++---
-+ third_party/amd/backend/driver.py    | 7 +++++++
-+ third_party/nvidia/backend/driver.py | 3 +++
-+ 3 files changed, 13 insertions(+), 3 deletions(-)
+   # Unit tests
+   hypothesis,
+   psutil,
+@@ -95,6 +104,8 @@ let
+     ;
+   inherit (cudaPackages) cudaFlags cudnn nccl;
+ 
++  triton = throw "python3Packages.torch: use _tritonEffective instead of triton to avoid divergence";
 +
-+diff --git a/python/triton/runtime/build.py b/python/triton/runtime/build.py
-+index d334dce77..a64e98da0 100644
-+--- a/python/triton/runtime/build.py
-++++ b/python/triton/runtime/build.py
-+@@ -42,6 +42,9 @@ def _build(name, src, srcdir, library_dirs, include_dirs, libraries):
-+     py_include_dir = sysconfig.get_paths(scheme=scheme)["include"]
-+     include_dirs = include_dirs + [srcdir, py_include_dir]
-+     cc_cmd = [cc, src, "-O3", "-shared", "-fPIC", "-o", so]
-++    cc_cmd += [f'-l{lib}' for lib in libraries]
-++    cc_cmd += [f"-L{dir}" for dir in library_dirs]
-++    cc_cmd += [f"-I{dir}" for dir in include_dirs if dir is not None]
-+ 
-+     # Nixpkgs support branch
-+     # Allows passing e.g. extra -Wl,-rpath
-+@@ -50,9 +53,6 @@ def _build(name, src, srcdir, library_dirs, include_dirs, libraries):
-+         import shlex
-+         cc_cmd.extend(shlex.split(cc_cmd_extra_flags))
-+ 
-+-    cc_cmd += [f'-l{lib}' for lib in libraries]
-+-    cc_cmd += [f"-L{dir}" for dir in library_dirs]
-+-    cc_cmd += [f"-I{dir}" for dir in include_dirs if dir is not None]
-+     ret = subprocess.check_call(cc_cmd)
-+     if ret == 0:
-+         return so
-+diff --git a/third_party/amd/backend/driver.py b/third_party/amd/backend/driver.py
-+index 0a8cd7bed..aab8805f6 100644
-+--- a/third_party/amd/backend/driver.py
-++++ b/third_party/amd/backend/driver.py
-+@@ -24,6 +24,13 @@ def _get_path_to_hip_runtime_dylib():
-+             return env_libhip_path
-+         raise RuntimeError(f"TRITON_LIBHIP_PATH '{env_libhip_path}' does not point to a valid {lib_name}")
-+ 
-++    # ...on release/3.1.x:
-++    #         return mmapped_path
-++    #     raise RuntimeError(f"memory mapped '{mmapped_path}' in process does not point to a valid {lib_name}")
-++
-++    if os.path.isdir("@libhipDir@"):
-++        return ["@libhipDir@"]
-++
-+     paths = []
-+ 
-+     import site
-+diff --git a/third_party/nvidia/backend/driver.py b/third_party/nvidia/backend/driver.py
-+index 90f71138b..30fbadb2a 100644
-+--- a/third_party/nvidia/backend/driver.py
-++++ b/third_party/nvidia/backend/driver.py
-+@@ -21,6 +21,9 @@ def libcuda_dirs():
-+     if env_libcuda_path:
-+         return [env_libcuda_path]
-+ 
-++    if os.path.exists("@libcudaStubsDir@"):
-++        return ["@libcudaStubsDir@"]
-++
-+     libs = subprocess.check_output(["/sbin/ldconfig", "-p"]).decode()
-+     # each line looks like the following:
-+     # libcuda.so.1 (libc6,x86-64) => /lib/x86_64-linux-gnu/libcuda.so.1
-+-- 
-+2.46.0
+   rocmPackages = rocmPackages_5;
+ 
+   setBool = v: if v then "1" else "0";
+@@ -240,6 +251,7 @@ buildPythonPackage rec {
+       # Allow setting PYTHON_LIB_REL_PATH with an environment variable.
+       # https://github.com/pytorch/pytorch/pull/128419
+       ./passthrough-python-lib-rel-path.patch
++      ./0001-cmake.py-propagate-cmakeFlags-from-environment.patch
+     ]
+     ++ lib.optionals cudaSupport [ ./fix-cmake-cuda-toolkit.patch ]
+     ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
+@@ -257,7 +269,18 @@ buildPythonPackage rec {
+     ];
+ 
+   postPatch =
+-    lib.optionalString rocmSupport ''
++    ''
++      substituteInPlace cmake/public/cuda.cmake \
++        --replace-fail \
++          'message(FATAL_ERROR "Found two conflicting CUDA' \
++          'message(WARNING "Found two conflicting CUDA' \
++        --replace-warn \
++          "set(CUDAToolkit_ROOT" \
++          "# Upstream: set(CUDAToolkit_ROOT"
++      substituteInPlace third_party/gloo/cmake/Cuda.cmake \
++        --replace-warn "find_package(CUDAToolkit 7.0" "find_package(CUDAToolkit"
++    ''
++    + lib.optionalString rocmSupport ''
+       # https://github.com/facebookincubator/gloo/pull/297
+       substituteInPlace third_party/gloo/cmake/Hipify.cmake \
+         --replace "\''${HIPIFY_COMMAND}" "python \''${HIPIFY_COMMAND}"
+@@ -351,6 +374,17 @@ buildPythonPackage rec {
+   # NB technical debt: building without NNPACK as workaround for missing `six`
+   USE_NNPACK = 0;
+ 
++  cmakeFlags =
++    [
++      # (lib.cmakeBool "CMAKE_FIND_DEBUG_MODE" true)
++      (lib.cmakeFeature "CUDAToolkit_VERSION" cudaPackages.cudaVersion)
++    ]
++    ++ lib.optionals cudaSupport [
++      # Unbreaks version discovery in enable_language(CUDA) when wrapping nvcc with ccache
++      # Cf. https://gitlab.kitware.com/cmake/cmake/-/issues/26363
++      (lib.cmakeFeature "CMAKE_CUDA_COMPILER_TOOLKIT_VERSION" cudaPackages.cudaVersion)
++    ];
 +
-diff --git a/pkgs/development/python-modules/triton/0003-nvidia-cudart-a-systempath.patch b/pkgs/development/python-modules/triton/0003-nvidia-cudart-a-systempath.patch
-new file mode 100644
-index 000000000000..144d84e151fe
---- /dev/null
-+++ b/pkgs/development/python-modules/triton/0003-nvidia-cudart-a-systempath.patch
-@@ -0,0 +1,46 @@
-+From 6f92d54e5a544bc34bb07f2808d554a71cc0e4c3 Mon Sep 17 00:00:00 2001
-+From: SomeoneSerge <else+aalto@someonex.net>
-+Date: Sun, 13 Oct 2024 14:30:19 +0000
-+Subject: [PATCH 3/3] nvidia: cudart a systempath
-+
-+---
-+ third_party/nvidia/backend/driver.c  | 2 +-
-+ third_party/nvidia/backend/driver.py | 5 +++--
-+ 2 files changed, 4 insertions(+), 3 deletions(-)
-+
-+diff --git a/third_party/nvidia/backend/driver.c b/third_party/nvidia/backend/driver.c
-+index 44524da27..fbdf0d156 100644
-+--- a/third_party/nvidia/backend/driver.c
-++++ b/third_party/nvidia/backend/driver.c
-+@@ -1,4 +1,4 @@
-+-#include "cuda.h"
-++#include <cuda.h>
-+ #include <dlfcn.h>
-+ #include <stdbool.h>
-+ #define PY_SSIZE_T_CLEAN
-+diff --git a/third_party/nvidia/backend/driver.py b/third_party/nvidia/backend/driver.py
-+index 30fbadb2a..65c0562ed 100644
-+--- a/third_party/nvidia/backend/driver.py
-++++ b/third_party/nvidia/backend/driver.py
-+@@ -10,7 +10,8 @@ from triton.backends.compiler import GPUTarget
-+ from triton.backends.driver import GPUDriver
-+ 
-+ dirname = os.path.dirname(os.path.realpath(__file__))
-+-include_dir = [os.path.join(dirname, "include")]
-++import shlex
-++include_dir = [*shlex.split("@cudaToolkitIncludeDirs@"), os.path.join(dirname, "include")]
-+ libdevice_dir = os.path.join(dirname, "lib")
-+ libraries = ['cuda']
-+ 
-+@@ -149,7 +150,7 @@ def make_launcher(constants, signature, ids):
-+     # generate glue code
-+     params = [i for i in signature.keys() if i not in constants]
-+     src = f"""
-+-#include \"cuda.h\"
-++#include <cuda.h>
-+ #include <stdbool.h>
-+ #include <Python.h>
-+ #include <dlfcn.h>
-+-- 
-+2.46.0
-+
-diff --git a/pkgs/development/python-modules/triton/0004-nvidia-allow-static-ptxas-path.patch b/pkgs/development/python-modules/triton/0004-nvidia-allow-static-ptxas-path.patch
-new file mode 100644
-index 000000000000..eea1834d1750
---- /dev/null
-+++ b/pkgs/development/python-modules/triton/0004-nvidia-allow-static-ptxas-path.patch
-@@ -0,0 +1,26 @@
-+From e503e572b6d444cd27f1cdf124aaf553aa3a8665 Mon Sep 17 00:00:00 2001
-+From: SomeoneSerge <else+aalto@someonex.net>
-+Date: Mon, 14 Oct 2024 00:12:05 +0000
-+Subject: [PATCH 4/4] nvidia: allow static ptxas path
-+
-+---
-+ third_party/nvidia/backend/compiler.py | 3 +++
-+ 1 file changed, 3 insertions(+)
-+
-+diff --git a/third_party/nvidia/backend/compiler.py b/third_party/nvidia/backend/compiler.py
-+index 6d7994923..6720e8f97 100644
-+--- a/third_party/nvidia/backend/compiler.py
-++++ b/third_party/nvidia/backend/compiler.py
-+@@ -20,6 +20,9 @@ def _path_to_binary(binary: str):
-+         os.path.join(os.path.dirname(__file__), "bin", binary),
-+     ]
-+ 
-++    import shlex
-++    paths.extend(shlex.split("@nixpkgsExtraBinaryPaths@"))
-++
-+     for bin in paths:
-+         if os.path.exists(bin) and os.path.isfile(bin):
-+             result = subprocess.check_output([bin, "--version"], stderr=subprocess.STDOUT)
-+-- 
-+2.46.0
-+
+   preBuild = ''
+     export MAX_JOBS=$NIX_BUILD_CORES
+     ${python.pythonOnBuildForHost.interpreter} setup.py build --cmake-only
+@@ -495,11 +529,11 @@ buildPythonPackage rec {
+     ++ lib.optionals (cudaSupport || rocmSupport) [ effectiveMagma ]
+     ++ lib.optionals stdenv.hostPlatform.isLinux [ numactl ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      Accelerate
+-      CoreServices
+-      libobjc
++      darwin.apple_sdk.frameworks.Accelerate
++      darwin.apple_sdk.frameworks.CoreServices
++      darwin.libobjc
+     ]
+-    ++ lib.optionals tritonSupport [ triton ]
++    ++ lib.optionals tritonSupport [ _tritonEffective ]
+     ++ lib.optionals MPISupport [ mpi ]
+     ++ lib.optionals rocmSupport [ rocmtoolkit_joined ];
+ 
+@@ -527,7 +561,7 @@ buildPythonPackage rec {
+ 
+     # torch/csrc requires `pybind11` at runtime
+     pybind11
+-  ] ++ lib.optionals tritonSupport [ triton ];
++  ] ++ lib.optionals tritonSupport [ _tritonEffective ];
+ 
+   propagatedCxxBuildInputs =
+     [ ] ++ lib.optionals MPISupport [ mpi ] ++ lib.optionals rocmSupport [ rocmtoolkit_joined ];
+@@ -662,7 +696,9 @@ buildPythonPackage rec {
+       thoughtpolice
+       tscholak
+     ]; # tscholak esp. for darwin-related builds
+-    platforms = with lib.platforms; linux ++ lib.optionals (!cudaSupport && !rocmSupport) darwin;
++    platforms =
++      lib.platforms.linux
++      ++ lib.optionals (!cudaSupport && !rocmSupport) lib.platforms.darwin;
+     broken = builtins.any trivial.id (builtins.attrValues brokenConditions);
+   };
+ }
 diff --git a/pkgs/development/python-modules/triton/default.nix b/pkgs/development/python-modules/triton/default.nix
-index 1a4dd63c4314..5ee5971d7772 100644
+index 5ee5971d7772..6e4c66e4acea 100644
 --- a/pkgs/development/python-modules/triton/default.nix
 +++ b/pkgs/development/python-modules/triton/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  addDriverRunpath,
-   buildPythonPackage,
-   cmake,
-   config,
-@@ -15,10 +16,13 @@
+@@ -15,7 +15,8 @@
+   ninja,
    pybind11,
    python,
-   runCommand,
-+  substituteAll,
+-  runCommand,
++  pytestCheckHook,
++  stdenv,
+   substituteAll,
    setuptools,
    torchWithRocm,
-   zlib,
+@@ -23,6 +24,7 @@
    cudaSupport ? config.cudaSupport,
-+  rocmSupport ? config.rocmSupport,
-+  rocmPackages,
+   rocmSupport ? config.rocmSupport,
+   rocmPackages,
++  triton,
  }:
  
  buildPythonPackage {
-@@ -34,29 +38,53 @@ buildPythonPackage {
-     hash = "sha256-L5KqiR+TgSyKjEBlkE0yOU1pemMHFk2PhEmxLdbbxUU=";
-   };
- 
--  patches = [
--    ./0001-setup.py-introduce-TRITON_OFFLINE_BUILD.patch
--  ];
-+  patches =
-+    [
-+      ./0001-setup.py-introduce-TRITON_OFFLINE_BUILD.patch
-+      (substituteAll {
-+        src = ./0001-_build-allow-extra-cc-flags.patch;
-+        ccCmdExtraFlags = "-Wl,-rpath,${addDriverRunpath.driverLink}/lib";
-+      })
-+      (substituteAll (
-+        {
-+          src = ./0002-nvidia-amd-driver-short-circuit-before-ldconfig.patch;
-+        }
-+        // lib.optionalAttrs rocmSupport { libhipDir = "${lib.getLib rocmPackages.clr}/lib"; }
-+        // lib.optionalAttrs cudaSupport {
-+          libcudaStubsDir = "${lib.getLib cudaPackages.cuda_cudart}/lib/stubs";
-+          ccCmdExtraFlags = "-Wl,-rpath,${addDriverRunpath.driverLink}/lib";
-+        }
-+      ))
-+    ]
-+    ++ lib.optionals cudaSupport [
-+      (substituteAll {
-+        src = ./0003-nvidia-cudart-a-systempath.patch;
-+        cudaToolkitIncludeDirs = "${lib.getInclude cudaPackages.cuda_cudart}/include";
-+      })
-+      (substituteAll {
-+        src = ./0004-nvidia-allow-static-ptxas-path.patch;
-+        nixpkgsExtraBinaryPaths = lib.escapeShellArgs [ (lib.getExe' cudaPackages.cuda_nvcc "ptxas") ];
-+      })
-+    ];
-+
-+  postPatch = ''
-+    # Use our `cmakeFlags` instead and avoid downloading dependencies
-+    # remove any downloads
-+    substituteInPlace python/setup.py \
-+      --replace-fail "get_json_package_info(), get_pybind11_package_info()" ""\
-+      --replace-fail "get_pybind11_package_info(), get_llvm_package_info()" ""\
-+      --replace-fail 'packages += ["triton/profiler"]' ""\
-+      --replace-fail "curr_version != version" "False"
-+
-+    # Don't fetch googletest
-+    substituteInPlace unittest/CMakeLists.txt \
-+      --replace-fail "include (\''${CMAKE_CURRENT_SOURCE_DIR}/googletest.cmake)" ""\
-+      --replace-fail "include(GoogleTest)" "find_package(GTest REQUIRED)"
-+  '';
- 
--  postPatch =
--    ''
--      # Use our `cmakeFlags` instead and avoid downloading dependencies
--      # remove any downloads
--      substituteInPlace python/setup.py \
--        --replace-fail "get_json_package_info(), get_pybind11_package_info()" ""\
--        --replace-fail "get_pybind11_package_info(), get_llvm_package_info()" ""\
--        --replace-fail 'packages += ["triton/profiler"]' ""\
--        --replace-fail "curr_version != version" "False"
--
--      # Don't fetch googletest
--      substituteInPlace unittest/CMakeLists.txt \
--        --replace-fail "include (\''${CMAKE_CURRENT_SOURCE_DIR}/googletest.cmake)" ""\
--        --replace-fail "include(GoogleTest)" "find_package(GTest REQUIRED)"
--    '';
-+  build-system = [ setuptools ];
- 
-   nativeBuildInputs = [
--    setuptools
--    # pytestCheckHook # Requires torch (circular dependency) and probably needs GPUs:
-     cmake
-     ninja
- 
-@@ -76,7 +104,7 @@ buildPythonPackage {
-     zlib
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     filelock
-     # triton uses setuptools at runtime:
-     # https://github.com/NixOS/nixpkgs/pull/286763/#discussion_r1480392652
-@@ -106,26 +134,40 @@ buildPythonPackage {
-     cd python
-   '';
- 
--  env = {
--    TRITON_BUILD_PROTON = "OFF";
--    TRITON_OFFLINE_BUILD = true;
--  } // lib.optionalAttrs cudaSupport {
--    CC = "${cudaPackages.backendStdenv.cc}/bin/cc";
--    CXX = "${cudaPackages.backendStdenv.cc}/bin/c++";
--
--    TRITON_PTXAS_PATH = lib.getExe' cudaPackages.cuda_nvcc "ptxas"; # Make sure cudaPackages is the right version each update (See python/setup.py)
--    TRITON_CUOBJDUMP_PATH = cudaPackages.cuda_cuobjdump;
--    TRITON_NVDISASM_PATH = cudaPackages.cuda_nvdisasm;
--    TRITON_CUDACRT_PATH = cudaPackages.cuda_nvcc;
--    TRITON_CUDART_PATH = cudaPackages.cuda_cudart;
--    TRITON_CUPTI_PATH = cudaPackages.cuda_cupti;
--  };
-+  env =
-+    {
-+      TRITON_BUILD_PROTON = "OFF";
-+      TRITON_OFFLINE_BUILD = true;
-+    }
-+    // lib.optionalAttrs cudaSupport {
-+      CC = lib.getExe' cudaPackages.backendStdenv.cc "cc";
-+      CXX = lib.getExe' cudaPackages.backendStdenv.cc "c++";
-+
-+      # TODO: Unused because of how TRITON_OFFLINE_BUILD currently works (subject to change)
-+      TRITON_PTXAS_PATH = lib.getExe' cudaPackages.cuda_nvcc "ptxas"; # Make sure cudaPackages is the right version each update (See python/setup.py)
-+      TRITON_CUOBJDUMP_PATH = lib.getExe' cudaPackages.cuda_cuobjdump "cuobjdump";
-+      TRITON_NVDISASM_PATH = lib.getExe' cudaPackages.cuda_nvdisasm "nvdisasm";
-+      TRITON_CUDACRT_PATH = lib.getInclude cudaPackages.cuda_nvcc;
-+      TRITON_CUDART_PATH = lib.getInclude cudaPackages.cuda_cudart;
-+      TRITON_CUPTI_PATH = cudaPackages.cuda_cupti;
-+    };
-+
-+  pythonRemoveDeps = [
-+    # Circular dependency, cf. https://github.com/triton-lang/triton/issues/1374
-+    "torch"
-+
-+    # CLI tools without dist-info
-+    "cmake"
-+    "lit"
-+  ];
- 
+@@ -164,16 +166,10 @@ buildPythonPackage {
    # CMake is run by setup.py instead
    dontUseCmakeConfigure = true;
--  checkInputs = [ cmake ]; # ctest
--  dontUseSetuptoolsCheck = true;
  
-+  nativeCheckInputs = [
-+    cmake
-+    # Requires torch (circular dependency) and GPU access: pytestCheckHook
-+  ];
+-  nativeCheckInputs = [
+-    cmake
+-    # Requires torch (circular dependency) and GPU access: pytestCheckHook
+-  ];
++  nativeCheckInputs = [ cmake ];
    preCheck = ''
      # build/temp* refers to build_ext.build_temp (looked up in the build logs)
      (cd ./build/temp* ; ctest)
-@@ -134,11 +176,10 @@ buildPythonPackage {
-     cd test/unit
+-
+-    # For pytestCheckHook
+-    cd test/unit
    '';
  
--  # Circular dependency on torch
--  # pythonImportsCheck = [
--  #   "triton"
--  #   "triton.language"
--  # ];
-+  pythonImportsCheck = [
-+    "triton"
-+    "triton.language"
-+  ];
+   pythonImportsCheck = [
+@@ -181,20 +177,91 @@ buildPythonPackage {
+     "triton.language"
+   ];
  
-   # Ultimately, torch is our test suite:
+-  # Ultimately, torch is our test suite:
++  passthru.gpuCheck = stdenv.mkDerivation {
++    pname = "triton-pytest";
++    inherit (triton) version src;
++
++    requiredSystemFeatures = [ "cuda" ];
++
++    nativeBuildInputs = [
++      (python.withPackages (ps: [
++        ps.scipy
++        ps.torchWithCuda
++        ps.triton-cuda
++      ]))
++    ];
++
++    dontBuild = true;
++    nativeCheckInputs = [ pytestCheckHook ];
++
++    doCheck = true;
++
++    preCheck = ''
++      cd python/test/unit
++      export HOME=$TMPDIR
++    '';
++    checkPhase = "pytestCheckPhase";
++
++    installPhase = "touch $out";
++  };
++
    passthru.tests = {
-@@ -157,15 +198,6 @@ buildPythonPackage {
++    # Ultimately, torch is our test suite:
+     inherit torchWithRocm;
+-    # Implemented as alternative to pythonImportsCheck, in case if circular dependency on torch occurs again,
+-    # and pythonImportsCheck is commented back.
+-    import-triton =
+-      runCommand "import-triton"
+-        { nativeBuildInputs = [ (python.withPackages (ps: [ ps.triton ])) ]; }
++
++    # Test as `nix run -f "<nixpkgs>" python3Packages.triton.tests.axpy-cuda`
++    # or, using `programs.nix-required-mounts`, as `nix build -f "<nixpkgs>" python3Packages.triton.tests.axpy-cuda.gpuCheck`
++    axpy-cuda =
++      cudaPackages.writeGpuTestPython
++        {
++          libraries = ps: [
++            ps.triton
++            ps.torch-no-triton
++          ];
++        }
+         ''
+-          python << \EOF
++          # Adopted from Philippe Tillet https://triton-lang.org/main/getting-started/tutorials/01-vector-add.html
++
+           import triton
+-          import triton.language
+-          EOF
+-          touch "$out"
++          import triton.language as tl
++          import torch
++          import os
++
++          @triton.jit
++          def axpy_kernel(n, a: tl.constexpr, x_ptr, y_ptr, out, BLOCK_SIZE: tl.constexpr):
++            pid = tl.program_id(axis=0)
++            block_start = pid * BLOCK_SIZE
++            offsets = block_start + tl.arange(0, BLOCK_SIZE)
++            mask = offsets < n
++            x = tl.load(x_ptr + offsets, mask=mask)
++            y = tl.load(y_ptr + offsets, mask=mask)
++            output = a * x + y
++            tl.store(out + offsets, output, mask=mask)
++
++          def axpy(a, x, y):
++            output = torch.empty_like(x)
++            assert x.is_cuda and y.is_cuda and output.is_cuda
++            n_elements = output.numel()
++
++            def grid(meta):
++              return (triton.cdiv(n_elements, meta['BLOCK_SIZE']), )
++
++            axpy_kernel[grid](n_elements, a, x, y, output, BLOCK_SIZE=1024)
++            return output
++
++          if __name__ == "__main__":
++            if os.environ.get("HOME", None) == "/homeless-shelter":
++              os.environ["HOME"] = os.environ.get("TMPDIR", "/tmp")
++            if "CC" not in os.environ:
++              os.environ["CC"] = "${lib.getExe' cudaPackages.backendStdenv.cc "cc"}"
++            torch.manual_seed(0)
++            size = 12345
++            x = torch.rand(size, device='cuda')
++            y = torch.rand(size, device='cuda')
++            output_torch = 3.14 * x + y
++            output_triton = axpy(3.14, x, y)
++            assert output_torch.sub(output_triton).abs().max().item() < 1e-6
++            print("Triton axpy: OK")
          '';
    };
  
--  pythonRemoveDeps = [
--    # Circular dependency, cf. https://github.com/triton-lang/triton/issues/1374
--    "torch"
--
--    # CLI tools without dist-info
--    "cmake"
--    "lit"
--  ];
--
-   meta = with lib; {
-     description = "Language and compiler for writing highly efficient custom Deep-Learning primitives";
-     homepage = "https://github.com/triton-lang/triton";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c026d04370f7..b259dff2b346 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15717,10 +15717,10 @@ self: super: with self; {
+ 
+   toposort = callPackage ../development/python-modules/toposort { };
+ 
+-  torch = callPackage ../development/python-modules/torch {
+-    inherit (pkgs.darwin.apple_sdk.frameworks) Accelerate CoreServices;
+-    inherit (pkgs.darwin) libobjc;
+-  };
++  torch = callPackage ../development/python-modules/torch { };
++
++  # Required to test triton
++  torch-no-triton = self.torch.override { tritonSupport = false; };
+ 
+   torch-audiomentations = callPackage ../development/python-modules/torch-audiomentations { };
+ 

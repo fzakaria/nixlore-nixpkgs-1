@@ -1,76 +1,91 @@
 From: "Yurii Matsiuk" <24990891+ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] fprintd-tod: 1.90.9 -> 1.94.3
-Date: Thu, 18 Jul 2024 10:23:55 +0000
-Message-ID: <328139.patch.a3fc2c27bce2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] libfprint-2-tod1-vfs0090: fix build with newer dependencies
+Date: Thu, 18 Jul 2024 10:23:56 +0000
+Message-ID: <328139.patch.f89918a5b9ad@nixpkgs.nixlore.dev>
 In-Reply-To: <328139@nixpkgs.nixlore.dev>
 References: <328139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328139/commits/a3fc2c27bce2af7d50875599daafc5b016745807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328139/commits/f89918a5b9ad2cf99c9f03ef7c79560f2037bf44
 X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/fprintd/tod.nix | 34 ++---------------------------
- 1 file changed, 2 insertions(+), 32 deletions(-)
+ ...ate-fpi_ssm_next_state_delayed-calls.patch | 34 +++++++++++++++++++
+ .../libfprint-2-tod1-vfs0090/default.nix      |  9 ++---
+ 2 files changed, 39 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/development/libraries/libfprint-2-tod1-vfs0090/0003-Update-fpi_ssm_next_state_delayed-calls.patch
 
-diff --git a/pkgs/tools/security/fprintd/tod.nix b/pkgs/tools/security/fprintd/tod.nix
-index 633985989b3a..b64932719407 100644
---- a/pkgs/tools/security/fprintd/tod.nix
-+++ b/pkgs/tools/security/fprintd/tod.nix
-@@ -1,51 +1,21 @@
- { lib
- , fetchFromGitLab
--, fetchpatch
- , fprintd
- , libfprint-tod
- }:
+diff --git a/pkgs/development/libraries/libfprint-2-tod1-vfs0090/0003-Update-fpi_ssm_next_state_delayed-calls.patch b/pkgs/development/libraries/libfprint-2-tod1-vfs0090/0003-Update-fpi_ssm_next_state_delayed-calls.patch
+new file mode 100644
+index 000000000000..c4b22c3e3907
+--- /dev/null
++++ b/pkgs/development/libraries/libfprint-2-tod1-vfs0090/0003-Update-fpi_ssm_next_state_delayed-calls.patch
+@@ -0,0 +1,34 @@
++From 5c65dd8e47fbb1d9ad0594a1334857e32c5de256 Mon Sep 17 00:00:00 2001
++From: Yurii Matsiuk <24990891+ymatsiuk@users.noreply.github.com>
++Date: Thu, 18 Jul 2024 13:40:38 +0200
++Subject: [PATCH] Update fpi_ssm_next_state_delayed calls
++
++---
++ vfs0090.c | 4 ++--
++ 1 file changed, 2 insertions(+), 2 deletions(-)
++
++diff --git a/vfs0090.c b/vfs0090.c
++index 8034faf..665c19d 100644
++--- a/vfs0090.c
+++++ b/vfs0090.c
++@@ -1629,7 +1629,7 @@ led_blink_callback_with_ssm (FpiUsbTransfer *transfer, FpDevice *dev,
++ 
++   if (!error)
++     {
++-      fpi_ssm_next_state_delayed (ssm, 200, NULL);
+++      fpi_ssm_next_state_delayed (ssm, 200);
++     }
++   else
++     {
++@@ -2951,7 +2951,7 @@ reactivate_ssm (FpiSsm *ssm, FpDevice *dev)
++   switch (fpi_ssm_get_cur_state (ssm))
++     {
++     case REACTIVATE_STATE_WAIT:
++-      fpi_ssm_next_state_delayed (ssm, 100, NULL);
+++      fpi_ssm_next_state_delayed (ssm, 100);
++       break;
++ 
++     case REACTIVATE_STATE_DEACTIVATE:
++-- 
++2.45.1
++
+diff --git a/pkgs/development/libraries/libfprint-2-tod1-vfs0090/default.nix b/pkgs/development/libraries/libfprint-2-tod1-vfs0090/default.nix
+index e40fa4c3df76..4c6c89cdf078 100644
+--- a/pkgs/development/libraries/libfprint-2-tod1-vfs0090/default.nix
++++ b/pkgs/development/libraries/libfprint-2-tod1-vfs0090/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, lib, fetchFromGitLab, pkg-config, libfprint, libfprint-tod, gusb, udev, nss, openssl, meson, pixman, ninja, glib }:
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec{
+   pname = "libfprint-2-tod1-vfs0090";
+-  version = "0.8.5";
++  version = "0.96.91";
  
- (fprintd.override { libfprint = libfprint-tod; }).overrideAttrs (oldAttrs: rec {
-     pname = "fprintd-tod";
--    version = "1.90.9";
-+    version = "1.94.3";
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+     owner = "3v1n0";
+     repo = "libfprint-tod-vfs0090";
+-    rev = "6084a1545589beec0c741200b18b0902cca225ba";
+-    sha256 = "sha256-tSML/8USd/LuHF/YGLvNgykixF6VYtfE4SXzeV47840=";
++    rev = "${version}";
++    sha256 = "sha256-Qy2GYyx5aG1HfeAMVsiI3wLbfaN0bfjAOG0Jd9OnCdU=";
+   };
  
-     src = fetchFromGitLab {
-       domain = "gitlab.freedesktop.org";
-       owner = "libfprint";
-       repo = "fprintd";
-       rev = "v${version}";
--      sha256 = "sha256-rOTVThHOY/Q2IIu2RGiv26UE2V/JFfWWnfKZQfKl5Mg=";
-+      sha256 = "sha256-shH+ctQAx4fpTMWTmo3wB45ZS38Jf8RknryPabfZ6QE=";
-     };
+   patches = [
+@@ -16,6 +16,7 @@ stdenv.mkDerivation {
+     ./0001-vfs0090-add-missing-explicit-dependencies-in-meson.b.patch
+     # TODO remove once https://gitlab.freedesktop.org/3v1n0/libfprint-tod-vfs0090/-/merge_requests/2 is merged
+     ./0002-vfs0090-add-missing-linux-limits.h-include.patch
++    ./0003-Update-fpi_ssm_next_state_delayed-calls.patch
+   ];
  
--    patches = oldAttrs.patches or [] ++ [
--      (fetchpatch {
--        name = "use-more-idiomatic-correct-embedded-shell-scripting";
--        url = "https://gitlab.freedesktop.org/libfprint/fprintd/-/commit/f4256533d1ffdc203c3f8c6ee42e8dcde470a93f.patch";
--        sha256 = "sha256-4uPrYEgJyXU4zx2V3gwKKLaD6ty0wylSriHlvKvOhek=";
--      })
--      (fetchpatch {
--        name = "remove-pointless-copying-of-files-into-build-directory";
--        url = "https://gitlab.freedesktop.org/libfprint/fprintd/-/commit/2c34cef5ef2004d8479475db5523c572eb409a6b.patch";
--        sha256 = "sha256-2pZBbMF1xjoDKn/jCAIldbeR2JNEVduXB8bqUrj2Ih4=";
--      })
--      (fetchpatch {
--        name = "build-Do-not-use-positional-arguments-in-i18n.merge_file";
--        url = "https://gitlab.freedesktop.org/libfprint/fprintd/-/commit/50943b1bd4f18d103c35233f0446ce7a31d1817e.patch";
--        sha256 = "sha256-ANkAq6fr0VRjkS0ckvf/ddVB2mH4b2uJRTI4H8vPPes=";
--      })
--      (fetchpatch {
--        name = "tests-Fix-dbusmock-AddDevice-calls-to-include-option";
--        url = "https://gitlab.freedesktop.org/libfprint/fprintd/-/commit/ae04fa989720279e5558c3b8ff9ebe1959b1cf36.patch";
--        sha256 = "sha256-jW5vlzrbZQ1gUDLBf7G50GnZfZxhlnL2Eu+9Bghdwdw=";
--      })
--    ];
--
--    postPatch = oldAttrs.postPatch or "" + ''
--      # part of "remove-pointless-copying-of-files-into-build-directory" but git-apply doesn't handle renaming
--      mv src/device.xml src/net.reactivated.Fprint.Device.xml
--      mv src/manager.xml src/net.reactivated.Fprint.Manager.xml
--    '';
--
-     meta = {
-       homepage = "https://fprint.freedesktop.org/";
-       description = "fprintd built with libfprint-tod to support Touch OEM Drivers";
+   nativeBuildInputs = [ pkg-config meson ninja ];

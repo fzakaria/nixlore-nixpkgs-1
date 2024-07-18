@@ -1,13 +1,13 @@
-From: "netthier" <netthier@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kluctl: 2.22.1 -> 2.25.0
-Date: Mon, 15 Jul 2024 16:55:42 +0000
-Message-ID: <280260.rc1678138176@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jul 2024 09:13:02 +0000
+Message-ID: <280260.rc1682497118@nixpkgs.nixlore.dev>
 In-Reply-To: <280260.rc1677972747@nixpkgs.nixlore.dev>
 References: <280260@nixpkgs.nixlore.dev> <280260.rc1677972747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280260#discussion_r1678138176
-X-GitHub-Login: netthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280260#discussion_r1682497118
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  buildInputs = [
 > +    python3
 
-I would be interested in knowing why it _isn't_ needed there though.
-Is just mentioning it in `makeBinPath` enough to make it available at runtime?
+> Is just mentioning it in makeBinPath enough to make it available at runtime?
+
+yes

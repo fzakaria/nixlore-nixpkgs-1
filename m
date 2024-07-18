@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "DerRockWolf" <DerRockWolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/udev: Fix `grep: warning: stray \ before /`
-Date: Thu, 18 Jul 2024 20:19:23 +0000
-Message-ID: <323466.c2237490183@nixpkgs.nixlore.dev>
-In-Reply-To: <323466@nixpkgs.nixlore.dev>
-References: <323466@nixpkgs.nixlore.dev>
+Subject: Re: Starting SDDM/KDE Plasma 6 on NVIDIA proprietary driver crashes
+Date: Thu, 18 Jul 2024 20:28:42 +0000
+Message-ID: <323396.c2237505604@nixpkgs.nixlore.dev>
+In-Reply-To: <323396@nixpkgs.nixlore.dev>
+References: <323396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323466#issuecomment-2237490183
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323396#issuecomment-2237505604
+X-GitHub-Login: DerRockWolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4280
+From what I can tell the fix will only be included in Firefox 130, the prior versions are all marked with "wontfix"...

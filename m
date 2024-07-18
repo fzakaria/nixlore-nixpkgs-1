@@ -1,19 +1,15 @@
-From: "justinlovinger" <justinlovinger@users.noreply.github.com>
+From: "fin444" <fin444@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rofi plugins and rofi-wayland
-Date: Sun, 23 Jun 2024 11:20:08 +0000
-Message-ID: <265122.c2184949286@nixpkgs.nixlore.dev>
-In-Reply-To: <265122@nixpkgs.nixlore.dev>
-References: <265122@nixpkgs.nixlore.dev>
+Subject: Re: Docker socket location in /run/user?
+Date: Thu, 18 Jul 2024 00:16:25 +0000
+Message-ID: <265419.c2234858932@nixpkgs.nixlore.dev>
+In-Reply-To: <265419@nixpkgs.nixlore.dev>
+References: <265419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265122#issuecomment-2184949286
-X-GitHub-Login: justinlovinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265419#issuecomment-2234858932
+X-GitHub-Login: fin444
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @justinlovinger am I just using your package wrong or something? Only way I could get it working nicely, at least should be documented somewhere or something idk
-
-That is correct. `rofimoji` differentiates between Wayland-clipboard support and Wayland-rofi support, so we do too.
-
-Actually, now that `rofimoji` supports many different selectors, there is an argument to be made for not wrapping `rofi` with the binary and instead relying on selectors in your environment.
+Accessing via root works fine when `virtualisation.docker.rootless.setSocketVariable = false;` so setting that is also an option

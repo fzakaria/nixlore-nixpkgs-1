@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "DerRockWolf" <DerRockWolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add CPU model support to target platform
-Date: Thu, 18 Jul 2024 18:30:45 +0000
-Message-ID: <313539.c2237239610@nixpkgs.nixlore.dev>
-In-Reply-To: <313539@nixpkgs.nixlore.dev>
-References: <313539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linuxPackages.nvidiaPackages.beta: 550.40.07 -> 555.42.02
+Date: Thu, 18 Jul 2024 20:31:39 +0000
+Message-ID: <313440.c2237511687@nixpkgs.nixlore.dev>
+In-Reply-To: <313440@nixpkgs.nixlore.dev>
+References: <313440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313539#issuecomment-2237239610
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313440#issuecomment-2237511687
+X-GitHub-Login: DerRockWolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Worth mentioning explicit sync makes Firefox (and derivatives like Librewolf) crash on startup, in the meantime one would either not use this beta driver, or temporarily run Firefox through Xwayland by setting `MOZ_ENABLE_WAYLAND=0`.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4278
+Wow, this is still an issue with the current Firefox version 🥲

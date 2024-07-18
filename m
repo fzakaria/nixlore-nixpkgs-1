@@ -1,16 +1,16 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python312Packages.python-matter-server: 6.2.2 -> 6.3.0
-Date: Thu, 18 Jul 2024 13:40:50 +0000
-Message-ID: <328177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.orjson: 3.10.5 -> 3.10.6
+Date: Thu, 18 Jul 2024 13:44:36 +0000
+Message-ID: <328178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328178
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant-libs/python-matter-server/releases/tag/6.3.0
+https://github.com/ijl/orjson/blob/3.10.6/CHANGELOG.md
 
 ## Description of changes
 
@@ -45,5 +45,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/328177
-base-commit: ea7237ae5a7f095ab3b51be4c7d1f89d5c954028
+GitHub: https://github.com/NixOS/nixpkgs/pull/328178
+base-commit: 7050d966d07d41f2f30540ec657651e70052da3d

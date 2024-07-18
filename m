@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] commitizen-go: init at 1.0.3
-Date: Thu, 18 Jul 2024 08:43:20 +0000
-Message-ID: <317444.c2235958985@nixpkgs.nixlore.dev>
-In-Reply-To: <317444@nixpkgs.nixlore.dev>
-References: <317444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zabbix: 6.0 -> 7.0
+Date: Thu, 18 Jul 2024 12:42:02 +0000
+Message-ID: <317463.c2236399670@nixpkgs.nixlore.dev>
+In-Reply-To: <317463@nixpkgs.nixlore.dev>
+References: <317463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317444#issuecomment-2235958985
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317463#issuecomment-2236399670
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4273
+Have you tried deploying the new version?

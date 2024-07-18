@@ -1,54 +1,81 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python311Packages.pyls-isort: clean package
-Date: Thu, 18 Jul 2024 14:22:47 +0000
-Message-ID: <328188.patch.3c205d483824@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python311Packages.python-lsp-black: clean package
+Date: Thu, 18 Jul 2024 14:22:48 +0000
+Message-ID: <328188.patch.4a4c5ac18c5c@nixpkgs.nixlore.dev>
 In-Reply-To: <328188@nixpkgs.nixlore.dev>
 References: <328188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328188/commits/3c205d4838245b5cc4135bd62c63512983847b0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328188/commits/4a4c5ac18c5cd8bd329798638ff576b17787ba7b
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyls-isort/default.nix            | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../python-lsp-black/default.nix              | 29 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyls-isort/default.nix b/pkgs/development/python-modules/pyls-isort/default.nix
-index 795d094cbac7..5dc8cd76b1a2 100644
---- a/pkgs/development/python-modules/pyls-isort/default.nix
-+++ b/pkgs/development/python-modules/pyls-isort/default.nix
-@@ -9,12 +9,12 @@
+diff --git a/pkgs/development/python-modules/python-lsp-black/default.nix b/pkgs/development/python-modules/python-lsp-black/default.nix
+index efa83fe40d54..821d6e2e39c3 100644
+--- a/pkgs/development/python-modules/python-lsp-black/default.nix
++++ b/pkgs/development/python-modules/python-lsp-black/default.nix
+@@ -1,20 +1,27 @@
+ {
+   lib,
+-  pythonOlder,
+   buildPythonPackage,
++  pythonOlder,
+   fetchFromGitHub,
+-  pytestCheckHook,
+   black,
+-  python-lsp-server,
++  fetchpatch,
++
++  # build-system
+   setuptools,
++
++  # dependencies
++  python-lsp-server,
+   tomli,
+-  fetchpatch,
++
++  # checks
++  pytestCheckHook,
+ }:
+ 
  buildPythonPackage rec {
-   pname = "pyls-isort";
-   version = "0.2.2";
--  format = "setuptools";
-+  pyproject = true;
+   pname = "python-lsp-black";
+   version = "2.0.0";
+   pyproject = true;
++
+   disabled = pythonOlder "3.8";
  
    src = fetchFromGitHub {
-     owner = "paradoxxxzero";
-     repo = "pyls-isort";
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     sha256 = "0xba0aiyjfdi9swjzxk26l94dwlwvn17kkfjfscxl8gvspzsn057";
-   };
+@@ -38,22 +45,22 @@ buildPythonPackage rec {
+       hash = "sha256-4u0VIS7eidVEiKRW2wc8lJVkJwhzJD/M+uuqmTtiZ7E=";
+     });
  
-@@ -23,15 +23,15 @@ buildPythonPackage rec {
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
  
-   pythonImportsCheck = [ "pyls_isort" ];
- 
+-  nativeCheckInputs = [ pytestCheckHook ];
+-
 -  propagatedBuildInputs = [
 +  dependencies = [
-     isort
+     black
      python-lsp-server
-   ];
+   ] ++ lib.optionals (pythonOlder "3.11") [ tomli ];
+ 
+   pythonImportsCheck = [ "pylsp_black" ];
  
 -  meta = with lib; {
++  nativeCheckInputs = [ pytestCheckHook ];
++
 +  meta = {
-     homepage = "https://github.com/paradoxxxzero/pyls-isort";
-     description = "Isort plugin for python-lsp-server";
+     homepage = "https://github.com/python-lsp/python-lsp-black";
+     description = "Black plugin for the Python LSP Server";
+     changelog = "https://github.com/python-lsp/python-lsp-black/blob/${src.rev}/CHANGELOG.md";
 -    license = licenses.mit;
 -    maintainers = with maintainers; [ cpcloud ];
 +    license = lib.licenses.mit;

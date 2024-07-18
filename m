@@ -1,43 +1,50 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] apptainer: 1.3.2 -> 1.3.3
-Date: Thu, 18 Jul 2024 11:21:08 +0000
-Message-ID: <328150.patch.5da97b54a731@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] singularity: 4.1.3 -> 4.1.4
+Date: Thu, 18 Jul 2024 11:21:09 +0000
+Message-ID: <328150.patch.b0b8cebfc596@nixpkgs.nixlore.dev>
 In-Reply-To: <328150@nixpkgs.nixlore.dev>
 References: <328150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/5da97b54a7313eb64085d47e91a039ce9bb8fb66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328150/commits/b0b8cebfc59611aacd0e12e9cac1ca72ad03e575
 X-GitHub-Login: truh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/apptainer/apptainer/compare/v1.3.2...v1.3.3
+Diff: https://github.com/sylabs/singularity/compare/v4.1.3...v4.1.4
 
-Changelog: https://github.com/apptainer/apptainer/releases/tag/v1.3.3
-(cherry picked from commit b6568f2e406f936a18a21c164338c174c5852e68)
+Changelog: https://github.com/sylabs/singularity/releases/tag/v4.1.4
+(cherry picked from commit 9b865aac2d7ea458dface8e3af85f8bce254b86d)
 ---
- pkgs/applications/virtualization/singularity/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/virtualization/singularity/packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/virtualization/singularity/packages.nix b/pkgs/applications/virtualization/singularity/packages.nix
-index f03bdf9631c5..fcfd0a2bce67 100644
+index fcfd0a2bce67..6237db9cd699 100644
 --- a/pkgs/applications/virtualization/singularity/packages.nix
 +++ b/pkgs/applications/virtualization/singularity/packages.nix
-@@ -9,14 +9,14 @@ let
+@@ -47,20 +47,20 @@ let
      callPackage
        (import ./generic.nix rec {
-         pname = "apptainer";
--        version = "1.3.2";
-+        version = "1.3.3";
-         projectName = "apptainer";
+         pname = "singularity-ce";
+-        version = "4.1.3";
++        version = "4.1.4";
+         projectName = "singularity";
  
          src = fetchFromGitHub {
-           owner = "apptainer";
-           repo = "apptainer";
+           owner = "sylabs";
+           repo = "singularity";
            rev = "refs/tags/v${version}";
--          hash = "sha256-NseigaPmRKDsBk8v7RpYf+uoEGvQHVnqOMO49kP0mQ8=";
-+          hash = "sha256-xQZCQa9z1aJ2tVtxMlwcNhlm0EV/nn8OnbfaVZRm4JI=";
+-          hash = "sha256-pR8zyMr23wcbDCXAysVEgGUDHkrfhLoVF3fjMLgZFYs=";
++          hash = "sha256-+qwPzgwfF6A1c/rmSM/5T2N9/wVeWhMoAthj3eSQmh8=";
          };
  
          # Update by running
+         # nix-prefetch -E "{ sha256 }: ((import ./. { }).singularity.override { vendorHash = sha256; }).goModules"
+         # at the root directory of the Nixpkgs repository
+-        vendorHash = "sha256-332GFL04aE6B6vxgtJJH4TeI6YJCDBpCClJ3sc5gN3A=";
++        vendorHash = "sha256-dTqOSk8APLOsqwEiZ/IL8Zu1SR48MyEYPgRe6PC2nd8=";
+ 
+         # Do not build conmon and squashfuse from the Git submodule sources,
+         # Use Nixpkgs provided version

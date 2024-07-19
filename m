@@ -1,87 +1,73 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python312Packages.jaraco-envs: init at 2.6.0
-Date: Fri, 19 Jul 2024 08:26:18 +0000
-Message-ID: <328379.patch.eb90c22c8c09@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python312Packages.jaraco-path: init at 3.7.0
+Date: Fri, 19 Jul 2024 08:26:19 +0000
+Message-ID: <328379.patch.c0cb147cbbf2@nixpkgs.nixlore.dev>
 In-Reply-To: <328379@nixpkgs.nixlore.dev>
 References: <328379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328379/commits/eb90c22c8c092d970688666e166d8e83342451e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328379/commits/c0cb147cbbf2b290ff02bd325b41514aca3b6efc
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jaraco-envs/default.nix    | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/jaraco-envs/default.nix
+ .../python-modules/jaraco-path/default.nix    | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jaraco-path/default.nix
 
-diff --git a/pkgs/development/python-modules/jaraco-envs/default.nix b/pkgs/development/python-modules/jaraco-envs/default.nix
+diff --git a/pkgs/development/python-modules/jaraco-path/default.nix b/pkgs/development/python-modules/jaraco-path/default.nix
 new file mode 100644
-index 000000000000..c2485c7fe7e3
+index 000000000000..a492a0448b4f
 --- /dev/null
-+++ b/pkgs/development/python-modules/jaraco-envs/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/jaraco-path/default.nix
+@@ -0,0 +1,34 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools-scm,
-+  path,
-+  tox,
-+  virtualenv,
 +  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "jaraco-envs";
-+  version = "2.6.0";
++  pname = "jaraco-path";
++  version = "3.7.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "jaraco";
-+    repo = "jaraco.envs";
++    repo = "jaraco.path";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-yRMX0H6yWN8TiO/LGAr4HyrVS8ZhBjuR885/+UQscP0=";
++    hash = "sha256-P22sA138guKTlOxSxUJ0mU41W16984yYlkZea06juOM=";
 +  };
 +
 +  build-system = [ setuptools-scm ];
 +
-+  dependencies = [
-+    path
-+    tox
-+    virtualenv
-+  ];
-+
-+  pythonImportsCheck = [ "jaraco.envs" ];
++  pythonImportsCheck = [ "jaraco.path" ];
 +
 +  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  disabledTestPaths = [
-+    # requires networking
-+    "jaraco/envs.py"
-+  ];
-+
 +  meta = {
-+    changelog = "https://github.com/jaraco/jaraco.envs/blob/${src.rev}/NEWS.rst";
-+    description = "Classes for orchestrating Python (virtual) environments";
-+    homepage = "https://github.com/jaraco/jaraco.envs";
++    changelog = "https://github.com/jaraco/jaraco.path/blob/${src.rev}/NEWS.rst";
++    description = "Miscellaneous path functions";
++    homepage = "https://github.com/jaraco/jaraco.path";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4ead26c9e215..28d502db0bd6 100644
+index 28d502db0bd6..e8d996ad89fa 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6132,6 +6132,8 @@ self: super: with self; {
+@@ -6144,6 +6144,8 @@ self: super: with self; {
  
-   jaraco-email = callPackage ../development/python-modules/jaraco-email { };
+   jaraco-net = callPackage ../development/python-modules/jaraco-net { };
  
-+  jaraco-envs = callPackage ../development/python-modules/jaraco-envs { };
++  jaraco-path = callPackage ../development/python-modules/jaraco-path { };
 +
-   jaraco-context = callPackage ../development/python-modules/jaraco-context { };
+   jaraco-stream = callPackage ../development/python-modules/jaraco-stream { };
  
-   jaraco-functools = callPackage ../development/python-modules/jaraco-functools { };
+   jaraco-test = callPackage ../development/python-modules/jaraco-test { };

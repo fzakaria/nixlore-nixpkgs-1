@@ -1,26 +1,17 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nodejs: use ninja for build
-Date: Fri, 19 Jul 2024 10:53:28 +0000
-Message-ID: <327653.rc1684204587@nixpkgs.nixlore.dev>
-In-Reply-To: <327653.rc1681439753@nixpkgs.nixlore.dev>
-References: <327653@nixpkgs.nixlore.dev> <327653.rc1681439753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crates-io-cli: init at 4.0.2
+Date: Fri, 19 Jul 2024 10:57:21 +0000
+Message-ID: <327613.r2187948229@nixpkgs.nixlore.dev>
+In-Reply-To: <327613@nixpkgs.nixlore.dev>
+References: <327613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327653#discussion_r1684204587
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327613#pullrequestreview-2187948229
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-> @@ -129,7 +129,11 @@ let
->  
->      strictDeps = true;
->  
-> -    env = lib.optionalAttrs (stdenv.isDarwin && stdenv.isx86_64) {
-> +    env = {
-> +      # Tell ninja to avoid ANSI sequences, otherwise we don’t see build
-> +      # progress in Nix logs.
-> +      NINJA = "TERM=dumb ninja";
+Approved.
 
-These tests run fine _unless_ `TERM=dumb` is set 😅
+Reviewed-by: drupol <drupol@users.noreply.github.com>

@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] c2patool: 0.9.4 -> 0.9.5
-Date: Fri, 19 Jul 2024 02:12:59 +0000
-Message-ID: <328323.patch.f791d2f99e8a@nixpkgs.nixlore.dev>
-In-Reply-To: <328323@nixpkgs.nixlore.dev>
-References: <328323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homepage-dashboard: 0.9.3 -> 0.9.5
+Date: Fri, 19 Jul 2024 02:13:19 +0000
+Message-ID: <328307.c2237931286@nixpkgs.nixlore.dev>
+In-Reply-To: <328307@nixpkgs.nixlore.dev>
+References: <328307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328323/commits/f791d2f99e8afeabe7d31592e3d88d7a6bb60980
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328307#issuecomment-2237931286
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/c2/c2patool/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 328307` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/c2/c2patool/package.nix b/pkgs/by-name/c2/c2patool/package.nix
-index 60e2bce7c149..56897befaa4e 100644
---- a/pkgs/by-name/c2/c2patool/package.nix
-+++ b/pkgs/by-name/c2/c2patool/package.nix
-@@ -10,16 +10,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "c2patool";
--  version = "0.9.4";
-+  version = "0.9.5";
- 
-   src = fetchFromGitHub {
-     owner = "contentauth";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-GS3R1qqL9h7kVQQXl0GBsdWUI8rwtJvRW4Cfqp+VYNU=";
-+    sha256 = "sha256-VmaU8cUtjF5xWOJqK1DB8AAPr1Q7nxOvZVPYsle67Pw=";
-   };
- 
--  cargoHash = "sha256-sdlHCPqLsgM1XG3lNfy+ET1xKCKVcdtRcvShxpBW8MQ=";
-+  cargoHash = "sha256-L79hWws9ub02K+3gL6bD5rtEiQGtq0BykxFmsml2EuI=";
- 
-   # use the non-vendored openssl
-   OPENSSL_NO_VENDOR = 1;
+  1 package built:
+
+- homepage-dashboard

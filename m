@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.weaviate-client: 4.6.5 -> 4.6.7
-Date: Fri, 19 Jul 2024 16:56:53 +0000
-Message-ID: <328480.patch.da35ec2c07f8@nixpkgs.nixlore.dev>
-In-Reply-To: <328480@nixpkgs.nixlore.dev>
-References: <328480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.asyncua: 1.1.0 -> 1.1.5
+Date: Fri, 19 Jul 2024 16:56:54 +0000
+Message-ID: <328157.rc1684656312@nixpkgs.nixlore.dev>
+In-Reply-To: <328157.rc1684621085@nixpkgs.nixlore.dev>
+References: <328157@nixpkgs.nixlore.dev> <328157.rc1684621085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328480/commits/da35ec2c07f8dae7c3ddfd24f05cccda7ab8313a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328157#discussion_r1684656312
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/weaviate-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/asyncua/default.nix b/pkgs/development/python-modules/asyncua/default.nix
+> @@ -20,7 +20,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "asyncua";
+> -  version = "1.1.0";
+> +  version = "1.1.5";
+>    pyproject = true;
 
-diff --git a/pkgs/development/python-modules/weaviate-client/default.nix b/pkgs/development/python-modules/weaviate-client/default.nix
-index fc9aa1050f51..4050296e5042 100644
---- a/pkgs/development/python-modules/weaviate-client/default.nix
-+++ b/pkgs/development/python-modules/weaviate-client/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "weaviate-client";
--  version = "4.6.5";
-+  version = "4.6.7";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "weaviate";
-     repo = "weaviate-python-client";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-mlM3fzjKwWvIfqH3LxAiRL3MgqT6RbMuAUzzEwLhlZs=";
-+    hash = "sha256-Y+KX9ZJhQgXGdweLtnh7vQO7U7WBvT9RR94ro9kw7qg=";
-   };
- 
-   pythonRelaxDeps = [
+I'll disable the one failing test instead.

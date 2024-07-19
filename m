@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nanovna-saver: 0.6.3 -> 0.6.4
-Date: Fri, 19 Jul 2024 11:28:29 +0000
-Message-ID: <328407.patch.29a369911943@nixpkgs.nixlore.dev>
-In-Reply-To: <328407@nixpkgs.nixlore.dev>
-References: <328407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcamera: fix cross-bits cross
+Date: Fri, 19 Jul 2024 11:28:38 +0000
+Message-ID: <328245.r2187994241@nixpkgs.nixlore.dev>
+In-Reply-To: <328245@nixpkgs.nixlore.dev>
+References: <328245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328407/commits/29a369911943263322cf298c1e6543cb5fa01f98
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328245#pullrequestreview-2187994241
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/electronics/nanovna-saver/default.nix             | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/science/electronics/nanovna-saver/default.nix b/pkgs/applications/science/electronics/nanovna-saver/default.nix
-index dd58794ed182..8ab2ba14f663 100644
---- a/pkgs/applications/science/electronics/nanovna-saver/default.nix
-+++ b/pkgs/applications/science/electronics/nanovna-saver/default.nix
-@@ -6,13 +6,13 @@
- }:
- python3.pkgs.buildPythonApplication rec {
-   pname = "nanovna-saver";
--  version = "0.6.3";
-+  version = "0.6.4";
- 
-   src = fetchFromGitHub {
-     owner = "NanoVNA-Saver";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-lL6n3hcsIbLmrRKPi/ckWW2XUAtmBqvMSplkWOF4VKQ=";
-+    sha256 = "sha256-fAVsjknhLhsrGdHu2Q6JWLoFoxZoc+wDCNja+ySCsR4=";
-   };
- 
-    nativeBuildInputs = [
+Reviewed-by: jpds <jpds@users.noreply.github.com>

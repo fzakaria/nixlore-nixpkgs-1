@@ -1,15 +1,16 @@
-From: "Denperidge" <Denperidge@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] leftwm-theme: init at 0.1.2, leftwm-config: init at 0-unstable-2024-03-23
-Date: Fri, 19 Jul 2024 18:44:30 +0000
-Message-ID: <317805.c2239905400@nixpkgs.nixlore.dev>
-In-Reply-To: <317805@nixpkgs.nixlore.dev>
-References: <317805@nixpkgs.nixlore.dev>
+Subject: Re: Add `pnpmInstallHook`?
+Date: Fri, 19 Jul 2024 20:00:36 +0000
+Message-ID: <317927.c2240029341@nixpkgs.nixlore.dev>
+In-Reply-To: <317927@nixpkgs.nixlore.dev>
+References: <317927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317805#issuecomment-2239905400
-X-GitHub-Login: Denperidge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317927#issuecomment-2240029341
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While fixing the hash, noticed leftwm-theme had a vulnerability update that didn't get included in 0.1.2, so updated to that one in one go. The date on the first commit message was wrong seemingly, so I squashed and reworded them like @Sigmanificient suggested in my previous PR
+Here are my thoughts on adding another builder,
+I think there should be one builder that has the support for `deno`, `bun`, `yarn`, and etc called `buildNodePackage` as adding another builder is kinda adding a builder when instead you could combine it into one and keep it simple(kiss rule). but this would be good as if there is a new package manager you can just add support into the builder rather than creating a whole builder.

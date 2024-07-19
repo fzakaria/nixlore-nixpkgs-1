@@ -1,22 +1,25 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/k3s: add options for graceful node shutdown and kubelet config
-Date: Fri, 19 Jul 2024 18:29:43 +0000
-Message-ID: <328385.rc1684807984@nixpkgs.nixlore.dev>
-In-Reply-To: <328385.rc1684577522@nixpkgs.nixlore.dev>
-References: <328385@nixpkgs.nixlore.dev> <328385.rc1684577522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polyml: fix LINK path in `polyc` script
+Date: Fri, 19 Jul 2024 18:30:39 +0000
+Message-ID: <328280.rc1684809342@nixpkgs.nixlore.dev>
+In-Reply-To: <328280.rc1684785006@nixpkgs.nixlore.dev>
+References: <328280@nixpkgs.nixlore.dev> <328280.rc1684785006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328385#discussion_r1684807984
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328280#discussion_r1684809342
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/k3s/default.nix b/nixos/tests/k3s/default.nix
-> @@ -17,4 +17,7 @@ in
->    ) allK3s;
->    single-node = lib.mapAttrs (_: k3s: import ./single-node.nix { inherit system pkgs k3s; }) allK3s;
->    multi-node = lib.mapAttrs (_: k3s: import ./multi-node.nix { inherit system pkgs k3s; }) allK3s;
-> +  kubelet-config = lib.mapAttrs (
+> diff --git a/pkgs/development/compilers/polyml/default.nix b/pkgs/development/compilers/polyml/default.nix
+> @@ -39,6 +46,11 @@ stdenv.mkDerivation rec {
+>      runHook postCheck
+>    '';
+>  
+> +  preInstall = ''
+> +    substituteInPlace polyc \
+> +      --replace-fail "LINK=\"$CXX\"" "LINK=\"$(type -P ${lib.getBin hostCC}/bin/c++)\""
+> +  '';
 
-I fixed the order
+Also I think `lib.getExe'` is more appropriate in this case (it’s equivalent to `${getBin p}/bin/${name}` that we do here).

@@ -1,15 +1,26 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ldap: avoid top-level `with` expression
-Date: Fri, 19 Jul 2024 09:19:51 +0000
-Message-ID: <327992.merged.1721380791@nixpkgs.nixlore.dev>
-In-Reply-To: <327992@nixpkgs.nixlore.dev>
-References: <327992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodejs_22: 22.4.1 -> 22.5.1
+Date: Fri, 19 Jul 2024 10:00:06 +0000
+Message-ID: <327967.rc1684151618@nixpkgs.nixlore.dev>
+In-Reply-To: <327967.rc1683702758@nixpkgs.nixlore.dev>
+References: <327967@nixpkgs.nixlore.dev> <327967.rc1683702758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327992
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327967#discussion_r1684151618
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c67ed488692ff6b57bb40176d135c9f9a96b429a.
+> diff --git a/pkgs/development/web/nodejs/use-correct-env-in-tests-v22.patch b/pkgs/development/web/nodejs/use-correct-env-in-tests-v22.patch
+> @@ -0,0 +1,24 @@
+> +`/usr/bin/env` is not available.
+> +
+> +--- old/test/common/assertSnapshot.js
+> ++++ new/test/common/assertSnapshot.js
+> +@@ -81,2 +81,2 @@ async function spawnAndAssert(filename, transform = (x) => x, { tty = false, ...
+> +-  const executable = tty ? path.join(__dirname, '../..', 'tools/pseudo-tty.py') : process.execPath;
+> +-  const args = tty ? [process.execPath, ...flags, filename] : [...flags, filename];
+> ++  const executable = tty ? 'python3' : process.execPath;
+
+The reason we need this patch is because `/usr/bin/env` is not available on the sandbox, I don't know if it makes sense to upstream this – although `process.env.PYTHON` bit might get upstream approval.

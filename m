@@ -1,17 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.triton*: 2.1.0 -> 3.0.0
-Date: Fri, 19 Jul 2024 08:28:59 +0000
-Message-ID: <328247.rc1684038161@nixpkgs.nixlore.dev>
-In-Reply-To: <328247.rc1684036381@nixpkgs.nixlore.dev>
-References: <328247@nixpkgs.nixlore.dev> <328247.rc1684036381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homepage-dashboard: 0.9.3 -> 0.9.5
+Date: Fri, 19 Jul 2024 08:29:32 +0000
+Message-ID: <328307.merged.1721377772@nixpkgs.nixlore.dev>
+In-Reply-To: <328307@nixpkgs.nixlore.dev>
+References: <328307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328247#discussion_r1684038161
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328307
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/triton/default.nix b/pkgs/development/python-modules/triton/default.nix
-
-Ah, I see, they renamed the org
+Merged into master as 886af4d355028b84f4b13ba032a3d18bdcef8293.

@@ -1,21 +1,17 @@
-From: "JaviMerino" <JaviMerino@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.copilot: fix dependencies
-Date: Fri, 19 Jul 2024 11:18:39 +0000
-Message-ID: <328400.c2238930154@nixpkgs.nixlore.dev>
-In-Reply-To: <328400@nixpkgs.nixlore.dev>
-References: <328400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fzf: 0.54.0 -> 0.54.1
+Date: Fri, 19 Jul 2024 11:20:27 +0000
+Message-ID: <328388.r2187982352@nixpkgs.nixlore.dev>
+In-Reply-To: <328388@nixpkgs.nixlore.dev>
+References: <328388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328400#issuecomment-2238930154
-X-GitHub-Login: JaviMerino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328388#pullrequestreview-2187982352
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see.  Another thing that works is:
+Approved.
 
-``` nix
-propagatedUserEnvPkgs = packageRequires ++ [ nodejs ];
-```
-
-Is this preferred?
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

@@ -1,31 +1,31 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] tests/morph-browser: ubuntu_font_family -> ubuntu-classic
-Date: Fri, 19 Jul 2024 17:25:37 +0000
-Message-ID: <328487.patch.47e508ba3665@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] tests/lomiri-filemanager-app: ubuntu_font_family -> ubuntu-classic
+Date: Fri, 19 Jul 2024 17:25:38 +0000
+Message-ID: <328487.patch.dc004592e8cd@nixpkgs.nixlore.dev>
 In-Reply-To: <328487@nixpkgs.nixlore.dev>
 References: <328487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328487/commits/47e508ba36653578af343f3a465d46a5883183e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328487/commits/dc004592e8cd280f4cfd662466ca2ca82875486d
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/morph-browser.nix | 2 +-
+ nixos/tests/lomiri-filemanager-app.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/morph-browser.nix b/nixos/tests/morph-browser.nix
-index 859e6bb47646..65ad4d85cc12 100644
---- a/nixos/tests/morph-browser.nix
-+++ b/nixos/tests/morph-browser.nix
-@@ -23,7 +23,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+diff --git a/nixos/tests/lomiri-filemanager-app.nix b/nixos/tests/lomiri-filemanager-app.nix
+index de42c9d15089..efde3a01c114 100644
+--- a/nixos/tests/lomiri-filemanager-app.nix
++++ b/nixos/tests/lomiri-filemanager-app.nix
+@@ -24,7 +24,7 @@
  
-     fonts.packages = with pkgs; [
-       # Intended font & helps with OCR
--      ubuntu_font_family
-+      ubuntu-classic
-     ];
-   };
+       fonts.packages = with pkgs; [
+         # Intended font & helps with OCR
+-        ubuntu_font_family
++        ubuntu-classic
+       ];
+     };
  

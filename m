@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chromedriver,{ungoogled-,}chromium: 126.0.6478.126 -> 126.0.6478.182
-Date: Fri, 19 Jul 2024 18:20:21 +0000
-Message-ID: <328141.merged.1721413221@nixpkgs.nixlore.dev>
-In-Reply-To: <328141@nixpkgs.nixlore.dev>
-References: <328141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyserial-asyncio-fast: 0.13 -> 0.14
+Date: Fri, 19 Jul 2024 18:21:23 +0000
+Message-ID: <328496.c2239860957@nixpkgs.nixlore.dev>
+In-Reply-To: <328496@nixpkgs.nixlore.dev>
+References: <328496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328141
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328496#issuecomment-2239860957
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as adf2cf333a97846f393dd060fef1678e785d374e.
+#328488

@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "kfollesdal" <kfollesdal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncdc: 1.24 -> 1.24.1
-Date: Fri, 19 Jul 2024 11:45:55 +0000
-Message-ID: <328304.c2238969213@nixpkgs.nixlore.dev>
-In-Reply-To: <328304@nixpkgs.nixlore.dev>
-References: <328304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.thrift: Fix python 3.12 support
+Date: Fri, 19 Jul 2024 11:46:07 +0000
+Message-ID: <328246.c2238969527@nixpkgs.nixlore.dev>
+In-Reply-To: <328246@nixpkgs.nixlore.dev>
+References: <328246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328304#issuecomment-2238969213
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328246#issuecomment-2238969527
+X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a compilation fix so only merged to staging.
+See #328415 for proposal to fix `setuptools` to behave as expected.

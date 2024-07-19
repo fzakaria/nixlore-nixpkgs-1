@@ -1,27 +1,41 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "bb010g" <bb010g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coc-diagnostic: migrate from nodePackages
-Date: Fri, 19 Jul 2024 01:37:53 +0000
-Message-ID: <323500.rc1683659324@nixpkgs.nixlore.dev>
-In-Reply-To: <323500.rc1676945581@nixpkgs.nixlore.dev>
-References: <323500@nixpkgs.nixlore.dev> <323500.rc1676945581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib: add `filterMap`
+Date: Fri, 19 Jul 2024 05:45:35 +0000
+Message-ID: <323549.r2187358798@nixpkgs.nixlore.dev>
+In-Reply-To: <323549@nixpkgs.nixlore.dev>
+References: <323549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323500#discussion_r1683659324
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323549#pullrequestreview-2187358798
+X-GitHub-Login: bb010g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/coc-diagnostic/package.nix b/pkgs/by-name/co/coc-diagnostic/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    yarnConfigHook
-> +    yarnBuildHook
-> +    nodejs
-> +    npmHooks.npmInstallHook
-> +  ];
-> +
-> +  # installPhase = ''
+Changes requested.
 
-Didn't need to be there anymore, removed
+I would much rather see `lib` have a
+```nix
+filterMap =
+  pred: f: list:
+  filter pred (map f list);
+```
+than a version that uses `null`, with my main reason being that it mirrors a potential
+```nix
+filterMapAttrs =
+  pred: f: attrs:
+  listToAttrs (
+    concatMap (
+      name:
+      let
+        value = f name attrs.${name};
+      in
+      if pred name value then [ { inherit name value; } ] else [ ]
+    ) (attrNames attrs)
+  );
+```
+that can return an attrset that's still lazy in its values. You mention that that `filterAttrs` is strict in the items, but `lib.filterAttrs` is strict in attr names and *not* strict in attr values. Forcing values is less avoidable in a list, but I'm writing some code that filters attrsets based solely on their names (which are required to be eager anyways) right now. I especially think that there's value in a `builtins.filterMapAttrs` with the above signature (note how even though attr names don't change, `listToAttrs` still has to be used in a library implementation) and I wouldn't want `lib.filterMap` to be that different.
+
+Your `filterMap` semantics would be `filterMap (value: value != null)` under my proposed signature.
+
+I'd also like to see some bench results for your current `filterMap` implementation using `foldl'` compared to an implementation using `filter` & `map` and an implementation using `concatMap`.

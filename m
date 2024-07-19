@@ -1,17 +1,19 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wivrn: init at 0.19
-Date: Fri, 19 Jul 2024 17:53:33 +0000
-Message-ID: <316975.r2188809265@nixpkgs.nixlore.dev>
-In-Reply-To: <316975@nixpkgs.nixlore.dev>
-References: <316975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost: fix nix-update-script version-regex and webapp auto-update
+Date: Fri, 19 Jul 2024 20:35:18 +0000
+Message-ID: <316812.c2240067466@nixpkgs.nixlore.dev>
+In-Reply-To: <316812@nixpkgs.nixlore.dev>
+References: <316812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975#pullrequestreview-2188809265
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316812#issuecomment-2240067466
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@stuebinm FYI
 
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+https://github.com/Mic92/nix-update/issues/265
+
+I'll see if I can roll this manually tonight, but looks like your worst case scenario for this happened.

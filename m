@@ -1,15 +1,15 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsx2-bin: added passthru.updateScript
-Date: Fri, 19 Jul 2024 07:34:46 +0000
-Message-ID: <326590.c2238557497@nixpkgs.nixlore.dev>
-In-Reply-To: <326590@nixpkgs.nixlore.dev>
-References: <326590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] step-ca: 0.26.2 -> 0.27.2
+Date: Fri, 19 Jul 2024 08:37:33 +0000
+Message-ID: <326657.c2238667149@nixpkgs.nixlore.dev>
+In-Reply-To: <326657@nixpkgs.nixlore.dev>
+References: <326657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326590#issuecomment-2238557497
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326657#issuecomment-2238667149
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 @AndersonTorres friendly ping so we can get this merged, thanks both 🙏🏻
+@ofborg build step-ca.passthru.tests

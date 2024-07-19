@@ -1,15 +1,15 @@
-From: "Lagoja" <Lagoja@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby_3_3: 3.3.3 -> 3.3.4
-Date: Fri, 19 Jul 2024 16:03:30 +0000
-Message-ID: <326608.c2239517341@nixpkgs.nixlore.dev>
-In-Reply-To: <326608@nixpkgs.nixlore.dev>
-References: <326608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio: 30.1.2 -> 30.2.0
+Date: Fri, 19 Jul 2024 16:12:09 +0000
+Message-ID: <326722.c2239530526@nixpkgs.nixlore.dev>
+In-Reply-To: <326722@nixpkgs.nixlore.dev>
+References: <326722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326608#issuecomment-2239517341
-X-GitHub-Login: Lagoja
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326722#issuecomment-2239530526
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will this PR ultimately make it into nixpkgs-unstable as well?
+Spent some time trying to make linking libajantv2 work but I didn't succeed, I probably just don't understand how the include dirs work. For now I'll just upgrade OBS as suggested

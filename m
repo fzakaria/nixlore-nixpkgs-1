@@ -1,47 +1,94 @@
-From: "luisnquin" <luisnquin@users.noreply.github.com>
+From: =?utf-8?q?Luis_Qui=C3=B1ones?= <lpaandres2020@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] encore: init at version 1.39.0
-Date: Fri, 19 Jul 2024 20:38:50 +0000
-Message-ID: <328519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] encore: init at version 1.39.3
+Date: Fri, 19 Jul 2024 20:38:51 +0000
+Message-ID: <328519.patch.214032e12172@nixpkgs.nixlore.dev>
+In-Reply-To: <328519@nixpkgs.nixlore.dev>
+References: <328519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328519/commits/214032e12172802e96614ca5054d88bc4926df20
 X-GitHub-Login: luisnquin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/en/encore/package.nix | 69 ++++++++++++++++++++++++++++++
+ 1 file changed, 69 insertions(+)
+ create mode 100644 pkgs/by-name/en/encore/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328519
-base-commit: dc05f34c4a73605c816457acf86c36cd6bdcd895
+diff --git a/pkgs/by-name/en/encore/package.nix b/pkgs/by-name/en/encore/package.nix
+new file mode 100644
+index 000000000000..2b45f85b09ed
+--- /dev/null
++++ b/pkgs/by-name/en/encore/package.nix
+@@ -0,0 +1,69 @@
++{
++  autoPatchelfHook,
++  makeWrapper,
++  stdenv,
++  lib,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "encore";
++  version = "1.39.3";
++
++  src =
++    let
++      platform = stdenv.targetPlatform;
++
++      goarch =
++        {
++          "aarch64" = "arm64";
++          "x86_64" = "amd64";
++        }
++        .${platform.parsed.cpu.name} or (throw "Unsupported system: ${platform.parsed.cpu.name}");
++
++      goos = platform.parsed.kernel.name;
++    in
++    builtins.fetchurl {
++      url = "https://d2f391esomvqpi.cloudfront.net/encore-${finalAttrs.version}-${goos}_${goarch}.tar.gz";
++      sha256 = "05abmp45rym9g7n1l1935bpzm8a6vjnv0kpv9aj3kidssll18s3x";
++    };
++
++  nativeBuildInputs = [
++    makeWrapper
++    autoPatchelfHook
++  ];
++
++  unpackPhase = ''
++    runHook preUnpack
++
++    tar -xvzf $src
++
++    runHook postUnpack
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/{bin,share}
++
++    cp -r {encore-go,runtimes} $out/share
++    cp -r bin/* $out/bin
++
++    wrapProgram $out/bin/encore \
++      --set ENCORE_RUNTIMES_PATH $out/share/runtimes \
++      --set ENCORE_GOROOT $out/share/encore-go \
++      --set GOROOT $out/share/encore-go
++
++    wrapProgram $out/bin/tsparser-encore \
++      --set ENCORE_JS_RUNTIME_PATH $out/share/runtimes/js
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Backend Development Platform to create event-driven and distributed systems";
++    homepage = "https://encore.dev";
++    license = licenses.mpl20;
++    maintainers = with maintainers; [ luisnquin ];
++    platforms = platforms.linux ++ platforms.darwin;
++    mainProgram = "encore";
++  };
++})

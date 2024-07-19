@@ -1,59 +1,34 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doppler: fix postInstall hook
-Date: Fri, 19 Jul 2024 12:28:29 +0000
-Message-ID: <328425@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doppler: fix postInstall hook
+Date: Fri, 19 Jul 2024 12:28:30 +0000
+Message-ID: <328425.patch.1173670bc61b@nixpkgs.nixlore.dev>
+In-Reply-To: <328425@nixpkgs.nixlore.dev>
+References: <328425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328425/commits/1173670bc61b1e3329d7e00d46726ba85210b9ef
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes this build issue:
-```
-       > Running phase: installPhase
-       > evaling implicit 'postInstall' string hook
-       > Unable to create config directory /homeless-shelter/.doppler
-       > Doppler Error: mkdir /homeless-shelter/.doppler: no such file or directory
-       > Unable to create config directory /homeless-shelter/.doppler
-       > Doppler Error: mkdir /homeless-shelter/.doppler: no such file or directory
-       > Unable to create config directory /homeless-shelter/.doppler
-       > Doppler Error: mkdir /homeless-shelter/.doppler: no such file or directory
-       > installShellCompletion: error: installed shell completion file `/nix/store/r1s209hqx4ircn25ywrrqfr45dsi949y-doppler-3.69.0/share/bash-completion/completions/doppler.bash' does not exist or has zero size
-```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/do/doppler/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328425
-base-commit: 24412266734eb092226c1714a5164ca70ec19790
+diff --git a/pkgs/by-name/do/doppler/package.nix b/pkgs/by-name/do/doppler/package.nix
+index 29537bcb9abb..47e7e0fbfbc7 100644
+--- a/pkgs/by-name/do/doppler/package.nix
++++ b/pkgs/by-name/do/doppler/package.nix
+@@ -27,7 +27,11 @@ buildGoModule rec {
+   nativeBuildInputs = [ installShellFiles ];
+ 
+   postInstall = ''
++    # Fixes Unable to create config directory /homeless-shelter/.doppler
++    export HOME=$PWD
++
+     mv $out/bin/cli $out/bin/doppler
++
+     installShellCompletion --cmd doppler \
+       --bash <($out/bin/doppler completion bash) \
+       --fish <($out/bin/doppler completion fish) \

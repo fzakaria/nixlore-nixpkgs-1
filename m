@@ -1,15 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "EricTheMagician" <EricTheMagician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libsForQt5.qtwebkit
-Date: Wed, 17 Jul 2024 10:53:18 +0000
-Message-ID: <297646.closed.1721213598@nixpkgs.nixlore.dev>
-In-Reply-To: <297646@nixpkgs.nixlore.dev>
-References: <297646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Add linkwarden
+Date: Fri, 19 Jul 2024 09:33:22 +0000
+Message-ID: <297619.c2238759546@nixpkgs.nixlore.dev>
+In-Reply-To: <297619@nixpkgs.nixlore.dev>
+References: <297619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297646
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297619#issuecomment-2238759546
+X-GitHub-Login: EricTheMagician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> Are you still working on this?
+
+occasionally. there's some deployment things that I'm not sure how to resolve.

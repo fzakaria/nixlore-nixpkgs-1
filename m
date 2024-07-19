@@ -1,17 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] termsnap: init at 0.3.0
-Date: Fri, 19 Jul 2024 20:02:38 +0000
-Message-ID: <327997.r2189106311@nixpkgs.nixlore.dev>
-In-Reply-To: <327997@nixpkgs.nixlore.dev>
-References: <327997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] commitizen: 3.27.0 -> 3.28.0
+Date: Fri, 19 Jul 2024 20:07:55 +0000
+Message-ID: <328049.c2240037693@nixpkgs.nixlore.dev>
+In-Reply-To: <328049@nixpkgs.nixlore.dev>
+References: <328049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327997#pullrequestreview-2189106311
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328049#issuecomment-2240037693
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thanks for this, @Yash-Garg, please find below a suggestion to improve the package 🙂
+https://github.com/commitizen-tools/commitizen/compare/v3.27.0...v3.28.0

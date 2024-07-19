@@ -1,15 +1,33 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: 2.17.5 -> 2.17.13
-Date: Fri, 19 Jul 2024 20:07:05 +0000
-Message-ID: <328108.c2240036792@nixpkgs.nixlore.dev>
-In-Reply-To: <328108@nixpkgs.nixlore.dev>
-References: <328108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.arviz: 0.18.0 -> 0.19.0
+Date: Fri, 19 Jul 2024 20:07:27 +0000
+Message-ID: <328512.c2240037218@nixpkgs.nixlore.dev>
+In-Reply-To: <328512@nixpkgs.nixlore.dev>
+References: <328512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328108#issuecomment-2240036792
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328512#issuecomment-2240037218
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+Result of `nixpkgs-review pr 328512` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- python311Packages.bambi
+- python311Packages.bambi.dist
+
+  10 packages built:
+
+- python311Packages.arviz
+- python311Packages.arviz.dist
+- python311Packages.corner
+- python311Packages.corner.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.corner
+- python312Packages.corner.dist

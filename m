@@ -1,24 +1,20 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.asyncua: 1.1.0 -> 1.1.5
-Date: Fri, 19 Jul 2024 16:54:27 +0000
-Message-ID: <328157.rc1684649540@nixpkgs.nixlore.dev>
-In-Reply-To: <328157.rc1684621085@nixpkgs.nixlore.dev>
-References: <328157@nixpkgs.nixlore.dev> <328157.rc1684621085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] firefly-iii: Streamlined Derivation
+Date: Fri, 19 Jul 2024 16:55:28 +0000
+Message-ID: <328479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328157#discussion_r1684649540
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328479
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/asyncua/default.nix b/pkgs/development/python-modules/asyncua/default.nix
-> @@ -20,7 +20,7 @@
->  
->  buildPythonPackage rec {
->    pname = "asyncua";
-> -  version = "1.1.0";
-> +  version = "1.1.5";
->    pyproject = true;
+Bot-based backport to `release-24.05`, triggered by a label in #322199.
 
-And pin opcua-client-gui to python 3.11 please.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/328479
+base-commit: 83bb0d311cc9b1f6f4c860f4a9b30b8a1466126c

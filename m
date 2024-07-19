@@ -1,53 +1,23 @@
-From: "Lin Jian" <me@linj.tech>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacsPackages.isearch-prop: trivialBuild -> melpaBuild
-Date: Fri, 19 Jul 2024 15:51:26 +0000
-Message-ID: <328468.patch.643fd935913c@nixpkgs.nixlore.dev>
-In-Reply-To: <328468@nixpkgs.nixlore.dev>
-References: <328468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 126.0.6478.126 -> 126.0.6478.182
+Date: Fri, 19 Jul 2024 15:56:07 +0000
+Message-ID: <328359.c2239505923@nixpkgs.nixlore.dev>
+In-Reply-To: <328359@nixpkgs.nixlore.dev>
+References: <328359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328468/commits/643fd935913cdd910683d08046655ffcee7ae092
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328359#issuecomment-2239505923
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual-packages/isearch-prop/default.nix    | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+> Can `nixosTests.chromium` be added here as well in `passthru.tests.smoketest`?
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/isearch-prop/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/isearch-prop/default.nix
-index 00ff1f0a9b21..fb4cf005b08f 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/isearch-prop/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/isearch-prop/default.nix
-@@ -1,10 +1,10 @@
--{ lib
--, fetchFromGitHub
--, trivialBuild
--, emacs
-+{
-+  lib,
-+  fetchFromGitHub,
-+  melpaBuild,
- }:
- 
--trivialBuild {
-+melpaBuild {
-   pname = "isearch-prop";
-   version = "0-unstable-2019-05-01";
- 
-@@ -15,11 +15,10 @@ trivialBuild {
-     hash = "sha256-A1Kt4nm7iRV9J5yaLupwiNL5g7ddZvQs79dggmqZ7Rk=";
-   };
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://www.emacswiki.org/emacs/IsearchPlus";
-     description = "Search text- or overlay-property contexts";
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ leungbk ];
--    inherit (emacs.meta) platforms;
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ leungbk ];
-   };
- }
+> I ran the test locally but the test seemed to run on chromium, not Google-Chrome.
+
+You can test `google-chrome` via `nix-build nixos/tests/chromium.nix -A chrome-stable`.
+
+You just need to make your own entrypoint in `nixos/tests/all-tests.nix` if you want to reference it in `pkgs/by-name/go/google-chrome/package.nix`' `passthru.tests` as `nixosTests`.
+
+See https://github.com/NixOS/nixpkgs/blob/ad0111043c09f7d0f6b9f039882cbf350d4f7d49/pkgs/applications/networking/browsers/chromium/README.md#updating-chromium and https://github.com/NixOS/nixpkgs/blob/ad0111043c09f7d0f6b9f039882cbf350d4f7d49/nixos/tests/chromium.nix#L4-L12 and https://github.com/NixOS/nixpkgs/blob/ad0111043c09f7d0f6b9f039882cbf350d4f7d49/nixos/tests/all-tests.nix#L194

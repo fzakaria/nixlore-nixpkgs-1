@@ -1,23 +1,31 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/postgresql: add ensureUsers.*.passwordFile option
-Date: Fri, 19 Jul 2024 22:45:26 +0000
-Message-ID: <326306.rc1685080633@nixpkgs.nixlore.dev>
-In-Reply-To: <326306.rc1675992985@nixpkgs.nixlore.dev>
-References: <326306@nixpkgs.nixlore.dev> <326306.rc1675992985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unilang: init at 0.13
+Date: Fri, 19 Jul 2024 22:59:33 +0000
+Message-ID: <326527.rc1685089670@nixpkgs.nixlore.dev>
+In-Reply-To: <326527.patch.f4dc4ddaa805@nixpkgs.nixlore.dev>
+References: <326527@nixpkgs.nixlore.dev> <326527.patch.f4dc4ddaa805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326306#discussion_r1685080633
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326527#discussion_r1685089670
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-> @@ -189,6 +189,19 @@ in
->                '';
->              };
->  
-> +            passwordFile = mkOption {
-> +              type = with lib.types; nullOr path;
+> diff --git a/pkgs/by-name/un/unilang/package.nix b/pkgs/by-name/un/unilang/package.nix
+> @@ -0,0 +1,116 @@
+> [...]
+> +    repo = "unilang";
+> +    rev = "V" + finalAttrs.version;
+> +    hash = "sha256-GWY9FtbX3+FrxRSKWPcJKXm43tWF6AHggjaLr3YtN/8=";
+> +    fetchSubmodules = true;
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    libsForQt5.qt5.qtbase
 
-I tested this a little and it does at least cover trivial cases. https://github.com/NixOS/nixpkgs/pull/78640/ would likely be a more complete solution but this works in the meantime.
+```suggestion
+    qt5.qtbase
+```
+
+It should work.

@@ -1,32 +1,15 @@
-From: "someplaceguy" <someplaceguy@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polyml: fix LINK path in `polyc` script
-Date: Fri, 19 Jul 2024 18:19:20 +0000
-Message-ID: <328280.rc1684789401@nixpkgs.nixlore.dev>
-In-Reply-To: <328280.rc1684785006@nixpkgs.nixlore.dev>
-References: <328280@nixpkgs.nixlore.dev> <328280.rc1684785006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chromedriver,{ungoogled-,}chromium: 126.0.6478.126 -> 126.0.6478.182
+Date: Fri, 19 Jul 2024 18:20:21 +0000
+Message-ID: <328141.merged.1721413221@nixpkgs.nixlore.dev>
+In-Reply-To: <328141@nixpkgs.nixlore.dev>
+References: <328141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328280#discussion_r1684789401
-X-GitHub-Login: someplaceguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328141
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/polyml/default.nix b/pkgs/development/compilers/polyml/default.nix
-> @@ -39,6 +46,11 @@ stdenv.mkDerivation rec {
->      runHook postCheck
->    '';
->  
-> +  preInstall = ''
-> +    substituteInPlace polyc \
-> +      --replace-fail "LINK=\"$CXX\"" "LINK=\"$(type -P ${lib.getBin hostCC}/bin/c++)\""
-> +  '';
-
-> We can do this in postPatch for polyc.in (replace LINK=@CXX@).
-https://github.com/polyml/polyml/blob/a71e81c152470d53bdcaff767fb7305d6908a9a1/polyc.in#L5
-
-I had considered that, but I prefer to do it in `preInstall`, because if `polyml` is using, or if in the future it starts using `polyc` during the build, then we want to use `$CXX`. It's only after `polyml` has finished building that we want `polyc` to use a different linker, i.e. one that can run on the runtime host rather than the build host.
-
-> Also we don’t need type -P in this case because we are not doing PATH lookup.
-
-Good point, I will fix this. Thanks!
+Merged into master as adf2cf333a97846f393dd060fef1678e785d374e.

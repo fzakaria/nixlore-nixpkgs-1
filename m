@@ -1,52 +1,86 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emacswiki snippets: cleanup
-Date: Fri, 19 Jul 2024 06:07:50 +0000
-Message-ID: <328074.rc1683846650@nixpkgs.nixlore.dev>
-In-Reply-To: <328074.rc1682047311@nixpkgs.nixlore.dev>
-References: <328074@nixpkgs.nixlore.dev> <328074.rc1682047311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.5.2 -> 0.5.3
+Date: Fri, 19 Jul 2024 06:11:12 +0000
+Message-ID: <328356.c2238315478@nixpkgs.nixlore.dev>
+In-Reply-To: <328356@nixpkgs.nixlore.dev>
+References: <328356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328074#discussion_r1683846650
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328356#issuecomment-2238315478
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-> @@ -7,6 +7,8 @@ in
->  {
->    inherit (pkgs) emacspeak;
->  
-> +  emacswiki = callPackage ./manual-packages/emacswiki { };
+Result of `nixpkgs-review pr 328356` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> Technically the source is the Emacswiki git repo.
+  2 packages marked as broken and skipped:
 
-I still do not see the benefit of `inherit (emacswiki) version src;` over
+- khoj
+- khoj.dist
 
-```nix
-  src = fetchurl {
-    url = "https://raw.githubusercontent.com/emacsmirror/emacswiki.org/185fdc34fb1e02b43759ad933d3ee5646b0e78f8/control-lock.el";
-    hash = "sha256-JCrmS3FSGDHSR+eAR0X/uO0nAgd3TUmFxwEVH5+KV+4=";
-  };
-```
+  4 packages failed to build:
 
-> the Emacswiki can be kept frozen - their snippets are not being updated since decades.
+- nbqa
+- nbqa.dist
+- vunnel
+- vunnel.dist
 
-Not sure what you mean, but `emacswiki.src` is updated frequently. See https://github.com/emacsmirror/emacswiki.org/commits/master/ .
+  56 packages built:
 
----
-
-> To be honest I believe those packages should not be distributed by Nixpkgs.
-> They were removed from MELPA a long time ago because they were reputed insecure by design (anyone can edit a wiki). 
-
-IIUC, MELPA does not have a maintainer role for each of its packages.  It just build and publish a package when there is a new version (snapshot or release).  In this model, the code on wiki is indeed insecure.
-
-Nixpkgs is different, we have `meta.maintainers` for each package.  In this model, the code on wiki is secure (or less insecure).
-
-Packages with an empty `meta.maintainers` can be removed or mark as insecure (with `meta.knownVulnerabilities`).  They can be added back if someone becomes its maintainer.
-
-> Well, a somewhat hacky approach would be create GitHub repos for these snippets, at least the ones we want to keep on Nixpkgs. They can be easily extracted from EmacsWiki github.
-
-There is no benefit of just fetching wiki packages from another source.  What matters is maintenance which is the job of `meta.maintainers`.
-
-The `emacswiki = callPackage ./manual-packages/emacswiki { };` and `inherit (emacswiki) version src;` pattern actually makes wiki packages in Nixpkgs less secure because their maintainer cannot control `src`.
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- emacsPackages.lsp-bridge
+- open-webui
+- open-webui.dist
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.instructor
+- python311Packages.instructor.dist
+- python311Packages.langchain
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python311Packages.xsdata
+- python311Packages.xsdata.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.langchain
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist
+- shell-gpt
+- shell-gpt.dist

@@ -1,20 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.cmake-tools-nvim: add plenary dependency
-Date: Fri, 19 Jul 2024 21:46:49 +0000
-Message-ID: <328534.c2240254449@nixpkgs.nixlore.dev>
-In-Reply-To: <328534@nixpkgs.nixlore.dev>
-References: <328534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xev{d,e}: Fix darwin build
+Date: Fri, 19 Jul 2024 21:49:06 +0000
+Message-ID: <328422.rc1685024195@nixpkgs.nixlore.dev>
+In-Reply-To: <328422.rc1684346918@nixpkgs.nixlore.dev>
+References: <328422@nixpkgs.nixlore.dev> <328422.rc1684346918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328534#issuecomment-2240254449
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328422#discussion_r1685024195
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 328534` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/xe/xevd/0001-xevdm_util-Avoid-skipping-cnt_tmp-values.patch b/pkgs/by-name/xe/xevd/0001-xevdm_util-Avoid-skipping-cnt_tmp-values.patch
 
-  2 packages built:
-
-- vimPlugins.cmake-tools-nvim
-- vimPluginsUpdater
+Actually, the reason I addressed it is that I was approaching this as "Fix it in a way that can be upstreamed." The warning generated for those extra cnt_tmp increments does fail the build so the upstreamable way of fixing it was taking a look at the code and agreeing with the compiler that it's probably a mistake, instead of disabling promotion of warnings to errors.

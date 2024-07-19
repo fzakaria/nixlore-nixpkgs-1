@@ -1,16 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] encore: init at version 1.39.0
-Date: Fri, 19 Jul 2024 22:21:24 +0000
-Message-ID: <328519.c2240386459@nixpkgs.nixlore.dev>
-In-Reply-To: <328519@nixpkgs.nixlore.dev>
-References: <328519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minify: 2.20.35 -> 2.20.37
+Date: Fri, 19 Jul 2024 22:21:51 +0000
+Message-ID: <328402.r2189447868@nixpkgs.nixlore.dev>
+In-Reply-To: <328402@nixpkgs.nixlore.dev>
+References: <328402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328519#issuecomment-2240386459
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328402#pullrequestreview-2189447868
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ℹ️ Maybe I'm missing something (or nixfmt's format) has changed, but the files in this PR do not appear to be properly formatted using nixfmt…
-More specifically I'd expect the input parameters on the first line to be split on one-per line.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

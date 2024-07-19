@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python312Packages.pytedee-async: 0.2.17 -> 0.2.20
-Date: Fri, 19 Jul 2024 18:13:26 +0000
-Message-ID: <326936.merged.1721412806@nixpkgs.nixlore.dev>
-In-Reply-To: <326936@nixpkgs.nixlore.dev>
-References: <326936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkit: 0.14.1 -> 0.15.0
+Date: Fri, 19 Jul 2024 18:19:04 +0000
+Message-ID: <326619.merged.1721413144@nixpkgs.nixlore.dev>
+In-Reply-To: <326619@nixpkgs.nixlore.dev>
+References: <326619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326936
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326619
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as .
+Merged into master as 9e6a69a5ec3eb2eaf81838fdde1340fcccf41cd2.

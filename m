@@ -1,94 +1,51 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.kafka-python: drop
-Date: Fri, 19 Jul 2024 05:05:29 +0000
-Message-ID: <328348.patch.8ad810aa5d43@nixpkgs.nixlore.dev>
-In-Reply-To: <328348@nixpkgs.nixlore.dev>
-References: <328348@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] just: 1.31.0 -> 1.32.0
+Date: Fri, 19 Jul 2024 05:07:54 +0000
+Message-ID: <328349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328348/commits/8ad810aa5d432cf9e5e3dfb51dd129f0e07ecdfa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328349
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only users aiokafka and parsedmarc stopped depending on it.
----
- .../python-modules/kafka-python/default.nix   | 41 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 43 deletions(-)
- delete mode 100644 pkgs/development/python-modules/kafka-python/default.nix
+Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 
-diff --git a/pkgs/development/python-modules/kafka-python/default.nix b/pkgs/development/python-modules/kafka-python/default.nix
-deleted file mode 100644
-index 67e7febd7f17..000000000000
---- a/pkgs/development/python-modules/kafka-python/default.nix
-+++ /dev/null
-@@ -1,41 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchPypi,
--  pytest,
--  six,
--  mock,
--}:
--
--buildPythonPackage rec {
--  version = "2.0.2";
--  format = "setuptools";
--  pname = "kafka-python";
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "04dfe7fea2b63726cd6f3e79a2d86e709d608d74406638c5da33a01d45a9d7e3";
--  };
--
--  nativeCheckInputs = [
--    pytest
--    six
--    mock
--  ];
--
--  checkPhase = ''
--    py.test
--  '';
--
--  # Upstream uses tox but we don't on Nix. Running tests manually produces however
--  #     from . import unittest
--  # E   ImportError: cannot import name 'unittest'
--  doCheck = false;
--
--  meta = with lib; {
--    description = "Pure Python client for Apache Kafka";
--    homepage = "https://github.com/dpkp/kafka-python";
--    license = licenses.asl20;
--    maintainers = [ ];
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 721f2409520a..2deac32df67c 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -283,6 +283,7 @@ mapAliases ({
-   jupyter-server-ydoc = jupyter-collaboration; # added 2023-07-18
-   jupyterlab_launcher = throw "jupyterlab_launcher has been removed as it's abandoned for over 5 years and broken"; # added 2023-11-11
-   jupyterlab_server = jupyterlab-server; # added 2023-11-12
-+  kafka-python = kafka-python-ng; # added 2024-07-19
-   Kajiki = kajiki; # added 2023-02-19
-   keepkey_agent = keepkey-agent; # added 2024-01-06
-   Keras = keras; # added 2021-11-25
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5b67720f4067..f1f4c4d015f4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6612,8 +6612,6 @@ self: super: with self; {
- 
-   kaa-metadata = callPackage ../development/python-modules/kaa-metadata { };
- 
--  kafka-python = callPackage ../development/python-modules/kafka-python { };
--
-   kafka-python-ng = callPackage ../development/python-modules/kafka-python-ng { };
- 
-   kaggle = callPackage ../development/python-modules/kaggle { };
+## Description of changes
+Diff: https://github.com/casey/just/compare/refs/tags/1.31.0...1.32.0
+Changelog: https://github.com/casey/just/blob/1.32.0/CHANGELOG.md
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/328349
+base-commit: c3e7bd26c8e281a677d444913663e1244d5e9d66

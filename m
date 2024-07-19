@@ -1,86 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.5.2 -> 0.5.3
-Date: Fri, 19 Jul 2024 06:25:06 +0000
-Message-ID: <328356.c2238383458@nixpkgs.nixlore.dev>
-In-Reply-To: <328356@nixpkgs.nixlore.dev>
-References: <328356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] mysql84: 8.4.0 -> 8.4.1
+Date: Fri, 19 Jul 2024 06:25:07 +0000
+Message-ID: <328264.merged.1721370307@nixpkgs.nixlore.dev>
+In-Reply-To: <328264@nixpkgs.nixlore.dev>
+References: <328264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328356#issuecomment-2238383458
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328264
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 328356` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- khoj
-- khoj.dist
-
-  10 packages failed to build:
-
-- dmarc-metrics-exporter
-- dmarc-metrics-exporter.dist
-- nbqa
-- nbqa.dist
-- python311Packages.pyhanko
-- python311Packages.pyhanko.dist
-- python311Packages.xhtml2pdf
-- python311Packages.xhtml2pdf.dist
-- vunnel
-- vunnel.dist
-
-  50 packages built:
-
-- emacsPackages.lsp-bridge
-- open-webui
-- open-webui.dist
-- pentestgpt
-- pentestgpt.dist
-- python311Packages.instructor
-- python311Packages.instructor.dist
-- python311Packages.langchain
-- python311Packages.langchain-chroma
-- python311Packages.langchain-chroma.dist
-- python311Packages.langchain-community
-- python311Packages.langchain-community.dist
-- python311Packages.langchain-core
-- python311Packages.langchain-core.dist
-- python311Packages.langchain-text-splitters
-- python311Packages.langchain-text-splitters.dist
-- python311Packages.langchain.dist
-- python311Packages.langsmith
-- python311Packages.langsmith.dist
-- python311Packages.pytest-examples
-- python311Packages.pytest-examples.dist
-- python311Packages.python-lsp-ruff
-- python311Packages.python-lsp-ruff.dist
-- python311Packages.xsdata
-- python311Packages.xsdata.dist
-- python312Packages.instructor
-- python312Packages.instructor.dist
-- python312Packages.langchain
-- python312Packages.langchain-chroma
-- python312Packages.langchain-chroma.dist
-- python312Packages.langchain-community
-- python312Packages.langchain-community.dist
-- python312Packages.langchain-core
-- python312Packages.langchain-core.dist
-- python312Packages.langchain-text-splitters
-- python312Packages.langchain-text-splitters.dist
-- python312Packages.langchain.dist
-- python312Packages.langsmith
-- python312Packages.langsmith.dist
-- python312Packages.pytest-examples
-- python312Packages.pytest-examples.dist
-- python312Packages.python-lsp-ruff
-- python312Packages.python-lsp-ruff.dist
-- python312Packages.xsdata
-- python312Packages.xsdata.dist
-- ruff
-- ruff-lsp
-- ruff-lsp.dist
-- shell-gpt
-- shell-gpt.dist
+Merged into release-24.05 as b3879185917d66d9f7dfe5e2fdb9f0f5156e795b.

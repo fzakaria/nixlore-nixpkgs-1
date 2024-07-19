@@ -1,19 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.conda: fix build failure
-Date: Fri, 19 Jul 2024 09:55:29 +0000
-Message-ID: <326680.c2238805783@nixpkgs.nixlore.dev>
-In-Reply-To: <326680@nixpkgs.nixlore.dev>
-References: <326680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tagger: 2022.11.2 -> 2024.6.0-1
+Date: Fri, 19 Jul 2024 11:00:14 +0000
+Message-ID: <326962.merged.1721386814@nixpkgs.nixlore.dev>
+In-Reply-To: <326962@nixpkgs.nixlore.dev>
+References: <326962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326680#issuecomment-2238805783
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326962
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @ofborg build python3Packages.conda
-> 
-> Where can I find the output of that command? I'm wondering if I should still worry about checking aarch64-darwin if github is reporting that it is building correctlt.
-
-It's in GitHub CI check list. Now you can view it in "view details"
+Merged into master as 590a4298ea4d7c72079e9d1505e08cd11c620ef1.

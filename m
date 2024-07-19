@@ -1,54 +1,20 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mautrix-telegram: 0.15.1 -> 0.15.2
-Date: Fri, 19 Jul 2024 14:51:04 +0000
-Message-ID: <328456.patch.27ed6af04ce1@nixpkgs.nixlore.dev>
-In-Reply-To: <328456@nixpkgs.nixlore.dev>
-References: <328456@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] wasm-tools: 1.213.0 -> 1.214.0
+Date: Fri, 19 Jul 2024 14:51:12 +0000
+Message-ID: <328457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328456/commits/27ed6af04ce1eed9c3b1d9d94031ecf582d714fe
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328457
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/mautrix/telegram/releases/tag/v0.15.2
----
- pkgs/servers/mautrix-telegram/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #327879.
 
-diff --git a/pkgs/servers/mautrix-telegram/default.nix b/pkgs/servers/mautrix-telegram/default.nix
-index ad5d1d8d6fdb..81997920b756 100644
---- a/pkgs/servers/mautrix-telegram/default.nix
-+++ b/pkgs/servers/mautrix-telegram/default.nix
-@@ -9,11 +9,11 @@ let
-   python = python3.override {
-     packageOverrides = self: super: {
-       tulir-telethon = self.telethon.overridePythonAttrs (oldAttrs: rec {
--        version = "1.34.0a2";
-+        version = "1.37.0a1";
-         pname = "tulir-telethon";
-         src = fetchPypi {
-           inherit pname version;
--          hash = "sha256-+3mk+H0sQD3ssEPihE/PvWpYVZzkGQMXhFS64m7joJ8=";
-+          hash = "sha256-FckMHqGaBsqvFbrEnDWqJAQG8j/euY2NooesnxV6Kcc=";
-         };
-         doCheck = false;
-       });
-@@ -22,14 +22,14 @@ let
- in
- python.pkgs.buildPythonPackage rec {
-   pname = "mautrix-telegram";
--  version = "0.15.1";
-+  version = "0.15.2";
-   disabled = python.pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "telegram";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-9ZXyjfbDRwO0wRPMGstlLIKvztp2xAjoqpTwBYJji/4=";
-+    hash = "sha256-uR0vhp7ONyjwMKbgM1iObpFRoQzyQzJLbw4i9P58jTs=";
-   };
- 
-   format = "setuptools";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/328457
+base-commit: 83bb0d311cc9b1f6f4c860f4a9b30b8a1466126c

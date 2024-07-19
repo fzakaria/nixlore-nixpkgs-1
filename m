@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rhoas: fix shell completion install
-Date: Fri, 19 Jul 2024 14:47:47 +0000
-Message-ID: <327130.merged.1721400467@nixpkgs.nixlore.dev>
-In-Reply-To: <327130@nixpkgs.nixlore.dev>
-References: <327130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keymapp: 1.3.0 -> 1.3.1
+Date: Fri, 19 Jul 2024 15:02:53 +0000
+Message-ID: <327163.c2239415878@nixpkgs.nixlore.dev>
+In-Reply-To: <327163@nixpkgs.nixlore.dev>
+References: <327163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327130
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327163#issuecomment-2239415878
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6faf63e5ceb311476207673b72374aa80390a551.
+Result of `nixpkgs-review pr 327163` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- keymapp

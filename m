@@ -1,17 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_13.compiler-rt-libc: fix python3 setuptools dependency
-Date: Fri, 19 Jul 2024 13:06:10 +0000
-Message-ID: <327038.r2188191404@nixpkgs.nixlore.dev>
-In-Reply-To: <327038@nixpkgs.nixlore.dev>
-References: <327038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tokyonight-gtk-theme: 0-unstable-2024-06-27 -> 0-unstable-2024-07-22
+Date: Fri, 19 Jul 2024 13:43:22 +0000
+Message-ID: <326675.c2239215624@nixpkgs.nixlore.dev>
+In-Reply-To: <326675@nixpkgs.nixlore.dev>
+References: <326675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327038#pullrequestreview-2188191404
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326675#issuecomment-2239215624
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+We won't backport this. The previous PR already broke the interface and this makes it better but doesn't fix it entirely.

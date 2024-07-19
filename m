@@ -1,103 +1,74 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.msmart-ng: init at 2024.9.0
-Date: Fri, 19 Jul 2024 12:06:55 +0000
-Message-ID: <328419.patch.67c088da7f33@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant-custom-components.midea_ac: init at 2024.9.2
+Date: Fri, 19 Jul 2024 12:06:56 +0000
+Message-ID: <328419.patch.15d726e10d08@nixpkgs.nixlore.dev>
 In-Reply-To: <328419@nixpkgs.nixlore.dev>
 References: <328419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328419/commits/67c088da7f3393e85addfee58ff6a96f469a5344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328419/commits/15d726e10d082d9469cd78031cd140109c5d6ff6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python library for local control of Midea (and associated brands) smart
-air conditioners.
+Home Assistant custom integration to control Midea (and associated
+brands) air conditioners via LAN.
 
 Co-authored-by: emilylange <git@emilylange.de>
 ---
- .../python-modules/msmart-ng/default.nix      | 60 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/development/python-modules/msmart-ng/default.nix
+ .../custom-components/default.nix             |  2 ++
+ .../custom-components/midea_ac/default.nix    | 31 +++++++++++++++++++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-components/midea_ac/default.nix
 
-diff --git a/pkgs/development/python-modules/msmart-ng/default.nix b/pkgs/development/python-modules/msmart-ng/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-components/default.nix b/pkgs/servers/home-assistant/custom-components/default.nix
+index 3687e3ac7cf0..d093f4f6d07d 100644
+--- a/pkgs/servers/home-assistant/custom-components/default.nix
++++ b/pkgs/servers/home-assistant/custom-components/default.nix
+@@ -34,6 +34,8 @@
+ 
+   mass = callPackage ./mass { };
+ 
++  midea_ac = callPackage ./midea_ac { };
++
+   midea_ac_lan = callPackage ./midea_ac_lan {};
+ 
+   midea-air-appliances-lan = callPackage ./midea-air-appliances-lan {};
+diff --git a/pkgs/servers/home-assistant/custom-components/midea_ac/default.nix b/pkgs/servers/home-assistant/custom-components/midea_ac/default.nix
 new file mode 100644
-index 000000000000..0612e47799d4
+index 000000000000..f188355099f9
 --- /dev/null
-+++ b/pkgs/development/python-modules/msmart-ng/default.nix
-@@ -0,0 +1,60 @@
++++ b/pkgs/servers/home-assistant/custom-components/midea_ac/default.nix
+@@ -0,0 +1,31 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  buildHomeAssistantComponent,
 +  fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+  setuptools-scm,
-+
-+  # dependencies
-+  httpx,
-+  pycryptodome,
-+
-+  # tests
-+  pytestCheckHook,
++  msmart-ng,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "msmart-ng";
-+  version = "2024.9.0";
-+  pyproject = true;
++buildHomeAssistantComponent rec {
++  owner = "mill1000";
++  domain = "midea_ac";
++  version = "2024.9.2";
 +
 +  src = fetchFromGitHub {
 +    owner = "mill1000";
-+    repo = "midea-msmart";
++    repo = "midea-ac-py";
 +    rev = version;
-+    hash = "sha256-djo+sINurnrt0GO8045bgNstjh+yl+CE2GJ1vWivAqY=";
++    hash = "sha256-PVR3yuyWMilmyOS341pS73c9ocOrFfJ9dwiKEYqCtM4=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  dependencies = [
-+    httpx
-+    pycryptodome
-+  ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  disabledTestPaths = [
-+    # network access
-+    "msmart/tests/test_cloud.py"
-+  ];
-+
-+  pythonImportsCheck = [ "msmart" ];
++  dependencies = [ msmart-ng ];
 +
 +  meta = with lib; {
-+    changelog = "https://github.com/mill1000/midea-msmart/releases/tag/${version}";
-+    description = "Python library for local control of Midea (and associated brands) smart air conditioners";
-+    homepage = "https://github.com/mill1000/midea-msmart";
++    description = "Home Assistant custom integration to control Midea (and associated brands) air conditioners via LAN";
++    homepage = "https://github.com/mill1000/midea-ac-py";
 +    license = licenses.mit;
-+    mainProgram = "msmart-ng";
 +    maintainers = with maintainers; [
 +      hexa
 +      emilylange
 +    ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b31e805460b6..5aad9bb6c410 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7969,6 +7969,8 @@ self: super: with self; {
- 
-   msldap = callPackage ../development/python-modules/msldap { };
- 
-+  msmart-ng = callPackage ../development/python-modules/msmart-ng { };
-+
-   msoffcrypto-tool = callPackage ../development/python-modules/msoffcrypto-tool { };
- 
-   msprime = callPackage ../development/python-modules/msprime { };

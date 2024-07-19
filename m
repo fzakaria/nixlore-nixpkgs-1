@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] samba: 4.20.1 -> 4.20.4
-Date: Fri, 19 Jul 2024 05:51:04 +0000
-Message-ID: <328355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] samba: 4.20.1 -> 4.20.4
+Date: Fri, 19 Jul 2024 05:51:05 +0000
+Message-ID: <328355.patch.97ad266c07bb@nixpkgs.nixlore.dev>
+In-Reply-To: <328355@nixpkgs.nixlore.dev>
+References: <328355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328355/commits/97ad266c07bb553f9c2da14bf6c7d8448ac2ab0e
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,39 +16,104 @@ Changes:
 - https://www.samba.org/samba/history/samba-4.20.2.html
 - https://www.samba.org/samba/history/samba-4.20.3.html
 - https://www.samba.org/samba/history/samba-4.20.4.html
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/samba/4.x.nix                    |  5 +-
+ ...uilt-heimdal-build-tools-in-case-of-.patch | 63 -------------------
+ 2 files changed, 2 insertions(+), 66 deletions(-)
+ delete mode 100644 pkgs/servers/samba/build-find-pre-built-heimdal-build-tools-in-case-of-.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328355
-base-commit: 6b3a0ab73efe7cd524623f9e4e8be5e3dab2233b
+diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
+index f305158e601c..e2a9345d4c07 100644
+--- a/pkgs/servers/samba/4.x.nix
++++ b/pkgs/servers/samba/4.x.nix
+@@ -64,11 +64,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "samba";
+-  version = "4.20.1";
++  version = "4.20.4";
+ 
+   src = fetchurl {
+     url = "mirror://samba/pub/samba/stable/samba-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-+Tw69SlTQNCBBsfA3PuF5PhQV9/RRYeqiBe+sxr/iPc=";
++    hash = "sha256-OpLpfq6zRbazIjL1A+FNNPA6eqZMRR/owlihG72pCOU=";
+   };
+ 
+   outputs = [ "out" "dev" "man" ];
+@@ -78,7 +78,6 @@ stdenv.mkDerivation (finalAttrs: {
+     ./patch-source3__libads__kerberos_keytab.c.patch
+     ./4.x-no-persistent-install-dynconfig.patch
+     ./4.x-fix-makeflags-parsing.patch
+-    ./build-find-pre-built-heimdal-build-tools-in-case-of-.patch
+     (fetchpatch {
+       # workaround for https://github.com/NixOS/nixpkgs/issues/303436
+       name = "samba-reproducible-builds.patch";
+diff --git a/pkgs/servers/samba/build-find-pre-built-heimdal-build-tools-in-case-of-.patch b/pkgs/servers/samba/build-find-pre-built-heimdal-build-tools-in-case-of-.patch
+deleted file mode 100644
+index 1c333bc6adb1..000000000000
+--- a/pkgs/servers/samba/build-find-pre-built-heimdal-build-tools-in-case-of-.patch
++++ /dev/null
+@@ -1,63 +0,0 @@
+-From 7e3c8ba66b86a21fe8e5bd9a595dd6fc03fa26d4 Mon Sep 17 00:00:00 2001
+-From: Pascal Bach <pascal.bach@nextrem.ch>
+-Date: Wed, 22 Sep 2021 09:42:42 +0200
+-Subject: [PATCH] build: find pre-built heimdal build tools in case of embedded
+- heimdal
+-
+-This patch fixes the case of finding asn1_compile and compile_et for
+-building embedded heimdal, by setting
+---bundled-libraries='!asn1_compile,!compile_et' as configure flags.
+-
+-The Heimdal build tools compile_et and asn1_compile are needed *only*
+-if we use the embedded heimdal (otherwise we don't build heimdal and
+-use headers that have been generated by those tools elsewhere).
+-
+-For cross-compilation with embedded heimdal, it is vital to use host build
+-tools, and so asn1_compile and compile_et must be supplied and not
+-built. One way of doing this would be to set the COMPILE_ET and
+-ASN1_COMPILE env vars to the location of supplied binaries. Another way,
+-which is more commonly used, is to exclude asn1_compile and compile_et
+-from bundled packages via the switch
+--bundled-libraries='!asn1_compile,!compile_et'. When this is done,
+-the build script searches the path for those tools and sets the
+-ASN1_COMPILE and COMPILE_ET vars accordingly. (this is admittedly
+-kind of a round-about way of doing things but this has become the
+-de-facto standard amongst embedded distro builders).
+-
+-In commit 8061983d4882f3ba3f12da71443b035d7b672eec, this process of
+-finding the binaris has been moved to be carried out only in the
+-system heimdal case. As explained above, we only need these tools,
+-and hence the check, in bundled mode.
+-
+-BUG: https://bugzilla.samba.org/show_bug.cgi?id=14164
+-
+-Signed-off-by: Uri Simchoni <uri@samba.org>
+-Signed-off-by: Bernd Kuhls <bernd.kuhls@t-online.de>
+-[Bachp: rebased for version 4.15.0]
+-[Mats: rebased for version 4.18.5]
+----
+- wscript_configure_embedded_heimdal | 11 +++++++++++
+- 1 file changed, 11 insertions(+)
+-
+-diff --git a/wscript_configure_embedded_heimdal b/wscript_configure_embedded_heimdal
+-index 6066f2b39d7..e92cabad65f 100644
+---- a/wscript_configure_embedded_heimdal
+-+++ b/wscript_configure_embedded_heimdal
+-@@ -6,3 +6,14 @@ if not conf.env['BISON']:
+- 
+- conf.define('USING_EMBEDDED_HEIMDAL', 1)
+- conf.RECURSE('third_party/heimdal_build')
+-+
+-+def check_system_heimdal_binary(name):
+-+    if conf.LIB_MAY_BE_BUNDLED(name):
+-+        return False
+-+    if not conf.find_program(name, var=name.upper()):
+-+        return False
+-+    conf.define('USING_SYSTEM_%s' % name.upper(), 1)
+-+    return True
+-+
+-+check_system_heimdal_binary("compile_et")
+-+check_system_heimdal_binary("asn1_compile")
+--- 
+-2.41.0
+-

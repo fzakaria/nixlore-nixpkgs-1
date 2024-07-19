@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.devito: fix hash
-Date: Fri, 19 Jul 2024 05:49:45 +0000
-Message-ID: <327643.merged.1721368185@nixpkgs.nixlore.dev>
-In-Reply-To: <327643@nixpkgs.nixlore.dev>
-References: <327643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages: fix `regenerate-hackage-packages.sh`, and `Cabal_3_12_1_0`
+Date: Fri, 19 Jul 2024 06:38:05 +0000
+Message-ID: <327556.c2238435336@nixpkgs.nixlore.dev>
+In-Reply-To: <327556@nixpkgs.nixlore.dev>
+References: <327556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327643
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327556#issuecomment-2238435336
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f413a1be14e1774e1f79f2b367933b2f034a19b.
+Well the message says "The branch this PR will merge in to does not cleanly evaluate"

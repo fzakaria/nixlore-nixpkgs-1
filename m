@@ -1,17 +1,17 @@
-From: "amesgen" <amesgen@users.noreply.github.com>
+From: "Qyriad" <Qyriad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-dash: 4.3.0 -> 4.4.0
-Date: Fri, 19 Jul 2024 16:26:02 +0000
-Message-ID: <328460.r2188625805@nixpkgs.nixlore.dev>
-In-Reply-To: <328460@nixpkgs.nixlore.dev>
-References: <328460@nixpkgs.nixlore.dev>
+Subject: Re: `Sourcing setup hook *default hook*` spam in writers/trivial builders
+Date: Fri, 19 Jul 2024 16:27:23 +0000
+Message-ID: <328229.c2239554095@nixpkgs.nixlore.dev>
+In-Reply-To: <328229@nixpkgs.nixlore.dev>
+References: <328229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328460#pullrequestreview-2188625805
-X-GitHub-Login: amesgen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328229#issuecomment-2239554095
+X-GitHub-Login: Qyriad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Disabling hook logging for trivial builds sounds reasonable to me, though it does raise the question of [why there are so many specific-use default hooks in the first place](https://github.com/NixOS/nixpkgs/issues/295044).
 
-Reviewed-by: amesgen <amesgen@users.noreply.github.com>
+The `env*` hooks are also disproportionally numerous and probably also good candidates for summarization.

@@ -1,19 +1,19 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] chicken: 5.3.0 -> 5.4.0
-Date: Fri, 19 Jul 2024 06:53:01 +0000
-Message-ID: <328009.r2187475022@nixpkgs.nixlore.dev>
-In-Reply-To: <328009@nixpkgs.nixlore.dev>
-References: <328009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nezha-agent: 0.17.3 -> 0.18.0
+Date: Fri, 19 Jul 2024 07:08:49 +0000
+Message-ID: <327888.r2187498111@nixpkgs.nixlore.dev>
+In-Reply-To: <327888@nixpkgs.nixlore.dev>
+References: <327888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328009#pullrequestreview-2187475022
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327888#pullrequestreview-2187498111
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Can you edit the first post, so that it includes the text `closes #327769` ?
+LGTM
 
-Reviewed-by: nagy <nagy@users.noreply.github.com>
+Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>

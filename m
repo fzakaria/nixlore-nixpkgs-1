@@ -1,40 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.botocore-stubs: 1.34.144 -> 1.34.145
-Date: Fri, 19 Jul 2024 20:01:27 +0000
-Message-ID: <328515.patch.030bcecac7f6@nixpkgs.nixlore.dev>
-In-Reply-To: <328515@nixpkgs.nixlore.dev>
-References: <328515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.asyncua: 1.1.0 -> 1.1.5
+Date: Fri, 19 Jul 2024 20:03:43 +0000
+Message-ID: <328157.rc1684925915@nixpkgs.nixlore.dev>
+In-Reply-To: <328157.patch.ddb24b2a0c18@nixpkgs.nixlore.dev>
+References: <328157@nixpkgs.nixlore.dev> <328157.patch.ddb24b2a0c18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328515/commits/030bcecac7f640a44469662c7b87fb39e5e48bb7
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328157#discussion_r1684925915
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/botocore-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/asyncua/default.nix b/pkgs/development/python-modules/asyncua/default.nix
+> @@ -65,9 +61,10 @@ buildPythonPackage rec {
+> [...]
+>    pythonImportsCheck = [ "asyncua" ];
+> 
+> -  disabledTests = lib.optionals stdenv.isDarwin [
+> +  disabledTests = [
+>      # Failed: DID NOT RAISE <class 'asyncio.exceptions.TimeoutError'>
+>      "test_publish"
+> +  ] ++ lib.optionals stdenv.isDarwin [
+>      # OSError: [Errno 48] error while attempting to bind on address ('127.0.0.1',...
 
-diff --git a/pkgs/development/python-modules/botocore-stubs/default.nix b/pkgs/development/python-modules/botocore-stubs/default.nix
-index 21a724a5f3a8..af8afca0d46f 100644
---- a/pkgs/development/python-modules/botocore-stubs/default.nix
-+++ b/pkgs/development/python-modules/botocore-stubs/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "botocore-stubs";
--  version = "1.34.144";
-+  version = "1.34.145";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "botocore_stubs";
-     inherit version;
--    hash = "sha256-PrMltLGG6NjknUhc/jg/R4q4wH4PRpDl7pvLb6zuxK8=";
-+    hash = "sha256-abz8DIHu4pTmgdyASbfKKkeo8FELiMBXEPB9um0Hhcc=";
-   };
- 
-   nativeBuildInputs = [ poetry-core ];
+Try `__darwinAllowLocalNetworking = true;`

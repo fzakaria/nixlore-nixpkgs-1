@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lact: 0.5.4 -> 0.5.5
+Subject: [PATCH 1/1] c2patool: 0.9.4 -> 0.9.5
 Date: Fri, 19 Jul 2024 02:12:59 +0000
-Message-ID: <328322.patch.86f0d1aed975@nixpkgs.nixlore.dev>
-In-Reply-To: <328322@nixpkgs.nixlore.dev>
-References: <328322@nixpkgs.nixlore.dev>
+Message-ID: <328323.patch.f791d2f99e8a@nixpkgs.nixlore.dev>
+In-Reply-To: <328323@nixpkgs.nixlore.dev>
+References: <328323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328322/commits/86f0d1aed9756dfe3d36212e3016e4be6f7f3d76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328323/commits/f791d2f99e8afeabe7d31592e3d88d7a6bb60980
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/lact/default.nix | 6 +++---
+ pkgs/by-name/c2/c2patool/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/system/lact/default.nix b/pkgs/tools/system/lact/default.nix
-index d51dc2e7ffd1..c8b00995dc5b 100644
---- a/pkgs/tools/system/lact/default.nix
-+++ b/pkgs/tools/system/lact/default.nix
-@@ -14,16 +14,16 @@
- 
+diff --git a/pkgs/by-name/c2/c2patool/package.nix b/pkgs/by-name/c2/c2patool/package.nix
+index 60e2bce7c149..56897befaa4e 100644
+--- a/pkgs/by-name/c2/c2patool/package.nix
++++ b/pkgs/by-name/c2/c2patool/package.nix
+@@ -10,16 +10,16 @@
+ }:
  rustPlatform.buildRustPackage rec {
-   pname = "lact";
--  version = "0.5.4";
-+  version = "0.5.5";
+   pname = "c2patool";
+-  version = "0.9.4";
++  version = "0.9.5";
  
    src = fetchFromGitHub {
-     owner = "ilya-zlobintsev";
-     repo = "LACT";
+     owner = "contentauth";
+     repo = pname;
      rev = "v${version}";
--    hash = "sha256-Umi+J6RnYgHO30kFPFKhhKtqyzsLVPMkeQPeG3I4jcs=";
-+    hash = "sha256-ehJYUZ4Bdttqzs3/SSvhJRzPO7CPbeP8ormXQ7NUzXI=";
+-    sha256 = "sha256-GS3R1qqL9h7kVQQXl0GBsdWUI8rwtJvRW4Cfqp+VYNU=";
++    sha256 = "sha256-VmaU8cUtjF5xWOJqK1DB8AAPr1Q7nxOvZVPYsle67Pw=";
    };
  
--  cargoHash = "sha256-CMK8o1Hcs5E+GtP9EgKmAa5fXHsY5PCYuFQh1zf0YE4=";
-+  cargoHash = "sha256-jG1DfFwpmSSVMu3zKpxg25uTrELcD43bkGbcZI2NOzk=";
+-  cargoHash = "sha256-sdlHCPqLsgM1XG3lNfy+ET1xKCKVcdtRcvShxpBW8MQ=";
++  cargoHash = "sha256-L79hWws9ub02K+3gL6bD5rtEiQGtq0BykxFmsml2EuI=";
  
-   nativeBuildInputs = [
-     blueprint-compiler
+   # use the non-vendored openssl
+   OPENSSL_NO_VENDOR = 1;

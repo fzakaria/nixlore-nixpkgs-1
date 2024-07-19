@@ -1,15 +1,28 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] applet-window-buttons6: init at 0.13.0
-Date: Fri, 19 Jul 2024 07:14:18 +0000
-Message-ID: <328324.c2238527065@nixpkgs.nixlore.dev>
-In-Reply-To: <328324@nixpkgs.nixlore.dev>
-References: <328324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.aiokafka: 0.10.0 -> 0.11.0
+Date: Fri, 19 Jul 2024 07:15:19 +0000
+Message-ID: <328348.rc1683926474@nixpkgs.nixlore.dev>
+In-Reply-To: <328348.patch.45c1cd7888f2@nixpkgs.nixlore.dev>
+References: <328348@nixpkgs.nixlore.dev> <328348.patch.45c1cd7888f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328324#issuecomment-2238527065
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328348#discussion_r1683926474
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The giant pile of conditionals seems excessive. Maybe just split it into two expressions?
+> diff --git a/pkgs/development/python-modules/aiokafka/default.nix b/pkgs/development/python-modules/aiokafka/default.nix
+> @@ -17,7 +17,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "aiokafka";
+> -  version = "0.10.0";
+> +  version = "0.11.0";
+>    pyproject = true;
+>  
+>    disabled = pythonOlder "3.7";
+
+```suggestion
+  disabled = pythonOlder "3.8";
+```

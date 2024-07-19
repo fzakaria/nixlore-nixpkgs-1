@@ -1,15 +1,19 @@
-From: "midischwarz12" <midischwarz12@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/55] inter-nerdfont: init at 4.0
-Date: Thu, 18 Jul 2024 23:42:49 +0000
-Message-ID: <326331.c2237781337@nixpkgs.nixlore.dev>
-In-Reply-To: <326331@nixpkgs.nixlore.dev>
-References: <326331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/fcgiwrap: require explicit owner for UNIX sockets
+Date: Fri, 19 Jul 2024 00:55:46 +0000
+Message-ID: <326315.r2187108644@nixpkgs.nixlore.dev>
+In-Reply-To: <326315@nixpkgs.nixlore.dev>
+References: <326315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326331#issuecomment-2237781337
-X-GitHub-Login: midischwarz12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326315#pullrequestreview-2187108644
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eclairevoyant @Sigmanificient Is there anything needed to get this merged?
+Approved.
+
+We could discuss many solutions for the verboseness, like defaulting the socket owner owner to nginx, or even introducing `services.fcgiwrap.defaultOwner`, but that can be done in a separate thing.
+
+Reviewed-by: bendlas <bendlas@users.noreply.github.com>

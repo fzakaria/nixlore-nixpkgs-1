@@ -1,53 +1,204 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "lelgenio" <lelgenio@lelgenio.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] yarnInstallHook: init
-Date: Fri, 19 Jul 2024 23:26:20 +0000
-Message-ID: <328544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] yarnInstallHook: init
+Date: Fri, 19 Jul 2024 23:26:21 +0000
+Message-ID: <328544.patch.7783e118afc7@nixpkgs.nixlore.dev>
+In-Reply-To: <328544@nixpkgs.nixlore.dev>
+References: <328544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328544/commits/7783e118afc7400e1c845e3394f3ad409328c2dd
 X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-When attempt to use `npmInstallHook` on a yarn project using `fetchYarnDeps`, npm frequently tries to connect to the internet during the `prune` step.
-
-Turns out replacing `npm prune` with `yarn install --production=true ...` resolves this issue.
-
-ping @doronbehar
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../javascript.section.md                     | 13 ++-
+ .../node/fetch-yarn-deps/default.nix          | 17 ++++
+ .../node/fetch-yarn-deps/yarn-install-hook.sh | 79 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 4 files changed, 106 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/build-support/node/fetch-yarn-deps/yarn-install-hook.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328544
-base-commit: d31b1025834fea78b31ff7b2a57cc2060d93a5bd
+diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+index 8fa0f9a5aaa5..ef8b7a60e245 100644
+--- a/doc/languages-frameworks/javascript.section.md
++++ b/doc/languages-frameworks/javascript.section.md
+@@ -467,6 +467,7 @@ Yarn based projects use a `yarn.lock` file instead of a `package-lock.json` to p
+ 
+ - `yarnConfigHook`: Fetches the dependencies from the offline cache and installs them into `node_modules`.
+ - `yarnBuildHook`: Runs `yarn build` or a specified `yarn` command that builds the project.
++- `yarnInstallHook`: Runs `yarn install --production` to prune dependencies and installs the project into `$out`.
+ 
+ An example usage of the above attributes is:
+ 
+@@ -501,9 +502,9 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     yarnConfigHook
+     yarnBuildHook
++    yarnInstallHook
+     # Needed for executing package.json scripts
+     nodejs
+-    npmHooks.npmInstallHook
+   ];
+ 
+   meta = {
+@@ -512,8 +513,6 @@ stdenv.mkDerivation (finalAttrs: {
+ })
+ ```
+ 
+-Note that there is no setup hook for installing yarn based packages - `npmHooks.npmInstallHook` should fit most cases, but sometimes you may need to override the `installPhase` completely.
+-
+ #### `yarnConfigHook` arguments {#javascript-yarnconfighook}
+ 
+ By default, `yarnConfigHook` relies upon the attribute `${yarnOfflineCache}` (or `${offlineCache}` if the former is not set) to find the location of the offline cache produced by `fetchYarnDeps`. To disable this phase, you can set `dontYarnInstallDeps = true` or override the `configurePhase`.
+@@ -525,9 +524,15 @@ This script by default runs `yarn --offline build`, and it relies upon the proje
+ - `yarnBuildScript`: Sets a different `yarn --offline` subcommand (defaults to `build`).
+ - `yarnBuildFlags`: Single string list of additional flags to pass the above command, or a Nix list of such additional flags.
+ 
++#### `yarnInstallHook` arguments {#javascript-yarninstallhook}
++
++To install the package `yarnInstallHook` uses both `npm` and `yarn` to cleanup project files and dependencies. To disable this phase, you can set `dontYarnInstall = true` or override the `installPhase`. Below is a list of additional `mkDerivation` arguments read by this hook:
++
++- `yarnKeepDevDeps`: Disables the removal of devDependencies from `node_modules` before installation.
++
+ ### yarn2nix {#javascript-yarn2nix}
+ 
+-WARNING: The `yarn2nix` functions have been deprecated in favor of the new `yarnConfigHook` and `yarnBuildHook`. Documentation for them still appears here for the sake of the packages that still use them. See also a tracking issue [#324246](https://github.com/NixOS/nixpkgs/issues/324246).
++WARNING: The `yarn2nix` functions have been deprecated in favor of the new `yarnConfigHook`, `yarnBuildHook` and `yarnInstallHook`. Documentation for them still appears here for the sake of the packages that still use them. See also a tracking issue [#324246](https://github.com/NixOS/nixpkgs/issues/324246).
+ 
+ #### Preparation {#javascript-yarn2nix-preparation}
+ 
+diff --git a/pkgs/build-support/node/fetch-yarn-deps/default.nix b/pkgs/build-support/node/fetch-yarn-deps/default.nix
+index d0caa42dade1..29a76d3d9f3e 100644
+--- a/pkgs/build-support/node/fetch-yarn-deps/default.nix
++++ b/pkgs/build-support/node/fetch-yarn-deps/default.nix
+@@ -2,9 +2,14 @@
+   stdenv,
+   lib,
+   makeWrapper,
++  installShellFiles,
++  nodejsInstallManuals,
++  nodejsInstallExecutables,
+   coreutils,
+   nix-prefetch-git,
+   fetchurl,
++  jq,
++  nodejs,
+   nodejs-slim,
+   prefetch-yarn-deps,
+   fixup-yarn-lock,
+@@ -175,4 +180,16 @@ in
+       description = "Run yarn build in buildPhase";
+     };
+   } ./yarn-build-hook.sh;
++
++  yarnInstallHook = makeSetupHook {
++    name = "yarn-install-hook";
++    propagatedBuildInputs = [
++      yarn
++      nodejsInstallManuals
++      nodejsInstallExecutables
++    ];
++    substitutions = {
++      jq = lib.getExe jq;
++    };
++  } ./yarn-install-hook.sh;
+ }
+diff --git a/pkgs/build-support/node/fetch-yarn-deps/yarn-install-hook.sh b/pkgs/build-support/node/fetch-yarn-deps/yarn-install-hook.sh
+new file mode 100644
+index 000000000000..bef51f7ef0d7
+--- /dev/null
++++ b/pkgs/build-support/node/fetch-yarn-deps/yarn-install-hook.sh
+@@ -0,0 +1,79 @@
++# shellcheck shell=bash
++
++yarnInstallHook() {
++    echo "Executing yarnInstallHook"
++
++    runHook preInstall
++
++    local -r packageOut="$out/lib/node_modules/$(@jq@ --raw-output '.name' ./package.json)"
++    mkdir -p "$packageOut"
++
++    local -ar yarnArgs=(
++        --ignore-engines
++        --ignore-platform
++        --ignore-scripts
++        --no-progress
++        --non-interactive
++        --offline
++    )
++
++    local -r tmpDir="$(mktemp -d yarnInstallHook.XXXXXX)"
++
++    # yarn pack does not work at all with bundleDependencies.
++    # Since we are imediately unpacking, we can just remove them from package.json
++    # This will NOT be fixed in yarn v1: https://github.com/yarnpkg/yarn/issues/6794
++    mv ./package.json "$tmpDir/package.json.orig"
++    # Note: two spellings are accepted, 'bundleDependencies' and 'bundledDependencies'
++    @jq@ 'del(.bundleDependencies)|del(.bundledDependencies)' "$tmpDir/package.json.orig" > ./package.json
++
++    # TODO: figure out a way to avoid redundant compress/decompress steps
++    yarn pack \
++        --filename "$tmpDir/yarn-pack.tgz" \
++        "${yarnArgs[@]}"
++
++    tar xzf "$tmpDir/yarn-pack.tgz" \
++        -C "$packageOut" \
++        --strip-components 1 \
++        package/
++
++    mv "$tmpDir/package.json.orig" ./package.json
++
++    nodejsInstallExecutables ./package.json
++
++    nodejsInstallManuals ./package.json
++
++    local -r nodeModulesPath="$packageOut/node_modules"
++
++    if [ ! -d "$nodeModulesPath" ]; then
++        if [ -z "${yarnKeepDevDeps-}" ]; then
++            # Yarn has a 'prune' command, but it's only a stub that directs you to use install
++            if ! yarn install \
++                --frozen-lockfile \
++                --force \
++                --production=true \
++                "${yarnArgs[@]}"
++            then
++              echo
++              echo
++              echo "ERROR: yarn prune step failed"
++              echo
++              echo 'If yarn tried to download additional dependencies above, try setting `yarnKeepDevDeps = true`.'
++              echo
++
++              exit 1
++            fi
++        fi
++
++        find node_modules -maxdepth 1 -type d -empty -delete
++
++        cp -r node_modules "$nodeModulesPath"
++    fi
++
++    runHook postInstall
++
++    echo "Finished yarnInstallHook"
++}
++
++if [ -z "${dontYarnInstall-}" ] && [ -z "${installPhase-}" ]; then
++    installPhase=yarnInstallHook
++fi
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 89010d628c39..87bbb9fec43a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -971,6 +971,7 @@ with pkgs;
+     prefetch-yarn-deps
+     yarnConfigHook
+     yarnBuildHook
++    yarnInstallHook
+     fetchYarnDeps;
+ 
+   find-cursor = callPackage ../tools/X11/find-cursor { };

@@ -1,20 +1,48 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] flexget: 3.11.39 -> 3.11.41
-Date: Fri, 19 Jul 2024 15:53:27 +0000
-Message-ID: <325938.c2239501925@nixpkgs.nixlore.dev>
-In-Reply-To: <325938@nixpkgs.nixlore.dev>
-References: <325938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pnpm_9: 9.4.0 -> 9.6.0, pnpm_8: 8.15.8 -> 8.15.9
+Date: Fri, 19 Jul 2024 17:04:23 +0000
+Message-ID: <325837.c2239689821@nixpkgs.nixlore.dev>
+In-Reply-To: <325837@nixpkgs.nixlore.dev>
+References: <325837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325938#issuecomment-2239501925
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325837#issuecomment-2239689821
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325938` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 325837` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built:
+  1 package failed to build:
 
-- flexget
-- flexget.dist
+- gitbutler
+
+  24 packages built:
+
+- authelia
+- autoprefixer
+- bash-language-server
+- geph.gui
+- kiwitalk
+- lemmy-ui
+- modrinth-app
+- modrinth-app-unwrapped
+- n8n
+- pgrok
+- pgrok.server
+- pnpm
+- pnpm_8
+- postcss-cli
+- pot
+- renovate
+- siyuan
+- sketchybar-app-font
+- stylelint-lsp
+- surrealist
+- vesktop
+- vikunja
+- wrangler
+- youtube-music
+
+Gitbutler is failing on master too.

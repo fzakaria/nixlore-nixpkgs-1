@@ -1,15 +1,15 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] `devShellTools`: add environment functions
-Date: Fri, 19 Jul 2024 02:20:52 +0000
-Message-ID: <324789.r2187057226@nixpkgs.nixlore.dev>
-In-Reply-To: <324789@nixpkgs.nixlore.dev>
-References: <324789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutterPackages-source: disable old version sources, fix update hashes
+Date: Fri, 19 Jul 2024 02:51:12 +0000
+Message-ID: <324717.c2237978637@nixpkgs.nixlore.dev>
+In-Reply-To: <324717@nixpkgs.nixlore.dev>
+References: <324717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324789#pullrequestreview-2187057226
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324717#issuecomment-2237978637
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested with `nix build --file . tests.devShellTools` and also `nix build --file . nixosTests.docker-tools-nix-shell` on `aarch64-linux` after adjusting it to build for all systems.
+@ofborg build flutterPackages-source.v3_13.engine flutterPackages-source.v3_16.engine flutterPackages-source.v3_19.engine flutterPackages-source.v3_22.engine flutterPackages-source.v3_23.engine

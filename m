@@ -1,19 +1,274 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] augustus: darwin support, add maintainer, RFC format
-Date: Fri, 19 Jul 2024 16:28:55 +0000
-Message-ID: <328285.c2239558553@nixpkgs.nixlore.dev>
-In-Reply-To: <328285@nixpkgs.nixlore.dev>
-References: <328285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc11: 11.4.0 -> 11.5.0
+Date: Fri, 19 Jul 2024 16:28:57 +0000
+Message-ID: <328380.c2239558684@nixpkgs.nixlore.dev>
+In-Reply-To: <328380@nixpkgs.nixlore.dev>
+References: <328380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328285#issuecomment-2239558553
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328380#issuecomment-2239558684
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 328285` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 328380` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  64 packages marked as broken and skipped:
 
-- augustus
+- cudaPackages_11.cudnn_7_4
+- cudaPackages_11.cudnn_7_4.dev
+- cudaPackages_11.cudnn_7_4.lib
+- cudaPackages_11.cudnn_7_4.static
+- cudaPackages_11.cudnn_7_6
+- cudaPackages_11.cudnn_7_6.dev
+- cudaPackages_11.cudnn_7_6.lib
+- cudaPackages_11.cudnn_7_6.static
+- cudaPackages_11.cudnn_8_0
+- cudaPackages_11.cudnn_8_0.dev
+- cudaPackages_11.cudnn_8_0.lib
+- cudaPackages_11.cudnn_8_0.static
+- cudaPackages_11.cudnn_8_1
+- cudaPackages_11.cudnn_8_1.dev
+- cudaPackages_11.cudnn_8_1.lib
+- cudaPackages_11.cudnn_8_1.static
+- cudaPackages_11.cudnn_8_2
+- cudaPackages_11.cudnn_8_2.dev
+- cudaPackages_11.cudnn_8_2.lib
+- cudaPackages_11.cudnn_8_2.static
+- cudaPackages_11.cudnn_8_3
+- cudaPackages_11.cudnn_8_3.dev
+- cudaPackages_11.cudnn_8_3.lib
+- cudaPackages_11.cudnn_8_3.static
+- cudaPackages_11.cudnn_8_4
+- cudaPackages_11.cudnn_8_4.dev
+- cudaPackages_11.cudnn_8_4.lib
+- cudaPackages_11.cudnn_8_4.static
+- cudaPackages_11.cudnn_8_5
+- cudaPackages_11.cudnn_8_5.dev
+- cudaPackages_11.cudnn_8_5.lib
+- cudaPackages_11.cudnn_8_5.static
+- cudaPackages_11.nccl-tests
+- cudaPackages_11.nvidia_driver
+- cudaPackages_11.nvidia_driver.bin
+- cudaPackages_11.nvidia_driver.lib
+- cudaPackages_11.tensorrt_8_0
+- cudaPackages_11.tensorrt_8_0.bin
+- cudaPackages_11.tensorrt_8_0.dev
+- cudaPackages_11.tensorrt_8_0.lib
+- cudaPackages_11.tensorrt_8_0.python
+- cudaPackages_11.tensorrt_8_0.sample
+- cudaPackages_11.tensorrt_8_0.static
+- cudaPackages_11.tensorrt_8_2
+- cudaPackages_11.tensorrt_8_2.bin
+- cudaPackages_11.tensorrt_8_2.dev
+- cudaPackages_11.tensorrt_8_2.lib
+- cudaPackages_11.tensorrt_8_2.python
+- cudaPackages_11.tensorrt_8_2.sample
+- cudaPackages_11.tensorrt_8_2.static
+- cudaPackages_11.tensorrt_8_4
+- cudaPackages_11.tensorrt_8_4.bin
+- cudaPackages_11.tensorrt_8_4.dev
+- cudaPackages_11.tensorrt_8_4.lib
+- cudaPackages_11.tensorrt_8_4.python
+- cudaPackages_11.tensorrt_8_4.sample
+- cudaPackages_11.tensorrt_8_4.static
+- cudaPackages_11.tensorrt_8_5
+- cudaPackages_11.tensorrt_8_5.bin
+- cudaPackages_11.tensorrt_8_5.dev
+- cudaPackages_11.tensorrt_8_5.lib
+- cudaPackages_11.tensorrt_8_5.python
+- cudaPackages_11.tensorrt_8_5.sample
+- cudaPackages_11.tensorrt_8_5.static
+
+  19 packages failed to build:
+
+- cudaPackages_11.nsight_systems
+- cudaPackages_11.nsight_systems.bin
+- cudaPackages_11.tensorrt (cudaPackages_11.tensorrt_8_6)
+- cudaPackages_11.tensorrt.bin (cudaPackages_11.tensorrt_8_6.bin)
+- cudaPackages_11.tensorrt.dev (cudaPackages_11.tensorrt_8_6.dev)
+- cudaPackages_11.tensorrt.lib (cudaPackages_11.tensorrt_8_6.lib)
+- cudaPackages_11.tensorrt.python (cudaPackages_11.tensorrt_8_6.python)
+- cudaPackages_11.tensorrt.sample (cudaPackages_11.tensorrt_8_6.sample)
+- cudaPackages_11.tensorrt.static (cudaPackages_11.tensorrt_8_6.static)
+- dcgm
+- gnat11
+- gnat11.info
+- gnat11.man
+- manaplus
+- prometheus-dcgm-exporter
+- python311Packages.tensorrt
+- python311Packages.tensorrt.dist
+- python312Packages.tensorrt
+- python312Packages.tensorrt.dist
+
+  167 packages built:
+
+- chow-tape-model
+- cudaPackages_11.backendStdenv
+- cudaPackages_11.cuda_cccl
+- cudaPackages_11.cuda_cccl.dev
+- cudaPackages_11.cuda_cudart
+- cudaPackages_11.cuda_cudart.dev
+- cudaPackages_11.cuda_cudart.lib
+- cudaPackages_11.cuda_cudart.static
+- cudaPackages_11.cuda_cudart.stubs
+- cudaPackages_11.cuda_cuobjdump
+- cudaPackages_11.cuda_cuobjdump.bin
+- cudaPackages_11.cuda_cupti
+- cudaPackages_11.cuda_cupti.dev
+- cudaPackages_11.cuda_cupti.lib
+- cudaPackages_11.cuda_cupti.sample
+- cudaPackages_11.cuda_cupti.static
+- cudaPackages_11.cuda_cuxxfilt
+- cudaPackages_11.cuda_cuxxfilt.bin
+- cudaPackages_11.cuda_cuxxfilt.dev
+- cudaPackages_11.cuda_cuxxfilt.static
+- cudaPackages_11.cuda_demo_suite
+- cudaPackages_11.cuda_documentation
+- cudaPackages_11.cuda_gdb
+- cudaPackages_11.cuda_gdb.bin
+- cudaPackages_11.cuda_memcheck
+- cudaPackages_11.cuda_memcheck.bin
+- cudaPackages_11.cuda_nsight
+- cudaPackages_11.cuda_nsight.bin
+- cudaPackages_11.cuda_nvcc
+- cudaPackages_11.cuda_nvcc.static
+- cudaPackages_11.cuda_nvdisasm
+- cudaPackages_11.cuda_nvdisasm.bin
+- cudaPackages_11.cuda_nvml_dev
+- cudaPackages_11.cuda_nvml_dev.dev
+- cudaPackages_11.cuda_nvml_dev.lib
+- cudaPackages_11.cuda_nvprof
+- cudaPackages_11.cuda_nvprof.bin
+- cudaPackages_11.cuda_nvprof.lib
+- cudaPackages_11.cuda_nvprune
+- cudaPackages_11.cuda_nvprune.bin
+- cudaPackages_11.cuda_nvrtc
+- cudaPackages_11.cuda_nvrtc.dev
+- cudaPackages_11.cuda_nvrtc.lib
+- cudaPackages_11.cuda_nvrtc.static
+- cudaPackages_11.cuda_nvtx
+- cudaPackages_11.cuda_nvtx.dev
+- cudaPackages_11.cuda_nvtx.lib
+- cudaPackages_11.cuda_nvvp
+- cudaPackages_11.cuda_nvvp.bin
+- cudaPackages_11.cuda_profiler_api
+- cudaPackages_11.cuda_profiler_api.dev
+- cudaPackages_11.cuda_sanitizer_api
+- cudaPackages_11.cuda_sanitizer_api.bin
+- cudaPackages_11.cudatoolkit
+- cudaPackages_11.cudatoolkit-legacy-runfile
+- cudaPackages_11.cudatoolkit-legacy-runfile.doc
+- cudaPackages_11.cudatoolkit-legacy-runfile.lib
+- cudaPackages_11.cudnn (cudaPackages_11.cudnn_8_9)
+- cudaPackages_11.cudnn.dev (cudaPackages_11.cudnn_8_9.dev)
+- cudaPackages_11.cudnn.lib (cudaPackages_11.cudnn_8_9.lib)
+- cudaPackages_11.cudnn.static (cudaPackages_11.cudnn_8_9.static)
+- cudaPackages_11.cudnn_8_6
+- cudaPackages_11.cudnn_8_6.dev
+- cudaPackages_11.cudnn_8_6.lib
+- cudaPackages_11.cudnn_8_6.static
+- cudaPackages_11.cudnn_8_7
+- cudaPackages_11.cudnn_8_7.dev
+- cudaPackages_11.cudnn_8_7.lib
+- cudaPackages_11.cudnn_8_7.static
+- cudaPackages_11.cudnn_8_8
+- cudaPackages_11.cudnn_8_8.dev
+- cudaPackages_11.cudnn_8_8.lib
+- cudaPackages_11.cudnn_8_8.static
+- cudaPackages_11.cutensor
+- cudaPackages_11.cutensor.dev
+- cudaPackages_11.cutensor.lib
+- cudaPackages_11.cutensor.static
+- cudaPackages_11.cutensor_1_3
+- cudaPackages_11.cutensor_1_3.dev
+- cudaPackages_11.cutensor_1_3.lib
+- cudaPackages_11.cutensor_1_3.static
+- cudaPackages_11.cutensor_1_4
+- cudaPackages_11.cutensor_1_4.dev
+- cudaPackages_11.cutensor_1_4.lib
+- cudaPackages_11.cutensor_1_4.static
+- cudaPackages_11.cutensor_1_5
+- cudaPackages_11.cutensor_1_5.dev
+- cudaPackages_11.cutensor_1_5.lib
+- cudaPackages_11.cutensor_1_5.static
+- cudaPackages_11.cutensor_1_6
+- cudaPackages_11.cutensor_1_6.dev
+- cudaPackages_11.cutensor_1_6.lib
+- cudaPackages_11.cutensor_1_6.static
+- cudaPackages_11.cutensor_1_7
+- cudaPackages_11.cutensor_1_7.dev
+- cudaPackages_11.cutensor_1_7.lib
+- cudaPackages_11.cutensor_1_7.static
+- cudaPackages_11.fabricmanager
+- cudaPackages_11.fabricmanager.bin
+- cudaPackages_11.fabricmanager.dev
+- cudaPackages_11.fabricmanager.lib
+- cudaPackages_11.libcublas
+- cudaPackages_11.libcublas.dev
+- cudaPackages_11.libcublas.lib
+- cudaPackages_11.libcublas.static
+- cudaPackages_11.libcufft
+- cudaPackages_11.libcufft.dev
+- cudaPackages_11.libcufft.lib
+- cudaPackages_11.libcufft.static
+- cudaPackages_11.libcufile
+- cudaPackages_11.libcufile.dev
+- cudaPackages_11.libcufile.lib
+- cudaPackages_11.libcufile.sample
+- cudaPackages_11.libcufile.static
+- cudaPackages_11.libcurand
+- cudaPackages_11.libcurand.dev
+- cudaPackages_11.libcurand.lib
+- cudaPackages_11.libcurand.static
+- cudaPackages_11.libcusolver
+- cudaPackages_11.libcusolver.dev
+- cudaPackages_11.libcusolver.lib
+- cudaPackages_11.libcusolver.static
+- cudaPackages_11.libcusparse
+- cudaPackages_11.libcusparse.dev
+- cudaPackages_11.libcusparse.lib
+- cudaPackages_11.libcusparse.static
+- cudaPackages_11.libnpp
+- cudaPackages_11.libnpp.dev
+- cudaPackages_11.libnpp.lib
+- cudaPackages_11.libnpp.static
+- cudaPackages_11.libnvidia_nscq
+- cudaPackages_11.libnvidia_nscq.lib
+- cudaPackages_11.libnvjpeg
+- cudaPackages_11.libnvjpeg.dev
+- cudaPackages_11.libnvjpeg.lib
+- cudaPackages_11.libnvjpeg.static
+- cudaPackages_11.nccl
+- cudaPackages_11.nccl.dev
+- cudaPackages_11.nsight_compute
+- cudaPackages_11.nsight_compute.bin
+- cudaPackages_11.nvidia_fs
+- cudaPackages_11.saxpy
+- cudaPackages_11.setupCudaHook
+- dmd
+- driversi686Linux.amdvlk
+- gcc11
+- gcc11.info
+- gcc11.man
+- gcc11Stdenv
+- gdc
+- gdc.info
+- gdc.man
+- gfortran11
+- gfortran11.info
+- gfortran11.man
+- python311Packages.cupy
+- python311Packages.cupy.dist
+- python311Packages.tensorflowWithCuda
+- python311Packages.tensorflowWithCuda.dist
+- python312Packages.cupy
+- python312Packages.cupy.dist
+- sgx-psw
+- sgx-sdk
+- sgx-ssl
+- titanion
+- torus-trooper
+- tumiki-fighters

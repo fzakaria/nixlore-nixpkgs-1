@@ -1,49 +1,54 @@
-From: "roman3pm" <roman3pm@users.noreply.github.com>
+From: "Roman Zakirzyanov" <roman3pm@yandex.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.gen-nvim: init at 2024-06-06
-Date: Fri, 19 Jul 2024 15:29:14 +0000
-Message-ID: <328461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.gen-nvim: init at 2024-06-06
+Date: Fri, 19 Jul 2024 15:29:15 +0000
+Message-ID: <328461.patch.29f346063989@nixpkgs.nixlore.dev>
+In-Reply-To: <328461@nixpkgs.nixlore.dev>
+References: <328461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328461/commits/29f34606398904c8e9fd1410cb8a592b9d35253d
 X-GitHub-Login: roman3pm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-[gen.nvim](https://github.com/David-Kunz/gen.nvim)
-Generate text using LLMs with customizable prompts
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328461
-base-commit: 0362b72a71865f5832256e2dd74e48f15f1f450b
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index d8514b6c37d0..037d8f126165 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -4067,6 +4067,18 @@ final: prev:
+     meta.homepage = "https://github.com/NTBBloodbath/galaxyline.nvim/";
+   };
+ 
++  gen-nvim = buildVimPlugin {
++    pname = "gen.nvim";
++    version = "2024-06-06";
++    src = fetchFromGitHub {
++      owner = "David-Kunz";
++      repo = "gen.nvim";
++      rev = "b1230ce2993b2be38a1e22606750d05a94307380";
++      sha256 = "18i145gmkic6d8ali04c9zafh1jqlljla4rmlhf15ldqmgcxlkfg";
++    };
++    meta.homepage = "https://github.com/David-Kunz/gen.nvim/";
++  };
++
+   gen_tags-vim = buildVimPlugin {
+     pname = "gen_tags.vim";
+     version = "2023-03-06";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index e166e17ca37c..24980066a66a 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -338,6 +338,7 @@ https://github.com/gfanto/fzf-lsp.nvim/,,
+ https://github.com/ibhagwan/fzf-lua/,HEAD,
+ https://github.com/junegunn/fzf.vim/,,
+ https://github.com/NTBBloodbath/galaxyline.nvim/,,
++https://github.com/David-Kunz/gen.nvim/,HEAD,
+ https://github.com/jsfaint/gen_tags.vim/,,
+ https://github.com/gentoo/gentoo-syntax/,,
+ https://github.com/ndmitchell/ghcid/,,

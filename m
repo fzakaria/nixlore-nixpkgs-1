@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ZenithalHourlyRate" <ZenithalHourlyRate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nile: 1.0.3-unstable-2024-06-08 -> 1.1.0-unstable-2024-07-15
-Date: Fri, 19 Jul 2024 08:48:22 +0000
-Message-ID: <328383.patch.7247d40e155e@nixpkgs.nixlore.dev>
-In-Reply-To: <328383@nixpkgs.nixlore.dev>
-References: <328383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mill: 0.11.8 -> 0.11.9
+Date: Fri, 19 Jul 2024 08:53:50 +0000
+Message-ID: <328358.r2187724138@nixpkgs.nixlore.dev>
+In-Reply-To: <328358@nixpkgs.nixlore.dev>
+References: <328358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328383/commits/7247d40e155e2568e1d690c94aa7a8dca5a33072
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328358#pullrequestreview-2187724138
+X-GitHub-Login: ZenithalHourlyRate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/nile/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/games/nile/default.nix b/pkgs/games/nile/default.nix
-index f52c1ecb1f1f..e53f3b61720c 100644
---- a/pkgs/games/nile/default.nix
-+++ b/pkgs/games/nile/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonApplication rec {
-   pname = "nile";
--  version = "1.0.3-unstable-2024-06-08";
-+  version = "1.1.0-unstable-2024-07-15";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "imLinguin";
-     repo = "nile";
--    rev = "fcf57a69d6f322e389a8c21b77215a488fa81132";
--    hash = "sha256-zRuWJ0ziKxxOpGyR2IB8LncIFveIyz5PWYXhEHhQEM8=";
-+    rev = "55287cd81b7993e9ed86e5efb9d71566de02bd40";
-+    hash = "sha256-sobhVggh8/BuKZWh39T0VJxg6kqADbC4AzeA32FQWN0=";
-   };
- 
-   disabled = pythonOlder "3.8";
+Reviewed-by: ZenithalHourlyRate <ZenithalHourlyRate@users.noreply.github.com>

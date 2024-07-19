@@ -1,13 +1,13 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] argyllcms: refactor and fix build on darwin
-Date: Fri, 19 Jul 2024 08:19:55 +0000
-Message-ID: <327321.rc1684019715@nixpkgs.nixlore.dev>
-In-Reply-To: <327321.patch.ce54abfe00b1@nixpkgs.nixlore.dev>
-References: <327321@nixpkgs.nixlore.dev> <327321.patch.ce54abfe00b1@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jul 2024 08:22:34 +0000
+Message-ID: <327321.rc1684028054@nixpkgs.nixlore.dev>
+In-Reply-To: <327321.rc1684019715@nixpkgs.nixlore.dev>
+References: <327321@nixpkgs.nixlore.dev> <327321.rc1684019715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327321#discussion_r1684019715
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327321#discussion_r1684028054
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    export AR="$AR rusc"
 > +      cat "$extraJamtopPath" >> Jamtop
 
-❓ I might be missing something, where is `extraJamtopPath` defined?
+It's the combination of the `extraJamtop` derivation attribute and `passAsFile = ["extraJamtop"]`.

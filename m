@@ -1,21 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsx2-bin: added passthru.updateScript
-Date: Fri, 19 Jul 2024 12:27:57 +0000
-Message-ID: <326590.r2188109736@nixpkgs.nixlore.dev>
-In-Reply-To: <326590@nixpkgs.nixlore.dev>
-References: <326590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fedimint: 0.3.2-rc.0 -> 0.3.2
+Date: Fri, 19 Jul 2024 12:32:18 +0000
+Message-ID: <326693.c2239038801@nixpkgs.nixlore.dev>
+In-Reply-To: <326693@nixpkgs.nixlore.dev>
+References: <326693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326590#pullrequestreview-2188109736
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326693#issuecomment-2239038801
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks nice!
-
-Since PCSX2 is now in a frenetic post-2.x rush, maybe you can test this script in real life!
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+The CI eval fails because `clang12Stdenv` is an _alias_ of `llvmPackages_12.stdenv`. Aliases are disabled in CI

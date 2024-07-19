@@ -1,10 +1,12 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.python-designateclient: init at 6.0.1
-Date: Fri, 19 Jul 2024 19:21:39 +0000
-Message-ID: <328506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.python-designateclient: init at 6.0.1
+Date: Fri, 19 Jul 2024 19:21:40 +0000
+Message-ID: <328506.patch.1be4f4baea98@nixpkgs.nixlore.dev>
+In-Reply-To: <328506@nixpkgs.nixlore.dev>
+References: <328506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328506/commits/1be4f4baea98d71d96183e0b0c6528b832bd2027
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,102 @@ Content-Transfer-Encoding: 8bit
 
 https://opendev.org/openstack/python-designateclient
 https://docs.openstack.org/designate/
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-designateclient/default.nix        | 74 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 76 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-designateclient/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328506
-base-commit: 6adeabc4883fc0a974650ce840fef45bab81fe7d
+diff --git a/pkgs/development/python-modules/python-designateclient/default.nix b/pkgs/development/python-modules/python-designateclient/default.nix
+new file mode 100644
+index 000000000000..20cbf04e6ba2
+--- /dev/null
++++ b/pkgs/development/python-modules/python-designateclient/default.nix
+@@ -0,0 +1,74 @@
++{
++  lib,
++  buildPythonPackage,
++  debtcollector,
++  fetchFromGitea,
++  jsonschema,
++  keystoneauth1,
++  osc-lib,
++  oslo-serialization,
++  oslo-utils,
++  oslotest,
++  pbr,
++  pythonOlder,
++  requests-mock,
++  requests,
++  setuptools,
++  stestr,
++}:
++
++buildPythonPackage rec {
++  pname = "python-designateclient";
++  version = "6.0.1";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitea {
++    domain = "opendev.org";
++    owner = "openstack";
++    repo = "python-designateclient";
++    rev = version;
++    hash = "sha256-vuaouOA69REx+ZrzXjLGVz5Az1/d6x4WRT1h78xeebk=";
++  };
++
++  env.PBR_VERSION = version;
++
++  build-system = [
++    pbr
++    setuptools
++  ];
++
++  dependencies = [
++    debtcollector
++    jsonschema
++    keystoneauth1
++    osc-lib
++    oslo-serialization
++    oslo-utils
++    requests
++  ];
++
++  doCheck = true;
++
++  nativeCheckInputs = [
++    oslotest
++    requests-mock
++    stestr
++  ];
++
++  checkPhase = ''
++    runHook preCheck
++    stestr run
++    runHook postCheck
++  '';
++
++  pythonImportsCheck = [ "designateclient" ];
++
++  meta = {
++    homepage = "https://opendev.org/openstack/python-designateclient";
++    description = "Client library for OpenStack Designate API";
++    license = lib.licenses.asl20;
++    maintainers = lib.teams.openstack.members;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 82c0af581cb1..9314637af710 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12646,6 +12646,8 @@ self: super: with self; {
+ 
+   python-decouple = callPackage ../development/python-modules/python-decouple { };
+ 
++  python-designateclient = callPackage ../development/python-modules/python-designateclient { };
++
+   pythondialog = callPackage ../development/python-modules/pythondialog { };
+ 
+   python-didl-lite = callPackage ../development/python-modules/python-didl-lite { };

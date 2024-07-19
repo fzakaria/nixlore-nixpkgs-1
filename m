@@ -1,23 +1,22 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] yarnInstallHook: init
-Date: Fri, 19 Jul 2024 23:34:11 +0000
-Message-ID: <328544.c2240679684@nixpkgs.nixlore.dev>
-In-Reply-To: <328544@nixpkgs.nixlore.dev>
-References: <328544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langgraph: init at 0.1.9 python3Packages.langgraph-sdk: init at 0.1.26 langgraph-cli: init at 0.1.49
+Date: Fri, 19 Jul 2024 23:37:40 +0000
+Message-ID: <328540.rc1685143116@nixpkgs.nixlore.dev>
+In-Reply-To: <328540.rc1685129012@nixpkgs.nixlore.dev>
+References: <328540@nixpkgs.nixlore.dev> <328540.rc1685129012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328544#issuecomment-2240679684
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328540#discussion_r1685143116
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 328544` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -9957,6 +9957,8 @@ with pkgs;
+>  
+>    jump = callPackage ../tools/system/jump { };
+>  
+> +  langgraph-cli = python3Packages.callPackage ../development/python-modules/langgraph-cli { };
 
-  5 packages built:
-
-- blade-formatter
-- codefresh
-- element-call
-- postlight-parser
-- yarnInstallHook
+My past python applications submissions have gone here, per reviewers

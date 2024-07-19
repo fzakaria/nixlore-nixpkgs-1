@@ -1,15 +1,19 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] goxel: 0.14.0 -> 0.15.0
-Date: Fri, 19 Jul 2024 12:33:38 +0000
-Message-ID: <328390.merged.1721392418@nixpkgs.nixlore.dev>
-In-Reply-To: <328390@nixpkgs.nixlore.dev>
-References: <328390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] koboldcpp: interface backport and small fixes
+Date: Fri, 19 Jul 2024 12:33:39 +0000
+Message-ID: <328413.c2239040944@nixpkgs.nixlore.dev>
+In-Reply-To: <328413@nixpkgs.nixlore.dev>
+References: <328413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328390
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328413#issuecomment-2239040944
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as de119a026ee39b9153fee24812d504f68041cceb.
+Result of `nixpkgs-review pr 328413` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- koboldcpp

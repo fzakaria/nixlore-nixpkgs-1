@@ -1,15 +1,19 @@
-From: "JaviMerino" <JaviMerino@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsPackages.copilot: trivialBuild -> melpaBuild
-Date: Fri, 19 Jul 2024 11:08:54 +0000
-Message-ID: <327952.c2238916949@nixpkgs.nixlore.dev>
-In-Reply-To: <327952@nixpkgs.nixlore.dev>
-References: <327952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse-unwrapped: 1.110.0 -> 1.111.0
+Date: Fri, 19 Jul 2024 11:10:46 +0000
+Message-ID: <327806.r2187967930@nixpkgs.nixlore.dev>
+In-Reply-To: <327806@nixpkgs.nixlore.dev>
+References: <327806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327952#issuecomment-2238916949
-X-GitHub-Login: JaviMerino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327806#pullrequestreview-2187967930
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jian-lin Thanks!  I created #328400 and then saw your message. I am not sure about it at all, feel free to reject it and create your own if it is not correct.
+Approved.
+
+Looking good. Will merge tonight if it stays that way.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

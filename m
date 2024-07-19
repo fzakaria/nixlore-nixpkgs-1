@@ -1,17 +1,17 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "yash-garg" <yash-garg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] chicken: 5.3.0 -> 5.4.0
-Date: Fri, 19 Jul 2024 19:43:36 +0000
-Message-ID: <328009.r2189083718@nixpkgs.nixlore.dev>
-In-Reply-To: <328009@nixpkgs.nixlore.dev>
-References: <328009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] termsnap: init at 0.3.0
+Date: Fri, 19 Jul 2024 19:49:07 +0000
+Message-ID: <327997.c2240016408@nixpkgs.nixlore.dev>
+In-Reply-To: <327997@nixpkgs.nixlore.dev>
+References: <327997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328009#pullrequestreview-2189083718
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327997#issuecomment-2240016408
+X-GitHub-Login: yash-garg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> This change is missing an addition to `all-packages.nix`, which is now discouraged. Please migrate to by-name
 
-Reviewed-by: nagy <nagy@users.noreply.github.com>
+done!

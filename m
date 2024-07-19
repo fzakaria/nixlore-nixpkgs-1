@@ -1,123 +1,50 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: DynamicUser units race with nscd at system startup
-Date: Fri, 19 Jul 2024 11:20:48 +0000
-Message-ID: <328404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.py-nextbusnext: 1.0.2 -> 2.0.3
+Date: Fri, 19 Jul 2024 11:20:57 +0000
+Message-ID: <328405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328404
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328405
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When using `DynamicUser=true` for a nixos service, it can happen that the dynamic user is not found (does not exist) when the unit is executed.
+## Description of changes
+Diff: https://github.com/ViViDboarder/py_nextbus/compare/refs/tags/v1.0.2...v2.0.3
 
-This leads to errors like `bin/chown: invalid user:` where the chown is used to change ownership of files to the service.
+Changelog: https://github.com/ViViDboarder/py_nextbusnext/releases/tag/v2.0.0
 
-### Steps To Reproduce
-The following flake shows the behaviour (I set `Before  = "nscd.service"` to make the race reliable, but in practice this can also occur randomly by chance if there is no ordering dependency). On boot, `test-service` fails to start with:
-```
-/nix/store/php4qidg2bxzmm79vpri025bqi0fa889-coreutils-9.5/bin/id: ‘test-service’: no such user
-```
-However, after the system has booted (and nscd has started), starting `test-service` succeeds.
+## Things done
 
-flake.nix for the VM
-```nix
-{
-  inputs.nixpkgs.url = github:NixOS/nixpkgs/63dacb46bf939521bdc93981b4cbb7ecb58427a0;
-  outputs = { self, nixpkgs }: {
-    packages.x86_64-linux.default = (nixpkgs.lib.nixosSystem {
-      modules = [
-        ({ lib, pkgs, config, modulesPath, ... }: {
-          users = {
-            mutableUsers = false;
-            users.root.password = "";
-          };
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-          systemd.services.test-service = {
-            enable = true;
-            wantedBy = [ "multi-user.target" ];
-            before = [ "nscd.service" ];
-            serviceConfig = {
-              Type = "oneshot";
-              DynamicUser = true;
-              ExecStart = "${lib.getBin pkgs.coreutils}/bin/id test-service";
-            };
-          };
-          services.getty.autologinUser = "root";
-
-          # default configuration from nixos-generate-config follow
-          imports =
-            [ (modulesPath + "/profiles/qemu-guest.nix")
-            ];
-
-          networking.hostName = "base";
-          system.stateVersion = "24.05";
-
-          # Use the systemd-boot EFI boot loader.
-          boot.loader.systemd-boot.enable = true;
-          boot.loader.efi.canTouchEfiVariables = true;
-
-          boot.initrd.availableKernelModules = [ "ahci" "xhci_pci" "virtio_pci" "sr_mod" "virtio_blk" "virtio_console" ];
-          boot.initrd.kernelModules = [ ];
-          boot.kernelModules = [ "kvm-intel" ];
-          boot.extraModulePackages = [ ];
-          boot.kernelParams = [ "console=tty0" "console=ttyS0" ];
-
-          fileSystems."/" =
-            { device = "/dev/disk/by-label/root";
-              fsType = "ext4";
-            };
-
-          fileSystems."/boot" =
-            { device = "/dev/disk/by-label/esp";
-              fsType = "vfat";
-            };
-
-          swapDevices = [ ];
-
-          # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
-          # (the default) this is the recommended approach. When using systemd-networkd it's
-          # still possible to use this option, but it's recommended to use it in conjunction
-          # with explicit per-interface declarations with `networking.interfaces.<interface>.useDHCP`.
-          networking.useDHCP = lib.mkDefault true;
-          networking.useNetworkd = true;
-
-          nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
-        })
-      ];
-    }).config.system.build.vm;
-  };
-}
-```
-### Expected behavior
-
-Edit with `DynamicUser = true` should work robustly also at system boot.
-
-### Workaround
-
-Add `After = nss-user-lookup.target` to the service config.
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.32, NixOS, 24.05 (Uakari), 24.05.20240531.63dacb4`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - nixpkgs: `not found`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/328404
+GitHub: https://github.com/NixOS/nixpkgs/pull/328405
+base-commit: 536541be20dc90af7d97b8ae71c0c5a55a2d5e6d

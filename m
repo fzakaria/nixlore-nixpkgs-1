@@ -1,41 +1,25 @@
-From: "bb010g" <bb010g@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib: add `filterMap`
-Date: Fri, 19 Jul 2024 05:45:35 +0000
-Message-ID: <323549.r2187358798@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jul 2024 14:18:08 +0000
+Message-ID: <323549.c2239287032@nixpkgs.nixlore.dev>
 In-Reply-To: <323549@nixpkgs.nixlore.dev>
 References: <323549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323549#pullrequestreview-2187358798
-X-GitHub-Login: bb010g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323549#issuecomment-2239287032
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@bb010g Your function behaves like `pred: f: attrs: mapAttrs f (filterAttrs pred) attrs`, i.e. map after filter. Shouldn't it be `mapFilterAttrs` then?
+Also I'm not sure we should have it because it doesn't pass the [Fairbairn threshold](https://wiki.haskell.org/Fairbairn_threshold).
+`filterMap` is also close to that threshold, but at least does a bit more than just sequencing two functions, specifically because everything happens in a single callback. That's useful because you can have a `let` binding in the callback for both the purpose of filtering as well as transforming. (Solving similar problem to the module system types' distinct `check` and `merge` functions.)
 
-I would much rather see `lib` have a
-```nix
-filterMap =
-  pred: f: list:
-  filter pred (map f list);
-```
-than a version that uses `null`, with my main reason being that it mirrors a potential
-```nix
-filterMapAttrs =
-  pred: f: attrs:
-  listToAttrs (
-    concatMap (
-      name:
-      let
-        value = f name attrs.${name};
-      in
-      if pred name value then [ { inherit name value; } ] else [ ]
-    ) (attrNames attrs)
-  );
-```
-that can return an attrset that's still lazy in its values. You mention that that `filterAttrs` is strict in the items, but `lib.filterAttrs` is strict in attr names and *not* strict in attr values. Forcing values is less avoidable in a list, but I'm writing some code that filters attrsets based solely on their names (which are required to be eager anyways) right now. I especially think that there's value in a `builtins.filterMapAttrs` with the above signature (note how even though attr names don't change, `listToAttrs` still has to be used in a library implementation) and I wouldn't want `lib.filterMap` to be that different.
 
-Your `filterMap` semantics would be `filterMap (value: value != null)` under my proposed signature.
+> You mention that that `filterAttrs` is strict in the items
 
-I'd also like to see some bench results for your current `filterMap` implementation using `foldl'` compared to an implementation using `filter` & `map` and an implementation using `concatMap`.
+I agree it is a little too hand-wavy what I [wrote](https://github.com/NixOS/nixpkgs/pull/323549#discussion_r1674056956).
+
+Regarding the implementation of a function like `filterMapAttrs`, `concatMapAttrs` might be a good choice to build on. Or become a good choice, because I'd consider adding that functions to the `builtins`. It seems to be most general form of attrset transforming functions after `zipAttrsWith`, which adds list allocations that `concatMapAttrs` wouldn't need.
+As for strictness, `concatMapAttrs` works fine, because you can return the relevant part of the attrset while the "map" part of the computation is only performed when the attribute value is evaluated. Also if you use `concatMapAttrs` directly instead of via `filterMapAttrs`, you get to write `let` bindings that are used by both the "predicate" logic and the "map" logic, similar to what this PR achieves.

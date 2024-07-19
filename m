@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wamr: 2.1.0 -> 2.1.1
-Date: Fri, 19 Jul 2024 14:11:41 +0000
-Message-ID: <327622.c2239273727@nixpkgs.nixlore.dev>
-In-Reply-To: <327622@nixpkgs.nixlore.dev>
-References: <327622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jasp-desktop: 0.18.3 -> 0.19.0, format with nixfmt
+Date: Fri, 19 Jul 2024 14:16:17 +0000
+Message-ID: <327718.merged.1721398577@nixpkgs.nixlore.dev>
+In-Reply-To: <327718@nixpkgs.nixlore.dev>
+References: <327718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327622#issuecomment-2239273727
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327718
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #328445
+Merged into master as 8811094fcbcf15647a591fd5c360e015c15bd308.

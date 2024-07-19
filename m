@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "dmytrokyrychuk" <dmytrokyrychuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mympd: 16.0.1 -> 16.1.0
-Date: Fri, 19 Jul 2024 08:41:11 +0000
-Message-ID: <327760.merged.1721378471@nixpkgs.nixlore.dev>
-In-Reply-To: <327760@nixpkgs.nixlore.dev>
-References: <327760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spice-autorandr: add all linux platforms
+Date: Fri, 19 Jul 2024 09:08:34 +0000
+Message-ID: <328018.r2187752562@nixpkgs.nixlore.dev>
+In-Reply-To: <328018@nixpkgs.nixlore.dev>
+References: <328018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327760
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328018#pullrequestreview-2187752562
+X-GitHub-Login: dmytrokyrychuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de5e059362670e5f2794f71262e9b695965b35e9.
+Approved.
+
+Reviewed-by: dmytrokyrychuk <dmytrokyrychuk@users.noreply.github.com>

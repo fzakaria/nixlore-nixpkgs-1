@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains-toolbox: 2.4.0.32175 -> 2.4.1.32573
-Date: Fri, 19 Jul 2024 17:53:55 +0000
-Message-ID: <328495.patch.d0065cf5f436@nixpkgs.nixlore.dev>
-In-Reply-To: <328495@nixpkgs.nixlore.dev>
-References: <328495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.triton*: 2.1.0 -> 3.0.0
+Date: Fri, 19 Jul 2024 18:00:15 +0000
+Message-ID: <328247.rc1684740936@nixpkgs.nixlore.dev>
+In-Reply-To: <328247.rc1684138296@nixpkgs.nixlore.dev>
+References: <328247@nixpkgs.nixlore.dev> <328247.rc1684138296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328495/commits/d0065cf5f43648b301983a7a9e4b79e45ee2985f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328247#discussion_r1684740936
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/je/jetbrains-toolbox/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/tr/triton-llvm/package.nix b/pkgs/by-name/tr/triton-llvm/package.nix
 
-diff --git a/pkgs/by-name/je/jetbrains-toolbox/package.nix b/pkgs/by-name/je/jetbrains-toolbox/package.nix
-index 7c88f7e4634d..0624f8dca967 100644
---- a/pkgs/by-name/je/jetbrains-toolbox/package.nix
-+++ b/pkgs/by-name/je/jetbrains-toolbox/package.nix
-@@ -9,11 +9,11 @@
- }:
- let
-   pname = "jetbrains-toolbox";
--  version = "2.4.0.32175";
-+  version = "2.4.1.32573";
- 
-   src = fetchzip {
-     url = "https://download.jetbrains.com/toolbox/jetbrains-toolbox-${version}.tar.gz";
--    hash = "sha256-+EKl8o+S5nwV3u+RrhxuOm/6dLH6zRSvFnyaZRO8xc0=";
-+    hash = "sha256-6sfO9tDIdp/xuNtqZ7UXqzP1SuLd6ZAF7lMTlaF3Z80=";
-     stripRoot = false;
-   };
- 
+Are you referring to "RuntimeError: Dynamo is not supported on Python 3.12+"? Please edit the PR description to reflect what is the error it's fixing

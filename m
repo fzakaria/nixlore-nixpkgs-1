@@ -1,15 +1,21 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpftrace: 0.20.4 -> 0.21.2
-Date: Fri, 19 Jul 2024 11:17:33 +0000
-Message-ID: <327053.c2238928718@nixpkgs.nixlore.dev>
-In-Reply-To: <327053@nixpkgs.nixlore.dev>
-References: <327053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcsx2-bin: added passthru.updateScript
+Date: Fri, 19 Jul 2024 12:27:57 +0000
+Message-ID: <326590.r2188109736@nixpkgs.nixlore.dev>
+In-Reply-To: <326590@nixpkgs.nixlore.dev>
+References: <326590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327053#issuecomment-2238928718
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326590#pullrequestreview-2188109736
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped to 0.21.2 which fixes a segfault and min/max functions
+Approved.
+
+Looks nice!
+
+Since PCSX2 is now in a frenetic post-2.x rush, maybe you can test this script in real life!
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

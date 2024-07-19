@@ -1,27 +1,27 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] encore: init at version 1.39.0
-Date: Fri, 19 Jul 2024 21:53:16 +0000
-Message-ID: <328519.rc1685028651@nixpkgs.nixlore.dev>
-In-Reply-To: <328519.rc1684981525@nixpkgs.nixlore.dev>
-References: <328519@nixpkgs.nixlore.dev> <328519.rc1684981525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.asyncua: 1.1.0 -> 1.1.5
+Date: Fri, 19 Jul 2024 21:55:56 +0000
+Message-ID: <328157.rc1685032927@nixpkgs.nixlore.dev>
+In-Reply-To: <328157.rc1684925915@nixpkgs.nixlore.dev>
+References: <328157@nixpkgs.nixlore.dev> <328157.rc1684925915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328519#discussion_r1685028651
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328157#discussion_r1685032927
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/en/encore/package.nix b/pkgs/by-name/en/encore/package.nix
-> @@ -0,0 +1,59 @@
+> diff --git a/pkgs/development/python-modules/asyncua/default.nix b/pkgs/development/python-modules/asyncua/default.nix
+> @@ -65,9 +61,10 @@ buildPythonPackage rec {
 > [...]
-> +    let
-> +      goEncore = callPackage ./go.nix { };
-> +    in
-> +    ''
-> +      mkdir -p $out/share/runtimes
-> +      cp -r $src/runtimes/* $out/share/runtimes
-> +
-> +      ln -s ${goEncore}/bin/* $out/bin
+>    pythonImportsCheck = [ "asyncua" ];
+> 
+> -  disabledTests = lib.optionals stdenv.isDarwin [
+> +  disabledTests = [
+>      # Failed: DID NOT RAISE <class 'asyncio.exceptions.TimeoutError'>
+>      "test_publish"
+> +  ] ++ lib.optionals stdenv.isDarwin [
+>      # OSError: [Errno 48] error while attempting to bind on address ('127.0.0.1',...
 
-Thanks for trying this out 👍 Not sure I understand why it doesn't work, but I'll leave that for another day 🙂
+I can't test on Darwin and I doubt @ofborg will ever build it.

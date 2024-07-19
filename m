@@ -1,15 +1,20 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] just: 1.31.0 -> 1.32.0
-Date: Fri, 19 Jul 2024 23:15:32 +0000
-Message-ID: <328349.c2240593014@nixpkgs.nixlore.dev>
-In-Reply-To: <328349@nixpkgs.nixlore.dev>
-References: <328349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] mysql80: 8.0.37 -> 8.0.39
+Date: Fri, 19 Jul 2024 23:15:38 +0000
+Message-ID: <328542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328349#issuecomment-2240593014
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328542
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mfrw I’d encourage you to become a maintainer of this package. You’ve updated it a number of times recently and it could use another maintainer as I’ve stepped down.
+Bot-based backport to `release-24.05`, triggered by a label in #327365.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/328542
+base-commit: 74435c9234c751e6786c5f3fd34ff6b0f0c13bd1

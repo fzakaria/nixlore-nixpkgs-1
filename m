@@ -1,33 +1,32 @@
 From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] pythonPackages: Add OpenStack Octavia client and Neutron bindings
-Date: Fri, 19 Jul 2024 16:07:16 +0000
-Message-ID: <322593.rc1684590650@nixpkgs.nixlore.dev>
-In-Reply-To: <322593.patch.3730b2575bc3@nixpkgs.nixlore.dev>
-References: <322593@nixpkgs.nixlore.dev> <322593.patch.3730b2575bc3@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jul 2024 19:58:50 +0000
+Message-ID: <322593.rc1684922451@nixpkgs.nixlore.dev>
+In-Reply-To: <322593.patch.03b19fdb87ea@nixpkgs.nixlore.dev>
+References: <322593@nixpkgs.nixlore.dev> <322593.patch.03b19fdb87ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322593#discussion_r1684590650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322593#discussion_r1684922451
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-octaviaclient/default.nix b/pkgs/development/python-modules/python-octaviaclient/default.nix
-> @@ -0,0 +1,63 @@
+> diff --git a/pkgs/development/python-modules/python-neutronclient/default.nix b/pkgs/development/python-modules/python-neutronclient/default.nix
+> @@ -0,0 +1,52 @@
 > [...]
-> +    sphinx
-> +    sphinxcontrib-apidoc
+> +    openstackclient
+> +    os-client-config
 > +  ];
 > +
-> +  propagatedBuildInputs = [
-> +    osc-lib
-> +    pbr
-> +    openstackclient
+> +  nativeCheckInputs = [
+> +    hacking
+> +    oslotest
+> +    oslo-log
 
 ```suggestion
-    python-neutronclient
-    openstackclient
+    oslo-log
+    stestr
 ```
 
-`python-neutronclient` is also a runtime dependency of `python-octaviaclient` (see ofborg logs)
-https://github.com/openstack/python-octaviaclient/blob/master/requirements.txt#L11
+stestr is missing

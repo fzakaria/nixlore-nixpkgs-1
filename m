@@ -1,32 +1,27 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rs-tftpd: build client binary
-Date: Fri, 19 Jul 2024 13:08:34 +0000
-Message-ID: <328435.patch.38559221c68a@nixpkgs.nixlore.dev>
-In-Reply-To: <328435@nixpkgs.nixlore.dev>
-References: <328435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sv-lang: 3.0 -> 6.0
+Date: Fri, 19 Jul 2024 13:13:47 +0000
+Message-ID: <328308.rc1684364231@nixpkgs.nixlore.dev>
+In-Reply-To: <328308.rc1684338603@nixpkgs.nixlore.dev>
+References: <328308@nixpkgs.nixlore.dev> <328308.rc1684338603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328435/commits/38559221c68a43bb4cde74508903cf349d1d4616
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328308#discussion_r1684364231
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-introduced in 0.3.0
----
- pkgs/by-name/rs/rs-tftpd/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/applications/science/electronics/sv-lang/default.nix b/pkgs/applications/science/electronics/sv-lang/default.nix
+> @@ -55,14 +39,11 @@ stdenv.mkDerivation rec {
+> [...]
+> -    fmt_9
+> +    fmt_10
+>    ];
+>  
+> -  # TODO: a mysterious linker error occurs when building the unittests on darwin.
+> -  # The error occurs when using catch2_3 in nixpkgs, not when fetching catch2_3 using CMake
+> -  doCheck = !stdenv.isDarwin;
+> +  doCheck = true;
 
-diff --git a/pkgs/by-name/rs/rs-tftpd/package.nix b/pkgs/by-name/rs/rs-tftpd/package.nix
-index b9b04d7b3afd..ec6c62e96e36 100644
---- a/pkgs/by-name/rs/rs-tftpd/package.nix
-+++ b/pkgs/by-name/rs/rs-tftpd/package.nix
-@@ -17,6 +17,8 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoHash = "sha256-uBVDH7YYSuFv0r5T2+EAoL02ta+1hjaza/Ilu+a+k0k=";
- 
-+  buildFeatures = [ "client" ];
-+
-   passthru.updateScript = nix-update-script {};
- 
-   meta = with lib; {
+Actually, it was pre-emptive: I was optimistically hoping to let the CI system run it on my behalf so I could avoiding rebooting over from Asahi Linux into macOS. :) If it fails or the runners stall out I'll take a peek and look into it or revert this, rest assured.

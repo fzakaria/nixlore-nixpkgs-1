@@ -1,25 +1,21 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `Sourcing setup hook *default hook*` spam in writers/trivial builders
-Date: Fri, 19 Jul 2024 10:18:12 +0000
-Message-ID: <328229.c2238841523@nixpkgs.nixlore.dev>
-In-Reply-To: <328229@nixpkgs.nixlore.dev>
-References: <328229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python312Packages.distutils: init at 0.70.0
+Date: Fri, 19 Jul 2024 10:24:08 +0000
+Message-ID: <328379.c2238852728@nixpkgs.nixlore.dev>
+In-Reply-To: <328379@nixpkgs.nixlore.dev>
+References: <328379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328229#issuecomment-2238841523
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328379#issuecomment-2238852728
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I _didn't_ want to use `NIX_DEBUG`, since using that changes the derivation, making it impractical for "passive viewing".
+> Would this same issue also be solved by fixing the issue that causes `setuptools` to [not provide `distutils` for us](https://github.com/NixOS/nixpkgs/pull/326321#discussion_r1675743173)?
 
-Couldn't we turn this into some sort of impure env var that trusted users would be allowed to pass into the sandbox?
+Yes.
 
-> I seem to recall this not showing up in `nix log`, though, which iirc was why I didn't go for that in the first place.
+> I would personally feel more comfortable with that as an interim solution than depending on another random third party.
 
-We should probably fix that instead.
-
-> Another idea is that we could change the implementation to summarize hooks there are a lot of, or especially default hooks. e.g., instead of
-
-That's better but there's tonnes of these trivial builders/writers in a typical system closure. Even just one line each would amount to significant spam.
+Same. But that's a mass rebuild.

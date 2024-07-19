@@ -1,51 +1,87 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] python312Packages.distutils: init at 0.70.0
-Date: Fri, 19 Jul 2024 08:26:17 +0000
-Message-ID: <328379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python312Packages.jaraco-envs: init at 2.6.0
+Date: Fri, 19 Jul 2024 08:26:18 +0000
+Message-ID: <328379.patch.eb90c22c8c09@nixpkgs.nixlore.dev>
+In-Reply-To: <328379@nixpkgs.nixlore.dev>
+References: <328379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328379/commits/eb90c22c8c092d970688666e166d8e83342451e3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-fixes https://github.com/NixOS/nixpkgs/issues/328346
-fixes https://github.com/NixOS/nixpkgs/issues/326296
-closes https://github.com/NixOS/nixpkgs/pull/326321
-fixes https://github.com/NixOS/nixpkgs/issues/326920
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/jaraco-envs/default.nix    | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jaraco-envs/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328379
-base-commit: 1a1c12411b52ab439f44ea4f3d09074e4fab09f6
+diff --git a/pkgs/development/python-modules/jaraco-envs/default.nix b/pkgs/development/python-modules/jaraco-envs/default.nix
+new file mode 100644
+index 000000000000..c2485c7fe7e3
+--- /dev/null
++++ b/pkgs/development/python-modules/jaraco-envs/default.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools-scm,
++  path,
++  tox,
++  virtualenv,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "jaraco-envs";
++  version = "2.6.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "jaraco";
++    repo = "jaraco.envs";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-yRMX0H6yWN8TiO/LGAr4HyrVS8ZhBjuR885/+UQscP0=";
++  };
++
++  build-system = [ setuptools-scm ];
++
++  dependencies = [
++    path
++    tox
++    virtualenv
++  ];
++
++  pythonImportsCheck = [ "jaraco.envs" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  disabledTestPaths = [
++    # requires networking
++    "jaraco/envs.py"
++  ];
++
++  meta = {
++    changelog = "https://github.com/jaraco/jaraco.envs/blob/${src.rev}/NEWS.rst";
++    description = "Classes for orchestrating Python (virtual) environments";
++    homepage = "https://github.com/jaraco/jaraco.envs";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4ead26c9e215..28d502db0bd6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6132,6 +6132,8 @@ self: super: with self; {
+ 
+   jaraco-email = callPackage ../development/python-modules/jaraco-email { };
+ 
++  jaraco-envs = callPackage ../development/python-modules/jaraco-envs { };
++
+   jaraco-context = callPackage ../development/python-modules/jaraco-context { };
+ 
+   jaraco-functools = callPackage ../development/python-modules/jaraco-functools { };

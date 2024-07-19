@@ -1,140 +1,31 @@
-From: "D3vil0p3r" <vozaanthony@gmail.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] caido: 0.33.0 -> 0.39.0
-Date: Fri, 19 Jul 2024 18:31:21 +0000
-Message-ID: <328499.patch.4b149bc20842@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Update pkgs/by-name/ca/caido/package.nix
+Date: Fri, 19 Jul 2024 18:31:22 +0000
+Message-ID: <328499.patch.8a6f1018de93@nixpkgs.nixlore.dev>
 In-Reply-To: <328499@nixpkgs.nixlore.dev>
 References: <328499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328499/commits/4b149bc208428c853ab07d364772660c3f85c7ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328499/commits/8a6f1018de9360681c492ca985713e96296c36e3
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/caido/package.nix | 102 ++++++++++++++++++++++--------
- 1 file changed, 77 insertions(+), 25 deletions(-)
+ pkgs/by-name/ca/caido/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ca/caido/package.nix b/pkgs/by-name/ca/caido/package.nix
-index a9cfb7d460d8..03e778b5a230 100644
+index 03e778b5a230..97d3d5b99d3c 100644
 --- a/pkgs/by-name/ca/caido/package.nix
 +++ b/pkgs/by-name/ca/caido/package.nix
-@@ -1,40 +1,92 @@
--{ lib
--, fetchurl
--, appimageTools
--, makeWrapper
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  appimageTools,
-+  makeWrapper,
-+  autoPatchelfHook,
-+  libgcc,
-+  appVariants ? [ ],
- }:
- 
- let
-   pname = "caido";
--  version = "0.33.0";
--  src = fetchurl {
-+  appVariantList = [
-+    "cli"
-+    "desktop"
-+  ];
-+  version = "0.39.0";
-+  cli = fetchurl {
-+    url = "https://storage.googleapis.com/caido-releases/v${version}/caido-cli-v${version}-linux-x86_64.tar.gz";
-+    hash = "sha256-I8UF2rzIKfpcrxyvDa4AReWDIHOKTCj3ERaWhG1xGG0=";
-+  };
-+  desktop = fetchurl {
-     url = "https://storage.googleapis.com/caido-releases/v${version}/caido-desktop-v${version}-linux-x86_64.AppImage";
--    hash = "sha256-MUQ1tVcIpLrC2RKsWDqv8MBGaHfh56OxIC/ARArQjiU=";
-+    hash = "sha256-KYQck2+YYPLJN3L6qchacjyVyyXR3nmJDTX5GPB4WvI=";
-+  };
-+  appimageContents = appimageTools.extractType2 {
-+    inherit pname version;
-+    src = desktop;
-+  };
-+
-+  wrappedDesktop = appimageTools.wrapType2 {
-+    src = desktop;
-+    inherit pname version;
-+
-+    extraPkgs = pkgs: [ pkgs.libthai ];
-+
-+    extraInstallCommands = ''
-+      install -m 444 -D ${appimageContents}/caido.desktop -t $out/share/applications
-+      install -m 444 -D ${appimageContents}/caido.png \
-+        $out/share/icons/hicolor/512x512/apps/caido.png
-+      source "${makeWrapper}/nix-support/setup-hook"
-+      wrapProgram $out/bin/${pname} \
-+        --set WEBKIT_DISABLE_COMPOSITING_MODE 1
-+    '';
+@@ -40,7 +40,7 @@ let
+       install -m 444 -D ${appimageContents}/caido.png \
+         $out/share/icons/hicolor/512x512/apps/caido.png
+       source "${makeWrapper}/nix-support/setup-hook"
+-      wrapProgram $out/bin/${pname} \
++      wrapProgram $out/bin/caido \
+         --set WEBKIT_DISABLE_COMPOSITING_MODE 1
+     '';
    };
--  appimageContents = appimageTools.extractType2 { inherit pname src version; };
- 
--in appimageTools.wrapType2 {
--  inherit pname src version;
-+  wrappedCli = stdenv.mkDerivation {
-+    src = cli;
-+    inherit pname version;
-+
-+    nativeBuildInputs = [ autoPatchelfHook ];
- 
--  extraPkgs = pkgs: [ pkgs.libthai ];
-+    buildInputs = [ libgcc ];
- 
--  extraInstallCommands = ''
--    install -m 444 -D ${appimageContents}/caido.desktop -t $out/share/applications
--    install -m 444 -D ${appimageContents}/caido.png \
--      $out/share/icons/hicolor/512x512/apps/caido.png
--    source "${makeWrapper}/nix-support/setup-hook"
--    wrapProgram $out/bin/${pname} \
--      --set WEBKIT_DISABLE_COMPOSITING_MODE 1
--  '';
-+    sourceRoot = ".";
- 
--  meta = with lib; {
-+    installPhase = ''
-+      runHook preInstall
-+      install -m755 -D caido-cli $out/bin/caido-cli
-+    '';
-+  };
-+
-+  meta = {
-     description = "Lightweight web security auditing toolkit";
-     homepage = "https://caido.io/";
-     changelog = "https://github.com/caido/caido/releases/tag/v${version}";
--    license = licenses.unfree;
--    maintainers = with maintainers; [ octodi ];
--    mainProgram = "caido";
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [
-+      octodi
-+      d3vil0p3r
-+    ];
-     platforms = [ "x86_64-linux" ];
-   };
--}
-+
-+in
-+lib.checkListOfEnum "${pname}: appVariants" appVariantList appVariants (
-+  if appVariants == [ "desktop" ] then
-+    wrappedDesktop
-+  else if appVariants == [ "cli" ] then
-+    wrappedCli
-+  else
-+    stdenv.mkDerivation {
-+      inherit pname version meta;
-+      dontUnpack = true;
-+      installPhase = ''
-+        mkdir -p $out/bin
-+        ln -s ${wrappedDesktop}/bin/caido $out/bin/caido
-+        ln -s ${wrappedCli}/bin/caido-cli $out/bin/caido-cli
-+      '';
-+    }
-+)

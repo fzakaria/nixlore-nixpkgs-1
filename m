@@ -1,31 +1,30 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openstack-config: remove hardcoded default password for the root account
-Date: Fri, 19 Jul 2024 21:21:41 +0000
-Message-ID: <328532.patch.66c027584373@nixpkgs.nixlore.dev>
-In-Reply-To: <328532@nixpkgs.nixlore.dev>
-References: <328532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] encore: init at version 1.39.0
+Date: Fri, 19 Jul 2024 21:22:01 +0000
+Message-ID: <328519.rc1684993055@nixpkgs.nixlore.dev>
+In-Reply-To: <328519.r2189282411@nixpkgs.nixlore.dev>
+References: <328519@nixpkgs.nixlore.dev> <328519.r2189282411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328532/commits/66c027584373426c3d8707ec4933485ab4043289
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328519#discussion_r1684993055
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/openstack-config.nix | 2 --
- 1 file changed, 2 deletions(-)
+> diff --git a/pkgs/by-name/en/encore/go.nix b/pkgs/by-name/en/encore/go.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +
+> +      cp -r dist/${stdenv.targetPlatform.parsed.kernel.name}_${goarch stdenv.targetPlatform}/encore-go/* $out/share/go
+> +      ln -s $out/share/go/bin/go $out/bin
+> +      mv $out/bin/go $out/bin/go-encore
+> +    '';
+> +
+> +  meta = with lib; {
+> +    description = "Encore's rolling fork of Go with added automatic tracing & instrumentation";
 
-diff --git a/nixos/modules/virtualisation/openstack-config.nix b/nixos/modules/virtualisation/openstack-config.nix
-index 0ef7a3b50106..e522f5218a75 100644
---- a/nixos/modules/virtualisation/openstack-config.nix
-+++ b/nixos/modules/virtualisation/openstack-config.nix
-@@ -63,8 +63,6 @@ in
-       settings.PasswordAuthentication = mkDefault false;
-     };
- 
--    users.users.root.initialPassword = "foobar";
--
-     # Enable the serial console on tty1
-     systemd.services."serial-getty@tty1".enable = true;
- 
+Ideally `meta.description` does not mention the package name, yet here it seems useful as this sub-package is tied to `encore`. Feel free to disregard this suggestions if it provides too little value.
+```suggestion
+    description = "Rolling fork of Go with added automatic tracing and instrumentation for use with the encore package";
+```

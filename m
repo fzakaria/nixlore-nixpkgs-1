@@ -1,17 +1,15 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nodejs_20
-Date: Fri, 19 Jul 2024 03:09:14 +0000
-Message-ID: <326150.c2237993545@nixpkgs.nixlore.dev>
-In-Reply-To: <326150@nixpkgs.nixlore.dev>
-References: <326150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] z3_4_8_5: fix by using Python 3.11
+Date: Fri, 19 Jul 2024 08:01:58 +0000
+Message-ID: <326462.merged.1721376118@nixpkgs.nixlore.dev>
+In-Reply-To: <326462@nixpkgs.nixlore.dev>
+References: <326462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326150#issuecomment-2237993545
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326462
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Once the \_\_ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__ warnings start showing, it starts looping and the process never exits.
-
-Looking at the logs you’ve provided (https://gist.githubusercontent.com/agj/7282fda50c4d94751be7b47fd2bf7a9c/raw/590bc3f473eacc586639b1b526d472bdd99cb01b/build-nodejs-20-nix-error.log), I don’t see any particular spot where it starts looping (but it does print the warning for many different files being compiled) until an ongoing build is manually interrupted 🧐
+Merged into master as e89db63f958f8e1c3a908628ede2adcf9666fe4a.

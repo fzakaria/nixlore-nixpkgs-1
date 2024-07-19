@@ -1,24 +1,17 @@
 From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnumake: do not use MAKE_CXX
-Date: Wed, 17 Jul 2024 04:15:46 +0000
-Message-ID: <314716.rc1680381210@nixpkgs.nixlore.dev>
-In-Reply-To: <314716.rc1680365974@nixpkgs.nixlore.dev>
-References: <314716@nixpkgs.nixlore.dev> <314716.rc1680365974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gawk: move gawkbug to gawkInteractive
+Date: Fri, 19 Jul 2024 19:04:29 +0000
+Message-ID: <314720.c2239940955@nixpkgs.nixlore.dev>
+In-Reply-To: <314720@nixpkgs.nixlore.dev>
+References: <314720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314716#discussion_r1680381210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314720#issuecomment-2239940955
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/gnumake/default.nix b/pkgs/development/tools/build-managers/gnumake/default.nix
-> @@ -32,6 +32,18 @@ stdenv.mkDerivation rec {
->      ./0002-remove-impure-dirs.patch
->    ];
->  
-> +  # Remove unnecessary reference to C++ compiler. Note that MAKE_CXX is
-> +  # always set to $CXX when running confugure script. If it is not set,
-> +  # a reasonable fallback is used.
+@AndersonTorres, gentle ping, is this good for merge?
 
-If MAKE_CXX is not set (a preprocessor macro that is set to a build-time CXX value), the embedded default value for run-time CXX uses a reasonable fallback like `g++` (or `gpp` on MSDOS). I’ve updated the comment to elaborate on this behavior on more details.
+FWIW, this package is part of the stdenv and also doesn't have a maintainer now, #327779 😬

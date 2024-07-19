@@ -1,36 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renode-unstable: 1.15.1+20240627git66a08265a -> 1.15.1+20240716gita55a3d050
-Date: Fri, 19 Jul 2024 08:18:18 +0000
-Message-ID: <328378.patch.588188fefce5@nixpkgs.nixlore.dev>
-In-Reply-To: <328378@nixpkgs.nixlore.dev>
-References: <328378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.langchain-openai: init at 0.1.17
+Date: Fri, 19 Jul 2024 08:24:07 +0000
+Message-ID: <328207.c2238642558@nixpkgs.nixlore.dev>
+In-Reply-To: <328207@nixpkgs.nixlore.dev>
+References: <328207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328378/commits/588188fefce51faebe15aec1b37c68d976e067d0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328207#issuecomment-2238642558
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/renode-unstable/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 328207` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/re/renode-unstable/package.nix b/pkgs/by-name/re/renode-unstable/package.nix
-index acec8f5c9dcb..db387982336e 100644
---- a/pkgs/by-name/re/renode-unstable/package.nix
-+++ b/pkgs/by-name/re/renode-unstable/package.nix
-@@ -5,11 +5,11 @@
- 
- renode.overrideAttrs (finalAttrs: _: {
-   pname = "renode-unstable";
--  version = "1.15.1+20240627git66a08265a";
-+  version = "1.15.1+20240716gita55a3d050";
- 
-   src = fetchurl {
-     url = "https://builds.renode.io/renode-${finalAttrs.version}.linux-portable.tar.gz";
--    hash = "sha256-Np/+QydZ+temEOCPI4K+PHScCQBYeFPZ2pOlFLWYXmA=";
-+    hash = "sha256-cYK/PNXy+G6Cg6oY1U13MX03d2r0hwKVMp9f3LqpTd0=";
-   };
- 
-   passthru.updateScript =
+  2 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+
+  6 packages failed to build:
+
+- open-webui
+- open-webui.dist
+- python311Packages.langchain-huggingface
+- python311Packages.langchain-huggingface.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+
+  34 packages built:
+
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.langchain
+- python311Packages.langchain-azure-dynamic-sessions
+- python311Packages.langchain-azure-dynamic-sessions.dist
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-mongodb
+- python311Packages.langchain-mongodb.dist
+- python311Packages.langchain-openai
+- python311Packages.langchain-openai.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python312Packages.langchain
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-azure-dynamic-sessions.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+- python312Packages.langchain-openai
+- python312Packages.langchain-openai.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist

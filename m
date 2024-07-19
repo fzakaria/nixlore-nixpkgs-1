@@ -1,86 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.5.2 -> 0.5.3
-Date: Fri, 19 Jul 2024 06:11:12 +0000
-Message-ID: <328356.c2238315478@nixpkgs.nixlore.dev>
-In-Reply-To: <328356@nixpkgs.nixlore.dev>
-References: <328356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 126.0.6478.126 -> 126.0.6478.182
+Date: Fri, 19 Jul 2024 06:11:27 +0000
+Message-ID: <328359.r2187399298@nixpkgs.nixlore.dev>
+In-Reply-To: <328359@nixpkgs.nixlore.dev>
+References: <328359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328356#issuecomment-2238315478
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328359#pullrequestreview-2187399298
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 328356` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages marked as broken and skipped:
+LGTM
 
-- khoj
-- khoj.dist
-
-  4 packages failed to build:
-
-- nbqa
-- nbqa.dist
-- vunnel
-- vunnel.dist
-
-  56 packages built:
-
-- dmarc-metrics-exporter
-- dmarc-metrics-exporter.dist
-- emacsPackages.lsp-bridge
-- open-webui
-- open-webui.dist
-- pentestgpt
-- pentestgpt.dist
-- python311Packages.instructor
-- python311Packages.instructor.dist
-- python311Packages.langchain
-- python311Packages.langchain-chroma
-- python311Packages.langchain-chroma.dist
-- python311Packages.langchain-community
-- python311Packages.langchain-community.dist
-- python311Packages.langchain-core
-- python311Packages.langchain-core.dist
-- python311Packages.langchain-text-splitters
-- python311Packages.langchain-text-splitters.dist
-- python311Packages.langchain.dist
-- python311Packages.langsmith
-- python311Packages.langsmith.dist
-- python311Packages.pyhanko
-- python311Packages.pyhanko.dist
-- python311Packages.pytest-examples
-- python311Packages.pytest-examples.dist
-- python311Packages.python-lsp-ruff
-- python311Packages.python-lsp-ruff.dist
-- python311Packages.xhtml2pdf
-- python311Packages.xhtml2pdf.dist
-- python311Packages.xsdata
-- python311Packages.xsdata.dist
-- python312Packages.instructor
-- python312Packages.instructor.dist
-- python312Packages.langchain
-- python312Packages.langchain-chroma
-- python312Packages.langchain-chroma.dist
-- python312Packages.langchain-community
-- python312Packages.langchain-community.dist
-- python312Packages.langchain-core
-- python312Packages.langchain-core.dist
-- python312Packages.langchain-text-splitters
-- python312Packages.langchain-text-splitters.dist
-- python312Packages.langchain.dist
-- python312Packages.langsmith
-- python312Packages.langsmith.dist
-- python312Packages.pytest-examples
-- python312Packages.pytest-examples.dist
-- python312Packages.python-lsp-ruff
-- python312Packages.python-lsp-ruff.dist
-- python312Packages.xsdata
-- python312Packages.xsdata.dist
-- ruff
-- ruff-lsp
-- ruff-lsp.dist
-- shell-gpt
-- shell-gpt.dist
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

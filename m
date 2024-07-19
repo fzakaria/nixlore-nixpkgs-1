@@ -1,19 +1,28 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] encore: init at version 1.39.0
-Date: Fri, 19 Jul 2024 23:07:39 +0000
-Message-ID: <328519.c2240568876@nixpkgs.nixlore.dev>
-In-Reply-To: <328519@nixpkgs.nixlore.dev>
-References: <328519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langgraph: init at 0.1.9 python3Packages.langgraph-sdk: init at 0.1.26 langgraph-cli: init at 0.1.49
+Date: Fri, 19 Jul 2024 23:07:49 +0000
+Message-ID: <328540.c2240571502@nixpkgs.nixlore.dev>
+In-Reply-To: <328540@nixpkgs.nixlore.dev>
+References: <328540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328519#issuecomment-2240568876
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328540#issuecomment-2240571502
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 328519` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 328540` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  10 packages built:
 
-- encore
+- langgraph-cli
+- langgraph-cli.dist
+- python311Packages.langgraph
+- python311Packages.langgraph-sdk
+- python311Packages.langgraph-sdk.dist
+- python311Packages.langgraph.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-sdk
+- python312Packages.langgraph-sdk.dist
+- python312Packages.langgraph.dist

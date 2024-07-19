@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sane-backends: 1.2.1 -> 1.3.1
-Date: Fri, 19 Jul 2024 22:15:19 +0000
-Message-ID: <328459.c2240355647@nixpkgs.nixlore.dev>
-In-Reply-To: <328459@nixpkgs.nixlore.dev>
-References: <328459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mill: 0.11.8 -> 0.11.9
+Date: Fri, 19 Jul 2024 22:16:12 +0000
+Message-ID: <328358.merged.1721427372@nixpkgs.nixlore.dev>
+In-Reply-To: <328358@nixpkgs.nixlore.dev>
+References: <328358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328459#issuecomment-2240355647
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328358
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gitwah please give it a try if the new version fixes the issue with your scanner :)
+Merged into master as d93c1319e2fcddf82fedc3c8569aede06e050c10.

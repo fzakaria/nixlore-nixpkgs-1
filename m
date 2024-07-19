@@ -1,18 +1,15 @@
-From: "EricTheMagician" <EricTheMagician@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.conda: fix build failure
-Date: Fri, 19 Jul 2024 09:48:21 +0000
-Message-ID: <326680.c2238794243@nixpkgs.nixlore.dev>
-In-Reply-To: <326680@nixpkgs.nixlore.dev>
-References: <326680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stp: fix setuptools dependency
+Date: Fri, 19 Jul 2024 09:51:12 +0000
+Message-ID: <327037.merged.1721382672@nixpkgs.nixlore.dev>
+In-Reply-To: <327037@nixpkgs.nixlore.dev>
+References: <327037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326680#issuecomment-2238794243
-X-GitHub-Login: EricTheMagician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327037
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ofborg build python3Packages.conda
-
-Where can I find the output of that command?
-I'm wondering if I should still worry about checking aarch64-darwin if github is reporting that it is building correctlt.
+Merged into master as 51acb42165c1d8352d53fd5d8bdcfbdb32918a12.

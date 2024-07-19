@@ -1,20 +1,32 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] nixos/boot: use `--replace-fail`
-Date: Fri, 19 Jul 2024 20:53:14 +0000
-Message-ID: <328521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/boot: use `--replace-fail`
+Date: Fri, 19 Jul 2024 20:53:15 +0000
+Message-ID: <328521.patch.c34bfade688c@nixpkgs.nixlore.dev>
+In-Reply-To: <328521@nixpkgs.nixlore.dev>
+References: <328521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328521/commits/c34bfade688cc863af255b301f02dc2eb91202ac
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #317785.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit f2318b9d581cb5a066428297371fe83b7e7cdee4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/328521
-base-commit: 0c53b6b8c2a3e46c68e04417e247bba660689c9d
+ nixos/modules/system/boot/systemd/coredump.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/systemd/coredump.nix b/nixos/modules/system/boot/systemd/coredump.nix
+index 1f29f6686d0d..ccf5d449b94a 100644
+--- a/nixos/modules/system/boot/systemd/coredump.nix
++++ b/nixos/modules/system/boot/systemd/coredump.nix
+@@ -53,7 +53,7 @@ in {
+           pkgs.substitute {
+             src = "${systemd}/example/sysctl.d/50-coredump.conf";
+             substitutions = [
+-              "--replace"
++              "--replace-fail"
+               "${systemd}"
+               "${pkgs.symlinkJoin { name = "systemd"; paths = [ systemd ]; }}"
+             ];

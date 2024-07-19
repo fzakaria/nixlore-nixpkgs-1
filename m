@@ -1,32 +1,15 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] `devShellTools`: add environment functions
-Date: Fri, 19 Jul 2024 00:48:07 +0000
-Message-ID: <324789.rc1683637414@nixpkgs.nixlore.dev>
-In-Reply-To: <324789.patch.b5389e2ae9ce@nixpkgs.nixlore.dev>
-References: <324789@nixpkgs.nixlore.dev> <324789.patch.b5389e2ae9ce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bpf-linker: 0.9.5 -> 0.9.10
+Date: Fri, 19 Jul 2024 01:12:51 +0000
+Message-ID: <324671.c2237835926@nixpkgs.nixlore.dev>
+In-Reply-To: <324671@nixpkgs.nixlore.dev>
+References: <324671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324789#discussion_r1683637414
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324671#issuecomment-2237835926
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dev-shell-tools/tests/default.nix b/pkgs/build-support/dev-shell-tools/tests/default.nix
-> @@ -4,11 +4,33 @@
-> [...]
-> +    let
-> +      tests = {
-> +        inherit (nixosTests) docker-tools-nix-shell;
-> +      };
-> +    in
-> +    if stdenv.hostPlatform.system == "x86_64-linux" then tests else
-> +      mapAttrs (k: v: emptyFile) tests
-> +  );
-
-I think this check can be removed if we use `runTest` instead of `runTestOn`.
-
-```suggestion
-  # nix-build -A tests.devShellTools.nixos
-  nixos = nixosTests.docker-tools-nix-shell;
-```
+Superseded by https://github.com/NixOS/nixpkgs/pull/328224

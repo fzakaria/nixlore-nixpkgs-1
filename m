@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] vscode-extensions.elixir-lsp.vscode-elixir-ls: 0.22.0 -> 0.22.1
-Date: Fri, 19 Jul 2024 06:21:10 +0000
-Message-ID: <328360.merged.1721370070@nixpkgs.nixlore.dev>
-In-Reply-To: <328360@nixpkgs.nixlore.dev>
-References: <328360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] mysql84: 8.4.0 -> 8.4.1
+Date: Fri, 19 Jul 2024 06:24:15 +0000
+Message-ID: <328264.r2187422722@nixpkgs.nixlore.dev>
+In-Reply-To: <328264@nixpkgs.nixlore.dev>
+References: <328264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328360
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328264#pullrequestreview-2187422722
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as ea8b0bf7b30b33e8b99f0036684673dbcf80346c.
+Approved.
+
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>

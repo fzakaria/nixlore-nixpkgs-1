@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.dbt-semantic-interfaces: 0.4.4 -> 0.6.1
-Date: Fri, 19 Jul 2024 12:25:41 +0000
-Message-ID: <322048.closed.1721391941@nixpkgs.nixlore.dev>
-In-Reply-To: <322048@nixpkgs.nixlore.dev>
-References: <322048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix switch-to-configuration-ng on WSL
+Date: Fri, 19 Jul 2024 18:14:05 +0000
+Message-ID: <321662.r2188884196@nixpkgs.nixlore.dev>
+In-Reply-To: <321662@nixpkgs.nixlore.dev>
+References: <321662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322048
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321662#pullrequestreview-2188884196
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+fixes this issue for me, would love to have this merged :)
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>

@@ -1,27 +1,19 @@
-From: "jackyliu16" <jackyliu16@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mingtest: init at 0.1.9
-Date: Fri, 19 Jul 2024 04:28:56 +0000
-Message-ID: <327902.rc1683765887@nixpkgs.nixlore.dev>
-In-Reply-To: <327902.rc1682962339@nixpkgs.nixlore.dev>
-References: <327902@nixpkgs.nixlore.dev> <327902.rc1682962339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koboldcpp: 1.69.1 -> 1.70.1
+Date: Fri, 19 Jul 2024 05:50:35 +0000
+Message-ID: <328022.c2238249643@nixpkgs.nixlore.dev>
+In-Reply-To: <328022@nixpkgs.nixlore.dev>
+References: <328022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327902#discussion_r1683765887
-X-GitHub-Login: jackyliu16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328022#issuecomment-2238249643
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/mingtest/package.nix b/pkgs/by-name/mi/mingtest/package.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  cmake,
-> +  texliveSmall,
-> +  fetchFromGitHub,
-> +}:
-> +
-> +stdenv.mkDerivation {
-> +  name = "mingtest";
-> +  version = "0.1.9-4";
+Result of `nixpkgs-review pr 328022` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please just remove it, it's unnecessary to do this.
+  1 package built:
+
+- koboldcpp

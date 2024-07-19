@@ -1,55 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python312Packages.python-ldap: fix build
-Date: Fri, 19 Jul 2024 08:26:23 +0000
-Message-ID: <328379.patch.1711d8524cad@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python312Packages.setuptools: add distutils to passthru.tests
+Date: Fri, 19 Jul 2024 08:26:24 +0000
+Message-ID: <328379.patch.3dbc32fd4751@nixpkgs.nixlore.dev>
 In-Reply-To: <328379@nixpkgs.nixlore.dev>
 References: <328379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328379/commits/1711d8524cadc1faeaa10055041985330ced2fa1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328379/commits/3dbc32fd47516c76f7f4c5173494c1854af3ee8c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-ldap/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/setuptools/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/python-ldap/default.nix b/pkgs/development/python-modules/python-ldap/default.nix
-index c54395cabe7d..4f1c9bd9636e 100644
---- a/pkgs/development/python-modules/python-ldap/default.nix
-+++ b/pkgs/development/python-modules/python-ldap/default.nix
-@@ -3,10 +3,10 @@
+diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
+index 3bc6b0f9a6b1..9614680b08f8 100644
+--- a/pkgs/development/python-modules/setuptools/default.nix
++++ b/pkgs/development/python-modules/setuptools/default.nix
+@@ -2,6 +2,7 @@
    stdenv,
+   lib,
    buildPythonPackage,
-   fetchFromGitHub,
--  pythonAtLeast,
-   pythonOlder,
- 
-   # build-system
 +  distutils,
-   setuptools,
+   fetchFromGitHub,
+   python,
+   wheel,
+@@ -33,6 +34,10 @@ buildPythonPackage rec {
+   # Requires pytest, causing infinite recursion.
+   doCheck = false;
  
-   # native dependencies
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-   version = "3.4.4";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.6" || pythonAtLeast "3.12"; # requires distutils
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "python-ldap";
-@@ -35,7 +35,10 @@ buildPythonPackage rec {
-     hash = "sha256-v1cWoRGxbvvFnHqnwoIfmiQQcxfaA8Bf3+M5bE5PtuU=";
-   };
- 
--  build-system = [ setuptools ];
-+  build-system = [
-+    distutils
-+    setuptools
-+  ];
- 
-   buildInputs = [
-     openldap
++  passthru.tests = {
++    inherit distutils;
++  };
++
+   meta = with lib; {
+     description = "Utilities to facilitate the installation of Python packages";
+     homepage = "https://github.com/pypa/setuptools";

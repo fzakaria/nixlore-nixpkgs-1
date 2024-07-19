@@ -1,27 +1,37 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.asyncua: 1.1.0 -> 1.1.5
-Date: Fri, 19 Jul 2024 16:34:32 +0000
-Message-ID: <328157.rc1684621085@nixpkgs.nixlore.dev>
-In-Reply-To: <328157.patch.ddb24b2a0c18@nixpkgs.nixlore.dev>
-References: <328157@nixpkgs.nixlore.dev> <328157.patch.ddb24b2a0c18@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.qcs-sdk-python: 0.17.10 -> 0.19.0
+Date: Fri, 19 Jul 2024 16:36:36 +0000
+Message-ID: <328236.c2239600158@nixpkgs.nixlore.dev>
+In-Reply-To: <328236@nixpkgs.nixlore.dev>
+References: <328236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328157#discussion_r1684621085
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328236#issuecomment-2239600158
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/asyncua/default.nix b/pkgs/development/python-modules/asyncua/default.nix
-> @@ -20,7 +20,7 @@
->  
->  buildPythonPackage rec {
->    pname = "asyncua";
-> -  version = "1.1.0";
-> +  version = "1.1.5";
->    pyproject = true;
+Result of `nixpkgs-review pr 328236` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  pyproject = true;
-  disabled = pythonAtLeast "3.12";
-```
+  8 packages marked as broken and skipped:
+
+- python311Packages.cirq
+- python311Packages.cirq-rigetti
+- python311Packages.cirq-rigetti.dist
+- python311Packages.cirq.dist
+- python312Packages.cirq
+- python312Packages.cirq-rigetti
+- python312Packages.cirq-rigetti.dist
+- python312Packages.cirq.dist
+
+  8 packages built:
+
+- python311Packages.pyquil
+- python311Packages.pyquil.dist
+- python311Packages.qcs-sdk-python
+- python311Packages.qcs-sdk-python.dist
+- python312Packages.pyquil
+- python312Packages.pyquil.dist
+- python312Packages.qcs-sdk-python
+- python312Packages.qcs-sdk-python.dist

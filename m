@@ -1,19 +1,29 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "luisnquin" <luisnquin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 3403 -> 3423
-Date: Fri, 19 Jul 2024 23:31:20 +0000
-Message-ID: <328522.r2189543305@nixpkgs.nixlore.dev>
-In-Reply-To: <328522@nixpkgs.nixlore.dev>
-References: <328522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] encore: init at version 1.39.0
+Date: Fri, 19 Jul 2024 23:33:57 +0000
+Message-ID: <328519.rc1685140484@nixpkgs.nixlore.dev>
+In-Reply-To: <328519.rc1685107400@nixpkgs.nixlore.dev>
+References: <328519@nixpkgs.nixlore.dev> <328519.rc1685107400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328522#pullrequestreview-2189543305
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328519#discussion_r1685140484
+X-GitHub-Login: luisnquin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/en/encore/package.nix b/pkgs/by-name/en/encore/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    rev = "v${version}";
+> +    hash = "sha256-71vzo52vV4VilBnLZxIWDKIY08rfTavMZ57qgi4pip8=";
+> +  };
+> +
+> +  doCheck = true;
+> +
+> +  subPackages =
+> +    [ "cli/cmd/encore" "cli/cmd/git-remote-encore" "cli/cmd/tsbundler-encore" ];
 
-@ghthor for tabby update which is likely incoming.
+@afh I prefer to leave it like this for now
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Anyway, thanks for your suggestion

@@ -1,12 +1,12 @@
 From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nodejs_22: 22.4.1 -> 22.5.1
-Date: Fri, 19 Jul 2024 10:00:06 +0000
-Message-ID: <327967.rc1684151618@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jul 2024 10:02:19 +0000
+Message-ID: <327967.rc1684154131@nixpkgs.nixlore.dev>
 In-Reply-To: <327967.rc1683702758@nixpkgs.nixlore.dev>
 References: <327967@nixpkgs.nixlore.dev> <327967.rc1683702758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327967#discussion_r1684151618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327967#discussion_r1684154131
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +-  const args = tty ? [process.execPath, ...flags, filename] : [...flags, filename];
 > ++  const executable = tty ? 'python3' : process.execPath;
 
-The reason we need this patch is because `/usr/bin/env` is not available on the sandbox, I don't know if it makes sense to upstream this – although `process.env.PYTHON` bit might get upstream approval.
+Note that `isWindows` check is not necessary because of https://github.com/nodejs/node/blob/87598d4b63ef2c827a2bebdfa0f1540c35718519/test/common/assertSnapshot.js#L76-L79

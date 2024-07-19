@@ -1,19 +1,17 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/fcgiwrap: require explicit owner for UNIX sockets
-Date: Fri, 19 Jul 2024 00:55:46 +0000
-Message-ID: <326315.r2187108644@nixpkgs.nixlore.dev>
-In-Reply-To: <326315@nixpkgs.nixlore.dev>
-References: <326315@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nodejs_20
+Date: Fri, 19 Jul 2024 03:09:14 +0000
+Message-ID: <326150.c2237993545@nixpkgs.nixlore.dev>
+In-Reply-To: <326150@nixpkgs.nixlore.dev>
+References: <326150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326315#pullrequestreview-2187108644
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326150#issuecomment-2237993545
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+>Once the \_\_ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__ warnings start showing, it starts looping and the process never exits.
 
-We could discuss many solutions for the verboseness, like defaulting the socket owner owner to nginx, or even introducing `services.fcgiwrap.defaultOwner`, but that can be done in a separate thing.
-
-Reviewed-by: bendlas <bendlas@users.noreply.github.com>
+Looking at the logs you’ve provided (https://gist.githubusercontent.com/agj/7282fda50c4d94751be7b47fd2bf7a9c/raw/590bc3f473eacc586639b1b526d472bdd99cb01b/build-nodejs-20-nix-error.log), I don’t see any particular spot where it starts looping (but it does print the warning for many different files being compiled) until an ongoing build is manually interrupted 🧐

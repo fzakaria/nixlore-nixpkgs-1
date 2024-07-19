@@ -1,29 +1,23 @@
-From: "luisnquin" <luisnquin@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] encore: init at version 1.39.0
-Date: Fri, 19 Jul 2024 23:33:57 +0000
-Message-ID: <328519.rc1685140484@nixpkgs.nixlore.dev>
-In-Reply-To: <328519.rc1685107400@nixpkgs.nixlore.dev>
-References: <328519@nixpkgs.nixlore.dev> <328519.rc1685107400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] yarnInstallHook: init
+Date: Fri, 19 Jul 2024 23:34:11 +0000
+Message-ID: <328544.c2240679684@nixpkgs.nixlore.dev>
+In-Reply-To: <328544@nixpkgs.nixlore.dev>
+References: <328544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328519#discussion_r1685140484
-X-GitHub-Login: luisnquin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328544#issuecomment-2240679684
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/en/encore/package.nix b/pkgs/by-name/en/encore/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    rev = "v${version}";
-> +    hash = "sha256-71vzo52vV4VilBnLZxIWDKIY08rfTavMZ57qgi4pip8=";
-> +  };
-> +
-> +  doCheck = true;
-> +
-> +  subPackages =
-> +    [ "cli/cmd/encore" "cli/cmd/git-remote-encore" "cli/cmd/tsbundler-encore" ];
+Result of `nixpkgs-review pr 328544` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@afh I prefer to leave it like this for now
+  5 packages built:
 
-Anyway, thanks for your suggestion
+- blade-formatter
+- codefresh
+- element-call
+- postlight-parser
+- yarnInstallHook

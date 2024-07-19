@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kfollesdal" <kfollesdal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minio: 2024-07-04T14-25-45Z -> 2024-07-16T23-46-41Z
-Date: Fri, 19 Jul 2024 10:48:32 +0000
-Message-ID: <328399.patch.8afbd52280a8@nixpkgs.nixlore.dev>
-In-Reply-To: <328399@nixpkgs.nixlore.dev>
-References: <328399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.thrift: Fix python 3.12 support
+Date: Fri, 19 Jul 2024 11:03:53 +0000
+Message-ID: <328246.c2238910107@nixpkgs.nixlore.dev>
+In-Reply-To: <328246@nixpkgs.nixlore.dev>
+References: <328246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328399/commits/8afbd52280a8395ac23399046be90eb3b947bf76
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328246#issuecomment-2238910107
+X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/minio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+We can also consider to fix setuptools to behave as expected by adding the following lines to setuptools:
+```
+postInstall = ''
+  ln -s $out/${python.sitePackages}/setuptools/_distutils  $out/${python.sitePackages}/distutils
+ '';
+```
+But will give mass rebuild, but solve build problems for other python packages and avoid problems/confusion. 
 
-diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
-index a31c92d2d20a..c0103bafb445 100644
---- a/pkgs/servers/minio/default.nix
-+++ b/pkgs/servers/minio/default.nix
-@@ -21,16 +21,16 @@ let
- in
- buildGoModule rec {
-   pname = "minio";
--  version = "2024-07-04T14-25-45Z";
-+  version = "2024-07-16T23-46-41Z";
- 
-   src = fetchFromGitHub {
-     owner = "minio";
-     repo = "minio";
-     rev = "RELEASE.${version}";
--    hash = "sha256-3JwfSiddVzyn8+vaj9bOHs3BHx8Okc/BC8C65ageYNM=";
-+    hash = "sha256-L94lp3HTGALm6Ipd99R6cXOqeJZCLu4ORTCzlKX4o7A=";
-   };
- 
--  vendorHash = "sha256-8sgi21P1dwVfSAH/26NNso7S6RzTOmkNh3cGNYmEhXY=";
-+  vendorHash = "sha256-UUUqOZh6GGDBhuEdC3+KZeFtb1hm1WjfeN/DM+tcenI=";
- 
-   doCheck = false;
- 
+Will make a PR, that can be evaluated.

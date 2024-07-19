@@ -1,38 +1,17 @@
-From: "toonn" <toonn@toonn.io>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg_7-full: Enable xev{d,e} on all Darwin system
-Date: Fri, 19 Jul 2024 12:34:47 +0000
-Message-ID: <328428.patch.06815290ce62@nixpkgs.nixlore.dev>
-In-Reply-To: <328428@nixpkgs.nixlore.dev>
-References: <328428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.setuptools, thrift: Fix setuptools to give thrift python 3.12 support
+Date: Fri, 19 Jul 2024 12:35:57 +0000
+Message-ID: <328415.c2239044277@nixpkgs.nixlore.dev>
+In-Reply-To: <328415@nixpkgs.nixlore.dev>
+References: <328415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328428/commits/06815290ce626fcdc142627a98e11ba75b6fdddd
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328415#issuecomment-2239044277
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only aarch64-linux is known to be incompatible currently. By
-conditioning the option on the xev{d,e}.meta.broken attribute the
-features will automatically be enabled when xev{d,e} are no longer
-broken on aarch64-linux.
----
- pkgs/development/libraries/ffmpeg/generic.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+As I understand it `setuptools` really doesn’t want people to use their provided `distutils` which is for their internal use only. Admittedly, exposing it like they do seems contrary to that, but we should probably do a sweep like https://github.com/NixOS/nixpkgs/issues/326513 to ensure we get rid of this ecosystem wart sooner rather than later.
 
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index c780ad1b545a..4d73c8ae72be 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -129,9 +129,8 @@
- , withXcbShape ? withFullDeps # X11 grabbing shape rendering
- , withXcbShm ? withFullDeps # X11 grabbing shm communication
- , withXcbxfixes ? withFullDeps # X11 grabbing mouse rendering
--# Currently only supports gcc and msvc as compiler, the limitation for clang get removed in the next release, but that does not fix building on darwin.
--, withXevd ? withFullDeps && lib.versionAtLeast version "7" && stdenv.hostPlatform.isx86 && stdenv.cc.isGNU # MPEG-5 EVC decoding
--, withXeve ? withFullDeps && lib.versionAtLeast version "7" && stdenv.hostPlatform.isx86 && stdenv.cc.isGNU # MPEG-5 EVC encoding
-+, withXevd ? withFullDeps && lib.versionAtLeast version "7" && !xevd.meta.broken # MPEG-5 EVC decoding
-+, withXeve ? withFullDeps && lib.versionAtLeast version "7" && !xeve.meta.broken # MPEG-5 EVC encoding
- , withXlib ? withFullDeps # Xlib support
- , withXml2 ? withFullDeps # libxml2 support, for IMF and DASH demuxers
- , withXvid ? withHeadlessDeps && withGPL # Xvid encoder, native encoder exists
+I’m ambivalent between this and #328379. I prefer to source our `distutils` from `setuptools` to ensure that the versions match, but I’m also sympathetic to having an explicit dependency to flag up legacy code, especially in the context of trying to do a treewide sweep. My ideal would probably be to have a separate package that does the `ln -s` trick this one does to combine what I see as the virtues of the two approaches. On the other hand, this PR makes our behaviour in line with pretty much every other distribution of Python 3.12 out there, which has its own merits.

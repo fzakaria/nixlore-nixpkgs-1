@@ -1,38 +1,27 @@
-From: "Redyf" <mateusalvespereira7@gmail.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ollama: 0.2.5 -> 0.2.7
-Date: Fri, 19 Jul 2024 01:37:18 +0000
-Message-ID: <328315.patch.d7d275085c8a@nixpkgs.nixlore.dev>
-In-Reply-To: <328315@nixpkgs.nixlore.dev>
-References: <328315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mangal: fix build; modernize
+Date: Fri, 19 Jul 2024 01:37:24 +0000
+Message-ID: <328284.rc1683659104@nixpkgs.nixlore.dev>
+In-Reply-To: <328284.patch.498701505d7a@nixpkgs.nixlore.dev>
+References: <328284@nixpkgs.nixlore.dev> <328284.patch.498701505d7a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328315/commits/d7d275085c8a905cac92f3f8c11e332c6d82c8f9
-X-GitHub-Login: redyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328284#discussion_r1683659104
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ol/ollama/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ma/mangal/package.nix b/pkgs/by-name/ma/mangal/package.nix
+> @@ -30,8 +38,7 @@ buildGoModule rec {
+>    doCheck = false; # test fail because of sandbox
+>  
+>    meta = with lib; {
+> -    description =
+> -      "A fancy CLI app written in Go which scrapes, downloads and packs manga into different formats";
+> +    description = "A fancy CLI app written in Go which scrapes, downloads and packs manga into different formats";
 
-diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index aa731b7fa407..6dd421ec6176 100644
---- a/pkgs/by-name/ol/ollama/package.nix
-+++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -32,13 +32,13 @@
- let
-   pname = "ollama";
-   # don't forget to invalidate all hashes each update
--  version = "0.2.5";
-+  version = "0.2.7";
- 
-   src = fetchFromGitHub {
-     owner = "ollama";
-     repo = "ollama";
-     rev = "v${version}";
--    hash = "sha256-IuSWybyHjewxpLKZxDROqtdyIAWB61+mn4nfvRAyyw0=";
-+    hash = "sha256-YHBGS615dxz6pZR+8awMinp+ZRf3J8Re5BVeDEIyt2E=";
-     fetchSubmodules = true;
-   };
- 
+```suggestion
+    description = "CLI app written in Go which scrapes, downloads and packs manga into different formats";
+```
+removes article and subjective statement as per https://nixos.org/manual/nixpkgs/unstable/#var-meta-description

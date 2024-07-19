@@ -1,19 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse-unwrapped: 1.110.0 -> 1.111.0
-Date: Fri, 19 Jul 2024 11:10:46 +0000
-Message-ID: <327806.r2187967930@nixpkgs.nixlore.dev>
-In-Reply-To: <327806@nixpkgs.nixlore.dev>
-References: <327806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-graphs: 1.7.2 -> 1.8.1
+Date: Fri, 19 Jul 2024 11:14:19 +0000
+Message-ID: <327851.merged.1721387659@nixpkgs.nixlore.dev>
+In-Reply-To: <327851@nixpkgs.nixlore.dev>
+References: <327851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327806#pullrequestreview-2187967930
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327851
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looking good. Will merge tonight if it stays that way.
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Merged into master as 6fb0c4bdf96d40c51ddf37e63b8f6649fd5c7312.

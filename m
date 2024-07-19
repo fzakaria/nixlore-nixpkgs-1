@@ -1,51 +1,76 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] lomiri.lomiri: Fix compatibility with newer libqofono
-Date: Fri, 19 Jul 2024 17:05:39 +0000
-Message-ID: <328481.patch.fb12dde0e853@nixpkgs.nixlore.dev>
-In-Reply-To: <328481@nixpkgs.nixlore.dev>
-References: <328481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: support FreeBSD
+Date: Fri, 19 Jul 2024 17:08:29 +0000
+Message-ID: <328477.c2239698495@nixpkgs.nixlore.dev>
+In-Reply-To: <328477@nixpkgs.nixlore.dev>
+References: <328477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328481/commits/fb12dde0e8531a3ab1f7d5ebb99abada0172bdaa
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328477#issuecomment-2239698495
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../lomiri/applications/lomiri/default.nix        | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+Does this only work with native compilation?
 
-diff --git a/pkgs/desktops/lomiri/applications/lomiri/default.nix b/pkgs/desktops/lomiri/applications/lomiri/default.nix
-index 8d6b3884ad37..cb8131b67608 100644
---- a/pkgs/desktops/lomiri/applications/lomiri/default.nix
-+++ b/pkgs/desktops/lomiri/applications/lomiri/default.nix
-@@ -116,6 +116,14 @@ stdenv.mkDerivation (finalAttrs: {
-       hash = "sha256-guq/Ykcq4WcuXxNKO1eA4sJFyGSpZo0gtyFTdeK/GeE=";
-     })
- 
-+    # fetchpatch2 for renames
-+    # Remove when version > 0.2.1
-+    (fetchpatch2 {
-+      name = "1010-lomiri-QOfono-namespace.patch";
-+      url = "https://gitlab.com/ubports/development/core/lomiri/-/commit/d0397dadb5f05097f916c5b39e6d9b95d4ab9e4d.patch";
-+      hash = "sha256-wIkHlz2vYxF9eeH/sYYEdD9f8m4ylHEXXnX/DFG3HXg=";
-+    })
-+
-     ./9901-lomiri-Disable-Wizard.patch
-     ./9902-lomiri-Check-NIXOS_XKB_LAYOUTS.patch
-   ];
-@@ -126,6 +134,13 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail '@CMAKE_INSTALL_FULL_BINDIR@/lomiri-greeter-wrapper @CMAKE_INSTALL_FULL_BINDIR@/lomiri --mode=greeter' '@CMAKE_INSTALL_FULL_BINDIR@/lomiri --mode=greeter' \
-       --replace-fail 'X-LightDM-Session-Type=mir' 'X-LightDM-Session-Type=wayland'
- 
-+    # Part of QOfono namespace patch, fetchpatch2 cannot handle rename-only changes
-+    for unmovedThing in tests/mocks/MeeGo/QOfono/*; do
-+      mv "$unmovedThing" "tests/mocks/QOfono/$(basename "$unmovedThing")"
-+    done
-+    rmdir tests/mocks/MeeGo/QOfono
-+    rmdir tests/mocks/MeeGo
-+
-     # Need to replace prefix
-     substituteInPlace data/systemd-user/CMakeLists.txt \
-       --replace-fail 'pkg_get_variable(SYSTEMD_USERUNITDIR systemd systemduserunitdir)' 'pkg_get_variable(SYSTEMD_USERUNITDIR systemd systemduserunitdir DEFINE_VARIABLES prefix=''${CMAKE_INSTALL_PREFIX})'
+This fails for me so far:
+```
+nix-build -A pkgsCross.x86_64-freebsd.go
+error:
+       … while calling the 'derivationStrict' builtin
+         at <nix/derivation-internal.nix>:9:12:
+            8|
+            9|   strict = derivationStrict drvAttrs;
+             |            ^
+           10|
+
+       … while evaluating derivation 'go-x86_64-unknown-freebsd-1.22.5'
+         whose name attribute is located at /home/joerg/git/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:334:7
+
+       … while evaluating attribute 'CC_FOR_TARGET' of derivation 'go-x86_64-unknown-freebsd-1.22.5'
+         at /home/joerg/git/nixpkgs/pkgs/development/compilers/go/1.22.nix:104:3:
+          103|   # to be different from CC/CXX
+          104|   CC_FOR_TARGET =
+             |   ^
+          105|     if isCross then
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: infinite recursion encountered
+       at /home/joerg/git/nixpkgs/pkgs/os-specific/bsd/freebsd/pkgs/mkDerivation.nix:85:27:
+           84|     // lib.optionalAttrs stdenv'.isDarwin { MKRELRO = "no"; }
+           85|     // lib.optionalAttrs (stdenv'.cc.isClang or false) {
+             |                           ^
+           86|       HAVE_LLVM = lib.versions.major (lib.getVersion stdenv'.cc.cc);
+┏━ 1 Errors:
+┃ error:
+┃        … while calling the 'derivationStrict' builtin
+┃          at <nix/derivation-internal.nix>:9:12:
+┃             8|
+┃             9|   strict = derivationStrict drvAttrs;
+┃              |            ^
+┃            10|
+┃
+┃        … while evaluating derivation 'go-x86_64-unknown-freebsd-1.22.5'
+┃          whose name attribute is located at /home/joerg/git/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:334:7
+┃
+┃        … while evaluating attribute 'CC_FOR_TARGET' of derivation 'go-x86_64-unknown-freebsd-1.22.5'
+┃          at /home/joerg/git/nixpkgs/pkgs/development/compilers/go/1.22.nix:104:3:
+┃           103|   # to be different from CC/CXX
+┃           104|   CC_FOR_TARGET =
+┃              |   ^
+┃           105|     if isCross then
+┃
+┃        (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+┃
+┃        error: infinite recursion encountered
+┃        at /home/joerg/git/nixpkgs/pkgs/os-specific/bsd/freebsd/pkgs/mkDerivation.nix:85:27:
+┃            84|     // lib.optionalAttrs stdenv'.isDarwin { MKRELRO = "no"; }
+┃            85|     // lib.optionalAttrs (stdenv'.cc.isClang or false) {
+┃              |                           ^
+┃            86|       HAVE_LLVM = lib.versions.major (lib.getVersion stdenv'.cc.cc);
+┣━━━
+┗━ ∑ ⚠ Exited with 1 errors reported by nix at 19:06:55 after 0s
+
+```

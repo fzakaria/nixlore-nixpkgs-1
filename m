@@ -1,47 +1,140 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "D3vil0p3r" <vozaanthony@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] caido: 0.33.0 -> 0.39.0
-Date: Fri, 19 Jul 2024 18:31:20 +0000
-Message-ID: <328499@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] caido: 0.33.0 -> 0.39.0
+Date: Fri, 19 Jul 2024 18:31:21 +0000
+Message-ID: <328499.patch.4b149bc20842@nixpkgs.nixlore.dev>
+In-Reply-To: <328499@nixpkgs.nixlore.dev>
+References: <328499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328499/commits/4b149bc208428c853ab07d364772660c3f85c7ea
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ca/caido/package.nix | 102 ++++++++++++++++++++++--------
+ 1 file changed, 77 insertions(+), 25 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328499
-base-commit: e95cc1274981e089d793531efab9c383915edad0
+diff --git a/pkgs/by-name/ca/caido/package.nix b/pkgs/by-name/ca/caido/package.nix
+index a9cfb7d460d8..03e778b5a230 100644
+--- a/pkgs/by-name/ca/caido/package.nix
++++ b/pkgs/by-name/ca/caido/package.nix
+@@ -1,40 +1,92 @@
+-{ lib
+-, fetchurl
+-, appimageTools
+-, makeWrapper
++{
++  lib,
++  stdenv,
++  fetchurl,
++  appimageTools,
++  makeWrapper,
++  autoPatchelfHook,
++  libgcc,
++  appVariants ? [ ],
+ }:
+ 
+ let
+   pname = "caido";
+-  version = "0.33.0";
+-  src = fetchurl {
++  appVariantList = [
++    "cli"
++    "desktop"
++  ];
++  version = "0.39.0";
++  cli = fetchurl {
++    url = "https://storage.googleapis.com/caido-releases/v${version}/caido-cli-v${version}-linux-x86_64.tar.gz";
++    hash = "sha256-I8UF2rzIKfpcrxyvDa4AReWDIHOKTCj3ERaWhG1xGG0=";
++  };
++  desktop = fetchurl {
+     url = "https://storage.googleapis.com/caido-releases/v${version}/caido-desktop-v${version}-linux-x86_64.AppImage";
+-    hash = "sha256-MUQ1tVcIpLrC2RKsWDqv8MBGaHfh56OxIC/ARArQjiU=";
++    hash = "sha256-KYQck2+YYPLJN3L6qchacjyVyyXR3nmJDTX5GPB4WvI=";
++  };
++  appimageContents = appimageTools.extractType2 {
++    inherit pname version;
++    src = desktop;
++  };
++
++  wrappedDesktop = appimageTools.wrapType2 {
++    src = desktop;
++    inherit pname version;
++
++    extraPkgs = pkgs: [ pkgs.libthai ];
++
++    extraInstallCommands = ''
++      install -m 444 -D ${appimageContents}/caido.desktop -t $out/share/applications
++      install -m 444 -D ${appimageContents}/caido.png \
++        $out/share/icons/hicolor/512x512/apps/caido.png
++      source "${makeWrapper}/nix-support/setup-hook"
++      wrapProgram $out/bin/${pname} \
++        --set WEBKIT_DISABLE_COMPOSITING_MODE 1
++    '';
+   };
+-  appimageContents = appimageTools.extractType2 { inherit pname src version; };
+ 
+-in appimageTools.wrapType2 {
+-  inherit pname src version;
++  wrappedCli = stdenv.mkDerivation {
++    src = cli;
++    inherit pname version;
++
++    nativeBuildInputs = [ autoPatchelfHook ];
+ 
+-  extraPkgs = pkgs: [ pkgs.libthai ];
++    buildInputs = [ libgcc ];
+ 
+-  extraInstallCommands = ''
+-    install -m 444 -D ${appimageContents}/caido.desktop -t $out/share/applications
+-    install -m 444 -D ${appimageContents}/caido.png \
+-      $out/share/icons/hicolor/512x512/apps/caido.png
+-    source "${makeWrapper}/nix-support/setup-hook"
+-    wrapProgram $out/bin/${pname} \
+-      --set WEBKIT_DISABLE_COMPOSITING_MODE 1
+-  '';
++    sourceRoot = ".";
+ 
+-  meta = with lib; {
++    installPhase = ''
++      runHook preInstall
++      install -m755 -D caido-cli $out/bin/caido-cli
++    '';
++  };
++
++  meta = {
+     description = "Lightweight web security auditing toolkit";
+     homepage = "https://caido.io/";
+     changelog = "https://github.com/caido/caido/releases/tag/v${version}";
+-    license = licenses.unfree;
+-    maintainers = with maintainers; [ octodi ];
+-    mainProgram = "caido";
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [
++      octodi
++      d3vil0p3r
++    ];
+     platforms = [ "x86_64-linux" ];
+   };
+-}
++
++in
++lib.checkListOfEnum "${pname}: appVariants" appVariantList appVariants (
++  if appVariants == [ "desktop" ] then
++    wrappedDesktop
++  else if appVariants == [ "cli" ] then
++    wrappedCli
++  else
++    stdenv.mkDerivation {
++      inherit pname version meta;
++      dontUnpack = true;
++      installPhase = ''
++        mkdir -p $out/bin
++        ln -s ${wrappedDesktop}/bin/caido $out/bin/caido
++        ln -s ${wrappedCli}/bin/caido-cli $out/bin/caido-cli
++      '';
++    }
++)

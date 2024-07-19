@@ -1,17 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] python312Packages.mpi4py: 3.1.6 -> 3.1.6-unstable-2024-07-08; rewrite
-Date: Fri, 19 Jul 2024 16:08:16 +0000
-Message-ID: <327444.c2239524735@nixpkgs.nixlore.dev>
-In-Reply-To: <327444@nixpkgs.nixlore.dev>
-References: <327444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.apfs: 0.3.9 -> 0.3.10
+Date: Fri, 19 Jul 2024 17:11:57 +0000
+Message-ID: <327490.c2239702882@nixpkgs.nixlore.dev>
+In-Reply-To: <327490@nixpkgs.nixlore.dev>
+References: <327490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327444#issuecomment-2239524735
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327490#issuecomment-2239702882
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @sheepforce for the Nixpkgs-review report :) I didn't manage to produce it myself..
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I iterated once more the now broken packages and fixed some of them (including `pyscf`) by disabling failing tests that didn't seem critical to me. I also fixed the `nitime` build. Next `nixpkgs-review` report should be green, but I'm not sure I'll be able to run it myself.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4285

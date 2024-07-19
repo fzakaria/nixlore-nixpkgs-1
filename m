@@ -1,22 +1,32 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fcgiwrap: add option migration instruction errors
-Date: Fri, 19 Jul 2024 00:33:55 +0000
-Message-ID: <324923.c2237813197@nixpkgs.nixlore.dev>
-In-Reply-To: <324923@nixpkgs.nixlore.dev>
-References: <324923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] `devShellTools`: add environment functions
+Date: Fri, 19 Jul 2024 00:48:07 +0000
+Message-ID: <324789.rc1683637414@nixpkgs.nixlore.dev>
+In-Reply-To: <324789.patch.b5389e2ae9ce@nixpkgs.nixlore.dev>
+References: <324789@nixpkgs.nixlore.dev> <324789.patch.b5389e2ae9ce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324923#issuecomment-2237813197
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324789#discussion_r1683637414
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quoting Emily (2024-07-19 01:17:17)
-> Any movement on this? I think we ought to decide what to do about
-> stable (warnings, hard errors, full backport, just release an
-> advisory nobody will read, …) after we figure out what we’re
-> doing here.
+> diff --git a/pkgs/build-support/dev-shell-tools/tests/default.nix b/pkgs/build-support/dev-shell-tools/tests/default.nix
+> @@ -4,11 +4,33 @@
+> [...]
+> +    let
+> +      tests = {
+> +        inherit (nixosTests) docker-tools-nix-shell;
+> +      };
+> +    in
+> +    if stdenv.hostPlatform.system == "x86_64-linux" then tests else
+> +      mapAttrs (k: v: emptyFile) tests
+> +  );
 
-I'd like this PR and https://github.com/NixOS/nixpkgs/pull/326315 to be
-merged on master before I can work on the backport and the advisory.
+I think this check can be removed if we use `runTest` instead of `runTestOn`.
+
+```suggestion
+  # nix-build -A tests.devShellTools.nixos
+  nixos = nixosTests.docker-tools-nix-shell;
+```

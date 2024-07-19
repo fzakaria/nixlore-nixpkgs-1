@@ -1,49 +1,77 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "uncenter" <47499684+uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] markuplinkchecker: init at 0.18.0
-Date: Fri, 19 Jul 2024 21:20:25 +0000
-Message-ID: <328530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] markuplinkchecker: init at 0.18.0
+Date: Fri, 19 Jul 2024 21:20:26 +0000
+Message-ID: <328530.patch.1181116f4252@nixpkgs.nixlore.dev>
+In-Reply-To: <328530@nixpkgs.nixlore.dev>
+References: <328530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328530/commits/1181116f42527f81824ae05ba6c2b31fce62aff2
 X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds https://github.com/becheran/mlc. `mlc` is taken already, went with `markuplinkchecker` to match [the name used for the tool on the AUR](https://github.com/becheran/mlc#arch-linux). Supersedes #315928, adds support for darwin.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ma/markuplinkchecker/package.nix | 52 +++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/ma/markuplinkchecker/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328530
-base-commit: 18c8da898c60e1e4a3612cd22137f255b1d87cca
+diff --git a/pkgs/by-name/ma/markuplinkchecker/package.nix b/pkgs/by-name/ma/markuplinkchecker/package.nix
+new file mode 100644
+index 000000000000..1eb74aecb562
+--- /dev/null
++++ b/pkgs/by-name/ma/markuplinkchecker/package.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  openssl,
++  stdenv,
++  darwin,
++}:
++let
++  version = "0.18.0";
++in
++rustPlatform.buildRustPackage {
++  pname = "markuplinkchecker";
++  inherit version;
++
++  src = fetchFromGitHub {
++    owner = "becheran";
++    repo = "mlc";
++    rev = "v${version}";
++    hash = "sha256-hMS0ZX4Ta1xq5e8R7mvmOQCEW3UCk1nd2TGzWOyOGY8=";
++  };
++
++  cargoHash = "sha256-adJZcuUynxYpj2h6YKozb6W/2WjNsWq9IwxJaIVl0YI=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs =
++    [ openssl ]
++    ++ lib.optionals stdenv.isDarwin (
++      with darwin.apple_sdk.frameworks;
++      [
++        Security
++        SystemConfiguration
++      ]
++    );
++
++  env = {
++    OPENSSL_NO_VENDOR = true;
++  };
++
++  doCheck = false; # tests require an internet connection
++
++  meta = {
++    description = "Check for broken links in markup files";
++    homepage = "https://github.com/becheran/mlc";
++    changelog = "https://github.com/becheran/mlc/blob/v${version}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ uncenter ];
++    mainProgram = "mlc";
++  };
++}

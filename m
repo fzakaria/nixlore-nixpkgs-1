@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.tencentcloud-sdk-python: 3.0.1192 -> 3.0.1193
-Date: Fri, 19 Jul 2024 20:12:44 +0000
-Message-ID: <328514.c2240043111@nixpkgs.nixlore.dev>
-In-Reply-To: <328514@nixpkgs.nixlore.dev>
-References: <328514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: Patch for compatibility with 10.12 AVFoundation
+Date: Fri, 19 Jul 2024 20:12:58 +0000
+Message-ID: <328424.c2240043384@nixpkgs.nixlore.dev>
+In-Reply-To: <328424@nixpkgs.nixlore.dev>
+References: <328424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328514#issuecomment-2240043111
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328424#issuecomment-2240043384
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 328514` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python311Packages.tencentcloud-sdk-python
-- python311Packages.tencentcloud-sdk-python.dist
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
+@emilazy, I think we should respect upstream's decision to support a minimum of 10.13, TBH. That's already quite generous. This is just a temporary band-aid for us.

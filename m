@@ -1,42 +1,79 @@
 From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lib/deprecated: alias mapAttrsFlatten to mapAttrsToList
-Date: Fri, 19 Jul 2024 08:36:03 +0000
-Message-ID: <328381.patch.a13e0a12b7b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/modules: use mapAttrsToList instead of mapAttrsFlatten
+Date: Fri, 19 Jul 2024 08:36:04 +0000
+Message-ID: <328381.patch.7919709a2352@nixpkgs.nixlore.dev>
 In-Reply-To: <328381@nixpkgs.nixlore.dev>
 References: <328381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328381/commits/a13e0a12b7b4bf28ff15ac4cb79fd4b16e0bf217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328381/commits/7919709a2352effcb28542efe7b340a3369a57c4
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These functions have identical implementation except for argument names.
 ---
- lib/deprecated/misc.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ nixos/modules/programs/bash/bash.nix          | 2 +-
+ nixos/modules/programs/fish.nix               | 4 ++--
+ nixos/modules/programs/zsh/zsh.nix            | 2 +-
+ nixos/modules/services/networking/openvpn.nix | 2 +-
+ 4 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/lib/deprecated/misc.nix b/lib/deprecated/misc.nix
-index d556bccbec0b..0209dba43406 100644
---- a/lib/deprecated/misc.nix
-+++ b/lib/deprecated/misc.nix
-@@ -31,7 +31,7 @@ let
-     toList
-     ;
+diff --git a/nixos/modules/programs/bash/bash.nix b/nixos/modules/programs/bash/bash.nix
+index 4c06f0aad9f8..1ffa7fe56109 100644
+--- a/nixos/modules/programs/bash/bash.nix
++++ b/nixos/modules/programs/bash/bash.nix
+@@ -10,7 +10,7 @@ let
+   cfg = config.programs.bash;
  
--  inherit (lib.attrsets) removeAttrs;
-+  inherit (lib.attrsets) removeAttrs mapAttrsToList;
+   bashAliases = builtins.concatStringsSep "\n" (
+-    lib.mapAttrsFlatten (k: v: "alias -- ${k}=${lib.escapeShellArg v}")
++    lib.mapAttrsToList (k: v: "alias -- ${k}=${lib.escapeShellArg v}")
+       (lib.filterAttrs (k: v: v != null) cfg.shellAliases)
+   );
  
-   # returns default if env var is not set
-   maybeEnv = name: default:
-@@ -212,7 +212,8 @@ let
-     else closePropagationSlow;
+diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
+index 5a6fdb9b5ec5..ef31a404bcb8 100644
+--- a/nixos/modules/programs/fish.nix
++++ b/nixos/modules/programs/fish.nix
+@@ -7,12 +7,12 @@ let
+   cfg = config.programs.fish;
  
-   # calls a function (f attr value ) for each record item. returns a list
--  mapAttrsFlatten = f: r: map (attr: f attr r.${attr}) (attrNames r);
-+  # Renamed to lib.attrsets.mapAttrsToList.
-+  mapAttrsFlatten = mapAttrsToList;
+   fishAbbrs = lib.concatStringsSep "\n" (
+-    lib.mapAttrsFlatten (k: v: "abbr -ag ${k} ${lib.escapeShellArg v}")
++    lib.mapAttrsToList (k: v: "abbr -ag ${k} ${lib.escapeShellArg v}")
+       cfg.shellAbbrs
+   );
  
-   # attribute set containing one attribute
-   nvs = name: value: listToAttrs [ (nameValuePair name value) ];
+   fishAliases = lib.concatStringsSep "\n" (
+-    lib.mapAttrsFlatten (k: v: "alias ${k} ${lib.escapeShellArg v}")
++    lib.mapAttrsToList (k: v: "alias ${k} ${lib.escapeShellArg v}")
+       (lib.filterAttrs (k: v: v != null) cfg.shellAliases)
+   );
+ 
+diff --git a/nixos/modules/programs/zsh/zsh.nix b/nixos/modules/programs/zsh/zsh.nix
+index 35d2cf461056..820d8daf81f1 100644
+--- a/nixos/modules/programs/zsh/zsh.nix
++++ b/nixos/modules/programs/zsh/zsh.nix
+@@ -10,7 +10,7 @@ let
+   opt = options.programs.zsh;
+ 
+   zshAliases = builtins.concatStringsSep "\n" (
+-    lib.mapAttrsFlatten (k: v: "alias -- ${k}=${lib.escapeShellArg v}")
++    lib.mapAttrsToList (k: v: "alias -- ${k}=${lib.escapeShellArg v}")
+       (lib.filterAttrs (k: v: v != null) cfg.shellAliases)
+   );
+ 
+diff --git a/nixos/modules/services/networking/openvpn.nix b/nixos/modules/services/networking/openvpn.nix
+index 4a00cdc64975..fba6d5e48f92 100644
+--- a/nixos/modules/services/networking/openvpn.nix
++++ b/nixos/modules/services/networking/openvpn.nix
+@@ -223,7 +223,7 @@ in
+ 
+   config = mkIf (cfg.servers != { }) {
+ 
+-    systemd.services = (listToAttrs (mapAttrsFlatten (name: value: nameValuePair "openvpn-${name}" (makeOpenVPNJob value name)) cfg.servers))
++    systemd.services = (listToAttrs (mapAttrsToList (name: value: nameValuePair "openvpn-${name}" (makeOpenVPNJob value name)) cfg.servers))
+       // restartService;
+ 
+     environment.systemPackages = [ openvpn ];

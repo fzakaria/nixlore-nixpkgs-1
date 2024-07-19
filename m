@@ -1,13 +1,13 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] flaresolverr: init at 3.3.21 + nixos/flaresolverr: initial commit
-Date: Fri, 19 Jul 2024 18:04:08 +0000
-Message-ID: <324894.rc1684755605@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jul 2024 18:05:16 +0000
+Message-ID: <324894.rc1684758952@nixpkgs.nixlore.dev>
 In-Reply-To: <324894.rc1680668305@nixpkgs.nixlore.dev>
 References: <324894@nixpkgs.nixlore.dev> <324894.rc1680668305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324894#discussion_r1684755605
-X-GitHub-Login: paveloom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324894#discussion_r1684758952
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch = ''
 > +    export HOME=$(mktemp -d)
 
-Right, with the build from the source this idea is indeed better. Before your changes, the `${chromedriver}/bin/chromedriver` file was a shell wrapper around a built binary, which required to hack around the dependencies. Seemed like overriding the build process was easier in this respect.
+Yeah, I got that after looking at the binary expression.

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] augustus: darwin support, add maintainer, RFC format
-Date: Fri, 19 Jul 2024 07:32:41 +0000
-Message-ID: <328285.c2238553684@nixpkgs.nixlore.dev>
-In-Reply-To: <328285@nixpkgs.nixlore.dev>
-References: <328285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.peewee: 3.17.5 -> 3.17.6
+Date: Fri, 19 Jul 2024 07:40:23 +0000
+Message-ID: <328333.merged.1721374823@nixpkgs.nixlore.dev>
+In-Reply-To: <328333@nixpkgs.nixlore.dev>
+References: <328333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328285#issuecomment-2238553684
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328333
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4283
+Merged into master as 0b4d16c9fa1bdb5977ad3ff28ef2f8812835a7a5.

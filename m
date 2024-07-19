@@ -1,68 +1,64 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.pycxx: 7.1.4 -> 7.1.8
-Date: Fri, 19 Jul 2024 13:49:32 +0000
-Message-ID: <328439.patch.ff726ee2f5a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.pysvn: 1.9.20 -> 1.9.22
+Date: Fri, 19 Jul 2024 13:49:33 +0000
+Message-ID: <328439.patch.16e804116021@nixpkgs.nixlore.dev>
 In-Reply-To: <328439@nixpkgs.nixlore.dev>
 References: <328439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328439/commits/ff726ee2f5a1f2807f42af023fdbb5114a3ff3dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328439/commits/16e804116021c8b114f1ee93db3129d4328a531d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pycxx/default.nix            | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/pysvn/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycxx/default.nix b/pkgs/development/python-modules/pycxx/default.nix
-index a99dd7445f2c..a85a556c0bc7 100644
---- a/pkgs/development/python-modules/pycxx/default.nix
-+++ b/pkgs/development/python-modules/pycxx/default.nix
-@@ -2,17 +2,18 @@
+diff --git a/pkgs/development/python-modules/pysvn/default.nix b/pkgs/development/python-modules/pysvn/default.nix
+index e34c07ba0e94..53b57ee57d9f 100644
+--- a/pkgs/development/python-modules/pysvn/default.nix
++++ b/pkgs/development/python-modules/pysvn/default.nix
+@@ -2,6 +2,7 @@
+   stdenv,
    lib,
    buildPythonPackage,
++  pythonAtLeast,
    fetchurl,
-+  setuptools,
+   isPy3k,
    python,
- }:
+@@ -11,8 +12,8 @@
+   e2fsprogs,
+   expat,
+   gcc,
+-  glibcLocales,
+   neon,
++  glibcLocales,
+   openssl,
+   pycxx,
+   subversion,
+@@ -20,12 +21,12 @@
  
  buildPythonPackage rec {
-   pname = "pycxx";
--  version = "7.1.4";
--  format = "setuptools";
-+  version = "7.1.8";
-+  pyproject = true;
+   pname = "pysvn";
+-  version = "1.9.20";
++  version = "1.9.22";
+   format = "other";
  
    src = fetchurl {
-     url = "mirror://sourceforge/cxx/CXX/PyCXX%20V${version}/pycxx-${version}.tar.gz";
--    sha256 = "MUMU+/qsm92WENYFxfjQsSuR8/nE/asYG8HgIbaAaz0=";
-+    hash = "sha256-S5Hh4RQcI/vVA532NcS7bnVjIWhUj1a4POF3GTwMmMY=";
+     url = "mirror://sourceforge/project/pysvn/pysvn/V${version}/pysvn-${version}.tar.gz";
+-    hash = "sha256-LbAz+KjEY3nkSJAzJNwlnSRYoWr4i1ITRUPV3ZBH7cc=";
++    hash = "sha256-KfLg9tuuKpXxJoniD002kDXGCTwOZ9jurCoPrWMRo7g=";
    };
  
-   outputs = [
-@@ -20,6 +21,8 @@ buildPythonPackage rec {
-     "dev"
-   ];
+   patches = [ ./replace-python-first.patch ];
+@@ -61,7 +62,7 @@ buildPythonPackage rec {
  
-+  build-system = [ setuptools ];
-+
-   postInstall = ''
-     mkdir -p $dev/include
-     mv $out/include/${python.libPrefix}*/CXX/ $dev/include/CXX/
-@@ -27,10 +30,10 @@ buildPythonPackage rec {
-     sed -i "s|Src|$dev/src|" $dev/src/cxxextensions.c $dev/src/cxxsupport.cxx
-   '';
+     # It is not only shebangs, some tests also write scripts dynamically
+     # so it is easier to simply search and replace
+-    sed -i "s|/bin/bash|${bash}/bin/bash|" ../Tests/test-*.sh
++    sed -i "s|/bin/bash|${lib.getExe bash}|" ../Tests/test-*.sh
+     make -C ../Tests
  
--  meta = with lib; {
--    description = "set of classes to help create extensions of Python in the C++ language";
-+  meta = {
-+    description = "Set of classes to help create extensions of Python in the C++ language";
-     homepage = "https://sourceforge.net/projects/cxx/";
--    maintainers = with maintainers; [ freezeboy ];
--    platforms = platforms.all;
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ freezeboy ];
-   };
- }
+     runHook postCheck

@@ -1,19 +1,22 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Prevent evaluation warnings
-Date: Fri, 19 Jul 2024 16:48:00 +0000
-Message-ID: <328269.r2188680960@nixpkgs.nixlore.dev>
-In-Reply-To: <328269@nixpkgs.nixlore.dev>
-References: <328269@nixpkgs.nixlore.dev>
+Subject: Re: `octave.withPackages(ps: [ps.netcdf])` fails to build
+Date: Fri, 19 Jul 2024 16:51:09 +0000
+Message-ID: <328389.c2239629005@nixpkgs.nixlore.dev>
+In-Reply-To: <328389@nixpkgs.nixlore.dev>
+References: <328389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328269#pullrequestreview-2188680960
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328389#issuecomment-2239629005
+X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+We don't need to add another phase for this issue. The package is failing to compile in the buildPhase step, so this error is being caught when we want it to be. Like @7c6f434c said in #328318 (https://github.com/NixOS/nixpkgs/pull/328318#issuecomment-2238747406), we should teach `buildOctavePackage` to have `LD_LIBRARY_PATH` setup by default when building things.
 
-Looking good. Doesn't fix the warnings though, only suppresses them through chached result which i think is lgtm.
-
-Reviewed-by: hsjobeki <hsjobeki@users.noreply.github.com>
+I tried the following in `netcdf/default.nix` and this may do what we need (if we change it appropriately for the buidlOctavePackage script).
+```nix
+  LD_LIBRARY_PATH = lib.makeLibraryPath [
+    netcdf
+  ];
+```

@@ -1,40 +1,19 @@
-From: "Guanran Wang" <guanran928@outlook.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/cloudflare-dyndns: introduce package option
-Date: Fri, 19 Jul 2024 06:46:44 +0000
-Message-ID: <328365.patch.782e8513d3c9@nixpkgs.nixlore.dev>
-In-Reply-To: <328365@nixpkgs.nixlore.dev>
-References: <328365@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python312Packages.distorm3
+Date: Fri, 19 Jul 2024 06:49:49 +0000
+Message-ID: <328346.c2238482066@nixpkgs.nixlore.dev>
+In-Reply-To: <328346@nixpkgs.nixlore.dev>
+References: <328346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328365/commits/782e8513d3c9dffcfecd09165255a5487e2ddc5f
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328346#issuecomment-2238482066
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/cloudflare-dyndns.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Don't see any mention of distorm3 in https://github.com/NixOS/nixpkgs/pull/325968. Anyway the reason is here: 
 
-diff --git a/nixos/modules/services/networking/cloudflare-dyndns.nix b/nixos/modules/services/networking/cloudflare-dyndns.nix
-index a15de2ddd861..9495c8dcaf81 100644
---- a/nixos/modules/services/networking/cloudflare-dyndns.nix
-+++ b/nixos/modules/services/networking/cloudflare-dyndns.nix
-@@ -10,6 +10,8 @@ in
-     services.cloudflare-dyndns = {
-       enable = mkEnableOption "Cloudflare Dynamic DNS Client";
- 
-+      package = mkPackageOption pkgs "cloudflare-dyndns" { };
-+
-       apiTokenFile = mkOption {
-         type = types.nullOr types.str;
-         default = null;
-@@ -95,7 +97,7 @@ in
-               ++ optional cfg.deleteMissing "--delete-missing"
-               ++ optional cfg.proxied "--proxied";
-           in
--          "${pkgs.cloudflare-dyndns}/bin/cloudflare-dyndns ${toString args}";
-+          "${getExe cfg.package} ${toString args}";
-       };
-     } // optionalAttrs (cfg.frequency != null) {
-       startAt = cfg.frequency;
+https://github.com/NixOS/nixpkgs/blob/7007e50ce479626f45d65f0de2f22be18c40ea90/pkgs/development/python-modules/distorm3/default.nix#L17
+
+Upstream seems dead for 3 years though

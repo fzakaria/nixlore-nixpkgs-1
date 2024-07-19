@@ -1,35 +1,28 @@
-From: "K900" <me@0upti.me>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kdePackages.kwidgetsaddons: 6.4.0 -> 6.4.1
-Date: Fri, 19 Jul 2024 21:19:16 +0000
-Message-ID: <328529.patch.04ce8b383a9d@nixpkgs.nixlore.dev>
-In-Reply-To: <328529@nixpkgs.nixlore.dev>
-References: <328529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] encore: init at version 1.39.0
+Date: Fri, 19 Jul 2024 21:19:43 +0000
+Message-ID: <328519.rc1684987404@nixpkgs.nixlore.dev>
+In-Reply-To: <328519.r2189282411@nixpkgs.nixlore.dev>
+References: <328519@nixpkgs.nixlore.dev> <328519.r2189282411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328529/commits/04ce8b383a9dbc928f46d8801e5382c10d5a4f18
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328519#discussion_r1684987404
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/kde/generated/sources/frameworks.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/en/encore/go.nix b/pkgs/by-name/en/encore/go.nix
+> @@ -0,0 +1,87 @@
+> +{ fetchFromGitHub
+> +, stdenv
+> +, lib
+> +, go
+> +, ...
+> +}:
+> +stdenv.mkDerivation rec {
 
-diff --git a/pkgs/kde/generated/sources/frameworks.json b/pkgs/kde/generated/sources/frameworks.json
-index d1e3be448fd0..c88e355d1a01 100644
---- a/pkgs/kde/generated/sources/frameworks.json
-+++ b/pkgs/kde/generated/sources/frameworks.json
-@@ -295,9 +295,9 @@
-     "hash": "sha256-sohaCI5fcHVFEcwd2wpDTBpteTnZx3/8NulUg0kfnkA="
-   },
-   "kwidgetsaddons": {
--    "version": "6.4.0",
--    "url": "mirror://kde/stable/frameworks/6.4/kwidgetsaddons-6.4.0.tar.xz",
--    "hash": "sha256-/afi6BOi3POjkWUplEmQecCyIsAfYneJeSh8YCo/Db8="
-+    "version": "6.4.1",
-+    "url": "mirror://kde/stable/frameworks/6.4/kwidgetsaddons-6.4.1.tar.xz",
-+    "hash": "sha256-010hmP8aRYHn1zOdW0IS5ezwXEheI0C+ILqEJg8o8js="
-   },
-   "kwindowsystem": {
-     "version": "6.4.0",
+Use of `finalAttrs` is preferred over `rec` where possible. Remember to close the newly opened parenthesis at the end of the file:
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```

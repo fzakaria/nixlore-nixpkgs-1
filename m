@@ -1,37 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "l2dy" <l2dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pyinstaller: 6.8.0 -> 6.9.0
-Date: Fri, 19 Jul 2024 00:59:13 +0000
-Message-ID: <328309.patch.1ede69682a83@nixpkgs.nixlore.dev>
-In-Reply-To: <328309@nixpkgs.nixlore.dev>
-References: <328309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpf-linker: 0.9.5 -> 0.9.12
+Date: Fri, 19 Jul 2024 01:02:11 +0000
+Message-ID: <328224.c2237829494@nixpkgs.nixlore.dev>
+In-Reply-To: <328224@nixpkgs.nixlore.dev>
+References: <328224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328309/commits/1ede69682a830e8489ab54f2ef3fb0927c49f6e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328224#issuecomment-2237829494
+X-GitHub-Login: l2dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyinstaller/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Really hate to see more vendored Cargo.lock.... #327063
 
-diff --git a/pkgs/development/python-modules/pyinstaller/default.nix b/pkgs/development/python-modules/pyinstaller/default.nix
-index 2c8fc65ebd28..c8b4d4697202 100644
---- a/pkgs/development/python-modules/pyinstaller/default.nix
-+++ b/pkgs/development/python-modules/pyinstaller/default.nix
-@@ -16,12 +16,12 @@
- 
- buildPythonPackage rec {
-   pname = "pyinstaller";
--  version = "6.8.0";
-+  version = "6.9.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-P0tlIPRCP+GbzC/WOrcjiFGuK9y8mPJbxdL5fMYgEuk=";
-+    hash = "sha256-9KdcVS+swuKjcPHkIrlxteXNtAWP84zqAjWqIfwLN48=";
-   };
- 
- 
+I don't like it either. Do you have an alternative solution for this error?
+
+```
+ERROR: The Cargo.lock contains git dependencies
+
+This is currently not supported in the fixed-output derivation fetcher.
+Use cargoLock.lockFile / importCargoLock instead.
+```

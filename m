@@ -1,41 +1,72 @@
 From: "oleina" <oleina@google.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] kakoune: create a directory for bins that kakoune needs
-Date: Fri, 19 Jul 2024 22:40:39 +0000
-Message-ID: <328538.patch.e4da18a6923e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] kakounePlugins.hop-kak: init at 0.2.0
+Date: Fri, 19 Jul 2024 22:40:40 +0000
+Message-ID: <328538.patch.1d4821cd659b@nixpkgs.nixlore.dev>
 In-Reply-To: <328538@nixpkgs.nixlore.dev>
 References: <328538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328538/commits/e4da18a6923e3a332448d96fc03a78feff3b4492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328538/commits/1d4821cd659b72a58e094d3040835f0dff6ce273
 X-GitHub-Login: antholeole
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/kakoune/wrapper.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ .../editors/kakoune/plugins/overrides.nix     | 36 +++++++++++++++++++
+ 1 file changed, 36 insertions(+)
 
-diff --git a/pkgs/applications/editors/kakoune/wrapper.nix b/pkgs/applications/editors/kakoune/wrapper.nix
-index 451507885ce0..c3507576f28d 100644
---- a/pkgs/applications/editors/kakoune/wrapper.nix
-+++ b/pkgs/applications/editors/kakoune/wrapper.nix
-@@ -14,10 +14,17 @@ in
-     paths = [ kakoune ] ++ requestedPlugins;
+diff --git a/pkgs/applications/editors/kakoune/plugins/overrides.nix b/pkgs/applications/editors/kakoune/plugins/overrides.nix
+index ebdcac8e4dae..e444ea0bf30d 100644
+--- a/pkgs/applications/editors/kakoune/plugins/overrides.nix
++++ b/pkgs/applications/editors/kakoune/plugins/overrides.nix
+@@ -2,6 +2,7 @@
+ , buildKakounePluginFrom2Nix
+ , kakoune-lsp, parinfer-rust, rep
+ , fzf, git, guile, kakoune-unwrapped, lua5_3, plan9port
++, rustPlatform
+ }:
  
-     postBuild = ''
-+      # create a directory for bins that kakoune needs
-+      # access to, without polluting the users path by adding
-+      # that binary nested with this symlinkJoin.
-+      mkdir -p $out/share/kak/bin
+ self: super: {
+@@ -131,6 +132,41 @@ declare-option -hidden str ansi_filter %{'"$out"'/bin/kak-ansi-filter}
+     '';
+   });
+ 
++  hop-kak = rustPlatform.buildRustPackage rec {
++    pname = "hop-kak";
++    version = "0.2.0";
 +
-       # location of kak binary is used to find ../share/kak/autoload,
-       # unless explicitly overriden with KAKOUNE_RUNTIME
-       rm "$out/bin/kak"
--      makeWrapper "${kakoune}/bin/kak" "$out/bin/kak" --set KAKOUNE_RUNTIME "$out/share/kak"
-+      makeWrapper "${kakoune}/bin/kak" "$out/bin/kak" \
-+        --set KAKOUNE_RUNTIME "$out/share/kak" \
-+        --set PATH "$PATH:$out/share/kak/bin"
- 
-       # currently kakoune ignores doc files if they are symlinks, so workaround by
-       # copying doc files over, so they become regular files...
++    src = fetchgit {
++      url = "https://git.sr.ht/~hadronized/hop.kak";
++      rev = "7314ec64809a69e0044ba7ec57a18b43e3b5f005";
++      sha256 = "stmGZQU0tp+5xxrexKMzwSwHj5F/F4HzDO9BorNWC3w=";
++
++      # this package uses git to put the commit hash in the
++      # help dialog, so leave the .git folder so the command
++      # succeeds.
++      leaveDotGit = true;
++    };
++
++    nativeBuildInputs = [
++      git
++    ];
++
++    cargoHash = "sha256-EjSj/+BysGwJBxK6Ccg2+pXHdB2Lg3dxIURRsSVTHVY=";
++
++    postInstall = ''
++      mkdir -p $out/share/kak/bin
++      mv $out/bin/hop-kak $out/share/kak/bin/
++    '';
++
++    meta = with lib; {
++      description = "hinting brought to Kakoune selections";
++      homepage = "https://git.sr.ht/~hadronized/hop.kak/";
++      license = licenses.bsd3;
++      maintainers = with maintainers; [ oleina ];
++      platforms = platforms.all;
++    };
++  };
++
+   quickscope-kak = buildKakounePluginFrom2Nix rec {
+     pname = "quickscope-kak";
+     version = "1.0.0";

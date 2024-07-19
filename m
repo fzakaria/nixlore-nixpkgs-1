@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python312Packages.pytedee-async: 0.2.17 -> 0.2.20
-Date: Fri, 19 Jul 2024 17:58:06 +0000
-Message-ID: <326936.reopened.1721411886@nixpkgs.nixlore.dev>
-In-Reply-To: <326936@nixpkgs.nixlore.dev>
-References: <326936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio: 30.1.2 -> 30.2.0
+Date: Fri, 19 Jul 2024 18:06:30 +0000
+Message-ID: <326722.c2239830992@nixpkgs.nixlore.dev>
+In-Reply-To: <326722@nixpkgs.nixlore.dev>
+References: <326722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326936
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326722#issuecomment-2239830992
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> Spent some time trying to make linking libajantv2 work but I didn't succeed, I probably just don't understand how the include dirs work. For now I'll just upgrade OBS as suggested
+
+Yeah, I also tried and gave up. :disappointed_relieved:

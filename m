@@ -1,25 +1,25 @@
 From: "lelgenio" <lelgenio@lelgenio.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] element-call: use yarnInstallHook
-Date: Fri, 19 Jul 2024 23:26:24 +0000
-Message-ID: <328544.patch.4fc37e1925bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] postlight-parser: use yarnInstallHook
+Date: Fri, 19 Jul 2024 23:26:25 +0000
+Message-ID: <328544.patch.feb1b538c452@nixpkgs.nixlore.dev>
 In-Reply-To: <328544@nixpkgs.nixlore.dev>
 References: <328544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328544/commits/4fc37e1925bfeca7f3e4dde90c27830ce4eb0eca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328544/commits/feb1b538c4527d36b0e87e1e53fb2333ae0445d1
 X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/el/element-call/package.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/by-name/po/postlight-parser/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/el/element-call/package.nix b/pkgs/by-name/el/element-call/package.nix
-index 452662c65783..784df2186338 100644
---- a/pkgs/by-name/el/element-call/package.nix
-+++ b/pkgs/by-name/el/element-call/package.nix
+diff --git a/pkgs/by-name/po/postlight-parser/package.nix b/pkgs/by-name/po/postlight-parser/package.nix
+index fd0617ede1f2..bf72c9a19c3e 100644
+--- a/pkgs/by-name/po/postlight-parser/package.nix
++++ b/pkgs/by-name/po/postlight-parser/package.nix
 @@ -4,8 +4,8 @@
  , fetchYarnDeps
  , yarnConfigHook
@@ -29,8 +29,8 @@ index 452662c65783..784df2186338 100644
 -, npmHooks
  }:
  
- let
-@@ -37,12 +37,9 @@ stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation (finalAttrs: {
+@@ -27,8 +27,8 @@ stdenv.mkDerivation (finalAttrs: {
    nativeBuildInputs = [
      yarnConfigHook
      yarnBuildHook
@@ -38,9 +38,14 @@ index 452662c65783..784df2186338 100644
      nodejs
 -    npmHooks.npmInstallHook
    ];
--  # From some reason causes the build to fail due to dependencies not available
--  # offline
+   # Upstream doesn't include a script in package.json that only builds without
+   # testing, and tests fail because they need to access online websites. Hence
+@@ -39,8 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
+   postBuild = ''
+     yarn --offline run rollup -c
+   '';
+-  # Tries to download stuff from the internet in this phase.
 -  dontNpmPrune = true;
  
-   meta = with lib; {
-     homepage = "https://github.com/element-hq/element-call";
+   meta = {
+     changelog = "https://github.com/postlight/parser/blob/${finalAttrs.src.rev}/CHANGELOG.md";

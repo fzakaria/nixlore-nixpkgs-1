@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langgraph: init at 0.1.9 python3Packages.langgraph-sdk: init at 0.1.26 langgraph-cli: init at 0.1.49
-Date: Fri, 19 Jul 2024 23:14:56 +0000
-Message-ID: <328540.c2240591291@nixpkgs.nixlore.dev>
-In-Reply-To: <328540@nixpkgs.nixlore.dev>
-References: <328540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] just: 1.31.0 -> 1.32.0
+Date: Fri, 19 Jul 2024 23:15:32 +0000
+Message-ID: <328349.c2240593014@nixpkgs.nixlore.dev>
+In-Reply-To: <328349@nixpkgs.nixlore.dev>
+References: <328349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328540#issuecomment-2240591291
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328349#issuecomment-2240593014
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI @drupol in case you start using LangGraph
+@mfrw I’d encourage you to become a maintainer of this package. You’ve updated it a number of times recently and it could use another maintainer as I’ve stepped down.

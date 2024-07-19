@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasm-tools: 1.213.0 -> 1.214.0
-Date: Fri, 19 Jul 2024 14:51:13 +0000
-Message-ID: <327879.c2239396329@nixpkgs.nixlore.dev>
-In-Reply-To: <327879@nixpkgs.nixlore.dev>
-References: <327879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages.texpresso: trivialBuild -> melpaBuild
+Date: Fri, 19 Jul 2024 14:52:52 +0000
+Message-ID: <327973.merged.1721400772@nixpkgs.nixlore.dev>
+In-Reply-To: <327973@nixpkgs.nixlore.dev>
+References: <327973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327879#issuecomment-2239396329
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327973
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #328457
+Merged into master as a668ef0e6010ef9582c6c1b05140662bba116eeb.

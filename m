@@ -1,29 +1,19 @@
 From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] crates-io-cli: init at 4.0.2
-Date: Fri, 19 Jul 2024 21:40:16 +0000
-Message-ID: <327613.rc1685018042@nixpkgs.nixlore.dev>
-In-Reply-To: <327613.patch.c58f4c176772@nixpkgs.nixlore.dev>
-References: <327613@nixpkgs.nixlore.dev> <327613.patch.c58f4c176772@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jul 2024 22:00:49 +0000
+Message-ID: <327613.r2189372180@nixpkgs.nixlore.dev>
+In-Reply-To: <327613@nixpkgs.nixlore.dev>
+References: <327613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327613#discussion_r1685018042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327613#pullrequestreview-2189372180
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/crates-io-cli/package.nix b/pkgs/by-name/cr/crates-io-cli/package.nix
-> @@ -0,0 +1,35 @@
-> +{
-> +  lib,
-> +  rustPlatform,
-> +  fetchFromGitHub,
-> +  pkg-config,
-> +  openssl,
+Changes requested.
 
-```suggestion
-  openssl,
-  curl,
-  stdenv,
-  darwin,
-```
+Thanks for this, @Aleksanaa 🙂 
+
+Please find below a few suggestions that were needed in order to be able to build the package on `aarch64-darwin`.

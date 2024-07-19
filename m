@@ -1,21 +1,15 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.geopandas: 0.14.4 -> 1.0.1
-Date: Fri, 19 Jul 2024 18:48:05 +0000
-Message-ID: <327871.r2188970046@nixpkgs.nixlore.dev>
-In-Reply-To: <327871@nixpkgs.nixlore.dev>
-References: <327871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] termsnap: init at 0.3.0
+Date: Fri, 19 Jul 2024 19:08:25 +0000
+Message-ID: <327997.c2239953193@nixpkgs.nixlore.dev>
+In-Reply-To: <327997@nixpkgs.nixlore.dev>
+References: <327997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327871#pullrequestreview-2188970046
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327997#issuecomment-2239953193
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I've checked that folium and osmnx build fine with this MR and the fixes about folium.
-
-for momepy I don't know why it's failing, but I strongly suspect something due to changes in geos. As momepy is not even in stable branch, I guess we can move forward.
-
-Reviewed-by: autra <autra@users.noreply.github.com>
+Result of `nixpkgs-review pr 327997` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)

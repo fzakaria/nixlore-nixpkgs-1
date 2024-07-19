@@ -1,46 +1,15 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "evanrichter" <evanrichter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] just: 1.31.0 -> 1.32.0
-Date: Fri, 19 Jul 2024 05:07:55 +0000
-Message-ID: <328349.patch.520a05e8630e@nixpkgs.nixlore.dev>
-In-Reply-To: <328349@nixpkgs.nixlore.dev>
-References: <328349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitu: 0.22.1 -> 0.23.0
+Date: Fri, 19 Jul 2024 05:08:05 +0000
+Message-ID: <328325.c2238168664@nixpkgs.nixlore.dev>
+In-Reply-To: <328325@nixpkgs.nixlore.dev>
+References: <328325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328349/commits/520a05e8630e1195fa1b170db2f7866d5a56b340
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328325#issuecomment-2238168664
+X-GitHub-Login: evanrichter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/casey/just/compare/refs/tags/1.31.0...1.32.0
-Changelog: https://github.com/casey/just/blob/1.32.0/CHANGELOG.md
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
----
- pkgs/by-name/ju/just/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ju/just/package.nix b/pkgs/by-name/ju/just/package.nix
-index 809d03ba7d60..cdf4146a0315 100644
---- a/pkgs/by-name/ju/just/package.nix
-+++ b/pkgs/by-name/ju/just/package.nix
-@@ -12,17 +12,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "just";
--  version = "1.31.0";
-+  version = "1.32.0";
-   outputs = [ "out" "man" "doc" ];
- 
-   src = fetchFromGitHub {
-     owner = "casey";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-ljn51K3/reWxUy26XAUXNNRqiFgKMXTA5jX/kuKukqI=";
-+    hash = "sha256-4W0Ft4wM2iLeepqg9XnHV/uejJEE9gIBOwm7axnC8bo=";
-   };
- 
--  cargoHash = "sha256-cIoAYJw+wVwmBXy6ltcc3ImRCiRRv84C1iA/Bdf3tzE=";
-+  cargoHash = "sha256-kjvc87HKMoKWImeAMiESb7xHuA+znX5z6MsWu6ThrhE=";
- 
-   nativeBuildInputs = [ installShellFiles mdbook ];
-   buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
+@NixOS/nixpkgs-merge-bot merge

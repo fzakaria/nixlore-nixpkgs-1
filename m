@@ -1,32 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "someplaceguy" <someplaceguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.asyncua: 1.1.0 -> 1.1.5
-Date: Fri, 19 Jul 2024 18:02:21 +0000
-Message-ID: <328157.r2188843667@nixpkgs.nixlore.dev>
-In-Reply-To: <328157@nixpkgs.nixlore.dev>
-References: <328157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polyml: fix LINK path in `polyc` script
+Date: Fri, 19 Jul 2024 18:05:46 +0000
+Message-ID: <328280.c2239829081@nixpkgs.nixlore.dev>
+In-Reply-To: <328280@nixpkgs.nixlore.dev>
+References: <328280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328157#pullrequestreview-2188843667
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328280#issuecomment-2239829081
+X-GitHub-Login: someplaceguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Fixed with feedback from @tie .
 
-Result of `nixpkgs-review pr 328157` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  10 packages built:
-
-- opcua-client-gui
-- opcua-client-gui.dist
-- python311Packages.asyncua
-- python311Packages.asyncua.dist
-- python311Packages.opcua-widgets
-- python311Packages.opcua-widgets.dist
-- python312Packages.asyncua
-- python312Packages.asyncua.dist
-- python312Packages.opcua-widgets
-- python312Packages.opcua-widgets.dist
-
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+I've hardcoded `gcc` as the linker, because I don't know how to refer to the default runtime host compiler. That is, if I use `pkgsHostTarget.stdenv.cc.cc` instead of `pkgsHostTarget.gcc`, I get a compiler that runs on the build host rather than the runtime host, which is the opposite of what is needed...

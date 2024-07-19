@@ -1,53 +1,103 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xev{d,e}: Fix darwin build
-Date: Fri, 19 Jul 2024 12:19:55 +0000
-Message-ID: <328422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xevd: Fix Darwin build
+Date: Fri, 19 Jul 2024 12:19:56 +0000
+Message-ID: <328422.patch.2b430b6f10da@nixpkgs.nixlore.dev>
+In-Reply-To: <328422@nixpkgs.nixlore.dev>
+References: <328422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328422/commits/2b430b6f10da043bf4297a302c90a61a2bf8630a
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I'm bundling the changes for xevd and xeve because they are so similar. If preferable I can split them into two separate PRs.
-
-This is a prerequisite to fixing ffmpeg_7-full on Darwin.
-I'm still in the process of upstreaming this work so it's quite a number of patches to vendor, some of which might technically be possible to fetchpatch after upstreaming.
-The patches are likely to change before being accepted upstream. So it mostly depends on how quickly we want ffmpeg_7-full working on Darwin (and potentially aarch64-linux, couldn't test).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/xe/xevd/package.nix | 61 +++++++++++++++++++++++++++-----
+ 1 file changed, 53 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328422
-base-commit: 532781c9857c90b18c03375a6e2f87ac663d6561
+diff --git a/pkgs/by-name/xe/xevd/package.nix b/pkgs/by-name/xe/xevd/package.nix
+index 64e5a70d0e7e..d5ba1995bb14 100644
+--- a/pkgs/by-name/xe/xevd/package.nix
++++ b/pkgs/by-name/xe/xevd/package.nix
+@@ -19,12 +19,35 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-Dc2V77t+DrZo9252FAL0eczrmikrseU02ob2RLBdVvU=";
+   };
+ 
+-  patches = lib.optionals (!lib.versionOlder "0.5.0" finalAttrs.version) [
+-    (fetchpatch2 {
+-      url = "https://github.com/mpeg5/xevd/commit/7eda92a6ebb622189450f7b63cfd4dcd32fd6dff.patch?full_index=1";
+-      hash = "sha256-Ru7jGk1b+Id5x1zaiGb7YKZGTNaTcArZGYyHbJURfgs=";
+-    })
+-  ];
++  patches = lib.optionals (!lib.versionOlder "0.5.0" finalAttrs.version) (
++    builtins.map fetchpatch2 [
++      # Upstream accepted patches, should be dropped on next version bump.
++      {
++        url = "https://github.com/mpeg5/xevd/commit/7eda92a6ebb622189450f7b63cfd4dcd32fd6dff.patch?full_index=1";
++        hash = "sha256-Ru7jGk1b+Id5x1zaiGb7YKZGTNaTcArZGYyHbJURfgs=";
++      }
++      {
++        url = "https://github.com/mpeg5/xevd/commit/499bc0153a99f8c8fd00143dd81fc0d858a5b509.patch?full_index=1";
++        hash = "sha256-3ExBNTeBhj/IBweYkgWZ2ZgUypFua4oSC24XXFmjxXA=";
++      }
++      {
++        url = "https://github.com/mpeg5/xevd/commit/b099623a09c09cddfe7f732fb795b2af8a020620.patch?full_index=1";
++        hash = "sha256-Ee/PQmsGpUCU7KUMbdGEXEEKOc8BHYcGF4mq+mmWb/w=";
++      }
++      {
++        url = "https://github.com/mpeg5/xevd/commit/2e6b24bf1f946c30d789b114dfd56e91b99039fe.patch?full_index=1";
++        hash = "sha256-thT0kVSKwWruyhIjDFBulyUNeyG9zQ8rQtpZVmRvYxI=";
++      }
++      {
++        url = "https://github.com/mpeg5/xevd/commit/c1f23a41b8def84ab006a8ce4e9221b2fff84a1a.patch?full_index=1";
++        hash = "sha256-MOJ9mU5txk6ISzJsQdK+TTb2dlWD8ofGZI0nfq9rsPo=";
++      }
++      {
++        url = "https://github.com/mpeg5/xevd/commit/adf1c45d6edb0d235997a40261689d7454b711c5.patch?full_index=1";
++        hash = "sha256-tGIPaswx9S1Oy8QF928RzV/AHr710kYxXfMRYg6SLR4=";
++      }
++    ]
++  );
+ 
+   postPatch = ''
+     echo v$version > version.txt
+@@ -32,6 +55,29 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [ cmake ];
+ 
++  cmakeFlags =
++    let
++      inherit (lib) cmakeBool cmakeFeature optional;
++      inherit (stdenv.hostPlatform) isAarch64 isDarwin;
++    in
++    optional isAarch64 (cmakeBool "ARM" true)
++    ++ optional isDarwin (cmakeFeature "CMAKE_SYSTEM_NAME" "Darwin");
++
++  env.NIX_CFLAGS_COMPILE = builtins.toString (
++    builtins.map (w: "-Wno-" + w) (
++      [
++        # Evaluate on version bump whether still necessary.
++        "sometimes-uninitialized"
++        "unknown-warning-option"
++      ]
++      ++ (
++        # Fixed upstream in 325fd9f94f3fdf0231fa931a31ebb72e63dc3498 but might
++        # change behavior, therefore opted to leave it out for now.
++        lib.optional (!lib.versionOlder "0.5.0" finalAttrs.version) "for-loop-analysis"
++      )
++    )
++  );
++
+   postInstall = ''
+     ln $dev/include/xevd/* $dev/include/
+   '';
+@@ -53,7 +99,6 @@ stdenv.mkDerivation (finalAttrs: {
+     pkgConfigModules = [ "xevd" ];
+     maintainers = with lib.maintainers; [ jopejoe1 ];
+     platforms = lib.platforms.all;
+-    # Currently only supports gcc and msvc as compiler, the limitation for clang gets removed in the next release, but that does not fix building on darwin.
+-    broken = !stdenv.hostPlatform.isx86 || !stdenv.cc.isGNU;
++    broken = stdenv.isLinux && stdenv.isAarch64;
+   };
+ })

@@ -1,37 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] octave: 8.4.0 -> 9.2.0
-Date: Fri, 19 Jul 2024 01:46:02 +0000
-Message-ID: <328318.patch.47b85e1d7ae4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] octavePackages.ncarray: 1.0.5 -> 1.0.6
+Date: Fri, 19 Jul 2024 01:46:03 +0000
+Message-ID: <328318.patch.edd9fe801118@nixpkgs.nixlore.dev>
 In-Reply-To: <328318@nixpkgs.nixlore.dev>
 References: <328318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328318/commits/47b85e1d7ae4e05611d321f722f4105782e91ad5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328318/commits/edd9fe801118c1cb9bd83fa700a211e9c5b1d0f8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/octave/default.nix | 4 ++--
+ pkgs/development/octave-modules/ncarray/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/octave/default.nix b/pkgs/development/interpreters/octave/default.nix
-index ab9128772d3c..c0329b45c557 100644
---- a/pkgs/development/interpreters/octave/default.nix
-+++ b/pkgs/development/interpreters/octave/default.nix
-@@ -93,12 +93,12 @@ let
-   # To avoid confusion later in passthru
-   allPkgs = pkgs;
- in stdenv.mkDerivation (finalAttrs: {
--    version = "8.4.0";
-+    version = "9.2.0";
-     pname = "octave";
+diff --git a/pkgs/development/octave-modules/ncarray/default.nix b/pkgs/development/octave-modules/ncarray/default.nix
+index c028ba7f1d3e..0c5546ffd121 100644
+--- a/pkgs/development/octave-modules/ncarray/default.nix
++++ b/pkgs/development/octave-modules/ncarray/default.nix
+@@ -7,11 +7,11 @@
  
-     src = fetchurl {
-       url = "mirror://gnu/octave/octave-${finalAttrs.version}.tar.gz";
--      sha256 = "sha256-azjdl1FnhCSus6nWZkMrHzeOs5caISkKkM09NRGdVq0=";
-+      sha256 = "sha256-BjZVSwWZaZfkMcqtRCLAA4bS18aJAEcnAP7PX/63yZE=";
-     };
+ buildOctavePackage rec {
+   pname = "ncarray";
+-  version = "1.0.5";
++  version = "1.0.6";
  
-     buildInputs = [
+   src = fetchurl {
+     url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-HhQWLUA/6wqYi6TP3PC+N2zgi4UojDxbG9pgQzFaQ8c=";
++    sha256 = "sha256-W6L2Esm7AdzntT7cimKylbeKYcZWKhHim96N5dM/qoE=";
+   };
+ 
+   buildInputs = [

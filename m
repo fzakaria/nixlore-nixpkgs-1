@@ -1,17 +1,23 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicle-httpd: 0.13.0 -> 0.14.0
-Date: Fri, 19 Jul 2024 12:47:27 +0000
-Message-ID: <328120.r2188150526@nixpkgs.nixlore.dev>
-In-Reply-To: <328120@nixpkgs.nixlore.dev>
-References: <328120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.setuptools, thrift: Fix setuptools to give thrift python 3.12 support
+Date: Fri, 19 Jul 2024 12:50:30 +0000
+Message-ID: <328415.c2239066766@nixpkgs.nixlore.dev>
+In-Reply-To: <328415@nixpkgs.nixlore.dev>
+References: <328415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328120#pullrequestreview-2188150526
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328415#issuecomment-2239066766
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I forgot that in #326321 we discovered that you can hold `setuptools` in such a way that it tries to do `import distutils`. We shouldn’t break `setuptools` itself and it depends on `import distutils` in some circumstances.
 
-Reviewed-by: lorenzleutgeb <lorenzleutgeb@users.noreply.github.com>
+Are you worried about it breaking due to incompatible versions? I doubt that would happen as the distutils code probably doesn't change.
+
+
+
+> On the other hand, this PR makes our behaviour in line with pretty much every other distribution of Python 3.12 out there, which has its own merits.
+
+Not really. There are probably many packages that indirectly depend on setuptools but don't import it because they use e.g. poetry instead. Those shouldn't be able to use distutils either.

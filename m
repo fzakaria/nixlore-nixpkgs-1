@@ -1,39 +1,35 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "IldenH" <IldenH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wamr: 2.1.0 -> 2.1.1
-Date: Fri, 19 Jul 2024 14:11:41 +0000
-Message-ID: <328445.patch.93dc86fd8bd1@nixpkgs.nixlore.dev>
-In-Reply-To: <328445@nixpkgs.nixlore.dev>
-References: <328445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway-scratch: init at 0.2.1
+Date: Fri, 19 Jul 2024 14:11:47 +0000
+Message-ID: <328416.c2239273956@nixpkgs.nixlore.dev>
+In-Reply-To: <328416@nixpkgs.nixlore.dev>
+References: <328416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328445/commits/93dc86fd8bd1e4b12f7328d54f3030099fef00f4
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328416#issuecomment-2239273956
+X-GitHub-Login: IldenH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4329250e0ff710e941d7ae44667389cdd9c9cd4f)
----
- pkgs/development/interpreters/wamr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+##### Reviewed points
 
-diff --git a/pkgs/development/interpreters/wamr/default.nix b/pkgs/development/interpreters/wamr/default.nix
-index 06fc84eeae7e..e5b9b904a061 100644
---- a/pkgs/development/interpreters/wamr/default.nix
-+++ b/pkgs/development/interpreters/wamr/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wamr";
--  version = "2.1.0";
-+  version = "2.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = "wasm-micro-runtime";
-     rev = "WAMR-${finalAttrs.version}";
--    hash = "sha256-2jZnvfW/f928DxVwd+z/BVPNPWfbyV8Rjek23NQhFz8=";
-+    hash = "sha256-/DQ+dZ3VoijL7FdgRgPg3H7whhXhjIzjhCaqpjPYw4k=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [ ] package built
+- [ ] executable tested
+- [x] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [ ] `meta.platforms` is set
+- [x] `meta.maintainers` is set
+- [x] `meta.mainProgram` is set, if applicable.
+- [x] source is fetched using the appropriate function
+
+##### Possible improvements
+Add [automatic package updates](https://github.com/NixOS/nixpkgs/blob/1dcb998b7d19593c68ee3acd060d70ee7afe5367/pkgs/README.md#automatic-package-updates)
+```nix
+passthru.updateScript = nix-update-script { };
+```
+
+##### Comments

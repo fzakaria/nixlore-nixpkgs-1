@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird-ui: 0.28.4 -> 0.28.5
-Date: Fri, 19 Jul 2024 03:57:43 +0000
-Message-ID: <328340.patch.8ca86afac82d@nixpkgs.nixlore.dev>
-In-Reply-To: <328340@nixpkgs.nixlore.dev>
-References: <328340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] woodpecker: 2.5.0 -> 2.7.0
+Date: Fri, 19 Jul 2024 03:58:30 +0000
+Message-ID: <328332.c2238068992@nixpkgs.nixlore.dev>
+In-Reply-To: <328332@nixpkgs.nixlore.dev>
+References: <328332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328340/commits/8ca86afac82d4d9b32bd10095a2e8eb5512559e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328332#issuecomment-2238068992
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/netbird/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+x86-linux
+/nix/store/2ylq6z753w8lcg9h450w4m4k3ld2a52l-woodpecker-server-2.7.0
+/nix/store/nzinhy9qlx7b6bczrvv6ndsvy1bypm3q-woodpecker-agent-2.7.0
+/nix/store/89zwnqq7dhksd4k8qzgriv6frfmljljb-woodpecker-cli-2.7.0
 
-diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-index 67d255475ccd..237adb52c43f 100644
---- a/pkgs/tools/networking/netbird/default.nix
-+++ b/pkgs/tools/networking/netbird/default.nix
-@@ -31,16 +31,16 @@ let
- in
- buildGoModule rec {
-   pname = "netbird";
--  version = "0.28.4";
-+  version = "0.28.5";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-U5WCJvy8hM4v+gXYnHd9ilD5cbKkJ0agOdSkUh3snbE=";
-+    hash = "sha256-rT9SX7iNwWaFMVdBXmjCyJ1i8SPuEtFaUSjRkwOf/vs=";
-   };
- 
--  vendorHash = "sha256-PrNbmExGuvZQvZBQj8+aIAjCztvV9RZt6b0Q/mdyWDk=";
-+  vendorHash = "sha256-EOPBZ0pZNCfFlSXr+ico/lWfCpuDKit37UtkaaPvYdU=";
- 
-   nativeBuildInputs = [ installShellFiles ] ++ lib.optional ui pkg-config;
- 
+aarch64-linux
+/nix/store/qhj3x1smmf50si9yr49mz8v3xg42kl2k-woodpecker-server-2.7.0
+/nix/store/113l56lwihk4bzbcrildpxdfj2lgk9v8-woodpecker-agent-2.7.0
+/nix/store/kma4xdk7bvkrs29svrfvbh5326sl5jf8-woodpecker-cli-2.7.0

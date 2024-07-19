@@ -1,19 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.setuptools, thrift: Fix setuptools to give thrift python 3.12 support
-Date: Fri, 19 Jul 2024 13:41:05 +0000
-Message-ID: <328415.c2239210815@nixpkgs.nixlore.dev>
-In-Reply-To: <328415@nixpkgs.nixlore.dev>
-References: <328415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-branchless: 0.8.0 -> 0.9.0
+Date: Fri, 19 Jul 2024 13:45:12 +0000
+Message-ID: <328132.r2188283444@nixpkgs.nixlore.dev>
+In-Reply-To: <328132@nixpkgs.nixlore.dev>
+References: <328132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328415#issuecomment-2239210815
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328132#pullrequestreview-2188283444
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Not really. There are probably many packages that indirectly depend on setuptools but don't import it because they use e.g. poetry instead. Those shouldn't be able to use distutils either.
-> 
-> But that is the behavior in a normal python setup. If you have `setuptools` installed you can also import `distutils`.
+Approved.
 
-No, only after you `import setuptools`.
+Reviewed-by: hmenke <hmenke@users.noreply.github.com>

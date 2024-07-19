@@ -1,19 +1,29 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.05] qemu: 8.2.5 -> 8.2.6
-Date: Fri, 19 Jul 2024 21:19:35 +0000
-Message-ID: <327969.r2189297457@nixpkgs.nixlore.dev>
-In-Reply-To: <327969@nixpkgs.nixlore.dev>
-References: <327969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/pgadmin: don't assume creation of user
+Date: Fri, 19 Jul 2024 21:21:41 +0000
+Message-ID: <328042.rc1684992316@nixpkgs.nixlore.dev>
+In-Reply-To: <328042.rc1682051594@nixpkgs.nixlore.dev>
+References: <328042@nixpkgs.nixlore.dev> <328042.rc1682051594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327969#pullrequestreview-2189297457
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328042#discussion_r1684992316
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/admin/pgadmin.nix b/nixos/modules/services/admin/pgadmin.nix
+> @@ -1,45 +1,101 @@
+> [...]
+> +{
+> +  config,
+> +  lib,
+> +  pkgs,
+> +  ...
+> +}:
+>  
+>  with lib;
 
-`nixpkgs-review` reveals no new failures, macos 12 x86_64 & nixos x86_64. Built `passthru.tests` on nixos x86_64
+You left the `with lib;` in, I was asking you to remove it.
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+It's gone now, marking resolved.

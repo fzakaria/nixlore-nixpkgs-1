@@ -1,52 +1,61 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "Zhong Jianxin" <azuwis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] librime: enable librime-octagram plugin by default
-Date: Fri, 19 Jul 2024 10:26:12 +0000
-Message-ID: <328396@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] librime-octagram: init at 0-unstable-2024-02-05
+Date: Fri, 19 Jul 2024 10:26:13 +0000
+Message-ID: <328396.patch.0938524f2330@nixpkgs.nixlore.dev>
+In-Reply-To: <328396@nixpkgs.nixlore.dev>
+References: <328396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328396/commits/0938524f2330747e4f723284e63030cf52f27acc
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Follow ArchLinux[1] and Debian[2].
-
-[1]: https://gitlab.archlinux.org/archlinux/packaging/packages/librime/-/blob/main/PKGBUILD
-[2]: https://packages.debian.org/bookworm/librime-plugin-octagram
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/librime-octagram/package.nix | 36 ++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/li/librime-octagram/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328396
-base-commit: f245fa63a6ad422bc403d8bf51c03ff782f7085a
+diff --git a/pkgs/by-name/li/librime-octagram/package.nix b/pkgs/by-name/li/librime-octagram/package.nix
+new file mode 100644
+index 000000000000..b1b96d5eea6c
+--- /dev/null
++++ b/pkgs/by-name/li/librime-octagram/package.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++stdenvNoCC.mkDerivation {
++  pname = "librime-octagram";
++  version = "0-unstable-2024-02-05";
++
++  src = fetchFromGitHub {
++    owner = "lotem";
++    repo = "librime-octagram";
++    rev = "bd12863f45fbbd5c7db06d5ec8be8987b10253bf";
++    hash = "sha256-77g72tee4ahNcu3hfW1Okqr9z8Y6WrPgUhw316O72Ng=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir $out
++    cp --archive --verbose * $out
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
++
++  meta = {
++    description = "RIME essay grammar plugin";
++    homepage = "https://github.com/lotem/librime-octagram";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ azuwis ];
++  };
++}

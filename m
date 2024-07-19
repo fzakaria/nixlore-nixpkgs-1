@@ -1,368 +1,394 @@
 From: "ibizaman" <ibizapeanut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] fix linters
-Date: Fri, 19 Jul 2024 16:06:48 +0000
-Message-ID: <328472.patch.6f9cbe857796@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] add specialized function for systemd with load credentials
+Date: Fri, 19 Jul 2024 16:06:49 +0000
+Message-ID: <328472.patch.acf5ebfcbc3d@nixpkgs.nixlore.dev>
 In-Reply-To: <328472@nixpkgs.nixlore.dev>
 References: <328472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328472/commits/6f9cbe857796c86bf841d2f10a26250f9b881b0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328472/commits/acf5ebfcbc3d3264ab1f56f5b98eb8ded918e779
 X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/utils.nix                     |   6 -
- nixos/tests/genconfigoutofband-test.nix | 227 ++++++++++++++++--------
- 2 files changed, 153 insertions(+), 80 deletions(-)
+ lib/attrsets.nix                        |  29 +++++
+ lib/default.nix                         |   2 +-
+ lib/tests/misc.nix                      |  31 ++++++
+ nixos/lib/utils.nix                     |  15 ++-
+ nixos/tests/genconfigoutofband-test.nix | 142 ++++++------------------
+ 5 files changed, 108 insertions(+), 111 deletions(-)
 
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+index cfad693c7664..fb593f12529b 100644
+--- a/lib/attrsets.nix
++++ b/lib/attrsets.nix
+@@ -2217,6 +2217,35 @@ rec {
+     in
+       listToAttrs (map genReplacement allSecrets);
+ 
++  updateToLoadCredentials = sourceField: rootDir: attrs:
++    let
++      hasPlaceholderField = v: isAttrs v && hasAttr sourceField v;
++
++      valueOrLoadCredential = path: value:
++        if ! (hasPlaceholderField value)
++        then value
++        else value // { ${sourceField} = rootDir + "/" + concatStringsSep "_" path; };
++    in
++      mapAttrsRecursiveCond' (v: ! (hasPlaceholderField v)) valueOrLoadCredential attrs;
++
++  getLoadCredentials = sourceField: attrs:
++    let
++      hasPlaceholderField = v: isAttrs v && hasAttr sourceField v;
++
++      addPathField = path: value:
++        if ! (hasPlaceholderField value)
++        then value
++        else value // { inherit path; };
++
++      secretsWithPath = mapAttrsRecursiveCond' (v: ! (hasPlaceholderField v)) addPathField attrs;
++
++      allSecrets = collect' (v: hasPlaceholderField v) secretsWithPath;
++
++      genLoadCredentials = secret:
++        "${concatStringsSep "_" secret.path}:${secret.${sourceField}}";
++    in
++      map genLoadCredentials allSecrets;
++
+   # DEPRECATED
+   zipWithNames = warn
+     "lib.zipWithNames is a deprecated alias of lib.zipAttrsWithNames." zipAttrsWithNames;
+diff --git a/lib/default.nix b/lib/default.nix
+index c95f2a88a3e8..b923744fb3cd 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -90,7 +90,7 @@ let
+       getBin getLib getStatic getDev getInclude getMan chooseDevOutputs zipWithNames zip
+       recurseIntoAttrs dontRecurseIntoAttrs cartesianProduct cartesianProductOfSets
+       mapCartesianProduct updateManyAttrsByPath listToAttrs hasAttr getAttr isAttrs intersectAttrs removeAttrs
+-      replaceWithPlaceholder getPlaceholderReplacements;
++      replaceWithPlaceholder getPlaceholderReplacements getLoadCredentials updateToLoadCredentials;
+     inherit (self.lists) singleton forEach map foldr fold foldl foldl' imap0 imap1
+       filter ifilter0 concatMap flatten remove findSingle findFirst any all count
+       optional optionals toList range replicate partition zipListsWith zipLists
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index e9383dd0f262..60f6c578835d 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -59,6 +59,7 @@ let
+     getExe
+     getExe'
+     getLicenseFromSpdxIdOr
++    getLoadCredentials
+     getPlaceholderReplacements
+     groupBy
+     groupBy'
+@@ -112,6 +113,7 @@ let
+     toShellVars
+     types
+     updateManyAttrsByPath
++    updateToLoadCredentials
+     versions
+     xor
+     ;
+@@ -2630,4 +2632,33 @@ runTests {
+           }
+         );
+   };
++
++  testGetLoadCredentials = {
++    expected = [
++      "a_a:/my/secret/location-a.txt"
++      "c:/my/secret/location-c.txt"
++    ];
++
++    expr = getLoadCredentials "_secret" {
++      a.a._secret = "/my/secret/location-a.txt";
++      b = "/something/else";
++      c._secret = "/my/secret/location-c.txt";
++    };
++  };
++
++  testUpdateToLoadCredentials = {
++    expected = {
++      a.a._secret = "$rootDir/a_a";
++      a.a.other = "other";
++      b = "/something/else";
++      c._secret = "$rootDir/c";
++    };
++
++    expr = updateToLoadCredentials "_secret" "$rootDir" {
++      a.a._secret = "/my/secret/location-a.txt";
++      a.a.other = "other";
++      b = "/something/else";
++      c._secret = "/my/secret/location-c.txt";
++    };
++  };
+ }
 diff --git a/nixos/lib/utils.nix b/nixos/lib/utils.nix
-index 7916687d0cad..a8c3d99f087f 100644
+index a8c3d99f087f..3a0b1e52cfb0 100644
 --- a/nixos/lib/utils.nix
 +++ b/nixos/lib/utils.nix
-@@ -4,22 +4,17 @@ let
-   inherit (lib)
-     any
-     attrNames
--    collect'
-     concatMapStringsSep
-     concatStringsSep
-     elem
--    escapeShellArg
-     filter
-     flatten
--    forEach
+@@ -12,6 +12,7 @@ let
      getExe
      getName
      getPlaceholderReplacements
--    hasAttr
++    getLoadCredentials
      hasPrefix
      hasSuffix
      imap0
--    imap1
-     isAttrs
-     isDerivation
-     isFloat
-@@ -29,7 +24,6 @@ let
-     isString
-     listToAttrs
-     mapAttrs
--    mapAttrsRecursiveCond'
-     mapAttrsToList
-     nameValuePair
-     optionalString
+@@ -33,6 +34,7 @@ let
+     replaceStrings
+     stringToCharacters
+     types
++    updateToLoadCredentials
+     ;
+ 
+   inherit (lib.strings) toJSON normalizePath escapeC;
+@@ -316,7 +318,7 @@ utils = rec {
+ 
+   systemdUtils = {
+     lib = import ./systemd-lib.nix { inherit lib config pkgs utils; };
+-    unitOptions = import ./systemd-unit-options.nix { inherit lib systemdUtils; };
++    unitOptions = import ./systemd-unit-options.nix { inherit lib systemdUtils utils; };
+     types = import ./systemd-types.nix { inherit lib systemdUtils pkgs; };
+     network = {
+       units = import ./systemd-network-units.nix { inherit lib systemdUtils; };
+@@ -421,11 +423,20 @@ utils = rec {
+         inherit sourceField fileWithPlaceholders configLocation replacements;
+       };
+ 
++  genConfigOutOfBandSystemd = { config, configLocation, generator, sourceField ? "_secret" }:
++    {
++      loadCredentials = getLoadCredentials sourceField config;
++      preStart = genConfigOutOfBand {
++        inherit configLocation generator sourceField;
++        config = updateToLoadCredentials sourceField "$CREDENTIALS_DIRECTORY" config;
++      };
++    };
++
+   genConfigOutOfBandFormatAdapter = format:
+     format.generate;
+ 
+   genConfigOutOfBandGeneratorAdapter = generator: name: value:
+-    pkgs.writeText "generator " (generator value);
++    pkgs.writeText "generator-${name}" (generator value);
+ 
+   replacePlaceholdersScript = { sourceField, fileWithPlaceholders, configLocation, replacements }:
+     let
 diff --git a/nixos/tests/genconfigoutofband-test.nix b/nixos/tests/genconfigoutofband-test.nix
-index 7908a98765bf..f73dcddb813b 100644
+index f73dcddb813b..81cf597b58f7 100644
 --- a/nixos/tests/genconfigoutofband-test.nix
 +++ b/nixos/tests/genconfigoutofband-test.nix
-@@ -1,7 +1,8 @@
--{ system ? builtins.currentSystem
--, config ? {}
--, pkgs ? import ../.. { inherit system config; }
--, lib ? pkgs.lib
-+{
-+  system ? builtins.currentSystem,
-+  config ? { },
-+  pkgs ? import ../.. { inherit system config; },
-+  lib ? pkgs.lib,
- }:
+@@ -125,10 +125,16 @@ let
+       '';
+     };
  
- let
-@@ -46,13 +47,23 @@ let
-       inherit wantedConfig;
+-    otherUserGroupTmpFiles = rec {
++    otherUserGroupTmpFiles = let
+       configLocation = "/var/lib/outOfBandConfig/config.json";
  
-       nodeConfig = {
--        system.activationScripts.genOutOfBand = pkgs.stringsWithDeps.stringAfter [ "aSecret" "bSecret" "eSecret" ] (utils.replacePlaceholdersScript {
--          sourceField = "_secret";
--          fileWithPlaceholders = pkgs.writeText "config.yaml.template"
--            (lib.generators.toJSON {} (lib.replaceWithPlaceholder "_secret" userConfig));
--          inherit configLocation;
--          replacements = lib.getPlaceholderReplacements "_secret" userConfig;
--        });
-+        system.activationScripts.genOutOfBand =
-+          pkgs.stringsWithDeps.stringAfter
-+            [
-+              "aSecret"
-+              "bSecret"
-+              "eSecret"
-+            ]
-+            (
-+              utils.replacePlaceholdersScript {
-+                sourceField = "_secret";
-+                fileWithPlaceholders = pkgs.writeText "config.yaml.template" (
-+                  lib.generators.toJSON { } (lib.replaceWithPlaceholder "_secret" userConfig)
-+                );
-+                inherit configLocation;
-+                replacements = lib.getPlaceholderReplacements "_secret" userConfig;
-+              }
-+            );
-       };
+-      inherit wantedConfig;
++      config = utils.genConfigOutOfBandSystemd {
++        config = userConfig;
++        inherit configLocation;
++        generator = utils.genConfigOutOfBandGeneratorAdapter (lib.generators.toJSON { });
++      };
++    in {
++      inherit configLocation wantedConfig;
  
-       pythonParseFile = ''
-@@ -66,11 +77,20 @@ let
-       inherit wantedConfig;
+       waitForUnit = "outOfBand.service";
  
-       nodeConfig = {
--        system.activationScripts.genOutOfBand = pkgs.stringsWithDeps.stringAfter [ "aSecret" "bSecret" "eSecret" ] (utils.genConfigOutOfBand {
--          config = userConfig;
--          inherit configLocation;
--          generator = utils.genConfigOutOfBandFormatAdapter (pkgs.formats.json {});
--        });
-+        system.activationScripts.genOutOfBand =
-+          pkgs.stringsWithDeps.stringAfter
-+            [
-+              "aSecret"
-+              "bSecret"
-+              "eSecret"
-+            ]
-+            (
-+              utils.genConfigOutOfBand {
-+                config = userConfig;
-+                inherit configLocation;
-+                generator = utils.genConfigOutOfBandFormatAdapter (pkgs.formats.json { });
-+              }
-+            );
-       };
+@@ -143,39 +149,8 @@ let
  
-       pythonParseFile = ''
-@@ -84,11 +104,20 @@ let
-       inherit wantedConfig;
- 
-       nodeConfig = {
--        system.activationScripts.genOutOfBand = pkgs.stringsWithDeps.stringAfter [ "aSecret" "bSecret" "eSecret" ] (utils.genConfigOutOfBand {
--          config = userConfig;
--          inherit configLocation;
--          generator = utils.genConfigOutOfBandGeneratorAdapter (lib.generators.toJSON {});
--        });
-+        system.activationScripts.genOutOfBand =
-+          pkgs.stringsWithDeps.stringAfter
-+            [
-+              "aSecret"
-+              "bSecret"
-+              "eSecret"
-+            ]
-+            (
-+              utils.genConfigOutOfBand {
-+                config = userConfig;
-+                inherit configLocation;
-+                generator = utils.genConfigOutOfBandGeneratorAdapter (lib.generators.toJSON { });
-+              }
-+            );
-       };
- 
-       pythonParseFile = ''
-@@ -122,20 +151,30 @@ let
-           preStart = utils.genConfigOutOfBand {
-             config = lib.attrsets.updateManyAttrsByPath [
-               {
--                path = [ "a" "a" "_secret" ];
--                update = old: "$CREDENTIALS_DIRECTORY/a-secret.txt"; 
-+                path = [
-+                  "a"
-+                  "a"
-+                  "_secret"
-+                ];
-+                update = old: "$CREDENTIALS_DIRECTORY/a-secret.txt";
-               }
-               {
--                path = [ "b" "_secret" ];
--                update = old: "$CREDENTIALS_DIRECTORY/b-secret.txt"; 
-+                path = [
-+                  "b"
-+                  "_secret"
-+                ];
-+                update = old: "$CREDENTIALS_DIRECTORY/b-secret.txt";
-               }
-               {
--                path = [ "e" "_secret" ];
--                update = old: "$CREDENTIALS_DIRECTORY/e-secret.txt"; 
-+                path = [
-+                  "e"
-+                  "_secret"
-+                ];
-+                update = old: "$CREDENTIALS_DIRECTORY/e-secret.txt";
-               }
-             ] userConfig;
-             inherit configLocation;
--            generator = utils.genConfigOutOfBandGeneratorAdapter (lib.generators.toJSON {});
-+            generator = utils.genConfigOutOfBandGeneratorAdapter (lib.generators.toJSON { });
-           };
+           serviceConfig.User = "nobody";
+           serviceConfig.Group = "nobody";
+-          serviceConfig.LoadCredential = [
+-            "a-secret.txt:/run/secrets/a-secret.txt"
+-            "b-secret.txt:/run/secrets/b-secret.txt"
+-            "e-secret.txt:/run/secrets/e-secret.txt"
+-          ];
+-          preStart = utils.genConfigOutOfBand {
+-            config = lib.attrsets.updateManyAttrsByPath [
+-              {
+-                path = [
+-                  "a"
+-                  "a"
+-                  "_secret"
+-                ];
+-                update = old: "$CREDENTIALS_DIRECTORY/a-secret.txt";
+-              }
+-              {
+-                path = [
+-                  "b"
+-                  "_secret"
+-                ];
+-                update = old: "$CREDENTIALS_DIRECTORY/b-secret.txt";
+-              }
+-              {
+-                path = [
+-                  "e"
+-                  "_secret"
+-                ];
+-                update = old: "$CREDENTIALS_DIRECTORY/e-secret.txt";
+-              }
+-            ] userConfig;
+-            inherit configLocation;
+-            generator = utils.genConfigOutOfBandGeneratorAdapter (lib.generators.toJSON { });
+-          };
++          serviceConfig.LoadCredential = config.loadCredentials;
++          preStart = config.preStart;
            script = "cat ${configLocation}";
          };
-@@ -174,20 +213,30 @@ let
-           preStart = utils.genConfigOutOfBand {
-             config = lib.attrsets.updateManyAttrsByPath [
-               {
--                path = [ "a" "a" "_secret" ];
--                update = old: "$CREDENTIALS_DIRECTORY/a-secret.txt"; 
-+                path = [
-+                  "a"
-+                  "a"
-+                  "_secret"
-+                ];
-+                update = old: "$CREDENTIALS_DIRECTORY/a-secret.txt";
-               }
-               {
--                path = [ "b" "_secret" ];
--                update = old: "$CREDENTIALS_DIRECTORY/b-secret.txt"; 
-+                path = [
-+                  "b"
-+                  "_secret"
-+                ];
-+                update = old: "$CREDENTIALS_DIRECTORY/b-secret.txt";
-               }
-               {
--                path = [ "e" "_secret" ];
--                update = old: "$CREDENTIALS_DIRECTORY/e-secret.txt"; 
-+                path = [
-+                  "e"
-+                  "_secret"
-+                ];
-+                update = old: "$CREDENTIALS_DIRECTORY/e-secret.txt";
-               }
-             ] userConfig;
-             configLocation = "$STATE_DIRECTORY/my config.json";
--            generator = utils.genConfigOutOfBandGeneratorAdapter (lib.generators.toJSON {});
-+            generator = utils.genConfigOutOfBandGeneratorAdapter (lib.generators.toJSON { });
-           };
+       };
+@@ -185,7 +160,13 @@ let
+       '';
+     };
+ 
+-    otherUserGroupStateDirectory = {
++    otherUserGroupStateDirectory = let
++      config = utils.genConfigOutOfBandSystemd {
++        config = userConfig;
++        configLocation = "$STATE_DIRECTORY/my config.json";
++        generator = utils.genConfigOutOfBandGeneratorAdapter (lib.generators.toJSON { });
++      };
++    in {
+       # Path with space on purpose!.
+       # StateDirectory can't contain spaces.
+       configLocation = "/var/lib/outOfBandConfig/my config.json";
+@@ -205,39 +186,8 @@ let
+           serviceConfig.User = "nobody";
+           serviceConfig.Group = "nobody";
+           serviceConfig.StateDirectory = "outOfBandConfig";
+-          serviceConfig.LoadCredential = [
+-            "a-secret.txt:/run/secrets/a-secret.txt"
+-            "b-secret.txt:/run/secrets/b-secret.txt"
+-            "e-secret.txt:/run/secrets/e-secret.txt"
+-          ];
+-          preStart = utils.genConfigOutOfBand {
+-            config = lib.attrsets.updateManyAttrsByPath [
+-              {
+-                path = [
+-                  "a"
+-                  "a"
+-                  "_secret"
+-                ];
+-                update = old: "$CREDENTIALS_DIRECTORY/a-secret.txt";
+-              }
+-              {
+-                path = [
+-                  "b"
+-                  "_secret"
+-                ];
+-                update = old: "$CREDENTIALS_DIRECTORY/b-secret.txt";
+-              }
+-              {
+-                path = [
+-                  "e"
+-                  "_secret"
+-                ];
+-                update = old: "$CREDENTIALS_DIRECTORY/e-secret.txt";
+-              }
+-            ] userConfig;
+-            configLocation = "$STATE_DIRECTORY/my config.json";
+-            generator = utils.genConfigOutOfBandGeneratorAdapter (lib.generators.toJSON { });
+-          };
++          serviceConfig.LoadCredential = config.loadCredentials;
++          preStart = config.preStart;
            script = "cat \"$STATE_DIRECTORY/my config.json\"";
          };
-@@ -198,7 +247,6 @@ let
+       };
+@@ -247,7 +197,13 @@ let
        '';
      };
  
--
-     dynamicUser = {
+-    dynamicUser = {
++    dynamicUser = let
++      config = utils.genConfigOutOfBandSystemd {
++        config = userConfig;
++        configLocation = "$STATE_DIRECTORY/config.json";
++        generator = utils.genConfigOutOfBandGeneratorAdapter (lib.generators.toJSON { });
++      };
++    in {
        configLocation = "/var/lib/private/outOfBandConfig/config.json";
  
-@@ -227,20 +275,30 @@ let
-           preStart = utils.genConfigOutOfBand {
-             config = lib.attrsets.updateManyAttrsByPath [
-               {
--                path = [ "a" "a" "_secret" ];
--                update = old: "$CREDENTIALS_DIRECTORY/a-secret.txt"; 
-+                path = [
-+                  "a"
-+                  "a"
-+                  "_secret"
-+                ];
-+                update = old: "$CREDENTIALS_DIRECTORY/a-secret.txt";
-               }
-               {
--                path = [ "b" "_secret" ];
--                update = old: "$CREDENTIALS_DIRECTORY/b-secret.txt"; 
-+                path = [
-+                  "b"
-+                  "_secret"
-+                ];
-+                update = old: "$CREDENTIALS_DIRECTORY/b-secret.txt";
-               }
-               {
--                path = [ "e" "_secret" ];
--                update = old: "$CREDENTIALS_DIRECTORY/e-secret.txt"; 
-+                path = [
-+                  "e"
-+                  "_secret"
-+                ];
-+                update = old: "$CREDENTIALS_DIRECTORY/e-secret.txt";
-               }
-             ] userConfig;
-             configLocation = "$STATE_DIRECTORY/config.json";
--            generator = utils.genConfigOutOfBandGeneratorAdapter (lib.generators.toJSON {});
-+            generator = utils.genConfigOutOfBandGeneratorAdapter (lib.generators.toJSON { });
-           };
-           script = "cat $STATE_DIRECTORY/config.json";
+       inherit wantedConfig;
+@@ -255,9 +211,6 @@ let
+       waitForUnit = "outOfBand.service";
+ 
+       nodeConfig = {
+-        # # Needed so that the testScript can fine the config file.
+-        # systemd.tmpfiles.rules = [ "d /var/lib/outOfBandConfig 0770 nobody nobody" ];
+-
+         systemd.services.outOfBand = {
+           wantedBy = [ "sysinit.target" ];
+           after = [ "sysinit.target" ];
+@@ -267,40 +220,12 @@ let
+ 
+           serviceConfig.DynamicUser = true;
+           serviceConfig.StateDirectory = "outOfBandConfig";
+-          serviceConfig.LoadCredential = [
+-            "a-secret.txt:/run/secrets/a-secret.txt"
+-            "b-secret.txt:/run/secrets/b-secret.txt"
+-            "e-secret.txt:/run/secrets/e-secret.txt"
+-          ];
+-          preStart = utils.genConfigOutOfBand {
+-            config = lib.attrsets.updateManyAttrsByPath [
+-              {
+-                path = [
+-                  "a"
+-                  "a"
+-                  "_secret"
+-                ];
+-                update = old: "$CREDENTIALS_DIRECTORY/a-secret.txt";
+-              }
+-              {
+-                path = [
+-                  "b"
+-                  "_secret"
+-                ];
+-                update = old: "$CREDENTIALS_DIRECTORY/b-secret.txt";
+-              }
+-              {
+-                path = [
+-                  "e"
+-                  "_secret"
+-                ];
+-                update = old: "$CREDENTIALS_DIRECTORY/e-secret.txt";
+-              }
+-            ] userConfig;
+-            configLocation = "$STATE_DIRECTORY/config.json";
+-            generator = utils.genConfigOutOfBandGeneratorAdapter (lib.generators.toJSON { });
+-          };
+-          script = "cat $STATE_DIRECTORY/config.json";
++          serviceConfig.LoadCredential = config.loadCredentials;
++          preStart = config.preStart;
++          script = ''
++            echo $STATE_DIRECTORY/config.json
++            cat $STATE_DIRECTORY/config.json
++          '';
          };
-@@ -251,39 +309,60 @@ let
+       };
+ 
+@@ -308,7 +233,6 @@ let
+         gotConfig = json.loads(gotConfig)
        '';
      };
- 
 -
    };
  
--  mkTest = name: { configLocation, wantedConfig, nodeConfig, pythonParseFile, waitForUnit ? null }:
--    import ./make-test-python.nix ({ pkgs, ... }: {
--      inherit name;
--      meta.maintainers = with pkgs.lib.maintainers; [ ibizaman ];
--      nodes.machine = lib.mkMerge [{
--        system.activationScripts.aSecret = aSecret;
--        system.activationScripts.bSecret = bSecret;
--        system.activationScripts.eSecret = eSecret;
--      } nodeConfig];
--
--      testScript = ''
--        import json
--
--        start_all()
--
--        wantedConfig = json.loads('${lib.generators.toJSON {} wantedConfig}')
--
--        machine.wait_for_file("${configLocation}")
--      '' + (if waitForUnit == null then "" else ''
--        machine.wait_for_unit("${waitForUnit}")
--      '') + ''
--        gotConfig = machine.succeed("cat '${configLocation}'")
--        print(gotConfig)
--        ${pythonParseFile}
--
--        if wantedConfig != gotConfig:
--          raise Exception("\nwantedConfig: {}\n!= gotConfig: {}".format(wantedConfig, gotConfig))
--
--      '';
--    });
-+  mkTest =
-+    name:
-+    {
-+      configLocation,
-+      wantedConfig,
-+      nodeConfig,
-+      pythonParseFile,
-+      waitForUnit ? null,
-+    }:
-+    import ./make-test-python.nix (
-+      { pkgs, ... }:
-+      {
-+        inherit name;
-+        meta.maintainers = with pkgs.lib.maintainers; [ ibizaman ];
-+        nodes.machine = lib.mkMerge [
-+          {
-+            system.activationScripts.aSecret = aSecret;
-+            system.activationScripts.bSecret = bSecret;
-+            system.activationScripts.eSecret = eSecret;
-+          }
-+          nodeConfig
-+        ];
-+
-+        testScript =
-+          ''
-+            import json
-+
-+            start_all()
-+
-+            wantedConfig = json.loads('${lib.generators.toJSON { } wantedConfig}')
-+
-+            machine.wait_for_file("${configLocation}")
-+          ''
-+          + (
-+            if waitForUnit == null then
-+              ""
-+            else
-+              ''
-+                machine.wait_for_unit("${waitForUnit}")
-+              ''
-+          )
-+          + ''
-+            gotConfig = machine.succeed("cat '${configLocation}'")
-+            print(gotConfig)
-+            ${pythonParseFile}
-+
-+            if wantedConfig != gotConfig:
-+              raise Exception("\nwantedConfig: {}\n!= gotConfig: {}".format(wantedConfig, gotConfig))
-+
-+          '';
-+      }
-+    );
- in
- 
- builtins.mapAttrs mkTest tests
+   mkTest =
+@@ -350,9 +274,11 @@ let
+             else
+               ''
+                 machine.wait_for_unit("${waitForUnit}")
++                print(machine.succeed("systemctl cat ${waitForUnit}"))
+               ''
+           )
+           + ''
++            print(machine.succeed("ls -l '${configLocation}'"))
+             gotConfig = machine.succeed("cat '${configLocation}'")
+             print(gotConfig)
+             ${pythonParseFile}

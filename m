@@ -1,15 +1,24 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.setuptools, thrift: Fix setuptools to give thrift python 3.12 support
-Date: Fri, 19 Jul 2024 18:27:27 +0000
-Message-ID: <328415.c2239871756@nixpkgs.nixlore.dev>
-In-Reply-To: <328415@nixpkgs.nixlore.dev>
-References: <328415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bant: 0.1.5 -> 0.1.6
+Date: Fri, 19 Jul 2024 18:27:29 +0000
+Message-ID: <328474.rc1684804193@nixpkgs.nixlore.dev>
+In-Reply-To: <328474.patch.aa932ca39e65@nixpkgs.nixlore.dev>
+References: <328474@nixpkgs.nixlore.dev> <328474.patch.aa932ca39e65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328415#issuecomment-2239871756
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328474#discussion_r1684804193
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of patching setuptools and requiring a gigantic rebuild of packages that do not need the changes, instead, why not make a patch for thrift? I've submitted one at https://github.com/apache/thrift/pull/3007 , feel free to use the commit there as a patch. I've confirmed that it applies cleanly to the v0.20.0 tag, though it may require using fetchFromGitHub instead of fetchPypi to apply properly.
+> diff --git a/pkgs/by-name/ba/bant/package.nix b/pkgs/by-name/ba/bant/package.nix
+> @@ -4,8 +4,7 @@
+>    buildBazelPackage,
+>    fetchFromGitHub,
+>    bazel_6,
+> -  jdk,
+> -  git,
+> +  jdk
+
+I'd always keep the comma at the end, it makes it easier to extend in the future and to re-organize imports.

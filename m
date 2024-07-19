@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphite-gtk-theme: 2024-04-28 -> 2024-07-15
-Date: Fri, 19 Jul 2024 12:45:50 +0000
-Message-ID: <328431.patch.1a3545dbce07@nixpkgs.nixlore.dev>
-In-Reply-To: <328431@nixpkgs.nixlore.dev>
-References: <328431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] silverbullet: 0.8.1 -> 0.8.2
+Date: Fri, 19 Jul 2024 12:47:02 +0000
+Message-ID: <328214.c2239061437@nixpkgs.nixlore.dev>
+In-Reply-To: <328214@nixpkgs.nixlore.dev>
+References: <328214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328431/commits/1a3545dbce079f0e8b5da45c8d060755de76b396
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328214#issuecomment-2239061437
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/graphite-gtk-theme/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/data/themes/graphite-gtk-theme/default.nix b/pkgs/data/themes/graphite-gtk-theme/default.nix
-index 5fadc70d1181..e0edd1f76d92 100644
---- a/pkgs/data/themes/graphite-gtk-theme/default.nix
-+++ b/pkgs/data/themes/graphite-gtk-theme/default.nix
-@@ -27,13 +27,13 @@ lib.checkListOfEnum "${pname}: grub screens" [ "1080p" "2k" "4k" ] grubScreens
- 
- stdenvNoCC.mkDerivation rec {
-   inherit pname;
--  version = "2024-04-28";
-+  version = "2024-07-15";
- 
-   src = fetchFromGitHub {
-     owner = "vinceliuice";
-     repo = pname;
-     rev = version;
--    hash = "sha256-7P8dTPk0LwXU3e44TeechCNsxtzw+w01B56IWtCUcCI=";
-+    hash = "sha256-k93l/7DF0HSKPfiIxzBLz0mBflgbdYJyGLEmWZx3q7o=";
-   };
- 
-   nativeBuildInputs = [
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4284

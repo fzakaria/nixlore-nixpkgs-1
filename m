@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xwayland-satellite: correctly pass xwayland dependency in PATH
-Date: Fri, 19 Jul 2024 14:40:18 +0000
-Message-ID: <326800.merged.1721400018@nixpkgs.nixlore.dev>
-In-Reply-To: <326800@nixpkgs.nixlore.dev>
-References: <326800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lspce: 1.0.0-unstable-2024-02-03 -> 1.1.0-unstable-2024-07-13
+Date: Fri, 19 Jul 2024 15:14:20 +0000
+Message-ID: <326981.r2188486333@nixpkgs.nixlore.dev>
+In-Reply-To: <326981@nixpkgs.nixlore.dev>
+References: <326981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326800
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326981#pullrequestreview-2188486333
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac443d616efe154a5c40b0095d05e999ddc1f4e7.
+Approved.
+
+LGTM
+
+Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>

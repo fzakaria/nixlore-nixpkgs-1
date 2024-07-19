@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] applet-window-buttons6: init at 0.13.0
-Date: Fri, 19 Jul 2024 14:10:52 +0000
-Message-ID: <328324.c2239272029@nixpkgs.nixlore.dev>
-In-Reply-To: <328324@nixpkgs.nixlore.dev>
-References: <328324@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] wamr: 2.1.0 -> 2.1.1
+Date: Fri, 19 Jul 2024 14:11:40 +0000
+Message-ID: <328445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328324#issuecomment-2239272029
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328445
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Write a new expression for the qt6 version and keep the qt5 one as is?
+Bot-based backport to `release-24.05`, triggered by a label in #327622.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/328445
+base-commit: 83bb0d311cc9b1f6f4c860f4a9b30b8a1466126c

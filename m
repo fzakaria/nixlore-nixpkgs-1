@@ -1,22 +1,29 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langgraph: init at 0.1.9 python3Packages.langgraph-sdk: init at 0.1.26 langgraph-cli: init at 0.1.49
-Date: Fri, 19 Jul 2024 23:37:40 +0000
-Message-ID: <328540.rc1685143116@nixpkgs.nixlore.dev>
-In-Reply-To: <328540.rc1685129012@nixpkgs.nixlore.dev>
-References: <328540@nixpkgs.nixlore.dev> <328540.rc1685129012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] encore: init at version 1.39.0
+Date: Fri, 19 Jul 2024 23:39:44 +0000
+Message-ID: <328519.rc1685144483@nixpkgs.nixlore.dev>
+In-Reply-To: <328519.rc1685107400@nixpkgs.nixlore.dev>
+References: <328519@nixpkgs.nixlore.dev> <328519.rc1685107400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328540#discussion_r1685143116
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328519#discussion_r1685144483
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9957,6 +9957,8 @@ with pkgs;
->  
->    jump = callPackage ../tools/system/jump { };
->  
-> +  langgraph-cli = python3Packages.callPackage ../development/python-modules/langgraph-cli { };
+> diff --git a/pkgs/by-name/en/encore/package.nix b/pkgs/by-name/en/encore/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    rev = "v${version}";
+> +    hash = "sha256-71vzo52vV4VilBnLZxIWDKIY08rfTavMZ57qgi4pip8=";
+> +  };
+> +
+> +  doCheck = true;
+> +
+> +  subPackages =
+> +    [ "cli/cmd/encore" "cli/cmd/git-remote-encore" "cli/cmd/tsbundler-encore" ];
 
-My past python applications submissions have gone here, per reviewers
+Thanks for considering it, @luisnquin.
+
+Do I understand [fmway's comment correctly](https://github.com/NixOS/nixpkgs/pull/328519#issuecomment-2240531333) that more work on this PR is necessary in order to install `tsparser-encore` or is this ready for final review?

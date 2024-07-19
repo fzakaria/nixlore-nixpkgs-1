@@ -1,17 +1,21 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.setuptools, thrift: Fix setuptools to give thrift python 3.12 support
-Date: Fri, 19 Jul 2024 12:35:57 +0000
-Message-ID: <328415.c2239044277@nixpkgs.nixlore.dev>
-In-Reply-To: <328415@nixpkgs.nixlore.dev>
-References: <328415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sv-lang: 3.0 -> 6.0
+Date: Fri, 19 Jul 2024 12:37:36 +0000
+Message-ID: <328308.c2239046747@nixpkgs.nixlore.dev>
+In-Reply-To: <328308@nixpkgs.nixlore.dev>
+References: <328308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328415#issuecomment-2239044277
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328308#issuecomment-2239046747
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As I understand it `setuptools` really doesn’t want people to use their provided `distutils` which is for their internal use only. Admittedly, exposing it like they do seems contrary to that, but we should probably do a sweep like https://github.com/NixOS/nixpkgs/issues/326513 to ensure we get rid of this ecosystem wart sooner rather than later.
+> See #292709 for the catch2_3 update. We need to make sure it builds on Darwin.
 
-I’m ambivalent between this and #328379. I prefer to source our `distutils` from `setuptools` to ensure that the versions match, but I’m also sympathetic to having an explicit dependency to flag up legacy code, especially in the context of trying to do a treewide sweep. My ideal would probably be to have a separate package that does the `ln -s` trick this one does to combine what I see as the virtues of the two approaches. On the other hand, this PR makes our behaviour in line with pretty much every other distribution of Python 3.12 out there, which has its own merits.
+Good to know. I updated catch2_3 because the sv-lang 6.0 CMakeLists.txt file specifies it, but apparently 3.5.2 still works just fine. Therefore, I've dropped this patch from the PR.
+
+> Why so many rebuilds?
+
+🤷🏻 More things transitively use `catch2_3` than you might expect, I guess. I didn't think it would be so big, either.

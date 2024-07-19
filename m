@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scrcpy: 2.4 -> 2.5
-Date: Fri, 19 Jul 2024 15:30:33 +0000
-Message-ID: <327484.merged.1721403033@nixpkgs.nixlore.dev>
-In-Reply-To: <327484@nixpkgs.nixlore.dev>
-References: <327484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] python312Packages.mpi4py: 3.1.6 -> 3.1.6-unstable-2024-07-08; rewrite
+Date: Fri, 19 Jul 2024 16:08:16 +0000
+Message-ID: <327444.c2239524735@nixpkgs.nixlore.dev>
+In-Reply-To: <327444@nixpkgs.nixlore.dev>
+References: <327444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327484
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327444#issuecomment-2239524735
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfe6ad13d52f4ed453979d8ab81c122b91a90424.
+Thanks @sheepforce for the Nixpkgs-review report :) I didn't manage to produce it myself..
+
+I iterated once more the now broken packages and fixed some of them (including `pyscf`) by disabling failing tests that didn't seem critical to me. I also fixed the `nitime` build. Next `nixpkgs-review` report should be green, but I'm not sure I'll be able to run it myself.

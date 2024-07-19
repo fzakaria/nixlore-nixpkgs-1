@@ -1,15 +1,15 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "Istvan91" <Istvan91@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwjs-ffmpeg-prebuilt: init at 0.89.0
-Date: Mon, 15 Jul 2024 21:44:35 +0000
-Message-ID: <310810.c2229492256@nixpkgs.nixlore.dev>
-In-Reply-To: <310810@nixpkgs.nixlore.dev>
-References: <310810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ssh: don't write addressfamily with default value in config
+Date: Fri, 19 Jul 2024 12:17:17 +0000
+Message-ID: <310621.c2239016425@nixpkgs.nixlore.dev>
+In-Reply-To: <310621@nixpkgs.nixlore.dev>
+References: <310621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310810#issuecomment-2229492256
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310621#issuecomment-2239016425
+X-GitHub-Login: Istvan91
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: nwjs is currently at version 0.89.0
+Merge conflict has been resolved - please review again.

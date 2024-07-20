@@ -1,61 +1,58 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "devurandom" <devurandom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] incus: fix OVMF path backward compatibility
-Date: Sat, 20 Jul 2024 13:50:15 +0000
-Message-ID: <328665.patch.28922c4421b4@nixpkgs.nixlore.dev>
-In-Reply-To: <328665@nixpkgs.nixlore.dev>
-References: <328665@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_dotnetPackages.Nuget_6.6.1.2_=E2=86=92_6.10.1?=
+Date: Sat, 20 Jul 2024 13:50:24 +0000
+Message-ID: <328666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328665/commits/28922c4421b4a8d8f583913607da4f6db59e65a2
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328666
+X-GitHub-Login: devurandom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-incus 6.3.0 changed the OVMF path, but our module needs to support LTS
-as well. Also move the newer OCI deps to be conditional on version.
----
- nixos/modules/virtualisation/incus.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+- Package name: dotnetPackages.Nuget
+- Latest released version: 6.10.1
 
-diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
-index 8cb42adc0368..f4c904ff670c 100644
---- a/nixos/modules/virtualisation/incus.nix
-+++ b/nixos/modules/virtualisation/incus.nix
-@@ -44,19 +44,21 @@ let
-         qemu-utils
-         qemu_kvm
-         rsync
--        skopeo
-         squashfs-tools-ng
-         squashfsTools
-         sshfs
-         swtpm
-         systemd
-         thin-provisioning-tools
--        umoci
-         util-linux
-         virtiofsd
-         xdelta
-         xz
-       ]
-+      ++ lib.optionals (lib.versionAtLeast cfg.package.version "6.3.0") [
-+        skopeo
-+        umoci
-+      ]
-       ++ lib.optionals config.security.apparmor.enable [
-         apparmor-bin-utils
- 
-@@ -111,10 +113,11 @@ let
-   environment = lib.mkMerge [
-     {
-       INCUS_LXC_TEMPLATE_CONFIG = "${pkgs.lxcfs}/share/lxc/config";
--      INCUS_EDK2_PATH = ovmf;
-       INCUS_USBIDS_PATH = "${pkgs.hwdata}/share/hwdata/usb.ids";
-       PATH = lib.mkForce serverBinPath;
-     }
-+    (lib.mkIf (lib.versionOlder cfg.package.version "6.3.0") { INCUS_OVMF_PATH = ovmf; })
-+    (lib.mkIf (lib.versionAtLeast cfg.package.version "6.3.0") { INCUS_EDK2_PATH = ovmf; })
-     (lib.mkIf (cfg.ui.enable) { "INCUS_UI" = cfg.ui.package; })
-   ];
- 
+- Current version on the unstable channel: 6.6.1.2
+- Current version on the stable/release channel: 6.6.1.2
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+https://github.com/NuGet/NuGet.Client has [6.12.0.32](https://github.com/NuGet/NuGet.Client/releases/tag/6.12.0.32).
+
+When trying to update I get:
+```
+❯ nuget update -self
+Checking for updates from https://api.nuget.org/v3/index.json [https://api.nuget.org/v3/index.json].
+  GET https://api.nuget.org/v3/registration5-gz-semver2/nuget.commandline/index.json
+  OK https://api.nuget.org/v3/registration5-gz-semver2/nuget.commandline/index.json 139ms
+  GET https://api.nuget.org/v3/registration5-gz-semver2/nuget.commandline/page/1.0.11220.26/4.4.2.json
+  GET https://api.nuget.org/v3/registration5-gz-semver2/nuget.commandline/page/4.4.3/6.7.0.json
+  GET https://api.nuget.org/v3/registration5-gz-semver2/nuget.commandline/page/6.7.1/6.10.1.json
+  OK https://api.nuget.org/v3/registration5-gz-semver2/nuget.commandline/page/1.0.11220.26/4.4.2.json 133ms
+  OK https://api.nuget.org/v3/registration5-gz-semver2/nuget.commandline/page/6.7.1/6.10.1.json 197ms
+  OK https://api.nuget.org/v3/registration5-gz-semver2/nuget.commandline/page/4.4.3/6.7.0.json 203ms
+Currently running NuGet.exe 6.6.1.
+Updating NuGet.exe to 6.10.1.
+  GET https://api.nuget.org/v3-flatcontainer/nuget.commandline/6.10.1/nuget.commandline.6.10.1.nupkg
+  OK https://api.nuget.org/v3-flatcontainer/nuget.commandline/6.10.1/nuget.commandline.6.10.1.nupkg 43ms
+Installed NuGet.CommandLine 6.10.1 from https://api.nuget.org/v3/index.json with content hash W4IgyBOYkqobpQk/EbQoBFgwQ+cezRv1h8tJjk6FvbU/7s3UO21ja0JWnhviuPn46fMQFJaeIxK/2Otx7fIjow==.
+Read-only file system
+```
+**Notify maintainers**
+
+@mdarocha
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/328666

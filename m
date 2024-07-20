@@ -1,31 +1,20 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rav1e: work around build failure with Rust 1.79
-Date: Sat, 20 Jul 2024 06:26:18 +0000
-Message-ID: <328601.patch.5e496546441d@nixpkgs.nixlore.dev>
-In-Reply-To: <328601@nixpkgs.nixlore.dev>
-References: <328601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] python312Packages.qbittorrent-api: 2024.5.63 -> 2024.7.64
+Date: Sat, 20 Jul 2024 06:28:57 +0000
+Message-ID: <328602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328601/commits/5e496546441d15060a841b8e1e9e4435a9bd519f
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328602
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rav1e/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-24.05`, triggered by a label in #328368.
 
-diff --git a/pkgs/by-name/ra/rav1e/package.nix b/pkgs/by-name/ra/rav1e/package.nix
-index b90dd2d56a61..2c8f99ef4cac 100644
---- a/pkgs/by-name/ra/rav1e/package.nix
-+++ b/pkgs/by-name/ra/rav1e/package.nix
-@@ -45,6 +45,8 @@ rustPlatform.buildRustPackage rec {
-   # and linking it with cctools ld64.
-   postPatch = lib.optionalString (stdenv.isDarwin && stdenv.isx86_64) ''
-     substituteInPlace build.rs --replace-fail '.arg("-x")' '.arg("-S")'
-+    # Thin LTO doesn’t appear to work with Rust 1.79. rav1e fail to build when building fern.
-+    substituteInPlace Cargo.toml --replace-fail 'lto = "thin"' 'lto = "fat"'
-   '';
- 
-   checkType = "debug";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/328602
+base-commit: 74435c9234c751e6786c5f3fd34ff6b0f0c13bd1

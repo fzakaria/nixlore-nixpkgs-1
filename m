@@ -1,69 +1,46 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] keycloak.plugins.keycloak-metrics-spi: 5.0.0 -> 6.0.0
-Date: Sat, 20 Jul 2024 19:42:15 +0000
-Message-ID: <328728.patch.fc92a20d35d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Revert "nixos/keycloak: disable keycloak-metrics-spi in tests"
+Date: Sat, 20 Jul 2024 19:42:16 +0000
+Message-ID: <328728.patch.b7080d0dd70d@nixpkgs.nixlore.dev>
 In-Reply-To: <328728@nixpkgs.nixlore.dev>
 References: <328728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328728/commits/fc92a20d35d82be17863fbc7685c239f64d1949b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328728/commits/b7080d0dd70de97098a1102fc024112ed00e318f
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/aerogear/keycloak-metrics-spi/compare/refs/tags/5.0.0...6.0.0
+This reverts commit 0360d42e20250ab6f0effccf9053e8a3d43ec74c.
 ---
- .../keycloak/keycloak-metrics-spi/default.nix | 24 +++++++++----------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ nixos/tests/keycloak.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/servers/keycloak/keycloak-metrics-spi/default.nix b/pkgs/servers/keycloak/keycloak-metrics-spi/default.nix
-index 82e6163491ba..a595dab70333 100644
---- a/pkgs/servers/keycloak/keycloak-metrics-spi/default.nix
-+++ b/pkgs/servers/keycloak/keycloak-metrics-spi/default.nix
-@@ -1,21 +1,21 @@
--{ maven, stdenv, lib, fetchFromGitHub }:
-+{
-+  maven,
-+  lib,
-+  fetchFromGitHub,
-+}:
+diff --git a/nixos/tests/keycloak.nix b/nixos/tests/keycloak.nix
+index 259f1340a22d..67b412c80961 100644
+--- a/nixos/tests/keycloak.nix
++++ b/nixos/tests/keycloak.nix
+@@ -44,6 +44,7 @@ let
+             };
+             plugins = with config.services.keycloak.package.plugins; [
+               keycloak-discord
++              keycloak-metrics-spi
+             ];
+           };
+           environment.systemPackages = with pkgs; [
+@@ -121,6 +122,14 @@ let
+                    | jq -r '"Authorization: bearer " + .access_token' >admin_auth_header
+           """)
  
- maven.buildMavenPackage rec {
-   pname = "keycloak-metrics-spi";
--  version = "5.0.0";
-+  version = "6.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "aerogear";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-iagXbsKsU4vNP9eg05bwXEo67iij3N2FF0BW50MjRGE=";
-+    hash = "sha256-MMonBRau8FpfCqija6NEdvp4zJfEub2Kwk4MA7FYWHI=";
-   };
- 
--  mvnHash = {
--    aarch64-linux = "sha256-zO79pRrY8TqrSK4bB8l4pl6834aFX2pidyk1j9Itz1E=`";
--    x86_64-linux = "sha256-+ySBrQ9yQ5ZxuVUh/mnHNEmugru3n8x5VR/RYEDCLAo=";
--  }.${stdenv.hostPlatform.system} or (throw "Unsupported system ${stdenv.hostPlatform.system} for ${pname}");
--
-+  mvnHash = "sha256-u+UAbKDqtlBEwrzh6LRgs8sZfMZ1u2TAluzOxsBrb/k=";
- 
-   installPhase = ''
-     runHook preInstall
-@@ -23,11 +23,11 @@ maven.buildMavenPackage rec {
-     runHook postInstall
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/aerogear/keycloak-metrics-spi";
-     description = "Keycloak Service Provider that adds a metrics endpoint";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ benley ];
--    platforms = [ "aarch64-linux" "x86_64-linux" ];
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ benley ];
-+    platforms = lib.platforms.linux;
-   };
- }
++          # Register the metrics SPI
++          keycloak.succeed(
++              """${pkgs.jre}/bin/keytool -import -alias snakeoil -file ${certs.ca.cert} -storepass aaaaaa -keystore cacert.jks -noprompt""",
++              """KC_OPTS='-Djavax.net.ssl.trustStore=cacert.jks -Djavax.net.ssl.trustStorePassword=aaaaaa' kcadm.sh config credentials --server '${frontendUrl}' --realm master --user admin --password "$(<${adminPasswordFile})" """,
++              """KC_OPTS='-Djavax.net.ssl.trustStore=cacert.jks -Djavax.net.ssl.trustStorePassword=aaaaaa' kcadm.sh update events/config -s 'eventsEnabled=true' -s 'adminEventsEnabled=true' -s 'eventsListeners+=metrics-listener'""",
++              """curl -sSf '${frontendUrl}/realms/master/metrics' | grep '^keycloak_admin_event_UPDATE'"""
++          )
++
+           # Publish the realm, including a test OIDC client and user
+           keycloak.succeed(
+               "curl -sSf -H @admin_auth_header -X POST -H 'Content-Type: application/json' -d @${realmDataJson} '${frontendUrl}/admin/realms/'"

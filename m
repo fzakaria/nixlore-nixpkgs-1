@@ -1,15 +1,17 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Switch from `mkYarnPackage` to `yarn{Config,Build}Hook`.
-Date: Fri, 19 Jul 2024 23:38:56 +0000
-Message-ID: <324246.c2240693978@nixpkgs.nixlore.dev>
-In-Reply-To: <324246@nixpkgs.nixlore.dev>
-References: <324246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clash-verge-rev: 1.6.6 -> 1.7.5
+Date: Sat, 20 Jul 2024 00:17:41 +0000
+Message-ID: <324244.c2240790346@nixpkgs.nixlore.dev>
+In-Reply-To: <324244@nixpkgs.nixlore.dev>
+References: <324244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324246#issuecomment-2240693978
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324244#issuecomment-2240790346
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we'll also need a yarnInstallHook: https://github.com/NixOS/nixpkgs/pull/328544
+Rebased on latest master as an attempt to fix red CI.
+
+https://gist.github.com/GrahamcOfBorg/8f32c5dfe5dae785845e712e8845c496

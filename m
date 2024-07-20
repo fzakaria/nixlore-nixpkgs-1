@@ -1,215 +1,33 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dataexplorer: 3.8.5 -> 3.9.0, move to by-name
-Date: Sat, 20 Jul 2024 00:49:25 +0000
-Message-ID: <328553.patch.e897f6b071ac@nixpkgs.nixlore.dev>
-In-Reply-To: <328553@nixpkgs.nixlore.dev>
-References: <328553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] encore: init at version 1.39.0
+Date: Sat, 20 Jul 2024 00:49:58 +0000
+Message-ID: <328519.rc1685175263@nixpkgs.nixlore.dev>
+In-Reply-To: <328519.rc1685107400@nixpkgs.nixlore.dev>
+References: <328519@nixpkgs.nixlore.dev> <328519.rc1685107400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328553/commits/e897f6b071acad68b04510f1af689b3a726aa5a7
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328519#discussion_r1685175263
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../electronics/dataexplorer/default.nix      | 82 ------------------
- pkgs/by-name/da/dataexplorer/package.nix      | 83 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  5 --
- 3 files changed, 83 insertions(+), 87 deletions(-)
- delete mode 100644 pkgs/applications/science/electronics/dataexplorer/default.nix
- create mode 100644 pkgs/by-name/da/dataexplorer/package.nix
+> diff --git a/pkgs/by-name/en/encore/package.nix b/pkgs/by-name/en/encore/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    rev = "v${version}";
+> +    hash = "sha256-71vzo52vV4VilBnLZxIWDKIY08rfTavMZ57qgi4pip8=";
+> +  };
+> +
+> +  doCheck = true;
+> +
+> +  subPackages =
+> +    [ "cli/cmd/encore" "cli/cmd/git-remote-encore" "cli/cmd/tsbundler-encore" ];
 
-diff --git a/pkgs/applications/science/electronics/dataexplorer/default.nix b/pkgs/applications/science/electronics/dataexplorer/default.nix
-deleted file mode 100644
-index 224d804ee1f6..000000000000
---- a/pkgs/applications/science/electronics/dataexplorer/default.nix
-+++ /dev/null
-@@ -1,82 +0,0 @@
--{ lib
--, stdenv
--, fetchurl
--, ant
--, jdk
--, makeWrapper
--, strip-nondeterminism
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "dataexplorer";
--  version = "3.8.5";
--
--  src = fetchurl {
--    url = "mirror://savannah/dataexplorer/dataexplorer-${finalAttrs.version}-src.tar.gz";
--    hash = "sha256-b68xIZNbzHdPyZwLngcnjcoBtI6AeTdrblz/qx/HbGQ=";
--  };
--
--  nativeBuildInputs = [
--    ant
--    jdk
--    makeWrapper
--    strip-nondeterminism
--  ];
--
--  buildPhase = ''
--    runHook preBuild
--    ant -f build/build.xml dist
--    runHook postBuild
--  '';
--
--  doCheck = false;
--  # Missing dependencies (e.g. junit). Does not work.
--  #checkPhase = ''
--  #  ant -f build/build.xml check
--  #'';
--
--  installPhase = ''
--    runHook preInstall
--
--    ant -Dprefix=$out/share/ -f build/build.xml install
--
--    # The sources contain a wrapper script in $out/share/DataExplorer/DataExplorer
--    # but it hardcodes bash shebang and does not pin the java path.
--    # So we create our own wrapper, using similar cmdline args as upstream.
--    mkdir -p $out/bin
--    makeWrapper ${jdk}/bin/java $out/bin/DataExplorer \
--      --add-flags "-Xms64m -Xmx3092m -jar $out/share/DataExplorer/DataExplorer.jar" \
--      --set SWT_GTK3 0
--
--    makeWrapper ${jdk}/bin/java $out/bin/DevicePropertiesEditor \
--      --add-flags "-Xms32m -Xmx512m -classpath $out/share/DataExplorer/DataExplorer.jar gde.ui.dialog.edit.DevicePropertiesEditor" \
--      --set SWT_GTK3 0 \
--      --set LIBOVERLAY_SCROLLBAR 0
--
--    install -Dvm644 build/misc/GNU_LINUX_JUNSI_ICHARER_USB_UDEV_RULE/50-Junsi-iCharger-USB.rules \
--      $out/etc/udev/rules.d/50-Junsi-iCharger-USB.rules
--    install -Dvm644 build/misc/GNU_LINUX_SKYRC_UDEV_RULE/50-SkyRC-Charger.rules \
--      $out/etc/udev/rules.d/50-SkyRC-Charger.rules
--
--    runHook postInstall
--  '';
--
--  # manually call strip-nondeterminism because using stripJavaArchivesHook takes
--  # too long to strip bundled jars
--  postFixup = ''
--    strip-nondeterminism --type jar $out/share/DataExplorer/{DataExplorer.jar,devices/*.jar}
--  '';
--
--  meta = with lib; {
--    description = "Graphical tool to analyze data, gathered from various hardware devices";
--    homepage = "https://www.nongnu.org/dataexplorer/index.html";
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ panicgh ];
--    platforms = [ "x86_64-linux" ];
--    sourceProvenance = with sourceTypes; [
--      fromSource
--      binaryNativeCode  # contains RXTXcomm (JNI library with *.so files)
--      binaryBytecode    # contains thirdparty jar files, e.g. javax.json, org.glassfish.json
--    ];
--  };
--})
-diff --git a/pkgs/by-name/da/dataexplorer/package.nix b/pkgs/by-name/da/dataexplorer/package.nix
-new file mode 100644
-index 000000000000..4ee2b0a0e81a
---- /dev/null
-+++ b/pkgs/by-name/da/dataexplorer/package.nix
-@@ -0,0 +1,83 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, ant
-+# executable fails to start for jdk > 17
-+, jdk17
-+, makeWrapper
-+, strip-nondeterminism
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "dataexplorer";
-+  version = "3.9.0";
-+
-+  src = fetchurl {
-+    url = "mirror://savannah/dataexplorer/dataexplorer-${finalAttrs.version}-src.tar.gz";
-+    hash = "sha256-MQAnLCkcs3r8/2j4zYaMC/JM8nBCEvqHKk8lv+7b9KE=";
-+  };
-+
-+  nativeBuildInputs = [
-+    ant
-+    jdk17
-+    makeWrapper
-+    strip-nondeterminism
-+  ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    ant -f build/build.xml dist
-+    runHook postBuild
-+  '';
-+
-+  doCheck = false;
-+  # Missing dependencies (e.g. junit). Does not work.
-+  #checkPhase = ''
-+  #  ant -f build/build.xml check
-+  #'';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    ant -Dprefix=$out/share/ -f build/build.xml install
-+
-+    # The sources contain a wrapper script in $out/share/DataExplorer/DataExplorer
-+    # but it hardcodes bash shebang and does not pin the java path.
-+    # So we create our own wrapper, using similar cmdline args as upstream.
-+    mkdir -p $out/bin
-+    makeWrapper ${jdk17}/bin/java $out/bin/DataExplorer \
-+      --add-flags "-Xms64m -Xmx3092m -jar $out/share/DataExplorer/DataExplorer.jar" \
-+      --set SWT_GTK3 0
-+
-+    makeWrapper ${jdk17}/bin/java $out/bin/DevicePropertiesEditor \
-+      --add-flags "-Xms32m -Xmx512m -classpath $out/share/DataExplorer/DataExplorer.jar gde.ui.dialog.edit.DevicePropertiesEditor" \
-+      --set SWT_GTK3 0 \
-+      --set LIBOVERLAY_SCROLLBAR 0
-+
-+    install -Dvm644 build/misc/GNU_LINUX_JUNSI_ICHARER_USB_UDEV_RULE/50-Junsi-iCharger-USB.rules \
-+      $out/etc/udev/rules.d/50-Junsi-iCharger-USB.rules
-+    install -Dvm644 build/misc/GNU_LINUX_SKYRC_UDEV_RULE/50-SkyRC-Charger.rules \
-+      $out/etc/udev/rules.d/50-SkyRC-Charger.rules
-+
-+    runHook postInstall
-+  '';
-+
-+  # manually call strip-nondeterminism because using stripJavaArchivesHook takes
-+  # too long to strip bundled jars
-+  postFixup = ''
-+    strip-nondeterminism --type jar $out/share/DataExplorer/{DataExplorer.jar,devices/*.jar}
-+  '';
-+
-+  meta = with lib; {
-+    description = "Graphical tool to analyze data, gathered from various hardware devices";
-+    homepage = "https://www.nongnu.org/dataexplorer/index.html";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ panicgh ];
-+    platforms = [ "x86_64-linux" ];
-+    sourceProvenance = with sourceTypes; [
-+      fromSource
-+      binaryNativeCode  # contains RXTXcomm (JNI library with *.so files)
-+      binaryBytecode    # contains thirdparty jar files, e.g. javax.json, org.glassfish.json
-+    ];
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b2018bdc1ec2..5b88cbbb61ef 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -38163,11 +38163,6 @@ with pkgs;
- 
-   csxcad = callPackage ../applications/science/electronics/csxcad { };
- 
--  dataexplorer = callPackage ../applications/science/electronics/dataexplorer {
--    # executable fails at startup for jdk > 17
--    jdk = jdk17;
--  };
--
-   degate = libsForQt5.callPackage ../applications/science/electronics/degate { };
- 
-   diylc = callPackage ../applications/science/electronics/diylc { };
+First thing I found is:
+```diff
+- repo = "tsparser";
++ repo = "encore";
+```
+
+in https://github.com/luisnquin/nixpkgs-extra/blob/main/pkgs/applications/development/tsparser-encore.nix#L14

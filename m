@@ -1,28 +1,28 @@
 From: "Benedikt Hiemer" <ben.email@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/journald-gateway: introduce new parameter 'address' to specify address to listen to
-Date: Sat, 20 Jul 2024 13:17:28 +0000
-Message-ID: <328660.patch.2a7ba031e83c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/journald-remote: introduce new parameter 'address' to specify address to listen to
+Date: Sat, 20 Jul 2024 13:17:29 +0000
+Message-ID: <328660.patch.d390cc7ea6d5@nixpkgs.nixlore.dev>
 In-Reply-To: <328660@nixpkgs.nixlore.dev>
 References: <328660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328660/commits/2a7ba031e83cb119dfe536cd104b462ee471feb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328660/commits/d390cc7ea6d513a23c690ee5db9506596b1b7db6
 X-GitHub-Login: benhiemer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/system/boot/systemd/journald-gateway.nix | 12 ++++++++++--
+ .../modules/system/boot/systemd/journald-remote.nix  | 12 ++++++++++--
  1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/system/boot/systemd/journald-gateway.nix b/nixos/modules/system/boot/systemd/journald-gateway.nix
-index 1bcb3f400c61..9af5e49ea097 100644
---- a/nixos/modules/system/boot/systemd/journald-gateway.nix
-+++ b/nixos/modules/system/boot/systemd/journald-gateway.nix
-@@ -13,6 +13,14 @@ in
-   options.services.journald.gateway = {
-     enable = lib.mkEnableOption "the HTTP gateway to the journal";
+diff --git a/nixos/modules/system/boot/systemd/journald-remote.nix b/nixos/modules/system/boot/systemd/journald-remote.nix
+index 13674694c144..b40013f4375d 100644
+--- a/nixos/modules/system/boot/systemd/journald-remote.nix
++++ b/nixos/modules/system/boot/systemd/journald-remote.nix
+@@ -37,6 +37,14 @@ in
+       '';
+     };
  
 +    address = lib.mkOption {
 +      default = "[::]";
@@ -33,10 +33,10 @@ index 1bcb3f400c61..9af5e49ea097 100644
 +    };
 +
      port = lib.mkOption {
-       default = 19531;
+       default = 19532;
        type = lib.types.port;
-@@ -126,9 +134,9 @@ in
-     systemd.sockets.systemd-journal-gatewayd = {
+@@ -144,9 +152,9 @@ in
+     systemd.sockets.systemd-journal-remote = {
        wantedBy = [ "sockets.target" ];
        listenStreams = [
 -        # Clear the default port
@@ -46,4 +46,4 @@ index 1bcb3f400c61..9af5e49ea097 100644
 +        "${cfg.address}:${toString cfg.port}"
        ];
      };
-   };
+ 

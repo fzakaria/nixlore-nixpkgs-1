@@ -1,43 +1,17 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xapian: add (more) key reverse-dependencies to passthru.tests
-Date: Sat, 20 Jul 2024 12:40:08 +0000
-Message-ID: <328656.patch.551928bf932b@nixpkgs.nixlore.dev>
-In-Reply-To: <328656@nixpkgs.nixlore.dev>
-References: <328656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-image-renderer: 3.11.0 -> 3.11.1
+Date: Sat, 20 Jul 2024 12:41:48 +0000
+Message-ID: <328646.c2241141013@nixpkgs.nixlore.dev>
+In-Reply-To: <328646@nixpkgs.nixlore.dev>
+References: <328646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328656/commits/551928bf932b60163957cd51c19836122c8d9eaa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328646#issuecomment-2241141013
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/xapian/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+fwiw using `provisionGrafana` with `http_addr` in Grafana being an IPv6 address is broken: https://github.com/grafana/grafana/issues/90712
 
-diff --git a/pkgs/development/libraries/xapian/default.nix b/pkgs/development/libraries/xapian/default.nix
-index 9a27f1e1dd0c..0862fcfe25f6 100644
---- a/pkgs/development/libraries/xapian/default.nix
-+++ b/pkgs/development/libraries/xapian/default.nix
-@@ -7,6 +7,9 @@
- 
- # tests
- , mu
-+, perlPackages
-+, python3
-+, xapian-omega
- }:
- 
- let
-@@ -43,7 +46,9 @@ let
-     '';
- 
-     passthru.tests = {
--      inherit mu;
-+      inherit mu xapian-omega;
-+      inherit (perlPackages) SearchXapian;
-+      python-xapian = python3.pkgs.xapian;
-     };
- 
-     meta = with lib; {
+Workaround is to set `callback_url` yourself with `mkForce` to a hostname.

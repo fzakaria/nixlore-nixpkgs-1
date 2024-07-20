@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-telegram: 0.15.1 -> 0.15.2
-Date: Sat, 20 Jul 2024 10:26:49 +0000
-Message-ID: <328456.c2241077904@nixpkgs.nixlore.dev>
-In-Reply-To: <328456@nixpkgs.nixlore.dev>
-References: <328456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alpaca: init at 0.9.6.1
+Date: Sat, 20 Jul 2024 10:48:17 +0000
+Message-ID: <328436.merged.1721472497@nixpkgs.nixlore.dev>
+In-Reply-To: <328436@nixpkgs.nixlore.dev>
+References: <328436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328456#issuecomment-2241077904
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328436
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it was more of a coincidence that all of those were released now. In my experience this wasn't the case in the past. And is usually done by different people (@chvp is usually quicker than me for mautrix-whatsapp for instance).
+Merged into master as ed7137cd35fa2621595f2b1f7d35f65e609e4faa.

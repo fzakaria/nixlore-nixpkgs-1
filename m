@@ -1,56 +1,65 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python312Packages.torch: test torch.compile
-Date: Sat, 20 Jul 2024 13:20:08 +0000
-Message-ID: <328661@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] cudaPackages.writeGpuTestPython: allow a selector for `libraries` to accommodate different python versions
+Date: Sat, 20 Jul 2024 13:20:09 +0000
+Message-ID: <328661.patch.c774c7bffe0d@nixpkgs.nixlore.dev>
+In-Reply-To: <328661@nixpkgs.nixlore.dev>
+References: <328661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328661/commits/c774c7bffe0d5fbf3da5c61e9b8bc3a8d8b11cf7
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds tests (including GPU/runtime checks) to document the premises for https://github.com/NixOS/nixpkgs/pull/328247
-
-Status:
-
-- ✅ `.#python311Packages.torch.tests.compileCpu`
-- 🟥 `.#python312Packages.torch.tests.compileCpu` ("Dynamo is not supported on Python 3.12+")
-- 🟥 `.#python3Packages.torch.tests.tester-compileCuda.gpuCheck` ("Dynamo is not supported on Python 3.12+")
-- 🟥 `.#python311Packages.torch.tests.tester-compileCuda.gpuCheck` ("ImportError: cannot import name 'get_cuda_version_key' from 'triton.common.backend'"); this functionality was working at the time of merging https://github.com/NixOS/nixpkgs/pull/325843
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../cuda-modules/write-gpu-python-test.nix    | 28 +++++++++++++++++--
+ 1 file changed, 26 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328661
-base-commit: e4ab7d7d0cfc4500da821ebd769c625bf6bab591
+diff --git a/pkgs/development/cuda-modules/write-gpu-python-test.nix b/pkgs/development/cuda-modules/write-gpu-python-test.nix
+index 5f0d5c6b8fe6..10b10fa3f923 100644
+--- a/pkgs/development/cuda-modules/write-gpu-python-test.nix
++++ b/pkgs/development/cuda-modules/write-gpu-python-test.nix
+@@ -2,16 +2,40 @@
+   lib,
+   writers,
+   runCommand,
++  python3Packages,
+ }:
+ {
+   feature ? "cuda",
+   name ? feature,
+-  libraries ? [ ],
++  libraries ? [ ], # [PythonPackage] | (PackageSet -> [PythonPackage])
+ }:
++
++let
++  inherit (builtins) isFunction all;
++  librariesFun = if isFunction libraries then libraries else (_: libraries);
++in
++
++assert lib.assertMsg (
++  isFunction libraries || all (python3Packages.hasPythonModule) libraries
++) "writeGpuTestPython was passed `libraries` from the wrong python release";
++
+ content:
+ 
+ let
+-  tester = writers.writePython3Bin "tester-${name}" { inherit libraries; } content;
++  interpreter = python3Packages.python.withPackages librariesFun;
++  tester =
++    runCommand "tester-${name}"
++      {
++        inherit content;
++        passAsFile = [ "content" ];
++      }
++      ''
++        mkdir -p "$out"/bin
++        cat << EOF >"$out"/bin/"tester-${name}"
++        #!${lib.getExe interpreter}
++        EOF
++        cat "$contentPath" >>"$out"/bin/"tester-${name}"
++      '';
+   tester' = tester.overrideAttrs (oldAttrs: {
+     passthru.gpuCheck =
+       runCommand "test-${name}"

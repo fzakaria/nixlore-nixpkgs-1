@@ -1,83 +1,43 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python312Packages.python-kasa: 0.7.0.3 -> 0.7.0.5
-Date: Sat, 20 Jul 2024 02:01:35 +0000
-Message-ID: <328570.patch.31f445c003a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python312Packages.upb-lib: 0.5.7 -> 0.5.8
+Date: Sat, 20 Jul 2024 02:01:36 +0000
+Message-ID: <328570.patch.183c48e99e7b@nixpkgs.nixlore.dev>
 In-Reply-To: <328570@nixpkgs.nixlore.dev>
 References: <328570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328570/commits/31f445c003a177df40271b9b29c57f34cc8283ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328570/commits/183c48e99e7bbab447b555f7caf9d5e778660433
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/python-kasa/python-kasa/compare/refs/tags/0.7.0.3...0.7.0.5
+Diff: https://github.com/gwww/upb-lib/compare/refs/tags/0.5.7...0.5.8
 
-Changelog: https://github.com/python-kasa/python-kasa/blob/0.7.0.5/CHANGELOG.md
-
-Co-Authored-By: Martin Weinelt <hexa@darmstadt.ccc.de>
+Changelog: https://github.com/gwww/upb-lib/releases/tag/0.5.8
 ---
- .../python-modules/python-kasa/default.nix         | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/upb-lib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-kasa/default.nix b/pkgs/development/python-modules/python-kasa/default.nix
-index 087b5ffc66c5..11faea189227 100644
---- a/pkgs/development/python-modules/python-kasa/default.nix
-+++ b/pkgs/development/python-modules/python-kasa/default.nix
-@@ -9,27 +9,29 @@
-   kasa-crypt,
-   orjson,
-   poetry-core,
-+  ptpython,
-   pydantic,
-   pytest-asyncio,
-   pytest-freezer,
-   pytest-mock,
-   pytestCheckHook,
-   pythonOlder,
-+  rich,
-   voluptuous,
- }:
+diff --git a/pkgs/development/python-modules/upb-lib/default.nix b/pkgs/development/python-modules/upb-lib/default.nix
+index 0798fd181281..b19508b01754 100644
+--- a/pkgs/development/python-modules/upb-lib/default.nix
++++ b/pkgs/development/python-modules/upb-lib/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "python-kasa";
--  version = "0.7.0.4";
-+  version = "0.7.0.5";
+   pname = "upb-lib";
+-  version = "0.5.7";
++  version = "0.5.8";
    pyproject = true;
  
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchFromGitHub {
-     owner = "python-kasa";
-     repo = "python-kasa";
+   disabled = pythonOlder "3.11";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "gwww";
+     repo = "upb-lib";
      rev = "refs/tags/${version}";
--    hash = "sha256-MZgbHohp+QaTg7gdsIu3Q/4sLVqvtzDjmQScYSZO3Yw=";
-+    hash = "sha256-ITXezc6m7ocOqSHTVP583lZZmYaZQn9nQSErEB9fV/M=";
+-    hash = "sha256-y06/XqdmGXTd2Qhr2iXnmIKCSpAetXwI1UXv555ewoc=";
++    hash = "sha256-YCJl3cIaNmRQ5+GbIDcAvDhI0R4r2AWG2Ba1zmnfbMA=";
    };
  
    build-system = [ poetry-core ];
-@@ -51,6 +53,10 @@ buildPythonPackage rec {
-   ];
- 
-   passthru.optional-dependencies = {
-+    shell = [
-+      ptpython
-+      rich
-+    ];
-     speedups = [
-       kasa-crypt
-       orjson
-@@ -68,10 +74,10 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Python API for TP-Link Kasa Smarthome products";
--    mainProgram = "kasa";
-     homepage = "https://python-kasa.readthedocs.io/";
-     changelog = "https://github.com/python-kasa/python-kasa/blob/${version}/CHANGELOG.md";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ fab ];
-+    mainProgram = "kasa";
-   };
- }

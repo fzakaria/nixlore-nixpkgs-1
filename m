@@ -1,17 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] autoPatchelfHook: Add dependencies for '.note.dlopen' to rpath
-Date: Fri, 19 Jul 2024 23:30:39 +0000
-Message-ID: <325126.r2189542955@nixpkgs.nixlore.dev>
-In-Reply-To: <325126@nixpkgs.nixlore.dev>
-References: <325126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnomeExtensions: auto-update, fix the patches
+Date: Sat, 20 Jul 2024 03:36:40 +0000
+Message-ID: <325257.c2240895673@nixpkgs.nixlore.dev>
+In-Reply-To: <325257@nixpkgs.nixlore.dev>
+References: <325257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325126#pullrequestreview-2189542955
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325257#issuecomment-2240895673
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4291

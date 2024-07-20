@@ -1,30 +1,26 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-scq30: add CoreBluetooth framework on Darwin
-Date: Sat, 20 Jul 2024 06:17:18 +0000
-Message-ID: <328600.patch.7bd3602bd17d@nixpkgs.nixlore.dev>
-In-Reply-To: <328600@nixpkgs.nixlore.dev>
-References: <328600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bustle: use gettext from nixpkgs
+Date: Sat, 20 Jul 2024 06:18:39 +0000
+Message-ID: <328588.rc1685273902@nixpkgs.nixlore.dev>
+In-Reply-To: <328588.patch.58b9659b655c@nixpkgs.nixlore.dev>
+References: <328588@nixpkgs.nixlore.dev> <328588.patch.58b9659b655c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328600/commits/7bd3602bd17da03d9f675c26bfb39ce6edd57219
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328588#discussion_r1685273902
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/open-scq30/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/bu/bustle/package.nix b/pkgs/by-name/bu/bustle/package.nix
+> @@ -32,6 +36,14 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-r29Z+6P+yuCpOBUE3vkESd15lcGXs5+ZTBiQ9nW6DJ4=";
+>    };
+>  
+> +  # Use gettext from nixpkgs instead of the vendored one, which does not build on Darwin with clang 16.
+> +  env = {
+> +    GETTEXT_BIN_DIR = lib.getBin buildPackages.gettext;
+> +    GETTEXT_INCLUDE_DIR = lib.getDev gettext;
+> +    GETTEXT_LIB_DIR = lib.getLib gettext;
 
-diff --git a/pkgs/by-name/op/open-scq30/package.nix b/pkgs/by-name/op/open-scq30/package.nix
-index 3e2e41a15e98..33d4e47c76fb 100644
---- a/pkgs/by-name/op/open-scq30/package.nix
-+++ b/pkgs/by-name/op/open-scq30/package.nix
-@@ -44,6 +44,7 @@ rustPlatform.buildRustPackage rec {
-     pango
-   ] ++ lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.AppKit
-+    darwin.apple_sdk.frameworks.CoreBluetooth
-     darwin.apple_sdk.frameworks.CoreGraphics
-     darwin.apple_sdk.frameworks.Foundation
-   ];
+I was unable to find docs for `cargo:{lib,include}` but should not these include `/{bin,include,lib}` suffixes?

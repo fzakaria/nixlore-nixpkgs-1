@@ -1,27 +1,25 @@
 From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fichub-cli: init at 0.10.3
-Date: Sat, 20 Jul 2024 16:49:49 +0000
-Message-ID: <325173.rc1685498713@nixpkgs.nixlore.dev>
-In-Reply-To: <325173.rc1681401769@nixpkgs.nixlore.dev>
-References: <325173@nixpkgs.nixlore.dev> <325173.rc1681401769@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jul 2024 17:06:03 +0000
+Message-ID: <325173.c2241217129@nixpkgs.nixlore.dev>
+In-Reply-To: <325173@nixpkgs.nixlore.dev>
+References: <325173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325173#discussion_r1685498713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325173#issuecomment-2241217129
 X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/fichub-cli/package.nix b/pkgs/by-name/fi/fichub-cli/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  '';
-> +
-> +  # These all attempt to access the network
-> +  disabledTests = [
-> +    "test_cli_url"
-> +    "test_cli_list_url"
-> +    "test_cli_infile"
-> +  ];
+@SuperSandro2000 disabling all tests with `disabledTestPaths` makes the package fail to build on both linux and darwin:
+```
+============================= test session starts ==============================
+platform linux -- Python 3.12.4, pytest-8.2.2, pluggy-1.5.0
+rootdir: /build/fichub_cli-0.10.2
+configfile: pyproject.toml
+collecting ... ^Mcollected 0 items
 
-Never mind, I just got an error for this test as well. Not sure why it was working initially
+============================ no tests ran in 0.02s =============================
+/nix/store/5r0df66ikad3xw06azlqvswcvncll8wa-stdenv-linux/setup: line 1641: pop_var_context: head of shell_variables not a function context
+```

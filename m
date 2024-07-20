@@ -1,16 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-whatsapp: 0.10.7 -> 0.10.9
-Date: Sat, 20 Jul 2024 17:52:53 +0000
-Message-ID: <328455.c2241243565@nixpkgs.nixlore.dev>
-In-Reply-To: <328455@nixpkgs.nixlore.dev>
-References: <328455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.py-nextbusnext: 1.0.2 -> 2.0.3
+Date: Sat, 20 Jul 2024 17:57:00 +0000
+Message-ID: <328405.c2241244738@nixpkgs.nixlore.dev>
+In-Reply-To: <328405@nixpkgs.nixlore.dev>
+References: <328405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328455#issuecomment-2241243565
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328405#issuecomment-2241244738
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #328710
+Result of `nixpkgs-review pr 328405` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.nextbus
+- python311Packages.py-nextbusnext
+- python311Packages.py-nextbusnext.dist
+- python312Packages.py-nextbusnext
+- python312Packages.py-nextbusnext.dist

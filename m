@@ -1,32 +1,53 @@
 From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] [squashme] elaborate comment on unpack-bootstrap-files.sh
-Date: Sat, 20 Jul 2024 04:35:56 +0000
-Message-ID: <328582.patch.8d347301212d@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] [squashme] finish rename
+Date: Sat, 20 Jul 2024 04:35:57 +0000
+Message-ID: <328582.patch.c3c71a980930@nixpkgs.nixlore.dev>
 In-Reply-To: <328582@nixpkgs.nixlore.dev>
 References: <328582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328582/commits/8d347301212df2d4e7509396e858c9a0555e5792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328582/commits/c3c71a980930ace618d2b3cbec95803ecdfe2b9d
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/freebsd/unpack-bootstrap-files.sh | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/stdenv/freebsd/linkBS.sh        | 10 ----------
+ pkgs/stdenv/freebsd/linkBootstrap.sh | 10 ++++++++++
+ 2 files changed, 10 insertions(+), 10 deletions(-)
+ delete mode 100644 pkgs/stdenv/freebsd/linkBS.sh
+ create mode 100644 pkgs/stdenv/freebsd/linkBootstrap.sh
 
-diff --git a/pkgs/stdenv/freebsd/unpack-bootstrap-files.sh b/pkgs/stdenv/freebsd/unpack-bootstrap-files.sh
-index a1de70d1886b..dfbf860ac8c9 100644
---- a/pkgs/stdenv/freebsd/unpack-bootstrap-files.sh
-+++ b/pkgs/stdenv/freebsd/unpack-bootstrap-files.sh
-@@ -30,7 +30,8 @@ export PATH=$out/bin
- # sanity check
- $out/bin/true || exit 1
- 
--# scorched earth
-+# meticulously replace every nix store path with the right one
-+# to work with binaries, make sure the path remains the same length by prefixing pathsep chars
- for f in $(find $out -type f); do
-     while true; do
-         BADMAN="$(strings $f | grep -o '/nix/store/.*' | grep -v "$out" | head -n1)"
+diff --git a/pkgs/stdenv/freebsd/linkBS.sh b/pkgs/stdenv/freebsd/linkBS.sh
+deleted file mode 100644
+index 19b491d2c3c4..000000000000
+--- a/pkgs/stdenv/freebsd/linkBS.sh
++++ /dev/null
+@@ -1,10 +0,0 @@
+-#!/usr/bin/env bash
+-
+-for path in $paths; do
+-    if ! [ -e "$src/$path" ]; then
+-        echo "Error: $path does not exist"
+-        exit 1
+-    fi
+-    mkdir -p $out/$(dirname $path)
+-    ln -s $src/$path $out/$path
+-done
+diff --git a/pkgs/stdenv/freebsd/linkBootstrap.sh b/pkgs/stdenv/freebsd/linkBootstrap.sh
+new file mode 100644
+index 000000000000..19b491d2c3c4
+--- /dev/null
++++ b/pkgs/stdenv/freebsd/linkBootstrap.sh
+@@ -0,0 +1,10 @@
++#!/usr/bin/env bash
++
++for path in $paths; do
++    if ! [ -e "$src/$path" ]; then
++        echo "Error: $path does not exist"
++        exit 1
++    fi
++    mkdir -p $out/$(dirname $path)
++    ln -s $src/$path $out/$path
++done

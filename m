@@ -1,43 +1,83 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python312Packages.pytedee-async: 0.2.17 -> 0.2.20
-Date: Sat, 20 Jul 2024 02:01:34 +0000
-Message-ID: <328570.patch.451fb7a2bdb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python312Packages.python-kasa: 0.7.0.3 -> 0.7.0.5
+Date: Sat, 20 Jul 2024 02:01:35 +0000
+Message-ID: <328570.patch.31f445c003a1@nixpkgs.nixlore.dev>
 In-Reply-To: <328570@nixpkgs.nixlore.dev>
 References: <328570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328570/commits/451fb7a2bdb61e37df33e4e8e4876eb89097e7cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328570/commits/31f445c003a177df40271b9b29c57f34cc8283ab
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zweckj/pytedee_async/compare/refs/tags/v0.2.17...v0.2.20
+Diff: https://github.com/python-kasa/python-kasa/compare/refs/tags/0.7.0.3...0.7.0.5
 
-Changelog: https://github.com/zweckj/pytedee_async/releases/tag/v0.2.20
+Changelog: https://github.com/python-kasa/python-kasa/blob/0.7.0.5/CHANGELOG.md
+
+Co-Authored-By: Martin Weinelt <hexa@darmstadt.ccc.de>
 ---
- pkgs/development/python-modules/pytedee-async/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/python-kasa/default.nix         | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytedee-async/default.nix b/pkgs/development/python-modules/pytedee-async/default.nix
-index 181da2761bab..ccf6fd94f7db 100644
---- a/pkgs/development/python-modules/pytedee-async/default.nix
-+++ b/pkgs/development/python-modules/pytedee-async/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/python-kasa/default.nix b/pkgs/development/python-modules/python-kasa/default.nix
+index 087b5ffc66c5..11faea189227 100644
+--- a/pkgs/development/python-modules/python-kasa/default.nix
++++ b/pkgs/development/python-modules/python-kasa/default.nix
+@@ -9,27 +9,29 @@
+   kasa-crypt,
+   orjson,
+   poetry-core,
++  ptpython,
+   pydantic,
+   pytest-asyncio,
+   pytest-freezer,
+   pytest-mock,
+   pytestCheckHook,
+   pythonOlder,
++  rich,
+   voluptuous,
+ }:
  
  buildPythonPackage rec {
-   pname = "pytedee-async";
--  version = "0.2.17";
-+  version = "0.2.20";
+   pname = "python-kasa";
+-  version = "0.7.0.4";
++  version = "0.7.0.5";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "zweckj";
-     repo = "pytedee_async";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-5mCHCzoDJ6+ao2guhAtVjvPaAS6Hutn+NwaQIjWDlgo=";
-+    hash = "sha256-mBE5h6oGEJ2Wzb/PCD4vwFs52tWy+YmQVA06BPVW1Kg=";
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "python-kasa";
+     repo = "python-kasa";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-MZgbHohp+QaTg7gdsIu3Q/4sLVqvtzDjmQScYSZO3Yw=";
++    hash = "sha256-ITXezc6m7ocOqSHTVP583lZZmYaZQn9nQSErEB9fV/M=";
    };
  
-   build-system = [ setuptools ];
+   build-system = [ poetry-core ];
+@@ -51,6 +53,10 @@ buildPythonPackage rec {
+   ];
+ 
+   passthru.optional-dependencies = {
++    shell = [
++      ptpython
++      rich
++    ];
+     speedups = [
+       kasa-crypt
+       orjson
+@@ -68,10 +74,10 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Python API for TP-Link Kasa Smarthome products";
+-    mainProgram = "kasa";
+     homepage = "https://python-kasa.readthedocs.io/";
+     changelog = "https://github.com/python-kasa/python-kasa/blob/${version}/CHANGELOG.md";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ fab ];
++    mainProgram = "kasa";
+   };
+ }

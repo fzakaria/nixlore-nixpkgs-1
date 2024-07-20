@@ -1,38 +1,54 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] separateDebugInfo: tell rustc not to strip
-Date: Sat, 20 Jul 2024 08:06:39 +0000
-Message-ID: <328610.patch.1d80b34cada5@nixpkgs.nixlore.dev>
-In-Reply-To: <328610@nixpkgs.nixlore.dev>
-References: <328610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python311Packages.dask: 2024.7.0 -> 2024.7.1
+Date: Sat, 20 Jul 2024 08:07:19 +0000
+Message-ID: <328611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328610/commits/1d80b34cada518365423a9c130d8a917b6549973
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328611
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's no point generating debug info if the compiler immediately
-strips it before we get a chance to do anything with it.
+## Description of changes
 
-This is especially important since Cargo 1.77, which asks rustc to
-strip by default.
+- Update `dask` to the latest version.
+  Changelog: https://docs.dask.org/en/latest/changelog.html
+- Update `dask-expr` to the latest version.
+  Diff: https://github.com/dask/dask-expr/compare/refs/tags/v1.1.7...v1.1.9
+- Fix the `dask-jobqueue` package on `darwin` and _modernize_ the derivation
+- Add myself as maintainer of `dask-jobqueue`
 
-(cherry picked from commit f03d6497cb9b93d850f8158184da54e4e6c55d1d)
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/build-support/setup-hooks/separate-debug-info.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/setup-hooks/separate-debug-info.sh b/pkgs/build-support/setup-hooks/separate-debug-info.sh
-index 197e8a920b70..ebc773a49218 100644
---- a/pkgs/build-support/setup-hooks/separate-debug-info.sh
-+++ b/pkgs/build-support/setup-hooks/separate-debug-info.sh
-@@ -1,7 +1,7 @@
- export NIX_SET_BUILD_ID=1
- export NIX_LDFLAGS+=" --compress-debug-sections=zlib"
- export NIX_CFLAGS_COMPILE+=" -ggdb -Wa,--compress-debug-sections"
--export NIX_RUSTFLAGS+=" -g"
-+export NIX_RUSTFLAGS+=" -g -C strip=none"
- 
- fixupOutputHooks+=(_separateDebugInfo)
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/328611
+base-commit: 585a077fd2b54233843f824f0660599185de1528

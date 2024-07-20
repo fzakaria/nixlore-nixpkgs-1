@@ -1,84 +1,70 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] cudaPackages.writeGpuTestPython: accept makeWrapperArgs
-Date: Sat, 20 Jul 2024 13:20:11 +0000
-Message-ID: <328661.patch.e863b5843a32@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python311Packages.torch.tests.tester-*Available: unbreak for non-default python package sets
+Date: Sat, 20 Jul 2024 13:20:12 +0000
+Message-ID: <328661.patch.3b76c33407a6@nixpkgs.nixlore.dev>
 In-Reply-To: <328661@nixpkgs.nixlore.dev>
 References: <328661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328661/commits/e863b5843a3223998adf3f634aa1e6e7af0db6d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328661/commits/3b76c33407a6b09d78b70717f43a2b32eda35902
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cuda-modules/write-gpu-test-python.nix    | 33 +++++++++++++------
- 1 file changed, 23 insertions(+), 10 deletions(-)
+ .../python-modules/torch/mk-runtime-check.nix          |  7 ++++---
+ pkgs/development/python-modules/torch/tests.nix        | 10 +++-------
+ 2 files changed, 7 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/cuda-modules/write-gpu-test-python.nix b/pkgs/development/cuda-modules/write-gpu-test-python.nix
-index 10b10fa3f923..23282e916929 100644
---- a/pkgs/development/cuda-modules/write-gpu-test-python.nix
-+++ b/pkgs/development/cuda-modules/write-gpu-test-python.nix
+diff --git a/pkgs/development/python-modules/torch/mk-runtime-check.nix b/pkgs/development/python-modules/torch/mk-runtime-check.nix
+index 14560b06f87c..61180a19aaba 100644
+--- a/pkgs/development/python-modules/torch/mk-runtime-check.nix
++++ b/pkgs/development/python-modules/torch/mk-runtime-check.nix
 @@ -1,14 +1,15 @@
  {
-   lib,
--  writers,
-   runCommand,
-   python3Packages,
-+  makeWrapper,
+   cudaPackages,
+   feature,
+-  torch,
++  libraries,
+   versionAttr,
++  pythonPackages,
  }:
- {
-   feature ? "cuda",
--  name ? feature,
-+  name ? if feature == null then "cpu" else feature,
-   libraries ? [ ], # [PythonPackage] | (PackageSet -> [PythonPackage])
--}:
-+  ...
-+}@args:
  
- let
-   inherit (builtins) isFunction all;
-@@ -25,23 +26,35 @@ let
-   interpreter = python3Packages.python.withPackages librariesFun;
-   tester =
-     runCommand "tester-${name}"
--      {
--        inherit content;
--        passAsFile = [ "content" ];
--      }
-+      (
-+        lib.removeAttrs args [
-+          "libraries"
-+          "name"
-+        ]
-+        // {
-+          inherit content;
-+          nativeBuildInputs = args.nativeBuildInputs or [ ] ++ [ makeWrapper ];
-+          passAsFile = args.passAsFile or [ ] ++ [ "content" ];
-+        }
-+      )
-       ''
-         mkdir -p "$out"/bin
--        cat << EOF >"$out"/bin/"tester-${name}"
-+        cat << EOF >"$out/bin/$name"
-         #!${lib.getExe interpreter}
-         EOF
--        cat "$contentPath" >>"$out"/bin/"tester-${name}"
-+        cat "$contentPath" >>"$out/bin/$name"
-+        chmod +x "$out/bin/$name"
-+
-+        if [[ -n "''${makeWrapperArgs+''${makeWrapperArgs[@]}}" ]] ; then
-+          wrapProgram "$out/bin/$name" ''${makeWrapperArgs[@]}
-+        fi
-       '';
-   tester' = tester.overrideAttrs (oldAttrs: {
-     passthru.gpuCheck =
-       runCommand "test-${name}"
-         {
-           nativeBuildInputs = [ tester' ];
--          requiredSystemFeatures = [ feature ];
-+          requiredSystemFeatures = lib.optionals (feature != null) [ feature ];
-         }
-         ''
-           set -e
+-cudaPackages.writeGpuTestPython
++(cudaPackages.writeGpuTestPython.override { python3Packages = pythonPackages; })
+   {
+     inherit feature;
+-    libraries = [ torch ];
++    inherit libraries;
+     name = "${feature}Available";
+   }
+   ''
+diff --git a/pkgs/development/python-modules/torch/tests.nix b/pkgs/development/python-modules/torch/tests.nix
+index 76b901cbcea9..92ddccccbaeb 100644
+--- a/pkgs/development/python-modules/torch/tests.nix
++++ b/pkgs/development/python-modules/torch/tests.nix
+@@ -1,8 +1,4 @@
+-{
+-  callPackage,
+-  torchWithCuda,
+-  torchWithRocm,
+-}:
++{ callPackage }:
+ 
+ {
+   # To perform the runtime check use either
+@@ -11,11 +7,11 @@
+   tester-cudaAvailable = callPackage ./mk-runtime-check.nix {
+     feature = "cuda";
+     versionAttr = "cuda";
+-    torch = torchWithCuda;
++    libraries = ps: [ ps.torchWithCuda ];
+   };
+   tester-rocmAvailable = callPackage ./mk-runtime-check.nix {
+     feature = "rocm";
+     versionAttr = "hip";
+-    torch = torchWithRocm;
++    libraries = ps: [ ps.torchWithRocm ];
+   };
+ }

@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "redyf" <redyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.cord-nvim: init at 2024-07-19
-Date: Sat, 20 Jul 2024 22:01:52 +0000
-Message-ID: <319576.rc1685542407@nixpkgs.nixlore.dev>
-In-Reply-To: <319576.patch.0a6d5bcaa842@nixpkgs.nixlore.dev>
-References: <319576@nixpkgs.nixlore.dev> <319576.patch.0a6d5bcaa842@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jul 2024 22:56:49 +0000
+Message-ID: <319576.rc1685547890@nixpkgs.nixlore.dev>
+In-Reply-To: <319576.rc1685542407@nixpkgs.nixlore.dev>
+References: <319576@nixpkgs.nixlore.dev> <319576.rc1685542407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319576#discussion_r1685542407
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319576#discussion_r1685547890
+X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +      src = fetchFromGitHub {
 > +      owner = "vyfor";
 
-I think that the indentation of the entire snippet is off.
+Should be good now, I formatted the snippet.

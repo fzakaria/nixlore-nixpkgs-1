@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.rotary-embedding-torch: 0.6.2 -> 0.6.4
-Date: Sat, 20 Jul 2024 05:27:37 +0000
-Message-ID: <328590.patch.2b2d6041aeb9@nixpkgs.nixlore.dev>
-In-Reply-To: <328590@nixpkgs.nixlore.dev>
-References: <328590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: 1.90.2.24171 -> 1.91.1.24193
+Date: Sat, 20 Jul 2024 05:29:28 +0000
+Message-ID: <328587.r2189739587@nixpkgs.nixlore.dev>
+In-Reply-To: <328587@nixpkgs.nixlore.dev>
+References: <328587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328590/commits/2b2d6041aeb93bbd8692a8b59e0091b22aff2166
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328587#pullrequestreview-2189739587
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/rotary-embedding-torch/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/rotary-embedding-torch/default.nix b/pkgs/development/python-modules/rotary-embedding-torch/default.nix
-index 3724cb4adedd..6608071f1dd8 100644
---- a/pkgs/development/python-modules/rotary-embedding-torch/default.nix
-+++ b/pkgs/development/python-modules/rotary-embedding-torch/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "rotary-embedding-torch";
--  version = "0.6.2";
-+  version = "0.6.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "lucidrains";
-     repo = "rotary-embedding-torch";
-     rev = "refs/tags/${version}";
--    hash = "sha256-AR/zQFH0uvPrCp61XLiRBiAO3ZnD4jVaDXN00hXDlnI=";
-+    hash = "sha256-dP7QFUNIGFFQcR98po+LYg3MU7P+GUunO7zz/y8vZmY=";
-   };
- 
-   nativeBuildInputs = [
+Result of `nixpkgs-review pr 328587` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- vscode-langservers-extracted
+- vscodium
+- vscodium-fhs
+
+Reviewed-by: ryand56 <ryand56@users.noreply.github.com>

@@ -1,16 +1,18 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spice-autorandr: add all linux platforms
-Date: Sat, 20 Jul 2024 19:16:41 +0000
-Message-ID: <328018.c2241266388@nixpkgs.nixlore.dev>
-In-Reply-To: <328018@nixpkgs.nixlore.dev>
-References: <328018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/vault: implement RFC0042
+Date: Sat, 20 Jul 2024 19:33:48 +0000
+Message-ID: <328002.c2241270835@nixpkgs.nixlore.dev>
+In-Reply-To: <328002@nixpkgs.nixlore.dev>
+References: <328002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328018#issuecomment-2241266388
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328002#issuecomment-2241270835
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #328724
+> unfree so i don't think anything will go here
+
+It is `distributable` and source available fwiw. In my opinion, ofborg should build it.
+- https://github.com/NixOS/ofborg/issues/687

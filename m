@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graylog-5_2: 5.2.7 -> 5.2.9
-Date: Sat, 20 Jul 2024 01:05:07 +0000
-Message-ID: <327730.merged.1721437507@nixpkgs.nixlore.dev>
-In-Reply-To: <327730@nixpkgs.nixlore.dev>
-References: <327730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rinutils: 0.10.2 -> 0.10.3
+Date: Sat, 20 Jul 2024 01:42:55 +0000
+Message-ID: <327993.c2240826529@nixpkgs.nixlore.dev>
+In-Reply-To: <327993@nixpkgs.nixlore.dev>
+References: <327993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327730
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327993#issuecomment-2240826529
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cee191703f3780c67a1954d6eee4bb5e91f0c118.
+Suggestion: migrate to by-name

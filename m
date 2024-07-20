@@ -1,15 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httping: 3.6 -> 4.1.0
-Date: Sat, 20 Jul 2024 08:34:26 +0000
-Message-ID: <328050.c2241045289@nixpkgs.nixlore.dev>
-In-Reply-To: <328050@nixpkgs.nixlore.dev>
-References: <328050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gramps: 5.2.2 -> 5.2.3
+Date: Sat, 20 Jul 2024 09:00:41 +0000
+Message-ID: <327731.c2241051527@nixpkgs.nixlore.dev>
+In-Reply-To: <327731@nixpkgs.nixlore.dev>
+References: <327731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328050#issuecomment-2241045289
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327731#issuecomment-2241051527
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-3.7a is alpha release and not stable release yet: https://github.com/folkertvanheusden/HTTPing/releases
+Nice to have a simple gramps update again. thanks :+1:

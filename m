@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsync: fix missing ipv6 support (again)
-Date: Sat, 20 Jul 2024 07:33:01 +0000
-Message-ID: <322012.merged.1721460781@nixpkgs.nixlore.dev>
-In-Reply-To: <322012@nixpkgs.nixlore.dev>
-References: <322012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] monophony: 2.9.0 -> 2.11.0
+Date: Sat, 20 Jul 2024 22:43:31 +0000
+Message-ID: <321706.merged.1721515411@nixpkgs.nixlore.dev>
+In-Reply-To: <321706@nixpkgs.nixlore.dev>
+References: <321706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322012
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321706
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3271e6106664f4480c1a62c99b62fdbc8f5b79d6.
+Merged into release-24.05 as b46f4307abc3bdbb2cd652de819187192214ea52.

@@ -1,33 +1,31 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] gss: fix build
-Date: Sat, 20 Jul 2024 14:16:50 +0000
-Message-ID: <328673.patch.743b4c8e7893@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] shishi: enable debug info
+Date: Sat, 20 Jul 2024 14:16:51 +0000
+Message-ID: <328673.patch.ab501e571628@nixpkgs.nixlore.dev>
 In-Reply-To: <328673@nixpkgs.nixlore.dev>
 References: <328673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328673/commits/743b4c8e7893be810c0502cd776e03ea994967db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328673/commits/ab501e571628036e7d1d66009addd5368a30fc3c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gss/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/servers/shishi/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/gss/default.nix b/pkgs/development/libraries/gss/default.nix
-index 7dde1fc835c3..0845b871777b 100644
---- a/pkgs/development/libraries/gss/default.nix
-+++ b/pkgs/development/libraries/gss/default.nix
-@@ -29,7 +29,9 @@ stdenv.mkDerivation rec {
-     "--${if withShishi then "enable" else "disable"}-kerberos5"
-   ];
+diff --git a/pkgs/servers/shishi/default.nix b/pkgs/servers/shishi/default.nix
+index 7bfa18a6e9bb..6f8f92e3ac99 100644
+--- a/pkgs/servers/shishi/default.nix
++++ b/pkgs/servers/shishi/default.nix
+@@ -22,6 +22,8 @@ stdenv.mkDerivation rec {
+     sha256 = "032qf72cpjdfffq1yq54gz3ahgqf2ijca4vl31sfabmjzq9q370d";
+   };
  
--  doCheck = true;
-+  # krb5context test uses certificates that expired on 2024-07-11.
-+  # Reported to bug-gss@gnu.org with Message-ID: <87cyngavtt.fsf@alyssa.is>.
-+  doCheck = !withShishi;
++  separateDebugInfo = true;
++
+   # Fixes support for gcrypt 1.6+
+   patches = [ ./gcrypt-fix.patch ./freebsd-unistd.patch ];
  
-   # Fixup .la files
-   postInstall = lib.optionalString withShishi ''

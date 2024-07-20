@@ -1,25 +1,15 @@
-From: "CyberShadow" <CyberShadow@users.noreply.github.com>
+From: "pillowtrucker" <pillowtrucker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] john: disable unfree code by default
-Date: Sat, 20 Jul 2024 16:13:27 +0000
-Message-ID: <328680.rc1685484267@nixpkgs.nixlore.dev>
-In-Reply-To: <328680.rc1685481951@nixpkgs.nixlore.dev>
-References: <328680@nixpkgs.nixlore.dev> <328680.rc1685481951@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gss
+Date: Sat, 20 Jul 2024 16:14:56 +0000
+Message-ID: <328689.c2241196026@nixpkgs.nixlore.dev>
+In-Reply-To: <328689@nixpkgs.nixlore.dev>
+References: <328689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328680#discussion_r1685484267
-X-GitHub-Login: CyberShadow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328689#issuecomment-2241196026
+X-GitHub-Login: pillowtrucker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/john/default.nix b/pkgs/tools/security/john/default.nix
-> @@ -131,7 +133,7 @@ stdenv.mkDerivation rec {
->  
->    meta = with lib; {
->      description = "John the Ripper password cracker";
-> -    license = licenses.gpl2Plus;
-> +    license = [ licenses.gpl2Plus ] ++ lib.optionals enableUnfree [ licenses.unfree ];
-
-Ah, OK. Does that mean `enableUnfree` can be `true` by default here?
-
-I based this on `7zz` which uses `unfree` for some RAR decompression code, should it be changed there too?
+https://github.com/NixOS/nixpkgs/pull/317260 this looks a bit suspicious but it's just a guess. The testing infrastructure doesn't check if things like this don't subtly break compilation for anyone using non-standard gcc.{arch,tune} @alyssais

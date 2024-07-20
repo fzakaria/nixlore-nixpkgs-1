@@ -1,17 +1,15 @@
-From: "sigonze" <sigonze@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: hid-fanatecff
-Date: Tue, 16 Jul 2024 05:08:32 +0000
-Message-ID: <271117.c2230035971@nixpkgs.nixlore.dev>
-In-Reply-To: <271117@nixpkgs.nixlore.dev>
-References: <271117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fakeroot: 1.29 -> 1.32.2
+Date: Sat, 20 Jul 2024 14:09:18 +0000
+Message-ID: <271462.merged.1721484558@nixpkgs.nixlore.dev>
+In-Reply-To: <271462@nixpkgs.nixlore.dev>
+References: <271462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271117#issuecomment-2230035971
-X-GitHub-Login: sigonze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271462
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finally I was able to make it work with xanmod. The solution is to replace `${kernel.version}` by `${kernel.modDirVersion}`.
-https://github.com/sigonze/nixos-config/blob/main/hid-fanatecff/default.nix
-For udev rules, `games` group has to be created and `linuxConsoleTools` has to be installed.
+Merged into staging as ebcc625ca1ab9ef33dfe9cf19fbf27d3e711b708.

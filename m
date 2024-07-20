@@ -1,15 +1,33 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: 1.4.1 -> 1.5.0
-Date: Sat, 20 Jul 2024 13:08:42 +0000
-Message-ID: <326187.c2241148009@nixpkgs.nixlore.dev>
-In-Reply-To: <326187@nixpkgs.nixlore.dev>
-References: <326187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/postgresql: add ensureUsers.*.passwordFile option
+Date: Sat, 20 Jul 2024 13:55:15 +0000
+Message-ID: <326306.rc1685441200@nixpkgs.nixlore.dev>
+In-Reply-To: <326306.rc1675992985@nixpkgs.nixlore.dev>
+References: <326306@nixpkgs.nixlore.dev> <326306.rc1675992985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326187#issuecomment-2241148009
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326306#discussion_r1685441200
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Nothing else in the 1.5.1 milestone looks like it's a fix for a regression for 1.5.0.)
+> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+> @@ -189,6 +189,19 @@ in
+>                '';
+>              };
+>  
+> +            passwordFile = mkOption {
+> +              type = with lib.types; nullOr path;
+
+Personally, I don't think it's a good idea to use a syntax construct with the intention of copying sources into the store to specify secrets. At least that's my impression given its behavior.
+
+Does your change solve the core problem I have in mind? I think so, yes.
+
+However, I have the impression that it takes a while until people are aware of the semantics of the path type and until then they easily run into errors like this. It may be implemented correctly here, but there are still enough other wrongly implemented options out there where this is a footgun. And that's understandable given that we work against the semantics of the path-type here IMHO.
+
+The only benefit I see by using the path-type is that we get some kind of validation for free[1] from the Nix parser when using the literal path syntax (the variant of the path-type that I have an issue with to be clear). Personally, I think it's much better to force a string there and then do a `check = x: builtins.substring 0 1 (toString x) == "/"` as it's the case for the string-case in `types.path`.
+
+Is there any other benefit you have in mind?
+
+[1] and normalization of relative paths to absolute ones, but I'd argue that this isn't used that much for cases like this.

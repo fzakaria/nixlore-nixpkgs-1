@@ -1,30 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langgraph: init at 0.1.9 python3Packages.langgraph-sdk: init at 0.1.26 langgraph-cli: init at 0.1.49
-Date: Sat, 20 Jul 2024 01:08:41 +0000
-Message-ID: <328540.c2240813164@nixpkgs.nixlore.dev>
-In-Reply-To: <328540@nixpkgs.nixlore.dev>
-References: <328540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] encore: init at version 1.39.0
+Date: Sat, 20 Jul 2024 01:11:34 +0000
+Message-ID: <328519.rc1685179864@nixpkgs.nixlore.dev>
+In-Reply-To: <328519.rc1685107400@nixpkgs.nixlore.dev>
+References: <328519@nixpkgs.nixlore.dev> <328519.rc1685107400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328540#issuecomment-2240813164
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328519#discussion_r1685179864
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 328540` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/en/encore/package.nix b/pkgs/by-name/en/encore/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    rev = "v${version}";
+> +    hash = "sha256-71vzo52vV4VilBnLZxIWDKIY08rfTavMZ57qgi4pip8=";
+> +  };
+> +
+> +  doCheck = true;
+> +
+> +  subPackages =
+> +    [ "cli/cmd/encore" "cli/cmd/git-remote-encore" "cli/cmd/tsbundler-encore" ];
 
-  12 packages built:
-
-- langgraph (python312Packages.langgraph-cli)
-- langgraph.dist (python312Packages.langgraph-cli.dist)
-- python311Packages.langgraph
-- python311Packages.langgraph-cli
-- python311Packages.langgraph-cli.dist
-- python311Packages.langgraph-sdk
-- python311Packages.langgraph-sdk.dist
-- python311Packages.langgraph.dist
-- python312Packages.langgraph
-- python312Packages.langgraph-sdk
-- python312Packages.langgraph-sdk.dist
-- python312Packages.langgraph.dist
+No worries, @luisnquin, I'm not sure how much time I have left for this today… Much success to you if you have more time in your day of this. I look forward to bringing this to  the finish line 🏁 🙂 and will check back tomorrow

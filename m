@@ -1,27 +1,17 @@
-From: "paperdigits" <paperdigits@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] art: init at 1.22.1
-Date: Sat, 20 Jul 2024 21:41:44 +0000
-Message-ID: <325162.rc1685540278@nixpkgs.nixlore.dev>
-In-Reply-To: <325162.rc1667632105@nixpkgs.nixlore.dev>
-References: <325162@nixpkgs.nixlore.dev> <325162.rc1667632105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] autoPatchelfHook: Add dependencies for '.note.dlopen' to rpath
+Date: Sat, 20 Jul 2024 22:12:16 +0000
+Message-ID: <325126.r2190068247@nixpkgs.nixlore.dev>
+In-Reply-To: <325126@nixpkgs.nixlore.dev>
+References: <325126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325162#discussion_r1685540278
-X-GitHub-Login: paperdigits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325126#pullrequestreview-2190068247
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/art/package.nix b/pkgs/by-name/ar/art/package.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +  CMAKE_CXX_FLAGS = toString [
-> +    "-std=c++11"
-> +    "-Wno-deprecated-declarations"
-> +    "-Wno-unused-result"
-> +  ];
-> +  env.CXXFLAGS = "-include cstdint"; # needed at least with gcc13 on aarch64-linux
-> +
-> +  meta = with lib; {
+Approved.
 
-Can you tell me why?
+Reviewed-by: nikstur <nikstur@users.noreply.github.com>

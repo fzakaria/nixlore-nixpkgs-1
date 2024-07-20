@@ -1,31 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/ollama: replace flawed sandboxing option
-Date: Sat, 20 Jul 2024 22:32:02 +0000
-Message-ID: <328713.rc1685545348@nixpkgs.nixlore.dev>
-In-Reply-To: <328713.rc1685527504@nixpkgs.nixlore.dev>
-References: <328713@nixpkgs.nixlore.dev> <328713.rc1685527504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rye: 0.36.0 -> 0.37.0
+Date: Sat, 20 Jul 2024 22:34:23 +0000
+Message-ID: <328755.c2241318779@nixpkgs.nixlore.dev>
+In-Reply-To: <328755@nixpkgs.nixlore.dev>
+References: <328755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328713#discussion_r1685545348
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328755#issuecomment-2241318779
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
-> @@ -11,22 +11,47 @@ in
-> [...]
-> +        type = with types; nullOr str;
-> +        default = cfg.user;
-> +        defaultText = literalExpression "services.ollama.user";
-> +        example = "ollama";
-> +        description = ''
-> +          Group under which to run ollama. Only used when `services.ollama.user` is set.
-> +        '';
-> +      };
+Result of `nixpkgs-review pr 328755` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://search.nixos.org/options?channel=24.05&from=0&size=50&sort=relevance&type=packages&query=.sandbox
+  1 package built:
 
-That's frankly not a good nor common name for that kind of thing.
-
-I think giving "ollama" as an example is good enough. I'm fine with creating the users if they are not null.
+- rye

@@ -1,77 +1,81 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos/ollama: remove writablePaths option
-Date: Sat, 20 Jul 2024 18:10:24 +0000
-Message-ID: <328713.patch.be7bce879faf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/ollama: harden systemd unit
+Date: Sat, 20 Jul 2024 18:10:25 +0000
+Message-ID: <328713.patch.12897b37a8a0@nixpkgs.nixlore.dev>
 In-Reply-To: <328713@nixpkgs.nixlore.dev>
 References: <328713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328713/commits/be7bce879faf4aaeb666c48f17c0d9812ac1210a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328713/commits/12897b37a8a0e5cb186f809773afdbc403947353
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Making the models directory always writable is much simpler, than having
-to watch out for an option to facilitate that.
+Tested with CPU and CUDA acceleration. Researched for ROCm, but I have no
+compatible card to test it with.
 ---
- nixos/modules/services/misc/ollama.nix | 22 +++-------------------
- 1 file changed, 3 insertions(+), 19 deletions(-)
+ nixos/modules/services/misc/ollama.nix | 50 +++++++++++++++++++++++++-
+ 1 file changed, 49 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
-index bfa59fb506c7..be86ecb70e10 100644
+index be86ecb70e10..7d0b66c4f8a2 100644
 --- a/nixos/modules/services/misc/ollama.nix
 +++ b/nixos/modules/services/misc/ollama.nix
-@@ -15,6 +15,8 @@ in
-       "Use `services.ollama.host` and `services.ollama.port` instead.")
-     (lib.mkRemovedOptionModule [ "services" "ollama" "sandbox" ]
-       "Set `services.ollama.user` and `services.ollama.group` instead.")
-+    (lib.mkRemovedOptionModule [ "services" "ollama" "writablePaths" ]
-+      "The `models` directory is now always writable. To make other directories writable, use `systemd.services.ollama.serviceConfig.ReadWritePaths`." )
-   ];
- 
-   options = {
-@@ -52,8 +54,6 @@ in
-         example = "/home/foo";
-         description = ''
-           The home directory that the ollama service is started in.
--
--          See also `services.ollama.writablePaths` and `services.ollama.sandbox`.
-         '';
-       };
- 
-@@ -64,25 +64,9 @@ in
-         example = "/path/to/ollama/models";
-         description = ''
-           The directory that the ollama service will read models from and download new models to.
--
--          See also `services.ollama.writablePaths` and `services.ollama.sandbox`
--          if downloading models or other mutation of the filesystem is required.
-         '';
-       };
--      writablePaths = lib.mkOption {
--        type = types.listOf types.str;
--        default = [ ];
--        example = [ "/home/foo" "/mnt/foo" ];
--        description = ''
--          Paths that the server should have write access to.
--
--          This sets [`ReadWritePaths`](
--          https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#ReadWritePaths=
--          ), which allows specified paths to be written to through the default sandboxing.
- 
--          See also `services.ollama.sandbox`.
--        '';
--      };
-       host = lib.mkOption {
-         type = types.str;
-         default = "127.0.0.1";
-@@ -193,7 +177,7 @@ in
+@@ -177,7 +177,55 @@ in
          ExecStart = "${lib.getExe ollamaPackage} serve";
          WorkingDirectory = cfg.home;
          StateDirectory = [ "ollama" ];
--        ReadWritePaths = cfg.writablePaths;
-+        ReadWritePaths = [ cfg.models ];
+-        ReadWritePaths = [ cfg.models ];
++        ReadWritePaths = [
++          cfg.home
++          cfg.models
++        ];
++
++        CapabilityBoundingSet = [ "" ];
++        DeviceAllow = [
++          # CUDA
++          # https://docs.nvidia.com/dgx/pdf/dgx-os-5-user-guide.pdf
++          "char-nvidiactl"
++          "char-nvidia-caps"
++          "char-nvidia-uvm"
++          # ROCm
++          "char-drm"
++          "char-kfd"
++        ];
++        DevicePolicy = "closed";
++        LockPersonality = true;
++        MemoryDenyWriteExecute = true;
++        NoNewPrivileges = true;
++        PrivateDevices = false; # hides acceleration devices
++        PrivateTmp = true;
++        PrivateUsers = true;
++        ProcSubset = "all"; # /proc/meminfo
++        ProtectClock = true;
++        ProtectControlGroups = true;
++        ProtectHome = true;
++        ProtectHostname = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        ProtectProc = "invisible";
++        ProtectSystem = "strict";
++        RemoveIPC = true;
++        RestrictNamespaces = true;
++        RestrictRealtime = true;
++        RestrictSUIDSGID = true;
++        RestrictAddressFamilies = [
++          "AF_INET"
++          "AF_INET6"
++          "AF_UNIX"
++        ];
++        SupplementaryGroups = [ "render" ]; # for rocm to access /dev/dri/renderD* devices
++        SystemCallArchitectures = "native";
++        SystemCallFilter = [
++          "@system-service @resources"
++          "~@privileged"
++        ];
++        UMask = "0077";
        };
        postStart = mkBefore ''
          set -x

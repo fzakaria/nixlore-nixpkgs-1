@@ -1,15 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gramps: 5.2.2 -> 5.2.3
-Date: Sat, 20 Jul 2024 09:00:41 +0000
-Message-ID: <327731.c2241051527@nixpkgs.nixlore.dev>
-In-Reply-To: <327731@nixpkgs.nixlore.dev>
-References: <327731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Treewide: Remove dtzwill
+Date: Sat, 20 Jul 2024 09:10:36 +0000
+Message-ID: <327972.r2189835183@nixpkgs.nixlore.dev>
+In-Reply-To: <327972@nixpkgs.nixlore.dev>
+References: <327972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327731#issuecomment-2241051527
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327972#pullrequestreview-2189835183
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice to have a simple gramps update again. thanks :+1:
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

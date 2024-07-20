@@ -1,27 +1,33 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: john: package should disable UnRAR code or be marked unfree
-Date: Sat, 20 Jul 2024 13:11:14 +0000
-Message-ID: <328659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haylxon: init at 1.0.0
+Date: Sat, 20 Jul 2024 13:12:15 +0000
+Message-ID: <328651.rc1685431559@nixpkgs.nixlore.dev>
+In-Reply-To: <328651.r2189981480@nixpkgs.nixlore.dev>
+References: <328651@nixpkgs.nixlore.dev> <328651.r2189981480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328659
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328651#discussion_r1685431559
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See their [`README-DISTROS`](https://github.com/openwall/john/blob/367d6438e6bd5cfd20f3290aac479ab4f1e5fea2/doc/README-DISTROS):
+> diff --git a/pkgs/by-name/hx/hxn/package.nix b/pkgs/by-name/hx/hxn/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  };
+> +
+> +  cargoHash = "sha256-wza/N0+hux5OHnvsLAPwTQLmJqYEr1EjgjpF6k32Yb8=";
+> +
+> +  buildInputs = lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ];
+> +
+> +  meta = with lib; {
+> +    description = "Blazingly fast tool to grab screenshots of url/webpages from terminal.";
 
+`meta.description` should:
+ - be factual as well as short and succinct
+ - not end with punctuation
+For further details please refer to https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes
+```suggestion
+    description = "Save screenshots of urls and webpages from terminal";
 ```
-Our source tree includes ClamAV unrar code which is non-free.  Distros can build
-without it using --without-unrar option to configure (crippling the RAR v3
-formats a little).  Simply deleting src/unrar*.[ch] before running configure
-will infer that option as well.
-```
-
-We neither remove the code nor pass the configuration option, so `license = licenses.gpl2Plus;` seems incorrect. I noticed this when glancing at https://github.com/NixOS/nixpkgs/pull/328618.
-
-cc @offlinehacker @matthewbauer @CherryKitten
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/328659

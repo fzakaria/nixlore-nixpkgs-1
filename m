@@ -1,31 +1,52 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] todoman: migrate to pytest-cov-stub
-Date: Sat, 20 Jul 2024 00:32:01 +0000
-Message-ID: <328550.patch.9fa22ab0f11c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.strt: migrate to pytest-cov-stub
+Date: Sat, 20 Jul 2024 00:32:02 +0000
+Message-ID: <328550.patch.f38a12b0c673@nixpkgs.nixlore.dev>
 In-Reply-To: <328550@nixpkgs.nixlore.dev>
 References: <328550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328550/commits/9fa22ab0f11c7e9210a8fc43be6a45985374df41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328550/commits/f38a12b0c673b765044058417192331154200563
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/todoman/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/strct/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/office/todoman/default.nix b/pkgs/applications/office/todoman/default.nix
-index 76fb6b906bd1..eae9e424857f 100644
---- a/pkgs/applications/office/todoman/default.nix
-+++ b/pkgs/applications/office/todoman/default.nix
-@@ -45,7 +45,7 @@ python3.pkgs.buildPythonApplication rec {
-     hypothesis
+diff --git a/pkgs/development/python-modules/strct/default.nix b/pkgs/development/python-modules/strct/default.nix
+index eff84c1f1dcb..989b4e006d30 100644
+--- a/pkgs/development/python-modules/strct/default.nix
++++ b/pkgs/development/python-modules/strct/default.nix
+@@ -4,6 +4,7 @@
+   buildPythonPackage,
+   setuptools,
+   pytestCheckHook,
++  pytest-cov-stub,
+   sortedcontainers,
+ }:
+ 
+@@ -19,13 +20,6 @@ buildPythonPackage rec {
+     hash = "sha256-uPM2U+emZUCGqEhIeTBmaOu8eSfK4arqvv9bItBWpUs=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail  \
+-        '"--cov' \
+-        '#"--cov'
+-  '';
+-
+   # don't append .dev0 to version
+   env.RELEASING_PROCESS = "1";
+ 
+@@ -33,6 +27,7 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
      pytestCheckHook
-     glibcLocales
--    pytest-cov
 +    pytest-cov-stub
+     sortedcontainers
    ];
  
-   LC_ALL = "en_US.UTF-8";

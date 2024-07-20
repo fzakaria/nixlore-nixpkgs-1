@@ -1,20 +1,18 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freej2me: init at 0-unstable-2024-02-16
-Date: Sat, 20 Jul 2024 19:12:38 +0000
-Message-ID: <326677.c2241265480@nixpkgs.nixlore.dev>
-In-Reply-To: <326677@nixpkgs.nixlore.dev>
-References: <326677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloud{28,29}Packages: update; revamp generation script
+Date: Sat, 20 Jul 2024 19:32:03 +0000
+Message-ID: <326947.c2241270452@nixpkgs.nixlore.dev>
+In-Reply-To: <326947@nixpkgs.nixlore.dev>
+References: <326947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326677#issuecomment-2241265480
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326947#issuecomment-2241270452
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Kreyren
+ 
+> Didn't the old update script ignore prereleases? I now get contacts 6.0 **rc1** and a nightly release for maps. Since this was never discussed here, I can assume that this is a regression?
 
-Splitted the script into individuals script, using a generic function.
-Here is the demo screenshot (used `result/bin/freej2me`)
-
-![image](https://github.com/user-attachments/assets/b6d78993-3cdc-45dc-911b-efcf43e814cc)
+No, I've seen plenty of nightly versions with nc4nix in the past.

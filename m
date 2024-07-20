@@ -1,52 +1,53 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] python312Packages.pytest-asyncio: 0.23.6 -> 0.23.7
-Date: Sat, 20 Jul 2024 14:15:25 +0000
-Message-ID: <328673.patch.d7f917fc14c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] libnftnl: 1.2.6 -> 1.2.7
+Date: Sat, 20 Jul 2024 14:15:26 +0000
+Message-ID: <328673.patch.1b501500259e@nixpkgs.nixlore.dev>
 In-Reply-To: <328673@nixpkgs.nixlore.dev>
 References: <328673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328673/commits/d7f917fc14c1f863990e43e3ec20f726e45ac1e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328673/commits/1b501500259e6bb60f80842dbd618459a92baa86
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pytest-dev/pytest-asyncio/compare/refs/tags/v0.23.6...v0.23.7
-
-Changelog: https://github.com/pytest-dev/pytest-asyncio/blob/v0.23.7/docs/source/reference/changelog.rst
+While at it added a trivial updater and enabled parallel builds.
 ---
- pkgs/development/python-modules/pytest-asyncio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libnftnl/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-asyncio/default.nix b/pkgs/development/python-modules/pytest-asyncio/default.nix
-index ef428705d758..d54b8ce66343 100644
---- a/pkgs/development/python-modules/pytest-asyncio/default.nix
-+++ b/pkgs/development/python-modules/pytest-asyncio/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/libraries/libnftnl/default.nix b/pkgs/development/libraries/libnftnl/default.nix
+index 3fb02abfb533..1da5bf5a6de5 100644
+--- a/pkgs/development/libraries/libnftnl/default.nix
++++ b/pkgs/development/libraries/libnftnl/default.nix
+@@ -1,12 +1,12 @@
+-{ lib, stdenv, fetchurl, pkg-config, libmnl }:
++{ lib, stdenv, fetchurl, pkg-config, libmnl, gitUpdater }:
  
- buildPythonPackage rec {
-   pname = "pytest-asyncio";
--  version = "0.23.6"; # N.B.: when updating, tests bleak and aioesphomeapi tests
-+  version = "0.23.7"; # N.B.: when updating, tests bleak and aioesphomeapi tests
-   pyproject = true;
+ stdenv.mkDerivation rec {
+-  version = "1.2.6";
++  version = "1.2.7";
+   pname = "libnftnl";
  
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "pytest-dev";
-     repo = "pytest-asyncio";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-+kyKcVzW05kqtLeC81rk3fJpOtyW3xSYshgl5gqIddE=";
-+    hash = "sha256-WmkZi3bBr3ExBWgA2aDvR+epGyWx63nWfhmI9APrjP0=";
+   src = fetchurl {
+     url = "https://netfilter.org/projects/${pname}/files/${pname}-${version}.tar.xz";
+-    hash = "sha256-zurqLNkhR9oZ8To1p/GkvCdn/4l+g45LR5z1S1nHd/Q=";
++    hash = "sha256-kSJ3T5aAk9XAus3dZ95IDzH6QHNAWn/AWKNLDzh67LM=";
    };
  
-   outputs = [
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     "testout"
-   ];
+   configureFlags = lib.optional (stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17") "LDFLAGS=-Wl,--undefined-version";
+@@ -14,6 +14,13 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ libmnl ];
  
--  nativeBuildInputs = [ setuptools-scm ];
-+  build-system = [ setuptools-scm ];
- 
-   buildInputs = [ pytest ];
- 
++  enableParallelBuilding = true;
++
++  passthru.updateScript = gitUpdater {
++    url = "https://git.netfilter.org/libnftnl";
++    rev-prefix = "libnftnl-";
++  };
++
+   meta = with lib; {
+     description = "Userspace library providing a low-level netlink API to the in-kernel nf_tables subsystem";
+     homepage = "https://netfilter.org/projects/libnftnl/";

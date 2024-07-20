@@ -1,15 +1,27 @@
-From: "pillowtrucker" <pillowtrucker@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gss
-Date: Sat, 20 Jul 2024 16:14:56 +0000
-Message-ID: <328689.c2241196026@nixpkgs.nixlore.dev>
-In-Reply-To: <328689@nixpkgs.nixlore.dev>
-References: <328689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] john: disable unfree code by default
+Date: Sat, 20 Jul 2024 16:21:44 +0000
+Message-ID: <328680.rc1685487026@nixpkgs.nixlore.dev>
+In-Reply-To: <328680.rc1685481951@nixpkgs.nixlore.dev>
+References: <328680@nixpkgs.nixlore.dev> <328680.rc1685481951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328689#issuecomment-2241196026
-X-GitHub-Login: pillowtrucker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328680#discussion_r1685487026
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/317260 this looks a bit suspicious but it's just a guess. The testing infrastructure doesn't check if things like this don't subtly break compilation for anyone using non-standard gcc.{arch,tune} @alyssais
+> diff --git a/pkgs/tools/security/john/default.nix b/pkgs/tools/security/john/default.nix
+> @@ -131,7 +133,7 @@ stdenv.mkDerivation rec {
+>  
+>    meta = with lib; {
+>      description = "John the Ripper password cracker";
+> -    license = licenses.gpl2Plus;
+> +    license = [ licenses.gpl2Plus ] ++ lib.optionals enableUnfree [ licenses.unfree ];
+
+```suggestion
+    license = [ licenses.gpl2Plus ] ++ lib.optionals enableUnfree [ licenses.unfreeRedistributable ];
+```
+This is the suggestion, no other changes needed.
+Though it'd probably make our lives easier to have a proper unrar license entry.

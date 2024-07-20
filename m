@@ -1,24 +1,27 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.triton*: 2.1.0 -> 3.0.0
-Date: Sat, 20 Jul 2024 15:03:34 +0000
-Message-ID: <328247.rc1685463350@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jul 2024 15:06:17 +0000
+Message-ID: <328247.rc1685464137@nixpkgs.nixlore.dev>
 In-Reply-To: <328247@nixpkgs.nixlore.dev>
 References: <328247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328247#discussion_r1685463350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328247#discussion_r1685464137
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/openai-triton/0000-dont-download-ptxas.patch b/pkgs/development/python-modules/openai-triton/0000-dont-download-ptxas.patch
+> diff --git a/pkgs/development/python-modules/triton/binary-hashes.nix b/pkgs/development/python-modules/triton/binary-hashes.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +# To add a new version, run "prefetch.sh 'new-version'" to paste the generated file as follows.
+> +
+> +version:
+> +builtins.getAttr version {
+> +  "3.0.0" = {
+> +    x86_64-linux-38 = {
+> +      name = "triton-3.0.0-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl";
+> +      url = "https://files.pythonhosted.org/packages/ae/b2/048c9ecfdba0e6b0ae3c02eed2d9dd3e9e990a6d46da98555cf0c2232168/triton-3.0.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl";
 
-Instead of manually deleting all invocations of def download_and_copy, I'd suggest we commit a smaller patch that we wouldn't have to rebase as often. E.g.:
-
-```diff
-- def download_and_copy(name, src_path, variable, version, url_func):
-+ def download_and_copy(*args, **kwargs):
-+     print(f"Ignoring download_and_copy(*{args}, **{kwargs})")
-+     return
-```
+The old URLs were consuming from https://download.pytorch.org/whl/, can we keep doing that?

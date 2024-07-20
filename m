@@ -1,25 +1,23 @@
 From: "JustTNE" <JustTNE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/nat: Match iptables behavior with nftables, add externalIP check
-Date: Sat, 20 Jul 2024 05:37:54 +0000
-Message-ID: <277016.c2240934525@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jul 2024 06:44:41 +0000
+Message-ID: <277016.c2240962650@nixpkgs.nixlore.dev>
 In-Reply-To: <277016@nixpkgs.nixlore.dev>
 References: <277016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277016#issuecomment-2240934525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277016#issuecomment-2240962650
 X-GitHub-Login: JustTNE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So... Trying to write these tests has me a little stuck with some unexpected behavior.
+I was able to replicate this with the firewall enabled on the router as well:
+[custom.txt](https://github.com/user-attachments/files/16319109/custom.txt)
 
-I wrote up a minimal test case where two machines in separate networks seem to be able to talk to each other completely without any iptables statements allowing them to do so.
+This means a device from outside the network is indeed able to access any other network connected to the router it seems, unless I'm missing something?? I would appreciate some pointers for sure.
 
-This assumes a disabled firewall, but to me, it seems rather odd that the Linux kernel just goes "yeah that checks out"
- when two unconnected networks try to talk to each other while forwarding is enabled? Is this expected?
-This test is from #279629, so at least someone put some thought into it being there for what I assume is a good reason?
+For now, for the purposes of this pull request, I'm going to solve the one issue this pull request is supposed to solve and put solving the other issues on the to-do list...
 
-Test file here:
-[custom.txt](https://github.com/user-attachments/files/16318960/custom.txt)
-Run with: `nix-build ./custom.txt`
+Edit:
+I found [this](https://github.com/moby/moby/issues/14041) rather detailed discussion on the moby/docker GitHub discussing this issue, seems like it is only relevant if a malicious actor has L2 access to the machine used as a NAT router, which isn't ideal, but nowhere near as big of a deal as I thought it was. I'm going to ignore this issue in the tests.

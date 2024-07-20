@@ -1,51 +1,93 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pv: 1.8.10 -> 1.8.12; migrate to pkgs/by-name and modernize
-Date: Sat, 20 Jul 2024 05:59:50 +0000
-Message-ID: <328596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pv: migrate to pkgs/by-name
+Date: Sat, 20 Jul 2024 05:59:51 +0000
+Message-ID: <328596.patch.4cdf4202b25e@nixpkgs.nixlore.dev>
+In-Reply-To: <328596@nixpkgs.nixlore.dev>
+References: <328596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328596/commits/4cdf4202b25e1439618d0821413483a86b1aa4c8
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-* Migrate to `pkgs/by-name`
-* Modernize by using `src/hash` rather than `src/sha256`
-* Update to 1.8.12
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pv/pv/package.nix  | 23 +++++++++++++++++++++++
+ pkgs/tools/misc/pv/default.nix  | 23 -----------------------
+ pkgs/top-level/all-packages.nix |  2 --
+ 3 files changed, 23 insertions(+), 25 deletions(-)
+ create mode 100644 pkgs/by-name/pv/pv/package.nix
+ delete mode 100644 pkgs/tools/misc/pv/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328596
-base-commit: 82cbb284d39164690797fdf721070c54b6719a28
+diff --git a/pkgs/by-name/pv/pv/package.nix b/pkgs/by-name/pv/pv/package.nix
+new file mode 100644
+index 000000000000..309a78c5400c
+--- /dev/null
++++ b/pkgs/by-name/pv/pv/package.nix
+@@ -0,0 +1,23 @@
++{ lib
++, stdenv
++, fetchurl
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "pv";
++  version = "1.8.10";
++
++  src = fetchurl {
++    url = "https://www.ivarch.com/programs/sources/pv-${finalAttrs.version}.tar.gz";
++    sha256 = "sha256-1MkMF8/NRKqWuYI3cx5PgR4HHUwgUqaJ0tgeZnH1cbE=";
++  };
++
++  meta = {
++    homepage = "https://www.ivarch.com/programs/pv.shtml";
++    description = "Tool for monitoring the progress of data through a pipeline";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ matthiasbeyer ];
++    platforms = lib.platforms.all;
++    mainProgram = "pv";
++  };
++})
+diff --git a/pkgs/tools/misc/pv/default.nix b/pkgs/tools/misc/pv/default.nix
+deleted file mode 100644
+index 309a78c5400c..000000000000
+--- a/pkgs/tools/misc/pv/default.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "pv";
+-  version = "1.8.10";
+-
+-  src = fetchurl {
+-    url = "https://www.ivarch.com/programs/sources/pv-${finalAttrs.version}.tar.gz";
+-    sha256 = "sha256-1MkMF8/NRKqWuYI3cx5PgR4HHUwgUqaJ0tgeZnH1cbE=";
+-  };
+-
+-  meta = {
+-    homepage = "https://www.ivarch.com/programs/pv.shtml";
+-    description = "Tool for monitoring the progress of data through a pipeline";
+-    license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [ matthiasbeyer ];
+-    platforms = lib.platforms.all;
+-    mainProgram = "pv";
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b2018bdc1ec2..5433f593d2bb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11919,8 +11919,6 @@ with pkgs;
+ 
+   pure-prompt = callPackage ../shells/zsh/pure-prompt { };
+ 
+-  pv = callPackage ../tools/misc/pv { };
+-
+   pwgen = callPackage ../tools/security/pwgen { };
+ 
+   pwgen-secure = callPackage ../tools/security/pwgen-secure { };

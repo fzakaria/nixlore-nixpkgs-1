@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: make systemd service wait for BIND to be ready
-Date: Sat, 20 Jul 2024 13:59:12 +0000
-Message-ID: <316139.c2241159988@nixpkgs.nixlore.dev>
-In-Reply-To: <316139@nixpkgs.nixlore.dev>
-References: <316139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dyalog: 19.0.48958 -> 19.0.49960, also apply patchelf to dyalog.rt
+Date: Sat, 20 Jul 2024 16:38:14 +0000
+Message-ID: <316495.r2190020330@nixpkgs.nixlore.dev>
+In-Reply-To: <316495@nixpkgs.nixlore.dev>
+References: <316495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316139#issuecomment-2241159988
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316495#pullrequestreview-2190020330
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1844
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>

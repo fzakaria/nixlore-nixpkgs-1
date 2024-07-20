@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] music-assistant: init at 2.0.7
-Date: Thu, 18 Jul 2024 00:31:18 +0000
-Message-ID: <311927.merged.1721262678@nixpkgs.nixlore.dev>
-In-Reply-To: <311927@nixpkgs.nixlore.dev>
-References: <311927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] stdenv/freebsd: revive
+Date: Sat, 20 Jul 2024 04:24:00 +0000
+Message-ID: <311795.c2240908680@nixpkgs.nixlore.dev>
+In-Reply-To: <311795@nixpkgs.nixlore.dev>
+References: <311795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311927
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311795#issuecomment-2240908680
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf8439efaebcaffcee3471e1fe6095b063dce4a1.
+The other depending pr has been merged.

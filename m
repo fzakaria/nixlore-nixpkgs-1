@@ -1,50 +1,58 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.pypoint: 2.3.2 -> 3.0.0
-Date: Sat, 20 Jul 2024 07:34:42 +0000
-Message-ID: <328609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.pypoint: 2.3.2 -> 3.0.0
+Date: Sat, 20 Jul 2024 07:34:43 +0000
+Message-ID: <328609.patch.8c80bad17dc7@nixpkgs.nixlore.dev>
+In-Reply-To: <328609@nixpkgs.nixlore.dev>
+References: <328609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328609/commits/8c80bad17dc72dc4d133068d3ecf8ee85a8e00f9
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Diff: https://github.com/fredrike/pypoint/compare/v2.3.2...v3.0.0
-
-Home Assistant PR: https://github.com/home-assistant/core/pull/118243
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pypoint/default.nix          | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328609
-base-commit: e2b6e7e77f796bf09a93ebc4c4329fd355543d6a
+diff --git a/pkgs/development/python-modules/pypoint/default.nix b/pkgs/development/python-modules/pypoint/default.nix
+index e0e5aab54350..d7062da6c80b 100644
+--- a/pkgs/development/python-modules/pypoint/default.nix
++++ b/pkgs/development/python-modules/pypoint/default.nix
+@@ -2,26 +2,25 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  authlib,
+-  httpx,
++  setuptools,
++  aiohttp,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pypoint";
+-  version = "2.3.2";
+-  format = "setuptools";
++  version = "3.0.0";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "fredrike";
+     repo = "pypoint";
+     rev = "v${version}";
+-    hash = "sha256-tQ5rQs6ECn9O9dVXKWhmy9BBpOzgqSmwpmbIRbJn2CQ=";
++    hash = "sha256-Ri+vf/vnjQQ+9eZ1Gzt+v68FAxVGt0IY9S3SpeVem3A=";
+   };
+ 
+-  propagatedBuildInputs = [
+-    authlib
+-    httpx
+-  ];
++  build-system = [ setuptools ];
++
++  dependencies = [ aiohttp ];
+ 
+   # upstream has no tests
+   doCheck = false;

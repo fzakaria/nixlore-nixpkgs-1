@@ -1,81 +1,33 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/ollama: harden systemd unit
-Date: Sat, 20 Jul 2024 18:10:25 +0000
-Message-ID: <328713.patch.12897b37a8a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/doc/rl-2411: add ollama changes
+Date: Sat, 20 Jul 2024 18:10:26 +0000
+Message-ID: <328713.patch.bd473ceae3f5@nixpkgs.nixlore.dev>
 In-Reply-To: <328713@nixpkgs.nixlore.dev>
 References: <328713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328713/commits/12897b37a8a0e5cb186f809773afdbc403947353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328713/commits/bd473ceae3f53d8f10bb3656d7a764158e856f66
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested with CPU and CUDA acceleration. Researched for ROCm, but I have no
-compatible card to test it with.
 ---
- nixos/modules/services/misc/ollama.nix | 50 +++++++++++++++++++++++++-
- 1 file changed, 49 insertions(+), 1 deletion(-)
+ nixos/doc/manual/release-notes/rl-2411.section.md | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
-index be86ecb70e10..7d0b66c4f8a2 100644
---- a/nixos/modules/services/misc/ollama.nix
-+++ b/nixos/modules/services/misc/ollama.nix
-@@ -177,7 +177,55 @@ in
-         ExecStart = "${lib.getExe ollamaPackage} serve";
-         WorkingDirectory = cfg.home;
-         StateDirectory = [ "ollama" ];
--        ReadWritePaths = [ cfg.models ];
-+        ReadWritePaths = [
-+          cfg.home
-+          cfg.models
-+        ];
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 38168b312e41..348e6be5498c 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -133,6 +133,10 @@
+ - The Invoiceplane module now only accepts the structured `settings` option.
+   `extraConfig` is now removed.
+ 
++- The `ollama` services replaces its `sandbox` toggle with options to configure
++  a static `user` and `group`. The `writablePaths` option has been removed and
++  the models directory is now always exempt from sandboxing.
 +
-+        CapabilityBoundingSet = [ "" ];
-+        DeviceAllow = [
-+          # CUDA
-+          # https://docs.nvidia.com/dgx/pdf/dgx-os-5-user-guide.pdf
-+          "char-nvidiactl"
-+          "char-nvidia-caps"
-+          "char-nvidia-uvm"
-+          # ROCm
-+          "char-drm"
-+          "char-kfd"
-+        ];
-+        DevicePolicy = "closed";
-+        LockPersonality = true;
-+        MemoryDenyWriteExecute = true;
-+        NoNewPrivileges = true;
-+        PrivateDevices = false; # hides acceleration devices
-+        PrivateTmp = true;
-+        PrivateUsers = true;
-+        ProcSubset = "all"; # /proc/meminfo
-+        ProtectClock = true;
-+        ProtectControlGroups = true;
-+        ProtectHome = true;
-+        ProtectHostname = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectProc = "invisible";
-+        ProtectSystem = "strict";
-+        RemoveIPC = true;
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        RestrictSUIDSGID = true;
-+        RestrictAddressFamilies = [
-+          "AF_INET"
-+          "AF_INET6"
-+          "AF_UNIX"
-+        ];
-+        SupplementaryGroups = [ "render" ]; # for rocm to access /dev/dri/renderD* devices
-+        SystemCallArchitectures = "native";
-+        SystemCallFilter = [
-+          "@system-service @resources"
-+          "~@privileged"
-+        ];
-+        UMask = "0077";
-       };
-       postStart = mkBefore ''
-         set -x
+ - Legacy package `stalwart-mail_0_6` was dropped, please note the
+   [manual upgrade process](https://github.com/stalwartlabs/mail-server/blob/main/UPGRADING.md)
+   before changing the package to `pkgs.stalwart-mail` in

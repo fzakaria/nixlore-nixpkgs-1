@@ -1,15 +1,21 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pcsx2-bin: 1.7.5919 -> 2.1.17, derivation improvements
-Date: Sat, 20 Jul 2024 09:52:13 +0000
-Message-ID: <328620.c2241066873@nixpkgs.nixlore.dev>
-In-Reply-To: <328620@nixpkgs.nixlore.dev>
-References: <328620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] FreeBSD stdenv: re-init
+Date: Sat, 20 Jul 2024 09:53:09 +0000
+Message-ID: <328582.rc1685353254@nixpkgs.nixlore.dev>
+In-Reply-To: <328582.patch.9dbd5a9a9db3@nixpkgs.nixlore.dev>
+References: <328582@nixpkgs.nixlore.dev> <328582.patch.9dbd5a9a9db3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328620#issuecomment-2241066873
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328582#discussion_r1685353254
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/darwin-maintainers tested on `aarch64-darwin` via Rosetta, would be great if anyone could test this on `x86_64-darwin` 🙏🏻
+> diff --git a/pkgs/stdenv/freebsd/bootstrap-files/x86_64-unknown-freebsd.nix b/pkgs/stdenv/freebsd/bootstrap-files/x86_64-unknown-freebsd.nix
+> @@ -0,0 +1,13 @@
+> +{
+> +  unpack = import <nix/fetchurl.nix> {
+> +    url = "http://192.168.122.1:8000/result/on-server/unpack.nar.xz";
+
+Note for myself: This should be replaced with tarballs.nixos.org

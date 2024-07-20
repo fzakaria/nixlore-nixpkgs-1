@@ -1,15 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "kidq330" <kidq330@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.lspce: 1.1.0-unstable-2024-07-13 -> 1.1.0-unstable-2024-07-14
-Date: Sat, 20 Jul 2024 20:57:04 +0000
-Message-ID: <328551.merged.1721509024@nixpkgs.nixlore.dev>
-In-Reply-To: <328551@nixpkgs.nixlore.dev>
-References: <328551@nixpkgs.nixlore.dev>
+Subject: Re: [gnome-boxes][NixOS Installer] 'The screen is too small to display the installer'
+Date: Sat, 20 Jul 2024 21:14:19 +0000
+Message-ID: <328520.c2241296157@nixpkgs.nixlore.dev>
+In-Reply-To: <328520@nixpkgs.nixlore.dev>
+References: <328520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328551
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328520#issuecomment-2241296157
+X-GitHub-Login: kidq330
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48130878ae56623b325a5d71fb5f4a2f29ff24ae.
+> Also did you try closing the existing window after changing the resolution and relaunching the installer?
+
+Yep, that worked. Didn't think to check whether a newer stable version is out, thanks!

@@ -1,49 +1,59 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacsPackages.hsc3-mode: trivialBuild -> melpaBuild
-Date: Sat, 20 Jul 2024 03:28:32 +0000
-Message-ID: <328579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacsPackages.hsc3-mode: trivialBuild -> melpaBuild
+Date: Sat, 20 Jul 2024 03:28:33 +0000
+Message-ID: <328579.patch.78b169669644@nixpkgs.nixlore.dev>
+In-Reply-To: <328579@nixpkgs.nixlore.dev>
+References: <328579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328579/commits/78b16966964481b69b77b97170021d2460f851a0
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 In addition, get source from haskellPackages.hsc3.
-related: https://github.com/NixOS/nixpkgs/issues/278925
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual-packages/hsc3/default.nix          | 26 ++++++++++---------
+ 1 file changed, 14 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328579
-base-commit: 82cbb284d39164690797fdf721070c54b6719a28
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/hsc3/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/hsc3/default.nix
+index 86b9e274a967..efa79b9ebb05 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/hsc3/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/hsc3/default.nix
+@@ -1,21 +1,23 @@
+-{ lib, trivialBuild, fetchurl, haskell-mode }:
++{
++  melpaBuild,
++  haskell-mode,
++  haskellPackages,
++}:
+ 
+-trivialBuild rec {
++let
++  inherit (haskellPackages) hsc3;
++in
++melpaBuild {
+   pname = "hsc3-mode";
+-  version = "0.15";
++  ename = "hsc3";
++  inherit (hsc3) src version;
+ 
+-  src = fetchurl {
+-    url = "mirror://hackage/hsc3-${version}/hsc3-${version}.tar.gz";
+-    sha256 = "2f3b15655419cf8ebe25ab1c6ec22993b2589b4ffca7c3a75ce478ca78a0bde6";
+-  };
++  files = ''("emacs/*.el")'';
+ 
+   packageRequires = [ haskell-mode ];
+ 
+-  sourceRoot = "hsc3-${version}/emacs";
+-
+   meta = {
+-    homepage = "http://rd.slavepianos.org/?t=hsc3";
+-    description = "hsc3 mode package for Emacs";
+-    platforms = lib.platforms.unix;
++    inherit (hsc3.meta) homepage license;
++    description = "Emacs mode for hsc3";
+   };
+ }

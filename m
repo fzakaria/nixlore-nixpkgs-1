@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: 9.1.0509 -> 9.1.0595
-Date: Sat, 20 Jul 2024 13:49:23 +0000
-Message-ID: <328138.merged.1721483363@nixpkgs.nixlore.dev>
-In-Reply-To: <328138@nixpkgs.nixlore.dev>
-References: <328138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] encore: init at version 1.39.0
+Date: Sat, 20 Jul 2024 13:53:08 +0000
+Message-ID: <328519.c2241158616@nixpkgs.nixlore.dev>
+In-Reply-To: <328519@nixpkgs.nixlore.dev>
+References: <328519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328138
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328519#issuecomment-2241158616
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 05cef5fd252a73ae61e3e0db0c24940b22423471.
+That sounds very reasonable to me, @luisnquin, thanks for putting in the effort, much appreciated :pray:

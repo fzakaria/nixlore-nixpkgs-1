@@ -1,47 +1,72 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] h2: 2.2.224 -> 2.3.230
-Date: Sat, 20 Jul 2024 08:44:03 +0000
-Message-ID: <328617.patch.9cfb067dff0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] h2: reformat with nixfmt-rfc-style, remove `with lib;`
+Date: Sat, 20 Jul 2024 08:44:04 +0000
+Message-ID: <328617.patch.1a1be4a174b1@nixpkgs.nixlore.dev>
 In-Reply-To: <328617@nixpkgs.nixlore.dev>
 References: <328617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328617/commits/9cfb067dff0dbc8b05e8678c9fc93c21ea0d6d27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328617/commits/1a1be4a174b181f8d01b7ee1fc36f05ca7e74bb2
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/h2database/h2database/releases/tag/version-2.3.230
-https://github.com/h2database/h2database/compare/version-2.2.224...version-2.3.230
 ---
- pkgs/servers/h2/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/h2/default.nix | 28 ++++++++++++++++++++++------
+ 1 file changed, 22 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/servers/h2/default.nix b/pkgs/servers/h2/default.nix
-index a083075711b8..4574a47e3096 100644
+index 4574a47e3096..5398d1eef0c5 100644
 --- a/pkgs/servers/h2/default.nix
 +++ b/pkgs/servers/h2/default.nix
-@@ -2,7 +2,7 @@
+@@ -1,10 +1,20 @@
+-{ lib, maven, fetchFromGitHub, jre, makeWrapper, nix-update-script }:
++{
++  fetchFromGitHub,
++  jre,
++  lib,
++  makeWrapper,
++  maven,
++  nix-update-script,
++}:
  
  maven.buildMavenPackage rec {
    pname = "h2";
--  version = "2.2.224";
-+  version = "2.3.230";
+   version = "2.3.230";
  
-   outputs = [ "out" "doc" ];
+-  outputs = [ "out" "doc" ];
++  outputs = [
++    "out"
++    "doc"
++  ];
  
-@@ -10,11 +10,11 @@ maven.buildMavenPackage rec {
+   src = fetchFromGitHub {
      owner = "h2database";
-     repo = "h2database";
-     rev = "refs/tags/version-${version}";
--    hash = "sha256-pS9jSiuInA0eULPOZK5cjwr9y5KDVY51blhZ9vs4z+g=";
-+    hash = "sha256-zF33xqsTIXSdOSqBeX/uuEdi36btn6gS/fmbxcgsSpg=";
+@@ -32,16 +42,22 @@ maven.buildMavenPackage rec {
+   '';
+ 
+   passthru.updateScript = nix-update-script {
+-    extraArgs = [ "--version-regex" "^version-([0-9.]+)$" ];
++    extraArgs = [
++      "--version-regex"
++      "^version-([0-9.]+)$"
++    ];
    };
  
-   mvnParameters = "-f h2/pom.xml";
--  mvnHash = "sha256-kWRwaHb9+O07/jq8tgQnYpJa6zFsAMBCEnhT7HNKM4s=";
-+  mvnHash = "sha256-ue1X0fswi3C9uqJ/cVCf/qd2XStMve1k1qA+IsREOGk=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+-  meta = with lib; {
++  meta = {
+     description = "Java SQL database";
+     homepage = "https://h2database.com/html/main.html";
+     changelog = "https://h2database.com/html/changelog.html";
+-    license = licenses.mpl20;
++    license = lib.licenses.mpl20;
+     platforms = lib.platforms.unix;
+-    maintainers = with maintainers; [ mahe anthonyroussel ];
++    maintainers = with lib.maintainers; [
++      mahe
++      anthonyroussel
++    ];
+     mainProgram = "h2";
+   };
+ }

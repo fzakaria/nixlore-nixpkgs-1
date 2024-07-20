@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.ppsspp: unstable-2024-07-02 -> unstable-2024-07-20
-Date: Sat, 20 Jul 2024 20:33:16 +0000
-Message-ID: <328740.patch.c167f4e1dbcb@nixpkgs.nixlore.dev>
-In-Reply-To: <328740@nixpkgs.nixlore.dev>
-References: <328740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/appimage: support both type-1 and type-2 appimages in binfmt
+Date: Sat, 20 Jul 2024 20:33:35 +0000
+Message-ID: <328662.rc1685532094@nixpkgs.nixlore.dev>
+In-Reply-To: <328662.patch.1d1676b2eee6@nixpkgs.nixlore.dev>
+References: <328662@nixpkgs.nixlore.dev> <328662.patch.1d1676b2eee6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328740/commits/c167f4e1dbcb4401e455a499a7d6182772ac7d37
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328662#discussion_r1685532094
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/programs/appimage.nix b/nixos/modules/programs/appimage.nix
+> @@ -18,16 +23,31 @@ in
+> [...]
+> +          recognitionType = "magic";
+> +          offset = 0;
+> +          mask = ''\xff\xff\xff\xff\x00\x00\x00\x00\xff\xff\xff'';
+> +        };
+> +      in
+> +      {
+> +        appimage_type_1 = appimage_common // {
+> +          magicOrExtension = ''\x7fELF....AI\x01'';
 
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 77b9e6cef4b5..0c8b98666a68 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -663,11 +663,11 @@
-         "src": {
-             "owner": "hrydgard",
-             "repo": "ppsspp",
--            "rev": "0b76d443e2c6992107666111d6c0ab994a39451d",
--            "hash": "sha256-PMt8zqDbGhVUeHIA2uvBvQAfsaCwZzVcnLT8fJ6Fexo=",
-+            "rev": "5edd02ef0a81fec0b9f0e6423cbea96123af083f",
-+            "hash": "sha256-h+hXuRT/0UizOeJgdG4kqWk3mzl6Y88IdHDK/2XqsPA=",
-             "fetchSubmodules": true
-         },
--        "version": "unstable-2024-07-02"
-+        "version": "unstable-2024-07-20"
-     },
-     "prboom": {
-         "fetcher": "fetchFromGitHub",
+I don't know the mechanism here well enough but is it perhaps possible to just ignore the lowest byte here?

@@ -1,17 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libwacom: checks are flakey
-Date: Sat, 20 Jul 2024 16:13:47 +0000
-Message-ID: <328140.c2241195753@nixpkgs.nixlore.dev>
-In-Reply-To: <328140@nixpkgs.nixlore.dev>
-References: <328140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.triton*: 2.1.0 -> 3.0.0
+Date: Sat, 20 Jul 2024 16:15:03 +0000
+Message-ID: <328247.c2241196041@nixpkgs.nixlore.dev>
+In-Reply-To: <328247@nixpkgs.nixlore.dev>
+References: <328247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328140#issuecomment-2241195753
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328247#issuecomment-2241196041
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same problem. It's really irritating. Appears to be some sort of 30 second wall time deadline, which under load isn't reasonable.
+> there is an extra pkg "lit" which has llvm-lit in it
 
-Sadly the log for the failure has rolled. Next time it happens I'll post here.
+That's precisely what I'm talking about and I believe that's what the triton build relied on before. Not sure how that composes with the newer llvm

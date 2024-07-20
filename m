@@ -1,50 +1,46 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wv: fix build with clang 16 and on Darwin
-Date: Sat, 20 Jul 2024 14:27:02 +0000
-Message-ID: <328676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wv: fix build with clang 16 and on Darwin
+Date: Sat, 20 Jul 2024 14:27:03 +0000
+Message-ID: <328676.patch.37a736fb8592@nixpkgs.nixlore.dev>
+In-Reply-To: <328676@nixpkgs.nixlore.dev>
+References: <328676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328676/commits/37a736fb859236ddbaa5002c6ed3e1f35e908828
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 - Clang 16 makes implicit int conversions and incompatible function pointer types errors by default. Turn these into warnings; and
 - Work around and issue with case-insensitive filesystems that prevents building on Darwin.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/wv/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328676
-base-commit: 94aa31c552d2d46daa25f99e872de475c8f9e027
+diff --git a/pkgs/tools/misc/wv/default.nix b/pkgs/tools/misc/wv/default.nix
+index 0d2443be9f9b..f05465ac1475 100644
+--- a/pkgs/tools/misc/wv/default.nix
++++ b/pkgs/tools/misc/wv/default.nix
+@@ -22,13 +22,19 @@ stdenv.mkDerivation (finalAttrs: {
+     "PKG_CONFIG=${buildPackages.pkg-config}/bin/${buildPackages.pkg-config.targetPrefix}pkg-config"
+   ];
+ 
++  env.NIX_CFLAGS_COMPILE =
++    # Suppress incompatible function pointer and int conversion errors when building with newer versions of clang 16.
++    lib.optionalString stdenv.cc.isClang "-Wno-error=incompatible-function-pointer-types -Wno-error=int-conversion";
++
+   hardeningDisable = [ "format" ];
+ 
+   enableParallelBuilding = true;
+ 
+-  # autoreconfHook fails hard if these two files do not exist
++  # autoreconfHook fails hard if these two files do not exist.
++  # The extra move is to work around case-insensitive filesystems.
+   postPatch = ''
+-    touch AUTHORS ChangeLog
++    touch AUTHORS
++    mv CHANGELOG ChangeLog~ && mv ChangeLog~ ChangeLog
+   '';
+ 
+   meta = {

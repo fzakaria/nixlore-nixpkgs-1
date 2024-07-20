@@ -1,29 +1,27 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openvpn3: v20 -> v23
-Date: Fri, 19 Jul 2024 23:53:51 +0000
-Message-ID: <326623.rc1685158811@nixpkgs.nixlore.dev>
-In-Reply-To: <326623.rc1676325712@nixpkgs.nixlore.dev>
-References: <326623@nixpkgs.nixlore.dev> <326623.rc1676325712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pysolfc: 2.21.0 -> 3.0.0
+Date: Sat, 20 Jul 2024 01:41:19 +0000
+Message-ID: <326917.rc1685193933@nixpkgs.nixlore.dev>
+In-Reply-To: <326917.rc1677165562@nixpkgs.nixlore.dev>
+References: <326917@nixpkgs.nixlore.dev> <326917.rc1677165562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326623#discussion_r1685158811
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326917#discussion_r1685193933
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/openvpn3.nix b/nixos/modules/programs/openvpn3.nix
-> @@ -1,43 +1,42 @@
+> diff --git a/pkgs/by-name/py/pysolfc/package.nix b/pkgs/by-name/py/pysolfc/package.nix
+> @@ -0,0 +1,108 @@
 > [...]
-> -      cfg.package
-> -    ];
-> -  };
-> +    environment.systemPackages = [ cfg.package ];
+> +    postPatch = ''
+> +      desktop-file-edit \
+> +        --set-key Icon \
+> +        --set-value ${placeholder "out"}/share/icons/pysol01.png data/pysol.desktop
+> +    '';
 > +
-> +    systemd.packages = [ cfg.package ];
->  
-> +    system.activationScripts.openvpn3-admin-init-config = ''
+> +    preBuild = ''
+> +      export OLD_PYTHONPATH=''${PYTHONPATH}
 
-Thanks a lot for your feedback! I've implemented this logic in the module: now the configurations are written to `/etc` at the right moment and are modifiable via module configuration.
-
-Now marking the PR as ready for review
+OK. Done.

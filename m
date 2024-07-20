@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycloak: 25.0.1 -> 25.0.2
-Date: Sat, 20 Jul 2024 19:32:22 +0000
-Message-ID: <328170.merged.1721503942@nixpkgs.nixlore.dev>
-In-Reply-To: <328170@nixpkgs.nixlore.dev>
-References: <328170@nixpkgs.nixlore.dev>
+Subject: Re: libwacom: checks are flakey
+Date: Sat, 20 Jul 2024 19:33:09 +0000
+Message-ID: <328140.c2241270691@nixpkgs.nixlore.dev>
+In-Reply-To: <328140@nixpkgs.nixlore.dev>
+References: <328140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328170
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328140#issuecomment-2241270691
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2caf40ce65aa5b554aa9bc773f4a85efa31e6614.
+Is this the generic meson timeout? In that case this would be a duplicate of https://github.com/NixOS/nixpkgs/issues/247024 (Oh, hi there, me.)
+
+Though I had thought https://github.com/NixOS/nixpkgs/pull/213845 would fix this?
+
+cc @alyssais

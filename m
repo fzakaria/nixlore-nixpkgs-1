@@ -1,52 +1,52 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "eymeric" <eymericdechelette@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] onlyoffice-documentserver: enable aarch64-linux support
-Date: Sat, 20 Jul 2024 14:42:40 +0000
-Message-ID: <328679@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] onlyoffice-documentserver: enable aarch64-linux support
+Date: Sat, 20 Jul 2024 14:42:41 +0000
+Message-ID: <328679.patch.2608b3990cc7@nixpkgs.nixlore.dev>
+In-Reply-To: <328679@nixpkgs.nixlore.dev>
+References: <328679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328679/commits/2608b3990cc7280eccff2be50d9fab9a05d4d8bb
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I enabled the arm64 support. 
-
-## Things done
-
-Add arm64 in the meta platforms and modified the url to fetch the arm of amd version following the host platform.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-
 ---
+ .../onlyoffice-documentserver/default.nix        | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328679
-base-commit: a06faef97405068c4ccf1c201a579d6a2fe4d033
+diff --git a/pkgs/servers/onlyoffice-documentserver/default.nix b/pkgs/servers/onlyoffice-documentserver/default.nix
+index 8cc68f6e502d..e494344d72cd 100644
+--- a/pkgs/servers/onlyoffice-documentserver/default.nix
++++ b/pkgs/servers/onlyoffice-documentserver/default.nix
+@@ -17,10 +17,16 @@ let
+     pname = "onlyoffice-documentserver";
+     version = "8.1.3";
+ 
+-    src = fetchurl {
+-      url = "https://github.com/ONLYOFFICE/DocumentServer/releases/download/v${lib.concatStringsSep "." (lib.take 3 (lib.splitVersion version))}/onlyoffice-documentserver_amd64.deb";
+-      sha256 = "sha256-jCwcXb97Z9/ZofKLYneJxKAnaZE/Hwvm34GLQu/BoUM=";
+-    };
++    src = fetchurl ({
++      "aarch64-linux" = {
++        url = "https://github.com/ONLYOFFICE/DocumentServer/releases/download/v${version}/onlyoffice-documentserver_arm64.deb";
++        sha256 = "sha256-+7hHz1UcnlJNhBAVaYQwK0m2tkgsfbjqY3oa8XU0yxo=";
++      };
++      "x86_64-linux" = {
++        url = "https://github.com/ONLYOFFICE/DocumentServer/releases/download/v${version}/onlyoffice-documentserver_amd64.deb";
++        sha256 = "sha256-jCwcXb97Z9/ZofKLYneJxKAnaZE/Hwvm34GLQu/BoUM=";
++      };
++    }.${stdenv.hostPlatform.system} or (throw "unsupported system ${stdenv.hostPlatform.system}"));
+ 
+     preferLocalBuild = true;
+ 
+@@ -144,7 +150,7 @@ let
+       '';
+       homepage = "https://github.com/ONLYOFFICE/DocumentServer";
+       license = licenses.agpl3Plus;
+-      platforms = [ "x86_64-linux" ];
++      platforms = [ "x86_64-linux" "aarch64-linux" ];
+       sourceProvenance = [ sourceTypes.binaryNativeCode ];
+       maintainers = with maintainers; [ SuperSandro2000 ];
+     };

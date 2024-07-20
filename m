@@ -1,15 +1,29 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.borb: adopt
-Date: Sat, 20 Jul 2024 02:16:38 +0000
-Message-ID: <322519.c2240866222@nixpkgs.nixlore.dev>
-In-Reply-To: <322519@nixpkgs.nixlore.dev>
-References: <322519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hbase: version upgrades
+Date: Sat, 20 Jul 2024 15:25:47 +0000
+Message-ID: <322173.c2241183938@nixpkgs.nixlore.dev>
+In-Reply-To: <322173@nixpkgs.nixlore.dev>
+References: <322173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322519#issuecomment-2240866222
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322173#issuecomment-2241183938
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like this bump already happened in https://github.com/NixOS/nixpkgs/pull/320924. This is only an adoption now
+```
+1 package added:
+hbase_2_5 (init at 2.5.9)
+
+3 packages updated:
+hbase_2_4 (2.4.17 → 2.4.18) hbase (2.5.4 → 2.6.0) hbase3 (3.0.0-alpha-3 → 3.0.0-beta-1)
+
+$ nix build --file /nix/store/2y9qmym3s77cxs8whmmdqc2z4hqhy0y2-nixpkgs-review-2.10.5/lib/python3.11/site-packages/nixpkgs_review/nix/review-shell.nix --nix-path 'nixpkgs=/home/illustris/.cache/nixpkgs-review/pr-322173/nixpkgs nixpkgs-overlays=/tmp/tmpm2yc45pz' --extra-experimental-features 'nix-command no-url-literals' --no-link --keep-going --no-allow-import-from-derivation --option build-use-sandbox relaxed --argstr system x86_64-linux --argstr nixpkgs-path /home/illustris/.cache/nixpkgs-review/pr-322173/nixpkgs --argstr nixpkgs-config-path /tmp/tmpx_mpyb8l.nix --argstr attrs-path /home/illustris/.cache/nixpkgs-review/pr-322173/attrs.nix
+
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/322173
+
+4 packages built:
+hbase hbase3 hbase_2_4 hbase_2_5
+```

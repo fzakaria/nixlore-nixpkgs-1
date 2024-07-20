@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/proxmoxImage: fix build
-Date: Sat, 20 Jul 2024 22:55:06 +0000
-Message-ID: <328604.c2241324220@nixpkgs.nixlore.dev>
-In-Reply-To: <328604@nixpkgs.nixlore.dev>
-References: <328604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.uv: 0.2.26 -> 0.2.27
+Date: Sat, 20 Jul 2024 22:59:22 +0000
+Message-ID: <328664.c2241325133@nixpkgs.nixlore.dev>
+In-Reply-To: <328664@nixpkgs.nixlore.dev>
+References: <328664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328604#issuecomment-2241324220
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328664#issuecomment-2241325133
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 328664` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4295
+  6 packages built:
+
+- hatch
+- hatch.dist
+- python311Packages.uv
+- python311Packages.uv.dist
+- uv (python312Packages.uv)
+- uv.dist (python312Packages.uv.dist)

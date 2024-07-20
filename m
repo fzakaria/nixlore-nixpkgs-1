@@ -1,15 +1,17 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "TilCreator" <TilCreator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_vaultwarden_1.30.5_=E2=86=92_1.31.0?=
-Date: Sat, 20 Jul 2024 08:40:27 +0000
-Message-ID: <325679.c2241047057@nixpkgs.nixlore.dev>
-In-Reply-To: <325679@nixpkgs.nixlore.dev>
-References: <325679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pjsip: fix build on python 3.12
+Date: Sat, 20 Jul 2024 09:12:20 +0000
+Message-ID: <325827.r2189835520@nixpkgs.nixlore.dev>
+In-Reply-To: <325827@nixpkgs.nixlore.dev>
+References: <325827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325679#issuecomment-2241047057
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325827#pullrequestreview-2189835520
+X-GitHub-Login: TilCreator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@colonelpanic8 it should be fixed in #327019
+Approved.
+
+Reviewed-by: TilCreator <TilCreator@users.noreply.github.com>

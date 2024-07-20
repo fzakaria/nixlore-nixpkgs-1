@@ -1,15 +1,18 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] jansson: adopt; modernize; add more checks
-Date: Sat, 20 Jul 2024 07:29:50 +0000
-Message-ID: <319221.merged.1721460590@nixpkgs.nixlore.dev>
-In-Reply-To: <319221@nixpkgs.nixlore.dev>
-References: <319221@nixpkgs.nixlore.dev>
+Subject: Re: gwe: NV-CONTROL X extension not found
+Date: Sat, 20 Jul 2024 08:03:40 +0000
+Message-ID: <319117.c2241027460@nixpkgs.nixlore.dev>
+In-Reply-To: <319117@nixpkgs.nixlore.dev>
+References: <319117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319221
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319117#issuecomment-2241027460
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 726f3ec8b586773e749987497059fa2f64e5df59.
+I don't think GWE even supports Wayland yet.
+
+https://gitlab.com/leinardi/gwe/-/issues/125
+https://gitlab.com/leinardi/gwe/-/merge_requests/80

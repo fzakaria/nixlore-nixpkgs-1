@@ -1,33 +1,32 @@
 From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] haskellPackages.streamly-bytestring: remove dontCheck
-Date: Sat, 20 Jul 2024 17:34:55 +0000
-Message-ID: <328706.patch.b6f921c1bb25@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] haskellPackages.trie-simple: remove override
+Date: Sat, 20 Jul 2024 17:34:56 +0000
+Message-ID: <328706.patch.a0aeb6bae52c@nixpkgs.nixlore.dev>
 In-Reply-To: <328706@nixpkgs.nixlore.dev>
 References: <328706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328706/commits/b6f921c1bb259ecf0d6a01492eb22d5cbf2e314c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328706/commits/a0aeb6bae52c1f9d07ffc1481e1e1f9c1c676820
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 376ff90ab77b..c21026bfd6a7 100644
+index c21026bfd6a7..ab96e96572cd 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -578,9 +578,8 @@ self: super: {
-   HerbiePlugin = dontCheck super.HerbiePlugin;
-   wai-cors = dontCheck super.wai-cors;
+@@ -792,9 +792,6 @@ self: super: {
+   # 2023-06-26: Test failure: https://hydra.nixos.org/build/224869905
+   comfort-blas = dontCheck super.comfort-blas;
  
--  # 2022-01-29: Tests fail: https://github.com/psibi/streamly-bytestring/issues/27
-   # 2022-02-14: Strict upper bound: https://github.com/psibi/streamly-bytestring/issues/30
--  streamly-bytestring = dontCheck (doJailbreak super.streamly-bytestring);
-+  streamly-bytestring = doJailbreak super.streamly-bytestring;
- 
-   # 2024-05-18: Upstream tests against a different pandoc version
-   pandoc-crossref = dontCheck super.pandoc-crossref;
+-  # 2022-06-26: Too strict lower bound on semialign.
+-  trie-simple = doJailbreak super.trie-simple;
+-
+   # These test suites run for ages, even on a fast machine. This is nuts.
+   Random123 = dontCheck super.Random123;
+   systemd = dontCheck super.systemd;

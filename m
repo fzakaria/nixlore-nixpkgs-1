@@ -1,52 +1,72 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "Morgan Helton" <mhelton@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] theforceengine: 1.09.540 -> 1.10.000
-Date: Sat, 20 Jul 2024 19:21:56 +0000
-Message-ID: <328725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] theforceengine: 1.09.540 -> 1.10.000
+Date: Sat, 20 Jul 2024 19:21:57 +0000
+Message-ID: <328725.patch.03df011c3b28@nixpkgs.nixlore.dev>
+In-Reply-To: <328725@nixpkgs.nixlore.dev>
+References: <328725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328725/commits/03df011c3b284e45d3395197505c552a39f06a6a
 X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/luciusDXL/TheForceEngine/compare/v1.09.540...v1.10.000
-- include SDL2 static libraries
-- allow binary to find `zenity` for file browsing
-- move to `by-name`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/theforceengine/default.nix | 21 ++++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328725
-base-commit: 4c3b87ce7c1119c2be15ce2dcf36ff7c599df81e
+diff --git a/pkgs/games/theforceengine/default.nix b/pkgs/games/theforceengine/default.nix
+index 8695045d3528..4b66b253f9e0 100644
+--- a/pkgs/games/theforceengine/default.nix
++++ b/pkgs/games/theforceengine/default.nix
+@@ -9,17 +9,23 @@
+ , alsa-lib
+ , cmake
+ , pkg-config
++, zenity
+ }:
+-
++let
++  # package depends on SDL2main static library
++  SDL2' = SDL2.override {
++    withStatic = true;
++  };
++in
+ stdenv.mkDerivation rec {
+   pname = "theforceengine";
+-  version = "1.09.540";
++  version = "1.10.000";
+ 
+   src = fetchFromGitHub {
+     owner = "luciusDXL";
+     repo = "TheForceEngine";
+     rev = "v${version}";
+-    sha256 = "sha256-s54X6LZdk7daIlQPHyRBxc8MLS6bzkkypi4m1m+xK80=";
++    hash = "sha256-oEcjHb6HY5qxKuPoNBuobPbdi39hUUWtKSb7FbAfEpc=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -28,7 +34,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    SDL2
++    SDL2'
+     SDL2_image
+     rtaudio
+     rtmidi
+@@ -39,7 +45,12 @@ stdenv.mkDerivation rec {
+   prePatch = ''
+     # use nix store path instead of hardcoded /usr/share for support data
+     substituteInPlace TheForceEngine/TFE_FileSystem/paths-posix.cpp \
+-      --replace "/usr/share" "$out/share"
++      --replace-fail "/usr/share" "$out/share"
++
++    # use zenity from nix store
++    substituteInPlace TheForceEngine/TFE_Ui/portable-file-dialogs.h \
++      --replace-fail "check_program(\"zenity\")" "check_program(\"${lib.getExe zenity}\")" \
++      --replace-fail "flags(flag::has_zenity) ? \"zenity\"" "flags(flag::has_zenity) ? \"${lib.getExe zenity}\""
+   '';
+ 
+   meta = with lib; {

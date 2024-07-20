@@ -1,22 +1,38 @@
-From: "JoNilsson" <JoNilsson@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: redux: URL returns 404
-Date: Sat, 20 Jul 2024 00:43:56 +0000
-Message-ID: <328552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pytest-cov-stub: init at 1.0.0
+Date: Sat, 20 Jul 2024 00:45:30 +0000
+Message-ID: <328550.c2240804016@nixpkgs.nixlore.dev>
+In-Reply-To: <328550@nixpkgs.nixlore.dev>
+References: <328550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328552
-X-GitHub-Login: JoNilsson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328550#issuecomment-2240804016
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/1d9c2c9b3e71b9ee663d11c5d298727dace8d374/pkgs/applications/audio/redux/default.nix#L19
+Result of `nixpkgs-review pr 328550` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/NixOS/nixpkgs/blob/c716603a63aca44f39bef1986c13402167450e0a/pkgs/applications/audio/redux/default.nix#L23
+  20 packages built:
 
-@mihnea-s [[Mihnea Stoian](https://github.com/mihnea-s) <[mihn.stn@gmail.com](mailto:mihn.stn@gmail.com)>]
-
-Trying to install this and get failure due to bad URL.  Probably due to a stale version number, this should target the most recent version or redux  [V1.3.5](https://files.renoise.com/demo/Renoise_Redux_1_3_5_Demo_Linux_x86_64.tar.gz)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/328552
+- python311Packages.birch
+- python311Packages.birch.dist
+- python311Packages.cachier
+- python311Packages.cachier.dist
+- python311Packages.pytest-cov-stub
+- python311Packages.pytest-cov-stub.dist
+- python311Packages.strct
+- python311Packages.strct.dist
+- python312Packages.birch
+- python312Packages.birch.dist
+- python312Packages.cachier
+- python312Packages.cachier.dist
+- python312Packages.pytest-cov-stub
+- python312Packages.pytest-cov-stub.dist
+- python312Packages.strct
+- python312Packages.strct.dist
+- remote-exec
+- remote-exec.dist
+- todoman
+- todoman.dist

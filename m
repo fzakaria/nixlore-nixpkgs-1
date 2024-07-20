@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pcsx2-bin: 1.7.5919 -> 2.1.17, derivation improvements
-Date: Sat, 20 Jul 2024 15:30:11 +0000
-Message-ID: <328620.c2241184974@nixpkgs.nixlore.dev>
-In-Reply-To: <328620@nixpkgs.nixlore.dev>
-References: <328620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] openrct2: 0.4.11 -> 0.4.12
+Date: Sat, 20 Jul 2024 15:32:03 +0000
+Message-ID: <328686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328620#issuecomment-2241184974
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328686
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Bot-based backport to `release-24.05`, triggered by a label in #326950.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1843
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/328686
+base-commit: 7786550953a888ebf7f6135e08510121914b877b

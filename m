@@ -1,31 +1,36 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] shishi: enable debug info
-Date: Sat, 20 Jul 2024 14:16:51 +0000
-Message-ID: <328673.patch.ab501e571628@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] separateDebugInfo: tell rustc not to strip
+Date: Sat, 20 Jul 2024 14:16:52 +0000
+Message-ID: <328673.patch.f03d6497cb9b@nixpkgs.nixlore.dev>
 In-Reply-To: <328673@nixpkgs.nixlore.dev>
 References: <328673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328673/commits/ab501e571628036e7d1d66009addd5368a30fc3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328673/commits/f03d6497cb9b93d850f8158184da54e4e6c55d1d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/shishi/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+There's no point generating debug info if the compiler immediately
+strips it before we get a chance to do anything with it.
 
-diff --git a/pkgs/servers/shishi/default.nix b/pkgs/servers/shishi/default.nix
-index 7bfa18a6e9bb..6f8f92e3ac99 100644
---- a/pkgs/servers/shishi/default.nix
-+++ b/pkgs/servers/shishi/default.nix
-@@ -22,6 +22,8 @@ stdenv.mkDerivation rec {
-     sha256 = "032qf72cpjdfffq1yq54gz3ahgqf2ijca4vl31sfabmjzq9q370d";
-   };
+This is especially important since Cargo 1.77, which asks rustc to
+strip by default.
+---
+ pkgs/build-support/setup-hooks/separate-debug-info.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/setup-hooks/separate-debug-info.sh b/pkgs/build-support/setup-hooks/separate-debug-info.sh
+index 197e8a920b70..ebc773a49218 100644
+--- a/pkgs/build-support/setup-hooks/separate-debug-info.sh
++++ b/pkgs/build-support/setup-hooks/separate-debug-info.sh
+@@ -1,7 +1,7 @@
+ export NIX_SET_BUILD_ID=1
+ export NIX_LDFLAGS+=" --compress-debug-sections=zlib"
+ export NIX_CFLAGS_COMPILE+=" -ggdb -Wa,--compress-debug-sections"
+-export NIX_RUSTFLAGS+=" -g"
++export NIX_RUSTFLAGS+=" -g -C strip=none"
  
-+  separateDebugInfo = true;
-+
-   # Fixes support for gcrypt 1.6+
-   patches = [ ./gcrypt-fix.patch ./freebsd-unistd.patch ];
+ fixupOutputHooks+=(_separateDebugInfo)
  

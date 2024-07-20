@@ -1,17 +1,30 @@
-From: "ifurther" <ifurther@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.echo: 0.8.0 -> 0.9.0
-Date: Sat, 20 Jul 2024 17:38:55 +0000
-Message-ID: <328465.r2190030817@nixpkgs.nixlore.dev>
-In-Reply-To: <328465@nixpkgs.nixlore.dev>
-References: <328465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langgraph: init at 0.1.9 python3Packages.langgraph-sdk: init at 0.1.26 langgraph-cli: init at 0.1.49
+Date: Sat, 20 Jul 2024 17:43:44 +0000
+Message-ID: <328540.c2241241480@nixpkgs.nixlore.dev>
+In-Reply-To: <328540@nixpkgs.nixlore.dev>
+References: <328540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328465#pullrequestreview-2190030817
-X-GitHub-Login: ifurther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328540#issuecomment-2241241480
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 328540` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: ifurther <ifurther@users.noreply.github.com>
+  12 packages built:
+
+- langgraph (langgraph-cli ,python312Packages.langgraph-cli)
+- langgraph.dist (langgraph-cli.dist ,python312Packages.langgraph-cli.dist)
+- python311Packages.langgraph
+- python311Packages.langgraph-cli
+- python311Packages.langgraph-cli.dist
+- python311Packages.langgraph-sdk
+- python311Packages.langgraph-sdk.dist
+- python311Packages.langgraph.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-sdk
+- python312Packages.langgraph-sdk.dist
+- python312Packages.langgraph.dist

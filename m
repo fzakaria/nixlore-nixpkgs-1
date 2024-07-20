@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql80: 8.0.37 -> 8.0.38
-Date: Fri, 19 Jul 2024 23:15:40 +0000
-Message-ID: <327365.c2240593701@nixpkgs.nixlore.dev>
-In-Reply-To: <327365@nixpkgs.nixlore.dev>
-References: <327365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rav1e: add updateScript
+Date: Sat, 20 Jul 2024 00:58:13 +0000
+Message-ID: <327432.merged.1721437093@nixpkgs.nixlore.dev>
+In-Reply-To: <327432@nixpkgs.nixlore.dev>
+References: <327432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327365#issuecomment-2240593701
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327432
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #328542
+Merged into master as 4151a48ae3324713961966bdb91a0c59c150f726.

@@ -1,32 +1,33 @@
 From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] haskellPackages.trial-optparse-applicative: remove override
-Date: Sat, 20 Jul 2024 17:34:52 +0000
-Message-ID: <328706.patch.0c8fc898b7ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] haskellPackages.language-lua: remove overide
+Date: Sat, 20 Jul 2024 17:34:53 +0000
+Message-ID: <328706.patch.2eb87409b04e@nixpkgs.nixlore.dev>
 In-Reply-To: <328706@nixpkgs.nixlore.dev>
 References: <328706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328706/commits/0c8fc898b7ecf47e85775a55f74249c7247e096e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328706/commits/2eb87409b04e53609ee1e61db397948c27f16baf
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index d8769752a059..172ec374a463 100644
+index 172ec374a463..25cba733c1c7 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2116,9 +2116,6 @@ self: super: {
-   # list `modbus` in librarySystemDepends, correct to `libmodbus`
-   libmodbus = doJailbreak (addExtraLibrary pkgs.libmodbus super.libmodbus);
+@@ -2171,10 +2171,6 @@ self: super: {
+     ];
+   };
  
--  # 2021-04-02: Outdated optparse-applicative bound is fixed but not realeased on upstream.
--  trial-optparse-applicative = assert super.trial-optparse-applicative.version == "0.0.0.0"; doJailbreak super.trial-optparse-applicative;
+-  # 2021-04-09: outdated base and alex-tools
+-  # PR pending https://github.com/glguy/language-lua/pull/6
+-  language-lua = doJailbreak super.language-lua;
 -
-   # 2022-12-28: Too strict version bounds on bytestring
-   iconv = doJailbreak super.iconv;
- 
+   # 2021-04-09: too strict time bound
+   # PR pending https://github.com/zohl/cereal-time/pull/2
+   cereal-time = doJailbreak super.cereal-time;

@@ -1,51 +1,46 @@
-From: "msfjarvis" <msfjarvis@users.noreply.github.com>
+From: "Harsh Shandilya" <me@msfjarvis.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] caddy: add environmentFile option
-Date: Sat, 20 Jul 2024 19:55:34 +0000
-Message-ID: <328733@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] caddy: add environmentFile option
+Date: Sat, 20 Jul 2024 19:55:35 +0000
+Message-ID: <328733.patch.405f45475299@nixpkgs.nixlore.dev>
+In-Reply-To: <328733@nixpkgs.nixlore.dev>
+References: <328733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328733/commits/405f45475299060a2b455688f14c7ce9e97384ff
 X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds an environmentFile option to the Caddy service for injecting secrets, for e.g. with [caddy-tailscale](https://github.com/tailscale/caddy-tailscale) which requires a TS_AUTHKEY secret set in the service.
-
-Unsure if this needs a release notes update.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/web-servers/caddy/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328733
-base-commit: 35ed1f1d35b8dbe78c1847b5ead8e2968df79bf7
+diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
+index 064a0c71b586..e3e1c0290c94 100644
+--- a/nixos/modules/services/web-servers/caddy/default.nix
++++ b/nixos/modules/services/web-servers/caddy/default.nix
+@@ -96,6 +96,15 @@ in
+ 
+     package = mkPackageOption pkgs "caddy" { };
+ 
++    environmentFile = mkOption {
++      type = types.nullOr types.path;
++      default = null;
++      example = "/root/caddy-secrets.env";
++      description = ''
++        Environment file to inject e.g. secrets into the configuration.
++      '';
++    };
++
+     dataDir = mkOption {
+       type = types.path;
+       default = "/var/lib/caddy";
+@@ -366,6 +375,7 @@ in
+         ExecStart = [ "" ''${cfg.package}/bin/caddy run ${runOptions} ${optionalString cfg.resume "--resume"}'' ];
+         # Validating the configuration before applying it ensures we’ll get a proper error that will be reported when switching to the configuration
+         ExecReload = [ "" ] ++ lib.optional cfg.enableReload "${lib.getExe cfg.package} reload ${runOptions} --force";
++        EnvironmentFile = mkIf (cfg.environmentFile != null) cfg.environmentFile;
+         User = cfg.user;
+         Group = cfg.group;
+         ReadWritePaths = [ cfg.dataDir ];

@@ -1,13 +1,13 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib: add getFirstOutput
-Date: Sat, 20 Jul 2024 21:08:19 +0000
-Message-ID: <327114.rc1685535976@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jul 2024 23:30:01 +0000
+Message-ID: <327114.rc1685551194@nixpkgs.nixlore.dev>
 In-Reply-To: <327114.rc1685533929@nixpkgs.nixlore.dev>
 References: <327114@nixpkgs.nixlore.dev> <327114.rc1685533929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327114#discussion_r1685535976
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327114#discussion_r1685551194
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,21 @@ Content-Transfer-Encoding: 8bit
 > +  */
 > +  getFirstOutput =
 
-I guess the question is whether there’s any use‐case where you wouldn’t want `out` in here. Without the `or pkg`, I could imagine circumstances where you might want `null` instead, but if we’re falling back to `pkg` I think there’s no reason you wouldn’t want `pkg.out` if available instead.
+Here's where we are right now. Derivations that do not
+
+```
+nix-repl> pkgs' = lib.filterAttrs (name: value: (builtins.tryEval (lib.isDerivation value && value ? outputs && !(builtins.elem "out" (value.outputs or [])))).value) pkgs
+nix-repl> builtins.attrNames pkgs'                                                                                                                                         
+[ "sagetex" ]
+nix-repl> sagetex.outputs
+[ "tex" ]
+```
+
+The choice also affects packages that list other outputs before `out`, e.g., with the current implementation:
+
+```
+nix-repl> (lib.getFirstOutput [ "lib" "out" ] sqlite).outputName     
+"out"
+nix-repl> (lib.getFirstOutput [ "lib" ] sqlite).outputName        
+"bin"
+```

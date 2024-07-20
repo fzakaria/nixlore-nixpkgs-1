@@ -1,23 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib/deprecated: alias mapAttrsFlatten to mapAttrsToList
-Date: Sat, 20 Jul 2024 15:59:57 +0000
-Message-ID: <328381.rc1685479350@nixpkgs.nixlore.dev>
-In-Reply-To: <328381.rc1684982465@nixpkgs.nixlore.dev>
-References: <328381@nixpkgs.nixlore.dev> <328381.rc1684982465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.triton*: 2.1.0 -> 3.0.0
+Date: Sat, 20 Jul 2024 16:01:15 +0000
+Message-ID: <328247.c2241192372@nixpkgs.nixlore.dev>
+In-Reply-To: <328247@nixpkgs.nixlore.dev>
+References: <328247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328381#discussion_r1685479350
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328247#issuecomment-2241192372
+X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/openvpn.nix b/nixos/modules/services/networking/openvpn.nix
-> @@ -223,7 +223,7 @@ in
->  
->    config = mkIf (cfg.servers != { }) {
->  
-> -    systemd.services = (listToAttrs (mapAttrsFlatten (name: value: nameValuePair "openvpn-${name}" (makeOpenVPNJob value name)) cfg.servers))
-> +    systemd.services = (listToAttrs (mapAttrsToList (name: value: nameValuePair "openvpn-${name}" (makeOpenVPNJob value name)) cfg.servers))
+> > ... /nix/store/hhxigrm3kdbn1rdia705ns76y7al7pi7-triton-llvm-llvmorg-19-init/bin/llvm-lit ... does not exist
+> 
+> I believe this was previosuly consumed from `getExe lit`, which was exposed via `nativeBuildInputs` and `PATH`
 
-See also who it's assigned to. 😉
+no the getExe lit, was my attempt on fixing the llvm-lit stuff. since the triton-lllvm dosn't outputs llvm-lit. there is an extra pkg "lit" which has llvm-lit in it. but sadly it didnt modifies the path choosen.

@@ -1,27 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] autoPatchelfHook: Add dependencies for '.note.dlopen' to rpath
-Date: Sat, 20 Jul 2024 13:21:49 +0000
-Message-ID: <325126.rc1685433676@nixpkgs.nixlore.dev>
-In-Reply-To: <325126.rc1677236804@nixpkgs.nixlore.dev>
-References: <325126@nixpkgs.nixlore.dev> <325126.rc1677236804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/geoclue2: issue warnings when mozilla location service is set
+Date: Sat, 20 Jul 2024 14:01:04 +0000
+Message-ID: <325430.c2241160479@nixpkgs.nixlore.dev>
+In-Reply-To: <325430@nixpkgs.nixlore.dev>
+References: <325430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325126#discussion_r1685433676
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325430#issuecomment-2241160479
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.py b/pkgs/build-support/setup-hooks/auto-patchelf.py
-> @@ -38,21 +40,42 @@ def is_dynamic_executable(elf: ELFFile) -> bool:
-> [...]
-> +    https://systemd.io/ELF_DLOPEN_METADATA/
-> +    """
-> +    dependencies = []
-> +    for section in elf.iter_sections():
-> +        if not isinstance(section, NoteSection) or section.name != ".note.dlopen":
-> +            continue
-> +        for note in section.iter_notes():
-> +            if note["n_type"] != 0x407C0C0A or note["n_name"] != "FDO":
+Hmmm, I imagine most users actually never explicitly configures geoclue2 themselves and it is the desktop environment modules that enable geoclue2 for them. I guess it will be a surprise for these users to see this warning showing up for them.
 
-There's already a comment at the top of the function explaining this.
+Since the mozilla url is already not working now, I honestly will still prefer following the default changes in https://gitlab.freedesktop.org/geoclue/geoclue/-/merge_requests/177, and issue warnings when they explicitly enable wifi and 3g sources [but not properly providing a wifi url](https://gitlab.freedesktop.org/geoclue/geoclue/-/blob/0ad504ec11f6a343ec3369363ce1d6b15c488244/src/gclue-config.c#L588-L597). We of course can also mention this in release notes.

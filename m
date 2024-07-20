@@ -1,49 +1,61 @@
-From: "mimvoid" <mimvoid@users.noreply.github.com>
+From: "mimvoid" <mimvoid@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] karla: init at 2.004
-Date: Sat, 20 Jul 2024 23:15:00 +0000
-Message-ID: <328766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] karla: init at 2.004
+Date: Sat, 20 Jul 2024 23:15:01 +0000
+Message-ID: <328766.patch.7c51104112e8@nixpkgs.nixlore.dev>
+In-Reply-To: <328766@nixpkgs.nixlore.dev>
+References: <328766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328766/commits/7c51104112e8ea0e2ac53bf7d535e677f7686a9e
 X-GitHub-Login: mimvoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add [Karla](https://github.com/googlefonts/karla), a grotesque sans serif typeface family.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ka/karla/package.nix | 36 +++++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/ka/karla/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328766
-base-commit: 4cc8b29327bed3d52b40041f810f49734298af46
+diff --git a/pkgs/by-name/ka/karla/package.nix b/pkgs/by-name/ka/karla/package.nix
+new file mode 100644
+index 000000000000..f73b2060f543
+--- /dev/null
++++ b/pkgs/by-name/ka/karla/package.nix
+@@ -0,0 +1,36 @@
++{ lib, stdenvNoCC, fetchFromGitHub }:
++
++stdenvNoCC.mkDerivation {
++  pname = "karla";
++  version = "2.004";
++
++  src = fetchFromGitHub {
++    owner = "googlefonts";
++    repo = "karla";
++    rev = "69b25f663101efb4113dd7ed416c120dd2dce56a";
++    hash = "sha256-9zf2gfhSn8Aly8a2CINsNXZPRfVcaxFE9In4Qqx3Fn4=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm444 -t $out/share/fonts/truetype fonts/ttf/*.ttf
++    install -Dm444 -t $out/share/fonts/variable fonts/variable/*.ttf
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Outstanding grotesque sans serif typeface family";
++    longDescription = ''
++      Karla is an outstanding grotesque sans serif typeface
++      family created by Jonathan Pinhorn (a graduate of the
++      MA in Typeface Design at the University of Reading),
++      released through Google Webfonts in 2012.
++    '';
++    homepage = "https://github.com/googlefonts/karla";
++    license = lib.licenses.ofl;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ mimvoid ];
++  };
++}

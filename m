@@ -1,15 +1,36 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] Merge master into staging-next
-Date: Sat, 20 Jul 2024 14:16:29 +0000
-Message-ID: <328673.patch.9303a60581c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] orc: 0.4.38 -> 0.4.39
+Date: Sat, 20 Jul 2024 14:16:30 +0000
+Message-ID: <328673.patch.adcf839de2f2@nixpkgs.nixlore.dev>
 In-Reply-To: <328673@nixpkgs.nixlore.dev>
 References: <328673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328673/commits/9303a60581c443ccf1ec1417e9b2b6d10b3790c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328673/commits/adcf839de2f2fd310211b49c9a896fc06a8a8404
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 9303a60581c443ccf1ec1417e9b2b6d10b3790c2 is a merge and has no patch of its own.]
+---
+ pkgs/development/compilers/orc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/orc/default.nix b/pkgs/development/compilers/orc/default.nix
+index 0b66e0d21a63..9f960cdf9549 100644
+--- a/pkgs/development/compilers/orc/default.nix
++++ b/pkgs/development/compilers/orc/default.nix
+@@ -18,11 +18,11 @@
+   inherit (lib) optional optionals;
+ in stdenv.mkDerivation rec {
+   pname = "orc";
+-  version = "0.4.38";
++  version = "0.4.39";
+ 
+   src = fetchurl {
+     url = "https://gstreamer.freedesktop.org/src/orc/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-pVqY1HclZ6o/rtj7hNVAw9t36roW0+LhCwRPvJIoZo0=";
++    sha256 = "sha256-M+0jh/Sbgl+hucOwBy4F8lkUG4lUdK0IWuURQ9MEDMA=";
+   };
+ 
+   postPatch = lib.optionalString (stdenv.isDarwin && stdenv.isx86_64) ''

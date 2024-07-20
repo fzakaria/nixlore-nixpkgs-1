@@ -1,19 +1,30 @@
-From: "poperigby" <poperigby@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mygui: 3.4.2 -> 3.4.3
-Date: Fri, 19 Jul 2024 00:11:23 +0000
-Message-ID: <314030.c2237798699@nixpkgs.nixlore.dev>
-In-Reply-To: <314030@nixpkgs.nixlore.dev>
-References: <314030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linuxPackages.ena: 2.12.0 -> 2.12.3; general maintenance
+Date: Sat, 20 Jul 2024 10:50:32 +0000
+Message-ID: <313941.rc1685375127@nixpkgs.nixlore.dev>
+In-Reply-To: <313941.patch.7ece6d213ef2@nixpkgs.nixlore.dev>
+References: <313941@nixpkgs.nixlore.dev> <313941.patch.7ece6d213ef2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314030#issuecomment-2237798699
-X-GitHub-Login: poperigby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313941#discussion_r1685375127
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Note that for OpenMW to build after this upgrade, you have to set `-DMYGUI_DONT_USE_OBSOLETE=ON` for MyGUI.
-> 
-> Do you know if this breaks any other packages?
+> diff --git a/pkgs/os-specific/linux/ena/default.nix b/pkgs/os-specific/linux/ena/default.nix
+> @@ -47,7 +50,10 @@ stdenv.mkDerivation rec {
+>      description = "Amazon Elastic Network Adapter (ENA) driver for Linux";
+>      homepage = "https://github.com/amzn/amzn-drivers";
+>      license = licenses.gpl2Only;
+> -    maintainers = with maintainers; [ eelco sielicki ];
+> +    maintainers = with maintainers; [
+> +      eelco
+> +      sielicki
 
-No clue. The only thing I tried was OpenMW.
+Arianvp agreed:
+
+```suggestion
+      sielicki
+      arianvp
+```

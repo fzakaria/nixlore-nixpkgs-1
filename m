@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "tylerjl" <tylerjl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.gpytorch: 1.11 -> 1.12
-Date: Fri, 19 Jul 2024 23:55:39 +0000
-Message-ID: <327254.merged.1721433339@nixpkgs.nixlore.dev>
-In-Reply-To: <327254@nixpkgs.nixlore.dev>
-References: <327254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/goatcounter: init
+Date: Sat, 20 Jul 2024 04:55:26 +0000
+Message-ID: <327184.c2240917642@nixpkgs.nixlore.dev>
+In-Reply-To: <327184@nixpkgs.nixlore.dev>
+References: <327184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327254
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327184#issuecomment-2240917642
+X-GitHub-Login: tylerjl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f32dd9ae988dd4c4cb1f2acdac84ae1273f1771b.
+LGTM; I might have some additions later to support postgres (since that's how I'm currently running it with my own module) but this looks good as an initial module :+1: Thanks for the work @bhankas :pray:

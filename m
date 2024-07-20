@@ -1,80 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cinnamon.pix: 3.4.1 -> 3.4.2
-Date: Sat, 20 Jul 2024 01:46:19 +0000
-Message-ID: <328566.patch.066e65c2f0c6@nixpkgs.nixlore.dev>
-In-Reply-To: <328566@nixpkgs.nixlore.dev>
-References: <328566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] .github/labeler.yml: add pkgs/build-support/testers/**
+Date: Sat, 20 Jul 2024 01:47:29 +0000
+Message-ID: <328567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328566/commits/066e65c2f0c6e6bbe05efecf2d09c6ecc1227066
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328567
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also enable optional brasero / colord support.
+## Description of changes
 
-https://github.com/linuxmint/pix/compare/3.4.1...3.4.2
+This change adds `pkgs/build-support/testers/**` for `6.topic: testing` label.
+
+## Motivation
+
+_Label PR_ workflow keeps removing this label in #328208. I think `pkgs/build-support/testers` fits the label’s description:
+>Tooling for automated testing of packages and modules.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/desktops/cinnamon/pix/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/pix/default.nix b/pkgs/desktops/cinnamon/pix/default.nix
-index 8d74bdbe7122..ca16fe960dca 100644
---- a/pkgs/desktops/cinnamon/pix/default.nix
-+++ b/pkgs/desktops/cinnamon/pix/default.nix
-@@ -4,6 +4,8 @@
- , pkg-config
- , meson
- , ninja
-+, brasero
-+, colord
- , exiv2
- , libheif
- , libjpeg
-@@ -17,10 +19,10 @@
- , gsettings-desktop-schemas
- , librsvg
- , libwebp
-+, libX11
- , lcms2
- , bison
- , flex
--, clutter-gtk
- , wrapGAppsHook3
- , shared-mime-info
- , python3
-@@ -31,13 +33,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pix";
--  version = "3.4.1";
-+  version = "3.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-QkgjUzoBOXE3mxXy/Lq3YkHq7f9oE97FeP7PHIBDHvc=";
-+    sha256 = "sha256-Ra+5hXSNPRc2LvTeEYwg1xSnIYgrpfvTrpPwzuTXhdU=";
-   };
- 
-   nativeBuildInputs = [
-@@ -53,7 +55,8 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
--    clutter-gtk
-+    brasero
-+    colord
-     exiv2
-     glib
-     gsettings-desktop-schemas
-@@ -72,6 +75,7 @@ stdenv.mkDerivation rec {
-     libsecret
-     libtiff
-     libwebp
-+    libX11
-     xapp
-   ];
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/328567
+base-commit: 44a500aa336a1eb4c86ac517fea69bf3077de5aa

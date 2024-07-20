@@ -1,52 +1,20 @@
-From: "eymeric" <eymericdechelette@gmail.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] onlyoffice-documentserver: enable aarch64-linux support
-Date: Sat, 20 Jul 2024 14:42:41 +0000
-Message-ID: <328679.patch.2608b3990cc7@nixpkgs.nixlore.dev>
-In-Reply-To: <328679@nixpkgs.nixlore.dev>
-References: <328679@nixpkgs.nixlore.dev>
+Subject: Re: [Linux, x86_64] Deno crashes when using npm package (libstdc++.so.6: cannot open shared object file)
+Date: Sat, 20 Jul 2024 14:43:54 +0000
+Message-ID: <328668.c2241172304@nixpkgs.nixlore.dev>
+In-Reply-To: <328668@nixpkgs.nixlore.dev>
+References: <328668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328679/commits/2608b3990cc7280eccff2be50d9fab9a05d4d8bb
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328668#issuecomment-2241172304
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../onlyoffice-documentserver/default.nix        | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+Yes. On nixos there is no /usr/lib dynamic libraries to pick up, that's not specific to the deno package in nixpkgs.
 
-diff --git a/pkgs/servers/onlyoffice-documentserver/default.nix b/pkgs/servers/onlyoffice-documentserver/default.nix
-index 8cc68f6e502d..e494344d72cd 100644
---- a/pkgs/servers/onlyoffice-documentserver/default.nix
-+++ b/pkgs/servers/onlyoffice-documentserver/default.nix
-@@ -17,10 +17,16 @@ let
-     pname = "onlyoffice-documentserver";
-     version = "8.1.3";
- 
--    src = fetchurl {
--      url = "https://github.com/ONLYOFFICE/DocumentServer/releases/download/v${lib.concatStringsSep "." (lib.take 3 (lib.splitVersion version))}/onlyoffice-documentserver_amd64.deb";
--      sha256 = "sha256-jCwcXb97Z9/ZofKLYneJxKAnaZE/Hwvm34GLQu/BoUM=";
--    };
-+    src = fetchurl ({
-+      "aarch64-linux" = {
-+        url = "https://github.com/ONLYOFFICE/DocumentServer/releases/download/v${version}/onlyoffice-documentserver_arm64.deb";
-+        sha256 = "sha256-+7hHz1UcnlJNhBAVaYQwK0m2tkgsfbjqY3oa8XU0yxo=";
-+      };
-+      "x86_64-linux" = {
-+        url = "https://github.com/ONLYOFFICE/DocumentServer/releases/download/v${version}/onlyoffice-documentserver_amd64.deb";
-+        sha256 = "sha256-jCwcXb97Z9/ZofKLYneJxKAnaZE/Hwvm34GLQu/BoUM=";
-+      };
-+    }.${stdenv.hostPlatform.system} or (throw "unsupported system ${stdenv.hostPlatform.system}"));
- 
-     preferLocalBuild = true;
- 
-@@ -144,7 +150,7 @@ let
-       '';
-       homepage = "https://github.com/ONLYOFFICE/DocumentServer";
-       license = licenses.agpl3Plus;
--      platforms = [ "x86_64-linux" ];
-+      platforms = [ "x86_64-linux" "aarch64-linux" ];
-       sourceProvenance = [ sourceTypes.binaryNativeCode ];
-       maintainers = with maintainers; [ SuperSandro2000 ];
-     };
+Because that `.node` file is dynamically linked it wont work unless you either patch it or provide it the dynamic path it wants via an FHS env, nix-alien, or something similar.
+
+The easiest test would just to throw `steam-run` in front of your command.
+That wraps around any command you give it and runs it in a more typical linux filestructure (FHS) so the program can find libs.

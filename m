@@ -1,49 +1,67 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pcsx2: 1.7.5919 -> 2.1.17
-Date: Sat, 20 Jul 2024 01:33:11 +0000
-Message-ID: <328562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pcsx2: 1.7.5919 -> 2.1.17
+Date: Sat, 20 Jul 2024 01:33:12 +0000
+Message-ID: <328562.patch.d684a1914333@nixpkgs.nixlore.dev>
+In-Reply-To: <328562@nixpkgs.nixlore.dev>
+References: <328562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328562/commits/d684a1914333693c2aebeea035e7149a01fb1b4f
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 There are no brakes on the PCSX2 2.x Hype Train!
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pc/pcsx2/package.nix |  1 -
+ pkgs/by-name/pc/pcsx2/sources.nix | 10 +++++-----
+ 2 files changed, 5 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328562
-base-commit: ce5160509e61f9bc80041d31a8ddee3d14b7e8d4
+diff --git a/pkgs/by-name/pc/pcsx2/package.nix b/pkgs/by-name/pc/pcsx2/package.nix
+index b94a34248830..2e0a3f7c64f5 100644
+--- a/pkgs/by-name/pc/pcsx2/package.nix
++++ b/pkgs/by-name/pc/pcsx2/package.nix
+@@ -6,7 +6,6 @@
+   cubeb,
+   curl,
+   extra-cmake-modules,
+-  fetchFromGitHub,
+   ffmpeg,
+   libXrandr,
+   libaio,
+diff --git a/pkgs/by-name/pc/pcsx2/sources.nix b/pkgs/by-name/pc/pcsx2/sources.nix
+index 3ed1d8858f60..efc0264f7c09 100644
+--- a/pkgs/by-name/pc/pcsx2/sources.nix
++++ b/pkgs/by-name/pc/pcsx2/sources.nix
+@@ -10,12 +10,12 @@
+   pcsx2 = let
+     self = {
+       pname = "pcsx2";
+-      version = "1.7.5919";
++      version = "2.1.17";
+       src = fetchFromGitHub {
+         owner = "PCSX2";
+         repo = "pcsx2";
+         rev = "v${self.version}";
+-        hash = "sha256-cDugEbbz40uLPW64bcDGxfo1Y3ahYnEVaalfMp/J95s=";
++        hash = "sha256-yVao/8ZAssM0llKMR66fMbzsRL3WCkFyUk6ZD/MEaSc=";
+       };
+     };
+   in
+@@ -25,12 +25,12 @@
+   # them ourselves
+   pcsx2_patches = {
+     pname = "pcsx2_patches";
+-    version = "0-unstable-2024-06-23";
++    version = "0-unstable-2024-07-14";
+     src = fetchFromGitHub {
+       owner = "PCSX2";
+       repo = "pcsx2_patches";
+-      rev = "9e71956797332471010e563a4b75a5934bef9d4e";
+-      hash = "sha256-jpaRpvJox78zRGyrVIGYVoSEo/ICBlBfw3dTMz9QGuU=";
++      rev = "afb17c4d851c54f93d4249e1e1dc8c57e2d0e6c6";
++      hash = "sha256-OaZ5TMbxM4v4HhLa2ctM8xx//FQkHH3+dkxZX9/svjc=";
+     };
+   };
+ 

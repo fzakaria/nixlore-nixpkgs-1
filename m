@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmicrohttpd: init at 1.0.1
-Date: Fri, 19 Jul 2024 06:34:24 +0000
-Message-ID: <304061.c2238413830@nixpkgs.nixlore.dev>
-In-Reply-To: <304061@nixpkgs.nixlore.dev>
-References: <304061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mpv: 0.37.0 -> 0.38.0
+Date: Sat, 20 Jul 2024 14:18:11 +0000
+Message-ID: <304349.c2241165525@nixpkgs.nixlore.dev>
+In-Reply-To: <304349@nixpkgs.nixlore.dev>
+References: <304349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304061#issuecomment-2238413830
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304349#issuecomment-2241165525
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-24.05`:
-- #328364
+Hi, why didn’t you add a backwards-compat layer for wrapMpv? Or a deprecation period?

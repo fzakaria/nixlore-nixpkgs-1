@@ -1,27 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dyalog: 19.0.48958 -> 19.0.49960, also apply patchelf to dyalog.rt
-Date: Sat, 20 Jul 2024 10:00:12 +0000
-Message-ID: <316495.rc1685354470@nixpkgs.nixlore.dev>
-In-Reply-To: <316495.rc1685233112@nixpkgs.nixlore.dev>
-References: <316495@nixpkgs.nixlore.dev> <316495.rc1685233112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bind: make systemd service wait for BIND to be ready
+Date: Sat, 20 Jul 2024 13:59:12 +0000
+Message-ID: <316139.c2241159988@nixpkgs.nixlore.dev>
+In-Reply-To: <316139@nixpkgs.nixlore.dev>
+References: <316139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316495#discussion_r1685354470
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316139#issuecomment-2241159988
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dy/dyalog/package.nix b/pkgs/by-name/dy/dyalog/package.nix
-> @@ -143,8 +143,11 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->  
->    # Register some undeclared runtime dependencies to be patched in by autoPatchelfHook
-> +  # Note: dyalog.rt is used internally to run child APL processes in
->    preFixup = ''
-> -    patchelf ${dyalogHome}/dyalog --add-needed libncurses.so
-> +    for exec in "dyalog" "dyalog.rt"; do
-> +        patchelf ${dyalogHome}/$exec --add-needed libncurses.so
-> +    done
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I'll keep it like this, because some other binaries might be added to this list in the future.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1844

@@ -1,27 +1,15 @@
-From: "scientiac" <scientiac@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haylxon: init at 1.0.0
-Date: Sat, 20 Jul 2024 13:37:50 +0000
-Message-ID: <328651.rc1685436934@nixpkgs.nixlore.dev>
-In-Reply-To: <328651.rc1685431950@nixpkgs.nixlore.dev>
-References: <328651@nixpkgs.nixlore.dev> <328651.rc1685431950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orc: 0.4.38 -> 0.4.39
+Date: Sat, 20 Jul 2024 13:38:26 +0000
+Message-ID: <328556.merged.1721482706@nixpkgs.nixlore.dev>
+In-Reply-To: <328556@nixpkgs.nixlore.dev>
+References: <328556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328651#discussion_r1685436934
-X-GitHub-Login: scientiac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328556
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hx/hxn/package.nix b/pkgs/by-name/hx/hxn/package.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +
-> +  cargoHash = "sha256-wza/N0+hux5OHnvsLAPwTQLmJqYEr1EjgjpF6k32Yb8=";
-> +
-> +  buildInputs = lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ];
-> +
-> +  meta = with lib; {
-> +    description = "Blazingly fast tool to grab screenshots of url/webpages from terminal.";
-> +    homepage = "https://crates.io/crates/hxn";
-
-yes
+Merged into staging as d3639ba677bb1cb26b24041530f96169d8d0bba6.

@@ -1,17 +1,27 @@
 From: "p4p4j0hn" <p4p4j0hn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mcman: init at 0.4.3
-Date: Sat, 20 Jul 2024 03:40:12 +0000
-Message-ID: <278113.r2189705505@nixpkgs.nixlore.dev>
-In-Reply-To: <278113@nixpkgs.nixlore.dev>
-References: <278113@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jul 2024 03:40:50 +0000
+Message-ID: <278113.rc1685234475@nixpkgs.nixlore.dev>
+In-Reply-To: <278113.patch.691e1d4517af@nixpkgs.nixlore.dev>
+References: <278113@nixpkgs.nixlore.dev> <278113.patch.691e1d4517af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278113#pullrequestreview-2189705505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278113#discussion_r1685234475
 X-GitHub-Login: p4p4j0hn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/mc/mcman/package.nix b/pkgs/by-name/mc/mcman/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +, zstd
+> +, stdenv
+> +, darwin
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "mcman";
+> +  version = "0.4.3";
 
-This looks like a powerful minecraft server management tool! I might start using it. Version 0.4.5 has been released though. Since it's been 6 months this should get updated before merging.
+Update to version 0.4.5.

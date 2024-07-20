@@ -1,45 +1,20 @@
-From: "illustris" <rharikrishnan95@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/proxmoxImage: fix build
-Date: Sat, 20 Jul 2024 06:43:15 +0000
-Message-ID: <328604.patch.0dca765a25df@nixpkgs.nixlore.dev>
-In-Reply-To: <328604@nixpkgs.nixlore.dev>
-References: <328604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-24.05] gtk2: apply patch fixing CVE-2024-6655
+Date: Sat, 20 Jul 2024 07:00:04 +0000
+Message-ID: <328605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328604/commits/0dca765a25df71fefc367229953f30fe6037df8d
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328605
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/proxmox-image.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #328255.
 
-diff --git a/nixos/modules/virtualisation/proxmox-image.nix b/nixos/modules/virtualisation/proxmox-image.nix
-index 01ad86c08cd7..d390c78432ae 100644
---- a/nixos/modules/virtualisation/proxmox-image.nix
-+++ b/nixos/modules/virtualisation/proxmox-image.nix
-@@ -243,18 +243,18 @@ with lib;
-         }).overrideAttrs ( super: rec {
-           # Check https://github.com/proxmox/pve-qemu/tree/master for the version
-           # of qemu and patch to use
--          version = "8.1.5";
-+          version = "9.0.0";
-           src = pkgs.fetchurl {
-             url = "https://download.qemu.org/qemu-${version}.tar.xz";
--            hash = "sha256-l2Ox7+xP1JeWtQgNCINRLXDLY4nq1lxmHMNoalIjKJY=";
-+            hash = "sha256-MnCKxmww2MiSYz6paMdxwcdtWX1w3erSGg0izPOG2mk=";
-           };
-           patches = [
-             # Proxmox' VMA tool is published as a particular patch upon QEMU
-             "${pkgs.fetchFromGitHub {
-               owner = "proxmox";
-               repo = "pve-qemu";
--              rev = "71dd2d48f9122e60e4c0a8480122a27aab15dc70";
--              hash = "sha256-Q8AxNv4geDdlbVIWphRO5P3ESo0SGgvUpVPmPJzubJM=";
-+              rev = "14afbdd55f04d250bd679ca1ad55d3f47cd9d4c8";
-+              hash = "sha256-lSJQA5SHIHfxJvMLIID2drv2H43crTPMNIlIT37w9Nc=";
-             }}/debian/patches/pve/0027-PVE-Backup-add-vma-backup-format-code.patch"
-           ];
- 
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/328605
+base-commit: 382d8b23d2086e6ad654f108f60dc3d98a53784c

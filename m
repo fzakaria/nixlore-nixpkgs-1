@@ -1,33 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] encore: init at version 1.39.0
-Date: Sat, 20 Jul 2024 00:49:58 +0000
-Message-ID: <328519.rc1685175263@nixpkgs.nixlore.dev>
-In-Reply-To: <328519.rc1685107400@nixpkgs.nixlore.dev>
-References: <328519@nixpkgs.nixlore.dev> <328519.rc1685107400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.lspce: 1.1.0-unstable-2024-07-13 -> 1.1.0-unstable-2024-07-14
+Date: Sat, 20 Jul 2024 00:50:14 +0000
+Message-ID: <328551.r2189584044@nixpkgs.nixlore.dev>
+In-Reply-To: <328551@nixpkgs.nixlore.dev>
+References: <328551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328519#discussion_r1685175263
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328551#pullrequestreview-2189584044
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/en/encore/package.nix b/pkgs/by-name/en/encore/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    rev = "v${version}";
-> +    hash = "sha256-71vzo52vV4VilBnLZxIWDKIY08rfTavMZ57qgi4pip8=";
-> +  };
-> +
-> +  doCheck = true;
-> +
-> +  subPackages =
-> +    [ "cli/cmd/encore" "cli/cmd/git-remote-encore" "cli/cmd/tsbundler-encore" ];
+Approved.
 
-First thing I found is:
-```diff
-- repo = "tsparser";
-+ repo = "encore";
-```
-
-in https://github.com/luisnquin/nixpkgs-extra/blob/main/pkgs/applications/development/tsparser-encore.nix#L14
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

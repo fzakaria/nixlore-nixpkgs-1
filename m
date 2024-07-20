@@ -1,58 +1,49 @@
-From: "Javi Merino" <merino.jav@gmail.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmuxPlugins.tmux-pass: init at 0-unstable-2020-02-28
-Date: Sat, 20 Jul 2024 14:08:35 +0000
-Message-ID: <328670.patch.d2d3b359ad23@nixpkgs.nixlore.dev>
-In-Reply-To: <328670@nixpkgs.nixlore.dev>
-References: <328670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ubootOrangePi5Plus: init
+Date: Sat, 20 Jul 2024 14:09:02 +0000
+Message-ID: <328671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328670/commits/d2d3b359ad23331ca7cbb3bf17787cac9b23e68e
-X-GitHub-Login: JaviMerino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328671
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/tmux-plugins/default.nix | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
+## Description of changes
+Add U-Boot package for the Orange Pi 5 Plus.
+I flashed `u-boot-rockchip-spi.bin` to the SPI chip and verified that it can boot NixOS from an SD card.
 
-diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-index e049f92c3041..d05d6831febd 100644
---- a/pkgs/misc/tmux-plugins/default.nix
-+++ b/pkgs/misc/tmux-plugins/default.nix
-@@ -479,6 +479,35 @@ in rec {
-     };
-   };
- 
-+  pass = mkTmuxPlugin {
-+    pluginName = "pass";
-+    version = "0-unstable-2020-02-28";
-+    rtpFilePath = "plugin.tmux";
-+    src = pkgs.fetchFromGitHub {
-+      owner = "rafi";
-+      repo = "tmux-pass";
-+      rev = "76b1c98911d56928063a41bc93a2d9e81818ef4c";
-+      sha256 = "sha256-bamz4IZrozo5R7jt+z7YKyrogawPqsZ9cTJi9osjVoA=";
-+    };
-+
-+    nativeBuildInputs = [ pkgs.makeWrapper ];
-+    postInstall = ''
-+      rm $target/README.md
-+      rm -r $target/test
-+
-+      wrapProgram $target/scripts/main.sh \
-+        --prefix PATH : ${with pkgs; lib.makeBinPath ( [
-+          findutils fzf gnugrep gnused ncurses pkgs.pass tmux
-+        ] )}
-+    '';
-+
-+    meta = with lib; {
-+      description = "Password-store browser using fzf in tmux";
-+      homepage = "https://github.com/rafi/tmux-pass";
-+      license = licenses.unlicense;
-+    };
-+  };
-+
-   plumb = mkTmuxPlugin rec {
-     pluginName = "plumb";
-     version = "0.1.1";
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/328671
+base-commit: f22436e2b41d758510d8132387b26d91937a80e4

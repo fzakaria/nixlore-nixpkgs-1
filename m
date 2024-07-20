@@ -1,52 +1,35 @@
-From: "yael333" <yael333@users.noreply.github.com>
+From: "Yael" <contact@yael.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ppfetch: init at 0.6.0
-Date: Sat, 20 Jul 2024 22:52:59 +0000
-Message-ID: <328764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add yael
+Date: Sat, 20 Jul 2024 22:53:00 +0000
+Message-ID: <328764.patch.fd13105414e1@nixpkgs.nixlore.dev>
+In-Reply-To: <328764@nixpkgs.nixlore.dev>
+References: <328764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328764/commits/fd13105414e1721b4eedd53de9b369557050d5f6
 X-GitHub-Login: yael333
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding yet another system information tool, this time focusing on color, pride and portability in mind.
-
-## Description of changes
-This is a fork of the system information tool `pfetch`. It adds LGBT pride colors options alongside other improvements.
-It should work across on all platforms Nix is available on with no exception, making it useful to reside on the upstream repo.
-https://github.com/yael333/ppfetch
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ *] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328764
-base-commit: e122396eb1cdcb46ccc59a748d7f06a64c1439df
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 87051d27b230..676c15403907 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -22136,6 +22136,12 @@
+     githubId = 2242427;
+     name = "Yoann Ono";
+   };
++  yael = {
++    email = "contact@yael.moe";
++    github = "yael333";
++    githubId = 42537566;
++    name = "Yael";
++  };
+   yah = {
+     email = "yah@singularpoint.cc";
+     github = "wangxiaoerYah";

@@ -1,51 +1,70 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pulsar: 1.117.0 -> 1.119.0
-Date: Sat, 20 Jul 2024 15:14:35 +0000
-Message-ID: <328684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pulsar: 1.117.0 -> 1.119.0
+Date: Sat, 20 Jul 2024 15:14:36 +0000
+Message-ID: <328684.patch.67f69f9dd48e@nixpkgs.nixlore.dev>
+In-Reply-To: <328684@nixpkgs.nixlore.dev>
+References: <328684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328684/commits/67f69f9dd48e8731b51d208e22ca4828a76e03f7
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-the update script was broken by the by-name migration. no electron bump yet, so the CVEs stay
-
-edit: Closes #327332
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pu/pulsar/package.nix | 9 +++++----
+ pkgs/by-name/pu/pulsar/update.mjs  | 2 +-
+ 2 files changed, 6 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328684
-base-commit: 7c67f72893a04c0b15422cb6f951ed0c8238aa50
+diff --git a/pkgs/by-name/pu/pulsar/package.nix b/pkgs/by-name/pu/pulsar/package.nix
+index fb0776862935..84318d14e482 100644
+--- a/pkgs/by-name/pu/pulsar/package.nix
++++ b/pkgs/by-name/pu/pulsar/package.nix
+@@ -34,13 +34,13 @@
+ 
+ let
+   pname = "pulsar";
+-  version = "1.117.0";
++  version = "1.119.0";
+ 
+   sourcesPath = {
+     x86_64-linux.tarname = "Linux.${pname}-${version}.tar.gz";
+-    x86_64-linux.hash = "sha256-iDQV4wcb+TY5qv8X6UW6PumK9+i5cn705ZzCSx5VgMs=";
++    x86_64-linux.hash = "sha256-wW+mbN+XPpqdksFrJ37eHMYccXxg9zIR139SkuawTmA=";
+     aarch64-linux.tarname = "ARM.Linux.${pname}-${version}-arm64.tar.gz";
+-    aarch64-linux.hash = "sha256-NJc6CQA7ZCX70ui+QcVcLW2qxM05A93yqpiiW+YosGc=";
++    aarch64-linux.hash = "sha256-XSEAo/wGNdzx8MtUrCJ6U1pDoY1p+cTdVAn1NsayZW4=";
+   }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+ 
+   newLibpath = lib.makeLibraryPath [
+@@ -78,7 +78,7 @@ let
+   hunspellTargetDirs = "$out/opt/Pulsar/resources/app.asar.unpacked/node_modules/spellchecker/vendor/hunspell_dictionaries";
+   hunspellCopyCommands = lib.concatMapStringsSep "\n" (lang: "cp -r ${lang}/* ${hunspellTargetDirs};") hunspellDirs;
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   inherit pname version;
+ 
+   src = with sourcesPath; fetchurl {
+@@ -226,6 +226,7 @@ stdenv.mkDerivation rec {
+       Designed to be deeply customizable, but still approachable using the default configuration.
+     '';
+     homepage = "https://github.com/pulsar-edit/pulsar";
++    changelog = "https://github.com/pulsar-edit/pulsar/blob/v${version}/CHANGELOG.md";
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     license = lib.licenses.mit;
+     platforms = lib.platforms.linux;
+diff --git a/pkgs/by-name/pu/pulsar/update.mjs b/pkgs/by-name/pu/pulsar/update.mjs
+index 4f3d2993e973..4da49b268d9a 100755
+--- a/pkgs/by-name/pu/pulsar/update.mjs
++++ b/pkgs/by-name/pu/pulsar/update.mjs
+@@ -10,7 +10,7 @@ const constants = {
+     sha256FileURL: (newVersion) => `https://github.com/pulsar-edit/pulsar/releases/download/v${newVersion}/SHA256SUMS.txt`,
+     x86_64FileName: (newVersion) => `Linux.pulsar-${newVersion}.tar.gz`,
+     aarch64FileName: (newVersion) => `ARM.Linux.pulsar-${newVersion}-arm64.tar.gz`,
+-    targetFile: new URL("default.nix", import.meta.url).pathname,
++    targetFile: new URL("package.nix", import.meta.url).pathname,
+ };
+ 
+ async function utf16ToUtf8(blob) {

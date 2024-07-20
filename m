@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bustle: use gettext from nixpkgs
-Date: Sat, 20 Jul 2024 06:18:39 +0000
-Message-ID: <328588.rc1685273902@nixpkgs.nixlore.dev>
-In-Reply-To: <328588.patch.58b9659b655c@nixpkgs.nixlore.dev>
-References: <328588@nixpkgs.nixlore.dev> <328588.patch.58b9659b655c@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jul 2024 06:22:37 +0000
+Message-ID: <328588.rc1685274591@nixpkgs.nixlore.dev>
+In-Reply-To: <328588.rc1685273902@nixpkgs.nixlore.dev>
+References: <328588@nixpkgs.nixlore.dev> <328588.rc1685273902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328588#discussion_r1685273902
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328588#discussion_r1685274591
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    GETTEXT_INCLUDE_DIR = lib.getDev gettext;
 > +    GETTEXT_LIB_DIR = lib.getLib gettext;
 
-I was unable to find docs for `cargo:{lib,include}` but should not these include `/{bin,include,lib}` suffixes?
+It’s getting late, so I’ll have to look at it in the morning. The builds succeeded, so either those aren’t needed, or something else is happening.

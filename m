@@ -1,35 +1,45 @@
 From: "Philip Wilk" <p.wilk@student.reading.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add philipwilk
-Date: Sat, 20 Jul 2024 19:47:31 +0000
-Message-ID: <328730.patch.98011db6641e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kakounePlugins.kakoune-catppuccin: init at 0-unstable-2024-03-29
+Date: Sat, 20 Jul 2024 19:47:32 +0000
+Message-ID: <328730.patch.3212a3719697@nixpkgs.nixlore.dev>
 In-Reply-To: <328730@nixpkgs.nixlore.dev>
 References: <328730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328730/commits/98011db6641e5767e739b7e5be3cc370055ce7e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328730/commits/3212a3719697ca78734510103c8aa10bb12584e3
 X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../editors/kakoune/plugins/overrides.nix      | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 87051d27b230..0909e7932159 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15802,6 +15802,12 @@
-     githubId = 43863;
-     name = "Philip Taron";
+diff --git a/pkgs/applications/editors/kakoune/plugins/overrides.nix b/pkgs/applications/editors/kakoune/plugins/overrides.nix
+index ebdcac8e4dae..1253d93442b5 100644
+--- a/pkgs/applications/editors/kakoune/plugins/overrides.nix
++++ b/pkgs/applications/editors/kakoune/plugins/overrides.nix
+@@ -158,4 +158,22 @@ declare-option -hidden str ansi_filter %{'"$out"'/bin/kak-ansi-filter}
+       platforms = platforms.all;
+     };
    };
-+  philipwilk = {
-+    name = "Philip Wilk";
-+    email = "p.wilk@student.reading.ac.uk";
-+    github = "philipwilk";
-+    githubId = 50517631;
++
++  kakoune-catppuccin = buildKakounePluginFrom2Nix {
++    pname = "kakoune-catppuccin";
++    version = "0-unstable-2024-03-29";
++    src = fetchFromGitHub {
++      owner = "catppuccin";
++      repo = "kakoune";
++      rev = "7f187d9da2867a7fda568b2135d29b9c00cfbb94";
++      hash = "sha256-acBOQuJ8MgsMKdvFV5B2CxuxvXIYsg11n1mHEGqd120=";
++    };
++    meta = with lib; {
++      description = "Soothing pastel theme for Kakoune";
++      homepage = "https://github.com/catppuccin/kakoune/";
++      license = licenses.mit;
++      platforms = platforms.all;
++      maintainers = with maintainers; [ philipwilk ];
++    };
 +  };
-   philtaken = {
-     email = "philipp.herzog@protonmail.com";
-     github = "philtaken";
+ }

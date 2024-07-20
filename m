@@ -1,15 +1,17 @@
-From: "hmajid2301" <hmajid2301@users.noreply.github.com>
+From: "ardishko" <ardishko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] optinix: init at 0.1.1
-Date: Sat, 20 Jul 2024 21:36:04 +0000
-Message-ID: <326261.c2241301621@nixpkgs.nixlore.dev>
-In-Reply-To: <326261@nixpkgs.nixlore.dev>
-References: <326261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.wxpython: fix build
+Date: Sat, 20 Jul 2024 22:54:35 +0000
+Message-ID: <326142.c2241324126@nixpkgs.nixlore.dev>
+In-Reply-To: <326142@nixpkgs.nixlore.dev>
+References: <326142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326261#issuecomment-2241301621
-X-GitHub-Login: hmajid2301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326142#issuecomment-2241324126
+X-GitHub-Login: ardishko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you all for the help with the PR!
+> What I mean by that is even though it's included in a stable release, its support for 3.12 is beta.
+
+I am curious to know about this aswell.

@@ -1,22 +1,19 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langgraph: init at 0.1.9 python3Packages.langgraph-sdk: init at 0.1.26 langgraph-cli: init at 0.1.49
-Date: Sat, 20 Jul 2024 00:06:24 +0000
-Message-ID: <328540.rc1685164290@nixpkgs.nixlore.dev>
-In-Reply-To: <328540.rc1685129012@nixpkgs.nixlore.dev>
-References: <328540@nixpkgs.nixlore.dev> <328540.rc1685129012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nh: 3.5.18 -> 3.5.19
+Date: Sat, 20 Jul 2024 00:08:36 +0000
+Message-ID: <328536.c2240785029@nixpkgs.nixlore.dev>
+In-Reply-To: <328536@nixpkgs.nixlore.dev>
+References: <328536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328540#discussion_r1685164290
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328536#issuecomment-2240785029
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9957,6 +9957,8 @@ with pkgs;
->  
->    jump = callPackage ../tools/system/jump { };
->  
-> +  langgraph-cli = python3Packages.callPackage ../development/python-modules/langgraph-cli { };
+Result of `nixpkgs-review pr 328536` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Will do. Found https://discourse.nixos.org/t/ci-will-soon-enforce-pkgs-by-name-for-new-packages/38098 that documents the change. (Can you tell I'm fairly new at this? ;)
+  1 package built:
+
+- nh

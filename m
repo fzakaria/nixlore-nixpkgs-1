@@ -1,56 +1,156 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: Remove indefinite article and ending period from example meta.description
-Date: Sat, 20 Jul 2024 07:19:36 +0000
-Message-ID: <328608@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: Remove indefinite article and ending period from example meta.description
+Date: Sat, 20 Jul 2024 07:19:37 +0000
+Message-ID: <328608.patch.ab42ca141a28@nixpkgs.nixlore.dev>
+In-Reply-To: <328608@nixpkgs.nixlore.dev>
+References: <328608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328608/commits/ab42ca141a289b8afc0e42dafb5e6172fb398cd6
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so that `meta.description` examples shown in the documentation align with recommendations given in the ["Meta attributes" section in pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes).
+so that meta.description examples shown in the documentation
+align with recommendations given in the "Meta attributes" section
+in pkgs/README.md.
 
 The changes were made with the following commands:
-```shell
 nix run nixpkgs#silver-searcher -- -l0 'description\s*=\s*"([Aa]n?|[Tt]he)\s' doc \
   | xargs -0 nix run nixpkgs#gnused -- -i '' -Ee '/description/s/"([Aa]n?|[Tt]he)\s(.)/"\U\2/'
 nix run nixpkgs#silver-searcher -- -l0 'description\s*=\s*".*\."' doc \
   | xargs -0 nix run nixpkgs#gnused -- -i '' -Ee '/description/s/\."/"/'
-```
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ doc/languages-frameworks/coq.section.md        | 2 +-
+ doc/languages-frameworks/javascript.section.md | 2 +-
+ doc/languages-frameworks/ocaml.section.md      | 2 +-
+ doc/languages-frameworks/perl.section.md       | 2 +-
+ doc/languages-frameworks/python.section.md     | 4 ++--
+ doc/languages-frameworks/rust.section.md       | 4 ++--
+ doc/languages-frameworks/texlive.section.md    | 2 +-
+ doc/stdenv/meta.chapter.md                     | 2 +-
+ 8 files changed, 10 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328608
-base-commit: ef1525d313ebb81803193719a74d053f52e88975
+diff --git a/doc/languages-frameworks/coq.section.md b/doc/languages-frameworks/coq.section.md
+index fdc824781cd1..557896074bf0 100644
+--- a/doc/languages-frameworks/coq.section.md
++++ b/doc/languages-frameworks/coq.section.md
+@@ -84,7 +84,7 @@ mkCoqDerivation {
+     [ mathcomp.ssreflect mathcomp.algebra mathcomp-finmap mathcomp-bigenough ];
+ 
+   meta = {
+-    description = "A Coq/SSReflect Library for Monoidal Rings and Multinomials";
++    description = "Coq/SSReflect Library for Monoidal Rings and Multinomials";
+     license = lib.licenses.cecill-c;
+   };
+ }
+diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+index 80d61816acb4..7975d7c9e43f 100644
+--- a/doc/languages-frameworks/javascript.section.md
++++ b/doc/languages-frameworks/javascript.section.md
+@@ -206,7 +206,7 @@ buildNpmPackage rec {
+   NODE_OPTIONS = "--openssl-legacy-provider";
+ 
+   meta = {
+-    description = "A modern web UI for various torrent clients with a Node.js backend and React frontend";
++    description = "Modern web UI for various torrent clients with a Node.js backend and React frontend";
+     homepage = "https://flood.js.org";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ winter ];
+diff --git a/doc/languages-frameworks/ocaml.section.md b/doc/languages-frameworks/ocaml.section.md
+index 46fddcb3b9de..acefddc7c2f2 100644
+--- a/doc/languages-frameworks/ocaml.section.md
++++ b/doc/languages-frameworks/ocaml.section.md
+@@ -113,7 +113,7 @@ buildDunePackage rec {
+ 
+   meta = {
+     homepage = "https://github.com/flowtype/ocaml-wtf8";
+-    description = "WTF-8 is a superset of UTF-8 that allows unpaired surrogates.";
++    description = "WTF-8 is a superset of UTF-8 that allows unpaired surrogates";
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.eqyiel ];
+   };
+diff --git a/doc/languages-frameworks/perl.section.md b/doc/languages-frameworks/perl.section.md
+index 4ef6d173a178..a3d76a44f656 100644
+--- a/doc/languages-frameworks/perl.section.md
++++ b/doc/languages-frameworks/perl.section.md
+@@ -158,7 +158,7 @@ $ nix-generate-from-cpan XML::Simple
+     };
+     propagatedBuildInputs = [ XMLNamespaceSupport XMLSAX XMLSAXExpat ];
+     meta = {
+-      description = "An API for simple XML files";
++      description = "API for simple XML files";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
+     };
+   };
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index 07b7fad74a6e..519fd6fbf960 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -993,7 +993,7 @@ buildPythonPackage rec {
+   meta = {
+     changelog = "https://github.com/blaze/datashape/releases/tag/${version}";
+     homepage = "https://github.com/ContinuumIO/datashape";
+-    description = "A data description language";
++    description = "Data description language";
+     license = lib.licenses.bsd2;
+   };
+ }
+@@ -1118,7 +1118,7 @@ buildPythonPackage rec {
+ 
+   meta = {
+     changelog = "https://github.com/pyFFTW/pyFFTW/releases/tag/v${version}";
+-    description = "A pythonic wrapper around FFTW, the FFT library, presenting a unified interface for all the supported transforms";
++    description = "Pythonic wrapper around FFTW, the FFT library, presenting a unified interface for all the supported transforms";
+     homepage = "http://hgomersall.github.com/pyFFTW";
+     license = with lib.licenses; [ bsd2 bsd3 ];
+   };
+diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+index e12bbe02bfb5..48c32f324df4 100644
+--- a/doc/languages-frameworks/rust.section.md
++++ b/doc/languages-frameworks/rust.section.md
+@@ -38,7 +38,7 @@ rustPlatform.buildRustPackage rec {
+   cargoHash = "sha256-jtBw4ahSl88L0iuCXxQgZVm1EcboWRJMNtjxLVTtzts=";
+ 
+   meta = {
+-    description = "A fast line-oriented regex search tool, similar to ag and ack";
++    description = "Fast line-oriented regex search tool, similar to ag and ack";
+     homepage = "https://github.com/BurntSushi/ripgrep";
+     license = lib.licenses.unlicense;
+     maintainers = [];
+@@ -1000,7 +1000,7 @@ rustPlatform.buildRustPackage rec {
+   doCheck = false;
+ 
+   meta = {
+-    description = "A fast line-oriented regex search tool, similar to ag and ack";
++    description = "Fast line-oriented regex search tool, similar to ag and ack";
+     homepage = "https://github.com/BurntSushi/ripgrep";
+     license = with lib.licenses; [ mit unlicense ];
+     maintainers = with lib.maintainers; [];
+diff --git a/doc/languages-frameworks/texlive.section.md b/doc/languages-frameworks/texlive.section.md
+index 05ef288141c3..35fb0db9a444 100644
+--- a/doc/languages-frameworks/texlive.section.md
++++ b/doc/languages-frameworks/texlive.section.md
+@@ -183,7 +183,7 @@ let
+     '';
+ 
+     meta = {
+-      description = "A LaTeX2e class for overhead transparencies";
++      description = "LaTeX2e class for overhead transparencies";
+       license = lib.licenses.unfreeRedistributable;
+       maintainers = with lib.maintainers; [ veprbl ];
+       platforms = lib.platforms.all;
+diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+index e6de030ff9c1..c8dd47533801 100644
+--- a/doc/stdenv/meta.chapter.md
++++ b/doc/stdenv/meta.chapter.md
+@@ -5,7 +5,7 @@ Nix packages can declare *meta-attributes* that contain information about a pack
+ ```nix
+ {
+   meta = {
+-    description = "A program that produces a familiar, friendly greeting";
++    description = "Program that produces a familiar, friendly greeting";
+     longDescription = ''
+       GNU Hello is a program that prints "Hello, world!" when you run it.
+       It is fully customizable.

@@ -1,15 +1,17 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blaze: darwin support
-Date: Sat, 20 Jul 2024 20:12:50 +0000
-Message-ID: <322251.c2241282367@nixpkgs.nixlore.dev>
-In-Reply-To: <322251@nixpkgs.nixlore.dev>
-References: <322251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hbase: version upgrades
+Date: Sat, 20 Jul 2024 22:55:06 +0000
+Message-ID: <322173.c2241324222@nixpkgs.nixlore.dev>
+In-Reply-To: <322173@nixpkgs.nixlore.dev>
+References: <322173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322251#issuecomment-2241282367
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322173#issuecomment-2241324222
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Happy to collaborate as well, I'm on Matrix.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4295

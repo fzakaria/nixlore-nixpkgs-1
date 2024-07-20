@@ -1,36 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.fbneo: unstable-2024-07-08 -> unstable-2024-07-12
-Date: Sat, 20 Jul 2024 21:46:48 +0000
-Message-ID: <328751.patch.79b4da7bd9b3@nixpkgs.nixlore.dev>
-In-Reply-To: <328751@nixpkgs.nixlore.dev>
-References: <328751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.json2html: init at 1.3.0
+Date: Sat, 20 Jul 2024 21:47:48 +0000
+Message-ID: <328745.rc1685540911@nixpkgs.nixlore.dev>
+In-Reply-To: <328745.patch.abe3bede121a@nixpkgs.nixlore.dev>
+References: <328745@nixpkgs.nixlore.dev> <328745.patch.abe3bede121a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328751/commits/79b4da7bd9b3564731d96ea535706e49d735fc0a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328745#discussion_r1685540911
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/json2html/default.nix b/pkgs/development/python-modules/json2html/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    repo = "json2html";
+> +    rev = "v${version}";
+> +    hash = "sha256-r8kAQc6Lc1l2WfUNYnazkdpRLcI5Oz/xqK/I9I7DzEk=";
+> +  };
+> +
+> +  build-systems = [ setuptools ];
+> +
+> +  dependencies = [ coverage ];
 
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 77b9e6cef4b5..e63f6d9a2073 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -287,10 +287,10 @@
-         "src": {
-             "owner": "libretro",
-             "repo": "fbneo",
--            "rev": "b63598f8120f280db24c3af5433274c6a2eb6d91",
--            "hash": "sha256-2fD2+VhibQGZM7twN2JHc1K4/502v1ZzmmZrE8ODLYk="
-+            "rev": "143452d376faf0090d40241c71cc9b532b0605e0",
-+            "hash": "sha256-6IzxMuCX6w5QXR7B3Lz/7GfgIwHQ9MaSakb0bHwG5KU="
-         },
--        "version": "unstable-2024-07-08"
-+        "version": "unstable-2024-07-12"
-     },
-     "fceumm": {
-         "fetcher": "fetchFromGitHub",
+```suggestion
+```
+What happens if you remove this?
+Test coverage doesn't seem meaningful here.

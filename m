@@ -1,27 +1,15 @@
-From: "hmajid2301" <hmajid2301@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] optinix: init at 0.1.1
-Date: Sat, 20 Jul 2024 11:56:16 +0000
-Message-ID: <326261.rc1685404860@nixpkgs.nixlore.dev>
-In-Reply-To: <326261.rc1685298165@nixpkgs.nixlore.dev>
-References: <326261@nixpkgs.nixlore.dev> <326261.rc1685298165@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jul 2024 12:06:02 +0000
+Message-ID: <326261.c2241105162@nixpkgs.nixlore.dev>
+In-Reply-To: <326261@nixpkgs.nixlore.dev>
+References: <326261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326261#discussion_r1685404860
-X-GitHub-Login: hmajid2301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326261#issuecomment-2241105162
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/optinix/default.nix b/pkgs/tools/misc/optinix/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  postInstall = ''
-> +    installShellCompletion --cmd optinix \
-> +      --bash <($out/bin/optinix completion bash) \
-> +      --fish <($out/bin/optinix completion fish) \
-> +      --zsh <($out/bin/optinix completion zsh)
-> +  '';
-> +
-> +  meta = with lib; {
-
-added this back as ci was failing.
+Result of `nixpkgs-review pr 326261` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)

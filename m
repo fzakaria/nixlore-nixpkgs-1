@@ -1,17 +1,15 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nodejs cross compiling for raspberry pi armv6l
-Date: Thu, 18 Jul 2024 16:06:01 +0000
-Message-ID: <319036.c2236949564@nixpkgs.nixlore.dev>
-In-Reply-To: <319036@nixpkgs.nixlore.dev>
-References: <319036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gst_all_1.gst-plugins-bad: make openh264 optional
+Date: Sat, 20 Jul 2024 08:07:51 +0000
+Message-ID: <318631.merged.1721462871@nixpkgs.nixlore.dev>
+In-Reply-To: <318631@nixpkgs.nixlore.dev>
+References: <318631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319036#issuecomment-2236949564
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318631
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Ah and it'll use qemu for compiling nodejs?
-
-Yes, `stdenv.hostPlatform.emulator buildPackages` to be exact (that happens to be user mode QEMU when building Linux → Linux).
+Merged into staging as d9d95fb11b5dcb237b501ea363f81ea5b4578298.

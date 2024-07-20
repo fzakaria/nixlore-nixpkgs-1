@@ -1,19 +1,20 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.uxsim: 1.3.0 -> 1.3.1
-Date: Sat, 20 Jul 2024 18:27:08 +0000
-Message-ID: <328690.r2190038708@nixpkgs.nixlore.dev>
-In-Reply-To: <328690@nixpkgs.nixlore.dev>
-References: <328690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv2: fix clang builds
+Date: Sat, 20 Jul 2024 18:29:17 +0000
+Message-ID: <328702.c2241254101@nixpkgs.nixlore.dev>
+In-Reply-To: <328702@nixpkgs.nixlore.dev>
+References: <328702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328690#pullrequestreview-2190038708
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328702#issuecomment-2241254101
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 328702` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-everything looks good, nothing super big in changelog :+1:
+  2 packages built:
 
-Reviewed-by: vinnymeller <vinnymeller@users.noreply.github.com>
+- opencv2
+- opencv2.dev

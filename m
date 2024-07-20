@@ -1,82 +1,47 @@
-From: "Sam Connelly" <myclevorname@gmail.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: add x32 subarchitecture for x86_64-linux
-Date: Sat, 20 Jul 2024 20:04:57 +0000
-Message-ID: <328734.patch.b48fccc93003@nixpkgs.nixlore.dev>
-In-Reply-To: <328734@nixpkgs.nixlore.dev>
-References: <328734@nixpkgs.nixlore.dev>
+Subject: Package request: csvtk (Go)
+Date: Sat, 20 Jul 2024 20:06:26 +0000
+Message-ID: <328735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328734/commits/b48fccc930036e2a5add4ddf63387e6e36c1a880
-X-GitHub-Login: myclevorname
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328735
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The x32 subarchitecture is basically x86_64, but with ILP32. This option
-doesn't force all programs to use the x32 ABI, but instead on a
-per-program basis when the ELF header is set to use both x86_64 AND 32
-bits. Debian's kernel already has built-in support for the x32 ABI, but
-has to be manually enabled via editing the GRUB configuration, last time
-I tried.
+**Project description**
 
-To be honest, I want this to be enabled because I made a set of
-hand-golfed x86_64 programs, with a port to the x32 ABI to save more
-bytes. I *do* have it set in my config, but it is annoying to recompile
-the kernel every time a new kernel version releases, which takes an
-hour or so.
+> A cross-platform, efficient and practical CSV/TSV toolkit in Golang
 
-This commit also adds the configuration parameter
-`config.security.enableX32Abi`, set to false by default.
+> People usually use spreadsheet software like MS Excel to process
+> table data. However this is all by clicking and typing, which is not
+> automated and is time-consuming to repeat, especially when you want
+> to apply similar operations with different datasets or purposes.
+>
+> You can also accomplish some CSV/TSV manipulations using shell
+> commands, but more code is needed to handle the header line. Shell
+> commands do not support selecting columns with column names either.
+>
+> csvtk is convenient for rapid data investigation and also easy to
+> integrate into analysis pipelines. It could save you lots of time in
+> (not) writing Python/R scripts.
 
-Fixes #1579, the third oldest issue currently open as of now.
+
+**Metadata**
+
+* homepage URL: https://bioinf.shenwei.me/csvtk/
+* source URL: https://github.com/shenwei356/csvtk
+* license: mit
+* platforms: unix
+
+
 ---
- nixos/modules/security/misc.nix                 | 15 +++++++++++++++
- pkgs/os-specific/linux/kernel/common-config.nix |  3 +++
- 2 files changed, 18 insertions(+)
 
-diff --git a/nixos/modules/security/misc.nix b/nixos/modules/security/misc.nix
-index 5e13b4caddd8..0fd017b6c0e8 100644
---- a/nixos/modules/security/misc.nix
-+++ b/nixos/modules/security/misc.nix
-@@ -98,6 +98,17 @@ with lib;
-           enters the guest.  May incur significant performance cost.
-       '';
-     };
-+
-+    security.enableX32Abi = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = ''
-+        Whether to enable the x32 subarchitecture on x86_64 kernels.
-+        Enabling the x32 subarchitecture means that programs built for
-+        the x32 ABI will run, but at the cost of security as x32 may
-+        introduce security risks if enabled.
-+      '';
-+    };
-   };
- 
-   config = mkMerge [
-@@ -136,5 +147,9 @@ with lib;
-     (mkIf (config.security.virtualisation.flushL1DataCache != null) {
-       boot.kernelParams = [ "kvm-intel.vmentry_l1d_flush=${config.security.virtualisation.flushL1DataCache}" ];
-     })
-+
-+    (mkIf (!config.security.enableX32Abi) {
-+      boot.kernelParams = [ "syscall.x32=n" ];
-+    })
-   ];
- }
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index af4158fc5710..e549134ef740 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -1294,6 +1294,9 @@ let
- 
-       # Enable Intel Turbo Boost Max 3.0
-       INTEL_TURBO_MAX_3 = yes;
-+
-+      # Enable the x32 subarchitecture for compatible programs
-+      X86_X32_ABI = yes;
-     };
- 
-     accel = {
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/328735

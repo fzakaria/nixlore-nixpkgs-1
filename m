@@ -1,30 +1,17 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.objexplore: add sigmanificient to maintainers
-Date: Sat, 20 Jul 2024 16:56:03 +0000
-Message-ID: <328700.patch.af0baa47c1fe@nixpkgs.nixlore.dev>
-In-Reply-To: <328700@nixpkgs.nixlore.dev>
-References: <328700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haylxon: init at 1.0.0
+Date: Sat, 20 Jul 2024 16:56:12 +0000
+Message-ID: <328651.c2241205971@nixpkgs.nixlore.dev>
+In-Reply-To: <328651@nixpkgs.nixlore.dev>
+References: <328651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328700/commits/af0baa47c1fe4b725c0fd9e4933695cb924c7ff9
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328651#issuecomment-2241205971
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/objexplore/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/development/python-modules/objexplore/default.nix b/pkgs/development/python-modules/objexplore/default.nix
-index 25e63a706c8f..cb92538340f6 100644
---- a/pkgs/development/python-modules/objexplore/default.nix
-+++ b/pkgs/development/python-modules/objexplore/default.nix
-@@ -54,6 +54,6 @@ buildPythonPackage rec {
-     description = "Terminal UI to interactively inspect and explore Python objects";
-     homepage = "https://github.com/kylepollina/objexplore";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ pbsds ];
-+    maintainers = with lib.maintainers; [ pbsds sigmanificient ];
-   };
- }
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1843

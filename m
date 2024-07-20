@@ -1,40 +1,27 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.pyqtdatavisualization: 5.15.5 -> 5.15.6
-Date: Sat, 20 Jul 2024 09:16:05 +0000
-Message-ID: <328623.patch.8a6a68ec60f1@nixpkgs.nixlore.dev>
-In-Reply-To: <328623@nixpkgs.nixlore.dev>
-References: <328623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] FreeBSD stdenv: re-init
+Date: Sat, 20 Jul 2024 09:31:37 +0000
+Message-ID: <328582.rc1685339594@nixpkgs.nixlore.dev>
+In-Reply-To: <328582.patch.8d347301212d@nixpkgs.nixlore.dev>
+References: <328582@nixpkgs.nixlore.dev> <328582.patch.8d347301212d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328623/commits/8a6a68ec60f1a7e50a9d549eb7edefb059566339
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328582#discussion_r1685339594
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyqtdatavisualization/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/stdenv/freebsd/unpack-bootstrap-files.sh b/pkgs/stdenv/freebsd/unpack-bootstrap-files.sh
+> @@ -0,0 +1,56 @@
+> [...]
+> +
+> +unset LD_LIBRARY_PATH
+> +export PATH=$out/bin
+> +
+> +# sanity check
+> +$out/bin/true || exit 1
+> +
+> +# scorched earth
 
-diff --git a/pkgs/development/python-modules/pyqtdatavisualization/default.nix b/pkgs/development/python-modules/pyqtdatavisualization/default.nix
-index d0c1ba5b8d05..9fce4b02bc7d 100644
---- a/pkgs/development/python-modules/pyqtdatavisualization/default.nix
-+++ b/pkgs/development/python-modules/pyqtdatavisualization/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyqtdatavisualization";
--  version = "5.15.5";
-+  version = "5.15.6";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "PyQtDataVisualization";
-     inherit version;
--    hash = "sha256-iSf496pwhX7wDFHj379vg92fOFX0FuDVMVknYcu53H8=";
-+    hash = "sha256-ntM7IOdHvGnh1hnxR7sWJcwA1u9ATb8Ha6E6n/b2Bh0=";
-   };
- 
-   postPatch = ''
+Could you change this line to something that explains in a sentence what this loop does?

@@ -1,30 +1,24 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langgraph: init at 0.1.9 python3Packages.langgraph-sdk: init at 0.1.26 langgraph-cli: init at 0.1.49
-Date: Sat, 20 Jul 2024 01:39:04 +0000
-Message-ID: <328540.c2240825246@nixpkgs.nixlore.dev>
-In-Reply-To: <328540@nixpkgs.nixlore.dev>
-References: <328540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib/deprecated: alias mapAttrsFlatten to mapAttrsToList
+Date: Sat, 20 Jul 2024 01:55:29 +0000
+Message-ID: <328381.rc1685200031@nixpkgs.nixlore.dev>
+In-Reply-To: <328381.rc1684982465@nixpkgs.nixlore.dev>
+References: <328381@nixpkgs.nixlore.dev> <328381.rc1684982465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328540#issuecomment-2240825246
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328381#discussion_r1685200031
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 328540` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/networking/openvpn.nix b/nixos/modules/services/networking/openvpn.nix
+> @@ -223,7 +223,7 @@ in
+>  
+>    config = mkIf (cfg.servers != { }) {
+>  
+> -    systemd.services = (listToAttrs (mapAttrsFlatten (name: value: nameValuePair "openvpn-${name}" (makeOpenVPNJob value name)) cfg.servers))
+> +    systemd.services = (listToAttrs (mapAttrsToList (name: value: nameValuePair "openvpn-${name}" (makeOpenVPNJob value name)) cfg.servers))
 
-  12 packages built:
-
-- langgraph (python312Packages.langgraph-cli)
-- langgraph.dist (python312Packages.langgraph-cli.dist)
-- python311Packages.langgraph
-- python311Packages.langgraph-cli
-- python311Packages.langgraph-cli.dist
-- python311Packages.langgraph-sdk
-- python311Packages.langgraph-sdk.dist
-- python311Packages.langgraph.dist
-- python312Packages.langgraph
-- python312Packages.langgraph-sdk
-- python312Packages.langgraph-sdk.dist
-- python312Packages.langgraph.dist
+Welp 🤷
+See also https://github.com/NixOS/nixpkgs/issues/208242

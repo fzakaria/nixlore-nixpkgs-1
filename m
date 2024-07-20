@@ -1,22 +1,19 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-font-viewer: fix build with clang 16
-Date: Sat, 20 Jul 2024 07:22:48 +0000
-Message-ID: <328592.rc1685295332@nixpkgs.nixlore.dev>
-In-Reply-To: <328592.rc1685281708@nixpkgs.nixlore.dev>
-References: <328592@nixpkgs.nixlore.dev> <328592.rc1685281708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-scq30: add CoreBluetooth framework on Darwin
+Date: Sat, 20 Jul 2024 07:23:11 +0000
+Message-ID: <328600.r2189791139@nixpkgs.nixlore.dev>
+In-Reply-To: <328600@nixpkgs.nixlore.dev>
+References: <328600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328592#discussion_r1685295332
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328600#pullrequestreview-2189791139
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gn/gnome-font-viewer/package.nix b/pkgs/by-name/gn/gnome-font-viewer/package.nix
-> @@ -27,6 +27,9 @@ stdenv.mkDerivation rec {
->  
->    doCheck = true;
->  
-> +  # Suppress incompatible function pointer error when building with clang.
+Approved.
 
-Would it be better to cherry-pick the commit instead?
+LGTM
+
+Reviewed-by: paparodeo <paparodeo@users.noreply.github.com>

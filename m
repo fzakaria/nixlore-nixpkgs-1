@@ -1,32 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.boto3-stubs: 1.34.144 -> 1.34.145, python312Packages.botocore-stubs: 1.34.144 -> 1.34.145
-Date: Sat, 20 Jul 2024 07:21:24 +0000
-Message-ID: <328515.c2240981757@nixpkgs.nixlore.dev>
-In-Reply-To: <328515@nixpkgs.nixlore.dev>
-References: <328515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snac2: 2.55 -> 2.56
+Date: Sat, 20 Jul 2024 07:23:27 +0000
+Message-ID: <328546.r2189791221@nixpkgs.nixlore.dev>
+In-Reply-To: <328546@nixpkgs.nixlore.dev>
+References: <328546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328515#issuecomment-2240981757
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328546#pullrequestreview-2189791221
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 328515` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  14 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-- python311Packages.boto3-stubs
-- python311Packages.boto3-stubs.dist
-- python311Packages.botocore-stubs
-- python311Packages.botocore-stubs.dist
-- python311Packages.types-aiobotocore
-- python311Packages.types-aiobotocore.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.botocore-stubs
-- python312Packages.botocore-stubs.dist
-- python312Packages.types-aiobotocore
-- python312Packages.types-aiobotocore.dist
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

@@ -1,26 +1,59 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] john: disable unfree code by default
-Date: Sat, 20 Jul 2024 15:07:06 +0000
-Message-ID: <328680.rc1685464331@nixpkgs.nixlore.dev>
-In-Reply-To: <328680.patch.24917d46ab27@nixpkgs.nixlore.dev>
-References: <328680@nixpkgs.nixlore.dev> <328680.patch.24917d46ab27@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/proxmox-lxc: fix getty start and nixos-rebuild
+Date: Sat, 20 Jul 2024 15:07:33 +0000
+Message-ID: <328682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328680#discussion_r1685464331
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328682
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/john/default.nix b/pkgs/tools/security/john/default.nix
-> @@ -131,7 +132,11 @@ stdenv.mkDerivation rec {
->  
->    meta = with lib; {
->      description = "John the Ripper password cracker";
-> -    license = licenses.gpl2Plus;
-> +    license =
-> +      [ licenses.gpl2Plus ]
-> +      ++
-> +      # include non-free ClamAV unrar code
+## Description of changes
 
-IMO this comment should be moved up to where the flag is defined (so people understand its purpose)
+Before this PR, the console via /dev/console would work but no getty was being started on /dev/tty1 which is the default on Proxmox for new LXC containers.
+
+Furthermore, registering the store paths is important for garbage collection if the store is being changed and the default system profile is need to make nixos-rebuild work. Otherwise switching to a new configuration fails with:
+
+`
+'/nix/store/la82b6h2yvrjm5sha9j5kmqks9p8sk5c-system-path/bin/busctl --json=short call org.freedesktop.systemd1 /org/freedesktop/systemd1 org.freedesktop.systemd1.Manager ListUnitsByPatterns asas 0 0' exited with value 1 at /nix/store/9r6wrz196p8v5kap6mgqr1i95is47nay-nixos-system-unnamed-24.05.83bb0d3-dirty/bin/switch-to-configuration line 145.
+`
+
+Fixes https://github.com/nix-community/nixos-generators/issues/319.
+
+cc @smacz42 @hogcycle
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/328682
+base-commit: 7c67f72893a04c0b15422cb6f951ed0c8238aa50

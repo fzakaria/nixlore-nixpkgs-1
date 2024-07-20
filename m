@@ -1,17 +1,17 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.hsc3-mode: trivialBuild -> melpaBuild
-Date: Sat, 20 Jul 2024 03:39:27 +0000
-Message-ID: <328579.r2189704405@nixpkgs.nixlore.dev>
-In-Reply-To: <328579@nixpkgs.nixlore.dev>
-References: <328579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emacs: add two parameters to genericBuild to control errors
+Date: Sat, 20 Jul 2024 03:54:12 +0000
+Message-ID: <328573.r2189708189@nixpkgs.nixlore.dev>
+In-Reply-To: <328573@nixpkgs.nixlore.dev>
+References: <328573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328579#pullrequestreview-2189704405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328573#pullrequestreview-2189708189
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Besides, LGTM.
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

@@ -1,62 +1,52 @@
-From: "0x5a4" <54070204+0x5a4@users.noreply.github.com>
+From: "benhiemer" <benhiemer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wl-restart: init at 0.2.0
-Date: Sat, 20 Jul 2024 10:17:12 +0000
-Message-ID: <328635.patch.b26b8512d6a9@nixpkgs.nixlore.dev>
-In-Reply-To: <328635@nixpkgs.nixlore.dev>
-References: <328635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.42crunch.vscode-openapi: 4.25.3 -> 4.27.0
+Date: Sat, 20 Jul 2024 10:19:07 +0000
+Message-ID: <328636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328635/commits/b26b8512d6a90d35f3102299326545fc7927d81e
-X-GitHub-Login: einetuer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328636
+X-GitHub-Login: benhiemer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wl/wl-restart/package.nix | 37 ++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/wl/wl-restart/package.nix
+Update vscode-extensions.42crunch.vscode-openapi: 4.25.3 -> 4.27.0
 
-diff --git a/pkgs/by-name/wl/wl-restart/package.nix b/pkgs/by-name/wl/wl-restart/package.nix
-new file mode 100644
-index 000000000000..5fafbbb08896
---- /dev/null
-+++ b/pkgs/by-name/wl/wl-restart/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  scdoc,
-+  nix-update-script,
-+}:
-+stdenv.mkDerivation {
-+  pname = "wl-restart";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Ferdi265";
-+    repo = "wl-restart";
-+    rev = "v0.2.0";
-+    hash = "sha256-pMsYLU9pjN2cgz7FxJJwkDHKJt1mIAuagJSBjrPUMAM=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    scdoc
-+  ];
-+
-+  cmakeFlags = [ "-DINSTALL_DOCUMENTATION=ON" ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "seamlessly restart your wayland compositor when it crashes";
-+    mainProgram = "wl-restart";
-+    license = lib.licenses.gpl3;
-+    homepage = "https://github.com/Ferdi265/wl-restart";
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ _0x5a4 ];
-+  };
-+}
+- Changelog: https://github.com/42Crunch/vscode-openapi/blob/master/CHANGELOG.md#version-4270-june-27-2024
+- Comparing changes: https://github.com/42Crunch/vscode-openapi/compare/v4.25.3...v4.27.0
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/328636
+base-commit: bbf575907614caf20b7a67bfd614ad17c39e54af

@@ -1,15 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Remove indefinite article and ending period from example meta.description
-Date: Sat, 20 Jul 2024 11:37:32 +0000
-Message-ID: <328608.c2241098352@nixpkgs.nixlore.dev>
-In-Reply-To: <328608@nixpkgs.nixlore.dev>
-References: <328608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pv: 1.8.10 -> 1.8.12; migrate to pkgs/by-name and modernize
+Date: Sat, 20 Jul 2024 11:42:00 +0000
+Message-ID: <328596.c2241099292@nixpkgs.nixlore.dev>
+In-Reply-To: <328596@nixpkgs.nixlore.dev>
+References: <328596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328608#issuecomment-2241098352
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328596#issuecomment-2241099292
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reviewing and merging this, @mweinelt, much appreciated 👍
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1843

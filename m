@@ -1,15 +1,15 @@
-From: "slavachertanovo" <slavachertanovo@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_pulsar_1.117.0_=E2=86=92_1.118.0?=
-Date: Sat, 20 Jul 2024 01:18:35 +0000
-Message-ID: <327332.c2240817598@nixpkgs.nixlore.dev>
-In-Reply-To: <327332@nixpkgs.nixlore.dev>
-References: <327332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ntpd-rs: migrate to by-name & add updateScript, 1.2.0 -> 1.2.2
+Date: Sat, 20 Jul 2024 02:06:57 +0000
+Message-ID: <327441.c2240846236@nixpkgs.nixlore.dev>
+In-Reply-To: <327441@nixpkgs.nixlore.dev>
+References: <327441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327332#issuecomment-2240817598
-X-GitHub-Login: slavachertanovo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327441#issuecomment-2240846236
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i am not familiar with updateScript and not really urgently need the latest Pulsar version, but i think update request is a good way to keep actual nixpkgs's packages version.
+After having disabled the failing tests now new tests failed on ofborg. Disabling testsuite. We always had some flaky tests in ntpd-rs. Upstream needs to fix this before we can enable it again.

@@ -1,27 +1,25 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib.network: first/last and next addresses in a network
-Date: Fri, 19 Jul 2024 22:03:25 +0000
-Message-ID: <322004.rc1685040865@nixpkgs.nixlore.dev>
-In-Reply-To: <322004.rc1667695335@nixpkgs.nixlore.dev>
-References: <322004@nixpkgs.nixlore.dev> <322004.rc1667695335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: 1.45.4 -> 1.46.1
+Date: Sat, 20 Jul 2024 03:09:04 +0000
+Message-ID: <321644.c2240882901@nixpkgs.nixlore.dev>
+In-Reply-To: <321644@nixpkgs.nixlore.dev>
+References: <321644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322004#discussion_r1685040865
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321644#issuecomment-2240882901
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/network/default.nix b/lib/network/default.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +      }
-> +      ```
-> +
-> +      # Arguments
-> +
-> +      - [addr] An IPv6 address with optional prefix length.
-> +    */
-> +    fromString =
+Result of `nixpkgs-review pr 321644` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I guess that's fair, esp. since if we implement it correctly the values are lazily evaluated, which means it doesn't really increase the cost. But I still think we should expose the function to end users because it's more ergonomic to call `lib.ipv6.lastAddress "f00::c0ffee/64"` vs `(lib.ipv6.fromString "f00::c0ffee/64").lastAddress`. There will also be functions in the future that aren't really incorporatable into `fromString`, for example imagine something like `lib.ipv6.arithmetic "f00::c0ffee/64" (-50)`
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  2 packages failed to build:
+
+- netdata
+- netdataCloud

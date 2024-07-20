@@ -1,16 +1,15 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.triton*: 2.1.0 -> 3.0.0
-Date: Sat, 20 Jul 2024 18:08:27 +0000
-Message-ID: <328247.c2241248034@nixpkgs.nixlore.dev>
-In-Reply-To: <328247@nixpkgs.nixlore.dev>
-References: <328247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langgraph: init at 0.1.9 python3Packages.langgraph-sdk: init at 0.1.26 langgraph-cli: init at 0.1.49
+Date: Sat, 20 Jul 2024 18:10:17 +0000
+Message-ID: <328540.c2241248626@nixpkgs.nixlore.dev>
+In-Reply-To: <328540@nixpkgs.nixlore.dev>
+References: <328540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328247#issuecomment-2241248034
-X-GitHub-Login: DerDennisOP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328540#issuecomment-2241248626
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My first guess is that its not cuda 12.4, so we have to update cuda. Any thoughts?
-(I updated the output log on how it looks now)
+@drupol I appreciate the LGTM. Requested review from @mweinelt as you suggested.

@@ -1,15 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv2: fix clang builds
-Date: Sat, 20 Jul 2024 18:18:34 +0000
-Message-ID: <328702.c2241250656@nixpkgs.nixlore.dev>
-In-Reply-To: <328702@nixpkgs.nixlore.dev>
-References: <328702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-smarttub: 0.0.36 -> 0.0.37
+Date: Sat, 20 Jul 2024 18:18:35 +0000
+Message-ID: <328657.merged.1721499515@nixpkgs.nixlore.dev>
+In-Reply-To: <328657@nixpkgs.nixlore.dev>
+References: <328657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328702#issuecomment-2241250656
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328657
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You beat me to it, @emilazy 😅  My x86 machine is still compiling and 🥵
+Merged into master as a5e21acbe8725c8e300933a25d2b4f0a38111d94.

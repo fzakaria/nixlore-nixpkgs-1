@@ -1,15 +1,15 @@
-From: "dawidd6" <dawidd6@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-boxes: can't create a VM with UEFI firmware
-Date: Fri, 19 Jul 2024 20:56:21 +0000
-Message-ID: <318079.c2240091640@nixpkgs.nixlore.dev>
-In-Reply-To: <318079@nixpkgs.nixlore.dev>
-References: <318079@nixpkgs.nixlore.dev>
+Subject: Re: `systemd.sysusers.enable` breaks `hashedPasswordFile`
+Date: Sat, 20 Jul 2024 16:58:04 +0000
+Message-ID: <318365.c2241206362@nixpkgs.nixlore.dev>
+In-Reply-To: <318365@nixpkgs.nixlore.dev>
+References: <318365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318079#issuecomment-2240091640
-X-GitHub-Login: dawidd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318365#issuecomment-2241206362
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lasandell this works, thanks!
+This only happens when `mutableUsers = false` because we currently statically (i.e. at build time) generate /etc/passwd and friends. It cannot read a hashedPasswordFile from outside the Nix store in this scenario.

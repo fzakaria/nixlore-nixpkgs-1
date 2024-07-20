@@ -1,15 +1,32 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] libmicrohttpd: init at 1.0.1
-Date: Sat, 20 Jul 2024 07:16:23 +0000
-Message-ID: <328364.c2240976450@nixpkgs.nixlore.dev>
-In-Reply-To: <328364@nixpkgs.nixlore.dev>
-References: <328364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.boto3-stubs: 1.34.144 -> 1.34.145, python312Packages.botocore-stubs: 1.34.144 -> 1.34.145
+Date: Sat, 20 Jul 2024 07:21:24 +0000
+Message-ID: <328515.c2240981757@nixpkgs.nixlore.dev>
+In-Reply-To: <328515@nixpkgs.nixlore.dev>
+References: <328515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328364#issuecomment-2240976450
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328515#issuecomment-2240981757
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-🤣  CI soft-complains that I amended the cherry-pick.
+Result of `nixpkgs-review pr 328515` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  14 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python311Packages.botocore-stubs
+- python311Packages.botocore-stubs.dist
+- python311Packages.types-aiobotocore
+- python311Packages.types-aiobotocore.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist

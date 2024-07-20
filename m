@@ -1,16 +1,14 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixseparatedebuginfod: 0.3.4 -> 0.4.0
+Subject: [PATCH 0/1] haskellPackages.large-records: adjust to new release
 Date: Sat, 20 Jul 2024 17:27:45 +0000
-Message-ID: <328704@nixpkgs.nixlore.dev>
+Message-ID: <328705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328704
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328705
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Diff: https://github.com/symphorien/nixseparatedebuginfod/compare/v0.3.4...v0.4.0
 
 ## Description of changes
 
@@ -45,5 +43,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/328704
-base-commit: e209fc2f2f2f815d2a98e300f0f993a4b43bad11
+GitHub: https://github.com/NixOS/nixpkgs/pull/328705
+base-commit: 06bb092d40771dc133be7dab3b664670cdae7e08

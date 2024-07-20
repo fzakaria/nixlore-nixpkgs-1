@@ -1,30 +1,39 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.hikari: add sigmanificient to maintainers
-Date: Sat, 20 Jul 2024 16:37:44 +0000
-Message-ID: <328696.patch.9881658a3761@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.hikari-crescent: 0.6.6 -> 1.0.0
+Date: Sat, 20 Jul 2024 16:37:45 +0000
+Message-ID: <328696.patch.4df73f999512@nixpkgs.nixlore.dev>
 In-Reply-To: <328696@nixpkgs.nixlore.dev>
 References: <328696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328696/commits/9881658a3761be8814c3959f019c970d8a0a01cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328696/commits/4df73f999512edf5e76e32bcfea6b62ef1d856ae
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hikari/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/hikari-crescent/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hikari/default.nix b/pkgs/development/python-modules/hikari/default.nix
-index b3d2807912f3..ad275e5e3800 100644
---- a/pkgs/development/python-modules/hikari/default.nix
-+++ b/pkgs/development/python-modules/hikari/default.nix
-@@ -73,6 +73,6 @@ buildPythonPackage rec {
-     homepage = "https://www.hikari-py.dev/";
-     changelog = "https://github.com/hikari-py/hikari/releases/tag/${version}";
-     license = licenses.mit;
--    maintainers = with maintainers; [ tomodachi94 ];
-+    maintainers = with maintainers; [ tomodachi94 sigmanificient ];
+diff --git a/pkgs/development/python-modules/hikari-crescent/default.nix b/pkgs/development/python-modules/hikari-crescent/default.nix
+index 368b683cd98f..89f78ff0770b 100644
+--- a/pkgs/development/python-modules/hikari-crescent/default.nix
++++ b/pkgs/development/python-modules/hikari-crescent/default.nix
+@@ -14,14 +14,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "hikari-crescent";
+-  version = "0.6.6";
++  version = "1.0.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "hikari-crescent";
+     repo = "hikari-crescent";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-PZAmz7Wofg6jnF25p/8leJQ9PeZaE3q5q2GUJG7NEB0=";
++    hash = "sha256-0eDPdN+3lalgHiBNXuZUEJllAKFxdKK6paTFNHU5jIM=";
    };
- }
+ 
+   build-system = [ poetry-core ];

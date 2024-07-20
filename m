@@ -1,58 +1,55 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: homepage-dashboard: Failed to update prerender cache
-Date: Sat, 20 Jul 2024 09:09:40 +0000
-Message-ID: <328621@nixpkgs.nixlore.dev>
+Subject: Build failure: python311Packages.aplpy
+Date: Sat, 20 Jul 2024 09:15:42 +0000
+Message-ID: <328622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328621
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328622
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-
-
 ### Steps To Reproduce
+
 Steps to reproduce the behavior:
-1. Use and configure `services.homepage-dashboard`, with:
+1. build python311Packages.plpy
 
-```nix
-services.homepage-dashboard = {
-    enable = true;
-    
-    environmentFile = let
-      file = pkgs.writeText "homepage-dashboard-env" ''
-        LOG_LEVEL=debug
-      '';
-    in "${file}";
+### Build log
 
-    # more if you like
-};
+Several tests are failing with one of those two errors:
 ```
-
-3. Rebuild
-4. Observe logs: `journalctl -eu homepage-dashboard`:
-
+...
+FAILED aplpy/tests/test_misc.py::test_stretches - AttributeError: module 'matplotlib.cm' has no attribute 'get_cmap'
+...
+FAILED aplpy/tests/test_pixworldmarkers.py::test_wcs_coords[inputval0] - AttributeError: 'TimeAttribute' object has no attribute 
+'jyear'
+...
 ```
-Jul 20 11:01:25 homepage-matthias homepage[150]: [2024-07-20T09:01:25.994Z] warn: Failed to update prerender cache for /en [Error: EROFS: read-only file system, open '/nix/store/9c74gwiq9w550jg7i2csv6ybxx41m94f-homepage-dashboard-0.8.13/share/homepage/.next/server/pages/en.html'] {
-Jul 20 11:01:25 homepage-matthias homepage[150]:   errno: -30,
-Jul 20 11:01:25 homepage-matthias homepage[150]:   code: 'EROFS',
-Jul 20 11:01:25 homepage-matthias homepage[150]:   syscall: 'open',
-Jul 20 11:01:25 homepage-matthias homepage[150]:   path: '/nix/store/9c74gwiq9w550jg7i2csv6ybxx41m94f-homepage-dashboard-0.8.13/share/homepage/.next/server/pages/en.html'
-Jul 20 11:01:25 homepage-matthias homepage[150]: }
-```
-
-I am not sure whether this means that the service is unavailable, as the page opens as expected... but my configured `adguard` widget does not work although adguard is reachable from the `homepage-dashboard` instance...
-
 
 ### Notify maintainers
+cc @smaret 
 
-@jnsgruk 
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.37, NixOS, 24.11 (Vicuna), 24.11.20240716.ad0b5ee`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - nixpkgs: `/nix/store/70y8v9qfn34sdfsnwh3l9772lk4rpfiy-source`
+```
 
 ---
 
-Possibly related: https://github.com/NixOS/nixpkgs/issues/297168
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/328621
+GitHub: https://github.com/NixOS/nixpkgs/issues/328622

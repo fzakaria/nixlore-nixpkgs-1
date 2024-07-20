@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.debugpy: 1.8.1 -> 1.8.2
-Date: Sat, 20 Jul 2024 08:12:51 +0000
-Message-ID: <323191.merged.1721463171@nixpkgs.nixlore.dev>
-In-Reply-To: <323191@nixpkgs.nixlore.dev>
-References: <323191@nixpkgs.nixlore.dev>
+Subject: Re: Another call for Darwin maintainers
+Date: Sat, 20 Jul 2024 19:44:53 +0000
+Message-ID: <323144.c2241275927@nixpkgs.nixlore.dev>
+In-Reply-To: <323144@nixpkgs.nixlore.dev>
+References: <323144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323191
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323144#issuecomment-2241275927
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 58011baf384c6e955e6f5348f2de745bff7efdce.
+@martinjlowm, invited. Welcome to the team!

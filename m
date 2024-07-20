@@ -1,18 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gwe: NV-CONTROL X extension not found
-Date: Sat, 20 Jul 2024 08:03:40 +0000
-Message-ID: <319117.c2241027460@nixpkgs.nixlore.dev>
-In-Reply-To: <319117@nixpkgs.nixlore.dev>
-References: <319117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pahole: 1.26 -> 1.27
+Date: Sat, 20 Jul 2024 08:08:18 +0000
+Message-ID: <319160.c2241032388@nixpkgs.nixlore.dev>
+In-Reply-To: <319160@nixpkgs.nixlore.dev>
+References: <319160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319117#issuecomment-2241027460
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319160#issuecomment-2241032388
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think GWE even supports Wayland yet.
-
-https://gitlab.com/leinardi/gwe/-/issues/125
-https://gitlab.com/leinardi/gwe/-/merge_requests/80
+I believe there's no use in pinging Delroth anymore: https://github.com/NixOS/nixpkgs/pull/307173

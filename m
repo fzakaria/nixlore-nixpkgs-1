@@ -1,33 +1,33 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/doc/rl-2411: add ollama changes
-Date: Sat, 20 Jul 2024 18:10:26 +0000
-Message-ID: <328713.patch.bd473ceae3f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/ollama: make host example dualstack wildcard
+Date: Sat, 20 Jul 2024 18:10:27 +0000
+Message-ID: <328713.patch.fe58e8856f20@nixpkgs.nixlore.dev>
 In-Reply-To: <328713@nixpkgs.nixlore.dev>
 References: <328713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328713/commits/bd473ceae3f53d8f10bb3656d7a764158e856f66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328713/commits/fe58e8856f206406a9b988e70b1f383cbb3ea331
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Binding to IPv6 wildcard generally binds dual-stack, which is also a
+better example because the way to specify it is not always very clear.
 ---
- nixos/doc/manual/release-notes/rl-2411.section.md | 4 ++++
- 1 file changed, 4 insertions(+)
+ nixos/modules/services/misc/ollama.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index 38168b312e41..348e6be5498c 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -133,6 +133,10 @@
- - The Invoiceplane module now only accepts the structured `settings` option.
-   `extraConfig` is now removed.
- 
-+- The `ollama` services replaces its `sandbox` toggle with options to configure
-+  a static `user` and `group`. The `writablePaths` option has been removed and
-+  the models directory is now always exempt from sandboxing.
-+
- - Legacy package `stalwart-mail_0_6` was dropped, please note the
-   [manual upgrade process](https://github.com/stalwartlabs/mail-server/blob/main/UPGRADING.md)
-   before changing the package to `pkgs.stalwart-mail` in
+diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
+index 7d0b66c4f8a2..07031a082344 100644
+--- a/nixos/modules/services/misc/ollama.nix
++++ b/nixos/modules/services/misc/ollama.nix
+@@ -70,7 +70,7 @@ in
+       host = lib.mkOption {
+         type = types.str;
+         default = "127.0.0.1";
+-        example = "0.0.0.0";
++        example = "[::]";
+         description = ''
+           The host address which the ollama server HTTP interface listens to.
+         '';

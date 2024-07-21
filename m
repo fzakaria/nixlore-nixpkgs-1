@@ -1,31 +1,22 @@
-From: "izzthedude" <izzthedude@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: key-rack
-Date: Sun, 21 Jul 2024 10:12:35 +0000
-Message-ID: <328877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gdb + deps: fix build on FreeBSD
+Date: Sun, 21 Jul 2024 10:13:24 +0000
+Message-ID: <328782.rc1685702638@nixpkgs.nixlore.dev>
+In-Reply-To: <328782.patch.df7a52b48a0c@nixpkgs.nixlore.dev>
+References: <328782@nixpkgs.nixlore.dev> <328782.patch.df7a52b48a0c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328877
-X-GitHub-Login: izzthedude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328782#discussion_r1685702638
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/development/libraries/libipt/default.nix b/pkgs/development/libraries/libipt/default.nix
+> @@ -11,6 +11,7 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-tyOheitSlccf/n3mklGL2oAKLBKYT60LSLre9/G/b9Q=";
+>    };
+>  
+> +  buildInputs = lib.optional stdenv.isFreeBSD freebsd.libstdthreads;
 
-Key Rack allows to view and edit keys, like passwords or tokens, stored by apps. It supports Flatpak secrets as well as system wide secrets
-
-**Metadata**
-
-* homepage URL: https://gitlab.gnome.org/sophie-h/key-rack
-* source URL: https://gitlab.gnome.org/sophie-h/key-rack
-* license: gpl3
-* platforms: linux
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/328877
+nit: we usually write native first

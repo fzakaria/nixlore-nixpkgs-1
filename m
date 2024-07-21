@@ -1,15 +1,19 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20240715-2 -> 20240718-1
-Date: Sun, 21 Jul 2024 18:06:06 +0000
-Message-ID: <328944.merged.1721585166@nixpkgs.nixlore.dev>
-In-Reply-To: <328944@nixpkgs.nixlore.dev>
-References: <328944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hishtory: 0.298 -> 0.302
+Date: Sun, 21 Jul 2024 18:06:20 +0000
+Message-ID: <328945.r2190377961@nixpkgs.nixlore.dev>
+In-Reply-To: <328945@nixpkgs.nixlore.dev>
+References: <328945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328945#pullrequestreview-2190377961
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79a283d6584a03aefa7add665e628e2dee55ada1.
+Approved.
+
+LGTM
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: diffoscope
-Date: Sun, 21 Jul 2024 10:59:42 +0000
-Message-ID: <328350.c2241566715@nixpkgs.nixlore.dev>
-In-Reply-To: <328350@nixpkgs.nixlore.dev>
-References: <328350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 17.1.2 -> 17.2.0
+Date: Sun, 21 Jul 2024 11:04:19 +0000
+Message-ID: <328391.merged.1721559859@nixpkgs.nixlore.dev>
+In-Reply-To: <328391@nixpkgs.nixlore.dev>
+References: <328391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328350#issuecomment-2241566715
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328391
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ugh, this breakage also hit nixos-24.05 branch (the stable channel).
+Merged into master as bc90ad3e30583408834af38610f90d980aabd47c.

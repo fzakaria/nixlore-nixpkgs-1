@@ -1,106 +1,51 @@
-From: "Allen Conlon" <software@conlon.dev>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes-helmPlugins.helm-dt: init at 0.4.1
-Date: Sun, 21 Jul 2024 19:59:07 +0000
-Message-ID: <328979.patch.78eb75ea5517@nixpkgs.nixlore.dev>
-In-Reply-To: <328979@nixpkgs.nixlore.dev>
-References: <328979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] rPackages.torch: use binary package for installation
+Date: Sun, 21 Jul 2024 20:00:23 +0000
+Message-ID: <328980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328979/commits/78eb75ea551783052fb45390f020aa4c939a60d7
-X-GitHub-Login: a1994sc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328980
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix               |  7 +++
- .../cluster/helm/plugins/default.nix          |  2 +
- .../cluster/helm/plugins/helm-dt.nix          | 48 +++++++++++++++++++
- 3 files changed, 57 insertions(+)
- create mode 100644 pkgs/applications/networking/cluster/helm/plugins/helm-dt.nix
+## Description of changes
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 862305f35381..9aab3814e7f6 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1797,6 +1797,13 @@
-     githubId = 11493130;
-     name = "Asbjørn Olling";
-   };
-+  ascii17 = {
-+    name = "Allen Conlon";
-+    email = "software@conlon.dev";
-+    github = "a1994sc";
-+    githubId = 1966320;
-+    keys = [ { fingerprint = "E1F3 9B80 47A5 1EB9 01F8 C385 7FE3 F668 49737 F37"; } ];
-+  };
-   asciimoth = {
-     name = "Andrew";
-     email = "ascii@moth.contact";
-diff --git a/pkgs/applications/networking/cluster/helm/plugins/default.nix b/pkgs/applications/networking/cluster/helm/plugins/default.nix
-index 8ac059e98a24..a1ecfaa07c21 100644
---- a/pkgs/applications/networking/cluster/helm/plugins/default.nix
-+++ b/pkgs/applications/networking/cluster/helm/plugins/default.nix
-@@ -5,6 +5,8 @@
- 
-   helm-diff = callPackage ./helm-diff.nix { };
- 
-+  helm-dt = callPackage ./helm-dt.nix { };
-+
-   helm-git = callPackage ./helm-git.nix { };
- 
-   helm-mapkubeapis = callPackage ./helm-mapkubeapis.nix { };
-diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-dt.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-dt.nix
-new file mode 100644
-index 000000000000..a3ad03a49344
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/helm/plugins/helm-dt.nix
-@@ -0,0 +1,48 @@
-+{
-+  buildGoModule,
-+  fetchFromGitHub,
-+  lib,
-+}:
-+buildGoModule rec {
-+  pname = "helm-dt";
-+  version = "0.4.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "vmware-labs";
-+    repo = "distribution-tooling-for-helm";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-KrQAlB0ORNzKIG2vxych3gVBytTh3Hhnjsyn1ia1ZQM=";
-+  };
-+
-+  vendorHash = "sha256-T8Kk+9NAhYOvSq94HOEE53BT7Xh9tU1gJ420o/tiVEo=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X 'main.BuildDate=1970-01-01 00:00:00 UTC'"
-+    "-X 'main.Commit=v${version}'"
-+  ];
-+
-+  # NOTE: Remove the install and upgrade hooks.
-+  postPatch = ''
-+    sed -i '/^hooks:/,+2 d' plugin.yaml
-+  '';
-+
-+  # require network/login
-+  doCheck = false;
-+  CGO_ENABLED = 1;
-+
-+  postInstall = ''
-+    install -dm755 $out/helm-dt/bin
-+    mv $out/bin/dt $out/helm-dt/bin/dt
-+    rmdir $out/bin
-+    install -m644 -Dt $out/helm-dt plugin.yaml
-+  '';
-+
-+  meta = {
-+    description = "Helm Distribution plugin is is a set of utilities and Helm Plugin for making offline work with Helm Charts easier";
-+    homepage = "https://github.com/vmware-labs/distribution-tooling-for-helm";
-+    maintainers = with lib.maintainers; [ ascii17 ];
-+    license = lib.licenses.mit;
-+  };
-+}
+With this PR, I suggest that we use the prebuild binary supplied by the mlverse team. Currently, the {torch} package installs, but at first run, it wants to download and install the libtorch and liblantern libraries which doesn't work. Instead, we could use the prebuilt binaries of the `{torch}` package which simplifies the whole process, as described in their documentation: https://torch.mlverse.org/docs/articles/installation#pre-built
+
+This  PR  handles both the CPU and GPU versions for Linux. I have also updated the documentation to explain how to use it in a second commit.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/328980
+base-commit: 7d01494bffe6a981cfd9cde5d561cf5140f06f38

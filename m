@@ -1,40 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.rioxarray: 0.15.7 -> 0.17.0
-Date: Sun, 21 Jul 2024 16:04:50 +0000
-Message-ID: <328941.patch.16963eb543f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.rio-tiler: fix xarray tests
+Date: Sun, 21 Jul 2024 16:04:51 +0000
+Message-ID: <328941.patch.c1e38b700b83@nixpkgs.nixlore.dev>
 In-Reply-To: <328941@nixpkgs.nixlore.dev>
 References: <328941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328941/commits/16963eb543f5fcfb630468bc55391aee485699bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328941/commits/c1e38b700b83c2cb01f31fcce447bb138b11b9b9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rioxarray/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/rio-tiler/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/python-modules/rioxarray/default.nix b/pkgs/development/python-modules/rioxarray/default.nix
-index d270fb5049ec..3de4fe980bf3 100644
---- a/pkgs/development/python-modules/rioxarray/default.nix
-+++ b/pkgs/development/python-modules/rioxarray/default.nix
-@@ -20,7 +20,7 @@
+diff --git a/pkgs/development/python-modules/rio-tiler/default.nix b/pkgs/development/python-modules/rio-tiler/default.nix
+index 757dd7c5e174..008fb69e8aa7 100644
+--- a/pkgs/development/python-modules/rio-tiler/default.nix
++++ b/pkgs/development/python-modules/rio-tiler/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+   pytestCheckHook,
+   pythonOlder,
  
- buildPythonPackage rec {
-   pname = "rioxarray";
--  version = "0.15.7";
-+  version = "0.17.0";
-   pyproject = true;
-   disabled = pythonOlder "3.10";
- 
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "corteva";
-     repo = "rioxarray";
-     rev = "refs/tags/${version}";
--    hash = "sha256-x5+T1ITZ6t+08s+WpSiqbohiKVfigREn63+5pJYHkxc=";
-+    hash = "sha256-mOXyfkreQ55vWmPCG2U/ijcKZqzHoQQLfKArSh2fDmA=";
+@@ -33,6 +34,14 @@ buildPythonPackage rec {
+     hash = "sha256-MR6kyoGM3uXt6JiIEfGcsmTmxqlLxUF9Wn+CFuK5LtQ=";
    };
  
-   build-system = [ setuptools ];
++  patches = [
++    # fix xarray tests, remove on next release
++    (fetchpatch {
++      url = "https://github.com/cogeotiff/rio-tiler/commit/7a36ed58b649d2f4d644f280b54851ecb7ffa4e9.patch";
++      hash = "sha256-QlX5ZKpjSpXevi76gx39dXok0aClApkLU0cAVpCuYYs=";
++    })
++  ];
++
+   build-system = [ hatchling ];
+ 
+   propagatedBuildInputs = [

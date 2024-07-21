@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.appthreat-vulnerability-db: 6.0.8 -> 6.0.14
-Date: Sun, 21 Jul 2024 09:50:35 +0000
-Message-ID: <328872.patch.61d6f139bea4@nixpkgs.nixlore.dev>
-In-Reply-To: <328872@nixpkgs.nixlore.dev>
-References: <328872@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] libvmi: 0.12.0 -> 0.14.0-unstable-2024-08-06, libkvmi: init at 1.1.0-unstable-2023-12-13
+Date: Sun, 21 Jul 2024 09:51:05 +0000
+Message-ID: <328873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328872/commits/61d6f139bea4b1e10b112479f557fe726df47cd2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328873
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/appthreat-vulnerability-db/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/appthreat-vulnerability-db/default.nix b/pkgs/development/python-modules/appthreat-vulnerability-db/default.nix
-index fc07530ed65f..ed93d5dc2792 100644
---- a/pkgs/development/python-modules/appthreat-vulnerability-db/default.nix
-+++ b/pkgs/development/python-modules/appthreat-vulnerability-db/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "appthreat-vulnerability-db";
--  version = "6.0.8";
-+  version = "6.0.14";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "AppThreat";
-     repo = "vulnerability-db";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-lgt609UDuHTGQTTrpvxNvgUk6GU+TYqwc19dzatI4Io=";
-+    hash = "sha256-Xm/2AHV4r6SmKK1wZS20xh9xRO3zhdEB/hpRT1o3z2Q=";
-   };
- 
-   pythonRelaxDeps = [
+- Updates libvmi. It was previously broken due to #324693.
+- Adds libkvmi, a new dependency to libvmi's KVM support.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 328873"`.
+  - This will fail until #324693 is merged.
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [x] (Package updates) No release notes: change is not major.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Resolves [this](https://github.com/NixOS/nixpkgs/pull/324693#discussion_r1685568460) upstream request.
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/328873
+base-commit: 4e3abb3edb11765f60bae750e98361537092a82f

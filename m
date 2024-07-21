@@ -1,20 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinymist: 0.11.15 -> 0.11.16
-Date: Sun, 21 Jul 2024 16:17:10 +0000
-Message-ID: <328756.c2241702057@nixpkgs.nixlore.dev>
-In-Reply-To: <328756@nixpkgs.nixlore.dev>
-References: <328756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprutils: 0.1.5 -> 0.2.0
+Date: Sun, 21 Jul 2024 16:20:27 +0000
+Message-ID: <328788.r2190365050@nixpkgs.nixlore.dev>
+In-Reply-To: <328788@nixpkgs.nixlore.dev>
+References: <328788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328756#issuecomment-2241702057
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328788#pullrequestreview-2190365050
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 328756` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- tinymist
-- vscode-extensions.myriad-dreamin.tinymist
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>

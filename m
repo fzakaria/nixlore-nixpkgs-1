@@ -1,32 +1,32 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] darwin.stdenv: fix scons Python override
-Date: Sun, 21 Jul 2024 01:35:54 +0000
-Message-ID: <328799.patch.312e20a31215@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python{310,311,312,313}: fix LTO build
+Date: Sun, 21 Jul 2024 01:35:55 +0000
+Message-ID: <328799.patch.53f938e573eb@nixpkgs.nixlore.dev>
 In-Reply-To: <328799@nixpkgs.nixlore.dev>
 References: <328799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328799/commits/312e20a3121573cb0ed99f0ffe518810d853d74b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328799/commits/53f938e573ebdbf7fb0271ebbc4b810bda6cdf47
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reduces the number of Python builds in the bootstrap to two: a minimal build and a normal build. Both have LTO disabled, which is required due to missing LLVM LTO libraries. This is necessary to correctly enable LTO builds in Python because it needs `llvm-ar` from `stdenv.cc.cc.libllvm`, which does not exist in the bootstrap.
+Python LTO builds using clang require the clang’s `llvm-ar` even on Darwin.
 ---
- pkgs/stdenv/darwin/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/interpreters/python/cpython/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index bc9ccd1b67aa..4a2055c25e00 100644
---- a/pkgs/stdenv/darwin/default.nix
-+++ b/pkgs/stdenv/darwin/default.nix
-@@ -547,6 +547,8 @@ in
-         buildInputs = old.buildInputs or [ ] ++ [ self.darwin.CF ];
-       });
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 15c32eee3d44..fa0f9496db38 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -158,7 +158,7 @@ let
+   ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+     buildPackages.stdenv.cc
+     pythonOnBuildForHost
+-  ] ++ optionals (stdenv.cc.isClang && !stdenv.isDarwin && (!stdenv.hostPlatform.useAndroidPrebuilt or false) && (enableLTO || enableOptimizations)) [
++  ] ++ optionals (stdenv.cc.isClang && (!stdenv.hostPlatform.useAndroidPrebuilt or false) && (enableLTO || enableOptimizations)) [
+     stdenv.cc.cc.libllvm.out
+   ];
  
-+      scons = super.scons.override { python3Packages = self.python3Minimal.pkgs; };
-+
-       darwin = super.darwin.overrideScope (selfDarwin: superDarwin: {
-         apple_sdk = superDarwin.apple_sdk // {
-           inherit (prevStage.darwin.apple_sdk) sdkRoot;

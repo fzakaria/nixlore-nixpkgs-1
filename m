@@ -1,37 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ldc: split includes to separate output
-Date: Sun, 21 Jul 2024 19:02:00 +0000
-Message-ID: <324400.c2241743125@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jul 2024 19:02:33 +0000
+Message-ID: <324400.merged.1721588553@nixpkgs.nixlore.dev>
 In-Reply-To: <324400@nixpkgs.nixlore.dev>
 References: <324400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324400#issuecomment-2241743125
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324400
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324400` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  19 packages built:
-
-- btdu
-- cheesecutter
-- dstep
-- dtools
-- dub
-- gtkd
-- inochi-creator
-- inochi-session
-- ldc
-- ldc.include
-- literate
-- luneta
-- onedrive
-- onedrivegui
-- onedrivegui.dist
-- rund
-- sambamba
-- serve-d
-- tilix
+Merged into master as beab3b862a5c3147c3830cc885f7ead3f4f85c2f.

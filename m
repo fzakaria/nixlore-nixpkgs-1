@@ -1,45 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asfa: 0.10.0 -> 0.10.0-1
-Date: Sun, 21 Jul 2024 17:18:08 +0000
-Message-ID: <328950.patch.ecc22072deff@nixpkgs.nixlore.dev>
-In-Reply-To: <328950@nixpkgs.nixlore.dev>
-References: <328950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson: fix build for pypy
+Date: Sun, 21 Jul 2024 17:19:01 +0000
+Message-ID: <328711.c2241717812@nixpkgs.nixlore.dev>
+In-Reply-To: <328711@nixpkgs.nixlore.dev>
+References: <328711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328950/commits/ecc22072deff7fdf792a32892bdff588f9912723
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328711#issuecomment-2241717812
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/asfa/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@AndersonTorres any idea on ofborg eval issue?
 
-diff --git a/pkgs/by-name/as/asfa/package.nix b/pkgs/by-name/as/asfa/package.nix
-index 846ce5ef176a..428a4e4fda42 100644
---- a/pkgs/by-name/as/asfa/package.nix
-+++ b/pkgs/by-name/as/asfa/package.nix
-@@ -10,19 +10,19 @@
-   installShellFiles,
- }:
- let
--  version = "0.10.0";
-+  version = "0.10.0-1";
-   src = fetchFromGitHub {
-     owner = "obreitwi";
-     repo = "asfa";
-     rev = "v${version}";
--    hash = "sha256-MnhnwtZmPFhOuiqNiaxJnPu88JOdlpvyVy0YGphblBc=";
-+    hash = "sha256-ARdUlACxmbjmOTuNW2oiVUcfd5agR4rcp9aMQYUAYsw=";
-   };
- in
- rustPlatform.buildRustPackage {
-   pname = "asfa";
-   inherit version src;
- 
--  cargoHash = "sha256-/bRBP/NzcNOXl/nANeOYouUAo3NNbtbV9fxIJrNajYQ=";
-+  cargoHash = "sha256-pzCTqVUo3LEpR3hmTPKDwvgtUJZ+tsArbi0HDlY2Cy8=";
- 
-   outputs = [
-     "out"
+```
+       error: attribute 'libllvm' missing
+
+       at /ofborg/checkout/2/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-2/pkgs/development/interpreters/python/cpython/default.nix:162:5:
+
+          161|   ] ++ optionals (stdenv.cc.isClang && (!stdenv.hostPlatform.useAndroidPrebuilt or false) && (enableLTO || enableOptimizations)) [
+          162|     stdenv.cc.cc.libllvm.out
+             |     ^
+          163|   ];
+```

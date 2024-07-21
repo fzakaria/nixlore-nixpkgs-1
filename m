@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/ollama: replace flawed sandboxing option
-Date: Sun, 21 Jul 2024 21:27:51 +0000
-Message-ID: <328713.rc1685815027@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jul 2024 21:29:00 +0000
+Message-ID: <328713.rc1685815150@nixpkgs.nixlore.dev>
 In-Reply-To: <328713.rc1685813015@nixpkgs.nixlore.dev>
 References: <328713@nixpkgs.nixlore.dev> <328713.rc1685813015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328713#discussion_r1685815027
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328713#discussion_r1685815150
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,14 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -        default = "%S/ollama";
 > +        default = "/var/lib//ollama";
 
-Don't understand what?
-
-```nix
-    users = lib.mkIf staticUser  {
-      users.${cfg.user} = {
-        inherit (cfg) home; # used here
-        isSystemUser = true;
-        group = cfg.group;
-      };
-      groups.${cfg.group} = {};
-    };
+Your explanation on this.

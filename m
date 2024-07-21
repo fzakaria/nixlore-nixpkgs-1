@@ -1,22 +1,31 @@
-From: "freyacodes" <freyacodes@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glances: 4.0.8-unstable-2024-06-09 -> 4.1.2.1
-Date: Sun, 21 Jul 2024 11:50:44 +0000
-Message-ID: <326669.r2190310483@nixpkgs.nixlore.dev>
-In-Reply-To: <326669@nixpkgs.nixlore.dev>
-References: <326669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.osxphotos: init at 0.68.2; python312Packages.{strpdatetime,rich-theme-manager,objexplore,bpylist2,pycodestyle}: init
+Date: Sun, 21 Jul 2024 11:59:45 +0000
+Message-ID: <326978.rc1685722153@nixpkgs.nixlore.dev>
+In-Reply-To: <326978@nixpkgs.nixlore.dev>
+References: <326978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326669#pullrequestreview-2190310483
-X-GitHub-Login: freyacodes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326978#discussion_r1685722153
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/pytest-pycodestyle/default.nix b/pkgs/development/python-modules/pytest-pycodestyle/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    owner = "henry0312";
+> +    repo = "pytest-pycodestyle";
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-ODbjjAEGI1qkK4UXQA2q4Yvi53zP/vS1Ue50uCaJ4To=";
+> +  };
+> +
+> +  build-system = [ setuptools ];
+> +  dependencies = [ py pytest pycodestyle ];
 
-Runs well on my x86_64-linux laptop
+please don't propagate pytest, move it to nativeCheckInputs instead
 
-2 packages built:
-glances glances.dist
-
-Reviewed-by: freyacodes <freyacodes@users.noreply.github.com>
+```suggestion
+  dependencies = [ py pycodestyle ];
+```

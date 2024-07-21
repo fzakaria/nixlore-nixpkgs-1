@@ -1,39 +1,15 @@
-From: "AlexLJordan" <AlexLJordan@users.noreply.github.com>
+From: "liam-murphy14" <liam-murphy14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spotify failed to start
-Date: Sun, 21 Jul 2024 15:42:34 +0000
-Message-ID: <316216.c2241691368@nixpkgs.nixlore.dev>
-In-Reply-To: <316216@nixpkgs.nixlore.dev>
-References: <316216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add python undetected chromedriver
+Date: Sun, 21 Jul 2024 17:28:59 +0000
+Message-ID: <316536.c2241720342@nixpkgs.nixlore.dev>
+In-Reply-To: <316536@nixpkgs.nixlore.dev>
+References: <316536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316216#issuecomment-2241691368
-X-GitHub-Login: AlexLJordan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316536#issuecomment-2241720342
+X-GitHub-Login: liam-murphy14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-SOLUTION (for my case):
-
-Since I had really dumb issues with discord waiting for kwallet (even tho i'm using KeepassXC as my Secret Service) and kwallet is disabled, i tried the following invocation (which fixed discord):
-
-```
-spotify --password-store=gnome-libsecret
-```
-
-both of them are electron apps, which apparently both sh*t the bed when KDE doesn't have kwallet running. 
-Discord was recoverable, just took a million years to start up. 
-Spotify apparently just waits forever, unable to load its GUI.
-
-Hope this helps anyone in the future.
-I'm now gonna add that parameter in my spotify.desktop file and scream into the void.
-
----
-i had it set to `basic` before which stores passwords in plaintext. I just now found these docs:
-https://chromium.googlesource.com/chromium/src/+/HEAD/docs/linux/password_storage.md
-
-And then looked up what "gnome-libsecret" actually does, and tada, it talks to keepassxc's implementation of Secret Service.
-And Chrome/Electron is apparently unable to figure this out on its on. Welcome to 2024.
-
----
-
-Just found out, that after logging in again, **it doesn't even use the keyring.** But it refuses to start without one.
+Hey @ToasterUwU, @Titaniumtown, I am closing this PR. It looks like somebody recently merged a PR for undetected-chromedriver, see [this derivation](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/un/undetected-chromedriver/package.nix), and the corresponding [nix python module](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/undetected-chromedriver/default.nix). Thanks for the support on this. I have not gotten a chance to test the derivation, but I am hopeful that it will work ! I will keep [my PR for nodriver](https://github.com/NixOS/nixpkgs/pull/326242) open as well, so hopefully that will get merged. Thanks again !

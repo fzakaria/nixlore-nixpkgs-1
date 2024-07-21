@@ -1,52 +1,74 @@
-From: "lavafroth" <lavafroth@users.noreply.github.com>
+From: "Himadri Bhattacharjee" <107522312+lavafroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.deform: remove nose dependency
-Date: Sun, 21 Jul 2024 13:55:24 +0000
-Message-ID: <328917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.deform: remove nose dependency
+Date: Sun, 21 Jul 2024 13:55:25 +0000
+Message-ID: <328917.patch.ca61124d6ac3@nixpkgs.nixlore.dev>
+In-Reply-To: <328917@nixpkgs.nixlore.dev>
+References: <328917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328917/commits/ca61124d6ac330d7fcb2d8d1dd4c0ca7cb11e214
 X-GitHub-Login: lavafroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Addresses #326513.
-
-- Dependency `nose` was removed from `deform` in version 2.0.15 (2020-12-10).
-- Set `pyproject = true` and `build-system` to setuptools.
-- Use the `hash` attribute for sha256.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/deform/default.nix          | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328917
-base-commit: 3a6785efdb7b7412208e356b4064278aff90c6e2
+diff --git a/pkgs/development/python-modules/deform/default.nix b/pkgs/development/python-modules/deform/default.nix
+index c30add3f1edc..082c0a8ff447 100644
+--- a/pkgs/development/python-modules/deform/default.nix
++++ b/pkgs/development/python-modules/deform/default.nix
+@@ -8,7 +8,7 @@
+   peppercorn,
+   translationstring,
+   zope-deprecation,
+-  nose,
++  setuptools,
+   coverage,
+   beautifulsoup4,
+   flaky,
+@@ -19,14 +19,16 @@
+ buildPythonPackage rec {
+   pname = "deform";
+   version = "2.0.15";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1e912937650c1dbb830079dd9c039950762a230223a567740fbf1b23f1090367";
++    hash = "sha256-HpEpN2UMHbuDAHndnAOZUHYqIwIjpWd0D78bI/EJA2c=";
+   };
+ 
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     chameleon
+     colander
+     iso8601
+@@ -36,7 +38,6 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
+-    nose
+     coverage
+     beautifulsoup4
+     flaky
+@@ -44,10 +45,11 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Form library with advanced features like nested forms";
+     homepage = "https://docs.pylonsproject.org/projects/deform/en/latest/";
+-    license = licenses.free; # http://www.repoze.org/LICENSE.txt
+-    maintainers = with maintainers; [ domenkozar ];
++    # https://github.com/Pylons/deform/blob/fdc43d59de7d11b0e3ba1b92835b780cfe181719/LICENSE.txt
++    license = [ lib.licenses.bsd3 lib.licenses.cc-by-30 ];
++    maintainers = with lib.maintainers; [ domenkozar ];
+   };
+ }

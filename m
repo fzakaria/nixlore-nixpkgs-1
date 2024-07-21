@@ -1,49 +1,61 @@
-From: "mimvoid" <mimvoid@users.noreply.github.com>
+From: "mimvoid" <mimvoid@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oswald: init at 4.103
-Date: Sun, 21 Jul 2024 02:14:07 +0000
-Message-ID: <328803@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oswald: init at 4.103
+Date: Sun, 21 Jul 2024 02:14:08 +0000
+Message-ID: <328803.patch.3c54f600156f@nixpkgs.nixlore.dev>
+In-Reply-To: <328803@nixpkgs.nixlore.dev>
+References: <328803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328803/commits/3c54f600156ffe49559e4e66f1366111a5bf106c
 X-GitHub-Login: mimvoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add [Oswald](https://github.com/googlefonts/OswaldFont), a font that is a reworking of the classic gothic typeface style.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/os/oswald/package.nix | 36 ++++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/os/oswald/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328803
-base-commit: 4cc8b29327bed3d52b40041f810f49734298af46
+diff --git a/pkgs/by-name/os/oswald/package.nix b/pkgs/by-name/os/oswald/package.nix
+new file mode 100644
+index 000000000000..13008e7b337b
+--- /dev/null
++++ b/pkgs/by-name/os/oswald/package.nix
+@@ -0,0 +1,36 @@
++{ lib, stdenvNoCC, fetchFromGitHub }:
++
++stdenvNoCC.mkDerivation {
++  pname = "oswald";
++  version = "4.103";
++
++  src = fetchFromGitHub {
++    owner = "googlefonts";
++    repo = "OswaldFont";
++    rev = "89795261ac9eeb9aa8cd99f43982c4e4b0e53261";
++    hash = "sha256-yoUduWHuuKDQaJnQ+CgeMw1vp2lgn/OVPokSDzEU7yk=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm444 fonts/ttf/*.ttf -t $out/share/fonts/truetype
++    install -Dm444 fonts/variable/*.ttf -t $out/share/fonts/variable
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Reworking of the classic gothic typeface style";
++    longDescription = ''
++      Oswald is a reworking of the classic gothic typeface style
++      historically represented by designs such as 'Alternate Gothic'.
++      The characters of Oswald have been re-drawn and reformed to
++      better fit the pixel grid of standard digital screens.
++    '';
++    homepage = "https://github.com/googlefonts/OswaldFont";
++    license = lib.licenses.ofl;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ mimvoid ];
++  };
++}

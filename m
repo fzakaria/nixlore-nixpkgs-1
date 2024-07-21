@@ -1,30 +1,26 @@
-From: "erjan1234" <erjan1234@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Connect Tunnel
-Date: Sun, 21 Jul 2024 20:02:43 +0000
-Message-ID: <328981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] multiout: add output{static,include}
+Date: Sun, 21 Jul 2024 20:03:01 +0000
+Message-ID: <328888.rc1685803711@nixpkgs.nixlore.dev>
+In-Reply-To: <328888.patch.bafc42f81cd7@nixpkgs.nixlore.dev>
+References: <328888@nixpkgs.nixlore.dev> <328888.patch.bafc42f81cd7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328981
-X-GitHub-Login: erjan1234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328888#discussion_r1685803711
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/build-support/setup-hooks/multiple-outputs.sh b/pkgs/build-support/setup-hooks/multiple-outputs.sh
 
-**SonicWall Connect Tunnel**
+As we feared, there are packages which have `.dev` outputs in `nativeBuildInputs` and now fail to propagate the legit executables: https://gist.github.com/GrahamcOfBorg/6dbe4c956ac330f7b6fd08f0a8cb9e80#file-ofborg-eval-lib-tests-L2302-L2314
 
-* homepage URL: https://www.sonicwall.com/products/remote-access/vpn-clients/
-* source URL: https://software.sonicwall.com/CT-NX-VPNClients/CT-12.4.3/ConnectTunnel_Linux64-12.43.00271.tar
-* license: unfree
-* platforms: linux
+```
+nix-repl> map (x: with x; "${name}-${outputName}" ) shadow.nativeBuildInputs  
+[ "autoreconf-hook-out" "bison-3.8.2-out" "flex-2.6.4-out" "docbook-xml-4.5-out" "docbook-xsl-nons-1.79.2-out" "itstool-2.0.7-out" "libxml2-2.12.7-dev" "libxslt-1.1.41-dev" "pkg-config-wrapper-0.29.2-out" ]
+nix-repl> libxslt.outputs
+[ "bin" "dev" "out" "doc" "devdoc" "py" ]
+```
 
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/328981
+Here `libxslt-1.1.41-dev` used to propagate `bin`

@@ -1,37 +1,29 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strace: 6.9 -> 6.10
-Date: Sun, 21 Jul 2024 18:52:49 +0000
-Message-ID: <328961.patch.09ea608f6483@nixpkgs.nixlore.dev>
-In-Reply-To: <328961@nixpkgs.nixlore.dev>
-References: <328961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.leanblueprint: init at 0.0.10
+Date: Sun, 21 Jul 2024 18:52:53 +0000
+Message-ID: <328918.rc1685794338@nixpkgs.nixlore.dev>
+In-Reply-To: <328918.patch.bdb7b33b731d@nixpkgs.nixlore.dev>
+References: <328918@nixpkgs.nixlore.dev> <328918.patch.bdb7b33b731d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328961/commits/09ea608f6483ca52470aa1cc7044f78a107df497
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328918#discussion_r1685794338
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/strace/strace/releases/tag/v6.10
----
- pkgs/development/tools/misc/strace/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/leanblueprint/default.nix b/pkgs/development/python-modules/leanblueprint/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    repo = "leanblueprint";
+> +    owner = "PatrickMassot";
+> +    rev = "v0.0.10";
+> +    hash = "sha256-CUYdxEXgTf2vKDiOoeW4RV6tQ6prFhA4qMc0olZtZBM=";
+> +  };
+> +
+> +  nativeBuildInputs = [ setuptools ];
 
-diff --git a/pkgs/development/tools/misc/strace/default.nix b/pkgs/development/tools/misc/strace/default.nix
-index ac780b8fc47f..71fc6dd49665 100644
---- a/pkgs/development/tools/misc/strace/default.nix
-+++ b/pkgs/development/tools/misc/strace/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "strace";
--  version = "6.9";
-+  version = "6.10";
- 
-   src = fetchurl {
-     url = "https://strace.io/files/${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-2hiemQqC48o6WkYxAS9+z9SJ2rRZhU2C2Mr2qGXBNWo=";
-+    hash = "sha256-dl7HGqHeL+NzY8HkDHt2afwdQMRLtdOLqOjNgsTtzwc=";
-   };
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+```suggestion
+  build-system = [ setuptools ];
+```

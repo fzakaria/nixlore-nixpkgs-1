@@ -1,47 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] colima: 0.6.9 -> 0.6.10
-Date: Sun, 21 Jul 2024 01:28:43 +0000
-Message-ID: <328797.patch.4e830b5cb295@nixpkgs.nixlore.dev>
-In-Reply-To: <328797@nixpkgs.nixlore.dev>
-References: <328797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/ollama: replace flawed sandboxing option
+Date: Sun, 21 Jul 2024 01:29:48 +0000
+Message-ID: <328713.c2241370502@nixpkgs.nixlore.dev>
+In-Reply-To: <328713@nixpkgs.nixlore.dev>
+References: <328713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328797/commits/4e830b5cb2959f1771734732331121fa1052ce03
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328713#issuecomment-2241370502
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/colima/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+While 10.3.0 just coredumps ollama, 9.4.0 manages to crash my GPU driver which required a hard reset:
 
-diff --git a/pkgs/applications/virtualization/colima/default.nix b/pkgs/applications/virtualization/colima/default.nix
-index b3b981079d84..0d37d9c9bce6 100644
---- a/pkgs/applications/virtualization/colima/default.nix
-+++ b/pkgs/applications/virtualization/colima/default.nix
-@@ -17,13 +17,13 @@
- 
- buildGoModule rec {
-   pname = "colima";
--  version = "0.6.9";
-+  version = "0.6.10";
- 
-   src = fetchFromGitHub {
-     owner = "abiosoft";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-7kaZ55Uhvx8V75IgURD03fLoAd/O/+2h/7tv9XiqnX4=";
-+    hash = "sha256-gXLKqSmlj3TJNmqYuByJ2CcUCV3xD239YeuWzrN97lo=";
-     # We need the git revision
-     leaveDotGit = true;
-     postFetch = ''
-@@ -35,7 +35,7 @@ buildGoModule rec {
-   nativeBuildInputs = [ installShellFiles makeWrapper ]
-     ++ lib.optionals stdenv.isDarwin [ darwin.DarwinTools ];
- 
--  vendorHash = "sha256-FPcz109zQBHaS/bIl78rVeiEluR1PhrJhgs21Ex6qEg=";
-+  vendorHash = "sha256-OXK6ZHKghKxgETjY3mg1R2yp8pPpy5yV8M4K+Hh9Fjw=";
- 
-   # disable flaky Test_extractZones
-   # https://hydra.nixos.org/build/212378003/log
+```
+amdgpu 0000:03:00.0: amdgpu: HIQ MQD's queue_doorbell_id0 is not 0, Queue preemption time out
+amdgpu: Failed to evict process queues
+amdgpu: Failed to quiesce KFD
+amdgpu 0000:03:00.0: amdgpu: GPU reset begin!
+amdgpu: Failed to restore process queues
+amdgpu: amdgpu_amdkfd_restore_userptr_worker: Failed to resume KFD
+amdgpu: Failed to quiesce KFD
+```
+
+Doesn't look like ollama wants to support that generation (RX5000 series) either: https://github.com/ollama/ollama/blob/main/docs/gpu.md#amd-radeon
+
+I assume that we'll at least need to whitelist `/dev/kfd` and maybe `/dev/dri/renderD128`

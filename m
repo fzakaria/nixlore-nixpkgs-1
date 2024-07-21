@@ -1,23 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] The Great JDK Exorcism
-Date: Fri, 12 Jul 2024 14:47:31 +0000
-Message-ID: <310466.rc1676049011@nixpkgs.nixlore.dev>
-In-Reply-To: <310466.rc1674682883@nixpkgs.nixlore.dev>
-References: <310466@nixpkgs.nixlore.dev> <310466.rc1674682883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] todesk: init at 4.7.2.0
+Date: Sun, 21 Jul 2024 07:36:36 +0000
+Message-ID: <310474.c2241511528@nixpkgs.nixlore.dev>
+In-Reply-To: <310474@nixpkgs.nixlore.dev>
+References: <310474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310466#discussion_r1676049011
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310474#issuecomment-2241511528
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/cgoban/default.nix b/pkgs/games/cgoban/default.nix
-> @@ -1,15 +1,15 @@
->  { lib
->  , stdenv
->  , writers
-> -, adoptopenjdk-jre-bin
-> +, temurin-jre-bin-17
-
-Definitely not a blocker, I was just talking that it would be nicer.
+Sorry, but I can't rebase to the newest master branch now because I'm on the go. Please do it for me, thanks.

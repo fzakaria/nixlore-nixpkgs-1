@@ -1,54 +1,42 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "marius david" <marius@mariusdavid.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lemmy-ui: fix execution
-Date: Sun, 21 Jul 2024 19:44:13 +0000
-Message-ID: <328976@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_tests/lemmy:_Fix_Lemmy=E2=80=99s_test?=
+Date: Sun, 21 Jul 2024 19:44:14 +0000
+Message-ID: <328976.patch.8f73423ca00e@nixpkgs.nixlore.dev>
+In-Reply-To: <328976@nixpkgs.nixlore.dev>
+References: <328976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328976/commits/8f73423ca00e8f735224da927981afe0931c59b4
 X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://github.com/NixOS/nixpkgs/issues/327742
-
-My lemmy-ui kept crashing (while the server kept working well). Some core dump analysis showed it came from vips, and so I replaced the libvips vendored in the source with a NixPkgs one. It work now.
-
-Also fixed the test, which failed due to too quick timeout (once) and also a redirect.
-
-Note that the error didn’t happened in the test, only on my production server.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/lemmy.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328976
-base-commit: f300433fcc311037eb70d46bb757f2cd17f19fdf
+diff --git a/nixos/tests/lemmy.nix b/nixos/tests/lemmy.nix
+index d93df3646837..66bdaffbe29e 100644
+--- a/nixos/tests/lemmy.nix
++++ b/nixos/tests/lemmy.nix
+@@ -51,8 +51,8 @@ in
+ 
+     with subtest("the backend starts and responds"):
+         server.wait_for_open_port(${toString backendPort})
+-        # wait until succeeds, it just needs few seconds for migrations, but lets give it 10s max
+-        server.wait_until_succeeds("curl --fail localhost:${toString backendPort}/api/v3/site", 10)
++        # wait until succeeds, it just needs few seconds for migrations, but lets give it 50s max
++        server.wait_until_succeeds("curl --fail localhost:${toString backendPort}/api/v3/site", 50)
+ 
+     with subtest("the UI starts and responds"):
+         server.wait_for_unit("lemmy-ui.service")
+@@ -77,7 +77,7 @@ in
+         server.execute("systemctl stop lemmy-ui.service")
+ 
+         def assert_http_code(url, expected_http_code, extra_curl_args=""):
+-            _, http_code = server.execute(f'curl --silent -o /dev/null {extra_curl_args} --fail --write-out "%{{http_code}}" {url}')
++            _, http_code = server.execute(f'curl --location --silent -o /dev/null {extra_curl_args} --fail --write-out "%{{http_code}}" {url}')
+             assert http_code == str(expected_http_code), f"expected http code {expected_http_code}, got {http_code}"
+ 
+         # Caddy responds with HTTP code 502 if it cannot handle the requested path

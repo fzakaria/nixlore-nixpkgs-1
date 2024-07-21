@@ -1,15 +1,15 @@
-From: "spikespaz" <spikespaz@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tidal-hifi: 5.14.1 -> 5.15.0
-Date: Sun, 21 Jul 2024 00:42:19 +0000
-Message-ID: <327547.c2241355610@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jul 2024 00:42:50 +0000
+Message-ID: <327547.c2241355722@nixpkgs.nixlore.dev>
 In-Reply-To: <327547@nixpkgs.nixlore.dev>
 References: <327547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327547#issuecomment-2241355610
-X-GitHub-Login: spikespaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327547#issuecomment-2241355722
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, I'll PR to fix that later today.
+Oh no! I didn’t remember that requirement. Sorry for steering you wrong!

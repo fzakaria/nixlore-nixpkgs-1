@@ -1,47 +1,67 @@
-From: "Tochiaha" <Tochiaha@users.noreply.github.com>
+From: "tahanonu" <tochipreciousahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] readline: init at 8.3
-Date: Sun, 21 Jul 2024 00:53:02 +0000
-Message-ID: <328790@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] readline: init at 8.3
+Date: Sun, 21 Jul 2024 00:53:03 +0000
+Message-ID: <328790.patch.007aa1f3af0e@nixpkgs.nixlore.dev>
+In-Reply-To: <328790@nixpkgs.nixlore.dev>
+References: <328790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328790/commits/007aa1f3af0edf52b4d5964a528cacb14d159d4e
 X-GitHub-Login: Tochiaha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Releases: [readline-8.3-alpha](http://git.savannah.gnu.org/cgit/readline.git/tag/?h=readline-8.3-alpha)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Release: http://git.savannah.gnu.org/cgit/readline.git/tag/?h=readline-8.3-alpha
 ---
+ pkgs/by-name/re/readline/package.nix | 41 ++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/re/readline/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328790
-base-commit: a0442abd68d4254773fb8749e7f77da8e2ac93c9
+diff --git a/pkgs/by-name/re/readline/package.nix b/pkgs/by-name/re/readline/package.nix
+new file mode 100644
+index 000000000000..7f7735163513
+--- /dev/null
++++ b/pkgs/by-name/re/readline/package.nix
+@@ -0,0 +1,41 @@
++{
++  fetchgit,
++  lib,
++  ncurses,
++  stdenv,
++  termcap,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "readline";
++  version = "readline-8.3-alpha";
++
++  src = fetchgit {
++    name = "readline";
++    url = "https://git.savannah.gnu.org/git/${pname}.git";
++    rev = "${version}";
++    hash = "sha256-kSP/8hEirW7k8lvfQtkXkTFk46bmxZAFwRwM1xwdcx8=";
++  };
++
++  buildInputs = [
++    ncurses
++    termcap
++  ];
++
++  confgureFlags = [
++    "--with-curses"
++    "--with-shared-termcap-library"
++    "--enable-bracketed-paste-default"
++    "--enable-install-examples"
++    "--enable-multibyte"
++    "--enable-shared"
++    "--enable-static"
++  ];
++
++  meta = {
++    description = "Python bindings for the PCRE2 library created by Philip Hazel";
++    homepage = "https://github.com/grtetrault/pcre2.py";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ tochiaha ];
++  };
++}

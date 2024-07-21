@@ -1,29 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nv-codec-headers: recreate under by-name (try 2)
-Date: Sun, 21 Jul 2024 22:52:33 +0000
-Message-ID: <325517.rc1685827052@nixpkgs.nixlore.dev>
-In-Reply-To: <325517.rc1685814369@nixpkgs.nixlore.dev>
-References: <325517@nixpkgs.nixlore.dev> <325517.rc1685814369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] art: init at 1.22.1
+Date: Sun, 21 Jul 2024 23:05:57 +0000
+Message-ID: <325162.rc1685829052@nixpkgs.nixlore.dev>
+In-Reply-To: <325162.rc1667632105@nixpkgs.nixlore.dev>
+References: <325162@nixpkgs.nixlore.dev> <325162.rc1667632105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325517#discussion_r1685827052
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325162#discussion_r1685829052
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nv/nv-codec-headers/package.nix b/pkgs/by-name/nv/nv-codec-headers/package.nix
-> @@ -0,0 +1,38 @@
-> +{
-> +  lib,
-> +  callPackage,
-> +  stdenvNoCC,
-> +  # Configurable options
-> +  majorVersion ? "9",
+> diff --git a/pkgs/by-name/ar/art/package.nix b/pkgs/by-name/ar/art/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +  CMAKE_CXX_FLAGS = toString [
+> +    "-std=c++11"
+> +    "-Wno-deprecated-declarations"
+> +    "-Wno-unused-result"
+> +  ];
+> +  env.CXXFLAGS = "-include cstdint"; # needed at least with gcc13 on aarch64-linux
+> +
+> +  meta = with lib; {
 
-Yes.
-This is the default since, well, a long time.
-
-On the other hand, the only package that uses the default value for nvch is Handbrake:
-
-https://github.com/NixOS/nixpkgs/blob/1d9c2c9b3e71b9ee663d11c5d298727dace8d374/pkgs/applications/video/handbrake/default.nix#L272
+Updated!

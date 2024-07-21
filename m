@@ -1,35 +1,25 @@
-From: "Yaya" <github@uwu.is>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/doc/rl-2411: Mention a change in nixos/gitlab
-Date: Sun, 21 Jul 2024 10:59:43 +0000
-Message-ID: <328887.patch.78b8cd199700@nixpkgs.nixlore.dev>
-In-Reply-To: <328887@nixpkgs.nixlore.dev>
-References: <328887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildGoPackage: deprecate
+Date: Sun, 21 Jul 2024 11:01:48 +0000
+Message-ID: <328876.rc1685710906@nixpkgs.nixlore.dev>
+In-Reply-To: <328876.patch.653e79254a49@nixpkgs.nixlore.dev>
+References: <328876@nixpkgs.nixlore.dev> <328876.patch.653e79254a49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328887/commits/78b8cd199700e367a1a76f427da4a5246f8f6ebb
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328876#discussion_r1685710906
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`gitaly` is now using the bundled git package instead of `pkgs.git`
-internally to maintain compatibility with GitLab.
----
- nixos/doc/manual/release-notes/rl-2411.section.md | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/doc/languages-frameworks/go.section.md b/doc/languages-frameworks/go.section.md
+> @@ -66,6 +66,25 @@ The following is an example expression using `buildGoModule`:
+>  
+>  The function `buildGoPackage` builds legacy Go programs, not supporting Go modules.
+>  
+> +::: {.warning}
+> +`buildGoPackage` is deprecated and will be removed in for the 25.05 release.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index 38168b312e41..3aff5e783ebb 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -187,6 +187,10 @@
- 
- - `gitlab` has been updated from 16.x to 17.x and requires at least `postgresql` 14.9, as stated in the [documentation](https://docs.gitlab.com/17.1/ee/install/requirements.html#postgresql-requirements). Check the [upgrade guide](#module-services-postgres-upgrading) in the NixOS manual on how to upgrade your PostgreSQL installation.
- 
-+- `gitaly` (part of `gitlab`) is now using the bundled `git` package instead of `pkgs.git` to maintain compatibility with GitLab.
-+
-+- `nixos/gitlab` no longer adds `pkgs.git` to `environment.systemPackages` by default.
-+
- - The `replay-sorcery` package and module was removed as it unmaintained upstream. Consider using `gpu-screen-recorder` or `obs-studio` instead.
- 
- - `zx` was updated to v8, which introduces several breaking changes.
+```suggestion
+`buildGoPackage` is deprecated and will be removed in the 25.05 release.
+```

@@ -1,20 +1,15 @@
-From: "traxys" <traxys@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fit-trackee: 0.7.31 -> 0.8.5
-Date: Sun, 21 Jul 2024 17:14:54 +0000
-Message-ID: <328942.c2241716760@nixpkgs.nixlore.dev>
-In-Reply-To: <328942@nixpkgs.nixlore.dev>
-References: <328942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authentik-outposts.proxy: init at 2024.6.4
+Date: Sun, 21 Jul 2024 17:16:14 +0000
+Message-ID: <328794.c2241717084@nixpkgs.nixlore.dev>
+In-Reply-To: <328794@nixpkgs.nixlore.dev>
+References: <328794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328942#issuecomment-2241716760
-X-GitHub-Login: traxys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328794#issuecomment-2241717084
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 328942` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- fit-trackee
-- fit-trackee.dist
+Would make sense to rebase onto the current master that has your update pr. otherwise lgtm

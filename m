@@ -1,47 +1,72 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.xknx: drop superfluous patch
-Date: Sun, 21 Jul 2024 09:54:22 +0000
-Message-ID: <328874@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.xknx: drop superfluous patch
+Date: Sun, 21 Jul 2024 09:54:23 +0000
+Message-ID: <328874.patch.d1d1d8daed80@nixpkgs.nixlore.dev>
+In-Reply-To: <328874@nixpkgs.nixlore.dev>
+References: <328874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328874/commits/d1d1d8daed8089727af6d440f8951128d1408f70
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/xknx/default.nix           |  6 ++--
+ .../xknx/pytest-asyncio-0.22-compat.patch     | 28 -------------------
+ 2 files changed, 2 insertions(+), 32 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/xknx/pytest-asyncio-0.22-compat.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328874
-base-commit: 36a71da7ffc012938d6e0f811b723aa28e87ee13
+diff --git a/pkgs/development/python-modules/xknx/default.nix b/pkgs/development/python-modules/xknx/default.nix
+index 409e32dad3bb..6d9a4004da3e 100644
+--- a/pkgs/development/python-modules/xknx/default.nix
++++ b/pkgs/development/python-modules/xknx/default.nix
+@@ -25,11 +25,9 @@ buildPythonPackage rec {
+     hash = "sha256-gajxXIR3lmHsW7258v4z20RilzGfm5KGVrXZwRm74Mk=";
+   };
+ 
+-  patches = [ ./pytest-asyncio-0.22-compat.patch ];
++  build-system = [ setuptools ];
+ 
+-  nativeBuildInputs = [ setuptools ];
+-
+-  propagatedBuildInputs = [
++  dependencies = [
+     cryptography
+     ifaddr
+   ] ++ lib.optionals (pythonOlder "3.11") [ async-timeout ];
+diff --git a/pkgs/development/python-modules/xknx/pytest-asyncio-0.22-compat.patch b/pkgs/development/python-modules/xknx/pytest-asyncio-0.22-compat.patch
+deleted file mode 100644
+index 2688ceb1fdd6..000000000000
+--- a/pkgs/development/python-modules/xknx/pytest-asyncio-0.22-compat.patch
++++ /dev/null
+@@ -1,28 +0,0 @@
+-diff --git a/test/devices_tests/datetime_test.py b/test/devices_tests/datetime_test.py
+-index af06abc6..2145fcc1 100644
+---- a/test/devices_tests/datetime_test.py
+-+++ b/test/devices_tests/datetime_test.py
+-@@ -12,11 +12,6 @@ from xknx.telegram.apci import GroupValueRead, GroupValueResponse, GroupValueWri
+- class TestDateTime:
+-     """Test class for DateTime object."""
+- 
+--    # pylint: disable=attribute-defined-outside-init
+--    def teardown_method(self):
+--        """Cancel broadcast_task."""
+--        self.datetime.__del__()
+--
+-     #
+-     # SET Time
+-     #
+-diff --git a/test/io_tests/secure_session_test.py b/test/io_tests/secure_session_test.py
+-index cd2dc1d0..ca90e2d9 100644
+---- a/test/io_tests/secure_session_test.py
+-+++ b/test/io_tests/secure_session_test.py
+-@@ -65,7 +65,6 @@ class TestSecureSession:
+- 
+-     def teardown_method(self):
+-         """Cancel keepalive task."""
+--        self.session.stop()
+-         self.patch_serial_number.stop()
+-         self.patch_message_tag.stop()
+- 

@@ -1,27 +1,32 @@
-From: "abysssol" <abysssol@users.noreply.github.com>
+From: "ijaketak" <ijaketak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/ollama: replace flawed sandboxing option
-Date: Sun, 21 Jul 2024 22:09:03 +0000
-Message-ID: <328713.rc1685820971@nixpkgs.nixlore.dev>
-In-Reply-To: <328713.patch.fe58e8856f20@nixpkgs.nixlore.dev>
-References: <328713@nixpkgs.nixlore.dev> <328713.patch.fe58e8856f20@nixpkgs.nixlore.dev>
+Subject: Package request: elastic-agent
+Date: Sun, 21 Jul 2024 22:09:25 +0000
+Message-ID: <329002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328713#discussion_r1685820971
-X-GitHub-Login: abysssol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329002
+X-GitHub-Login: ijaketak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
-> @@ -159,12 +169,64 @@ in
-> [...]
->          HSA_OVERRIDE_GFX_VERSION = lib.mkIf (cfg.rocmOverrideGfx != null) cfg.rocmOverrideGfx;
->        };
-> -      serviceConfig = {
-> +      serviceConfig = lib.optionalAttrs staticUser {
-> +        User = cfg.user;
-> +        Group = cfg.group;
-> +      } // {
-> +        DynamicUser = true;
+**Project description**
 
-When `staticUser == true`, then `DynamicUser` will be enabled as well as `User` and `Group` being set. Are you sure that'll work right? Shouldn't they be mutually exclusive?
+Elastic Agent - single, unified way to add monitoring for logs, metrics, and other types of data to a host.
+
+**Metadata**
+
+* homepage URL: https://github.com/elastic/elastic-agent
+* source URL: https://github.com/elastic/elastic-agent
+* license: Elastic License 2.0
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/329002

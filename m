@@ -1,17 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "youhaveme9" <youhaveme9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pysolfc: 2.21.0 -> 3.0.0
-Date: Sat, 20 Jul 2024 23:16:57 +0000
-Message-ID: <323445.c2241329351@nixpkgs.nixlore.dev>
-In-Reply-To: <323445@nixpkgs.nixlore.dev>
-References: <323445@nixpkgs.nixlore.dev>
+Subject: Re: Another call for Darwin maintainers
+Date: Sun, 21 Jul 2024 11:17:54 +0000
+Message-ID: <323144.c2241572048@nixpkgs.nixlore.dev>
+In-Reply-To: <323144@nixpkgs.nixlore.dev>
+References: <323144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323445#issuecomment-2241329351
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323144#issuecomment-2241572048
+X-GitHub-Login: youhaveme9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is broken due to the switch from python311 to python312, where pycotap is broken:
-https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.python312Packages.pycotap.x86_64-linux
-![image](https://github.com/user-attachments/assets/52cdc9ce-bcb3-4022-8364-db3abb579ac7)
+I'm willing help, I have an `aarch64-darwin` machine

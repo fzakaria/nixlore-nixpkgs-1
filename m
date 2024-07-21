@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloud-client-bin: init at 3.13.0
-Date: Wed, 17 Jul 2024 17:12:08 +0000
-Message-ID: <308426.c2233799196@nixpkgs.nixlore.dev>
-In-Reply-To: <308426@nixpkgs.nixlore.dev>
-References: <308426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/xkb: extract from xserver
+Date: Sun, 21 Jul 2024 14:28:43 +0000
+Message-ID: <308475.rc1685751856@nixpkgs.nixlore.dev>
+In-Reply-To: <308475@nixpkgs.nixlore.dev>
+References: <308475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308426#issuecomment-2233799196
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308475#discussion_r1685751856
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you try building the source package on darwin? What made you decide that it is not feasible?
+> diff --git a/nixos/modules/services/desktops/xkb.nix b/nixos/modules/services/desktops/xkb.nix
+> @@ -0,0 +1,175 @@
+> [...]
+> +  };
+> +
+> +  xkb_patched = pkgs.xorg.xkeyboardconfig_custom {
+> +    layouts = config.services.xkb.extraLayouts;
+> +  };
+> +in
+> +{
+> +  options.services.xkb = {
+
+`environment.xkb` maybe? It's not a _service_, per se.

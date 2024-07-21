@@ -1,46 +1,61 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rr: fix cross-compilation
-Date: Sun, 21 Jul 2024 19:37:55 +0000
-Message-ID: <328973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rr: fix cross-compilation
+Date: Sun, 21 Jul 2024 19:37:56 +0000
+Message-ID: <328973.patch.0702502d74cc@nixpkgs.nixlore.dev>
+In-Reply-To: <328973@nixpkgs.nixlore.dev>
+References: <328973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328973/commits/0702502d74cc6d76cc31fe896c9496fea71a79b3
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux (cross)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/analysis/rr/default.nix | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328973
-base-commit: c11439943db2e1be0ef80647d571b7a7582ca3ae
+diff --git a/pkgs/development/tools/analysis/rr/default.nix b/pkgs/development/tools/analysis/rr/default.nix
+index 3a2ecc4c6d48..6bd043e23133 100644
+--- a/pkgs/development/tools/analysis/rr/default.nix
++++ b/pkgs/development/tools/analysis/rr/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchFromGitHub
+-, cmake, pkg-config, which, makeWrapper
+-, libpfm, zlib, python3Packages, procps, gdb, capnproto
++, bash, cmake, pkg-config, which, makeWrapper
++, libpfm, zlib, python3, procps, gdb, capnproto
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+     substituteInPlace src/Command.cc --replace '_BSD_SOURCE' '_DEFAULT_SOURCE'
+     sed '7i#include <math.h>' -i src/Scheduler.cc
+     sed '1i#include <ctime>' -i src/test-monitor/test-monitor.cc
+-    patchShebangs .
++    patchShebangs src
+   '';
+ 
+   # With LTO enabled, linking fails with the following message:
+@@ -33,12 +33,17 @@ stdenv.mkDerivation rec {
+   # See also https://github.com/NixOS/nixpkgs/pull/110846
+   preConfigure = ''substituteInPlace CMakeLists.txt --replace "-flto" ""'';
+ 
+-  nativeBuildInputs = [ cmake pkg-config which makeWrapper ];
++  strictDeps = true;
++
++  nativeBuildInputs = [ cmake pkg-config which makeWrapper capnproto python3.pythonOnBuildForHost ];
++
+   buildInputs = [
+-    libpfm zlib python3Packages.python python3Packages.pexpect procps gdb capnproto
++    libpfm zlib python3 procps gdb capnproto bash
+   ];
++
+   cmakeFlags = [
+-    "-Ddisable32bit=ON"
++    (lib.cmakeBool "disable32bit" true)
++    (lib.cmakeBool "BUILD_TESTS" doCheck)
+   ];
+ 
+   # we turn on additional warnings due to hardening

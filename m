@@ -1,15 +1,29 @@
-From: "jbgi" <jbgi@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gancio: init at 1.19.0
-Date: Thu, 27 Jun 2024 16:33:16 +0000
-Message-ID: <279011.c2195177630@nixpkgs.nixlore.dev>
-In-Reply-To: <279011@nixpkgs.nixlore.dev>
-References: <279011@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jul 2024 19:31:22 +0000
+Message-ID: <279011.rc1685799546@nixpkgs.nixlore.dev>
+In-Reply-To: <279011.patch.0e639f2cc077@nixpkgs.nixlore.dev>
+References: <279011@nixpkgs.nixlore.dev> <279011.patch.0e639f2cc077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279011#issuecomment-2195177630
-X-GitHub-Login: jbgi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279011#discussion_r1685799546
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test gancio
+> diff --git a/pkgs/by-name/ga/gancio/package.nix b/pkgs/by-name/ga/gancio/package.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +  passthru = {
+> +    updateScript = ./update.sh;
+> +    tests = {
+> +      inherit (nixosTests) gancio;
+> +    };
+> +  };
+> +
+> +  meta = with lib; {
+
+```suggestion
+  meta = {
+```

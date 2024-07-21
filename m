@@ -1,23 +1,23 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/xkb: extract from xserver
-Date: Sun, 21 Jul 2024 14:29:30 +0000
-Message-ID: <308475.rc1685751961@nixpkgs.nixlore.dev>
-In-Reply-To: <308475.patch.c49c997fa6bb@nixpkgs.nixlore.dev>
-References: <308475@nixpkgs.nixlore.dev> <308475.patch.c49c997fa6bb@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jul 2024 17:23:54 +0000
+Message-ID: <308475.rc1685781503@nixpkgs.nixlore.dev>
+In-Reply-To: <308475.patch.8325c515a5b3@nixpkgs.nixlore.dev>
+References: <308475@nixpkgs.nixlore.dev> <308475.patch.8325c515a5b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308475#discussion_r1685751961
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308475#discussion_r1685781503
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/graphical-desktop.nix b/nixos/modules/services/misc/graphical-desktop.nix
-> @@ -20,14 +19,16 @@ in
+> diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
+> @@ -679,7 +679,7 @@ in
 >  
->      environment = {
->        # localectl looks into 00-keyboard.conf
-> -      etc."X11/xorg.conf.d/00-keyboard.conf".text = ''
-> +      etc."X11/xorg.conf.d/00-keyboard.conf".text = let
+>      services.xserver.displayManager.xserverArgs =
+>        [ "-config ${configFile}"
+> -        "-xkbdir" "${config.services.xkb.dir}"
+> +        "-xkbdir" config.services.xkb.dir
 
-Weirdly, we may want to generate this even on Wayland, because localectl looks at it.
+Won’t this change semantics if path expression is supplied to the option?

@@ -1,27 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/ollama: replace flawed sandboxing option
-Date: Sun, 21 Jul 2024 10:30:03 +0000
-Message-ID: <328713.rc1685705467@nixpkgs.nixlore.dev>
-In-Reply-To: <328713.rc1685527504@nixpkgs.nixlore.dev>
-References: <328713@nixpkgs.nixlore.dev> <328713.rc1685527504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [Backport release-24.05] Backport 328413, 328022 and 325540 to release 24.05
+Date: Sun, 21 Jul 2024 10:33:22 +0000
+Message-ID: <328763.c2241560182@nixpkgs.nixlore.dev>
+In-Reply-To: <328763@nixpkgs.nixlore.dev>
+References: <328763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328713#discussion_r1685705467
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328763#issuecomment-2241560182
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
-> @@ -11,22 +11,47 @@ in
-> [...]
-> +        type = with types; nullOr str;
-> +        default = cfg.user;
-> +        defaultText = literalExpression "services.ollama.user";
-> +        example = "ollama";
-> +        description = ''
-> +          Group under which to run ollama. Only used when `services.ollama.user` is set.
-> +        '';
-> +      };
+Result of `nixpkgs-review pr 328763` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-The reason to change the models dir is that models might be larger than your mountpoint below `/var/lib/ollama`.
+  1 package built:
+
+- koboldcpp

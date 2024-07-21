@@ -1,93 +1,57 @@
-From: "vertiKarl" <vertiKarl@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: OBS-Studio + decklink + blackmagic-desktop-video does not display Intensity Pro 4k.
-Date: Sun, 21 Jul 2024 14:25:55 +0000
-Message-ID: <328925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Sysusers only for sysusers
+Date: Sun, 21 Jul 2024 14:27:23 +0000
+Message-ID: <328926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328925
-X-GitHub-Login: vertiKarl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328926
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When trying to use OBS-Studio with my Intensity Pro 4k it does not recognize the decklink/blackmagic-desktop-video drivers.
-So I can't use my capture card at all in OBS.
+d43e323b4aa9ddace802bd12f3fcc34b7701f53e fixes https://github.com/NixOS/nixpkgs/issues/325052
+2710a49adb11016f2e1bb4f3786dc099b99cd315 fixes https://github.com/NixOS/nixpkgs/issues/318365
+2ca04530c92866b1868f4963c2cb0c97c6a2e4cc fixes https://github.com/NixOS/nixpkgs/issues/307159
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Put the following inside configuration.nix:
-```
-hardware.decklink.enable = true;
-services.udev.packages = with pkgs; [
-	blackmagic-desktop-video
-  ];
-environment.systemPackages = {
-    ...
-    obs-studio
-    blackmagic-desktop-video
-    linuxKernel.packages.linux_zen.decklink # or switch with your preferred kernel
-}
-```
-and add blackmagic as a kernel module inside hardware-configuration.nix.
-2. rebuild
-3. Start obs with `obs | grep decklink` and immediately see the missing libDeckLinkAPI.so
+The most important change is that sysusers now will only create system users. You cannot use this when you have normal users! I plan to add a perlless mode to add normal users via systemd-homed in the future.
 
-### Expected behavior
-Obs just picks up the capture card.
+Also, sysusers is now always executed at runtime even when /etc is immutable and when `mutableUsers = false`.
 
-### Screenshots
-Just running obs
-![Just running obs](https://i.imgur.com/PnOYChB.png)
-Running obs with LD_LIBRARY_PATH set
-![Running obs with LD_LIBRARY_PATH set](https://i.imgur.com/hfW8Ogb.png)
+closes #328727
 
-### Additional context
-I tried:
-- obs package alongside the blackmagic ones
-- wrapOBS with other plugins
-- Also when launching obs with LD_LIBRARY_PATH set to the blackmagic-desktop-video library, it finds the capture card but it doesn't display any input from it
+## Description of changes
 
-I am still new to NixOS and am probably just missing a simple config somewhere, so any help would be appreciated!
-I am btw not yet using flakes or home-manager, if that matters.
+## Things done
 
-I recently switched from ArchLinux where it's basically just a pull from this [AUR package](https://aur.archlinux.org/packages/decklink) and enabling the systemd service
-`# systemctl enable --now DesktopVideoHelper.service`
-
-I hope this is the right place to ask/report. I also attached my configuration.nix and hardware-configuration file (though github wants them as .txt),
-[configuration.txt](https://github.com/user-attachments/files/16324785/configuration.txt)
-[hardware-configuration.txt](https://github.com/user-attachments/files/16324792/hardware-configuration.txt)
-Also a log of obs without the LD_LIBRARY_PATH environment variable set:
-[obs.log](https://github.com/user-attachments/files/16324812/obs.log)
-and with it set:
-[obs-with-ld-set.log](https://github.com/user-attachments/files/16324813/obs-with-ld-set.log)
-
-
-If any crucial information is missing please let me know!
-
-
-### Notify maintainers
-
-@Naxdy 
-
-### Metadata
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.9.8-zen1, NixOS, 24.11 (Vicuna), 24.11pre655136.1d9c2c9b3e71`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/328925
+GitHub: https://github.com/NixOS/nixpkgs/pull/328926
+base-commit: 4cc8b29327bed3d52b40041f810f49734298af46

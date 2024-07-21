@@ -1,51 +1,55 @@
-From: "a1994sc" <a1994sc@users.noreply.github.com>
+From: "Allen Conlon" <software@conlon.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zarf: add shell completion
-Date: Sun, 21 Jul 2024 19:42:18 +0000
-Message-ID: <328975@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zarf: add shell completion
+Date: Sun, 21 Jul 2024 19:42:19 +0000
+Message-ID: <328975.patch.b52e9d5dbdd3@nixpkgs.nixlore.dev>
+In-Reply-To: <328975@nixpkgs.nixlore.dev>
+References: <328975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328975/commits/b52e9d5dbdd3dfb87e01d595c4f5b34f767d452a
 X-GitHub-Login: a1994sc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added shell complete settings for the package `zarf`.
-
-cc-ing: @ragingpastry
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../applications/networking/cluster/zarf/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328975
-base-commit: 18c8da898c60e1e4a3612cd22137f255b1d87cca
+diff --git a/pkgs/applications/networking/cluster/zarf/default.nix b/pkgs/applications/networking/cluster/zarf/default.nix
+index 2f28b3fc9587..8e74c7564683 100644
+--- a/pkgs/applications/networking/cluster/zarf/default.nix
++++ b/pkgs/applications/networking/cluster/zarf/default.nix
+@@ -1,6 +1,8 @@
+ { lib
+ , buildGoModule
+ , fetchFromGitHub
++, installShellFiles
++, stdenv
+ }:
+ 
+ buildGoModule rec {
+@@ -17,6 +19,8 @@ buildGoModule rec {
+   vendorHash = "sha256-+3VYBvcA8TzO9uBl0863uATOavPY9cjt8xtgW7N7C4w=";
+   proxyVendor = true;
+ 
++  nativeBuildInputs = [ installShellFiles ];
++
+   preBuild = ''
+     mkdir -p build/ui
+     touch build/ui/index.html
+@@ -26,6 +30,14 @@ buildGoModule rec {
+ 
+   ldflags = [ "-s" "-w" "-X" "github.com/defenseunicorns/zarf/src/config.CLIVersion=${src.rev}" "-X" "k8s.io/component-base/version.gitVersion=v0.0.0+zarf${src.rev}" "-X" "k8s.io/component-base/version.gitCommit=${src.rev}" "-X" "k8s.io/component-base/version.buildDate=1970-01-01T00:00:00Z" ];
+ 
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    export K9S_LOGS_DIR=$(mktemp -d)
++    installShellCompletion --cmd zarf \
++      --bash <($out/bin/zarf completion --no-log-file bash) \
++      --fish <($out/bin/zarf completion --no-log-file fish) \
++      --zsh  <($out/bin/zarf completion --no-log-file zsh)
++  '';
++
+   meta = with lib; {
+     description = "DevSecOps for Air Gap & Limited-Connection Systems. https://zarf.dev";
+     mainProgram = "zarf";

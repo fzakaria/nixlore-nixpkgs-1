@@ -1,58 +1,49 @@
-From: "TRPB" <TRPB@users.noreply.github.com>
+From: "ifurther" <ifurther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Option to allow containers to bind to specific interfaces
-Date: Sun, 21 Jul 2024 12:22:45 +0000
-Message-ID: <328812.c2241592058@nixpkgs.nixlore.dev>
-In-Reply-To: <328812@nixpkgs.nixlore.dev>
-References: <328812@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.jianpu-ly: init at 1.801
+Date: Sun, 21 Jul 2024 12:23:35 +0000
+Message-ID: <328894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328812#issuecomment-2241592058
-X-GitHub-Login: TRPB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328894
+X-GitHub-Login: ifurther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I can't find very much documentation on that and the test coverage is minimal.
+## Description of changes
 
-Do you have an example of binding a port to `127.0.0.1`? 
+Add jianpu-ly application
 
+## Things done
 
-I have this setup:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```
-  networking.nat = {
-    enable = true;
-    internalInterfaces = [ "lo" "eno2" ];
-    externalInterface = "ve-web@if2";
-    forwardPorts = [
-      {
-        sourcePort = 80;
-        proto = "tcp";
-        destination = "192.168.100.11:80";
-      }
-    ];
-  };
-```
+---
 
-I'll update the PR to add the NAT portforwarding rules instead of using socat if I can get it to work.
+Add a :+1: [reaction] to [pull requests you find important].
 
-I'm trying to map `localhost` or the IP from `eno2` to the container but can't connect. 
-`curl 192.168.100.11` works, but `curl localhost` or `curl [eno2 ip]` does not. What am I missing here?
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-I have the various sysctl options set to allow forwarding:
-```
-  boot.kernel.sysctl = {
-    "net.ipv4.conf.all.forwarding" = 1;
-    "net.ipv4.conf.default.forwarding" = 1;
-    "net.ipv4.conf.eno2.route_localnet" = 1;
-  };
-```
-
-
-edit: And looking at the options, I don't think that approach will allow me to have different port forwarding rules for different external interfaces? 
-
-
-Seems I'm not the only one:
-
-https://discourse.nixos.org/t/networking-nat-not-working-as-expected-for-nixos-container-networking/41050
-https://discourse.nixos.org/t/struggling-to-forward-a-localhost-port-to-another-port-on-localhost/28278
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/328894
+base-commit: ab23487d00723106c2b7ad9a97308ae266e3d2c0

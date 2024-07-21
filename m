@@ -1,27 +1,19 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] creality-print: init at 4.3.7
-Date: Sun, 21 Jul 2024 13:55:50 +0000
-Message-ID: <308854.r2190336131@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jul 2024 16:03:54 +0000
+Message-ID: <308854.c2241698011@nixpkgs.nixlore.dev>
 In-Reply-To: <308854@nixpkgs.nixlore.dev>
 References: <308854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308854#pullrequestreview-2190336131
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308854#issuecomment-2241698011
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm unable to build this locally without manual intervention:
-```
-trying https://file2-cdn.creality.com/file/05a4538e0c7222ce547eb8d58ef0251e/Creality_Print-v4.3.7.6627-x86_64-Release.AppImage
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-curl: (7) Failed to connect to file2-cdn.creality.com port 443 after 234 ms: Couldn't connect to server
-error: cannot download Creality_Print-v4.3.7.6627-x86_64-Release.AppImage from any mirror
-```
+It runs fine on my machine (ignoring the bad Windows-style Client-Side Decorations). The file must have been cached from when that procedure wasn't necessary.
 
-I had to download the [appimage](https://file2-cdn.creality.com/file/05a4538e0c7222ce547eb8d58ef0251e/Creality_Print-v4.3.7.6627-x86_64-Release.AppImage) manually by visiting their website first and then `nix store prefetch-file` it.
+![image](https://github.com/user-attachments/assets/caf2c3de-f0b3-4375-8e41-99830acb66f5)
 
-By the way, is there a reason we're not building this from source?
+I wasn't aware that Creality Print was open source, but it's apparently AGPL licensed. That makes sense; I forgot that most slicers use copyleft licenses. @afresquet the source code is available at https://github.com/CrealityOfficial/CrealityPrint

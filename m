@@ -1,17 +1,27 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] showtime: init at 46.3
-Date: Sun, 21 Jul 2024 22:25:06 +0000
-Message-ID: <318197.c2241793860@nixpkgs.nixlore.dev>
-In-Reply-To: <318197@nixpkgs.nixlore.dev>
-References: <318197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] u-config: init at 0.33.1
+Date: Sun, 21 Jul 2024 22:27:08 +0000
+Message-ID: <318459.rc1685823436@nixpkgs.nixlore.dev>
+In-Reply-To: <318459.rc1632293391@nixpkgs.nixlore.dev>
+References: <318459@nixpkgs.nixlore.dev> <318459.rc1632293391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318197#issuecomment-2241793860
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318459#discussion_r1685823436
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for testing it out! I'll open this for review in that case
+> diff --git a/pkgs/by-name/u-/u-config/package.nix b/pkgs/by-name/u-/u-config/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ pkg-config ];
+> +
+> +  buildPhase = ''
+> +    runHook preBuild
+> +    make pkg-config
+> +    runHook postBuild
+> +  '';
 
-Fair warning though: this appears to be bugged on NVIDIA cards. Haven't been able to play with it much just yet, but it may be something to do with the `gtk4` plugin of `gst-plugins-rs`. I hope we can get some more testing done here
+Oh yes, try `buildFlags` instead.

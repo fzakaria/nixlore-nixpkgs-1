@@ -1,17 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libwacom: checks are flakey
-Date: Sun, 21 Jul 2024 07:58:49 +0000
-Message-ID: <328140.c2241517018@nixpkgs.nixlore.dev>
-In-Reply-To: <328140@nixpkgs.nixlore.dev>
-References: <328140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tio: 2.8 -> 3.5; migrate to by-name and modernize
+Date: Sun, 21 Jul 2024 08:03:04 +0000
+Message-ID: <328294.c2241518262@nixpkgs.nixlore.dev>
+In-Reply-To: <328294@nixpkgs.nixlore.dev>
+References: <328294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328140#issuecomment-2241517018
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328294#issuecomment-2241518262
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I took this upstream a little while ago: https://github.com/linuxwacom/libwacom/pull/675
-
-It should have been fixed by https://github.com/NixOS/nixpkgs/pull/319276.
+Thanks for merging this, @marcusramberg, much appreciated 🎉

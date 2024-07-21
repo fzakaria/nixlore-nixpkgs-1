@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pytest-cov-stub: init at 1.0.0
-Date: Sun, 21 Jul 2024 11:29:12 +0000
-Message-ID: <328550.c2241575397@nixpkgs.nixlore.dev>
-In-Reply-To: <328550@nixpkgs.nixlore.dev>
-References: <328550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] monoid: fixes related to fontforge
+Date: Sun, 21 Jul 2024 11:36:03 +0000
+Message-ID: <328298.c2241577375@nixpkgs.nixlore.dev>
+In-Reply-To: <328298@nixpkgs.nixlore.dev>
+References: <328298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328550#issuecomment-2241575397
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328298#issuecomment-2241577375
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I pushed a change that re-implements the stubs rather than wrap the ones from `pytest-cov`, which will save a lot of rebuilds
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4297

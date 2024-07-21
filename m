@@ -1,16 +1,29 @@
-From: "jackyliu16" <jackyliu16@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] popping-dikr: init at 1.1.2
-Date: Sun, 21 Jul 2024 11:14:51 +0000
-Message-ID: <327904.c2241571100@nixpkgs.nixlore.dev>
-In-Reply-To: <327904@nixpkgs.nixlore.dev>
-References: <327904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.clingo: init
+Date: Sun, 21 Jul 2024 14:23:34 +0000
+Message-ID: <327955.rc1685750789@nixpkgs.nixlore.dev>
+In-Reply-To: <327955.patch.bf3cfff65a6f@nixpkgs.nixlore.dev>
+References: <327955@nixpkgs.nixlore.dev> <327955.patch.bf3cfff65a6f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327904#issuecomment-2241571100
-X-GitHub-Login: jackyliu16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327955#discussion_r1685750789
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No offense, but the package you've packaged seems to be infrequently used (There's no evidence that he was widely used and low star)and doesn't meet nixpkgs 'requirements for accepting packages.
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package
+> diff --git a/pkgs/development/python-modules/clingo/default.nix b/pkgs/development/python-modules/clingo/default.nix
+> @@ -0,0 +1,40 @@
+> +{
+> +  lib,
+> +  python3,
+> +  python3Packages,
+
+These cannot be used in python-modules, since they would tie the package to a specific python version.
+
+```suggestion
+  buildPythonPackage,
+  python,
+  setuptools,
+  cffi,
+```

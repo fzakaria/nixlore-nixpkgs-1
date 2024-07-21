@@ -1,39 +1,33 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "techie2000" <techie2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glew: default enableEGL to true
-Date: Sun, 21 Jul 2024 13:13:39 +0000
-Message-ID: <328907.patch.a93c422fed33@nixpkgs.nixlore.dev>
-In-Reply-To: <328907@nixpkgs.nixlore.dev>
-References: <328907@nixpkgs.nixlore.dev>
+Subject: Package request: aicommit2
+Date: Sun, 21 Jul 2024 13:13:44 +0000
+Message-ID: <328908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328907/commits/a93c422fed33fb9a81cb6239b73b19742c3affaf
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328908
+X-GitHub-Login: techie2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/glew/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/libraries/glew/default.nix b/pkgs/development/libraries/glew/default.nix
-index 3385637d297a..a0d59007102b 100644
---- a/pkgs/development/libraries/glew/default.nix
-+++ b/pkgs/development/libraries/glew/default.nix
-@@ -1,6 +1,14 @@
--{ lib, stdenv, fetchurl, fetchpatch, cmake, libGLU, libXmu, libXi, libXext
-+{ lib
-+, stdenv
-+, fetchurl
-+, fetchpatch
-+, cmake
-+, libGLU
-+, libXmu
-+, libXi
-+, libXext
- , OpenGL
--, enableEGL ? false
-+, enableEGL ? (!stdenv.isDarwin)
- , testers
- }:
- 
+A Reactive CLI that generates git commit messages with Ollama, ChatGPT, Gemini, Claude, Mistral and other AI. 
+Conventional Commits and bitmoji.dev aware.
+
+**Metadata**
+
+* homepage URL: [www.npmjs.com/package/aicommit2](https://www.npmjs.com/package/aicommit2)
+* source URL: [https://github.com/tak-bro/aicommit2](https://github.com/tak-bro/aicommit2)
+* license: mit
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/328908

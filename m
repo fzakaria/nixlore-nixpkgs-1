@@ -1,27 +1,16 @@
-From: "andyhhp" <andyhhp@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] xen: 4.15 -> {4.16,4.17,4.18,4.19}
-Date: Sun, 21 Jul 2024 01:37:21 +0000
-Message-ID: <324693.rc1685584158@nixpkgs.nixlore.dev>
-In-Reply-To: <324693@nixpkgs.nixlore.dev>
-References: <324693@nixpkgs.nixlore.dev>
+Subject: Re: `tcal` (from `gcal` package): `gcal: No such file or directory`
+Date: Sun, 21 Jul 2024 06:45:12 +0000
+Message-ID: <324609.c2241498858@nixpkgs.nixlore.dev>
+In-Reply-To: <324609@nixpkgs.nixlore.dev>
+References: <324609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324693#discussion_r1685584158
-X-GitHub-Login: andyhhp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324609#issuecomment-2241498858
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/xen/4.18/4.18.nix b/pkgs/applications/virtualization/xen/4.18/4.18.nix
-> @@ -0,0 +1,192 @@
-> [...]
-> +        };
-> +        buildInputs = qemuDeps;
-> +        postPatch = ''
-> +          substituteInPlace xen-hooks.mak \
-> +            --replace-fail /usr/include/pci ${pciutils}/include/pci
-> +        '';
-> +        meta.description = "Xen's fork of upstream QEMU that uses the traditional device model";
-> +      };
-
-I'd recommend removing qemu-trad entirely.  This particular use of it is explicitly unsupported now.
+Thanks, I was inexact in how I originally described it - I was specifically using it via `nix-shell`.
+I missed the docs on this originally, but would it be reasonable if I tried to send a PR with a fallback? (i.e. it would respect PATH or GCALPROG first if set, but if not, it'd fall back to the gcal part of the same package)

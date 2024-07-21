@@ -1,65 +1,49 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: support telegram and telegram_bot components
-Date: Sun, 21 Jul 2024 10:08:11 +0000
-Message-ID: <328875.patch.df05cd356ad7@nixpkgs.nixlore.dev>
-In-Reply-To: <328875@nixpkgs.nixlore.dev>
-References: <328875@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] buildGoPackage: deprecate
+Date: Sun, 21 Jul 2024 10:08:28 +0000
+Message-ID: <328876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328875/commits/df05cd356ad7e71e37c104f1884bb13a7591ff4a
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328876
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 8 ++++++--
- pkgs/servers/home-assistant/tests.nix              | 7 +------
- 2 files changed, 7 insertions(+), 8 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index d623c3ddcbee..78e062ea7795 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -4456,10 +4456,12 @@
-     ];
-     "telegram" = ps: with ps; [
-       python-telegram-bot
--    ]; # missing inputs: python-telegram-bot.optional-dependencies.socks
-+    ]
-+    ++ python-telegram-bot.optional-dependencies.socks;
-     "telegram_bot" = ps: with ps; [
-       python-telegram-bot
--    ]; # missing inputs: python-telegram-bot.optional-dependencies.socks
-+    ]
-+    ++ python-telegram-bot.optional-dependencies.socks;
-     "tellduslive" = ps: with ps; [
-       tellduslive
-     ];
-@@ -5937,6 +5939,8 @@
-     "tcp"
-     "technove"
-     "tedee"
-+    "telegram"
-+    "telegram_bot"
-     "tellduslive"
-     "temper"
-     "template"
-diff --git a/pkgs/servers/home-assistant/tests.nix b/pkgs/servers/home-assistant/tests.nix
-index ae42f5fd7ce6..3e493b722802 100644
---- a/pkgs/servers/home-assistant/tests.nix
-+++ b/pkgs/servers/home-assistant/tests.nix
-@@ -134,12 +134,7 @@ in lib.listToAttrs (map (component: lib.nameValuePair component (
-     '';
- 
-     meta = old.meta // {
--      broken = lib.elem component [
--        # pinned version incompatible with urllib3>=2.0
--        "telegram_bot"
--        # depends on telegram_bot
--        "telegram"
--      ];
-+      broken = lib.elem component [ ];
-       # upstream only tests on Linux, so do we.
-       platforms = lib.platforms.linux;
-     };
+Part of https://github.com/NixOS/nixpkgs/issues/318069
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/328876
+base-commit: 4e51b8c8d25d9f72b531c90ab4fe32680bc33817

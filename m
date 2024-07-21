@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.python-telegram-bot: specify optional dependencies
-Date: Sun, 21 Jul 2024 13:09:35 +0000
-Message-ID: <328875.merged.1721567375@nixpkgs.nixlore.dev>
-In-Reply-To: <328875@nixpkgs.nixlore.dev>
-References: <328875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinnamon.bulky: 3.3 -> 3.4
+Date: Sun, 21 Jul 2024 13:09:49 +0000
+Message-ID: <328898.merged.1721567389@nixpkgs.nixlore.dev>
+In-Reply-To: <328898@nixpkgs.nixlore.dev>
+References: <328898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328875
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328898
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e83e3d3a4d5a52a40ab6d6848f72898158b978b0.
+Merged into master as a797608b9990d2ebf606a7b28eeb7276ae2d7931.

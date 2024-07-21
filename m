@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "djacu" <djacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnomeExtensions: auto-update
-Date: Sun, 21 Jul 2024 19:21:13 +0000
-Message-ID: <325325.closed.1721589673@nixpkgs.nixlore.dev>
-In-Reply-To: <325325@nixpkgs.nixlore.dev>
-References: <325325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] art: init at 1.22.1
+Date: Sun, 21 Jul 2024 20:16:22 +0000
+Message-ID: <325162.rc1685805503@nixpkgs.nixlore.dev>
+In-Reply-To: <325162.rc1667632105@nixpkgs.nixlore.dev>
+References: <325162@nixpkgs.nixlore.dev> <325162.rc1667632105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325325
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325162#discussion_r1685805503
+X-GitHub-Login: djacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/ar/art/package.nix b/pkgs/by-name/ar/art/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +  CMAKE_CXX_FLAGS = toString [
+> +    "-std=c++11"
+> +    "-Wno-deprecated-declarations"
+> +    "-Wno-unused-result"
+> +  ];
+> +  env.CXXFLAGS = "-include cstdint"; # needed at least with gcc13 on aarch64-linux
+> +
+> +  meta = with lib; {
+
+https://github.com/NixOS/nixpkgs/issues/208242

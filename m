@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netpbm: 11.6.1 -> 11.7.0
-Date: Sun, 21 Jul 2024 11:22:18 +0000
-Message-ID: <323323.merged.1721560938@nixpkgs.nixlore.dev>
-In-Reply-To: <323323@nixpkgs.nixlore.dev>
-References: <323323@nixpkgs.nixlore.dev>
+Subject: Re: Another call for Darwin maintainers
+Date: Sun, 21 Jul 2024 12:33:05 +0000
+Message-ID: <323144.c2241595139@nixpkgs.nixlore.dev>
+In-Reply-To: <323144@nixpkgs.nixlore.dev>
+References: <323144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323323
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323144#issuecomment-2241595139
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18b52f5d603ea2b4beb554b50a0270a25f1dc4c1.
+@Roshaen, invited. Welcome to the team!

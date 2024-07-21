@@ -1,22 +1,19 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Sysusers only for sysusers
-Date: Sun, 21 Jul 2024 17:06:20 +0000
-Message-ID: <328926.rc1685779161@nixpkgs.nixlore.dev>
-In-Reply-To: <328926.rc1685755905@nixpkgs.nixlore.dev>
-References: <328926@nixpkgs.nixlore.dev> <328926.rc1685755905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprutils: 0.1.5 -> 0.2.0
+Date: Sun, 21 Jul 2024 17:08:29 +0000
+Message-ID: <328788.r2190371116@nixpkgs.nixlore.dev>
+In-Reply-To: <328788@nixpkgs.nixlore.dev>
+References: <328788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328926#discussion_r1685779161
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328788#pullrequestreview-2190371116
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd/sysusers.nix b/nixos/modules/system/boot/systemd/sysusers.nix
-> @@ -5,6 +5,8 @@ let
->    cfg = config.systemd.sysusers;
->    userCfg = config.users;
->  
-> +  systemUsers = lib.filterAttrs (_username: opts: !opts.isNormalUser) userCfg.users;
+Approved.
 
-Filtering for isSystemUser is actually not enough because we only assert for effective system users (which also includes users with a uid < 1000). `!isNormalUser` is thus the most reliable way to figure out if a user is a system user.
+LGTM
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

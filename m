@@ -1,62 +1,70 @@
 From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] haskellPackages.time-compat: Don't run checks on FreeBSD either
-Date: Sun, 21 Jul 2024 00:41:20 +0000
-Message-ID: <328785.patch.98bda2c87f30@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] ghc: Use more precise verbage and conditions for ELF binary distributions
+Date: Sun, 21 Jul 2024 00:41:21 +0000
+Message-ID: <328785.patch.c812bce50c39@nixpkgs.nixlore.dev>
 In-Reply-To: <328785@nixpkgs.nixlore.dev>
 References: <328785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328785/commits/98bda2c87f30c20636a2735c01d85f2acbaa5f23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328785/commits/c812bce50c399e96394cb799ffb67c87a58e95d2
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: John Ericson <git@JohnEricson.me>
 ---
- .../haskell-modules/configuration-freebsd.nix     | 15 +++++++++++++++
- pkgs/development/haskell-modules/default.nix      |  3 +++
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/development/haskell-modules/configuration-freebsd.nix
+ pkgs/development/compilers/ghc/8.10.7-binary.nix | 6 +++---
+ pkgs/development/compilers/ghc/9.2.4-binary.nix  | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-freebsd.nix b/pkgs/development/haskell-modules/configuration-freebsd.nix
-new file mode 100644
-index 000000000000..1a20d6dea5e9
---- /dev/null
-+++ b/pkgs/development/haskell-modules/configuration-freebsd.nix
-@@ -0,0 +1,15 @@
-+# FREEBSD-SPECIFIC OVERRIDES FOR THE HASKELL PACKAGE SET IN NIXPKGS
-+
-+{ pkgs, haskellLib }:
-+
-+let
-+  inherit (pkgs) lib darwin;
-+in
-+
-+with haskellLib;
-+
-+self: super: ({
-+  # this can be removed when we get time-compat v1.9.7
-+  # fix: https://github.com/haskellari/time-compat/commit/cb7ab16ee80e28cd2c611e274305d9173b9a0b33
-+  time-compat = dontCheck super.time-compat;
-+})
-diff --git a/pkgs/development/haskell-modules/default.nix b/pkgs/development/haskell-modules/default.nix
-index db247f703052..5590819c2a49 100644
---- a/pkgs/development/haskell-modules/default.nix
-+++ b/pkgs/development/haskell-modules/default.nix
-@@ -9,6 +9,7 @@
- , configurationNix ? import ./configuration-nix.nix
- , configurationArm ? import ./configuration-arm.nix
- , configurationDarwin ? import ./configuration-darwin.nix
-+, configurationFreeBSD ? import ./configuration-freebsd.nix
- , configurationJS ? import ./configuration-ghcjs-9.x.nix
- }:
+diff --git a/pkgs/development/compilers/ghc/8.10.7-binary.nix b/pkgs/development/compilers/ghc/8.10.7-binary.nix
+index cad860cccdcd..dff7e8a3078f 100644
+--- a/pkgs/development/compilers/ghc/8.10.7-binary.nix
++++ b/pkgs/development/compilers/ghc/8.10.7-binary.nix
+@@ -301,7 +301,7 @@ stdenv.mkDerivation rec {
+           -exec sed -i "s@FFI_LIB_DIR@FFI_LIB_DIR ${numactl.out}/lib@g" {} \;
+     '' +
+     # Rename needed libraries and binaries, fix interpreter
+-    lib.optionalString (stdenv.isLinux || stdenv.isFreeBSD) ''
++    lib.optionalString stdenv.hostPlatform.isElf ''
+       find . -type f -executable -exec patchelf \
+           --interpreter ${stdenv.cc.bintools.dynamicLinker} {} \;
+     '' +
+@@ -363,9 +363,9 @@ stdenv.mkDerivation rec {
+   # This is extremely bogus and should be investigated.
+   dontStrip = if stdenv.hostPlatform.isMusl then true else false; # `if` for explicitness
  
-@@ -29,6 +30,8 @@ let
-     (configurationArm { inherit pkgs haskellLib; })
-   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     (configurationDarwin { inherit pkgs haskellLib; })
-+  ] ++ lib.optionals stdenv.hostPlatform.isFreeBSD [
-+    (configurationFreeBSD { inherit pkgs haskellLib; })
-   ] ++ lib.optionals stdenv.hostPlatform.isGhcjs [
-     (configurationJS { inherit pkgs haskellLib; })
-   ]
+-  # On Linux/FreeBSD, use patchelf to modify the executables so that they can
++  # Use patchelf to modify ELF executables so that they can
+   # find editline/gmp.
+-  postFixup = lib.optionalString (stdenv.isLinux || stdenv.isFreeBSD)
++  postFixup = lib.optionalString stdenv.hostPlatform.isElf
+     (if stdenv.hostPlatform.isAarch64 then
+       # Keep rpath as small as possible on aarch64 for patchelf#244.  All Elfs
+       # are 2 directories deep from $out/lib, so pooling symlinks there makes
+diff --git a/pkgs/development/compilers/ghc/9.2.4-binary.nix b/pkgs/development/compilers/ghc/9.2.4-binary.nix
+index 70a22d7d1ae0..a0829ad30d52 100644
+--- a/pkgs/development/compilers/ghc/9.2.4-binary.nix
++++ b/pkgs/development/compilers/ghc/9.2.4-binary.nix
+@@ -282,7 +282,7 @@ stdenv.mkDerivation rec {
+           -exec sed -i "s@FFI_LIB_DIR@FFI_LIB_DIR ${numactl.out}/lib@g" {} \;
+     '' +
+     # Rename needed libraries and binaries, fix interpreter
+-    lib.optionalString (stdenv.isLinux || stdenv.isFreeBSD) ''
++    lib.optionalString stdenv.hostPlatform.isElf ''
+       find . -type f -executable -exec patchelf \
+           --interpreter ${stdenv.cc.bintools.dynamicLinker} {} \;
+     '';
+@@ -330,9 +330,9 @@ stdenv.mkDerivation rec {
+   # This is extremely bogus and should be investigated.
+   dontStrip = if stdenv.hostPlatform.isMusl then true else false; # `if` for explicitness
+ 
+-  # On Linux/FreeBSD, use patchelf to modify the executables so that they can
++  # Use patchelf to modify ELF executables so that they can
+   # find editline/gmp.
+-  postFixup = lib.optionalString ((stdenv.isLinux || stdenv.isFreeBSD) && !(binDistUsed.isStatic or false))
++  postFixup = lib.optionalString (stdenv.hostPlatform.isElf && !(binDistUsed.isStatic or false))
+     (if stdenv.hostPlatform.isAarch64 then
+       # Keep rpath as small as possible on aarch64 for patchelf#244.  All Elfs
+       # are 2 directories deep from $out/lib, so pooling symlinks there makes

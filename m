@@ -1,15 +1,27 @@
-From: "mushrowan" <mushrowan@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: adenum (python-ldap-3.4.4 not supported for interpreter python3.12)
-Date: Sun, 21 Jul 2024 18:44:03 +0000
-Message-ID: <326942.c2241739134@nixpkgs.nixlore.dev>
-In-Reply-To: <326942@nixpkgs.nixlore.dev>
-References: <326942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.osxphotos: init at 0.68.2; python312Packages.{strpdatetime,rich-theme-manager,objexplore,bpylist2,pycodestyle}: init
+Date: Sun, 21 Jul 2024 19:09:26 +0000
+Message-ID: <326978.rc1685796478@nixpkgs.nixlore.dev>
+In-Reply-To: <326978.rc1684111737@nixpkgs.nixlore.dev>
+References: <326978@nixpkgs.nixlore.dev> <326978.rc1684111737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326942#issuecomment-2241739134
-X-GitHub-Login: mushrowan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326978#discussion_r1685796478
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-got this issue too. in my case, looks like it's coming from the mealie package.
+> diff --git a/pkgs/development/python-modules/strpdatetime/default.nix b/pkgs/development/python-modules/strpdatetime/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  pname = "strpdatetime";
+> +  version = "0.3.0";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "RhetTbull";
+> +    repo = "strpdatetime";
+> +    rev = "121d8ef1b3d7c4dcfe012da94810fe83d869d748";
+
+Tag exists now

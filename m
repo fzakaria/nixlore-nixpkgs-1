@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Pizmovc" <Pizmovc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: sky
-Date: Sun, 21 Jul 2024 14:05:56 +0000
-Message-ID: <324612.c2241623377@nixpkgs.nixlore.dev>
-In-Reply-To: <324612@nixpkgs.nixlore.dev>
-References: <324612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argc: 1.14.0 -> 1.19.0
+Date: Sun, 21 Jul 2024 14:33:24 +0000
+Message-ID: <324665.c2241631701@nixpkgs.nixlore.dev>
+In-Reply-To: <324665@nixpkgs.nixlore.dev>
+References: <324665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324612#issuecomment-2241623377
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324665#issuecomment-2241631701
+X-GitHub-Login: Pizmovc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#328920
+What can we do to push this forward?

@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: sky
-Date: Sun, 21 Jul 2024 19:45:08 +0000
-Message-ID: <324612.closed.1721591108@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jul 2024 19:45:09 +0000
+Message-ID: <324612.closed.1721591109@nixpkgs.nixlore.dev>
 In-Reply-To: <324612@nixpkgs.nixlore.dev>
 References: <324612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>

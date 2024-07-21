@@ -1,16 +1,22 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `tcal` (from `gcal` package): `gcal: No such file or directory`
-Date: Sun, 21 Jul 2024 06:45:12 +0000
-Message-ID: <324609.c2241498858@nixpkgs.nixlore.dev>
-In-Reply-To: <324609@nixpkgs.nixlore.dev>
-References: <324609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] xen: 4.15 -> {4.16,4.17,4.18,4.19}
+Date: Sun, 21 Jul 2024 07:01:06 +0000
+Message-ID: <324693.rc1685664246@nixpkgs.nixlore.dev>
+In-Reply-To: <324693.rc1685568460@nixpkgs.nixlore.dev>
+References: <324693@nixpkgs.nixlore.dev> <324693.rc1685568460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324609#issuecomment-2241498858
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324693#discussion_r1685664246
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I was inexact in how I originally described it - I was specifically using it via `nix-shell`.
-I missed the docs on this originally, but would it be reasonable if I tried to send a PR with a fallback? (i.e. it would respect PATH or GCALPROG first if set, but if not, it'd fall back to the gcal part of the same package)
+> diff --git a/pkgs/development/libraries/libvmi/default.nix b/pkgs/development/libraries/libvmi/default.nix
+> @@ -45,5 +45,6 @@ stdenv.mkDerivation rec {
+>      license = with licenses; [ gpl3 lgpl3 ];
+>      platforms = platforms.linux;
+>      maintainers = with maintainers; [ ];
+> +    broken = true;
+
+Fancy seeing you here! I was planning on updating (and maintaining) LibVMI later on, after this update is merged. The broken tag is just to skip building it on the CI, so `nixpkgs-review` for this PR finishes without errors.

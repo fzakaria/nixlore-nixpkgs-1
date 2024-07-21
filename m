@@ -1,72 +1,47 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] alphafill: init at 2.1.0
-Date: Sun, 21 Jul 2024 07:31:43 +0000
-Message-ID: <328849.patch.5a930f96869a@nixpkgs.nixlore.dev>
-In-Reply-To: <328849@nixpkgs.nixlore.dev>
-References: <328849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fd: disable shell completions for cross
+Date: Sun, 21 Jul 2024 07:38:08 +0000
+Message-ID: <328850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328849/commits/5a930f96869a9d473beeb65938e021b85588e1d6
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328850
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/alphafill/package.nix | 47 +++++++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/al/alphafill/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/al/alphafill/package.nix b/pkgs/by-name/al/alphafill/package.nix
-new file mode 100644
-index 000000000000..3bbccb56a4d1
---- /dev/null
-+++ b/pkgs/by-name/al/alphafill/package.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  boost,
-+  date,
-+  libmcfp,
-+  libcifpp,
-+  libzeep,
-+  mrc,
-+  zlib,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "alphafill";
-+  version = "2.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "PDB-REDO";
-+    repo = "alphafill";
-+    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-vXzylvecsYDxmQ2r9W8aQsMYZqzY1mIIQLJHUCDWi9k=";
-+  };
-+
-+  postPatch = ''
-+    sed -i 's/\(find_package([^ ]*\) [^ )]* QUIET)/\1)/g' CMakeLists.txt
-+  '';
-+
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [
-+    boost
-+    date
-+    libcifpp
-+    libmcfp
-+    libzeep
-+    mrc
-+    zlib
-+  ];
-+
-+  meta = {
-+    homepage = "https://alphafill.eu";
-+    description = "Algorithm based on sequence and structure similarity that transplants missing compounds to the AlphaFold models";
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ sigmanificient ];
-+    license = lib.licenses.bsd2;
-+  };
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux + pkgsCross.aarch64-multiplatform.fd
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/328850
+base-commit: 2d155950622fbf78b85e7fa36e337f35316b6c39

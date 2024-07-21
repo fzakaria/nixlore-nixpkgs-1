@@ -1,27 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/appimage: support both type-1 and type-2 appimages in binfmt
-Date: Sun, 21 Jul 2024 00:24:40 +0000
-Message-ID: <328662.rc1685556279@nixpkgs.nixlore.dev>
-In-Reply-To: <328662.rc1685532094@nixpkgs.nixlore.dev>
-References: <328662@nixpkgs.nixlore.dev> <328662.rc1685532094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.json2html: init at 1.3.0
+Date: Sun, 21 Jul 2024 00:26:40 +0000
+Message-ID: <328745.c2241350410@nixpkgs.nixlore.dev>
+In-Reply-To: <328745@nixpkgs.nixlore.dev>
+References: <328745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328662#discussion_r1685556279
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328745#issuecomment-2241350410
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/appimage.nix b/nixos/modules/programs/appimage.nix
-> @@ -18,16 +23,31 @@ in
-> [...]
-> +          recognitionType = "magic";
-> +          offset = 0;
-> +          mask = ''\xff\xff\xff\xff\x00\x00\x00\x00\xff\xff\xff'';
-> +        };
-> +      in
-> +      {
-> +        appimage_type_1 = appimage_common // {
-> +          magicOrExtension = ''\x7fELF....AI\x01'';
+> i believe this "nativeBuildInputs = [ setuptools ];" is not meant to be used, maybe askin @SuperSandro2000 will help as well.
 
-Not sure about that, but I'm referencing appimagelauncher (which I'm also trying to package): https://github.com/TheAssassin/AppImageLauncher/blob/master/resources/binfmt.d/appimagelauncher.conf.in
+Did you try to build without it? Build fails. What may not be necessary is the other config.
+
+(I'm on a phone. I'm not testing anything.)

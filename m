@@ -1,50 +1,72 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] nmap: 7.94 -> 7.95
-Date: Sun, 21 Jul 2024 18:38:00 +0000
-Message-ID: <328957.patch.e5f00e0e52fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] nmap: reformat
+Date: Sun, 21 Jul 2024 18:38:01 +0000
+Message-ID: <328957.patch.e68494d47138@nixpkgs.nixlore.dev>
 In-Reply-To: <328957@nixpkgs.nixlore.dev>
 References: <328957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328957/commits/e5f00e0e52fd0d14cf03b0ae4a32a6dad1200347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328957/commits/e68494d4713897d46ad80caa92dd4e1549d7a075
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/nmap/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/security/nmap/default.nix | 34 ++++++++++++++++++++--------
+ 1 file changed, 25 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/tools/security/nmap/default.nix b/pkgs/tools/security/nmap/default.nix
-index 9280abbcfb5d..503a537fbd52 100644
+index 503a537fbd52..0c1e33219f22 100644
 --- a/pkgs/tools/security/nmap/default.nix
 +++ b/pkgs/tools/security/nmap/default.nix
-@@ -1,15 +1,15 @@
- { lib, stdenv, fetchurl, libpcap, pkg-config, openssl, lua5_4
--, pcre, libssh2
-+, pcre2, libssh2
- , withLua ? true
+@@ -1,6 +1,14 @@
+-{ lib, stdenv, fetchurl, libpcap, pkg-config, openssl, lua5_4
+-, pcre2, libssh2
+-, withLua ? true
++{
++  lib,
++  stdenv,
++  fetchurl,
++  libpcap,
++  pkg-config,
++  openssl,
++  lua5_4,
++  pcre2,
++  libssh2,
++  withLua ? true,
  }:
  
  stdenv.mkDerivation rec {
-   pname = "nmap";
--  version = "7.94";
-+  version = "7.95";
- 
-   src = fetchurl {
-     url = "https://nmap.org/dist/nmap-${version}.tar.bz2";
--    sha256 = "sha256-1xvhie7EPX4Jm6yFcVCdMWxFd8p5SRgyrD4SF7yPksw=";
-+    sha256 = "sha256-4Uq1MOR7Wv2I8ciiusf4nNj+a0eOItJVxbm923ocV3g=";
-   };
- 
-   prePatch = lib.optionalString stdenv.isDarwin ''
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+@@ -37,17 +45,25 @@ stdenv.mkDerivation rec {
    ];
  
    nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ pcre libssh2 libpcap openssl ];
-+  buildInputs = [ pcre2 libssh2 libpcap openssl ];
+-  buildInputs = [ pcre2 libssh2 libpcap openssl ];
++  buildInputs = [
++    pcre2
++    libssh2
++    libpcap
++    openssl
++  ];
  
    enableParallelBuilding = true;
  
+   doCheck = false; # fails 3 tests, probably needs the net
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Free and open source utility for network discovery and security auditing";
+-    homepage    = "http://www.nmap.org";
+-    license     = licenses.gpl2Only;
+-    platforms   = platforms.all;
+-    maintainers = with maintainers; [ thoughtpolice fpletz ];
++    homepage = "http://www.nmap.org";
++    license = lib.licenses.gpl2Only;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [
++      thoughtpolice
++      fpletz
++    ];
+   };
+ }

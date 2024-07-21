@@ -1,19 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exim: 4.97.1 -> 4.98
-Date: Sun, 21 Jul 2024 11:10:14 +0000
-Message-ID: <326418.r2190303433@nixpkgs.nixlore.dev>
-In-Reply-To: <326418@nixpkgs.nixlore.dev>
-References: <326418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libfprint-2-tod1-broadcom: init at 5.12.018
+Date: Sun, 21 Jul 2024 12:47:41 +0000
+Message-ID: <326272.rc1685732143@nixpkgs.nixlore.dev>
+In-Reply-To: <326272.patch.e6e55fbe78f0@nixpkgs.nixlore.dev>
+References: <326272@nixpkgs.nixlore.dev> <326272.patch.e6e55fbe78f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326418#pullrequestreview-2190303433
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326272#discussion_r1685732143
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/li/libfprint-2-tod1-broadcom/package.nix b/pkgs/by-name/li/libfprint-2-tod1-broadcom/package.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +
+> +    dontBuild = true;
+> +
+> +    installPhase = ''
+> +      mkdir $out
+> +      cp -r . $out
+> +    '';
+> +  };
 
-`nixpkgs-review` happy, nixos x86_64. Built `pkgsi686Linux` variant. Wish we had some tests for this.
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+How does this differ from specifying name in the `fetchzip`?

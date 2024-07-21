@@ -1,19 +1,29 @@
-From: "cig0" <cig0@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notesnook: 3.0.8 -> 3.0.11
-Date: Sun, 21 Jul 2024 20:55:14 +0000
-Message-ID: <328833.r2190397796@nixpkgs.nixlore.dev>
-In-Reply-To: <328833@nixpkgs.nixlore.dev>
-References: <328833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] less: 643 -> 661
+Date: Sun, 21 Jul 2024 20:57:57 +0000
+Message-ID: <328985.rc1685811018@nixpkgs.nixlore.dev>
+In-Reply-To: <328985.patch.99a2487045d1@nixpkgs.nixlore.dev>
+References: <328985@nixpkgs.nixlore.dev> <328985.patch.99a2487045d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328833#pullrequestreview-2190397796
-X-GitHub-Login: cig0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328985#discussion_r1685811018
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/le/less/package.nix b/pkgs/by-name/le/less/package.nix
+> @@ -52,7 +56,10 @@ stdenv.mkDerivation (finalAttrs: {
+>      changelog = "https://www.greenwoodsoftware.com/less/news.${finalAttrs.version}.html";
+>      license = lib.licenses.gpl3Plus;
+>      mainProgram = "less";
+> -    maintainers = with lib.maintainers; [ eelco dtzWill ];
+> +    maintainers = with lib.maintainers; [
+> +      eelco
+> +      dtzWill
 
-LGTM
+```suggestion
+```
 
-Reviewed-by: cig0 <cig0@users.noreply.github.com>
+Inactive over a long time.
+https://github.com/NixOS/nixpkgs/issues/290642

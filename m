@@ -1,84 +1,49 @@
-From: "Konstantin Astafurov" <konstantin.astafurov@gmail.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] chickenPackages.chickenEggs: fix allegro, dbus, math, and socket eggs
-Date: Sun, 21 Jul 2024 09:27:48 +0000
-Message-ID: <328869.patch.f4d50bd61bb3@nixpkgs.nixlore.dev>
-In-Reply-To: <328869@nixpkgs.nixlore.dev>
-References: <328869@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.continue.continue: 0.8.40 -> 0.9.186
+Date: Sun, 21 Jul 2024 09:37:12 +0000
+Message-ID: <328870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328869/commits/f4d50bd61bb39b53668d7f9ecdcfbc1aaac0c684
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328870
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/chicken/5/overrides.nix         | 41 +++++++++++++++++--
- 1 file changed, 38 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/compilers/chicken/5/overrides.nix b/pkgs/development/compilers/chicken/5/overrides.nix
-index f6c46c94006d..5748897e0c74 100644
---- a/pkgs/development/compilers/chicken/5/overrides.nix
-+++ b/pkgs/development/compilers/chicken/5/overrides.nix
-@@ -25,8 +25,16 @@ let
-   };
- in
- {
--  allegro = addToBuildInputsWithPkgConfig ([ pkgs.allegro5 pkgs.libglvnd ]
--    ++ lib.optionals stdenv.isDarwin [ pkgs.darwin.apple_sdk.frameworks.OpenGL ]);
-+  allegro = old:
-+    ((addToBuildInputsWithPkgConfig ([ pkgs.allegro5 pkgs.libglvnd pkgs.libGLU ]
-+    ++ lib.optionals stdenv.isDarwin [ pkgs.darwin.apple_sdk.frameworks.OpenGL ]
-+    ++ lib.optionals stdenv.isLinux [ pkgs.xorg.libX11 ])) old) // {
-+      # depends on 'chicken' egg, which doesn't exist,
-+      # so we specify all the deps here
-+      propagatedBuildInputs = [
-+        chickenEggs.foreigners
-+      ];
-+    };
-   breadline = addToBuildInputs pkgs.readline;
-   blas = addToBuildInputsWithPkgConfig pkgs.blas;
-   blosc = addToBuildInputs pkgs.c-blosc;
-@@ -35,7 +43,6 @@ in
-     (addToBuildInputsWithPkgConfig pkgs.cairo old)
-     // (addToPropagatedBuildInputs (with chickenEggs; [ srfi-1 srfi-13 ]) old);
-   cmark = addToBuildInputs pkgs.cmark;
--  dbus = addToBuildInputsWithPkgConfig pkgs.dbus;
-   epoxy = old:
-     (addToPropagatedBuildInputsWithPkgConfig pkgs.libepoxy old)
-     // lib.optionalAttrs stdenv.cc.isClang {
-@@ -167,6 +174,34 @@ in
-   pledge = addMetaAttrs { platforms = lib.platforms.openbsd; };
-   unveil = addMetaAttrs { platforms = lib.platforms.openbsd; };
- 
-+  # overrides for chicken 5.4
-+  dbus = old:
-+    (addToBuildInputsWithPkgConfig [ pkgs.dbus ] old) // {
-+      # backticks in compiler options
-+      # aren't supported anymore as of chicken 5.4, it seems.
-+      preBuild = ''
-+        substituteInPlace \
-+          dbus.egg dbus.setup \
-+          --replace '`pkg-config --cflags dbus-1`' "$(pkg-config --cflags dbus-1)" \
-+          --replace '`pkg-config --libs dbus-1`' "$(pkg-config --libs dbus-1)"
-+      '';
-+    };
-+  math = old: {
-+    # define-values is used but not imported
-+    # some breaking change happened now it needs to be done
-+    # explicitly?
-+    preBuild = ''
-+      substituteInPlace *.scm **/*.scm \
-+        --replace-quiet 'only chicken.base' 'only chicken.base define-values'
-+    '';
-+  };
-+  socket = old: {
-+    # chicken-do checks for changes to a file that doesn't exist
-+    preBuild = ''
-+      touch socket-config
-+    '';
-+  };
-+
-   # mark broken
-   "ephem-v1.1" = broken;
-   F-operator = broken;
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+@Raroh73
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/328870
+base-commit: e0fb3bcb12b22ac75a81a3954e44f853cdc90aa0

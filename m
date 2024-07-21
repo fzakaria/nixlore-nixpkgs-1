@@ -1,31 +1,34 @@
-From: "Audrey Dutcher" <audrey@rhelmot.io>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] gdb: mark support for FreeBSD
-Date: Sun, 21 Jul 2024 00:14:06 +0000
-Message-ID: <328782.patch.beb34f1b9604@nixpkgs.nixlore.dev>
-In-Reply-To: <328782@nixpkgs.nixlore.dev>
-References: <328782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/ollama: replace flawed sandboxing option
+Date: Sun, 21 Jul 2024 00:14:09 +0000
+Message-ID: <328713.rc1685555453@nixpkgs.nixlore.dev>
+In-Reply-To: <328713.rc1685554310@nixpkgs.nixlore.dev>
+References: <328713@nixpkgs.nixlore.dev> <328713.rc1685554310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328782/commits/beb34f1b960494e167c1674e31d0beddf51cd647
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328713#discussion_r1685555453
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/gdb/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
+> @@ -159,12 +165,16 @@ in
+> [...]
+> +        Group = cfg.group;
+> +       }) // {
+>          ExecStart = "${lib.getExe ollamaPackage} serve";
+>          WorkingDirectory = cfg.home;
+>          StateDirectory = [ "ollama" ];
+> -        DynamicUser = cfg.sandbox;
+> -        ReadWritePaths = cfg.writablePaths;
+> +        ReadWritePaths = [ cfg.models ];
 
-diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
-index 21dafb9bbce7..7f97eebce157 100644
---- a/pkgs/development/tools/misc/gdb/default.nix
-+++ b/pkgs/development/tools/misc/gdb/default.nix
-@@ -155,7 +155,7 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.gpl3Plus;
- 
-     # GDB upstream does not support ARM darwin
--    platforms = with platforms; linux ++ cygwin ++ ["x86_64-darwin"];
-+    platforms = with platforms; linux ++ cygwin ++ freebsd ++ ["x86_64-darwin"];
-     maintainers = with maintainers; [ pierron globin lsix ];
-   };
- }
+Not as far as I know, but I'm not the one who needs these (I don't even use ollama anymore). I specifically think that you should leave `writablePaths` as is, and simply have `cfg.models` as default.
+``` nix
+writablePaths = lib.mkOption {
+  type = types.listOf types.str;
+  default = [ cfg.models ];
+  # omitted
+};
+```

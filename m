@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2024-07-20
-Date: Sun, 21 Jul 2024 14:45:27 +0000
-Message-ID: <328673.c2241635312@nixpkgs.nixlore.dev>
-In-Reply-To: <328673@nixpkgs.nixlore.dev>
-References: <328673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson: fix build for pypy
+Date: Sun, 21 Jul 2024 14:47:41 +0000
+Message-ID: <328711.c2241636107@nixpkgs.nixlore.dev>
+In-Reply-To: <328711@nixpkgs.nixlore.dev>
+References: <328711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328673#issuecomment-2241635312
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328711#issuecomment-2241636107
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fakeroot: https://github.com/NixOS/nixpkgs/pull/328928
+> pypi is the python packaging index. you probably mean pypy, the jitted interpreter.
+
+Indeed :sweat_smile:

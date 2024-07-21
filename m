@@ -1,144 +1,49 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] httm: reformat, move to by-name
-Date: Sun, 21 Jul 2024 10:39:15 +0000
-Message-ID: <328882.patch.c31bf9252952@nixpkgs.nixlore.dev>
-In-Reply-To: <328882@nixpkgs.nixlore.dev>
-References: <328882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd: re-enable bpf-framework
+Date: Sun, 21 Jul 2024 10:40:39 +0000
+Message-ID: <328883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328882/commits/c31bf925295243609e3ac6aa6d3ce43bebcd0760
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328883
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ht/httm/package.nix        | 49 +++++++++++++++++++++++++
- pkgs/tools/filesystems/httm/default.nix | 48 ------------------------
- pkgs/top-level/all-packages.nix         |  2 -
- 3 files changed, 49 insertions(+), 50 deletions(-)
- create mode 100644 pkgs/by-name/ht/httm/package.nix
- delete mode 100644 pkgs/tools/filesystems/httm/default.nix
+cherry-pick from staging: https://github.com/NixOS/nixpkgs/pull/328648
 
-diff --git a/pkgs/by-name/ht/httm/package.nix b/pkgs/by-name/ht/httm/package.nix
-new file mode 100644
-index 000000000000..d008e766fef4
---- /dev/null
-+++ b/pkgs/by-name/ht/httm/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  installShellFiles,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "httm";
-+  version = "0.40.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "kimono-koans";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-iJs151HdwcSNlgbbSX/CKBOeGvfEJes8Q8nm/HDfssg=";
-+  };
-+
-+  cargoHash = "sha256-n/UKM+/rXuf4vbc+1TGUTZzmRyYjLNMttmYnUs7HZPw=";
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postPatch = ''
-+    chmod +x scripts/*.bash
-+    patchShebangs scripts/*.bash
-+  '';
-+
-+  postInstall = ''
-+    installManPage httm.1
-+
-+    installShellCompletion --cmd httm \
-+      --zsh scripts/httm-key-bindings.zsh
-+
-+    for script in scripts/*.bash; do
-+      install -Dm755 "$script" "$out/bin/$(basename "$script" .bash)"
-+    done
-+
-+    install -Dm644 README.md $out/share/doc/README.md
-+  '';
-+
-+  meta = with lib; {
-+    description = "Interactive, file-level Time Machine-like tool for ZFS/btrfs";
-+    homepage = "https://github.com/kimono-koans/httm";
-+    changelog = "https://github.com/kimono-koans/httm/releases/tag/${version}";
-+    license = licenses.mpl20;
-+    maintainers = with maintainers; [ wyndon ];
-+    mainProgram = "httm";
-+  };
-+}
-diff --git a/pkgs/tools/filesystems/httm/default.nix b/pkgs/tools/filesystems/httm/default.nix
-deleted file mode 100644
-index e48bd316ea1d..000000000000
---- a/pkgs/tools/filesystems/httm/default.nix
-+++ /dev/null
-@@ -1,48 +0,0 @@
--{ lib
--, rustPlatform
--, fetchFromGitHub
--, installShellFiles
--}:
--
--rustPlatform.buildRustPackage rec {
--  pname = "httm";
--  version = "0.40.1";
--
--  src = fetchFromGitHub {
--    owner = "kimono-koans";
--    repo = pname;
--    rev = version;
--    hash = "sha256-iJs151HdwcSNlgbbSX/CKBOeGvfEJes8Q8nm/HDfssg=";
--  };
--
--  cargoHash = "sha256-n/UKM+/rXuf4vbc+1TGUTZzmRyYjLNMttmYnUs7HZPw=";
--
--  nativeBuildInputs = [ installShellFiles ];
--
--  postPatch = ''
--    chmod +x scripts/*.bash
--    patchShebangs scripts/*.bash
--  '';
--
--  postInstall = ''
--    installManPage httm.1
--
--    installShellCompletion --cmd httm \
--      --zsh scripts/httm-key-bindings.zsh
--
--    for script in scripts/*.bash; do
--      install -Dm755 "$script" "$out/bin/$(basename "$script" .bash)"
--    done
--
--    install -Dm644 README.md $out/share/doc/README.md
--  '';
--
--  meta = with lib; {
--    description = "Interactive, file-level Time Machine-like tool for ZFS/btrfs";
--    homepage = "https://github.com/kimono-koans/httm";
--    changelog = "https://github.com/kimono-koans/httm/releases/tag/${version}";
--    license = licenses.mpl20;
--    maintainers = with maintainers; [ wyndon ];
--    mainProgram = "httm";
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2a079b2f4aee..5b8854090f31 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1851,8 +1851,6 @@ with pkgs;
- 
-   hsd = callPackage ../tools/misc/hsd { };
- 
--  httm = darwin.apple_sdk_11_0.callPackage ../tools/filesystems/httm { };
--
-   hyperpotamus = callPackage ../tools/misc/hyperpotamus { };
- 
-   immich-cli = callPackage ../tools/misc/immich-cli { };
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/328883
+base-commit: 91c8eb897535fdc017bd35a453e29abcab39040e

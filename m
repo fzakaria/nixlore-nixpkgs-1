@@ -1,27 +1,15 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.hsc3-mode: trivialBuild -> melpaBuild
-Date: Sun, 21 Jul 2024 08:35:09 +0000
-Message-ID: <328579.rc1685683712@nixpkgs.nixlore.dev>
-In-Reply-To: <328579.rc1685232695@nixpkgs.nixlore.dev>
-References: <328579@nixpkgs.nixlore.dev> <328579.rc1685232695@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pipewire with gstreamerSupport = false;
+Date: Sun, 21 Jul 2024 08:35:18 +0000
+Message-ID: <328854.c2241528020@nixpkgs.nixlore.dev>
+In-Reply-To: <328854@nixpkgs.nixlore.dev>
+References: <328854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328579#discussion_r1685683712
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328854#issuecomment-2241528020
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/hsc3/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/hsc3/default.nix
-> @@ -1,21 +1,23 @@
-> [...]
-> -  };
-> +  files = ''("emacs/*.el")'';
->  
->    packageRequires = [ haskell-mode ];
->  
-> -  sourceRoot = "hsc3-${version}/emacs";
-> -
->    meta = {
-
-No, since I am not using that package.
+Remove the `gstreamerSupport` option, yes, because we can't realistically maintain the exponential explosion of possible flag combinations.

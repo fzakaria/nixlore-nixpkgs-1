@@ -1,27 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ifm: init at 4.0.2
-Date: Sun, 21 Jul 2024 19:29:07 +0000
-Message-ID: <328205.rc1685799265@nixpkgs.nixlore.dev>
-In-Reply-To: <328205.patch.0fb7268b9bc3@nixpkgs.nixlore.dev>
-References: <328205@nixpkgs.nixlore.dev> <328205.patch.0fb7268b9bc3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.triton*: 2.1.0 -> 3.0.0
+Date: Sun, 21 Jul 2024 19:29:48 +0000
+Message-ID: <328247.c2241749614@nixpkgs.nixlore.dev>
+In-Reply-To: <328247@nixpkgs.nixlore.dev>
+References: <328247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328205#discussion_r1685799265
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328247#issuecomment-2241749614
+X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/ifm.nix b/nixos/modules/services/web-apps/ifm.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +      serviceConfig = {
-> +        DynamicUser = true;
-> +        User = "ifm";
-> +        ExecStartPre = pkgs.writeShellScript "init-ifm" ''
-> +          mkdir -p /tmp/ifm
-> +          ln -s ${src} /tmp/ifm/index.php
-> +        '';
-> +        ExecStart = "${lib.getExe php} -S ${cfg.listenAddress}:${builtins.toString cfg.port} -t /tmp/ifm";
+> > My first guess is that its not cuda 12.4
+> 
+> I didn't notice any version checks?
+> 
+> > update cuda
+> 
+> Will need to go in a separate pr
 
-Do we have PrivateTmp set?
+yeah ik, I was cherry picking it rn. The problem is actually it is trying to build it with cuda, but it is a build without cuda? I really need some help here. I have no plan what so ever what to do here

@@ -1,75 +1,65 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.python-telegram-bot: specify optional dependencies
-Date: Sun, 21 Jul 2024 10:08:10 +0000
-Message-ID: <328875.patch.f9a2047b0307@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant: support telegram and telegram_bot components
+Date: Sun, 21 Jul 2024 10:08:11 +0000
+Message-ID: <328875.patch.df05cd356ad7@nixpkgs.nixlore.dev>
 In-Reply-To: <328875@nixpkgs.nixlore.dev>
 References: <328875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328875/commits/f9a2047b0307d2798257daa79bda7fe582717d32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328875/commits/df05cd356ad7e71e37c104f1884bb13a7591ff4a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-telegram-bot/default.nix           | 24 ++++++++++++-------
- 1 file changed, 16 insertions(+), 8 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix | 8 ++++++--
+ pkgs/servers/home-assistant/tests.nix              | 7 +------
+ 2 files changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-telegram-bot/default.nix b/pkgs/development/python-modules/python-telegram-bot/default.nix
-index 7d7ebd0c1f4c..354c97ffc4e4 100644
---- a/pkgs/development/python-modules/python-telegram-bot/default.nix
-+++ b/pkgs/development/python-modules/python-telegram-bot/default.nix
-@@ -5,6 +5,7 @@
-   beautifulsoup4,
-   buildPythonPackage,
-   cachetools,
-+  cffi,
-   cryptography,
-   fetchFromGitHub,
-   flaky,
-@@ -14,6 +15,7 @@
-   pytest-timeout,
-   pytest-xdist,
-   pytestCheckHook,
-+  pythonAtLeast,
-   pythonOlder,
-   pytz,
-   setuptools,
-@@ -37,13 +39,20 @@ buildPythonPackage rec {
-   build-system = [ setuptools hatchling ];
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index d623c3ddcbee..78e062ea7795 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -4456,10 +4456,12 @@
+     ];
+     "telegram" = ps: with ps; [
+       python-telegram-bot
+-    ]; # missing inputs: python-telegram-bot.optional-dependencies.socks
++    ]
++    ++ python-telegram-bot.optional-dependencies.socks;
+     "telegram_bot" = ps: with ps; [
+       python-telegram-bot
+-    ]; # missing inputs: python-telegram-bot.optional-dependencies.socks
++    ]
++    ++ python-telegram-bot.optional-dependencies.socks;
+     "tellduslive" = ps: with ps; [
+       tellduslive
+     ];
+@@ -5937,6 +5939,8 @@
+     "tcp"
+     "technove"
+     "tedee"
++    "telegram"
++    "telegram_bot"
+     "tellduslive"
+     "temper"
+     "template"
+diff --git a/pkgs/servers/home-assistant/tests.nix b/pkgs/servers/home-assistant/tests.nix
+index ae42f5fd7ce6..3e493b722802 100644
+--- a/pkgs/servers/home-assistant/tests.nix
++++ b/pkgs/servers/home-assistant/tests.nix
+@@ -134,12 +134,7 @@ in lib.listToAttrs (map (component: lib.nameValuePair component (
+     '';
  
-   dependencies = [
--    aiolimiter
--    apscheduler
--    cachetools
--    cryptography
-     httpx
--    pytz
--  ] ++ httpx.optional-dependencies.socks ++ httpx.optional-dependencies.http2;
-+  ];
-+
-+  optional-dependencies = rec {
-+    all = ext ++ http2 ++ passport ++ socks;
-+    callback-data = [ cachetools ];
-+    ext = callback-data ++ job-queue ++ rate-limiter ++ webhooks;
-+    http2 = httpx.optional-dependencies.http2;
-+    job-queue = [ apscheduler pytz ];
-+    passport = [ cryptography ] ++ lib.optionals (pythonAtLeast "3.13") [ cffi ];
-+    rate-limiter = [ aiolimiter ];
-+    socks = httpx.optional-dependencies.socks;
-+    webhooks = [ tornado ];
-+  };
- 
-   nativeCheckInputs = [
-     beautifulsoup4
-@@ -52,8 +61,7 @@ buildPythonPackage rec {
-     pytest-timeout
-     pytest-xdist
-     pytestCheckHook
--    tornado
--  ];
-+  ] ++ optional-dependencies.all;
- 
-   pythonImportsCheck = [ "telegram" ];
- 
+     meta = old.meta // {
+-      broken = lib.elem component [
+-        # pinned version incompatible with urllib3>=2.0
+-        "telegram_bot"
+-        # depends on telegram_bot
+-        "telegram"
+-      ];
++      broken = lib.elem component [ ];
+       # upstream only tests on Linux, so do we.
+       platforms = lib.platforms.linux;
+     };

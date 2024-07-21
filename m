@@ -1,15 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/perlless: correct documented warning
-Date: Sun, 21 Jul 2024 18:17:17 +0000
-Message-ID: <328513.r2190379317@nixpkgs.nixlore.dev>
-In-Reply-To: <328513@nixpkgs.nixlore.dev>
-References: <328513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba: 4.20.1 -> 4.20.4
+Date: Sun, 21 Jul 2024 18:51:43 +0000
+Message-ID: <328355.c2241740902@nixpkgs.nixlore.dev>
+In-Reply-To: <328355@nixpkgs.nixlore.dev>
+References: <328355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328513#pullrequestreview-2190379317
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328355#issuecomment-2241740902
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@ofborg eval

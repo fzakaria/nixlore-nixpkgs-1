@@ -1,22 +1,17 @@
-From: "erooke" <erooke@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pytask: init at 0.5.1
-Date: Sat, 20 Jul 2024 17:43:20 +0000
-Message-ID: <321304.c2241241393@nixpkgs.nixlore.dev>
-In-Reply-To: <321304@nixpkgs.nixlore.dev>
-References: <321304@nixpkgs.nixlore.dev>
+Subject: Re: nixos/geoclue2: not working because Mozilla Location Service is retiring
+Date: Sun, 21 Jul 2024 12:38:07 +0000
+Message-ID: <321121.c2241596523@nixpkgs.nixlore.dev>
+In-Reply-To: <321121@nixpkgs.nixlore.dev>
+References: <321121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321304#issuecomment-2241241393
-X-GitHub-Login: erooke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321121#issuecomment-2241596523
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 321304` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Re: position.xyz https://grapheneos.org/articles/positon-location-service
 
-  4 packages built:
-
-- python311Packages.pytask
-- python311Packages.pytask.dist
-- python312Packages.pytask
-- python312Packages.pytask.dist
+**Edit:** I have not verified the veracity of the above article, but there are some serious accusations in it, that warrant investigation.

@@ -1,39 +1,51 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quirc: Fix FTBFS on Linux
-Date: Sun, 21 Jul 2024 13:46:36 +0000
-Message-ID: <328915.patch.2844e6ffb1a6@nixpkgs.nixlore.dev>
-In-Reply-To: <328915@nixpkgs.nixlore.dev>
-References: <328915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] quirc: do not create no-version .so symlink if it exists already
+Date: Sun, 21 Jul 2024 13:55:06 +0000
+Message-ID: <328916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328915/commits/2844e6ffb1a680752a0ec7d9615793f00874707f
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328916
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dlbeer/quirc/commit/2c350d8aaf37246e538a2c93b2cce8c78600d2fc already includes a cp of libquirc.so, we can drop the Linux-only postInstall block.
----
- pkgs/tools/graphics/quirc/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+Missed that a bump in #328420 changes this part of installation
 
-diff --git a/pkgs/tools/graphics/quirc/default.nix b/pkgs/tools/graphics/quirc/default.nix
-index 938b9c37872f..b2d1e795155a 100644
---- a/pkgs/tools/graphics/quirc/default.nix
-+++ b/pkgs/tools/graphics/quirc/default.nix
-@@ -50,13 +50,11 @@ stdenv.mkDerivation (finalAttrs: {
-   postInstall = ''
-     # don't install static library
-     rm $out/lib/libquirc.a
--  '' + (if stdenv.isDarwin then ''
-+  '' + lib.optionalString stdenv.isDarwin ''
-     # Set absolute install name to avoid the need for DYLD_LIBRARY_PATH
-     dylib=$out/lib/libquirc.${finalAttrs.version}.dylib
-     ${stdenv.cc.targetPrefix}install_name_tool -id "$dylib" "$dylib"
--  '' else ''
--    ln -s $out/lib/libquirc.so.* $out/lib/libquirc.so
--  '');
-+  '';
- 
-   meta = {
-     description = "Small QR code decoding library";
+(will see how it does in CI…)
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/328916
+base-commit: 60e3119773cffa37a892f2a7232483bf2e83fb88

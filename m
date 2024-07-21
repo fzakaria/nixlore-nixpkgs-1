@@ -1,15 +1,15 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3*: apply backport fix to ppc64 as well
-Date: Sun, 21 Jul 2024 02:16:54 +0000
-Message-ID: <328091.closed.1721528214@nixpkgs.nixlore.dev>
-In-Reply-To: <328091@nixpkgs.nixlore.dev>
-References: <328091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] musl: refactor
+Date: Sun, 21 Jul 2024 03:50:43 +0000
+Message-ID: <328327.c2241449574@nixpkgs.nixlore.dev>
+In-Reply-To: <328327@nixpkgs.nixlore.dev>
+References: <328327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328091
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328327#issuecomment-2241449574
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I will draft this a little bit because the compat package changed its name in Alpine.

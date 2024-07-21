@@ -1,42 +1,27 @@
-From: "Audrey Dutcher" <audrey@rhelmot.io>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] w3m: update gnu config scripts
-Date: Sat, 20 Jul 2024 23:58:59 +0000
-Message-ID: <328777.patch.488bac5e7666@nixpkgs.nixlore.dev>
-In-Reply-To: <328777@nixpkgs.nixlore.dev>
-References: <328777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] karla: init at 2.004
+Date: Sun, 21 Jul 2024 00:00:16 +0000
+Message-ID: <328766.rc1685554046@nixpkgs.nixlore.dev>
+In-Reply-To: <328766.patch.7c51104112e8@nixpkgs.nixlore.dev>
+References: <328766@nixpkgs.nixlore.dev> <328766.patch.7c51104112e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328777/commits/488bac5e766600c87dca34eeb4c6648a92e4b357
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328766#discussion_r1685554046
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/w3m/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ka/karla/package.nix b/pkgs/by-name/ka/karla/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +    install -Dm444 -t $out/share/fonts/truetype fonts/ttf/*.ttf
+> +    install -Dm444 -t $out/share/fonts/variable fonts/variable/*.ttf
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
 
-diff --git a/pkgs/applications/networking/browsers/w3m/default.nix b/pkgs/applications/networking/browsers/w3m/default.nix
-index acfd83f56086..827202ae3818 100644
---- a/pkgs/applications/networking/browsers/w3m/default.nix
-+++ b/pkgs/applications/networking/browsers/w3m/default.nix
-@@ -5,7 +5,7 @@
- , x11Support ? graphicsSupport, libX11
- , mouseSupport ? !stdenv.isDarwin, gpm-ncurses
- , perl, man, pkg-config, buildPackages, w3m
--, testers
-+, testers, updateAutotoolsGnuConfigScriptsHook
- }:
- 
- let
-@@ -53,7 +53,9 @@ in stdenv.mkDerivation rec {
-     sed -ie 's!mktable.*:.*!mktable:!' Makefile.in
-   '';
- 
--  nativeBuildInputs = [ pkg-config gettext ];
-+  # updateAutotoolsGnuConfigScriptsHook necessary to build on FreeBSD native pending inclusion of
-+  # https://git.savannah.gnu.org/cgit/config.git/commit/?id=e4786449e1c26716e3f9ea182caf472e4dbc96e0
-+  nativeBuildInputs = [ pkg-config gettext updateAutotoolsGnuConfigScriptsHook ];
-   buildInputs = [ ncurses boehmgc zlib ]
-     ++ lib.optional sslSupport openssl
-     ++ lib.optional mouseSupport gpm-ncurses
+- https://github.com/NixOS/nixpkgs/issues/208242

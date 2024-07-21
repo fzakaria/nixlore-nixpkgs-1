@@ -1,30 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] ngrok: 3.10.1 -> 3.13.0
-Date: Sun, 21 Jul 2024 17:59:53 +0000
-Message-ID: <328897.rc1685786839@nixpkgs.nixlore.dev>
-In-Reply-To: <328897.patch.e1215123444a@nixpkgs.nixlore.dev>
-References: <328897@nixpkgs.nixlore.dev> <328897.patch.e1215123444a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtk2, gtk3: add some key reverse-dependencies to `passthru.tests`
+Date: Sun, 21 Jul 2024 18:00:33 +0000
+Message-ID: <328946.rc1685786934@nixpkgs.nixlore.dev>
+In-Reply-To: <328946.patch.ea10988d6658@nixpkgs.nixlore.dev>
+References: <328946@nixpkgs.nixlore.dev> <328946.patch.ea10988d6658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328897#discussion_r1685786839
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328946#discussion_r1685786934
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ng/ngrok/package.nix b/pkgs/by-name/ng/ngrok/package.nix
-> @@ -0,0 +1,77 @@
+> diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
+> @@ -238,7 +244,15 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +
-> +  # Stripping causes SEGFAULT on x86_64-darwin
-> +  dontStrip = true;
-> +
-> +  meta = {
-> +    description = "Allows you to expose a web server running on your local machine to the internet";
-> +    homepage = "https://ngrok.com/";
-> +    dowloadPage = "https://ngrok.com/download";
+>      };
+> -    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+> +    tests = {
+> +      inherit
+> +        clutter
+> +        gtk-sharp-3_0
+> +        gtkmm3
+> +        gtkspell3
 
-```suggestion
-    downloadPage = "https://ngrok.com/download";
-```
-*typo
+All the packages except for `gtkmm3` are dead.

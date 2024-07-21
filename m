@@ -1,17 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lomiri.lomiri-schemas: 0.1.4 -> 0.1.5
-Date: Sun, 21 Jul 2024 10:44:52 +0000
-Message-ID: <328105.r2190298074@nixpkgs.nixlore.dev>
-In-Reply-To: <328105@nixpkgs.nixlore.dev>
-References: <328105@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: diffoscope
+Date: Sun, 21 Jul 2024 10:59:42 +0000
+Message-ID: <328350.c2241566715@nixpkgs.nixlore.dev>
+In-Reply-To: <328350@nixpkgs.nixlore.dev>
+References: <328350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328105#pullrequestreview-2190298074
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328350#issuecomment-2241566715
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wineee <wineee@users.noreply.github.com>
+Ugh, this breakage also hit nixos-24.05 branch (the stable channel).

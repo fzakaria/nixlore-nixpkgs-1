@@ -1,36 +1,61 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.clingo: init
-Date: Sun, 21 Jul 2024 17:53:13 +0000
-Message-ID: <327955.rc1685785793@nixpkgs.nixlore.dev>
-In-Reply-To: <327955.rc1685769937@nixpkgs.nixlore.dev>
-References: <327955@nixpkgs.nixlore.dev> <327955.rc1685769937@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gradle:_8.8_=E2=86=92_8.10?=
+Date: Sun, 21 Jul 2024 18:11:27 +0000
+Message-ID: <327853.c2241731190@nixpkgs.nixlore.dev>
+In-Reply-To: <327853@nixpkgs.nixlore.dev>
+References: <327853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327955#discussion_r1685785793
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327853#issuecomment-2241731190
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/clingo/default.nix b/pkgs/development/python-modules/clingo/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +
-> +  dependencies = [ cffi ];
-> +  nativeBuildInputs = [ python ];
-> +  buildInputs = [ clingo ];
-> +
-> +  postInstall = ''
-> +    mkdir -p "$out/${python.sitePackages}/clingo/lib/"
-> +    cp -Tr "${clingo}/lib" "$out/${python.sitePackages}/clingo/lib/"
+Result of `nixpkgs-review pr 327853` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Except that the wheel metadata now says
+  8 packages failed to build:
 
-```
-lib/python3.12/site-packages/clingo_cffi_system-5.5.0.post6.dist-info/
-lib/python3.12/site-packages/clingo_cffi_system-5.5.0.post6.dist-info/LICENSE.md
-lib/python3.12/site-packages/clingo_cffi_system-5.5.0.post6.dist-info/METADATA
-lib/python3.12/site-packages/clingo_cffi_system-5.5.0.post6.dist-info/RECORD
-lib/python3.12/site-packages/clingo_cffi_system-5.5.0.post6.dist-info/WHEEL
-lib/python3.12/site-packages/clingo_cffi_system-5.5.0.post6.dist-info/top_level.txt
-```
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- ghidra-extensions.gnudisassembler
+- ghidra-extensions.machinelearning
+- ghidra-extensions.sleighdevtools
+- gscan2pdf
+- gscan2pdf.man
+
+  32 packages built:
+
+- apkleaks
+- apkleaks.dist
+- apksigcopier
+- apksigcopier.dist
+- apksigner
+- cie-middleware-linux
+- cryptomator
+- experienced-pixel-dungeon
+- fdroidserver
+- fdroidserver.dist
+- gradle (gradle_8)
+- gradle-unwrapped (gradle_8-unwrapped)
+- jabref
+- jadx
+- openjfx22 (javaPackages.openjfx22)
+- jextract
+- jextract-21
+- kotlin-language-server
+- mindustry
+- mindustry-server
+- mindustry-wayland
+- moneydance
+- pdf-sign
+- pdfchain
+- pdftk
+- pidginPackages.purple-signald
+- rat-king-adventure
+- rkpd2
+- shattered-pixel-dungeon
+- shorter-pixel-dungeon
+- signald
+- signaturepdf

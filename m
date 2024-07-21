@@ -1,19 +1,17 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "dezren39" <dezren39@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rPackages.torch: use binary package for installation
-Date: Sun, 21 Jul 2024 20:12:05 +0000
-Message-ID: <328980.c2241761245@nixpkgs.nixlore.dev>
-In-Reply-To: <328980@nixpkgs.nixlore.dev>
-References: <328980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wrangler: 3.62.0 -> 3.66.0
+Date: Sun, 21 Jul 2024 20:12:11 +0000
+Message-ID: <328855.r2190392552@nixpkgs.nixlore.dev>
+In-Reply-To: <328855@nixpkgs.nixlore.dev>
+References: <328855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328980#issuecomment-2241761245
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328855#pullrequestreview-2190392552
+X-GitHub-Login: dezren39
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also saw this PR: https://github.com/NixOS/nixpkgs/pull/273536
+Approved.
 
-which instead builds the package from source. The advantage of using the official prebuilt binaries though is a faster installation and no issues with cuda mismatch.
-
-@PhDyellow what do you think?
+Reviewed-by: dezren39 <dezren39@users.noreply.github.com>

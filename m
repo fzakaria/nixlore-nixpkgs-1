@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: noto-fonts-color-emoji (python311Packages.brotlipy)
-Date: Sun, 21 Jul 2024 15:57:53 +0000
-Message-ID: <328929.c2241696355@nixpkgs.nixlore.dev>
-In-Reply-To: <328929@nixpkgs.nixlore.dev>
-References: <328929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinymist: 0.11.15 -> 0.11.16
+Date: Sun, 21 Jul 2024 15:59:27 +0000
+Message-ID: <328756.c2241696716@nixpkgs.nixlore.dev>
+In-Reply-To: <328756@nixpkgs.nixlore.dev>
+References: <328756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328929#issuecomment-2241696355
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328756#issuecomment-2241696716
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't repro on 0c53b6b8c2a3e46c68e04417e247bba660689c9d, you sure you don't have some override or overlay in your config?
+yes, let's skip it.

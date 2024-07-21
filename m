@@ -1,49 +1,38 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] hyprlock: 0.4.0 -> 0.4.1
-Date: Sun, 21 Jul 2024 18:51:12 +0000
-Message-ID: <328960.patch.7c7f909ee45f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] hyprwayland-scanner: 0.3.10 -> 0.4.0
+Date: Sun, 21 Jul 2024 18:51:13 +0000
+Message-ID: <328960.patch.0d40d3a1ff08@nixpkgs.nixlore.dev>
 In-Reply-To: <328960@nixpkgs.nixlore.dev>
 References: <328960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328960/commits/7c7f909ee45f4681119b49b503f85b5b02f02f08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328960/commits/0d40d3a1ff082aa0ea314d8170f46d66f0b82c8b
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hy/hyprlock/package.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/by-name/hy/hyprwayland-scanner/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/hy/hyprlock/package.nix b/pkgs/by-name/hy/hyprlock/package.nix
-index 307475ecb535..5aa4cbb7ca9a 100644
---- a/pkgs/by-name/hy/hyprlock/package.nix
-+++ b/pkgs/by-name/hy/hyprlock/package.nix
-@@ -23,13 +23,13 @@
- 
+diff --git a/pkgs/by-name/hy/hyprwayland-scanner/package.nix b/pkgs/by-name/hy/hyprwayland-scanner/package.nix
+index ec295b2d7285..7831921b6555 100644
+--- a/pkgs/by-name/hy/hyprwayland-scanner/package.nix
++++ b/pkgs/by-name/hy/hyprwayland-scanner/package.nix
+@@ -9,13 +9,13 @@
+ }:
  stdenv.mkDerivation (finalAttrs: {
-   pname = "hyprlock";
--  version = "0.4.0";
-+  version = "0.4.1";
+   pname = "hyprwayland-scanner";
+-  version = "0.3.10";
++  version = "0.4.0";
  
    src = fetchFromGitHub {
      owner = "hyprwm";
-     repo = "hyprlock";
+     repo = "hyprwayland-scanner";
      rev = "v${finalAttrs.version}";
--    hash = "sha256-Dd/DK6FKiwVhr6PygCieEjzn7AFf6xijw6mdhquLnkw=";
-+    hash = "sha256-w+AyYuqlZ/uWEimiptlHjtDFECm/JlUOD2ciCw8/+/8=";
+-    hash = "sha256-YxmfxHfWed1fosaa7fC1u7XoKp1anEZU+7Lh/ojRKoM=";
++    hash = "sha256-JPdL+Qul+jEueAn8CARfcWP83eJgwkhMejQYfDvrgvU=";
    };
  
-   strictDeps = true;
-@@ -64,9 +64,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ iynaix ];
-     mainProgram = "hyprlock";
--    platforms = [
--      "aarch64-linux"
--      "x86_64-linux"
--    ];
-+    platforms = lib.platforms.linux;
-   };
- })
+   nativeBuildInputs = [

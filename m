@@ -1,40 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.airgradient: 0.6.1 -> 0.7.0
-Date: Sun, 21 Jul 2024 02:23:21 +0000
-Message-ID: <328808.patch.25867e82280d@nixpkgs.nixlore.dev>
-In-Reply-To: <328808@nixpkgs.nixlore.dev>
-References: <328808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/ollama: replace flawed sandboxing option
+Date: Sun, 21 Jul 2024 02:29:11 +0000
+Message-ID: <328713.rc1685610680@nixpkgs.nixlore.dev>
+In-Reply-To: <328713.rc1685554310@nixpkgs.nixlore.dev>
+References: <328713@nixpkgs.nixlore.dev> <328713.rc1685554310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328808/commits/25867e82280dc332ba22bf72ad3218cbdf0c7522
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328713#discussion_r1685610680
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/airgradient/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
+> @@ -159,12 +165,16 @@ in
+> [...]
+> +        Group = cfg.group;
+> +       }) // {
+>          ExecStart = "${lib.getExe ollamaPackage} serve";
+>          WorkingDirectory = cfg.home;
+>          StateDirectory = [ "ollama" ];
+> -        DynamicUser = cfg.sandbox;
+> -        ReadWritePaths = cfg.writablePaths;
+> +        ReadWritePaths = [ cfg.models ];
 
-diff --git a/pkgs/development/python-modules/airgradient/default.nix b/pkgs/development/python-modules/airgradient/default.nix
-index bfffb0e3e9e0..992b06968b06 100644
---- a/pkgs/development/python-modules/airgradient/default.nix
-+++ b/pkgs/development/python-modules/airgradient/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "airgradient";
--  version = "0.6.1";
-+  version = "0.7.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "airgradienthq";
-     repo = "python-airgradient";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-1f5sFpuQgmmAFKdunpuuDuKm9CK1K8iXBV/q2qJoe/o=";
-+    hash = "sha256-4bHo65ew5UVGUgoM9y6kxo1ocMtrxQ5Bn6Zn77qXJ7M=";
-   };
- 
-   postPatch = ''
+> `OLLAMA_RUNNERS_DIR` not sure what that is
+
+Basically, ollama compiles various runner binaries (cpu, cpu with simd, cuda, rocm) that are what actually run the ai models, then compresses and embeds these binaries into the main ollama binary at compile time. At runtime, they are decompressed and the gpu is tried first (cuda/rocm), falling back to a runner with fewer requirements (simd/cpu) upon failure.
+
+I'm not sure what exactly `OLLAMA_RUNNERS_DIR` does, but one possibility is that this directory is where ollama extracts these runner binaries before executing them.
+
+See [this comment](https://github.com/NixOS/nixpkgs/pull/323249#discussion_r1660362899) for a more detailed explanation.

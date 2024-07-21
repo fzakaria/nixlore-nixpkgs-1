@@ -1,15 +1,17 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.gambatte: unstable-2024-06-29 -> unstable-2024-07-19
-Date: Sun, 21 Jul 2024 11:55:14 +0000
-Message-ID: <328774.merged.1721562914@nixpkgs.nixlore.dev>
-In-Reply-To: <328774@nixpkgs.nixlore.dev>
-References: <328774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.play: unstable-2024-06-10 -> unstable-2024-07-19
+Date: Sun, 21 Jul 2024 11:55:21 +0000
+Message-ID: <328714.r2190311256@nixpkgs.nixlore.dev>
+In-Reply-To: <328714@nixpkgs.nixlore.dev>
+References: <328714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328714#pullrequestreview-2190311256
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6b00db480e7891fc66df3876a91b0a47f1a247f.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

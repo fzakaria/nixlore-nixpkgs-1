@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/proxmox-lxc: fix console access
-Date: Sun, 21 Jul 2024 06:24:27 +0000
-Message-ID: <307163.c2241494526@nixpkgs.nixlore.dev>
-In-Reply-To: <307163@nixpkgs.nixlore.dev>
-References: <307163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] systemd: 255.9 -> 256.2
+Date: Sun, 21 Jul 2024 10:33:00 +0000
+Message-ID: <307068.merged.1721557980@nixpkgs.nixlore.dev>
+In-Reply-To: <307068@nixpkgs.nixlore.dev>
+References: <307068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307163#issuecomment-2241494526
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307068
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #328836
+Merged into staging-next as 91c8eb897535fdc017bd35a453e29abcab39040e.

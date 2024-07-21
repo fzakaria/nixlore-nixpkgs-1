@@ -1,93 +1,51 @@
-From: "Niklas Halonen" <niklas.halonen@protonmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python312Packages.leanblueprint: init at 0.0.10
-Date: Sun, 21 Jul 2024 13:58:32 +0000
-Message-ID: <328918.patch.bdb7b33b731d@nixpkgs.nixlore.dev>
-In-Reply-To: <328918@nixpkgs.nixlore.dev>
-References: <328918@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_texinfo:_set_texinfo=5Fcv=5Fsys=5Ficonv=5Fconverts?= =?utf-8?q?=5Feuc=5Fcn=3Dyes_when_cross_comp=E2=80=A6?=
+Date: Sun, 21 Jul 2024 13:58:43 +0000
+Message-ID: <328919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328918/commits/bdb7b33b731d87e2bb904aa09797a50bc139ea5b
-X-GitHub-Login: xhalo32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328919
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/leanblueprint/default.nix  | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/leanblueprint/default.nix
+…iling version >= 7.1
 
-diff --git a/pkgs/development/python-modules/leanblueprint/default.nix b/pkgs/development/python-modules/leanblueprint/default.nix
-new file mode 100644
-index 000000000000..20a8a51b0a7d
---- /dev/null
-+++ b/pkgs/development/python-modules/leanblueprint/default.nix
-@@ -0,0 +1,54 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  plasTeX,
-+  plastexshowmore,
-+  plastexdepgraph,
-+  click,
-+  rich,
-+  rich-click,
-+  tomlkit,
-+  jinja2,
-+  gitpython,
-+}:
-+buildPythonPackage {
-+  pname = "leanblueprint";
-+  version = "0.0.10";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    repo = "leanblueprint";
-+    owner = "PatrickMassot";
-+    rev = "v0.0.10";
-+    hash = "sha256-CUYdxEXgTf2vKDiOoeW4RV6tQ6prFhA4qMc0olZtZBM=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    plasTeX
-+    plastexshowmore
-+    plastexdepgraph
-+    click
-+    rich
-+    rich-click
-+    tomlkit
-+    jinja2
-+    gitpython
-+  ];
-+
-+  pythonImportsCheck = [ "leanblueprint" ];
-+
-+  meta = {
-+    description = "This plasTeX plugin allowing to write blueprints for Lean 4 projects";
-+    homepage = "https://github.com/PatrickMassot/leanblueprint";
-+    maintainers = with lib.maintainers; [ niklashh ];
-+    license = lib.licenses.asl20;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e96de88c8ea5..fda13de5e5cd 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6711,6 +6711,8 @@ self: super: with self; {
- 
-   leather = callPackage ../development/python-modules/leather { };
- 
-+  leanblueprint = callPackage ../development/python-modules/leanblueprint { };
-+
-   leb128 = callPackage ../development/python-modules/leb128 { };
- 
-   led-ble = callPackage ../development/python-modules/led-ble { };
+Reference: https://lists.openembedded.org/g/openembedded-core/message/197071
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/328919
+base-commit: 3c247e4d29902229477fe9aaa7393f98ad25b6ab

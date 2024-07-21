@@ -1,28 +1,28 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] libzeep: init at 6.0.13
-Date: Sun, 21 Jul 2024 07:31:42 +0000
-Message-ID: <328849.patch.243856465c71@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] alphafill: init at 2.1.0
+Date: Sun, 21 Jul 2024 07:31:43 +0000
+Message-ID: <328849.patch.5a930f96869a@nixpkgs.nixlore.dev>
 In-Reply-To: <328849@nixpkgs.nixlore.dev>
 References: <328849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328849/commits/243856465c71d8d6dff212818de4edd37f925654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328849/commits/5a930f96869a9d473beeb65938e021b85588e1d6
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libzeep/package.nix | 39 +++++++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/li/libzeep/package.nix
+ pkgs/by-name/al/alphafill/package.nix | 47 +++++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/al/alphafill/package.nix
 
-diff --git a/pkgs/by-name/li/libzeep/package.nix b/pkgs/by-name/li/libzeep/package.nix
+diff --git a/pkgs/by-name/al/alphafill/package.nix b/pkgs/by-name/al/alphafill/package.nix
 new file mode 100644
-index 000000000000..263645a37fb6
+index 000000000000..3bbccb56a4d1
 --- /dev/null
-+++ b/pkgs/by-name/li/libzeep/package.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/by-name/al/alphafill/package.nix
+@@ -0,0 +1,47 @@
 +{
 +  lib,
 +  stdenv,
@@ -30,17 +30,21 @@ index 000000000000..263645a37fb6
 +  cmake,
 +  boost,
 +  date,
++  libmcfp,
++  libcifpp,
++  libzeep,
 +  mrc,
++  zlib,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "libzeep";
-+  version = "6.0.13";
++  pname = "alphafill";
++  version = "2.1.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "mhekkel";
-+    repo = "libzeep";
++    owner = "PDB-REDO";
++    repo = "alphafill";
 +    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-74mYjz/jXzEU3j1kHSvTvZcIfX9csVJKTKONAZXUMvs=";
++    hash = "sha256-vXzylvecsYDxmQ2r9W8aQsMYZqzY1mIIQLJHUCDWi9k=";
 +  };
 +
 +  postPatch = ''
@@ -51,14 +55,18 @@ index 000000000000..263645a37fb6
 +  buildInputs = [
 +    boost
 +    date
++    libcifpp
++    libmcfp
++    libzeep
 +    mrc
++    zlib
 +  ];
 +
 +  meta = {
-+    homepage = "https://mhekkel.github.io/libzeep";
-+    description = "C++ library for reading and writing XML and creating web, REST and SOAP servers";
++    homepage = "https://alphafill.eu";
++    description = "Algorithm based on sequence and structure similarity that transplants missing compounds to the AlphaFold models";
 +    platforms = lib.platforms.unix;
 +    maintainers = with lib.maintainers; [ sigmanificient ];
-+    license = lib.licenses.boost;
++    license = lib.licenses.bsd2;
 +  };
 +})

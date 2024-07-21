@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.pdfreader: 2.0.2 -> 2.0.3
-Date: Sun, 21 Jul 2024 16:40:44 +0000
-Message-ID: <328910.merged.1721580044@nixpkgs.nixlore.dev>
-In-Reply-To: <328910@nixpkgs.nixlore.dev>
-References: <328910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.05] chicken: 5.3.0 -> 5.4.0
+Date: Sun, 21 Jul 2024 16:45:12 +0000
+Message-ID: <328869.c2241709019@nixpkgs.nixlore.dev>
+In-Reply-To: <328869@nixpkgs.nixlore.dev>
+References: <328869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328910
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328869#issuecomment-2241709019
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8bc24b3735cb7b342d2fb3e9031cd989bebfb5cf.
+Fair enough :cry:

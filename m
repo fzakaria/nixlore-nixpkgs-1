@@ -1,36 +1,51 @@
-From: "abysssol" <abysssol@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/ollama: replace flawed sandboxing option
-Date: Sun, 21 Jul 2024 22:12:39 +0000
-Message-ID: <328713.rc1685821553@nixpkgs.nixlore.dev>
-In-Reply-To: <328713.rc1685813015@nixpkgs.nixlore.dev>
-References: <328713@nixpkgs.nixlore.dev> <328713.rc1685813015@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_junction:_1.7_=E2=86=92_1.8?=
+Date: Sun, 21 Jul 2024 22:12:44 +0000
+Message-ID: <329004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328713#discussion_r1685821553
-X-GitHub-Login: abysssol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329004
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
-> @@ -1,71 +1,72 @@
-> [...]
-> +          The group will automatically be created, if this option is set to a non-null value.
-> +        '';
-> +      };
-> +
->        home = lib.mkOption {
->          type = types.str;
-> -        default = "%S/ollama";
-> +        default = "/var/lib//ollama";
+## Description of changes
 
-Then shouldn't `models` be changed to be based on `home` too?
+Update Junction 1.7 to 1.8. [Diff](https://github.com/sonnyp/Junction/compare/refs/tags/v1.7...v1.8), [changelog](https://github.com/sonnyp/Junction/commit/ff603d64620fb48ff6f0424ff9d5d1b184b881dc): contains some minor improvements, update of dependencies, and update of used GNOME version to 46.
 
-``` diff
- models = lib.mkOption {
-   type = types.str;
--  default = "%S/ollama/models";
--  defaultText = "/var/lib/ollama/models";
-+  default = "${cfg.home}/models";
-+  defaultText = "\${services.ollama.home}/models";
-```
+Also updated the link to the application homepage, as the previous link is deprecated and only redirects to the new one.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/329004
+base-commit: c43296903e6f95a520fa1aa5d0aeacfed4883f84

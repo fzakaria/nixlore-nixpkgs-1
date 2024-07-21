@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprutils: 0.1.5 -> 0.2.0
-Date: Sun, 21 Jul 2024 00:46:22 +0000
-Message-ID: <328788.patch.032b5491f3f3@nixpkgs.nixlore.dev>
-In-Reply-To: <328788@nixpkgs.nixlore.dev>
-References: <328788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/ollama: replace flawed sandboxing option
+Date: Sun, 21 Jul 2024 00:49:22 +0000
+Message-ID: <328713.rc1685559907@nixpkgs.nixlore.dev>
+In-Reply-To: <328713.rc1685527504@nixpkgs.nixlore.dev>
+References: <328713@nixpkgs.nixlore.dev> <328713.rc1685527504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328788/commits/032b5491f3f3d1e9748c3327f43686da4aa7025a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328713#discussion_r1685559907
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hyprutils/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
+> @@ -11,22 +11,47 @@ in
+> [...]
+> +        type = with types; nullOr str;
+> +        default = cfg.user;
+> +        defaultText = literalExpression "services.ollama.user";
+> +        example = "ollama";
+> +        description = ''
+> +          Group under which to run ollama. Only used when `services.ollama.user` is set.
+> +        '';
+> +      };
 
-diff --git a/pkgs/by-name/hy/hyprutils/package.nix b/pkgs/by-name/hy/hyprutils/package.nix
-index cc3123cb94de..b34d4439826a 100644
---- a/pkgs/by-name/hy/hyprutils/package.nix
-+++ b/pkgs/by-name/hy/hyprutils/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hyprutils";
--  version = "0.1.5";
-+  version = "0.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "hyprutils";
-     rev = "refs/tags/v${finalAttrs.version}";
--    hash = "sha256-dmRz128j/lJmMuTYeCYPfSBRHHQO3VeH4PbmoyAhHzw=";
-+    hash = "sha256-qmC9jGfbE4+EIBbbSAkrfR/p49wShjpv4/KztgE/P54=";
-   };
- 
-   nativeBuildInputs = [
+The user/group options are just very common. I would like to stick with the expectations people have picked up from other modules.

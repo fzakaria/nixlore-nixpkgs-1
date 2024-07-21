@@ -1,64 +1,84 @@
-From: "Jayman2000" <Jayman2000@users.noreply.github.com>
+From: "Jason Yundt" <jason@jasonyundt.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vcpkg: make builtin-baseline work
-Date: Sun, 21 Jul 2024 15:45:45 +0000
-Message-ID: <328937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vcpkg: make builtin-baseline work
+Date: Sun, 21 Jul 2024 15:45:46 +0000
+Message-ID: <328937.patch.79e11b3ca110@nixpkgs.nixlore.dev>
+In-Reply-To: <328937@nixpkgs.nixlore.dev>
+References: <328937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328937/commits/79e11b3ca110576d55fbdc043e69f225d194c92f
 X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
 Consider this vcpkg.json file:
-```json
-{
-  "dependencies": [ "fmt", "zlib" ],
-  "builtin-baseline": "101ae1f63a22d262f80a68034a1550da5dfdd05f"
-}
-```
-At the moment, if you try to run “vcpkg install” with that vcpkg.json file, then vcpkg will fail with this error:
-```
-error: while checking out baseline from commit '101ae1f63a22d262f80a68034a1550da5dfdd05f', failed to `git show` versions/baseline.json. This may be fixed by fetching commits with `git fetch`.
-error: git failed with exit code: (128).
-fatal: not a git repository: '.git'
-while checking out baseline 101ae1f63a22d262f80a68034a1550da5dfdd05f
-```
-This PR fixes that problem.
 
-## Things done
+  {
+    "dependencies": [ "fmt", "zlib" ],
+    "builtin-baseline": "101ae1f63a22d262f80a68034a1550da5dfdd05f"
+  }
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Before this change, if you tried to run “vcpkg install” with that
+vcpkg.json file, then vcpkg would fail with this error:
 
+  error: while checking out baseline from commit '101ae1f63a22d262f80a68034a1550da5dfdd05f', failed to `git show` versions/baseline.json. This may be fixed by fetching commits with `git fetch`.
+  error: git failed with exit code: (128).
+  fatal: not a git repository: '.git'
+  while checking out baseline 101ae1f63a22d262f80a68034a1550da5dfdd05f
+
+This commit fixes that problem.
 ---
+ pkgs/by-name/vc/vcpkg/package.nix | 22 ++++++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328937
-base-commit: c11439943db2e1be0ef80647d571b7a7582ca3ae
+diff --git a/pkgs/by-name/vc/vcpkg/package.nix b/pkgs/by-name/vc/vcpkg/package.nix
+index 74e16ebf8465..f5d827b1018c 100644
+--- a/pkgs/by-name/vc/vcpkg/package.nix
++++ b/pkgs/by-name/vc/vcpkg/package.nix
+@@ -1,6 +1,7 @@
+ { fetchFromGitHub
+ , stdenvNoCC
+ , lib
++, git
+ , vcpkg-tool
+ , makeWrapper
+ , doWrap ? true
+@@ -14,7 +15,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     owner = "microsoft";
+     repo = "vcpkg";
+     rev = finalAttrs.version;
+-    hash = "sha256-eDpMGDtC44eh0elLWV0r1H/WbpVdZ5qMedKh7Ct50Cs=";
++    hash = "sha256-omHlViym0hs02cn/25nUVtNVa38yowByttZ2vjqpWhs=";
++    # If you use a builtin-baseline in a vcpkg.json file, then vcpkg will try
++    # to run “git show <baseline-commit>”. We need a deep clone in order to
++    # ensure that that works.
++    deepClone = true;
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -32,12 +37,21 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   installPhase = ''
+       runHook preInstall
+ 
+-      mkdir -p "$out/bin" "$out/share/vcpkg/scripts/buildsystems"
+-      cp --preserve=mode -r ./{docs,ports,triplets,scripts,.vcpkg-root,versions,LICENSE.txt} "$out/share/vcpkg/"
++      mkdir -p "$out/bin" "$out/libexec/vcpkg" "$out/share/vcpkg/scripts/buildsystems"
++      cp --preserve=mode -r ./{.git,docs,ports,triplets,scripts,.vcpkg-root,versions,LICENSE.txt} "$out/share/vcpkg/"
+ 
+       ${lib.optionalString doWrap ''
++        # If you use a builtin-baseline in a vcpkg.json file, then vcpkg will
++        # try to run “git show” on $out/share/vcpkg. By default, Git will fail
++        # if a Git repo isn’t owned by the current user. We create a wrapper
++        # for git here to make sure that the “git show” command succeeds, even
++        # if the user running vcpkg doesn’t own $out/share/vcpkg.
++        makeWrapper "${git}/bin/git" "$out/libexec/vcpkg/git" \
++          --add-flags -c --add-flags safe.directory="$out/share/vcpkg"
++
+         makeWrapper "${vcpkg-tool}/bin/vcpkg" "$out/bin/vcpkg" \
+-          --set-default VCPKG_ROOT "$out/share/vcpkg"
++          --set-default VCPKG_ROOT "$out/share/vcpkg" \
++          --prefix PATH : "$out/libexec/git"
+       ''}
+ 
+       ln -s "$out/bin/vcpkg" "$out/share/vcpkg/vcpkg"

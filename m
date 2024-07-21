@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] affine: 0.15.2 -> 0.15.6
-Date: Sat, 20 Jul 2024 23:33:46 +0000
-Message-ID: <327672.merged.1721518426@nixpkgs.nixlore.dev>
-In-Reply-To: <327672@nixpkgs.nixlore.dev>
-References: <327672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages: fix `regenerate-hackage-packages.sh`, and `Cabal_3_12_1_0`
+Date: Sun, 21 Jul 2024 05:55:00 +0000
+Message-ID: <327556.c2241488009@nixpkgs.nixlore.dev>
+In-Reply-To: <327556@nixpkgs.nixlore.dev>
+References: <327556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327672
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327556#issuecomment-2241488009
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03d4c49c897568cdd1432c574273b0c25e70b788.
+> Well the message says "The branch this PR will merge in to does not cleanly evaluate"
+
+This just means that the base branch is broken and you need to rebase your branch.

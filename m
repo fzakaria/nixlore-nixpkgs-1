@@ -1,27 +1,29 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/ollama: replace flawed sandboxing option
-Date: Sun, 21 Jul 2024 21:29:00 +0000
-Message-ID: <328713.rc1685815150@nixpkgs.nixlore.dev>
-In-Reply-To: <328713.rc1685813015@nixpkgs.nixlore.dev>
-References: <328713@nixpkgs.nixlore.dev> <328713.rc1685813015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcc: fix bashreadline
+Date: Sun, 21 Jul 2024 21:29:21 +0000
+Message-ID: <328899.rc1685815175@nixpkgs.nixlore.dev>
+In-Reply-To: <328899.rc1685802190@nixpkgs.nixlore.dev>
+References: <328899@nixpkgs.nixlore.dev> <328899.rc1685802190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328713#discussion_r1685815150
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328899#discussion_r1685815175
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
-> @@ -1,71 +1,72 @@
+> diff --git a/pkgs/by-name/bc/bcc/package.nix b/pkgs/by-name/bc/bcc/package.nix
+> @@ -33,15 +35,25 @@ python3.pkgs.buildPythonApplication rec {
 > [...]
-> +          The group will automatically be created, if this option is set to a non-null value.
-> +        '';
-> +      };
-> +
->        home = lib.mkOption {
->          type = types.str;
-> -        default = "%S/ollama";
-> +        default = "/var/lib//ollama";
+>  
+>    patches = [
+>      # This is needed until we fix
+>      # https://github.com/NixOS/nixpkgs/issues/40427
+>      ./fix-deadlock-detector-import.patch
+> +    # Quick & dirty fix for bashreadline
+> +    # https://github.com/NixOS/nixpkgs/issues/328743
+> +    ./bashreadline.py-remove-dependency-on-elftools.patch
 
-Your explanation on this.
+Thanks, I couldn't understand the pkgs/by-name check failure without any message attached to it as I was sure I had added the file... (the git add is right here in my shell history, now curious how that went wrong...)
+
+Anyway, fixed. Thanks!

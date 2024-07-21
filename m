@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "yael333" <yael333@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hishtory: 0.298 -> 0.302
-Date: Sun, 21 Jul 2024 18:06:25 +0000
-Message-ID: <328945.merged.1721585185@nixpkgs.nixlore.dev>
-In-Reply-To: <328945@nixpkgs.nixlore.dev>
-References: <328945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ppfetch: init at 0.6.0
+Date: Sun, 21 Jul 2024 18:07:16 +0000
+Message-ID: <328764.c2241729918@nixpkgs.nixlore.dev>
+In-Reply-To: <328764@nixpkgs.nixlore.dev>
+References: <328764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328945
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328764#issuecomment-2241729918
+X-GitHub-Login: yael333
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7611ca53de91bf4027a5d588656c647910d88e82.
+Thank you, believe it should be fixed now

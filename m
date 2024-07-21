@@ -1,15 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opendht: 3.1.4 -> 3.1.11
-Date: Sat, 15 Jun 2024 18:46:27 +0000
-Message-ID: <277071.closed.1718477187@nixpkgs.nixlore.dev>
-In-Reply-To: <277071@nixpkgs.nixlore.dev>
-References: <277071@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pipewire with bluezSupport=false
+Date: Sun, 21 Jul 2024 13:02:46 +0000
+Message-ID: <277076.c2241603700@nixpkgs.nixlore.dev>
+In-Reply-To: <277076@nixpkgs.nixlore.dev>
+References: <277076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277071
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277076#issuecomment-2241603700
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/a-sad-state-of-nixpkgs/49397/1

@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hishtory: 0.298 -> 0.302
-Date: Sun, 21 Jul 2024 16:24:42 +0000
-Message-ID: <328945.patch.6bc2df8a130e@nixpkgs.nixlore.dev>
-In-Reply-To: <328945@nixpkgs.nixlore.dev>
-References: <328945@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_markdown-oxide_0.0.21_=E2=86=92_0.23.1?=
+Date: Sun, 21 Jul 2024 16:32:27 +0000
+Message-ID: <328893.c2241705961@nixpkgs.nixlore.dev>
+In-Reply-To: <328893@nixpkgs.nixlore.dev>
+References: <328893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328945/commits/6bc2df8a130e9274b9375bc7380e67f28766c3c0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328893#issuecomment-2241705961
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/hishtory/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/shells/hishtory/default.nix b/pkgs/shells/hishtory/default.nix
-index 4afb7400a480..b3d4942620b7 100644
---- a/pkgs/shells/hishtory/default.nix
-+++ b/pkgs/shells/hishtory/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "hishtory";
--  version = "0.298";
-+  version = "0.302";
- 
-   src = fetchFromGitHub {
-     owner = "ddworken";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-9hs9XLDq1B3a9t+ohDBOj3fm25hMk0jXQI0SnyMAczM=";
-+    hash = "sha256-hqOAHjYYfK74Zvlgyo3i6ljIsvE75+oJccSfCfkS8K4=";
-   };
- 
--  vendorHash = "sha256-zTwZ/sMhQdlf7RYfR2/K/m08U1Il0VQmYFyNNiYsWhc=";
-+  vendorHash = "sha256-5O2UXpQEs/LCnFnP7g+JYifbSeHjzbnoX9KuIKbqVdE=";
- 
-   ldflags = [ "-X github.com/ddworken/hishtory/client/lib.Version=${version}" ];
- 
+There is no cargoHash/cargoSha256. You need to update the Cargo.lock file.

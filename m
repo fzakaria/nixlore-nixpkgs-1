@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.param: 2.1.0 -> 2.1.1
-Date: Sun, 21 Jul 2024 00:04:52 +0000
-Message-ID: <328780.patch.906ddf2c29f1@nixpkgs.nixlore.dev>
-In-Reply-To: <328780@nixpkgs.nixlore.dev>
-References: <328780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/ollama: replace flawed sandboxing option
+Date: Sun, 21 Jul 2024 00:05:34 +0000
+Message-ID: <328713.rc1685554535@nixpkgs.nixlore.dev>
+In-Reply-To: <328713.rc1685527504@nixpkgs.nixlore.dev>
+References: <328713@nixpkgs.nixlore.dev> <328713.rc1685527504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328780/commits/906ddf2c29f15915efd9a025662ca45bf9cdc8c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328713#discussion_r1685554535
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/param/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
+> @@ -11,22 +11,47 @@ in
+> [...]
+> +        type = with types; nullOr str;
+> +        default = cfg.user;
+> +        defaultText = literalExpression "services.ollama.user";
+> +        example = "ollama";
+> +        description = ''
+> +          Group under which to run ollama. Only used when `services.ollama.user` is set.
+> +        '';
+> +      };
 
-diff --git a/pkgs/development/python-modules/param/default.nix b/pkgs/development/python-modules/param/default.nix
-index 40d813731278..7d6baeeee5d6 100644
---- a/pkgs/development/python-modules/param/default.nix
-+++ b/pkgs/development/python-modules/param/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "param";
--  version = "2.1.0";
-+  version = "2.1.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "holoviz";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-9264KfRDuHsvDyIpGKs2VTPcTZOZIFLKe7xuplkfzf4=";
-+    hash = "sha256-rGfFLDl5Y8D0OiO/1G05w2l3hAHZC368LuNADDzfBFs=";
-   };
- 
-   nativeBuildInputs = [
+The name can be changed (maybe just to `dynamicUser`), but I feel like having to manually set a name for the service's user is a worse user experience than just setting a boolean option, and unnecessarily complex for the end goal (enabling/disabling dynamic user and filesystem sandboxing).
+
+Maybe I'm just missing something though; if you can, please explain the benefits of manually setting the user and group names.

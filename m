@@ -1,50 +1,80 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] androidndkPkgs: Fix unsupported hardening flags & rename `androidndkPkgs_23b`
-Date: Sun, 21 Jul 2024 01:00:02 +0000
-Message-ID: <328791@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] androidndkPkgs: Fix unsupported hardening flags
+Date: Sun, 21 Jul 2024 01:00:03 +0000
+Message-ID: <328791.patch.8d709fa3c65e@nixpkgs.nixlore.dev>
+In-Reply-To: <328791@nixpkgs.nixlore.dev>
+References: <328791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328791/commits/8d709fa3c65eb210b5e48c42edc13444eacf86ee
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got this error
-`clang-17: error: unsupported option '-fzero-call-used-regs=used-gpr' for target 'armv7-unknown-linux-android'`
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Got this error `clang-17: error: unsupported option '-fzero-call-used-regs=used-gpr' for target 'armv7-unknown-linux-android'`
 ---
+ .../androidndk-pkgs/androidndk-pkgs.nix         |  3 ++-
+ pkgs/development/androidndk-pkgs/default.nix    | 17 +++++++++++------
+ 2 files changed, 13 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328791
-base-commit: 9e0c5d3f99c8a5c17c66012c6322418730cb0876
+diff --git a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
+index a8b172f4eb5d..ccf8b4591d38 100644
+--- a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
++++ b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, makeWrapper
+ , runCommand, wrapBintoolsWith, wrapCCWith, autoPatchelfHook
+-, buildAndroidndk, androidndk, targetAndroidndkPkgs
++, llvmPackages, buildAndroidndk, androidndk, targetAndroidndkPkgs
+ }:
+ 
+ let
+@@ -63,6 +63,7 @@ rec {
+     passthru = {
+       inherit targetPrefix;
+       isClang = true; # clang based cc, but bintools ld
++      inherit (llvmPackages.clang.cc) hardeningUnsupportedFlagsByTargetPlatform;
+     };
+     dontUnpack = true;
+     dontBuild = true;
+diff --git a/pkgs/development/androidndk-pkgs/default.nix b/pkgs/development/androidndk-pkgs/default.nix
+index b11776acebf5..19ff487caac4 100644
+--- a/pkgs/development/androidndk-pkgs/default.nix
++++ b/pkgs/development/androidndk-pkgs/default.nix
+@@ -2,7 +2,7 @@
+ }:
+ 
+ let
+-  makeNdkPkgs = ndkVersion:
++  makeNdkPkgs = ndkVersion: llvmPackages:
+     let
+       buildAndroidComposition = buildPackages.buildPackages.androidenv.composeAndroidPackages {
+         includeNDK = true;
+@@ -22,6 +22,10 @@ let
+       inherit (pkgs)
+         stdenv
+         runCommand wrapBintoolsWith wrapCCWith;
++
++      # For hardeningUnsupportedFlagsByTargetPlatform
++      inherit llvmPackages;
++
+       # buildPackages.foo rather than buildPackages.buildPackages.foo would work,
+       # but for splicing messing up on infinite recursion for the variants we
+       # *dont't* use. Using this workaround, but also making a test to ensure
+@@ -33,9 +37,10 @@ let
+ in
+ 
+ {
+-  "21" = makeNdkPkgs "21.0.6113669";
+-  "23b" = makeNdkPkgs "23.1.7779620";
+-  "24" = makeNdkPkgs "24.0.8215888";
+-  "25" = makeNdkPkgs "25.2.9519653";
+-  "26" = makeNdkPkgs "26.3.11579264";
++  "21" = makeNdkPkgs "21.0.6113669" pkgs.llvmPackages_14; # "9"
++  "23b" = makeNdkPkgs "23.1.7779620" pkgs.llvmPackages_14; # "12"
++  # Versions below 24 use a version not available in nixpkgs/old version which could be removed in the near future so use 14 for them as this is only used to get the hardening flags.
++  "24" = makeNdkPkgs "24.0.8215888" pkgs.llvmPackages_14;
++  "25" = makeNdkPkgs "25.2.9519653" pkgs.llvmPackages_14;
++  "26" = makeNdkPkgs "26.3.11579264" pkgs.llvmPackages_17;
+ }

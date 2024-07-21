@@ -1,68 +1,21 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] iperf3: reformat
-Date: Sun, 21 Jul 2024 18:55:41 +0000
-Message-ID: <328962.patch.f2a93325465c@nixpkgs.nixlore.dev>
-In-Reply-To: <328962@nixpkgs.nixlore.dev>
-References: <328962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.leanblueprint: init at 0.0.10
+Date: Sun, 21 Jul 2024 18:56:57 +0000
+Message-ID: <328918.rc1685794921@nixpkgs.nixlore.dev>
+In-Reply-To: <328918.patch.bdb7b33b731d@nixpkgs.nixlore.dev>
+References: <328918@nixpkgs.nixlore.dev> <328918.patch.bdb7b33b731d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328962/commits/f2a93325465c5ad1f600642019c48a6c88a02a41
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328918#discussion_r1685794921
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/iperf/3.nix | 26 +++++++++++++++++---------
- 1 file changed, 17 insertions(+), 9 deletions(-)
+> diff --git a/pkgs/development/python-modules/leanblueprint/default.nix b/pkgs/development/python-modules/leanblueprint/default.nix
 
-diff --git a/pkgs/tools/networking/iperf/3.nix b/pkgs/tools/networking/iperf/3.nix
-index 69f8e4249339..27b4e6ca37b4 100644
---- a/pkgs/tools/networking/iperf/3.nix
-+++ b/pkgs/tools/networking/iperf/3.nix
-@@ -1,4 +1,11 @@
--{ lib, stdenv, fetchurl, openssl, fetchpatch, lksctp-tools }:
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  openssl,
-+  fetchpatch,
-+  lksctp-tools,
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "iperf";
-@@ -10,11 +17,12 @@ stdenv.mkDerivation rec {
-   };
- 
-   buildInputs = [ openssl ] ++ lib.optionals stdenv.isLinux [ lksctp-tools ];
--  configureFlags = [
--    "--with-openssl=${openssl.dev}"
--  ];
-+  configureFlags = [ "--with-openssl=${openssl.dev}" ];
- 
--  outputs = [ "out" "man" ];
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
- 
-   patches = lib.optionals stdenv.hostPlatform.isMusl [
-     (fetchpatch {
-@@ -29,11 +37,11 @@ stdenv.mkDerivation rec {
-     ln -s $man/share/man/man1/iperf3.1 $man/share/man/man1/iperf.1
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://software.es.net/iperf/";
-     description = "Tool to measure IP bandwidth using UDP or TCP";
--    platforms = platforms.unix;
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ fpletz ];
-+    platforms = lib.platforms.unix;
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ fpletz ];
-   };
- }
+```
+
+
+       error: evaluation aborted with the following error message: 'lib.customisation.callPackageWith: Function called without required argument "GitPython" at /ofborg/checkout/3/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-0/pkgs/development/python-modules/leanblueprint/default.nix:18, did you mean "gitpython"?'
+````

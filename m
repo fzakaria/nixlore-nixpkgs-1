@@ -1,36 +1,22 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "CobaltCause" <CobaltCause@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.jschon: disable flaky tests
-Date: Sun, 21 Jul 2024 20:17:21 +0000
-Message-ID: <328971.c2241762454@nixpkgs.nixlore.dev>
-In-Reply-To: <328971@nixpkgs.nixlore.dev>
-References: <328971@nixpkgs.nixlore.dev>
+Subject: Re: Graphical freeze on boot
+Date: Sun, 21 Jul 2024 20:21:11 +0000
+Message-ID: <328972.c2241763284@nixpkgs.nixlore.dev>
+In-Reply-To: <328972@nixpkgs.nixlore.dev>
+References: <328972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328971#issuecomment-2241762454
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328972#issuecomment-2241763284
+X-GitHub-Login: CobaltCause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 328971` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Oof. Out of curiosity, what happens if you:
 
-  18 packages built:
+1. boot a system with the new kernel parameter
+2. wait till you reach the graphical freeze
+3. press ctrl and a function key to switch to a different TTY from the graphical one
+4. press ctrl and the function key to switch back to the TTY that's doing the graphical stuff
 
-- glasgow
-- glasgow.dist
-- python311Packages.amaranth
-- python311Packages.amaranth-boards
-- python311Packages.amaranth-boards.dist
-- python311Packages.amaranth-soc
-- python311Packages.amaranth-soc.dist
-- python311Packages.amaranth.dist
-- python311Packages.jschon
-- python311Packages.jschon.dist
-- python312Packages.amaranth
-- python312Packages.amaranth-boards
-- python312Packages.amaranth-boards.dist
-- python312Packages.amaranth-soc
-- python312Packages.amaranth-soc.dist
-- python312Packages.amaranth.dist
-- python312Packages.jschon
-- python312Packages.jschon.dist
+Does that unfreeze it?

@@ -1,78 +1,194 @@
-From: "pitkling" <pitkling@users.noreply.github.com>
+From: "Peter Kling" <peter.kling@uni-hamburg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] nixos/espanso: fix wayland problems due to missing capabilities
-Date: Sun, 21 Jul 2024 11:48:34 +0000
-Message-ID: <328890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nixos/espanso-capdacoverride: init module
+Date: Sun, 21 Jul 2024 11:48:35 +0000
+Message-ID: <328890.patch.16ad84c840a7@nixpkgs.nixlore.dev>
+In-Reply-To: <328890@nixpkgs.nixlore.dev>
+References: <328890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328890/commits/16ad84c840a7eb02b4c2237f473b9f4280ad56e1
 X-GitHub-Login: pitkling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR fixes #249364 ~(which I assume is actually not only Wayland-specific)~. When enabled via `programs.espanso.capdacoverride.enable = true`, it injects an overlay that overrides `pkgs.espanso-wayland` with a package that has the DAC_OVERRIDE capability.
-
-With this in place, espanso can be used under Wayland (both in NixOS and Home Manager) via the standard way:
-
-```nix
-services.espanso = {
-  enable = true;
-  package = pkgs.espanso-wayland;
-};
-```
-
-There is also a `programs.espanso.capdacoverride.package` option that allows to set which espanso-wayland is used as a base for the DAC-OVERRIDE-enabled package version. For example, if you pulled in espanso-wayland from nixpkgs-unstable under pkgs.unstable.espanso-wayland), you can set:
-
-```nix
-programs.espanso.capdacoverride.package = pkgs.unstable.espanso-wayland
-```
-
-If this module is added, one should probably add a note to the `services.espanso` module mentioning that this must be enabled for Wayland (or it won't work). Alternatively, one could detect automatically whether the user wants to use an espanso-wayland package and activate this module automatically.
-
-
-## Detailed Description
-
-Under Wayland, Espanso requires the DAC_OVERRIDE capability (see the [documentation](https://espanso.org/docs/install/linux/#wayland-compile)). NixOS does not support capabilities in the Nix store but instead provides a framework to create wrapper binaries with suitable capabilities. While the wrapper does some work to maintain those capabilities across forks, this is not enough in the case of Espanso, which drops the extra capabilities early on and relies on **file capabilities** to regain those capabilities when forking a worker process (via `/proc/self/exe`). Unfortunately, the symlink under `/proc/self/exe` does not point to the capability-enabled wrapper but to the original binary in the nix store.
-
-Thus, this PR wraps the original espanso-wayland package definition and injects a wrapper library that intercepts the `readlink`-call and – if it looks up `/proc/self/exe` – returns the capability-enabled wrapper.  Since `espanso-wayland` is broken without those capabilities, the wrapped espanso-wayland package is then overlayed (unless explicitly disabled via `programs.espanso.capdacoverride.enable = false`) over `pkgs.espanso-wayland` (making the original `pkgs.espanso_wayland` available under `pkgs._espanso-wayland-orig`).
-
-Note that the updated package definition **must** be created on-the-fly during evaluation of the system configuration, since the path to the capability-enabled wrapper depends on the `security.wrapperDir`.
-
-This has been working ~~pretty well~~ flawlessly on my system for several ~~weeks~~ months. It seems currently the only workaround for #249364 that keeps all of Espanso's features. For example, there is also #339594, but with it we lose Espanso's self-monitoring (which is used, e.g., for automatically re-loading the configuration when it changes). Happy about any feedback (especially from the corresponding maintainers @kimat @pyrox0 @n8henrie @numkem) to improve this if you think this is a viable way forward.
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/module-list.nix                 |  1 +
+ .../espanso-capdacoverride/default.nix        | 60 +++++++++++++++++++
+ .../espanso-capdacoverride.nix                | 60 +++++++++++++++++++
+ .../espanso-capdacoverride/wrapper-lib.c      | 20 +++++++
+ 4 files changed, 141 insertions(+)
+ create mode 100644 nixos/modules/programs/espanso-capdacoverride/default.nix
+ create mode 100644 nixos/modules/programs/espanso-capdacoverride/espanso-capdacoverride.nix
+ create mode 100644 nixos/modules/programs/espanso-capdacoverride/wrapper-lib.c
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328890
-base-commit: decb81bf9464c2baed9ed57b496f7ce062dce41d
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 856f209a443d..255870c972a0 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -189,6 +189,7 @@
+   ./programs/ecryptfs.nix
+   ./programs/environment.nix
+   ./programs/envision.nix
++  ./programs/espanso-capdacoverride
+   ./programs/evince.nix
+   ./programs/extra-container.nix
+   ./programs/fcast-receiver.nix
+diff --git a/nixos/modules/programs/espanso-capdacoverride/default.nix b/nixos/modules/programs/espanso-capdacoverride/default.nix
+new file mode 100644
+index 000000000000..866c47ed131f
+--- /dev/null
++++ b/nixos/modules/programs/espanso-capdacoverride/default.nix
+@@ -0,0 +1,60 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++
++with lib;
++{
++  meta = {
++    maintainers = with maintainers; [ pitkling ];
++  };
++
++  options = {
++    programs.espanso.capdacoverride = {
++      enable = (mkEnableOption "espanso-wayland overlay with DAC_OVERRIDE capability") // {
++        default = false;
++        extraDescription = ''
++          Creates an espanso binary with the DAC_OVERRIDE capability (via `security.wrappers`) and overlays `pkgs.espanso-wayland` such that self-forks call the capability-enabled binary.
++          Required for `pkgs.espanso-wayland` to work correctly if not run with root privileges.
++        '';
++      };
++
++      package = mkOption {
++        type = types.package // {
++          check = package: types.package.check package && (builtins.elem "wayland" package.buildFeatures);
++          description =
++            types.package.description
++            + " for espanso with wayland support (`package.builtFeatures` must contain `\"wayland\"`)";
++        };
++        default = pkgs._espanso-wayland-orig;
++        defaultText = "pkgs.espanso-wayland (before applying the overlay)";
++        description = "The espanso-wayland package used as the base to generate the capability-enabled package.";
++      };
++    };
++  };
++
++  config =
++    let
++      cfg = config.programs.espanso.capdacoverride;
++    in
++    mkIf cfg.enable {
++      nixpkgs.overlays = [
++        (final: prev: {
++          _espanso-wayland-orig = prev.espanso-wayland;
++          espanso-wayland = pkgs.callPackage ./espanso-capdacoverride.nix {
++            capDacOverrideWrapperDir = "${config.security.wrapperDir}";
++            espanso = cfg.package;
++          };
++        })
++      ];
++
++      security.wrappers."${pkgs.espanso-wayland.meta.mainProgram}" = {
++        source = "${getExe pkgs.espanso-wayland}";
++        capabilities = "cap_dac_override+p";
++        owner = "root";
++        group = "root";
++      };
++    };
++}
+diff --git a/nixos/modules/programs/espanso-capdacoverride/espanso-capdacoverride.nix b/nixos/modules/programs/espanso-capdacoverride/espanso-capdacoverride.nix
+new file mode 100644
+index 000000000000..48822ac9f2e8
+--- /dev/null
++++ b/nixos/modules/programs/espanso-capdacoverride/espanso-capdacoverride.nix
+@@ -0,0 +1,60 @@
++{
++  autoPatchelfHook,
++  capDacOverrideWrapperDir,
++  espanso,
++  patchelfUnstable, # have to use patchelfUnstable to support --rename-dynamic-symbols
++  stdenv,
++}:
++let
++  inherit (espanso) version;
++  pname = "${espanso.pname}-capdacoverride";
++
++  wrapperLibName = "wrapper-lib.so";
++  wrapperLibSource = "wrapper-lib.c";
++
++  # On Wayland, Espanso requires the DAC_OVERRIDE capability. One can create a wrapper binary with this
++  # capability using the `config.security.wrappers.<name>` framework. However, this is not enough: the
++  # capability is required by a worker process of Espanso created by forking `/proc/self/exe`, which points
++  # to the executable **without** the DAC_OVERRIDE capability. Thus, we inject a wrapper library into Espanso
++  # that redirects requests to `/proc/self/exe` to the binary with the proper capabilities.
++  wrapperLib = stdenv.mkDerivation {
++    name = "${pname}-${version}-wrapper-lib";
++
++    src = builtins.path {
++      name = "${pname}-${version}-wrapper-lib-source";
++      path = ./.;
++      filter = path: type: baseNameOf path == wrapperLibSource;
++    };
++
++    postPatch = ''
++      substitute ${wrapperLibSource} lib.c --subst-var-by to "${capDacOverrideWrapperDir}/espanso"
++      cc -fPIC -shared lib.c -o ${wrapperLibName}
++    '';
++
++    installPhase = ''
++      runHook preInstall
++      install -D -t $out/lib ${wrapperLibName}
++      runHook postInstall
++    '';
++  };
++in
++espanso.overrideAttrs (previousAttrs: {
++  inherit pname;
++
++  buildInputs = previousAttrs.buildInputs ++ [ wrapperLib ];
++
++  nativeBuildInputs = previousAttrs.nativeBuildInputs ++ [
++    autoPatchelfHook
++    patchelfUnstable
++  ];
++
++  postInstall =
++    ''
++      echo readlink readlink_wrapper > readlink_name_map
++      patchelf \
++        --rename-dynamic-symbols readlink_name_map \
++        --add-needed ${wrapperLibName} \
++        "$out/bin/espanso"
++    ''
++    + previousAttrs.postInstall;
++})
+diff --git a/nixos/modules/programs/espanso-capdacoverride/wrapper-lib.c b/nixos/modules/programs/espanso-capdacoverride/wrapper-lib.c
+new file mode 100644
+index 000000000000..fe3d2ccf3126
+--- /dev/null
++++ b/nixos/modules/programs/espanso-capdacoverride/wrapper-lib.c
+@@ -0,0 +1,20 @@
++#include <stdio.h>
++#include <string.h>
++#include <unistd.h>
++
++static const char from[] =  "/proc/self/exe";
++static const char to[]   = "@to@";
++
++ssize_t readlink_wrapper(const char *restrict path, char *restrict buf, size_t bufsize) {
++    if (strcmp(path, from) == 0) {
++        printf("readlink_wrapper.c: Resolving readlink call to '%s' to '%s'\n", from, to);
++        size_t to_length = strlen(to);
++        if (to_length > bufsize) {
++            to_length = bufsize;
++        }
++        memcpy(buf, to, to_length);
++        return to_length;
++    } else {
++        return readlink(path, buf, bufsize);
++    }
++}

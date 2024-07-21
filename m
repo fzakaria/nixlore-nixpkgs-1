@@ -1,61 +1,38 @@
 From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gradle:_8.8_=E2=86=92_8.10?=
-Date: Sun, 21 Jul 2024 18:11:27 +0000
-Message-ID: <327853.c2241731190@nixpkgs.nixlore.dev>
-In-Reply-To: <327853@nixpkgs.nixlore.dev>
-References: <327853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] termsnap: init at 0.3.0
+Date: Sun, 21 Jul 2024 18:23:05 +0000
+Message-ID: <327997.c2241734185@nixpkgs.nixlore.dev>
+In-Reply-To: <327997@nixpkgs.nixlore.dev>
+References: <327997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327853#issuecomment-2241731190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327997#issuecomment-2241734185
 X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 327853` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 327997` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  8 packages failed to build:
+  1 package built:
 
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- ghidra-extensions.gnudisassembler
-- ghidra-extensions.machinelearning
-- ghidra-extensions.sleighdevtools
-- gscan2pdf
-- gscan2pdf.man
+- termsnap
 
-  32 packages built:
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package builds on x86_64-linux
+- [x] executables tested on x86_64-linux
+- [x] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [x] `meta.platforms` is set
+- [x] `meta.maintainers` is set
+- [x] `meta.mainProgram` is set, if applicable.
+- [x] build time only dependencies are declared in `nativeBuildInputs`
+- [x] source is fetched using the appropriate function
+- [x] the list of `phases` is not overridden
+- [x] when a phase (like `installPhase`) is overridden it starts with `runHook preInstall` and ends with `runHook postInstall`.
+- [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
+- [x] patches that are remotely available are fetched rather than vendored
 
-- apkleaks
-- apkleaks.dist
-- apksigcopier
-- apksigcopier.dist
-- apksigner
-- cie-middleware-linux
-- cryptomator
-- experienced-pixel-dungeon
-- fdroidserver
-- fdroidserver.dist
-- gradle (gradle_8)
-- gradle-unwrapped (gradle_8-unwrapped)
-- jabref
-- jadx
-- openjfx22 (javaPackages.openjfx22)
-- jextract
-- jextract-21
-- kotlin-language-server
-- mindustry
-- mindustry-server
-- mindustry-wayland
-- moneydance
-- pdf-sign
-- pdfchain
-- pdftk
-- pidginPackages.purple-signald
-- rat-king-adventure
-- rkpd2
-- shattered-pixel-dungeon
-- shorter-pixel-dungeon
-- signald
-- signaturepdf
+Runs fine, LGTM

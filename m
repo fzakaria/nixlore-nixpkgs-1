@@ -1,66 +1,53 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] mrc: init at 1.3.10
-Date: Sun, 21 Jul 2024 07:31:40 +0000
-Message-ID: <328849.patch.d2affad8b9f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] date: init at 3.0.1
+Date: Sun, 21 Jul 2024 07:31:41 +0000
+Message-ID: <328849.patch.fbc8a9ccffb7@nixpkgs.nixlore.dev>
 In-Reply-To: <328849@nixpkgs.nixlore.dev>
 References: <328849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328849/commits/d2affad8b9f8432be2e8a4970ac4cd26e806e5eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328849/commits/fbc8a9ccffb796546bccd3e011c74b563f03cf4a
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mrc desc
-
-mrc: 1.3.10 -> 1.3.13
+date
 ---
- pkgs/by-name/mr/mrc/package.nix | 38 +++++++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/mr/mrc/package.nix
+ pkgs/by-name/da/date/package.nix | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 pkgs/by-name/da/date/package.nix
 
-diff --git a/pkgs/by-name/mr/mrc/package.nix b/pkgs/by-name/mr/mrc/package.nix
+diff --git a/pkgs/by-name/da/date/package.nix b/pkgs/by-name/da/date/package.nix
 new file mode 100644
-index 000000000000..3ba8f58199b6
+index 000000000000..100daf45708c
 --- /dev/null
-+++ b/pkgs/by-name/mr/mrc/package.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/by-name/da/date/package.nix
+@@ -0,0 +1,27 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
 +  cmake,
-+  pkg-config,
-+  libmcfp,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "mrc";
-+  version = "1.3.13";
++  pname = "date";
++  version = "3.0.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "mhekkel";
-+    repo = "mrc";
++    owner = "HowardHinnant";
++    repo = "date";
 +    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-ib1UpkVZ28JwSUDwU5Hy9R28z7zP/YWogoPBkQ9qRRg=";
++    hash = "sha256-ZSjeJKAcT7mPym/4ViDvIR9nFMQEBCSUtPEuMO27Z+I=";
 +  };
 +
-+  postPatch = ''
-+    sed -i 's/\(find_package([^ ]*\) [^ )]* QUIET)/\1)/g' CMakeLists.txt
-+  '';
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
-+
-+  buildInputs = [ libmcfp ];
++  nativeBuildInputs = [ cmake ];
 +
 +  meta = {
-+    homepage = "https://github.com/mhekkel/mrc";
-+    description = "Compiler that enables embedding resources directly into executable files";
++    homepage = "https://github.com/HowardHinnant/date";
++    description = "Date and time library based on the C++11/14/17 <chrono> header";
++    platforms = lib.platforms.unix;
 +    maintainers = with lib.maintainers; [ sigmanificient ];
-+    license = lib.licenses.bsd2;
-+    platforms = lib.platforms.all;
++    license = lib.licenses.mit;
 +  };
 +})

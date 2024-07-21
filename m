@@ -1,44 +1,30 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/proxmox-lxc: fix nixos-rebuild
-Date: Sun, 21 Jul 2024 07:10:16 +0000
-Message-ID: <328848.patch.38ad1f17e739@nixpkgs.nixlore.dev>
-In-Reply-To: <328848@nixpkgs.nixlore.dev>
-References: <328848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ppfetch: init at 0.6.0
+Date: Sun, 21 Jul 2024 07:10:40 +0000
+Message-ID: <328764.rc1685665663@nixpkgs.nixlore.dev>
+In-Reply-To: <328764.r2190255503@nixpkgs.nixlore.dev>
+References: <328764@nixpkgs.nixlore.dev> <328764.r2190255503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328848/commits/38ad1f17e739da4afce65718dea33b493fe0d42f
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328764#discussion_r1685665663
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same is being done in lxc-container module.
+> diff --git a/pkgs/tools/misc/ppfetch/default.nix b/pkgs/tools/misc/ppfetch/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  pname = "ppfetch";
+> +  version = "0.6.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "yael333";
+> +    repo = "ppfetch";
+> +    rev = "acf00175113db7e4bcd04f40596494360d232fdf";
+> +    sha256 = "sha256-v1l+0MNY8aruoljf9jAzgrpgFiKgqdWTdLv4o78a8kU=";
 
-(cherry picked from commit ceafec213ff2514791848b1999e01ebf17dd6ceb)
----
- nixos/modules/virtualisation/proxmox-lxc.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/nixos/modules/virtualisation/proxmox-lxc.nix b/nixos/modules/virtualisation/proxmox-lxc.nix
-index d9d60b52e3ae..9a8325f92636 100644
---- a/nixos/modules/virtualisation/proxmox-lxc.nix
-+++ b/nixos/modules/virtualisation/proxmox-lxc.nix
-@@ -64,6 +64,18 @@ with lib;
-         extraCommands = "mkdir -p root etc/systemd/network";
-       };
- 
-+      boot.postBootCommands = ''
-+        # After booting, register the contents of the Nix store in the Nix
-+        # database.
-+        if [ -f /nix-path-registration ]; then
-+          ${config.nix.package.out}/bin/nix-store --load-db < /nix-path-registration &&
-+          rm /nix-path-registration
-+        fi
-+
-+        # nixos-rebuild also requires a "system" profile
-+        ${config.nix.package.out}/bin/nix-env -p /nix/var/nix/profiles/system --set /run/current-system
-+      '';
-+
-       boot = {
-         isContainer = true;
-         loader.initScript.enable = true;
+Use of `hash` is preferred over `sha256` as the former provides more flexibility in the future should the hashing algorithm be changed.
+```suggestion
+    hash = "sha256-v1l+0MNY8aruoljf9jAzgrpgFiKgqdWTdLv4o78a8kU=";
+```

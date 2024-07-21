@@ -1,27 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.leanblueprint: init at 0.0.10
-Date: Sun, 21 Jul 2024 18:57:17 +0000
-Message-ID: <328918.rc1685794948@nixpkgs.nixlore.dev>
-In-Reply-To: <328918.patch.bdb7b33b731d@nixpkgs.nixlore.dev>
-References: <328918@nixpkgs.nixlore.dev> <328918.patch.bdb7b33b731d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.json2html: init at 1.3.0
+Date: Sun, 21 Jul 2024 18:58:13 +0000
+Message-ID: <328745.r2190384377@nixpkgs.nixlore.dev>
+In-Reply-To: <328745@nixpkgs.nixlore.dev>
+References: <328745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328918#discussion_r1685794948
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328745#pullrequestreview-2190384377
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/leanblueprint/default.nix b/pkgs/development/python-modules/leanblueprint/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  plastexshowmore,
-> +  plastexdepgraph,
-> +  click,
-> +  rich,
-> +  rich-click,
-> +  tomlkit,
-> +  jinja2,
-> +  GitPython,
+Approved.
 
-I guess it's all lowercase
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

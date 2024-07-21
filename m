@@ -1,27 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freej2me: init at 0-unstable-2024-02-16
-Date: Sun, 21 Jul 2024 18:18:46 +0000
-Message-ID: <326677.rc1685789428@nixpkgs.nixlore.dev>
-In-Reply-To: <326677.patch.fa05a68ae0e8@nixpkgs.nixlore.dev>
-References: <326677@nixpkgs.nixlore.dev> <326677.patch.fa05a68ae0e8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fedimint: 0.3.2-rc.0 -> 0.3.2
+Date: Sun, 21 Jul 2024 18:29:03 +0000
+Message-ID: <326693.merged.1721586543@nixpkgs.nixlore.dev>
+In-Reply-To: <326693@nixpkgs.nixlore.dev>
+References: <326693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326677#discussion_r1685789428
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326693
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freej2me/package.nix b/pkgs/by-name/fr/freej2me/package.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +    '';
-> +
-> +    front-ends = [ "freej2me" "freej2me-lr" ];
-> +    install-scripts = builtins.map mk-script-install front-ends;
-> +  in ''
-> +    runHook preInstall
-> +
-> +    install -Dm644 build/freej2me{,-lr}.jar -t $out/share/java
-
-I don't think java jar need to be executable to be loaded
+Merged into master as 2c3e5a630ba3f80df0d9f6a7e16d00b6dac2cb53.

@@ -1,78 +1,50 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] purenix: unbreak package by adapting to purescript 0.15.12
-Date: Sun, 21 Jul 2024 12:24:52 +0000
-Message-ID: <328896.patch.6bdcad109f29@nixpkgs.nixlore.dev>
-In-Reply-To: <328896@nixpkgs.nixlore.dev>
-References: <328896@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] ngrok: 3.10.1 -> 3.13.0
+Date: Sun, 21 Jul 2024 12:29:40 +0000
+Message-ID: <328897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328896/commits/6bdcad109f29957446f99505886ff24ee18c7b59
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328897
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-purenix has not been updated in a while. My fix was “merged into a
-staging branch” (read: ignored) because their nix setup is broken.
+## Description of changes
 
-https://github.com/purenix-org/purenix/pull/60
+This includes an upgrade of ngrok as well as several improvements to the package. Most of the improvements were suggested in https://github.com/NixOS/nixpkgs/pull/319368#issuecomment-2228422900
+
+I also avoided using httpie in updateScript, as it currently suffers from a problem: https://github.com/NixOS/nixpkgs/issues/94666. This resulted in errors like:
+
+```
+http: error: SSLError: HTTPSConnectionPool(host='update.equinox.io', port=443): Max retries exceeded with url: /check (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)'))) while doing a POST request to URL: https://update.equinox.io/check
+```
+
+This has been solved by using `xh`, an alternative to httpie with small footprint (depends on gcc, openssl and glibc).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../haskell-modules/configuration-common.nix  | 19 ++++++++++++++++++-
- .../transitive-broken.yaml                    |  1 -
- .../haskell-modules/hackage-packages.nix      |  1 -
- 3 files changed, 18 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 72c740f6534e..820a3b1ada0c 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2781,7 +2781,24 @@ self: super: {
-             (self.generateOptparseApplicativeCompletions [ "purs" ])
-           ]);
- 
--      purenix = super.purenix.overrideScope purescriptOverlay;
-+      purenix =
-+        lib.pipe
-+          (super.purenix.overrideScope purescriptOverlay)
-+          [
-+            (appendPatches [
-+              # https://github.com/purenix-org/purenix/pull/63
-+              (pkgs.fetchpatch {
-+                name = "purenix-purescript-0_15_12";
-+                url = "https://github.com/purenix-org/purenix/commit/2dae563f887c7c8daf3dd3e292ee3580cb70d528.patch";
-+                hash = "sha256-EZXf95BJINyqnRb2t/Ao/9C8ttNp3A27rpKiEKJjO6Y=";
-+              })
-+              (pkgs.fetchpatch {
-+                name = "purenix-import-fix";
-+                url = "https://github.com/purenix-org/purenix/commit/f1890690264e7e5ce7f5b0a32d73d910ce2cbd73.patch";
-+                hash = "sha256-MRITcNOiaWmzlTd9l7sIz/LhlnpW8T02CXdcc1qQt3c=";
-+              })
-+            ])
-+          ];
-     })
-     purescript
-     purenix
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-index b048efbfb545..2b7025a16e59 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
-@@ -3251,7 +3251,6 @@ dont-distribute-packages:
-  - puppetresources
-  - pure-cdb
-  - pure-priority-queue-tests
-- - purenix
-  - purescript-iso
-  - purescript-tsd-gen
-  - pursuit-client
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 732bc17672ce..af0b1a2d2e7e 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -248885,7 +248885,6 @@ self: {
-        executableHaskellDepends = [ base ];
-        description = "Nix backend for PureScript. Transpile PureScript code to Nix.";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
-        mainProgram = "purenix";
-      }) {};
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/328897
+base-commit: 6591a1fe3ba664e763a026c0f869ad5abff03d9c

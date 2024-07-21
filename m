@@ -1,30 +1,39 @@
 From: "AlexLJordan" <AlexLJordan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Spotify failed to start
-Date: Sun, 21 Jul 2024 14:08:23 +0000
-Message-ID: <316216.c2241624081@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jul 2024 15:42:34 +0000
+Message-ID: <316216.c2241691368@nixpkgs.nixlore.dev>
 In-Reply-To: <316216@nixpkgs.nixlore.dev>
 References: <316216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316216#issuecomment-2241624081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316216#issuecomment-2241691368
 X-GitHub-Login: AlexLJordan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I do not see anything indicating a crash. Do you see anything in the journal? Could you get a stack trace? What nix-shell are you running it in? What desktop environment do you use?
-> […](#)
-> On Fri, 31 May 2024, 19:53 Arik Rahman, ***@***.***> wrote: Crashes system after starting from terminal, also, spicetify-cli does not work with spotify correctly. — Reply to this email directly, view it on GitHub <[#316216 (comment)](https://github.com/NixOS/nixpkgs/issues/316216#issuecomment-2142727442)>, or unsubscribe <https://github.com/notifications/unsubscribe-auth/AAFMEY5YEXBL624ABWTEQG3ZFC2LBAVCNFSM6AAAAABITFQZMWVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDCNBSG4ZDONBUGI> . You are receiving this because you were mentioned.Message ID: ***@***.***>
+SOLUTION (for my case):
 
-I ran `strace spotify` here:
-[spotify-strace.log](https://github.com/user-attachments/files/16324714/spotify-strace.log)
+Since I had really dumb issues with discord waiting for kwallet (even tho i'm using KeepassXC as my Secret Service) and kwallet is disabled, i tried the following invocation (which fixed discord):
 
-I ran the command, waited for a window to appear and waited a little; there've been a lot of these lines:
 ```
-poll([{fd=20, events=POLLIN}, {fd=35, events=POLLIN}, {fd=36, events=POLLIN}], 3, 0) = 0 (Timeout)
-recvmsg(36, {msg_namelen=0}, 0)         = -1 EAGAIN (Resource temporarily unavailable)
+spotify --password-store=gnome-libsecret
 ```
-Then I moved my mouse over the window a couple times, which made it print a lot more of those.
-At the end I used the close button of the spotify window.
 
-Does anyone know what this could mean?
+both of them are electron apps, which apparently both sh*t the bed when KDE doesn't have kwallet running. 
+Discord was recoverable, just took a million years to start up. 
+Spotify apparently just waits forever, unable to load its GUI.
+
+Hope this helps anyone in the future.
+I'm now gonna add that parameter in my spotify.desktop file and scream into the void.
+
+---
+i had it set to `basic` before which stores passwords in plaintext. I just now found these docs:
+https://chromium.googlesource.com/chromium/src/+/HEAD/docs/linux/password_storage.md
+
+And then looked up what "gnome-libsecret" actually does, and tada, it talks to keepassxc's implementation of Secret Service.
+And Chrome/Electron is apparently unable to figure this out on its on. Welcome to 2024.
+
+---
+
+Just found out, that after logging in again, **it doesn't even use the keyring.** But it refuses to start without one.

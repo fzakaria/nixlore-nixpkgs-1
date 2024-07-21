@@ -1,19 +1,27 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "redyf" <redyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.cord-nvim: init at 2024-07-19
-Date: Sun, 21 Jul 2024 17:58:58 +0000
-Message-ID: <319576.r2190377079@nixpkgs.nixlore.dev>
-In-Reply-To: <319576@nixpkgs.nixlore.dev>
-References: <319576@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jul 2024 17:59:51 +0000
+Message-ID: <319576.rc1685786837@nixpkgs.nixlore.dev>
+In-Reply-To: <319576.rc1685785356@nixpkgs.nixlore.dev>
+References: <319576@nixpkgs.nixlore.dev> <319576.rc1685785356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319576#pullrequestreview-2190377079
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319576#discussion_r1685786837
+X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -545,6 +545,53 @@
+> [...]
+> +      inherit version src;
+> +
+> +      nativeBuildInputs = [
+> +        rustPackage
+> +      ];
+> +
+> +      buildPhase = ''
+> +        cp ${rustPackage}/lib/cord.${extension} cord.${extension}
 
-Thanks, this looks good to me :+1:
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+Oops, I thought it was good practice to keep the description like that. I just removed them and rebased. All changes have been applied. :+1:

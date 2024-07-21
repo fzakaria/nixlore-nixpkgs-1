@@ -1,49 +1,62 @@
-From: "polykernel" <polykernel@users.noreply.github.com>
+From: "polykernel" <81340136+polykernel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: remove maintainer polykernel
-Date: Sun, 21 Jul 2024 19:29:58 +0000
-Message-ID: <328969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide(maintainers): remove polykernel
+Date: Sun, 21 Jul 2024 19:29:59 +0000
+Message-ID: <328969.patch.2bbdda494003@nixpkgs.nixlore.dev>
+In-Reply-To: <328969@nixpkgs.nixlore.dev>
+References: <328969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328969/commits/2bbdda49400357f2ccf91d99f89ee097a4c8ce2b
 X-GitHub-Login: polykernel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-As note in https://github.com/NixOS/nixpkgs/pull/318401#issuecomment-2241749292, I no longer have the time to actively uphold my maintainer responsibilities.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix           | 5 -----
+ pkgs/applications/misc/fuzzel/default.nix | 2 +-
+ pkgs/by-name/fn/fnott/package.nix         | 2 +-
+ 3 files changed, 2 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328969
-base-commit: 6fac6e5a939b686e3247c3df0f5c9930a1baf07d
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1d982c4ff9c1..9067ae8dfac4 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -16192,11 +16192,6 @@
+     github = "polygon";
+     githubId = 51489;
+   };
+-  polykernel = {
+-    github = "polykernel";
+-    githubId = 81340136;
+-    name = "polykernel";
+-  };
+   polyrod = {
+     email = "dc1mdp@gmail.com";
+     github = "polyrod";
+diff --git a/pkgs/applications/misc/fuzzel/default.nix b/pkgs/applications/misc/fuzzel/default.nix
+index afe2f188363e..0dc44c4eb647 100644
+--- a/pkgs/applications/misc/fuzzel/default.nix
++++ b/pkgs/applications/misc/fuzzel/default.nix
+@@ -70,7 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://codeberg.org/dnkl/fuzzel";
+     license = with licenses; [ mit zlib ];
+     mainProgram = "fuzzel";
+-    maintainers = with maintainers; [ fionera polykernel rodrgz ];
++    maintainers = with maintainers; [ fionera rodrgz ];
+     platforms = with platforms; linux;
+   };
+ })
+diff --git a/pkgs/by-name/fn/fnott/package.nix b/pkgs/by-name/fn/fnott/package.nix
+index 9a30c41bd83c..605d79cf5ac7 100644
+--- a/pkgs/by-name/fn/fnott/package.nix
++++ b/pkgs/by-name/fn/fnott/package.nix
+@@ -62,7 +62,7 @@ stdenv.mkDerivation rec {
+     changelog = "https://codeberg.org/dnkl/fnott/src/tag/${src.rev}/CHANGELOG.md";
+     description = "Keyboard driven and lightweight Wayland notification daemon for wlroots-based compositors";
+     license = with lib.licenses; [ mit zlib ];
+-    maintainers = with lib.maintainers; [ polykernel ];
++    maintainers = with lib.maintainers; [ ];
+     mainProgram = "fnott";
+     platforms = lib.platforms.linux;
+   };

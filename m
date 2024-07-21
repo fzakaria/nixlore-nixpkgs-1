@@ -1,22 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: fix build for pypy
+Subject: Re: [PATCH 0/1] ibus-engines.m17n: 1.4.29 -> 1.4.30
 Date: Sun, 21 Jul 2024 13:12:14 +0000
-Message-ID: <328711.rc1685736763@nixpkgs.nixlore.dev>
-In-Reply-To: <328711.rc1685552447@nixpkgs.nixlore.dev>
-References: <328711@nixpkgs.nixlore.dev> <328711.rc1685552447@nixpkgs.nixlore.dev>
+Message-ID: <328795.merged.1721567534@nixpkgs.nixlore.dev>
+In-Reply-To: <328795@nixpkgs.nixlore.dev>
+References: <328795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328711#discussion_r1685736763
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328795
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/meson/package.nix b/pkgs/by-name/me/meson/package.nix
-> @@ -92,6 +114,8 @@ python3.pkgs.buildPythonApplication rec {
->    nativeCheckInputs = [
->      ninja
->      pkg-config
-> +  ] ++ lib.optionals python3.isPyPy [
-
-Yes, that's what I meant.
+Merged into master as a2eefc1396b9d8d766ca56e7a8ea6467413dfc1c.

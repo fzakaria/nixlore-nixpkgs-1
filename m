@@ -1,17 +1,16 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] systemd: 255.9 -> 256.2
-Date: Sun, 21 Jul 2024 00:18:13 +0000
-Message-ID: <307068.r2190129910@nixpkgs.nixlore.dev>
-In-Reply-To: <307068@nixpkgs.nixlore.dev>
-References: <307068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/proxmox-lxc: fix console access
+Date: Sun, 21 Jul 2024 06:24:27 +0000
+Message-ID: <307163.c2241494526@nixpkgs.nixlore.dev>
+In-Reply-To: <307163@nixpkgs.nixlore.dev>
+References: <307163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307068#pullrequestreview-2190129910
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307163#issuecomment-2241494526
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: arianvp <arianvp@users.noreply.github.com>
+Successfully created backport PR for `release-24.05`:
+- #328836

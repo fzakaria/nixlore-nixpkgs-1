@@ -1,51 +1,57 @@
-From: "Naxdy" <Naxdy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OBS-Studio + decklink + blackmagic-desktop-video does not display Intensity Pro 4k.
-Date: Sun, 21 Jul 2024 14:43:16 +0000
-Message-ID: <328925.c2241634622@nixpkgs.nixlore.dev>
-In-Reply-To: <328925@nixpkgs.nixlore.dev>
-References: <328925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fakeroot: add patch fixing the charset of addendum files
+Date: Sun, 21 Jul 2024 14:45:11 +0000
+Message-ID: <328928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328925#issuecomment-2241634622
-X-GitHub-Login: Naxdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328928
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Heya, so a couple things:
+Reference: https://hydra.nixos.org/build/267048509
 
-First off, `hardware.decklink.enable` already pulls in the kernel module for your currently configured kernel, the system package, and enables the systemd service (see the [source file](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/hardware/decklink.nix) for reference). So you don't need to pull in `blackmagic-desktop-video` or `linuxKernel.packages.linux_zen.decklink` manually (there's no harm in doing so, it's just unnecessary).
-
-`blackmagic-desktop-video` also doesn't provide any udev rules (device access is handled via the `DesktopVideoHelper` service), so listing it in `services.udev.packages` doesn't do anything.
-
-To get the plugin to show up in OBS, it needs to be made aware of it explicitly. As you've already discovered, you can do this by setting your `LD_LIBRARY_PATH` to include the plugin's path. My config looks like this:
-
-```nix
-hardware.decklink.enable = true;
-
-environment.sessionVariables = {
-  LD_LIBRARY_PATH = [
-    "${pkgs.blackmagic-desktop-video}/lib"
-  ];
-};
+Log:
 ```
-
-This is the minimum config required to make my hardware work in NixOS.
-
-Alternatively, instead of globally appending to `LD_LIBRARY_PATH`, you can also pull in OBS with the `decklinkSupport` argument set, like so:
-
-```nix
-environment.systemPackages = [
-  (pkgs.obs-studio.override {
-    decklinkSupport = true;
-  })
-];
+Malformed encoding while reading from file
+/build/source/doc/../doc/po4a/addendum.1.es with charset UTF-8: UTF-8 "\xF3"
+does not map to Unicode at
+/nix/store/535nm0g69jvkfmk5dg0i6j6kj3hxj1zw-perl5.38.2-po4a-0.71/lib/perl5/s
+ite_perl/Locale/Po4a/TransTractor.pm line 619.
 ```
+## Description of changes
 
-Note however that this approach will require compiling OBS from source every time there's an update.
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Finally, if you've managed to get to the point where OBS recognizes your device but doesn't display anything, I'd suggest changing the `Mode` to something else (I've personally found that `Auto` rarely works - if ever). You might also have to fiddle around with the `Pixel Format` values.
+Add a :+1: [reaction] to [pull requests you find important].
 
-Hope this information is helpful to you, let me know how it goes for you!
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/328928
+base-commit: 968bf02dc2412aa7f119051e8199ee2517c9bf45

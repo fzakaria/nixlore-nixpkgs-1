@@ -1,15 +1,34 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/geoclue2: not working because Mozilla Location Service is retiring
-Date: Sun, 21 Jul 2024 16:16:37 +0000
-Message-ID: <321121.c2241701914@nixpkgs.nixlore.dev>
-In-Reply-To: <321121@nixpkgs.nixlore.dev>
-References: <321121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brother-dcpl2550dw: init at 4.0.0-1
+Date: Sun, 21 Jul 2024 19:35:46 +0000
+Message-ID: <321125.rc1685800153@nixpkgs.nixlore.dev>
+In-Reply-To: <321125.patch.0d09968cd69f@nixpkgs.nixlore.dev>
+References: <321125@nixpkgs.nixlore.dev> <321125.patch.0d09968cd69f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321121#issuecomment-2241701914
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321125#discussion_r1685800153
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-👀 Wow I thought something was fishy on initial glance but reading that article revealed a much deeper rabbit hole that shows just how dishonest the people over the project are. Thanks for sharing that @jtojnar, this needs to blow up more so people are aware of their antics and stop giving them support.
+> diff --git a/pkgs/by-name/br/brother-dcpl2550dw/package.nix b/pkgs/by-name/br/brother-dcpl2550dw/package.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +
+> +    # Fix global references and replace auto discovery mechanism with hardcoded values
+> +    substituteInPlace $out/opt/brother/Printers/DCPL2550DW/lpd/lpdfilter \
+> +      --replace-quiet "my \$BR_PRT_PATH =" "my \$BR_PRT_PATH = \"$out/opt/brother/Printers/DCPL2550DW\"; #" \
+> +      --replace-quiet "PRINTER =~" "PRINTER = \"DCPL2550DW\"; #"
+> +    substituteInPlace $out/opt/brother/Printers/DCPL2550DW/cupswrapper/lpdwrapper \
+> +      --replace-quiet "my \$basedir = C" "my \$basedir = \"$out/opt/brother/Printers/DCPL2550DW\" ; #" \
+> +      --replace-quiet "PRINTER =~" "PRINTER = \"DCPL2550DW\"; #"
+
+```suggestion
+      --replace-fail "my \$BR_PRT_PATH =" "my \$BR_PRT_PATH = \"$out/opt/brother/Printers/DCPL2550DW\"; #" \
+      --replace-fail "PRINTER =~" "PRINTER = \"DCPL2550DW\"; #"
+    substituteInPlace $out/opt/brother/Printers/DCPL2550DW/cupswrapper/lpdwrapper \
+      --replace-fail "my \$basedir = C" "my \$basedir = \"$out/opt/brother/Printers/DCPL2550DW\" ; #" \
+      --replace-fail "PRINTER =~" "PRINTER = \"DCPL2550DW\"; #"
+```
+we want to notice if this no longer matches for whatever reason

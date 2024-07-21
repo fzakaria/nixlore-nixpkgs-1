@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.clingo: init
-Date: Sun, 21 Jul 2024 14:27:50 +0000
-Message-ID: <327955.r2190344144@nixpkgs.nixlore.dev>
-In-Reply-To: <327955@nixpkgs.nixlore.dev>
-References: <327955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dpkg: 1.22.5 -> 1.22.6
+Date: Sun, 21 Jul 2024 15:30:13 +0000
+Message-ID: <327925.merged.1721575813@nixpkgs.nixlore.dev>
+In-Reply-To: <327925@nixpkgs.nixlore.dev>
+References: <327925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327955#pullrequestreview-2190344144
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327925
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Libraries need to consume dependencies from the package set directly, since these are parametrized for the calling python package.
+Merged into master as 7625f316e8e0faccafaaab85aa1b98e02a438fe7.

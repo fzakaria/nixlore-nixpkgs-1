@@ -1,31 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/ollama: replace flawed sandboxing option
-Date: Sun, 21 Jul 2024 22:13:56 +0000
-Message-ID: <328713.rc1685821731@nixpkgs.nixlore.dev>
-In-Reply-To: <328713.rc1685820971@nixpkgs.nixlore.dev>
-References: <328713@nixpkgs.nixlore.dev> <328713.rc1685820971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rr: fix cross-compilation
+Date: Sun, 21 Jul 2024 22:14:40 +0000
+Message-ID: <328973.rc1685821797@nixpkgs.nixlore.dev>
+In-Reply-To: <328973.patch.b9206183dc3e@nixpkgs.nixlore.dev>
+References: <328973@nixpkgs.nixlore.dev> <328973.patch.b9206183dc3e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328713#discussion_r1685821731
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328973#discussion_r1685821797
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
-> @@ -159,12 +169,64 @@ in
+> diff --git a/pkgs/development/tools/analysis/rr/default.nix b/pkgs/development/tools/analysis/rr/default.nix
+> @@ -31,14 +40,34 @@ stdenv.mkDerivation rec {
 > [...]
->          HSA_OVERRIDE_GFX_VERSION = lib.mkIf (cfg.rocmOverrideGfx != null) cfg.rocmOverrideGfx;
->        };
-> -      serviceConfig = {
-> +      serviceConfig = lib.optionalAttrs staticUser {
-> +        User = cfg.user;
-> +        Group = cfg.group;
-> +      } // {
-> +        DynamicUser = true;
+> +  preConfigure = ''
+> +    substituteInPlace CMakeLists.txt --replace "-flto" ""
+> +  '';
+> +
+> +  strictDeps = true;
+> +
+> +  nativeBuildInputs = [
+> +    buildPackages.python3
 
-Yes, that works:
-
-> If a statically allocated user or group of the configured name already exists, it is used and no dynamic user/group is allocated.
-
-https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#DynamicUser=
+```suggestion
+    python3.pythonOnBuildForHost
+```

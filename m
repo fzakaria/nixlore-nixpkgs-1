@@ -1,19 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Rebuild policy for tiny packages is unclear
-Date: Sun, 21 Jul 2024 00:11:16 +0000
-Message-ID: <288515.c2241344610@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jul 2024 00:24:59 +0000
+Message-ID: <288515.c2241349927@nixpkgs.nixlore.dev>
 In-Reply-To: <288515@nixpkgs.nixlore.dev>
 References: <288515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288515#issuecomment-2241344610
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288515#issuecomment-2241349927
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As I understand it, the high number is seen as problematic because we only have metrics for global average jobs/second rate, not for only the emacsPackages.
+> Until that is measured, we have to assume the global average rate and 6k would be way too many rebuilds for master at that rate.
 
-It seems likely that building only the emacsPackages nets you a much higher jobs/second than pkgs but that has not been experimentally confirmed. Until that is measured, we have to assume the global average rate and 6k would be way too many rebuilds for master at that rate. 
+According to [this][1], for cheap builds, the average speed is 1-2 builds per second.  Assuming it is 1 build per second, 6k packages need 1.6 hour.  Assuming it needs another 1.6 hour for xz compression, the total time is 3.2 hours.  Is 3.2 hours too much for master branch?  I do not know.
 
-What one must also understand here though is that the high number alone could be a cause for slowdown because hydra is just a slog. Hydra is a bottleneck that sets a maximum rate on jobs/second, no matter how large that job is. I don't think we know this maximum rate.
+[1]: https://github.com/NixOS/nixpkgs/pull/270558#issuecomment-1846032052

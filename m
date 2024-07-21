@@ -1,144 +1,47 @@
-From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] libvmi: 0.12.0 -> 0.14.0-unstable-2024-08-06
-Date: Sun, 21 Jul 2024 09:51:09 +0000
-Message-ID: <328873.patch.6c437afe2cee@nixpkgs.nixlore.dev>
-In-Reply-To: <328873@nixpkgs.nixlore.dev>
-References: <328873@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.xknx: drop superfluous patch
+Date: Sun, 21 Jul 2024 09:54:22 +0000
+Message-ID: <328874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328873/commits/6c437afe2cee38903b1f74d4991c99a9b1dde850
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328874
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also splits the package output and adds more configuration options.
+## Description of changes
 
-Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/li/libvmi/package.nix | 76 +++++++++++++++++++++---------
- 1 file changed, 54 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/by-name/li/libvmi/package.nix b/pkgs/by-name/li/libvmi/package.nix
-index cd8398f1889a..4dc844bd802f 100644
---- a/pkgs/by-name/li/libvmi/package.nix
-+++ b/pkgs/by-name/li/libvmi/package.nix
-@@ -2,64 +2,96 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  unstableGitUpdater,
-   autoreconfHook,
-+  autoconf-archive,
-   bison,
-   flex,
-   glib,
-   pkg-config,
-   json_c,
--  xen,
-   libvirt,
-+
-+  withVMIFS ? true,
-+  fuse,
-+
-+  legacyKVM ? false,
-+  libkvmi,
-+
-   xenSupport ? true,
-+  xen-slim,
- }:
- 
--stdenv.mkDerivation rec {
-+let
-   pname = "libvmi";
--  version = "0.12.0";
--  libVersion = "0.0.12";
-+  version = "0.14.0-unstable-2024-08-06";
-+  libVersion = "0.0.15";
- 
-   src = fetchFromGitHub {
-     owner = "libvmi";
-     repo = "libvmi";
--    rev = "v${version}";
--    sha256 = "0wbi2nasb1gbci6cq23g6kq7i10rwi1y7r44rl03icr5prqjpdyv";
-+    rev = "bdb9ffb8f1f70b425454bc41da2be353cc6cbf5c";
-+    hash = "sha256-5K+9Qq5vGeYYy8kqWIeO25iNJoD/HvtyircH6odr/qA=";
-   };
-+in
-+
-+stdenv.mkDerivation {
-+  inherit pname version src;
-+
-+  outputs = [
-+    "out"
-+    "lib"
-+    "dev"
-+  ];
- 
--  buildInputs = [
--    glib
--    libvirt
--    json_c
--  ] ++ (lib.optional xenSupport xen);
-   nativeBuildInputs = [
-     autoreconfHook
-+    autoconf-archive
-     bison
-     flex
-     pkg-config
-   ];
- 
--  configureFlags = lib.optional (!xenSupport) "--disable-xen";
-+  buildInputs =
-+    [
-+      glib
-+      json_c
-+      libvirt
-+    ]
-+    ++ lib.optionals xenSupport [ xen-slim ]
-+    ++ lib.optionals (!legacyKVM) [ libkvmi ]
-+    ++ lib.optionals withVMIFS [ fuse ];
-+
-+  configureFlags =
-+    lib.optionals (!xenSupport) [ "--disable-xen" ]
-+    ++ lib.optionals legacyKVM [ "--enable-kvm-legacy" ]
-+    ++ lib.optionals withVMIFS [ "--enable-vmifs" ];
- 
-   # libvmi uses dlopen() for the xen libraries, however autoPatchelfHook doesn't work here
-   postFixup = lib.optionalString xenSupport ''
--    libvmi="$out/lib/libvmi.so.${libVersion}"
-+    libvmi="$lib/lib/libvmi.so.${libVersion}"
-     oldrpath=$(patchelf --print-rpath "$libvmi")
--    patchelf --set-rpath "$oldrpath:${lib.makeLibraryPath [ xen ]}" "$libvmi"
-+    patchelf --set-rpath "$oldrpath:${lib.makeLibraryPath [ xen-slim ]}" "$libvmi"
-   '';
- 
--  meta = with lib; {
--    homepage = "https://libvmi.com/";
-+  passthru = {
-+    updateScript = unstableGitUpdater { tagPrefix = "v"; };
-+    inherit libVersion;
-+  };
-+
-+  meta = {
-     description = "C library for virtual machine introspection";
-     longDescription = ''
-       LibVMI is a C library with Python bindings that makes it easy to monitor the low-level
-       details of a running virtual machine by viewing its memory, trapping on hardware events,
-       and accessing the vCPU registers.
-     '';
--    license = with licenses; [
--      gpl3
--      lgpl3
-+    homepage = "https://libvmi.com/";
-+    license = with lib.licenses; [
-+      gpl3Only
-+      lgpl3Only
-     ];
--    platforms = platforms.linux;
--    maintainers = [ ];
--    broken = true;
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = with lib.maintainers; [ sigmasquadron ];
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/328874
+base-commit: 36a71da7ffc012938d6e0f811b723aa28e87ee13

@@ -1,29 +1,27 @@
-From: "Pizmovc" <Pizmovc@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argc: 1.14.0 -> 1.19.0
-Date: Sun, 21 Jul 2024 20:34:52 +0000
-Message-ID: <324665.c2241766529@nixpkgs.nixlore.dev>
-In-Reply-To: <324665@nixpkgs.nixlore.dev>
-References: <324665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] xen: 4.15 -> {4.16,4.17,4.18,4.19}
+Date: Sun, 21 Jul 2024 21:14:18 +0000
+Message-ID: <324693.rc1685813111@nixpkgs.nixlore.dev>
+In-Reply-To: <324693.patch.1fc79d2643d0@nixpkgs.nixlore.dev>
+References: <324693@nixpkgs.nixlore.dev> <324693.patch.1fc79d2643d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324665#issuecomment-2241766529
-X-GitHub-Login: Pizmovc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324693#discussion_r1685813111
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ShamrockLee thanks for investigating this further. It was valuable info for me.
+> diff --git a/pkgs/applications/virtualization/xen/patches.nix b/pkgs/applications/virtualization/xen/patches.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +  };
+> +
+> +  # Double unlock in x86 guest IRQ handling. (4.16 - 4.19-rc3)
+> +  "XSA_458" = xsaPatch {
+> +    name = "458";
+> +    hash = "sha256-yHI9Sp/7Ed40iIYQ/HOOIULlfzAzL0c0MGqdF+GR+AQ=";
+> +  };
+> +}
 
-I played around with this a bit more today and (with the help of Claude) I was able to find a fix!
-It seems like adding these two environment variables fixes the tests.
-
-This is what I had to add to make pass the tests.
-
-```nix
-  buildInputs = [ pkgs.glibcLocales ];
-
-  LANG = "en_US.UTF-8";
-  LOCALE_ARCHIVE = "${pkgs.glibcLocales}/lib/locale/locale-archive";
-```
-
-It make sense to me in a way, but I'm no C or Rust developer, so if there is a better way of achieving this feel free to chime in.
+Uhh, to patch for XSA-458? Seems pretty self-explanatory. The comment refers to the XSA name, and the versions that may receive this patch.

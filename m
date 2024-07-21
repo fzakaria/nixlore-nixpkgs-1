@@ -1,49 +1,142 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.cryptography: 42.0.8 -> 43.0.0
-Date: Sun, 21 Jul 2024 14:38:19 +0000
-Message-ID: <328927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.cryptography: 42.0.8 -> 43.0.0
+Date: Sun, 21 Jul 2024 14:38:20 +0000
+Message-ID: <328927.patch.3a6026ad2368@nixpkgs.nixlore.dev>
+In-Reply-To: <328927@nixpkgs.nixlore.dev>
+References: <328927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328927/commits/3a6026ad2368c9f214eae6856c0eb7fb013e1577
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://cryptography.io/en/latest/changelog/#v43-0-0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/cryptography/default.nix   | 37 ++++++++-----------
+ .../python-modules/cryptography/vectors.nix   |  2 +-
+ 2 files changed, 17 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/328927
-base-commit: 3c247e4d29902229477fe9aaa7393f98ad25b6ab
+diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
+index a440e7e480da..29076051578e 100644
+--- a/pkgs/development/python-modules/cryptography/default.nix
++++ b/pkgs/development/python-modules/cryptography/default.nix
+@@ -3,12 +3,12 @@
+   stdenv,
+   buildPythonPackage,
+   callPackage,
+-  cargo,
++  setuptools,
++  bcrypt,
+   certifi,
+   cffi,
+   cryptography-vectors ? (callPackage ./vectors.nix { }),
+   fetchPypi,
+-  fetchpatch2,
+   isPyPy,
+   libiconv,
+   libxcrypt,
+@@ -18,39 +18,29 @@
+   pytest-xdist,
+   pytestCheckHook,
+   pythonOlder,
+-  rustc,
+   rustPlatform,
+   Security,
+-  setuptoolsRustBuildHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "cryptography";
+-  version = "42.0.8"; # Also update the hash in vectors.nix
++  version = "43.0.0"; # Also update the hash in vectors.nix
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-jQnQVDnOe6qOnpWwfsW2yIb1SN634Pae8l9ks7zoQvI=";
++    hash = "sha256-uIB1raLVGqnxgoNTLJ9g5yFwBBu6iNfzfknLsQJ1KZ4=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     sourceRoot = "${pname}-${version}/${cargoRoot}";
+     name = "${pname}-${version}";
+-    hash = "sha256-PgxPcFocEhnQyrsNtCN8YHiMptBmk1PUhEDQFdUR1nU=";
++    hash = "sha256-TEQy8PrIaZshiBFTqR/OJp3e/bVM1USjcmpDYcjPJPM=";
+   };
+ 
+-  patches = [
+-    (fetchpatch2 {
+-      # skip overflowing tests on 32 bit; https://github.com/pyca/cryptography/pull/10366
+-      url = "https://github.com/pyca/cryptography/commit/d741901dddd731895346636c0d3556c6fa51fbe6.patch";
+-      hash = "sha256-eC+MZg5O8Ia5CbjRE4y+JhaFs3Q5c62QtPHr3x9T+zw=";
+-    })
+-  ];
+-
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace-fail "--benchmark-disable" ""
+@@ -58,12 +48,11 @@ buildPythonPackage rec {
+ 
+   cargoRoot = "src/rust";
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     rustPlatform.cargoSetupHook
+-    setuptoolsRustBuildHook
+-    cargo
+-    rustc
++    rustPlatform.maturinBuildHook
+     pkg-config
++    setuptools
+   ] ++ lib.optionals (!isPyPy) [ cffi ];
+ 
+   buildInputs =
+@@ -74,7 +63,9 @@ buildPythonPackage rec {
+     ]
+     ++ lib.optionals (pythonOlder "3.9") [ libxcrypt ];
+ 
+-  propagatedBuildInputs = lib.optionals (!isPyPy) [ cffi ];
++  dependencies = lib.optionals (!isPyPy) [ cffi ];
++
++  optional-dependencies.ssh = [ bcrypt ];
+ 
+   nativeCheckInputs = [
+     certifi
+@@ -82,7 +73,7 @@ buildPythonPackage rec {
+     pretend
+     pytestCheckHook
+     pytest-xdist
+-  ];
++  ] ++ optional-dependencies.ssh;
+ 
+   pytestFlagsArray = [ "--disable-pytest-warnings" ];
+ 
+@@ -91,6 +82,10 @@ buildPythonPackage rec {
+     "tests/bench"
+   ];
+ 
++  passthru = {
++    vectors = cryptography-vectors;
++  };
++
+   meta = with lib; {
+     description = "Package which provides cryptographic recipes and primitives";
+     longDescription = ''
+diff --git a/pkgs/development/python-modules/cryptography/vectors.nix b/pkgs/development/python-modules/cryptography/vectors.nix
+index 8d1bb48d623a..d0f635df8b9e 100644
+--- a/pkgs/development/python-modules/cryptography/vectors.nix
++++ b/pkgs/development/python-modules/cryptography/vectors.nix
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "cryptography_vectors";
+     inherit version;
+-    hash = "sha256-31ZXNnvAqQw3QwnLJhAJosU8rpGkWHgTOaD3JPgZpGo=";
++    hash = "sha256-XJ0JpzLVQzzt4VQqluzXCoDhIq8EfudAS83x88y45wI=";
+   };
+ 
+   nativeBuildInputs = [ flit-core ];

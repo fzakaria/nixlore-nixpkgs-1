@@ -1,28 +1,17 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.clingo: init
-Date: Sun, 21 Jul 2024 14:27:16 +0000
-Message-ID: <327955.rc1685751628@nixpkgs.nixlore.dev>
-In-Reply-To: <327955.patch.bf3cfff65a6f@nixpkgs.nixlore.dev>
-References: <327955@nixpkgs.nixlore.dev> <327955.patch.bf3cfff65a6f@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jul 2024 14:27:50 +0000
+Message-ID: <327955.r2190344144@nixpkgs.nixlore.dev>
+In-Reply-To: <327955@nixpkgs.nixlore.dev>
+References: <327955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327955#discussion_r1685751628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327955#pullrequestreview-2190344144
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/clingo/default.nix b/pkgs/development/python-modules/clingo/default.nix
-> @@ -0,0 +1,40 @@
-> +{
-> +  lib,
-> +  python3,
-> +  python3Packages,
-> +  clingo,
-> +}:
-> +
-> +python3Packages.buildPythonPackage rec {
+Changes requested.
 
-```suggestion
-buildPythonPackage rec {
-```
+Libraries need to consume dependencies from the package set directly, since these are parametrized for the calling python package.

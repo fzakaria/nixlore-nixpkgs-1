@@ -1,39 +1,36 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "Anifyuli" <Anifyuli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.monty: disable flaky test
-Date: Mon, 22 Jul 2024 02:22:32 +0000
-Message-ID: <329040.c2241922086@nixpkgs.nixlore.dev>
-In-Reply-To: <329040@nixpkgs.nixlore.dev>
-References: <329040@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_`dbeaver-bin`_24.1.2_=E2=86=92_24.1.3?=
+Date: Mon, 22 Jul 2024 02:24:01 +0000
+Message-ID: <329051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329040#issuecomment-2241922086
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329051
+X-GitHub-Login: Anifyuli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 329040` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- Package name: dbeaver-bin
+- Latest released version: 24.1.3
 
-  12 packages failed to build:
+- Current version on the unstable channel: 24.1.2
+- Current version on the stable/release channel: 24.0.5
 
-- python311Packages.atomman
-- python311Packages.atomman.dist
-- python311Packages.pymatgen
-- python311Packages.pymatgen.dist
-- python311Packages.sumo
-- python311Packages.sumo.dist
-- python312Packages.atomman
-- python312Packages.atomman.dist
-- python312Packages.pymatgen
-- python312Packages.pymatgen.dist
-- python312Packages.sumo
-- python312Packages.sumo.dist
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-  4 packages built:
+**Notify maintainers**
+@gepbird @mkg20001 @yzx9
 
-- python311Packages.monty
-- python311Packages.monty.dist
-- python312Packages.monty
-- python312Packages.monty.dist
+-----
 
-pymatgen is broken on hydra, the rest of the failures depend on pymatgen
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/329051

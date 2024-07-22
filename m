@@ -1,66 +1,85 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mce: init at 1.10.9 (broken paths)
-Date: Mon, 22 Jul 2024 22:26:28 +0000
-Message-ID: <329261.patch.cb94134da787@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hildon-desktop: init at 2.2.194 (missing deps to build)
+Date: Mon, 22 Jul 2024 22:26:29 +0000
+Message-ID: <329261.patch.85f8e64b80d8@nixpkgs.nixlore.dev>
 In-Reply-To: <329261@nixpkgs.nixlore.dev>
 References: <329261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329261/commits/cb94134da7870af3e5511d36b9e1021cf77ef412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329261/commits/85f8e64b80d848779114f770280d7328d3b74264
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mc/mce/package.nix | 44 +++++++++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/mc/mce/package.nix
+ pkgs/by-name/hi/hildon-desktop/package.nix | 63 ++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+ create mode 100644 pkgs/by-name/hi/hildon-desktop/package.nix
 
-diff --git a/pkgs/by-name/mc/mce/package.nix b/pkgs/by-name/mc/mce/package.nix
+diff --git a/pkgs/by-name/hi/hildon-desktop/package.nix b/pkgs/by-name/hi/hildon-desktop/package.nix
 new file mode 100644
-index 000000000000..8daf472e07f9
+index 000000000000..fdae586a518d
 --- /dev/null
-+++ b/pkgs/by-name/mc/mce/package.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/by-name/hi/hildon-desktop/package.nix
+@@ -0,0 +1,63 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
-+  cmake,
++  autoconf,
++  autoconf-archive,
++  automake,
 +  pkg-config,
++  glib,
++  libtool,
 +
++  gnome2,
 +  dbus,
-+  dbus-glib,
-+  glib
++  xorg,
++  libcanberra,
++  gnome-menus,
++  gdk-pixbuf-xlib,
++  libmatchbox
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "mce";
-+  version = "1.10.9";
++  pname = "hildon-desktop";
++  version = "2.2.194";
 +
 +  src = fetchFromGitHub {
 +    owner = "maemo-leste";
-+    repo = "mce";
++    repo = "hildon-desktop";
 +    rev = "refs/tags/${finalAttrs.version}";
-+    hash = "sha256-W0seXFNlUq1+XtaeXQUzGXDnKgUQC45gryCF0wb9bBk=";
++    hash = "sha256-86ilVylbRUnSkm2Ujm580g3IfTDlKvkNB2nq/6hCNHU=";
 +  };
 +
-+  prePatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "/etc/mce" "???"
-+  '';
-+
 +  nativeBuildInputs = [
-+    cmake
++    autoconf
++    autoconf-archive
++    automake
 +    pkg-config
 +  ];
 +
 +  buildInputs = [
-+    dbus
-+    dbus-glib
 +    glib
-+  ];
++    libtool
++    # clutter # dont match clutter-0.8
++    gnome2.GConf
++    dbus
++    libcanberra
++    gnome-menus
++    gdk-pixbuf-xlib
++    libmatchbox
++  ] ++ (with xorg; [
++    libX11
++    libXcomposite
++    libXft
++  ]);
++
++  preConfigure = ''
++    ./autogen.sh
++  '';
 +
 +  meta = {
 +    maintainers = with lib.maintainers; [ simganificient ];

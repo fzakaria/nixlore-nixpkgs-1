@@ -1,25 +1,27 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ktfmt: 0.47 -> 0.51
-Date: Mon, 22 Jul 2024 22:51:50 +0000
-Message-ID: <329256.r2192669382@nixpkgs.nixlore.dev>
-In-Reply-To: <329256@nixpkgs.nixlore.dev>
-References: <329256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcc{10,12}: fix builds on aarch64-darwin
+Date: Mon, 22 Jul 2024 22:56:02 +0000
+Message-ID: <329205.rc1687222454@nixpkgs.nixlore.dev>
+In-Reply-To: <329205.rc1687204828@nixpkgs.nixlore.dev>
+References: <329205@nixpkgs.nixlore.dev> <329205.rc1687204828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329256#pullrequestreview-2192669382
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329205#discussion_r1687222454
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
+> @@ -156,15 +156,21 @@ in
+> [...]
+>      # ff4bf32 is the commit from https://github.com/gcc-mirror/gcc/releases/tag/releases%2Fgcc-11.4.0
+>      url = "https://github.com/iains/gcc-11-branch/compare/ff4bf326d03e750a8d4905ea49425fe7d15a04b8..gcc-11.4-darwin-r0.diff";
+>      hash = "sha256-6prPgR2eGVJs7vKd6iM1eZsEPCD1ShzLns2Z+29vlt4=";
+>    }) ];
+> +  "10" = [ (fetchpatch {
+> +      # There are no upstream release tags in https://github.com/iains/gcc-10-branch.
+> +      # ff4bf32 is the commit from https://github.com/gcc-mirror/gcc/releases/tag/releases%2Fgcc-10.5.0
+> +      url = "https://github.com/iains/gcc-10-branch/compare/d04fe5541c53cb16d1ca5c80da044b4c7633dbc6...gcc-10-5Dr0-pre-0.diff";
 
-Result of `nixpkgs-review pr 329256` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- ktfmt
-
-Built & tested on `aarch64-darwin`.
-
-Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>
+Probably? Anyway I think this is fine; if it causes problems later we can revisit.

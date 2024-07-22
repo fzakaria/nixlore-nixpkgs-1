@@ -1,37 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vdr: 2.6.8 -> 2.6.9
-Date: Mon, 22 Jul 2024 07:00:27 +0000
-Message-ID: <329083.patch.32ea32eb1e3c@nixpkgs.nixlore.dev>
-In-Reply-To: <329083@nixpkgs.nixlore.dev>
-References: <329083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1193 -> 3.0.1194
+Date: Mon, 22 Jul 2024 07:10:31 +0000
+Message-ID: <329080.c2242246040@nixpkgs.nixlore.dev>
+In-Reply-To: <329080@nixpkgs.nixlore.dev>
+References: <329080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329083/commits/32ea32eb1e3c0ec0fff643c5540ea1695d2fa027
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329080#issuecomment-2242246040
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/vdr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 329080` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/video/vdr/default.nix b/pkgs/applications/video/vdr/default.nix
-index d0d486c11cf0..50c0d5ce4ce0 100644
---- a/pkgs/applications/video/vdr/default.nix
-+++ b/pkgs/applications/video/vdr/default.nix
-@@ -5,12 +5,12 @@
- }: stdenv.mkDerivation rec {
- 
-   pname = "vdr";
--  version = "2.6.8";
-+  version = "2.6.9";
- 
-   src = fetchgit {
-     url = "git://git.tvdr.de/vdr.git";
-     rev = version;
--    hash = "sha256-Q6m/0Px4wLkd1GOKLFFRBVywYoIBh6W1BHh3pbtmgfU=";
-+    hash = "sha256-0Metur3+fQhomf+ClY9zXijNsr5wWkaqnzjUNXjsjss=";
-   };
- 
-   enableParallelBuilding = true;
+  4 packages built:
+
+- python311Packages.tencentcloud-sdk-python
+- python311Packages.tencentcloud-sdk-python.dist
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist

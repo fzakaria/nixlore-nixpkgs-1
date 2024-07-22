@@ -1,17 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "the-sun-will-rise-tomorrow" <the-sun-will-rise-tomorrow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keyspersecond: init at 8.9
-Date: Mon, 15 Jul 2024 19:31:54 +0000
-Message-ID: <281495.c2229235334@nixpkgs.nixlore.dev>
-In-Reply-To: <281495@nixpkgs.nixlore.dev>
-References: <281495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dockerTools: use epoch for layers and mtime
+Date: Mon, 22 Jul 2024 05:23:09 +0000
+Message-ID: <281443.c2242113755@nixpkgs.nixlore.dev>
+In-Reply-To: <281443@nixpkgs.nixlore.dev>
+References: <281443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281495#issuecomment-2229235334
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281443#issuecomment-2242113755
+X-GitHub-Login: the-sun-will-rise-tomorrow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> #272380 got merged, so you should adjust the code accordingly (it should be greatly simplified). See https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/gradle.section.md
+I think this is still useful (I opened #327579 last week), but it looks like @tomberek abandoned this pull request.
 
-That's really great to hear, I've been excited to finally try it out.
+@DanielSidhion Would you be willing to have a look at this again if I opened a new pull request based on this one and addressed the outstanding comments?

@@ -1,48 +1,70 @@
-From: "Reed Riley" <reed@riley.engineer>
+From: "aktaboot" <akhtaboot@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] bcachefs-tools: 1.9.2 -> 1.9.3
-Date: Mon, 22 Jul 2024 04:14:06 +0000
-Message-ID: <329068.patch.fcfbf36275fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] bcachefs-tools: add fish,bash,zsh completions
+Date: Mon, 22 Jul 2024 04:14:07 +0000
+Message-ID: <329068.patch.540b066cec64@nixpkgs.nixlore.dev>
 In-Reply-To: <329068@nixpkgs.nixlore.dev>
 References: <329068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329068/commits/fcfbf36275fa2ba73d68315dab98ffc43f4dd8b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329068/commits/540b066cec64b27afc10f7c5ab3a65060896a89e
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8166a4cc8bb029a47fa86ce143e7d42865001e89)
+(cherry picked from commit 6caafcba3bdccda8cf32eeef91a23d323b42c797)
 ---
- pkgs/by-name/bc/bcachefs-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/bc/bcachefs-tools/package.nix | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-index ee753b3f158d..f145834ba7e8 100644
+index f145834ba7e8..7794c2bab876 100644
 --- a/pkgs/by-name/bc/bcachefs-tools/package.nix
 +++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
-@@ -27,13 +27,13 @@
+@@ -22,6 +22,7 @@
+   nix-update-script,
+   python3,
+   fetchpatch,
++  installShellFiles,
+   fuseSupport ? false,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bcachefs-tools";
--  version = "1.9.2";
-+  version = "1.9.3";
+@@ -43,6 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
+     rustPlatform.cargoSetupHook
+     rustPlatform.bindgenHook
+     makeWrapper
++    installShellFiles
+   ];
  
-   src = fetchFromGitHub {
-     owner = "koverstreet";
-     repo = "bcachefs-tools";
-     rev = "refs/tags/v${finalAttrs.version}";
--    hash = "sha256-1GsRBAVAfD0SAM1gk8W+bX7MtxunGKOLtXweL4rrf9Q=";
-+    hash = "sha256-vKRjxehwqbvvgq+EMHoF3KRiPIxay06MpZRjapBFdVU=";
+   buildInputs = [
+@@ -94,10 +96,17 @@ stdenv.mkDerivation (finalAttrs: {
+     "PKGCONFIG_UDEVDIR=$(out)/lib/udev"
+   ];
+ 
+-  postInstall = ''
+-    substituteInPlace $out/libexec/bcachefsck_all \
+-      --replace-fail "/usr/bin/python3" "${python3}/bin/python3"
+-  '';
++  postInstall =
++    ''
++      substituteInPlace $out/libexec/bcachefsck_all \
++        --replace-fail "/usr/bin/python3" "${python3}/bin/python3"
++    ''
++    + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++      installShellCompletion --cmd bcachefs \
++        --bash <($out/sbin/bcachefs completions bash) \
++        --zsh  <($out/sbin/bcachefs completions zsh) \
++        --fish <($out/sbin/bcachefs completions fish)
++    '';
+ 
+   passthru = {
+     tests = {
+@@ -105,7 +114,7 @@ stdenv.mkDerivation (finalAttrs: {
+       inherit (nixosTests.installer) bcachefsSimple bcachefsEncrypted bcachefsMulti;
+     };
+ 
+-    updateScript = nix-update-script {};
++    updateScript = nix-update-script { };
    };
  
-   nativeBuildInputs = [
-@@ -61,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     src = finalAttrs.src;
--    hash = "sha256-rabiNqw4hg0Js8VadxfkhNLIsrKfMuoKa5lFIfSMNPY=";
-+    hash = "sha256-JOfS3vCkqI5wvFWgGkw1PIfmzW9yuP/Zp/x98MPdbUQ=";
-   };
- 
-   makeFlags = [
+   enableParallelBuilding = true;

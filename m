@@ -1,58 +1,42 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tandoor-recipes: revert 'GUNICORN_MEDIA=1'
-Date: Mon, 22 Jul 2024 09:20:43 +0000
-Message-ID: <329112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tandoor-recipes: revert 'GUNICORN_MEDIA=1'
+Date: Mon, 22 Jul 2024 09:20:44 +0000
+Message-ID: <329112.patch.c8f2bb1b650e@nixpkgs.nixlore.dev>
+In-Reply-To: <329112@nixpkgs.nixlore.dev>
+References: <329112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329112/commits/c8f2bb1b650e90e51d8180f6b02882bfb741a90b
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-[Unbreak the module](https://github.com/NixOS/nixpkgs/pull/323604#issuecomment-2241862221).
-
-## Description of changes
 
 Quoting from upstream's documentation [1]:
 
 > Basically everyone recommends not doing this. Please use [a webserver]
 > to handle media file serving.
 
-Given that this commit broke the module for unrelated reasons, I've decided to just revert it and let downstream users make the choice of easy vs. secure.
+Given that this commit broke the module for unrelated reasons, I've
+decided to just revert it and let downstream users make the choice of
+easy vs. secure.
 
 [1]: https://docs.tandoor.dev/system/configuration/#gunicorn-media
 
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This reverts commit e8c56de8271186257019a8a6ccbdabe7d63d0882.
 ---
+ nixos/modules/services/misc/tandoor-recipes.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329112
-base-commit: 71a55fa4ce19365dc96a970a993c2532e0f8b170
+diff --git a/nixos/modules/services/misc/tandoor-recipes.nix b/nixos/modules/services/misc/tandoor-recipes.nix
+index 279b8abce284..1c903d280378 100644
+--- a/nixos/modules/services/misc/tandoor-recipes.nix
++++ b/nixos/modules/services/misc/tandoor-recipes.nix
+@@ -11,7 +11,6 @@ let
+     DEBUG = "0";
+     DEBUG_TOOLBAR = "0";
+     MEDIA_ROOT = "/var/lib/tandoor-recipes";
+-    GUNICORN_MEDIA = true;
+   } // optionalAttrs (config.time.timeZone != null) {
+     TZ = config.time.timeZone;
+   } // (

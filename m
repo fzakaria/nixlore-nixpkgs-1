@@ -1,37 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/ollama: replace flawed sandboxing option
-Date: Mon, 22 Jul 2024 00:22:23 +0000
-Message-ID: <328713.rc1685843964@nixpkgs.nixlore.dev>
-In-Reply-To: <328713.rc1685554310@nixpkgs.nixlore.dev>
-References: <328713@nixpkgs.nixlore.dev> <328713.rc1685554310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sqlmodel: 0.0.20 -> 0.0.21
+Date: Mon, 22 Jul 2024 00:23:17 +0000
+Message-ID: <329022.c2241837303@nixpkgs.nixlore.dev>
+In-Reply-To: <329022@nixpkgs.nixlore.dev>
+References: <329022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328713#discussion_r1685843964
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329022#issuecomment-2241837303
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
-> @@ -159,12 +165,16 @@ in
-> [...]
-> +        Group = cfg.group;
-> +       }) // {
->          ExecStart = "${lib.getExe ollamaPackage} serve";
->          WorkingDirectory = cfg.home;
->          StateDirectory = [ "ollama" ];
-> -        DynamicUser = cfg.sandbox;
-> -        ReadWritePaths = cfg.writablePaths;
-> +        ReadWritePaths = [ cfg.models ];
+Result of `nixpkgs-review pr 329022` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> I would expect that they are then dumped into the working directory
+  2 packages marked as broken and skipped:
 
-Actually they seem to land in /tmp, which is fine as well.
+- khoj
+- khoj.dist
 
-```
-;evel=INFO source=payload.go:30 msg="extracting embedded files" dir=/tmp/ollama375027117/runners
-```
+  8 packages built:
 
-> It seems to me that cfg.home should also be added to ReadWritePaths.
-
-Possibly :thinking:
+- python311Packages.pgvector
+- python311Packages.pgvector.dist
+- python311Packages.sqlmodel
+- python311Packages.sqlmodel.dist
+- python312Packages.pgvector
+- python312Packages.pgvector.dist
+- python312Packages.sqlmodel
+- python312Packages.sqlmodel.dist

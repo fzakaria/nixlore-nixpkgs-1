@@ -1,19 +1,19 @@
-From: "msfjarvis" <msfjarvis@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kondo: install shell completion
-Date: Mon, 22 Jul 2024 11:35:38 +0000
-Message-ID: <328729.c2242741668@nixpkgs.nixlore.dev>
-In-Reply-To: <328729@nixpkgs.nixlore.dev>
-References: <328729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/ollama: replace flawed sandboxing option
+Date: Mon, 22 Jul 2024 11:43:19 +0000
+Message-ID: <328713.r2191351405@nixpkgs.nixlore.dev>
+In-Reply-To: <328713@nixpkgs.nixlore.dev>
+References: <328713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328729#issuecomment-2242741668
-X-GitHub-Login: msfjarvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328713#pullrequestreview-2191351405
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you guard the generation of the completions for cross-compilation, e.g. `lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform)`?
-> 
-> Also, the most common practice is to generate and install shell completions in one step, without temp files, see for example #327130 .
+Approved.
 
-Fixed both issues.
+Works on my machine (6800XT)
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

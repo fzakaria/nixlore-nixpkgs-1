@@ -1,25 +1,16 @@
-From: "nvmd" <nvmd@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: iso image with systemd stage1 fails to boot due to nonexistent `/dev/root`
-Date: Sun, 21 Jul 2024 22:59:43 +0000
-Message-ID: <327187.c2241803353@nixpkgs.nixlore.dev>
-In-Reply-To: <327187@nixpkgs.nixlore.dev>
-References: <327187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.extruct: 0.16.0 -> 0.17.0
+Date: Mon, 22 Jul 2024 01:06:10 +0000
+Message-ID: <327291.c2241863582@nixpkgs.nixlore.dev>
+In-Reply-To: <327291@nixpkgs.nixlore.dev>
+References: <327291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327187#issuecomment-2241803353
-X-GitHub-Login: nvmd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327291#issuecomment-2241863582
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Experiencing the same issue but via nix-community/nixos-images#258.
-
-full contents of `fstab`:
-
-```
-tmpfs / tmpfs x-initrd.mount,mount=0755 0 0
-/dev/root /iso auto x-initrd.mount 0 0
-/iso/nix-store.squashfs /nix/.ro-store squashfs x-initrd.mount,loop 0 0
-tmpfs /nix/.rw-store tmpfs x-initrd.mount,mode=0755 0 0
-overlay /nix/store overlay x-initrd.mount,lowerdir=/nix/.ro-store,upperdir=/nix/.rw-store/store,workdir=/nix/.rw-store/work 0 0
-```
+Seems like the `tandoor-recipes` module is currently broken (#323604)
+And the `mealie` tests would not work due to #326296

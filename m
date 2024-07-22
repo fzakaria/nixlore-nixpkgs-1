@@ -1,37 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wskeele" <wskeele@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] opera: 111.0.5168.43 -> 111.0.5168.61
-Date: Mon, 22 Jul 2024 14:48:11 +0000
-Message-ID: <329172.patch.3a187dc88585@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] nixos/duplicity: Add support for --include-filelist / --exclude-filelist
+Date: Mon, 22 Jul 2024 14:48:12 +0000
+Message-ID: <329172.patch.83caf0490492@nixpkgs.nixlore.dev>
 In-Reply-To: <329172@nixpkgs.nixlore.dev>
 References: <329172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329172/commits/3a187dc885854a0e84851d446547444f0d9696e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329172/commits/83caf049049204b4d81271de839f7ec79e3ef5c9
 X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e7442f53ad2516c9b040ef00e002dc291a4af397)
+(cherry picked from commit fff878e7c6ba730a010ce413cc7c5e1bb995e374)
 ---
- pkgs/applications/networking/browsers/opera/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/backup/duplicity.nix | 24 +++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
-diff --git a/pkgs/applications/networking/browsers/opera/default.nix b/pkgs/applications/networking/browsers/opera/default.nix
-index c594fa7328ad..36327e521994 100644
---- a/pkgs/applications/networking/browsers/opera/default.nix
-+++ b/pkgs/applications/networking/browsers/opera/default.nix
-@@ -51,11 +51,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "opera";
--  version = "111.0.5168.43";
-+  version = "111.0.5168.61";
+diff --git a/nixos/modules/services/backup/duplicity.nix b/nixos/modules/services/backup/duplicity.nix
+index 033d0cffd8d6..46625ec5460e 100644
+--- a/nixos/modules/services/backup/duplicity.nix
++++ b/nixos/modules/services/backup/duplicity.nix
+@@ -42,6 +42,28 @@ in
+       '';
+     };
  
-   src = fetchurl {
-     url = "${mirror}/${version}/linux/${pname}-stable_${version}_amd64.deb";
--    hash = "sha256-BKtDxKPVu0RUG+DOrfZ1TpJMK/FopfQURTfQGNWE3rc=";
-+    hash = "sha256-O2QqosmhhFk6KfiAdlpDYOsZUqGhvtwzYFi2I90Hemo=";
-   };
- 
-   unpackPhase = "dpkg-deb -x $src .";
++    includeFileList = mkOption {
++      type = types.nullOr types.path;
++      default = null;
++      example = /path/to/fileList.txt;
++      description = ''
++        File containing newline-separated list of paths to include into the
++        backups. See the FILE SELECTION section in {manpage}`duplicity(1)` for
++        details on the syntax.
++      '';
++    };
++
++    excludeFileList = mkOption {
++      type = types.nullOr types.path;
++      default = null;
++      example = /path/to/fileList.txt;
++      description = ''
++        File containing newline-separated list of paths to exclude into the
++        backups. See the FILE SELECTION section in {manpage}`duplicity(1)` for
++        details on the syntax.
++      '';
++    };
++
+     targetUrl = mkOption {
+       type = types.str;
+       example = "s3://host:port/prefix";
+@@ -154,6 +176,8 @@ in
+             ${lib.optionalString (cfg.cleanup.maxIncr != null) "${dup} remove-all-inc-of-but-n-full ${toString cfg.cleanup.maxIncr} ${target} --force ${extra}"}
+             exec ${dup} ${if cfg.fullIfOlderThan == "always" then "full" else "incr"} ${lib.escapeShellArgs (
+               [ cfg.root cfg.targetUrl ]
++              ++ lib.optionals (cfg.includeFileList != null) [ "--include-filelist" cfg.includeFileList ]
++              ++ lib.optionals (cfg.excludeFileList != null) [ "--exclude-filelist" cfg.excludeFileList ]
+               ++ concatMap (p: [ "--include" p ]) cfg.include
+               ++ concatMap (p: [ "--exclude" p ]) cfg.exclude
+               ++ (lib.optionals (cfg.fullIfOlderThan != "never" && cfg.fullIfOlderThan != "always") [ "--full-if-older-than" cfg.fullIfOlderThan ])

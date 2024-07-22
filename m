@@ -1,15 +1,21 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "jue89" <jue89@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cherrytree: 1.1.3 -> 1.1.4
-Date: Mon, 22 Jul 2024 03:18:33 +0000
-Message-ID: <327600.merged.1721618313@nixpkgs.nixlore.dev>
-In-Reply-To: <327600@nixpkgs.nixlore.dev>
-References: <327600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nodejs: use ninja for build
+Date: Mon, 22 Jul 2024 08:29:28 +0000
+Message-ID: <327653.r2190958270@nixpkgs.nixlore.dev>
+In-Reply-To: <327653@nixpkgs.nixlore.dev>
+References: <327653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327600
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327653#pullrequestreview-2190958270
+X-GitHub-Login: jue89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 927962e53e93ea59423a4e51697a5b9f3e0d0bb8.
+Approved.
+
+I tried building a minimal armv6l NixOS image for Raspberry Pi 1 including your NodeJS fixes and failed producing a working image. Since I'm busy for the next 2 weeks, I don't think I'll have the time to finish testing on armv6l soon.
+
+But I think working NodeJS under Qemu is already a huge improvement compared to the current situation on master. Won't block - ACK from my side.
+
+Reviewed-by: jue89 <jue89@users.noreply.github.com>

@@ -1,20 +1,28 @@
-From: "getreu" <getreu@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpnote: 1.24.6 -> 1.24.7
-Date: Mon, 22 Jul 2024 03:19:51 +0000
-Message-ID: <329052.r2190533147@nixpkgs.nixlore.dev>
-In-Reply-To: <329052@nixpkgs.nixlore.dev>
-References: <329052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs updater: trivialBuild -> melpaBuild
+Date: Mon, 22 Jul 2024 03:26:47 +0000
+Message-ID: <329008.c2241971112@nixpkgs.nixlore.dev>
+In-Reply-To: <329008@nixpkgs.nixlore.dev>
+References: <329008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329052#pullrequestreview-2190533147
-X-GitHub-Login: getreu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329008#issuecomment-2241971112
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Looks like you do not have `NIX_PATH` env.  You can set that like this:
 
-Downloaded and tested `/nix/store/ayl7g06q514jpzpgcgmhxbjskcdwjcrs-tpnote-1.24.7/bin/tpnote`.
-Everything looks fine to me.
+```bash
+export NIX_PATH=nixpkgs=/path/to/your/nixpkgs
+./update-elpa
+```
 
-Reviewed-by: getreu <getreu@users.noreply.github.com>
+or
+
+```bash
+# flake:nixpkgs means nixpkgs in your flake registry
+export NIX_PATH=nixpkgs=flake:nixpkgs
+./update-elpa
+```

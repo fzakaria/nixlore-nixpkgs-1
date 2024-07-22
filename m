@@ -1,25 +1,24 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsPackages: add updateScript's
-Date: Mon, 22 Jul 2024 21:37:19 +0000
-Message-ID: <329005.rc1687167921@nixpkgs.nixlore.dev>
-In-Reply-To: <329005.rc1685880759@nixpkgs.nixlore.dev>
-References: <329005@nixpkgs.nixlore.dev> <329005.rc1685880759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcpkg: fix binaries not being able to find libstdc++
+Date: Mon, 22 Jul 2024 21:38:52 +0000
+Message-ID: <329033.rc1687169037@nixpkgs.nixlore.dev>
+In-Reply-To: <329033.rc1686399922@nixpkgs.nixlore.dev>
+References: <329033@nixpkgs.nixlore.dev> <329033.rc1686399922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329005#discussion_r1687167921
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329033#discussion_r1687169037
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/voicemacs/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/voicemacs/default.nix
-> @@ -44,6 +45,8 @@ melpaBuild {
->      yasnippet
->    ];
+> diff --git a/pkgs/by-name/vc/vcpkg/package.nix b/pkgs/by-name/vc/vcpkg/package.nix
+> @@ -32,6 +32,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>    installPhase = ''
+>        runHook preInstall
 >  
-> +  passthru.updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
+> +      # If we don’t turn this off, then you won’t be able to run binaries that
+> +      # are installed by vcpkg.
+> +      find -name '*linux*.cmake' -exec bash -c 'echo "set(VCPKG_FIXUP_ELF_RPATH OFF)" >> "$1"' -- {} \;
 
-I will adopt them, then.
-
-https://github.com/NixOS/nixpkgs/pull/329248
-https://github.com/NixOS/nixpkgs/pull/329249
+Oops. It was supposed to only search for files in the `triplets` directory. I just pushed a new version that fixes this issue.

@@ -1,12 +1,12 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gvmd: init at 23.4.0
-Date: Mon, 22 Jul 2024 22:12:54 +0000
-Message-ID: <303758.rc1687192876@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jul 2024 22:20:36 +0000
+Message-ID: <303758.rc1687198520@nixpkgs.nixlore.dev>
 In-Reply-To: <303758.rc1687179817@nixpkgs.nixlore.dev>
 References: <303758@nixpkgs.nixlore.dev> <303758.rc1687179817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303758#discussion_r1687192876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303758#discussion_r1687198520
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,10 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace doc/CMakeLists.txt \
 > +                        --replace-fail "share/doc/gvm/html/" "\''${GMP_DIR}/doc/gvm/html/" \
 
-No, it is not:
+It is still `odd`, it should be `even`:
 
-![image](https://github.com/user-attachments/assets/a9d66059-b0d9-4de2-907e-102825017028)
+![image](https://github.com/user-attachments/assets/f6764ecd-e8ba-4a52-a154-c60e551f939f)
 
-Lots of extra chars. Align by 2 spaces. It should be `even`, not `odd`.
-
-`preFixup` is also even.
+This is going to error in `editorconfig-checker` and I don't want to introduce more debt.

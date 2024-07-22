@@ -1,15 +1,19 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbeaver-bin: 24.1.2 -> 24.1.3
-Date: Mon, 22 Jul 2024 15:24:39 +0000
-Message-ID: <329111.c2243231266@nixpkgs.nixlore.dev>
-In-Reply-To: <329111@nixpkgs.nixlore.dev>
-References: <329111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis: 3.38.0 -> 3.38.1
+Date: Mon, 22 Jul 2024 15:25:26 +0000
+Message-ID: <329182.c2243233060@nixpkgs.nixlore.dev>
+In-Reply-To: <329182@nixpkgs.nixlore.dev>
+References: <329182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329111#issuecomment-2243231266
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329182#issuecomment-2243233060
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, was this PR raised by running the update script manually? Is there a way to call r-ryantm to raise a PR?
+Result of `nixpkgs-review pr 329182` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- qgis

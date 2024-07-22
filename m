@@ -1,31 +1,22 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glew: default enableEGL to true
-Date: Mon, 22 Jul 2024 22:42:57 +0000
-Message-ID: <328907.c2243934958@nixpkgs.nixlore.dev>
-In-Reply-To: <328907@nixpkgs.nixlore.dev>
-References: <328907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages: add updateScript's
+Date: Mon, 22 Jul 2024 22:57:45 +0000
+Message-ID: <329005.rc1687223941@nixpkgs.nixlore.dev>
+In-Reply-To: <329005.r2192676293@nixpkgs.nixlore.dev>
+References: <329005@nixpkgs.nixlore.dev> <329005.r2192676293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328907#issuecomment-2243934958
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329005#discussion_r1687223941
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(replying because I posted an approval)
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/idris2-mode/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/idris2-mode/default.nix
+> @@ -20,6 +21,8 @@ melpaBuild rec {
+>      prop-menu
+>    ];
+>  
+> +  passthru.updateScript = unstableGitUpdater { };
 
-> GLEW is ancient, and extremely finicky,
-
-IMO not a very good reason to fear touching things or to keep surprising and undocumented defaults. Maybe now we can at least add a warning comment
-
->  regressed mangoapp, and by extension gamescope-session/Jovian. glewInit() simply fails.
-
-It's sad there wasn't any passthru tests to show these before merging. I wonder if it's something we could test within a sandbox or something hardware-specific
-
-> why?
-
-There was an app which used GLEW and EGL. Attempting to update the default seems like a reasonable upkeep move
-
-> Needs more investigation either way.
-
-👍🏻 and thanks for promptly reverting
+Please test your change.  This fails to update.  The old version is a stable release 1.1.  You can use `gitUpdater` instead.

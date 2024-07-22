@@ -1,21 +1,51 @@
-From: "JustTNE" <JustTNE@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Option to allow containers to bind to specific interfaces
-Date: Mon, 22 Jul 2024 01:37:35 +0000
-Message-ID: <328812.c2241885624@nixpkgs.nixlore.dev>
-In-Reply-To: <328812@nixpkgs.nixlore.dev>
-References: <328812@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zynaddsubfx: hardcode system installed banks & presets
+Date: Mon, 22 Jul 2024 01:38:20 +0000
+Message-ID: <329041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328812#issuecomment-2241885624
-X-GitHub-Login: JustTNE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329041
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wouldn't suggest you change anything about the nat stuff right now, I have an open pull request that makes major changes and introduces more tests to nat here: #277016
+## Description of changes
 
-If you have a test case for NAT that isn't being tested here that should work, please let me know and I'll add them to the PR.
+Closes #143324
 
-> Do you have an example of binding a port to 127.0.0.1?
+See https://github.com/zynaddsubfx/zynaddsubfx/pull/295
 
-I don't think you can do that directly using NAT honestly. What you *can* do is directly access the service through the bridge interface's address. If you do port forward and use `loopbackIPs then you can also make a connection from the server to its own public IP to access services behind NAT like that. You would need a custom iptables/nftables rule to allow 127.0.0.1 directly though.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/329041
+base-commit: cdf6bef79e973154776ce171e56d1cad873dbf66

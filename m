@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "TGRCdev" <TGRCdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freecad: add freecad-wayland to fix native wayland
-Date: Sun, 21 Jul 2024 21:21:25 +0000
-Message-ID: <270176.r2190400693@nixpkgs.nixlore.dev>
-In-Reply-To: <270176@nixpkgs.nixlore.dev>
-References: <270176@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_vscode-extensions.ms-dotnettools.csharp:_1.?= =?utf-8?q?25.x_=E2=86=92_2.x?=
+Date: Mon, 22 Jul 2024 10:19:56 +0000
+Message-ID: <270507.c2242608198@nixpkgs.nixlore.dev>
+In-Reply-To: <270507@nixpkgs.nixlore.dev>
+References: <270507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270176#pullrequestreview-2190400693
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270507#issuecomment-2242608198
+X-GitHub-Login: TGRCdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+I also get the "Cannot activate the 'C#' extension" message. This extension currently does literally nothing as is, as it depends on an extension that is not in nixpkgs.

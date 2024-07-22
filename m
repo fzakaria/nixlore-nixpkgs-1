@@ -1,47 +1,32 @@
-From: "jbgosselin" <jbgosselin@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gimme-aws-creds: fix build override fido2 dependency
-Date: Mon, 22 Jul 2024 20:19:41 +0000
-Message-ID: <324373.rc1687096815@nixpkgs.nixlore.dev>
-In-Reply-To: <324373.rc1687093174@nixpkgs.nixlore.dev>
-References: <324373@nixpkgs.nixlore.dev> <324373.rc1687093174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.141.3 -> 0.144.4
+Date: Mon, 22 Jul 2024 20:40:14 +0000
+Message-ID: <324549.c2243776430@nixpkgs.nixlore.dev>
+In-Reply-To: <324549@nixpkgs.nixlore.dev>
+References: <324549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324373#discussion_r1687096815
-X-GitHub-Login: jbgosselin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324549#issuecomment-2243776430
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/gimme-aws-creds/default.nix b/pkgs/tools/admin/gimme-aws-creds/default.nix
-> @@ -14,11 +14,22 @@ let
->        fido2 = super.fido2.overridePythonAttrs (oldAttrs: rec {
->          version = "0.9.3";
->          format = "setuptools";
-> +        pyproject = null;
+> You can easily check by using `nix run github:nixos/nixpkgs/refs/pull/324549/merge#zed-editor`.
 
-This returns the following error
-```
+Sorry for asking in a closed pull request, but I am also eager to try it out, and I am getting the following error:
+```sh
 error:
-       … while evaluating the attribute 'drvPath'
-         at /nix/store/dv1bg4hqjsf4mi21rncvmfhgbac5ckg1-source/lib/customisation.nix:365:7:
-          364|     in commonAttrs // {
-          365|       drvPath = assert condition; drv.drvPath;
-             |       ^
-          366|       outPath = assert condition; drv.outPath;
+       … while fetching the input 'github:nixos/nixpkgs/refs/pull/324549/merge'
 
-       … while calling the 'derivationStrict' builtin
-         at <nix/derivation-internal.nix>:9:12:
-            8|
-            9|   strict = derivationStrict drvAttrs;
-             |            ^
-           10|
+       error: unable to download 'https://api.github.com/repos/nixos/nixpkgs/commits/refs/pull/324549/merge': HTTP error 422
 
-       (stack trace truncated; use '--show-trace' to show the full trace)
+       response body:
 
-       error: assertion '((pyproject != null) -> (format == null))' failed
-       at /nix/store/dv1bg4hqjsf4mi21rncvmfhgbac5ckg1-source/pkgs/development/interpreters/python/mk-python-derivation.nix:156:1:
-          155|
-          156| assert (pyproject != null) -> (format == null);
-             | ^
-          157|
+       {
+         "message": "No commit found for SHA: refs/pull/324549/merge",
+         "documentation_url": "https://docs.github.com/rest/commits/commits#get-a-commit",
+         "status": "422"
+       }
 ```
+Am I doing something wrong?

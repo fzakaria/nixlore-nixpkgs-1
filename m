@@ -1,135 +1,157 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/19] nemo-emblems: Move from cinnamon scope to top-level
-Date: Mon, 22 Jul 2024 16:45:54 +0000
-Message-ID: <329199.patch.b869e7bfc833@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/19] nemo-fileroller: Move from cinnamon scope to top-level
+Date: Mon, 22 Jul 2024 16:45:55 +0000
+Message-ID: <329199.patch.a46538805b2f@nixpkgs.nixlore.dev>
 In-Reply-To: <329199@nixpkgs.nixlore.dev>
 References: <329199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329199/commits/b869e7bfc833fd7ddca99938e2d752b050219943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329199/commits/a46538805b2f481c0cd20a764557e01b3580848c
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ne/nemo-emblems/package.nix      | 41 +++++++++++++++++++
+ pkgs/by-name/ne/nemo-fileroller/package.nix   | 54 +++++++++++++++++++
  pkgs/desktops/cinnamon/default.nix            |  2 +-
- .../nemo-extensions/nemo-emblems/default.nix  | 41 -------------------
- 3 files changed, 42 insertions(+), 42 deletions(-)
- create mode 100644 pkgs/by-name/ne/nemo-emblems/package.nix
- delete mode 100644 pkgs/desktops/cinnamon/nemo-extensions/nemo-emblems/default.nix
+ .../nemo-fileroller/default.nix               | 50 -----------------
+ 3 files changed, 55 insertions(+), 51 deletions(-)
+ create mode 100644 pkgs/by-name/ne/nemo-fileroller/package.nix
+ delete mode 100644 pkgs/desktops/cinnamon/nemo-extensions/nemo-fileroller/default.nix
 
-diff --git a/pkgs/by-name/ne/nemo-emblems/package.nix b/pkgs/by-name/ne/nemo-emblems/package.nix
+diff --git a/pkgs/by-name/ne/nemo-fileroller/package.nix b/pkgs/by-name/ne/nemo-fileroller/package.nix
 new file mode 100644
-index 000000000000..a0bff1d11f66
+index 000000000000..2a279c926fe2
 --- /dev/null
-+++ b/pkgs/by-name/ne/nemo-emblems/package.nix
-@@ -0,0 +1,41 @@
-+{ python3
++++ b/pkgs/by-name/ne/nemo-fileroller/package.nix
+@@ -0,0 +1,54 @@
++{ stdenv
 +, lib
 +, fetchFromGitHub
++, meson
++, pkg-config
++, ninja
++, glib
++, gtk3
++, nemo
++, file-roller
 +, cinnamon-translations
 +}:
 +
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "nemo-emblems";
-+  version = "6.2.1";
++stdenv.mkDerivation rec {
++  pname = "nemo-fileroller";
++  version = "6.2.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "linuxmint";
 +    repo = "nemo-extensions";
-+    rev = "nemo-emblems-${version}";
-+    hash = "sha256-HfWZntG+SHrzkN4fa3qYj9+fM6zF32qFquL/InoUi/k=";
++    rev = version;
++    sha256 = "sha256-qghGgd+OWYiXvcGUfgiQT6rR4mJPAOfOtYB3lWLg4iA=";
 +  };
 +
-+  format = "setuptools";
++  sourceRoot = "${src.name}/nemo-fileroller";
 +
-+  sourceRoot = "${src.name}/nemo-emblems";
++  nativeBuildInputs = [
++    meson
++    pkg-config
++    ninja
++  ];
++
++  buildInputs = [
++    glib
++    gtk3
++    nemo
++  ];
 +
 +  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "/usr/share" "share"
-+
-+    substituteInPlace nemo-extension/nemo-emblems.py \
-+      --replace "/usr/share/locale" "${cinnamon-translations}/share/locale"
++    substituteInPlace src/nemo-fileroller.c \
++      --replace "file-roller" "${lib.getExe file-roller}" \
++      --replace "GNOMELOCALEDIR" "${cinnamon-translations}/share/locale"
 +  '';
 +
++  PKG_CONFIG_LIBNEMO_EXTENSION_EXTENSIONDIR = "${placeholder "out"}/${nemo.extensiondir}";
++
 +  meta = with lib; {
-+    homepage = "https://github.com/linuxmint/nemo-extensions/tree/master/nemo-emblems";
-+    description = "Change a folder or file emblem in Nemo";
-+    longDescription = ''
-+      Nemo extension that allows you to change folder or file emblems.
-+      When adding this to nemo-with-extensions you also need to add nemo-python.
-+    '';
-+    license = licenses.gpl3Only;
++    homepage = "https://github.com/linuxmint/nemo-extensions/tree/master/nemo-fileroller";
++    description = "Nemo file roller extension";
++    license = licenses.gpl2Plus;
 +    platforms = platforms.linux;
 +    maintainers = teams.cinnamon.members;
 +  };
 +}
 diff --git a/pkgs/desktops/cinnamon/default.nix b/pkgs/desktops/cinnamon/default.nix
-index e5233484bcbe..6e3e6f6d182a 100644
+index 6e3e6f6d182a..91383d68fb37 100644
 --- a/pkgs/desktops/cinnamon/default.nix
 +++ b/pkgs/desktops/cinnamon/default.nix
 @@ -6,7 +6,6 @@ lib.makeScope pkgs.newScope (self: with self; {
    cinnamon-gsettings-overrides = callPackage ./cinnamon-gsettings-overrides { };
    cinnamon-screensaver = callPackage ./cinnamon-screensaver { };
    cinnamon-session = callPackage ./cinnamon-session { };
--  nemo-emblems = callPackage ./nemo-extensions/nemo-emblems { };
-   nemo-fileroller = callPackage ./nemo-extensions/nemo-fileroller { };
+-  nemo-fileroller = callPackage ./nemo-extensions/nemo-fileroller { };
    nemo-python = callPackage ./nemo-extensions/nemo-python { };
    nemo-with-extensions = callPackage ./nemo/wrapper.nix { };
+   muffin = callPackage ./muffin { };
 @@ -30,6 +29,7 @@ lib.makeScope pkgs.newScope (self: with self; {
-   mint-x-icons = lib.warn "cinnamon.mint-x-icons was moved to top-level. Please use pkgs.mint-x-icons directly." pkgs.mint-x-icons; # Added on 2024-07-14
    mint-y-icons = lib.warn "cinnamon.mint-y-icons was moved to top-level. Please use pkgs.mint-y-icons directly." pkgs.mint-y-icons; # Added on 2024-07-14
    nemo = lib.warn "cinnamon.nemo was moved to top-level. Please use pkgs.nemo directly." pkgs.nemo; # Added on 2024-07-22
-+  nemo-emblems = lib.warn "cinnamon.nemo-emblems was moved to top-level. Please use pkgs.nemo-emblems directly." pkgs.nemo-emblems; # Added on 2024-07-22
+   nemo-emblems = lib.warn "cinnamon.nemo-emblems was moved to top-level. Please use pkgs.nemo-emblems directly." pkgs.nemo-emblems; # Added on 2024-07-22
++  nemo-fileroller = lib.warn "cinnamon.nemo-fileroller was moved to top-level. Please use pkgs.nemo-fileroller directly." pkgs.nemo-fileroller; # Added on 2024-07-22
    nemoExtensions = throw "cinnamon.nemoExtensions is no longer exposed. To modify list of selected nemo extensions please override cinnamon.nemo-with-extensions."; # Added on 2024-07-14
    pix = lib.warn "cinnamon.pix was moved to top-level. Please use pkgs.pix directly." pkgs.pix; # Added on 2024-07-14
    warpinator = lib.warn "cinnamon.warpinator was moved to top-level. Please use pkgs.warpinator directly." pkgs.warpinator; # Added on 2024-07-14
-diff --git a/pkgs/desktops/cinnamon/nemo-extensions/nemo-emblems/default.nix b/pkgs/desktops/cinnamon/nemo-extensions/nemo-emblems/default.nix
+diff --git a/pkgs/desktops/cinnamon/nemo-extensions/nemo-fileroller/default.nix b/pkgs/desktops/cinnamon/nemo-extensions/nemo-fileroller/default.nix
 deleted file mode 100644
-index a0bff1d11f66..000000000000
---- a/pkgs/desktops/cinnamon/nemo-extensions/nemo-emblems/default.nix
+index 3f949c1fea5d..000000000000
+--- a/pkgs/desktops/cinnamon/nemo-extensions/nemo-fileroller/default.nix
 +++ /dev/null
-@@ -1,41 +0,0 @@
--{ python3
+@@ -1,50 +0,0 @@
+-{ stdenv
 -, lib
 -, fetchFromGitHub
+-, meson
+-, pkg-config
+-, ninja
+-, glib
+-, gtk3
+-, nemo
+-, file-roller
 -, cinnamon-translations
 -}:
 -
--python3.pkgs.buildPythonApplication rec {
--  pname = "nemo-emblems";
--  version = "6.2.1";
+-let
+-  srcs = import ../srcs.nix { inherit fetchFromGitHub; };
+-in
+-stdenv.mkDerivation rec {
+-  pname = "nemo-fileroller";
+-  inherit (srcs) version src;
 -
--  src = fetchFromGitHub {
--    owner = "linuxmint";
--    repo = "nemo-extensions";
--    rev = "nemo-emblems-${version}";
--    hash = "sha256-HfWZntG+SHrzkN4fa3qYj9+fM6zF32qFquL/InoUi/k=";
--  };
+-  sourceRoot = "${src.name}/nemo-fileroller";
 -
--  format = "setuptools";
+-  nativeBuildInputs = [
+-    meson
+-    pkg-config
+-    ninja
+-  ];
 -
--  sourceRoot = "${src.name}/nemo-emblems";
+-  buildInputs = [
+-    glib
+-    gtk3
+-    nemo
+-  ];
 -
 -  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "/usr/share" "share"
--
--    substituteInPlace nemo-extension/nemo-emblems.py \
--      --replace "/usr/share/locale" "${cinnamon-translations}/share/locale"
+-    substituteInPlace src/nemo-fileroller.c \
+-      --replace "file-roller" "${lib.getExe file-roller}" \
+-      --replace "GNOMELOCALEDIR" "${cinnamon-translations}/share/locale"
 -  '';
 -
+-  PKG_CONFIG_LIBNEMO_EXTENSION_EXTENSIONDIR = "${placeholder "out"}/${nemo.extensiondir}";
+-
 -  meta = with lib; {
--    homepage = "https://github.com/linuxmint/nemo-extensions/tree/master/nemo-emblems";
--    description = "Change a folder or file emblem in Nemo";
--    longDescription = ''
--      Nemo extension that allows you to change folder or file emblems.
--      When adding this to nemo-with-extensions you also need to add nemo-python.
--    '';
--    license = licenses.gpl3Only;
+-    homepage = "https://github.com/linuxmint/nemo-extensions/tree/master/nemo-fileroller";
+-    description = "Nemo file roller extension";
+-    license = licenses.gpl2Plus;
 -    platforms = platforms.linux;
 -    maintainers = teams.cinnamon.members;
 -  };

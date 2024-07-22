@@ -1,27 +1,25 @@
-From: "litchipi" <litchipi@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ifm: init at 4.0.2
-Date: Mon, 22 Jul 2024 12:11:26 +0000
-Message-ID: <328205.rc1686448243@nixpkgs.nixlore.dev>
-In-Reply-To: <328205.rc1685799265@nixpkgs.nixlore.dev>
-References: <328205@nixpkgs.nixlore.dev> <328205.rc1685799265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rPackages: migrate code generation to use JSON
+Date: Mon, 22 Jul 2024 12:39:24 +0000
+Message-ID: <328272.rc1686482361@nixpkgs.nixlore.dev>
+In-Reply-To: <328272.rc1686435793@nixpkgs.nixlore.dev>
+References: <328272@nixpkgs.nixlore.dev> <328272.rc1686435793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328205#discussion_r1686448243
-X-GitHub-Login: litchipi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328272#discussion_r1686482361
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/ifm.nix b/nixos/modules/services/web-apps/ifm.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +      serviceConfig = {
-> +        DynamicUser = true;
-> +        User = "ifm";
-> +        ExecStartPre = pkgs.writeShellScript "init-ifm" ''
-> +          mkdir -p /tmp/ifm
-> +          ln -s ${src} /tmp/ifm/index.php
-> +        '';
-> +        ExecStart = "${lib.getExe php} -S ${cfg.listenAddress}:${builtins.toString cfg.port} -t /tmp/ifm";
+> diff --git a/pkgs/development/r-modules/generate-r-packages.R b/pkgs/development/r-modules/generate-r-packages.R
+> @@ -71,44 +74,29 @@ formatPackage <- function(name, version, sha256, depends, imports, linkingTo) {
+>      depends <- depends[depends %in% knownPackages]
+>      depends <- lapply(depends, escapeName)
+>      depends <- paste(depends)
+> -    depends <- paste(sort(unique(depends)), collapse=" ")
+> -    paste0("  ", attr, " = derive2 { name=\"", name, "\"; version=\"", version, "\"; sha256=\"", sha256, "\"; depends=[", depends, "]; };")
+> +    depends <- sort(unique(depends))
+> +    list(name=unbox(name), version=unbox(version), sha256=unbox(sha256), depends=depends)
 
-Woops, thought that was default to `true`, will set it, thanks
+Why should `name` be removed? Should we just always use the escaped name, even in the builder?

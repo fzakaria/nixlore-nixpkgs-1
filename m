@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "matdibu" <matdibu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freerdp: 3.6.0 -> 3.6.3
-Date: Mon, 22 Jul 2024 09:16:16 +0000
-Message-ID: <327983.merged.1721639776@nixpkgs.nixlore.dev>
-In-Reply-To: <327983@nixpkgs.nixlore.dev>
-References: <327983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klipper: 0.12.0-unstable-2024-07-05 -> 0.12.0-unstable-2024-08-03
+Date: Mon, 22 Jul 2024 11:01:23 +0000
+Message-ID: <327843.r2191272578@nixpkgs.nixlore.dev>
+In-Reply-To: <327843@nixpkgs.nixlore.dev>
+References: <327843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327983
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327843#pullrequestreview-2191272578
+X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71a55fa4ce19365dc96a970a993c2532e0f8b170.
+Approved.
+
+Reviewed-by: matdibu <matdibu@users.noreply.github.com>

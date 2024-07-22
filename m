@@ -1,31 +1,25 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocksdb: 9.3.1 -> 9.4.0
-Date: Mon, 22 Jul 2024 00:45:07 +0000
-Message-ID: <327917.r2190441417@nixpkgs.nixlore.dev>
-In-Reply-To: <327917@nixpkgs.nixlore.dev>
-References: <327917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.bcg: fix for Python 3.12
+Date: Mon, 22 Jul 2024 02:15:01 +0000
+Message-ID: <327897.c2241915602@nixpkgs.nixlore.dev>
+In-Reply-To: <327897@nixpkgs.nixlore.dev>
+References: <327897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327917#pullrequestreview-2190441417
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327897#issuecomment-2241915602
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Please `fetchpatch` the patch rather than vendor it.
 
-Result of `nixpkgs-review pr 327917` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  9 packages built:
-
-- haskellPackages.rocksdb-haskell
-- haskellPackages.rocksdb-haskell-jprupp
-- haskellPackages.rocksdb-haskell-jprupp.doc
-- haskellPackages.rocksdb-haskell.doc
-- haskellPackages.rocksdb-query
-- haskellPackages.rocksdb-query.doc
-- matrix-conduit
-- rocksdb
-- rocksdb.tools
-
-Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>
+```nix
+patches = [
+  (fetchpatch { # https://github.com/hardwario/bch-gateway/pull/19
+    name = "fix-py12.patch";
+    url = "https://github.com/hardwario/bch-gateway/pull/19/commits/1314c892992d8914802b6c42602c39f6a1418fca.patch";
+    hash = "";
+  })
+];
+```

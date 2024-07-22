@@ -1,31 +1,17 @@
 From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mricron: init at 1.0.20190902
-Date: Mon, 22 Jul 2024 20:29:56 +0000
-Message-ID: <301030.rc1687107027@nixpkgs.nixlore.dev>
-In-Reply-To: <301030.patch.d0f0a642eb84@nixpkgs.nixlore.dev>
-References: <301030@nixpkgs.nixlore.dev> <301030.patch.d0f0a642eb84@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jul 2024 20:31:08 +0000
+Message-ID: <301030.r2192498754@nixpkgs.nixlore.dev>
+In-Reply-To: <301030@nixpkgs.nixlore.dev>
+References: <301030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301030#discussion_r1687107027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301030#pullrequestreview-2192498754
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mr/mricron/package.nix b/pkgs/by-name/mr/mricron/package.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +      keywords = [
-> +        "medical"
-> +        "imaging"
-> +        "nifti"
-> +      ];
-> +    })
-> +  ];
-> +  meta = {
+Changes requested.
 
-```suggestion
-  ];
-  
-  meta = {
-```
+Everything looks pretty good. I'd just suggest adding line breaks between logical units (as displayed in code suggestions) and I think it is good to merge then

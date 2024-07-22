@@ -1,15 +1,17 @@
-From: "xescure" <xescure@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] av1an: init at 0.4.2
-Date: Sun, 21 Jul 2024 15:09:52 +0000
-Message-ID: <292948.c2241650593@nixpkgs.nixlore.dev>
-In-Reply-To: <292948@nixpkgs.nixlore.dev>
-References: <292948@nixpkgs.nixlore.dev>
+Subject: Re: gamescope: Does not work with lutris
+Date: Mon, 22 Jul 2024 05:23:25 +0000
+Message-ID: <292620.c2242114001@nixpkgs.nixlore.dev>
+In-Reply-To: <292620@nixpkgs.nixlore.dev>
+References: <292620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292948#issuecomment-2241650593
-X-GitHub-Login: xescure
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292620#issuecomment-2242114001
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not deeply familiar with the nixpkgs merge process. What's blocking this one?
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/unable-to-activate-gamescope-capsysnice-option/37843/6

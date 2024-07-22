@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gamemode: D-Bus error
-Date: Sun, 21 Jul 2024 02:51:53 +0000
-Message-ID: <321951.closed.1721530313@nixpkgs.nixlore.dev>
-In-Reply-To: <321951@nixpkgs.nixlore.dev>
-References: <321951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [24.05] paperless-ngx: 2.9.0 -> 2.10.1
+Date: Mon, 22 Jul 2024 08:58:19 +0000
+Message-ID: <321725.c2242441652@nixpkgs.nixlore.dev>
+In-Reply-To: <321725@nixpkgs.nixlore.dev>
+References: <321725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321951
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321725#issuecomment-2242441652
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Tested again that it compiles now and the tests run.

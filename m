@@ -1,55 +1,36 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "Robert Hensing" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] nixos/btrbk: undeprecate extraPackages
-Date: Mon, 22 Jul 2024 14:47:35 +0000
-Message-ID: <329172.patch.4d3f56b92cb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] Update nixos/modules/installer/tools/nix-fallback-paths.nix
+Date: Mon, 22 Jul 2024 14:47:36 +0000
+Message-ID: <329172.patch.77df3f1792ac@nixpkgs.nixlore.dev>
 In-Reply-To: <329172@nixpkgs.nixlore.dev>
 References: <329172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329172/commits/4d3f56b92cb480a5c486fb0868d82bf93e1659e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329172/commits/77df3f1792acebc267398c91666af8597fb7a135
 X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it is required on systems where ssh access is configured for
-lz4-compressed btrfs send, but no instances are present.
-
-fixes https://github.com/NixOS/nixpkgs/issues/316676
-
-(cherry picked from commit 952b1a3d96976364fef3ebf239829dda5436151c)
+Co-authored-by: Emily <vcs@emily.moe>
 ---
- nixos/doc/manual/release-notes/rl-2405.section.md | 4 +---
- nixos/modules/services/backup/btrbk.nix           | 4 ----
- 2 files changed, 1 insertion(+), 7 deletions(-)
+ nixos/modules/installer/tools/nix-fallback-paths.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index 0129f72dd76b..6ac5c9d45a58 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -681,9 +681,7 @@ Use `services.pipewire.extraConfig` or `services.pipewire.configPackages` for Pi
-   The previous native backends remain available but are now minimally maintained. Refer to [upstream documentation](https://doc.qt.io/qt-6/qtmultimedia-index.html#ffmpeg-as-the-default-backend) for further details about each platform.
- 
- - `services.btrbk` now automatically selects and provides required compression
--  program depending on the configured `stream_compress` option. Since this
--  replaces the need for the `extraPackages` option, this option will be
--  deprecated in future releases.
-+  program depending on the configured `stream_compress` option.
- 
- - `services.github-runner` module has been removed. To configure a single GitHub Actions Runner refer to `services.github-runners.*`. Note that this will trigger a new runner registration.
- 
-diff --git a/nixos/modules/services/backup/btrbk.nix b/nixos/modules/services/backup/btrbk.nix
-index 06ca4236eaf2..fa6c67ff7cbf 100644
---- a/nixos/modules/services/backup/btrbk.nix
-+++ b/nixos/modules/services/backup/btrbk.nix
-@@ -204,10 +204,6 @@ in
-   };
-   config = mkIf (sshEnabled || serviceEnabled) {
- 
--    warnings = optional (cfg.extraPackages != []) ''
--      extraPackages option will be deprecated in future releases. Programs required for compression are now automatically selected depending on services.btrbk.instances.<name>.settings.stream_compress option.
--    '';
--
-     environment.systemPackages = [ pkgs.btrbk ] ++ cfg.extraPackages;
- 
-     security.sudo.extraRules = mkIf (sudo_doas == "sudo") [ sudoRule ];
+diff --git a/nixos/modules/installer/tools/nix-fallback-paths.nix b/nixos/modules/installer/tools/nix-fallback-paths.nix
+index f9ea7eb39597..67508cf32eef 100644
+--- a/nixos/modules/installer/tools/nix-fallback-paths.nix
++++ b/nixos/modules/installer/tools/nix-fallback-paths.nix
+@@ -1,7 +1,7 @@
+ {
+-  x86_64-linux = "/nix/store/f409bhlpp0xkzvdz95qr2yvfjfi8r9jc-nix-2.18.5";
+-  i686-linux = "/nix/store/ra39jzrxq3bcpf55aahwv5037akvylf5-nix-2.18.5";
+-  aarch64-linux = "/nix/store/xiw8a4jbnw18svgdb04hyqzg5bsjspqf-nix-2.18.5";
+-  x86_64-darwin = "/nix/store/k2gzx7i90x3h2c8g6xdi1jkwbl6ic895-nix-2.18.5";
+-  aarch64-darwin = "/nix/store/rqwymbndaqxma6p8s5brcl9k32n5xx54-nix-2.18.5";
++  x86_64-linux = "/nix/store/4rs65bbl7x7ba8xi65x3j9zfc219vp8j-nix-2.18.5";
++  i686-linux = "/nix/store/qfzjbq958jnscjl1k8wr6gmpi5876dw6-nix-2.18.5";
++  aarch64-linux = "/nix/store/ns0ir4zmhn4bj55h3vvjcx1y3h5f6gy5-nix-2.18.5";
++  x86_64-darwin = "/nix/store/h8pgzxglir6jdpv07plxz01z9ak7m9md-nix-2.18.5";
++  aarch64-darwin = "/nix/store/8grhqqmsmpsvn7d4m30g3jgwn5ik9i7k-nix-2.18.5";
+ }

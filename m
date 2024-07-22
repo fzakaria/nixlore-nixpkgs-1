@@ -1,38 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "someplaceguy" <someplaceguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intel-compute-runtime: 24.22.29735.20 -> 24.22.29735.21
-Date: Mon, 22 Jul 2024 18:43:31 +0000
-Message-ID: <329217.patch.d5a35a013985@nixpkgs.nixlore.dev>
-In-Reply-To: <329217@nixpkgs.nixlore.dev>
-References: <329217@nixpkgs.nixlore.dev>
+Subject: Build failure: elfutils (i686-linux)
+Date: Mon, 22 Jul 2024 18:45:18 +0000
+Message-ID: <329218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329217/commits/d5a35a013985b82f18ba12d5eba9eb4de5355765
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329218
+X-GitHub-Login: someplaceguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/intel-compute-runtime/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/os-specific/linux/intel-compute-runtime/default.nix b/pkgs/os-specific/linux/intel-compute-runtime/default.nix
-index 331e69c84bd0..8387963bb0d2 100644
---- a/pkgs/os-specific/linux/intel-compute-runtime/default.nix
-+++ b/pkgs/os-specific/linux/intel-compute-runtime/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "intel-compute-runtime";
--  version = "24.22.29735.20";
-+  version = "24.22.29735.21";
- 
-   src = fetchFromGitHub {
-     owner = "intel";
-     repo = "compute-runtime";
-     rev = version;
--    hash = "sha256-M+buuVTd0w1Js6eDKln+LFhQgeNU4KCbN6vK8PyUdG8=";
-+    hash = "sha256-hyHsp3UYEKwQH2GmT9ETFIjlQkLtMj7Jo4fA3BFX8EY=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config ];
+Steps to reproduce the behavior:
+1. `nix-build '<nixpkgs>' -A pkgsi686Linux.elfutils`
+
+Tested with `nixos-24.05` branch (commit 63d37ccd2d178d54e7fb691d7ec76000740ea24a).
+
+### Build log
+
+Build fails in `checkPhase`:
+```
+FAIL: run-backtrace-native.sh
+=============================
+
+case 0: expected symname 'raise' got '_dl_sysinfo_int80'
+./test-subr.sh: line 84: 12197 Aborted                 (core dumped) LD_LIBRARY_PATH="${built_library_path}${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH" $VALGRIND_CMD "$@"
+backtrace-child: no main
+FAIL run-backtrace-native.sh (exit status: 1)
+```
+### Notify maintainers
+
+cc @edolstra @r-burns
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.40, NixOS, 24.05 (Uakari), 24.05.git.b54eb1bb552c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.4`
+ - nixpkgs: `/nixdev/nixpkgs`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/329218

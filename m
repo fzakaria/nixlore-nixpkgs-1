@@ -1,62 +1,49 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zynaddsubfx: hardcode system installed banks & presets
-Date: Mon, 22 Jul 2024 01:38:21 +0000
-Message-ID: <329041.patch.e974903564c1@nixpkgs.nixlore.dev>
-In-Reply-To: <329041@nixpkgs.nixlore.dev>
-References: <329041@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.type-infer: unbreak by relaxing dep constraint
+Date: Mon, 22 Jul 2024 01:40:53 +0000
+Message-ID: <329042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329041/commits/e974903564c187fd90f20b0415e7226e0532f8b1
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329042
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #143324
----
- pkgs/applications/audio/zynaddsubfx/default.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+fixes https://hydra.nixos.org/build/264612427
 
-diff --git a/pkgs/applications/audio/zynaddsubfx/default.nix b/pkgs/applications/audio/zynaddsubfx/default.nix
-index 096c3b0af25e..91c448cded2a 100644
---- a/pkgs/applications/audio/zynaddsubfx/default.nix
-+++ b/pkgs/applications/audio/zynaddsubfx/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , fetchFromGitHub
- , callPackage
-+, fetchpatch
- 
-   # Required build tools
- , cmake
-@@ -69,9 +70,16 @@ in stdenv.mkDerivation rec {
- 
-   outputs = [ "out" "doc" ];
- 
-+  patches = [
-+    # Hardcode system installed banks & presets
-+    (fetchpatch {
-+      url = "https://patch-diff.githubusercontent.com/raw/zynaddsubfx/zynaddsubfx/pull/295.patch";
-+      hash = "sha256-UN62i9/JBs7uWTmHDKk3lkAxUXsVmIs6+6avOcL1NBg=";
-+    })
-+  ];
-+
-   postPatch = ''
-     patchShebangs rtosc/test/test-port-checker.rb src/Tests/check-ports.rb
--    substituteInPlace src/Misc/Config.cpp --replace /usr $out
-   '';
- 
-   nativeBuildInputs = [ cmake makeWrapper pkg-config ];
-@@ -87,7 +95,11 @@ in stdenv.mkDerivation rec {
-     ++ lib.optionals (guiModule == "ntk") [ ntk cairo libXpm ]
-     ++ lib.optionals (guiModule == "zest") [ libGL libX11 ];
- 
--  cmakeFlags = [ "-DGuiModule=${guiModule}" ]
-+  cmakeFlags =
-+    [
-+      "-DGuiModule=${guiModule}"
-+      "-DZYN_DATADIR=${placeholder "out"}/share/zynaddsubfx"
-+    ]
-     # OSS library is included in glibc.
-     # Must explicitly disable if support is not wanted.
-     ++ lib.optional (!ossSupport) "-DOssEnable=OFF"
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/329042
+base-commit: cdf6bef79e973154776ce171e56d1cad873dbf66

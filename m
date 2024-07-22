@@ -1,32 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wordpress: 6.5.5 -> 6.6
-Date: Mon, 22 Jul 2024 23:45:19 +0000
-Message-ID: <329275.patch.2eac0cd70f5d@nixpkgs.nixlore.dev>
-In-Reply-To: <329275@nixpkgs.nixlore.dev>
-References: <329275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Adopt elisp packages
+Date: Mon, 22 Jul 2024 23:45:49 +0000
+Message-ID: <329249.rc1687250753@nixpkgs.nixlore.dev>
+In-Reply-To: <329249.rc1687241976@nixpkgs.nixlore.dev>
+References: <329249@nixpkgs.nixlore.dev> <329249.rc1687241976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329275/commits/2eac0cd70f5dc8f748a03d93f007206427729874
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329249#discussion_r1687250753
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/wordpress/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/elisp-ffi/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/elisp-ffi/default.nix
+> @@ -1,9 +1,10 @@
+>  {
+>    lib,
+> -  melpaBuild,
+>    fetchFromGitHub,
+> -  pkg-config,
+>    libffi,
+> +  melpaBuild,
+> +  pkg-config,
 
-diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
-index aab023ce4baf..2c77bf8c2fe2 100644
---- a/pkgs/servers/web-apps/wordpress/default.nix
-+++ b/pkgs/servers/web-apps/wordpress/default.nix
-@@ -9,7 +9,7 @@
-     hash = "sha256-aLOO/XgjI3d/+1BpHDT2pGR697oceghjzOId1MjC+wQ=";
-   };
-   wordpress6_5 = {
--    version = "6.5.5";
--    hash = "sha256-bIRmTqmzIRo1KdhAcJa1GxhVcTEiEaLFPzlNFbzfLcQ=";
-+    version = "6.6";
-+    hash = "sha256-pfg4R53RRvkXOnA2NRWz3DSi51LM9txUTeoLND7yWQk=";
-   };
- }
+Since I will be the maintainer of this package, let me keep this in my personal style.

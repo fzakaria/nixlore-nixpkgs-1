@@ -1,15 +1,15 @@
-From: "CryoMyst" <CryoMyst@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libidn2
-Date: Wed, 17 Jul 2024 00:06:10 +0000
-Message-ID: <315742.c2232039177@nixpkgs.nixlore.dev>
-In-Reply-To: <315742@nixpkgs.nixlore.dev>
-References: <315742@nixpkgs.nixlore.dev>
+Subject: Re: Package request: vim plugin for search and replace https://github.com/MagicDuck/grug-far.nvim/
+Date: Mon, 22 Jul 2024 14:09:32 +0000
+Message-ID: <315744.closed.1721657372@nixpkgs.nixlore.dev>
+In-Reply-To: <315744@nixpkgs.nixlore.dev>
+References: <315744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315742#issuecomment-2232039177
-X-GitHub-Login: CryoMyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315744
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I removed `boot.binfmt.emulatedSystems` and `nix.settings.extra-platforms` options I had and it seemed to build now on my computer.
+Closed.

@@ -1,22 +1,21 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "CobaltCause" <CobaltCause@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsPackages: add updateScript's
-Date: Mon, 22 Jul 2024 23:01:10 +0000
-Message-ID: <329005.rc1687225747@nixpkgs.nixlore.dev>
-In-Reply-To: <329005.r2192676293@nixpkgs.nixlore.dev>
-References: <329005@nixpkgs.nixlore.dev> <329005.r2192676293@nixpkgs.nixlore.dev>
+Subject: Re: Graphical freeze on boot
+Date: Mon, 22 Jul 2024 23:02:20 +0000
+Message-ID: <328972.c2243954072@nixpkgs.nixlore.dev>
+In-Reply-To: <328972@nixpkgs.nixlore.dev>
+References: <328972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329005#discussion_r1687225747
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328972#issuecomment-2243954072
+X-GitHub-Login: CobaltCause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/git-undo/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/git-undo/default.nix
-> @@ -15,6 +16,8 @@ melpaBuild {
->      hash = "sha256-cVkK9EF6qQyVV3uVqnBEjF8e9nEx/8ixnM8PvxqCyYE=";
->    };
->  
-> +    passthru.updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
+It might help to know some more about your setup to debug this:
 
-wrong indentation
+1. What model GPU is this happening with?
+2. Is the machine in question a laptop or a desktop? (I see your logs say "desktopnix" but asking anyway to make sure)
+3. Is the monitor physically connected directly to the GPU's display outputs?
+
+Also, can you SSH into the machine while the screen is frozen?

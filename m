@@ -1,40 +1,67 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Pantheon updates 2024-07-22
-Date: Mon, 22 Jul 2024 12:39:49 +0000
-Message-ID: <329144@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pantheon.elementary-terminal: 6.1.2 -> 6.2.0
+Date: Mon, 22 Jul 2024 12:39:50 +0000
+Message-ID: <329144.patch.5cc38f8dd972@nixpkgs.nixlore.dev>
+In-Reply-To: <329144@nixpkgs.nixlore.dev>
+References: <329144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329144/commits/5cc38f8dd972429ec7717f1a51df176799f3dbe2
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc https://github.com/NixOS/nixpkgs/pull/312449
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/elementary/terminal/compare/6.1.2...6.2.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/329144
-base-commit: af81d1b24bcf039613a11ae4bcc03b7415d7cae0
+ .../pantheon/apps/elementary-terminal/default.nix     | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/apps/elementary-terminal/default.nix b/pkgs/desktops/pantheon/apps/elementary-terminal/default.nix
+index 7109b8372b7d..a0efe9432965 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-terminal/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-terminal/default.nix
+@@ -5,7 +5,6 @@
+ , pkg-config
+ , meson
+ , ninja
+-, python3
+ , vala
+ , desktop-file-utils
+ , gtk3
+@@ -21,13 +20,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "elementary-terminal";
+-  version = "6.1.2";
++  version = "6.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = "terminal";
+     rev = version;
+-    sha256 = "sha256-k+xowr9HmOUgNkn25uj+oV7AtG9EZfgFDop0Z+H7b3Q=";
++    sha256 = "sha256-o5hMrsn6OBk/2ycCDdT8n6gQUWcRuoaHqnmkODnJ6B8=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -35,7 +34,6 @@ stdenv.mkDerivation rec {
+     meson
+     ninja
+     pkg-config
+-    python3
+     vala
+     wrapGAppsHook3
+     xvfb-run
+@@ -51,11 +49,6 @@ stdenv.mkDerivation rec {
+     vte
+   ];
+ 
+-  postPatch = ''
+-    chmod +x meson/post_install.py
+-    patchShebangs meson/post_install.py
+-  '';
+-
+   passthru = {
+     updateScript = nix-update-script { };
+   };

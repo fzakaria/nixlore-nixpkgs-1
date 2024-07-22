@@ -1,26 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/ollama: replace flawed sandboxing option
-Date: Mon, 22 Jul 2024 00:12:18 +0000
-Message-ID: <328713.c2241829874@nixpkgs.nixlore.dev>
-In-Reply-To: <328713@nixpkgs.nixlore.dev>
-References: <328713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs updater: trivialBuild -> melpaBuild
+Date: Mon, 22 Jul 2024 00:15:22 +0000
+Message-ID: <329008.rc1685842410@nixpkgs.nixlore.dev>
+In-Reply-To: <329008.rc1685825476@nixpkgs.nixlore.dev>
+References: <329008@nixpkgs.nixlore.dev> <329008.rc1685825476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328713#issuecomment-2241829874
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329008#discussion_r1685842410
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-level=WARN source=gpu.go:212 msg="error looking up system memory" error="open /proc/meminfo: no such file or directory"
-```
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/updater-emacs.nix b/pkgs/applications/editors/emacs/elisp-packages/updater-emacs.nix
+> @@ -3,27 +3,30 @@ let
+> [...]
+>        pname = "promise";
+> -      version = "1";
+> +      version = "0-unstable-2019-06-07";
+> +
+>        src = pkgs.fetchFromGitHub {
+> -        owner = "bendlas";
+> -        repo = "emacs-promise";
+> +        owner = "emacsmirror";
 
-Fixed by setting `ProcSubset = "all"`.
-
-```
-level=WARN source=amd_linux.go:186 msg="amdgpu too old gfx000" gpu=0
-level=WARN source=amd_linux.go:186 msg="amdgpu too old gfx000" gpu=1
-```
-
-Fixed by moving `DeviceAllow=` to device types, rather than paths.
+I do not see why emacsmirror is more reliable than the original repo.  Could you tell me the reason behind it?  Does emacsmirror have a policy of never deleting a mirrored repo?  BTW, I am curious why this specific repo is mirrored.

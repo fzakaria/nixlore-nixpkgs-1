@@ -1,51 +1,90 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gcc{6,7,8,9}: fix Darwin build failures on staging-next
-Date: Mon, 22 Jul 2024 04:11:12 +0000
-Message-ID: <329065@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/3]_gcc:_drop_rpath_from_build_on_platforms_that_don?= =?utf-8?q?=E2=80=99t_set_rpaths?=
+Date: Mon, 22 Jul 2024 04:11:13 +0000
+Message-ID: <329065.patch.ea889da7e6a1@nixpkgs.nixlore.dev>
+In-Reply-To: <329065@nixpkgs.nixlore.dev>
+References: <329065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329065/commits/ea889da7e6a16078e32f341bfbe24b5efad7cd53
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fix Darwin builds of GCC on staging-next https://github.com/NixOS/nixpkgs/pull/328673.
-
-- https://hydra.nixos.org/build/266906260
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Darwin uses absolute path install names, so setting rpaths is unnecessary. This fixes breakage on older versions of GCC that try to set a deployment target that does not support rpaths.
 ---
+ .../compilers/gcc/common/builder.nix          | 46 ++++++++++++++++---
+ 1 file changed, 40 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329065
-base-commit: 968bf02dc2412aa7f119051e8199ee2517c9bf45
+diff --git a/pkgs/development/compilers/gcc/common/builder.nix b/pkgs/development/compilers/gcc/common/builder.nix
+index 25c564633865..9a254ef59c02 100644
+--- a/pkgs/development/compilers/gcc/common/builder.nix
++++ b/pkgs/development/compilers/gcc/common/builder.nix
+@@ -7,6 +7,14 @@
+ let
+   forceLibgccToBuildCrtStuff =
+     import ./libgcc-buildstuff.nix { inherit lib stdenv; };
++
++  # todo(@reckenrode) Remove in staging. This is ugly, but it avoid unwanted rebuilds on Darwin and Linux.
++  enableDarwinFixesForStagingNext =
++    version:
++    stdenv.buildPlatform.isDarwin
++    && stdenv.buildPlatform.isx86_64
++    && lib.versionAtLeast version "6"
++    && lib.versionOlder version "10";
+ in
+ 
+ originalAttrs: (stdenv.mkDerivation (finalAttrs: originalAttrs // {
+@@ -20,9 +28,20 @@ originalAttrs: (stdenv.mkDerivation (finalAttrs: originalAttrs // {
+ 
+     if test "$staticCompiler" = "1"; then
+         EXTRA_LDFLAGS="-static"
+-    else
+-        EXTRA_LDFLAGS="-Wl,-rpath,''${!outputLib}/lib"
+-    fi
++    ${
++      if enableDarwinFixesForStagingNext finalAttrs.version then
++        ''
++          elif test "''${NIX_DONT_SET_RPATH-}" != "1"; then
++              EXTRA_LDFLAGS="-Wl,-rpath,''${!outputLib}/lib"
++          else
++              EXTRA_LDFLAGS=""
++        ''
++      else
++        ''
++          else
++              EXTRA_LDFLAGS="-Wl,-rpath,''${!outputLib}/lib"
++        ''
++    }fi
+ 
+     # GCC interprets empty paths as ".", which we don't want.
+     if test -z "''${CPATH-}"; then unset CPATH; fi
+@@ -56,9 +75,24 @@ originalAttrs: (stdenv.mkDerivation (finalAttrs: originalAttrs // {
+                 extraLDFlags=("-L/usr/lib64" "-L/usr/lib")
+                 libc_libdir="/usr/lib"
+             fi
+-            extraLDFlags=("-L$libc_libdir" "-rpath" "$libc_libdir"
+-                          "''${extraLDFlags[@]}")
+-            for i in "''${extraLDFlags[@]}"; do
++            ${
++              if enableDarwinFixesForStagingNext finalAttrs.version then
++                ''
++                  extraLDFlags=("-L$libc_libdir")
++                          nixDontSetRpathVar=NIX_DONT_SET_RPATH''${post}
++                          if test "''${!nixDontSetRpathVar-}" != "1"; then
++                              extraLDFlags+=("-rpath" "$libc_libdir")
++                          fi
++                          extraLDFlags+=("''${extraLDFlags[@]}")
++                ''
++              else
++                ''
++                  extraLDFlags=("-L$libc_libdir" "-rpath" "$libc_libdir"
++                                        "''${extraLDFlags[@]}")
++                ''
++# The strange indentation with the next line is to ensure the string renders the same when the condition is false,
++# which is necessary to prevent unwanted rebuilds in staging-next.
++}        for i in "''${extraLDFlags[@]}"; do
+                 declare -g EXTRA_LDFLAGS''${post}+=" -Wl,$i"
+             done
+         done

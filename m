@@ -1,12 +1,12 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gvmd: init at 23.4.0
-Date: Mon, 22 Jul 2024 22:21:03 +0000
-Message-ID: <303758.rc1687198824@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jul 2024 22:21:33 +0000
+Message-ID: <303758.rc1687199121@nixpkgs.nixlore.dev>
 In-Reply-To: <303758.rc1687179817@nixpkgs.nixlore.dev>
 References: <303758@nixpkgs.nixlore.dev> <303758.rc1687179817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303758#discussion_r1687198824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303758#discussion_r1687199121
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace doc/CMakeLists.txt \
 > +                        --replace-fail "share/doc/gvm/html/" "\''${GMP_DIR}/doc/gvm/html/" \
 
-![image](https://github.com/user-attachments/assets/0083fcc4-16e4-4d23-8ed9-e48edb646f8b)
+Please run:
+
+> editorconfig-checker pkgs/by-name/gv/gvmd/package.nix
+
+(And then you better understand what you are doing.)
+
+![image](https://github.com/user-attachments/assets/dd56eff9-ae4b-42c7-9e4f-9391554b3c72)

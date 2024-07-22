@@ -1,27 +1,48 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/espanso: fix wayland problems due to missing capabilities
-Date: Mon, 22 Jul 2024 17:31:19 +0000
-Message-ID: <328890.c2243467857@nixpkgs.nixlore.dev>
-In-Reply-To: <328890@nixpkgs.nixlore.dev>
-References: <328890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pytest-recording: 0.13.1 -> 0.13.2
+Date: Mon, 22 Jul 2024 17:33:34 +0000
+Message-ID: <329024.c2243471651@nixpkgs.nixlore.dev>
+In-Reply-To: <329024@nixpkgs.nixlore.dev>
+References: <329024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328890#issuecomment-2243467857
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329024#issuecomment-2243471651
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think your points are fair but also might miss my point:
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-> If this is run as a system service, users might be unaware of the fact that there is a service running that could, in principle, capture their keystrokes.
+Result of `nixpkgs-review pr 329024` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-From what I understand, setting these capabilities in effect gives this service the ability to capture and modify all content on the device -- including those same keystrokes, so I don't think it makes a difference. With these capabilities you are basically running espanso as `setuid root`, even though the espanso team promises to be well behaved and drop privileges as soon and as low as it can.
+  4 packages failed to build and already failed to build on hydra master:
 
-One thing I'm unsure of is WRT multiple user-level installs; the espanso config usually goes somewhere in `~/.config`, so I'm not sure how well that would work if multiple users wanted to run their own snippets (perhaps one of the `%i`-style replacements for the user?).
+- python311Packages.okta: plain log <https://termbin.com/0wq9>
+- python311Packages.pytrends: plain log <https://termbin.com/w8r4>
+- python312Packages.okta: plain log <https://termbin.com/7f4y>
+- python312Packages.pytrends: plain log <https://termbin.com/u226>
 
-Other ideas perhaps worth looking into (you may have already done this): the `CapabilityBoundingSet` systemd option seems to be how a few other packages have set `CAP_DAC_OVERRIDE`:
+  4 packages failed to build and are new build failures:
 
-- https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html#Capabilities
-- https://github.com/NixOS/nixpkgs/blob/3f8971c0e2d499dea8282e5ff16bd9c9bd2788cc/nixos/modules/services/networking/tetrd.nix#L84
-- https://github.com/NixOS/nixpkgs/blob/3f8971c0e2d499dea8282e5ff16bd9c9bd2788cc/nixos/modules/services/monitoring/netdata.nix#L294
+- python311Packages.okta.dist: plain log <https://termbin.com/3g6j>
+- python311Packages.pytrends.dist: plain log <https://termbin.com/4itf>
+- python312Packages.okta.dist: plain log <https://termbin.com/hqym>
+- python312Packages.pytrends.dist: plain log <https://termbin.com/fv6r>
+
+14 packages built:
+
+- buku
+- buku.dist
+- python311Packages.pystac
+- python311Packages.pystac.dist
+- python311Packages.pytest-recording
+- python311Packages.pytest-recording.dist
+- python311Packages.rio-tiler
+- python311Packages.rio-tiler.dist
+- python312Packages.pystac
+- python312Packages.pystac.dist
+- python312Packages.pytest-recording
+- python312Packages.pytest-recording.dist
+- python312Packages.rio-tiler
+- python312Packages.rio-tiler.dist

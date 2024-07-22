@@ -1,39 +1,32 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {gradle.fetchDeps,shattered-pixel-dungeon}: fix eval on Nix 2.3.18
-Date: Mon, 22 Jul 2024 18:07:08 +0000
-Message-ID: <329212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] shattered-pixel-dungeon: fix evaluation on Nix 2.3.18
+Date: Mon, 22 Jul 2024 18:07:09 +0000
+Message-ID: <329212.patch.422f60a99282@nixpkgs.nixlore.dev>
+In-Reply-To: <329212@nixpkgs.nixlore.dev>
+References: <329212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329212/commits/422f60a992828af40dc41b6528c67d581019e18c
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Motivation
-
-I discovered this problem developing tests for `nixpkgs-check-by-name` in nixos/nixpkgs-check-by-name#79. Nix 2.3.18 is `nixVersions.minimum`.
-
-The changes were introduced in #272380. CC @chayleaf.
-
-## Description of changes
-
-- [x] Use `./. + "relative path"` instead of constructing a path with newer Nix syntax.
-- [x] Use `lib.compareLists` instead of comparing lists directly.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested, as applicable:
-  - [x] Nix 2.3.18 (`nixVersions.minimum`)
-  - [x] Nix 2.23.2 (`nixVersions.latest`)
-  - [x] Nix 2.18.5 (`nixVersions.stable`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+To reproduce, run `nix shell nixpkgs#nixVersions.minimum --command nix-build -A shattered-pixel-dungeon`
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/329212
-base-commit: 27ab0078d8c9578583f6891ca506fb8c1e13b37c
+ pkgs/games/shattered-pixel-dungeon/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/games/shattered-pixel-dungeon/generic.nix b/pkgs/games/shattered-pixel-dungeon/generic.nix
+index 7f2f3a14a4d2..3e81c54bba91 100644
+--- a/pkgs/games/shattered-pixel-dungeon/generic.nix
++++ b/pkgs/games/shattered-pixel-dungeon/generic.nix
+@@ -53,7 +53,7 @@ let
+     keywords = [ "roguelike" "dungeon" "crawler" ];
+   };
+ 
+-  depsPath' = if depsPath != null then depsPath else ./${pname}/deps.json;
++  depsPath' = if depsPath != null then depsPath else ./. + "/${pname}/deps.json";
+ 
+ in stdenv.mkDerivation (cleanAttrs // {
+   inherit pname version src patches postPatch;

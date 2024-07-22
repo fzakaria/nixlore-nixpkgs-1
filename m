@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] creality-print: init at 4.3.7
-Date: Mon, 22 Jul 2024 13:31:25 +0000
-Message-ID: <308854.c2242970895@nixpkgs.nixlore.dev>
-In-Reply-To: <308854@nixpkgs.nixlore.dev>
-References: <308854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Luau: installs libraries + headers
+Date: Mon, 22 Jul 2024 14:18:24 +0000
+Message-ID: <308906.c2243080523@nixpkgs.nixlore.dev>
+In-Reply-To: <308906@nixpkgs.nixlore.dev>
+References: <308906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308854#issuecomment-2242970895
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308906#issuecomment-2243080523
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Which means this does not have full Wayland support.
+@thomascft the installPhase is a "lot" of specific code that I am afraid can break easily. Is upstream reluctant to add pkg-config support ? I dont think it's a very used package so if you put yourself as a maintainer, that would be a bit more reassuring.

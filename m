@@ -1,19 +1,18 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "litchipi" <litchipi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kondo: install shell completion
-Date: Mon, 22 Jul 2024 12:08:26 +0000
-Message-ID: <328729.r2191398103@nixpkgs.nixlore.dev>
-In-Reply-To: <328729@nixpkgs.nixlore.dev>
-References: <328729@nixpkgs.nixlore.dev>
+Subject: Re: `mealie` crashes on start-up, complaining about access to `/app/data`
+Date: Mon, 22 Jul 2024 12:10:31 +0000
+Message-ID: <329020.c2242803586@nixpkgs.nixlore.dev>
+In-Reply-To: <329020@nixpkgs.nixlore.dev>
+References: <329020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328729#pullrequestreview-2191398103
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329020#issuecomment-2242803586
+X-GitHub-Login: litchipi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@CoderThomasB `mealie` was made for service inside a docker container. We had to patch the sources in order to change the data dir based on some env vars.
+So you'll need to setup environment variables like what is done on the module (See https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-apps/mealie.nix#L58)
 
-Tested build with `nix build .#kondo` and `nix build .#pkgsCross.aarch64-multiplatform.kondo` from `x86_64-linux`.
-
-Reviewed-by: SFrijters <SFrijters@users.noreply.github.com>
+@eclairevoyant Do you think a specific description (or maybe just a comment) in the package should be done ? Or should I just close this issue as "not a bug" ?

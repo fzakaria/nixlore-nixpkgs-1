@@ -1,29 +1,17 @@
 From: "luisnquin" <luisnquin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] encore: init at version 1.39.0
-Date: Mon, 22 Jul 2024 20:29:30 +0000
-Message-ID: <328519.rc1687106592@nixpkgs.nixlore.dev>
-In-Reply-To: <328519.rc1685107400@nixpkgs.nixlore.dev>
-References: <328519@nixpkgs.nixlore.dev> <328519.rc1685107400@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jul 2024 20:31:00 +0000
+Message-ID: <328519.c2243762444@nixpkgs.nixlore.dev>
+In-Reply-To: <328519@nixpkgs.nixlore.dev>
+References: <328519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328519#discussion_r1687106592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328519#issuecomment-2243762444
 X-GitHub-Login: luisnquin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/en/encore/package.nix b/pkgs/by-name/en/encore/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    rev = "v${version}";
-> +    hash = "sha256-71vzo52vV4VilBnLZxIWDKIY08rfTavMZ57qgi4pip8=";
-> +  };
-> +
-> +  doCheck = true;
-> +
-> +  subPackages =
-> +    [ "cli/cmd/encore" "cli/cmd/git-remote-encore" "cli/cmd/tsbundler-encore" ];
+@afh I just pushed new changes with the tsparser included
 
-Because there's a lifetime error in the Rust code, I'm not sure if that only happens on Nix since I wasn't able to build it with my normal shell due to a lack of time
-
-![image](https://github.com/user-attachments/assets/33a210d1-1e4d-4633-9502-2b8d669fe480)
+However @fmway you can find those changes in [this flake too](https://github.com/luisnquin/nixpkgs-extra/blob/main/pkgs/applications/development/encore.nix)

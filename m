@@ -1,27 +1,21 @@
-From: "Guekka" <Guekka@users.noreply.github.com>
+From: "a1994sc" <a1994sc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcpkg: make builtin-baseline work
-Date: Mon, 22 Jul 2024 11:32:06 +0000
-Message-ID: <328937.rc1686402207@nixpkgs.nixlore.dev>
-In-Reply-To: <328937.patch.79e11b3ca110@nixpkgs.nixlore.dev>
-References: <328937@nixpkgs.nixlore.dev> <328937.patch.79e11b3ca110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zarf: add shell completion
+Date: Mon, 22 Jul 2024 11:34:16 +0000
+Message-ID: <328975.c2242739372@nixpkgs.nixlore.dev>
+In-Reply-To: <328975@nixpkgs.nixlore.dev>
+References: <328975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328937#discussion_r1686402207
-X-GitHub-Login: Guekka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328975#issuecomment-2242739372
+X-GitHub-Login: a1994sc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vc/vcpkg/package.nix b/pkgs/by-name/vc/vcpkg/package.nix
-> @@ -32,12 +37,21 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-> [...]
-> +        # if the user running vcpkg doesn’t own $out/share/vcpkg.
-> +        makeWrapper "${git}/bin/git" "$out/libexec/vcpkg/git" \
-> +          --add-flags -c --add-flags safe.directory="$out/share/vcpkg"
-> +
->          makeWrapper "${vcpkg-tool}/bin/vcpkg" "$out/bin/vcpkg" \
-> -          --set-default VCPKG_ROOT "$out/share/vcpkg"
-> +          --set-default VCPKG_ROOT "$out/share/vcpkg" \
-> +          --prefix PATH : "$out/libexec/git"
+> Could you guard the generation of the completions for cross-compilation, e.g. `lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform)`?
 
-Using `--prefix` means the user can use their own `git`, which would remove this change and likely break this feature. Shouldn't we use `--set`?
+I'm not 100% sure you mean by this, do you mind elaborating?
+
+> Also, the most common practice is to generate and install shell completions in one step, without temp files, see for example #327130 .
+
+Sure, I can update the PR in a little bit, thank you.

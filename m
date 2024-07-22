@@ -1,18 +1,19 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emscriptenPackages.boost: init
-Date: Mon, 22 Jul 2024 15:28:45 +0000
-Message-ID: <329178.c2243240374@nixpkgs.nixlore.dev>
-In-Reply-To: <329178@nixpkgs.nixlore.dev>
-References: <329178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imposm: 0.13.2 -> 0.14.0
+Date: Mon, 22 Jul 2024 15:29:17 +0000
+Message-ID: <329179.c2243241551@nixpkgs.nixlore.dev>
+In-Reply-To: <329179@nixpkgs.nixlore.dev>
+References: <329179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329178#issuecomment-2243240374
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329179#issuecomment-2243241551
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ℹ️ Building this on on linux fails with
-> ./bootstrap.sh: line 195: ./tools/build/src/engine/build.sh: not found
+Result of `nixpkgs-review pr 329179` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-🤔
+  1 package built:
+
+- imposm

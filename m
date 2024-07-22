@@ -1,45 +1,61 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "mcrocker" <mcrocker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] md-tui: 0.8.1 -> 0.8.3
-Date: Mon, 22 Jul 2024 15:51:26 +0000
-Message-ID: <329190.patch.5f2c64dc00c9@nixpkgs.nixlore.dev>
-In-Reply-To: <329190@nixpkgs.nixlore.dev>
-References: <329190@nixpkgs.nixlore.dev>
+Subject: Build failure: mkdocs-awesome-pages-plugin
+Date: Mon, 22 Jul 2024 15:59:40 +0000
+Message-ID: <329191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329190/commits/5f2c64dc00c9237148e7604a06af80e8feaadf85
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329191
+X-GitHub-Login: mcrocker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/henriklovhaug/md-tui/compare/refs/tags/v0.8.1...v0.8.3
+### Steps To Reproduce
 
-Changelog: https://github.com/henriklovhaug/md-tui/blob/refs/tags/v0.8.3/CHANGELOG.md
+Steps to reproduce the behavior:
+1. Create shell.nix:
+   ```
+   # shell.nix
+   let
+     pkgs = import (fetchTarball "https://github.com/NixOS/nixpkgs/archive/1d9c2c9b3e71b9ee663d11c5d298727dace8d374.tar.gz") {};  # unstable 2024-07-19T18:15:17-0500
+     # pkgs = import (fetchTarball "https://github.com/NixOS/nixpkgs/archive/c19d62ad2265b16e2199c5feb4650fe459ca1c46.tar.gz") {}; # unstable 2024-07-21T14:07:44-0500 latest, but tagged with Build Problem, so used the previous one,
+   in pkgs.mkShell {
+     packages = [
+       (pkgs.python3.withPackages (python-pkgs: [
+         python-pkgs.mkdocs # Not needed for the failue, but seems logical to have it here,
+         python-pkgs.mkdocs-awesome-pages-plugin
+       ]))
+     ];
+   }
+   ```
+2. run `nix-shell` command,
+
+### Build log
+
+https://gist.github.com/mcrocker/74f7ce884d33011de17b6993c710a270
+
+### Additional context
+
+* mkdocs-awesome-pages-plugin is only available in unstable, so pinned to a recent build hash to ensure reproducibility, but fails with 
+* fails the same way for python3, python311 and python312
+
+### Notify maintainers
+
+@phaer 
+
+### Metadata
+
+```console
+user@developer ~/g/d-mkdocs (JiraID-bug-description)> nix-shell -p nix-info --run "nix-info -m"                     10:35:05
+ - system: `"x86_64-linux"`
+ - host os: `Linux 3.10.0-1160.118.1.el7.x86_64, CentOS Linux, 7 (Core), nobuild`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.22.1`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+
+```
+
 ---
- pkgs/by-name/md/md-tui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/md/md-tui/package.nix b/pkgs/by-name/md/md-tui/package.nix
-index 6530ed3f4b7f..0149042406d5 100644
---- a/pkgs/by-name/md/md-tui/package.nix
-+++ b/pkgs/by-name/md/md-tui/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "md-tui";
--  version = "0.8.1";
-+  version = "0.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "henriklovhaug";
-     repo = "md-tui";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-AwJvB1xLsJCr+r0RJi8jH50QlPq7mbUibvmvYZJi9XE=";
-+    hash = "sha256-21h1r6rhjFTOhebMS9PO3/OLKKEeFPVpWThFdgxKhh4=";
-   };
- 
--  cargoHash = "sha256-QapogSDuAiQWbCFFwPiaSpvLHn0oRLwBEBuB44MN/t0=";
-+  cargoHash = "sha256-wONvublKzJnVVUjf1z9V4RwSkHg+HSoTGYvnMdslAYg=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/issues/329191

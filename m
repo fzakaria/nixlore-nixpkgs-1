@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant.python.pkgs.pytest-homeassistant-custom-component: init at 0.13.147
-Date: Mon, 22 Jul 2024 13:47:31 +0000
-Message-ID: <329121.c2243007868@nixpkgs.nixlore.dev>
-In-Reply-To: <329121@nixpkgs.nixlore.dev>
-References: <329121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pylsp-rope: add missing setuptools build dependency
+Date: Mon, 22 Jul 2024 13:51:09 +0000
+Message-ID: <329137.merged.1721656269@nixpkgs.nixlore.dev>
+In-Reply-To: <329137@nixpkgs.nixlore.dev>
+References: <329137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329121#issuecomment-2243007868
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329137
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does that even work? I would suspect this triggering an infinite recursion.
-
-It doesn't if done right. Check out https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/package-management/poetry/default.nix.
+Merged into master as 9516b99b0c604c67e5b5ecabff51a8a0b62de8dd.

@@ -1,24 +1,18 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "bbenno" <bbenno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] graylog-5_2: 5.2.7 -> 5.2.9
-Date: Mon, 22 Jul 2024 23:32:42 +0000
-Message-ID: <327730.c2243982058@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jul 2024 23:43:47 +0000
+Message-ID: <327730.c2243992198@nixpkgs.nixlore.dev>
 In-Reply-To: <327730@nixpkgs.nixlore.dev>
 References: <327730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327730#issuecomment-2243982058
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327730#issuecomment-2243992198
+X-GitHub-Login: bbenno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+> Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-327730-to-release-24.05 origin/release-24.05
-cd .worktree/backport-327730-to-release-24.05
-git switch --create backport-327730-to-release-24.05
-git cherry-pick -x 7a8a2eead7072ad66fb203eac21cb9d8d86ac110 aabff57ea6ccd808bc4257cbe70adaa9ed3b4641
-```
+Since https://github.com/NixOS/nixpkgs/pull/324698 has not yet been backported to `release-24.05` (see also: https://github.com/NixOS/nixpkgs/pull/329274), cherry-picking commit [7a8a2ee](https://github.com/NixOS/nixpkgs/commits/7a8a2eead7072ad66fb203eac21cb9d8d86ac110) fails.
+Adjusting this commit (e.g., by dropping changes for `graylog/6_0.nix`) risks breaking Graylog 6.0 if the backports are merged in incorrect order. Therefore, I suggest waiting until aforementioned backport is applied and then backport this PR.

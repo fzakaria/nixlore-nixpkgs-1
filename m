@@ -1,87 +1,27 @@
-From: "Axel Karjalainen" <axel@axka.fi>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] otadump: init at 0.1.2
-Date: Mon, 22 Jul 2024 10:58:03 +0000
-Message-ID: <329129.patch.9bdb97c052d5@nixpkgs.nixlore.dev>
-In-Reply-To: <329129@nixpkgs.nixlore.dev>
-References: <329129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] parmetis: use github/KarypisLab/ParMETIS as source
+Date: Mon, 22 Jul 2024 11:00:25 +0000
+Message-ID: <329102.rc1686367581@nixpkgs.nixlore.dev>
+In-Reply-To: <329102.rc1686236396@nixpkgs.nixlore.dev>
+References: <329102@nixpkgs.nixlore.dev> <329102.rc1686236396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329129/commits/9bdb97c052d5d51a05b05081e9eb249131fab809
-X-GitHub-Login: axelkar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329102#discussion_r1686367581
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ot/otadump/no-static.patch | 13 ++++++++
- pkgs/by-name/ot/otadump/package.nix     | 41 +++++++++++++++++++++++++
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/by-name/ot/otadump/no-static.patch
- create mode 100644 pkgs/by-name/ot/otadump/package.nix
+> diff --git a/pkgs/by-name/pa/parmetis/package.nix b/pkgs/by-name/pa/parmetis/package.nix
+> @@ -1,21 +1,25 @@
+> [...]
+> +    hash = "sha256-8tmiMbfPl/H+5ujJZjET6/bCQNQH08EYxVs2M9a+bl8=";
+>    };
+>  
+>    nativeBuildInputs = [ cmake ];
+>    buildInputs = [ mpi ];
+>  
+> +  enableParallelBuilding = true;
+> +
 
-diff --git a/pkgs/by-name/ot/otadump/no-static.patch b/pkgs/by-name/ot/otadump/no-static.patch
-new file mode 100644
-index 000000000000..f9ba98be1c33
---- /dev/null
-+++ b/pkgs/by-name/ot/otadump/no-static.patch
-@@ -0,0 +1,13 @@
-+diff --git a/Cargo.toml b/Cargo.toml
-+index 65be773..3499dee 100644
-+--- a/Cargo.toml
-++++ b/Cargo.toml
-+@@ -30,7 +30,7 @@ nom = "7.1.3"
-+ nom-derive = "0.10.1"
-+ prost = "0.11.8"
-+ rayon = "1.7.0"
-+-rust-lzma = { version = "0.6.0", features = ["static"] }
-++rust-lzma = "0.6.0"
-+ sha2 = "0.10.6"
-+ sync-unsafe-cell = "0.1.0"
-+ tempfile = "3.6.0"
-diff --git a/pkgs/by-name/ot/otadump/package.nix b/pkgs/by-name/ot/otadump/package.nix
-new file mode 100644
-index 000000000000..2567cf28ee8a
---- /dev/null
-+++ b/pkgs/by-name/ot/otadump/package.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  pkg-config,
-+  protobuf,
-+  xz,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "otadump";
-+  version = "0.1.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "crazystylus";
-+    repo = "otadump";
-+    rev = version;
-+    hash = "sha256-4zPVcTU+0otV4EPQi80uSRkpRo9XzI0V3Kr17ugXX2U=";
-+  };
-+
-+  patches = [ ./no-static.patch ];
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    protobuf
-+  ];
-+
-+  buildInputs = [ xz ];
-+
-+  doCheck = false; # There are no tests
-+
-+  cargoHash = "sha256-lTzEgy9mevkmefvTZT9hEBHN5I+kXVqTev5+sy/JoaE=";
-+
-+  meta = {
-+    description = "Command-line tool to extract partitions from Android OTA files";
-+    homepage = "https://github.com/crazystylus/otadump";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.axka ];
-+    mainProgram = "otadump";
-+  };
-+}
+I think it might just be Ninja that defaults to parallel builds? I would suggest adding `ninja` next to `cmake` in `nativeBuildInputs`, which should be faster than even a parallel Make build.

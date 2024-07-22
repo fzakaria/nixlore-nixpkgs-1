@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.alpha-vantage: 2.3.1 -> 3.0.0
-Date: Mon, 22 Jul 2024 12:58:00 +0000
-Message-ID: <329149@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.alpha-vantage: 2.3.1 -> 3.0.0
+Date: Mon, 22 Jul 2024 12:58:01 +0000
+Message-ID: <329149.patch.fdff445831f9@nixpkgs.nixlore.dev>
+In-Reply-To: <329149@nixpkgs.nixlore.dev>
+References: <329149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329149/commits/fdff445831f94cfd8b3ad70c1fb42830a0be9a2d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,62 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/RomelTorres/alpha_vantage/compare/refs/tags/v2.3.1...v3.0.0
 
 Changelog: https://github.com/RomelTorres/alpha_vantage/releases/tag/3.0.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/alpha-vantage/default.nix  | 23 ++++++++++++++-----
+ 1 file changed, 17 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329149
-base-commit: b9db2ab52d3b32c2342e833a6588ff147d89efaa
+diff --git a/pkgs/development/python-modules/alpha-vantage/default.nix b/pkgs/development/python-modules/alpha-vantage/default.nix
+index b68fc39bc137..3e39efa7d384 100644
+--- a/pkgs/development/python-modules/alpha-vantage/default.nix
++++ b/pkgs/development/python-modules/alpha-vantage/default.nix
+@@ -14,7 +14,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "alpha-vantage";
+-  version = "2.3.1";
++  version = "3.0.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -22,10 +22,16 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "RomelTorres";
+     repo = "alpha_vantage";
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-DWnaLjnbAHhpe8aGUN7JaXEYC0ivWlizOSAfdvg33DM=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-Ae9WqEsAjJcD62NZOPh6a49g1wY4KMswzixDAZEtWkw=";
+   };
+ 
++  postPatch = ''
++    # Files are only linked
++    rm alpha_vantage/async_support/*
++    cp alpha_vantage/{cryptocurrencies.py,foreignexchange.py,techindicators.py,timeseries.py} alpha_vantage/async_support/
++  '';
++
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+@@ -33,14 +39,19 @@ buildPythonPackage rec {
+     requests
+   ];
+ 
++  passthru.optional-dependencies = {
++    pandas = [
++      pandas
++    ];
++  };
++
+   nativeCheckInputs = [
+     aioresponses
+     requests-mock
+-    pandas
+     pytestCheckHook
+-  ];
++  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
+ 
+-  # https://github.com/RomelTorres/alpha_vantage/issues/344
++  # Starting with 3.0.0 most tests require an API key
+   doCheck = false;
+ 
+   pythonImportsCheck = [ "alpha_vantage" ];

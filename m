@@ -1,41 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] folder-color-switcher: 1.6.3 -> 1.6.4
-Date: Mon, 22 Jul 2024 13:34:30 +0000
-Message-ID: <329159.patch.b95b05d0a5bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] mint-l-icons: 1.7.1 -> 1.7.2
+Date: Mon, 22 Jul 2024 13:34:31 +0000
+Message-ID: <329159.patch.d67092b4c4ec@nixpkgs.nixlore.dev>
 In-Reply-To: <329159@nixpkgs.nixlore.dev>
 References: <329159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329159/commits/b95b05d0a5bf9082bbbe6ab083ec317f3148d57a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329159/commits/d67092b4c4ece85c4cf38eeab1a639f119c9363b
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/folder-color-switcher/compare/35aa5b9839935fc3415ba6b7c77171459e7325fa...c9d1a2b9c7f40ff7bb77ee74a277988bb8a4adf2
+https://github.com/linuxmint/mint-l-icons/compare/f5edf5683c7e7e51da2c0e66a9a288d5342edc63...ee03e6dad0b1f9e25847977eae42766e2ddd4877
 ---
- pkgs/by-name/fo/folder-color-switcher/package.nix | 6 +++---
+ pkgs/by-name/mi/mint-l-icons/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/fo/folder-color-switcher/package.nix b/pkgs/by-name/fo/folder-color-switcher/package.nix
-index 9870ed046d34..b338b84d0771 100644
---- a/pkgs/by-name/fo/folder-color-switcher/package.nix
-+++ b/pkgs/by-name/fo/folder-color-switcher/package.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/by-name/mi/mint-l-icons/package.nix b/pkgs/by-name/mi/mint-l-icons/package.nix
+index f1333ee44c18..8de1c8be2d22 100644
+--- a/pkgs/by-name/mi/mint-l-icons/package.nix
++++ b/pkgs/by-name/mi/mint-l-icons/package.nix
+@@ -9,14 +9,14 @@
  
  stdenvNoCC.mkDerivation rec {
-   pname = "folder-color-switcher";
--  version = "1.6.3";
-+  version = "1.6.4";
+   pname = "mint-l-icons";
+-  version = "1.7.1";
++  version = "1.7.2";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
      repo = pname;
-     # They don't really do tags, this is just a named commit.
--    rev = "35aa5b9839935fc3415ba6b7c77171459e7325fa";
--    sha256 = "sha256-2ItjQ3CO1kG2QdAEqNxlrZ1AOfHmUBCE99kLalU7AUc=";
-+    rev = "c9d1a2b9c7f40ff7bb77ee74a277988bb8a4adf2";
-+    sha256 = "sha256-5k0YybA40MefqQixNFyQFMuy7t4aSGsI3BK0RbZDu28=";
+     # https://github.com/linuxmint/mint-l-icons/issues/11
+-    rev = "f5edf5683c7e7e51da2c0e66a9a288d5342edc63";
+-    hash = "sha256-MKrynS9W5kHRwCKwkXMsUx43KIhtGMaYYWhb/j+vDpk=";
++    rev = "ee03e6dad0b1f9e25847977eae42766e2ddd4877";
++    hash = "sha256-OKlkqDp9mZOeM4M9QN9H0WH4k+5eMEUshvadaV6qhBA=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [

@@ -1,27 +1,24 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Guekka" <Guekka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/ollama: replace flawed sandboxing option
-Date: Mon, 22 Jul 2024 11:27:37 +0000
-Message-ID: <328713.rc1686397302@nixpkgs.nixlore.dev>
-In-Reply-To: <328713.patch.fe58e8856f20@nixpkgs.nixlore.dev>
-References: <328713@nixpkgs.nixlore.dev> <328713.patch.fe58e8856f20@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcpkg: fix binaries not being able to find libstdc++
+Date: Mon, 22 Jul 2024 11:30:00 +0000
+Message-ID: <329033.rc1686399922@nixpkgs.nixlore.dev>
+In-Reply-To: <329033.patch.c860316dbc98@nixpkgs.nixlore.dev>
+References: <329033@nixpkgs.nixlore.dev> <329033.patch.c860316dbc98@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328713#discussion_r1686397302
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329033#discussion_r1686399922
+X-GitHub-Login: Guekka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
-> @@ -159,12 +169,63 @@ in
-> [...]
-> +          # https://docs.nvidia.com/dgx/pdf/dgx-os-5-user-guide.pdf
-> +          "char-nvidiactl"
-> +          "char-nvidia-caps"
-> +          "char-nvidia-uvm"
-> +          # ROCm
-> +          "char-drm"
-> +          "char-kfd"
-> +        ];
+> diff --git a/pkgs/by-name/vc/vcpkg/package.nix b/pkgs/by-name/vc/vcpkg/package.nix
+> @@ -32,6 +32,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>    installPhase = ''
+>        runHook preInstall
+>  
+> +      # If we don’t turn this off, then you won’t be able to run binaries that
+> +      # are installed by vcpkg.
+> +      find -name '*linux*.cmake' -exec bash -c 'echo "set(VCPKG_FIXUP_ELF_RPATH OFF)" >> "$1"' -- {} \;
 
-This reads a lot nicer too, will test it out on my GPU.
+Can you be more specific than `'*linux*.cmake'`? In what directories are these files supposed to be?

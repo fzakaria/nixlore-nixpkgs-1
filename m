@@ -1,88 +1,56 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] thunderbird: refactor (prepare for version 128)
-Date: Mon, 22 Jul 2024 14:47:43 +0000
-Message-ID: <329172.patch.bf881d4dfce6@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] thunderbird-128: init at 128.0esr
+Date: Mon, 22 Jul 2024 14:47:44 +0000
+Message-ID: <329172.patch.bbb1dc569241@nixpkgs.nixlore.dev>
 In-Reply-To: <329172@nixpkgs.nixlore.dev>
 References: <329172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329172/commits/bf881d4dfce6d27a9c9ac230cbb5e8a2d8319e45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329172/commits/bbb1dc5692414c909cd7c37dd6990df84fd212e7
 X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dd0e1ee3fd55f482ff6be034101723b8ed3bdd6c)
+https://blog.thunderbird.net/2024/07/welcome-to-thunderbird-128-nebula/
+(cherry picked from commit 22601be95cba9652b9f8fce48580a1924e53cd5f)
 ---
- .../mailreaders/thunderbird/packages.nix      | 27 ++++++++++++-------
- .../mailreaders/thunderbird/update.nix        |  2 +-
- 2 files changed, 18 insertions(+), 11 deletions(-)
+ .../networking/mailreaders/thunderbird/packages.nix   | 11 +++++++++++
+ pkgs/top-level/all-packages.nix                       |  2 ++
+ 2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index ddf6f07e4daa..ce803e29ceea 100644
+index ce803e29ceea..d0c40bc8b5be 100644
 --- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
 +++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -1,17 +1,15 @@
- { stdenv, lib, buildMozillaMach, callPackage, fetchurl, fetchpatch, nixosTests, icu, fetchpatch2, config }:
- 
--rec {
--  thunderbird = thunderbird-115;
--
--  thunderbird-115 = (buildMozillaMach rec {
-+let
-+  common = { version, sha512, updateScript }: (buildMozillaMach rec {
-     pname = "thunderbird";
--    version = "115.12.2";
-+    inherit version updateScript;
-     application = "comm/mail";
-     applicationName = "Mozilla Thunderbird";
-     binaryName = pname;
-     src = fetchurl {
-       url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
--      sha512 = "182f35e8e5ece98d18dfefe106c73bc97fbc619f59772d9b3455b7c8af412021ecc5eae97a12515224e91deb814abb7a6ef7f538c450e9e77fdfd84078678038";
-+      inherit sha512;
+@@ -58,6 +58,17 @@ in rec {
+       versionPrefix = "115";
      };
-     extraPatches = [
-       # The file to be patched is different from firefox's `no-buildconfig-ffx90.patch`.
-@@ -30,10 +28,6 @@ rec {
-                                              # not in `badPlatforms` because cross-compilation on 64-bit machine might work.
-       license = licenses.mpl20;
-     };
--    updateScript = callPackage ./update.nix {
--      attrPath = "thunderbird-unwrapped";
--      versionPrefix = "115";
--    };
-   }).override {
-     geolocationSupport = false;
-     webrtcSupport = false;
-@@ -51,6 +45,19 @@ rec {
-       })];
-     });
    };
 +
-+in rec {
-+  thunderbird = thunderbird-115;
-+
-+  thunderbird-115 = common {
-+    version = "115.12.2";
-+    sha512 = "182f35e8e5ece98d18dfefe106c73bc97fbc619f59772d9b3455b7c8af412021ecc5eae97a12515224e91deb814abb7a6ef7f538c450e9e77fdfd84078678038";
++  thunderbird-128 = common {
++    version = "128.0esr";
++    sha512 = "8524fbdcc51eddf83fec439273319315c44e6d3be9e4dcf51e453ced7fd1676abdca44442dcb302c637a98b7873828168f2d2d2b635551e406645a134d09aee0";
 +
 +    updateScript = callPackage ./update.nix {
-+      attrPath = "thunderbirdPackages.thunderbird-115";
-+      versionPrefix = "115";
++      attrPath = "thunderbirdPackages.thunderbird-128";
++      versionPrefix = "128";
++      versionSuffix = "esr";
 +    };
 +  };
  }
   // lib.optionalAttrs config.allowAliases {
    thunderbird-102 = throw "Thunderbird 102 support ended in September 2023";
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/update.nix b/pkgs/applications/networking/mailreaders/thunderbird/update.nix
-index d6f1a007faa4..c7f2e0511d24 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/update.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/update.nix
-@@ -3,5 +3,5 @@
- }@args:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 51d3f3925927..5b16f0f996fc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34807,6 +34807,8 @@ with pkgs;
+   thunderbird-unwrapped = thunderbirdPackages.thunderbird;
+   thunderbird = wrapThunderbird thunderbird-unwrapped { };
  
- callPackage ../../browsers/firefox/update.nix ({
--  baseUrl = "http://archive.mozilla.org/pub/thunderbird/releases/";
-+  baseUrl = "https://archive.mozilla.org/pub/thunderbird/releases/";
- } // (builtins.removeAttrs args ["callPackage"]))
++  thunderbird-128 = wrapThunderbird thunderbirdPackages.thunderbird-128 { };
++
+   thunderbird-bin = wrapThunderbird thunderbird-bin-unwrapped {
+     applicationName = "thunderbird";
+     pname = "thunderbird-bin";

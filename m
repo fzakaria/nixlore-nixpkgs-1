@@ -1,45 +1,42 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Mrmaxmeier" <Mrmaxmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] autoprefixer.tests: fix the eval
-Date: Mon, 22 Jul 2024 21:39:53 +0000
-Message-ID: <329253.patch.93d84f953f0f@nixpkgs.nixlore.dev>
-In-Reply-To: <329253@nixpkgs.nixlore.dev>
-References: <329253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libabw: fix build after libxml2 update
+Date: Mon, 22 Jul 2024 21:40:51 +0000
+Message-ID: <329254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329253/commits/93d84f953f0f05017a32c0fac82b91be962dd830
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329254
+X-GitHub-Login: Mrmaxmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change thee val fails as:
+## Description of changes
 
-    $ nix build --no-link -f. autoprefixer.tests
-    ...
-       error: attribute 'packageName' missing
-       at pkgs/by-name/au/autoprefixer/tests/simple-execution.nix:4:26:
-            3| let
-            4|   inherit (autoprefixer) packageName version;
-             |                          ^
-            5| in
+libabw requires zlib, which was previously but no longer propagated by libxml2. Fixes build failure on staging-next https://github.com/NixOS/nixpkgs/pull/328673
+
+https://hydra.nixos.org/build/266918370/nixlog/1/tail
+
+(see https://github.com/NixOS/nixpkgs/pull/328956 for a _very_ similar PR :slightly_smiling_face: )
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+  * NOTE: `libabw` is a dependency of `libreoffice` which is quite chonky..
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/au/autoprefixer/tests/simple-execution.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/au/autoprefixer/tests/simple-execution.nix b/pkgs/by-name/au/autoprefixer/tests/simple-execution.nix
-index c889795a2ef5..9445a0bded5f 100644
---- a/pkgs/by-name/au/autoprefixer/tests/simple-execution.nix
-+++ b/pkgs/by-name/au/autoprefixer/tests/simple-execution.nix
-@@ -1,10 +1,10 @@
- { runCommand, autoprefixer }:
- 
- let
--  inherit (autoprefixer) packageName version;
-+  inherit (autoprefixer) pname version;
- in
- 
--runCommand "${packageName}-tests" { meta.timeout = 60; }
-+runCommand "${pname}-tests" { meta.timeout = 60; }
-   ''
-     # get version of installed program and compare with package version
-     claimed_version="$(${autoprefixer}/bin/autoprefixer --version | awk '{print $2}')"
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/329254
+base-commit: 60e9cffe2cb6853131a9a640718c5ef3447a0822

@@ -1,15 +1,27 @@
-From: "a1994sc" <a1994sc@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zarf: add shell completion
-Date: Mon, 22 Jul 2024 12:47:18 +0000
-Message-ID: <328975.c2242874524@nixpkgs.nixlore.dev>
-In-Reply-To: <328975@nixpkgs.nixlore.dev>
-References: <328975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/ollama: replace flawed sandboxing option
+Date: Mon, 22 Jul 2024 12:52:07 +0000
+Message-ID: <328713.rc1686499589@nixpkgs.nixlore.dev>
+In-Reply-To: <328713.rc1686437833@nixpkgs.nixlore.dev>
+References: <328713@nixpkgs.nixlore.dev> <328713.rc1686437833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328975#issuecomment-2242874524
-X-GitHub-Login: a1994sc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328713#discussion_r1686499589
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah ok, sure I will take a look at that and update my PR. Thank you very much!
+> diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
+> @@ -1,75 +1,76 @@
+> [...]
+> +          The user will automatically be created, if this option is set to a non-null value.
+> +        '';
+> +      };
+> +
+> +      group = lib.mkOption {
+> +        type = with types; nullOr str;
+> +        default = cfg.user;
+> +        defaultText = literalExpression "services.ollama.user";
+
+Yes, fixed.

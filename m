@@ -1,12 +1,12 @@
 From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rPackages: migrate code generation to use JSON
-Date: Mon, 22 Jul 2024 09:55:00 +0000
-Message-ID: <328272.rc1686291678@nixpkgs.nixlore.dev>
-In-Reply-To: <328272.patch.e352a923ef76@nixpkgs.nixlore.dev>
-References: <328272@nixpkgs.nixlore.dev> <328272.patch.e352a923ef76@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jul 2024 09:57:04 +0000
+Message-ID: <328272.rc1686294616@nixpkgs.nixlore.dev>
+In-Reply-To: <328272.rc1686291678@nixpkgs.nixlore.dev>
+References: <328272@nixpkgs.nixlore.dev> <328272.rc1686291678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328272#discussion_r1686291678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328272#discussion_r1686294616
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -broken <- lapply(setdiff(readFormatted[[2]], pkgs[[1]]), markBroken)
 > +brokenPkgs <- lapply(readFormatted[setdiff(names(readFormatted), pkgs$Packages)], function(p)
 
-is `pkgs$Packages` a typo?
+This is probably the culprit of the duplicate keys

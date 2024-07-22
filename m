@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nodejs: use ninja for build
-Date: Mon, 22 Jul 2024 12:35:25 +0000
-Message-ID: <327653.rc1686477573@nixpkgs.nixlore.dev>
-In-Reply-To: <327653.rc1684141180@nixpkgs.nixlore.dev>
-References: <327653@nixpkgs.nixlore.dev> <327653.rc1684141180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bino3d: 1.6.8 -> 2.2
+Date: Mon, 22 Jul 2024 13:36:29 +0000
+Message-ID: <327642.merged.1721655389@nixpkgs.nixlore.dev>
+In-Reply-To: <327642@nixpkgs.nixlore.dev>
+References: <327642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327653#discussion_r1686477573
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327642
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-> @@ -207,12 +311,12 @@ let
-> [...]
->        HOST_PATH=$out/bin patchShebangs --host $out
->  
-> -      ${lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-> -        $out/bin/${self.meta.mainProgram} --completion-bash > ${self.meta.mainProgram}.bash
-> -        installShellCompletion ${self.meta.mainProgram}.bash
-> +      ${lib.optionalString canExecute ''
-> +        $out/bin/node --completion-bash > node.bash
-> +        installShellCompletion node.bash
-
-installShellCompletion fails if the generated completion is empty.
+Merged into master as 1bd0c80c3c422a2ca9cd3be050367282f0b4af7d.

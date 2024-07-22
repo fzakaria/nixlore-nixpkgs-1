@@ -1,20 +1,24 @@
-From: "kfollesdal" <kfollesdal@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.databricks-sql-connector: 3.2.0 -> 3.3.0, fix broken.
-Date: Mon, 22 Jul 2024 11:36:49 +0000
-Message-ID: <329134.c2242743619@nixpkgs.nixlore.dev>
-In-Reply-To: <329134@nixpkgs.nixlore.dev>
-References: <329134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typescript-language-server: fix requires typescript
+Date: Mon, 22 Jul 2024 11:37:07 +0000
+Message-ID: <329074.rc1686407445@nixpkgs.nixlore.dev>
+In-Reply-To: <329074.rc1686200437@nixpkgs.nixlore.dev>
+References: <329074@nixpkgs.nixlore.dev> <329074.rc1686200437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329134#issuecomment-2242743619
-X-GitHub-Login: kfollesdal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329074#discussion_r1686407445
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 329134` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/ty/typescript-language-server/package.nix b/pkgs/by-name/ty/typescript-language-server/package.nix
+> @@ -65,6 +67,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      makeWrapper "${nodejs}/bin/node" "$out/bin/typescript-language-server" \
+>        --add-flags "$out/lib/node_modules/typescript-language-server/lib/cli.mjs"
+>  
+> +    ${lndir}/bin/lndir ${typescript} $out
 
-  2 packages built:
+I figured it out eventually. Im very happy to now understand how this works.
 
-- python311Packages.databricks-sql-connector
-- python311Packages.databricks-sql-connector.dist
+I pushed it, test at your leisure lol but it works for me locally :)

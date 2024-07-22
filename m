@@ -1,21 +1,20 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zarf: add shell completion
-Date: Mon, 22 Jul 2024 20:17:47 +0000
-Message-ID: <328975.r2192478659@nixpkgs.nixlore.dev>
-In-Reply-To: <328975@nixpkgs.nixlore.dev>
-References: <328975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages: add updateScript's
+Date: Mon, 22 Jul 2024 20:19:50 +0000
+Message-ID: <329005.rc1687096989@nixpkgs.nixlore.dev>
+In-Reply-To: <329005.rc1685878914@nixpkgs.nixlore.dev>
+References: <329005@nixpkgs.nixlore.dev> <329005.rc1685878914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328975#pullrequestreview-2192478659
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329005#discussion_r1687096989
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/wat-mode/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/wat-mode/default.nix
+> @@ -1,9 +1,8 @@
+> -# Manually packaged until it is upstreamed to melpa
+> -# See https://github.com/devonsparks/wat-mode/issues/1
 
-Tested build with `nix build .#zarf` and `nix build .#pkgsCross.aarch64-multiplatform.zarf` from `x86_64-linux`.
-
-Note that you could avoid the intermediate `zarf.$shell` file, following the "named fd" method described in https://nixos.org/manual/nixpkgs/unstable/#installshellfiles , but I'll leave that to the package maintainer to decide.
-
-Reviewed-by: SFrijters <SFrijters@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/pull/329232

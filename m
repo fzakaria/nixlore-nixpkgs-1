@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "flandweber" <flandweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imposm: 0.13.2 -> 0.14.0
-Date: Mon, 22 Jul 2024 14:59:20 +0000
-Message-ID: <329179.patch.c393e12e5b0a@nixpkgs.nixlore.dev>
-In-Reply-To: <329179@nixpkgs.nixlore.dev>
-References: <329179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] borgmatic-exporter: init at 0.2.5
+Date: Mon, 22 Jul 2024 15:02:41 +0000
+Message-ID: <329180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329179/commits/c393e12e5b0a0963124b7dc64cf38cb5531450e1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329180
+X-GitHub-Login: flandweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/im/imposm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+fix https://github.com/NixOS/nixpkgs/pull/327975
 
-diff --git a/pkgs/by-name/im/imposm/package.nix b/pkgs/by-name/im/imposm/package.nix
-index 38946acab0f6..76d543b3d469 100644
---- a/pkgs/by-name/im/imposm/package.nix
-+++ b/pkgs/by-name/im/imposm/package.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "imposm";
--  version = "0.13.2";
-+  version = "0.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "omniscale";
-     repo = "imposm3";
-     rev = "v${version}";
--    hash = "sha256-KIQA2OXJldM+LJw5vv63vppE7J08gWjJzAc/GLnrImA=";
-+    hash = "sha256-4PwJzR/xeVdqAiHXzMAqI2m8qeqFXLZxy9V3o59eKwA=";
-   };
- 
-   vendorHash = null;
+original pr: https://github.com/NixOS/nixpkgs/pull/290452
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/329180
+base-commit: 29679bde4a9b069f76d6ff26b8d03b62e7f018f4

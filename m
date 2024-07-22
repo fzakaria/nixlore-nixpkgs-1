@@ -1,47 +1,56 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-components.mass: enable tests
-Date: Mon, 22 Jul 2024 23:47:26 +0000
-Message-ID: <329277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-components.mass: enable tests
+Date: Mon, 22 Jul 2024 23:47:27 +0000
+Message-ID: <329277.patch.5b2975fb48c4@nixpkgs.nixlore.dev>
+In-Reply-To: <329277@nixpkgs.nixlore.dev>
+References: <329277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329277/commits/5b2975fb48c4c2efc6bb71e1b509d058b3ebd1ec
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../custom-components/mass/default.nix              | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329277
-base-commit: 6f3bb7dca6288eb502910d38ba8eebf72d6aa45a
+diff --git a/pkgs/servers/home-assistant/custom-components/mass/default.nix b/pkgs/servers/home-assistant/custom-components/mass/default.nix
+index 39059b4c70ff..08382d024f8e 100644
+--- a/pkgs/servers/home-assistant/custom-components/mass/default.nix
++++ b/pkgs/servers/home-assistant/custom-components/mass/default.nix
+@@ -4,6 +4,9 @@
+ , toPythonModule
+ , async-timeout
+ , music-assistant
++, pytestCheckHook
++, pytest-asyncio
++, pytest-homeassistant-custom-component
+ }:
+ 
+ buildHomeAssistantComponent rec {
+@@ -18,6 +21,10 @@ buildHomeAssistantComponent rec {
+     hash = "sha256-Wvc+vUYkUJmS4U34Sh/sDCVXmQA0AtEqIT8MNXd++3M=";
+   };
+ 
++  postPatch = ''
++    sed -i "s/--cov//" pyproject.toml
++  '';
++
+   dependencies = [
+     async-timeout
+     (toPythonModule music-assistant)
+@@ -25,6 +32,12 @@ buildHomeAssistantComponent rec {
+ 
+   dontCheckManifest = true; # expects music-assistant 2.0.6, we have 2.0.7
+ 
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-asyncio
++    pytest-homeassistant-custom-component
++  ];
++
+   meta = with lib; {
+     description = "Turn your Home Assistant instance into a jukebox, hassle free streaming of your favorite media to Home Assistant media players";
+     homepage = "https://github.com/music-assistant/hass-music-assistant";

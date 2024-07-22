@@ -1,49 +1,130 @@
-From: "Lin Xianyi" <iynaix@gmail.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xdg-desktop-portal-hyprland: 1.3.2 -> 1.3.3
-Date: Mon, 22 Jul 2024 13:13:00 +0000
-Message-ID: <329152.patch.5806503fbc26@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xdg-desktop-portal-hyprland: nixfmt-rfc-style, updateScript
+Date: Mon, 22 Jul 2024 13:13:01 +0000
+Message-ID: <329152.patch.daf16944571a@nixpkgs.nixlore.dev>
 In-Reply-To: <329152@nixpkgs.nixlore.dev>
 References: <329152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329152/commits/5806503fbc266283561e7702fd60aaa4535454ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329152/commits/daf16944571a9470cac86f1cde3db43961419ebb
 X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+add changelog
+cleanup
 ---
- .../hyprwm/xdg-desktop-portal-hyprland/default.nix  | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+ .../xdg-desktop-portal-hyprland/default.nix   | 83 +++++++++++--------
+ 1 file changed, 50 insertions(+), 33 deletions(-)
 
 diff --git a/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix b/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix
-index 1ade5bd2b428..6f05c3d86dbb 100644
+index 6f05c3d86dbb..322962123547 100644
 --- a/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix
 +++ b/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix
-@@ -25,24 +25,15 @@
+@@ -1,36 +1,38 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, fetchpatch
+-, cmake
+-, pkg-config
+-, wayland-scanner
+-, makeWrapper
+-, wrapQtAppsHook
+-, hyprland-protocols
+-, hyprlang
+-, libdrm
+-, mesa
+-, pipewire
+-, qtbase
+-, qttools
+-, qtwayland
+-, sdbus-cpp
+-, systemd
+-, wayland
+-, wayland-protocols
+-, hyprland
+-, hyprpicker
+-, slurp
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchpatch,
++  cmake,
++  pkg-config,
++  wayland-scanner,
++  makeWrapper,
++  wrapQtAppsHook,
++  nix-update-script,
++  hyprland-protocols,
++  hyprlang,
++  libdrm,
++  mesa,
++  pipewire,
++  qtbase,
++  qttools,
++  qtwayland,
++  sdbus-cpp,
++  systemd,
++  wayland,
++  wayland-protocols,
++  hyprland,
++  hyprpicker,
++  slurp,
  }:
- stdenv.mkDerivation (self: {
+-stdenv.mkDerivation (self: {
++stdenv.mkDerivation (finalAttrs: {
    pname = "xdg-desktop-portal-hyprland";
--  version = "1.3.2";
-+  version = "1.3.3";
+   version = "1.3.3";
  
    src = fetchFromGitHub {
      owner = "hyprwm";
      repo = "xdg-desktop-portal-hyprland";
-     rev = "v${self.version}";
--    hash = "sha256-KsX7sAwkEFpXiwyjt0HGTnnrUU58wW1jlzj5IA/LRz8=";
-+    hash = "sha256-cyyxu/oj4QEFp3CVx2WeXa9T4OAUyynuBJHGkBZSxJI=";
+-    rev = "v${self.version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-cyyxu/oj4QEFp3CVx2WeXa9T4OAUyynuBJHGkBZSxJI=";
    };
  
--  patches = [
--    # TODO: remove on next upgrade
--    (fetchpatch {
--      name = "fix-compilation-pipewire-1.2.0.patch";
--      url = "https://github.com/hyprwm/xdg-desktop-portal-hyprland/commit/c5b30938710d6c599f3f5cd99a3ffac35381fb0f.patch";
--      hash = "sha256-f9OgW9tLuGuHXYH6bR1Y+CEuBPHOhRiHfEPebJzlwK8=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     cmake
-     pkg-config
+@@ -62,18 +64,33 @@ stdenv.mkDerivation (self: {
+   postInstall = ''
+     wrapProgramShell $out/bin/hyprland-share-picker \
+       "''${qtWrapperArgs[@]}" \
+-      --prefix PATH ":" ${lib.makeBinPath [slurp hyprland]}
++      --prefix PATH ":" ${
++        lib.makeBinPath [
++          slurp
++          hyprland
++        ]
++      }
+ 
+     wrapProgramShell $out/libexec/xdg-desktop-portal-hyprland \
+-      --prefix PATH ":" ${lib.makeBinPath [(placeholder "out") hyprpicker]}
++      --prefix PATH ":" ${
++        lib.makeBinPath [
++          (placeholder "out")
++          hyprpicker
++        ]
++      }
+   '';
+ 
+-  meta = with lib; {
+-    homepage = "https://github.com/hyprwm/xdg-desktop-portal-hyprland";
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
+     description = "xdg-desktop-portal backend for Hyprland";
++    homepage = "https://github.com/hyprwm/xdg-desktop-portal-hyprland";
++    changelog = "https://github.com/hyprwm/xdg-desktop-portal-hyprland/releases/tag/v${finalAttrs.version}";
+     mainProgram = "hyprland-share-picker";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ fufexan ];
+-    platforms = platforms.linux;
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ fufexan ];
++    platforms = lib.platforms.linux;
+   };
+ })

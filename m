@@ -1,32 +1,38 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] shattered-pixel-dungeon: fix evaluation on Nix 2.3.18
-Date: Mon, 22 Jul 2024 18:07:09 +0000
-Message-ID: <329212.patch.422f60a99282@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gradle.fetchDeps: fix evaluation on Nix 2.3.18
+Date: Mon, 22 Jul 2024 18:07:10 +0000
+Message-ID: <329212.patch.2b7232de1eac@nixpkgs.nixlore.dev>
 In-Reply-To: <329212@nixpkgs.nixlore.dev>
 References: <329212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329212/commits/422f60a992828af40dc41b6528c67d581019e18c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329212/commits/2b7232de1eac33c5a9b81d22fef0c2064fce848b
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To reproduce, run `nix shell nixpkgs#nixVersions.minimum --command nix-build -A shattered-pixel-dungeon`
+In 2.3, lists aren't able to be compared with `<`, but
+`builtins.compareVersions` does exist.
 ---
- pkgs/games/shattered-pixel-dungeon/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../development/tools/build-managers/gradle/fetch-deps.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/games/shattered-pixel-dungeon/generic.nix b/pkgs/games/shattered-pixel-dungeon/generic.nix
-index 7f2f3a14a4d2..3e81c54bba91 100644
---- a/pkgs/games/shattered-pixel-dungeon/generic.nix
-+++ b/pkgs/games/shattered-pixel-dungeon/generic.nix
-@@ -53,7 +53,7 @@ let
-     keywords = [ "roguelike" "dungeon" "crawler" ];
-   };
+diff --git a/pkgs/development/tools/build-managers/gradle/fetch-deps.nix b/pkgs/development/tools/build-managers/gradle/fetch-deps.nix
+index f4485609f65f..304898c0131c 100644
+--- a/pkgs/development/tools/build-managers/gradle/fetch-deps.nix
++++ b/pkgs/development/tools/build-managers/gradle/fetch-deps.nix
+@@ -123,10 +123,9 @@ let
  
--  depsPath' = if depsPath != null then depsPath else ./${pname}/deps.json;
-+  depsPath' = if depsPath != null then depsPath else ./. + "/${pname}/deps.json";
+             fileList = builtins.filter (x: lib.hasPrefix xmlBase x && x != url) (builtins.attrNames finalData);
+             jarPomList = map parseArtifactUrl fileList;
+-            sortedJarPomList =
+-              lib.sort
+-                (a: b: lib.splitVersion a.version < lib.splitVersion b.version)
+-                jarPomList;
++
++            sortByVersion = a: b: (builtins.compareVersions a.version b.version) < 0;
++            sortedJarPomList = lib.sort sortByVersion jarPomList;
  
- in stdenv.mkDerivation (cleanAttrs // {
-   inherit pname version src patches postPatch;
+             uniqueVersionFiles =
+               builtins.map ({ i, x }: x)

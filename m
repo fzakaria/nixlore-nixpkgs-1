@@ -1,52 +1,27 @@
-From: "DUOLabs333" <DUOLabs333@users.noreply.github.com>
+From: "poperigby" <poperigby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ncdu 2.4 segfaults on Darwin
-Date: Mon, 22 Jul 2024 05:18:13 +0000
-Message-ID: <329073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/scrutiny: enable collector by default if scrutiny is enabled
+Date: Mon, 22 Jul 2024 05:20:21 +0000
+Message-ID: <329069.rc1685978695@nixpkgs.nixlore.dev>
+In-Reply-To: <329069.rc1685971230@nixpkgs.nixlore.dev>
+References: <329069@nixpkgs.nixlore.dev> <329069.rc1685971230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329073
-X-GitHub-Login: DUOLabs333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329069#discussion_r1685978695
+X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Exactly what's in the title
+> diff --git a/nixos/modules/services/monitoring/scrutiny.nix b/nixos/modules/services/monitoring/scrutiny.nix
+> @@ -110,7 +110,11 @@ in
+> [...]
+>  
+>        collector = {
+> -        enable = mkEnableOption "the Scrutiny metrics collector";
+> +        enable = lib.mkOption {
+> +          type = bool;
+> +          default = cfg.enable;
+> +          description = "Enable the Scrutiny metrics collector";
+> +        };
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install ncdu while on macOS (the exact method doesn't matter; however, for completeness, I'm using home-manager)
-2. Run `ncdu`
-3. See segmentation fault
-
-### Expected behavior
-That there is no segmentation fault,
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-@pSub @rodrgz 
-
-### Metadata
-```
- - system: `"aarch64-darwin"`
- - host os: `Darwin 20.4.0, macOS 11.3.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/Users/system/.nix-defexpr/channels/nixpkgs`
-```
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/329073
+Oh that's interesting. I haven't seen the double slash before. What does it do exactly? Allow you to modify the generated set?

@@ -1,15 +1,15 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] {ghc,haskellPackages}: first pass at working on FreeBSD
-Date: Mon, 22 Jul 2024 16:39:30 +0000
-Message-ID: <328785.c2243381243@nixpkgs.nixlore.dev>
-In-Reply-To: <328785@nixpkgs.nixlore.dev>
-References: <328785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] purescript: unbreak package by fixing imports for new mtl
+Date: Mon, 22 Jul 2024 16:48:45 +0000
+Message-ID: <328896.c2243396907@nixpkgs.nixlore.dev>
+In-Reply-To: <328896@nixpkgs.nixlore.dev>
+References: <328896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328785#issuecomment-2243381243
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328896#issuecomment-2243396907
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Comments resolved!
+@maralorn this applied without merge conflicts on `haskell-updates`: https://github.com/NixOS/nixpkgs/pull/329200

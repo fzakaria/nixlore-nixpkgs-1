@@ -1,13 +1,13 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "luisnquin" <luisnquin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] encore: init at version 1.39.0
-Date: Mon, 22 Jul 2024 20:08:16 +0000
-Message-ID: <328519.rc1687085482@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jul 2024 20:11:39 +0000
+Message-ID: <328519.rc1687088881@nixpkgs.nixlore.dev>
 In-Reply-To: <328519.rc1685107400@nixpkgs.nixlore.dev>
 References: <328519@nixpkgs.nixlore.dev> <328519.rc1685107400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328519#discussion_r1687085482
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328519#discussion_r1687088881
+X-GitHub-Login: luisnquin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,13 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  subPackages =
 > +    [ "cli/cmd/encore" "cli/cmd/git-remote-encore" "cli/cmd/tsbundler-encore" ];
 
-Thanks for this, @luisnquin.
-
-At first glance I have the following comments:
-
-- Rename the `encoreSrc` parameter just `src`
-- Use `inherit version src;` instead of assigning `version` and `encoreSrc`
-- A comment on the Cargo.lock operations (`rm` and `cp`) as well as on each `substituteInPlace` would be very helpful
-- Use `"${lib.getExe protobuf}"` instead of `"${protobuf}/bin/protoc"`
-
-What will be tricky to maintain from your point of view?
+At the moment, the way how the Cargo.lock file is being configured and the "subtitute in place" statements

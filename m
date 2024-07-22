@@ -1,61 +1,37 @@
-From: "wskeele" <wskeele@proton.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] nixos/duplicity: Add support for --include-filelist / --exclude-filelist
-Date: Mon, 22 Jul 2024 14:48:12 +0000
-Message-ID: <329172.patch.83caf0490492@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] freeradius: 3.2.3 -> 3.2.4
+Date: Mon, 22 Jul 2024 14:48:13 +0000
+Message-ID: <329172.patch.e447407f399a@nixpkgs.nixlore.dev>
 In-Reply-To: <329172@nixpkgs.nixlore.dev>
 References: <329172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329172/commits/83caf049049204b4d81271de839f7ec79e3ef5c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329172/commits/e447407f399a3be22f5361a8acf72a5cfeb857e2
 X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fff878e7c6ba730a010ce413cc7c5e1bb995e374)
+(cherry picked from commit ea648db7e0f1669b052946efe6457c52232efb7d)
 ---
- nixos/modules/services/backup/duplicity.nix | 24 +++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ pkgs/servers/freeradius/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/backup/duplicity.nix b/nixos/modules/services/backup/duplicity.nix
-index 033d0cffd8d6..46625ec5460e 100644
---- a/nixos/modules/services/backup/duplicity.nix
-+++ b/nixos/modules/services/backup/duplicity.nix
-@@ -42,6 +42,28 @@ in
-       '';
-     };
+diff --git a/pkgs/servers/freeradius/default.nix b/pkgs/servers/freeradius/default.nix
+index 7dfd0ceb8c47..e95f403095c0 100644
+--- a/pkgs/servers/freeradius/default.nix
++++ b/pkgs/servers/freeradius/default.nix
+@@ -24,11 +24,11 @@ assert withRest -> withJson;
  
-+    includeFileList = mkOption {
-+      type = types.nullOr types.path;
-+      default = null;
-+      example = /path/to/fileList.txt;
-+      description = ''
-+        File containing newline-separated list of paths to include into the
-+        backups. See the FILE SELECTION section in {manpage}`duplicity(1)` for
-+        details on the syntax.
-+      '';
-+    };
-+
-+    excludeFileList = mkOption {
-+      type = types.nullOr types.path;
-+      default = null;
-+      example = /path/to/fileList.txt;
-+      description = ''
-+        File containing newline-separated list of paths to exclude into the
-+        backups. See the FILE SELECTION section in {manpage}`duplicity(1)` for
-+        details on the syntax.
-+      '';
-+    };
-+
-     targetUrl = mkOption {
-       type = types.str;
-       example = "s3://host:port/prefix";
-@@ -154,6 +176,8 @@ in
-             ${lib.optionalString (cfg.cleanup.maxIncr != null) "${dup} remove-all-inc-of-but-n-full ${toString cfg.cleanup.maxIncr} ${target} --force ${extra}"}
-             exec ${dup} ${if cfg.fullIfOlderThan == "always" then "full" else "incr"} ${lib.escapeShellArgs (
-               [ cfg.root cfg.targetUrl ]
-+              ++ lib.optionals (cfg.includeFileList != null) [ "--include-filelist" cfg.includeFileList ]
-+              ++ lib.optionals (cfg.excludeFileList != null) [ "--exclude-filelist" cfg.excludeFileList ]
-               ++ concatMap (p: [ "--include" p ]) cfg.include
-               ++ concatMap (p: [ "--exclude" p ]) cfg.exclude
-               ++ (lib.optionals (cfg.fullIfOlderThan != "never" && cfg.fullIfOlderThan != "always") [ "--full-if-older-than" cfg.fullIfOlderThan ])
+ stdenv.mkDerivation rec {
+   pname = "freeradius";
+-  version = "3.2.3";
++  version = "3.2.4";
+ 
+   src = fetchurl {
+     url = "ftp://ftp.freeradius.org/pub/freeradius/freeradius-server-${version}.tar.gz";
+-    hash = "sha256-S94EcSLliMY/4tWZpz96uahjgG+ecW6Io9dwgLSCxXc=";
++    hash = "sha256-/dR2lJ88mRwZ8U73GZtSLlIEiW0TnGmUY4Hc6biSKUE=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];

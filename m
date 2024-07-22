@@ -1,32 +1,30 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lemminx: use headless jdk for maven
-Date: Mon, 22 Jul 2024 09:36:50 +0000
-Message-ID: <329115.patch.b48fd49e1d59@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] java-language-server: use headless jdk for maven
+Date: Mon, 22 Jul 2024 09:36:51 +0000
+Message-ID: <329115.patch.5ca88a0439ab@nixpkgs.nixlore.dev>
 In-Reply-To: <329115@nixpkgs.nixlore.dev>
 References: <329115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329115/commits/b48fd49e1d598a4442587d61a700a4062cbc6303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329115/commits/5ca88a0439abe81a64b6d0f3031d877e387a9f1b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/le/lemminx/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/tools/java/java-language-server/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/le/lemminx/package.nix b/pkgs/by-name/le/lemminx/package.nix
-index 609411993e81..32ecf1dc6cda 100644
---- a/pkgs/by-name/le/lemminx/package.nix
-+++ b/pkgs/by-name/le/lemminx/package.nix
-@@ -46,7 +46,8 @@ maven.buildMavenPackage rec {
-     "org.junit.platform:junit-platform-launcher:1.10.0"
-   ];
+diff --git a/pkgs/development/tools/java/java-language-server/default.nix b/pkgs/development/tools/java/java-language-server/default.nix
+index 94b771dc53cb..723937f8f535 100644
+--- a/pkgs/development/tools/java/java-language-server/default.nix
++++ b/pkgs/development/tools/java/java-language-server/default.nix
+@@ -23,6 +23,7 @@ maven.buildMavenPackage rec {
+   };
  
--  mvnHash = "sha256-LSnClLdAuqSyyT7O4f4aVaPBxdkkZQz60wTmqwQuzdU=";
+   mvnFetchExtraArgs.dontConfigure = true;
 +  mvnJdk = jdk_headless;
-+  mvnHash = "sha256-jIvYUATcNUZZmZcXbUMqyHGX4CYiXqL0jkji+zrCYJY=";
+   mvnHash = "sha256-2uthmSjFQ43N5lgV11DsxuGce+ZptZsmRLTgjDo0M2w=";
  
-   buildOffline = true;
- 
+   nativeBuildInputs = [ jdk_headless makeWrapper ];

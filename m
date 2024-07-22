@@ -1,10 +1,12 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacsPackages.codeium: rework
-Date: Mon, 22 Jul 2024 20:49:01 +0000
-Message-ID: <329237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacsPackages.codeium: rework
+Date: Mon, 22 Jul 2024 20:49:02 +0000
+Message-ID: <329237.patch.e74f8c427e00@nixpkgs.nixlore.dev>
+In-Reply-To: <329237@nixpkgs.nixlore.dev>
+References: <329237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329237/commits/e74f8c427e00d825ef1f308f9b1c24f519f4c959
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,39 +16,115 @@ Content-Transfer-Encoding: 8bit
 - rename patch to a more descriptive <num>-<description>.patch format
 - use lib.getExe' instead of hardcoding the binary path
 - updateScript
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../emacs/elisp-packages/manual-packages.nix   |  4 +++-
+ .../0000-set-codeium-command-executable.patch  | 18 ++++++++++++++++++
+ .../manual-packages/codeium/codeium.el.patch   | 18 ------------------
+ .../manual-packages/codeium/default.nix        | 13 ++++++++-----
+ 4 files changed, 29 insertions(+), 24 deletions(-)
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/0000-set-codeium-command-executable.patch
+ delete mode 100644 pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/codeium.el.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329237
-base-commit: 4098229ecd6e380d81676c500627becb33af290d
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+index 4b4abfc6f300..dc3133a811e8 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+@@ -17,7 +17,9 @@ in
+ 
+   cask = callPackage ./manual-packages/cask { };
+ 
+-  codeium = callPackage ./manual-packages/codeium { };
++  codeium = callPackage ./manual-packages/codeium {
++    inherit (pkgs) codeium;
++  };
+ 
+   consult-gh = callPackage ./manual-packages/consult-gh { };
+ 
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/0000-set-codeium-command-executable.patch b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/0000-set-codeium-command-executable.patch
+new file mode 100644
+index 000000000000..57975251ef39
+--- /dev/null
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/0000-set-codeium-command-executable.patch
+@@ -0,0 +1,18 @@
++diff --git a/codeium.el b/codeium.el
++index 669333e..4d5012d 100644
++--- a/codeium.el
+++++ b/codeium.el
++@@ -353,12 +353,7 @@ If you set `codeium-port', it will be used instead and no process will be create
++ 	(pending-table (make-hash-table :test 'eql :weakness nil)) ; requestid that we are waiting for
++ 	)
++ 
++-(codeium-def codeium-command-executable
++-	(expand-file-name
++-		(pcase system-type
++-			('windows-nt "codeium_language_server.exe")
++-			(_ "codeium_language_server"))
++-		(expand-file-name "codeium" user-emacs-directory)))
+++(codeium-def codeium-command-executable "@codeium@")
++ 
++ (codeium-def codeium-enterprise nil)
++ (codeium-def codeium-portal-url "https://www.codeium.com")
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/codeium.el.patch b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/codeium.el.patch
+deleted file mode 100644
+index 57975251ef39..000000000000
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/codeium.el.patch
++++ /dev/null
+@@ -1,18 +0,0 @@
+-diff --git a/codeium.el b/codeium.el
+-index 669333e..4d5012d 100644
+---- a/codeium.el
+-+++ b/codeium.el
+-@@ -353,12 +353,7 @@ If you set `codeium-port', it will be used instead and no process will be create
+- 	(pending-table (make-hash-table :test 'eql :weakness nil)) ; requestid that we are waiting for
+- 	)
+- 
+--(codeium-def codeium-command-executable
+--	(expand-file-name
+--		(pcase system-type
+--			('windows-nt "codeium_language_server.exe")
+--			(_ "codeium_language_server"))
+--		(expand-file-name "codeium" user-emacs-directory)))
+-+(codeium-def codeium-command-executable "@codeium@")
+- 
+- (codeium-def codeium-enterprise nil)
+- (codeium-def codeium-portal-url "https://www.codeium.com")
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/default.nix
+index 344843eeabc4..59be7f543d1c 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/codeium/default.nix
+@@ -1,9 +1,10 @@
+ {
++  lib,
++  codeium,
+   fetchFromGitHub,
+   melpaBuild,
+-  pkgs,
+-  lib,
+   substituteAll,
++  gitUpdater,
+ }:
+ 
+ melpaBuild {
+@@ -19,17 +20,19 @@ melpaBuild {
+ 
+   patches = [
+     (substituteAll {
+-      src = ./codeium.el.patch;
+-      codeium = "${pkgs.codeium}/bin/codeium_language_server";
++      src = ./0000-set-codeium-command-executable.patch;
++      codeium = lib.getExe' codeium "codeium_language_server";
+     })
+   ];
+ 
++  passthru.updateScript = gitUpdater { };
++
+   meta = {
+     description = "Free, ultrafast Copilot alternative for Emacs";
+     homepage = "https://github.com/Exafunction/codeium.el";
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.running-grass ];
+-    platforms = pkgs.codeium.meta.platforms;
++    inherit (codeium.meta) platforms;
+     sourceProvenance = [ lib.sourceTypes.fromSource ];
+   };
+ 

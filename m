@@ -1,36 +1,33 @@
-From: "Anifyuli" <Anifyuli@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_`dbeaver-bin`_24.1.2_=E2=86=92_24.1.3?=
-Date: Mon, 22 Jul 2024 02:24:01 +0000
-Message-ID: <329051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs updater: trivialBuild -> melpaBuild
+Date: Mon, 22 Jul 2024 02:29:14 +0000
+Message-ID: <329008.rc1685889601@nixpkgs.nixlore.dev>
+In-Reply-To: <329008.rc1685825476@nixpkgs.nixlore.dev>
+References: <329008@nixpkgs.nixlore.dev> <329008.rc1685825476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329051
-X-GitHub-Login: Anifyuli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329008#discussion_r1685889601
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: dbeaver-bin
-- Latest released version: 24.1.3
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/updater-emacs.nix b/pkgs/applications/editors/emacs/elisp-packages/updater-emacs.nix
+> @@ -3,27 +3,30 @@ let
+> [...]
+>        pname = "promise";
+> -      version = "1";
+> +      version = "0-unstable-2019-06-07";
+> +
+>        src = pkgs.fetchFromGitHub {
+> -        owner = "bendlas";
+> -        repo = "emacs-promise";
+> +        owner = "emacsmirror";
 
-- Current version on the unstable channel: 24.1.2
-- Current version on the stable/release channel: 24.0.5
+> The best way to add a package to the Emacsmirror, is to add it to Melpa instead. After it has been added there, it usually also appears on the mirror within a few days.
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+So they mirror all repos of MELPA packages and that's the reason `promise` is mirrored because it is on MELPA.
 
-**Notify maintainers**
-@gepbird @mkg20001 @yzx9
+> If a package is no longer maintained upstream, it is usually moved from the Emacsmirror to the Emacsattic. Such packages are usually also removed from Melpa.
 
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/329051
+So emacsmirror is not more reliable than the original repo.

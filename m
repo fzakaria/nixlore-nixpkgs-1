@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xdg-desktop-portal-hyprland: 1.3.2 -> 1.3.3
-Date: Mon, 22 Jul 2024 20:06:15 +0000
-Message-ID: <329152.c2243724866@nixpkgs.nixlore.dev>
-In-Reply-To: <329152@nixpkgs.nixlore.dev>
-References: <329152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazysql: 0.2.1 -> 0.2.3
+Date: Mon, 22 Jul 2024 20:08:31 +0000
+Message-ID: <329096.r2192464324@nixpkgs.nixlore.dev>
+In-Reply-To: <329096@nixpkgs.nixlore.dev>
+References: <329096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329152#issuecomment-2243724866
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329096#pullrequestreview-2192464324
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please don't mix security updates and formatting changes. It makes backports harder.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] openmpi: 4.1.6 -> 5.0.3
-Date: Mon, 22 Jul 2024 14:24:05 +0000
-Message-ID: <327438.c2243093056@nixpkgs.nixlore.dev>
-In-Reply-To: <327438@nixpkgs.nixlore.dev>
-References: <327438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tidal-hifi: 5.14.1 -> 5.15.0
+Date: Mon, 22 Jul 2024 14:29:08 +0000
+Message-ID: <327547.merged.1721658548@nixpkgs.nixlore.dev>
+In-Reply-To: <327547@nixpkgs.nixlore.dev>
+References: <327547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327438#issuecomment-2243093056
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327547
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@markuskowa I rebased this on top of latest master (with https://github.com/NixOS/nixpkgs/pull/327444 merged) and tested that mpi4py builds fine, and I also checked `python311Packages.h5py-mpi` (which runs tests that use `python312Packages.mpi4py` and `python312Packages.pytest-mpi`), and it built fine as well. Waiting for your review.
+Merged into master as e4eb1c74f532917351fdfd6520f0fbb017159509.

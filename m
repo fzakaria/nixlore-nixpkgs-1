@@ -1,94 +1,77 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python312Packages.volkswagencarnet: init at 5.0.2
-Date: Mon, 22 Jul 2024 10:07:25 +0000
-Message-ID: <329118.patch.1cedd70d3c68@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] home-assistant-custom-components.volkswagencarnet: init at 5.0.3
+Date: Mon, 22 Jul 2024 10:07:26 +0000
+Message-ID: <329118.patch.069bcc707470@nixpkgs.nixlore.dev>
 In-Reply-To: <329118@nixpkgs.nixlore.dev>
 References: <329118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329118/commits/1cedd70d3c682831956435700c98b5bdf4dac577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329118/commits/069bcc707470f999953ab72373612df7b3255750
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../volkswagencarnet/default.nix              | 55 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/volkswagencarnet/default.nix
+ .../custom-components/default.nix             |  2 +
+ .../volkswagencarnet/default.nix              | 38 +++++++++++++++++++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-components/volkswagencarnet/default.nix
 
-diff --git a/pkgs/development/python-modules/volkswagencarnet/default.nix b/pkgs/development/python-modules/volkswagencarnet/default.nix
+diff --git a/pkgs/servers/home-assistant/custom-components/default.nix b/pkgs/servers/home-assistant/custom-components/default.nix
+index 3687e3ac7cf0..8d573010cf9a 100644
+--- a/pkgs/servers/home-assistant/custom-components/default.nix
++++ b/pkgs/servers/home-assistant/custom-components/default.nix
+@@ -60,6 +60,8 @@
+ 
+   tuya_local = callPackage ./tuya_local {};
+ 
++  volkswagencarnet = callPackage ./volkswagencarnet { };
++
+   waste_collection_schedule = callPackage ./waste_collection_schedule {};
+ 
+   xiaomi_gateway3 = callPackage ./xiaomi_gateway3 {};
+diff --git a/pkgs/servers/home-assistant/custom-components/volkswagencarnet/default.nix b/pkgs/servers/home-assistant/custom-components/volkswagencarnet/default.nix
 new file mode 100644
-index 000000000000..9335402ea3f9
+index 000000000000..d39c5f3481dc
 --- /dev/null
-+++ b/pkgs/development/python-modules/volkswagencarnet/default.nix
-@@ -0,0 +1,55 @@
++++ b/pkgs/servers/home-assistant/custom-components/volkswagencarnet/default.nix
+@@ -0,0 +1,38 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  buildHomeAssistantComponent,
 +  fetchFromGitHub,
-+  setuptools-scm,
-+  aiohttp,
-+  beautifulsoup4,
-+  lxml,
-+  pyjwt,
-+  freezegun,
-+  pytest-asyncio,
++  volkswagencarnet,
++  pytest-homeassistant-custom-component,
 +  pytestCheckHook,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "volkswagencarnet";
-+  version = "5.0.2";
-+  pyproject = true;
++buildHomeAssistantComponent rec {
++  owner = "robinostlund";
++  domain = "volkswagencarnet";
++  version = "5.0.3";
 +
 +  src = fetchFromGitHub {
 +    owner = "robinostlund";
-+    repo = "volkswagencarnet";
++    repo = "homeassistant-volkswagencarnet";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-NpfkhFGxd3VjLjQ8pPpamYgwc5zqWt5CojONe4L1s4s=";
++    hash = "sha256-3wykS2TYjr9hoQSPc1F3m5aDiLW1tzvQfjfjnr4N2Y0=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace tests/conftest.py \
-+      --replace-fail 'pytest_plugins = ["pytest_cov"]' 'pytest_plugins = []'
-+  '';
-+
-+  build-system = [ setuptools-scm ];
-+
-+  dependencies = [
-+    aiohttp
-+    beautifulsoup4
-+    lxml
-+    pyjwt
-+  ];
-+
-+  pythonImportsCheck = [ "volkswagencarnet" ];
++  dependencies = [ volkswagencarnet ];
 +
 +  nativeCheckInputs = [
-+    freezegun
-+    pytest-asyncio
++    pytest-homeassistant-custom-component
 +    pytestCheckHook
 +  ];
 +
++  # https://github.com/robinostlund/homeassistant-volkswagencarnet/issues/651
++  doCheck = false;
++
 +  meta = {
-+    description = "A python library for volkswagen carnet";
-+    homepage = "https://github.com/robinostlund/volkswagencarnet";
++    description = "Volkswagen Connect component for Home Assistant";
++    homepage = "https://github.com/robinostlund/homeassistant-volkswagencarnet";
 +    license = lib.licenses.gpl3Only;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b5ce6f7083e3..4ee951cfc789 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17040,6 +17040,8 @@ self: super: with self; {
- 
-   volatile = callPackage ../development/python-modules/volatile { };
- 
-+  volkswagencarnet = callPackage ../development/python-modules/volkswagencarnet { };
-+
-   volkszaehler = callPackage ../development/python-modules/volkszaehler { };
- 
-   voluptuous = callPackage ../development/python-modules/voluptuous { };

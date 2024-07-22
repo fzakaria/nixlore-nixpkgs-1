@@ -1,54 +1,55 @@
 From: "Jan Kremer" <mail@jankremer.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] markdown-oxide: Update Cargo.lock
-Date: Mon, 22 Jul 2024 08:16:47 +0000
-Message-ID: <329100.patch.6e4a58399bd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] markdown-oxide: Update package
+Date: Mon, 22 Jul 2024 08:16:48 +0000
+Message-ID: <329100.patch.628486be4e9c@nixpkgs.nixlore.dev>
 In-Reply-To: <329100@nixpkgs.nixlore.dev>
 References: <329100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329100/commits/6e4a58399bd2a69cfb6b07aa9c6d920b9beef961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329100/commits/628486be4e9c11139795a89c7b21984c1ff5f0b0
 X-GitHub-Login: jukremer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/markdown-oxide/Cargo.lock | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ pkgs/by-name/ma/markdown-oxide/package.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/ma/markdown-oxide/Cargo.lock b/pkgs/by-name/ma/markdown-oxide/Cargo.lock
-index 74fc34f93894..d470c04dbb77 100644
---- a/pkgs/by-name/ma/markdown-oxide/Cargo.lock
-+++ b/pkgs/by-name/ma/markdown-oxide/Cargo.lock
-@@ -433,6 +433,17 @@ dependencies = [
-  "slab",
- ]
+diff --git a/pkgs/by-name/ma/markdown-oxide/package.nix b/pkgs/by-name/ma/markdown-oxide/package.nix
+index 58a1453ef7fd..e8ae4c5325f3 100644
+--- a/pkgs/by-name/ma/markdown-oxide/package.nix
++++ b/pkgs/by-name/ma/markdown-oxide/package.nix
+@@ -1,17 +1,18 @@
+-{ lib
+-, rustPlatform
+-, fetchFromGitHub
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
+ }:
  
-+[[package]]
-+name = "fuzzydate"
-+version = "0.2.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "7265f35cc1f40c655aad829323a1daef5f21fd38904f6ed9bd5ec3df3cbd851c"
-+dependencies = [
-+ "chrono",
-+ "lazy_static",
-+ "thiserror",
-+]
-+
- [[package]]
- name = "generic-array"
- version = "0.14.7"
-@@ -625,11 +636,12 @@ dependencies = [
+ rustPlatform.buildRustPackage rec {
+   pname = "markdown-oxide";
+-  version = "0.0.21";
++  version = "0.23.1";
  
- [[package]]
- name = "markdown-oxide"
--version = "0.1.0"
-+version = "0.22.0"
- dependencies = [
-  "anyhow",
-  "chrono",
-  "config",
-+ "fuzzydate",
-  "indexmap",
-  "itertools",
-  "nanoid",
+   src = fetchFromGitHub {
+     owner = "Feel-ix-343";
+     repo = "markdown-oxide";
+     rev = "v${version}";
+-    hash = "sha256-PrsTHAlFFeqyZTsoKvoe19P2ed7xDtOlBgoKftFytVw=";
++    hash = "sha256-5qH8iYrOcOQNhH/ll5o8EM7NtAUzLD1cv2laOSqKy84=";
+   };
+ 
+   cargoLock = {
+@@ -24,7 +25,7 @@ rustPlatform.buildRustPackage rec {
+   meta = with lib; {
+     description = "Markdown LSP server inspired by Obsidian";
+     homepage = "https://github.com/Feel-ix-343/markdown-oxide";
+-    license = with licenses; [ cc0 ];
++    license = with licenses; [ gpl3Only ];
+     maintainers = with maintainers; [ linsui ];
+     mainProgram = "markdown-oxide";
+   };

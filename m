@@ -1,17 +1,28 @@
-From: "DSeeLP" <DSeeLP@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] finamp: 0.9.8-beta -> 0.9.9-beta
-Date: Mon, 22 Jul 2024 10:11:39 +0000
-Message-ID: <329061.r2191181744@nixpkgs.nixlore.dev>
-In-Reply-To: <329061@nixpkgs.nixlore.dev>
-References: <329061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.lacuscore: 1.10.0 -> 1.10.6, python312Packages.playwrightcapture: 1.25.4 -> 1.25.8
+Date: Mon, 22 Jul 2024 10:13:11 +0000
+Message-ID: <329119.c2242594601@nixpkgs.nixlore.dev>
+In-Reply-To: <329119@nixpkgs.nixlore.dev>
+References: <329119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329061#pullrequestreview-2191181744
-X-GitHub-Login: DSeeLP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329119#issuecomment-2242594601
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 329119` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: DSeeLP <DSeeLP@users.noreply.github.com>
+  10 packages built:
+
+- lacus
+- lacus.dist
+- python311Packages.lacuscore
+- python311Packages.lacuscore.dist
+- python311Packages.playwrightcapture
+- python311Packages.playwrightcapture.dist
+- python312Packages.lacuscore
+- python312Packages.lacuscore.dist
+- python312Packages.playwrightcapture
+- python312Packages.playwrightcapture.dist

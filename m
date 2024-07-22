@@ -1,47 +1,115 @@
-From: "cheriimoya" <cheriimoya@users.noreply.github.com>
+From: "Max Hausch" <github@hausch.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] parmetis: use github/KarypisLab/ParMETIS as source
-Date: Mon, 22 Jul 2024 08:58:38 +0000
-Message-ID: <329102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] parmetis: Move to pkgs/by-name/pa/parmetis
+Date: Mon, 22 Jul 2024 08:58:39 +0000
+Message-ID: <329102.patch.db2396c7f9af@nixpkgs.nixlore.dev>
+In-Reply-To: <329102@nixpkgs.nixlore.dev>
+References: <329102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329102/commits/db2396c7f9af99da25daf2a8e6baa05d75f6501a
 X-GitHub-Login: cheriimoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pa/parmetis/package.nix          | 34 +++++++++++++++++++
+ .../science/math/parmetis/default.nix         | 34 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 34 insertions(+), 36 deletions(-)
+ create mode 100644 pkgs/by-name/pa/parmetis/package.nix
+ delete mode 100644 pkgs/development/libraries/science/math/parmetis/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329102
-base-commit: 0606893752059659f1fe69875ea276bdbc4b73f3
+diff --git a/pkgs/by-name/pa/parmetis/package.nix b/pkgs/by-name/pa/parmetis/package.nix
+new file mode 100644
+index 000000000000..5023390a182c
+--- /dev/null
++++ b/pkgs/by-name/pa/parmetis/package.nix
+@@ -0,0 +1,34 @@
++{ lib, stdenv
++, fetchurl
++, cmake
++, mpi
++}:
++
++stdenv.mkDerivation rec {
++  pname = "parmetis";
++  version = "4.0.3";
++
++  src = fetchurl {
++    url = "http://glaros.dtc.umn.edu/gkhome/fetch/sw/parmetis/parmetis-${version}.tar.gz";
++    sha256 = "0pvfpvb36djvqlcc3lq7si0c5xpb2cqndjg8wvzg35ygnwqs5ngj";
++  };
++
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ mpi ];
++
++  # metis and GKlib are packaged with distribution
++  # AUR https://aur.archlinux.org/packages/parmetis/ has reported that
++  # it easier to build with the included packages as opposed to using the metis
++  # package. Compilation time is short.
++  configurePhase = ''
++    make config metis_path=$PWD/metis gklib_path=$PWD/metis/GKlib prefix=$out
++  '';
++
++  meta = with lib; {
++    description = "MPI-based parallel library that implements a variety of algorithms for partitioning unstructured graphs, meshes, and for computing fill-reducing orderings of sparse matrices";
++    homepage = "http://glaros.dtc.umn.edu/gkhome/metis/parmetis/overview";
++    platforms = platforms.all;
++    license = licenses.unfree;
++    maintainers = [ maintainers.costrouc ];
++  };
++}
+diff --git a/pkgs/development/libraries/science/math/parmetis/default.nix b/pkgs/development/libraries/science/math/parmetis/default.nix
+deleted file mode 100644
+index 5023390a182c..000000000000
+--- a/pkgs/development/libraries/science/math/parmetis/default.nix
++++ /dev/null
+@@ -1,34 +0,0 @@
+-{ lib, stdenv
+-, fetchurl
+-, cmake
+-, mpi
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "parmetis";
+-  version = "4.0.3";
+-
+-  src = fetchurl {
+-    url = "http://glaros.dtc.umn.edu/gkhome/fetch/sw/parmetis/parmetis-${version}.tar.gz";
+-    sha256 = "0pvfpvb36djvqlcc3lq7si0c5xpb2cqndjg8wvzg35ygnwqs5ngj";
+-  };
+-
+-  nativeBuildInputs = [ cmake ];
+-  buildInputs = [ mpi ];
+-
+-  # metis and GKlib are packaged with distribution
+-  # AUR https://aur.archlinux.org/packages/parmetis/ has reported that
+-  # it easier to build with the included packages as opposed to using the metis
+-  # package. Compilation time is short.
+-  configurePhase = ''
+-    make config metis_path=$PWD/metis gklib_path=$PWD/metis/GKlib prefix=$out
+-  '';
+-
+-  meta = with lib; {
+-    description = "MPI-based parallel library that implements a variety of algorithms for partitioning unstructured graphs, meshes, and for computing fill-reducing orderings of sparse matrices";
+-    homepage = "http://glaros.dtc.umn.edu/gkhome/metis/parmetis/overview";
+-    platforms = platforms.all;
+-    license = licenses.unfree;
+-    maintainers = [ maintainers.costrouc ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3b42191c8e02..9faf51e1fed2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37702,8 +37702,6 @@ with pkgs;
+     p4est-sc = p4est-sc-dbg;
+   };
+ 
+-  parmetis = callPackage ../development/libraries/science/math/parmetis { };
+-
+   QuadProgpp = callPackage ../development/libraries/science/math/QuadProgpp { };
+ 
+   scs = callPackage ../development/libraries/science/math/scs { };

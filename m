@@ -1,24 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] credhub-cli: 2.9.33 -> 2.9.35
-Date: Mon, 22 Jul 2024 09:26:47 +0000
-Message-ID: <326661.c2242501267@nixpkgs.nixlore.dev>
-In-Reply-To: <326661@nixpkgs.nixlore.dev>
-References: <326661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openvpn3: v20 -> v23
+Date: Mon, 22 Jul 2024 09:33:53 +0000
+Message-ID: <326623.c2242515167@nixpkgs.nixlore.dev>
+In-Reply-To: <326623@nixpkgs.nixlore.dev>
+References: <326623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326661#issuecomment-2242501267
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326623#issuecomment-2242515167
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+@KFearsoff, could you please re-approve?
+I've applied the following change via a [rebase]:
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-326661-to-release-24.05 origin/release-24.05
-cd .worktree/backport-326661-to-release-24.05
-git switch --create backport-326661-to-release-24.05
-git cherry-pick -x 4742394e5aaca73aa3abd94d6583afc1fa09cae8
+```diff
+-echo '#define PACKAGE_GUIVERSION "${builtins.replaceStrings ["_"] [":"] version}_{unknown}__s"' >> ./src/build-version.h
++echo '#define PACKAGE_GUIVERSION "${builtins.replaceStrings ["_"] [":"] version}_unknown__s"' >> ./src/build-version.h
 ```
+
+[rebase]: https://github.com/NixOS/nixpkgs/compare/8b96e129b034d5b2db9f525acef1fcf51f0a8ea3..641d1d9b0abbb45865cfc9d974b66f0bbbe4daa9

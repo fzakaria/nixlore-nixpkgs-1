@@ -1,47 +1,45 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/19] cinnamon: Document scope deprecation
-Date: Mon, 22 Jul 2024 16:46:06 +0000
-Message-ID: <329199.patch.be722f046d3a@nixpkgs.nixlore.dev>
-In-Reply-To: <329199@nixpkgs.nixlore.dev>
-References: <329199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Purescript unbreak
+Date: Mon, 22 Jul 2024 16:48:23 +0000
+Message-ID: <329200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329199/commits/be722f046d3ae6606f51e4ceea232588ef3afa4d
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329200
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2411.section.md | 2 ++
- pkgs/desktops/cinnamon/default.nix                | 5 +++++
- 2 files changed, 7 insertions(+)
+This is exactly https://github.com/NixOS/nixpkgs/pull/328896 rebased on haskell-updates
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index 1c3865b5f834..e8c7fa26bebc 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -107,6 +107,8 @@
-   moved into the top level scope (i.e., `budgie.budgie-desktop` is now
-   `budgie-desktop`)
- 
-+- All Cinnamon and XApp packages have been moved to top-level (i.e., `cinnamon.nemo` is now `nemo`).
-+
- - `services.cgit` now runs as the cgit user by default instead of root.
-   This change requires granting access to the repositories to this user or
-   setting the appropriate one through `services.cgit.some-instance.user`.
-diff --git a/pkgs/desktops/cinnamon/default.nix b/pkgs/desktops/cinnamon/default.nix
-index 8209f83d43df..08bbbe48ceb6 100644
---- a/pkgs/desktops/cinnamon/default.nix
-+++ b/pkgs/desktops/cinnamon/default.nix
-@@ -1,5 +1,10 @@
- { config, pkgs, lib }:
- 
-+# The cinnamon scope is deprecated and no package additions should be done here.
-+#
-+# TODO (after 24.11 branch-off): Remove this scope entirely.
-+# TODO (after 25.05 branch-off): Rename pkgs.cinnamon-common to pkgs.cinnamon.
-+
- lib.makeScope pkgs.newScope (self: { }) // lib.optionalAttrs config.allowAliases {
-   # Aliases need to be outside the scope or they will shadow the attributes from parent scope.
-   bulky = lib.warn "cinnamon.bulky was moved to top-level. Please use pkgs.bulky directly." pkgs.bulky; # Added on 2024-07-14
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/329200
+base-commit: 6da1c2e5d6c507b2e7a8abe029c127c64a341c21

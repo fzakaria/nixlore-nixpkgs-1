@@ -1,19 +1,19 @@
-From: "StridBot" <StridBot@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrow-glib: fix build
-Date: Mon, 22 Jul 2024 12:04:57 +0000
-Message-ID: <328966.c2242793170@nixpkgs.nixlore.dev>
-In-Reply-To: <328966@nixpkgs.nixlore.dev>
-References: <328966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kondo: install shell completion
+Date: Mon, 22 Jul 2024 12:08:26 +0000
+Message-ID: <328729.r2191398103@nixpkgs.nixlore.dev>
+In-Reply-To: <328729@nixpkgs.nixlore.dev>
+References: <328729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328966#issuecomment-2242793170
-X-GitHub-Login: StridBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328729#pullrequestreview-2191398103
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 328966` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Tested build with `nix build .#kondo` and `nix build .#pkgsCross.aarch64-multiplatform.kondo` from `x86_64-linux`.
 
-- arrow-glib
+Reviewed-by: SFrijters <SFrijters@users.noreply.github.com>

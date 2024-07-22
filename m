@@ -1,55 +1,41 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mautrix-telegram: 0.15.1 -> 0.15.2
-Date: Mon, 22 Jul 2024 14:53:56 +0000
-Message-ID: <329175.patch.ce69bd13ddda@nixpkgs.nixlore.dev>
-In-Reply-To: <329175@nixpkgs.nixlore.dev>
-References: <329175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant.python.pkgs.pytest-homeassistant-custom-component: init at 0.13.147
+Date: Mon, 22 Jul 2024 14:54:00 +0000
+Message-ID: <329121.c2243162364@nixpkgs.nixlore.dev>
+In-Reply-To: <329121@nixpkgs.nixlore.dev>
+References: <329121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329175/commits/ce69bd13dddad0c569dbd01b3764518c49d74759
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329121#issuecomment-2243162364
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/mautrix/telegram/releases/tag/v0.15.2
-(cherry picked from commit 27ed6af04ce1eed9c3b1d9d94031ecf582d714fe)
----
- pkgs/servers/mautrix-telegram/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+I fail to understand why govee-lan's tests don't work:
+```
+============================= test session starts ==============================
+platform linux -- Python 3.12.4, pytest-8.2.2, pluggy-1.5.0
+rootdir: /build/source
+configfile: setup.cfg
+testpaths: tests
+plugins: homeassistant-custom-component-0.13.147, anyio-4.3.0, asyncio-0.23.6, socket-0.7.0, requests-mock-1.12.1, syrupy-4.6.1
+asyncio: mode=Mode.STRICT
+collected 1 item                                                               
 
-diff --git a/pkgs/servers/mautrix-telegram/default.nix b/pkgs/servers/mautrix-telegram/default.nix
-index 349c4e371ffc..59067fd51601 100644
---- a/pkgs/servers/mautrix-telegram/default.nix
-+++ b/pkgs/servers/mautrix-telegram/default.nix
-@@ -9,11 +9,11 @@ let
-   python = python3.override {
-     packageOverrides = self: super: {
-       tulir-telethon = self.telethon.overridePythonAttrs (oldAttrs: rec {
--        version = "1.34.0a2";
-+        version = "1.37.0a1";
-         pname = "tulir-telethon";
-         src = fetchPypi {
-           inherit pname version;
--          hash = "sha256-+3mk+H0sQD3ssEPihE/PvWpYVZzkGQMXhFS64m7joJ8=";
-+          hash = "sha256-FckMHqGaBsqvFbrEnDWqJAQG8j/euY2NooesnxV6Kcc=";
-         };
-         doCheck = false;
-       });
-@@ -22,14 +22,14 @@ let
- in
- python.pkgs.buildPythonPackage rec {
-   pname = "mautrix-telegram";
--  version = "0.15.1";
-+  version = "0.15.2";
-   disabled = python.pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "telegram";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-9ZXyjfbDRwO0wRPMGstlLIKvztp2xAjoqpTwBYJji/4=";
-+    hash = "sha256-uR0vhp7ONyjwMKbgM1iObpFRoQzyQzJLbw4i9P58jTs=";
-   };
- 
-   format = "setuptools";
+tests/test_init.py s                                                     [100%]
+
+=============================== warnings summary ===============================
+tests/test_init.py::test_async_setup
+  /nix/store/6m4rxk7rn1ncads8mfjp55hxphzyfr2j-python3.12-pytest-8.2.2/lib/python3.12/site-packages/_pytest/python.py:151: PytestUnhandledCoroutineWarning: async def functions are not natively supported and have been skipped.
+  You need to install a suitable plugin for your async framework, for example:
+    - anyio
+    - pytest-asyncio
+    - pytest-tornasync
+    - pytest-trio
+    - pytest-twisted
+    warnings.warn(PytestUnhandledCoroutineWarning(msg.format(nodeid)))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 1 skipped, 1 warning in 0.19s =========================
+```

@@ -1,15 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] errands: 46.2.3 -> 46.2.4
-Date: Mon, 22 Jul 2024 20:59:42 +0000
-Message-ID: <329138.merged.1721681982@nixpkgs.nixlore.dev>
-In-Reply-To: <329138@nixpkgs.nixlore.dev>
-References: <329138@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxPackages_6_10.sysdig
+Date: Mon, 22 Jul 2024 21:00:34 +0000
+Message-ID: <329233.c2243806938@nixpkgs.nixlore.dev>
+In-Reply-To: <329233@nixpkgs.nixlore.dev>
+References: <329233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329138
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329233#issuecomment-2243806938
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8419a829d09bee13d3d5c2596812ce0103a5fae.
+Thanks, seems this is the error:
+
+```
+/build/source/build/driver/src/main.c: In function 'drop_nostate_event':
+/build/source/build/driver/src/main.c:1653:22: error: implicit declaration of function 'fd_is_open'; did you mean 'finish_open'? [-Werror=implicit-function-declaration]
+ 1653 |                     !fd_is_open(close_fd, fdt)
+      |                      ^~~~~~~~~~
+      |                      finish_open
+```

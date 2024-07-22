@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jbgosselin" <jbgosselin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gimme-aws-creds: fix build override fido2 dependency
-Date: Mon, 22 Jul 2024 20:16:15 +0000
-Message-ID: <324373.rc1687093174@nixpkgs.nixlore.dev>
-In-Reply-To: <324373.patch.945fe9d4941b@nixpkgs.nixlore.dev>
-References: <324373@nixpkgs.nixlore.dev> <324373.patch.945fe9d4941b@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jul 2024 20:19:41 +0000
+Message-ID: <324373.rc1687096815@nixpkgs.nixlore.dev>
+In-Reply-To: <324373.rc1687093174@nixpkgs.nixlore.dev>
+References: <324373@nixpkgs.nixlore.dev> <324373.rc1687093174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324373#discussion_r1687093174
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324373#discussion_r1687096815
+X-GitHub-Login: jbgosselin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,29 @@ Content-Transfer-Encoding: 8bit
 >          format = "setuptools";
 > +        pyproject = null;
 
-```suggestion
+This returns the following error
 ```
-Isn't this working?
+error:
+       … while evaluating the attribute 'drvPath'
+         at /nix/store/dv1bg4hqjsf4mi21rncvmfhgbac5ckg1-source/lib/customisation.nix:365:7:
+          364|     in commonAttrs // {
+          365|       drvPath = assert condition; drv.drvPath;
+             |       ^
+          366|       outPath = assert condition; drv.outPath;
+
+       … while calling the 'derivationStrict' builtin
+         at <nix/derivation-internal.nix>:9:12:
+            8|
+            9|   strict = derivationStrict drvAttrs;
+             |            ^
+           10|
+
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: assertion '((pyproject != null) -> (format == null))' failed
+       at /nix/store/dv1bg4hqjsf4mi21rncvmfhgbac5ckg1-source/pkgs/development/interpreters/python/mk-python-derivation.nix:156:1:
+          155|
+          156| assert (pyproject != null) -> (format == null);
+             | ^
+          157|
+```

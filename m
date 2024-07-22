@@ -1,27 +1,21 @@
 From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] openvpn3: v20 -> v23
-Date: Mon, 22 Jul 2024 07:36:20 +0000
-Message-ID: <326623.rc1686100240@nixpkgs.nixlore.dev>
-In-Reply-To: <326623.rc1686084664@nixpkgs.nixlore.dev>
-References: <326623@nixpkgs.nixlore.dev> <326623.rc1686084664@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jul 2024 07:42:20 +0000
+Message-ID: <326623.c2242297968@nixpkgs.nixlore.dev>
+In-Reply-To: <326623@nixpkgs.nixlore.dev>
+References: <326623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326623#discussion_r1686100240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326623#issuecomment-2242297968
 X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openvpn3/patches/0001-customizable-asio-path.patch b/pkgs/by-name/op/openvpn3/patches/0001-customizable-asio-path.patch
-> @@ -0,0 +1,13 @@
-> [...]
-> +--- a/meson.build
-> ++++ b/meson.build
-> +@@ -68,7 +68,7 @@ endif
-> + #
-> + #  Setup additional include header dirs
-> + #
-> +-asio_inc = get_option('asio_path') / 'asio' / 'include'
-> ++asio_inc = get_option('asio_path') / 'include'
+@KFearsoff, thanks a lot for your review and the nice words!
 
-`openvpn3-linux` allows overriding the directory from which `asio` dependency is taken (defaulting to submodule), but the unpatched path is too strict requiring `asio/` path for it (the syntax is just building a path). Thus I patch this part in order to allow using asio from nix-store.
+Hope you are fine and will defeat the burnout!
+
+It was thanks to @CertainLach who led me through accurately packaging the app and updating the module (it was an external chat with him), so a lot of credits go to him.
+
+The best of luck to you!

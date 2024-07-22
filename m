@@ -1,12 +1,12 @@
 From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.pyside6: format
-Date: Mon, 22 Jul 2024 20:51:01 +0000
-Message-ID: <329238.patch.20418bec25c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.pyside6: add pythonImportsCheck
+Date: Mon, 22 Jul 2024 20:51:02 +0000
+Message-ID: <329238.patch.c40ce90d28e6@nixpkgs.nixlore.dev>
 In-Reply-To: <329238@nixpkgs.nixlore.dev>
 References: <329238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329238/commits/20418bec25c28575bd2c0fb69a9b4dd81597a633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329238/commits/c40ce90d28e607d3b967963a0240c43d1210dbc5
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,39 +14,35 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
- .../python-modules/pyside6/default.nix        | 22 +++++++++----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ pkgs/development/python-modules/pyside6/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/python-modules/pyside6/default.nix b/pkgs/development/python-modules/pyside6/default.nix
-index 824150b2ae03..29fa3d39c7b4 100644
+index 29fa3d39c7b4..2dc0078c369a 100644
 --- a/pkgs/development/python-modules/pyside6/default.nix
 +++ b/pkgs/development/python-modules/pyside6/default.nix
-@@ -64,17 +64,17 @@ stdenv.mkDerivation (finalAttrs: {
-   # Also we remove "Designer" from darwin build, due to linking failure
-   postPatch =
-     ''
--    # Don't ignore optional Qt modules
--    substituteInPlace cmake/PySideHelpers.cmake \
--      --replace-fail \
--        'string(FIND "''${_module_dir}" "''${_core_abs_dir}" found_basepath)' \
--        'set (found_basepath 0)'
--  ''
--  + lib.optionalString stdenv.isDarwin ''
--    substituteInPlace cmake/PySideHelpers.cmake \
--      --replace-fail \
--        "Designer" ""
--  '';
-+      # Don't ignore optional Qt modules
-+      substituteInPlace cmake/PySideHelpers.cmake \
-+        --replace-fail \
-+          'string(FIND "''${_module_dir}" "''${_core_abs_dir}" found_basepath)' \
-+          'set (found_basepath 0)'
-+    ''
-+    + lib.optionalString stdenv.isDarwin ''
-+      substituteInPlace cmake/PySideHelpers.cmake \
-+        --replace-fail \
-+          "Designer" ""
-+    '';
+@@ -5,6 +5,7 @@
+   cups,
+   ninja,
+   python,
++  pythonImportsCheckHook,
+   moveBuildTree,
+   shiboken6,
+   llvmPackages,
+@@ -83,6 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
+     cmake
+     ninja
+     python
++    pythonImportsCheckHook
+   ] ++ lib.optionals stdenv.isDarwin [ moveBuildTree ];
  
-   # "Couldn't find libclang.dylib You will likely need to add it manually to PATH to ensure the build succeeds."
-   env = lib.optionalAttrs stdenv.isDarwin { LLVM_INSTALL_DIR = "${llvmPackages.libclang.lib}/lib"; };
+   buildInputs =
+@@ -119,6 +121,8 @@ stdenv.mkDerivation (finalAttrs: {
+     cp -r PySide6.egg-info $out/${python.sitePackages}/
+   '';
+ 
++  pythonImportsCheck = [ "PySide6" ];
++
+   meta = {
+     description = "Python bindings for Qt";
+     license = with lib.licenses; [

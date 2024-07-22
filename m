@@ -1,49 +1,42 @@
-From: "Hentioe" <Hentioe@users.noreply.github.com>
+From: "Hentioe" <meow.i5.br@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hugo: 0.128.2 -> 0.129.0
-Date: Mon, 22 Jul 2024 09:48:13 +0000
-Message-ID: <329116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hugo: 0.128.2 -> 0.129.0
+Date: Mon, 22 Jul 2024 09:48:14 +0000
+Message-ID: <329116.patch.e1a816e08cbe@nixpkgs.nixlore.dev>
+In-Reply-To: <329116@nixpkgs.nixlore.dev>
+References: <329116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329116/commits/e1a816e08cbea6945aa0b6bdc97c2414500325a6
 X-GitHub-Login: Hentioe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/gohugoio/hugo/releases/tag/v0.129.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/hu/hugo/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329116
-base-commit: e2ee34b493452c6f30524a15ea1effe10c923933
+diff --git a/pkgs/by-name/hu/hugo/package.nix b/pkgs/by-name/hu/hugo/package.nix
+index a0f52ee9b8ef..e78a4d1970e3 100644
+--- a/pkgs/by-name/hu/hugo/package.nix
++++ b/pkgs/by-name/hu/hugo/package.nix
+@@ -10,16 +10,16 @@
+ 
+ buildGoModule rec {
+   pname = "hugo";
+-  version = "0.128.2";
++  version = "0.129.0";
+ 
+   src = fetchFromGitHub {
+     owner = "gohugoio";
+     repo = "hugo";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-hX+GAHm7bCM9iKvp/OEmrzJQpd0ZbyHIC+DFz1d4Sj0=";
++    hash = "sha256-F76iT6rBloVNCc16VjQa7aoZP5hvcfGzqoVhXG43TGo=";
+   };
+ 
+-  vendorHash = "sha256-iNI/5uAYMG+bfndpD17dp1v3rGbFdHnG9oQv/grb/XY=";
++  vendorHash = "sha256-3ILFdQ3B/q5SX0JBlatN41swl0ijMne0AWnGbmcXMDc=";
+ 
+   doCheck = false;
+ 

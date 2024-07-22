@@ -1,53 +1,32 @@
-From: "roblabla" <roblabla@users.noreply.github.com>
+From: "Robin Lambertz" <github@roblab.la>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] k9s: Use native DNS resolver
-Date: Mon, 22 Jul 2024 09:25:46 +0000
-Message-ID: <329114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] k9s: Use native DNS resolver
+Date: Mon, 22 Jul 2024 09:25:47 +0000
+Message-ID: <329114.patch.6c6fb1480cf7@nixpkgs.nixlore.dev>
+In-Reply-To: <329114@nixpkgs.nixlore.dev>
+References: <329114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329114/commits/6c6fb1480cf786d0c28f38b6cbf20a72ab2a6d5d
 X-GitHub-Login: roblabla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Using the go resolver will result in problems when accessing a kube cluster behind a VPN on macOS.
-
-See https://github.com/derailed/k9s/issues/780
-
-To avoid this, we should use the native resolver instead. This is done by changing the tags from netgo to netcgo.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Using the go resolver will result in problems when accessing a kube cluster behind a VPN on macOS. See https://github.com/derailed/k9s/issues/780
 ---
+ pkgs/applications/networking/cluster/k9s/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329114
-base-commit: 71a55fa4ce19365dc96a970a993c2532e0f8b170
+diff --git a/pkgs/applications/networking/cluster/k9s/default.nix b/pkgs/applications/networking/cluster/k9s/default.nix
+index c83566170d0f..8e91f641a7a3 100644
+--- a/pkgs/applications/networking/cluster/k9s/default.nix
++++ b/pkgs/applications/networking/cluster/k9s/default.nix
+@@ -19,7 +19,7 @@ buildGoModule rec {
+     "-X github.com/derailed/k9s/cmd.date=1970-01-01T00:00:00Z"
+   ];
+ 
+-  tags = [ "netgo" ];
++  tags = [ "netcgo" ];
+ 
+   proxyVendor = true;
+ 

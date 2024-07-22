@@ -1,17 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "amesgen" <amesgen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shattered-pixel-dungeon: fix eval with older nix versions
-Date: Mon, 22 Jul 2024 18:07:48 +0000
-Message-ID: <329210.r2192221711@nixpkgs.nixlore.dev>
-In-Reply-To: <329210@nixpkgs.nixlore.dev>
-References: <329210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazecor: 1.4.0 -> 1.4.1
+Date: Mon, 22 Jul 2024 18:08:25 +0000
+Message-ID: <329211.r2192222716@nixpkgs.nixlore.dev>
+In-Reply-To: <329211@nixpkgs.nixlore.dev>
+References: <329211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329210#pullrequestreview-2192221711
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329211#pullrequestreview-2192222716
+X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Here's my additional changes: #329212.
+Reviewed-by: amesgen <amesgen@users.noreply.github.com>

@@ -1,51 +1,40 @@
-From: "vringar" <vringar@users.noreply.github.com>
+From: "vringar" <git@zabka.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gradle: fix update-deps.sh to use Nix bash
-Date: Mon, 22 Jul 2024 23:21:41 +0000
-Message-ID: <329272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gradle: fix update-deps.sh to use Nix bash
+Date: Mon, 22 Jul 2024 23:21:42 +0000
+Message-ID: <329272.patch.60b0489ee327@nixpkgs.nixlore.dev>
+In-Reply-To: <329272@nixpkgs.nixlore.dev>
+References: <329272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329272/commits/60b0489ee327cbbbc6432c771b5d38756b3b809b
 X-GitHub-Login: vringar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This fixes an issue on non NixOS Linux distributions
+where their system bash might be outside of
+/tmp, /nix, and /run.
 
-Fixes two issues I had with [the gradle refactor](https://github.com/NixOS/nixpkgs/pull/272380) and my external Ghidra plugins.
-
-## Things done
-
-I only checked that this works for my specific use case. I didn't update all Gradle packages to see if this change somehow breaks something.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Thanks to @puckipedia for the suggestion
 ---
+ pkgs/development/tools/build-managers/gradle/update-deps.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329272
-base-commit: 9307b49d29b43e37f9b4094a074e79804cfd0707
+diff --git a/pkgs/development/tools/build-managers/gradle/update-deps.nix b/pkgs/development/tools/build-managers/gradle/update-deps.nix
+index 0b19a17429bd..96e46a0d98fd 100644
+--- a/pkgs/development/tools/build-managers/gradle/update-deps.nix
++++ b/pkgs/development/tools/build-managers/gradle/update-deps.nix
+@@ -104,10 +104,10 @@ writeTextFile {
+         --tmpfs /home --bind /tmp /tmp --ro-bind /nix /nix --ro-bind /run /run --proc /proc --dev /dev  \
+         --ro-bind ${toString path} ${toString path} --bind "$MITM_CACHE_CERT_DIR" "$MITM_CACHE_CERT_DIR" \
+         ${builtins.concatStringsSep " " (map (x: "--setenv ${x} \"\$${x}\"") keep)} \
+-        --setenv NIX_BUILD_SHELL bash ${bwrapFlags} ''${BWRAP_FLAGS:-} \
++        --setenv NIX_BUILD_SHELL ${runtimeShell} ${bwrapFlags} ''${BWRAP_FLAGS:-} \
+         -- ${nix}/bin/nix-shell --pure --run ${gradleScript} ${nixShellKeep} ${sourceDrvPath}
+     else
+-      NIX_BUILD_SHELL=bash nix-shell --pure --run ${gradleScript} ${nixShellKeep} ${sourceDrvPath}
++      NIX_BUILD_SHELL=${runtimeShell} nix-shell --pure --run ${gradleScript} ${nixShellKeep} ${sourceDrvPath}
+     fi${lib.optionalString silent " >&2"}
+     kill -s SIGINT "$MITM_CACHE_PID"
+     for i in {0..20}; do

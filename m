@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] errands: 46.2.3 -> 46.2.4
-Date: Mon, 22 Jul 2024 20:59:37 +0000
-Message-ID: <329138.r2192544978@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jul 2024 20:59:42 +0000
+Message-ID: <329138.merged.1721681982@nixpkgs.nixlore.dev>
 In-Reply-To: <329138@nixpkgs.nixlore.dev>
 References: <329138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329138#pullrequestreview-2192544978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329138
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as b8419a829d09bee13d3d5c2596812ce0103a5fae.

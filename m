@@ -1,16 +1,15 @@
-From: "netthier" <netthier@users.noreply.github.com>
+From: "poperigby" <poperigby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kluctl: 2.25.0 -> 2.25.1
-Date: Mon, 22 Jul 2024 18:01:00 +0000
-Message-ID: <329054.c2243517291@nixpkgs.nixlore.dev>
-In-Reply-To: <329054@nixpkgs.nixlore.dev>
-References: <329054@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxKernel.packages.linux_6_10.gasket
+Date: Mon, 22 Jul 2024 18:02:06 +0000
+Message-ID: <329001.c2243519289@nixpkgs.nixlore.dev>
+In-Reply-To: <329001@nixpkgs.nixlore.dev>
+References: <329001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329054#issuecomment-2243517291
-X-GitHub-Login: netthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329001#issuecomment-2243519289
+X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't think of that, thanks
-(Though I probably also don't have the permissions for that :thinking:)
+Relevant issue on the upstream repository: https://github.com/google/gasket-driver/issues/23

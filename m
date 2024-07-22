@@ -1,71 +1,48 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] bcachefs-tools: add version-test and mainProgram
-Date: Mon, 22 Jul 2024 04:14:08 +0000
-Message-ID: <329068.patch.b703341dba5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] bcachefs-tools: 1.9.3 -> 1.9.4
+Date: Mon, 22 Jul 2024 04:14:09 +0000
+Message-ID: <329068.patch.c6f192bb4759@nixpkgs.nixlore.dev>
 In-Reply-To: <329068@nixpkgs.nixlore.dev>
 References: <329068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329068/commits/b703341dba5a5f5eba9cef1c751c0791ecfc9b9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329068/commits/c6f192bb4759095a0ead60f87c0e1021fae489b6
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and more cleanup
-
-(cherry picked from commit 989666769f5635f965851e654d77e26ca6144224)
+(cherry picked from commit 4ff96312ba8210120b0db86856a6297c375250f4)
 ---
- pkgs/by-name/bc/bcachefs-tools/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/by-name/bc/bcachefs-tools/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-index 7794c2bab876..3f37b633f9ee 100644
+index 3f37b633f9ee..d755b2aaf785 100644
 --- a/pkgs/by-name/bc/bcachefs-tools/package.nix
 +++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
-@@ -13,7 +13,6 @@
-   lz4,
-   attr,
-   udev,
--  nixosTests,
-   fuse3,
-   cargo,
-   rustc,
-@@ -21,7 +20,8 @@
-   makeWrapper,
-   nix-update-script,
-   python3,
--  fetchpatch,
-+  testers,
-+  nixosTests,
-   installShellFiles,
-   fuseSupport ? false,
- }:
-@@ -99,7 +99,7 @@ stdenv.mkDerivation (finalAttrs: {
-   postInstall =
-     ''
-       substituteInPlace $out/libexec/bcachefsck_all \
--        --replace-fail "/usr/bin/python3" "${python3}/bin/python3"
-+        --replace-fail "/usr/bin/python3" "${python3.interpreter}"
-     ''
-     + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-       installShellCompletion --cmd bcachefs \
-@@ -110,6 +110,11 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -28,13 +28,13 @@
  
-   passthru = {
-     tests = {
-+      version = testers.testVersion {
-+        package = finalAttrs.finalPackage;
-+        command = "${finalAttrs.meta.mainProgram} version";
-+        version = "${finalAttrs.version}";
-+      };
-       smoke-test = nixosTests.bcachefs;
-       inherit (nixosTests.installer) bcachefsSimple bcachefsEncrypted bcachefsMulti;
-     };
-@@ -129,5 +134,6 @@ stdenv.mkDerivation (finalAttrs: {
-       Madouura
-     ];
-     platforms = lib.platforms.linux;
-+    mainProgram = "bcachefs";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "bcachefs-tools";
+-  version = "1.9.3";
++  version = "1.9.4";
+ 
+   src = fetchFromGitHub {
+     owner = "koverstreet";
+     repo = "bcachefs-tools";
+     rev = "refs/tags/v${finalAttrs.version}";
+-    hash = "sha256-vKRjxehwqbvvgq+EMHoF3KRiPIxay06MpZRjapBFdVU=";
++    hash = "sha256-qPnlSl1s9QWkODqbrfzIVFLXtDVEmTOihBlDmvHoknY=";
    };
- })
+ 
+   nativeBuildInputs = [
+@@ -63,7 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     src = finalAttrs.src;
+-    hash = "sha256-JOfS3vCkqI5wvFWgGkw1PIfmzW9yuP/Zp/x98MPdbUQ=";
++    hash = "sha256-ufzxFEgeOaOcZKEPx7kT64Pj2oz6m35exqXQlKxXGb4=";
+   };
+ 
+   makeFlags = [

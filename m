@@ -1,41 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.geodatasets: 2023.12.0 -> 2024.7.0
-Date: Mon, 22 Jul 2024 00:55:49 +0000
-Message-ID: <329028.patch.a07d787b1884@nixpkgs.nixlore.dev>
-In-Reply-To: <329028@nixpkgs.nixlore.dev>
-References: <329028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/ollama: replace flawed sandboxing option
+Date: Mon, 22 Jul 2024 00:59:45 +0000
+Message-ID: <328713.rc1685854909@nixpkgs.nixlore.dev>
+In-Reply-To: <328713.rc1685848851@nixpkgs.nixlore.dev>
+References: <328713@nixpkgs.nixlore.dev> <328713.rc1685848851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329028/commits/a07d787b1884b699f62235b9c20171fd9bab9a79
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328713#discussion_r1685854909
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/geodatasets/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
+> @@ -1,75 +1,76 @@
+> [...]
+>          '';
+>        };
+> +
+>        models = lib.mkOption {
+>          type = types.str;
+> -        default = "%S/ollama/models";
+> +        default = "${cfg.home}/models";
+> +        defaultText = literalExpression "\${config.ervices.ollama.home}/models";
 
-diff --git a/pkgs/development/python-modules/geodatasets/default.nix b/pkgs/development/python-modules/geodatasets/default.nix
-index 306c152dffa9..e61305cd0371 100644
---- a/pkgs/development/python-modules/geodatasets/default.nix
-+++ b/pkgs/development/python-modules/geodatasets/default.nix
-@@ -13,15 +13,15 @@
- 
- buildPythonPackage rec {
-   pname = "geodatasets";
--  version = "2023.12.0";
-+  version = "2024.7.0";
-   pyproject = true;
-   disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "geopandas";
-     repo = "geodatasets";
--    rev = version;
--    hash = "sha256-yecAky3lCKcSgW4kkYTBNnyKyIWnGSBL600wVgGN8CE=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-DNM3DUtj+hfwiqjnCf3OSiSuuf1AbFnyCN9KPDBisyU=";
-   };
- 
-   build-system = [ setuptools-scm ];
+If you prefer, you could also change it to something like:
+``` nix
+literalExpression ''config.services.ollama.home + "/models"''
+```

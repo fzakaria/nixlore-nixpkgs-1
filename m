@@ -1,49 +1,97 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] home-assistant-custom-components.volkswagencarnet: init at 5.0.3
-Date: Mon, 22 Jul 2024 10:07:23 +0000
-Message-ID: <329118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] home-assistant.python.pkgs.pytest-homeassistant-custom-component: init at 0.13.147
+Date: Mon, 22 Jul 2024 10:07:24 +0000
+Message-ID: <329118.patch.9205db197e51@nixpkgs.nixlore.dev>
+In-Reply-To: <329118@nixpkgs.nixlore.dev>
+References: <329118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329118/commits/9205db197e513d81d0ab6a68fa0d9b4fd03187c6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-depends on https://github.com/NixOS/nixpkgs/pull/329121
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/home-assistant/default.nix       |  2 +
+ .../pytest-homeassistant-custom-component.nix | 58 +++++++++++++++++++
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329118
-base-commit: df0212efe3efdaa813eab80641dd4167c4f92cca
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 3d64bf38457d..0aca399b8931 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -455,6 +455,8 @@ let
+       # internal python packages only consumed by home-assistant itself
+       home-assistant-frontend = self.callPackage ./frontend.nix { };
+       home-assistant-intents = self.callPackage ./intents.nix { };
++      homeassistant = self.toPythonModule home-assistant;
++      pytest-homeassistant-custom-component = self.callPackage ./pytest-homeassistant-custom-component.nix { };
+     })
+   ];
+ 
+diff --git a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
+new file mode 100644
+index 000000000000..c3c9deec7f22
+--- /dev/null
++++ b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
+@@ -0,0 +1,58 @@
++{
++  lib,
++  buildPythonPackage,
++  pythonOlder,
++  fetchFromGitHub,
++  setuptools,
++  aiohttp,
++  bcrypt,
++  freezegun,
++  homeassistant,
++  pytest-asyncio,
++  pytest-socket,
++  requests-mock,
++  syrupy,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "pytest-homeassistant-custom-component";
++  version = "0.13.147";
++  pyproject = true;
++
++  disabled = pythonOlder "3.12";
++
++  src = fetchFromGitHub {
++    owner = "MatthewFlamm";
++    repo = "pytest-homeassistant-custom-component";
++    rev = "refs/tags/${version}";
++    hash = "sha256-FivgP0tKmu9QKPSVU9c/3SNduyKoSeAquHysdHSs11E=";
++  };
++
++  build-system = [ setuptools ];
++
++  pythonRemoveDeps = true;
++
++  dependencies = [
++    aiohttp
++    bcrypt
++    freezegun
++    homeassistant
++    pytest-asyncio
++    pytest-socket
++    requests-mock
++    syrupy
++  ];
++
++  pythonImportsCheck = [ "pytest_homeassistant_custom_component.plugins" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  meta = {
++    changelog = "https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/blob/${src.rev}/CHANGELOG.md";
++    description = "Package to automatically extract testing plugins from Home Assistant for custom component testing";
++    homepage = "https://github.com/MatthewFlamm/pytest-homeassistant-custom-component";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ dotlambda ];
++  };
++}

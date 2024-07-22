@@ -1,39 +1,75 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.qtile-extras: 0.27.0 -> 0.27.0.post1
-Date: Mon, 22 Jul 2024 09:04:31 +0000
-Message-ID: <329110.patch.6deb869a9760@nixpkgs.nixlore.dev>
-In-Reply-To: <329110@nixpkgs.nixlore.dev>
-References: <329110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typescript-language-server: fix requires typescript
+Date: Mon, 22 Jul 2024 09:12:29 +0000
+Message-ID: <329074.rc1686232054@nixpkgs.nixlore.dev>
+In-Reply-To: <329074.rc1686200437@nixpkgs.nixlore.dev>
+References: <329074@nixpkgs.nixlore.dev> <329074.rc1686200437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329110/commits/6deb869a9760260b7093cd53c464f2caf0479ab6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329074#discussion_r1686232054
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/qtile-extras/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ty/typescript-language-server/package.nix b/pkgs/by-name/ty/typescript-language-server/package.nix
+> @@ -65,6 +67,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      makeWrapper "${nodejs}/bin/node" "$out/bin/typescript-language-server" \
+>        --add-flags "$out/lib/node_modules/typescript-language-server/lib/cli.mjs"
+>  
+> +    ${lndir}/bin/lndir ${typescript} $out
 
-diff --git a/pkgs/development/python-modules/qtile-extras/default.nix b/pkgs/development/python-modules/qtile-extras/default.nix
-index 6a55316e99c0..39da7959de59 100644
---- a/pkgs/development/python-modules/qtile-extras/default.nix
-+++ b/pkgs/development/python-modules/qtile-extras/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage rec {
-   pname = "qtile-extras";
--  version = "0.27.0";
-+  version = "0.27.0.post1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "elParaguayo";
-     repo = "qtile-extras";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-2HpiUnFfGP3XNe6vFQyXMUxwqdXxFulm919t3o8a/ys=";
-+    hash = "sha256-c5MCcpU6g95DMycSgOaUdpvPUtgVV/zUSdKVDbZWZGM=";
+~~Doesn't work yet, but I think that's what we actually want here.~~ Reading the docs helps.
+
+```patch
+diff --git a/pkgs/by-name/ty/typescript-language-server/default-fallbackTsserverPath.diff b/pkgs/by-name/ty/typescript-language-server/default-fallbackTsserv
+erPath.diffde 100644
+index 000000000000..71cdaf05096a
+--- /dev/null
++++ b/pkgs/by-name/ty/typescript-language-server/default-fallbackTsserverPath.diff
+@@ -0,0 +1,15 @@
++diff --git a/src/lsp-server.ts b/src/lsp-server.ts
++index ef5907d..9494430 100644
++--- a/src/lsp-server.ts
+++++ b/src/lsp-server.ts
++@@ -323,6 +323,10 @@ export class LspServer {
++             }
++         }
++
+++        if (!fallbackTsserverPath) {
+++            fallbackTsserverPath = "@typescript@";
+++        }
+++
++         const fallbackVersionProvider = new TypeScriptVersionProvider(fallbackTsserverPath, this.logger);
++         const fallbackSettingVersion = fallbackVersionProvider.getUserSettingVersion();
++         if (fallbackSettingVersion) {
+diff --git a/pkgs/by-name/ty/typescript-language-server/package.nix b/pkgs/by-name/ty/typescript-language-server/package.nix
+index 053f665ce7eb..b5fb1b92cbae 100644
+--- a/pkgs/by-name/ty/typescript-language-server/package.nix
++++ b/pkgs/by-name/ty/typescript-language-server/package.nix
+@@ -6,8 +6,10 @@
+ , makeWrapper
+ , nodejs
+ , prefetch-yarn-deps
++, substituteAll
+ , yarn
+ , testers
++, typescript
+ }:
+
+ stdenv.mkDerivation (finalAttrs: {
+@@ -21,6 +23,13 @@
+     hash = "sha256-FCv0+tA7AuCdGeG6FEiMyRAHcl0WbezhNYLL7xp5FWU=";
    };
- 
-   build-system = [ setuptools-scm ];
+
++  patches = [
++    (substituteAll {
++      src = ./default-fallbackTsserverPath.diff;
++      typescript = "${typescript}/lib/node_modules/typescript/lib/tsserver.js";
++    })
++  ];
++
+   offlineCache = fetchYarnDeps {
+     yarnLock = "${finalAttrs.src}/yarn.lock";
+     hash = "sha256-nSMhPfbWD93sGIKehBBE/bh4RzHXFtGAjeyG20m/LWQ=";
+```

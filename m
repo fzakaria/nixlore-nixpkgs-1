@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtl8852au: unstable-2024-04-16 -> unstable-2024-05-06
-Date: Mon, 22 Jul 2024 12:30:11 +0000
-Message-ID: <325905.merged.1721651411@nixpkgs.nixlore.dev>
-In-Reply-To: <325905@nixpkgs.nixlore.dev>
-References: <325905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doppler: fix build failure with shell completion
+Date: Mon, 22 Jul 2024 17:48:39 +0000
+Message-ID: <326008.merged.1721670519@nixpkgs.nixlore.dev>
+In-Reply-To: <326008@nixpkgs.nixlore.dev>
+References: <326008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325905
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326008
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6a57ed6c9f91c0d45d2d910c4aa7b24f112e1df.
+Merged into master as 1049aef047ba3e922b6fd369907c84159206539b.

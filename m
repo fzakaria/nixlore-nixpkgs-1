@@ -1,32 +1,15 @@
-From: "darhma" <darhma@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: PreviewQt
-Date: Mon, 22 Jul 2024 00:41:02 +0000
-Message-ID: <329025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove maintainer polykernel
+Date: Mon, 22 Jul 2024 00:45:27 +0000
+Message-ID: <328969.c2241850748@nixpkgs.nixlore.dev>
+In-Reply-To: <328969@nixpkgs.nixlore.dev>
+References: <328969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329025
-X-GitHub-Login: darhma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328969#issuecomment-2241850748
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-PreviewQt is a simple application for previewing all kinds of files, based on Qt/QML, published as open-source and completely free.
-
-**Metadata**
-
-* homepage URL: https://previewqt.org/
-* source URL: https://gitlab.com/lspies/previewqt
-* license: gpl2+
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/329025
+Thank you for your contributions!

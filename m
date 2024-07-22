@@ -1,15 +1,17 @@
-From: "wattmto" <wattmto@users.noreply.github.com>
+From: "JustArchi" <JustArchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.create-cljs-project: init at 0.0.15
-Date: Mon, 15 Jul 2024 13:24:14 +0000
-Message-ID: <312080.closed.1721049854@nixpkgs.nixlore.dev>
-In-Reply-To: <312080@nixpkgs.nixlore.dev>
-References: <312080@nixpkgs.nixlore.dev>
+Subject: Re: ArchiSteamFarm module does not work without enabling the web-ui
+Date: Mon, 22 Jul 2024 02:27:26 +0000
+Message-ID: <312242.c2241925941@nixpkgs.nixlore.dev>
+In-Reply-To: <312242@nixpkgs.nixlore.dev>
+References: <312242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312080
-X-GitHub-Login: wattmto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312242#issuecomment-2241925941
+X-GitHub-Login: JustArchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Next time report upstream :slightly_smiling_face: 
+
+https://github.com/JustArchiNET/ArchiSteamFarm/commit/b9beb6ec16ac849ece68e4abb337c328e2bc0eb9

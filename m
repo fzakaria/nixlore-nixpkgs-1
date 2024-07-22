@@ -1,70 +1,71 @@
-From: "aktaboot" <akhtaboot@protonmail.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] bcachefs-tools: add fish,bash,zsh completions
-Date: Mon, 22 Jul 2024 04:14:07 +0000
-Message-ID: <329068.patch.540b066cec64@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] bcachefs-tools: add version-test and mainProgram
+Date: Mon, 22 Jul 2024 04:14:08 +0000
+Message-ID: <329068.patch.b703341dba5a@nixpkgs.nixlore.dev>
 In-Reply-To: <329068@nixpkgs.nixlore.dev>
 References: <329068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329068/commits/540b066cec64b27afc10f7c5ab3a65060896a89e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329068/commits/b703341dba5a5f5eba9cef1c751c0791ecfc9b9a
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6caafcba3bdccda8cf32eeef91a23d323b42c797)
+and more cleanup
+
+(cherry picked from commit 989666769f5635f965851e654d77e26ca6144224)
 ---
- pkgs/by-name/bc/bcachefs-tools/package.nix | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+ pkgs/by-name/bc/bcachefs-tools/package.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-index f145834ba7e8..7794c2bab876 100644
+index 7794c2bab876..3f37b633f9ee 100644
 --- a/pkgs/by-name/bc/bcachefs-tools/package.nix
 +++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
-@@ -22,6 +22,7 @@
+@@ -13,7 +13,6 @@
+   lz4,
+   attr,
+   udev,
+-  nixosTests,
+   fuse3,
+   cargo,
+   rustc,
+@@ -21,7 +20,8 @@
+   makeWrapper,
    nix-update-script,
    python3,
-   fetchpatch,
-+  installShellFiles,
+-  fetchpatch,
++  testers,
++  nixosTests,
+   installShellFiles,
    fuseSupport ? false,
  }:
- 
-@@ -43,6 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
-     rustPlatform.cargoSetupHook
-     rustPlatform.bindgenHook
-     makeWrapper
-+    installShellFiles
-   ];
- 
-   buildInputs = [
-@@ -94,10 +96,17 @@ stdenv.mkDerivation (finalAttrs: {
-     "PKGCONFIG_UDEVDIR=$(out)/lib/udev"
-   ];
- 
--  postInstall = ''
--    substituteInPlace $out/libexec/bcachefsck_all \
--      --replace-fail "/usr/bin/python3" "${python3}/bin/python3"
--  '';
-+  postInstall =
-+    ''
-+      substituteInPlace $out/libexec/bcachefsck_all \
-+        --replace-fail "/usr/bin/python3" "${python3}/bin/python3"
-+    ''
-+    + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+      installShellCompletion --cmd bcachefs \
-+        --bash <($out/sbin/bcachefs completions bash) \
-+        --zsh  <($out/sbin/bcachefs completions zsh) \
-+        --fish <($out/sbin/bcachefs completions fish)
-+    '';
+@@ -99,7 +99,7 @@ stdenv.mkDerivation (finalAttrs: {
+   postInstall =
+     ''
+       substituteInPlace $out/libexec/bcachefsck_all \
+-        --replace-fail "/usr/bin/python3" "${python3}/bin/python3"
++        --replace-fail "/usr/bin/python3" "${python3.interpreter}"
+     ''
+     + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+       installShellCompletion --cmd bcachefs \
+@@ -110,6 +110,11 @@ stdenv.mkDerivation (finalAttrs: {
  
    passthru = {
      tests = {
-@@ -105,7 +114,7 @@ stdenv.mkDerivation (finalAttrs: {
++      version = testers.testVersion {
++        package = finalAttrs.finalPackage;
++        command = "${finalAttrs.meta.mainProgram} version";
++        version = "${finalAttrs.version}";
++      };
+       smoke-test = nixosTests.bcachefs;
        inherit (nixosTests.installer) bcachefsSimple bcachefsEncrypted bcachefsMulti;
      };
- 
--    updateScript = nix-update-script {};
-+    updateScript = nix-update-script { };
+@@ -129,5 +134,6 @@ stdenv.mkDerivation (finalAttrs: {
+       Madouura
+     ];
+     platforms = lib.platforms.linux;
++    mainProgram = "bcachefs";
    };
- 
-   enableParallelBuilding = true;
+ })

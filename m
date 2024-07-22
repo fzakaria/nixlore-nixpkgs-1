@@ -1,12 +1,12 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gcc{10,12}: fix builds on aarch64-darwin
-Date: Mon, 22 Jul 2024 22:30:04 +0000
-Message-ID: <329205.rc1687204828@nixpkgs.nixlore.dev>
-In-Reply-To: <329205.patch.a3341d6946cc@nixpkgs.nixlore.dev>
-References: <329205@nixpkgs.nixlore.dev> <329205.patch.a3341d6946cc@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jul 2024 22:30:49 +0000
+Message-ID: <329205.rc1687205384@nixpkgs.nixlore.dev>
+In-Reply-To: <329205.rc1687204828@nixpkgs.nixlore.dev>
+References: <329205@nixpkgs.nixlore.dev> <329205.rc1687204828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329205#discussion_r1687204828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329205#discussion_r1687205384
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # ff4bf32 is the commit from https://github.com/gcc-mirror/gcc/releases/tag/releases%2Fgcc-10.5.0
 > +      url = "https://github.com/iains/gcc-10-branch/compare/d04fe5541c53cb16d1ca5c80da044b4c7633dbc6...gcc-10-5Dr0-pre-0.diff";
 
-It would really be best to use a commit hash for the endpoints here, I think. Not a new problem as of this PR though, so not a blocker.
+Ah, sorry, i missed the other discussion. Does `..` rather than `...` work?

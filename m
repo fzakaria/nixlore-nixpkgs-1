@@ -1,19 +1,20 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] aquamarine: init at 0.1.1; hyprwayland-scanner: 0.3.10 -> 0.4.0; hyprlock: 0.4.0 -> 0.4.1
-Date: Mon, 22 Jul 2024 12:11:43 +0000
-Message-ID: <328960.r2191404562@nixpkgs.nixlore.dev>
-In-Reply-To: <328960@nixpkgs.nixlore.dev>
-References: <328960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs updater: trivialBuild -> melpaBuild
+Date: Mon, 22 Jul 2024 12:12:22 +0000
+Message-ID: <329008.c2242806858@nixpkgs.nixlore.dev>
+In-Reply-To: <329008@nixpkgs.nixlore.dev>
+References: <329008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328960#pullrequestreview-2191404562
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329008#issuecomment-2242806858
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> If it is useful, my setup is on Bitbucket: https://bitbucket.org/anderson_torres/etc/src/trunk/
 
-LGTM
-
-Reviewed-by: fufexan <fufexan@users.noreply.github.com>
+Oh, please delete `nix.channel.enable = false`.  It's a known issue
+- https://github.com/NixOS/nixpkgs/pull/242098
+- https://github.com/NixOS/nixpkgs/pull/273170
+- https://github.com/NixOS/nixpkgs/pull/323613

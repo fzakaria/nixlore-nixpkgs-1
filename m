@@ -1,29 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] encore: init at version 1.39.0
-Date: Mon, 22 Jul 2024 09:09:34 +0000
-Message-ID: <328519.rc1686227898@nixpkgs.nixlore.dev>
-In-Reply-To: <328519.rc1685107400@nixpkgs.nixlore.dev>
-References: <328519@nixpkgs.nixlore.dev> <328519.rc1685107400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rPackages: migrate code generation to use JSON
+Date: Mon, 22 Jul 2024 09:09:36 +0000
+Message-ID: <328272.c2242466277@nixpkgs.nixlore.dev>
+In-Reply-To: <328272@nixpkgs.nixlore.dev>
+References: <328272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328519#discussion_r1686227898
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328272#issuecomment-2242466277
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/en/encore/package.nix b/pkgs/by-name/en/encore/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    rev = "v${version}";
-> +    hash = "sha256-71vzo52vV4VilBnLZxIWDKIY08rfTavMZ57qgi4pip8=";
-> +  };
-> +
-> +  doCheck = true;
-> +
-> +  subPackages =
-> +    [ "cli/cmd/encore" "cli/cmd/git-remote-encore" "cli/cmd/tsbundler-encore" ];
+> That may be suboptimal because it will potentially cause spurious GIt conflicts. You probably want at least one line per package.
 
-Thanks @fredr, that's helpful and good to know.
-
-@luisnquin unfortunately my rust and nixpkgs rust knowledge is too limited to know how `tsparser` from `encore` cargo workspace would best be packaged in nix. Have you come across something that could be helpful here?
+Good point, switched to pretty output.

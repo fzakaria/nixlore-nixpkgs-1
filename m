@@ -1,118 +1,51 @@
-From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
+From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] authentik: Fix runtime errors
-Date: Mon, 22 Jul 2024 13:12:20 +0000
-Message-ID: <329151.patch.a7668fa16741@nixpkgs.nixlore.dev>
-In-Reply-To: <329151@nixpkgs.nixlore.dev>
-References: <329151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xdg-desktop-portal-hyprland: 1.3.2 -> 1.3.3
+Date: Mon, 22 Jul 2024 13:12:59 +0000
+Message-ID: <329152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329151/commits/a7668fa16741906c222d52ea826b2cd708668cd2
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329152
+X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/authentik/package.nix | 53 ++++++++++++++++++++++++---
- 1 file changed, 48 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
-index 52d17d430ca0..47729e8db2d6 100644
---- a/pkgs/by-name/au/authentik/package.nix
-+++ b/pkgs/by-name/au/authentik/package.nix
-@@ -2,6 +2,7 @@
- , stdenvNoCC
- , callPackages
- , fetchFromGitHub
-+, fetchpatch
- , fetchzip
- , buildNpmPackage
- , buildGoModule
-@@ -178,6 +179,40 @@ let
-         pyproject = true;
-       };
- 
-+      # Use 3.14.0 until https://github.com/encode/django-rest-framework/issues/9358 is fixed.
-+      # Otherwise applying blueprints/default/default-brand.yaml fails with:
-+      #   authentik.flows.models.RelatedObjectDoesNotExist: FlowStageBinding has no target.
-+      djangorestframework = prev.buildPythonPackage rec {
-+        pname = "djangorestframework";
-+        version = "3.14.0";
-+        format = "setuptools";
-+
-+        src = fetchFromGitHub {
-+          owner = "encode";
-+          repo = "django-rest-framework";
-+          rev = version;
-+          hash = "sha256-Fnj0n3NS3SetOlwSmGkLE979vNJnYE6i6xwVBslpNz4=";
-+        };
-+
-+        propagatedBuildInputs = with final; [
-+          django
-+          pytz
-+        ];
-+
-+        nativeCheckInputs = with final; [
-+          pytest-django
-+          pytest7CheckHook
-+
-+          # optional tests
-+          coreapi
-+          django-guardian
-+          pyyaml
-+          uritemplate
-+        ];
-+
-+        pythonImportsCheck = [ "rest_framework" ];
-+      };
-+
-       tenant-schemas-celery = prev.buildPythonPackage rec {
-         pname = "tenant-schemas-celery";
-         version = "3.0.0";
-@@ -225,16 +260,23 @@ let
-         inherit version src meta;
-         pyproject = true;
- 
-+        patches = [
-+          (fetchpatch {
-+            name = "scim-schema-load.patch";
-+            url = "https://github.com/goauthentik/authentik/commit/f3640bd3c0ee2f43efcfd506bb71d2b7b6761017.patch";
-+            hash = "sha256-4AC7Dc4TM7ok964ztc+XdHvoU/DKyi9yJoz5u1dljEM=";
-+          })
-+        ];
-+
-         postPatch = ''
-           rm lifecycle/system_migrations/tenant_files.py
-           substituteInPlace authentik/root/settings.py \
--            --replace-fail 'Path(__file__).absolute().parent.parent.parent' "\"$out\""
-+            --replace-fail 'Path(__file__).absolute().parent.parent.parent' "Path(\"$out\")"
-           substituteInPlace authentik/lib/default.yml \
-             --replace-fail '/blueprints' "$out/blueprints" \
-             --replace-fail './media' '/var/lib/authentik/media'
-           substituteInPlace pyproject.toml \
-             --replace-fail 'dumb-init = "*"' "" \
--            --replace-fail 'djangorestframework = "3.14.0"' 'djangorestframework = "*"' \
-             --replace-fail 'djangorestframework-guardian' 'djangorestframework-guardian2'
-           substituteInPlace authentik/stages/email/utils.py \
-             --replace-fail 'web/' '${webui}/'
-@@ -306,9 +348,9 @@ let
-           wsproto
-           xmlsec
-           zxcvbn
--        ] ++ [
--          codespell
--        ];
-+        ]
-+        ++ uvicorn.optional-dependencies.standard
-+        ++ [ codespell ];
- 
-         postInstall = ''
-           mkdir -p $out/web $out/website
-@@ -316,6 +358,7 @@ let
-           cp -r blueprints $out/
-           cp -r ${webui}/dist ${webui}/authentik $out/web/
-           cp -r ${website} $out/website/help
-+          ln -s $out/${prev.python.sitePackages}/authentik $out/authentik
-           ln -s $out/${prev.python.sitePackages}/lifecycle $out/lifecycle
-         '';
-       };
+Changelog: https://github.com/hyprwm/xdg-desktop-portal-hyprland/releases/tag/v1.3.3
+
+Note: this is a security update for https://github.com/hyprwm/xdg-desktop-portal-hyprland/issues/242
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/329152
+base-commit: d51dad7c7766199c8ad12a317315b0bd6f53459c

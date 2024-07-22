@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "a1994sc" <a1994sc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrow-glib: fix build
-Date: Mon, 22 Jul 2024 12:42:27 +0000
-Message-ID: <328966.c2242864954@nixpkgs.nixlore.dev>
-In-Reply-To: <328966@nixpkgs.nixlore.dev>
-References: <328966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zarf: add shell completion
+Date: Mon, 22 Jul 2024 12:47:18 +0000
+Message-ID: <328975.c2242874524@nixpkgs.nixlore.dev>
+In-Reply-To: <328975@nixpkgs.nixlore.dev>
+References: <328975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328966#issuecomment-2242864954
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328975#issuecomment-2242874524
+X-GitHub-Login: a1994sc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.05 with exitcode 1
+Ah ok, sure I will take a look at that and update my PR. Thank you very much!

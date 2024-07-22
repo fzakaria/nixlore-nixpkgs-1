@@ -1,20 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fit-trackee: 0.7.31 -> 0.8.5
-Date: Mon, 22 Jul 2024 12:10:59 +0000
-Message-ID: <328942.c2242804381@nixpkgs.nixlore.dev>
-In-Reply-To: <328942@nixpkgs.nixlore.dev>
-References: <328942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] aquamarine: init at 0.1.1; hyprwayland-scanner: 0.3.10 -> 0.4.0; hyprlock: 0.4.0 -> 0.4.1
+Date: Mon, 22 Jul 2024 12:11:43 +0000
+Message-ID: <328960.r2191404562@nixpkgs.nixlore.dev>
+In-Reply-To: <328960@nixpkgs.nixlore.dev>
+References: <328960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328942#issuecomment-2242804381
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328960#pullrequestreview-2191404562
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 328942` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+LGTM
 
-- fit-trackee
-- fit-trackee.dist
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>

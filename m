@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify: 1.2.37.701.ge66eb7bc -> 1.2.40.599.g606b7f29
-Date: Mon, 22 Jul 2024 19:10:53 +0000
-Message-ID: <329171.merged.1721675453@nixpkgs.nixlore.dev>
-In-Reply-To: <329171@nixpkgs.nixlore.dev>
-References: <329171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] gajim: 1.9.0 -> 1.9.1, nbxmpp: 5.0.0 - > 5.0.1
+Date: Mon, 22 Jul 2024 19:11:05 +0000
+Message-ID: <329109.merged.1721675465@nixpkgs.nixlore.dev>
+In-Reply-To: <329109@nixpkgs.nixlore.dev>
+References: <329109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329171
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329109
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8be9f941d6e3c55457288654420fe062b27ad1b7.
+Merged into release-24.05 as 8dbf3bbcd5b541448289367eb8eee99877362d76.

@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openvpn3: v20 -> v23
-Date: Sun, 21 Jul 2024 21:57:02 +0000
-Message-ID: <326623.c2241786279@nixpkgs.nixlore.dev>
-In-Reply-To: <326623@nixpkgs.nixlore.dev>
-References: <326623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.osxphotos: init at 0.68.2; python312Packages.{strpdatetime,rich-theme-manager,objexplore,bpylist2,pycodestyle}: init
+Date: Mon, 22 Jul 2024 01:04:50 +0000
+Message-ID: <326978.rc1685856511@nixpkgs.nixlore.dev>
+In-Reply-To: <326978.rc1685797051@nixpkgs.nixlore.dev>
+References: <326978@nixpkgs.nixlore.dev> <326978.rc1685797051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326623#issuecomment-2241786279
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326978#discussion_r1685856511
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/pytest-pycodestyle/default.nix b/pkgs/development/python-modules/pytest-pycodestyle/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    owner = "henry0312";
+> +    repo = "pytest-pycodestyle";
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-ODbjjAEGI1qkK4UXQA2q4Yvi53zP/vS1Ue50uCaJ4To=";
+> +  };
+> +
+> +  build-system = [ setuptools ];
+> +  dependencies = [ py pycodestyle ];
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4300
+The suggested change is to make up for https://github.com/NixOS/nixpkgs/pull/326978#discussion_r1685722153

@@ -1,24 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs updater: trivialBuild -> melpaBuild
-Date: Mon, 22 Jul 2024 01:18:00 +0000
-Message-ID: <329008.c2241871565@nixpkgs.nixlore.dev>
-In-Reply-To: <329008@nixpkgs.nixlore.dev>
-References: <329008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] androidndkPkgs: Fix unsupported hardening flags & rename `androidndkPkgs_23b`
+Date: Mon, 22 Jul 2024 01:24:30 +0000
+Message-ID: <328791.c2241875973@nixpkgs.nixlore.dev>
+In-Reply-To: <328791@nixpkgs.nixlore.dev>
+References: <328791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329008#issuecomment-2241871565
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328791#issuecomment-2241875973
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We should use the tools we recommend to the community
+@ofborg build pkgsCross.armv7a-android-prebuilt.hello
 
-`melpaBuild` is recommended for most cases but not all.  There are [cases][1] where `trivialBuild` is better.  There are cases where `trivialBuild` is equally good, such as here.  There are also cases where `elpaBuild` is equally good.
-
-
-> it is a good thing to be consistent.
-
-Consistence without cost is good.  Consistence at the cost of more noisy git history is a judgement call, I guess.  If changes for `version` and `hash` are factored out into different commits and changes for `src.repo`, `src.owner` and moving lines are removed, the git history is less noisy.  Then I may support this change.
-
-[1]: https://github.com/NixOS/nixpkgs/issues/278925#issuecomment-2227851632
+@RossComputerGuy android ndk doesn't support aarch64-linux https://developer.android.com/ndk/downloads

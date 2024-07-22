@@ -1,13 +1,13 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gcc{10,12}: fix builds on aarch64-darwin
-Date: Mon, 22 Jul 2024 22:30:49 +0000
-Message-ID: <329205.rc1687205384@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jul 2024 22:38:05 +0000
+Message-ID: <329205.rc1687210333@nixpkgs.nixlore.dev>
 In-Reply-To: <329205.rc1687204828@nixpkgs.nixlore.dev>
 References: <329205@nixpkgs.nixlore.dev> <329205.rc1687204828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329205#discussion_r1687205384
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329205#discussion_r1687210333
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      # ff4bf32 is the commit from https://github.com/gcc-mirror/gcc/releases/tag/releases%2Fgcc-10.5.0
 > +      url = "https://github.com/iains/gcc-10-branch/compare/d04fe5541c53cb16d1ca5c80da044b4c7633dbc6...gcc-10-5Dr0-pre-0.diff";
 
-Ah, sorry, i missed the other discussion. Does `..` rather than `...` work?
+Unfortunately, no. Both seem to do the same thing with a commit. I’ll fix the commit hash in the comment though.
+
+Once a release is done for 10.5-darwin (since this seems to be a pre-release branch on top of the GCC 10.5 release), I can open an issue to see if it can be tagged.

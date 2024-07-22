@@ -1,21 +1,21 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yt-dlp: move to by-name, add curl impersonation support
-Date: Mon, 22 Jul 2024 15:38:41 +0000
-Message-ID: <329015.c2243261709@nixpkgs.nixlore.dev>
-In-Reply-To: <329015@nixpkgs.nixlore.dev>
-References: <329015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.geodatasets: 2023.12.0 -> 2024.7.0
+Date: Mon, 22 Jul 2024 15:40:58 +0000
+Message-ID: <329028.r2191926145@nixpkgs.nixlore.dev>
+In-Reply-To: <329028@nixpkgs.nixlore.dev>
+References: <329028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329015#issuecomment-2243261709
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329028#pullrequestreview-2191926145
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This will produce runtime failures
+Approved.
 
-Works fine with the targets that are common to both repos, e.g.
-```
-result/bin/yt-dlp --impersonate 'Chrome-100' <url>
-```
-Though sure, `curl-impersonate` should eventually be updated.
+Diff looks good, tests are passing.
+
+`momepy` is not failing due to this PR. It is [broken in master as well](https://hydra.nixos.org/job/nixpkgs/trunk/python311Packages.momepy.x86_64-linux/all)
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>

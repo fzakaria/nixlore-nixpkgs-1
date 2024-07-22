@@ -1,17 +1,19 @@
-From: "j0lol" <j0lol@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notesnook: 3.0.8 -> 3.0.11
-Date: Mon, 22 Jul 2024 19:47:50 +0000
-Message-ID: <328833.r2192426599@nixpkgs.nixlore.dev>
-In-Reply-To: <328833@nixpkgs.nixlore.dev>
-References: <328833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kluctl: 2.25.0 -> 2.25.1
+Date: Mon, 22 Jul 2024 20:08:19 +0000
+Message-ID: <329054.c2243727977@nixpkgs.nixlore.dev>
+In-Reply-To: <329054@nixpkgs.nixlore.dev>
+References: <329054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328833#pullrequestreview-2192426599
-X-GitHub-Login: j0lol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329054#issuecomment-2243727977
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 329054` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: j0lol <j0lol@users.noreply.github.com>
+  1 package built:
+
+- kluctl

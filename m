@@ -1,17 +1,34 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lksctp-tools: 1.0.17 -> 1.0.19
-Date: Mon, 22 Jul 2024 21:23:27 +0000
-Message-ID: <320350.c2243838648@nixpkgs.nixlore.dev>
-In-Reply-To: <320350@nixpkgs.nixlore.dev>
-References: <320350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pylibjpeg-openjpeg: init at 2.3.0
+Date: Mon, 22 Jul 2024 21:24:59 +0000
+Message-ID: <320172.c2243840873@nixpkgs.nixlore.dev>
+In-Reply-To: <320172@nixpkgs.nixlore.dev>
+References: <320172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320350#issuecomment-2243838648
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320172#issuecomment-2243840873
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 320172` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4305
+  16 packages built:
+
+- python311Packages.highdicom
+- python311Packages.highdicom.dist
+- python311Packages.pylibjpeg
+- python311Packages.pylibjpeg-data
+- python311Packages.pylibjpeg-data.dist
+- python311Packages.pylibjpeg-openjpeg
+- python311Packages.pylibjpeg-openjpeg.dist
+- python311Packages.pylibjpeg.dist
+- python312Packages.highdicom
+- python312Packages.highdicom.dist
+- python312Packages.pylibjpeg
+- python312Packages.pylibjpeg-data
+- python312Packages.pylibjpeg-data.dist
+- python312Packages.pylibjpeg-openjpeg
+- python312Packages.pylibjpeg-openjpeg.dist
+- python312Packages.pylibjpeg.dist

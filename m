@@ -1,39 +1,32 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "Robert James Hernandez" <rob@sarcasticadmin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] stats: 2.10.19 -> 2.11.1
-Date: Mon, 22 Jul 2024 14:48:25 +0000
-Message-ID: <329172.patch.d3004e92e10e@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] pyinotify: add pythonImportsCheck for itself
+Date: Mon, 22 Jul 2024 14:48:26 +0000
+Message-ID: <329172.patch.bed74be6136d@nixpkgs.nixlore.dev>
 In-Reply-To: <329172@nixpkgs.nixlore.dev>
 References: <329172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329172/commits/d3004e92e10eac48e7f0bd422e1ea7aa07bc333e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329172/commits/bed74be6136d1e5038f0dcbcfe7d193f07a5032b
 X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/exelban/stats/releases/tag/v2.11.1
-Diff: https://github.com/exelban/stats/compare/v2.10.19...v2.11.1
-(cherry picked from commit 7423c47d8609a6ee2c1eb81759b923b45a9cf850)
+(cherry picked from commit adb0bda124e17e7bc81bd02f257de92517ae12f0)
 ---
- pkgs/by-name/st/stats/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyinotify/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/st/stats/package.nix b/pkgs/by-name/st/stats/package.nix
-index d03e07ffc12e..21590c5b9ef8 100644
---- a/pkgs/by-name/st/stats/package.nix
-+++ b/pkgs/by-name/st/stats/package.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/development/python-modules/pyinotify/default.nix b/pkgs/development/python-modules/pyinotify/default.nix
+index 4fbb435db53b..5d0b22bfe31f 100644
+--- a/pkgs/development/python-modules/pyinotify/default.nix
++++ b/pkgs/development/python-modules/pyinotify/default.nix
+@@ -17,6 +17,8 @@ buildPythonPackage rec {
+   # No tests distributed
+   doCheck = false;
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "stats";
--  version = "2.10.19";
-+  version = "2.11.1";
- 
-   src = fetchurl {
-     url = "https://github.com/exelban/stats/releases/download/v${finalAttrs.version}/Stats.dmg";
--    hash = "sha256-1mmKpcJJdEiX/KZkE/VnL/xMrNzlq1LSAr5z3CdoPMI=";
-+    hash = "sha256-/6QFchDpWrJZEKuIsQi6FcGprVOa8J8THJ9Kt3ESrwY=";
-   };
- 
-   sourceRoot = ".";
++  pythonImportsCheck = [ "pyinotify" ];
++
+   meta = with lib; {
+     homepage = "https://github.com/seb-m/pyinotify/wiki";
+     description = "Monitor filesystems events on Linux platforms with inotify";

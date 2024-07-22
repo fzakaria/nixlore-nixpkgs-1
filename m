@@ -1,49 +1,56 @@
 From: "Benno Bielmeier" <nix@bbenno.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] graylog-6_0: init at 6.0.4
-Date: Mon, 22 Jul 2024 23:33:23 +0000
-Message-ID: <329274.patch.82314e909637@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/graylog: add option dataDir
+Date: Mon, 22 Jul 2024 23:33:24 +0000
+Message-ID: <329274.patch.4fdb8ffc8d07@nixpkgs.nixlore.dev>
 In-Reply-To: <329274@nixpkgs.nixlore.dev>
 References: <329274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329274/commits/82314e909637b3634fc166a3cc8384ed74973e5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329274/commits/4fdb8ffc8d0779308bf1266ddd086b7a98da33cd
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 412f485211e10aa4587b24c98235075ab824000e)
----
- pkgs/tools/misc/graylog/6.0.nix | 9 +++++++++
- pkgs/top-level/all-packages.nix | 2 ++
- 2 files changed, 11 insertions(+)
- create mode 100644 pkgs/tools/misc/graylog/6.0.nix
+in order to use this nixos module with Graylog 6.0, in which
 
-diff --git a/pkgs/tools/misc/graylog/6.0.nix b/pkgs/tools/misc/graylog/6.0.nix
-new file mode 100644
-index 000000000000..ea8d2cddeb4f
---- /dev/null
-+++ b/pkgs/tools/misc/graylog/6.0.nix
-@@ -0,0 +1,9 @@
-+{ callPackage, lib, ...}:
-+let
-+  buildGraylog = callPackage ./graylog.nix {};
-+in buildGraylog {
-+  version = "6.0.4";
-+  sha256 = "sha256-PU7AepIRwx7FibBkZaQUWUy3v2MeM7cS77FH28aj8I8=";
-+  maintainers = with lib.maintainers; [ bbenno ];
-+  license = lib.licenses.sspl;
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e1cb68de6596..81e95e8fc51c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8587,6 +8587,8 @@ with pkgs;
+> the default value for the data_dir configuration option has been
+> removed and must be specified in graylog.conf [1].
+> -- https://go2docs.graylog.org/current/upgrading_graylog/upgrading_to_graylog_6.0.x.htm
+
+The value set by default is the same as before introducing this option.
+See also [1,2]
+
+[1]: https://go2docs.graylog.org/current/setting_up_graylog/server.conf.html
+[2]: https://go2docs.graylog.org/5-2/setting_up_graylog/server.conf.html
+
+(cherry picked from commit ed904c256fcd9553ca91ef70602d0d6465689dda)
+---
+ nixos/modules/services/logging/graylog.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/nixos/modules/services/logging/graylog.nix b/nixos/modules/services/logging/graylog.nix
+index 25982022c068..caeac16815f4 100644
+--- a/nixos/modules/services/logging/graylog.nix
++++ b/nixos/modules/services/logging/graylog.nix
+@@ -15,6 +15,7 @@ let
+     message_journal_dir = ${cfg.messageJournalDir}
+     mongodb_uri = ${cfg.mongodbUri}
+     plugin_dir = /var/lib/graylog/plugins
++    data_dir = ${cfg.dataDir}
  
-   graylog-5_2 = callPackage ../tools/misc/graylog/5.2.nix { };
+     ${cfg.extraConfig}
+   '';
+@@ -93,6 +94,12 @@ in
+         description = "List of valid URIs of the http ports of your elastic nodes. If one or more of your elasticsearch hosts require authentication, include the credentials in each node URI that requires authentication";
+       };
  
-+  graylog-6_0 = callPackage ../tools/misc/graylog/6.0.nix { };
++      dataDir = mkOption {
++        type = types.str;
++        default = "/var/lib/graylog/data";
++        description = "Directory used to store Graylog server state.";
++      };
 +
-   graylogPlugins = recurseIntoAttrs (
-     callPackage ../tools/misc/graylog/plugins.nix { }
-   );
+       messageJournalDir = mkOption {
+         type = types.str;
+         default = "/var/lib/graylog/data/journal";

@@ -1,29 +1,27 @@
 From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] openvpn3: v20 -> v23
-Date: Mon, 22 Jul 2024 07:33:12 +0000
-Message-ID: <326623.rc1686096361@nixpkgs.nixlore.dev>
-In-Reply-To: <326623.rc1686081969@nixpkgs.nixlore.dev>
-References: <326623@nixpkgs.nixlore.dev> <326623.rc1686081969@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jul 2024 07:36:20 +0000
+Message-ID: <326623.rc1686100240@nixpkgs.nixlore.dev>
+In-Reply-To: <326623.rc1686084664@nixpkgs.nixlore.dev>
+References: <326623@nixpkgs.nixlore.dev> <326623.rc1686084664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326623#discussion_r1686096361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326623#discussion_r1686100240
 X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openvpn3/package.nix b/pkgs/by-name/op/openvpn3/package.nix
-> @@ -0,0 +1,133 @@
+> diff --git a/pkgs/by-name/op/openvpn3/patches/0001-customizable-asio-path.patch b/pkgs/by-name/op/openvpn3/patches/0001-customizable-asio-path.patch
+> @@ -0,0 +1,13 @@
 > [...]
-> +    ./patches/0001-customizable-asio-path.patch
-> +    ./patches/0002-customizable-installation-paths.patch
-> +  ];
-> +
-> +  postPatch = ''
-> +    echo '#define OPENVPN_VERSION "3.git:unknown:unknown"' > ./src/build-version.h
-> +    echo '#define PACKAGE_GUIVERSION "${builtins.replaceStrings ["_"] [":"] version}_{unknown}__s"' >> ./src/build-version.h
-> +    echo '#define PACKAGE_NAME "openvpn3-linux"' >> ./src/build-version.h
+> +--- a/meson.build
+> ++++ b/meson.build
+> +@@ -68,7 +68,7 @@ endif
+> + #
+> + #  Setup additional include header dirs
+> + #
+> +-asio_inc = get_option('asio_path') / 'asio' / 'include'
+> ++asio_inc = get_option('asio_path') / 'include'
 
-Meson seems to rely on existence of `.git` directory to lazily generate this header file.
-
-Since keeping dot-git is an anti-pattern for `fetchFromGitHub` (sometimes causing hash invalidation), I went with manually generating the header.
+`openvpn3-linux` allows overriding the directory from which `asio` dependency is taken (defaulting to submodule), but the unpatched path is too strict requiring `asio/` path for it (the syntax is just building a path). Thus I patch this part in order to allow using asio from nix-store.

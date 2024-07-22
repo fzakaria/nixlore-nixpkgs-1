@@ -1,50 +1,49 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gcc{10,12}: fix builds on aarch64-darwin
-Date: Mon, 22 Jul 2024 17:24:11 +0000
-Message-ID: <329205@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gcc10: enable build on aarch64-darwin
+Date: Mon, 22 Jul 2024 17:24:12 +0000
+Message-ID: <329205.patch.151776fbfc90@nixpkgs.nixlore.dev>
+In-Reply-To: <329205@nixpkgs.nixlore.dev>
+References: <329205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329205/commits/151776fbfc90e1e474a1d10af9823f5c1bd7ebdd
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- GCC 10: add patch from the Darwin porting repo. Unfortunately, `?full_index=1` does not work with `compare` diffs.
-- GCC 12: update patch for GCC 12.4, which fixes the failing build (e.g., https://hydra.nixos.org/build/267015685).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/gcc/default.nix         | 2 +-
+ pkgs/development/compilers/gcc/patches/default.nix | 6 ++++++
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329205
-base-commit: 71770c17e76268cb001cf03ad670a01db8d00ad6
+diff --git a/pkgs/development/compilers/gcc/default.nix b/pkgs/development/compilers/gcc/default.nix
+index 5eb92fd701da..9746825b2321 100644
+--- a/pkgs/development/compilers/gcc/default.nix
++++ b/pkgs/development/compilers/gcc/default.nix
+@@ -451,7 +451,7 @@ pipe ((callFile ./common/builder.nix {}) ({
+       if (is8 && targetPlatform.isAvr) then []
+       else if !(is48 || is49) then [ "aarch64-darwin" ]
+       else platforms.darwin;
+-  } // optionalAttrs is11 {
++  } // optionalAttrs is10 {
+     badPlatforms = if targetPlatform != hostPlatform then [ "aarch64-darwin" ] else [ ];
+   };
+ } // optionalAttrs (!atLeast10 && stdenv.targetPlatform.isDarwin) {
+diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
+index b7da7eb925ee..f49f560b31ab 100644
+--- a/pkgs/development/compilers/gcc/patches/default.nix
++++ b/pkgs/development/compilers/gcc/patches/default.nix
+@@ -165,6 +165,12 @@ in
+     url = "https://github.com/iains/gcc-11-branch/compare/ff4bf326d03e750a8d4905ea49425fe7d15a04b8..gcc-11.4-darwin-r0.diff";
+     hash = "sha256-6prPgR2eGVJs7vKd6iM1eZsEPCD1ShzLns2Z+29vlt4=";
+   }) ];
++  "10" = [ (fetchpatch {
++      # There are no upstream release tags in https://github.com/iains/gcc-10-branch.
++      # ff4bf32 is the commit from https://github.com/gcc-mirror/gcc/releases/tag/releases%2Fgcc-10.5.0
++      url = "https://github.com/iains/gcc-10-branch/compare/d04fe5541c53cb16d1ca5c80da044b4c7633dbc6...a61e86820ed213edffa3bb246e9d263e3c7828d5.diff";
++      hash = "sha256-kVUHZKtYqkWIcqxHG7yAOR2B60w4KWLoxzaiFD/FWYk=";
++    }) ];
+ }.${majorVersion} or [])
+ 
+ 

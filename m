@@ -1,13 +1,13 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/xen: refactor dom0 configuration
-Date: Mon, 22 Jul 2024 19:45:17 +0000
-Message-ID: <324911.rc1687063237@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jul 2024 19:56:51 +0000
+Message-ID: <324911.rc1687074434@nixpkgs.nixlore.dev>
 In-Reply-To: <324911.rc1686399271@nixpkgs.nixlore.dev>
 References: <324911@nixpkgs.nixlore.dev> <324911.rc1686399271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324911#discussion_r1687063237
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324911#discussion_r1687074434
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +        else:
 > +            f.write("default %s\n" % generation_conf_filename(profile, generation, specialisation))
 
-`xen.efi` and `xen.cfg` must be in the same directory as the kernel and the initrd, and that directory must be called whatever the vendor name is.
+What a pain. I’m guessing it wouldn’t be feasible to patch their UEFI stuff to work with per‐generation file names?

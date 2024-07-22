@@ -1,73 +1,55 @@
 From: "Matias Zwinger" <matias.zwinger@csc.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] hypre: init at 2.31.0
-Date: Mon, 22 Jul 2024 14:49:07 +0000
-Message-ID: <329172.patch.873bd46583a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] nn: init at 2.0.8-unstable-2024-04-08
+Date: Mon, 22 Jul 2024 14:49:08 +0000
+Message-ID: <329172.patch.ec1227134f9c@nixpkgs.nixlore.dev>
 In-Reply-To: <329172@nixpkgs.nixlore.dev>
 References: <329172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329172/commits/873bd46583a0cde8f1d0d38b7545bdd6a75c5427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329172/commits/ec1227134f9cacd700871312cceb590189c191cc
 X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4d4223abc26533cfe4a1f0d5eae056a519251727)
+(cherry picked from commit c19f4c52582c3a29a81bf2919570d1646ab41552)
 ---
- pkgs/by-name/hy/hypre/package.nix | 47 +++++++++++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/hy/hypre/package.nix
+ pkgs/by-name/nn/nn/package.nix | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+ create mode 100644 pkgs/by-name/nn/nn/package.nix
 
-diff --git a/pkgs/by-name/hy/hypre/package.nix b/pkgs/by-name/hy/hypre/package.nix
+diff --git a/pkgs/by-name/nn/nn/package.nix b/pkgs/by-name/nn/nn/package.nix
 new file mode 100644
-index 000000000000..1b5c918bee45
+index 000000000000..6613dc365e0d
 --- /dev/null
-+++ b/pkgs/by-name/hy/hypre/package.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/by-name/nn/nn/package.nix
+@@ -0,0 +1,29 @@
 +{
-+  lib,
 +  stdenv,
++  lib,
 +  fetchFromGitHub,
-+  mpi,
++  unstableGitUpdater,
 +}:
-+
 +stdenv.mkDerivation (finalAttrs: {
-+  name = "hypre";
-+  version = "2.31.0";
++  name = "nn";
++  version = "2.0.8-unstable-2024-04-08";
 +
 +  src = fetchFromGitHub {
-+    owner = "hypre-space";
-+    repo = "hypre";
-+    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-eFOyM3IzQUNm7cSnORA3NrKYotEBmLKC8mi+fcwPMQA=";
++    owner = "sakov";
++    repo = "nn-c";
++    rev = "f8e880b6ae39ff4bb4d617f61db5f92311bd04b6";
++    hash = "sha256-SzkLxR5ZkIlCoMlN18+uc1/xYWhHhXMdd2PpA1jvnFI=";
 +  };
 +
-+  sourceRoot = "${finalAttrs.src.name}/src";
++  sourceRoot = "${finalAttrs.src.name}/nn";
 +
-+  buildInputs = [ mpi ];
-+
-+  configureFlags = [
-+    "--enable-mpi"
-+    "--enable-shared"
-+  ];
-+
-+  preBuild = ''
-+    makeFlagsArray+=(AR="ar -rcu")
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/{include,lib}
-+    cp -r hypre/include/* $out/include
-+    cp -r hypre/lib/* $out/lib
-+    runHook postInstall
-+  '';
++  passthru.updateScript = unstableGitUpdater { };
 +
 +  meta = with lib; {
-+    description = "Parallel solvers for sparse linear systems featuring multigrid methods.";
-+    homepage = "https://computing.llnl.gov/projects/hypre-scalable-linear-solvers-multigrid-methods";
++    description = "C code for Natural Neighbours interpolation of 2D scattered data";
++    homepage = "https://github.com/sakov/nn-c/";
 +    platforms = platforms.unix;
-+    license = licenses.mit;
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ mkez ];
 +  };
 +})

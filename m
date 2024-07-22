@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nix-shell -p python39Packages.debugpy` fails
-Date: Sun, 21 Jul 2024 04:16:37 +0000
-Message-ID: <309603.closed.1721535397@nixpkgs.nixlore.dev>
-In-Reply-To: <309603@nixpkgs.nixlore.dev>
-References: <309603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copilot: unstable-2023-12-26 -> unstable-2024-05-01
+Date: Mon, 22 Jul 2024 20:52:48 +0000
+Message-ID: <309613.r2192534678@nixpkgs.nixlore.dev>
+In-Reply-To: <309613@nixpkgs.nixlore.dev>
+References: <309613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309603
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309613#pullrequestreview-2192534678
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Changes requested.
+
+This package needs a maintainer.

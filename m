@@ -1,44 +1,25 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nodejs: use ninja for build
-Date: Mon, 22 Jul 2024 14:41:49 +0000
-Message-ID: <327653.rc1686675402@nixpkgs.nixlore.dev>
-In-Reply-To: <327653.rc1684141180@nixpkgs.nixlore.dev>
-References: <327653@nixpkgs.nixlore.dev> <327653.rc1684141180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sshs: 4.2.1 -> 4.4.1
+Date: Mon, 22 Jul 2024 23:01:39 +0000
+Message-ID: <327609.r2192679374@nixpkgs.nixlore.dev>
+In-Reply-To: <327609@nixpkgs.nixlore.dev>
+References: <327609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327653#discussion_r1686675402
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327609#pullrequestreview-2192679374
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-> @@ -207,12 +311,12 @@ let
-> [...]
->        HOST_PATH=$out/bin patchShebangs --host $out
->  
-> -      ${lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-> -        $out/bin/${self.meta.mainProgram} --completion-bash > ${self.meta.mainProgram}.bash
-> -        installShellCompletion ${self.meta.mainProgram}.bash
-> +      ${lib.optionalString canExecute ''
-> +        $out/bin/node --completion-bash > node.bash
-> +        installShellCompletion node.bash
+Approved.
 
-@SuperSandro2000, yes, but it doesn’t fail if the completion generation fails halfway through (i.e. writes at least one byte to the output). We shouldn’t be ignoring non-zero exit codes without a reason. I’m fine with your suggestion _if_ there was a way to tell Bash to actually errexit in this case, but alas there is none I’m aware of.
+Result of `nixpkgs-review pr 327609` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Even correctness and reproducibility aside, installShellCompletion has the same logic internally: write to file, copy this file to the shell-specific location. Using a named pipe just adds an unnecessary level of indirection.
+  1 package built:
 
-https://github.com/NixOS/nixpkgs/blob/e4eb1c74f532917351fdfd6520f0fbb017159509/pkgs/build-support/setup-hooks/install-shell-files.sh#L215-L226
+- sshs
 
-For example,
-```
-$ bash -c '
-  set -e -u -o pipefail
-  shopt -s inherit_errexit
-  cat >fake-out <(echo oh no fatal error; false)
-  test -s fake-out
-  echo "success (exit code $?)"
-'
-success (exit code 0)
-```
-Notice that `echo oh no fatal error; false` fails, but does write some data to the output. The outer script still succeeds even with `errexit` and `inherit_errexit`.
+Built and tested on `aarch64-darwin`.
+
+Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>

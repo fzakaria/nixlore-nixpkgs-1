@@ -1,38 +1,39 @@
-From: =?utf-8?q?Guillaume_Cl=C3=A9roux?= <73357644+gcleroux@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bazecor: 1.4.0 -> 1.4.1
-Date: Mon, 22 Jul 2024 18:03:32 +0000
-Message-ID: <329211.patch.9186d1b1254f@nixpkgs.nixlore.dev>
-In-Reply-To: <329211@nixpkgs.nixlore.dev>
-References: <329211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] {gradle.fetchDeps,shattered-pixel-dungeon}: fix eval on Nix 2.3.18
+Date: Mon, 22 Jul 2024 18:07:08 +0000
+Message-ID: <329212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329211/commits/9186d1b1254f153a13f5d72e5d112503ffab9581
-X-GitHub-Login: gcleroux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329212
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bazecor: 1.4.0 -> 1.4.2
----
- pkgs/applications/misc/bazecor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Motivation
 
-diff --git a/pkgs/applications/misc/bazecor/default.nix b/pkgs/applications/misc/bazecor/default.nix
-index 07b0c163abfc..dc74c867c64f 100644
---- a/pkgs/applications/misc/bazecor/default.nix
-+++ b/pkgs/applications/misc/bazecor/default.nix
-@@ -6,12 +6,12 @@
- }:
- let
-   pname = "bazecor";
--  version = "1.4.0";
-+  version = "1.4.2";
-   src = appimageTools.extract {
-     inherit pname version;
-     src = fetchurl {
-       url = "https://github.com/Dygmalab/Bazecor/releases/download/v${version}/Bazecor-${version}-x64.AppImage";
--      hash = "sha256-BKTOWpQT+5DCbPl+lQvbGBtpfRe098BJmQr+bMMMjKg=";
-+      hash = "sha256-2/GX2p+YhN6XLXl8ORn5Vy5GYjPS1ZkKmSymeUjExLU=";
-     };
- 
-     # Workaround for https://github.com/Dygmalab/Bazecor/issues/370
+I discovered this problem developing tests for `nixpkgs-check-by-name` in nixos/nixpkgs-check-by-name#79. Nix 2.3.18 is `nixVersions.minimum`.
+
+The changes were introduced in #272380. CC @chayleaf.
+
+## Description of changes
+
+- [x] Use `./. + "relative path"` instead of constructing a path with newer Nix syntax.
+- [x] Use `lib.compareLists` instead of comparing lists directly.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested, as applicable:
+  - [x] Nix 2.3.18 (`nixVersions.minimum`)
+  - [x] Nix 2.23.2 (`nixVersions.latest`)
+  - [x] Nix 2.18.5 (`nixVersions.stable`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/329212
+base-commit: 27ab0078d8c9578583f6891ca506fb8c1e13b37c

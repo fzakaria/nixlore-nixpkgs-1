@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release 24.05] bcachefs-tools: 1.7.0 -> 1.9.4
-Date: Mon, 22 Jul 2024 15:30:30 +0000
-Message-ID: <329068.merged.1721662230@nixpkgs.nixlore.dev>
-In-Reply-To: <329068@nixpkgs.nixlore.dev>
-References: <329068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "dasbus: unstable-11-10-2022 -> 0-unstable-2023-07-10"
+Date: Mon, 22 Jul 2024 15:31:47 +0000
+Message-ID: <329184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329068
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329184
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as d078e10a29e24ecb3456b9a0b3e944ebf4eb79d5.
+Reverts NixOS/nixpkgs#328953
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/329184
+base-commit: 3c4865ea520a0d631d490d4ae3079ab8ce98f0a2

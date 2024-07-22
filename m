@@ -1,34 +1,17 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libvirt: add patch for CVE-2024-4418
-Date: Mon, 22 Jul 2024 20:40:37 +0000
-Message-ID: <329236.patch.fc6882eb3c3a@nixpkgs.nixlore.dev>
-In-Reply-To: <329236@nixpkgs.nixlore.dev>
-References: <329236@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxPackages_6_10.sysdig
+Date: Mon, 22 Jul 2024 20:45:57 +0000
+Message-ID: <329233.c2243784949@nixpkgs.nixlore.dev>
+In-Reply-To: <329233@nixpkgs.nixlore.dev>
+References: <329233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329236/commits/fc6882eb3c3ad3e7729a35fb2bc7e9474e936681
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329233#issuecomment-2243784949
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libvirt/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Hey, thanks for the response - checking again - it only happens if for me if I enable the sysdig-option in my config not building the sysdig-package - maybe this helps to reproduce and depends on the used kernel-version?
 
-diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
-index 81dacdb493c9..2e6b56ffd649 100644
---- a/pkgs/development/libraries/libvirt/default.nix
-+++ b/pkgs/development/libraries/libvirt/default.nix
-@@ -137,6 +137,11 @@ stdenv.mkDerivation rec {
-       url = "https://gitlab.com/libvirt/libvirt/-/commit/c664015fe3a7bf59db26686e9ed69af011c6ebb8.patch";
-       hash = "sha256-Qi/gk7+NPz9s9OpWOnF8XW6A75C9BbVxBTE4KVwalo4=";
-     })
-+    (fetchpatch {
-+      name = "CVE-2024-4418.patch";
-+      url = "https://gitlab.com/libvirt/libvirt/-/commit/8074d64dc2eca846d6a61efe1a9b7428a0ce1dd1.patch";
-+      hash = "sha256-nGt8VM3QwJB1QQO+1c4CY1pQPdB4nTnjFSXkh27pRkU=";
-+    })
-   ] ++ lib.optionals enableZfs [
-     (substituteAll {
-       src = ./0002-substitute-zfs-and-zpool-commands.patch;
+I've uploaded the full build log: https://gist.github.com/SebTM/73918e6d0d573fa5cb2bf03c033e908a

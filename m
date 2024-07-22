@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "CobaltCause" <CobaltCause@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s_1_28: 1.28.11+k3s1 -> 1.28.11+k3s2
-Date: Mon, 22 Jul 2024 21:44:35 +0000
-Message-ID: <329017.c2243866877@nixpkgs.nixlore.dev>
-In-Reply-To: <329017@nixpkgs.nixlore.dev>
-References: <329017@nixpkgs.nixlore.dev>
+Subject: Re: Graphical freeze on boot
+Date: Mon, 22 Jul 2024 21:46:44 +0000
+Message-ID: <328972.c2243869512@nixpkgs.nixlore.dev>
+In-Reply-To: <328972@nixpkgs.nixlore.dev>
+References: <328972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329017#issuecomment-2243866877
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328972#issuecomment-2243869512
+X-GitHub-Login: CobaltCause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.05 with exitcode 1
+> I think it would probably be a safe bet to revert my PR then.
+
+On second thought, there are quite a few of backlinks from https://github.com/NixOS/nixpkgs/pull/324921 about it fixing things for people, so maybe it's not so cut and dry...

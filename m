@@ -1,30 +1,29 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "luisnquin" <luisnquin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] encore: init at version 1.39.0
-Date: Mon, 22 Jul 2024 20:28:12 +0000
-Message-ID: <328519.rc1687105325@nixpkgs.nixlore.dev>
-In-Reply-To: <328519@nixpkgs.nixlore.dev>
-References: <328519@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jul 2024 20:29:30 +0000
+Message-ID: <328519.rc1687106592@nixpkgs.nixlore.dev>
+In-Reply-To: <328519.rc1685107400@nixpkgs.nixlore.dev>
+References: <328519@nixpkgs.nixlore.dev> <328519.rc1685107400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328519#discussion_r1687105325
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328519#discussion_r1687106592
+X-GitHub-Login: luisnquin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/en/encore/tsparser.nix b/pkgs/by-name/en/encore/tsparser.nix
-> @@ -0,0 +1,76 @@
+> diff --git a/pkgs/by-name/en/encore/package.nix b/pkgs/by-name/en/encore/package.nix
+> @@ -0,0 +1,48 @@
 > [...]
-> +    path = ./tsparser-Cargo.lock;
+> +    rev = "v${version}";
+> +    hash = "sha256-71vzo52vV4VilBnLZxIWDKIY08rfTavMZ57qgi4pip8=";
 > +  };
-> +in
-> +  rustPlatform.buildRustPackage {
-> +    pname = "tsparser-encore";
-> +    version = version;
 > +
-> +    inherit src;
+> +  doCheck = true;
+> +
+> +  subPackages =
+> +    [ "cli/cmd/encore" "cli/cmd/git-remote-encore" "cli/cmd/tsbundler-encore" ];
 
-This can be shortened to:
-```suggestion
-    inherit version src;
-```
+Because there's a lifetime error in the Rust code, I'm not sure if that only happens on Nix since I wasn't able to build it with my normal shell due to a lack of time
+
+![image](https://github.com/user-attachments/assets/33a210d1-1e4d-4633-9502-2b8d669fe480)

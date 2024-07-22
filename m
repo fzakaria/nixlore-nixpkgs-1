@@ -1,97 +1,94 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] home-assistant.python.pkgs.pytest-homeassistant-custom-component: init at 0.13.147
-Date: Mon, 22 Jul 2024 10:07:24 +0000
-Message-ID: <329118.patch.9205db197e51@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python312Packages.volkswagencarnet: init at 5.0.2
+Date: Mon, 22 Jul 2024 10:07:25 +0000
+Message-ID: <329118.patch.1cedd70d3c68@nixpkgs.nixlore.dev>
 In-Reply-To: <329118@nixpkgs.nixlore.dev>
 References: <329118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329118/commits/9205db197e513d81d0ab6a68fa0d9b4fd03187c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329118/commits/1cedd70d3c682831956435700c98b5bdf4dac577
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/default.nix       |  2 +
- .../pytest-homeassistant-custom-component.nix | 58 +++++++++++++++++++
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
+ .../volkswagencarnet/default.nix              | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/volkswagencarnet/default.nix
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 3d64bf38457d..0aca399b8931 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -455,6 +455,8 @@ let
-       # internal python packages only consumed by home-assistant itself
-       home-assistant-frontend = self.callPackage ./frontend.nix { };
-       home-assistant-intents = self.callPackage ./intents.nix { };
-+      homeassistant = self.toPythonModule home-assistant;
-+      pytest-homeassistant-custom-component = self.callPackage ./pytest-homeassistant-custom-component.nix { };
-     })
-   ];
- 
-diff --git a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
+diff --git a/pkgs/development/python-modules/volkswagencarnet/default.nix b/pkgs/development/python-modules/volkswagencarnet/default.nix
 new file mode 100644
-index 000000000000..c3c9deec7f22
+index 000000000000..9335402ea3f9
 --- /dev/null
-+++ b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/development/python-modules/volkswagencarnet/default.nix
+@@ -0,0 +1,55 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  pythonOlder,
 +  fetchFromGitHub,
-+  setuptools,
++  setuptools-scm,
 +  aiohttp,
-+  bcrypt,
++  beautifulsoup4,
++  lxml,
++  pyjwt,
 +  freezegun,
-+  homeassistant,
 +  pytest-asyncio,
-+  pytest-socket,
-+  requests-mock,
-+  syrupy,
 +  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-homeassistant-custom-component";
-+  version = "0.13.147";
++  pname = "volkswagencarnet";
++  version = "5.0.2";
 +  pyproject = true;
 +
-+  disabled = pythonOlder "3.12";
-+
 +  src = fetchFromGitHub {
-+    owner = "MatthewFlamm";
-+    repo = "pytest-homeassistant-custom-component";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-FivgP0tKmu9QKPSVU9c/3SNduyKoSeAquHysdHSs11E=";
++    owner = "robinostlund";
++    repo = "volkswagencarnet";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-NpfkhFGxd3VjLjQ8pPpamYgwc5zqWt5CojONe4L1s4s=";
 +  };
 +
-+  build-system = [ setuptools ];
++  postPatch = ''
++    substituteInPlace tests/conftest.py \
++      --replace-fail 'pytest_plugins = ["pytest_cov"]' 'pytest_plugins = []'
++  '';
 +
-+  pythonRemoveDeps = true;
++  build-system = [ setuptools-scm ];
 +
 +  dependencies = [
 +    aiohttp
-+    bcrypt
-+    freezegun
-+    homeassistant
-+    pytest-asyncio
-+    pytest-socket
-+    requests-mock
-+    syrupy
++    beautifulsoup4
++    lxml
++    pyjwt
 +  ];
 +
-+  pythonImportsCheck = [ "pytest_homeassistant_custom_component.plugins" ];
++  pythonImportsCheck = [ "volkswagencarnet" ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    freezegun
++    pytest-asyncio
++    pytestCheckHook
++  ];
 +
 +  meta = {
-+    changelog = "https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/blob/${src.rev}/CHANGELOG.md";
-+    description = "Package to automatically extract testing plugins from Home Assistant for custom component testing";
-+    homepage = "https://github.com/MatthewFlamm/pytest-homeassistant-custom-component";
-+    license = lib.licenses.mit;
++    description = "A python library for volkswagen carnet";
++    homepage = "https://github.com/robinostlund/volkswagencarnet";
++    license = lib.licenses.gpl3Only;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b5ce6f7083e3..4ee951cfc789 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17040,6 +17040,8 @@ self: super: with self; {
+ 
+   volatile = callPackage ../development/python-modules/volatile { };
+ 
++  volkswagencarnet = callPackage ../development/python-modules/volkswagencarnet { };
++
+   volkszaehler = callPackage ../development/python-modules/volkszaehler { };
+ 
+   voluptuous = callPackage ../development/python-modules/voluptuous { };

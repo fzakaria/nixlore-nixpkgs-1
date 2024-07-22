@@ -1,32 +1,56 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/19] nixos/cinnamon: Fix excludePackages example
-Date: Mon, 22 Jul 2024 16:46:04 +0000
-Message-ID: <329199.patch.d2ec434026a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/19] .github: Update Cinnamon file paths
+Date: Mon, 22 Jul 2024 16:46:05 +0000
+Message-ID: <329199.patch.ede20d78de59@nixpkgs.nixlore.dev>
 In-Reply-To: <329199@nixpkgs.nixlore.dev>
 References: <329199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329199/commits/d2ec434026a831b84d81aaf4e81bed0cc58c4895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329199/commits/ede20d78de5958b9ad6dfade6949b71d1a035b6b
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don't ship blueberry and blueberry is in top-level.
 ---
- nixos/modules/services/x11/desktop-managers/cinnamon.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .github/CODEOWNERS  | 6 +++++-
+ .github/labeler.yml | 7 ++++++-
+ 2 files changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-index b83580e741eb..70fa4f0f3a5a 100644
---- a/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-+++ b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-@@ -51,7 +51,7 @@ in
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index 5b19f29f2611..fa4603806b2f 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -305,7 +305,11 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
+ /pkgs/build-support/make-hardcode-gsettings-patch @jtojnar
  
-     environment.cinnamon.excludePackages = mkOption {
-       default = [];
--      example = literalExpression "[ pkgs.cinnamon.blueberry ]";
-+      example = literalExpression "[ pkgs.blueman ]";
-       type = types.listOf types.package;
-       description = "Which packages cinnamon should exclude from the default environment";
-     };
+ # Cinnamon
+-/pkgs/desktops/cinnamon @mkg20001
++/pkgs/by-name/ci/cinnamon-*    @mkg20001
++/pkgs/by-name/cj/cjs           @mkg20001
++/pkgs/by-name/mu/muffin        @mkg20001
++/pkgs/by-name/ne/nemo          @mkg20001
++/pkgs/by-name/ne/nemo-*        @mkg20001
+ 
+ # nim
+ /pkgs/development/compilers/nim   @ehmry
+diff --git a/.github/labeler.yml b/.github/labeler.yml
+index 2e7ad654d79b..9ef1ec30b6e9 100644
+--- a/.github/labeler.yml
++++ b/.github/labeler.yml
+@@ -12,9 +12,14 @@
+   - any:
+     - changed-files:
+       - any-glob-to-any-file:
+-        - pkgs/desktops/cinnamon/**/*
+         - nixos/modules/services/x11/desktop-managers/cinnamon.nix
+         - nixos/tests/cinnamon.nix
++        - nixos/tests/cinnamon-wayland.nix
++        - pkgs/by-name/ci/cinnamon-*/**/*
++        - pkgs/by-name/cj/cjs/**/*
++        - pkgs/by-name/mu/muffin/**/*
++        - pkgs/by-name/ne/nemo/**/*
++        - pkgs/by-name/ne/nemo-*/**/*
+ 
+ "6.topic: dotnet":
+   - any:

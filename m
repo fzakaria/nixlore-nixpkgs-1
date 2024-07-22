@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant.python.pkgs.pytest-homeassistant-custom-component: init at 0.13.147
-Date: Mon, 22 Jul 2024 23:41:26 +0000
-Message-ID: <329121.merged.1721691686@nixpkgs.nixlore.dev>
-In-Reply-To: <329121@nixpkgs.nixlore.dev>
-References: <329121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audible-cli: 0.3.1 -> 0.3.2b3
+Date: Mon, 22 Jul 2024 23:44:01 +0000
+Message-ID: <329273.closed.1721691841@nixpkgs.nixlore.dev>
+In-Reply-To: <329273@nixpkgs.nixlore.dev>
+References: <329273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329121
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329273
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f3bb7dca6288eb502910d38ba8eebf72d6aa45a.
+Closed without merging.

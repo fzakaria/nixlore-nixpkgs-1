@@ -1,8 +1,8 @@
 From: "lutzberger" <lutzberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mingtest: init at 0.1.9
-Date: Mon, 22 Jul 2024 08:45:35 +0000
-Message-ID: <327902.closed.1721637935@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jul 2024 08:45:54 +0000
+Message-ID: <327902.reopened.1721637954@nixpkgs.nixlore.dev>
 In-Reply-To: <327902@nixpkgs.nixlore.dev>
 References: <327902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

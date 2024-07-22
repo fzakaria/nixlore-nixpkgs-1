@@ -1,27 +1,15 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mpv-subs-popout: init at 0.5.2
-Date: Mon, 22 Jul 2024 19:14:27 +0000
-Message-ID: <326326.rc1687033632@nixpkgs.nixlore.dev>
-In-Reply-To: <326326.patch.89f3f084d043@nixpkgs.nixlore.dev>
-References: <326326@nixpkgs.nixlore.dev> <326326.patch.89f3f084d043@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jul 2024 19:14:31 +0000
+Message-ID: <326326.r2192373473@nixpkgs.nixlore.dev>
+In-Reply-To: <326326@nixpkgs.nixlore.dev>
+References: <326326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326326#discussion_r1687033632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326326#pullrequestreview-2192373473
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mp/mpv-subs-popout/package.nix b/pkgs/by-name/mp/mpv-subs-popout/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  };
-> +
-> +  cargoHash = "sha256-vWDrbT1qZVU/N+V24Egq4cAoqysfX1hjQc+D9M5ViEE=";
-> +
-> +  nativeBuildInputs = [ pkg-config wrapGAppsHook3 ];
-> +  buildInputs = [ openssl ];
-> +
-> +  meta = with lib; {
-
-nit: https://github.com/NixOS/nixpkgs/issues/208242
+Changes requested.

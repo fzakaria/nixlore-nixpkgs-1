@@ -1,51 +1,64 @@
-From: "squalus" <squalus@users.noreply.github.com>
+From: "squalus" <squalus@squalus.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gpodder: fix build
-Date: Mon, 22 Jul 2024 20:12:38 +0000
-Message-ID: <329230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gpodder: fix build
+Date: Mon, 22 Jul 2024 20:12:39 +0000
+Message-ID: <329230.patch.53ce10ad902f@nixpkgs.nixlore.dev>
+In-Reply-To: <329230@nixpkgs.nixlore.dev>
+References: <329230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329230/commits/53ce10ad902f982f2f0f61014d775d96faab5eb1
 X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Switch to Python 3.11 since the release version does not work on Python 3.12
 
 Fixes #328584
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/gpodder/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329230
-base-commit: 50fc382d8c100f0d6db8137071c281b696e37940
+diff --git a/pkgs/applications/audio/gpodder/default.nix b/pkgs/applications/audio/gpodder/default.nix
+index eff5bd76c9f2..61e33cae9026 100644
+--- a/pkgs/applications/audio/gpodder/default.nix
++++ b/pkgs/applications/audio/gpodder/default.nix
+@@ -6,13 +6,12 @@
+ , gobject-introspection
+ , gtk3
+ , intltool
+-, python3
+-, python3Packages
++, python311Packages
+ , wrapGAppsHook3
+ , xdg-utils
+ }:
+ 
+-python3Packages.buildPythonApplication rec {
++python311Packages.buildPythonApplication rec {
+   pname = "gpodder";
+   version = "3.11.4";
+   format = "other";
+@@ -40,12 +39,11 @@ python3Packages.buildPythonApplication rec {
+   ];
+ 
+   buildInputs = [
+-    python3
+     gtk3
+     adwaita-icon-theme
+   ];
+ 
+-  nativeCheckInputs = with python3Packages; [
++  nativeCheckInputs = with python311Packages; [
+     minimock
+     pytest
+     pytest-httpserver
+@@ -54,7 +52,7 @@ python3Packages.buildPythonApplication rec {
+ 
+   doCheck = true;
+ 
+-  propagatedBuildInputs = with python3Packages; [
++  propagatedBuildInputs = with python311Packages; [
+     feedparser
+     dbus-python
+     mygpoclient

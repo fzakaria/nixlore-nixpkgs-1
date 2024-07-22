@@ -1,27 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] heimdal: 7.8.0 -> 7.8.0-unstable-2023-11-29, large cleanup
-Date: Mon, 22 Jul 2024 13:29:53 +0000
-Message-ID: <273807.rc1686557855@nixpkgs.nixlore.dev>
-In-Reply-To: <273807.rc1686365109@nixpkgs.nixlore.dev>
-References: <273807@nixpkgs.nixlore.dev> <273807.rc1686365109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] draupnir: init at 2.0.0
+Date: Mon, 22 Jul 2024 16:05:14 +0000
+Message-ID: <274052.c2243316432@nixpkgs.nixlore.dev>
+In-Reply-To: <274052@nixpkgs.nixlore.dev>
+References: <274052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273807#discussion_r1686557855
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274052#issuecomment-2243316432
+X-GitHub-Login: TheArcaneBrony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/kerberos/heimdal.nix b/pkgs/development/libraries/kerberos/heimdal.nix
-> @@ -1,63 +1,138 @@
-> [...]
-> +    ++ lib.optionals (withOpenLDAP) [ openldap ]
-> +    ++ lib.optionals (withOpenSSL) [ openssl ]
-> +    ++ lib.optionals (withSQLite3) [ sqlite ];
-> +
-> +  doCheck = true;
-> +  nativeCheckInputs = [
-> +    curl
-> +    jdk
-
-#329158
+^ just renamed the maintainers commit and added the co author to the tests pr :)

@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.django-compressor: 4.5 -> 4.5.1
-Date: Mon, 22 Jul 2024 16:15:43 +0000
-Message-ID: <329194.patch.5813d109b4b2@nixpkgs.nixlore.dev>
-In-Reply-To: <329194@nixpkgs.nixlore.dev>
-References: <329194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luaPackages.lz-n: 1.4.2-1 -> 1.4.3-1
+Date: Mon, 22 Jul 2024 16:18:03 +0000
+Message-ID: <329193.c2243340946@nixpkgs.nixlore.dev>
+In-Reply-To: <329193@nixpkgs.nixlore.dev>
+References: <329193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329194/commits/5813d109b4b229f29b217e548631fc5f370427bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329193#issuecomment-2243340946
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-compressor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 329193` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/django-compressor/default.nix b/pkgs/development/python-modules/django-compressor/default.nix
-index 668c36f5deda..0344868d2c30 100644
---- a/pkgs/development/python-modules/django-compressor/default.nix
-+++ b/pkgs/development/python-modules/django-compressor/default.nix
-@@ -25,13 +25,13 @@
- 
- buildPythonPackage rec {
-   pname = "django-compressor";
--  version = "4.5";
-+  version = "4.5.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "django_compressor";
-     inherit version;
--    hash = "sha256-nZjJBbdBvmywmtgowdIqn/kkTdCII+KSavjd0YccPGU=";
-+    hash = "sha256-wdikii7k2LfyPEEeucl+LYjbGKGLocnoF41fW4NmqCI=";
-   };
- 
-   build-system = [
+  1 package failed to build:
+
+- vimPlugins.lz-n
+
+  5 packages built:
+
+- lua51Packages.lz-n
+- lua52Packages.lz-n
+- lua53Packages.lz-n
+- lua54Packages.lz-n
+- luajitPackages.lz-n

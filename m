@@ -1,130 +1,49 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "cor-rizzle" <cor-rizzle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xdg-desktop-portal-hyprland: nixfmt-rfc-style, updateScript
-Date: Mon, 22 Jul 2024 13:13:01 +0000
-Message-ID: <329152.patch.daf16944571a@nixpkgs.nixlore.dev>
-In-Reply-To: <329152@nixpkgs.nixlore.dev>
-References: <329152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.google-cloud-tasks: 2.16.3 -> 2.16.4
+Date: Mon, 22 Jul 2024 13:17:48 +0000
+Message-ID: <329153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329152/commits/daf16944571a9470cac86f1cde3db43961419ebb
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329153
+X-GitHub-Login: cor-rizzle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add changelog
-cleanup
----
- .../xdg-desktop-portal-hyprland/default.nix   | 83 +++++++++++--------
- 1 file changed, 50 insertions(+), 33 deletions(-)
+Changelog: https://github.com/googleapis/google-cloud-python/blob/google-cloud-tasks-v2.16.4/packages/google-cloud-tasks/CHANGELOG.md
 
-diff --git a/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix b/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix
-index 6f05c3d86dbb..322962123547 100644
---- a/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix
-+++ b/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix
-@@ -1,36 +1,38 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, fetchpatch
--, cmake
--, pkg-config
--, wayland-scanner
--, makeWrapper
--, wrapQtAppsHook
--, hyprland-protocols
--, hyprlang
--, libdrm
--, mesa
--, pipewire
--, qtbase
--, qttools
--, qtwayland
--, sdbus-cpp
--, systemd
--, wayland
--, wayland-protocols
--, hyprland
--, hyprpicker
--, slurp
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  cmake,
-+  pkg-config,
-+  wayland-scanner,
-+  makeWrapper,
-+  wrapQtAppsHook,
-+  nix-update-script,
-+  hyprland-protocols,
-+  hyprlang,
-+  libdrm,
-+  mesa,
-+  pipewire,
-+  qtbase,
-+  qttools,
-+  qtwayland,
-+  sdbus-cpp,
-+  systemd,
-+  wayland,
-+  wayland-protocols,
-+  hyprland,
-+  hyprpicker,
-+  slurp,
- }:
--stdenv.mkDerivation (self: {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "xdg-desktop-portal-hyprland";
-   version = "1.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "xdg-desktop-portal-hyprland";
--    rev = "v${self.version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-cyyxu/oj4QEFp3CVx2WeXa9T4OAUyynuBJHGkBZSxJI=";
-   };
- 
-@@ -62,18 +64,33 @@ stdenv.mkDerivation (self: {
-   postInstall = ''
-     wrapProgramShell $out/bin/hyprland-share-picker \
-       "''${qtWrapperArgs[@]}" \
--      --prefix PATH ":" ${lib.makeBinPath [slurp hyprland]}
-+      --prefix PATH ":" ${
-+        lib.makeBinPath [
-+          slurp
-+          hyprland
-+        ]
-+      }
- 
-     wrapProgramShell $out/libexec/xdg-desktop-portal-hyprland \
--      --prefix PATH ":" ${lib.makeBinPath [(placeholder "out") hyprpicker]}
-+      --prefix PATH ":" ${
-+        lib.makeBinPath [
-+          (placeholder "out")
-+          hyprpicker
-+        ]
-+      }
-   '';
- 
--  meta = with lib; {
--    homepage = "https://github.com/hyprwm/xdg-desktop-portal-hyprland";
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-     description = "xdg-desktop-portal backend for Hyprland";
-+    homepage = "https://github.com/hyprwm/xdg-desktop-portal-hyprland";
-+    changelog = "https://github.com/hyprwm/xdg-desktop-portal-hyprland/releases/tag/v${finalAttrs.version}";
-     mainProgram = "hyprland-share-picker";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ fufexan ];
--    platforms = platforms.linux;
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ fufexan ];
-+    platforms = lib.platforms.linux;
-   };
- })
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/329153
+base-commit: d51dad7c7766199c8ad12a317315b0bd6f53459c

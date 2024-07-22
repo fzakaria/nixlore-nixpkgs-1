@@ -1,25 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "spitulax" <spitulax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rPackages: migrate code generation to use JSON
-Date: Mon, 22 Jul 2024 13:29:45 +0000
-Message-ID: <328272.rc1686557674@nixpkgs.nixlore.dev>
-In-Reply-To: <328272.rc1686435793@nixpkgs.nixlore.dev>
-References: <328272@nixpkgs.nixlore.dev> <328272.rc1686435793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keymapper: 4.4.4 -> 4.4.5
+Date: Mon, 22 Jul 2024 13:30:12 +0000
+Message-ID: <328441.c2242968080@nixpkgs.nixlore.dev>
+In-Reply-To: <328441@nixpkgs.nixlore.dev>
+References: <328441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328272#discussion_r1686557674
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328441#issuecomment-2242968080
+X-GitHub-Login: spitulax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/r-modules/generate-r-packages.R b/pkgs/development/r-modules/generate-r-packages.R
-> @@ -71,44 +74,29 @@ formatPackage <- function(name, version, sha256, depends, imports, linkingTo) {
->      depends <- depends[depends %in% knownPackages]
->      depends <- lapply(depends, escapeName)
->      depends <- paste(depends)
-> -    depends <- paste(sort(unique(depends)), collapse=" ")
-> -    paste0("  ", attr, " = derive2 { name=\"", name, "\"; version=\"", version, "\"; sha256=\"", sha256, "\"; depends=[", depends, "]; };")
-> +    depends <- sort(unique(depends))
-> +    list(name=unbox(name), version=unbox(version), sha256=unbox(sha256), depends=depends)
-
-Yeah that was what I was thinking, but on second thought maybe we should retain it.
+Thank you so much for the explanation. I assumed the git revision is tied to the source derivation. I searched for the git revision there but couldn't find it while trying to figure out the issue, but now it makes sense.

@@ -1,15 +1,24 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [24.05] paperless-ngx: 2.9.0 -> 2.10.1
-Date: Mon, 22 Jul 2024 08:58:22 +0000
-Message-ID: <321725.merged.1721638702@nixpkgs.nixlore.dev>
-In-Reply-To: <321725@nixpkgs.nixlore.dev>
-References: <321725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: remove wolfangaukang
+Date: Mon, 22 Jul 2024 13:13:25 +0000
+Message-ID: <321760.c2242930800@nixpkgs.nixlore.dev>
+In-Reply-To: <321760@nixpkgs.nixlore.dev>
+References: <321760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321725
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321760#issuecomment-2242930800
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 57ece127c3e8bb36d4680b5dab409c31d20a6fd4.
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-321760-to-release-24.05 origin/release-24.05
+cd .worktree/backport-321760-to-release-24.05
+git switch --create backport-321760-to-release-24.05
+git cherry-pick -x 7e1ff7bd737691d877911fef537ccbf1713b6542 29d721b3b2e2043ffd1badd28a7f793349a23dec
+```

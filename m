@@ -1,56 +1,59 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.reflex-dom: fix eval on js backend
-Date: Mon, 22 Jul 2024 16:27:53 +0000
-Message-ID: <329197@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.reflex-dom: fix eval on js backend
+Date: Mon, 22 Jul 2024 16:27:54 +0000
+Message-ID: <329197.patch.b7903bfec97a@nixpkgs.nixlore.dev>
+In-Reply-To: <329197@nixpkgs.nixlore.dev>
+References: <329197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329197/commits/b7903bfec97a56ccc96f23d1ed9b932993af327f
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-`nix-build -A pkgsCross.ghcjs.haskell.packages.ghc98.reflex-dom` currently fails eval with
-```
- error: Package ‘glib-2.80.3’ in 
-.../nixpkgs/pkgs/development/libraries/glib/default.nix:329 is not available on the requested hostPlatform:
-         hostPlatform.config = "javascript-unknown-ghcjs"
-```
-This fixes eval and likely `reflex-dom` per-se, though the build hangs on `patch`: https://gitlab.haskell.org/ghc/ghc/-/issues/25083
-
-`pkgsCross.ghcjs.haskell.packages.ghc96.reflex-dom` fails even earlier on so who knows if this override is sufficient, but at least it seems necessary.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-darwin.nix | 8 +++++---
+ .../haskell-modules/configuration-ghcjs-9.x.nix           | 5 +++++
+ 2 files changed, 10 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329197
-base-commit: bdecf6fd338ab4cc47ae8686805d2ba0c55ba26a
+diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
+index e9fbbcb2ddb6..2b1fc45debdf 100644
+--- a/pkgs/development/haskell-modules/configuration-darwin.nix
++++ b/pkgs/development/haskell-modules/configuration-darwin.nix
+@@ -345,9 +345,11 @@ self: super: ({
+     libraryFrameworkDepends = with pkgs.buildPackages.darwin.apple_sdk.frameworks; [ Cocoa WebKit ];
+     libraryHaskellDepends = with self; [ aeson data-default jsaddle ]; # cabal2nix doesn't add darwin-only deps
+   }) super.jsaddle-wkwebview;
+-  reflex-dom = overrideCabal (drv: {
+-    libraryHaskellDepends = with self; [ base bytestring jsaddle-wkwebview reflex reflex-dom-core text ]; # cabal2nix doesn't add darwin-only deps
+-  }) super.reflex-dom;
++
++  # cabal2nix doesn't add darwin-only deps
++  reflex-dom = addBuildDepend self.jsaddle-wkwebview (super.reflex-dom.override (drv: {
++    jsaddle-webkit2gtk = null;
++  }));
+ 
+   # Remove a problematic assert, the length is sometimes 1 instead of 2 on darwin
+   di-core = overrideCabal (drv: {
+diff --git a/pkgs/development/haskell-modules/configuration-ghcjs-9.x.nix b/pkgs/development/haskell-modules/configuration-ghcjs-9.x.nix
+index 3b1f8dc4558e..aeeb55cde946 100644
+--- a/pkgs/development/haskell-modules/configuration-ghcjs-9.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghcjs-9.x.nix
+@@ -3,6 +3,7 @@
+ with haskellLib;
+ 
+ # cabal2nix doesn't properly add dependencies conditional on arch(javascript)
++
+ (self: super: {
+   ghcjs-base = addBuildDepends (with self; [
+     aeson
+@@ -19,4 +20,8 @@ with haskellLib;
+   ghcjs-dom-javascript = addBuildDepend self.ghcjs-base super.ghcjs-dom-javascript;
+   jsaddle = addBuildDepend self.ghcjs-base super.jsaddle;
+   jsaddle-dom = addBuildDepend self.ghcjs-base super.jsaddle-dom;
++
++  reflex-dom = super.reflex-dom.override (drv: {
++    jsaddle-webkit2gtk = null;
++  }) ;
+ })

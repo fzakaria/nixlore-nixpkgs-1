@@ -1,23 +1,16 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "netthier" <netthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maxima: 5.46.0 -> 5.47.0, add patch for CVE-2024-34490
-Date: Mon, 22 Jul 2024 18:00:22 +0000
-Message-ID: <329007.rc1686931854@nixpkgs.nixlore.dev>
-In-Reply-To: <329007.rc1686019365@nixpkgs.nixlore.dev>
-References: <329007@nixpkgs.nixlore.dev> <329007.rc1686019365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kluctl: 2.25.0 -> 2.25.1
+Date: Mon, 22 Jul 2024 18:01:00 +0000
+Message-ID: <329054.c2243517291@nixpkgs.nixlore.dev>
+In-Reply-To: <329054@nixpkgs.nixlore.dev>
+References: <329054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329007#discussion_r1686931854
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329054#issuecomment-2243517291
+X-GitHub-Login: netthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/maxima/default.nix b/pkgs/applications/science/math/maxima/default.nix
-> @@ -93,7 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
->    #
->    # These failures don't look serious. It would be nice to fix them, but I
->    # don't know how and probably won't have the time to find out.
-> -  doCheck = false;    # try to re-enable after next version update
-> +  doCheck = true;    # try to re-enable after next version update
-
-No I was just careless staging my hunks. Removed.
+I didn't think of that, thanks
+(Though I probably also don't have the permissions for that :thinking:)

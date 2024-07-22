@@ -1,39 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] xviewer: 3.4.5 -> 3.4.6
-Date: Mon, 22 Jul 2024 13:34:27 +0000
-Message-ID: <329159.patch.cacbab4eef60@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] timeshift: 24.06.2 -> 24.06.3
+Date: Mon, 22 Jul 2024 13:34:28 +0000
+Message-ID: <329159.patch.54cfad47c461@nixpkgs.nixlore.dev>
 In-Reply-To: <329159@nixpkgs.nixlore.dev>
 References: <329159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329159/commits/cacbab4eef602b0caf6105c4dc325fd9497ff708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329159/commits/54cfad47c4613c6270eb48d6e9a3ad79d0580b53
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/xviewer/compare/3.4.5...3.4.6
+https://github.com/linuxmint/timeshift/compare/24.06.2...24.06.3
 ---
- pkgs/by-name/xv/xviewer/package.nix | 4 ++--
+ pkgs/applications/backup/timeshift/unwrapped.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/xv/xviewer/package.nix b/pkgs/by-name/xv/xviewer/package.nix
-index a00ef0bf6efe..5dd4fd007ee8 100644
---- a/pkgs/by-name/xv/xviewer/package.nix
-+++ b/pkgs/by-name/xv/xviewer/package.nix
-@@ -27,13 +27,13 @@
+diff --git a/pkgs/applications/backup/timeshift/unwrapped.nix b/pkgs/applications/backup/timeshift/unwrapped.nix
+index e9d6e5795c5a..534145c19cbe 100644
+--- a/pkgs/applications/backup/timeshift/unwrapped.nix
++++ b/pkgs/applications/backup/timeshift/unwrapped.nix
+@@ -17,13 +17,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "xviewer";
--  version = "3.4.5";
-+  version = "3.4.6";
+   pname = "timeshift";
+-  version = "24.06.2";
++  version = "24.06.3";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = pname;
+     repo = "timeshift";
      rev = version;
--    sha256 = "sha256-J6KDkGPbcRBofsJVmd+1IEapSfSd3ftjz0AggvBI8ck=";
-+    sha256 = "sha256-J1IlgHKyNGJTn1sIU3q02eTgWqyeRm2leFIhtKPIdhg=";
+-    hash = "sha256-/Rk95fAAquPrKwRchIgU8p9dpwvEV25ku1rknbJNlJc=";
++    hash = "sha256-npYiUSAPzr6g29ilQ1JELxqR1VbOR7TNMkdx37n92kk=";
    };
  
-   nativeBuildInputs = [
+   patches = [

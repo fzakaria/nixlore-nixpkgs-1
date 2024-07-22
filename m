@@ -1,69 +1,51 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant.python.pkgs.pytest-homeassistant-custom-component: init at 0.13.147
-Date: Mon, 22 Jul 2024 14:00:58 +0000
-Message-ID: <329121.c2243040797@nixpkgs.nixlore.dev>
-In-Reply-To: <329121@nixpkgs.nixlore.dev>
-References: <329121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.uiprotect: 5.3.0 -> 5.4.0
+Date: Mon, 22 Jul 2024 14:07:27 +0000
+Message-ID: <329166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329121#issuecomment-2243040797
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329166
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, that works.
+Diff: https://github.com/uilibs/uiprotect/compare/refs/tags/v5.3.0...v5.4.0
 
-```
-music-assistant/mass> Executing pytestCheckPhase
-music-assistant/mass> ============================= test session starts ==============================
-music-assistant/mass> platform linux -- Python 3.12.4, pytest-8.2.2, pluggy-1.5.0
-music-assistant/mass> rootdir: /build/source
-music-assistant/mass> configfile: pyproject.toml
-music-assistant/mass> plugins: homeassistant-custom-component-0.13.147, anyio-4.3.0, asyncio-0.23.6, socket-0.7.0, requests-mock-1.12.1, syrupy-4.6.1
-music-assistant/mass> asyncio: mode=Mode.AUTO
-music-assistant/mass> collected 7 items                                                              
-music-assistant/mass> 
-music-assistant/mass> tests/test_config_flow.py .......                                        [100%]
-music-assistant/mass> 
-music-assistant/mass> ============================== 7 passed in 0.78s ===============================
-```
+Changelog: https://github.com/uilibs/uiprotect/blob/refs/tags/v5.4.0/CHANGELOG.md
 
-```patch
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 615ab3dcedf5..fc95fc2fd99e 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -456,6 +456,8 @@ let
-       home-assistant-frontend = self.callPackage ./frontend.nix { };
-       home-assistant-intents = self.callPackage ./intents.nix { };
- 
-+      home-assistant = self.toPythonModule home-assistant;
-+
-       pytest-homeassistant-custom-component = self.callPackage ./pytest-homeassistant-custom-component.nix { };
-     })
-   ];
-diff --git a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-index 1dd5dfaf8850..ad23609dfead 100644
---- a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-+++ b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-@@ -7,7 +7,9 @@
-   aiohttp,
-   bcrypt,
-   freezegun,
-+  home-assistant,
-   pytest,
-+  pytest-asyncio,
-   pytest-socket,
-   requests-mock,
-   sqlalchemy,
-@@ -37,7 +39,9 @@ buildPythonPackage rec {
-     aiohttp
-     bcrypt
-     freezegun
-+    home-assistant
-     pytest
-+    pytest-asyncio
-     pytest-socket
-     requests-mock
-     sqlalchemy
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/329166
+base-commit: 380a4bffeb7e49f2862cca30b5bf4502e29692cb

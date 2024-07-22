@@ -1,58 +1,44 @@
-From: "Siddarth Kumar" <siddarthkay@gmail.com>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] xcbeautify: 1.4.0 -> 2.4.1
-Date: Mon, 22 Jul 2024 14:47:41 +0000
-Message-ID: <329172.patch.967bb187d4cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] unison-ucm: 0.5.22 -> 0.5.24
+Date: Mon, 22 Jul 2024 14:47:42 +0000
+Message-ID: <329172.patch.d92f210c96ca@nixpkgs.nixlore.dev>
 In-Reply-To: <329172@nixpkgs.nixlore.dev>
 References: <329172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329172/commits/967bb187d4cc8fa7911f7d3c269afaa7df985cbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329172/commits/d92f210c96ca7e899f88cab3701618ec4a00750f
 X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 03d18400251f981ec34f69e80f3206626cbec5b2)
+(cherry picked from commit 2aff719a093e2efb8dd889f8014b82847121458b)
 ---
- pkgs/by-name/xc/xcbeautify/package.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ pkgs/development/compilers/unison/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/xc/xcbeautify/package.nix b/pkgs/by-name/xc/xcbeautify/package.nix
-index 5ad33771d358..fb0cea984670 100644
---- a/pkgs/by-name/xc/xcbeautify/package.nix
-+++ b/pkgs/by-name/xc/xcbeautify/package.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/development/compilers/unison/default.nix b/pkgs/development/compilers/unison/default.nix
+index 587ca9d7f35e..67dbb9e57677 100644
+--- a/pkgs/development/compilers/unison/default.nix
++++ b/pkgs/development/compilers/unison/default.nix
+@@ -13,17 +13,17 @@
  
- stdenv.mkDerivation rec {
-   pname = "xcbeautify";
--  version = "1.4.0";
-+  version = "2.4.1";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "unison-code-manager";
+-  version = "0.5.22";
++  version = "0.5.24";
  
-   src = fetchurl {
-     url = "https://github.com/cpisciotta/xcbeautify/releases/download/${version}/xcbeautify-${version}-${stdenv.hostPlatform.darwinArch}-apple-macosx.zip";
-     hash = lib.getAttr stdenv.hostPlatform.darwinArch {
--      arm64 = "sha256-4b4mXT5IfNOS8iOrZASDhTrmOehG4mePcoiKxR+IdZk=";
--      x86_64 = "sha256-adEfAK7n3Q/Yd1deyJx7htX7hZaGDztEeBv4z2A0wzg=";
-+      arm64 = "sha256-EjBhpw9qsOEweXOepQVPNL/hCxj12Z5gyvv7neNEeMU=";
-+      x86_64 = "sha256-Zb54g0cMWB6ouzLPUd+VTCicp+bVb5aDKxNSB3eGaZU=";
+   src = if stdenv.isDarwin then
+     fetchurl {
+       url = "https://github.com/unisonweb/unison/releases/download/release/${finalAttrs.version}/ucm-macos.tar.gz";
+-      hash = "sha256-Exgi0eKk+ZngpnbfY/btHf+uiXcmummnWKfmCUESWgc=";
++      hash = "sha256-5LVcN7ly0n68DFqIjA8EJabZa3WwJf1ueqgJ+gPHNbA=";
+     }
+   else
+     fetchurl {
+       url = "https://github.com/unisonweb/unison/releases/download/release/${finalAttrs.version}/ucm-linux.tar.gz";
+-      hash = "sha256-EWfyqaFtGJJ5GE0mRTtNC9hHOzbqG9MsvRh5sFq5pRY=";
++      hash = "sha256-nCNmUYkBWhXL2eN+uQblf7oPkiVwfAKi6v+Cb9Co19g=";
      };
-   };
  
-@@ -30,12 +30,13 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Little beautifier tool for xcodebuild";
-     homepage = "https://github.com/cpisciotta/xcbeautify";
--    license = licenses.mit;
--    platforms = platforms.darwin;
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.darwin;
-     mainProgram = "xcbeautify";
--    maintainers = with maintainers; [ siddarthkay ];
-+    maintainers = with lib.maintainers; [ siddarthkay ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-   };
- }
+   # The tarball is just the prebuilt binary, in the archive root.

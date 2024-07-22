@@ -1,15 +1,15 @@
-From: "tulilirockz" <tulilirockz@users.noreply.github.com>
+From: "ViZiD" <ViZiD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] systemd: 255.9 -> 256.2
-Date: Sun, 21 Jul 2024 16:03:29 +0000
-Message-ID: <307068.c2241697892@nixpkgs.nixlore.dev>
-In-Reply-To: <307068@nixpkgs.nixlore.dev>
-References: <307068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.skops: init at 0.10
+Date: Mon, 22 Jul 2024 02:28:30 +0000
+Message-ID: <307515.c2241926860@nixpkgs.nixlore.dev>
+In-Reply-To: <307515@nixpkgs.nixlore.dev>
+References: <307515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307068#issuecomment-2241697892
-X-GitHub-Login: tulilirockz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307515#issuecomment-2241926860
+X-GitHub-Login: ViZiD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh my god! great job everyone that contributed to this!
+@Aleksanaa can you review pls?

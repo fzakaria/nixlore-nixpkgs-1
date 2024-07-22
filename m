@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.extruct: 0.16.0 -> 0.17.0
-Date: Mon, 22 Jul 2024 14:55:27 +0000
-Message-ID: <327291.c2243165686@nixpkgs.nixlore.dev>
-In-Reply-To: <327291@nixpkgs.nixlore.dev>
-References: <327291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flameshot: 12.1.0 -> 12.1.0-unstable-2024-07-02; allow enabling wlroots support
+Date: Mon, 22 Jul 2024 15:28:56 +0000
+Message-ID: <327228.merged.1721662136@nixpkgs.nixlore.dev>
+In-Reply-To: <327228@nixpkgs.nixlore.dev>
+References: <327228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327291#issuecomment-2243165686
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327228
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran both mealie and tandoor-recipes nixos tests after pinning python and rebasing, no errors locally (x86_64-linux), so this PR should be fine.
+Merged into master as 3c4865ea520a0d631d490d4ae3079ab8ce98f0a2.

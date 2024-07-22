@@ -1,27 +1,15 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] aquamarine: init at 0.1.1; hyprwayland-scanner: 0.3.10 -> 0.4.0; hyprlock: 0.4.0 -> 0.4.1
-Date: Mon, 22 Jul 2024 09:37:38 +0000
-Message-ID: <328960.rc1686268449@nixpkgs.nixlore.dev>
-In-Reply-To: <328960.rc1686143695@nixpkgs.nixlore.dev>
-References: <328960@nixpkgs.nixlore.dev> <328960.rc1686143695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [Backport release-24.05] Backport 328413, 328022 and 325540 to release 24.05
+Date: Mon, 22 Jul 2024 09:42:42 +0000
+Message-ID: <328763.merged.1721641362@nixpkgs.nixlore.dev>
+In-Reply-To: <328763@nixpkgs.nixlore.dev>
+References: <328763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328960#discussion_r1686268449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328763
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/aq/aquamarine/package.nix b/pkgs/by-name/aq/aquamarine/package.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +  outputs = [
-> +    "out"
-> +    "dev"
-> +  ];
-> +
-> +  cmakeBuildType = "RelWithDebInfo";
-> +
-> +  dontStrip = true;
-
-Let's remove the line then.
+Merged into release-24.05 as 46cf30e3481cb29777b025e9b7c89e9c04593aad.

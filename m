@@ -1,49 +1,64 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] emscriptenPackages.gmp: init; emscriptenPackages.mpfr: init
-Date: Mon, 22 Jul 2024 13:46:46 +0000
-Message-ID: <329163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] emscriptenPackages.gmp: init
+Date: Mon, 22 Jul 2024 13:46:47 +0000
+Message-ID: <329163.patch.ae64fc22a31d@nixpkgs.nixlore.dev>
+In-Reply-To: <329163@nixpkgs.nixlore.dev>
+References: <329163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329163/commits/ae64fc22a31d5c26e0f4357b8c5063a88cf33eb5
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add emscripten package for [GMP](http://gmplib.org) ([nixpkg](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/gmp/6.x.nix)) and [MPFR](http://mpfr.org) ([nixpkgs](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/mpfr/default.nix)) (which depends on GMP).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/emscripten-packages.nix | 35 ++++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329163
-base-commit: bd9861062ce030e486c92822dca78f552fae41d5
+diff --git a/pkgs/top-level/emscripten-packages.nix b/pkgs/top-level/emscripten-packages.nix
+index aafe1e3af0b1..84a23e4d0142 100644
+--- a/pkgs/top-level/emscripten-packages.nix
++++ b/pkgs/top-level/emscripten-packages.nix
+@@ -6,6 +6,41 @@ with pkgs;
+ # https://github.com/NixOS/nixpkgs/pull/16208
+ 
+ rec {
++  gmp =
++    (pkgs.gmp.override {
++      stdenv = emscriptenStdenv;
++      cxx = true;
++    }).overrideAttrs
++      (old: {
++        outputs = [ "out" ];
++        nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [
++          writableTmpDirAsHomeHook
++          which
++        ];
++        configureFlags = lib.remove "ABI=64" (old.configureFlags or [ ]) ++ [
++          "--disable-shared"
++          "--enable-static"
++          "--host=wasm32"
++          "--prefix=${placeholder "out"}"
++        ];
++        configurePhase = ''
++          mkdir -p $PWD/.emscriptencache
++          export EM_CACHE=$PWD/.emscriptencache
++          emconfigure ./configure $configureFlags
++        '';
++        buildPhase = ''
++          emmake make
++        '';
++        checkPhase = ''
++          emcc -O2 -o example.js demos/isprime.c -I. -L.libs -lgmp
++          ${lib.getExe nodejs} ./example.js 23 42 | grep -E '^(23 is a prime|42 is composite)$'
++        '';
++        installPhase = ''
++          mkdir -p $out
++          emmake make install
++        '';
++      });
++
+   json_c =
+     (pkgs.json_c.override {
+       stdenv = pkgs.emscriptenStdenv;

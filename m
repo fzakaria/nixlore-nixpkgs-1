@@ -1,37 +1,39 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] vcluster: add update script
-Date: Mon, 22 Jul 2024 13:18:08 +0000
-Message-ID: <329155.patch.3d025ed3f27d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] vcluster: 0.19.6 -> 0.19.7
+Date: Mon, 22 Jul 2024 13:18:09 +0000
+Message-ID: <329155.patch.c39d4d950b14@nixpkgs.nixlore.dev>
 In-Reply-To: <329155@nixpkgs.nixlore.dev>
 References: <329155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329155/commits/3d025ed3f27d347659e03b6ba2f630c93034a289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329155/commits/c39d4d950b14bd63b649b996da86829bbd8f823d
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Release: https://github.com/loft-sh/vcluster/releases/tag/v0.19.7
 ---
- pkgs/applications/networking/cluster/vcluster/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/applications/networking/cluster/vcluster/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/vcluster/default.nix b/pkgs/applications/networking/cluster/vcluster/default.nix
-index f3a7ccccf5df..92665d9f8b59 100644
+index 92665d9f8b59..367956070f86 100644
 --- a/pkgs/applications/networking/cluster/vcluster/default.nix
 +++ b/pkgs/applications/networking/cluster/vcluster/default.nix
-@@ -1,4 +1,4 @@
--{ lib, go, buildGoModule, fetchFromGitHub, installShellFiles, testers, vcluster }:
-+{ lib, go, buildGoModule, fetchFromGitHub, installShellFiles, nix-update-script, testers, vcluster }:
+@@ -2,13 +2,13 @@
  
  buildGoModule rec {
    pname = "vcluster";
-@@ -45,6 +45,8 @@ buildGoModule rec {
-     command = "vcluster --version";
+-  version = "0.19.6";
++  version = "0.19.7";
+ 
+   src = fetchFromGitHub {
+     owner = "loft-sh";
+     repo = "vcluster";
+     rev = "v${version}";
+-    hash = "sha256-yW+GaMEfgkeBEGHG7heo8gZcFQuAXmn3rlBPBrlbyvM=";
++    hash = "sha256-sO/kpbzoAy4ohmLZ3Q7+HzoC0NoK2y0qkJ6Ib8TlEns=";
    };
  
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     changelog = "https://github.com/loft-sh/vcluster/releases/tag/v${version}";
-     description = "Create fully functional virtual Kubernetes clusters";
+   vendorHash = null;

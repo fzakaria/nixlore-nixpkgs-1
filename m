@@ -1,15 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] optinix: init at 0.1.1
-Date: Mon, 22 Jul 2024 18:19:18 +0000
-Message-ID: <326261.c2243550009@nixpkgs.nixlore.dev>
-In-Reply-To: <326261@nixpkgs.nixlore.dev>
-References: <326261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv-subs-popout: init at 0.5.2
+Date: Mon, 22 Jul 2024 19:12:17 +0000
+Message-ID: <326326.c2243640007@nixpkgs.nixlore.dev>
+In-Reply-To: <326326@nixpkgs.nixlore.dev>
+References: <326326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326261#issuecomment-2243550009
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326326#issuecomment-2243640007
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for all the helpful review comments and merging this, @drupol 🙂 👍
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1849

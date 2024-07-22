@@ -1,52 +1,54 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.pyindego: 3.2.1 -> 3.2.2
-Date: Mon, 22 Jul 2024 23:49:32 +0000
-Message-ID: <329278.patch.860c9b608d49@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant-custom-components.indego: 5.7.2 -> 5.7.4
+Date: Mon, 22 Jul 2024 23:49:33 +0000
+Message-ID: <329278.patch.721388eccaf7@nixpkgs.nixlore.dev>
 In-Reply-To: <329278@nixpkgs.nixlore.dev>
 References: <329278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329278/commits/860c9b608d4994c4ed33aab65f5b72d45f04fbad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329278/commits/721388eccaf7d475e71b657401ffa67b4554ee0c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sander1988/pyIndego/blob/3.2.2/CHANGELOG.md
+https://github.com/sander1988/Indego/releases/tag/5.7.3
+https://github.com/sander1988/Indego/releases/tag/5.7.4
 ---
- pkgs/development/python-modules/pyindego/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../custom-components/indego/default.nix             | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyindego/default.nix b/pkgs/development/python-modules/pyindego/default.nix
-index 2f2ceb9d59a1..606ced675121 100644
---- a/pkgs/development/python-modules/pyindego/default.nix
-+++ b/pkgs/development/python-modules/pyindego/default.nix
-@@ -20,14 +20,14 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/indego/default.nix b/pkgs/servers/home-assistant/custom-components/indego/default.nix
+index 607590e5bc3d..6f185dd718c5 100644
+--- a/pkgs/servers/home-assistant/custom-components/indego/default.nix
++++ b/pkgs/servers/home-assistant/custom-components/indego/default.nix
+@@ -6,23 +6,23 @@
+ }:
  
- buildPythonPackage rec {
-   pname = "pyindego";
--  version = "3.2.1";
-+  version = "3.2.2";
-   pyproject = true;
+ buildHomeAssistantComponent rec {
+-  owner = "jm-73";
++  owner = "sander1988";
+   domain = "indego";
+-  version = "5.7.2";
++  version = "5.7.4";
  
    src = fetchFromGitHub {
 -    owner = "jm-73";
 +    owner = "sander1988";
-     repo = "pyIndego";
+     repo = "Indego";
      rev = "refs/tags/${version}";
--    hash = "sha256-wPQocacWwWjEH4boMZ33aW/NPvdD6LSmMTFXGwBwwq8=";
-+    hash = "sha256-x8/MSbn+urmArQCyxZU1JEUyATJsPzp7bflymE+1rkk=";
+-    hash = "sha256-9q8aHbAMIA2xKhZl/CDXWSV1ylDCEVkpL8OUlELoG0Q=";
++    hash = "sha256-SiYjducy0NP5bF3STVzhBdnJraNjHywHfD7OmAnYmr0=";
    };
  
-   postPatch = ''
-@@ -60,8 +60,8 @@ buildPythonPackage rec {
+   dependencies = [ pyindego ];
  
    meta = with lib; {
-     description = "Python interface for Bosch API for lawnmowers";
--    homepage = "https://github.com/jm-73/pyIndego";
--    changelog = "https://github.com/jm-73/pyIndego/blob/${version}/CHANGELOG.md";
-+    homepage = "https://github.com/sander1988/pyIndego";
-+    changelog = "https://github.com/sander1988/pyIndego/blob/${version}/CHANGELOG.md";
-     license = licenses.mit;
+     description = "Bosch Indego lawn mower component";
+-    changelog = "https://github.com/jm-73/Indego/releases/tag/${version}";
+-    homepage = "https://github.com/jm-73/Indego";
++    changelog = "https://github.com/sander1988/Indego/releases/tag/${version}";
++    homepage = "https://github.com/sander1988/Indego";
+     license = licenses.asl20;
      maintainers = with maintainers; [ hexa ];
    };

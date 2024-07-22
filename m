@@ -1,15 +1,29 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.osxphotos: init at 0.68.2; python312Packages.{strpdatetime,rich-theme-manager,objexplore,bpylist2,pycodestyle}: init
-Date: Mon, 22 Jul 2024 14:08:12 +0000
-Message-ID: <326978.c2243057801@nixpkgs.nixlore.dev>
-In-Reply-To: <326978@nixpkgs.nixlore.dev>
-References: <326978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tweego: init at 2.1.1
+Date: Mon, 22 Jul 2024 14:22:11 +0000
+Message-ID: <326795.rc1686640740@nixpkgs.nixlore.dev>
+In-Reply-To: <326795.patch.63332fe9e77f@nixpkgs.nixlore.dev>
+References: <326795@nixpkgs.nixlore.dev> <326795.patch.63332fe9e77f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326978#issuecomment-2243057801
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326795#discussion_r1686640740
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbsds Sorry, getting lost with all the changes, not sure what to do for the `pytest` thing
+> diff --git a/pkgs/by-name/tw/tweego/package.nix b/pkgs/by-name/tw/tweego/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  vendorHash = "sha256-1O27CiCXgrD0RC+3jrVxAiq/RnI2s1FW2/uoBAd1fF8=";
+> +
+> +  preBuild = ''
+> +    go mod tidy
+> +  '';
+> +
+> +  meta = {
+> +    description = "Tweego is a free (gratis and libre) command line compiler for Twine/Twee story formats, written in Go.";
+
+```suggestion
+    description = "Free (gratis and libre) command line compiler for Twine/Twee story formats, written in Go";
+```

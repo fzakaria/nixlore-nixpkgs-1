@@ -1,8 +1,8 @@
 From: "honnip" <honnip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/firefox: add missing language packs
-Date: Mon, 22 Jul 2024 03:36:06 +0000
-Message-ID: <320274.closed.1721619366@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jul 2024 03:36:34 +0000
+Message-ID: <320274.reopened.1721619394@nixpkgs.nixlore.dev>
 In-Reply-To: <320274@nixpkgs.nixlore.dev>
 References: <320274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

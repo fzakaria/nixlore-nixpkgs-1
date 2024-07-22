@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skaffold: 2.12.0 -> 2.13.0
-Date: Mon, 22 Jul 2024 00:19:09 +0000
-Message-ID: <329023.patch.965a4f51f01c@nixpkgs.nixlore.dev>
-In-Reply-To: <329023@nixpkgs.nixlore.dev>
-References: <329023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/ollama: replace flawed sandboxing option
+Date: Mon, 22 Jul 2024 00:22:23 +0000
+Message-ID: <328713.rc1685843964@nixpkgs.nixlore.dev>
+In-Reply-To: <328713.rc1685554310@nixpkgs.nixlore.dev>
+References: <328713@nixpkgs.nixlore.dev> <328713.rc1685554310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329023/commits/965a4f51f01c99ea34c708ed883f10eaeaed4bec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328713#discussion_r1685843964
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/skaffold/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
+> @@ -159,12 +165,16 @@ in
+> [...]
+> +        Group = cfg.group;
+> +       }) // {
+>          ExecStart = "${lib.getExe ollamaPackage} serve";
+>          WorkingDirectory = cfg.home;
+>          StateDirectory = [ "ollama" ];
+> -        DynamicUser = cfg.sandbox;
+> -        ReadWritePaths = cfg.writablePaths;
+> +        ReadWritePaths = [ cfg.models ];
 
-diff --git a/pkgs/development/tools/skaffold/default.nix b/pkgs/development/tools/skaffold/default.nix
-index da1a2db8c86c..4bf5f21ce104 100644
---- a/pkgs/development/tools/skaffold/default.nix
-+++ b/pkgs/development/tools/skaffold/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "skaffold";
--  version = "2.12.0";
-+  version = "2.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "GoogleContainerTools";
-     repo = "skaffold";
-     rev = "v${version}";
--    hash = "sha256-q57n5Jo682u/YK+5bgYqMufjPuPOPsBgJzxSl1fdqxA=";
-+    hash = "sha256-zcGMKxC2BIg2KPxmGG9UUJzpMdAQbZ8zDGtYyF1T7ZQ=";
-   };
- 
-   vendorHash = null;
+> I would expect that they are then dumped into the working directory
+
+Actually they seem to land in /tmp, which is fine as well.
+
+```
+;evel=INFO source=payload.go:30 msg="extracting embedded files" dir=/tmp/ollama375027117/runners
+```
+
+> It seems to me that cfg.home should also be added to ReadWritePaths.
+
+Possibly :thinking:

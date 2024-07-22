@@ -1,17 +1,18 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "litchipi" <litchipi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] flameshot: 12.1.0 -> 12.1.0-unstable-2024-07-02; allow enabling wlroots support
-Date: Mon, 22 Jul 2024 10:21:23 +0000
-Message-ID: <327228.r2191200117@nixpkgs.nixlore.dev>
-In-Reply-To: <327228@nixpkgs.nixlore.dev>
-References: <327228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.extruct: 0.16.0 -> 0.17.0
+Date: Mon, 22 Jul 2024 12:07:25 +0000
+Message-ID: <327291.c2242797771@nixpkgs.nixlore.dev>
+In-Reply-To: <327291@nixpkgs.nixlore.dev>
+References: <327291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327228#pullrequestreview-2191200117
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327291#issuecomment-2242797771
+X-GitHub-Login: litchipi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@ambroisie Yes it does, and I can pin the version no worries.
 
-Reviewed-by: teto <teto@users.noreply.github.com>
+However I wonder why cannot we simply merge this PR ? (I don't understand what is the problem here :sweat_smile: )
+Does this version upgrade break `tandoor-recipes` ?

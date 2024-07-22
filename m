@@ -1,64 +1,27 @@
-From: "vigress8" <150687949+vigress8@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pegtl: init at 2.3.7
-Date: Mon, 22 Jul 2024 18:21:29 +0000
-Message-ID: <329216.patch.666e2b75a124@nixpkgs.nixlore.dev>
-In-Reply-To: <329216@nixpkgs.nixlore.dev>
-References: <329216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {gradle.fetchDeps,shattered-pixel-dungeon}: fix eval on Nix 2.3.18
+Date: Mon, 22 Jul 2024 18:22:40 +0000
+Message-ID: <329212.rc1686973498@nixpkgs.nixlore.dev>
+In-Reply-To: <329212.patch.2b7232de1eac@nixpkgs.nixlore.dev>
+References: <329212@nixpkgs.nixlore.dev> <329212.patch.2b7232de1eac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329216/commits/666e2b75a124a2ab81b12121143f7de17de3ab08
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329212#discussion_r1686973498
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pe/pegtl/package.nix | 39 +++++++++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/pe/pegtl/package.nix
+> diff --git a/pkgs/development/tools/build-managers/gradle/fetch-deps.nix b/pkgs/development/tools/build-managers/gradle/fetch-deps.nix
+> @@ -123,10 +123,15 @@ let
+> [...]
+>              fileList = builtins.filter (x: lib.hasPrefix xmlBase x && x != url) (builtins.attrNames finalData);
+>              jarPomList = map parseArtifactUrl fileList;
+> -            sortedJarPomList =
+> -              lib.sort
+> -                (a: b: lib.splitVersion a.version < lib.splitVersion b.version)
+> -                jarPomList;
+> +
+> +            a-before-b = a: b:
 
-diff --git a/pkgs/by-name/pe/pegtl/package.nix b/pkgs/by-name/pe/pegtl/package.nix
-new file mode 100644
-index 000000000000..d7a57caa58fe
---- /dev/null
-+++ b/pkgs/by-name/pe/pegtl/package.nix
-@@ -0,0 +1,39 @@
-+{
-+  cmake,
-+  fetchFromGitHub,
-+  gitUpdater,
-+  lib,
-+  ninja,
-+  stdenv,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "pegtl";
-+  version = "3.2.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "taocpp";
-+    repo = "PEGTL";
-+    rev = finalAttrs.version;
-+    hash = "sha256-IV5YNGE4EWVrmg2Sia/rcU8jCuiBynQGJM6n3DCWTQU=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+  ];
-+
-+  passthru.updateScript = gitUpdater { };
-+
-+  meta = {
-+    homepage = "https://github.com/taocpp/pegtl";
-+    description = "Parsing Expression Grammar Template Library";
-+    longDescription = ''
-+      Zero-dependency C++ header-only parser combinator library
-+      for creating parsers according to a Parsing Expression Grammar (PEG).
-+    '';
-+    license = lib.licenses.boost;
-+    maintainers = with lib.maintainers; [ ];
-+    platforms = lib.platforms.all;
-+  };
-+})
+As the commit notes, this is inspired by [`pkgs/applications/science/math/mathematica/default.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/science/math/mathematica/default.nix#L53-L58).

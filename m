@@ -1,47 +1,82 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emscriptenPackages.boost: init
-Date: Mon, 22 Jul 2024 14:58:46 +0000
-Message-ID: <329178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emscriptenPackages.boost: init
+Date: Mon, 22 Jul 2024 14:58:47 +0000
+Message-ID: <329178.patch.a63bb93e844c@nixpkgs.nixlore.dev>
+In-Reply-To: <329178@nixpkgs.nixlore.dev>
+References: <329178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329178/commits/a63bb93e844cb20dbd46b867383220dc5097cd90
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/emscripten-packages.nix | 46 +++++++++++++++++++++++++-
+ 1 file changed, 45 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329178
-base-commit: 5660d90bfcfc550986ceb894be6db90e05693d13
+diff --git a/pkgs/top-level/emscripten-packages.nix b/pkgs/top-level/emscripten-packages.nix
+index aafe1e3af0b1..9f7abef4948a 100644
+--- a/pkgs/top-level/emscripten-packages.nix
++++ b/pkgs/top-level/emscripten-packages.nix
+@@ -6,6 +6,51 @@ with pkgs;
+ # https://github.com/NixOS/nixpkgs/pull/16208
+ 
+ rec {
++  boost =
++    (pkgs.boost.override {
++      toolset = "emscripten";
++      enableStatic = true;
++      enableShared = false;
++      enableSingleThreaded = true;
++      enableMultiThreaded = false;
++      useMpi = false;
++      extraB2Args = [
++        ''cxxflags="-fdeclspec -Os"''
++        "address-model=32"
++        "--without-graph_parallel"
++        "--without-type_erasure"
++        "--prefix=${placeholder "out"}"
++        # The following boost libraries cause errors when building with emscripten
++        "--without-process"
++        "--without-contract"
++        "--without-container"
++        "--without-log"
++        "--without-json"
++        "--without-python"
++      ];
++    }).overrideAttrs
++      (old: {
++        pname = "emscripten-${lib.getName old}";
++        outputs = [
++          "out"
++          "dev"
++        ];
++        nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [
++          writableTmpDirAsHomeHook
++          emscripten
++        ];
++        configureScript = "emconfigure ${old.configureScript}";
++        doCheck = true;
++        checkPhase = ''
++          mkdir -p .emscriptencache
++          export EM_CACHE=$PWD/.emscriptencache
++          ${lib.getExe' emscripten "emcc"} -O2 -o example.js -I. libs/uuid/test/test_hash.cpp
++          ${lib.getExe nodejs} ./example.js
++          ${lib.getExe' emscripten "emcc"} -O2 -o example.js -I. libs/date_time/example/gregorian/localization.cpp
++          ${lib.getExe nodejs} ./example.js
++        '';
++      });
++
+   json_c =
+     (pkgs.json_c.override {
+       stdenv = pkgs.emscriptenStdenv;
+@@ -89,7 +134,6 @@ rec {
+           echo "================= /testing libxml2 using node ================="
+         '';
+       });
+-
+   xmlmirror = pkgs.buildEmscriptenPackage rec {
+     pname = "xmlmirror";
+     version = "unstable-2016-06-05";

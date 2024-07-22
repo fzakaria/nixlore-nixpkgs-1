@@ -1,19 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "name-snrl" <name-snrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] difftastic: 0.58.0 -> 0.59.0
-Date: Mon, 22 Jul 2024 06:06:24 +0000
-Message-ID: <329071.r2190695812@nixpkgs.nixlore.dev>
-In-Reply-To: <329071@nixpkgs.nixlore.dev>
-References: <329071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] where-is-my-sddm-theme: 1.10.0 -> 1.11.0
+Date: Mon, 22 Jul 2024 06:09:45 +0000
+Message-ID: <329072.r2190699800@nixpkgs.nixlore.dev>
+In-Reply-To: <329072@nixpkgs.nixlore.dev>
+References: <329072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329071#pullrequestreview-2190695812
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329072#pullrequestreview-2190699800
+X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Diff LGTM
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Reviewed-by: name-snrl <name-snrl@users.noreply.github.com>

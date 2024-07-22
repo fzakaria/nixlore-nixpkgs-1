@@ -1,17 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcpkg: make builtin-baseline work
-Date: Mon, 22 Jul 2024 15:53:40 +0000
-Message-ID: <328937.c2243292284@nixpkgs.nixlore.dev>
-In-Reply-To: <328937@nixpkgs.nixlore.dev>
-References: <328937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dasbus: unstable-11-10-2022 -> 0-unstable-2023-07-10
+Date: Mon, 22 Jul 2024 15:54:17 +0000
+Message-ID: <328953.c2243293500@nixpkgs.nixlore.dev>
+In-Reply-To: <328953@nixpkgs.nixlore.dev>
+References: <328953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328937#issuecomment-2243292284
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328953#issuecomment-2243293500
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is definitely an improvement. Earlier, I have had to manually override the source to fetch vcpkg with the correct baseline, and patch out the baseline to make it build in a sandbox
-
-However, I am a bit worried about https://github.com/NixOS/nixpkgs/issues/8567. Have you made any considerations about it?
+Instead of reverting this, you could have made the changes yourself?

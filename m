@@ -1,13 +1,13 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Tochiaha" <Tochiaha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gvmd: init at 23.4.0
-Date: Mon, 22 Jul 2024 21:53:29 +0000
-Message-ID: <303758.rc1687179817@nixpkgs.nixlore.dev>
-In-Reply-To: <303758.patch.c719f6479720@nixpkgs.nixlore.dev>
-References: <303758@nixpkgs.nixlore.dev> <303758.patch.c719f6479720@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jul 2024 22:04:35 +0000
+Message-ID: <303758.rc1687187525@nixpkgs.nixlore.dev>
+In-Reply-To: <303758.rc1687179817@nixpkgs.nixlore.dev>
+References: <303758@nixpkgs.nixlore.dev> <303758.rc1687179817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303758#discussion_r1687179817
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303758#discussion_r1687187525
+X-GitHub-Login: Tochiaha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace doc/CMakeLists.txt \
 > +                        --replace-fail "share/doc/gvm/html/" "\''${GMP_DIR}/doc/gvm/html/" \
 
-```suggestion
-                        --replace-fail "share/doc/gvm/html/" "\''${GMP_DIR}/doc/gvm/html/" \
-```
-Is indentation here correct?
+yes it is correct,

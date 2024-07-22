@@ -1,41 +1,44 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] xapp: 2.8.4 -> 2.8.5
-Date: Mon, 22 Jul 2024 13:34:33 +0000
-Message-ID: <329159.patch.a1e46148164e@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] cinnamon.nemo-emblems: 6.2.0 -> 6.2.1
+Date: Mon, 22 Jul 2024 13:34:34 +0000
+Message-ID: <329159.patch.fd3f5e4b4980@nixpkgs.nixlore.dev>
 In-Reply-To: <329159@nixpkgs.nixlore.dev>
 References: <329159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329159/commits/a1e46148164ec676f22c73634f8ccf236d23ba46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329159/commits/fd3f5e4b4980081aed0ea50a0f3719a071b3afc4
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/xapp/compare/2.8.4...2.8.5
+https://github.com/linuxmint/nemo-extensions/compare/6.2.0...nemo-emblems-6.2.1
 ---
- pkgs/by-name/xa/xapp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../nemo-extensions/nemo-emblems/default.nix         | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/xa/xapp/package.nix b/pkgs/by-name/xa/xapp/package.nix
-index d6f4536eef8b..a483513d30ef 100644
---- a/pkgs/by-name/xa/xapp/package.nix
-+++ b/pkgs/by-name/xa/xapp/package.nix
-@@ -22,7 +22,7 @@
+diff --git a/pkgs/desktops/cinnamon/nemo-extensions/nemo-emblems/default.nix b/pkgs/desktops/cinnamon/nemo-extensions/nemo-emblems/default.nix
+index bd9f808638f2..a0bff1d11f66 100644
+--- a/pkgs/desktops/cinnamon/nemo-extensions/nemo-emblems/default.nix
++++ b/pkgs/desktops/cinnamon/nemo-extensions/nemo-emblems/default.nix
+@@ -4,12 +4,16 @@
+ , cinnamon-translations
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "xapp";
--  version = "2.8.4";
-+  version = "2.8.5";
+-let
+-  srcs = import ../srcs.nix { inherit fetchFromGitHub; };
+-in
+ python3.pkgs.buildPythonApplication rec {
+   pname = "nemo-emblems";
+-  inherit (srcs) version src;
++  version = "6.2.1";
++
++  src = fetchFromGitHub {
++    owner = "linuxmint";
++    repo = "nemo-extensions";
++    rev = "nemo-emblems-${version}";
++    hash = "sha256-HfWZntG+SHrzkN4fa3qYj9+fM6zF32qFquL/InoUi/k=";
++  };
  
-   outputs = [ "out" "dev" ];
+   format = "setuptools";
  
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-     owner = "linuxmint";
-     repo = pname;
-     rev = version;
--    hash = "sha256-Q82UI2GEv2g01pcrvn8JBOf9FgjbG0c1qfSINx0CouQ=";
-+    hash = "sha256-HGWaa1S+maphP9colWdWSzGyoA0f4vJkF889X5/rzvs=";
-   };
- 
-   # Recommended by upstream, which enables the build of xapp-debug.

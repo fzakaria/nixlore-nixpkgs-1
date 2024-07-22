@@ -1,44 +1,54 @@
-From: "kfollesdal" <kristoffer.follesdal@eviny.no>
+From: "sebastianrasor" <sebastianrasor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] pyhton3Packages.databricks-sql-connector: Do not work for python 3.12 at the moment
-Date: Mon, 22 Jul 2024 11:28:30 +0000
-Message-ID: <329134.patch.730ea09a5f8d@nixpkgs.nixlore.dev>
-In-Reply-To: <329134@nixpkgs.nixlore.dev>
-References: <329134@nixpkgs.nixlore.dev>
+Subject: FIDO2 LUKS using systemd-cryptenroll is broken
+Date: Mon, 22 Jul 2024 11:30:55 +0000
+Message-ID: <329135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329134/commits/730ea09a5f8d892ff5ba68f7ea062ef48fb07bf5
-X-GitHub-Login: kfollesdal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329135
+X-GitHub-Login: sebastianrasor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on thrift that do not support python 3.12 at the moment.
+### Describe the bug
+I've enrolled a YubiKey using `systemd-cryptenroll` and on boot, I get asked "Please enter LUKS2 token PIN:" and then I enter it and tap my YubiKey. This does not unlock the disk like expected, as I am then asked "Please enter security token PIN:" and then as before, I enter it and tap my YubiKey. When this happens, several systemd targets fail and `systemd-cryptsetup@root.service` has the following to say: `loading "/nix/store/hcqgq3y96k0izmffsnaqb2himwspq1br-pscslite-2.1.0-lib/lib/libpcsclite_real.so.1" failed: /nix/store/hcqgq3y96k0izmffsnaqb2himwspq1br-pscslite-2.1.0-lib/lib/libpcsclite_real.so.1: cannot open shared object file: No such file or directory`
 
-See PR https://github.com/NixOS/nixpkgs/pull/328415
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Encrypt disk
+2. Enroll yubikey using systemd-cryptenroll
+3. Try to boot
+
+### Expected behavior
+I am asked to enter my security key PIN and after I enter it, I tap the key and the disk is unlocked and boot continues.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+@flokli @kloenk
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+❯ nix-shell -p nix-info --run "nix-info -m"
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.10.0, NixOS, 24.11 (Vicuna), 24.11.20240719.1d9c2c9`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - nixpkgs: `/nix/store/l6spwdi1xs20q24fqfi3xwxx0d2x9q2m-source`
+```
 ---
- .../python-modules/databricks-sql-connector/default.nix      | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/databricks-sql-connector/default.nix b/pkgs/development/python-modules/databricks-sql-connector/default.nix
-index b48284aae321..9bce12ae9e2b 100644
---- a/pkgs/development/python-modules/databricks-sql-connector/default.nix
-+++ b/pkgs/development/python-modules/databricks-sql-connector/default.nix
-@@ -12,6 +12,7 @@
-   pyarrow,
-   pytestCheckHook,
-   pythonOlder,
-+  pythonAtLeast,
-   sqlalchemy,
-   thrift,
-   requests,
-@@ -24,7 +25,9 @@ buildPythonPackage rec {
-   version = "3.3.0";
-   format = "pyproject";
- 
--  disabled = pythonOlder "3.7";
-+  # Depends on thrift that at the moment do not work in Python 3.12
-+  # see PR 328415 fix this.
-+  disabled = pythonOlder "3.7" || pythonAtLeast "3.12";
- 
-   src = fetchFromGitHub {
-     owner = "databricks";
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/329135

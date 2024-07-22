@@ -1,27 +1,30 @@
-From: "poperigby" <poperigby@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/scrutiny: enable collector by default if scrutiny is enabled
-Date: Mon, 22 Jul 2024 05:20:21 +0000
-Message-ID: <329069.rc1685978695@nixpkgs.nixlore.dev>
-In-Reply-To: <329069.rc1685971230@nixpkgs.nixlore.dev>
-References: <329069@nixpkgs.nixlore.dev> <329069.rc1685971230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] typescript-language-server: fix requires typescript
+Date: Mon, 22 Jul 2024 05:20:25 +0000
+Message-ID: <329074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329069#discussion_r1685978695
-X-GitHub-Login: poperigby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329074
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/scrutiny.nix b/nixos/modules/services/monitoring/scrutiny.nix
-> @@ -110,7 +110,11 @@ in
-> [...]
->  
->        collector = {
-> -        enable = mkEnableOption "the Scrutiny metrics collector";
-> +        enable = lib.mkOption {
-> +          type = bool;
-> +          default = cfg.enable;
-> +          description = "Enable the Scrutiny metrics collector";
-> +        };
+typescript-language-server had an [override in node packages](https://github.com/NixOS/nixpkgs/blob/63d37ccd2d178d54e7fb691d7ec76000740ea24a/pkgs/development/node-packages/overrides.nix#L376-L381) that used lndir to provide the typescript dependency. When typescript-language-server was moved, this was not included. Thus, neovim fails to load typescript-language-server unless you add it back yourself with overrideAttrs like this
 
-Oh that's interesting. I haven't seen the double slash before. What does it do exactly? Allow you to modify the generated set?
+```nix
+          (typescript-language-server.overrideAttrs (prev: {
+            postInstall = ''
+              ${prev.postInstall or ""}
+              ${pkgs.xorg.lndir}/bin/lndir ${pkgs.typescript} $out
+            '';
+          }))
+```
+
+This change adds it back to upstream like it was before the move. Setting tsserver.path in config or installing typescript dependency some other way does not seem to work (outside of using the actual npm command with --cache to install it to a user directory and then setting tsserver.path to that user directory which is.... not ideal), so this is the only way to do it.
+
+@MarcelCoding
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/329074
+base-commit: 3a6785efdb7b7412208e356b4064278aff90c6e2

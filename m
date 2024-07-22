@@ -1,21 +1,27 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/keycloak: add realmFiles option
-Date: Mon, 22 Jul 2024 13:21:16 +0000
-Message-ID: <273833.c2242948067@nixpkgs.nixlore.dev>
-In-Reply-To: <273833@nixpkgs.nixlore.dev>
-References: <273833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] heimdal: 7.8.0 -> 7.8.0-unstable-2023-11-29, large cleanup
+Date: Mon, 22 Jul 2024 13:25:50 +0000
+Message-ID: <273807.rc1686551836@nixpkgs.nixlore.dev>
+In-Reply-To: <273807.rc1686365109@nixpkgs.nixlore.dev>
+References: <273807@nixpkgs.nixlore.dev> <273807.rc1686365109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273833#issuecomment-2242948067
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273807#discussion_r1686551836
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For example
+> diff --git a/pkgs/development/libraries/kerberos/heimdal.nix b/pkgs/development/libraries/kerberos/heimdal.nix
+> @@ -1,63 +1,138 @@
+> [...]
+> +    ++ lib.optionals (withOpenLDAP) [ openldap ]
+> +    ++ lib.optionals (withOpenSSL) [ openssl ]
+> +    ++ lib.optionals (withSQLite3) [ sqlite ];
+> +
+> +  doCheck = true;
+> +  nativeCheckInputs = [
+> +    curl
+> +    jdk
 
-```
-systemd.tmpfiles.rules = [
-  "L+ /run/keycloak/data/import/myrealm.json - - - - "${pkgs.writeText "myrealm.json" builtins.toJSON realmJSON}"
-];
-```
+pr very welcome

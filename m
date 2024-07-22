@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "josephst" <josephst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nextcloud28: 28.0.7 -> 28.0.8, nextcloud29: 29.0.3 -> 29.0.4
-Date: Mon, 22 Jul 2024 15:20:31 +0000
-Message-ID: <328171.c2243222136@nixpkgs.nixlore.dev>
-In-Reply-To: <328171@nixpkgs.nixlore.dev>
-References: <328171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recyclarr: 7.2.1 -> 7.2.3
+Date: Mon, 22 Jul 2024 15:30:43 +0000
+Message-ID: <328437.c2243244711@nixpkgs.nixlore.dev>
+In-Reply-To: <328437@nixpkgs.nixlore.dev>
+References: <328437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328171#issuecomment-2243222136
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328437#issuecomment-2243244711
+X-GitHub-Login: josephst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think we're aligned on this now.
+I don't think this should be merged yet - the package builds, but the output of `recyclarr --version` is 7.0.0 which is causing the version check in passthru.tests to fail. This looks to be an upstream problem, as I've downloaded a prebuilt binary which also reports its version as `7.0.0` despite being tagged as `7.1.1`. 
 
-I still think there's no harm in backporting the existing app updates because as of now there's no nightly version in there. But I don't particulary care about the stable branch.
+I'd also like to switch this package to being built from source, rather than packaging a binary built by upstream. That change is in https://github.com/NixOS/nixpkgs/pull/259609

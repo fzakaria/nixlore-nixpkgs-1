@@ -1,17 +1,16 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linuxPackages_6_10.sysdig
-Date: Mon, 22 Jul 2024 20:45:57 +0000
-Message-ID: <329233.c2243784949@nixpkgs.nixlore.dev>
-In-Reply-To: <329233@nixpkgs.nixlore.dev>
-References: <329233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] manuskript: fix broken Python dependencies, add me as maintainer
+Date: Mon, 22 Jul 2024 20:47:21 +0000
+Message-ID: <329075.c2243787170@nixpkgs.nixlore.dev>
+In-Reply-To: <329075@nixpkgs.nixlore.dev>
+References: <329075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329233#issuecomment-2243784949
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329075#issuecomment-2243787170
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, thanks for the response - checking again - it only happens if for me if I enable the sysdig-option in my config not building the sysdig-package - maybe this helps to reproduce and depends on the used kernel-version?
-
-I've uploaded the full build log: https://gist.github.com/SebTM/73918e6d0d573fa5cb2bf03c033e908a
+`manuskript` builds for me locally on current `master` without changes.  
+Please check locally and report back if this isn't the case for you. Also if you would still like to add yourself as maintainer, I'd be happy to merge after you drop the other commits :+1:

@@ -1,27 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] qdl: unstable-2023-04-11 -> unstable-2024-06-10
-Date: Mon, 22 Jul 2024 01:50:03 +0000
-Message-ID: <328535.rc1685872792@nixpkgs.nixlore.dev>
-In-Reply-To: <328535.rc1685872699@nixpkgs.nixlore.dev>
-References: <328535@nixpkgs.nixlore.dev> <328535.rc1685872699@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jul 2024 01:50:53 +0000
+Message-ID: <328535.c2241895705@nixpkgs.nixlore.dev>
+In-Reply-To: <328535@nixpkgs.nixlore.dev>
+References: <328535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328535#discussion_r1685872792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328535#issuecomment-2241895705
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/qdl/default.nix b/pkgs/tools/misc/qdl/default.nix
-> @@ -4,21 +4,22 @@
-> [...]
->  , systemd
-> +, libusb1
->  }:
->  
->  stdenv.mkDerivation {
->    pname   = "qdl";
-> -  version = "unstable-2023-04-11";
-> +  version = "unstable-2024-07-20";
-
-remember to reword the commit title and pr title
+Consider adding `passthru.updateScript = unstableGitUpdater { };`

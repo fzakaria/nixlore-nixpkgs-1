@@ -1,88 +1,29 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "fredr" <fredr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rPackages: migrate code generation to use JSON
-Date: Mon, 22 Jul 2024 07:25:41 +0000
-Message-ID: <328272.c2242270067@nixpkgs.nixlore.dev>
-In-Reply-To: <328272@nixpkgs.nixlore.dev>
-References: <328272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] encore: init at version 1.39.0
+Date: Mon, 22 Jul 2024 08:00:32 +0000
+Message-ID: <328519.rc1686133887@nixpkgs.nixlore.dev>
+In-Reply-To: <328519.rc1685107400@nixpkgs.nixlore.dev>
+References: <328519@nixpkgs.nixlore.dev> <328519.rc1685107400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328272#issuecomment-2242270067
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328519#discussion_r1686133887
+X-GitHub-Login: fredr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried running the updater Rscript, and here is what I get:
+> diff --git a/pkgs/by-name/en/encore/package.nix b/pkgs/by-name/en/encore/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    rev = "v${version}";
+> +    hash = "sha256-71vzo52vV4VilBnLZxIWDKIY08rfTavMZ57qgi4pip8=";
+> +  };
+> +
+> +  doCheck = true;
+> +
+> +  subPackages =
+> +    [ "cli/cmd/encore" "cli/cmd/git-remote-encore" "cli/cmd/tsbundler-encore" ];
 
-```
-{
-  "1": {
-    "depends": [
-      "pbapply",
-      "xtable"
-    ],
-    "name": "A3",
-    "sha256": "017hq9pjsv1h9i7cqk5cfx27as54shlhdsdvr6jkhb8jfkpdb6cw",
-    "version": "1.0.0"
-  },
-  "10": {
-    "depends": [
-      "kernlab"
-    ],
-    "name": "ABPS",
-    "sha256": "0n3f66nmfi5v94il1mxy026mi84w01ph2aljk60vn3mrz8kwf2ll",
-    "version": "0.3"
-  },
-  "100": {
-    "depends": [
-      "DISTRIB"
-    ],
-    "name": "AR",
-    "sha256": "1wn4g2997c4vc3mzq2pv8ld0ryp0i78v4zlqqryvhshxgnz4f2pr",
-    "version": "1.1"
-  },
-  "1000": {
-    "depends": [
-      "CEEMDANML"
-    ],
-    "name": "CompareMultipleModels",
-    "sha256": "0qzybbxx5kqlrb260c0wh2vhp3ci5wk6853mm01wfyivhvf7sz0h",
-    "version": "0.1.0"
-  },
-...
-```
+It is actually correct to use the root Cargo.lock file as this is a cargo workspace, so each sub project share the same lock file, see https://doc.rust-lang.org/book/ch14-03-cargo-workspaces.html
 
-Just like with the old script, the names of the package aren't properly shown (they're replace by numbers here). I have no idea why. Only the broken packages are formatted correctly:
-
-```
-  "A3": {
-    "broken": true,
-    "depends": [
-      "pbapply",
-      "xtable"
-    ],
-    "name": "A3",
-    "sha256": "017hq9pjsv1h9i7cqk5cfx27as54shlhdsdvr6jkhb8jfkpdb6cw",
-    "version": "1.0.0"
-  },
-  "AATtools": {
-    "broken": true,
-    "depends": [
-      "doParallel",
-      "dplyr",
-      "foreach",
-      "magrittr"
-    ],
-    "name": "AATtools",
-    "sha256": "10adwxyqnbjw2a0pxrp4qbs68fn2bdxwcbaqmvx5xfgrj4skl68z",
-    "version": "0.0.2"
-  },
-  "ABACUS": {
-    "broken": true,
-    "depends": [
-      "ggplot2",
-      "shiny"
-    ],
-```
-
-I have also reduced the number of workers, thinking it might be related to memory limits (I have 32gigs of ram though)
+The tsparser/Cargo.lock is just a leftover from before we migrated to the workspace setup. We will remove that file

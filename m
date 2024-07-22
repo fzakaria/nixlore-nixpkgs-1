@@ -1,30 +1,15 @@
-From: "Nadia Holmquist Pedersen" <nadia@nhp.sh>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nanoboyadvance: Disable portable mode
-Date: Mon, 22 Jul 2024 22:21:10 +0000
-Message-ID: <329260.patch.3f7e98434210@nixpkgs.nixlore.dev>
-In-Reply-To: <329260@nixpkgs.nixlore.dev>
-References: <329260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.rect-mark: adopted by AndersonTorres
+Date: Mon, 22 Jul 2024 22:23:42 +0000
+Message-ID: <329248.r2192644030@nixpkgs.nixlore.dev>
+In-Reply-To: <329248@nixpkgs.nixlore.dev>
+References: <329248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329260/commits/3f7e98434210158f2aac76bbfb8253b8f8a1bcf9
-X-GitHub-Login: nadiaholmquist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329248#pullrequestreview-2192644030
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/nanoboyadvance/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/na/nanoboyadvance/package.nix b/pkgs/by-name/na/nanoboyadvance/package.nix
-index b973959bc82b..48b7430774ad 100644
---- a/pkgs/by-name/na/nanoboyadvance/package.nix
-+++ b/pkgs/by-name/na/nanoboyadvance/package.nix
-@@ -53,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "USE_SYSTEM_FMT" true)
-     (lib.cmakeBool "USE_SYSTEM_TOML11" true)
-     (lib.cmakeBool "USE_SYSTEM_UNARR" true)
-+    (lib.cmakeBool "PORTABLE_MODE" false)
-   ];
- 
-   meta = {
+I think it is a good thing to minimize diff.  I do not see much value in changing `rec` to the `let ... in self` pattern.  Could you remove this change?  In addition, since there is no policy about how to sort parameters, could you keep the position of `melpaBuild`?

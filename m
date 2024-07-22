@@ -1,17 +1,62 @@
-From: "amesgen" <amesgen@users.noreply.github.com>
+From: "razielgn" <razielgn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazecor: 1.4.0 -> 1.4.1
-Date: Mon, 22 Jul 2024 18:08:25 +0000
-Message-ID: <329211.r2192222716@nixpkgs.nixlore.dev>
-In-Reply-To: <329211@nixpkgs.nixlore.dev>
-References: <329211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openfoam-com: init at 2412 (plus 2406)
+Date: Mon, 22 Jul 2024 18:10:30 +0000
+Message-ID: <329213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329211#pullrequestreview-2192222716
-X-GitHub-Login: amesgen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329213
+X-GitHub-Login: razielgn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Description of changes
 
-Reviewed-by: amesgen <amesgen@users.noreply.github.com>
+https://www.openfoam.com/
+
+Closes #131486.
+
+Please see the new doc section for additional info.
+
+Getting OpenFOAM to build and be usable with nix has been a major headache, because it ships its own build system that has several non-standard assumptions about the environment.
+
+I'm expecting feedback, because I'm sure there's stuff that can be patched/structured/done better, but I'm not sure how.
+
+I have included the latest version at the time of writing, plus the previous version. Often OpenFOAM users stick with a specific version for sometime due to custom extensions. The way the derivation is structured, it can be easily overridden to compile an older version. Going forward I think we should probably only keep the latest 2 versions in nixpkgs.
+
+This work has been sponsored by @nablaflow.
+We've been using these derivations in production for ~6 months (`x86_64-linux` / `aarch64-linux`).
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [X] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/329213
+base-commit: a89822eecb3c17025d642d0c94de6cfb687e70dd

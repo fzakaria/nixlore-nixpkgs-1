@@ -1,21 +1,27 @@
-From: "jue89" <jue89@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nodejs: use ninja for build
-Date: Mon, 22 Jul 2024 08:29:28 +0000
-Message-ID: <327653.r2190958270@nixpkgs.nixlore.dev>
-In-Reply-To: <327653@nixpkgs.nixlore.dev>
-References: <327653@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jul 2024 12:35:25 +0000
+Message-ID: <327653.rc1686477573@nixpkgs.nixlore.dev>
+In-Reply-To: <327653.rc1684141180@nixpkgs.nixlore.dev>
+References: <327653@nixpkgs.nixlore.dev> <327653.rc1684141180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327653#pullrequestreview-2190958270
-X-GitHub-Login: jue89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327653#discussion_r1686477573
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
+> @@ -207,12 +311,12 @@ let
+> [...]
+>        HOST_PATH=$out/bin patchShebangs --host $out
+>  
+> -      ${lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+> -        $out/bin/${self.meta.mainProgram} --completion-bash > ${self.meta.mainProgram}.bash
+> -        installShellCompletion ${self.meta.mainProgram}.bash
+> +      ${lib.optionalString canExecute ''
+> +        $out/bin/node --completion-bash > node.bash
+> +        installShellCompletion node.bash
 
-I tried building a minimal armv6l NixOS image for Raspberry Pi 1 including your NodeJS fixes and failed producing a working image. Since I'm busy for the next 2 weeks, I don't think I'll have the time to finish testing on armv6l soon.
-
-But I think working NodeJS under Qemu is already a huge improvement compared to the current situation on master. Won't block - ACK from my side.
-
-Reviewed-by: jue89 <jue89@users.noreply.github.com>
+installShellCompletion fails if the generated completion is empty.

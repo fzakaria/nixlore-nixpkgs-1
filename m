@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stgit: 2.4.7 -> 2.4.8
-Date: Mon, 22 Jul 2024 21:28:21 +0000
-Message-ID: <329031.merged.1721683701@nixpkgs.nixlore.dev>
-In-Reply-To: <329031@nixpkgs.nixlore.dev>
-References: <329031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rqlite: 8.26.6 -> 8.26.7
+Date: Mon, 22 Jul 2024 21:28:56 +0000
+Message-ID: <329010.r2192585122@nixpkgs.nixlore.dev>
+In-Reply-To: <329010@nixpkgs.nixlore.dev>
+References: <329010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329010#pullrequestreview-2192585122
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ad5acf609d03e31c864b6ccd4ee02661a728282.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,24 +1,17 @@
-From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typescript-language-server: fix requires typescript
-Date: Mon, 22 Jul 2024 11:37:07 +0000
-Message-ID: <329074.rc1686407445@nixpkgs.nixlore.dev>
-In-Reply-To: <329074.rc1686200437@nixpkgs.nixlore.dev>
-References: <329074@nixpkgs.nixlore.dev> <329074.rc1686200437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rain: 1.12.0 -> 1.12.1
+Date: Mon, 22 Jul 2024 11:41:06 +0000
+Message-ID: <329087.r2191344155@nixpkgs.nixlore.dev>
+In-Reply-To: <329087@nixpkgs.nixlore.dev>
+References: <329087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329074#discussion_r1686407445
-X-GitHub-Login: BirdeeHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329087#pullrequestreview-2191344155
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ty/typescript-language-server/package.nix b/pkgs/by-name/ty/typescript-language-server/package.nix
-> @@ -65,6 +67,8 @@ stdenv.mkDerivation (finalAttrs: {
->      makeWrapper "${nodejs}/bin/node" "$out/bin/typescript-language-server" \
->        --add-flags "$out/lib/node_modules/typescript-language-server/lib/cli.mjs"
->  
-> +    ${lndir}/bin/lndir ${typescript} $out
+Approved.
 
-I figured it out eventually. Im very happy to now understand how this works.
-
-I pushed it, test at your leisure lol but it works for me locally :)
+Reviewed-by: jiegec <jiegec@users.noreply.github.com>

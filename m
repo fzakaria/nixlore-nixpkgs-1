@@ -1,50 +1,34 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] linuxPackages_6_10.perf: fix build
-Date: Mon, 22 Jul 2024 14:47:51 +0000
-Message-ID: <329172.patch.25574f9e8277@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] linux_6_6: 6.6.39 -> 6.6.40
+Date: Mon, 22 Jul 2024 14:47:52 +0000
+Message-ID: <329172.patch.6f21a1333299@nixpkgs.nixlore.dev>
 In-Reply-To: <329172@nixpkgs.nixlore.dev>
 References: <329172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329172/commits/25574f9e8277aa08d721ae6ae04c4df3397dd83c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329172/commits/6f21a133329913a6c59744fd6b1298eef0d20737
 X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Revert upstream change that breaks things in a very strange way.
-See commit being reverted for details.
-
-(cherry picked from commit 40ebc3096e1169f0f3de3398115fed1345978c4f)
+(cherry picked from commit a5a62ea2890eb6568f30161e7cb39021c4ecc8ae)
 ---
- pkgs/os-specific/linux/kernel/perf/default.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/perf/default.nix b/pkgs/os-specific/linux/kernel/perf/default.nix
-index 02f0407425d1..4b3440ad4090 100644
---- a/pkgs/os-specific/linux/kernel/perf/default.nix
-+++ b/pkgs/os-specific/linux/kernel/perf/default.nix
-@@ -61,6 +61,23 @@ stdenv.mkDerivation {
- 
-   inherit (kernel) src;
- 
-+  # Fix 6.10.0 holding pkg-config completely wrong.
-+  # Patches from perf-tools-next, should be in 6.11 or hopefully backported.
-+  patches = lib.optionals (lib.versionAtLeast kernel.version "6.10") [
-+    (fetchpatch {
-+      url = "https://git.kernel.org/pub/scm/linux/kernel/git/perf/perf-tools-next.git/patch/?id=0f0e1f44569061e3dc590cd0b8cb74d8fd53706b";
-+      hash = "sha256-9u/zhbsDgwOr4T4k9td/WJYRuSHIfbtfS+oNx8nbOlM=";
-+    })
-+    (fetchpatch {
-+      url = "https://git.kernel.org/pub/scm/linux/kernel/git/perf/perf-tools-next.git/patch/?id=366e17409f1f17ad872259ce4a4f8a92beb4c4ee";
-+      hash = "sha256-NZK1u40qvMwWcgkgJPGpEax2eMo9xHrCQxSYYOK0rbo=";
-+    })
-+    (fetchpatch {
-+      url = "https://git.kernel.org/pub/scm/linux/kernel/git/perf/perf-tools-next.git/patch/?id=1d302f626c2a23e4fd05bb810eff300e8f2174fd";
-+      hash = "sha256-KhCmof8LkyTcBBpfMEtolL3m3kmC5rukKzQvufVKCdI=";
-+    })
-+  ];
-+
-   postPatch = ''
-     # Linux scripts
-     patchShebangs scripts
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 849cbef19396..b474c7f28284 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -24,8 +24,8 @@
+         "hash": "sha256:109mk4zscm8611xs3bchnr94gasvw3vxsi6zhp3f2y132g670aq6"
+     },
+     "6.6": {
+-        "version": "6.6.39",
+-        "hash": "sha256:0svpgakk81082mhhq17r8nlbz36zavq23d71232rapq928hx90r7"
++        "version": "6.6.40",
++        "hash": "sha256:0f7mmw5pzd174376m7r928xbi9mdcla0vy6plq0xdf2mq01kqfjw"
+     },
+     "6.8": {
+         "version": "6.8.12",

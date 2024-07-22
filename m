@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] nixos/dictd: treat SIGTERM exit status as success
-Date: Mon, 22 Jul 2024 15:31:21 +0000
-Message-ID: <324626.merged.1721662281@nixpkgs.nixlore.dev>
-In-Reply-To: <324626@nixpkgs.nixlore.dev>
-References: <324626@nixpkgs.nixlore.dev>
+Subject: Re: UID allocation with `sysusers` differs from the Perl-based users script
+Date: Mon, 22 Jul 2024 18:56:00 +0000
+Message-ID: <325052.closed.1721674560@nixpkgs.nixlore.dev>
+In-Reply-To: <325052@nixpkgs.nixlore.dev>
+References: <325052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324626
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325052
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as ea73e7ae9dea53d112cb08fb78f4e00d1f686c54.
+Closed.

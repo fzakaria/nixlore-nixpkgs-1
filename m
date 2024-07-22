@@ -1,283 +1,214 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/19] cinnamon-screensaver: Move from cinnamon scope to top-level
-Date: Mon, 22 Jul 2024 16:46:02 +0000
-Message-ID: <329199.patch.ab6606dfb871@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/19] cinnamon-gsettings-overrides: Move from cinnamon scope to top-level
+Date: Mon, 22 Jul 2024 16:46:03 +0000
+Message-ID: <329199.patch.22b54a6e7fe1@nixpkgs.nixlore.dev>
 In-Reply-To: <329199@nixpkgs.nixlore.dev>
 References: <329199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329199/commits/ab6606dfb87112339e6914d27fff621f07365de2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329199/commits/22b54a6e7fe1c96069c0f73faa78d70be73ca6ef
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../x11/desktop-managers/cinnamon.nix         |   4 +-
- .../ci/cinnamon-screensaver/package.nix       | 103 ++++++++++++++++++
- .../cinnamon/cinnamon-screensaver/default.nix | 103 ------------------
- pkgs/desktops/cinnamon/default.nix            |   2 +-
- 4 files changed, 106 insertions(+), 106 deletions(-)
- create mode 100644 pkgs/by-name/ci/cinnamon-screensaver/package.nix
- delete mode 100644 pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix
+ .../x11/desktop-managers/cinnamon.nix         |  2 +-
+ .../cinnamon-gsettings-overrides/package.nix  | 73 +++++++++++++++++++
+ .../cinnamon-gsettings-overrides/default.nix  | 73 -------------------
+ pkgs/desktops/cinnamon/default.nix            |  5 +-
+ 4 files changed, 76 insertions(+), 77 deletions(-)
+ create mode 100644 pkgs/by-name/ci/cinnamon-gsettings-overrides/package.nix
+ delete mode 100644 pkgs/desktops/cinnamon/cinnamon-gsettings-overrides/default.nix
 
 diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-index 075832a1c716..67a7d64080d5 100644
+index 67a7d64080d5..b83580e741eb 100644
 --- a/nixos/modules/services/x11/desktop-managers/cinnamon.nix
 +++ b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-@@ -103,7 +103,7 @@ in
-       services.system-config-printer.enable = (mkIf config.services.printing.enable (mkDefault true));
-       services.dbus.packages = with pkgs; [
-         cinnamon-common
--        cinnamon.cinnamon-screensaver
-+        cinnamon-screensaver
-         nemo-with-extensions
-         xapp
-       ];
-@@ -148,7 +148,7 @@ in
-         killall
+@@ -7,7 +7,7 @@ let
+   cfg = config.services.xserver.desktopManager.cinnamon;
+   serviceCfg = config.services.cinnamon;
  
-         # session requirements
--        cinnamon.cinnamon-screensaver
-+        cinnamon-screensaver
-         # cinnamon-killer-daemon: provided by cinnamon-common
-         networkmanagerapplet # session requirement - also nm-applet not needed
- 
-diff --git a/pkgs/by-name/ci/cinnamon-screensaver/package.nix b/pkgs/by-name/ci/cinnamon-screensaver/package.nix
+-  nixos-gsettings-overrides = pkgs.cinnamon.cinnamon-gsettings-overrides.override {
++  nixos-gsettings-overrides = pkgs.cinnamon-gsettings-overrides.override {
+     extraGSettingsOverridePackages = cfg.extraGSettingsOverridePackages;
+     extraGSettingsOverrides = cfg.extraGSettingsOverrides;
+   };
+diff --git a/pkgs/by-name/ci/cinnamon-gsettings-overrides/package.nix b/pkgs/by-name/ci/cinnamon-gsettings-overrides/package.nix
 new file mode 100644
-index 000000000000..f4ba7a16413d
+index 000000000000..7234d00d9c06
 --- /dev/null
-+++ b/pkgs/by-name/ci/cinnamon-screensaver/package.nix
-@@ -0,0 +1,103 @@
++++ b/pkgs/by-name/ci/cinnamon-gsettings-overrides/package.nix
+@@ -0,0 +1,73 @@
 +{ lib
-+, stdenv
-+, fetchFromGitHub
-+, pkg-config
-+, meson
-+, ninja
++, runCommand
++, nixos-artwork
 +, glib
-+, dbus
-+, gettext
-+, cinnamon-desktop
-+, cinnamon-common
-+, intltool
-+, libxslt
++, gnome-terminal
 +, gtk3
-+, libgnomekbd
-+, gnome
-+, libtool
-+, wrapGAppsHook3
-+, gobject-introspection
-+, python3
-+, pam
-+, cairo
++, gsettings-desktop-schemas
++, extraGSettingsOverrides ? ""
++, extraGSettingsOverridePackages ? [ ]
++, mint-artwork
++
++, muffin
++, nemo
 +, xapp
-+, xdotool
-+, xorg
-+, iso-flags-png-320x240
++, cinnamon-desktop
++, cinnamon-session
++, cinnamon-settings-daemon
++, cinnamon-common
++, bulky
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "cinnamon-screensaver";
-+  version = "6.2.0";
++let
 +
-+  src = fetchFromGitHub {
-+    owner = "linuxmint";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-hXgDTQnOlskzyOogvk7BQ9iJ3oXRtgUUX5bXtgD+gFo=";
-+  };
++  inherit (lib) concatMapStringsSep;
 +
-+  nativeBuildInputs = [
-+    pkg-config
-+    wrapGAppsHook3
-+    gettext
-+    intltool
-+    dbus # for meson.build
-+    libxslt
-+    libtool
-+    meson
-+    ninja
-+    gobject-introspection
-+  ];
++  gsettingsOverridePackages = [
++    # from
++    mint-artwork
 +
-+  buildInputs = [
-+    # from meson.build
-+    gtk3
-+    glib
-+
-+    xorg.libXext
-+    xorg.libXinerama
-+    xorg.libX11
-+    xorg.libXrandr
-+
-+    (python3.withPackages (pp: with pp; [
-+      pygobject3
-+      setproctitle
-+      python-xapp
-+      pycairo
-+    ]))
++    # on
++    bulky
++    muffin
++    nemo
 +    xapp
-+    xdotool
-+    pam
-+    cairo
 +    cinnamon-desktop
++    cinnamon-session
++    cinnamon-settings-daemon
 +    cinnamon-common
-+    libgnomekbd
-+    gnome.caribou
-+  ];
++    gnome-terminal
++    gsettings-desktop-schemas
++    gtk3
++  ] ++ extraGSettingsOverridePackages;
 +
-+  postPatch = ''
-+    # cscreensaver hardcodes absolute paths everywhere. Nuke from orbit.
-+    find . -type f -exec sed -i \
-+      -e s,/usr/share/locale,/run/current-system/sw/share/locale,g \
-+      -e s,/usr/lib/cinnamon-screensaver,$out/lib,g \
-+      -e s,/usr/share/cinnamon-screensaver,$out/share,g \
-+      -e s,/usr/share/iso-flag-png,${iso-flags-png-320x240}/share/iso-flags-png,g \
-+      {} +
++  gsettingsOverrides = ''
++    # Use Fedora's default to make text readable and
++    # restore ununified menu.
++    # https://github.com/NixOS/nixpkgs/issues/200017
++    [org.gnome.Terminal.Legacy.Settings]
++    theme-variant='dark'
++    unified-menu=false
++
++    ${extraGSettingsOverrides}
 +  '';
++in
 +
-+  preFixup = ''
-+    # https://github.com/NixOS/nixpkgs/issues/101881
-+    gappsWrapperArgs+=(
-+      --prefix XDG_DATA_DIRS : "${gnome.caribou}/share"
-+    )
-+  '';
++# TODO: Having https://github.com/NixOS/nixpkgs/issues/54150 would supersede this
++runCommand "cinnamon-gsettings-overrides" { preferLocalBuild = true; }
++  ''
++    data_dir="$out/share/gsettings-schemas/nixos-gsettings-overrides"
++    schema_dir="$data_dir/glib-2.0/schemas"
 +
-+  meta = with lib; {
-+    homepage = "https://github.com/linuxmint/cinnamon-screensaver";
-+    description = "Cinnamon screen locker and screensaver program";
-+    license = [ licenses.gpl2 licenses.lgpl2 ];
-+    platforms = platforms.linux;
-+    maintainers = teams.cinnamon.members;
-+  };
-+}
-diff --git a/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix b/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix
++    mkdir -p "$schema_dir"
++
++    ${concatMapStringsSep "\n" (pkg: "cp -rf \"${glib.getSchemaPath pkg}\"/*.xml \"${glib.getSchemaPath pkg}\"/*.gschema.override \"$schema_dir\"") gsettingsOverridePackages}
++
++    chmod -R a+w "$data_dir"
++
++    cat - > "$schema_dir/nixos-defaults.gschema.override" <<- EOF
++    ${gsettingsOverrides}
++    EOF
++
++    ${glib.dev}/bin/glib-compile-schemas --strict "$schema_dir"
++  ''
+diff --git a/pkgs/desktops/cinnamon/cinnamon-gsettings-overrides/default.nix b/pkgs/desktops/cinnamon/cinnamon-gsettings-overrides/default.nix
 deleted file mode 100644
-index f4ba7a16413d..000000000000
---- a/pkgs/desktops/cinnamon/cinnamon-screensaver/default.nix
+index 7234d00d9c06..000000000000
+--- a/pkgs/desktops/cinnamon/cinnamon-gsettings-overrides/default.nix
 +++ /dev/null
-@@ -1,103 +0,0 @@
+@@ -1,73 +0,0 @@
 -{ lib
--, stdenv
--, fetchFromGitHub
--, pkg-config
--, meson
--, ninja
+-, runCommand
+-, nixos-artwork
 -, glib
--, dbus
--, gettext
--, cinnamon-desktop
--, cinnamon-common
--, intltool
--, libxslt
+-, gnome-terminal
 -, gtk3
--, libgnomekbd
--, gnome
--, libtool
--, wrapGAppsHook3
--, gobject-introspection
--, python3
--, pam
--, cairo
+-, gsettings-desktop-schemas
+-, extraGSettingsOverrides ? ""
+-, extraGSettingsOverridePackages ? [ ]
+-, mint-artwork
+-
+-, muffin
+-, nemo
 -, xapp
--, xdotool
--, xorg
--, iso-flags-png-320x240
+-, cinnamon-desktop
+-, cinnamon-session
+-, cinnamon-settings-daemon
+-, cinnamon-common
+-, bulky
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "cinnamon-screensaver";
--  version = "6.2.0";
+-let
 -
--  src = fetchFromGitHub {
--    owner = "linuxmint";
--    repo = pname;
--    rev = version;
--    hash = "sha256-hXgDTQnOlskzyOogvk7BQ9iJ3oXRtgUUX5bXtgD+gFo=";
--  };
+-  inherit (lib) concatMapStringsSep;
 -
--  nativeBuildInputs = [
--    pkg-config
--    wrapGAppsHook3
--    gettext
--    intltool
--    dbus # for meson.build
--    libxslt
--    libtool
--    meson
--    ninja
--    gobject-introspection
--  ];
+-  gsettingsOverridePackages = [
+-    # from
+-    mint-artwork
 -
--  buildInputs = [
--    # from meson.build
--    gtk3
--    glib
--
--    xorg.libXext
--    xorg.libXinerama
--    xorg.libX11
--    xorg.libXrandr
--
--    (python3.withPackages (pp: with pp; [
--      pygobject3
--      setproctitle
--      python-xapp
--      pycairo
--    ]))
+-    # on
+-    bulky
+-    muffin
+-    nemo
 -    xapp
--    xdotool
--    pam
--    cairo
 -    cinnamon-desktop
+-    cinnamon-session
+-    cinnamon-settings-daemon
 -    cinnamon-common
--    libgnomekbd
--    gnome.caribou
--  ];
+-    gnome-terminal
+-    gsettings-desktop-schemas
+-    gtk3
+-  ] ++ extraGSettingsOverridePackages;
 -
--  postPatch = ''
--    # cscreensaver hardcodes absolute paths everywhere. Nuke from orbit.
--    find . -type f -exec sed -i \
--      -e s,/usr/share/locale,/run/current-system/sw/share/locale,g \
--      -e s,/usr/lib/cinnamon-screensaver,$out/lib,g \
--      -e s,/usr/share/cinnamon-screensaver,$out/share,g \
--      -e s,/usr/share/iso-flag-png,${iso-flags-png-320x240}/share/iso-flags-png,g \
--      {} +
+-  gsettingsOverrides = ''
+-    # Use Fedora's default to make text readable and
+-    # restore ununified menu.
+-    # https://github.com/NixOS/nixpkgs/issues/200017
+-    [org.gnome.Terminal.Legacy.Settings]
+-    theme-variant='dark'
+-    unified-menu=false
+-
+-    ${extraGSettingsOverrides}
 -  '';
+-in
 -
--  preFixup = ''
--    # https://github.com/NixOS/nixpkgs/issues/101881
--    gappsWrapperArgs+=(
--      --prefix XDG_DATA_DIRS : "${gnome.caribou}/share"
--    )
--  '';
+-# TODO: Having https://github.com/NixOS/nixpkgs/issues/54150 would supersede this
+-runCommand "cinnamon-gsettings-overrides" { preferLocalBuild = true; }
+-  ''
+-    data_dir="$out/share/gsettings-schemas/nixos-gsettings-overrides"
+-    schema_dir="$data_dir/glib-2.0/schemas"
 -
--  meta = with lib; {
--    homepage = "https://github.com/linuxmint/cinnamon-screensaver";
--    description = "Cinnamon screen locker and screensaver program";
--    license = [ licenses.gpl2 licenses.lgpl2 ];
--    platforms = platforms.linux;
--    maintainers = teams.cinnamon.members;
--  };
--}
+-    mkdir -p "$schema_dir"
+-
+-    ${concatMapStringsSep "\n" (pkg: "cp -rf \"${glib.getSchemaPath pkg}\"/*.xml \"${glib.getSchemaPath pkg}\"/*.gschema.override \"$schema_dir\"") gsettingsOverridePackages}
+-
+-    chmod -R a+w "$data_dir"
+-
+-    cat - > "$schema_dir/nixos-defaults.gschema.override" <<- EOF
+-    ${gsettingsOverrides}
+-    EOF
+-
+-    ${glib.dev}/bin/glib-compile-schemas --strict "$schema_dir"
+-  ''
 diff --git a/pkgs/desktops/cinnamon/default.nix b/pkgs/desktops/cinnamon/default.nix
-index 48e450fcc629..3a40e31b1387 100644
+index 3a40e31b1387..8209f83d43df 100644
 --- a/pkgs/desktops/cinnamon/default.nix
 +++ b/pkgs/desktops/cinnamon/default.nix
-@@ -2,7 +2,6 @@
+@@ -1,13 +1,12 @@
+ { config, pkgs, lib }:
  
- lib.makeScope pkgs.newScope (self: with self; {
-   cinnamon-gsettings-overrides = callPackage ./cinnamon-gsettings-overrides { };
--  cinnamon-screensaver = callPackage ./cinnamon-screensaver { };
- }) // lib.optionalAttrs config.allowAliases {
+-lib.makeScope pkgs.newScope (self: with self; {
+-  cinnamon-gsettings-overrides = callPackage ./cinnamon-gsettings-overrides { };
+-}) // lib.optionalAttrs config.allowAliases {
++lib.makeScope pkgs.newScope (self: { }) // lib.optionalAttrs config.allowAliases {
    # Aliases need to be outside the scope or they will shadow the attributes from parent scope.
    bulky = lib.warn "cinnamon.bulky was moved to top-level. Please use pkgs.bulky directly." pkgs.bulky; # Added on 2024-07-14
-@@ -10,6 +9,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+   cinnamon-common = lib.warn "cinnamon.cinnamon-common was moved to top-level. Please use pkgs.cinnamon-common directly." pkgs.cinnamon-common; # Added on 2024-07-22
    cinnamon-control-center = lib.warn "cinnamon.cinnamon-control-center was moved to top-level. Please use pkgs.cinnamon-control-center directly." pkgs.cinnamon-control-center; # Added on 2024-07-22
    cinnamon-desktop = lib.warn "cinnamon.cinnamon-desktop was moved to top-level. Please use pkgs.cinnamon-desktop directly." pkgs.cinnamon-desktop; # Added on 2024-07-22
++  cinnamon-gsettings-overrides = lib.warn "cinnamon.cinnamon-gsettings-overrides was moved to top-level. Please use pkgs.cinnamon-gsettings-overrides directly." pkgs.cinnamon-gsettings-overrides; # Added on 2024-07-22
    cinnamon-menus = lib.warn "cinnamon.cinnamon-menus was moved to top-level. Please use pkgs.cinnamon-menus directly." pkgs.cinnamon-menus; # Added on 2024-07-22
-+  cinnamon-screensaver = lib.warn "cinnamon.cinnamon-screensaver was moved to top-level. Please use pkgs.cinnamon-screensaver directly." pkgs.cinnamon-screensaver; # Added on 2024-07-22
+   cinnamon-screensaver = lib.warn "cinnamon.cinnamon-screensaver was moved to top-level. Please use pkgs.cinnamon-screensaver directly." pkgs.cinnamon-screensaver; # Added on 2024-07-22
    cinnamon-session = lib.warn "cinnamon.cinnamon-session was moved to top-level. Please use pkgs.cinnamon-session directly." pkgs.cinnamon-session; # Added on 2024-07-22
-   cinnamon-settings-daemon = lib.warn "cinnamon.cinnamon-settings-daemon was moved to top-level. Please use pkgs.cinnamon-settings-daemon directly." pkgs.cinnamon-settings-daemon; # Added on 2024-07-22
-   cinnamon-translations = lib.warn "cinnamon.cinnamon-translations was moved to top-level. Please use pkgs.cinnamon-translations directly." pkgs.cinnamon-translations; # Added on 2024-07-22

@@ -1,27 +1,15 @@
-From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] draupnir: init at 2.0.0
-Date: Mon, 22 Jul 2024 18:56:02 +0000
-Message-ID: <274052.rc1687015317@nixpkgs.nixlore.dev>
-In-Reply-To: <274052.rc1685772346@nixpkgs.nixlore.dev>
-References: <274052@nixpkgs.nixlore.dev> <274052.rc1685772346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/keycloak: add realmFiles option
+Date: Mon, 22 Jul 2024 18:57:29 +0000
+Message-ID: <273833.c2243616719@nixpkgs.nixlore.dev>
+In-Reply-To: <273833@nixpkgs.nixlore.dev>
+References: <273833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274052#discussion_r1687015317
-X-GitHub-Login: TheArcaneBrony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273833#issuecomment-2243616719
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/draupnir.md b/nixos/modules/services/matrix/draupnir.md
-> @@ -0,0 +1,80 @@
-> [...]
-> +    settings = {
-> +      managementRoom = "!yyy:domain.tld";
-> +      protectedRooms = [
-> +        "https://matrix.to/#/!xxx:domain.tld"
-> +      ];
-> +    };
-> +  };
-> +}
-
-can nixfmt-rfc-style handle markdown files, or should i extract this nix excerpt into a separate file to process?
+I tested this but the links also don't get removed during rebuild when using `systemd.tmpfiles`. I don't see how systemd would clean up links, except we set an age. However, I'm very fine with using `systemd.tmpfiles` anyway instead of installing the realm files.

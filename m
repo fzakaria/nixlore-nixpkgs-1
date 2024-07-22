@@ -1,19 +1,20 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Adopt elisp packages
-Date: Mon, 22 Jul 2024 23:30:40 +0000
-Message-ID: <329249.r2192702499@nixpkgs.nixlore.dev>
-In-Reply-To: <329249@nixpkgs.nixlore.dev>
-References: <329249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] graylog-6_0: init at 6.0.4
+Date: Mon, 22 Jul 2024 23:33:22 +0000
+Message-ID: <329274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329249#pullrequestreview-2192702499
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329274
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #324698.
 
-LGTM
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/329274
+base-commit: 17f212d8e7e27f141b5bd651263dd44dc360479b

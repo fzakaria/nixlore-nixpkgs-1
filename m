@@ -1,56 +1,15 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.vertica-python: refactor
-Date: Mon, 22 Jul 2024 18:54:52 +0000
-Message-ID: <329220.patch.c3462538ab70@nixpkgs.nixlore.dev>
-In-Reply-To: <329220@nixpkgs.nixlore.dev>
-References: <329220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify: 1.2.37.701.ge66eb7bc -> 1.2.40.599.g606b7f29
+Date: Mon, 22 Jul 2024 19:10:53 +0000
+Message-ID: <329171.merged.1721675453@nixpkgs.nixlore.dev>
+In-Reply-To: <329171@nixpkgs.nixlore.dev>
+References: <329171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329220/commits/c3462538ab7069eaadab2252cd9c54e08a0fc974
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329171
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/vertica-python/default.nix            | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/vertica-python/default.nix b/pkgs/development/python-modules/vertica-python/default.nix
-index d07f6f2ad5ee..19a8b8ba0df7 100644
---- a/pkgs/development/python-modules/vertica-python/default.nix
-+++ b/pkgs/development/python-modules/vertica-python/default.nix
-@@ -2,19 +2,19 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  future,
-   mock,
-   parameterized,
-   pytestCheckHook,
-   python-dateutil,
-   pythonOlder,
-+  setuptools,
-   six,
- }:
- 
- buildPythonPackage rec {
-   pname = "vertica-python";
-   version = "1.4.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -23,8 +23,9 @@ buildPythonPackage rec {
-     hash = "sha256-VCB4ri/t7mlK3tsE2Bxu3Cd7h+10QDApQhB9hqC81EU=";
-   };
- 
--  propagatedBuildInputs = [
--    future
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     python-dateutil
-     six
-   ];
+Merged into master as 8be9f941d6e3c55457288654420fe062b27ad1b7.

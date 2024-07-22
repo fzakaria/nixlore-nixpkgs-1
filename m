@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.soundcloud-v2: 1.5.3 -> 1.5.4
-Date: Mon, 22 Jul 2024 16:36:00 +0000
-Message-ID: <329198.patch.afab44c4bcab@nixpkgs.nixlore.dev>
-In-Reply-To: <329198@nixpkgs.nixlore.dev>
-References: <329198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labwc: 0.7.3 -> 0.7.4
+Date: Mon, 22 Jul 2024 16:43:48 +0000
+Message-ID: <329107.c2243388591@nixpkgs.nixlore.dev>
+In-Reply-To: <329107@nixpkgs.nixlore.dev>
+References: <329107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329198/commits/afab44c4bcab4186b5b307dac2e27a9df2861072
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329107#issuecomment-2243388591
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/soundcloud-v2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/soundcloud-v2/default.nix b/pkgs/development/python-modules/soundcloud-v2/default.nix
-index fc171dfb7785..1fa7977f4bbe 100644
---- a/pkgs/development/python-modules/soundcloud-v2/default.nix
-+++ b/pkgs/development/python-modules/soundcloud-v2/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "soundcloud-v2";
--  version = "1.5.3";
-+  version = "1.5.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Cvi8VwUq87ZAH3NtzBNrA2mvOA3Av48QmecDrlNncVU=";
-+    hash = "sha256-cnM70Yz9xw3TPqGk8VYAag6u1nLjQS2kS7xRBJtFodU=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+@NixOS/nixpkgs-merge-bot merge

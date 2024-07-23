@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/39] miniupnpc: 2.2.7 -> 2.2.8, again
-Date: Tue, 23 Jul 2024 13:21:04 +0000
-Message-ID: <326402.c2245238794@nixpkgs.nixlore.dev>
-In-Reply-To: <326402@nixpkgs.nixlore.dev>
-References: <326402@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nodejs_20
+Date: Tue, 23 Jul 2024 14:26:03 +0000
+Message-ID: <326150.c2245404475@nixpkgs.nixlore.dev>
+In-Reply-To: <326150@nixpkgs.nixlore.dev>
+References: <326150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326402#issuecomment-2245238794
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326150#issuecomment-2245404475
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, it happens :) Although a larger version bump would probably make it catch fewer people by surprise next time.
+> Also, I tried earlier building from the above PR's branch, and it attempted to build the world for 14 hours and then failed some tests and aborted… If @tie you're interested, I can add more info in the PR.
+
+@agj, yes, thanks, I’d appreciate your feedback on that (especially if the failing tests are in nodejs package).

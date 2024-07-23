@@ -1,17 +1,24 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "gracicot" <gracicot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-24.05] systemd: re-enable bpf-framework
-Date: Tue, 23 Jul 2024 13:57:02 +0000
-Message-ID: <328905.r2194075312@nixpkgs.nixlore.dev>
-In-Reply-To: <328905@nixpkgs.nixlore.dev>
-References: <328905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcpkg: fix binaries not being able to find libstdc++
+Date: Tue, 23 Jul 2024 14:16:41 +0000
+Message-ID: <329033.rc1688149151@nixpkgs.nixlore.dev>
+In-Reply-To: <329033.patch.c860316dbc98@nixpkgs.nixlore.dev>
+References: <329033@nixpkgs.nixlore.dev> <329033.patch.c860316dbc98@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328905#pullrequestreview-2194075312
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329033#discussion_r1688149151
+X-GitHub-Login: gracicot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/vc/vcpkg/package.nix b/pkgs/by-name/vc/vcpkg/package.nix
+> @@ -32,6 +32,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>    installPhase = ''
+>        runHook preInstall
+>  
+> +      # If we don’t turn this off, then you won’t be able to run binaries that
+> +      # are installed by vcpkg.
+> +      find triplets -name '*linux*.cmake' -exec bash -c 'echo "set(VCPKG_FIXUP_ELF_RPATH OFF)" >> "$1"' -- {} \;
 
-Reviewed-by: nikstur <nikstur@users.noreply.github.com>
+Please use X_VCPKG_RPATH_KEEP_SYSTEM_PATHS, as vcpkg need to patch rpath for dependencies with dynamic libraries installed in the installation prefix.

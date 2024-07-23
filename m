@@ -1,19 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knot-dns: 3.3.7 -> 3.3.8
-Date: Tue, 23 Jul 2024 19:40:20 +0000
-Message-ID: <329373.r2194916218@nixpkgs.nixlore.dev>
-In-Reply-To: <329373@nixpkgs.nixlore.dev>
-References: <329373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koboldcpp: fix CUDA_DOCKER_ARCH make flag
+Date: Tue, 23 Jul 2024 19:41:28 +0000
+Message-ID: <329426.rc1688621933@nixpkgs.nixlore.dev>
+In-Reply-To: <329426.rc1688611172@nixpkgs.nixlore.dev>
+References: <329426@nixpkgs.nixlore.dev> <329426.rc1688611172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329373#pullrequestreview-2194916218
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329426#discussion_r1688621933
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
+> @@ -129,7 +129,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+>      (makeBool "LLAMA_CLBLAST" clblastSupport)
+>      (makeBool "LLAMA_VULKAN" vulkanSupport)
+>      (makeBool "LLAMA_METAL" metalSupport)
+> -    (lib.optionals cublasSupport "CUDA_DOCKER_ARCH=sm_${builtins.head cudaArches}")
+> +    (lib.optionals cublasSupport "CUDA_DOCKER_ARCH=${builtins.head cudaArches}")
+>    ];
 
-Tested on my server, changelog looks good.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Done

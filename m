@@ -1,20 +1,16 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell-modules/generic-builder.nix: work around useSystemCoreFoundationFramework hook
-Date: Tue, 23 Jul 2024 22:37:16 +0000
-Message-ID: <329526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell-builder.nix: work around useSystemCoreFoundationFramework hook
+Date: Tue, 23 Jul 2024 22:37:17 +0000
+Message-ID: <329526.patch.e14e9647d7f9@nixpkgs.nixlore.dev>
+In-Reply-To: <329526@nixpkgs.nixlore.dev>
+References: <329526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329526/commits/e14e9647d7f929d9d63c4cb69bea39010a2d4d76
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Fixes some Haskell build failures on x86_64-darwin on staging-next https://github.com/NixOS/nixpkgs/pull/328673.
-
-- https://hydra.nixos.org/build/267100183
-- https://hydra.nixos.org/build/267123905
-- https://hydra.nixos.org/build/267108483
 
 In 23.11, Darwin was changes to use the system CoreFoundation both aarch64-darwin and x86_64-darwin. The ability to change between implementations was removed, but the hook was left in place because at the time it was harmless. Unfortunately, that is no longer the case.
 
@@ -29,39 +25,57 @@ This is due to an optimization Cabal [performs][1]. If the linker supports creat
 This workaround is ugly, but it will be reverted as soon as it hits staging and replaced with the real solution, which is removing the hook. The hook is only used with the 10.12 SDK. The 11.0 and 12.3 SDKs do not support the hook, and being able to switch CoreFoundation implementations is not anticipated to be restored in the future (due to problems it causes).
 
 [1]: https://github.com/haskell/cabal/blob/705b6ebcaed649ed1a30b138b4348d24722d610a/Cabal/src/Distribution/Simple/Program/Builtin.hs#L341-L380
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../haskell-modules/generic-builder.nix       | 32 ++++++++++++++++++-
+ 1 file changed, 31 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329526
-base-commit: ce2b619afbb13e14abc60e6b8001cbfa8e14b246
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index 6c60efe1bce5..f3439e19bdd4 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -150,6 +150,35 @@ assert stdenv.hostPlatform.isWasm -> enableStaticLibraries == false;
+ 
+ let
+ 
++  # This is a workaround for the 2024-07-20 staging-next cycle to avoid causing mass rebuilds.
++  # todo(@reckenrode) Remove this workaround and remove `NIX_COREFOUNDATION_RPATH`, the related hooks, and ld-wrapper support.
++  nixCoreFoundationRpathWorkaround = stdenv.mkDerivation {
++    name = "nix-corefoundation-rpath-workaround";
++    buildCommand = ''
++      mkdir -p "$out/nix-support"
++      cat <<-EOF > "$out/nix-support/setup-hook"
++      removeUseSystemCoreFoundationFrameworkHook() {
++        unset NIX_COREFOUNDATION_RPATH
++        local _hook
++        for _hook in envBuildBuildHooks envBuildHostHooks envBuildTargetHooks envHostHostHooks envHostTargetHooks envTargetTargetHooks; do
++          local _index=0
++          local _var="\$_hook[@]"
++          for _var in "\''${!_var}"; do
++            if [ "\$_var" = "useSystemCoreFoundationFramework" ]; then
++              unset "\$_hook[\$_index]"
++            fi
++            ((++_index))
++          done
++          unset _index
++          unset _var
++        done
++        unset _hook
++      }
++      addEnvHooks "\$hostOffset" removeUseSystemCoreFoundationFrameworkHook
++      EOF
++    '';
++  };
++
+   inherit (lib) optional optionals optionalString versionAtLeast
+                        concatStringsSep enableFeature optionalAttrs;
+ 
+@@ -430,7 +459,8 @@ stdenv.mkDerivation ({
+   inherit depsBuildBuild nativeBuildInputs;
+   buildInputs = otherBuildInputs ++ optionals (!isLibrary) propagatedBuildInputs
+     # For patchShebangsAuto in fixupPhase
+-    ++ optionals stdenv.hostPlatform.isGhcjs [ nodejs ];
++    ++ optionals stdenv.hostPlatform.isGhcjs [ nodejs ]
++    ++ optionals (stdenv.isDarwin && stdenv.isx86_64) [ nixCoreFoundationRpathWorkaround ];
+   propagatedBuildInputs = optionals isLibrary propagatedBuildInputs;
+ 
+   LANG = "en_US.UTF-8";         # GHC needs the locale configured during the Haddock phase.

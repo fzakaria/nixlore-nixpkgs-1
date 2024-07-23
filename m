@@ -1,21 +1,25 @@
-From: "ciferkey" <ciferkey@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/hardware.display: init module
-Date: Sat, 20 Jul 2024 21:54:59 +0000
-Message-ID: <279789.c2241305567@nixpkgs.nixlore.dev>
-In-Reply-To: <279789@nixpkgs.nixlore.dev>
-References: <279789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensuperclone: init at 2.4.1
+Date: Tue, 23 Jul 2024 00:45:40 +0000
+Message-ID: <279900.rc1687284511@nixpkgs.nixlore.dev>
+In-Reply-To: <279900.patch.712b3988accf@nixpkgs.nixlore.dev>
+References: <279900@nixpkgs.nixlore.dev> <279900.patch.712b3988accf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279789#issuecomment-2241305567
-X-GitHub-Login: ciferkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279900#discussion_r1687284511
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you all so much for the hard work on this! I had a BenQ XL2420G that worked with nvidia but on not AMD. Confirmed that its all good now with:
+> diff --git a/pkgs/by-name/op/opensuperclone/package.nix b/pkgs/by-name/op/opensuperclone/package.nix
+> @@ -0,0 +1,52 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +, cmake
+> +, pkg-config
+> +, unixtools
+> +, wrapGAppsHook
 
-```
-  hardware.display.edid.linuxhw."XL2420G_2014" = ["XL2420G" "2014"];
-  hardware.display.outputs."DP-2".edid = "XL2420G_2014.bin";
-  hardware.display.outputs."DP-2".mode = "e";
-```
+Fix this parameter

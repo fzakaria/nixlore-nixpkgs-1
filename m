@@ -1,39 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libopenmpt: 0.7.8 -> 0.7.9
-Date: Tue, 23 Jul 2024 19:08:13 +0000
-Message-ID: <329478.patch.3f547bd512a4@nixpkgs.nixlore.dev>
-In-Reply-To: <329478@nixpkgs.nixlore.dev>
-References: <329478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] digikam: modernize, update, and use Qt 6; libsForQt5.libqtav: drop
+Date: Tue, 23 Jul 2024 19:08:35 +0000
+Message-ID: <329470.c2246073106@nixpkgs.nixlore.dev>
+In-Reply-To: <329470@nixpkgs.nixlore.dev>
+References: <329470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329478/commits/3f547bd512a485877a71f5a9b1f84377fb7629e6
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329470#issuecomment-2246073106
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://lib.openmpt.org/libopenmpt/2024/07/21/security-updates-0.7.9-0.6.18-0.5.32-0.4.44/
----
- pkgs/development/libraries/audio/libopenmpt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/audio/libopenmpt/default.nix b/pkgs/development/libraries/audio/libopenmpt/default.nix
-index 8e32ae89502b..a08b93a9b0e5 100644
---- a/pkgs/development/libraries/audio/libopenmpt/default.nix
-+++ b/pkgs/development/libraries/audio/libopenmpt/default.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libopenmpt";
--  version = "0.7.8";
-+  version = "0.7.9";
- 
-   outputs = [ "out" "dev" "bin" ];
- 
-   src = fetchurl {
-     url = "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-${version}+release.autotools.tar.gz";
--    hash = "sha256-h3eMgEaiJsbL+xFPTI4+J8Eht7PczOXLfeRYmSUCdMw=";
-+    hash = "sha256-A4bpGNddeX551bFO3QhHFl2LNZ6YEe9XZSwKNWot/PQ=";
-   };
- 
-   enableParallelBuilding = true;
+If it works without it, might as well remove it, it's almost a completely different derivation at this point.

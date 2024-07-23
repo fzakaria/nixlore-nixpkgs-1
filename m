@@ -1,17 +1,26 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linuxPackages_6_10.sysdig
-Date: Tue, 23 Jul 2024 14:47:49 +0000
-Message-ID: <329233.c2245464841@nixpkgs.nixlore.dev>
-In-Reply-To: <329233@nixpkgs.nixlore.dev>
-References: <329233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccache: 4.10.1 -> 4.10.2
+Date: Tue, 23 Jul 2024 14:48:28 +0000
+Message-ID: <329344.c2245466386@nixpkgs.nixlore.dev>
+In-Reply-To: <329344@nixpkgs.nixlore.dev>
+References: <329344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329233#issuecomment-2245464841
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329344#issuecomment-2245466386
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~Ah 0.38.1 - got released somehow oversaw it https://github.com/draios/sysdig/releases/tag/0.38.1 should check first if that includes the fix~
+Result of `nixpkgs-review pr 329344` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-0.38.1 does not include a driver-bump
+  8 packages built:
+
+- ccache
+- ccache.man
+- ccacheStdenv
+- ccacheWrapper
+- python311Packages.nuitka
+- python311Packages.nuitka.dist
+- python312Packages.nuitka
+- python312Packages.nuitka.dist

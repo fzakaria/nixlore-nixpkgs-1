@@ -1,15 +1,29 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell-modules/generic-builder.nix: undo hook workaround
-Date: Tue, 23 Jul 2024 23:02:52 +0000
-Message-ID: <329529.c2246446353@nixpkgs.nixlore.dev>
-In-Reply-To: <329529@nixpkgs.nixlore.dev>
-References: <329529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gradle: fix update-deps.sh to use Nix bash
+Date: Tue, 23 Jul 2024 23:07:27 +0000
+Message-ID: <329272.rc1688815178@nixpkgs.nixlore.dev>
+In-Reply-To: <329272.patch.5c354f19ea79@nixpkgs.nixlore.dev>
+References: <329272@nixpkgs.nixlore.dev> <329272.patch.5c354f19ea79@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329529#issuecomment-2246446353
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329272#discussion_r1688815178
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emilazy
+> diff --git a/pkgs/tools/security/ghidra/build-extension.nix b/pkgs/tools/security/ghidra/build-extension.nix
+> @@ -26,9 +26,11 @@ let
+>        preBuild = ''
+>          # Set project name, otherwise defaults to directory name
+>          echo -e '\nrootProject.name = "${pname}"' >> settings.gradle
+> +        ${args.preBuild or ""}
+>        '';
+>  
+> -      gradleFlags = [ "-PGHIDRA_INSTALL_DIR=${ghidra}/lib/ghidra" ];
+> +      gradleBuildTask = args.gradleBuildTask or "buildExtension";
+
+```suggestion
+```
+
+It doesn't seem to be a convention to use `buildExtension`, so it's better to not have a default

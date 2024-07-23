@@ -1,63 +1,34 @@
 From: "PopeRigby" <poperigby@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] maintainers: add poperigby
-Date: Tue, 23 Jul 2024 04:07:33 +0000
-Message-ID: <329327.patch.e55ed5e3949a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] vkquake: use makeLibraryPath
+Date: Tue, 23 Jul 2024 04:07:34 +0000
+Message-ID: <329327.patch.7bbbeff61718@nixpkgs.nixlore.dev>
 In-Reply-To: <329327@nixpkgs.nixlore.dev>
 References: <329327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329327/commits/e55ed5e3949a9a012586d9951911e67b14276e9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329327/commits/7bbbeff617184c5aac665f8463025db48c700498
 X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- maintainers/maintainer-list.nix  | 5 +++++
- pkgs/games/quakespasm/vulkan.nix | 4 +---
- 2 files changed, 6 insertions(+), 3 deletions(-)
+ pkgs/games/quakespasm/vulkan.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 28e1e618bac6..226fa54e4516 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -16230,6 +16230,11 @@
-     githubId = 4201956;
-     name = "pongo1231";
-   };
-+  PopeRigby = {
-+    name = "PopeRigby";
-+    github = "poperigby";
-+    githubId = 20866468;
-+  };
-   poptart = {
-     email = "poptart@hosakacorp.net";
-     github = "terrorbyte";
 diff --git a/pkgs/games/quakespasm/vulkan.nix b/pkgs/games/quakespasm/vulkan.nix
-index 2f91ff92c0eb..eead5476e415 100644
+index eead5476e415..f9206dce5dfb 100644
 --- a/pkgs/games/quakespasm/vulkan.nix
 +++ b/pkgs/games/quakespasm/vulkan.nix
-@@ -14,7 +14,6 @@
-   gzip,
-   libvorbis,
-   libmad,
--  vulkan-headers,
-   vulkan-loader,
-   moltenvk,
- }:
-@@ -36,7 +35,6 @@ stdenv.mkDerivation rec {
-     meson
-     ninja
-     pkg-config
--    vulkan-headers
-   ];
+@@ -60,8 +60,8 @@ stdenv.mkDerivation rec {
  
-   buildInputs = [
-@@ -80,6 +78,6 @@ stdenv.mkDerivation rec {
-     '';
+   postFixup = ''
+     cp vkquake "$out/bin"
+-    wrapProgram $out/bin/vkquake \
+-      --prefix LD_LIBRARY_PATH : ${vulkan-loader}/lib
++    patchelf $out/bin/vkquake \
++      --add-rpath ${lib.makeLibraryPath [ vulkan-loader ]}
+   '';
  
-     platforms = with platforms; linux ++ darwin;
--    maintainers = with maintainers; [ ylh ];
-+    maintainers = with maintainers; [ PopeRigby ylh ];
-   };
- }
+   meta = with lib; {

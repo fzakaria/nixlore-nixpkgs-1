@@ -1,312 +1,113 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] digikam: use Qt 6
-Date: Tue, 23 Jul 2024 18:37:02 +0000
-Message-ID: <329470.patch.5ca94336fde2@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] libsForQt5.libqtav: drop
+Date: Tue, 23 Jul 2024 18:37:03 +0000
+Message-ID: <329470.patch.fee2b5c4dc9f@nixpkgs.nixlore.dev>
 In-Reply-To: <329470@nixpkgs.nixlore.dev>
 References: <329470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329470/commits/5ca94336fde213567be80b27f172e3b38a841a4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329470/commits/fee2b5c4dc9fb52ffc245be3bff8f8725c5f2ac5
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Abandoned upstream, only works with old versions of FFmpeg, and the
+only reverse dependency (digiKam) hadn’t actually been using it in
+quite a while.
 ---
- .../di/digikam/disable-tests-download.patch   |  15 ++
- pkgs/by-name/di/digikam/package.nix           | 211 ++++++++++--------
- 2 files changed, 138 insertions(+), 88 deletions(-)
- create mode 100644 pkgs/by-name/di/digikam/disable-tests-download.patch
+ .../development/libraries/libqtav/default.nix | 71 -------------------
+ pkgs/top-level/qt5-packages.nix               |  2 -
+ 2 files changed, 73 deletions(-)
+ delete mode 100644 pkgs/development/libraries/libqtav/default.nix
 
-diff --git a/pkgs/by-name/di/digikam/disable-tests-download.patch b/pkgs/by-name/di/digikam/disable-tests-download.patch
-new file mode 100644
-index 000000000000..7ec21b52eb4e
---- /dev/null
-+++ b/pkgs/by-name/di/digikam/disable-tests-download.patch
-@@ -0,0 +1,15 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 43636fa9b9...e8da76c480 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -208,10 +208,6 @@
-+     # For CI runners to run tests, the following custom target serves to perform the download automatically.
-+     # If the directory "test-data" has already been created, the target becomes a "no-op".
-+     #
-+-    add_custom_command(OUTPUT ${CMAKE_SOURCE_DIR}/test-data 
-+-                       COMMENT "Checkout unit-test data repository. Please wait..."
-+-                       COMMAND git
-+-                       ARGS clone https://invent.kde.org/graphics/digikam-test-data.git ${CMAKE_SOURCE_DIR}/test-data)
-+     add_custom_target(test-data ALL DEPENDS ${CMAKE_SOURCE_DIR}/test-data)
-+ 
-+ endif()
-diff --git a/pkgs/by-name/di/digikam/package.nix b/pkgs/by-name/di/digikam/package.nix
-index 9a0e0e67de3f..1454eae6717a 100644
---- a/pkgs/by-name/di/digikam/package.nix
-+++ b/pkgs/by-name/di/digikam/package.nix
-@@ -3,49 +3,61 @@
-   config,
-   lib,
-   fetchFromGitLab,
-+  fetchgit,
-+
-   cmake,
-   ninja,
--  doxygen,
-   extra-cmake-modules,
-+  flex,
-+  bison,
-   wrapGAppsHook3,
- 
--  # For `digitaglinktree`
--  perl,
--  sqlite,
+diff --git a/pkgs/development/libraries/libqtav/default.nix b/pkgs/development/libraries/libqtav/default.nix
+deleted file mode 100644
+index 17862e23b75b..000000000000
+--- a/pkgs/development/libraries/libqtav/default.nix
++++ /dev/null
+@@ -1,71 +0,0 @@
+-{ mkDerivation
+-, lib
+-, fetchFromGitHub
+-, extra-cmake-modules
+-, qtbase
+-, qtmultimedia
+-, qttools
+-, libGL
+-, libX11
+-, libass
+-, openal
+-, ffmpeg_4
+-, libuchardet
+-, alsa-lib
+-, libpulseaudio
+-, libva
+-}:
 -
--  libsForQt5,
+-mkDerivation rec {
+-  pname = "libqtav";
+-  version = "unstable-2020-09-10";
 -
--  bison,
-+  opencv,
-+  libtiff,
-+  libpng,
-+  libjpeg,
-+  libheif,
-+  libjxl,
-   boost,
--  eigen,
--  exiv2,
--  ffmpeg_4,
--  flex,
--  graphviz,
--  imagemagick,
-   lcms2,
-+  expat,
-+  exiv2,
-+  libxml2,
-+  libxslt,
-+  ffmpeg,
-+  jasper,
-+  eigen,
-   lensfun,
--  libgphoto2,
-   liblqr1,
-+  libgphoto2,
-   libusb1,
--  libheif,
--  libGL,
--  libGLU,
--  opencv,
--  pcre,
-+  imagemagick,
-   x265,
--  jasper,
-+  libGLX,
-+  libGLU,
-+
-+  kdePackages,
- 
--  bash,
-+  # For `digitaglinktree`
-+  perl,
-+  sqlite,
-+
-+  runtimeShell,
-   # For panorama and focus stacking
-   enblend-enfuse,
-   hugin,
-   gnumake,
+-  nativeBuildInputs = [ extra-cmake-modules qttools ];
+-  buildInputs = [
+-    qtbase
+-    qtmultimedia
+-    libGL
+-    libX11
+-    libass
+-    openal
+-    ffmpeg_4
+-    libuchardet
+-    alsa-lib
+-    libpulseaudio
+-    libva
+-  ];
 -
--  cudaSupport ? config.cudaSupport,
--  cudaPackages ? { },
- }:
- 
-+let
-+  testData = fetchgit {
-+    url = "https://invent.kde.org/graphics/digikam-test-data.git";
-+    rev = "d02dd20b23cc279792325a0f03d21688547a7a59";
-+    fetchLFS = true;
-+    hash = "sha256-SvsmcniDRorwu9x9OLtHD9ftgquyoE5Kl8qDgqi1XdQ=";
-+  };
-+in
-+
- stdenv.mkDerivation (finalAttrs: {
-   pname = "digikam";
-   version = "8.4.0";
-@@ -58,85 +70,108 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-GJYlxJkvFEXppVk0yC9ojszylfAGt3eBMAjNUu60XDY=";
-   };
- 
-+  patches = [ ./disable-tests-download.patch ];
-+
-   strictDeps = true;
- 
-   nativeBuildInputs = [
-     cmake
-     ninja
--    doxygen
-     extra-cmake-modules
--    libsForQt5.kdoctools
--    libsForQt5.wrapQtAppsHook
-+    flex
-+    bison
-+    kdePackages.wrapQtAppsHook
-     wrapGAppsHook3
--  ] ++ lib.optionals cudaSupport (with cudaPackages; [ cuda_nvcc ]);
+-  src = fetchFromGitHub {
+-    sha256 = "0qwrk40dihkbwmm7krz6qaqyn9v3qdjnd2k9b4s3a67x4403pib3";
+-    rev = "2a470d2a8d2fe22fae969bee5d594909a07b350a";
+-    repo = "QtAV";
+-    owner = "wang-bin";
+-    fetchSubmodules = true;
+-  };
 -
--  buildInputs =
--    [
--      bison
--      boost
--      eigen
--      exiv2
--      ffmpeg_4
--      flex
--      graphviz
--      imagemagick
--      lcms2
--      lensfun
--      libgphoto2
--      libheif
--      liblqr1
--      libusb1
--      libGL
--      libGLU
--      opencv
--      pcre
--      x265
--      jasper
--    ]
--    ++ (with libsForQt5; [
--      libkipi
--      libksane
+-  # Make sure libqtav finds its libGL dependency at both link and run time
+-  # by adding libGL to rpath. Not sure why it wasn't done automatically like
+-  # the other libraries as `libGL` is part of our `buildInputs`.
+-  NIX_CFLAGS_LINK = "-Wl,-rpath,${libGL}/lib";
 -
--      qtbase
--      qtxmlpatterns
--      qtsvg
--      qtwebengine
--      qtnetworkauth
+-  cmakeFlags = [
+-    # RPATH of binary /nix/store/.../bin/... contains a forbidden reference to /build/
+-    "-DCMAKE_SKIP_BUILD_RPATH=ON"
+-  ];
 -
--      akonadi-contacts
--      kcalendarcore
--      kconfigwidgets
--      kcoreaddons
--      kfilemetadata
--      knotifications
--      knotifyconfig
--      ktextwidgets
--      kwidgetsaddons
--      kxmlgui
+-  preFixup = ''
+-    mkdir -p "$out/bin"
+-    cp -a "./bin/"* "$out/bin"
+-  '';
 -
--      breeze-icons
--      marble
--      oxygen
--      threadweaver
--    ])
--    ++ lib.optionals cudaSupport (with cudaPackages; [ cuda_cudart ]);
-+  ];
-+
-+  # Based on <https://www.digikam.org/api/index.html#externaldeps>,
-+  # but it doesn’t have everything, so you also have to check the
-+  # CMake files…
-+  #
-+  # We list non‐Qt dependencies first to override Qt’s propagated
-+  # build inputs.
-+
-+  buildInputs = [
-+    opencv
-+    libtiff
-+    libpng
-+    # TODO: Figure out how on earth to get it to pick up libjpeg8 for
-+    # lossy DNG support.
-+    libjpeg
-+    libheif
-+    libjxl
-+    boost
-+    lcms2
-+    expat
-+    exiv2
-+    libxml2
-+    libxslt
-+    # Qt WebEngine uses and propagates FFmpeg, and if it’s a
-+    # different version it causes linker warnings.
-+    #ffmpeg
-+    jasper
-+    eigen
-+    lensfun
-+    liblqr1
-+    libgphoto2
-+    libusb1
-+    imagemagick
-+    x265
-+    libGLX
-+    libGLU
-+
-+    kdePackages.qtbase
-+    kdePackages.qtnetworkauth
-+    kdePackages.qtscxml
-+    kdePackages.qtsvg
-+    kdePackages.qtwebengine
-+    kdePackages.qt5compat
-+    kdePackages.qtmultimedia
-+
-+    kdePackages.kconfig
-+    kdePackages.kxmlgui
-+    kdePackages.ki18n
-+    kdePackages.kwindowsystem
-+    kdePackages.kservice
-+    kdePackages.solid
-+    kdePackages.kcoreaddons
-+    kdePackages.knotifyconfig
-+    kdePackages.knotifications
-+    kdePackages.threadweaver
-+    kdePackages.kiconthemes
-+    kdePackages.kfilemetadata
-+    kdePackages.kcalendarcore
-+    kdePackages.kio
-+    kdePackages.sonnet
-+    # libksane and akonadi-contacts do not yet work when building for
-+    # Qt 6.
-+  ];
-+
-+  checkInputs = [ kdePackages.qtdeclarative ];
-+
-+  postConfigure = lib.optionalString finalAttrs.doCheck ''
-+    ln -s ${testData} $cmakeDir/test-data
-+  '';
+-  stripDebugList = [ "lib" "libexec" "bin" "qml" ];
+-
+-  meta =  with lib; {
+-    description = "Multimedia playback framework based on Qt + FFmpeg";
+-    #license = licenses.lgpl21; # For the libraries / headers only.
+-    license = licenses.gpl3; # With the examples (under bin) and most likely some of the optional dependencies used.
+-    homepage = "http://www.qtav.org/";
+-    maintainers = [ maintainers.jraygauthier ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
+index f3ce480c9ac0..2b1ec20bfa7d 100644
+--- a/pkgs/top-level/qt5-packages.nix
++++ b/pkgs/top-level/qt5-packages.nix
+@@ -173,8 +173,6 @@ in (noExtraAttrs (kdeFrameworks // plasmaMobileGear // plasma5 // plasma5.thirdP
  
-   postPatch = ''
-     substituteInPlace \
-       core/dplugins/bqm/custom/userscript/userscript.cpp \
-       core/utilities/import/backend/cameracontroller.cpp \
--      --replace-fail \"/bin/bash\" \"${lib.getExe bash}\"
-+      --replace-fail '"/bin/bash"' ${lib.escapeShellArg "\"${runtimeShell}\""}
-   '';
+   libqofono = callPackage ../development/libraries/libqofono { };
  
-   cmakeFlags = [
--    "-DENABLE_MYSQLSUPPORT=1"
--    "-DENABLE_INTERNALMYSQL=1"
--    "-DENABLE_MEDIAPLAYER=1"
--    "-DENABLE_QWEBENGINE=on"
--    "-DENABLE_APPSTYLES=on"
--    "-DCMAKE_CXX_FLAGS=-I${libsForQt5.libksane}/include/KF5" # fix `#include <ksane_version.h>`
-+    (lib.cmakeBool "BUILD_WITH_QT6" true)
-+    (lib.cmakeBool "ENABLE_KFILEMETADATASUPPORT" true)
-+    #(lib.cmakeBool "ENABLE_AKONADICONTACTSUPPORT" true)
-+    (lib.cmakeBool "ENABLE_MEDIAPLAYER" true)
-+    (lib.cmakeBool "ENABLE_APPSTYLES" true)
-   ];
+-  libqtav = callPackage ../development/libraries/libqtav { };
+-
+   libquotient = callPackage ../development/libraries/libquotient { };
  
-+  # Tests segfault for some reason…
-+  # TODO: Get them working.
-+  doCheck = false;
-+
-   dontWrapGApps = true;
- 
-   preFixup = ''
-@@ -148,7 +183,7 @@ stdenv.mkDerivation (finalAttrs: {
-         enblend-enfuse
-       ]
-     })
--    qtWrapperArgs+=(--suffix DK_PLUGIN_PATH : ${placeholder "out"}/${libsForQt5.qtbase.qtPluginPrefix}/digikam)
-+    qtWrapperArgs+=(--suffix DK_PLUGIN_PATH : ${placeholder "out"}/${kdePackages.qtbase.qtPluginPrefix}/digikam)
-     substituteInPlace $out/bin/digitaglinktree \
-       --replace "/usr/bin/perl" "${perl}/bin/perl" \
-       --replace "/usr/bin/sqlite3" "${sqlite}/bin/sqlite3"
+   libqaccessibilityclient = callPackage ../development/libraries/libqaccessibilityclient { };

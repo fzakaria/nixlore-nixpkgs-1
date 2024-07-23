@@ -1,50 +1,51 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport staging-24.05] pipewire: 1.0.7 -> 1.2.0, xdg-desktop-portal-hyprland: 1.3.1 -> 1.3.3
-Date: Tue, 23 Jul 2024 17:23:27 +0000
-Message-ID: <329457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pipewire: 1.0.7 -> 1.2.0
+Date: Tue, 23 Jul 2024 17:23:28 +0000
+Message-ID: <329457.patch.9049e67f670a@nixpkgs.nixlore.dev>
+In-Reply-To: <329457@nixpkgs.nixlore.dev>
+References: <329457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329457/commits/9049e67f670aefa936ec8dd277a70734e474f0f6
 X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Also disable newly added snap support because we don't have snaps anyway.
 
-Backport https://github.com/NixOS/nixpkgs/pull/322933.
-Backport https://github.com/NixOS/nixpkgs/pull/329152.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit f1fb6a0e4b413024b27a2a7bfe9c6e41a04ea5d2)
 ---
+ pkgs/development/libraries/pipewire/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329457
-base-commit: 0266514706e72810a80b1b2bdaacb88b070133b4
+diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+index c3532d93683d..49dc2f4dd5d2 100644
+--- a/pkgs/development/libraries/pipewire/default.nix
++++ b/pkgs/development/libraries/pipewire/default.nix
+@@ -75,7 +75,7 @@ assert ldacbtSupport -> bluezSupport;
+ 
+ stdenv.mkDerivation(finalAttrs: {
+   pname = "pipewire";
+-  version = "1.0.7";
++  version = "1.2.0";
+ 
+   outputs = [
+     "out"
+@@ -91,7 +91,7 @@ stdenv.mkDerivation(finalAttrs: {
+     owner = "pipewire";
+     repo = "pipewire";
+     rev = finalAttrs.version;
+-    sha256 = "sha256-YzI+hkX1ZdeTfxuKaw5P9OYPtkWtUg9cNo32wLCgjNU=";
++    sha256 = "sha256-hjjiH7+JoyRTcdbPDvkUEpO72b5p8CbTD6Un/vZrHL8=";
+   };
+ 
+   patches = [
+@@ -185,6 +185,7 @@ stdenv.mkDerivation(finalAttrs: {
+     (lib.mesonBool "rlimits-install" false) # installs to /etc, we won't use this anyway
+     (lib.mesonEnable "compress-offload" true)
+     (lib.mesonEnable "man" true)
++    (lib.mesonEnable "snap" false) # we don't currently have a working snapd
+   ];
+ 
+   # Fontconfig error: Cannot load default config file

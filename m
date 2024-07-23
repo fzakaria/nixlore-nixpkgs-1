@@ -1,27 +1,25 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "mcrocker" <mcrocker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper-bridge-manager: init 0.12.0
-Date: Tue, 23 Jul 2024 16:42:35 +0000
-Message-ID: <329443.rc1688384237@nixpkgs.nixlore.dev>
-In-Reply-To: <329443.rc1688352718@nixpkgs.nixlore.dev>
-References: <329443@nixpkgs.nixlore.dev> <329443.rc1688352718@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: mkdocs-awesome-pages-plugin
+Date: Tue, 23 Jul 2024 16:44:03 +0000
+Message-ID: <329191.c2245734810@nixpkgs.nixlore.dev>
+In-Reply-To: <329191@nixpkgs.nixlore.dev>
+References: <329191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329443#discussion_r1688384237
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329191#issuecomment-2245734810
+X-GitHub-Login: mcrocker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/beeper-bridge-manager/package.nix b/pkgs/by-name/be/beeper-bridge-manager/package.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +buildGoModule rec {
-> +  pname = "bbctl";
-> +  version = "0.12.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "beeper";
-> +    repo = "bridge-manager";
-> +    rev = "v${version}";
+Unfortunately, building from the merge commit does not solve the problem:
 
-Thanks for your quick response! Feel free to resolve this and the other threads (for some reason GitHub does not render `Resolve Thread` button for me).
+```
+  pkgs = import (builtins.fetchGit {
+        name = "nixos-unstable-2024-07-09T07:07-05:00"; # PR #320709
+        url = https://github.com/nixos/nixpkgs/;
+        rev = "9984f09bb1b658a282dda02ff160cf8ae90c8c9d";
+  }) {};
+```
+
+This shouldn't be too surprising since it still pulls the same version of the plugin, but I figured it would be worth a try as a possible work-around.

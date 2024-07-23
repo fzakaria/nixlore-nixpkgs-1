@@ -1,24 +1,19 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koboldcpp: fix CUDA_DOCKER_ARCH make flag
-Date: Tue, 23 Jul 2024 19:41:28 +0000
-Message-ID: <329426.rc1688621933@nixpkgs.nixlore.dev>
-In-Reply-To: <329426.rc1688611172@nixpkgs.nixlore.dev>
-References: <329426@nixpkgs.nixlore.dev> <329426.rc1688611172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] step-cli: fix hash missmatch
+Date: Tue, 23 Jul 2024 19:45:00 +0000
+Message-ID: <329368.r2194924482@nixpkgs.nixlore.dev>
+In-Reply-To: <329368@nixpkgs.nixlore.dev>
+References: <329368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329426#discussion_r1688621933
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329368#pullrequestreview-2194924482
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
-> @@ -129,7 +129,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
->      (makeBool "LLAMA_CLBLAST" clblastSupport)
->      (makeBool "LLAMA_VULKAN" vulkanSupport)
->      (makeBool "LLAMA_METAL" metalSupport)
-> -    (lib.optionals cublasSupport "CUDA_DOCKER_ARCH=sm_${builtins.head cudaArches}")
-> +    (lib.optionals cublasSupport "CUDA_DOCKER_ARCH=${builtins.head cudaArches}")
->    ];
+Approved.
 
-Done
+Hash matches `nix hash to-sri --type sha256 $(nix-prefetch-url --unpack https://github.com/smallstep/cli/archive/refs/tags/v0.27.2.tar.gz)`
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

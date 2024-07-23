@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3.11-distorm3 - error during building
-Date: Mon, 22 Jul 2024 16:11:49 +0000
-Message-ID: <326920.closed.1721664709@nixpkgs.nixlore.dev>
-In-Reply-To: <326920@nixpkgs.nixlore.dev>
-References: <326920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pysolfc: 2.21.0 -> 3.0.0
+Date: Tue, 23 Jul 2024 00:22:12 +0000
+Message-ID: <326917.closed.1721694132@nixpkgs.nixlore.dev>
+In-Reply-To: <326917@nixpkgs.nixlore.dev>
+References: <326917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326920
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326917
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

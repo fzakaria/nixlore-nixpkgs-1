@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rPackages.torch: use binary package for installation
-Date: Tue, 23 Jul 2024 21:45:12 +0000
-Message-ID: <328980.c2246369941@nixpkgs.nixlore.dev>
-In-Reply-To: <328980@nixpkgs.nixlore.dev>
-References: <328980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wrangler: 3.62.0 -> 3.66.0
+Date: Tue, 23 Jul 2024 21:48:15 +0000
+Message-ID: <328855.c2246373540@nixpkgs.nixlore.dev>
+In-Reply-To: <328855@nixpkgs.nixlore.dev>
+References: <328855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328980#issuecomment-2246369941
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328855#issuecomment-2246373540
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This does seem cleaner if GPU can be made to run.
+@seanrmurphy I updated the PR to version 3.66.0.

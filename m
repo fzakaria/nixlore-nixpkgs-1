@@ -1,15 +1,27 @@
-From: "michaelglass" <michaelglass@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mydumper: 0.14.1-1 -> 0.16.9-1
-Date: Tue, 23 Jul 2024 07:56:12 +0000
-Message-ID: <325566.c2244513204@nixpkgs.nixlore.dev>
-In-Reply-To: <325566@nixpkgs.nixlore.dev>
-References: <325566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ente-web: init at 0.9.5
+Date: Tue, 23 Jul 2024 07:59:00 +0000
+Message-ID: <325824.rc1687606383@nixpkgs.nixlore.dev>
+In-Reply-To: <325824.rc1671710621@nixpkgs.nixlore.dev>
+References: <325824@nixpkgs.nixlore.dev> <325824.rc1671710621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325566#issuecomment-2244513204
-X-GitHub-Login: michaelglass
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325824#discussion_r1687606383
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-since this PR: mydumper has updated again, but now its docs are in a submodule and I can't figure out how to build them
+> diff --git a/pkgs/by-name/en/ente-web/package.nix b/pkgs/by-name/en/ente-web/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +, yarnConfigHook
+> +, yarnBuildHook
+> +
+> +}: stdenv.mkDerivation (finalAttrs: rec {
+> +
+> +
+> +  pname = "ente-web";
+> +  version = "photos-v0.9.5";
+
+Museum fixed in separate commit.

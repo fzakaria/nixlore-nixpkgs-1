@@ -1,13 +1,13 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xev{d,e}: Fix darwin build
-Date: Tue, 23 Jul 2024 19:44:17 +0000
-Message-ID: <328422.rc1688625060@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jul 2024 19:45:19 +0000
+Message-ID: <328422.rc1688626091@nixpkgs.nixlore.dev>
 In-Reply-To: <328422.rc1688207281@nixpkgs.nixlore.dev>
 References: <328422@nixpkgs.nixlore.dev> <328422.rc1688207281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328422#discussion_r1688625060
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328422#discussion_r1688626091
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  env.NIX_CFLAGS_COMPILE = builtins.toString (
 > +    builtins.map (w: "-Wno-error=" + w) [
 
-I assume NIX_CFLAGS_COMPILE is already shell escaped somewhere? Well, badly.
+I guess `NIX_CFLAGS_COMPILE` doesn’t support escaping. Unfortunate.

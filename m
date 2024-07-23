@@ -1,15 +1,23 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Luau: installs libraries + headers
-Date: Mon, 22 Jul 2024 14:18:24 +0000
-Message-ID: <308906.c2243080523@nixpkgs.nixlore.dev>
-In-Reply-To: <308906@nixpkgs.nixlore.dev>
-References: <308906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dockerTools.streamLayeredImage: add includeNixDB argument, expose conf and streamScript
+Date: Tue, 23 Jul 2024 11:38:02 +0000
+Message-ID: <308822.rc1687902543@nixpkgs.nixlore.dev>
+In-Reply-To: <308822.rc1685972832@nixpkgs.nixlore.dev>
+References: <308822@nixpkgs.nixlore.dev> <308822.rc1685972832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308906#issuecomment-2243080523
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308822#discussion_r1687902543
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thomascft the installPhase is a "lot" of specific code that I am afraid can break easily. Is upstream reluctant to add pkg-config support ? I dont think it's a very used package so if you put yourself as a maintainer, that would be a bit more reassuring.
+> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+> @@ -1105,7 +1111,7 @@ rec {
+>              };
+>              nativeBuildInputs = [ makeWrapper ];
+>            } ''
+> -          makeWrapper ${streamScript} $out --add-flags ${conf}
+> +          makeWrapper $streamScript $out --add-flags $conf
+
+It uses the environment variable passed to the derivation environment using the attrset above, instead of interpolating it into this string that runs as bash commands.

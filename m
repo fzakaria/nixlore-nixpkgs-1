@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roddhjav-apparmor-rules: 0-unstable-2024-07-12 -> 0-unstable-2024-07-20
-Date: Tue, 23 Jul 2024 11:56:01 +0000
-Message-ID: <329388.patch.5aaf334b768e@nixpkgs.nixlore.dev>
-In-Reply-To: <329388@nixpkgs.nixlore.dev>
-References: <329388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.lightning-utilities: 0.11.5 -> 0.11.6
+Date: Tue, 23 Jul 2024 11:58:27 +0000
+Message-ID: <329387.c2245036702@nixpkgs.nixlore.dev>
+In-Reply-To: <329387@nixpkgs.nixlore.dev>
+References: <329387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329388/commits/5aaf334b768ed098850fd82c48d047389fa3217b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329387#issuecomment-2245036702
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/roddhjav-apparmor-rules/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 329387` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/ro/roddhjav-apparmor-rules/package.nix b/pkgs/by-name/ro/roddhjav-apparmor-rules/package.nix
-index 9fe79b3acc41..996e51627905 100644
---- a/pkgs/by-name/ro/roddhjav-apparmor-rules/package.nix
-+++ b/pkgs/by-name/ro/roddhjav-apparmor-rules/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "roddhjav-apparmor-rules";
--  version = "0-unstable-2024-07-12";
-+  version = "0-unstable-2024-07-20";
- 
-   src = fetchFromGitHub {
-     owner = "roddhjav";
-     repo = "apparmor.d";
--    rev = "bd1239b46a006d3cb227fc6fffcf95cf684e1ea2";
--    hash = "sha256-gVm3z7bKUQlIBP6Jdy6OIYhb4juQ663gMzV5aoPr+iA=";
-+    rev = "d9ca201519ddd361987860efccf95babbe24163c";
-+    hash = "sha256-cftNBgsoKnqlV8Lu41prvaNQ3AhTnHb3CvzGv+D1kU4=";
-   };
- 
-   dontConfigure = true;
+  6 packages marked as broken and skipped:
+
+- piper-train
+- piper-train.dist
+- python311Packages.elegy
+- python311Packages.elegy.dist
+- python311Packages.treex
+- python311Packages.treex.dist
+
+  8 packages failed to build:
+
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.rising
+- python312Packages.rising.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+
+  14 packages built:
+
+- python311Packages.lightning-utilities
+- python311Packages.lightning-utilities.dist
+- python311Packages.pytorch-lightning
+- python311Packages.pytorch-lightning.dist
+- python311Packages.rising
+- python311Packages.rising.dist
+- python311Packages.torchmetrics
+- python311Packages.torchmetrics.dist
+- python312Packages.lightning-utilities
+- python312Packages.lightning-utilities.dist
+- python312Packages.pytorch-lightning
+- python312Packages.pytorch-lightning.dist
+- python312Packages.torchmetrics
+- python312Packages.torchmetrics.dist

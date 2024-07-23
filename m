@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] path-of-building.data: 2.42.0 -> 2.44.1
-Date: Tue, 23 Jul 2024 06:52:03 +0000
-Message-ID: <329339.merged.1721717523@nixpkgs.nixlore.dev>
-In-Reply-To: <329339@nixpkgs.nixlore.dev>
-References: <329339@nixpkgs.nixlore.dev>
+Subject: Re: python312Packages.pykeepass missing runtime dependency (github tag issue upstream?)
+Date: Tue, 23 Jul 2024 06:55:57 +0000
+Message-ID: <329259.c2244393308@nixpkgs.nixlore.dev>
+In-Reply-To: <329259@nixpkgs.nixlore.dev>
+References: <329259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329339
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329259#issuecomment-2244393308
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54ff685cc90f8be137879956e540b1b0f99ecde7.
+@jrbp Good find! Do you think we should revert to 4.0.7 until this discrepancy is cleared up upstream?

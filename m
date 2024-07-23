@@ -1,30 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jue89" <jue89@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mdformat-gfm-alerts: init at 1.0.1
-Date: Tue, 23 Jul 2024 20:35:32 +0000
-Message-ID: <328747.rc1688684792@nixpkgs.nixlore.dev>
-In-Reply-To: <328747.patch.1bca03dfe35b@nixpkgs.nixlore.dev>
-References: <328747@nixpkgs.nixlore.dev> <328747.patch.1bca03dfe35b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_texinfo:_set_texinfo=5Fcv=5Fsys=5Ficonv=5Fconve?= =?utf-8?q?rts=5Feuc=5Fcn=3Dyes_when_cross_comp=E2=80=A6?=
+Date: Tue, 23 Jul 2024 20:44:52 +0000
+Message-ID: <328919.r2195043210@nixpkgs.nixlore.dev>
+In-Reply-To: <328919@nixpkgs.nixlore.dev>
+References: <328919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328747#discussion_r1688684792
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328919#pullrequestreview-2195043210
+X-GitHub-Login: jue89
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mdformat-gfm-alerts/default.nix b/pkgs/development/python-modules/mdformat-gfm-alerts/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  disabledTests = [
-> +  ];
-> +
-> +  pythonImportsCheck = [ "mdformat_gfm_alerts" ];
-> +
-> +  meta = with lib; {
-> +    description = "Format 'GitHub Markdown Alerts,' which use blockquotes to render admonitions";
-> +    homepage = "https://github.com/KyleKing/mdformat-gfm-alerts";
+Approved.
 
-```suggestion
-    homepage = "https://github.com/KyleKing/mdformat-gfm-alerts";
-    changelog = "https://github.com/KyleKing/mdformat-gfm-alerts/releases/tag/v${version}";
-```
+Thank you for fixing this!
+
+`nix build github:NickCao/nixpkgs/2ea2276b3032dc1ae8d21d23fd87b1fc5c3f0f66#pkgsCross.raspberryPi.texinfoInteractive` successfully builds texinfo.
+
+I verified the binaries to be working by executing them using QEMU.
+
+ACK from my side.
+
+Reviewed-by: jue89 <jue89@users.noreply.github.com>

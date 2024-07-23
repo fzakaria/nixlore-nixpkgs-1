@@ -2,14 +2,14 @@ From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.pypdf: 4.2.0 -> 4.3.1
 Date: Tue, 23 Jul 2024 13:21:36 +0000
-Message-ID: <329357.c2245239956@nixpkgs.nixlore.dev>
+Message-ID: <329357.closed.1721740896@nixpkgs.nixlore.dev>
 In-Reply-To: <329357@nixpkgs.nixlore.dev>
 References: <329357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329357#issuecomment-2245239956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329357
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersede by #328940
+Closed without merging.

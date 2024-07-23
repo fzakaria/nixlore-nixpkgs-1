@@ -1,27 +1,31 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xev{d,e}: Fix darwin build
-Date: Tue, 23 Jul 2024 19:38:08 +0000
-Message-ID: <328422.rc1688618427@nixpkgs.nixlore.dev>
-In-Reply-To: <328422.patch.d95b9673ca7e@nixpkgs.nixlore.dev>
-References: <328422@nixpkgs.nixlore.dev> <328422.patch.d95b9673ca7e@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jul 2024 19:43:30 +0000
+Message-ID: <328422.rc1688624301@nixpkgs.nixlore.dev>
+In-Reply-To: <328422.rc1688207281@nixpkgs.nixlore.dev>
+References: <328422@nixpkgs.nixlore.dev> <328422.rc1688207281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328422#discussion_r1688618427
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328422#discussion_r1688624301
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xe/xeve/package.nix b/pkgs/by-name/xe/xeve/package.nix
-> @@ -18,55 +18,65 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/xe/xevd/package.nix b/pkgs/by-name/xe/xevd/package.nix
+> @@ -18,12 +19,51 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> -    ./0002-sse2neon-Cast-to-variable-type.patch
-> -  ];
-> -
-> +  patches =
-> +    lib.optionals (!lib.versionOlder "0.5.0" finalAttrs.version) (
-> +      builtins.map fetchpatch2 [
-> +        {
-> +          url = "https://github.com/mpeg5/xeve/commit/07a6f2a6d13dfaa0f73c3752f8cd802c251d8252.patch?full_index";
+> +  cmakeFlags = let inherit (lib) cmakeBool cmakeFeature optional;
+> +                   inherit (stdenv.hostPlatform) isAarch64 isDarwin;
+> +                in optional isAarch64 (cmakeBool "ARM" true)
+> +                ++ optional isDarwin
+> +                            (cmakeFeature "CMAKE_SYSTEM_NAME" "Darwin");
+> +
+> +  env.NIX_CFLAGS_COMPILE = builtins.toString (
+> +    builtins.map (w: "-Wno-error=" + w) [
 
-It needs `?full_index=1`, FWIW (not that it should matter here).
+I wanted to lead by example but unfortunately:
+
+    clang-16: error: no such file or directory: ''-Wno-sometimes-uninitialized''
+    clang-16: error: no such file or directory: ''-Wno-unknown-warning-option''
+    clang-16: error: no such file or directory: ''-Wno-for-loop-analysis''

@@ -1,27 +1,15 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gvmd: init at 23.4.0
-Date: Tue, 23 Jul 2024 18:44:58 +0000
-Message-ID: <303758.rc1688538175@nixpkgs.nixlore.dev>
-In-Reply-To: <303758.rc1688524814@nixpkgs.nixlore.dev>
-References: <303758@nixpkgs.nixlore.dev> <303758.rc1688524814@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jul 2024 19:18:21 +0000
+Message-ID: <303758.c2246107409@nixpkgs.nixlore.dev>
+In-Reply-To: <303758@nixpkgs.nixlore.dev>
+References: <303758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303758#discussion_r1688538175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303758#issuecomment-2246107409
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gv/gvmd/package.nix b/pkgs/by-name/gv/gvmd/package.nix
-> @@ -0,0 +1,137 @@
-> [...]
-> +
-> +    runHook postConfigure
-> +  '';
-> +
-> +  postConfigure = ''
-> +    mkdir -p \
-> +      $out/var/lib/gvm/{scap-data,cert-data,data-objects} \
-> +      $out/run/gvmd/gvmd.pid
-
-How are you executing this application?
+@Tochiaha Please, ask someone else to review this PR. The inputs I could offer, I already did. And I don't really understand how this application works. And how things are arranged. So my judgement here is not a good one.

@@ -1,55 +1,65 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] darwin.ICU: suppress crashing test
-Date: Tue, 23 Jul 2024 01:00:40 +0000
-Message-ID: <329289.patch.9652f5f19217@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] darwin.ICU: use `--replace-fail` with substituteInPlace
+Date: Tue, 23 Jul 2024 01:00:41 +0000
+Message-ID: <329289.patch.02dcaa67293a@nixpkgs.nixlore.dev>
 In-Reply-To: <329289@nixpkgs.nixlore.dev>
 References: <329289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329289/commits/9652f5f1921769a1263537c68af11d1595e683dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329289/commits/02dcaa67293a446361df551139688d0944348b16
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the test’s comments, it can crash and should be suppressed if it does.
-
-https://github.com/apple-oss-distributions/ICU/blob/c9f69cae28475b0a32288a48fe223d07b1be4fd3/icuSources/test/cintltst/cmsgtst.c#L234-L259
 ---
- .../darwin/apple-source-releases/ICU/default.nix    |  2 ++
- .../ICU/suppress-icu-check-crash.patch              | 13 +++++++++++++
- 2 files changed, 15 insertions(+)
- create mode 100644 pkgs/os-specific/darwin/apple-source-releases/ICU/suppress-icu-check-crash.patch
+ .../apple-source-releases/ICU/default.nix      | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/os-specific/darwin/apple-source-releases/ICU/default.nix b/pkgs/os-specific/darwin/apple-source-releases/ICU/default.nix
-index ed5e998714af..c2c7e5ba2e31 100644
+index c2c7e5ba2e31..7288b44d9ddc 100644
 --- a/pkgs/os-specific/darwin/apple-source-releases/ICU/default.nix
 +++ b/pkgs/os-specific/darwin/apple-source-releases/ICU/default.nix
-@@ -11,6 +11,8 @@ let
- in
+@@ -19,25 +19,25 @@ appleDerivation {
  
- appleDerivation {
-+  patches = [ ./suppress-icu-check-crash.patch ];
-+
-   nativeBuildInputs = [ python3 ];
+   postPatch = ''
+     substituteInPlace makefile \
+-      --replace "/usr/bin/" "" \
+-      --replace "xcrun --sdk macosx --find" "echo -n" \
+-      --replace "xcrun --sdk macosx.internal --show-sdk-path" "echo -n /dev/null" \
+-      --replace "-install_name " "-install_name $out"
++      --replace-fail "/usr/bin/" "" \
++      --replace-fail "xcrun --sdk macosx --find" "echo -n" \
++      --replace-fail "xcrun --sdk macosx.internal --show-sdk-path" "echo -n /dev/null" \
++      --replace-fail "-install_name " "-install_name $out"
  
-   depsBuildBuild = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [ buildPackages.stdenv.cc ];
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/ICU/suppress-icu-check-crash.patch b/pkgs/os-specific/darwin/apple-source-releases/ICU/suppress-icu-check-crash.patch
-new file mode 100644
-index 000000000000..f3dfb15c4915
---- /dev/null
-+++ b/pkgs/os-specific/darwin/apple-source-releases/ICU/suppress-icu-check-crash.patch
-@@ -0,0 +1,13 @@
-+diff --git a/icuSources/test/cintltst/cmsgtst.c b/icuSources/test/cintltst/cmsgtst.c
-+index cb328707..1073e6c1 100644
-+--- a/icuSources/test/cintltst/cmsgtst.c
-++++ b/icuSources/test/cintltst/cmsgtst.c
-+@@ -231,7 +231,7 @@ static void MessageFormatTest( void )
-+                         austrdup(result), austrdup(testResultStrings[i]) );
-+                 }
-+ 
-+-#if (U_PLATFORM == U_PF_LINUX) /* add platforms here .. */
-++#if (U_PLATFORM == U_PF_LINUX || U_PLATFORM == U_PF_DARWIN) /* add platforms here .. */
-+                 log_verbose("Skipping potentially crashing test for mismatched varargs.\n");
-+ #else
-+                 log_verbose("Note: the next is a platform dependent test. If it crashes, add an exclusion for your platform near %s:%d\n", __FILE__, __LINE__); 
+     substituteInPlace icuSources/config/mh-darwin \
+-      --replace "-install_name " "-install_name $out/"
++      --replace-fail "-install_name " "-install_name $out/"
+ 
+     # drop using impure /var/db/timezone/icutz
+     substituteInPlace makefile \
+-      --replace '-DU_TIMEZONE_FILES_DIR=\"\\\"$(TZDATA_LOOKUP_DIR)\\\"\" -DU_TIMEZONE_PACKAGE=\"\\\"$(TZDATA_PACKAGE)\\\"\"' ""
++      --replace-fail '-DU_TIMEZONE_FILES_DIR=\"\\\"$(TZDATA_LOOKUP_DIR)\\\"\" -DU_TIMEZONE_PACKAGE=\"\\\"$(TZDATA_PACKAGE)\\\"\"' ""
+ 
+     # FIXME: This will cause `ld: warning: OS version (12.0) too small, changing to 13.0.0`, APPLE should fix it.
+     substituteInPlace makefile \
+-      --replace "ZIPPERING_LDFLAGS=-Wl,-iosmac_version_min,12.0" "ZIPPERING_LDFLAGS="
++      --replace-fail "ZIPPERING_LDFLAGS=-Wl,-iosmac_version_min,12.0" "ZIPPERING_LDFLAGS="
+ 
+     # skip test for missing encodingSamples data
+     substituteInPlace icuSources/test/cintltst/ucsdetst.c \
+-      --replace "&TestMailFilterCSS" "NULL"
++      --replace-fail "&TestMailFilterCSS" "NULL"
+ 
+     patchShebangs icuSources
+   '' + lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
+@@ -46,7 +46,7 @@ appleDerivation {
+     # propagate the correct value of CC, CXX, etc, but has the following double
+     # expansion that results in the empty string.
+     substituteInPlace makefile \
+-      --replace '$($(ENV_BUILDHOST))' '$(ENV_BUILDHOST)'
++      --replace-fail '$($(ENV_BUILDHOST))' '$(ENV_BUILDHOST)'
+   '';
+ 
+   # APPLE is using makefile to save its default configuration and call ./configure, so we hack makeFlags

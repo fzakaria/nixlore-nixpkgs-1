@@ -1,15 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cudaPackages.cuda_gdb is broken for aarch64 (fix included)
-Date: Tue, 23 Jul 2024 08:46:13 +0000
-Message-ID: <327222.closed.1721724373@nixpkgs.nixlore.dev>
-In-Reply-To: <327222@nixpkgs.nixlore.dev>
-References: <327222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.extruct: 0.16.0 -> 0.17.0
+Date: Tue, 23 Jul 2024 13:47:40 +0000
+Message-ID: <327291.merged.1721742460@nixpkgs.nixlore.dev>
+In-Reply-To: <327291@nixpkgs.nixlore.dev>
+References: <327291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327222
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327291
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as a7b48dc9316b787e1de574f5ebdff0f0a5bee365.

@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.libknot: 3.3.7 -> 3.3.8
-Date: Tue, 23 Jul 2024 10:05:57 +0000
-Message-ID: <329160.c2244791329@nixpkgs.nixlore.dev>
-In-Reply-To: <329160@nixpkgs.nixlore.dev>
-References: <329160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] step-cli: fix hash missmatch
+Date: Tue, 23 Jul 2024 10:12:28 +0000
+Message-ID: <329368.c2244803772@nixpkgs.nixlore.dev>
+In-Reply-To: <329368@nixpkgs.nixlore.dev>
+References: <329368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329160#issuecomment-2244791329
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329368#issuecomment-2244803772
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds OK.  Probably best in tandem with https://github.com/NixOS/nixpkgs/pull/329373
+Do we know why the hash changed?

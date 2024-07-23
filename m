@@ -1,34 +1,23 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.lightning-utilities: 0.11.5 -> 0.11.6
-Date: Tue, 23 Jul 2024 11:59:10 +0000
-Message-ID: <329387.c2245037972@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jul 2024 11:59:19 +0000
+Message-ID: <329387.c2245038246@nixpkgs.nixlore.dev>
 In-Reply-To: <329387@nixpkgs.nixlore.dev>
 References: <329387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329387#issuecomment-2245037972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329387#issuecomment-2245038246
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 329387` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 329387` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
+  2 packages failed to build:
 
-- piper-train
-- piper-train.dist
-
-  8 packages failed to build:
-
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
 - python312Packages.rising
 - python312Packages.rising.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
 
   14 packages built:
 

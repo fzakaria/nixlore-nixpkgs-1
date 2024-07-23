@@ -1,19 +1,31 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] qmplay2: 24.04.07 -> 24.06.16
-Date: Tue, 23 Jul 2024 09:11:04 +0000
-Message-ID: <321056.r2193422808@nixpkgs.nixlore.dev>
-In-Reply-To: <321056@nixpkgs.nixlore.dev>
-References: <321056@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jul 2024 09:11:36 +0000
+Message-ID: <321056.rc1687715424@nixpkgs.nixlore.dev>
+In-Reply-To: <321056.patch.fb86fc7d25c7@nixpkgs.nixlore.dev>
+References: <321056@nixpkgs.nixlore.dev> <321056.patch.fb86fc7d25c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321056#pullrequestreview-2193422808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321056#discussion_r1687715424
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/qm/qmplay2/package.nix b/pkgs/by-name/qm/qmplay2/package.nix
+> @@ -0,0 +1,113 @@
+> [...]
+> +    description = "Qt-based Multimedia player";
+> +    longDescription = ''
+> +      QMPlay2 is a video and audio player. It can play all formats supported by
+> +      FFmpeg, libmodplug (including J2B and SFX). It also supports Audio CD, raw
+> +      files, Rayman 2 music and chiptunes. It contains YouTube and MyFreeMP3
+> +      browser.
+> +    '';
+> +    changelog = "https://github.com/zaps166/QMPlay2/releases/tag/${finalAttrs.version}";
 
-Diff LGTM; have not built or tested functionality
+Wait whoops let's not use version in the changelog.
 
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+```suggestion
+    changelog = "https://github.com/zaps166/QMPlay2/releases";
+```

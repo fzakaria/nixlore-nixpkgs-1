@@ -1,51 +1,31 @@
-From: "Mrmaxmeier" <Mrmaxmeier@users.noreply.github.com>
+From: "Mrmaxmeier" <Mrmaxmeier@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [staging-next] avoid borg evaluation warning "cargoSha256 is deprecated"
-Date: Tue, 23 Jul 2024 15:37:40 +0000
-Message-ID: <329435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] termsnap: migrate from deprecated cargoSha256 to cargoHash
+Date: Tue, 23 Jul 2024 15:37:41 +0000
+Message-ID: <329435.patch.9601d26f9e36@nixpkgs.nixlore.dev>
+In-Reply-To: <329435@nixpkgs.nixlore.dev>
+References: <329435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329435/commits/9601d26f9e36a59ba98353b46d4d4955eee0f51c
 X-GitHub-Login: Mrmaxmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Borg currently fails with this error on staging-next (https://github.com/NixOS/nixpkgs/pull/328673):
-
-https://gist.github.com/GrahamcOfBorg/ce67b0d241bb104ef30d11a8a6a58bf0
-```
-nix-env did not evaluate cleanly:
- ["trace: evaluation warning: cargoSha256 is deprecated. Please use cargoHash with SRI hash instead",
-"trace: evaluation warning: cargoSha256 is deprecated. Please use cargoHash with SRI hash instead",
-"trace: evaluation warning: cargoSha256 is deprecated. Please use cargoHash with SRI hash instead",
-"trace: evaluation warning: cargoSha256 is deprecated. Please use cargoHash with SRI hash instead",
-"trace: evaluation warning: cargoSha256 is deprecated. Please use cargoHash with SRI hash instead",
-"trace: evaluation warning: cargoSha256 is deprecated. Please use cargoHash with SRI hash instead",
-"trace: evaluation warning: cargoSha256 is deprecated. Please use cargoHash with SRI hash instead",
-"trace: evaluation warning: cargoSha256 is deprecated. Please use cargoHash with SRI hash instead"]
-```
-These were the only two occurrences I found, let's see if there's others hiding.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/te/termsnap/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329435
-base-commit: d284ef371ef0ad8e60c6c69ca3b1b06b06432b00
+diff --git a/pkgs/by-name/te/termsnap/package.nix b/pkgs/by-name/te/termsnap/package.nix
+index 55648f690d14..203b4d751e9a 100644
+--- a/pkgs/by-name/te/termsnap/package.nix
++++ b/pkgs/by-name/te/termsnap/package.nix
+@@ -15,7 +15,7 @@ rustPlatform.buildRustPackage rec {
+     sha256 = "sha256-FTgbbiDlHXGjkv3a2TAxjAqdClWkuteyUrtjQ8fMSIs=";
+   };
+ 
+-  cargoSha256 = "sha256-hXlRkqcMHFEAnm883Q8sR8gcEbSNMutoJQsMW2M5wOY=";
++  cargoHash = "sha256-hXlRkqcMHFEAnm883Q8sR8gcEbSNMutoJQsMW2M5wOY=";
+ 
+   meta = with lib; {
+     description = "Create SVGs from terminal output";

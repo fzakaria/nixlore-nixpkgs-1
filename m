@@ -1,36 +1,42 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "John Garcia" <jgarcia3788@yahoo.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] varnish60Packages.modules: fix hash prefix
-Date: Tue, 23 Jul 2024 21:49:10 +0000
-Message-ID: <329515.patch.a7251acc6450@nixpkgs.nixlore.dev>
-In-Reply-To: <329515@nixpkgs.nixlore.dev>
-References: <329515@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] apx: 2.4.2 -> 2.4.3
+Date: Tue, 23 Jul 2024 21:49:11 +0000
+Message-ID: <329514.patch.301779587aff@nixpkgs.nixlore.dev>
+In-Reply-To: <329514@nixpkgs.nixlore.dev>
+References: <329514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329515/commits/a7251acc6450b9d5a9f98a9d3bb44b0719411ab8
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329514/commits/301779587affb96a7e9be8bb34c0d12d7261a84b
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the eval fails as:
-
-    $ nix build --no-link -f. varnish60Packages.modules
-    error:
-       error: hash '1lwgjhgr5yw0d17kbqwlaj5pkn70wvaqqjpa1i0n459nx5cf5pqj' does not include a type, nor is the type otherwise known from context
 ---
- pkgs/servers/varnish/modules.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ap/apx/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/varnish/modules.nix b/pkgs/servers/varnish/modules.nix
-index a16d0b68f2e6..039ead256e56 100644
---- a/pkgs/servers/varnish/modules.nix
-+++ b/pkgs/servers/varnish/modules.nix
-@@ -39,7 +39,7 @@ in
- {
-   modules15 = common {
-     version = "0.15.1";
--    hash = "1lwgjhgr5yw0d17kbqwlaj5pkn70wvaqqjpa1i0n459nx5cf5pqj";
-+    hash = "sha256-Et/iWOk2FWJBDOpKjNXm4Nh5i1SU4zVPaID7kh+Uj9M=";
+diff --git a/pkgs/by-name/ap/apx/package.nix b/pkgs/by-name/ap/apx/package.nix
+index 1e161b805e94..54b3965d03e6 100644
+--- a/pkgs/by-name/ap/apx/package.nix
++++ b/pkgs/by-name/ap/apx/package.nix
+@@ -9,16 +9,16 @@
+ 
+ buildGoModule rec {
+   pname = "apx";
+-  version = "2.4.2";
++  version = "2.4.3";
+ 
+   src = fetchFromGitHub {
+     owner = "Vanilla-OS";
+     repo = "apx";
+     rev = "v${version}";
+-    hash = "sha256-X6nphUzJc/R3Egw09eRQbza1QebpLGsMIfV7BpLOXTc=";
++    hash = "sha256-zzdg8cIu4+l8f//Rn11NByh6jfVpidZ+5PT+DubzYPU=";
    };
-   modules23 = common {
-     version = "0.23.0";
+ 
+-  vendorHash = "sha256-hGi+M5RRUL2oyxFGVeR0sum93/CA+FGYy0m4vDmlXTc=";
++  vendorHash = "sha256-YHnPLjZWUYoARHF4V1Pm1LYdCJGubPCve0wQ5FpeXUg=";
+ 
+   # podman needed for apx to not error when building shell completions
+   nativeBuildInputs = [ installShellFiles podman ];

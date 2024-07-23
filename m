@@ -1,47 +1,76 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Packages.pydantic-settings: 2.3.2 -> 2.3.4
-Date: Tue, 23 Jul 2024 18:08:14 +0000
-Message-ID: <329464.patch.59c3e5ecf851@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python3Packages.pydantic-extra-types: 2.8.2 -> 2.9.0
+Date: Tue, 23 Jul 2024 18:08:15 +0000
+Message-ID: <329464.patch.0acf0b1b2bcf@nixpkgs.nixlore.dev>
 In-Reply-To: <329464@nixpkgs.nixlore.dev>
 References: <329464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329464/commits/59c3e5ecf8513fa4c6b7c0b77620166bde061757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329464/commits/0acf0b1b2bcfe3be0d736de8f5335cd218c3a4c3
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pydantic-settings/default.nix          | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../pydantic-extra-types/default.nix           | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydantic-settings/default.nix b/pkgs/development/python-modules/pydantic-settings/default.nix
-index 2d158699724a..b3734a58e072 100644
---- a/pkgs/development/python-modules/pydantic-settings/default.nix
-+++ b/pkgs/development/python-modules/pydantic-settings/default.nix
-@@ -14,7 +14,7 @@
- let
-   self = buildPythonPackage rec {
-     pname = "pydantic-settings";
--    version = "2.3.2";
-+    version = "2.3.4";
-     pyproject = true;
+diff --git a/pkgs/development/python-modules/pydantic-extra-types/default.nix b/pkgs/development/python-modules/pydantic-extra-types/default.nix
+index 6a9cfaaeb29f..9f60c56b59b0 100644
+--- a/pkgs/development/python-modules/pydantic-extra-types/default.nix
++++ b/pkgs/development/python-modules/pydantic-extra-types/default.nix
+@@ -4,41 +4,47 @@
+   fetchFromGitHub,
+   hatchling,
+   pydantic,
++  semver,
+   pendulum,
+   phonenumbers,
+   pycountry,
+   python-ulid,
++  pytz,
+   pytestCheckHook,
+ }:
  
-     disabled = pythonOlder "3.8";
-@@ -23,12 +23,12 @@ let
-       owner = "pydantic";
-       repo = "pydantic-settings";
-       rev = "refs/tags/v${version}";
--      hash = "sha256-1wnTAoF9xi1xLgSWl0FhtIddWPpHgDJPxJlsctJvFQo=";
-+      hash = "sha256-tLF7LvsXryhbThaNl6koM0bGM8EOaA+aH2fGqzR8GKE=";
-     };
+ buildPythonPackage rec {
+   pname = "pydantic-extra-types";
+-  version = "2.8.2";
++  version = "2.9.0";
+   pyproject = true;
  
--    nativeBuildInputs = [ hatchling ];
-+    build-system = [ hatchling ];
+   src = fetchFromGitHub {
+     owner = "pydantic";
+     repo = "pydantic-extra-types";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-YNr3eKwlPmLpYp0Z4WAOmWNMjta22ZZMuSlONkONxZU=";
++    hash = "sha256-PgytBSue3disJifnpTl1DGNMZkp93cJEIDm8wgKMHFo=";
+   };
  
--    propagatedBuildInputs = [
-+    dependencies = [
-       pydantic
-       python-dotenv
+-  nativeBuildInputs = [ hatchling ];
++  build-system = [ hatchling ];
+ 
+-  propagatedBuildInputs = [ pydantic ];
++  dependencies = [
++    pydantic
++    semver
++  ];
+ 
+-  passthru.optional-dependencies = {
++  optional-dependencies = {
+     all = [
+       pendulum
+       phonenumbers
+       pycountry
+       python-ulid
++      pytz
      ];
+   };
+ 
+   pythonImportsCheck = [ "pydantic_extra_types" ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ] ++ passthru.optional-dependencies.all;
++  nativeCheckInputs = [ pytestCheckHook ] ++ optional-dependencies.all;
+ 
+   meta = with lib; {
+     changelog = "https://github.com/pydantic/pydantic-extra-types/blob/${src.rev}/HISTORY.md";

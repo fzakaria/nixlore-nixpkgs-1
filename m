@@ -1,13 +1,13 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rPackages: migrate code generation to use JSON
-Date: Tue, 23 Jul 2024 09:57:44 +0000
-Message-ID: <328272.rc1687782387@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jul 2024 10:06:52 +0000
+Message-ID: <328272.rc1687794757@nixpkgs.nixlore.dev>
 In-Reply-To: <328272.rc1686495480@nixpkgs.nixlore.dev>
 References: <328272@nixpkgs.nixlore.dev> <328272.rc1686495480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328272#discussion_r1687782387
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328272#discussion_r1687794757
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +pkgs <- pkgs[order(names(pkgs))]
 > +brokenPkgs <- brokenPkgs[order(names(brokenPkgs))]
 
-I mentioned this earlier, it is already sorted previously on the unescaped names on line 83. These lines shouldn't be necessary since it was already sorted, and `brokenpkgs` comes from the JSON which should also be sorted.
+`brokenPkgs` is not sorted by default, because it keeps the order of the elements of `prevPkgs`, which is just the previous non-broken and broken packages appended together, which were sorted separately.
+This means that sorting `brokenPkgs` is absolutely needed.

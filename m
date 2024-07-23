@@ -1,58 +1,49 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sqlite3-to-mysql: refactor to new PEP build standard
-Date: Tue, 23 Jul 2024 06:06:22 +0000
-Message-ID: <329341.patch.df43c66a753f@nixpkgs.nixlore.dev>
-In-Reply-To: <329341@nixpkgs.nixlore.dev>
-References: <329341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pyfwup: init at 0.4.0
+Date: Tue, 23 Jul 2024 06:22:51 +0000
+Message-ID: <329342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329341/commits/df43c66a753f7608fba5f125328b0912a2f4ba9d
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329342
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
----
- pkgs/tools/misc/sqlite3-to-mysql/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/misc/sqlite3-to-mysql/default.nix b/pkgs/tools/misc/sqlite3-to-mysql/default.nix
-index 195e4c267f7e..feacf796caaa 100644
---- a/pkgs/tools/misc/sqlite3-to-mysql/default.nix
-+++ b/pkgs/tools/misc/sqlite3-to-mysql/default.nix
-@@ -16,16 +16,16 @@ python3Packages.buildPythonApplication rec {
- 
-   src = fetchFromGitHub {
-     owner = "techouse";
--    repo = pname;
-+    repo = "sqlite3-to-mysql";
-     rev = "refs/tags/v${version}";
-     hash = "sha256-pdPKP6Z4rOHUzxrfTft7ykWpCQBHN+FfndafXHyL+0Y=";
-   };
- 
--  nativeBuildInputs = with python3Packages; [
-+  build-system = with python3Packages; [
-     hatchling
-   ];
- 
--  propagatedBuildInputs = with python3Packages; [
-+  dependencies = with python3Packages; [
-     click
-     mysql-connector
-     pytimeparse2
-@@ -59,11 +59,11 @@ python3Packages.buildPythonApplication rec {
-     };
-   };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Simple Python tool to transfer data from SQLite 3 to MySQL";
-     homepage = "https://github.com/techouse/sqlite3-to-mysql";
--    license = licenses.mit;
--    maintainers = with maintainers; [ gador ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ gador ];
-     mainProgram = "sqlite3mysql";
-   };
- }
+Adds `pythonPackages.pyfwup`, which is a first step required to get [`pythonPackages.greatfet`](https://github.com/NixOS/nixpkgs/blob/1fd7cd8d60289138b4612a326eef058059ef8f43/pkgs/development/python-modules/greatfet/default.nix#L13) to work again.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/329342
+base-commit: 54ff685cc90f8be137879956e540b1b0f99ecde7

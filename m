@@ -1,15 +1,16 @@
-From: "VeilSilence" <VeilSilence@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ananicy-cpp service failure on hardened kernel
-Date: Tue, 23 Jul 2024 17:41:17 +0000
-Message-ID: <327382.c2245856527@nixpkgs.nixlore.dev>
-In-Reply-To: <327382@nixpkgs.nixlore.dev>
-References: <327382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodiPackages.sendtokodi: remove dependency on youtube_dl
+Date: Tue, 23 Jul 2024 18:31:21 +0000
+Message-ID: <327480.c2245961850@nixpkgs.nixlore.dev>
+In-Reply-To: <327480@nixpkgs.nixlore.dev>
+References: <327480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327382#issuecomment-2245856527
-X-GitHub-Login: VeilSilence
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327480#issuecomment-2245961850
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In order ananicy-cpp to function, make sure that kernelparams "debugfs=off" is not set.
+Successfully created backport PR for `release-24.05`:
+- #329468

@@ -1,17 +1,17 @@
-From: "caffineehacker" <caffineehacker@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/ollama: add option for `HSA_OVERRIDE_GFX_VERSION`
-Date: Tue, 23 Jul 2024 18:43:32 +0000
-Message-ID: <321664.c2245982156@nixpkgs.nixlore.dev>
-In-Reply-To: <321664@nixpkgs.nixlore.dev>
-References: <321664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: 1.45.4 -> 1.46.1
+Date: Tue, 23 Jul 2024 21:23:21 +0000
+Message-ID: <321644.r2195120422@nixpkgs.nixlore.dev>
+In-Reply-To: <321644@nixpkgs.nixlore.dev>
+References: <321644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321664#issuecomment-2245982156
-X-GitHub-Login: caffineehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321644#pullrequestreview-2195120422
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI - I think this may have broken existing users that set environmentVariables.HSA_OVERRIDE_GFX_VERSION since this now overwrites that value rather than defaulting to what the user had already set.
+Approved.
 
-I believe using mkMerge will work correctly, but I'll need to do some testing. I'll try to get a PR tonight if I have time, but anyone else can feel free to fix this sooner.
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

@@ -1,18 +1,17 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: typo in `pkgs/pkgs-lib/formats/hocon/default.nix`: `mkSubstition` should be `mkSubstitution`
-Date: Tue, 23 Jul 2024 16:00:44 +0000
-Message-ID: <329439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging-next] avoid borg evaluation warning "cargoSha256 is deprecated"
+Date: Tue, 23 Jul 2024 16:01:13 +0000
+Message-ID: <329435.r2194413806@nixpkgs.nixlore.dev>
+In-Reply-To: <329435@nixpkgs.nixlore.dev>
+References: <329435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329439
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329435#pullrequestreview-2194413806
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/4ce93feb8424279f6420a8ab0fa657673db75a8f/pkgs/pkgs-lib/formats/hocon/default.nix#L73-L76C36
+Approved.
 
-@h7x4
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/329439
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>

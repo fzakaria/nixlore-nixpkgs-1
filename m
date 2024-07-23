@@ -1,27 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xev{d,e}: Fix darwin build
-Date: Tue, 23 Jul 2024 19:45:49 +0000
-Message-ID: <328422.rc1688626979@nixpkgs.nixlore.dev>
-In-Reply-To: <328422.rc1688207633@nixpkgs.nixlore.dev>
-References: <328422@nixpkgs.nixlore.dev> <328422.rc1688207633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.python-designateclient: init at 6.0.1
+Date: Tue, 23 Jul 2024 19:48:24 +0000
+Message-ID: <328506.c2246154929@nixpkgs.nixlore.dev>
+In-Reply-To: <328506@nixpkgs.nixlore.dev>
+References: <328506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328422#discussion_r1688626979
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328506#issuecomment-2246154929
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xe/xeve/package.nix b/pkgs/by-name/xe/xeve/package.nix
-> @@ -17,18 +18,61 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +  cmakeFlags = let inherit (lib) cmakeBool cmakeFeature optional;
-> +                   inherit (stdenv.hostPlatform) isAarch64 isDarwin;
-> +                in optional isAarch64 (cmakeBool "ARM" true)
-> +                ++ optional isDarwin
-> +                            (cmakeFeature "CMAKE_SYSTEM_NAME" "Darwin");
-> +
-> +  env.NIX_CFLAGS_COMPILE = builtins.toString (
-> +    builtins.map (w: "-Wno-error=" + w) [
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I guess it still is?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4310

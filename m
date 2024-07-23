@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: USB scanner does not work because SANE tries to write to lock file in /nix/store
-Date: Mon, 22 Jul 2024 13:06:29 +0000
-Message-ID: <273280.c2242915359@nixpkgs.nixlore.dev>
-In-Reply-To: <273280@nixpkgs.nixlore.dev>
-References: <273280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.torch: Fix torch
+Date: Tue, 23 Jul 2024 21:43:40 +0000
+Message-ID: <273536.c2246368346@nixpkgs.nixlore.dev>
+In-Reply-To: <273536@nixpkgs.nixlore.dev>
+References: <273536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273280#issuecomment-2242915359
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273536#issuecomment-2246368346
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please give https://github.com/NixOS/nixpkgs/pull/328459 a try, it should fix the issue
+I had a go at compiling liblantern but encountered torch version compatibility issues. I guess we could use binary torch and compile lantern, but this doesn't seem to improve things much. Not a cuda expert so unsure how to improve this.

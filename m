@@ -1,18 +1,17 @@
-From: "jrbp" <jrbp@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python312Packages.pykeepass missing runtime dependency (github tag issue upstream?)
-Date: Tue, 23 Jul 2024 03:07:42 +0000
-Message-ID: <329259.c2244163690@nixpkgs.nixlore.dev>
-In-Reply-To: <329259@nixpkgs.nixlore.dev>
-References: <329259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages_git: 19.0.0-git-2024-07-14 -> 19.0.0-git-2024-07-21
+Date: Tue, 23 Jul 2024 03:09:03 +0000
+Message-ID: <329058.c2244164754@nixpkgs.nixlore.dev>
+In-Reply-To: <329058@nixpkgs.nixlore.dev>
+References: <329058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329259#issuecomment-2244163690
-X-GitHub-Login: jrbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329058#issuecomment-2244164754
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For my purposes this is a functional fix (I can use keepmenu). Though in case it's useful to anyone:
+@ofborg build llvmPackages_git.clang
 
-1. This still installs some commit from pykeepass v4.0.7 as the git tag v4.1.0 in the pykeepass repo does not currently point to 4.1.0 code.
-2.  Versions of pykeepass containing https://github.com/libkeepass/pykeepass/pull/392 (such as the v4.0.8 tag of the pykeepass repo) shouldn't need the setuptools dependency for python >3.8.
+Ofborg says the drv failed, local build works. Retrying.

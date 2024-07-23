@@ -1,27 +1,27 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xev{d,e}: Fix darwin build
-Date: Tue, 23 Jul 2024 15:28:09 +0000
-Message-ID: <328422.rc1688271309@nixpkgs.nixlore.dev>
-In-Reply-To: <328422.rc1688207633@nixpkgs.nixlore.dev>
-References: <328422@nixpkgs.nixlore.dev> <328422.rc1688207633@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jul 2024 15:30:50 +0000
+Message-ID: <328422.rc1688275312@nixpkgs.nixlore.dev>
+In-Reply-To: <328422.patch.2b430b6f10da@nixpkgs.nixlore.dev>
+References: <328422@nixpkgs.nixlore.dev> <328422.patch.2b430b6f10da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328422#discussion_r1688271309
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328422#discussion_r1688275312
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xe/xeve/package.nix b/pkgs/by-name/xe/xeve/package.nix
-> @@ -17,18 +18,61 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/xe/xevd/package.nix b/pkgs/by-name/xe/xevd/package.nix
+> @@ -18,12 +19,51 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +  cmakeFlags = let inherit (lib) cmakeBool cmakeFeature optional;
-> +                   inherit (stdenv.hostPlatform) isAarch64 isDarwin;
-> +                in optional isAarch64 (cmakeBool "ARM" true)
-> +                ++ optional isDarwin
-> +                            (cmakeFeature "CMAKE_SYSTEM_NAME" "Darwin");
 > +
 > +  env.NIX_CFLAGS_COMPILE = builtins.toString (
 > +    builtins.map (w: "-Wno-error=" + w) [
+> +      # Fixed upstream in 325fd9f94f3fdf0231fa931a31ebb72e63dc3498 but might
+> +      # change behavior, therefore opted to leave it out for now.
+> +      (lib.optionalString (! lib.versionOlder "0.5.0" finalAttrs.version)
+> +        "for-loop-analysis"
+> +      )
 
-On linux this was requires so that ffmpeg could find it, no idea if any of @toonn's patches fixed the need for that or not.
+I think these will break on update because they will turn into `-Wno-error=`. Please use `lib.optional{,s}`, or just leave it as a comment.

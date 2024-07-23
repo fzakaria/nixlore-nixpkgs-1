@@ -1,15 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ollama: 0.2.7 -> 0.2.8
-Date: Tue, 23 Jul 2024 20:00:12 +0000
-Message-ID: <329353.c2246194969@nixpkgs.nixlore.dev>
-In-Reply-To: <329353@nixpkgs.nixlore.dev>
-References: <329353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] graylog-5_2: 5.2.7 -> 5.2.9
+Date: Tue, 23 Jul 2024 20:00:23 +0000
+Message-ID: <329492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329353#issuecomment-2246194969
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329492
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build ollama
+Bot-based backport to `release-24.05`, triggered by a label in #327730.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/329492
+base-commit: 4bf2a0c4fcc9a6bf81e02e4aa9b8462ae058c3cc

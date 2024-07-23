@@ -1,42 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyctl: 0.2.88 -> 0.2.94
-Date: Tue, 23 Jul 2024 08:26:49 +0000
-Message-ID: <329354.patch.f51f7f3bd348@nixpkgs.nixlore.dev>
-In-Reply-To: <329354@nixpkgs.nixlore.dev>
-References: <329354@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: step-cli
+Date: Tue, 23 Jul 2024 08:28:12 +0000
+Message-ID: <329329.c2244578119@nixpkgs.nixlore.dev>
+In-Reply-To: <329329@nixpkgs.nixlore.dev>
+References: <329329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329354/commits/f51f7f3bd348d8786150b7b3611d4ecc89237038
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329329#issuecomment-2244578119
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/flyctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
-index 58e17cd8a838..bc1ca7484287 100644
---- a/pkgs/development/web/flyctl/default.nix
-+++ b/pkgs/development/web/flyctl/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.2.88";
-+  version = "0.2.94";
- 
-   src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
-     rev = "v${version}";
--    hash = "sha256-eGeYCMwl4m9I+KYfLdh/zYb6xnJxYAI4bbJrtfv2ioA=";
-+    hash = "sha256-yw8c3afGmriEoewSA8gIcuVDfRUwXqG46fi36GCGQBM=";
-   };
- 
--  vendorHash = "sha256-c4hTDqJ7ss8iCf3FVuQHTe1Nsbzb7R6f2+evhzey1PE=";
-+  vendorHash = "sha256-L5tQ45Dujnef31Fs05mK5u+6zaGyJi1HkipOvkmra/0=";
- 
-   subPackages = [ "." ];
- 
+seems to have built fine for me on latest, being 996ec7cce165075f1c1e6d9550630264a5773deb. 
+`nix build -L github:nixos/nixpkgs/996ec7cce165075f1c1e6d9550630264a5773deb#step-cli`

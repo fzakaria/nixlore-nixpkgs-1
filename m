@@ -1,21 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.types-requests: 2.32.0.20240622 -> 2.32.0.20240712
+Subject: [PATCH 0/1] pypy27Packages.ray.optional-dependencies: fix the eval
 Date: Tue, 23 Jul 2024 20:44:40 +0000
-Message-ID: <329504@nixpkgs.nixlore.dev>
+Message-ID: <329505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329504
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329505
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Without the change the eval fails as:
+
+    $ nix build --no-link -f. pypy27Packages.kserve.dependencies
+    error:
+       … while evaluating the attribute 'passthru.optional-dependencies.serve-deps'
+         at pkgs/stdenv/generic/make-derivation.nix:633:14:
+          632|
+          633|      inherit passthru overrideAttrs;
+             |              ^
+          634|      inherit meta;
+
+       error: attribute 'optional-dependencies' missing
+       at pkgs/development/python-modules/kserve/default.nix:77:8:
+           76|     uvicorn
+           77|   ] ++ ray.passthru.optional-dependencies.serve-deps;
+             |        ^
+           78|
 
 ## Description of changes
 
 ## Things done
 
 - Built on platform(s)
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
@@ -33,7 +51,7 @@ Content-Transfer-Encoding: 8bit
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
@@ -43,5 +61,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/329504
+GitHub: https://github.com/NixOS/nixpkgs/pull/329505
 base-commit: 4c948891554ba3e18dc185fe533afa8ec8b14590

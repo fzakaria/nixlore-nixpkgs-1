@@ -1,15 +1,15 @@
-From: "fin444" <fin444@users.noreply.github.com>
+From: "duncanam" <duncanam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Docker socket location in /run/user?
-Date: Thu, 18 Jul 2024 00:16:25 +0000
-Message-ID: <265419.c2234858932@nixpkgs.nixlore.dev>
-In-Reply-To: <265419@nixpkgs.nixlore.dev>
-References: <265419@nixpkgs.nixlore.dev>
+Subject: Re: ranger: Can't `. ranger` to keep current directory
+Date: Tue, 23 Jul 2024 07:05:40 +0000
+Message-ID: <265438.c2244409200@nixpkgs.nixlore.dev>
+In-Reply-To: <265438@nixpkgs.nixlore.dev>
+References: <265438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265419#issuecomment-2234858932
-X-GitHub-Login: fin444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265438#issuecomment-2244409200
+X-GitHub-Login: duncanam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Accessing via root works fine when `virtualisation.docker.rootless.setSocketVariable = false;` so setting that is also an option
+Hello, is there any more interest in adding this capability? I use this very frequently on non-nix machines.

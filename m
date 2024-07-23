@@ -1,29 +1,31 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "MFlossmann" <MFlossmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gradle: fix update-deps.sh to use Nix bash
-Date: Tue, 23 Jul 2024 23:07:27 +0000
-Message-ID: <329272.rc1688815178@nixpkgs.nixlore.dev>
-In-Reply-To: <329272.patch.5c354f19ea79@nixpkgs.nixlore.dev>
-References: <329272@nixpkgs.nixlore.dev> <329272.patch.5c354f19ea79@nixpkgs.nixlore.dev>
+Subject: Request: Add ID mapping option to `containers.<name>.bindMounts`
+Date: Tue, 23 Jul 2024 23:07:58 +0000
+Message-ID: <329530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329272#discussion_r1688815178
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329530
+X-GitHub-Login: MFlossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/ghidra/build-extension.nix b/pkgs/tools/security/ghidra/build-extension.nix
-> @@ -26,9 +26,11 @@ let
->        preBuild = ''
->          # Set project name, otherwise defaults to directory name
->          echo -e '\nrootProject.name = "${pname}"' >> settings.gradle
-> +        ${args.preBuild or ""}
->        '';
->  
-> -      gradleFlags = [ "-PGHIDRA_INSTALL_DIR=${ghidra}/lib/ghidra" ];
-> +      gradleBuildTask = args.gradleBuildTask or "buildExtension";
+## Issue description
 
-```suggestion
-```
+Ownership assignment for binds in containers is quite a hassle, when both host and container are supposed to access a directory. [One solution is to mirror container and host users, with the same UID](https://discourse.nixos.org/t/host-permissions-for-container-bindmount/30613/3). This is functional, but quite finnick-y and probably a bit too advanced for less experienced users.
 
-It doesn't seem to be a convention to use `buildExtension`, so it's better to not have a default
+One solution for this use-case [was added relatively recently](https://github.com/systemd/systemd/pull/30080) (256-rc2) by using the `owneridmap` bind option (see [systemd-nspawnd(1)](https://www.freedesktop.org/software/systemd/man/latest/systemd-nspawn.html#Mount%20Options) ). However, id-mapping isn't available as an option for `containers.<name>.bindmounts`.
+
+### Proposal
+
+Add the option `containers.<name>.bindmounts.<name>.idMapping` with the options outlined in [systemd-nspawn(1)](https://www.freedesktop.org/software/systemd/man/latest/systemd-nspawn.html#Mount%20Options) with the possible values:
+
+- `noidmap`
+- `idmap`
+- `rootidmap`
+- `owneridmap`
+
+and add it to the `-bind=` option.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/329530

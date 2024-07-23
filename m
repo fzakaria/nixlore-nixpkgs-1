@@ -1,20 +1,15 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] knot-resolver: 5.7.3 -> 5.7.4
-Date: Tue, 23 Jul 2024 20:34:49 +0000
-Message-ID: <329491.c2246263068@nixpkgs.nixlore.dev>
-In-Reply-To: <329491@nixpkgs.nixlore.dev>
-References: <329491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trealla: 2.53.48 -> 2.55.3
+Date: Tue, 23 Jul 2024 20:34:59 +0000
+Message-ID: <329381.c2246263326@nixpkgs.nixlore.dev>
+In-Reply-To: <329381@nixpkgs.nixlore.dev>
+References: <329381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329491#issuecomment-2246263068
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329381#issuecomment-2246263326
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 329491` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- knot-resolver
-- knot-resolver.dev
+@NixOS/nixpkgs-merge-bot merge

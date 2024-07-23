@@ -1,15 +1,17 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crowdin-cli: 4.0.0 -> 4.1.0
-Date: Tue, 23 Jul 2024 14:47:26 +0000
-Message-ID: <329393.merged.1721746046@nixpkgs.nixlore.dev>
-In-Reply-To: <329393@nixpkgs.nixlore.dev>
-References: <329393@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxPackages_6_10.sysdig
+Date: Tue, 23 Jul 2024 14:47:49 +0000
+Message-ID: <329233.c2245464841@nixpkgs.nixlore.dev>
+In-Reply-To: <329233@nixpkgs.nixlore.dev>
+References: <329233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329393
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329233#issuecomment-2245464841
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f47ae784b17d3572397e146e4b6ec530c3363bd.
+~Ah 0.38.1 - got released somehow oversaw it https://github.com/draios/sysdig/releases/tag/0.38.1 should check first if that includes the fix~
+
+0.38.1 does not include a driver-bump

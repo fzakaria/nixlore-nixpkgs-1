@@ -1,38 +1,38 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] knot-dns: 3.3.7 -> 3.3.8
-Date: Tue, 23 Jul 2024 19:47:36 +0000
-Message-ID: <329488.patch.2f84187ab79d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python312Packages.libknot: 3.3.7 -> 3.3.8
+Date: Tue, 23 Jul 2024 19:47:37 +0000
+Message-ID: <329488.patch.cffc0588379c@nixpkgs.nixlore.dev>
 In-Reply-To: <329488@nixpkgs.nixlore.dev>
 References: <329488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329488/commits/2f84187ab79d1d895a046f4000d0a4c2eecac775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329488/commits/cffc0588379c2c41190a26ee6938230030fc6b4a
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.nic.cz/knot/knot-dns/-/releases/v3.3.8
-(cherry picked from commit e80982341ee3a40da4ca1e29ee6d05297b5f1d11)
+(cherry picked from commit 976ead65c8840afabeda804af90db9d12a56c674)
 ---
- pkgs/servers/dns/knot-dns/default.nix | 4 ++--
+ pkgs/development/python-modules/libknot/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
-index d9d6b2fd57b8..589c98a23138 100644
---- a/pkgs/servers/dns/knot-dns/default.nix
-+++ b/pkgs/servers/dns/knot-dns/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/libknot/default.nix b/pkgs/development/python-modules/libknot/default.nix
+index 7800dbd0f6b5..effdecfa624f 100644
+--- a/pkgs/development/python-modules/libknot/default.nix
++++ b/pkgs/development/python-modules/libknot/default.nix
+@@ -12,12 +12,12 @@
  
- stdenv.mkDerivation rec {
-   pname = "knot-dns";
+ buildPythonPackage rec {
+   pname = "libknot";
 -  version = "3.3.7";
 +  version = "3.3.8";
+   pyproject = true;
  
-   src = fetchurl {
-     url = "https://secure.nic.cz/files/knot-dns/knot-${version}.tar.xz";
--    sha256 = "18ceb398578342e9a3d5b75f2423945a2f8d1d7c730f24f4d2aa4a24b50e831d";
-+    sha256 = "498de8338489a625673797f7ecc921fa4490c826afbfa42fa66922b525089e6a";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-3t/YYP7Hnua3fZ4PPN59BcPKHWukygUlcBGfNPOjJAE=";
++    hash = "sha256-RG2NOFQC6rxeutawn3ArZy9uNLn+gPmEqrv1E0YYJx4=";
    };
  
-   outputs = [ "bin" "out" "dev" ];
+   postPatch = ''

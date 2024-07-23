@@ -1,19 +1,17 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-elixir: init at 0.12.0
-Date: Tue, 23 Jul 2024 12:36:53 +0000
-Message-ID: <326961.c2245138555@nixpkgs.nixlore.dev>
-In-Reply-To: <326961@nixpkgs.nixlore.dev>
-References: <326961@nixpkgs.nixlore.dev>
+Subject: Re: openmw: custom build of OpenSceneGraph is missing `osgdb_dae.so`
+Date: Tue, 23 Jul 2024 14:08:27 +0000
+Message-ID: <326874.c2245362300@nixpkgs.nixlore.dev>
+In-Reply-To: <326874@nixpkgs.nixlore.dev>
+References: <326874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326961#issuecomment-2245138555
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326874#issuecomment-2245362300
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 326961` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> 2\. Attempt to load any mod with `.dae` files
 
-  1 package built:
-
-- protoc-gen-elixir
+any details on how to do that?

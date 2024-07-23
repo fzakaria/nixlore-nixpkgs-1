@@ -1,41 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python312Packages.claripy: 9.2.110 -> 9.2.112
-Date: Tue, 23 Jul 2024 19:38:23 +0000
-Message-ID: <329485.patch.a5260070e8d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python312Packages.angr: 9.2.110 -> 9.2.112
+Date: Tue, 23 Jul 2024 19:38:24 +0000
+Message-ID: <329485.patch.db67864ee95c@nixpkgs.nixlore.dev>
 In-Reply-To: <329485@nixpkgs.nixlore.dev>
 References: <329485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329485/commits/a5260070e8d97c6d12980747ea5564819bd7f11e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329485/commits/db67864ee95ca045a12bd42f0419be7b1237e032
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/angr/claripy/compare/refs/tags/v9.2.110...v9.2.112
+Diff: https://github.com/angr/angr/compare/refs/tags/v9.2.110...v9.2.112
 ---
- pkgs/development/python-modules/claripy/default.nix | 4 ++--
+ pkgs/development/python-modules/angr/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/claripy/default.nix b/pkgs/development/python-modules/claripy/default.nix
-index 974435e16955..efcf200f4d41 100644
---- a/pkgs/development/python-modules/claripy/default.nix
-+++ b/pkgs/development/python-modules/claripy/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
+index 980861ae05d1..6f715ccbf160 100644
+--- a/pkgs/development/python-modules/angr/default.nix
++++ b/pkgs/development/python-modules/angr/default.nix
+@@ -36,7 +36,7 @@
  
  buildPythonPackage rec {
-   pname = "claripy";
+   pname = "angr";
 -  version = "9.2.110";
 +  version = "9.2.112";
    pyproject = true;
  
    disabled = pythonOlder "3.11";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
+@@ -45,7 +45,7 @@ buildPythonPackage rec {
      owner = "angr";
-     repo = "claripy";
+     repo = "angr";
      rev = "refs/tags/v${version}";
--    hash = "sha256-6bozYqTt90sieBYK/RBw28m95BGeMeMEDe07AL6r+eI=";
-+    hash = "sha256-UfHTV1I3V5NpeKAjXkQmaX6d/f7o+9QOsh1y2Ws02DA=";
+-    hash = "sha256-t0OgY8donh/axg3lgEENRxhx+qx9xNmV/oMBsy2DCa4=";
++    hash = "sha256-OrLkKPQFhcDv/9Rj8c6UYhS5QbpjfEXBSAK61Y1I6YQ=";
    };
  
-   # z3 does not provide a dist-info, so python-runtime-deps-check will fail
+   pythonRelaxDeps = [ "capstone" ];

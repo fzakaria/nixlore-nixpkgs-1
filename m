@@ -1,15 +1,17 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Warn about deprecated coqhammer package
-Date: Tue, 23 Jul 2024 10:00:30 +0000
-Message-ID: <329362.c2244779171@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jul 2024 10:01:39 +0000
+Message-ID: <329362.c2244781654@nixpkgs.nixlore.dev>
 In-Reply-To: <329362@nixpkgs.nixlore.dev>
 References: <329362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329362#issuecomment-2244779171
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329362#issuecomment-2244781654
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl I don't know how to express the fact that the coqhammer-tactic package only exist for more recent versions of Coq. Currently it's just a dummy duplicate of coqhammer for older versions, not nice but maybe acceptable (we have the same problem with mathcomp-classical, a recent subpackage of mathcomp-analysis and AFAIR we didn't found a nicer solution).
+> So that it works with current main branch (and future releases).
+
+Does the `coq-hammer` package work with current main branch? This `coqhammer` package is legacy one for Coq < 8.16.

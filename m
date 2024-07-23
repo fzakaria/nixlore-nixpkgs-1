@@ -1,32 +1,41 @@
-From: "gvolpe" <gvolpe@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us support notice for wayland screensharing - no longer can screenshare.
-Date: Tue, 23 Jul 2024 14:43:02 +0000
-Message-ID: <322970.c2245452638@nixpkgs.nixlore.dev>
-In-Reply-To: <322970@nixpkgs.nixlore.dev>
-References: <322970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pythonPackages: Add OpenStack Octavia client and Neutron bindings
+Date: Tue, 23 Jul 2024 18:57:36 +0000
+Message-ID: <322593.rc1688555824@nixpkgs.nixlore.dev>
+In-Reply-To: <322593.rc1684574542@nixpkgs.nixlore.dev>
+References: <322593@nixpkgs.nixlore.dev> <322593.rc1684574542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322970#issuecomment-2245452638
-X-GitHub-Login: gvolpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322593#discussion_r1688555824
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Which xdk-desktop-portal backend you use?
+> diff --git a/pkgs/development/python-modules/os-client-config/default.nix b/pkgs/development/python-modules/os-client-config/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    hash = "sha256-q8OKNR+MAG009+5fP2SN5ePs9kVcxdds/YidKRzfP04=";
+> +  };
+> +
+> +  nativeBuildInputs = [ setuptools ];
+> +
+> +  propagatedBuildInputs = [
+> +    glanceclient
+> +  ];
 
-As described in the comment, just the `xdg-desktop-portal` binary. I also tried to symlink it to `xdg-desktop-portal-hyprland`, but I got the pop-up message once again. I also tried adding both:
+`glanceclient` is a Python runtime dependency, so it should go in `dependencies`
 
-```nix
-systemd.tmpfiles.rules = [
-  "L+ /usr/libexec/xdg-desktop-portal - - - - ${pkgs.xdg-desktop-portal}/libexec/xdg-desktop-portal"
-  "L+ /usr/libexec/xdg-desktop-portal-hyprland - - - - ${pkgs.xdg-desktop-portal-hyprland}/libexec/xdg-desktop-portal-hyprland"
-];
-```
+`build-system` and `dependencies` were introduced recently to separate runtime & build time Python dependencies, and solve dependency propagation in Python.
 
-Sill out of luck. 
+> When should I use dependencies instead of propagatedBuildInputs ? Should, in python packing, propagatedBuildInputs be used ?
 
-> The best workaround that i think is the web app,
+If I am not mistaken,
 
-The web app is a no-op for me, I need to be able to look at the attendants while I present. Also, it doesn't work for me on Firefox (clicking on share screen results in nothing, but that's a problem for another day).
+* `build-system` is for build-time Python dependencies only (`setup_requires`)
+* `dependencies` is for runtime Python dependencies only (`install_requires`)
+* `propagatedBuildInputs` can be used if your package relies on a runtime dependency that is not a Python dependency for a Python package
 
-Downgrading the app + pipewire works fine for me now, so I don't plan to upgrade until they fix it in 5 years or so XD
+You can find more documentation/information here:
+* https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#buildpythonpackage-parameters-buildpythonpackage-parameters
+* https://github.com/NixOS/nixpkgs/pull/271597

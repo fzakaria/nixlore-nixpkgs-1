@@ -1,33 +1,49 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] digikam: modernize, update, and use Qt 6; libsForQt5.libqtav: drop
-Date: Tue, 23 Jul 2024 19:01:33 +0000
-Message-ID: <329470.rc1688561690@nixpkgs.nixlore.dev>
-In-Reply-To: <329470.rc1688545326@nixpkgs.nixlore.dev>
-References: <329470@nixpkgs.nixlore.dev> <329470.rc1688545326@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Firefox: 128.0 -> 128.0.2
+Date: Tue, 23 Jul 2024 19:02:27 +0000
+Message-ID: <329473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329470#discussion_r1688561690
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329473
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/digikam/package.nix b/pkgs/by-name/di/digikam/package.nix
-> @@ -1,149 +1,213 @@
-> [...]
->  }:
->  
-> -stdenv.mkDerivation rec {
-> -  pname   = "digikam";
-> -  version = "8.3.0";
-> +let
-> +  # Make sure the correct Darwin SDK is picked up.
-> +  inherit (qt6Packages.callPackage ({ stdenv }: stdenv) { }) mkDerivation;
+https://www.mozilla.org/en-US/firefox/128.0.2/releasenotes/
 
-Actually no, because half the stuff this depends on isn’t packaged for Darwin, sadly, so I gave up on making it work there. I can remove it.
+## Description of changes
 
-Some explanation for the future, though:
+## Things done
 
-`qt6Packages.callPackage` overrides `stdenv`. We can’t use `qt6Packages.callPackage` because this is in `pkgs/by-name`. As far as I can tell, things *happen* to work without it – you just get benign warnings about linking stuff with mismatching deployment target versions – but consider the case where a Qt 6 header starts including something from a system framework that is only present in the 11.0 SDK. In that case, the build would fail if you used the default SDK.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-After the Darwin SDK rework this should simplify to `darwin.sdkMinVersion = "11";` inside the `mkDerivation` or similar, so it won’t be this gross forever, at least.
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/329473
+base-commit: 42cc3406c5fa8e25217143401852150061a72e1f

@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.cryptography: 42.0.8 -> 43.0.0
-Date: Tue, 23 Jul 2024 08:50:52 +0000
-Message-ID: <328927.c2244627261@nixpkgs.nixlore.dev>
-In-Reply-To: <328927@nixpkgs.nixlore.dev>
-References: <328927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.type-infer: unbreak by relaxing dep constraint
+Date: Tue, 23 Jul 2024 08:50:55 +0000
+Message-ID: <329042.r2193375323@nixpkgs.nixlore.dev>
+In-Reply-To: <329042@nixpkgs.nixlore.dev>
+References: <329042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328927#issuecomment-2244627261
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329042#pullrequestreview-2193375323
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#329357
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

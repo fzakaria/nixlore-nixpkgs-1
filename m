@@ -1,15 +1,17 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_markdown-oxide:_0.0.21_=E2=86=92_0.23.1?=
-Date: Tue, 23 Jul 2024 11:25:04 +0000
-Message-ID: <329100.c2244975683@nixpkgs.nixlore.dev>
-In-Reply-To: <329100@nixpkgs.nixlore.dev>
-References: <329100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bicep: 0.28.1 -> 0.29.47
+Date: Tue, 23 Jul 2024 11:27:11 +0000
+Message-ID: <329347.r2193703390@nixpkgs.nixlore.dev>
+In-Reply-To: <329347@nixpkgs.nixlore.dev>
+References: <329347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329100#issuecomment-2244975683
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329347#pullrequestreview-2193703390
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is little difference.
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

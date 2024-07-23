@@ -1,52 +1,58 @@
 From: "Sebastian Sellmeier" <mail@sebastian-sellmeier.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sysdig: patch 'main.c' to fix build for 6.10-kernel
-Date: Tue, 23 Jul 2024 14:10:44 +0000
-Message-ID: <329418.patch.58bae1819e47@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sysdig: 0.38.0 -> 0.38.1
+Date: Tue, 23 Jul 2024 14:10:45 +0000
+Message-ID: <329418.patch.5947fd237644@nixpkgs.nixlore.dev>
 In-Reply-To: <329418@nixpkgs.nixlore.dev>
 References: <329418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329418/commits/58bae1819e47fd9cfc6955871e31766f32e31c39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329418/commits/5947fd237644a0413a555b3067f074e99e9260eb
 X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/sysdig/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/os-specific/linux/sysdig/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/sysdig/default.nix b/pkgs/os-specific/linux/sysdig/default.nix
-index f1abf6a7389c..f3cbaaded978 100644
+index f3cbaaded978..38779e28ceb1 100644
 --- a/pkgs/os-specific/linux/sysdig/default.nix
 +++ b/pkgs/os-specific/linux/sysdig/default.nix
-@@ -26,6 +26,7 @@
-   clang,
-   libbpf,
-   bpftools,
-+  fetchurl,
+@@ -30,7 +30,7 @@
  }:
  
  let
-@@ -49,6 +50,13 @@ let
-     hash = "sha256-FIlnJsNgofGo4HETEEpW28wpC3U9z5AZprwFR5AgFfA=";
+-  # Compare with https://github.com/draios/sysdig/blob/0.38.0/cmake/modules/falcosecurity-libs.cmake
++  # Compare with https://github.com/draios/sysdig/blob/0.38.1/cmake/modules/falcosecurity-libs.cmake
+   libsRev = "0.17.2";
+   libsHash = "sha256-BTLXtdU7GjOJReaycHvXkSd2vtybnCn0rTR7OEsvaMQ=";
+ 
+@@ -42,7 +42,7 @@ let
+     hash = "sha256-wvFdjsDtKH7CpbEpQjzWtLC4RVOU9+D2rSK0Xo1cJqo=";
    };
  
-+  # "main.c" from master after (https://github.com/falcosecurity/libs/pull/1884)
-+  # Remove when an upstream release includes the driver update
-+  driverKernel610MainC = fetchurl {
-+    url = "https://raw.githubusercontent.com/falcosecurity/libs/fa26daf65bb4117ecfe099fcad48ea75fe86d8bb/driver/main.c";
-+    hash = "sha256-VI/tOSXs5OcEDehSqICF3apmSnwe4QCmbkHz+DGH4uM=";
-+  };
-+
-   version = "0.38.0";
+-  # https://github.com/draios/sysdig/blob/0.38.0/cmake/modules/driver.cmake
++  # https://github.com/draios/sysdig/blob/0.38.1/cmake/modules/driver.cmake
+   driver = fetchFromGitHub {
+     owner = "falcosecurity";
+     repo = "libs";
+@@ -57,7 +57,7 @@ let
+     hash = "sha256-VI/tOSXs5OcEDehSqICF3apmSnwe4QCmbkHz+DGH4uM=";
+   };
+ 
+-  version = "0.38.0";
++  version = "0.38.1";
  in
  stdenv.mkDerivation {
-@@ -109,6 +117,7 @@ stdenv.mkDerivation {
+   pname = "sysdig";
+@@ -67,7 +67,7 @@ stdenv.mkDerivation {
+     owner = "draios";
+     repo = "sysdig";
+     rev = version;
+-    hash = "sha256-y6WArSz57w8vb3A3nHT37G6D8++6en2jQfeIS4YCD9U=";
++    hash = "sha256-oufRTr5TFdpF50pmem2L3bBFIfwxCR8f1xi0A328iHo=";
+   };
  
-     cp -r ${driver} driver-src
-     chmod -R +w driver-src
-+    cp ${driverKernel610MainC} driver-src/driver/main.c
- 
-     cmakeFlagsArray+=(
-       "-DFALCOSECURITY_LIBS_SOURCE_DIR=$(pwd)/libs"
+   nativeBuildInputs = [

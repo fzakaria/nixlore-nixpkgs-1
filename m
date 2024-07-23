@@ -1,49 +1,91 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "Moritz Sanft" <58110325+msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pyfwup: init at 0.4.0
-Date: Tue, 23 Jul 2024 06:22:51 +0000
-Message-ID: <329342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pyfwup: init at 0.4.0
+Date: Tue, 23 Jul 2024 06:22:52 +0000
+Message-ID: <329342.patch.0af444a75aa9@nixpkgs.nixlore.dev>
+In-Reply-To: <329342@nixpkgs.nixlore.dev>
+References: <329342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329342/commits/0af444a75aa9f1d12b4c15c267536299055ce91c
 X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds `pythonPackages.pyfwup`, which is a first step required to get [`pythonPackages.greatfet`](https://github.com/NixOS/nixpkgs/blob/1fd7cd8d60289138b4612a326eef058059ef8f43/pkgs/development/python-modules/greatfet/default.nix#L13) to work again.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pyfwup/default.nix         | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyfwup/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329342
-base-commit: 54ff685cc90f8be137879956e540b1b0f99ecde7
+diff --git a/pkgs/development/python-modules/pyfwup/default.nix b/pkgs/development/python-modules/pyfwup/default.nix
+new file mode 100644
+index 000000000000..2956c34b4685
+--- /dev/null
++++ b/pkgs/development/python-modules/pyfwup/default.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pyusb,
++  tqdm,
++  libusb1,
++  setuptools,
++  setuptools-git-versioning,
++  pythonOlder,
++}:
++
++buildPythonPackage rec {
++  pname = "pyfwup";
++  version = "0.4.0";
++
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "greatscottgadgets";
++    repo = "pyfwup";
++    rev = "refs/tags/${version}";
++    hash = "sha256-JSaAEGobdLqpSj9yvKrAsXfdkHpXSCcuGYRxz2QJqck=";
++  };
++
++  dependencies = [
++    pyusb
++    tqdm
++    libusb1
++  ];
++
++  build-system = [
++    setuptools
++    setuptools-git-versioning
++  ];
++
++  pythonImportsCheck = [
++    "fwup"
++    "fwup_utils"
++  ];
++
++  meta = {
++    description = "Python FirmWare UPgrader";
++    homepage = "https://github.com/greatscottgadgets/pyfwup";
++    license = lib.licenses.bsd3;
++    maintainers = [ lib.maintainers.msanft ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9e978ef41b43..6244c4730aa2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11322,6 +11322,10 @@ self: super: with self; {
+ 
+   pyfuse3 = callPackage ../development/python-modules/pyfuse3 { };
+ 
++  pyfwup = callPackage ../development/python-modules/pyfwup {
++    inherit (pkgs) libusb1;
++  };
++
+   pyfxa = callPackage ../development/python-modules/pyfxa { };
+ 
+   pyfzf = callPackage ../development/python-modules/pyfzf {

@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Enable override with dev branches
-Date: Tue, 23 Jul 2024 09:49:28 +0000
-Message-ID: <329356.merged.1721728168@nixpkgs.nixlore.dev>
-In-Reply-To: <329356@nixpkgs.nixlore.dev>
-References: <329356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] paperless-ngx: 2.10.1 -> 2.10.2
+Date: Tue, 23 Jul 2024 09:51:07 +0000
+Message-ID: <329103.merged.1721728267@nixpkgs.nixlore.dev>
+In-Reply-To: <329103@nixpkgs.nixlore.dev>
+References: <329103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329356
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329103
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9e5f6bfcd6d8025f6ee98c563c8e31eb322ec75.
+Merged into release-24.05 as 3355556c35a4c6e08edb1b274851aae5113a7270.

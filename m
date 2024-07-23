@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "VeilSilence" <VeilSilence@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mautrix: 0.20.4 -> 0.20.6
-Date: Tue, 23 Jul 2024 15:34:12 +0000
-Message-ID: <327483.merged.1721748852@nixpkgs.nixlore.dev>
-In-Reply-To: <327483@nixpkgs.nixlore.dev>
-References: <327483@nixpkgs.nixlore.dev>
+Subject: Re: ananicy-cpp service failure on hardened kernel
+Date: Tue, 23 Jul 2024 17:41:17 +0000
+Message-ID: <327382.c2245856527@nixpkgs.nixlore.dev>
+In-Reply-To: <327382@nixpkgs.nixlore.dev>
+References: <327382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327483
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327382#issuecomment-2245856527
+X-GitHub-Login: VeilSilence
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3c864e5fb311ab95550ac37b263193b0002e51b.
+In order ananicy-cpp to function, make sure that kernelparams "debugfs=off" is not set.

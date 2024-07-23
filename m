@@ -1,12 +1,12 @@
 From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rPackages: migrate code generation to use JSON
-Date: Tue, 23 Jul 2024 09:46:07 +0000
-Message-ID: <328272.rc1687766379@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jul 2024 09:49:03 +0000
+Message-ID: <328272.rc1687770307@nixpkgs.nixlore.dev>
 In-Reply-To: <328272.rc1686495480@nixpkgs.nixlore.dev>
 References: <328272@nixpkgs.nixlore.dev> <328272.rc1686495480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328272#discussion_r1687766379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328272#discussion_r1687770307
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,7 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +pkgs <- pkgs[order(names(pkgs))]
 > +brokenPkgs <- brokenPkgs[order(names(brokenPkgs))]
 
-Okay, so it turns out, that yes, the table ordering functions always use the "C" locale.
-See:
-https://rdatatable.gitlab.io/data.table/reference/setkey.html#details
-https://rdatatable.gitlab.io/data.table/reference/setorder.html#details
+When `pkgs` is still a data table the original script tries to sort it.
+And I found that the line that's supposed to do is a noop: `pkgs <- pkgs[order(Package)]`
+This is probably because the original table's ordering somehow overrides the result's ordering.
+
+However if I change this over to `pkgs <- pkgs[order(Package)]` then it actually returns a table that has its rows ordered according to the current locale.

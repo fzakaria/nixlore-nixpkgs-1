@@ -1,27 +1,23 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Add function to generate a config file with out of band values
-Date: Tue, 23 Jul 2024 10:27:24 +0000
-Message-ID: <328472.rc1687820287@nixpkgs.nixlore.dev>
-In-Reply-To: <328472.patch.fda72ae73b6b@nixpkgs.nixlore.dev>
-References: <328472@nixpkgs.nixlore.dev> <328472.patch.fda72ae73b6b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rPackages: migrate code generation to use JSON
+Date: Tue, 23 Jul 2024 11:14:12 +0000
+Message-ID: <328272.c2244957128@nixpkgs.nixlore.dev>
+In-Reply-To: <328272@nixpkgs.nixlore.dev>
+References: <328272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328472#discussion_r1687820287
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328272#issuecomment-2244957128
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/logging/filebeat.nix b/nixos/modules/services/logging/filebeat.nix
-> @@ -229,10 +229,11 @@ in
-> [...]
-> -          ${utils.genJqSecretsReplacementSnippet
-> -              cfg.settings
-> -              "/var/lib/filebeat/filebeat.yml"
-> -           }
-> +          ${utils.genConfigOutOfBand {
-> +              config = cfg.settings;
-> +              configLocation = "/var/lib/filebeat/filebeat.yml";
-> +              generator = utils.genConfigOutOfBandFormatAdapter json;
+Just pushed a commit that removes the usage of `setkey` alltogether.
 
-Shouldn't it be `yaml`? I assume the module used `json` due to `genJqSecretsReplacementSnippet`.
+It also now orders elements according to the unescaped names, like the original script did.
+
+Now the only "inconsistency", left is that the `depends` array is sorted by the escaped names, though I could change that, if that's better.
+However changing the ordering will cause rebuilds, which I don't want to do in this PR.
+So I'd only the codegen's code. 
+
+Personally, I don't have a preference over using the escaped or unescaped names, but I think it should be the same everywhere.

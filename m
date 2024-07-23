@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] package overrides using a mini module system
-Date: Sun, 21 Jul 2024 13:23:16 +0000
-Message-ID: <312432.c2241610145@nixpkgs.nixlore.dev>
-In-Reply-To: <312432@nixpkgs.nixlore.dev>
-References: <312432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ifcopenshell: 240611 -> 0.7.10, fix build and activate most tests
+Date: Tue, 23 Jul 2024 16:39:23 +0000
+Message-ID: <312381.rc1688379926@nixpkgs.nixlore.dev>
+In-Reply-To: <312381.rc1605498905@nixpkgs.nixlore.dev>
+References: <312381@nixpkgs.nixlore.dev> <312381.rc1605498905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312432#issuecomment-2241610145
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312381#discussion_r1688379926
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/ifcopenshell/default.nix b/pkgs/development/python-modules/ifcopenshell/default.nix
+> @@ -1,15 +1,21 @@
+> [...]
+>  , swig
+> +, mpfr
+>  , pcre
+>  , opencascade-occt
+>  , opencollada
+>  , libxml2
+> +, hdf5
+> +, zlib
 
-https://discourse.nixos.org/t/a-sad-state-of-nixpkgs/49397/5
+I ordered alphabetically.

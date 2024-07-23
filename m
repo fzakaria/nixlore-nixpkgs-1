@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mautrix: 0.20.4 -> 0.20.6
-Date: Tue, 23 Jul 2024 20:12:53 +0000
-Message-ID: <327483.c2246228688@nixpkgs.nixlore.dev>
-In-Reply-To: <327483@nixpkgs.nixlore.dev>
-References: <327483@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_zfs=5Funstable:_2.2.4-unstable-2024-05-29_?= =?utf-8?q?=E2=86=92_2.2.4-unstable-2024-07-15_+_merged_Linux_6.10_compat_?= =?utf-8?q?patches?=
+Date: Tue, 23 Jul 2024 21:11:32 +0000
+Message-ID: <327474.r2195099815@nixpkgs.nixlore.dev>
+In-Reply-To: <327474@nixpkgs.nixlore.dev>
+References: <327474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327483#issuecomment-2246228688
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327474#pullrequestreview-2195099815
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #329497
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

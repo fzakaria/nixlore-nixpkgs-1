@@ -1,105 +1,63 @@
 From: "PopeRigby" <poperigby@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/4]_vkquake:_1.22.3_=E2=86=92_1.31.0?=
-Date: Tue, 23 Jul 2024 04:07:32 +0000
-Message-ID: <329327.patch.950184cf58fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] maintainers: add poperigby
+Date: Tue, 23 Jul 2024 04:07:33 +0000
+Message-ID: <329327.patch.e55ed5e3949a@nixpkgs.nixlore.dev>
 In-Reply-To: <329327@nixpkgs.nixlore.dev>
 References: <329327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329327/commits/950184cf58fd257d2b7fab6400d8e59e19c4b6bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329327/commits/e55ed5e3949a9a012586d9951911e67b14276e9f
 X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Novum/vkQuake/releases/tag/1.31.0
 ---
- pkgs/games/quakespasm/vulkan.nix | 43 +++++++++++++++++++++++---------
- 1 file changed, 31 insertions(+), 12 deletions(-)
+ maintainers/maintainer-list.nix  | 5 +++++
+ pkgs/games/quakespasm/vulkan.nix | 4 +---
+ 2 files changed, 6 insertions(+), 3 deletions(-)
 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 28e1e618bac6..226fa54e4516 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -16230,6 +16230,11 @@
+     githubId = 4201956;
+     name = "pongo1231";
+   };
++  PopeRigby = {
++    name = "PopeRigby";
++    github = "poperigby";
++    githubId = 20866468;
++  };
+   poptart = {
+     email = "poptart@hosakacorp.net";
+     github = "terrorbyte";
 diff --git a/pkgs/games/quakespasm/vulkan.nix b/pkgs/games/quakespasm/vulkan.nix
-index 81c49e5a017c..2f91ff92c0eb 100644
+index 2f91ff92c0eb..eead5476e415 100644
 --- a/pkgs/games/quakespasm/vulkan.nix
 +++ b/pkgs/games/quakespasm/vulkan.nix
-@@ -1,30 +1,52 @@
--{ lib, stdenv, fetchFromGitHub, makeWrapper
--, SDL2, gzip, libvorbis, libmad, vulkan-headers, vulkan-loader, moltenvk
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  meson,
-+  ninja,
-+  glslang,
-+  pkg-config,
-+  flac,
-+  libopus,
-+  opusfile,
-+  makeWrapper,
-+  SDL2,
-+  gzip,
-+  libvorbis,
-+  libmad,
-+  vulkan-headers,
-+  vulkan-loader,
-+  moltenvk,
+@@ -14,7 +14,6 @@
+   gzip,
+   libvorbis,
+   libmad,
+-  vulkan-headers,
+   vulkan-loader,
+   moltenvk,
  }:
- 
- stdenv.mkDerivation rec {
-   pname = "vkquake";
--  version = "1.22.3";
-+  version = "1.31.0";
- 
-   src = fetchFromGitHub {
-     owner = "Novum";
-     repo = "vkQuake";
-     rev = version;
--    sha256 = "sha256-+8DU1QT3Lgqf1AIReVnXQ2Lq6R6eBb8VjdkJfAn/Rtc=";
-+    sha256 = "sha256-3xWwqN0EcwDMEhVxfLa0bMMClM+zELEFWzO/EJvPNs0=";
-   };
- 
--  sourceRoot = "${src.name}/Quake";
--
-   nativeBuildInputs = [
-     makeWrapper
-+    glslang
-+    meson
-+    ninja
-+    pkg-config
-     vulkan-headers
+@@ -36,7 +35,6 @@ stdenv.mkDerivation rec {
+     meson
+     ninja
+     pkg-config
+-    vulkan-headers
    ];
  
    buildInputs = [
--    gzip
-     SDL2
--    libvorbis
-+    flac
-+    gzip
-     libmad
-+    libopus
-+    libvorbis
-+    opusfile
-     vulkan-loader
-   ] ++ lib.optional stdenv.isDarwin moltenvk;
+@@ -80,6 +78,6 @@ stdenv.mkDerivation rec {
+     '';
  
-@@ -34,19 +56,16 @@ stdenv.mkDerivation rec {
-     mkdir -p "$out/bin"
-   '';
- 
--  makeFlags = [ "prefix=$(out) bindir=$(out)/bin" ];
--
-   env = lib.optionalAttrs stdenv.isDarwin {
-     NIX_CFLAGS_COMPILE = "-Wno-error=unused-but-set-variable";
+     platforms = with platforms; linux ++ darwin;
+-    maintainers = with maintainers; [ ylh ];
++    maintainers = with maintainers; [ PopeRigby ylh ];
    };
- 
-   postFixup = ''
-+    cp vkquake "$out/bin"
-     wrapProgram $out/bin/vkquake \
-       --prefix LD_LIBRARY_PATH : ${vulkan-loader}/lib
-   '';
- 
--  enableParallelBuilding = true;
--
-   meta = with lib; {
-     description = "Vulkan Quake port based on QuakeSpasm";
-     mainProgram = "vkquake";
+ }

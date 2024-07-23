@@ -1,36 +1,63 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] slack: fix update script
-Date: Tue, 23 Jul 2024 09:54:45 +0000
-Message-ID: <329370.patch.b3be02beaaf6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] slack: 4.38.125 -> 4.39.90
+Date: Tue, 23 Jul 2024 09:54:46 +0000
+Message-ID: <329370.patch.7ab0f4fca9de@nixpkgs.nixlore.dev>
 In-Reply-To: <329370@nixpkgs.nixlore.dev>
 References: <329370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329370/commits/b3be02beaaf6ceedad411220863c0e82eba9a1b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329370/commits/7ab0f4fca9de157f5bb8502afbf8eb40b2833555
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream changed file locations.
+https://slack.com/release-notes/linux
 ---
- .../networking/instant-messengers/slack/update.sh           | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../instant-messengers/slack/default.nix       | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/slack/update.sh b/pkgs/applications/networking/instant-messengers/slack/update.sh
-index eacd7b4284c7..8b66e3000284 100755
---- a/pkgs/applications/networking/instant-messengers/slack/update.sh
-+++ b/pkgs/applications/networking/instant-messengers/slack/update.sh
-@@ -19,9 +19,9 @@ if [[ "$nixpkgs_linux_version" == "$latest_linux_version" && \
-   exit 0
- fi
+diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
+index e27bbcdb1bca..3a26639e2ed9 100644
+--- a/pkgs/applications/networking/instant-messengers/slack/default.nix
++++ b/pkgs/applications/networking/instant-messengers/slack/default.nix
+@@ -45,14 +45,14 @@ let
  
--linux_url="https://downloads.slack-edge.com/releases/linux/${latest_linux_version}/prod/x64/slack-desktop-${latest_linux_version}-amd64.deb"
--mac_url="https://downloads.slack-edge.com/releases/macos/${latest_mac_version}/prod/x64/Slack-${latest_mac_version}-macOS.dmg"
--mac_arm_url="https://downloads.slack-edge.com/releases/macos/${latest_mac_version}/prod/arm64/Slack-${latest_mac_version}-macOS.dmg"
-+linux_url="https://downloads.slack-edge.com/desktop-releases/linux/x64/${latest_linux_version}/slack-desktop-${latest_linux_version}-amd64.deb"
-+mac_url="https://downloads.slack-edge.com/desktop-releases/mac/universal/${latest_mac_version}/Slack-${latest_mac_version}-macOS.dmg"
-+mac_arm_url="https://downloads.slack-edge.com/desktop-releases/mac/arm64/${latest_mac_version}/Slack-${latest_mac_version}-macOS.dmg"
- linux_sha256=$(nix-prefetch-url ${linux_url})
- mac_sha256=$(nix-prefetch-url ${mac_url})
- mac_arm_sha256=$(nix-prefetch-url ${mac_arm_url})
+   pname = "slack";
+ 
+-  x86_64-darwin-version = "4.38.121";
+-  x86_64-darwin-sha256 = "1w0s6j8z8961sv4y00jxpy5gjlj0dswyxs15c7isb26ii11nn1i2";
++  x86_64-darwin-version = "4.39.90";
++  x86_64-darwin-sha256 = "0wdvsw0m1jks1n97anzamssicl9jfx9js480q3kl9hd80viz97lq";
+ 
+-  x86_64-linux-version = "4.38.125";
+-  x86_64-linux-sha256 = "sha256-BJeFXZ8STbMCmGvYRoFsfsyIpGukQkuwv0m2NzE+89c=";
++  x86_64-linux-version = "4.39.90";
++  x86_64-linux-sha256 = "00ygbka304xnh99s17hh51lxjdkv2flh6nmn143dkj7qqabgrll8";
+ 
+-  aarch64-darwin-version = "4.38.121";
+-  aarch64-darwin-sha256 = "161z947p7a2d7584hybl77chab8y027cqpph2hd2s4b5k6bchkj5";
++  aarch64-darwin-version = "4.39.90";
++  aarch64-darwin-sha256 = "0rm0khbf2bqxs2ddlmss7m3sb5yy05lb96kv0a065ifadzcf5zsb";
+ 
+   version = {
+     x86_64-darwin = x86_64-darwin-version;
+@@ -65,15 +65,15 @@ let
+     base = "https://downloads.slack-edge.com";
+   in {
+     x86_64-darwin = fetchurl {
+-      url = "${base}/releases/macos/${version}/prod/x64/Slack-${version}-macOS.dmg";
++      url = "${base}/desktop-releases/mac/universal/${version}/Slack-${version}-macOS.dmg";
+       sha256 = x86_64-darwin-sha256;
+     };
+     x86_64-linux = fetchurl {
+-      url = "${base}/releases/linux/${version}/prod/x64/slack-desktop-${version}-amd64.deb";
++      url = "${base}/desktop-releases/linux/x64/${version}/slack-desktop-${version}-amd64.deb";
+       sha256 = x86_64-linux-sha256;
+     };
+     aarch64-darwin = fetchurl {
+-      url = "${base}/releases/macos/${version}/prod/arm64/Slack-${version}-macOS.dmg";
++      url = "${base}/desktop-releases/mac/arm64/${version}/Slack-${version}-macOS.dmg";
+       sha256 = aarch64-darwin-sha256;
+     };
+   }.${system} or throwSystem;

@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qrtool: 0.11.2 -> 0.11.3
-Date: Tue, 23 Jul 2024 19:58:11 +0000
-Message-ID: <329240.merged.1721764691@nixpkgs.nixlore.dev>
-In-Reply-To: <329240@nixpkgs.nixlore.dev>
-References: <329240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] graylog-6_0: init at 6.0.4
+Date: Tue, 23 Jul 2024 19:59:24 +0000
+Message-ID: <329274.c2246192059@nixpkgs.nixlore.dev>
+In-Reply-To: <329274@nixpkgs.nixlore.dev>
+References: <329274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329240
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329274#issuecomment-2246192059
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4263efbf54ad06cd8a6cbd07b648d7cbd69a564.
+Result of `nixpkgs-review pr 329274` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  1 package built:
+
+- graylog-6_0

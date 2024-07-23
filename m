@@ -1,29 +1,27 @@
 From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] todesk: init at 4.7.2.0
-Date: Tue, 23 Jul 2024 08:25:31 +0000
-Message-ID: <310474.rc1687644695@nixpkgs.nixlore.dev>
-In-Reply-To: <310474.patch.0295652d91b3@nixpkgs.nixlore.dev>
-References: <310474@nixpkgs.nixlore.dev> <310474.patch.0295652d91b3@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jul 2024 08:26:37 +0000
+Message-ID: <310474.rc1687646381@nixpkgs.nixlore.dev>
+In-Reply-To: <310474.patch.1c77c14c21d4@nixpkgs.nixlore.dev>
+References: <310474@nixpkgs.nixlore.dev> <310474.patch.1c77c14c21d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310474#discussion_r1687644695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310474#discussion_r1687646381
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/to/todesk/package.nix b/pkgs/by-name/to/todesk/package.nix
-> @@ -0,0 +1,147 @@
+> diff --git a/nixos/modules/services/monitoring/todesk.nix b/nixos/modules/services/monitoring/todesk.nix
+> @@ -0,0 +1,43 @@
 > [...]
-> +          --replace '/opt/todesk' "$out/opt/todesk"
-> +        substituteInPlace "$out/share/applications/todesk.desktop" \
-> +          --replace "$out/opt/todesk/bin/ToDesk" "$out/opt/todesk/bin/ToDesk-Wrap"
-> +        runHook postInstall
-> +  '';
+> +in
 > +
-> +  meta = {
-> +    description = "A Remote Desktop Application";
+> +{
+> +
+> +  ###### interface
+> +  options = {
+> +
+> +    services.todesk.enable = lib.mkEnableOption "ToDesk daemon";
 
-```suggestion
-    description = "Remote Desktop Application";
-```
+Are there no settings?

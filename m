@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KMail: missing dependencies
-Date: Tue, 23 Jul 2024 14:45:02 +0000
-Message-ID: <329423.c2245457546@nixpkgs.nixlore.dev>
-In-Reply-To: <329423@nixpkgs.nixlore.dev>
-References: <329423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crowdin-cli: 4.0.0 -> 4.1.0
+Date: Tue, 23 Jul 2024 14:47:21 +0000
+Message-ID: <329393.r2194218825@nixpkgs.nixlore.dev>
+In-Reply-To: <329393@nixpkgs.nixlore.dev>
+References: <329393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329423#issuecomment-2245457546
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329393#pullrequestreview-2194218825
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You need to use `programs.kde-pim.enable`.
+Approved.
+
+Reviewed-by: DamienCassou <DamienCassou@users.noreply.github.com>

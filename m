@@ -1,50 +1,113 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python312Packages.pdfminer-six: 20231228 -> 20240706
-Date: Tue, 23 Jul 2024 13:27:07 +0000
-Message-ID: <329409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python312Packages.pdfminer-six: 20231228 -> 20240706
+Date: Tue, 23 Jul 2024 13:27:08 +0000
+Message-ID: <329409.patch.2b87db2b51f4@nixpkgs.nixlore.dev>
+In-Reply-To: <329409@nixpkgs.nixlore.dev>
+References: <329409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329409/commits/2b87db2b51f4961d4ff9cddb009b84097ca7de7f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Diff: https://github.com/pdfminer/pdfminer.six/compare/20231228...20240706
 
 Changelog: https://github.com/pdfminer/pdfminer.six/blob/20240706/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pdfminer-six/default.nix   | 27 +++++++------------
+ .../disable-setuptools-git-versioning.patch   |  6 +++--
+ 2 files changed, 14 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329409
-base-commit: daa5739d1a339bff793ab4c722adb4cb49633087
+diff --git a/pkgs/development/python-modules/pdfminer-six/default.nix b/pkgs/development/python-modules/pdfminer-six/default.nix
+index d07e11c8fcbf..1f736189e85c 100644
+--- a/pkgs/development/python-modules/pdfminer-six/default.nix
++++ b/pkgs/development/python-modules/pdfminer-six/default.nix
+@@ -2,12 +2,9 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  importlib-metadata,
+-  isPy3k,
+   cryptography,
+   charset-normalizer,
+   pythonOlder,
+-  typing-extensions,
+   pytestCheckHook,
+   setuptools,
+   substituteAll,
+@@ -16,16 +13,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "pdfminer-six";
+-  version = "20231228";
++  version = "20240706";
+   pyproject = true;
+ 
+-  disabled = !isPy3k;
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "pdfminer";
+     repo = "pdfminer.six";
+-    rev = version;
+-    hash = "sha256-LXPECQQojD3IY9zRkrDBufy4A8XUuYiRpryqUx/I3qo=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-aY7GQADRxeiclr6/G3RRgrPcl8rGiC85JYEIjIa+vG0=";
+   };
+ 
+   patches = [
+@@ -35,17 +32,12 @@ buildPythonPackage rec {
+     })
+   ];
+ 
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs =
+-    [
+-      charset-normalizer
+-      cryptography
+-    ]
+-    ++ lib.optionals (pythonOlder "3.8") [
+-      importlib-metadata
+-      typing-extensions
+-    ];
++  dependencies = [
++    charset-normalizer
++    cryptography
++  ];
+ 
+   postInstall = ''
+     for file in $out/bin/*.py; do
+@@ -67,6 +59,7 @@ buildPythonPackage rec {
+   };
+ 
+   meta = with lib; {
++    changelog = "https://github.com/pdfminer/pdfminer.six/blob/${src.rev}/CHANGELOG.md";
+     description = "PDF parser and analyzer";
+     homepage = "https://github.com/pdfminer/pdfminer.six";
+     license = licenses.mit;
+diff --git a/pkgs/development/python-modules/pdfminer-six/disable-setuptools-git-versioning.patch b/pkgs/development/python-modules/pdfminer-six/disable-setuptools-git-versioning.patch
+index 2dec0e147b9f..809cc024ff2e 100644
+--- a/pkgs/development/python-modules/pdfminer-six/disable-setuptools-git-versioning.patch
++++ b/pkgs/development/python-modules/pdfminer-six/disable-setuptools-git-versioning.patch
+@@ -1,13 +1,15 @@
++diff --git a/setup.py b/setup.py
++index 42764e2..e7b93d3 100644
+ --- a/setup.py
+ +++ b/setup.py
+-@@ -7,10 +7,7 @@
++@@ -19,10 +19,7 @@ if sys.version_info < (3, 12):
+  
+  setup(
+      name="pdfminer.six",
+ -    setuptools_git_versioning={
+ -        "enabled": True,
+ -    },
+--    setup_requires=["setuptools-git-versioning<2"],
++-    setup_requires=["setuptools-git-versioning<3"],
+ +    version="@version@",
+      packages=["pdfminer"],
+      package_data={"pdfminer": ["cmap/*.pickle.gz", "py.typed"]},

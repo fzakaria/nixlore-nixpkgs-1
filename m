@@ -1,30 +1,21 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "amesgen" <amesgen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] digikam: modernize, update, and use Qt 6; libsForQt5.libqtav: drop
-Date: Tue, 23 Jul 2024 18:51:30 +0000
-Message-ID: <329470.rc1688547936@nixpkgs.nixlore.dev>
-In-Reply-To: <329470.patch.5ca94336fde2@nixpkgs.nixlore.dev>
-References: <329470@nixpkgs.nixlore.dev> <329470.patch.5ca94336fde2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazecor: 1.4.0 -> 1.4.2
+Date: Tue, 23 Jul 2024 18:53:49 +0000
+Message-ID: <329454.r2194796191@nixpkgs.nixlore.dev>
+In-Reply-To: <329454@nixpkgs.nixlore.dev>
+References: <329454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329470#discussion_r1688547936
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329454#pullrequestreview-2194796191
+X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/digikam/package.nix b/pkgs/by-name/di/digikam/package.nix
-> @@ -1,149 +1,213 @@
-> [...]
-> -    homepage = "https://www.digikam.org";
-> -    maintainers = with maintainers; [ ];
-> -    platforms = platforms.linux;
-> +  meta = {
-> +    description = "Photo management application";
-> +    homepage = "https://www.digikam.org/";
-> +    changelog = "${finalAttrs.src.meta.homepage}-/blob/master/project/NEWS.${finalAttrs.version}";
-> +    sourceProvenance = [ lib.sourceTypes.fromSource ];
+Approved.
 
-```suggestion
-```
+Thanks!
 
-https://nixos.org/manual/nixpkgs/unstable/#sec-meta-sourceProvenance
+I think it would also have been fine to update #329211 for that instead of opening a new PR, but either approach is good by me.
+
+Reviewed-by: amesgen <amesgen@users.noreply.github.com>

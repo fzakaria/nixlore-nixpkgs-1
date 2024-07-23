@@ -1,15 +1,89 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python312Packages.pypdf: 4.2.0 -> 4.3.1
-Date: Tue, 23 Jul 2024 17:09:22 +0000
-Message-ID: <328940.c2245791767@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jul 2024 18:14:36 +0000
+Message-ID: <328940.c2245935859@nixpkgs.nixlore.dev>
 In-Reply-To: <328940@nixpkgs.nixlore.dev>
 References: <328940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328940#issuecomment-2245791767
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328940#issuecomment-2245935859
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It fixed the build of mandown that I hit during nixpkgs-review.
+Result of `nixpkgs-review pr 328940` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages marked as broken and skipped:
+
+- python311Packages.llama-index
+- python311Packages.llama-index-readers-file
+- python311Packages.llama-index-readers-file.dist
+- python311Packages.llama-index-readers-s3
+- python311Packages.llama-index-readers-s3.dist
+- python311Packages.llama-index.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+
+  60 packages built:
+
+- alpaca
+- calibre-web
+- calibre-web.dist
+- cewler
+- cewler.dist
+- comic-mandown
+- comic-mandown.dist
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- diffoscopeMinimal
+- diffoscopeMinimal.dist
+- diffoscopeMinimal.man
+- mdbook-pdf-outline
+- mdbook-pdf-outline.dist
+- open-webui
+- open-webui.dist
+- pretix
+- pretix.dist
+- python311Packages.camelot
+- python311Packages.camelot.dist
+- python311Packages.comicon
+- python311Packages.comicon.dist
+- python311Packages.fpdf2
+- python311Packages.fpdf2.dist
+- python311Packages.mandown
+- python311Packages.mandown.dist
+- python311Packages.pypdf
+- python311Packages.pypdf.dist
+- python311Packages.pypdf.doc
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python312Packages.camelot
+- python312Packages.camelot.dist
+- python312Packages.comicon
+- python312Packages.comicon.dist
+- python312Packages.fpdf2
+- python312Packages.fpdf2.dist
+- python312Packages.mandown
+- python312Packages.mandown.dist
+- python312Packages.pypdf
+- python312Packages.pypdf.dist
+- python312Packages.pypdf.doc
+- tests.dotnet.structured-attrs.check-output
+- tests.dotnet.use-dotnet-from-env.fallback
+- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
+- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
+- tests.substitute.legacySingleArg
+- tests.substitute.legacySingleReplace
+- tests.substitute.legacyString
+- tests.substitute.legacyVar
+- tests.substitute.substitutions
+- tests.testers.testEqualContents.emptyFileAndDir
+- tests.testers.testEqualContents.equalDir
+- tests.testers.testEqualContents.equalExe
+- tests.testers.testEqualContents.fileDiff
+- tests.testers.testEqualContents.fileMissing
+- tests.testers.testEqualContents.nonExistentPath
+- tests.testers.testEqualContents.unequalExe
+- tests.testers.testEqualContents.unequalExeInDir

@@ -1,78 +1,50 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] code-server: 4.89.1 -> 4.91.1
-Date: Tue, 23 Jul 2024 11:47:10 +0000
-Message-ID: <329385.patch.cb210c2cac05@nixpkgs.nixlore.dev>
-In-Reply-To: <329385@nixpkgs.nixlore.dev>
-References: <329385@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.ocrmypdf: 16.4.1 -> 16.4.2
+Date: Tue, 23 Jul 2024 11:47:52 +0000
+Message-ID: <329386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329385/commits/cb210c2cac057322f93c927a4b9806ee75320957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329386
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/coder/code-server/compare/v4.89.1...v4.91.1
+## Description of changes
+Diff: https://github.com/ocrmypdf/OCRmyPDF/compare/v16.4.1...v16.4.2
 
-Changelog: https://github.com/coder/code-server/blob/v4.91.1/CHANGELOG.md
+Changelog: https://github.com/ocrmypdf/OCRmyPDF/blob/v16.4.2/docs/release_notes.rst
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/servers/code-server/default.nix | 9 +++++----
- pkgs/top-level/all-packages.nix      | 2 +-
- 2 files changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/servers/code-server/default.nix b/pkgs/servers/code-server/default.nix
-index 0fd434ab1009..5fd0f7867dcd 100644
---- a/pkgs/servers/code-server/default.nix
-+++ b/pkgs/servers/code-server/default.nix
-@@ -71,18 +71,18 @@ let
-   # To compute the commit when upgrading this derivation, do:
-   # `$ git rev-parse <git-rev>` where <git-rev> is the git revision of the `src`
-   # Example: `$ git rev-parse v4.16.1`
--  commit = "effc6e95b4ad1c5ac5f9083ec06663ba4a2e005c";
-+  commit = "1962f48b7f71772dc2c060dbaa5a6b4c0792a549";
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "code-server";
--  version = "4.89.1";
-+  version = "4.91.1";
- 
-   src = fetchFromGitHub {
-     owner = "coder";
-     repo = "code-server";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-exFt7dgy076MJJKDzTRRlTVjucfIXVaXKgurYfJ1Uvo=";
-+    hash = "sha256-w0+lg/DcxKLrAz6DQGQ9+yPn42LrQ95Yn16IKNfqPvE=";
-   };
- 
-   yarnCache = stdenv.mkDerivation {
-@@ -114,7 +114,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     outputHashMode = "recursive";
-     outputHashAlgo = "sha256";
--    outputHash = "sha256-BYz7ym+tsdbExUNOL3GV0wSMYuy4Q0GadZterH0ZGM0=";
-+    outputHash = "sha256-LCmygPid6VJqR1PCOMk/Hc6bo4nwsLwYr7O1p3FQVvQ=";
-   };
- 
-   nativeBuildInputs = [
-@@ -311,6 +311,7 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   meta = {
-+    changelog = "https://github.com/coder/code-server/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-     description = "Run VS Code on a remote server";
-     longDescription = ''
-       code-server is VS Code running on a remote server, accessible through the
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5353924ee1d2..cdc399edc1f2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -34810,7 +34810,7 @@ with pkgs;
-   };
- 
-   code-server = callPackage ../servers/code-server {
--    nodejs = nodejs_18;
-+    nodejs = nodejs_20;
-     inherit (darwin.apple_sdk.frameworks) AppKit Cocoa CoreServices Security;
-     inherit (darwin) cctools;
-     inherit (nodePackages) node-gyp;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/329386
+base-commit: 65f98a6801b89162cd0cf3b0f4be53c62b6811f2

@@ -1,15 +1,25 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pipewire with gstreamerSupport = false;
-Date: Tue, 23 Jul 2024 07:21:43 +0000
-Message-ID: <328854.closed.1721719303@nixpkgs.nixlore.dev>
-In-Reply-To: <328854@nixpkgs.nixlore.dev>
-References: <328854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maxima: 5.46.0 -> 5.47.0, add patch for CVE-2024-34490
+Date: Tue, 23 Jul 2024 07:42:10 +0000
+Message-ID: <329007.c2244486078@nixpkgs.nixlore.dev>
+In-Reply-To: <329007@nixpkgs.nixlore.dev>
+References: <329007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328854
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329007#issuecomment-2244486078
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 329007` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built:
+
+- cantor (libsForQt5.cantor ,plasma5Packages.cantor)
+- labplot
+- maxima
+- maxima-ecl
+- sage
+- sageWithDoc
+- wxmaxima

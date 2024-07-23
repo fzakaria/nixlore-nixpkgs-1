@@ -1,49 +1,15 @@
-From: "Mihai Fufezan" <mihai@fufexan.net>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdg-desktop-portal-hyprland: add security patch
-Date: Tue, 23 Jul 2024 18:47:28 +0000
-Message-ID: <329472.patch.300e06cf5691@nixpkgs.nixlore.dev>
-In-Reply-To: <329472@nixpkgs.nixlore.dev>
-References: <329472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport staging-24.05] pipewire: 1.0.7 -> 1.2.0, xdg-desktop-portal-hyprland: 1.3.1 -> 1.3.3
+Date: Tue, 23 Jul 2024 18:48:12 +0000
+Message-ID: <329457.c2245996295@nixpkgs.nixlore.dev>
+In-Reply-To: <329457@nixpkgs.nixlore.dev>
+References: <329457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329472/commits/300e06cf5691eb081896c9c0b3a5ed70e15b9ccf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329457#issuecomment-2245996295
 X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch fixes a long-standing RCE vulnerability in
-xdg-desktop-portal-hyprland
-(https://github.com/hyprwm/xdg-desktop-portal-hyprland/issues/242),
-which was only discovered recently.
----
- .../hyprwm/xdg-desktop-portal-hyprland/default.nix     | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix b/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix
-index 2825ef3a6563..f0b3cf66e462 100644
---- a/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix
-+++ b/pkgs/applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , stdenv
-+, fetchpatch
- , fetchFromGitHub
- , cmake
- , pkg-config
-@@ -33,6 +34,15 @@ stdenv.mkDerivation (self: {
-     hash = "sha256-wP611tGIWBA4IXShWbah7TxqdbvhfcfT2vnXalX/qzk=";
-   };
- 
-+  patches = [
-+    # Fixes a long-standing RCE vulnerability (hyprwm/xdg-desktop-portal-hyprland#242)
-+    # Can be removed after v1.3.3
-+    (fetchpatch {
-+      url = "https://github.com/hyprwm/xdg-desktop-portal-hyprland/commit/84a9cdca3adcf1cb288c2d38f8c6fc1835a3ae23.patch";
-+      hash = "sha256-rdu+8KDa1o125GZKTYquZfS8JG05odlzDzz8QxRoQYk=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     cmake
-     pkg-config
+Done in https://github.com/NixOS/nixpkgs/pull/329472.

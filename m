@@ -1,113 +1,63 @@
-From: "Emily" <vcs@emily.moe>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] libsForQt5.libqtav: drop
-Date: Tue, 23 Jul 2024 18:37:03 +0000
-Message-ID: <329470.patch.fee2b5c4dc9f@nixpkgs.nixlore.dev>
-In-Reply-To: <329470@nixpkgs.nixlore.dev>
-References: <329470@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] knot-resolver: 5.7.3 -> 5.7.4
+Date: Tue, 23 Jul 2024 18:37:33 +0000
+Message-ID: <329471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329470/commits/fee2b5c4dc9fb52ffc245be3bff8f8725c5f2ac5
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329471
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Abandoned upstream, only works with old versions of FFmpeg, and the
-only reverse dependency (digiKam) hadn’t actually been using it in
-quite a while.
----
- .../development/libraries/libqtav/default.nix | 71 -------------------
- pkgs/top-level/qt5-packages.nix               |  2 -
- 2 files changed, 73 deletions(-)
- delete mode 100644 pkgs/development/libraries/libqtav/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/libraries/libqtav/default.nix b/pkgs/development/libraries/libqtav/default.nix
-deleted file mode 100644
-index 17862e23b75b..000000000000
---- a/pkgs/development/libraries/libqtav/default.nix
-+++ /dev/null
-@@ -1,71 +0,0 @@
--{ mkDerivation
--, lib
--, fetchFromGitHub
--, extra-cmake-modules
--, qtbase
--, qtmultimedia
--, qttools
--, libGL
--, libX11
--, libass
--, openal
--, ffmpeg_4
--, libuchardet
--, alsa-lib
--, libpulseaudio
--, libva
--}:
--
--mkDerivation rec {
--  pname = "libqtav";
--  version = "unstable-2020-09-10";
--
--  nativeBuildInputs = [ extra-cmake-modules qttools ];
--  buildInputs = [
--    qtbase
--    qtmultimedia
--    libGL
--    libX11
--    libass
--    openal
--    ffmpeg_4
--    libuchardet
--    alsa-lib
--    libpulseaudio
--    libva
--  ];
--
--  src = fetchFromGitHub {
--    sha256 = "0qwrk40dihkbwmm7krz6qaqyn9v3qdjnd2k9b4s3a67x4403pib3";
--    rev = "2a470d2a8d2fe22fae969bee5d594909a07b350a";
--    repo = "QtAV";
--    owner = "wang-bin";
--    fetchSubmodules = true;
--  };
--
--  # Make sure libqtav finds its libGL dependency at both link and run time
--  # by adding libGL to rpath. Not sure why it wasn't done automatically like
--  # the other libraries as `libGL` is part of our `buildInputs`.
--  NIX_CFLAGS_LINK = "-Wl,-rpath,${libGL}/lib";
--
--  cmakeFlags = [
--    # RPATH of binary /nix/store/.../bin/... contains a forbidden reference to /build/
--    "-DCMAKE_SKIP_BUILD_RPATH=ON"
--  ];
--
--  preFixup = ''
--    mkdir -p "$out/bin"
--    cp -a "./bin/"* "$out/bin"
--  '';
--
--  stripDebugList = [ "lib" "libexec" "bin" "qml" ];
--
--  meta =  with lib; {
--    description = "Multimedia playback framework based on Qt + FFmpeg";
--    #license = licenses.lgpl21; # For the libraries / headers only.
--    license = licenses.gpl3; # With the examples (under bin) and most likely some of the optional dependencies used.
--    homepage = "http://www.qtav.org/";
--    maintainers = [ maintainers.jraygauthier ];
--    platforms = platforms.linux;
--  };
--}
-diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
-index f3ce480c9ac0..2b1ec20bfa7d 100644
---- a/pkgs/top-level/qt5-packages.nix
-+++ b/pkgs/top-level/qt5-packages.nix
-@@ -173,8 +173,6 @@ in (noExtraAttrs (kdeFrameworks // plasmaMobileGear // plasma5 // plasma5.thirdP
- 
-   libqofono = callPackage ../development/libraries/libqofono { };
- 
--  libqtav = callPackage ../development/libraries/libqtav { };
--
-   libquotient = callPackage ../development/libraries/libquotient { };
- 
-   libqaccessibilityclient = callPackage ../development/libraries/libqaccessibilityclient { };
+### Security:
+- reduce buffering of transmitted data, especially TCP-based in userspace
+   Also expose some of the new tweaks in lua:
+    (require 'ffi').C.the_worker.engine.net.tcp.user_timeout = 1000
+    (require
+'ffi').C.the_worker.engine.net.listen_{tcp,udp}_buflens.{snd,rcv}
+
+### Improvements:
+- add the fresh DNSSEC root key "KSK-2024" already, Key ID 38696 ([!1556](https://gitlab.nic.cz/knot/knot-resolver/-/merge_requests/1556))
+
+### Incompatible changes:
+- libknot 3.0.x support is dropped ([!1558](https://gitlab.nic.cz/knot/knot-resolver/-/merge_requests/1558))
+   Upstream last maintained 3.0.x in spring 2022.
+
+https://gitlab.nic.cz/knot/knot-resolver/-/releases/v5.7.4
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/329471
+base-commit: 748db8ec5cbae3c0bddf63845dc4de51ec6a68d9

@@ -1,39 +1,39 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] emacsPackages.isearch-plus: implement passthru.updateScript
-Date: Tue, 23 Jul 2024 03:15:30 +0000
-Message-ID: <329321.patch.1fca32c0e56a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] emacsPackages.isearch-prop: implement passthru.updateScript
+Date: Tue, 23 Jul 2024 03:15:31 +0000
+Message-ID: <329321.patch.64cde9937259@nixpkgs.nixlore.dev>
 In-Reply-To: <329321@nixpkgs.nixlore.dev>
 References: <329321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329321/commits/1fca32c0e56ad4f20da86b467b49a29661698e1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329321/commits/64cde99372598078c1d0500cccb15d57e0963368
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../elisp-packages/manual-packages/isearch-plus/default.nix    | 3 +++
+ .../elisp-packages/manual-packages/isearch-prop/default.nix    | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/isearch-plus/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/isearch-plus/default.nix
-index 6c12d37664ae..c2764968bcb5 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/isearch-plus/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/isearch-plus/default.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/isearch-prop/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/isearch-prop/default.nix
+index fb4cf005b08f..9ed9618e22fd 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/isearch-prop/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/isearch-prop/default.nix
 @@ -2,6 +2,7 @@
    lib,
-   melpaBuild,
    fetchFromGitHub,
+   melpaBuild,
 +  unstableGitUpdater,
  }:
  
  melpaBuild {
-@@ -16,6 +17,8 @@ melpaBuild {
-     hash = "sha256-kD+Fyps3fc5YK6ATU1nrkKHazGMYJnU2gRcpQZf6A1E=";
+@@ -15,6 +16,8 @@ melpaBuild {
+     hash = "sha256-A1Kt4nm7iRV9J5yaLupwiNL5g7ddZvQs79dggmqZ7Rk=";
    };
  
-+  passthru.updateScript = unstableGitUpdater { };
++  passthru.updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
 +
    meta = {
      homepage = "https://www.emacswiki.org/emacs/IsearchPlus";
-     description = "Extensions to isearch";
+     description = "Search text- or overlay-property contexts";

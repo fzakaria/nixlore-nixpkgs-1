@@ -1,53 +1,241 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] digikam: modernize, update, and use Qt 6; libsForQt5.libqtav: drop
-Date: Tue, 23 Jul 2024 18:36:57 +0000
-Message-ID: <329470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] digikam: reformat with `nixfmt-rfc-style`
+Date: Tue, 23 Jul 2024 18:36:58 +0000
+Message-ID: <329470.patch.60b1c879b2a2@nixpkgs.nixlore.dev>
+In-Reply-To: <329470@nixpkgs.nixlore.dev>
+References: <329470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329470/commits/60b1c879b2a20b83c44e8c5987c9c3b73ae58d30
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-As part of my quest to get rid of FFmpeg 4, I noticed that digiKam was depending on an unmaintained library called QtAV. As it turns out, it wasn‘t actually using the library at all, but I gave it a bump to prepare it for FFmpeg 7 and updated the whole thing to Qt 6 for good measure too. There are a couple of features still missing from the Qt 6 version, but some new ones that are exclusive to it as well.
-
-I‘ve tested various parts of the application‘s functionality and it seems to work fine.
-
-@eclairevoyant I noticed you added `cmake` to `depsBuildBuild` even though it was already in `nativeBuildInputs`. Can you help me understand if that was necessary and if I should keep it here?
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/di/digikam/package.nix | 198 +++++++++++++++-------------
+ 1 file changed, 106 insertions(+), 92 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329470
-base-commit: 4a4bda41144b8b585653f2498b7223727691e4b6
+diff --git a/pkgs/by-name/di/digikam/package.nix b/pkgs/by-name/di/digikam/package.nix
+index 8a83cf6583cc..c3c8a913cafd 100644
+--- a/pkgs/by-name/di/digikam/package.nix
++++ b/pkgs/by-name/di/digikam/package.nix
+@@ -1,43 +1,52 @@
+-{ stdenv, config, lib, fetchurl, cmake, doxygen, extra-cmake-modules, wrapGAppsHook3
+-
+-# For `digitaglinktree`
+-, perl, sqlite
+-
+-, libsForQt5
+-
+-, bison
+-, boost
+-, eigen
+-, exiv2
+-, ffmpeg_4
+-, flex
+-, graphviz
+-, imagemagick
+-, lcms2
+-, lensfun
+-, libgphoto2
+-, liblqr1
+-, libusb1
+-, libheif
+-, libGL
+-, libGLU
+-, opencv
+-, pcre
+-, x265
+-, jasper
+-
+-, bash
+-# For panorama and focus stacking
+-, enblend-enfuse
+-, hugin
+-, gnumake
+-
+-, cudaSupport ? config.cudaSupport
+-, cudaPackages ? {}
++{
++  stdenv,
++  config,
++  lib,
++  fetchurl,
++  cmake,
++  doxygen,
++  extra-cmake-modules,
++  wrapGAppsHook3,
++
++  # For `digitaglinktree`
++  perl,
++  sqlite,
++
++  libsForQt5,
++
++  bison,
++  boost,
++  eigen,
++  exiv2,
++  ffmpeg_4,
++  flex,
++  graphviz,
++  imagemagick,
++  lcms2,
++  lensfun,
++  libgphoto2,
++  liblqr1,
++  libusb1,
++  libheif,
++  libGL,
++  libGLU,
++  opencv,
++  pcre,
++  x265,
++  jasper,
++
++  bash,
++  # For panorama and focus stacking
++  enblend-enfuse,
++  hugin,
++  gnumake,
++
++  cudaSupport ? config.cudaSupport,
++  cudaPackages ? { },
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  pname   = "digikam";
++  pname = "digikam";
+   version = "8.3.0";
+ 
+   src = fetchurl {
+@@ -56,60 +65,59 @@ stdenv.mkDerivation rec {
+     libsForQt5.kdoctools
+     libsForQt5.wrapQtAppsHook
+     wrapGAppsHook3
+-  ] ++ lib.optionals cudaSupport (with cudaPackages; [
+-    cuda_nvcc
+-  ]);
+-
+-  buildInputs = [
+-    bison
+-    boost
+-    eigen
+-    exiv2
+-    ffmpeg_4
+-    flex
+-    graphviz
+-    imagemagick
+-    lcms2
+-    lensfun
+-    libgphoto2
+-    libheif
+-    liblqr1
+-    libusb1
+-    libGL
+-    libGLU
+-    opencv
+-    pcre
+-    x265
+-    jasper
+-  ] ++ (with libsForQt5; [
+-    libkipi
+-    libksane
+-    libqtav
+-
+-    qtbase
+-    qtxmlpatterns
+-    qtsvg
+-    qtwebengine
+-    qtnetworkauth
+-
+-    akonadi-contacts
+-    kcalendarcore
+-    kconfigwidgets
+-    kcoreaddons
+-    kfilemetadata
+-    knotifications
+-    knotifyconfig
+-    ktextwidgets
+-    kwidgetsaddons
+-    kxmlgui
+-
+-    breeze-icons
+-    marble
+-    oxygen
+-    threadweaver
+-  ]) ++ lib.optionals cudaSupport (with cudaPackages; [
+-    cuda_cudart
+-  ]);
++  ] ++ lib.optionals cudaSupport (with cudaPackages; [ cuda_nvcc ]);
++
++  buildInputs =
++    [
++      bison
++      boost
++      eigen
++      exiv2
++      ffmpeg_4
++      flex
++      graphviz
++      imagemagick
++      lcms2
++      lensfun
++      libgphoto2
++      libheif
++      liblqr1
++      libusb1
++      libGL
++      libGLU
++      opencv
++      pcre
++      x265
++      jasper
++    ]
++    ++ (with libsForQt5; [
++      libkipi
++      libksane
++      libqtav
++
++      qtbase
++      qtxmlpatterns
++      qtsvg
++      qtwebengine
++      qtnetworkauth
++
++      akonadi-contacts
++      kcalendarcore
++      kconfigwidgets
++      kcoreaddons
++      kfilemetadata
++      knotifications
++      knotifyconfig
++      ktextwidgets
++      kwidgetsaddons
++      kxmlgui
++
++      breeze-icons
++      marble
++      oxygen
++      threadweaver
++    ])
++    ++ lib.optionals cudaSupport (with cudaPackages; [ cuda_cudart ]);
+ 
+   postPatch = ''
+     substituteInPlace \
+@@ -131,7 +139,13 @@ stdenv.mkDerivation rec {
+ 
+   preFixup = ''
+     qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
+-    qtWrapperArgs+=(--prefix PATH : ${lib.makeBinPath [ gnumake hugin enblend-enfuse ]})
++    qtWrapperArgs+=(--prefix PATH : ${
++      lib.makeBinPath [
++        gnumake
++        hugin
++        enblend-enfuse
++      ]
++    })
+     qtWrapperArgs+=(--suffix DK_PLUGIN_PATH : ${placeholder "out"}/${libsForQt5.qtbase.qtPluginPrefix}/${pname})
+     substituteInPlace $out/bin/digitaglinktree \
+       --replace "/usr/bin/perl" "${perl}/bin/perl" \

@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build(deps): bump cachix/install-nix-action from 26 to 27
-Date: Tue, 23 Jul 2024 15:44:03 +0000
-Message-ID: <313109.c2245601006@nixpkgs.nixlore.dev>
-In-Reply-To: <313109@nixpkgs.nixlore.dev>
-References: <313109@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Remove old / unused JDK derivations
+Date: Tue, 23 Jul 2024 15:57:02 +0000
+Message-ID: <313208.c2245631914@nixpkgs.nixlore.dev>
+In-Reply-To: <313208@nixpkgs.nixlore.dev>
+References: <313208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313109#issuecomment-2245601006
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313208#issuecomment-2245631914
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This started causing `pkgs/by-name` check failures on master, see https://github.com/NixOS/nixpkgs/pull/329436 for the partial revert
+I think this sounds good. Re Oracle SDK, I personally do not use it, but is there a use case for people who would want to deploy that install via NixOS if they are purchasing support from Oracle? My initial thought is that that'd something which a user of paid software would handle on their own. For anyone using the software free of charge, OpenJDK seems like it should suffice just fine.

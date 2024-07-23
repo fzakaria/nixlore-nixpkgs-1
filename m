@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "haslersn" <haslersn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kcov: 42 -> 43
-Date: Tue, 23 Jul 2024 19:09:15 +0000
-Message-ID: <329480.patch.77a2c73fa371@nixpkgs.nixlore.dev>
-In-Reply-To: <329480@nixpkgs.nixlore.dev>
-References: <329480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] any-nix-shell: 2.0.0 -> 2.0.1
+Date: Tue, 23 Jul 2024 19:09:29 +0000
+Message-ID: <329469.r2194838978@nixpkgs.nixlore.dev>
+In-Reply-To: <329469@nixpkgs.nixlore.dev>
+References: <329469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329480/commits/77a2c73fa3716506d13f5888dc8a68413f7993f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329469#pullrequestreview-2194838978
+X-GitHub-Login: haslersn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/kcov/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/analysis/kcov/default.nix b/pkgs/development/tools/analysis/kcov/default.nix
-index 473dc9d7a4bb..efb0bba4a1b2 100644
---- a/pkgs/development/tools/analysis/kcov/default.nix
-+++ b/pkgs/development/tools/analysis/kcov/default.nix
-@@ -17,13 +17,13 @@ let
-   self =
-     stdenv.mkDerivation rec {
-       pname = "kcov";
--      version = "42";
-+      version = "43";
- 
-       src = fetchFromGitHub {
-         owner = "SimonKagstrom";
-         repo = "kcov";
-         rev = "v${version}";
--        sha256 = "sha256-8/182RjuNuyFzSyCgyyximGaveDyhStwIQg29S5U/pI=";
-+        sha256 = "sha256-hRJYuHNSXyRoUDBF/yIPXPcBBxZoTO5cgoB2tBhKPwY=";
-       };
- 
-       preConfigure = "patchShebangs src/bin-to-c-source.py";
+Reviewed-by: haslersn <haslersn@users.noreply.github.com>

@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromedriver: fix build failure on aarch64-darwin
-Date: Tue, 23 Jul 2024 20:26:50 +0000
-Message-ID: <329204.c2246250738@nixpkgs.nixlore.dev>
-In-Reply-To: <329204@nixpkgs.nixlore.dev>
-References: <329204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] knot-resolver: 5.7.3 -> 5.7.4
+Date: Tue, 23 Jul 2024 20:34:49 +0000
+Message-ID: <329491.c2246263068@nixpkgs.nixlore.dev>
+In-Reply-To: <329491@nixpkgs.nixlore.dev>
+References: <329491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329204#issuecomment-2246250738
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329491#issuecomment-2246263068
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wait, I'm confused. How do we have unzip on Linux, but not Darwin? Does our default unpacking logic handle different file types depending on platform? What the fuck
+Result of `nixpkgs-review pr 329491` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- knot-resolver
+- knot-resolver.dev

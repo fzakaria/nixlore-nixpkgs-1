@@ -1,27 +1,15 @@
-From: "Tochiaha" <Tochiaha@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gvmd: init at 23.4.0
-Date: Tue, 23 Jul 2024 12:45:55 +0000
-Message-ID: <303758.rc1688001746@nixpkgs.nixlore.dev>
-In-Reply-To: <303758.patch.c719f6479720@nixpkgs.nixlore.dev>
-References: <303758@nixpkgs.nixlore.dev> <303758.patch.c719f6479720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpra: 4.4.6 -> 5.0.9
+Date: Tue, 23 Jul 2024 13:25:57 +0000
+Message-ID: <303930.c2245252462@nixpkgs.nixlore.dev>
+In-Reply-To: <303930@nixpkgs.nixlore.dev>
+References: <303930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303758#discussion_r1688001746
-X-GitHub-Login: Tochiaha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303930#issuecomment-2245252462
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gv/gvmd/package.nix b/pkgs/by-name/gv/gvmd/package.nix
-> @@ -0,0 +1,155 @@
-> [...]
-> +      -DGVM_CERT_RES_DIR=$out/share/gvm/cert \
-> +      -DGVM_CA_DIR=$out/var/lib/gvm/gvmd/trusted_certs \
-> +      -DGVM_LIB_INSTALL_DIR=$out/lib \
-> +      -DGVM_SCANNER_CERTIFICATE=$out/var/lib/gvm/CA/servercert.pem \
-> +      -DGVM_SCANNER_KEY=$out/var/lib/gvm/private/CA/serverkey.pem \
-> +      -DGVM_CLIENT_CERTIFICATE=$out/var/lib/gvm/CA/clientcert.pem \
-> +      -DGVM_CLIENT_KEY=$out/var/lib/gvm/private/CA/clientkey.pem \
-> +      -DGVM_CA_CERTIFICATE=$out/var/lib/gvm/CA/cacert.pem \
-
-Same here "gvm".
+This needs updating for https://github.com/NixOS/nixpkgs/pull/324179. Our current Xpra server version is incompatible with the official 6.x clients, so it’d be great to get an update.

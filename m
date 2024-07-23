@@ -1,15 +1,15 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .envrc: add dotenv_if_exists
-Date: Tue, 23 Jul 2024 12:51:38 +0000
-Message-ID: <327493.c2245167536@nixpkgs.nixlore.dev>
-In-Reply-To: <327493@nixpkgs.nixlore.dev>
-References: <327493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mautrix: 0.20.4 -> 0.20.6
+Date: Tue, 23 Jul 2024 15:34:12 +0000
+Message-ID: <327483.merged.1721748852@nixpkgs.nixlore.dev>
+In-Reply-To: <327483@nixpkgs.nixlore.dev>
+References: <327483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327493#issuecomment-2245167536
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327483
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any chance to have this considered? @infinisil
+Merged into master as b3c864e5fb311ab95550ac37b263193b0002e51b.

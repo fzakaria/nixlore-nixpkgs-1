@@ -1,37 +1,20 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.libpysal: 4.11.0 -> 4.12.0
-Date: Tue, 23 Jul 2024 20:11:06 +0000
-Message-ID: <329440.c2246226028@nixpkgs.nixlore.dev>
-In-Reply-To: <329440@nixpkgs.nixlore.dev>
-References: <329440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] python312Packages.mautrix: 0.20.4 -> 0.20.6
+Date: Tue, 23 Jul 2024 20:12:53 +0000
+Message-ID: <329497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329440#issuecomment-2246226028
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329497
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 329440` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-24.05`, triggered by a label in #327483.
 
-  4 packages failed to build:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- python311Packages.momepy
-- python311Packages.momepy.dist
-- python312Packages.momepy
-- python312Packages.momepy.dist
-
-  12 packages built:
-
-- python311Packages.inequality
-- python311Packages.inequality.dist
-- python311Packages.libpysal
-- python311Packages.libpysal.dist
-- python311Packages.mapclassify
-- python311Packages.mapclassify.dist
-- python312Packages.inequality
-- python312Packages.inequality.dist
-- python312Packages.libpysal
-- python312Packages.libpysal.dist
-- python312Packages.mapclassify
-- python312Packages.mapclassify.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/329497
+base-commit: 4bf2a0c4fcc9a6bf81e02e4aa9b8462ae058c3cc

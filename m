@@ -1,21 +1,24 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: diffoscope
-Date: Tue, 23 Jul 2024 18:06:58 +0000
-Message-ID: <328350.c2245920495@nixpkgs.nixlore.dev>
-In-Reply-To: <328350@nixpkgs.nixlore.dev>
-References: <328350@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python312Packages.etebase (for etesync-dav)
+Date: Tue, 23 Jul 2024 18:20:56 +0000
+Message-ID: <328382.c2245945608@nixpkgs.nixlore.dev>
+In-Reply-To: <328382@nixpkgs.nixlore.dev>
+References: <328382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328350#issuecomment-2245920495
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328382#issuecomment-2245945608
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Ugh, this breakage also hit nixos-24.05 branch (the stable channel).
-> 
-> Oh, it was a very small (imagemagic) update too: [d35a2e8](https://github.com/NixOS/nixpkgs/commit/d35a2e8d0297d8cc30d1b3a6d2c6a5b66a3cb044) (magemagick: 7.1.1-34 -> 7.1.1-35)
+Looked through `etebase` upstream and there is an issue about it:
+https://github.com/etesync/etebase-py/issues/50
 
-I find it a bit confusing since they state that they follow SemVer (can be seen at the top of the changelog you shared), and yet, most of their releases fall in the "prerelease" category (X.Y.Z-N)  according to [SemVer](https://semver.org/spec/v2.0.0.html#spec-item-9), which indicates that (and I quote): "A pre-release version indicates that the version is unstable and might not satisfy the intended compatibility requirements as denoted by its associated normal version."
+It mentioned that support for python312 in `rust-cpython` (that is used in `flapigen-rs`) is unlikely.
+But 3 week ago PR was merged that supposedly fixed python312 support (also has something related to `_PyUnicode_Ready` from this error):
+https://github.com/dgrunwald/rust-cpython/pull/295
+Tag with fix:
+https://github.com/dgrunwald/rust-cpython/tree/0.7.2
 
-So, it follows that we cannot freely track changes to ImageMagick, or else we might break stuff. Not very SemVer friendly, IMHO.
+So there may be an upstream fix, if somebody who understands it all can pass it through `flapigen-rs` and `etebase-py`.

@@ -1,64 +1,34 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pysolcast: 2.0.3 -> 2.0.5
-Date: Tue, 23 Jul 2024 20:45:00 +0000
-Message-ID: <329506.patch.ecee8076d995@nixpkgs.nixlore.dev>
-In-Reply-To: <329506@nixpkgs.nixlore.dev>
-References: <329506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aplpy: fix build
+Date: Tue, 23 Jul 2024 20:47:04 +0000
+Message-ID: <329394.c2246281207@nixpkgs.nixlore.dev>
+In-Reply-To: <329394@nixpkgs.nixlore.dev>
+References: <329394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329506/commits/ecee8076d9950b06c903d2203b4fbe64317d87de
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329394#issuecomment-2246281207
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mcaulifn/solcast/compare/refs/tags/v2.0.3...v2.0.5
+Result of `nixpkgs-review pr 329394` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/mcaulifn/solcast/releases/tag/v2.0.5
----
- .../development/python-modules/pysolcast/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+  16 packages built:
 
-diff --git a/pkgs/development/python-modules/pysolcast/default.nix b/pkgs/development/python-modules/pysolcast/default.nix
-index 395130f01636..84178ddb5b41 100644
---- a/pkgs/development/python-modules/pysolcast/default.nix
-+++ b/pkgs/development/python-modules/pysolcast/default.nix
-@@ -4,17 +4,18 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   isodate,
-+  poetry-core,
-+  poetry-dynamic-versioning,
-   pytestCheckHook,
-   pythonOlder,
-   pyyaml,
-   requests,
-   responses,
--  poetry-core,
- }:
- 
- buildPythonPackage rec {
-   pname = "pysolcast";
--  version = "2.0.3";
-+  version = "2.0.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -23,12 +24,15 @@ buildPythonPackage rec {
-     owner = "mcaulifn";
-     repo = "solcast";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-BMM6eDloyLee7mkwUE9HpWcRUE62y43YivRjDbwAqIk=";
-+    hash = "sha256-NssU1RZU5Xc9s6E4nnjYElAGZrE4ER2jSzamrCx/Yng=";
-   };
- 
-   pythonRelaxDeps = [ "responses" ];
- 
--  build-system = [ poetry-core ];
-+  build-system = [
-+    poetry-core
-+    poetry-dynamic-versioning
-+  ];
- 
- 
-   dependencies = [
+- python311Packages.aplpy
+- python311Packages.aplpy.dist
+- python311Packages.glueviz
+- python311Packages.glueviz.dist
+- python311Packages.pvextractor
+- python311Packages.pvextractor.dist
+- python311Packages.spectral-cube
+- python311Packages.spectral-cube.dist
+- python312Packages.aplpy
+- python312Packages.aplpy.dist
+- python312Packages.glueviz
+- python312Packages.glueviz.dist
+- python312Packages.pvextractor
+- python312Packages.pvextractor.dist
+- python312Packages.spectral-cube
+- python312Packages.spectral-cube.dist

@@ -1,17 +1,17 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firebase-tools: 13.13.2 -> 13.13.3
-Date: Tue, 23 Jul 2024 16:26:43 +0000
-Message-ID: <329445.r2194475120@nixpkgs.nixlore.dev>
-In-Reply-To: <329445@nixpkgs.nixlore.dev>
-References: <329445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.momepy: 0.7.0 -> 0.8.0
+Date: Tue, 23 Jul 2024 16:27:44 +0000
+Message-ID: <329442.c2245699270@nixpkgs.nixlore.dev>
+In-Reply-To: <329442@nixpkgs.nixlore.dev>
+References: <329442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329445#pullrequestreview-2194475120
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329442#issuecomment-2245699270
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+>  (Package updates) Added a release notes entry if the change is major or breaking
 
-Reviewed-by: JarvisCraft <JarvisCraft@users.noreply.github.com>
+The change is technically breaking, but does this warrant an entry into the release note?

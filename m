@@ -1,17 +1,17 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.discordpy: 2.3.2 -> 2.4.0
-Date: Tue, 23 Jul 2024 18:36:22 +0000
-Message-ID: <324743.r2194756401@nixpkgs.nixlore.dev>
-In-Reply-To: <324743@nixpkgs.nixlore.dev>
-References: <324743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argc: 1.14.0 -> 1.19.0
+Date: Tue, 23 Jul 2024 19:34:45 +0000
+Message-ID: <324665.r2191888347@nixpkgs.nixlore.dev>
+In-Reply-To: <324665@nixpkgs.nixlore.dev>
+References: <324665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324743#pullrequestreview-2194756401
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324665#pullrequestreview-2191888347
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: GetPsyched <GetPsyched@users.noreply.github.com>
+Please pass `glibcLocales` directly instead of passing `pkgs`. Passing `pkgs` directly would make `<pkg>.override`-ing difficult.

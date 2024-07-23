@@ -1,73 +1,49 @@
-From: "Robert Hensing" <roberth@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc/README: Add function Inputs guidelines
-Date: Tue, 23 Jul 2024 12:37:45 +0000
-Message-ID: <329400.patch.667f3a73f7ed@nixpkgs.nixlore.dev>
-In-Reply-To: <329400@nixpkgs.nixlore.dev>
-References: <329400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arc-browser: 1.51.0-51691 -> 1.52.0-51895
+Date: Tue, 23 Jul 2024 12:40:50 +0000
+Message-ID: <329401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329400/commits/667f3a73f7ed070b570c03d63275acc301e7de54
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329401
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/README.md | 33 +++++++++++++++++++++++++--------
- 1 file changed, 25 insertions(+), 8 deletions(-)
+## Description of changes
 
-diff --git a/doc/README.md b/doc/README.md
-index a060876969c9..f527c1c5e30e 100644
---- a/doc/README.md
-+++ b/doc/README.md
-@@ -251,25 +251,42 @@ You, as the writer of documentation, are still in charge of its content.
-   For example:
- 
-   ```markdown
--  # pkgs.coolFunction
-+  # pkgs.coolFunction {#pkgs.coolFunction}
- 
--  Description of what `coolFunction` does.
-+  `pkgs.coolFunction` *`name`* *`config`*
- 
--  ## Inputs
-+  Description of what `callPackage` does.
- 
--  `coolFunction` expects a single argument which should be an attribute set, with the following possible attributes:
- 
--  `name` (String)
-+  ## Inputs {#pkgs-coolFunction-inputs}
-+
-+  If something's special about `coolFunction`'s general argument handling, you can say so here.
-+  Otherwise, just describe the single argument or start the arguments' definition list without introduction.
-+
-+  *`name`* (String)
- 
-   : The name of the resulting image.
- 
--  `tag` (String; _optional_)
-+  *`config`* (Attribute set)
-+
-+  : Introduce the parameter. Maybe you have a test to make sure `{ }` is a sensible default; then you can say: these attributes are optional; `{ }` is a valid argument.
- 
--  : Tag of the generated image.
-+    `outputHash` (String; _optional_)
- 
--    _Default:_ the output path's hash.
-+    : A brief explanation including when and when not to pass this attribute.
-+
-+    : _Default:_ the output path's hash.
-   ```
- 
-+  Checklist:
-+  - Start with a synopsis, to show the order of positional arguments.
-+  - Metavariables are in emphasized code spans: ``` *`arg1`* ```. Metavariables are placeholders where users may write arbitrary expressions. This includes positional arguments.
-+  - Attribute names are regular code spans: ``` `attr1` ```. These identifiers can _not_ be picked freely by users, so they are _not_ metavariables.
-+  - _optional_ attributes have a _`Default:`_ if it's easily described as a value.
-+  - _optional_ attributes have a _`Default behavior:`_ if it's not easily described using a value.
-+  - Nix types aren't in code spans, because they are not code
-+  - Nix types are capitalized, to distinguish them from the camelCase [Module System](#module-system) types, which _are_ code and behave like functions.
-+
- #### Examples
- 
- To define a referenceable figure use the following fencing:
+Changelog: https://arc.net/e/60112968-86B0-4696-9438-5DAB53B397C3
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/329401
+base-commit: f9e9e91587171c2e110cd454b556265a0dc24022

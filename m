@@ -1,37 +1,15 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] knot-dns: 3.3.7 -> 3.3.8
-Date: Tue, 23 Jul 2024 10:04:57 +0000
-Message-ID: <329373.patch.e80982341ee3@nixpkgs.nixlore.dev>
-In-Reply-To: <329373@nixpkgs.nixlore.dev>
-References: <329373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxd-ui: 0.11 -> 0.12
+Date: Tue, 23 Jul 2024 10:05:26 +0000
+Message-ID: <329364.merged.1721729126@nixpkgs.nixlore.dev>
+In-Reply-To: <329364@nixpkgs.nixlore.dev>
+References: <329364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329373/commits/e80982341ee3a40da4ca1e29ee6d05297b5f1d11
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329364
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.nic.cz/knot/knot-dns/-/releases/v3.3.8
----
- pkgs/servers/dns/knot-dns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
-index d9d6b2fd57b8..589c98a23138 100644
---- a/pkgs/servers/dns/knot-dns/default.nix
-+++ b/pkgs/servers/dns/knot-dns/default.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "knot-dns";
--  version = "3.3.7";
-+  version = "3.3.8";
- 
-   src = fetchurl {
-     url = "https://secure.nic.cz/files/knot-dns/knot-${version}.tar.xz";
--    sha256 = "18ceb398578342e9a3d5b75f2423945a2f8d1d7c730f24f4d2aa4a24b50e831d";
-+    sha256 = "498de8338489a625673797f7ecc921fa4490c826afbfa42fa66922b525089e6a";
-   };
- 
-   outputs = [ "bin" "out" "dev" ];
+Merged into master as c93b788bd3a1c3f7bfc97f35473d6a191372cb57.

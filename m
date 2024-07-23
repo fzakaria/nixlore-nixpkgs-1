@@ -1,19 +1,24 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qrcode: 0-unstable-2024-06-05 -> 0-unstable-2024-07-18
-Date: Tue, 23 Jul 2024 14:24:06 +0000
-Message-ID: <329417.c2245399761@nixpkgs.nixlore.dev>
-In-Reply-To: <329417@nixpkgs.nixlore.dev>
-References: <329417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] datalad: 1.0.2 -> 1.1.1, add tests
+Date: Tue, 23 Jul 2024 14:25:02 +0000
+Message-ID: <329398.c2245402072@nixpkgs.nixlore.dev>
+In-Reply-To: <329398@nixpkgs.nixlore.dev>
+References: <329398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329417#issuecomment-2245399761
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329398#issuecomment-2245402072
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's broken
+Result of `nixpkgs-review pr 329398` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-It's, in my machine, generating a qrcode with inverted colors
+  6 packages built:
 
-Fix: https://github.com/qsantos/qrcode/pull/8
+- datalad
+- datalad.dist
+- python311Packages.heudiconv
+- python311Packages.heudiconv.dist
+- python312Packages.heudiconv
+- python312Packages.heudiconv.dist

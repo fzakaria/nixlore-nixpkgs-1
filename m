@@ -1,19 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bruno: 1.21.0 -> 1.22.0
-Date: Tue, 23 Jul 2024 13:54:28 +0000
-Message-ID: <329402.c2245325809@nixpkgs.nixlore.dev>
-In-Reply-To: <329402@nixpkgs.nixlore.dev>
-References: <329402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audacity: 3.6.0 -> 3.6.1
+Date: Tue, 23 Jul 2024 13:54:40 +0000
+Message-ID: <329280.r2194068676@nixpkgs.nixlore.dev>
+In-Reply-To: <329280@nixpkgs.nixlore.dev>
+References: <329280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329402#issuecomment-2245325809
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329280#pullrequestreview-2194068676
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 329402` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- bruno
+Reviewed-by: wegank <wegank@users.noreply.github.com>

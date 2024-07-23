@@ -1,71 +1,44 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python312Packages.inflect: add missing dependency + cleaning
-Date: Tue, 23 Jul 2024 18:08:10 +0000
-Message-ID: <329464.patch.64a860182241@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.email-validator: 2.1.2 -> 2.2.0
+Date: Tue, 23 Jul 2024 18:08:11 +0000
+Message-ID: <329464.patch.8bee2ceda237@nixpkgs.nixlore.dev>
 In-Reply-To: <329464@nixpkgs.nixlore.dev>
 References: <329464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329464/commits/64a8601822413526cbdaafea37eea21e4775e8a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329464/commits/8bee2ceda23703e976581190bae98465c65253b1
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Pol Dellaiera <pol.dellaiera@protonmail.com>
-(cherry picked from commit c2f0f66a64c5fa14cbd12e3d08c525617348d583)
 ---
- .../python-modules/inflect/default.nix        | 22 ++++++++++++++-----
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/email-validator/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/inflect/default.nix b/pkgs/development/python-modules/inflect/default.nix
-index 36e0d96f9782..50d7deb1660b 100644
---- a/pkgs/development/python-modules/inflect/default.nix
-+++ b/pkgs/development/python-modules/inflect/default.nix
-@@ -3,10 +3,17 @@
-   buildPythonPackage,
-   pythonOlder,
-   fetchFromGitHub,
--  more-itertools,
-+
-+  # build-system
-+  setuptools,
-   setuptools-scm,
--  pytestCheckHook,
-+
-+  # dependencies
-+  more-itertools,
-   typeguard,
-+
-+  # checks
-+  pytestCheckHook,
- }:
+diff --git a/pkgs/development/python-modules/email-validator/default.nix b/pkgs/development/python-modules/email-validator/default.nix
+index 735496b67645..78463781f75d 100644
+--- a/pkgs/development/python-modules/email-validator/default.nix
++++ b/pkgs/development/python-modules/email-validator/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-@@ -23,7 +30,10 @@ buildPythonPackage rec {
-     hash = "sha256-J0XgSKPzZIt/7WnMGARXpyYzagBGiqRiuNmNnGKDBrs=";
+   pname = "email-validator";
+-  version = "2.1.2";
++  version = "2.2.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.8";
+@@ -18,10 +18,10 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "email_validator";
+     inherit version;
+-    hash = "sha256-FMDz00PEvto3QAQhs5+kEbvjOnXfIIJd9zrVPgap8Ew=";
++    hash = "sha256-y2kPNExhenFPIuZq53FEWhzrRoIRUt+OFlxfmjZFgrc=";
    };
  
--  build-system = [ setuptools-scm ];
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
- 
-   dependencies = [
-     more-itertools
-@@ -39,11 +49,11 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "inflect" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Correctly generate plurals, singular nouns, ordinals, indefinite articles";
-     homepage = "https://github.com/jaraco/inflect";
-     changelog = "https://github.com/jaraco/inflect/blob/v${version}/CHANGES.rst";
--    license = licenses.mit;
--    maintainers = teams.tts.members;
-+    license = lib.licenses.mit;
-+    maintainers = lib.teams.tts.members;
-   };
- }
+-  propagatedBuildInputs = [
++  dependencies = [
+     dnspython
+     idna
+   ];

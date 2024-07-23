@@ -1,27 +1,27 @@
-From: "heywoodlh" <heywoodlh@users.noreply.github.com>
+From: "razielgn" <razielgn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper-bridge-manager: init 0.12.0
-Date: Tue, 23 Jul 2024 16:40:11 +0000
-Message-ID: <329443.rc1688380970@nixpkgs.nixlore.dev>
-In-Reply-To: <329443.rc1688358285@nixpkgs.nixlore.dev>
-References: <329443@nixpkgs.nixlore.dev> <329443.rc1688358285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openfoam-com: init at 2412 (plus 2406)
+Date: Tue, 23 Jul 2024 16:40:48 +0000
+Message-ID: <329213.rc1688381818@nixpkgs.nixlore.dev>
+In-Reply-To: <329213.rc1688360423@nixpkgs.nixlore.dev>
+References: <329213@nixpkgs.nixlore.dev> <329213.rc1688360423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329443#discussion_r1688380970
-X-GitHub-Login: heywoodlh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329213#discussion_r1688381818
+X-GitHub-Login: razielgn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/beeper-bridge-manager/package.nix b/pkgs/by-name/be/beeper-bridge-manager/package.nix
+> diff --git a/doc/packages/openfoam-com.section.md b/doc/packages/openfoam-com.section.md
 > @@ -0,0 +1,26 @@
 > [...]
+> +```
 > +
-> +  meta = with lib; {
-> +    description = "Tool for running self-hosted bridges with the Beeper Matrix server. ";
-> +    homepage = "https://github.com/beeper/bridge-manager";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ heywoodlh ];
-> +    mainProgram = "bbctl";
-> +  };
+> +If your extension is an executable, it can be added to `$PATH` as any other executable.
+> +
+> +If, instead, it's a shared object (`.so`) meant to be loaded by other OpenFOAM binaries, it should be added to `LD_LIBRARY_PATH`:
+> +
+> +```nix
+> +LD_LIBRARY_PATH = lib.strings.concatMapStringsSep ":" (drv: "${drv}/lib") [fooExt];
 
-Fixed on amended commit, thanks for the feedback!
+Thanks! I didn't know that.

@@ -1,49 +1,90 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.git-filter-repo: 2.38.0 -> 2.45.0
-Date: Tue, 23 Jul 2024 19:38:29 +0000
-Message-ID: <329486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.git-filter-repo: 2.38.0 -> 2.45.0
+Date: Tue, 23 Jul 2024 19:38:30 +0000
+Message-ID: <329486.patch.809ce72c900c@nixpkgs.nixlore.dev>
+In-Reply-To: <329486@nixpkgs.nixlore.dev>
+References: <329486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329486/commits/809ce72c900cd9301da701ddc585701c7f49076e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/newren/git-filter-repo/releases/tag/v2.45.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../git-filter-repo/default.nix               | 25 ++++++-------------
+ 1 file changed, 8 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329486
-base-commit: a5603cea974ca399fcba2830d4dbefcdc41a91bb
+diff --git a/pkgs/development/python-modules/git-filter-repo/default.nix b/pkgs/development/python-modules/git-filter-repo/default.nix
+index ceb49c027fb4..5591d87dd5a3 100644
+--- a/pkgs/development/python-modules/git-filter-repo/default.nix
++++ b/pkgs/development/python-modules/git-filter-repo/default.nix
+@@ -3,7 +3,6 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   fetchPypi,
+-  fetchpatch,
+   installShellFiles,
+   pythonOlder,
+   setuptools-scm,
+@@ -12,34 +11,25 @@
+ 
+ buildPythonPackage rec {
+   pname = "git-filter-repo";
+-  version = "2.38.0";
+-  docs_version = "01ead411966a83dfcfb35f9d2e8a9f7f215eaa65";
++  version = "2.45.0";
++  docs_version = "71d71d4be238628bf9cb9b27be79b8bb824ed1a9";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.5";
+ 
+   src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-/hdT4Y8L1tPJtXhoyAEa59BWpuurcGcGOWoV71MScl4=";
++    pname = "git_filter_repo";
++    inherit version;
++    hash = "sha256-L6gP+NpUOCpuGJvBUi3Jhu56UqvL6eKBkvc8D2yLXqk=";
+   };
+ 
+   docs = fetchFromGitHub {
+     owner = "newren";
+     repo = "git-filter-repo";
+     rev = docs_version;
+-    hash = "sha256-Z/3w3Rguo8sfuc/OQ25eFbMfiOHjxQqPY6S32zuvoY4=";
++    hash = "sha256-m9NI7bLR5F+G7f3Dyi4sP6n4qz2i8cdBRuIn0OcpHAw=";
+   };
+ 
+-  patches = [
+-    # https://github.com/newren/git-filter-repo/pull/498
+-    (fetchpatch {
+-      name = "remove-duplicate-script.patch";
+-      url = "https://github.com/newren/git-filter-repo/commit/a59e67e7918e577147ca36a70916741be029c878.patch";
+-      hash = "sha256-b0QHy9wMWuBWQoptdvLRT+9SRx2u2+11PnzEEB5F0Yo=";
+-      stripLen = 1;
+-    })
+-  ];
+-
+   postInstall = ''
+     installManPage ${docs}/man1/git-filter-repo.1
+   '';
+@@ -56,8 +46,8 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Quickly rewrite git repository history";
+-    mainProgram = "git-filter-repo";
+     homepage = "https://github.com/newren/git-filter-repo";
++    changelog = "https://github.com/newren/git-filter-repo/releases/tag/v${version}";
+     license = with licenses; [
+       mit # or
+       gpl2Plus
+@@ -66,6 +56,7 @@ buildPythonPackage rec {
+       aiotter
+       fab
+     ];
++    mainProgram = "git-filter-repo";
+   };
+ 
+   passthru.updateScript = writeScript "update-${pname}" ''

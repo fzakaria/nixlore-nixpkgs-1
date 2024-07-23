@@ -1,15 +1,43 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromedriver: fix build failure on aarch64-darwin
-Date: Tue, 23 Jul 2024 20:36:25 +0000
-Message-ID: <329204.c2246265474@nixpkgs.nixlore.dev>
-In-Reply-To: <329204@nixpkgs.nixlore.dev>
-References: <329204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koboldcpp: fix CUDA_DOCKER_ARCH make flag
+Date: Tue, 23 Jul 2024 20:37:05 +0000
+Message-ID: <329426.c2246266440@nixpkgs.nixlore.dev>
+In-Reply-To: <329426@nixpkgs.nixlore.dev>
+References: <329426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329204#issuecomment-2246265474
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329426#issuecomment-2246266440
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was wondering the same.
+Result of `nixpkgs-review pr 329426 --extra-nixpkgs-config '{
+  cudaSupport = true;
+  cudaCapabilities = [
+    "7.0"
+    "8.0"
+    "8.6"
+  ];
+  cudaEnableForwardCompat = false;
+  allowUnfreePredicate =
+    p:
+    builtins.all (
+      license:
+      license.free
+      || builtins.elem license.shortName [
+        "CUDA EULA"
+        "cuDNN EULA"
+        "cuTENSOR EULA"
+        "NVidia OptiX EULA"
+      ]
+    ) (if builtins.isList p.meta.license then p.meta.license else [ p.meta.license ]);
+  permittedInsecurePackages = [
+    "electron-24.8.6"
+    "zotero-6.0.27"
+  ];
+}'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- koboldcpp

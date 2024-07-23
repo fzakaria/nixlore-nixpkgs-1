@@ -1,27 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "code-asher" <code-asher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] digikam: modernize, update, and use Qt 6; libsForQt5.libqtav: drop
-Date: Tue, 23 Jul 2024 18:59:15 +0000
-Message-ID: <329470.rc1688558381@nixpkgs.nixlore.dev>
-In-Reply-To: <329470.rc1688535519@nixpkgs.nixlore.dev>
-References: <329470@nixpkgs.nixlore.dev> <329470.rc1688535519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-server: 4.89.1 -> 4.91.1
+Date: Tue, 23 Jul 2024 19:01:15 +0000
+Message-ID: <329385.r2194817915@nixpkgs.nixlore.dev>
+In-Reply-To: <329385@nixpkgs.nixlore.dev>
+References: <329385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329470#discussion_r1688558381
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329385#pullrequestreview-2194817915
+X-GitHub-Login: code-asher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/digikam/package.nix b/pkgs/by-name/di/digikam/package.nix
-> @@ -1,149 +1,213 @@
-> [...]
-> +
-> +      qt6Packages.qtbase
-> +      qt6Packages.qtnetworkauth
-> +      qt6Packages.qtscxml
-> +      qt6Packages.qtsvg
-> +      qt6Packages.qtwebengine
-> +      qt6Packages.qt5compat
-> +      qt6Packages.qtmultimedia
+Approved.
 
-Is there a specific reason to, rather than using the canonical name?
+Thank you!
+
+Reviewed-by: code-asher <code-asher@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "widlarizer" <widlarizer@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hneemann digital logic sim white screen
-Date: Wed, 10 Jul 2024 07:35:48 +0000
-Message-ID: <301849.closed.1720596948@nixpkgs.nixlore.dev>
-In-Reply-To: <301849@nixpkgs.nixlore.dev>
-References: <301849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 11.0.0 -> 10.4.4
+Date: Tue, 23 Jul 2024 12:19:28 +0000
+Message-ID: <302018.closed.1721737168@nixpkgs.nixlore.dev>
+In-Reply-To: <302018@nixpkgs.nixlore.dev>
+References: <302018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301849
-X-GitHub-Login: widlarizer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302018
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

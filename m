@@ -1,15 +1,18 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv-subs-popout: init at 0.5.2
-Date: Mon, 22 Jul 2024 22:18:52 +0000
-Message-ID: <326326.merged.1721686732@nixpkgs.nixlore.dev>
-In-Reply-To: <326326@nixpkgs.nixlore.dev>
-References: <326326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rinutils: 0.10.2 -> 0.10.3
+Date: Tue, 23 Jul 2024 00:20:34 +0000
+Message-ID: <326427.c2244028757@nixpkgs.nixlore.dev>
+In-Reply-To: <326427@nixpkgs.nixlore.dev>
+References: <326427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326326
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326427#issuecomment-2244028757
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd50075052ff2881c44952597687cd18eb5e4afe.
+> pysolfc fails on hydra https://hydra.nixos.org/build/266362809
+
+1. What does it has with pysolfc? 
+2. I am dealing with this  in another PR: https://github.com/NixOS/nixpkgs/pull/326917

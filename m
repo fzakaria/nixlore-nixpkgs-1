@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "pitkling" <pitkling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] libfprint-2-tod1-broadcom: init at 5.12.018
-Date: Tue, 23 Jul 2024 06:51:04 +0000
-Message-ID: <326272.rc1687517644@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jul 2024 08:17:17 +0000
+Message-ID: <326272.rc1687632451@nixpkgs.nixlore.dev>
 In-Reply-To: <326272.rc1685732639@nixpkgs.nixlore.dev>
 References: <326272@nixpkgs.nixlore.dev> <326272.rc1685732639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326272#discussion_r1687517644
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326272#discussion_r1687632451
+X-GitHub-Login: pitkling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  installPhase = ''
 
-> […] rely on the default `installPhase`. […]
+Ah, no wonder I couldn't figure it out 😅.
 
-Sorry, that indeed does not apply here. It is part of my reply template and I forgot to remove the part here this time.
-
----
-
-Two derivation approach is needed here since we cannot have store path references in fixed-output derivations llike `fetchzip`.
+Then I'm marking this as resolved. Let me know if there's anything else I should address.

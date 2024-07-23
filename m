@@ -1,34 +1,19 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aplpy: fix build
-Date: Tue, 23 Jul 2024 13:46:12 +0000
-Message-ID: <329394.c2245306348@nixpkgs.nixlore.dev>
-In-Reply-To: <329394@nixpkgs.nixlore.dev>
-References: <329394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: 1.21.0 -> 1.22.0
+Date: Tue, 23 Jul 2024 13:46:35 +0000
+Message-ID: <329402.c2245307215@nixpkgs.nixlore.dev>
+In-Reply-To: <329402@nixpkgs.nixlore.dev>
+References: <329402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329394#issuecomment-2245306348
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329402#issuecomment-2245307215
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 329394` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 329402` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  16 packages built:
+  1 package built:
 
-- python311Packages.aplpy
-- python311Packages.aplpy.dist
-- python311Packages.glueviz
-- python311Packages.glueviz.dist
-- python311Packages.pvextractor
-- python311Packages.pvextractor.dist
-- python311Packages.spectral-cube
-- python311Packages.spectral-cube.dist
-- python312Packages.aplpy
-- python312Packages.aplpy.dist
-- python312Packages.glueviz
-- python312Packages.glueviz.dist
-- python312Packages.pvextractor
-- python312Packages.pvextractor.dist
-- python312Packages.spectral-cube
-- python312Packages.spectral-cube.dist
+- bruno

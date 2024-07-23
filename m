@@ -1,17 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] configuration for `Cabal` and `Cabal-syntax`
-Date: Tue, 23 Jul 2024 06:54:43 +0000
-Message-ID: <328757.c2244391349@nixpkgs.nixlore.dev>
-In-Reply-To: <328757@nixpkgs.nixlore.dev>
-References: <328757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages: add updateScript's
+Date: Tue, 23 Jul 2024 07:11:55 +0000
+Message-ID: <329005.r2193158632@nixpkgs.nixlore.dev>
+In-Reply-To: <329005@nixpkgs.nixlore.dev>
+References: <329005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328757#issuecomment-2244391349
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329005#pullrequestreview-2193158632
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was accidentally separated from my client Yesterday.
+Approved.
 
-Generally rest assured that all PRs with a review request land on my todo list and will not be forgotten.
+Reviewed-by: ibizaman <ibizaman@users.noreply.github.com>

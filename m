@@ -1,15 +1,17 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "redyf" <redyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gradle: fix update-deps.sh to use Nix bash
-Date: Tue, 23 Jul 2024 02:41:52 +0000
-Message-ID: <329272.r2192859268@nixpkgs.nixlore.dev>
-In-Reply-To: <329272@nixpkgs.nixlore.dev>
-References: <329272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: 2.18.1 -> 2.19.1
+Date: Tue, 23 Jul 2024 02:43:39 +0000
+Message-ID: <329282.c2244144370@nixpkgs.nixlore.dev>
+In-Reply-To: <329282@nixpkgs.nixlore.dev>
+References: <329282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329272#pullrequestreview-2192859268
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329282#issuecomment-2244144370
+X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM other than a nit
+> Bump to 2.19.1 while you're in here. https://github.com/fastfetch-cli/fastfetch/blob/2.19.1/CHANGELOG.md
+
+Done :+1:

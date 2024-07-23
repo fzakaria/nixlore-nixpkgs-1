@@ -1,21 +1,20 @@
-From: "amesgen" <amesgen@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazecor: 1.4.0 -> 1.4.2
-Date: Tue, 23 Jul 2024 18:53:49 +0000
-Message-ID: <329454.r2194796191@nixpkgs.nixlore.dev>
-In-Reply-To: <329454@nixpkgs.nixlore.dev>
-References: <329454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkd: allow specifying FirewallMark mask
+Date: Tue, 23 Jul 2024 18:54:30 +0000
+Message-ID: <329262.r2194797297@nixpkgs.nixlore.dev>
+In-Reply-To: <329262@nixpkgs.nixlore.dev>
+References: <329262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329454#pullrequestreview-2194796191
-X-GitHub-Login: amesgen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329262#pullrequestreview-2194797297
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks!
+LGTM.
+Will give the systemd maintainer team a few days to review, but I'd merge in about a week.
 
-I think it would also have been fine to update #329211 for that instead of opening a new PR, but either approach is good by me.
-
-Reviewed-by: amesgen <amesgen@users.noreply.github.com>
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

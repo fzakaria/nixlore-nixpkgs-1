@@ -1,65 +1,51 @@
-From: "Nishimara" <admin@abdulakh.fun>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xray: add loadCredential option
-Date: Tue, 23 Jul 2024 20:50:21 +0000
-Message-ID: <329507.patch.5b0d08b8a242@nixpkgs.nixlore.dev>
-In-Reply-To: <329507@nixpkgs.nixlore.dev>
-References: <329507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.transformers: 4.42.4 -> 4.43.1
+Date: Tue, 23 Jul 2024 20:54:38 +0000
+Message-ID: <329508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329507/commits/5b0d08b8a2426c743e9e8c12fd7b46c3ee217229
-X-GitHub-Login: Nishimara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329508
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/xray.nix | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/nixos/modules/services/networking/xray.nix b/nixos/modules/services/networking/xray.nix
-index 40a154d8d030..958351fab9d9 100644
---- a/nixos/modules/services/networking/xray.nix
-+++ b/nixos/modules/services/networking/xray.nix
-@@ -19,13 +19,14 @@ with lib;
-       package = mkPackageOption pkgs "xray" { };
- 
-       settingsFile = mkOption {
--        type = types.nullOr types.path;
-+        type = with types; nullOr (either path (strMatching "^\\$\\{CREDENTIALS_DIRECTORY}/.+"));
-         default = null;
-         example = "/etc/xray/config.json";
-         description = ''
--          The absolute path to the configuration file.
-+          The absolute path to the configuration file or path via $\{CREDENTIALS_DIRECTORY}.
- 
-           Either `settingsFile` or `settings` must be specified.
-+          To use $\{CREDENTIALS_DIRECTORY} you must set loadCredential option.
- 
-           See <https://www.v2fly.org/en_US/config/overview.html>.
-         '';
-@@ -52,6 +53,17 @@ with lib;
-           See <https://www.v2fly.org/en_US/config/overview.html>.
-         '';
-       };
-+
-+      loadCredential = mkOption {
-+        type = types.nullOr types.str;
-+        default = null;
-+        example = ''
-+          config.json:/etc/secrets/xray.json
-+        '';
-+        description = ''
-+          Value to pass to xray service in LoadCredential
-+        '';
-+      };
-     };
- 
-   };
-@@ -86,6 +98,7 @@ with lib;
-         CapabilityBoundingSet = "CAP_NET_ADMIN CAP_NET_BIND_SERVICE";
-         AmbientCapabilities = "CAP_NET_ADMIN CAP_NET_BIND_SERVICE";
-         NoNewPrivileges = true;
-+        LoadCredential = mkIf (cfg.loadCredential != null) cfg.loadCredential;
-       };
-     };
-   };
+Diffs reviewed
+
+cc @pashashocky @happysalada
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/329508
+base-commit: b82b81f8c021ccbbf400f6363f0b2c50f2d29a69

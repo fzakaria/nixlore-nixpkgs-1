@@ -1,40 +1,15 @@
-From: "ewann" <ewann@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flutter local development issues
-Date: Sat, 13 Jul 2024 04:04:32 +0000
-Message-ID: <271042.c2226761800@nixpkgs.nixlore.dev>
-In-Reply-To: <271042@nixpkgs.nixlore.dev>
-References: <271042@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_xpra_4.4.6_=E2=86=92_5.0.3?=
+Date: Tue, 23 Jul 2024 22:35:47 +0000
+Message-ID: <270566.closed.1721774147@nixpkgs.nixlore.dev>
+In-Reply-To: <270566@nixpkgs.nixlore.dev>
+References: <270566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271042#issuecomment-2226761800
-X-GitHub-Login: ewann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270566
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://discourse.nixos.org/t/pkgs-gtk3-cannot-find-xlib-h-even-with-the-package-present/21574/3
-
-specifically:
-buildInputs = with pkgs; [
-    at-spi2-core.dev
-    clang
-    cmake
-    dart
-    dbus.dev
-    flutter
-    gtk3
-    libdatrie
-    libepoxy.dev
-    libselinux
-    libsepol
-    libthai
-    libxkbcommon
-    ninja
-    pcre
-    pkg-config
-    util-linux.dev
-    xorg.libXdmcp
-    xorg.libXtst
-  ];
-
-at the time of writing appears to help get past https://github.com/NixOS/nixpkgs/issues/271042#issuecomment-1837232645 @Nexushunter fyi
+Closed.

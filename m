@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librdf_raptor2: use curl HTTP backend
-Date: Tue, 23 Jul 2024 08:16:51 +0000
-Message-ID: <328243.c2244554731@nixpkgs.nixlore.dev>
-In-Reply-To: <328243@nixpkgs.nixlore.dev>
-References: <328243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rPackages: migrate code generation to use JSON
+Date: Tue, 23 Jul 2024 08:19:50 +0000
+Message-ID: <328272.rc1687636458@nixpkgs.nixlore.dev>
+In-Reply-To: <328272.rc1686495480@nixpkgs.nixlore.dev>
+References: <328272@nixpkgs.nixlore.dev> <328272.rc1686495480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328243#issuecomment-2244554731
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328272#discussion_r1687636458
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should go to -next probably?
+> diff --git a/pkgs/development/r-modules/generate-r-packages.R b/pkgs/development/r-modules/generate-r-packages.R
+> @@ -67,48 +69,36 @@ formatPackage <- function(name, version, sha256, depends, imports, linkingTo) {
+> [...]
+> +       version=unbox(p$version),
+> +       sha256=unbox(p$sha256),
+> +       depends=p$depends,
+> +       broken=unbox(T)))
+> +
+> +# TODO: discuss ordering
+> +pkgs <- pkgs[order(names(pkgs))]
+> +brokenPkgs <- brokenPkgs[order(names(brokenPkgs))]
+
+`setkey` does not change order, it builds an index for subsequent queries. The original script would have the same locale issue.

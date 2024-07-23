@@ -1,36 +1,19 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pypy27Packages.pyreqwest-impersonate: fix the eval
-Date: Tue, 23 Jul 2024 21:17:18 +0000
-Message-ID: <329512.patch.d8b2244fdbde@nixpkgs.nixlore.dev>
-In-Reply-To: <329512@nixpkgs.nixlore.dev>
-References: <329512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pg-gvm: init at 22.6.5
+Date: Tue, 23 Jul 2024 21:24:32 +0000
+Message-ID: <329501.c2246344273@nixpkgs.nixlore.dev>
+In-Reply-To: <329501@nixpkgs.nixlore.dev>
+References: <329501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329512/commits/d8b2244fdbde06cae253e6d086e947a91b73312f
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329501#issuecomment-2246344273
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the eval fails as:
+Result of `nixpkgs-review pr 329501` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-    $ nix build --no-link -f. pypy27Packages.pyreqwest-impersonate
-    error:
-       error: cannot coerce a set to a string: { dev = «thunk»; }
----
- .../python-modules/pyreqwest-impersonate/default.nix            | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+  1 package built:
 
-diff --git a/pkgs/development/python-modules/pyreqwest-impersonate/default.nix b/pkgs/development/python-modules/pyreqwest-impersonate/default.nix
-index 465615b99ed8..1dc215bf0ee8 100644
---- a/pkgs/development/python-modules/pyreqwest-impersonate/default.nix
-+++ b/pkgs/development/python-modules/pyreqwest-impersonate/default.nix
-@@ -51,7 +51,7 @@ buildPythonPackage rec {
- 
-   env.BORING_BSSL_PATH = boringssl-wrapper;
- 
--  optional-dependencies = {
-+  passthru.optional-dependencies = {
-     dev = [ pytest ];
-   };
- 
+- pg-gvm

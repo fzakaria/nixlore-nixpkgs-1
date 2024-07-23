@@ -1,12 +1,12 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] _1password-gui: 8.10.33 -> 8.10.36
-Date: Tue, 23 Jul 2024 13:12:53 +0000
-Message-ID: <329408.patch.9a0fbddf1910@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] _1password-gui-beta: 8.10.34-10.BETA -> 8.10.38-13.BETA
+Date: Tue, 23 Jul 2024 13:12:54 +0000
+Message-ID: <329408.patch.bc7d89f9f65d@nixpkgs.nixlore.dev>
 In-Reply-To: <329408@nixpkgs.nixlore.dev>
 References: <329408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329408/commits/9a0fbddf1910c3d5236d2acd348ff2c42c290f92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329408/commits/bc7d89f9f65d3754e87184d9069f87ff626ddece
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,37 +17,39 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/misc/1password-gui/default.nix b/pkgs/applications/misc/1password-gui/default.nix
-index 965d6b487a05..8ead2d634804 100644
+index 8ead2d634804..07ed8dcd573f 100644
 --- a/pkgs/applications/misc/1password-gui/default.nix
 +++ b/pkgs/applications/misc/1password-gui/default.nix
-@@ -9,25 +9,25 @@
+@@ -9,7 +9,7 @@
  let
  
    pname = "1password";
--  version = if channel == "stable" then "8.10.33" else "8.10.34-10.BETA";
-+  version = if channel == "stable" then "8.10.36" else "8.10.34-10.BETA";
+-  version = if channel == "stable" then "8.10.36" else "8.10.34-10.BETA";
++  version = if channel == "stable" then "8.10.36" else "8.10.38-13.BETA";
  
    sources = {
      stable = {
+@@ -33,19 +33,19 @@ let
+     beta = {
        x86_64-linux = {
-         url = "https://downloads.1password.com/linux/tar/stable/x86_64/1password-${version}.x64.tar.gz";
--        hash = "sha256-njSvRi/sA7l5+XxfCpv3FY9SmCv5oPix9l2EZewZg1M=";
-+        hash = "sha256-yUSU0np6li5zLfFOnebpv0+s1UQ6BdgI+28OvcxS3H8=";
+         url = "https://downloads.1password.com/linux/tar/beta/x86_64/1password-${version}.x64.tar.gz";
+-        hash = "sha256-eX7D8D5KErFIQtyvg4oT+lR3A7sfRFpDMT7duigZTz0=";
++        hash = "sha256-SeB1Em2WuYvslBv//TROYTAB1asYFhC22IwhcwGi+Qs=";
        };
        aarch64-linux = {
-         url = "https://downloads.1password.com/linux/tar/stable/aarch64/1password-${version}.arm64.tar.gz";
--        hash = "sha256-g4RMTlBQvJQaPD/6scYjpe7NWrL6gkjvh5b9LubTWaE=";
-+        hash = "sha256-KG0PJ/gwBd9+qYyraRqS/D58Y58VwLd8yCnYzPVWQAY=";
+         url = "https://downloads.1password.com/linux/tar/beta/aarch64/1password-${version}.arm64.tar.gz";
+-        hash = "sha256-dajdeU8TtD9Dbnp2MFedAl8tuQr275cUqGAnm/VF+OE=";
++        hash = "sha256-Ik5gL5FCxNANOKx/MSH7dCz3XEdLr7jxykaWhMQKUVw=";
        };
        x86_64-darwin = {
          url = "https://downloads.1password.com/mac/1Password-${version}-x86_64.zip";
--        hash = "sha256-YzAYMk3SR+paIQYAZCx840u/k77soy17F15owpqRAU0=";
-+        hash = "sha256-vYhmA9N1izPRo3HPDouOpjJzMwK7LkCHuyYxBGkIPKM=";
+-        hash = "sha256-Dm8v7B8qDSBe1i7OJKQFn7YDPkw3Qj8YVtQkaQmdKuc=";
++        hash = "sha256-8cNxhRAOrn/A++APOMUxwrD3+a++ksRMzlmmnQ8J8/c=";
        };
        aarch64-darwin = {
          url = "https://downloads.1password.com/mac/1Password-${version}-aarch64.zip";
--        hash = "sha256-FlJnPMIv7mWh3dSACq01f16mB9EkVD2LOg3IIpvjwdY=";
-+        hash = "sha256-v1eCh/cOpA5XcmamAqreKHRQ+waoBQtvvmNO4wvFq6A=";
+-        hash = "sha256-QSxJoVPlOQU7hbvbuVcB/kf5umRjJQuygMkXq6lE1CQ=";
++        hash = "sha256-YkZbuCFvWHksLQYKJ3LQD2YDXj9qwHF4Gg8JbxBZsuc=";
        };
      };
-     beta = {
+   };

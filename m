@@ -1,22 +1,37 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] digikam: modernize, update, and use Qt 6; libsForQt5.libqtav: drop
-Date: Tue, 23 Jul 2024 20:02:12 +0000
-Message-ID: <329470.rc1688645531@nixpkgs.nixlore.dev>
-In-Reply-To: <329470.rc1688553765@nixpkgs.nixlore.dev>
-References: <329470@nixpkgs.nixlore.dev> <329470.rc1688553765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libpysal: 4.11.0 -> 4.12.0
+Date: Tue, 23 Jul 2024 20:02:37 +0000
+Message-ID: <329440.c2246203759@nixpkgs.nixlore.dev>
+In-Reply-To: <329440@nixpkgs.nixlore.dev>
+References: <329440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329470#discussion_r1688645531
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329440#issuecomment-2246203759
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -726,6 +726,7 @@ mapAliases ({
->    liblastfm = libsForQt5.liblastfm; # Added 2020-06-14
->    libmongo-client = throw "'libmongo-client' has been removed, upstream gone"; # Added 2023-06-22
->    libpulseaudio-vanilla = libpulseaudio; # Added 2022-04-20
-> +  libqtav = throw "libqtav has been removed as it was abandoned upstream"; # Added 2024-07-14
+Result of `nixpkgs-review pr 329440` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Alright, I just dropped it.
+  4 packages failed to build:
+
+- python311Packages.momepy
+- python311Packages.momepy.dist
+- python312Packages.momepy
+- python312Packages.momepy.dist
+
+  12 packages built:
+
+- python311Packages.inequality
+- python311Packages.inequality.dist
+- python311Packages.libpysal
+- python311Packages.libpysal.dist
+- python311Packages.mapclassify
+- python311Packages.mapclassify.dist
+- python312Packages.inequality
+- python312Packages.inequality.dist
+- python312Packages.libpysal
+- python312Packages.libpysal.dist
+- python312Packages.mapclassify
+- python312Packages.mapclassify.dist

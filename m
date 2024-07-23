@@ -1,33 +1,32 @@
 From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] OVMFFull: update debian source to 2024.05-1
-Date: Tue, 23 Jul 2024 05:46:34 +0000
-Message-ID: <329338.patch.ab9a643c0db2@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] OVMFFull: expose variablesMs similar to firmware and variables
+Date: Tue, 23 Jul 2024 05:46:35 +0000
+Message-ID: <329338.patch.d8c8c8f52742@nixpkgs.nixlore.dev>
 In-Reply-To: <329338@nixpkgs.nixlore.dev>
 References: <329338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329338/commits/ab9a643c0db2fb62b1bbb10b66d59e654364cf7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329338/commits/d8c8c8f52742a175e3a44c9db4aef19da72451a7
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/OVMF/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/virtualization/OVMF/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
-index a309d007e190..e5e737b85daf 100644
+index e5e737b85daf..76d4db7d807c 100644
 --- a/pkgs/applications/virtualization/OVMF/default.nix
 +++ b/pkgs/applications/virtualization/OVMF/default.nix
-@@ -76,8 +76,8 @@ let
-       "debian/python"
-       "debian/PkKek-1-*.pem"
-     ];
--    rev = "refs/tags/debian/2023.11-5";
--    hash = "sha256-4vDOoZbWQg7yKXiQprK8CRzKGkbKQYlAgQzTqmNxxjU=";
-+    rev = "refs/tags/debian/2024.05-1";
-+    hash = "sha256-uAjXJaHOVh944ZxcA2IgCsrsncxuhc0JKlsXs0E03s0=";
-   };
- 
-   buildPrefix = "Build/*/*";
+@@ -189,6 +189,9 @@ edk2.mkDerivation projectDscPath (finalAttrs: {
+   in {
+     firmware  = "${prefix}_CODE.fd";
+     variables = "${prefix}_VARS.fd";
++    variablesMs =
++      assert msVarsTemplate;
++      "${prefix}_VARS.ms.fd";
+     # This will test the EFI firmware for the host platform as part of the NixOS Tests setup.
+     tests.basic-systemd-boot = nixosTests.systemd-boot.basic;
+     tests.secureBoot-systemd-boot = nixosTests.systemd-boot.secureBoot;

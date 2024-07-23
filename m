@@ -1,20 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkd: allow specifying FirewallMark mask
-Date: Tue, 23 Jul 2024 18:54:30 +0000
-Message-ID: <329262.r2194797297@nixpkgs.nixlore.dev>
-In-Reply-To: <329262@nixpkgs.nixlore.dev>
-References: <329262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] digikam: modernize, update, and use Qt 6; libsForQt5.libqtav: drop
+Date: Tue, 23 Jul 2024 18:56:35 +0000
+Message-ID: <329470.rc1688553765@nixpkgs.nixlore.dev>
+In-Reply-To: <329470@nixpkgs.nixlore.dev>
+References: <329470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329262#pullrequestreview-2194797297
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329470#discussion_r1688553765
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -726,6 +726,7 @@ mapAliases ({
+>    liblastfm = libsForQt5.liblastfm; # Added 2020-06-14
+>    libmongo-client = throw "'libmongo-client' has been removed, upstream gone"; # Added 2023-06-22
+>    libpulseaudio-vanilla = libpulseaudio; # Added 2022-04-20
+> +  libqtav = throw "libqtav has been removed as it was abandoned upstream"; # Added 2024-07-14
 
-LGTM.
-Will give the systemd maintainer team a few days to review, but I'd merge in about a week.
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+this alias isn't doing anything, as `libqtav` wasn't at the top-level

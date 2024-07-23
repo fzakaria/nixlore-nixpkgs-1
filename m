@@ -1,37 +1,48 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.types-requests: 2.32.0.20240622 -> 2.32.0.20240712
+Subject: [PATCH 1/1] pypy27Packages.ray.optional-dependencies: fix the eval
 Date: Tue, 23 Jul 2024 20:44:41 +0000
-Message-ID: <329504.patch.68d247f6cc45@nixpkgs.nixlore.dev>
-In-Reply-To: <329504@nixpkgs.nixlore.dev>
-References: <329504@nixpkgs.nixlore.dev>
+Message-ID: <329505.patch.1ba8bcf8aee8@nixpkgs.nixlore.dev>
+In-Reply-To: <329505@nixpkgs.nixlore.dev>
+References: <329505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329504/commits/68d247f6cc454c31c40e452f9f663cf191cf75c8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329505/commits/1ba8bcf8aee8be8aea26b2e6728e68a274790548
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-requests/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Without the change the eval fails as:
 
-diff --git a/pkgs/development/python-modules/types-requests/default.nix b/pkgs/development/python-modules/types-requests/default.nix
-index 9fdcd16b0059..0e2954f89525 100644
---- a/pkgs/development/python-modules/types-requests/default.nix
-+++ b/pkgs/development/python-modules/types-requests/default.nix
-@@ -9,12 +9,12 @@
+    $ nix build --no-link -f. pypy27Packages.kserve.dependencies
+    error:
+       … while evaluating the attribute 'passthru.optional-dependencies.serve-deps'
+         at pkgs/stdenv/generic/make-derivation.nix:633:14:
+          632|
+          633|      inherit passthru overrideAttrs;
+             |              ^
+          634|      inherit meta;
+
+       error: attribute 'optional-dependencies' missing
+       at pkgs/development/python-modules/kserve/default.nix:77:8:
+           76|     uvicorn
+           77|   ] ++ ray.passthru.optional-dependencies.serve-deps;
+             |        ^
+           78|
+---
+ pkgs/development/python-modules/ray/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/ray/default.nix b/pkgs/development/python-modules/ray/default.nix
+index 3b6976d02f72..69fbb8cae968 100644
+--- a/pkgs/development/python-modules/ray/default.nix
++++ b/pkgs/development/python-modules/ray/default.nix
+@@ -76,7 +76,7 @@ buildPythonPackage rec {
+       // binary-hash
+     );
  
- buildPythonPackage rec {
-   pname = "types-requests";
--  version = "2.32.0.20240622";
-+  version = "2.32.0.20240712";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-7V6KQS/MORWdYxk4XACdZChF8lDGOQJxj2Bc2Q+q3jE=";
-+    hash = "sha256-kMB5/wXlSfa/UOAukQIQuYuP8evdGOGchzzSN3N8E1g=";
-   };
- 
-   build-system = [ setuptools ];
+-  optional-dependencies = rec {
++  passthru.optional-dependencies = rec {
+     data-deps = [
+       pandas
+       pyarrow

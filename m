@@ -1,17 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] digikam: modernize, update, and use Qt 6; libsForQt5.libqtav: drop
-Date: Tue, 23 Jul 2024 18:57:57 +0000
-Message-ID: <329470.c2246022602@nixpkgs.nixlore.dev>
-In-Reply-To: <329470@nixpkgs.nixlore.dev>
-References: <329470@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jul 2024 18:59:15 +0000
+Message-ID: <329470.rc1688558381@nixpkgs.nixlore.dev>
+In-Reply-To: <329470.rc1688535519@nixpkgs.nixlore.dev>
+References: <329470@nixpkgs.nixlore.dev> <329470.rc1688535519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329470#issuecomment-2246022602
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329470#discussion_r1688558381
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> it's for strictDeps.
+> diff --git a/pkgs/by-name/di/digikam/package.nix b/pkgs/by-name/di/digikam/package.nix
+> @@ -1,149 +1,213 @@
+> [...]
+> +
+> +      qt6Packages.qtbase
+> +      qt6Packages.qtnetworkauth
+> +      qt6Packages.qtscxml
+> +      qt6Packages.qtsvg
+> +      qt6Packages.qtwebengine
+> +      qt6Packages.qt5compat
+> +      qt6Packages.qtmultimedia
 
-But why? Is it because cmake generates makefiles for the build itself to use?
+Is there a specific reason to, rather than using the canonical name?

@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-web: init at 0.9.5
-Date: Tue, 23 Jul 2024 09:24:46 +0000
-Message-ID: <325824.r2193451903@nixpkgs.nixlore.dev>
-In-Reply-To: <325824@nixpkgs.nixlore.dev>
-References: <325824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [24.05] skypeforlinux: 8.110.76.107 -> 8.119.0.201
+Date: Tue, 23 Jul 2024 12:59:55 +0000
+Message-ID: <325784.r2193919068@nixpkgs.nixlore.dev>
+In-Reply-To: <325784@nixpkgs.nixlore.dev>
+References: <325784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325824#pullrequestreview-2193451903
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325784#pullrequestreview-2193919068
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good overall, but it won't be useful to anyone to merge this without a module added at the same PR.
+Approved.
+
+Reviewed-by: andresilva <andresilva@users.noreply.github.com>

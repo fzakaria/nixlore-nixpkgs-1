@@ -1,17 +1,19 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "redyf" <redyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linuxPackages_6_10.sysdig
-Date: Tue, 23 Jul 2024 14:10:59 +0000
-Message-ID: <329233.c2245368663@nixpkgs.nixlore.dev>
-In-Reply-To: <329233@nixpkgs.nixlore.dev>
-References: <329233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: 1.21.0 -> 1.22.0
+Date: Tue, 23 Jul 2024 14:11:53 +0000
+Message-ID: <329402.c2245370748@nixpkgs.nixlore.dev>
+In-Reply-To: <329402@nixpkgs.nixlore.dev>
+References: <329402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329233#issuecomment-2245368663
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329402#issuecomment-2245370748
+X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/329418
+Result of `nixpkgs-review pr 329402` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-fixes it for me
+  1 package built:
+
+- bruno

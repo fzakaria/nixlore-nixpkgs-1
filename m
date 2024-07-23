@@ -1,51 +1,51 @@
-From: "Emily" <vcs@emily.moe>
+From: "Mrmaxmeier" <Mrmaxmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] chiaki4deck: 1.7.3 -> 1.7.4
-Date: Tue, 23 Jul 2024 15:37:39 +0000
-Message-ID: <329434.patch.7dd75b835c75@nixpkgs.nixlore.dev>
-In-Reply-To: <329434@nixpkgs.nixlore.dev>
-References: <329434@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [staging-next] avoid borg evaluation warning "cargoSha256 is deprecated"
+Date: Tue, 23 Jul 2024 15:37:40 +0000
+Message-ID: <329435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329434/commits/7dd75b835c75aa9082119da3edcdc60810c0f280
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329435
+X-GitHub-Login: Mrmaxmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/streetpea/chiaki4deck/compare/v1.7.3...v1.7.4
----
- pkgs/games/chiaki4deck/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/games/chiaki4deck/default.nix b/pkgs/games/chiaki4deck/default.nix
-index d5995a5b5e35..cd0a8f07d812 100644
---- a/pkgs/games/chiaki4deck/default.nix
-+++ b/pkgs/games/chiaki4deck/default.nix
-@@ -36,25 +36,16 @@
- 
- stdenv.mkDerivation rec {
-   pname = "chiaki4deck";
--  version = "1.7.3";
-+  version = "1.7.4";
- 
-   src = fetchFromGitHub {
-     owner = "streetpea";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-NiShxa49ZKmK/3q8+PHwy7edwjaqtkOqfhd2ncWK5UQ=";
-+    hash = "sha256-9EF+Mm6nZeo3XYH8KO7e22cJ4e9TWUEinhkm+Z213RU=";
-     fetchSubmodules = true;
-   };
- 
--  patches = [
--    # Fix build with miniupnpc 2.2.8
--    # https://github.com/streetpea/chiaki4deck/pull/355
--    (fetchpatch2 {
--      url = "https://github.com/streetpea/chiaki4deck/commit/e5806ae39cc6e8632d0f8cccefb5b7ddd458951a.patch?full_index=1";
--      hash = "sha256-0oGhymCZkhckJkvP64WNc4aaEzXlXYI84S7Blq7WgVw=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     cmake
-     pkg-config
+Borg currently fails with this error on staging-next (https://github.com/NixOS/nixpkgs/pull/328673):
+
+https://gist.github.com/GrahamcOfBorg/ce67b0d241bb104ef30d11a8a6a58bf0
+```
+nix-env did not evaluate cleanly:
+ ["trace: evaluation warning: cargoSha256 is deprecated. Please use cargoHash with SRI hash instead",
+"trace: evaluation warning: cargoSha256 is deprecated. Please use cargoHash with SRI hash instead",
+"trace: evaluation warning: cargoSha256 is deprecated. Please use cargoHash with SRI hash instead",
+"trace: evaluation warning: cargoSha256 is deprecated. Please use cargoHash with SRI hash instead",
+"trace: evaluation warning: cargoSha256 is deprecated. Please use cargoHash with SRI hash instead",
+"trace: evaluation warning: cargoSha256 is deprecated. Please use cargoHash with SRI hash instead",
+"trace: evaluation warning: cargoSha256 is deprecated. Please use cargoHash with SRI hash instead",
+"trace: evaluation warning: cargoSha256 is deprecated. Please use cargoHash with SRI hash instead"]
+```
+These were the only two occurrences I found, let's see if there's others hiding.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/329435
+base-commit: d284ef371ef0ad8e60c6c69ca3b1b06b06432b00

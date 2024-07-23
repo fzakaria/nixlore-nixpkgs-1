@@ -1,12 +1,12 @@
 From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] todesk: init at 4.7.2.0
-Date: Tue, 23 Jul 2024 08:37:24 +0000
-Message-ID: <310474.rc1687663055@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jul 2024 08:37:33 +0000
+Message-ID: <310474.rc1687663252@nixpkgs.nixlore.dev>
 In-Reply-To: <310474.patch.0295652d91b3@nixpkgs.nixlore.dev>
 References: <310474@nixpkgs.nixlore.dev> <310474.patch.0295652d91b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310474#discussion_r1687663055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310474#discussion_r1687663252
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/to/todesk/package.nix b/pkgs/by-name/to/todesk/package.nix
 > @@ -0,0 +1,147 @@
 > [...]
-> +                    --bind /run /run \
 > +                    --symlink usr/lib64 /lib64 \
 > +                    --symlink usr/bin /bin \
 > +                    --symlink usr/bin /sbin \
@@ -23,6 +22,8 @@ Content-Transfer-Encoding: 8bit
 > +
 > +        chmod +x "$out/opt/todesk/bin/ToDeskService-Wrap"
 > +        mkdir "$out/share"
+> +        mkdir "$out/share/applications"
 
 ```suggestion
+        mkdir -p "$out/share/applications"
 ```

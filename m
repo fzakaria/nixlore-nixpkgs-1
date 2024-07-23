@@ -1,55 +1,40 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] ollama: move the assert after the top level parameters
-Date: Tue, 23 Jul 2024 08:17:29 +0000
-Message-ID: <329353.patch.91704c4b2513@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] ollama: replace variable with `with` keyword
+Date: Tue, 23 Jul 2024 08:17:30 +0000
+Message-ID: <329353.patch.96b9e395c46b@nixpkgs.nixlore.dev>
 In-Reply-To: <329353@nixpkgs.nixlore.dev>
 References: <329353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329353/commits/91704c4b2513ec103f4d957ec6a243190d8fafed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329353/commits/96b9e395c46b0fb656ecad618c92bf0f80b03b8f
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ol/ollama/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/by-name/ol/ollama/package.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index 7b1f2c88e92e..c325192a583b 100644
+index c325192a583b..a1f4dcc20629 100644
 --- a/pkgs/by-name/ol/ollama/package.nix
 +++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -30,6 +30,13 @@
-   acceleration ? null,
- }:
+@@ -114,12 +114,11 @@ let
+     ];
+   };
  
-+assert builtins.elem acceleration [
-+  null
-+  false
-+  "rocm"
-+  "cuda"
-+];
-+
- let
-   pname = "ollama";
-   # don't forget to invalidate all hashes each update
-@@ -69,18 +76,11 @@ let
-       extraPrefix = "llm/llama.cpp/";
-     };
+-  appleFrameworks = darwin.apple_sdk_11_0.frameworks;
+-  metalFrameworks = [
+-    appleFrameworks.Accelerate
+-    appleFrameworks.Metal
+-    appleFrameworks.MetalKit
+-    appleFrameworks.MetalPerformanceShaders
++  metalFrameworks = with darwin.apple_sdk_11_0.frameworks; [
++    Accelerate
++    Metal
++    MetalKit
++    MetalPerformanceShaders
+   ];
  
--  accelIsValid = builtins.elem acceleration [
--    null
--    false
--    "rocm"
--    "cuda"
--  ];
-   validateFallback = lib.warnIf (config.rocmSupport && config.cudaSupport) (lib.concatStrings [
-     "both `nixpkgs.config.rocmSupport` and `nixpkgs.config.cudaSupport` are enabled, "
-     "but they are mutually exclusive; falling back to cpu"
-   ]) (!(config.rocmSupport && config.cudaSupport));
-   shouldEnable =
--    assert accelIsValid;
-     mode: fallback: (acceleration == mode) || (fallback && acceleration == null && validateFallback);
- 
-   rocmRequested = shouldEnable "rocm" config.rocmSupport;
+   wrapperOptions =

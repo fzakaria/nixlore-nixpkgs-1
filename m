@@ -1,55 +1,35 @@
-From: "gusgibbon" <gusgibbon@users.noreply.github.com>
+From: "gusgibbon" <gusgibbon@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Package openfoam-org and add openfoam NixOS module
-Date: Tue, 23 Jul 2024 22:53:43 +0000
-Message-ID: <329527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] add gusgibbon to maintainers
+Date: Tue, 23 Jul 2024 22:53:44 +0000
+Message-ID: <329527.patch.57e60827408f@nixpkgs.nixlore.dev>
+In-Reply-To: <329527@nixpkgs.nixlore.dev>
+References: <329527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329527/commits/57e60827408f9738c294e8aea3506224dfa8e993
 X-GitHub-Login: gusgibbon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added a new package: openfoam-org
-openfoam.org fork of OpenFOAM
-Added a new NixOS module: programs.openfoam
-Creates a `ofoam` shell alias for loading the OpenFOAM environment
-
-Closes #131486.
-Closes #346976.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329527
-base-commit: cba4bff5c69aaec62b9339a5027d9bd845e660cd
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f44254be32e4..a79a11643efb 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8293,6 +8293,12 @@
+     githubId = 28863828;
+     name = "guserav";
+   };
++  gusgibbon = {
++    name = "Gus Gibbon";
++    email = "gusgibbon@tutanota.com";
++    github = "gusgibbon";
++    githubId = 176186659;
++  };
+   guyonvarch = {
+     email = "joris@guyonvarch.me";
+     github = "guyonvarch";

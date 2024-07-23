@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kuma-cp: 2.8.1 -> 2.8.2
-Date: Tue, 23 Jul 2024 13:41:54 +0000
-Message-ID: <329413.patch.4725b33d8798@nixpkgs.nixlore.dev>
-In-Reply-To: <329413@nixpkgs.nixlore.dev>
-References: <329413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roddhjav-apparmor-rules: 0-unstable-2024-07-12 -> 0-unstable-2024-07-20
+Date: Tue, 23 Jul 2024 13:45:54 +0000
+Message-ID: <329388.merged.1721742354@nixpkgs.nixlore.dev>
+In-Reply-To: <329388@nixpkgs.nixlore.dev>
+References: <329388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329413/commits/4725b33d8798c41a0a4dd577120be610b511ceb1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329388
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kuma/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/kuma/default.nix b/pkgs/applications/networking/cluster/kuma/default.nix
-index 633c7df45c8c..1351b9fe7051 100644
---- a/pkgs/applications/networking/cluster/kuma/default.nix
-+++ b/pkgs/applications/networking/cluster/kuma/default.nix
-@@ -15,14 +15,14 @@
- 
- buildGoModule rec {
-   inherit pname;
--  version = "2.8.1";
-+  version = "2.8.2";
-   tags = lib.optionals enableGateway [ "gateway" ];
- 
-   src = fetchFromGitHub {
-     owner = "kumahq";
-     repo = "kuma";
-     rev = version;
--    hash = "sha256-k4XqFwpHlm6BmFORqc1IFGqbfLYqtHwLM2eSF3JV+0M=";
-+    hash = "sha256-znjOMegh0lgFDonUXtRfs+1ZMN5Olzz01E2tX+tRcns=";
-   };
- 
-   vendorHash = "sha256-FEdDOpz6C89OlzU3Pl4Uu6P0WgM4QsuccQ9vAHnb4xI=";
+Merged into master as 6a246c510bd763e5106929d95cce35cfbc4d933b.

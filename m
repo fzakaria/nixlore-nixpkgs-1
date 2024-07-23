@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] viceroy: 0.10.1 -> 0.10.2
-Date: Tue, 23 Jul 2024 19:52:45 +0000
-Message-ID: <329430.merged.1721764365@nixpkgs.nixlore.dev>
-In-Reply-To: <329430@nixpkgs.nixlore.dev>
-References: <329430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.libknot: 3.3.7 -> 3.3.8
+Date: Tue, 23 Jul 2024 19:53:24 +0000
+Message-ID: <329160.merged.1721764404@nixpkgs.nixlore.dev>
+In-Reply-To: <329160@nixpkgs.nixlore.dev>
+References: <329160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329430
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329160
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 8bca0ca6740f9cece8810f16f3b0343392337227.
+Merged into master as 564ea40f6faf00471f81b341b73429916fc31c22.

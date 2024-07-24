@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.pydantic-core: 2.18.4 -> 2.20.1
-Date: Wed, 24 Jul 2024 06:20:59 +0000
-Message-ID: <329464.c2246997589@nixpkgs.nixlore.dev>
-In-Reply-To: <329464@nixpkgs.nixlore.dev>
-References: <329464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ollama: 0.2.7 -> 0.2.8
+Date: Wed, 24 Jul 2024 06:24:34 +0000
+Message-ID: <329353.r2195742635@nixpkgs.nixlore.dev>
+In-Reply-To: <329353@nixpkgs.nixlore.dev>
+References: <329353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329464#issuecomment-2246997589
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329353#pullrequestreview-2195742635
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a circular dependency, I need to find the time to investigate a bit.
+Approved.
+
+Reviewed-by: abysssol <abysssol@users.noreply.github.com>

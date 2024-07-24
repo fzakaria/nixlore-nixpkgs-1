@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: 0.10.0 -> 0.10.1
-Date: Wed, 24 Jul 2024 21:16:24 +0000
-Message-ID: <329637.c2248913270@nixpkgs.nixlore.dev>
-In-Reply-To: <329637@nixpkgs.nixlore.dev>
-References: <329637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-store: unstable-2024-04-15 -> 1.0.0-alpha.1
+Date: Wed, 24 Jul 2024 21:16:30 +0000
+Message-ID: <329687.reopened.1721855790@nixpkgs.nixlore.dev>
+In-Reply-To: <329687@nixpkgs.nixlore.dev>
+References: <329687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329637#issuecomment-2248913270
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329687
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @GaetanLepage I'm surprised to see a difference in package build failures on the same platform between your review and mine.
-> What could be a plausible explanation for that?
-
-The sqlite package is very flaky on darwin. Especially if you tried building them all at once.
-If you build them one after the other, it works fine.
+Reopened.

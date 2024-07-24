@@ -1,27 +1,27 @@
 From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] datalad: 1.0.2 -> 1.1.1, add tests
-Date: Wed, 24 Jul 2024 06:04:04 +0000
-Message-ID: <329398.rc1689185467@nixpkgs.nixlore.dev>
-In-Reply-To: <329398.rc1688767541@nixpkgs.nixlore.dev>
-References: <329398@nixpkgs.nixlore.dev> <329398.rc1688767541@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jul 2024 06:04:32 +0000
+Message-ID: <329398.rc1689185834@nixpkgs.nixlore.dev>
+In-Reply-To: <329398.rc1688769111@nixpkgs.nixlore.dev>
+References: <329398@nixpkgs.nixlore.dev> <329398.rc1688769111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329398#discussion_r1689185467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329398#discussion_r1689185834
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/version-management/datalad/default.nix b/pkgs/applications/version-management/datalad/default.nix
-> @@ -72,13 +90,120 @@ python3.pkgs.buildPythonApplication rec {
+> @@ -1,68 +1,86 @@
 > [...]
-> +    "test_cached_url"
-> +    "test_anonymous_s3"
-> +    "test_protocols"
-> +    "test_get_versioned_url_anon"
-> +    "test_install_recursive_github"
-> +    "test_failed_install_multiple"
-> +
-> +    # hardcoded /bin/ls path in "test"
+>    pname = "datalad";
+> -  version = "1.0.2";
+> +  version = "1.1.1";
+>  
+>    src = fetchFromGitHub {
+>      owner = "datalad";
+>      repo = pname;
+>      rev = "refs/tags/${version}";
 
-good point, done
+no, see https://discourse.nixos.org/t/why-is-the-r-ryantm-bot-using-refs-tags-in-the-version/20519

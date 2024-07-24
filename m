@@ -1,25 +1,20 @@
-From: "detroyejr" <detroyejr@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plex-desktop: init at 1.96.0
-Date: Tue, 23 Jul 2024 15:47:10 +0000
-Message-ID: <323397.c2245610907@nixpkgs.nixlore.dev>
-In-Reply-To: <323397@nixpkgs.nixlore.dev>
-References: <323397@nixpkgs.nixlore.dev>
+Subject: Re: Another call for Darwin maintainers
+Date: Wed, 24 Jul 2024 11:52:06 +0000
+Message-ID: <323144.c2247715827@nixpkgs.nixlore.dev>
+In-Reply-To: <323144@nixpkgs.nixlore.dev>
+References: <323144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323397#issuecomment-2245610907
-X-GitHub-Login: detroyejr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323144#issuecomment-2247715827
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I meant to make a note of this in the PR. I think this is an issue for other applications as well and depends on the window manager you use. 
+@JoshHayes, thanks for the interest. I haven't been able to locate any interactions in Nixpkgs issues/PRs. I don't need much but I want to be able to have some slight assurance that communication styles are compatible and productive.
+Feel free to ping again after doing a few reviews or triaging of issues.
 
-I needed this in my configuration.nix for Hyprland at least, not sure if my machine w/ Gnome needed any tweaking at all.
-```
-# Plex needs this to login/click on links.
-xdg.portal = {
-   enable = true;
-   extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
-   xdgOpenUsePortal = true;
- };
-```
+If you have a history of participating on the NixOS Discourse or elsewhere that could also serve the same purpose but it's harder for me to find.
+
+I'll edit the OP to include this since it's been a bit of a hidden requirement so far.

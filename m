@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "diniamo" <diniamo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devenv: 1.0.7 -> 1.0.8
-Date: Wed, 24 Jul 2024 07:36:24 +0000
-Message-ID: <329479.merged.1721806584@nixpkgs.nixlore.dev>
-In-Reply-To: <329479@nixpkgs.nixlore.dev>
-References: <329479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linuxPackages.nvidiaPackages.beta: 555.52.04 -> 560.28.03
+Date: Wed, 24 Jul 2024 07:49:35 +0000
+Message-ID: <329450.c2247137713@nixpkgs.nixlore.dev>
+In-Reply-To: <329450@nixpkgs.nixlore.dev>
+References: <329450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329479
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329450#issuecomment-2247137713
+X-GitHub-Login: diniamo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c357942f3a95158027dd430d9a7aaccfd4d2406.
+This breaks OpenCL and libva again for me (previously #325376 and #325378).

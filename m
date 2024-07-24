@@ -1,36 +1,36 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/18] snapcraft: pin pydantic-yaml
-Date: Wed, 24 Jul 2024 14:33:55 +0000
-Message-ID: <329667.patch.85687388d683@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/18] charmcraft: pin pydantic-yaml
+Date: Wed, 24 Jul 2024 14:33:56 +0000
+Message-ID: <329667.patch.1ed734c6c1ae@nixpkgs.nixlore.dev>
 In-Reply-To: <329667@nixpkgs.nixlore.dev>
 References: <329667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329667/commits/85687388d683d6df1f915b6e12b8383b81537cac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329667/commits/1ed734c6c1aedbc958b1c41e83cf04c38d8ab856
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sn/snapcraft/package.nix | 33 +++++++++++++++++++++++----
- 1 file changed, 28 insertions(+), 5 deletions(-)
+ pkgs/by-name/ch/charmcraft/package.nix | 32 ++++++++++++++++++++++----
+ 1 file changed, 27 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/sn/snapcraft/package.nix b/pkgs/by-name/sn/snapcraft/package.nix
-index fd7dd824713c..073a4e4f32b1 100644
---- a/pkgs/by-name/sn/snapcraft/package.nix
-+++ b/pkgs/by-name/sn/snapcraft/package.nix
-@@ -5,11 +5,34 @@
+diff --git a/pkgs/by-name/ch/charmcraft/package.nix b/pkgs/by-name/ch/charmcraft/package.nix
+index a2ea187240c8..2b0fa27da1b7 100644
+--- a/pkgs/by-name/ch/charmcraft/package.nix
++++ b/pkgs/by-name/ch/charmcraft/package.nix
+@@ -1,12 +1,34 @@
+ {
    lib,
-   makeWrapper,
-   nix-update-script,
+   git,
 -  python3Packages,
 +  python3,
-   squashfsTools,
-   stdenv,
+   fetchFromGitHub,
+   nix-update-script,
  }:
+ 
 -python3Packages.buildPythonApplication rec {
-+
 +let
 +  python = python3.override {
 +    packageOverrides = self: super: {
@@ -54,33 +54,30 @@ index fd7dd824713c..073a4e4f32b1 100644
 +  };
 +in
 +python.pkgs.buildPythonApplication rec {
-   pname = "snapcraft";
-   version = "8.3.1";
+   pname = "charmcraft";
+   version = "2.7.0";
  
-@@ -75,7 +98,7 @@ python3Packages.buildPythonApplication rec {
+@@ -27,7 +49,7 @@ python3Packages.buildPythonApplication rec {
+       --replace-fail "distutils.util" "setuptools.dist"
+   '';
  
-   nativeBuildInputs = [ makeWrapper ];
- 
--  dependencies = with python3Packages; [
+-  propagatedBuildInputs = with python3Packages; [
 +  dependencies = with python.pkgs; [
-     attrs
-     catkin-pkg
-     click
-@@ -118,7 +141,7 @@ python3Packages.buildPythonApplication rec {
-     validators
+     craft-cli
+     craft-parts
+     craft-providers
+@@ -47,12 +69,12 @@ python3Packages.buildPythonApplication rec {
+     urllib3
    ];
  
--  build-system = with python3Packages; [ setuptools ];
+-  nativeBuildInputs = with python3Packages; [ setuptools ];
 +  build-system = with python.pkgs; [ setuptools ];
  
-   pythonRelaxDeps = [
-     "docutils"
-@@ -133,7 +156,7 @@ python3Packages.buildPythonApplication rec {
-   '';
+   pythonRelaxDeps = [ "urllib3" ];
  
    nativeCheckInputs =
 -    with python3Packages;
 +    with python.pkgs;
      [
+       pyfakefs
        pytest-check
-       pytest-mock

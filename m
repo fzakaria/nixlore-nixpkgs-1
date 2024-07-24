@@ -1,32 +1,23 @@
-From: "RMTT" <RMTT@users.noreply.github.com>
+From: "Vinetos" <Vinetos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us support notice for wayland screensharing - no longer can screenshare.
-Date: Wed, 24 Jul 2024 01:17:59 +0000
-Message-ID: <322970.c2246673220@nixpkgs.nixlore.dev>
-In-Reply-To: <322970@nixpkgs.nixlore.dev>
-References: <322970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pythonPackages: Add OpenStack Octavia client and Neutron bindings
+Date: Wed, 24 Jul 2024 05:45:30 +0000
+Message-ID: <322593.rc1689170401@nixpkgs.nixlore.dev>
+In-Reply-To: <322593.rc1688616717@nixpkgs.nixlore.dev>
+References: <322593@nixpkgs.nixlore.dev> <322593.rc1688616717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322970#issuecomment-2246673220
-X-GitHub-Login: RMTT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322593#discussion_r1689170401
+X-GitHub-Login: Vinetos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Which xdk-desktop-portal backend you use?
-> 
-> As described in the comment, just the `xdg-desktop-portal` binary. I also tried to symlink it to `xdg-desktop-portal-hyprland`, but I got the pop-up message once again. I also tried adding both:
-> 
-> ```nix
-> systemd.tmpfiles.rules = [
->   "L+ /usr/libexec/xdg-desktop-portal - - - - ${pkgs.xdg-desktop-portal}/libexec/xdg-desktop-portal"
->   "L+ /usr/libexec/xdg-desktop-portal-hyprland - - - - ${pkgs.xdg-desktop-portal-hyprland}/libexec/xdg-desktop-portal-hyprland"
-> ];
-> ```
-> 
-> Sill out of luck.
+> diff --git a/pkgs/development/python-modules/python-neutronclient/default.nix b/pkgs/development/python-modules/python-neutronclient/default.nix
+> @@ -0,0 +1,97 @@
+> +{ lib
 
-Linking `pkgs.xdg-desktop-portal-hyprland` is unnecessary, you can think of `pkgs.xdg-desktop-portal` is the frontend of `pkgs.xdg-desktop-portal-hyprland`, so just linking `pkgs.xdg-desktop-portal` is  enough.
+I have followed the [requirements.txt](https://opendev.org/openstack/python-octaviaclient/src/branch/master/requirements.txt#L11) of octaviaclient. 
 
-> The web app is a no-op for me, I need to be able to look at the attendants while I present. Also, it doesn't work for me on Firefox (clicking on share screen results in nothing, but that's a problem for another day).
+I do not have checked octaviaclient but it may use some old bindings performed by the neutron client
 
-I also use firefox, but it works well in screensharing, i guess it's related to DE(cause xdg-desktop-portal implementation).
+I will check this day

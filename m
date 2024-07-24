@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromedriver: fix build failure on aarch64-darwin
-Date: Wed, 24 Jul 2024 15:19:31 +0000
-Message-ID: <329204.c2248287157@nixpkgs.nixlore.dev>
-In-Reply-To: <329204@nixpkgs.nixlore.dev>
-References: <329204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.janestreet: 0.16 -> 0.17
+Date: Wed, 24 Jul 2024 15:23:26 +0000
+Message-ID: <329201.rc1690014325@nixpkgs.nixlore.dev>
+In-Reply-To: <329201.patch.3623304fceb3@nixpkgs.nixlore.dev>
+References: <329201@nixpkgs.nixlore.dev> <329201.patch.3623304fceb3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329204#issuecomment-2248287157
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329201#discussion_r1690014325
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that's the way to go, yeah.
+> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+> @@ -751,7 +751,9 @@ let
+>  
+>      # Jane Street
+>      janePackage =
+> -      if lib.versionOlder "4.13.1" ocaml.version
+> +      if lib.versionOlder "5.0" ocaml.version
+
+```suggestion
+      if lib.versionOlder "5.1" ocaml.version
+```
+
+To be consistent with the minimum set in `janePackage_0_17.nix`.

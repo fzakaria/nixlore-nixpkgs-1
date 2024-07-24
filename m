@@ -1,52 +1,61 @@
-From: "Zh40Le1ZOOB" <Zh40Le1ZOOB@users.noreply.github.com>
+From: "command_block" <mtf@ik.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wrapFish: use `symlinkJoin` to make wrapper, able to change original derivation of wrapper
-Date: Wed, 24 Jul 2024 07:12:04 +0000
-Message-ID: <329591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wrapFish: use `symlinkJoin` to make wrapper, able to change original derivation of wrapper
+Date: Wed, 24 Jul 2024 07:12:05 +0000
+Message-ID: <329591.patch.ee11ebc75274@nixpkgs.nixlore.dev>
+In-Reply-To: <329591@nixpkgs.nixlore.dev>
+References: <329591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329591/commits/ee11ebc75274f68e7cf65d97a275aadd304c6e1b
 X-GitHub-Login: Zh40Le1ZOOB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Change the implementation of `wrapFish` from `writeShellApplication` to `symlinkJoin`, the wrapper inherits `meta` and `shellPath` from original fish. This fixes build failure when `programs.fish.package` is a wrapper made by `wrapFish`.
-- Expected a new argument as fish to wrap, allow to wrap your own fish.
-
-Cc fish maintainers @adamcstephens @cole-h @winterqt.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/shells/fish/wrapper.nix | 28 ++++++++++++++++++----------
+ 1 file changed, 18 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329591
-base-commit: 56af2136c24df4a83ffdc974c7a6125e0215a0d6
+diff --git a/pkgs/shells/fish/wrapper.nix b/pkgs/shells/fish/wrapper.nix
+index 62ae03ec9ef9..6b930fcfd279 100644
+--- a/pkgs/shells/fish/wrapper.nix
++++ b/pkgs/shells/fish/wrapper.nix
+@@ -1,4 +1,6 @@
+-{ lib, writeShellApplication, fish, writeTextFile }:
++{ lib, symlinkJoin, makeWrapper, writeTextFile }:
++
++fish:
+ 
+ lib.makeOverridable ({
+   completionDirs ? [],
+@@ -38,15 +40,21 @@ let
+     ++ (map (vendorDir "conf") pluginPkgs)
+     ++ (map (vendorDir "conf") [ localFishConfig shellAliasesFishConfig ]);
+ 
+-in writeShellApplication {
+-  inherit runtimeInputs;
++in symlinkJoin {
+   name = "fish";
+-  text = ''
+-    ${fish}/bin/fish --init-command "
+-      set --prepend fish_complete_path ${lib.escapeShellArgs complPath}
+-      set --prepend fish_function_path ${lib.escapeShellArgs funcPath}
+-      set --local fish_conf_source_path ${lib.escapeShellArgs confPath}
+-      for c in \$fish_conf_source_path/*; source \$c; end
+-    " "$@"
++  paths = [ fish ];
++  nativeBuildInputs = [ makeWrapper ];
++  postBuild = ''
++    wrapProgram $out/bin/fish \
++      --prefix PATH : ${lib.makeBinPath runtimeInputs} \
++      --add-flags ${lib.escapeShellArg ''
++        --init-command ${lib.escapeShellArg ''
++          set --prepend fish_complete_path ${lib.escapeShellArgs complPath}
++          set --prepend fish_function_path ${lib.escapeShellArgs funcPath}
++          set --local fish_conf_source_path ${lib.escapeShellArgs confPath}
++          for c in $fish_conf_source_path/*; source $c; end
++        ''}
++      ''}
+   '';
++  inherit (fish) meta shellPath;
+ })

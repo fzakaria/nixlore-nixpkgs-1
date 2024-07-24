@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/proxmox-image: add qemu machine type option
-Date: Wed, 24 Jul 2024 17:13:35 +0000
-Message-ID: <329702.c2248521886@nixpkgs.nixlore.dev>
-In-Reply-To: <329702@nixpkgs.nixlore.dev>
-References: <329702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cosmic-term: 0-unstable-2024-04-15 -> 0-unstable-2024-07-24
+Date: Wed, 24 Jul 2024 17:21:12 +0000
+Message-ID: <329685.rc1690176473@nixpkgs.nixlore.dev>
+In-Reply-To: <329685.patch.7f4f24ace23b@nixpkgs.nixlore.dev>
+References: <329685@nixpkgs.nixlore.dev> <329685.patch.7f4f24ace23b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329702#issuecomment-2248521886
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329685#discussion_r1690176473
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/co/cosmic-term/package.nix b/pkgs/by-name/co/cosmic-term/package.nix
+> @@ -19,7 +19,7 @@
+>  
+>  rustPlatform.buildRustPackage rec {
+>    pname = "cosmic-term";
+> -  version = "unstable-2024-04-14";
+> +  version = "master";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4317
+Should be `0-unstable-2024-07-24`

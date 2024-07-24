@@ -1,30 +1,45 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/18] python312Packages.craft-parts: mark broken
-Date: Wed, 24 Jul 2024 14:33:53 +0000
-Message-ID: <329667.patch.592ef728e35c@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/18] rockcraft: pin pydantic-yaml
+Date: Wed, 24 Jul 2024 14:33:54 +0000
+Message-ID: <329667.patch.06169afb32a5@nixpkgs.nixlore.dev>
 In-Reply-To: <329667@nixpkgs.nixlore.dev>
 References: <329667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329667/commits/592ef728e35c8600769a73ab31d67a09562910ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329667/commits/06169afb32a5a68bad7da241ef295e1e17052200
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/craft-parts/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/ro/rockcraft/package.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/pkgs/development/python-modules/craft-parts/default.nix b/pkgs/development/python-modules/craft-parts/default.nix
-index 6d30084497f4..bd0ae84ecd5d 100644
---- a/pkgs/development/python-modules/craft-parts/default.nix
-+++ b/pkgs/development/python-modules/craft-parts/default.nix
-@@ -106,6 +106,7 @@ buildPythonPackage rec {
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
-+    broken = lib.versionAtLeast pydantic-yaml.version "1";
-     description = "Software artifact parts builder from Canonical";
-     homepage = "https://github.com/canonical/craft-parts";
-     changelog = "https://github.com/canonical/craft-parts/releases/tag/${version}";
+diff --git a/pkgs/by-name/ro/rockcraft/package.nix b/pkgs/by-name/ro/rockcraft/package.nix
+index 80497fea6e26..48b95df85b52 100644
+--- a/pkgs/by-name/ro/rockcraft/package.nix
++++ b/pkgs/by-name/ro/rockcraft/package.nix
+@@ -25,6 +25,22 @@ let
+           export HOME=$(mktemp -d)
+         '';
+       });
++      pydantic-yaml = super.pydantic-yaml.overridePythonAttrs (old: rec {
++        version = "0.11.2";
++        src = fetchFromGitHub {
++          owner = "NowanIlfideme";
++          repo = "pydantic-yaml";
++          rev = "refs/tags/v${version}";
++          hash = "sha256-AeUyVav0/k4Fz69Qizn4hcJKoi/CDR9eUan/nJhWsDY=";
++        };
++        dependencies = with self; [
++          deprecated
++          importlib-metadata
++          pydantic_1
++          ruamel-yaml
++          types-deprecated
++        ];
++      });
+     };
+   };
+ in

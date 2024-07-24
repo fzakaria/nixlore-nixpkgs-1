@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "kbdharun" <kbdharun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.transformers: 4.42.4 -> 4.43.1
-Date: Wed, 24 Jul 2024 01:04:59 +0000
-Message-ID: <329508.c2246662200@nixpkgs.nixlore.dev>
-In-Reply-To: <329508@nixpkgs.nixlore.dev>
-References: <329508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] apx: 2.4.2 -> 2.4.3
+Date: Wed, 24 Jul 2024 01:06:50 +0000
+Message-ID: <329514.r2195417647@nixpkgs.nixlore.dev>
+In-Reply-To: <329514@nixpkgs.nixlore.dev>
+References: <329514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329508#issuecomment-2246662200
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329514#pullrequestreview-2195417647
+X-GitHub-Login: kbdharun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those failures on x86-64 darwin look concerning, was there a particular problem when you ran fhe review ?
+Approved.
+
+Reviewed-by: kbdharun <kbdharun@users.noreply.github.com>

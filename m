@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "a1994sc" <a1994sc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] major-mono-display: init at 2.000
-Date: Wed, 24 Jul 2024 23:09:46 +0000
-Message-ID: <328802.merged.1721862586@nixpkgs.nixlore.dev>
-In-Reply-To: <328802@nixpkgs.nixlore.dev>
-References: <328802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zarf: add shell completion
+Date: Wed, 24 Jul 2024 23:10:09 +0000
+Message-ID: <328975.c2249040357@nixpkgs.nixlore.dev>
+In-Reply-To: <328975@nixpkgs.nixlore.dev>
+References: <328975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328802
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328975#issuecomment-2249040357
+X-GitHub-Login: a1994sc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b983e7630aa0eb451ac697a925d7372f73f756c8.
+Updated the PR to simplify the `installShellCompletion` step

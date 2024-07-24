@@ -1,19 +1,23 @@
-From: "IanHollow" <IanHollow@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] badlion-client: 3.15.0 -> 4.3.0
-Date: Tue, 23 Jul 2024 23:03:29 +0000
-Message-ID: <315505.c2246446917@nixpkgs.nixlore.dev>
-In-Reply-To: <315505@nixpkgs.nixlore.dev>
-References: <315505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.strings: add `trim`
+Date: Wed, 24 Jul 2024 04:53:19 +0000
+Message-ID: <315411.c2246868269@nixpkgs.nixlore.dev>
+In-Reply-To: <315411@nixpkgs.nixlore.dev>
+References: <315411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315505#issuecomment-2246446917
-X-GitHub-Login: IanHollow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315411#issuecomment-2246868269
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ping @Guanran928 @tie @IanHollow (who proposed the same update in #318941!), is this tested and ready to be merged?
+> What is the prevalence of `trim` to begin with?
 > 
-> If any of you is interested in testing future updates and doing some package maintenance, I'd also recommend [adding yourself as a package maintainer](https://github.com/NixOS/nixpkgs/tree/master/maintainers?rgh-link-date=2024-07-12T18%3A54%3A06Z#how-to-become-a-maintainer) :D
+> In the sense of: "all these lines of code in Nixpkgs are mere applications of trim".
 
-@infinisil I have tested this on my "x86_64-linux" machine everything seems to work well.
+https://github.com/NixOS/nixpkgs/blob/4eb44db1f53f2cc57330a929d8e27fcd4d73f383/lib/strings.nix#L1060 `toInt` and friends all try to implement trim
+
+https://github.com/NixOS/nixpkgs/blob/4eb44db1f53f2cc57330a929d8e27fcd4d73f383/lib/strings.nix#L1174 is more of a trimEnd, but still
+
+Also, I'd want to trim option descriptions in some cases (especially for `mkEnableOption`).

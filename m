@@ -1,17 +1,15 @@
-From: "abysssol" <abysssol@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ollama: 0.2.7 -> 0.2.8
-Date: Wed, 24 Jul 2024 07:20:43 +0000
-Message-ID: <329353.r2195842958@nixpkgs.nixlore.dev>
-In-Reply-To: <329353@nixpkgs.nixlore.dev>
-References: <329353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aemet-opendata: 0.5.2 -> 0.5.3
+Date: Wed, 24 Jul 2024 07:35:25 +0000
+Message-ID: <329534.merged.1721806525@nixpkgs.nixlore.dev>
+In-Reply-To: <329534@nixpkgs.nixlore.dev>
+References: <329534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329353#pullrequestreview-2195842958
-X-GitHub-Login: abysssol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329534
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: abysssol <abysssol@users.noreply.github.com>
+Merged into master as a9b66fbc1e563df82f87f12c78891464cbe60c0d.

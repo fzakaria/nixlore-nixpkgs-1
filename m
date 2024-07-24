@@ -1,19 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mbrola-voices: extract from mbrola, allow language selection
-Date: Wed, 24 Jul 2024 15:12:35 +0000
-Message-ID: <329650.c2248271379@nixpkgs.nixlore.dev>
-In-Reply-To: <329650@nixpkgs.nixlore.dev>
-References: <329650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] warp-terminal: 0.2024.07.09.08.01.stable_00 -> 0.2024.07.16.08.02.stable_03
+Date: Wed, 24 Jul 2024 15:12:53 +0000
+Message-ID: <329675.r2197042243@nixpkgs.nixlore.dev>
+In-Reply-To: <329675@nixpkgs.nixlore.dev>
+References: <329675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329650#issuecomment-2248271379
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329675#pullrequestreview-2197042243
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> kept as a fixed-output derivation to limit "duplicates"
+Approved.
 
-I wonder if it's worth the effort to make the default one a FOD again.
+LGTM
 
-For the files that often remain in people's closures.  I think it could make a significant difference for some people, unless they have `nix.settings.auto-optimise-store = true;` or filesystem-level deduplication.
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

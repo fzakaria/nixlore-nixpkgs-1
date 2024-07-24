@@ -1,27 +1,29 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cmake: fix strictDeps
-Date: Wed, 24 Jul 2024 11:27:02 +0000
-Message-ID: <318226.rc1689604885@nixpkgs.nixlore.dev>
-In-Reply-To: <318226.rc1689573326@nixpkgs.nixlore.dev>
-References: <318226@nixpkgs.nixlore.dev> <318226.rc1689573326@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jul 2024 13:55:47 +0000
+Message-ID: <318226.rc1689864996@nixpkgs.nixlore.dev>
+In-Reply-To: <318226.rc1689525259@nixpkgs.nixlore.dev>
+References: <318226@nixpkgs.nixlore.dev> <318226.rc1689525259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318226#discussion_r1689604885
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318226#discussion_r1689864996
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cm/cmake/000-nixpkgs-disable-bin-prefix.diff b/pkgs/by-name/cm/cmake/000-nixpkgs-disable-bin-prefix.diff
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/by-name/cm/cmake/setup-hook.sh b/pkgs/by-name/cm/cmake/setup-hook.sh
+> @@ -1,5 +1,14 @@
 > [...]
-> +                                   const char* base)
-> + {
-> +@@ -165,6 +175,9 @@ void cmSearchPath::AddPrefixPaths(const std::vector<std::string>& paths,
-> +     subdir = "lib";
-> +   } else if (this->FC->CMakePathName == "FRAMEWORK") {
-> +     subdir.clear(); // ? what to do for frameworks ?
-> ++  } else if (IsBinPrefixDisabled()) {
-> ++      // don't look at the bin component of CMAKE_PREFIX_PATH
+> +
+> +    addToSearchPath CMAKE_LIBRARY_PATH "$1/lib"
+> +    addToSearchPath CMAKE_LIBRARY_PATH "$1"
+> +
+> +    addToSearchPath CMAKE_PREFIX_PATH "$1/lib/cmake"
+> +    addToSearchPath CMAKE_PREFIX_PATH "$1/share/cmake"
+> +    addToSearchPath CMAKE_PREFIX_PATH "$1/lib"
+> +    addToSearchPath CMAKE_PREFIX_PATH "$1/share"
 
-Right, it’d be good to have a slightly clearer comment and maybe environment variable name, just for the sake of anyone who has to poke at this stuff later on.
+> but if @SomeoneSerge is willing hopefully we can collaborate on getting this merged?
+
+I'm very much interested in getting this merged. I expect a _lot_ of fall out, e.g. I'd expect there to be projects which abuse some kind of generic `find_file` which we'd break, but I'd rather we tightened the bolts and handled those as special cases

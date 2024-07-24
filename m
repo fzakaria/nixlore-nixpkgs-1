@@ -1,15 +1,15 @@
-From: "turtton" <turtton@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: install_bootloader() in systemd-boot-builder.py cannot detect previous systemd-boot version
-Date: Sat, 13 Jul 2024 08:19:31 +0000
-Message-ID: <296563.closed.1720858771@nixpkgs.nixlore.dev>
-In-Reply-To: <296563@nixpkgs.nixlore.dev>
-References: <296563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/72] Minimal set of changes to get FreeBSD stdenv building again
+Date: Wed, 24 Jul 2024 17:25:09 +0000
+Message-ID: <296581.closed.1721841909@nixpkgs.nixlore.dev>
+In-Reply-To: <296581@nixpkgs.nixlore.dev>
+References: <296581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296563
-X-GitHub-Login: turtton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296581
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

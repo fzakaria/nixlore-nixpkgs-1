@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] markuplinkchecker: init at 0.18.0
-Date: Wed, 24 Jul 2024 15:10:04 +0000
-Message-ID: <328530.c2248264952@nixpkgs.nixlore.dev>
-In-Reply-To: <328530@nixpkgs.nixlore.dev>
-References: <328530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway-scratch: init at 0.2.1
+Date: Wed, 24 Jul 2024 15:35:07 +0000
+Message-ID: <328416.c2248321143@nixpkgs.nixlore.dev>
+In-Reply-To: <328416@nixpkgs.nixlore.dev>
+References: <328416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328530#issuecomment-2248264952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328416#issuecomment-2248321143
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@0x61nas i'm in favor of merging this due to darwin support, but would you be interested in co-maintaining this?
+please mark broken on darwin or set `meta.platforms` to `linux`

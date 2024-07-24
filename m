@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] winbox: 3.40 -> 3.41
-Date: Wed, 24 Jul 2024 12:27:27 +0000
-Message-ID: <329618.r2196598960@nixpkgs.nixlore.dev>
-In-Reply-To: <329618@nixpkgs.nixlore.dev>
-References: <329618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: 0.10.0 -> 0.10.1
+Date: Wed, 24 Jul 2024 12:28:24 +0000
+Message-ID: <329637.r2196601382@nixpkgs.nixlore.dev>
+In-Reply-To: <329637@nixpkgs.nixlore.dev>
+References: <329637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329618#pullrequestreview-2196598960
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329637#pullrequestreview-2196601382
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: teto <teto@users.noreply.github.com>

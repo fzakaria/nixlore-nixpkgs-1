@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cfripper: 1.15.7 -> 1.16.0
-Date: Wed, 24 Jul 2024 09:45:18 +0000
-Message-ID: <329615.patch.90521d83c81e@nixpkgs.nixlore.dev>
-In-Reply-To: <329615@nixpkgs.nixlore.dev>
-References: <329615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php81Packages.phpstan: 1.11.7 -> 1.11.8
+Date: Wed, 24 Jul 2024 09:49:30 +0000
+Message-ID: <329601.merged.1721814570@nixpkgs.nixlore.dev>
+In-Reply-To: <329601@nixpkgs.nixlore.dev>
+References: <329601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329615/commits/90521d83c81e8caa314d3743b2db23ea7d678301
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329601
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/cfripper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/security/cfripper/default.nix b/pkgs/tools/security/cfripper/default.nix
-index d835d416c8b2..f3e901999cea 100644
---- a/pkgs/tools/security/cfripper/default.nix
-+++ b/pkgs/tools/security/cfripper/default.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "cfripper";
--  version = "1.15.7";
-+  version = "1.16.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Skyscanner";
-     repo = "cfripper";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ymuxZwW3Pwx/CyG2iPoY7LP9e+1K6EUBi/TApg0YvkE=";
-+    hash = "sha256-2yOATSCXqv28OE+GdF9F9Dhi3AIkxSe/YJ9ILLnd/nw=";
-   };
- 
-   pythonRelaxDeps = [
+Merged into master as 860500da013415c771ef6eba1b9228748d5238b0.

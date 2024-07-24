@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Zocker1999NET" <Zocker1999NET@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] immich-go: 0.20 -> 0.20.1
-Date: Wed, 24 Jul 2024 09:53:48 +0000
-Message-ID: <329616.patch.01ecaadaf3bc@nixpkgs.nixlore.dev>
-In-Reply-To: <329616@nixpkgs.nixlore.dev>
-References: <329616@nixpkgs.nixlore.dev>
+Subject: usbutils is missing usbreset binary
+Date: Wed, 24 Jul 2024 09:57:13 +0000
+Message-ID: <329617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329616/commits/01ecaadaf3bc195dfddcfd1a004a8b10561e0ad2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329617
+X-GitHub-Login: Zocker1999NET
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/im/immich-go/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+The package `usbutils` is missing the binary `usbreset`.
 
-diff --git a/pkgs/by-name/im/immich-go/package.nix b/pkgs/by-name/im/immich-go/package.nix
-index a133e498ca12..f275c700386a 100644
---- a/pkgs/by-name/im/immich-go/package.nix
-+++ b/pkgs/by-name/im/immich-go/package.nix
-@@ -1,13 +1,13 @@
- { lib, buildGoModule, fetchFromGitHub, nix-update-script, testers, immich-go }:
- buildGoModule rec {
-   pname = "immich-go";
--  version = "0.20";
-+  version = "0.20.1";
- 
-   src = fetchFromGitHub {
-     owner = "simulot";
-     repo = "immich-go";
-     rev = "${version}";
--    hash = "sha256-zQ3uH9i6doF343UGRnbRWxdiHNvEMyVrKOLpBQQhT8E=";
-+    hash = "sha256-9pIQ3xRskPZtwjCJ7MG8IaVsVkqM6s3Jxy4qG842/h8=";
- 
-     # Inspired by: https://github.com/NixOS/nixpkgs/blob/f2d7a289c5a5ece8521dd082b81ac7e4a57c2c5c/pkgs/applications/graphics/pdfcpu/default.nix#L20-L32
-     # The intention here is to write the information into files in the `src`'s
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix-shell -p usbutils`
+2. `usbreset` / `man usbreset` / `man usbreset`
+
+### Expected behavior
+I expected that `usbreset` is distributed by the `usbutils` package.
+E.g. Debian & Ubuntu’s packages are providing the `usbreset` binary ([source](https://packages.debian.org/bookworm/amd64/usbutils/filelist)).
+
+### Additional context
+I assert this as a bug as I assume the package `usbutils` is expected to contain all tools which are provided by its [source](https://github.com/gregkh/usbutils).
+
+### Notify maintainers
+@cafkafk 
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.40, NixOS, 24.05 (Uakari), 24.05.20240717.c716603`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `"home-manager-24.05.tar.gz, nixos-24.05, nixos-hardware"`
+ - nixpkgs: `/nix/store/sj9yrq21wbbfr5715hys3laa2qd6x471-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/329617

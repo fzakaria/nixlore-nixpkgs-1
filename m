@@ -1,21 +1,31 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cmake: fix strictDeps
-Date: Wed, 24 Jul 2024 01:58:57 +0000
-Message-ID: <318226.rc1689011558@nixpkgs.nixlore.dev>
-In-Reply-To: <318226.rc1689000052@nixpkgs.nixlore.dev>
-References: <318226@nixpkgs.nixlore.dev> <318226.rc1689000052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.nlpo3: init at 1.3.0
+Date: Wed, 24 Jul 2024 03:26:03 +0000
+Message-ID: <318279.rc1689056229@nixpkgs.nixlore.dev>
+In-Reply-To: <318279.patch.7a26f140f9ec@nixpkgs.nixlore.dev>
+References: <318279@nixpkgs.nixlore.dev> <318279.patch.7a26f140f9ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318226#discussion_r1689011558
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318279#discussion_r1689056229
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cm/cmake/setup-hook.sh b/pkgs/by-name/cm/cmake/setup-hook.sh
+> diff --git a/pkgs/development/python-modules/nlpo3/default.nix b/pkgs/development/python-modules/nlpo3/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "nlpo3";
+> +  version = "1.3.0";
+> +  pyproject = true;
+> +
+> +  disabled = pythonOlder "3.6" || pythonAtLeast "3.12";
 
-nixpkgs will move lib64 to lib. not sure about the others. when leaving out the lib32/64/x64 out of the search paths i reasoned that if they were required then the nixpkgs package was broken as it should just be installing things into lib.
+```suggestion
+  disabled = pythonAtLeast "3.12";
+```
 
-i did have a version of this change where i just patched cmake so that it didn't search for bin in CMAKE_PREFIX_PATH but i opted to revert it and go the setup-hook route as changing the cmake behavior, while is what we want for builds within nixpkgs, is not what is wanted for builds using nixpkgs cmake not in nixpkgs.
-
-thanks for looking at this and for the comments.
+We don't have python older than 3.6 in-tree

@@ -1,51 +1,71 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "Marc Scholten" <marc@digitallyinduced.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskellPackages.pdftotext: break
-Date: Wed, 24 Jul 2024 05:55:34 +0000
-Message-ID: <329585@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.pdftotext: unbreak
+Date: Wed, 24 Jul 2024 05:55:35 +0000
+Message-ID: <329585.patch.99181fe91381@nixpkgs.nixlore.dev>
+In-Reply-To: <329585@nixpkgs.nixlore.dev>
+References: <329585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329585/commits/99181fe9138193ac50f99d70627ef02075bd5bf5
 X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Fixes https://github.com/NixOS/nixpkgs/issues/319365
 
 Build of pdftotext was broken caused by a recent cabal change introduced via https://github.com/haskell/cabal/pull/9200
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../haskell-modules/configuration-common.nix        | 13 +++++++++++++
+ .../configuration-hackage2nix/broken.yaml           |  1 -
+ .../haskell-modules/hackage-packages.nix            |  2 --
+ 3 files changed, 13 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329585
-base-commit: 562a527a9aa11f53c9e8539765e0109376bdc666
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 93b0f8f80557..b8b802d9a325 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -3121,4 +3121,17 @@ self: super: {
+     sha256 = "sha256-1QEaoO8BTdvfFzMrybrf0v7cK0NbYrWOj4Mqexr+ylc=";
+   }) super.avro;
+ 
++  pdftotext = overrideCabal (drv: {
++      postPatch = ''
++        # Fixes https://todo.sr.ht/~geyaeb/haskell-pdftotext/6
++        substituteInPlace pdftotext.cabal --replace-quiet c-sources cxx-sources
++
++        # Fix cabal ignoring cxx because the cabal format version is too old
++        substituteInPlace pdftotext.cabal --replace-quiet ">=1.10" 2.2
++
++        # Fix wrong license name that breaks recent cabal version
++        substituteInPlace pdftotext.cabal --replace-quiet BSD3 BSD-3-Clause
++      '' + (drv.postPatch or "");
++    }) (doJailbreak (addExtraLibrary pkgs.pkg-config (addExtraLibrary pkgs.poppler super.pdftotext)));
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index e148c058b400..31fbd0963723 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -4430,7 +4430,6 @@ broken-packages:
+   - pdfinfo # failure in job https://hydra.nixos.org/build/233214432 at 2023-09-02
+   - pdf-slave-template # failure in job https://hydra.nixos.org/build/233217870 at 2023-09-02
+   - pdf-toolbox-viewer # failure in job https://hydra.nixos.org/build/233196461 at 2023-09-02
+-  - pdftotext # failure in job https://hydra.nixos.org/build/233242086 at 2023-09-02
+   - pdynload # failure in job https://hydra.nixos.org/build/233226504 at 2023-09-02
+   - PeanoWitnesses # failure in job https://hydra.nixos.org/build/233207451 at 2023-09-02
+   - pecoff # failure in job https://hydra.nixos.org/build/233231268 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 9634ee6bb4ce..9eef3b059e62 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -233563,9 +233563,7 @@ self: {
+        testToolDepends = [ hspec-discover ];
+        description = "Extracts text from PDF using poppler";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+        mainProgram = "pdftotext.hs";
+-       broken = true;
+      }) {poppler-cpp = null;};
+ 
+   "pdynload" = callPackage

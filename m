@@ -1,15 +1,15 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "torgeirsh" <torgeirsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm2-tss: remove shadow dependency
-Date: Wed, 24 Jul 2024 08:14:13 +0000
-Message-ID: <317786.c2247184959@nixpkgs.nixlore.dev>
-In-Reply-To: <317786@nixpkgs.nixlore.dev>
-References: <317786@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: avro
+Date: Wed, 24 Jul 2024 08:15:00 +0000
+Message-ID: <317763.c2247186818@nixpkgs.nixlore.dev>
+In-Reply-To: <317763@nixpkgs.nixlore.dev>
+References: <317763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317786#issuecomment-2247184959
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317763#issuecomment-2247186818
+X-GitHub-Login: torgeirsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnRTitor, hi, can you take a look at this please (and hopefully merge if everything is OK)?
+Thanks! Once it's merged into the master branch, are additional steps needed to merge it into the release-24.05 branch?

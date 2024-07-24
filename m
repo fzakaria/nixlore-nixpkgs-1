@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nano: 8.0 -> 8.1
-Date: Wed, 24 Jul 2024 06:09:08 +0000
-Message-ID: <326658.merged.1721801348@nixpkgs.nixlore.dev>
-In-Reply-To: <326658@nixpkgs.nixlore.dev>
-References: <326658@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: emojione
+Date: Wed, 24 Jul 2024 08:22:15 +0000
+Message-ID: <326959.closed.1721809335@nixpkgs.nixlore.dev>
+In-Reply-To: <326959@nixpkgs.nixlore.dev>
+References: <326959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326658
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326959
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5228098e9cbee88719eff31c88c0dfbd4f48e740.
+Closed.

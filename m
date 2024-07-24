@@ -1,19 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ldelossa" <ldelossa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] python312Packages.python-apt: 2.7.6 -> 2.8.0
-Date: Wed, 24 Jul 2024 16:24:14 +0000
-Message-ID: <329667.rc1690108975@nixpkgs.nixlore.dev>
-In-Reply-To: <329667.rc1690097893@nixpkgs.nixlore.dev>
-References: <329667@nixpkgs.nixlore.dev> <329667.rc1690097893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] way-shell: init package and module
+Date: Wed, 24 Jul 2024 16:24:47 +0000
+Message-ID: <329677.c2248436401@nixpkgs.nixlore.dev>
+In-Reply-To: <329677@nixpkgs.nixlore.dev>
+References: <329677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329667#discussion_r1690108975
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329677#issuecomment-2248436401
+X-GitHub-Login: ldelossa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/rockcraft/package.nix b/pkgs/by-name/ro/rockcraft/package.nix
-> @@ -26,20 +63,21 @@ python3Packages.buildPythonApplication rec {
->        --replace-fail "distutils.util" "setuptools.dist"
+:wave: thanks for this! way-shell author here.
 
-Yes but I'm just wondering what brings in setuptools as a dependency because it's not in rockcraft's `dependencies`.
+I'm not too familiar with NixOS, but I'm trying to understand, with the NixOS package essentially follow GitHub releases?

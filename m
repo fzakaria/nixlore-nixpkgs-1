@@ -1,17 +1,19 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emacsPackages: add updatescripts (packages maintained by @leungbk)
-Date: Wed, 24 Jul 2024 16:15:27 +0000
-Message-ID: <329670.r2197215144@nixpkgs.nixlore.dev>
-In-Reply-To: <329670@nixpkgs.nixlore.dev>
-References: <329670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] python312Packages.python-apt: 2.7.6 -> 2.8.0
+Date: Wed, 24 Jul 2024 16:15:42 +0000
+Message-ID: <329667.rc1690097893@nixpkgs.nixlore.dev>
+In-Reply-To: <329667.patch.06169afb32a5@nixpkgs.nixlore.dev>
+References: <329667@nixpkgs.nixlore.dev> <329667.patch.06169afb32a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329670#pullrequestreview-2197215144
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329667#discussion_r1690097893
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ro/rockcraft/package.nix b/pkgs/by-name/ro/rockcraft/package.nix
+> @@ -26,20 +63,21 @@ python3Packages.buildPythonApplication rec {
+>        --replace-fail "distutils.util" "setuptools.dist"
 
-Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
+How come this doesn't lead to the same error?

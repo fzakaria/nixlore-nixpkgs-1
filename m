@@ -1,15 +1,27 @@
-From: "diniamo" <diniamo@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linuxPackages.nvidiaPackages.beta: 555.52.04 -> 560.28.03
-Date: Wed, 24 Jul 2024 07:49:35 +0000
-Message-ID: <329450.c2247137713@nixpkgs.nixlore.dev>
-In-Reply-To: <329450@nixpkgs.nixlore.dev>
-References: <329450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinit: init at 2.1.1
+Date: Wed, 24 Jul 2024 08:12:37 +0000
+Message-ID: <329113.rc1689340727@nixpkgs.nixlore.dev>
+In-Reply-To: <329113.patch.94db5b237d66@nixpkgs.nixlore.dev>
+References: <329113@nixpkgs.nixlore.dev> <329113.patch.94db5b237d66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329450#issuecomment-2247137713
-X-GitHub-Login: diniamo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329113#discussion_r1689340727
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks OpenCL and libva again for me (previously #325376 and #325378).
+> diff --git a/pkgs/by-name/pi/pinit/package.nix b/pkgs/by-name/pi/pinit/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    libgee
+> +  ];
+> +
+> +  meta = {
+> +    description = "Pin portable apps to the launcher";
+> +    homepage = "https://github.com/ryonakano/pinit";
+> +    license = with lib.licenses; [ gpl3Plus cc0 ];
+> +    mainProgram = "com.github.ryonakano.pinit";
+
+Is this really the name of the main program ?

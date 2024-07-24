@@ -1,81 +1,70 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/18] python312Packages.craft-parts: 1.31.0 -> 1.33.0
-Date: Wed, 24 Jul 2024 14:33:46 +0000
-Message-ID: <329667.patch.a8e6c0053768@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/18] python312Packages.craft-application: 2.8.0 -> 3.2.0
+Date: Wed, 24 Jul 2024 14:33:47 +0000
+Message-ID: <329667.patch.8985b03f5c19@nixpkgs.nixlore.dev>
 In-Reply-To: <329667@nixpkgs.nixlore.dev>
 References: <329667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329667/commits/a8e6c00537681a8ba8f0959717a1482ee0c1da44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329667/commits/8985b03f5c19564ad9dd42504f854f959e8820e7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/canonical/craft-parts/compare/refs/tags/1.31.0...1.33.0
+Diff: https://github.com/canonical/craft-application/compare/refs/tags/2.8.0...3.2.0
 
-Changelog: https://github.com/canonical/craft-parts/releases/tag/1.32.0
-           https://github.com/canonical/craft-parts/releases/tag/1.33.0
+Changelog: https://github.com/canonical/craft-application/blob/3.2.0/docs/reference/changelog.rst
 ---
- .../python-modules/craft-parts/default.nix    | 20 +++++++------------
- 1 file changed, 7 insertions(+), 13 deletions(-)
+ .../craft-application/default.nix              | 18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/craft-parts/default.nix b/pkgs/development/python-modules/craft-parts/default.nix
-index 3a137744d68f..19cd678be4c6 100644
---- a/pkgs/development/python-modules/craft-parts/default.nix
-+++ b/pkgs/development/python-modules/craft-parts/default.nix
-@@ -10,7 +10,6 @@
-   pyyaml,
-   requests,
-   requests-unixsocket,
--  types-pyyaml,
-   urllib3,
-   pytestCheckHook,
-   pytest-check,
-@@ -27,7 +26,7 @@
+diff --git a/pkgs/development/python-modules/craft-application/default.nix b/pkgs/development/python-modules/craft-application/default.nix
+index 1d8f388f7881..add5e543937f 100644
+--- a/pkgs/development/python-modules/craft-application/default.nix
++++ b/pkgs/development/python-modules/craft-application/default.nix
+@@ -27,7 +27,7 @@
  
  buildPythonPackage rec {
-   pname = "craft-parts";
--  version = "1.31.0";
-+  version = "1.33.0";
- 
+   pname = "craft-application";
+-  version = "2.8.0";
++  version = "3.2.0";
    pyproject = true;
  
-@@ -35,23 +34,19 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.10";
+@@ -36,21 +36,17 @@ buildPythonPackage rec {
      owner = "canonical";
-     repo = "craft-parts";
+     repo = "craft-application";
      rev = "refs/tags/${version}";
--    hash = "sha256-DohH81xhUfZI3NfmX6aDaOC/QLiddsxPzrc1vgFECTg=";
-+    hash = "sha256-SP2mkaXsU0btnA3aanSA18GkdW6ReLgImOWdpnwZiyU=";
+-    hash = "sha256-COcZgl2XzPWknSKMUZgZBEMzkDdwK2PouIEuWKOP8dc=";
++    hash = "sha256-2JfCe7FJtuObC/4miA+OC/ctGy1fhdgI7DsowNYjQk8=";
    };
  
-   patches = [ ./bash-path.patch ];
+   postPatch = ''
+-    substituteInPlace craft_application/__init__.py \
+-      --replace-fail "dev" "${version}"
+-
+     substituteInPlace pyproject.toml \
+-      --replace-fail "setuptools==" "setuptools>="
++      --replace-fail "setuptools==70.1.0" "setuptools"
+   '';
  
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace-fail "pydantic-yaml[pyyaml]>=0.11.0,<1.0.0" "pydantic-yaml[pyyaml]" \
--      --replace-fail "urllib3<2" "urllib3"
--  '';
-+  build-system = [ setuptools-scm ];
- 
--  nativeBuildInputs = [
+-  build-system = [
 -    setuptools
 -    setuptools-scm
-+  pythonRelaxDeps = [
-+    "requests"
-+    "urllib3"
-   ];
+-  ];
++  build-system = [ setuptools-scm ];
++
++  pythonRelaxDeps = [ "requests" ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     overrides
-     pydantic_1
-     pydantic-yaml-0
-@@ -59,7 +54,6 @@ buildPythonPackage rec {
-     pyyaml
-     requests
-     requests-unixsocket
--    types-pyyaml
-     urllib3
-   ];
- 
+   dependencies = [
+     craft-archives
+@@ -110,7 +106,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "Basis for Canonical craft applications";
+     homepage = "https://github.com/canonical/craft-application";
+-    changelog = "https://github.com/canonical/craft-application/releases/tag/${version}";
++    changelog = "https://github.com/canonical/craft-application/blob/${src.rev}/docs/reference/changelog.rst";
+     license = lib.licenses.lgpl3Only;
+     maintainers = with lib.maintainers; [ jnsgruk ];
+     platforms = lib.platforms.linux;

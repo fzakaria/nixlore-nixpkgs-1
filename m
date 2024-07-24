@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "0x61nas" <0x61nas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: bitwarden-cli (aarch64-darwin)
-Date: Tue, 23 Jul 2024 23:24:44 +0000
-Message-ID: <315667.c2246479875@nixpkgs.nixlore.dev>
-In-Reply-To: <315667@nixpkgs.nixlore.dev>
-References: <315667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] markuplinkchecker: init at 0.17.0
+Date: Wed, 24 Jul 2024 16:25:15 +0000
+Message-ID: <315928.c2248437269@nixpkgs.nixlore.dev>
+In-Reply-To: <315928@nixpkgs.nixlore.dev>
+References: <315928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315667#issuecomment-2246479875
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315928#issuecomment-2248437269
+X-GitHub-Login: 0x61nas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still running into this? Looks like it still builds for me on master.
+closed in favor of  #328530

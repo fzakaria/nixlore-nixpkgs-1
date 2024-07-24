@@ -1,22 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "stephen-huan" <stephen-huan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python311Packages: Add a few -numpy_2 packages
-Date: Wed, 24 Jul 2024 16:00:28 +0000
-Message-ID: <327437.rc1690073638@nixpkgs.nixlore.dev>
-In-Reply-To: <327437.rc1690072731@nixpkgs.nixlore.dev>
-References: <327437@nixpkgs.nixlore.dev> <327437.rc1690072731@nixpkgs.nixlore.dev>
+Subject: Re: geoclue2 failing to find /etc/geoclue/conf.d
+Date: Wed, 24 Jul 2024 16:58:03 +0000
+Message-ID: <327464.c2248494455@nixpkgs.nixlore.dev>
+In-Reply-To: <327464@nixpkgs.nixlore.dev>
+References: <327464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327437#discussion_r1690073638
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327464#issuecomment-2248494455
+X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -2521,6 +2521,10 @@ self: super: with self; {
->  
->    contourpy = callPackage ../development/python-modules/contourpy { };
->  
-> +  contourpy-numpy_2 = contourpy.override {
+Since the fix is one line, I added it to https://github.com/NixOS/nixpkgs/pull/329654 although the PR is unrelated.
 
-Nevermind. Misread.
+I've decided to use the [home-manager convention](https://github.com/search?q=repo%3Anix-community%2Fhome-manager+.keep&type=code) of an empty `.keep` file placed in the directory.

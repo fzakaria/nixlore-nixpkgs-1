@@ -1,132 +1,43 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] mbrola-voices: extract from mbrola, allow language selection
-Date: Wed, 24 Jul 2024 14:01:31 +0000
-Message-ID: <329658.patch.0a44760155bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/installer: ship only one mbrola voice per language
+Date: Wed, 24 Jul 2024 14:01:32 +0000
+Message-ID: <329658.patch.fd662230c4e7@nixpkgs.nixlore.dev>
 In-Reply-To: <329658@nixpkgs.nixlore.dev>
 References: <329658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329658/commits/0a44760155bd2920f9cb3fafbd9869d69918d250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329658/commits/fd662230c4e7415e770767e455cdde757115c2ea
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allow filtering voices based on any number of extglob patterns.
----
- pkgs/applications/audio/mbrola/default.nix | 18 +-------
- pkgs/applications/audio/mbrola/voices.nix  | 51 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 +
- 3 files changed, 55 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/applications/audio/mbrola/voices.nix
+This reduces the size of mbrola-voices by 387M (647M -> 260M) for all
+installers that ship with speechd, to make sure that they fit the output
+limits of hydra while not compromising too much on accessbility.
 
-diff --git a/pkgs/applications/audio/mbrola/default.nix b/pkgs/applications/audio/mbrola/default.nix
-index 6cc20269dcf3..888ae82cdbab 100644
---- a/pkgs/applications/audio/mbrola/default.nix
-+++ b/pkgs/applications/audio/mbrola/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchFromGitHub, runCommandLocal }:
-+{ stdenv, lib, fetchFromGitHub, runCommandLocal, mbrola-voices }:
+Co-authored-by: Martin Weinelt <hexa@darmstadt.ccc.de>
+---
+ nixos/modules/profiles/installation-device.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/nixos/modules/profiles/installation-device.nix b/nixos/modules/profiles/installation-device.nix
+index 0b10c0414147..913b6fc204dd 100644
+--- a/nixos/modules/profiles/installation-device.nix
++++ b/nixos/modules/profiles/installation-device.nix
+@@ -126,5 +126,15 @@ with lib;
  
- let
-   pname = "mbrola";
-@@ -12,20 +12,6 @@ let
-     homepage = "https://github.com/numediart/MBROLA";
+     # allow nix-copy to live system
+     nix.settings.trusted-users = [ "root" "nixos" ];
++
++    # Install less voices for speechd to save some space
++    services.speechd.package = pkgs.speechd.override {
++      mbrola = pkgs.mbrola.override {
++        mbrola-voices = pkgs.mbrola-voices.override {
++          # only ship with one voice per language
++          languages = [ "*1" ];
++        };
++      };
++    };
    };
- 
--  # Very big (0.65 G) so kept as a fixed-output derivation to limit "duplicates".
--  voices = fetchFromGitHub {
--    owner = "numediart";
--    repo = "MBROLA-voices";
--    rev = "fe05a0ccef6a941207fd6aaad0b31294a1f93a51";  # using latest commit
--    sha256 = "1w0y2xjp9rndwdjagp2wxh656mdm3d6w9cs411g27rjyfy1205a0";
--
--    name = "${pname}-voices-${version}";
--    meta = meta // {
--      description = "Speech synthesizer based on the concatenation of diphones (voice files)";
--      homepage = "https://github.com/numediart/MBROLA-voices";
--    };
--  };
--
-   bin = stdenv.mkDerivation {
-     pname = "${pname}-bin";
-     inherit version;
-@@ -60,7 +46,7 @@ in
-     }
-     ''
-       mkdir -p "$out/share/mbrola"
--      ln -s '${voices}/data' "$out/share/mbrola/voices"
-+      ln -s '${mbrola-voices}/data' "$out/share/mbrola/voices"
-       ln -s '${bin}/bin' "$out/"
-     ''
- 
-diff --git a/pkgs/applications/audio/mbrola/voices.nix b/pkgs/applications/audio/mbrola/voices.nix
-new file mode 100644
-index 000000000000..4244a9b62ae9
---- /dev/null
-+++ b/pkgs/applications/audio/mbrola/voices.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  unstableGitUpdater,
-+  mbrola,
-+  languages ? [ ],
-+}:
-+
-+let
-+  src = fetchFromGitHub {
-+    owner = "numediart";
-+    repo = "MBROLA-voices";
-+    rev = "fe05a0ccef6a941207fd6aaad0b31294a1f93a51";
-+    hash = "sha256-QBUggnde5iNeCESzxE0btVVTDOxc3Kdk483mdGUXHvA=";
-+  };
-+
-+  meta = {
-+    description = "Speech synthesizer based on the concatenation of diphones (voice files)";
-+    homepage = "https://github.com/numediart/MBROLA-voices";
-+    license = mbrola.meta.license;
-+  };
-+in
-+
-+if (languages == [ ]) then
-+  src // { inherit meta; }
-+else
-+  stdenv.mkDerivation {
-+    pname = "mbrola-voices";
-+    version = "0-unstable-2020-03-30";
-+
-+    inherit src;
-+
-+    postPatch = ''
-+      shopt -s extglob
-+      pushd data
-+      rm -rfv !(${lib.concatStringsSep "|" languages})
-+      popd
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir $out
-+      cp -R data $out/
-+
-+      runHook postInstall
-+    '';
-+
-+    inherit meta;
-+  }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2e898248d088..0c206ef93060 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -32153,6 +32153,8 @@ with pkgs;
- 
-   mbrola = callPackage ../applications/audio/mbrola { };
- 
-+  mbrola-voices = callPackage ../applications/audio/mbrola/voices.nix { };
-+
-   mcpp = callPackage ../development/compilers/mcpp { };
- 
-   mda_lv2 = callPackage ../applications/audio/mda-lv2 { };
+ }

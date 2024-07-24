@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyenv: 2.4.7 -> 2.4.8
-Date: Wed, 24 Jul 2024 08:44:56 +0000
-Message-ID: <329603.patch.966c385234f4@nixpkgs.nixlore.dev>
-In-Reply-To: <329603@nixpkgs.nixlore.dev>
-References: <329603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackfire: 2.28.7 -> 2.28.9
+Date: Wed, 24 Jul 2024 08:49:33 +0000
+Message-ID: <329572.r2196033866@nixpkgs.nixlore.dev>
+In-Reply-To: <329572@nixpkgs.nixlore.dev>
+References: <329572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329603/commits/966c385234f40be7d317dc0e0f2246d84e5dfac5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329572#pullrequestreview-2196033866
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/pyenv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/pyenv/default.nix b/pkgs/development/tools/pyenv/default.nix
-index edbf8a5dfdd2..c7658d2fe749 100644
---- a/pkgs/development/tools/pyenv/default.nix
-+++ b/pkgs/development/tools/pyenv/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pyenv";
--  version = "2.4.7";
-+  version = "2.4.8";
- 
-   src = fetchFromGitHub {
-     owner = "pyenv";
-     repo = "pyenv";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-DrLma9gR9wy0IULtCoD/gTHMFPVyxijGACqcoQnYUHY=";
-+    hash = "sha256-JXNEAgppFbeNKxjvrI/jUyHmN6pSWUFGSrxeVZi5pHw=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: shyim <shyim@users.noreply.github.com>

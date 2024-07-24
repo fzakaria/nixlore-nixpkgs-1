@@ -1,19 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pass: add `extraExtensions` argument
-Date: Tue, 23 Jul 2024 16:04:06 +0000
-Message-ID: <313420.c2245647364@nixpkgs.nixlore.dev>
-In-Reply-To: <313420@nixpkgs.nixlore.dev>
-References: <313420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] neocmakelsp: add darwin support
+Date: Wed, 24 Jul 2024 03:57:35 +0000
+Message-ID: <313409.rc1689071336@nixpkgs.nixlore.dev>
+In-Reply-To: <313409.patch.c84934f2cf3f@nixpkgs.nixlore.dev>
+References: <313409@nixpkgs.nixlore.dev> <313409.patch.c84934f2cf3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313420#issuecomment-2245647364
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313409#discussion_r1689071336
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Personally, I don't think so, sorry.
+> diff --git a/pkgs/development/tools/language-servers/neocmakelsp/default.nix b/pkgs/development/tools/language-servers/neocmakelsp/default.nix
+> @@ -20,8 +20,8 @@ rustPlatform.buildRustPackage rec {
+>      description = "A cmake lsp based on tower-lsp and treesitter";
 
-This may be necessary for stuff like Python where it's relevant which python exactly is used, but here extensions don't even need pass, I only see it used in nativeCheckInputs for some Python stuff.
-
-Not sure if the other pass maintainers agree though.
+```suggestion
+    description = "CMake lsp based on tower-lsp and treesitter";
+```

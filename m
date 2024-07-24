@@ -1,49 +1,54 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.messenger-nvim: init at 2024-07-18
-Date: Wed, 24 Jul 2024 19:37:37 +0000
-Message-ID: <329725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.messenger-nvim: init at 2024-07-18
+Date: Wed, 24 Jul 2024 19:37:38 +0000
+Message-ID: <329725.patch.b2842a8f76e4@nixpkgs.nixlore.dev>
+In-Reply-To: <329725@nixpkgs.nixlore.dev>
+References: <329725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329725/commits/b2842a8f76e4c039ccf2eec101f44695c0ba9d7d
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/lsig/messenger.nvim
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329725
-base-commit: 7714e005354b3c8bb1537d4b2af5f6582529e639
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 74ee04be7ea9..4c48cd83d715 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -6083,6 +6083,18 @@ final: prev:
+     meta.homepage = "https://github.com/savq/melange-nvim/";
+   };
+ 
++  messenger-nvim = buildVimPlugin {
++    pname = "messenger.nvim";
++    version = "2024-07-18";
++    src = fetchFromGitHub {
++      owner = "lsig";
++      repo = "messenger.nvim";
++      rev = "309fec2ddd3de55eba2781b676931b37ce8190af";
++      sha256 = "1ycvxxcp04hh134nazdrzd9g98mkdipc2p0amvcphpqr9p9s3pcm";
++    };
++    meta.homepage = "https://github.com/lsig/messenger.nvim/";
++  };
++
+   miasma-nvim = buildVimPlugin {
+     pname = "miasma.nvim";
+     version = "2023-10-24";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index af6f1fc1b182..4a5f2d13faed 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -509,6 +509,7 @@ https://github.com/kaicataldo/material.vim/,HEAD,
+ https://github.com/vim-scripts/mayansmoke/,,
+ https://github.com/chikamichi/mediawiki.vim/,HEAD,
+ https://github.com/savq/melange-nvim/,,
++https://github.com/lsig/messenger.nvim/,HEAD,
+ https://github.com/xero/miasma.nvim/,,
+ https://github.com/dasupradyumna/midnight.nvim/,,
+ https://github.com/phaazon/mind.nvim/,HEAD,

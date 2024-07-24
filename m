@@ -1,133 +1,55 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mopsa: init at 1.0
-Date: Wed, 24 Jul 2024 11:25:04 +0000
-Message-ID: <329635.patch.223e58fd4841@nixpkgs.nixlore.dev>
-In-Reply-To: <329635@nixpkgs.nixlore.dev>
-References: <329635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] curl: 8.8.0 -> 8.9.0
+Date: Wed, 24 Jul 2024 11:31:05 +0000
+Message-ID: <329636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329635/commits/223e58fd4841fc4c6eafb657df1bb380bd4de266
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329636
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/mopsa/default.nix           | 80 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- pkgs/top-level/ocaml-packages.nix             |  2 +
- 3 files changed, 84 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/mopsa/default.nix
+https://curl.se/ch/8.9.0.html
+https://curl.se/docs/CVE-2024-6197.html
+https://curl.se/docs/CVE-2024-6874.html
 
-diff --git a/pkgs/development/ocaml-modules/mopsa/default.nix b/pkgs/development/ocaml-modules/mopsa/default.nix
-new file mode 100644
-index 000000000000..8f084ef9618d
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/mopsa/default.nix
-@@ -0,0 +1,80 @@
-+{
-+  lib,
-+  buildDunePackage,
-+  fetchFromGitLab,
-+  clang,
-+  libclang,
-+  libllvm,
-+  flint,
-+  mpfr,
-+  pplite,
-+  ocaml,
-+  menhir,
-+  apron,
-+  camlidl,
-+  yojson,
-+  zarith,
-+}:
-+
-+buildDunePackage rec {
-+  pname = "mopsa";
-+  version = "1.0";
-+
-+  minimalOCamlVersion = "4.12";
-+
-+  src = fetchFromGitLab {
-+    owner = "mopsa";
-+    repo = "mopsa-analyzer";
-+    rev = "v${version}";
-+    hash = "sha256-nGnWwV7g3SYgShbXGUMooyOdFwXFrQHnQvlc8x9TAS4=";
-+  };
-+
-+  nativeBuildInputs = [
-+    clang
-+    libllvm
-+    menhir
-+  ];
-+
-+  buildInputs = [
-+    camlidl
-+    flint
-+    libclang
-+    mpfr
-+    pplite
-+  ];
-+
-+  propagatedBuildInputs = [
-+    apron
-+    yojson
-+    zarith
-+  ];
-+
-+  postPatch = ''
-+    patchShebangs bin
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    dune build --profile release -p mopsa
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    dune install --profile release --prefix=$bin --libdir=$out/lib/ocaml/${ocaml.version}/site-lib
-+    runHook postInstall
-+  '';
-+
-+  outputs = [
-+    "bin"
-+    "out"
-+  ];
-+
-+  meta = {
-+    license = lib.licenses.lgpl3Plus;
-+    homepage = "https://mopsa.lip6.fr/";
-+    description = "A Modular and Open Platform for Static Analysis using Abstract Interpretation";
-+    maintainers = [ lib.maintainers.vbgl ];
-+  };
-+
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 833862752484..e6a064d62bdf 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18858,6 +18858,8 @@ with pkgs;
- 
-   moon = callPackage ../development/tools/build-managers/moon/default.nix { };
- 
-+  mopsa = ocamlPackages.mopsa.bin;
-+
-   msgpack-tools = callPackage ../development/tools/msgpack-tools { };
- 
-   msgpuck = callPackage ../development/libraries/msgpuck { };
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 0939db097e0b..44cd97ded5f2 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1181,6 +1181,8 @@ let
- 
-     mmap =  callPackage ../development/ocaml-modules/mmap { };
- 
-+    mopsa = callPackage ../development/ocaml-modules/mopsa { };
-+
-     morbig = callPackage ../development/ocaml-modules/morbig { };
- 
-     mparser =  callPackage ../development/ocaml-modules/mparser { };
+Fixes: CVE-2024-6197, CVE-2024-6874
+
+Backport: #329643
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/329636
+base-commit: 39c26a4e2987eea2814936b7e5f39b4cccbac7b2

@@ -1,49 +1,74 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-24.05] curl: fix CVE-2024-6197
-Date: Wed, 24 Jul 2024 12:08:54 +0000
-Message-ID: <329643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] curl: fix CVE-2024-6197
+Date: Wed, 24 Jul 2024 12:08:55 +0000
+Message-ID: <329643.patch.99892b299dcb@nixpkgs.nixlore.dev>
+In-Reply-To: <329643@nixpkgs.nixlore.dev>
+References: <329643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329643/commits/99892b299dcb3930c384f4eb74ae252ddb535d8a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://curl.se/docs/CVE-2024-6197.html
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ ...001-x509asn1-remove-superfluous-free.patch | 28 +++++++++++++++++++
+ pkgs/tools/networking/curl/default.nix        |  5 +++-
+ 2 files changed, 32 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/tools/networking/curl/0001-x509asn1-remove-superfluous-free.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329643
-base-commit: f997721a8bc44fbbe72119816f047b89cbe6a4ce
+diff --git a/pkgs/tools/networking/curl/0001-x509asn1-remove-superfluous-free.patch b/pkgs/tools/networking/curl/0001-x509asn1-remove-superfluous-free.patch
+new file mode 100644
+index 000000000000..a781d3156340
+--- /dev/null
++++ b/pkgs/tools/networking/curl/0001-x509asn1-remove-superfluous-free.patch
+@@ -0,0 +1,28 @@
++freeing stack buffer in utf8asn1str
++https://curl.se/docs/CVE-2024-6197.html
++
++From 8718ae9a4f4d4803530a3253a074021d612a85d4 Mon Sep 17 00:00:00 2001
++From: z2_ <88509734+z2-2z@users.noreply.github.com>
++Date: Fri, 28 Jun 2024 14:45:47 +0200
++Subject: [PATCH] x509asn1: remove superfluous free()
++
++(cherry picked from commit 3a537a4db9e65e545ec45b1b5d5575ee09a2569d)
++---
++ lib/vtls/x509asn1.c | 1 -
++ 1 file changed, 1 deletion(-)
++
++diff --git a/lib/vtls/x509asn1.c b/lib/vtls/x509asn1.c
++index da079361d..2ccf6327a 100644
++--- a/lib/vtls/x509asn1.c
+++++ b/lib/vtls/x509asn1.c
++@@ -389,7 +389,6 @@ utf8asn1str(struct dynbuf *to, int type, const char *from, const char *end)
++         if(wc >= 0x00000800) {
++           if(wc >= 0x00010000) {
++             if(wc >= 0x00200000) {
++-              free(buf);
++               /* Invalid char. size for target encoding. */
++               return CURLE_WEIRD_SERVER_REPLY;
++             }
++-- 
++2.45.2
++
+diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+index 0bd65a307b0b..81fd1c7c124d 100644
+--- a/pkgs/tools/networking/curl/default.nix
++++ b/pkgs/tools/networking/curl/default.nix
+@@ -59,10 +59,13 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-b+oqrGpGEPvQQAr7C83b5yWKZMY/H2jlhV68DGWXEM0=";
+   };
+ 
+-  patches = lib.optionals (lib.versionOlder finalAttrs.version "8.7.2") [
++  patches = [
+     # https://github.com/curl/curl/pull/13219
+     # https://github.com/newsboat/newsboat/issues/2728
+     ./8.7.1-compression-fix.patch
++
++    # https://curl.se/docs/CVE-2024-6197.html
++    ./0001-x509asn1-remove-superfluous-free.patch
+   ];
+ 
+   postPatch = ''

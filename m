@@ -1,26 +1,18 @@
-From: "abysssol" <abysssol@users.noreply.github.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ollama: 0.2.7 -> 0.2.8
-Date: Wed, 24 Jul 2024 03:46:09 +0000
-Message-ID: <329353.rc1689065906@nixpkgs.nixlore.dev>
-In-Reply-To: <329353.rc1689050207@nixpkgs.nixlore.dev>
-References: <329353@nixpkgs.nixlore.dev> <329353.rc1689050207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xmrig-mo: 6.21.0-mo2 -> 6.21.3-mo15
+Date: Wed, 24 Jul 2024 04:01:58 +0000
+Message-ID: <329257.c2246819136@nixpkgs.nixlore.dev>
+In-Reply-To: <329257@nixpkgs.nixlore.dev>
+References: <329257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329353#discussion_r1689065906
-X-GitHub-Login: abysssol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329257#issuecomment-2246819136
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.git-blame-ignore-revs b/.git-blame-ignore-revs
-> @@ -144,3 +144,8 @@ ff5c8f6cc3d1f2e017e86d50965c14b71f00567b
->  
->  # mangal: format with nixfmt-rfc-style #328284
->  3bb5e993cac3a6e1c3056d2bc9bf43eb2c7a5951
-> +
-> +# ollama: format with nixfmt-rfc-style and minor changes (#329353)
-> +7586e9c84427b4d5bb2063daf07b553fcc1a4853
-> +dc45fb5f8a070722a9cd46ebf6c67b21dccffb6f
-> +d88e82cf68eb021aba5cc91c0356664877693862
+> Result of `nixpkgs-review pr 329257` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> 1 package built:
 
-Also, maybe it's better to only add the reformat commit here? I would think minor changes should still show up in `git blame`, and that `.git-blame-ignore-revs` is best used for noisy but syntactically equivalent changes like reformatting entire files.
+Can you add the backport label, this update fixes a segfault bug.

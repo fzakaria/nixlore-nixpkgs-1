@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: 3.125.0 -> 3.126.0
-Date: Wed, 24 Jul 2024 22:56:32 +0000
-Message-ID: <329606.merged.1721861792@nixpkgs.nixlore.dev>
-In-Reply-To: <329606@nixpkgs.nixlore.dev>
-References: <329606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libks: 2.0.5 -> 2.0.6
+Date: Wed, 24 Jul 2024 22:57:43 +0000
+Message-ID: <329587.r2197918158@nixpkgs.nixlore.dev>
+In-Reply-To: <329587@nixpkgs.nixlore.dev>
+References: <329587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329587#pullrequestreview-2197918158
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 138abc63c1de55e82c1dbb2866018449ed96d602.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

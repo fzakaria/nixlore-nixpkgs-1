@@ -1,29 +1,29 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gvmd: init at 23.4.0
-Date: Wed, 24 Jul 2024 07:34:58 +0000
-Message-ID: <303758.c2247112418@nixpkgs.nixlore.dev>
-In-Reply-To: <303758@nixpkgs.nixlore.dev>
-References: <303758@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jul 2024 08:06:26 +0000
+Message-ID: <303758.rc1689332353@nixpkgs.nixlore.dev>
+In-Reply-To: <303758.rc1569189900@nixpkgs.nixlore.dev>
+References: <303758@nixpkgs.nixlore.dev> <303758.rc1569189900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303758#issuecomment-2247112418
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303758#discussion_r1689332353
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> for reference it needs some other GVM package and Pgsql from this https://greenbone.github.io/docs/latest/22.4/source-build/index.html#id115 line down shows the setup. also when "gvmd --create-user=admin --password='<password>'" is used it logs error regading roles and user for DB pgsql in $out/var/log/gvm/gvmd.log and run time. creating user and role with Pgsql and executing "gvmd --create-user=admin --password='<password>'" results in this ouput "User created" which shows build time and runtime successful for gvmd. Achitecture for gvm can be seen here for better understanding https://greenbone.github.io/docs/latest/architecture.html#id1
+> diff --git a/pkgs/by-name/gv/gvmd/package.nix b/pkgs/by-name/gv/gvmd/package.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +      $out/var/lib/gvm/cert-data \
+> +      $out/var/lib/gvm/users \
+> +      $out/var/lib/gvm/scap-data \
+> +      $out/var/lib/gvm/CA \
+> +      $out/var/lib/gvm/private/CA \
+> +      $out/var/lib/gvm/data-objects \
+> +      $out/var/lib/gvm/feed-update.lock
+> +    cmake -DSYSCONFDIR=$out/etc \
 
-I really don't understand what you are doing.
+> cmakeFlags does not really produce the result compared to using the buildPhase \ cmake ... reason been that a gvm-checking is required to get checking lock. buildPhase does not produce such error.
 
-> $out/var/log/gvm/gvmd.log
-
-This makes no sense to me. Because the nix store is not writable. How/why are you saving logs there?
-
-My guess is, you are packaging a service which needs a NixOS module. I've already tried to explain to you this. Continuously I see red flags in what you are doing. And you don't seem to understand what I tell you.
-
-There is a distinction between what is to be done at build time and what is to be done at runtime. And a package is not part of the runtime. Any runtime consideration should be sorted at a NixOS module. The package can only set a default value. It's static.
-
-So far you have not answered how you are executing the application. How is this being run at runtime? Why you continuously add runtime concerns to a package?
-
-I don't have context of this application. I think you need feedback from someone that knows best. Which is not me. Still. I highly recommend you to add other reviews. I think, you should seek help. Particularly from someone that understand what you are doing.
+Could you explain that in detail? (Better to add a comment though)

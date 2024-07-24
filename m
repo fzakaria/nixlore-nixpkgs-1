@@ -1,17 +1,33 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "0n-s" <0n-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zed-editor: fix darwin
-Date: Wed, 24 Jul 2024 22:37:42 +0000
-Message-ID: <329653.c2249010286@nixpkgs.nixlore.dev>
-In-Reply-To: <329653@nixpkgs.nixlore.dev>
-References: <329653@nixpkgs.nixlore.dev>
+Subject: Package request: yt-dlp-dearrow
+Date: Wed, 24 Jul 2024 22:42:19 +0000
+Message-ID: <329748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329653#issuecomment-2249010286
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329748
+X-GitHub-Login: 0n-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, okay. Thanks for checking! It appears not even modern SDKs can be mixed. That’s the problem with IOKit. It’s not broken as long as clang is using Libsystem from the same SDK (12.3 in this case), but clang is using the 11.0 SDK (due to [this][1]).
+(note that packaging yt-dlp plugins has its own special procedure: https://github.com/yt-dlp/yt-dlp#installing-plugins)
 
-[1]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/rust/lib/default.nix
+**Project description**
+Post-processor plugin to use [DeArrow](https://dearrow.ajay.app) video titles in yt-dlp.
+
+**Metadata**
+
+* homepage URL: https://github.com/QuantumWarpCode/yt-dlp-dearrow
+* source URL: https://github.com/QuantumWarpCode/yt-dlp-dearrow
+* license: MIT
+* platforms: same as yt-dlp
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/329748

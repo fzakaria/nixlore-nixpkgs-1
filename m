@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "matdibu" <matdibu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell-modules/generic-builder.nix: undo hook workaround
-Date: Wed, 24 Jul 2024 12:06:15 +0000
-Message-ID: <329529.c2247742585@nixpkgs.nixlore.dev>
-In-Reply-To: <329529@nixpkgs.nixlore.dev>
-References: <329529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klipper-firmware: also copy uf2 firmware
+Date: Wed, 24 Jul 2024 12:49:07 +0000
+Message-ID: <329146.c2247831281@nixpkgs.nixlore.dev>
+In-Reply-To: <329146@nixpkgs.nixlore.dev>
+References: <329146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329529#issuecomment-2247742585
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329146#issuecomment-2247831281
+X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased against staging to drop https://github.com/NixOS/nixpkgs/pull/329526/commits, which was merged. @emilazy
+@vtuan10 are you still a maintainer for this package? I couldn't add you to the Reviewers list

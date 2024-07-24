@@ -1,23 +1,24 @@
 From: "AveryanAlex" <AveryanAlex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tartube: replace youtube-dl with yt-dlp
-Date: Wed, 24 Jul 2024 22:23:32 +0000
-Message-ID: <328432.c2248996459@nixpkgs.nixlore.dev>
-In-Reply-To: <328432@nixpkgs.nixlore.dev>
-References: <328432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tartube: use overrided youtube-dl in moviepy
+Date: Wed, 24 Jul 2024 22:24:36 +0000
+Message-ID: <328492.rc1690528606@nixpkgs.nixlore.dev>
+In-Reply-To: <328492.rc1690522853@nixpkgs.nixlore.dev>
+References: <328492@nixpkgs.nixlore.dev> <328492.rc1690522853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328432#issuecomment-2248996459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328492#discussion_r1690528606
 X-GitHub-Login: AveryanAlex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```shell
-nix run github:nixos/nixpkgs/pull/328432/head#tartube
-```
+> diff --git a/pkgs/applications/video/tartube/default.nix b/pkgs/applications/video/tartube/default.nix
+> @@ -32,7 +32,7 @@ python3Packages.buildPythonApplication rec {
+>    strictDeps = false;
+>  
+>    propagatedBuildInputs = with python3Packages; [
+> -    moviepy
+> +    (moviepy.override { inherit youtube-dl; })
 
-```
-error: Package ‘python3.12-youtube-dl-2021.12.17’ in /nix/store/d14assbszmy2m136pbxvfqn92mz6azp5-source/pkgs/tools/misc/youtube-dl/default.nix:84 is marked as insecure, refusing to evaluate.
-```
-
-In fact it doesn't fix #328418, because doesn't really removes youtube-dl from deps.
+#328418 doesn't really work at this moment.
+BTW I think the best solution is to completely replace toutube-dl with yt-dlp in nixpkgs.

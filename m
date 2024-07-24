@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wayneko: init at 0-unstable-2024-03-29
-Date: Wed, 24 Jul 2024 15:48:14 +0000
-Message-ID: <322642.rc1690054980@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jul 2024 16:29:00 +0000
+Message-ID: <322642.rc1690114906@nixpkgs.nixlore.dev>
 In-Reply-To: <322642.rc1654963948@nixpkgs.nixlore.dev>
 References: <322642@nixpkgs.nixlore.dev> <322642.rc1654963948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322642#discussion_r1690054980
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322642#discussion_r1690114906
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace Makefile \
 > +      --replace-warn -Werror ""
 
-IMO `--replace-fail` should be used in all situations when the code to be patched is definite
+What do you mean by definite/indefinite? Aren't all patches "definite"? Why do you think `--replace-fail` should be used in the definite case?
+
+(just trying to understand the reasoning. if the consensus is that `fail` should always be preferred I'll just use that regardless of the reason)

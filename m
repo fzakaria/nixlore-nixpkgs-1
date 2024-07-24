@@ -1,56 +1,49 @@
-From: "Bryan Lai" <bryanlais@gmail.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs: use .finalPackage for ease of overriding
-Date: Wed, 24 Jul 2024 14:15:55 +0000
-Message-ID: <329662.patch.ee9a623f897b@nixpkgs.nixlore.dev>
-In-Reply-To: <329662@nixpkgs.nixlore.dev>
-References: <329662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] golly: fix build by supplying Python setuptools
+Date: Wed, 24 Jul 2024 14:16:26 +0000
+Message-ID: <329663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329662/commits/ee9a623f897b154ddce0178e1c7daa9793fc14ab
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329663
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, the nodejs `passthru.pkgs` attribute refers to the package
-fixed point derived in the current context, without considering
-potential overrides to the main nodejs package.
+## Description of changes
 
-This is fixed here with the `.finalPackage` attribute, which refers to
-the final package fixed point, after potential overrides.
+Fix a build failure due to Python changes.
 
-For example, previously, after overriding nodejs with `nodejs.override`,
-`nodejs.pkgs` would still refer to the original package, instead of the
-overridden one. After this fix, `nodejs.pkgs` would be correctly based
-on the overridden `nodejs` package.
+Will self-merge based on CI.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/web/nodejs/nodejs.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-index 9c7a2ee7ef09..213d8e4b4831 100644
---- a/pkgs/development/web/nodejs/nodejs.nix
-+++ b/pkgs/development/web/nodejs/nodejs.nix
-@@ -44,7 +44,13 @@ let
-       (builtins.attrNames sharedLibDeps);
- 
-   extraConfigFlags = lib.optionals (!enableNpm) [ "--without-npm" ];
--  self = stdenv.mkDerivation {
-+
-+  package = stdenv.mkDerivation (finalAttrs:
-+  let
-+    /** the final package fixed point, after potential overrides */
-+    self = finalAttrs.finalPackage;
-+  in
-+  {
-     inherit pname version;
- 
-     src = fetchurl {
-@@ -235,5 +241,5 @@ let
-     };
- 
-     passthru.python = python; # to ensure nodeEnv uses the same version
--  };
--in self
-+  });
-+in package
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/329663
+base-commit: 0ad09cf8b3b18d828d57545e478877f9b60afc79

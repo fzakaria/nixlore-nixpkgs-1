@@ -1,27 +1,20 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] way-shell: init package and module
-Date: Wed, 24 Jul 2024 15:15:31 +0000
-Message-ID: <329677.rc1690002661@nixpkgs.nixlore.dev>
-In-Reply-To: <329677.patch.3717794dae63@nixpkgs.nixlore.dev>
-References: <329677@nixpkgs.nixlore.dev> <329677.patch.3717794dae63@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] matrix-gtk-theme: init at 0-unstable-2024-07-22
+Date: Wed, 24 Jul 2024 15:15:32 +0000
+Message-ID: <329678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329677#discussion_r1690002661
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329678
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/way-shell/package.nix b/pkgs/by-name/wa/way-shell/package.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +    wayland-protocols
-> +    wireplumber
-> +  ];
-> +
-> +  makeFlags = [ "PREFIX=$(out)" ];
-> +
-> +  postInstall = ''
-> +    make $makeFlags install-gschema
+Bot-based backport to `release-24.05`, triggered by a label in #327431.
 
-installFlags, maybe?
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/329678
+base-commit: d0907b75146a0ccc1ec0d6c3db287ec287588ef6

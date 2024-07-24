@@ -1,103 +1,49 @@
-From: "Pablo Ovelleiro Corral" <mail@pablo.tools>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] screego: init at 1.10.3
-Date: Wed, 24 Jul 2024 23:22:49 +0000
-Message-ID: <329751.patch.5f6d0289f1df@nixpkgs.nixlore.dev>
-In-Reply-To: <329751@nixpkgs.nixlore.dev>
-References: <329751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pcsx2-bin: simplify updateScript
+Date: Wed, 24 Jul 2024 23:22:51 +0000
+Message-ID: <329752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329751/commits/5f6d0289f1df182785d5710c36fe71b3c7d971d6
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329752
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/screego/package.nix | 78 +++++++++++++++++++++++++++++
- 1 file changed, 78 insertions(+)
- create mode 100644 pkgs/by-name/sc/screego/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/sc/screego/package.nix b/pkgs/by-name/sc/screego/package.nix
-new file mode 100644
-index 000000000000..90ac0304c4fc
---- /dev/null
-+++ b/pkgs/by-name/sc/screego/package.nix
-@@ -0,0 +1,78 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  fetchYarnDeps,
-+  yarnConfigHook,
-+  yarnBuildHook,
-+  nodejs,
-+  stdenv,
-+}:
-+let
-+
-+  version = "1.10.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "screego";
-+    repo = "server";
-+    rev = "v${version}";
-+    hash = "sha256-X8KZAUh1cO8qNYH6nc9zZ+mnfItgef8N948ErJLlZII=";
-+  };
-+
-+  ui = stdenv.mkDerivation {
-+    pname = "screego-ui";
-+    inherit version;
-+
-+    src = src + "/ui";
-+
-+    offlineCache = fetchYarnDeps {
-+      yarnLock = "${src}/ui/yarn.lock";
-+      hash = "sha256-ye8UDkal10k/5uCd0VrZsG2FJGB727q+luExFTUmB/M=";
-+    };
-+
-+    nativeBuildInputs = [
-+      yarnConfigHook
-+      yarnBuildHook
-+      nodejs
-+    ];
-+
-+    installPhase = ''
-+      cp -r build $out
-+    '';
-+
-+  };
-+
-+in
-+
-+buildGoModule rec {
-+  inherit src version;
-+
-+  pname = "screego-server";
-+
-+  vendorHash = "sha256-ry8LO+KmNU9MKL8/buk9qriDe/zq+2uIsws6wVZmoo4=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X=main.version=${version}"
-+    "-X=main.commitHash=${src.rev}"
-+    "-X=main.mode=prod"
-+  ];
-+
-+  postPatch = ''
-+    mkdir -p ./ui/build
-+    cp -r "${ui}" ./ui/build
-+  '';
-+
-+  postInstall = ''
-+    mv $out/bin/server $out/bin/screego
-+  '';
-+
-+  meta = with lib; {
-+    description = "Screen sharing for developers";
-+    homepage = "https://screego.net";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ pinpox ];
-+    mainProgram = "screego";
-+  };
-+}
+* https://github.com/NixOS/nixpkgs/pull/326590#discussion_r1684708244
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/329752
+base-commit: 50773c2ed163efdb46ecb7ac75d1c64d30351f5d

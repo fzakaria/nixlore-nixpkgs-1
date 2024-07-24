@@ -1,27 +1,17 @@
-From: "andrevmatos" <andrevmatos@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkd: allow specifying FirewallMark mask
-Date: Wed, 24 Jul 2024 21:48:23 +0000
-Message-ID: <329262.rc1690495105@nixpkgs.nixlore.dev>
-In-Reply-To: <329262.patch.8b4cd01f9081@nixpkgs.nixlore.dev>
-References: <329262@nixpkgs.nixlore.dev> <329262.patch.8b4cd01f9081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] streamLayeredImage: add dynamic tagging of docker image
+Date: Wed, 24 Jul 2024 22:28:14 +0000
+Message-ID: <329425.c2249000897@nixpkgs.nixlore.dev>
+In-Reply-To: <329425@nixpkgs.nixlore.dev>
+References: <329425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329262#discussion_r1690495105
-X-GitHub-Login: andrevmatos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329425#issuecomment-2249000897
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/systemd-lib.nix b/nixos/lib/systemd-lib.nix
-> @@ -156,6 +160,23 @@ in rec {
-> [...]
-> 
-> +  assertRangeWithOptionalMask = name: min: max: group: attr:
-> +    if (attr ? ${name}) then
-> +      if isInt attr.${name} then
-> +        assertRange name min max group attr
-> +      else if isString attr.${name} then
-> +        let
-> +          fields = match "([0-9]+)(/([0-9]+))?" attr.${name};
+so I've checked and it does what I wanted. There is no need for the name / tag of the image to be hardcoded in the wrapped config file. I've kept it there anyway as default. The file doens't seem to have been edited much since 2020 
 
-Could this be made to also support the hex notation? These can be really handy when specifying bitmasks, and is supported by systemd
+EDIT: commits should be squashed on the eventual merge

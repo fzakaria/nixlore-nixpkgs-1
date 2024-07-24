@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pinit: init at 2.1.1
-Date: Wed, 24 Jul 2024 08:12:37 +0000
-Message-ID: <329113.rc1689340727@nixpkgs.nixlore.dev>
-In-Reply-To: <329113.patch.94db5b237d66@nixpkgs.nixlore.dev>
-References: <329113@nixpkgs.nixlore.dev> <329113.patch.94db5b237d66@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jul 2024 08:18:43 +0000
+Message-ID: <329113.rc1689349018@nixpkgs.nixlore.dev>
+In-Reply-To: <329113.rc1689340727@nixpkgs.nixlore.dev>
+References: <329113@nixpkgs.nixlore.dev> <329113.rc1689340727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329113#discussion_r1689340727
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329113#discussion_r1689349018
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +    license = with lib.licenses; [ gpl3Plus cc0 ];
 > +    mainProgram = "com.github.ryonakano.pinit";
 
-Is this really the name of the main program ?
+Yes, some gtk developers like this rdns style
+
+```
+=> tree ./result/bin
+./result/bin
+└── com.github.ryonakano.pinit
+```

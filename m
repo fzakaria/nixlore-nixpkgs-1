@@ -1,44 +1,23 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/geoclue2: add compass and static sources
+Subject: [PATCH 0/2] nodejs_20: 20.15.1 -> 20.16.0
 Date: Wed, 24 Jul 2024 13:38:51 +0000
-Message-ID: <329654@nixpkgs.nixlore.dev>
+Message-ID: <329655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329654
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329655
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Description of changes
 
-Adds the missing compass and static-source options as `enableCompass` and `staticSource` respectively (see the [geoclue man page](https://man.archlinux.org/man/extra/geoclue/geoclue.5.en)). In addition, the option `staticSource.location` configures the contents of [`/etc/geolocation`](https://man.archlinux.org/man/extra/geoclue/geoclue.5.en#STATIC_LOCATION_FILE).
-
-Like the other providers, `enableCompass` defaults to true. When `staticSource.enable = true`, all other providers are disabled as the man page suggests.
-
-> **enable=true**
-> Enable the static source.
-> If you make use of this source, you probably should
-> disable other location sources in geoclue.conf so
-> they won't override the configured static location.
-
-The `user` and `group` are set to `geoclue` and the `mode` to `0600` for [extra security](https://man.archlinux.org/man/extra/geoclue/geoclue.5.en#Notes:) as the man page suggests.
-
-> For extra security, the static location file
-> can be made readable just by the geoclue user:
->
-> ```bash
-> # chown geoclue /etc/geolocation
-> # chmod 600 /etc/geolocation
-> ```
-Fixes https://github.com/NixOS/nixpkgs/issues/311595.
-
-cc @davidak @bobby285271
+https://github.com/nodejs/node/releases/tag/v20.16.0
 
 ## Things done
 
 - Built on platform(s)
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
@@ -66,5 +45,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/329654
-base-commit: fbcc3353b8d5c088f205f8e60d490c3905437864
+GitHub: https://github.com/NixOS/nixpkgs/pull/329655
+base-commit: 4bad7479eb682a786a43bc1343b5375191092900

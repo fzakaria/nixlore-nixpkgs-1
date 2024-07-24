@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ssh: don't write addressfamily with default value in config
-Date: Fri, 19 Jul 2024 13:23:09 +0000
-Message-ID: <310621.merged.1721395389@nixpkgs.nixlore.dev>
-In-Reply-To: <310621@nixpkgs.nixlore.dev>
-References: <310621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers-list: create a field `inactivityReason`
+Date: Wed, 24 Jul 2024 14:46:53 +0000
+Message-ID: <310759.c2248208961@nixpkgs.nixlore.dev>
+In-Reply-To: <310759@nixpkgs.nixlore.dev>
+References: <310759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310621
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310759#issuecomment-2248208961
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 532db1f9d1b8ccff0add4be7f793ec7fb09f43b6.
+I will close this. It is not the suitable time to ponder about.

@@ -1,13 +1,13 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "cfhammill" <cfhammill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] python3Packages.vllm: 0.3.3->0.5.2
-Date: Wed, 24 Jul 2024 20:18:51 +0000
-Message-ID: <328258.rc1690376243@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jul 2024 20:36:36 +0000
+Message-ID: <328258.rc1690393956@nixpkgs.nixlore.dev>
 In-Reply-To: <328258.rc1690257914@nixpkgs.nixlore.dev>
 References: <328258@nixpkgs.nixlore.dev> <328258.rc1690257914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328258#discussion_r1690376243
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328258#discussion_r1690393956
+X-GitHub-Login: cfhammill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      packaging
 > +    pythonRelaxDepsHook # `pythonRelaxDeps = true` doesn't work otherwise
 
-First I've heard of this - there are 355 uses of pythonRelaxDeps/pythonRemoveDeps in pythonPackages and only 2 don't import pythonRelaxDepsHook (presumably broken).
+ok - I was tricked by a treewide removal of pythonRelaxDepsHook `treewide: clean up pythonRelaxDepsHook references`, but those packages didn't use relaxDeps. Will remove the comment.

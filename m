@@ -1,122 +1,74 @@
 From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] way-shell: init at 0.0.7
-Date: Wed, 24 Jul 2024 15:14:34 +0000
-Message-ID: <329677.patch.3717794dae63@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/way-shell: init
+Date: Wed, 24 Jul 2024 15:14:35 +0000
+Message-ID: <329677.patch.7554d283664f@nixpkgs.nixlore.dev>
 In-Reply-To: <329677@nixpkgs.nixlore.dev>
 References: <329677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329677/commits/3717794dae6375b5f0119b30b0c49de3dc9113ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329677/commits/7554d283664feb2a4174cdb766dc2ae9a15d2bce
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../wa/way-shell/link-against-pw.patch        | 12 +++
- pkgs/by-name/wa/way-shell/package.nix         | 77 +++++++++++++++++++
- 2 files changed, 89 insertions(+)
- create mode 100644 pkgs/by-name/wa/way-shell/link-against-pw.patch
- create mode 100644 pkgs/by-name/wa/way-shell/package.nix
+ .../manual/release-notes/rl-2411.section.md   |  2 ++
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/programs/way-shell.nix          | 22 +++++++++++++++++++
+ 3 files changed, 25 insertions(+)
+ create mode 100644 nixos/modules/programs/way-shell.nix
 
-diff --git a/pkgs/by-name/wa/way-shell/link-against-pw.patch b/pkgs/by-name/wa/way-shell/link-against-pw.patch
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index a3ed649fb21e..8f04b700645e 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -49,6 +49,8 @@
+ 
+ - [Eintopf](https://eintopf.info), community event and calendar web application. Available as [services.eintopf](options.html#opt-services.eintopf).
+ 
++- [way-shell](https://github.com/ldelossa/way-shell/), a GNOME-like shell for Wayland compositors. Available as [programs.way-shell](#opt-programs.way-shell.enable).
++
+ - [Radicle](https://radicle.xyz), an open source, peer-to-peer code collaboration stack built on Git. Available as [services.radicle](#opt-services.radicle.enable).
+ 
+ - [ddns-updater](https://github.com/qdm12/ddns-updater), a service to update DNS records periodically with WebUI for many DNS providers. Available as [services.ddns-updater](#opt-services.ddns-updater.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index b374cfebbec4..0fb369fc8f9b 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -305,6 +305,7 @@
+   ./programs/vim.nix
+   ./programs/virt-manager.nix
+   ./programs/wavemon.nix
++  ./programs/way-shell.nix
+   ./programs/wayland/cardboard.nix
+   ./programs/wayland/hyprlock.nix
+   ./programs/wayland/hyprland.nix
+diff --git a/nixos/modules/programs/way-shell.nix b/nixos/modules/programs/way-shell.nix
 new file mode 100644
-index 000000000000..18153a89e31d
+index 000000000000..ae00fd6c986e
 --- /dev/null
-+++ b/pkgs/by-name/wa/way-shell/link-against-pw.patch
-@@ -0,0 +1,12 @@
-+diff --git a/Makefile b/Makefile
-+index ace1b6a..f6f2ecf 100644
-+--- a/Makefile
-++++ b/Makefile
-+@@ -12,6 +12,7 @@ DEPS := libadwaita-1 \
-+ 		wireplumber-0.5 \
-+ 		json-glib-1.0 \
-+ 		libnm \
-++		libpipewire-0.3 \
-+ 		libpulse \
-+ 		libpulse-simple \
-+ 		libpulse-mainloop-glib \
-diff --git a/pkgs/by-name/wa/way-shell/package.nix b/pkgs/by-name/wa/way-shell/package.nix
-new file mode 100644
-index 000000000000..d8a084d2ec95
---- /dev/null
-+++ b/pkgs/by-name/wa/way-shell/package.nix
-@@ -0,0 +1,77 @@
++++ b/nixos/modules/programs/way-shell.nix
+@@ -0,0 +1,22 @@
 +{
++  config,
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  pkg-config,
-+  wrapGAppsHook4,
-+  glib,
-+  gtk4,
-+  gtk4-layer-shell,
-+  json-glib,
-+  libadwaita,
-+  libpulseaudio,
-+  pipewire,
-+  networkmanager,
-+  upower,
-+  wayland-protocols,
-+  wireplumber,
-+  nix-update-script,
++  pkgs,
++  ...
 +}:
++let
++  cfg = config.programs.way-shell;
++in
++{
++  options.programs.way-shell = {
++    enable = lib.mkEnableOption "way-shell, a GNOME-like shell for Wayland compositors";
 +
-+stdenv.mkDerivation rec {
-+  pname = "way-shell";
-+  version = "0.0.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "ldelossa";
-+    repo = "way-shell";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-CJSoxWqHvb2AWEhOO+plcPOU2FPsl3wR96uG9Y8sHt4=";
++    package = lib.mkPackageOption pkgs "way-shell" { };
 +  };
 +
-+  patches = [
-+    # fatal error: pipewire/keys.h: No such file or directory
-+    ./link-against-pw.patch
-+  ];
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
 +
-+  strictDeps = true;
-+
-+  enableParallelBuilding = true;
-+
-+  nativeBuildInputs = [
-+    glib
-+    pkg-config
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    gtk4
-+    gtk4-layer-shell
-+    json-glib
-+    libadwaita
-+    libpulseaudio
-+    networkmanager
-+    pipewire
-+    upower
-+    wayland-protocols
-+    wireplumber
-+  ];
-+
-+  installFlags = [ "PREFIX=$(out)" ];
-+
-+  postInstall = ''
-+    make $installFlags install-gschema
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    changelog = "https://github.com/ldelossa/way-shell/releases/tag/v${version}";
-+    description = "GNOME-like shell for wayland compositors";
-+    homepage = "https://github.com/ldelossa/way-shell/";
-+    license = lib.licenses.gpl2Only;
-+    maintainers = with lib.maintainers; [ eclairevoyant ];
-+    platforms = lib.platforms.linux;
++    services.upower.enable = true;
 +  };
 +}

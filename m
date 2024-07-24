@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.azure-mgmt-redis: 14.3.0 -> 14.4.0
-Date: Wed, 24 Jul 2024 18:51:34 +0000
-Message-ID: <329665.merged.1721847094@nixpkgs.nixlore.dev>
-In-Reply-To: <329665@nixpkgs.nixlore.dev>
-References: <329665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.azure-mgmt-redhatopenshift: 1.4.0 -> 1.5.0
+Date: Wed, 24 Jul 2024 18:51:51 +0000
+Message-ID: <329661.r2197526654@nixpkgs.nixlore.dev>
+In-Reply-To: <329661@nixpkgs.nixlore.dev>
+References: <329661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329661#pullrequestreview-2197526654
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31aab37515b844a4d8debe9db20c082fabc1544d.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,15 +1,18 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] any-nix-shell: 2.0.0 -> 2.0.1
-Date: Wed, 24 Jul 2024 20:01:14 +0000
-Message-ID: <329469.merged.1721851274@nixpkgs.nixlore.dev>
-In-Reply-To: <329469@nixpkgs.nixlore.dev>
-References: <329469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages_git: 19.0.0-git-2024-07-14 -> 19.0.0-git-2024-07-21
+Date: Wed, 24 Jul 2024 20:06:04 +0000
+Message-ID: <329058.c2248807051@nixpkgs.nixlore.dev>
+In-Reply-To: <329058@nixpkgs.nixlore.dev>
+References: <329058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329469
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329058#issuecomment-2248807051
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1dde72d508f6d84681d154f200acacd8462b20a8.
+Fails to build on darwin
+
+https://hydra.nixos.org/build/267322116
+https://hydra.nixos.org/build/267322033

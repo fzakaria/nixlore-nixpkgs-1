@@ -1,17 +1,16 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.color-theme-solarized: 0-unstable-2017-10-24 -> 0-unstable-2023-02-09
-Date: Wed, 24 Jul 2024 14:00:01 +0000
-Message-ID: <329648.r2196837865@nixpkgs.nixlore.dev>
-In-Reply-To: <329648@nixpkgs.nixlore.dev>
-References: <329648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: 0.10.0 -> 0.10.1
+Date: Wed, 24 Jul 2024 14:01:24 +0000
+Message-ID: <329637.c2248050495@nixpkgs.nixlore.dev>
+In-Reply-To: <329637@nixpkgs.nixlore.dev>
+References: <329637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329648#pullrequestreview-2196837865
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329637#issuecomment-2248050495
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+@GaetanLepage I'm surprised to see a difference in package build failures on the same platform between your review and mine.
+What could be a plausible explanation for that?

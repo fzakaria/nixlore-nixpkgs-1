@@ -1,15 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plexamp: 4.10.1 -> 4.11.0
-Date: Wed, 24 Jul 2024 03:02:11 +0000
-Message-ID: <328085.merged.1721790131@nixpkgs.nixlore.dev>
-In-Reply-To: <328085@nixpkgs.nixlore.dev>
-References: <328085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.vllm: 0.3.3->0.5.2
+Date: Wed, 24 Jul 2024 03:08:26 +0000
+Message-ID: <328258.rc1689047987@nixpkgs.nixlore.dev>
+In-Reply-To: <328258.patch.f2416db518c8@nixpkgs.nixlore.dev>
+References: <328258@nixpkgs.nixlore.dev> <328258.patch.f2416db518c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328085
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328258#discussion_r1689047987
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 542e90061f31da5d6f34bc88826fdb31b8f5af8a.
+> diff --git a/pkgs/development/python-modules/lm-format-enforcer/default.nix b/pkgs/development/python-modules/lm-format-enforcer/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    hash = "sha256-GOnMj910rgzYeIeN2yLcXZDDel/Hu6nv7ov5BrlHJLg=";
+> +  };
+> +
+> +  nativeBuildInputs = [ poetry-core ];
+> +  propagatedBuildInputs = [
+> +    pydantic
+> +    interegular
+> +    pyyaml
+
+nit: alphabetize

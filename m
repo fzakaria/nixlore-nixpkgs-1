@@ -1,13 +1,13 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fastapi-cli: refactor to use python3Packages.fastapi-cli
-Date: Wed, 24 Jul 2024 22:11:04 +0000
-Message-ID: <329742.rc1690520053@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jul 2024 22:11:54 +0000
+Message-ID: <329742.rc1690520714@nixpkgs.nixlore.dev>
 In-Reply-To: <329742.rc1690518362@nixpkgs.nixlore.dev>
 References: <329742@nixpkgs.nixlore.dev> <329742.rc1690518362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329742#discussion_r1690520053
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329742#discussion_r1690520714
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +with python3.pkgs;
 > +toPythonApplication fastapi-cli
 
-Obviously could be done, but wasn't sure which style was preferred given there are already some such "trivial" `toPythonApplication` uses in `pkgs/by-name`.
+What's the rationale behind this suggestion?

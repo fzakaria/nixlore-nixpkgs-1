@@ -1,17 +1,18 @@
-From: "Pizmovc" <Pizmovc@users.noreply.github.com>
+From: "ahydronous" <ahydronous@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argc: 1.14.0 -> 1.19.0
-Date: Wed, 24 Jul 2024 06:20:51 +0000
-Message-ID: <324665.c2246997426@nixpkgs.nixlore.dev>
-In-Reply-To: <324665@nixpkgs.nixlore.dev>
-References: <324665@nixpkgs.nixlore.dev>
+Subject: Re: Package request: linuxKernels.packages.linux_bore
+Date: Wed, 24 Jul 2024 13:45:15 +0000
+Message-ID: <324859.c2247983279@nixpkgs.nixlore.dev>
+In-Reply-To: <324859@nixpkgs.nixlore.dev>
+References: <324859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324665#issuecomment-2246997426
-X-GitHub-Login: Pizmovc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324859#issuecomment-2247983279
+X-GitHub-Login: ahydronous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ByteSudoer has created a 1.19.0 update that's passing the CI build in #329189
+For extra clarification: this scheduler massively improves responsiveness / latency under load:
+(BORE is the old CFS scheduler with BORE tweaks, this package concerns EEVDF-BORE afaik)
 
-Thank you for letting us know, though I would prefer if we merged this MR instead of the linked one, since we've identified the underlying issue and fixed the tests instead of skipping them.
+![image](https://github.com/user-attachments/assets/9793d572-b7e2-40e7-a673-0dd608164eee)

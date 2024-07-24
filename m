@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "0x61nas" <0x61nas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.launchpadlib: 1.11.0 -> 2.0.0
-Date: Wed, 24 Jul 2024 15:55:56 +0000
-Message-ID: <328555.r2197152328@nixpkgs.nixlore.dev>
-In-Reply-To: <328555@nixpkgs.nixlore.dev>
-References: <328555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] markuplinkchecker: init at 0.18.0
+Date: Wed, 24 Jul 2024 16:22:19 +0000
+Message-ID: <328530.c2248431909@nixpkgs.nixlore.dev>
+In-Reply-To: <328530@nixpkgs.nixlore.dev>
+References: <328530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328555#pullrequestreview-2197152328
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328530#issuecomment-2248431909
+X-GitHub-Login: 0x61nas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`build-system` is missing
+go for it @pbsds, I've totally forget #315928 anyway 😆

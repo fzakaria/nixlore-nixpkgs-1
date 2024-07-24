@@ -1,39 +1,51 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/installer: ship only one mbrola voice per language
-Date: Wed, 24 Jul 2024 13:11:03 +0000
-Message-ID: <329650.patch.780f766675be@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] mbrola-voices: keep the same pname-version even by default
+Date: Wed, 24 Jul 2024 13:11:04 +0000
+Message-ID: <329650.patch.7210897b18fd@nixpkgs.nixlore.dev>
 In-Reply-To: <329650@nixpkgs.nixlore.dev>
 References: <329650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329650/commits/780f766675be7ddab2523f69e23181052440b754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329650/commits/7210897b18fd9728d5e1980e3e1cd59aab551282
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reduces the size of mbrola-voices by 387M (647M -> 260M) for all
-installers that ship with speechd, to make sure that they fit the output
-limits of hydra while not compromising too much on accessbility.
+Otherwise we got just "source" as the name, which was ugly.
 ---
- .../installer/cd-dvd/installation-cd-graphical-base.nix  | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/applications/audio/mbrola/voices.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix
-index 4a00c52916f6..fff0407cf576 100644
---- a/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix
-+++ b/nixos/modules/installer/cd-dvd/installation-cd-graphical-base.nix
-@@ -66,4 +66,13 @@ with lib;
-     glxinfo
-   ];
+diff --git a/pkgs/applications/audio/mbrola/voices.nix b/pkgs/applications/audio/mbrola/voices.nix
+index 4244a9b62ae9..e31bb57d034e 100644
+--- a/pkgs/applications/audio/mbrola/voices.nix
++++ b/pkgs/applications/audio/mbrola/voices.nix
+@@ -8,11 +8,15 @@
+ }:
  
-+  nixpkgs.overlays = [
-+    (self: super: {
-+      mbrola-voices = super.mbrola-voices.override {
-+        # only ship with one voice per language
-+        languages = [ "*1" ];
-+      };
-+    })
-+  ];
+ let
++  pname = "mbrola-voices";
++  version = "0-unstable-2020-03-30";
 +
- }
+   src = fetchFromGitHub {
+     owner = "numediart";
+     repo = "MBROLA-voices";
+     rev = "fe05a0ccef6a941207fd6aaad0b31294a1f93a51";
+     hash = "sha256-QBUggnde5iNeCESzxE0btVVTDOxc3Kdk483mdGUXHvA=";
++    name = "${pname}-${version}";
+   };
+ 
+   meta = {
+@@ -26,10 +30,7 @@ if (languages == [ ]) then
+   src // { inherit meta; }
+ else
+   stdenv.mkDerivation {
+-    pname = "mbrola-voices";
+-    version = "0-unstable-2020-03-30";
+-
+-    inherit src;
++    inherit pname version src;
+ 
+     postPatch = ''
+       shopt -s extglob

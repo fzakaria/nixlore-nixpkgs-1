@@ -1,26 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.dask-awkward: 2024.6.0 -> 2024.7.0
-Date: Wed, 24 Jul 2024 14:23:06 +0000
-Message-ID: <329656.c2248125626@nixpkgs.nixlore.dev>
-In-Reply-To: <329656@nixpkgs.nixlore.dev>
-References: <329656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: 0.10.0 -> 0.10.1
+Date: Wed, 24 Jul 2024 14:26:01 +0000
+Message-ID: <329637.r2196915429@nixpkgs.nixlore.dev>
+In-Reply-To: <329637@nixpkgs.nixlore.dev>
+References: <329637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329656#issuecomment-2248125626
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329637#pullrequestreview-2196915429
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 329656` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  8 packages built:
-
-- python311Packages.coffea
-- python311Packages.coffea.dist
-- python311Packages.dask-awkward
-- python311Packages.dask-awkward.dist
-- python312Packages.coffea
-- python312Packages.coffea.dist
-- python312Packages.dask-awkward
-- python312Packages.dask-awkward.dist
+Reviewed-by: rvolosatovs <rvolosatovs@users.noreply.github.com>

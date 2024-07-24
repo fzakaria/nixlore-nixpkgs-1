@@ -1,119 +1,244 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/18] snapcraft: 8.2.12 -> 8.3.1
-Date: Wed, 24 Jul 2024 14:33:48 +0000
-Message-ID: <329667.patch.451746aa1200@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/18] python312Packages.pydantic-yaml: rename from pydantic-yaml-0
+Date: Wed, 24 Jul 2024 14:33:49 +0000
+Message-ID: <329667.patch.80056a63dae1@nixpkgs.nixlore.dev>
 In-Reply-To: <329667@nixpkgs.nixlore.dev>
 References: <329667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329667/commits/451746aa1200979aefe1c21245d00ded0a23fe9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329667/commits/80056a63dae1077a29c6b767df099379ea1d57ab
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/canonical/snapcraft/compare/refs/tags/8.2.12...8.3.1
-
-Changelog: https://github.com/canonical/snapcraft/releases/tag/8.3.0
-           https://github.com/canonical/snapcraft/releases/tag/8.3.1
 ---
- pkgs/by-name/sn/snapcraft/package.nix | 28 +++++++++++++++++++--------
- 1 file changed, 20 insertions(+), 8 deletions(-)
+ .../craft-application-1/default.nix           |  4 +-
+ .../craft-application/default.nix             |  4 +-
+ .../python-modules/craft-parts/default.nix    |  4 +-
+ .../pydantic-yaml-0/default.nix               | 64 -------------------
+ .../python-modules/pydantic-yaml/default.nix  | 64 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 6 files changed, 71 insertions(+), 71 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pydantic-yaml-0/default.nix
+ create mode 100644 pkgs/development/python-modules/pydantic-yaml/default.nix
 
-diff --git a/pkgs/by-name/sn/snapcraft/package.nix b/pkgs/by-name/sn/snapcraft/package.nix
-index a79e272ecd64..fd7dd824713c 100644
---- a/pkgs/by-name/sn/snapcraft/package.nix
-+++ b/pkgs/by-name/sn/snapcraft/package.nix
+diff --git a/pkgs/development/python-modules/craft-application-1/default.nix b/pkgs/development/python-modules/craft-application-1/default.nix
+index e47e502e09f2..32d3c0d521ac 100644
+--- a/pkgs/development/python-modules/craft-application-1/default.nix
++++ b/pkgs/development/python-modules/craft-application-1/default.nix
+@@ -6,7 +6,7 @@
+   craft-cli,
+   craft-parts,
+   craft-providers,
+-  pydantic-yaml-0,
++  pydantic-yaml,
+   pyyaml,
+   setuptools,
+   setuptools-scm,
+@@ -46,7 +46,7 @@ buildPythonPackage rec {
+     craft-cli
+     craft-parts
+     craft-providers
+-    pydantic-yaml-0
++    pydantic-yaml
+     pyyaml
+   ];
+ 
+diff --git a/pkgs/development/python-modules/craft-application/default.nix b/pkgs/development/python-modules/craft-application/default.nix
+index add5e543937f..0c1fcdeb1f30 100644
+--- a/pkgs/development/python-modules/craft-application/default.nix
++++ b/pkgs/development/python-modules/craft-application/default.nix
 @@ -11,7 +11,7 @@
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "snapcraft";
--  version = "8.2.12";
-+  version = "8.3.1";
- 
-   pyproject = true;
- 
-@@ -24,7 +24,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "canonical";
-     repo = "snapcraft";
-     rev = "refs/tags/${version}";
--    hash = "sha256-1PwIbMweeYGi+jLfhFB3LYThqaN2VW7zdyzjD1m57ow=";
-+    hash = "sha256-cdRlUY9hAJ8US93aiJymzsV27JVPY7lWCK7IUdjDmYE=";
-   };
- 
-   patches = [
-@@ -68,13 +68,14 @@ python3Packages.buildPythonApplication rec {
-       --replace-fail 'arch_linker_path = Path(arch_config.dynamic_linker)' \
-       'return str(Path("${glibc}/lib/ld-linux-x86-64.so.2"))'
- 
--    substituteInPlace snapcraft_legacy/internal/xattrs.py \
--      --replace-fail 'distutils.util' 'setuptools.dist'
-+    substituteInPlace pyproject.toml \
-+      --replace-fail '"pytest-cov>=4.0",' "" \
-+      --replace-fail "--cov=snapcraft" ""
-   '';
- 
--  buildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [ makeWrapper ];
- 
--  propagatedBuildInputs = with python3Packages; [
-+  dependencies = with python3Packages; [
-     attrs
-     catkin-pkg
-     click
-@@ -93,27 +94,38 @@ python3Packages.buildPythonApplication rec {
-     lxml
-     macaroonbakery
-     mypy-extensions
-+    overrides
-+    packaging
-     progressbar
-     pyelftools
+   git,
+   hypothesis,
+   nix-update-script,
+-  pydantic-yaml-0,
++  pydantic-yaml,
+   pyfakefs,
+   pygit2,
+   pytest-check,
+@@ -54,7 +54,7 @@ buildPythonPackage rec {
+     craft-grammar
+     craft-parts
+     craft-providers
+-    pydantic-yaml-0
++    pydantic-yaml
      pygit2
-     pylxd
-+    pymacaroons
-     python-apt
-     python-gnupg
-+    pyxdg
-+    pyyaml
-     raven
-     requests-toolbelt
-+    requests-unixsocket
-     simplejson
+     pyyaml
      snap-helpers
-     tabulate
-+    toml
-     tinydb
-+    typing-extensions
-+    urllib3
-+    validators
-   ];
+diff --git a/pkgs/development/python-modules/craft-parts/default.nix b/pkgs/development/python-modules/craft-parts/default.nix
+index 19cd678be4c6..6d30084497f4 100644
+--- a/pkgs/development/python-modules/craft-parts/default.nix
++++ b/pkgs/development/python-modules/craft-parts/default.nix
+@@ -5,7 +5,7 @@
+   nix-update-script,
+   overrides,
+   pydantic_1,
+-  pydantic-yaml-0,
++  pydantic-yaml,
+   pyxdg,
+   pyyaml,
+   requests,
+@@ -49,7 +49,7 @@ buildPythonPackage rec {
+   dependencies = [
+     overrides
+     pydantic_1
+-    pydantic-yaml-0
++    pydantic-yaml
+     pyxdg
+     pyyaml
+     requests
+diff --git a/pkgs/development/python-modules/pydantic-yaml-0/default.nix b/pkgs/development/python-modules/pydantic-yaml-0/default.nix
+deleted file mode 100644
+index d225d0e07150..000000000000
+--- a/pkgs/development/python-modules/pydantic-yaml-0/default.nix
++++ /dev/null
+@@ -1,64 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  deprecated,
+-  importlib-metadata,
+-  pydantic_1,
+-  ruamel-yaml,
+-  semver,
+-  types-deprecated,
+-  setuptools,
+-  setuptools-scm,
+-  pytest-mock,
+-  pytestCheckHook,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "pydantic_yaml-0";
+-  # nixpkgs-update: no auto update
+-  version = "0.11.2";
+-
+-  pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "NowanIlfideme";
+-    repo = "pydantic-yaml";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-AeUyVav0/k4Fz69Qizn4hcJKoi/CDR9eUan/nJhWsDY=";
+-  };
+-
+-  postPatch = ''
+-    substituteInPlace src/pydantic_yaml/version.py \
+-      --replace-fail "0.0.0" "${version}"
+-  '';
+-
+-  nativeBuildInputs = [
+-    setuptools
+-    setuptools-scm
+-  ];
+-
+-  propagatedBuildInputs = [
+-    deprecated
+-    importlib-metadata
+-    pydantic_1
+-    ruamel-yaml
+-    semver
+-    types-deprecated
+-  ];
+-
+-  pythonImportsCheck = [ "pydantic_yaml" ];
+-
+-  nativeCheckInputs = [
+-    pytest-mock
+-    pytestCheckHook
+-  ];
+-
+-  meta = {
+-    description = "Small helper library that adds some YAML capabilities to pydantic";
+-    homepage = "https://github.com/NowanIlfideme/pydantic-yaml";
+-    changelog = "https://github.com/NowanIlfideme/pydantic-yaml/releases/tag/v${version}";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ jnsgruk ];
+-  };
+-}
+diff --git a/pkgs/development/python-modules/pydantic-yaml/default.nix b/pkgs/development/python-modules/pydantic-yaml/default.nix
+new file mode 100644
+index 000000000000..737cbb683474
+--- /dev/null
++++ b/pkgs/development/python-modules/pydantic-yaml/default.nix
+@@ -0,0 +1,64 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  deprecated,
++  importlib-metadata,
++  pydantic_1,
++  ruamel-yaml,
++  semver,
++  types-deprecated,
++  setuptools,
++  setuptools-scm,
++  pytest-mock,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "pydantic-yaml";
++  # nixpkgs-update: no auto update
++  version = "0.11.2";
++
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "NowanIlfideme";
++    repo = "pydantic-yaml";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-AeUyVav0/k4Fz69Qizn4hcJKoi/CDR9eUan/nJhWsDY=";
++  };
++
++  postPatch = ''
++    substituteInPlace src/pydantic_yaml/version.py \
++      --replace-fail "0.0.0" "${version}"
++  '';
++
++  nativeBuildInputs = [
++    setuptools
++    setuptools-scm
++  ];
++
++  propagatedBuildInputs = [
++    deprecated
++    importlib-metadata
++    pydantic_1
++    ruamel-yaml
++    semver
++    types-deprecated
++  ];
++
++  pythonImportsCheck = [ "pydantic_yaml" ];
++
++  nativeCheckInputs = [
++    pytest-mock
++    pytestCheckHook
++  ];
++
++  meta = {
++    description = "Small helper library that adds some YAML capabilities to pydantic";
++    homepage = "https://github.com/NowanIlfideme/pydantic-yaml";
++    changelog = "https://github.com/NowanIlfideme/pydantic-yaml/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ jnsgruk ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 26082cf403c6..575e20694b36 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11112,7 +11112,7 @@ self: super: with self; {
  
--  nativeBuildInputs = with python3Packages; [ setuptools ];
-+  build-system = with python3Packages; [ setuptools ];
+   pydantic-settings = callPackage ../development/python-modules/pydantic-settings { };
  
-   pythonRelaxDeps = [
-     "docutils"
-     "jsonschema"
-     "pygit2"
-     "urllib3"
-+    "validators"
-   ];
+-  pydantic-yaml-0 = callPackage ../development/python-modules/pydantic-yaml-0 { };
++  pydantic-yaml = callPackage ../development/python-modules/pydantic-yaml { };
  
-   postInstall = ''
-@@ -124,7 +136,6 @@ python3Packages.buildPythonApplication rec {
-     with python3Packages;
-     [
-       pytest-check
--      pytest-cov
-       pytest-mock
-       pytest-subprocess
-       pytestCheckHook
-@@ -148,6 +159,7 @@ python3Packages.buildPythonApplication rec {
-     "test_classic_linter_filter"
-     "test_classic_linter"
-     "test_complex_snap_yaml"
-+    "test_core24_try_command"
-     "test_get_base_configuration_snap_channel"
-     "test_get_base_configuration_snap_instance_name_default"
-     "test_get_base_configuration_snap_instance_name_not_running_as_snap"
+   pydash = callPackage ../development/python-modules/pydash { };
+ 

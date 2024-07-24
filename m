@@ -1,55 +1,91 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xar: 1.6.1 -> 498
-Date: Wed, 24 Jul 2024 19:15:49 +0000
-Message-ID: <329721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pbzx: fix build with musl libc
+Date: Wed, 24 Jul 2024 19:15:50 +0000
+Message-ID: <329721.patch.4c2e720a58bc@nixpkgs.nixlore.dev>
+In-Reply-To: <329721@nixpkgs.nixlore.dev>
+References: <329721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329721/commits/4c2e720a58bc4c6903147a34d9fd9699276d5986
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This change switches the xar package from unmaintained fork of the original project to the Apple Open Source tarball. We also add some patches from Debian/Gentoo on top, but otherwise the patch set is original and fixes some longstanding bugs (i.e. I’ve spent a considerable amount of time to ensure that all tests provided in the tarball are passing). If merged, Nixpkgs would probably be the only distribution that actually runs `xar` tests…
-
-See also https://repology.org/project/xar/versions
-
-## Things done
-
-- Built on → for platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-linux → aarch64-linux (pkgsMusl)
-  - [x] aarch64-linux → aarch64-linux (pkgsStatic)
-  - [x] aarch64-linux → x86_64-linux (pkgsCross.gnu64)
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
- Built `darwin.apple_sdk.MacOSX-SDK`.
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/compression/pbzx/default.nix |  1 +
+ pkgs/tools/compression/pbzx/stdin.patch | 53 +++++++++++++++++++++++++
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/tools/compression/pbzx/stdin.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329721
-base-commit: b0c91f4fd654a0a7d9e661192f32da336cb344ea
+diff --git a/pkgs/tools/compression/pbzx/default.nix b/pkgs/tools/compression/pbzx/default.nix
+index 44555cd6ddbc..aa5692d14c51 100644
+--- a/pkgs/tools/compression/pbzx/default.nix
++++ b/pkgs/tools/compression/pbzx/default.nix
+@@ -9,6 +9,7 @@ stdenv.mkDerivation rec {
+     rev = "v${version}";
+     sha256 = "0bwd7wmnhpz1n5p39mh6asfyccj4cm06hwigslcwbb3pdwmvxc90";
+   };
++  patches = [ ./stdin.patch ];
+   buildInputs = [ xz xar ];
+   buildPhase = ''
+     ${stdenv.cc.targetPrefix}cc pbzx.c -llzma -lxar -o pbzx
+diff --git a/pkgs/tools/compression/pbzx/stdin.patch b/pkgs/tools/compression/pbzx/stdin.patch
+new file mode 100644
+index 000000000000..f4fa23474387
+--- /dev/null
++++ b/pkgs/tools/compression/pbzx/stdin.patch
+@@ -0,0 +1,53 @@
++C standard defines `stdin` as a macro so we can’t use it as an
++identifier. See also
++https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20130506/173524.html
++
++--- a/pbzx.c
+++++ b/pbzx.c
++@@ -34,7 +34,7 @@
++ 
++ /* Structure to hold the command-line options. */
++ struct options {
++-    bool stdin;    /* True if data should be read from stdin. */
+++    bool usestdin; /* True if data should be read from stdin. */
++     bool noxar;    /* The input data is not a XAR archive but the pbzx Payload. */
++     bool help;     /* Print usage with details and exit. */
++     bool version;  /* Print version and exit. */
++@@ -74,7 +74,7 @@
++         /* Skip arguments that are not flags. */
++         if (argv[i][0] != '-') continue;
++         /* Match available arguments. */
++-        if      (strcmp(argv[i], "-")  == 0) opts->stdin = true;
+++        if      (strcmp(argv[i], "-")  == 0) opts->usestdin = true;
++         else if (strcmp(argv[i], "-n") == 0) opts->noxar = true;
++         else if (strcmp(argv[i], "-h") == 0) opts->help = true;
++         else if (strcmp(argv[i], "-v") == 0) opts->version = true;
++@@ -204,9 +204,9 @@
++     parse_args(&argc, argv, &opts);
++     if (opts.version) version();
++     if (opts.help) usage(NULL);
++-    if (!opts.stdin && argc < 2)
+++    if (!opts.usestdin && argc < 2)
++         usage("missing filename argument");
++-    else if ((!opts.stdin && argc > 2) || (opts.stdin && argc > 1))
+++    else if ((!opts.usestdin && argc > 2) || (opts.usestdin && argc > 1))
++         usage("unhandled positional argument(s)");
++ 
++     char const* filename = NULL;
++@@ -216,7 +216,7 @@
++     struct stream stream;
++     stream_init(&stream);
++     bool success = false;
++-    if (opts.stdin) {
+++    if (opts.usestdin) {
++         stream.type = STREAM_FP;
++         stream.fp = stdin;
++         success = true;
++@@ -291,6 +291,6 @@
++     }
++     free(zbuf);
++     lzma_end(&zs);
++-    if (!opts.stdin) stream_close(&stream);
+++    if (!opts.usestdin) stream_close(&stream);
++     return 0;
++ }

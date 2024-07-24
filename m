@@ -1,27 +1,19 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "chr314" <chr314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] winbox: 3.40 -> 3.41
-Date: Wed, 24 Jul 2024 12:36:14 +0000
-Message-ID: <329618.rc1689714775@nixpkgs.nixlore.dev>
-In-Reply-To: <329618.rc1689697996@nixpkgs.nixlore.dev>
-References: <329618@nixpkgs.nixlore.dev> <329618.rc1689697996@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: quirc
+Date: Wed, 24 Jul 2024 12:36:53 +0000
+Message-ID: <329642.c2247806768@nixpkgs.nixlore.dev>
+In-Reply-To: <329642@nixpkgs.nixlore.dev>
+References: <329642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329618#discussion_r1689714775
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329642#issuecomment-2247806768
+X-GitHub-Login: chr314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/winbox/default.nix b/pkgs/tools/admin/winbox/default.nix
-> @@ -65,7 +65,7 @@ symlinkJoin {
->      description = "Graphical configuration utility for RouterOS-based devices";
->      homepage = "https://mikrotik.com";
->      downloadPage = "https://mikrotik.com/download";
-> -    changelog = "https://wiki.mikrotik.com/wiki/Winbox_changelog";
-> +    changelog = "https://upgrade.mikrotik.com/routeros/winbox/${version}/CHANGELOG";
+I'm using unstable, i see that the patch its not there yet https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/tools/graphics/quirc/default.nix#L58
 
-If you find one that's good, but i haven't found anything else with up to date infos.
+just have to wait a little bit
 
-(The latest changelog in the wiki is for v3.18.)
-
-The new URL is the one beeing used internally by winbox. It's displayed if you click Tools -> Check for Updates. I would therefore expect it to be at least somewhat reliable and stable.
+thanks

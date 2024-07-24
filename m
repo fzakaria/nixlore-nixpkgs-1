@@ -1,25 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alsa-plugins: add libsamplerate and ffmpeg plugins
-Date: Mon, 15 Jul 2024 14:50:36 +0000
-Message-ID: <288916.rc1677960501@nixpkgs.nixlore.dev>
-In-Reply-To: <288916.patch.4dc89ac5b8c2@nixpkgs.nixlore.dev>
-References: <288916@nixpkgs.nixlore.dev> <288916.patch.4dc89ac5b8c2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-edit: 0-unstable-2024-01-19 -> 0-unstable-2024-02-28
+Date: Wed, 24 Jul 2024 17:22:18 +0000
+Message-ID: <288627.rc1690177714@nixpkgs.nixlore.dev>
+In-Reply-To: <288627.patch.94e65456eb99@nixpkgs.nixlore.dev>
+References: <288627@nixpkgs.nixlore.dev> <288627.patch.94e65456eb99@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288916#discussion_r1677960501
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288627#discussion_r1690177714
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/alsa-plugins/package.nix b/pkgs/by-name/al/alsa-plugins/package.nix
-> @@ -13,7 +23,7 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/by-name/co/cosmic-edit/package.nix b/pkgs/by-name/co/cosmic-edit/package.nix
+> @@ -23,47 +21,51 @@
 >  
->    # ToDo: a52, etc.?
->    buildInputs =
-> -    [ alsa-lib libogg ]
-> +    [ alsa-lib libogg libsamplerate ffmpeg.dev ]
->      ++ lib.optional (libpulseaudio != null) libpulseaudio
->      ++ lib.optional (libjack2 != null) libjack2;
+>  rustPlatform.buildRustPackage rec {
+>    pname = "cosmic-edit";
+> -  version = "0-unstable-2024-01-19";
+> +  version = "unstable-2024-02-28";
 
-Please add a s to the http in the homepage
+Why was the leading `0-` removed here?

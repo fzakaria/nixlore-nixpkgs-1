@@ -1,49 +1,61 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plasma-panel-colorizer: init at 0.5.2
-Date: Wed, 24 Jul 2024 14:41:26 +0000
-Message-ID: <329669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plasma-panel-colorizer: init at 0.5.2
+Date: Wed, 24 Jul 2024 14:41:27 +0000
+Message-ID: <329669.patch.d8d48a5a4f5e@nixpkgs.nixlore.dev>
+In-Reply-To: <329669@nixpkgs.nixlore.dev>
+References: <329669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329669/commits/d8d48a5a4f5e2149a569a21142c3bb1e87c629e1
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add plasma-panel-colorizer: provides fully-featured widget to bring Latte-Dock and WM status bar customization features to the default KDE Plasma panel.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../pl/plasma-panel-colorizer/package.nix     | 36 +++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/pl/plasma-panel-colorizer/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329669
-base-commit: cbc5ae3b206044435f68984663afc2686e4bc5f4
+diff --git a/pkgs/by-name/pl/plasma-panel-colorizer/package.nix b/pkgs/by-name/pl/plasma-panel-colorizer/package.nix
+new file mode 100644
+index 000000000000..2ee82abcf42a
+--- /dev/null
++++ b/pkgs/by-name/pl/plasma-panel-colorizer/package.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  kdePackages,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "plasma-panel-colorizer";
++  version = "0.5.2";
++
++  src = fetchFromGitHub {
++    owner = "luisbocanegra";
++    repo = "plasma-panel-colorizer";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-+JweNB+zjbXh6Htyvu2vgogAr5Fl5wDPCpm6GV18NJ0=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    kdePackages.extra-cmake-modules
++    kdePackages.plasma-desktop
++  ];
++
++  dontWrapQtApps = true;
++
++  meta = {
++    description = "Fully-featured widget to bring Latte-Dock and WM status bar customization features to the default KDE Plasma panel";
++    homepage = "https://github.com/luisbocanegra/plasma-panel-colorizer";
++    changelog = "https://github.com/luisbocanegra/plasma-panel-colorizer/blob/main/CHANGELOG.md";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ HeitorAugustoLN ];
++    inherit (kdePackages.kwindowsystem.meta) platforms;
++  };
++})

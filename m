@@ -1,44 +1,20 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.aiosmtpd: add some key reverse-dependencies to passthru.tests
-Date: Wed, 24 Jul 2024 23:32:49 +0000
-Message-ID: <329755.patch.7342b2ae4d72@nixpkgs.nixlore.dev>
-In-Reply-To: <329755@nixpkgs.nixlore.dev>
-References: <329755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-24.05] nss: 3.90.2 -> 3.101.1
+Date: Wed, 24 Jul 2024 23:36:49 +0000
+Message-ID: <329756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329755/commits/7342b2ae4d72ef1f75a1c20050f5aeafe484ca98
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329756
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiosmtpd/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Bot-based backport to `staging-24.05`, triggered by a label in #323282.
 
-diff --git a/pkgs/development/python-modules/aiosmtpd/default.nix b/pkgs/development/python-modules/aiosmtpd/default.nix
-index dfecf0b966af..ff9cb38cd6ba 100644
---- a/pkgs/development/python-modules/aiosmtpd/default.nix
-+++ b/pkgs/development/python-modules/aiosmtpd/default.nix
-@@ -9,6 +9,10 @@
-   pythonOlder,
-   setuptools,
-   typing-extensions,
-+
-+  # for passthru.tests
-+  django,
-+  aiosmtplib,
- }:
- 
- buildPythonPackage rec {
-@@ -49,6 +53,10 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "aiosmtpd" ];
- 
-+  passthru.tests = {
-+    inherit django aiosmtplib;
-+  };
-+
-   meta = with lib; {
-     description = "Asyncio based SMTP server";
-     mainProgram = "aiosmtpd";
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/329756
+base-commit: f997721a8bc44fbbe72119816f047b89cbe6a4ce

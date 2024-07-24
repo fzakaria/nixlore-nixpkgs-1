@@ -1,19 +1,15 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wrangler: 3.62.0 -> 3.66.0
-Date: Wed, 24 Jul 2024 06:56:48 +0000
-Message-ID: <328855.c2247049511@nixpkgs.nixlore.dev>
-In-Reply-To: <328855@nixpkgs.nixlore.dev>
-References: <328855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv2: fix clang builds
+Date: Wed, 24 Jul 2024 08:36:17 +0000
+Message-ID: <328702.merged.1721810177@nixpkgs.nixlore.dev>
+In-Reply-To: <328702@nixpkgs.nixlore.dev>
+References: <328702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328855#issuecomment-2247049511
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328702
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ryand56 - I guess it's not realistic to always keep nixpkgs up to date with wrangler - I think wrangler just moves a bit faster; I mentioned to @dezren39 that a reasonable solution might be to aim for say monthly updates on nixpkgs and, say, have a flake, perhaps on flakehub, which could be updated more frequently. Wdyt?
-
-Yeah, I agree, that would be way easier to maintain. I published a flake to flakehub already: https://flakehub.com/flake/ryand56/wrangler
-
-Let me know if it looks good! I can also invite you both to contribute to it
+Merged into master as a417294c98fbb28d62ea3f160690c4000af59432.

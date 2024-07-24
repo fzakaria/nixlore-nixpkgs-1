@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib/deprecated: alias mapAttrsFlatten to mapAttrsToList
-Date: Wed, 24 Jul 2024 11:32:34 +0000
-Message-ID: <328381.merged.1721820754@nixpkgs.nixlore.dev>
-In-Reply-To: <328381@nixpkgs.nixlore.dev>
-References: <328381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quirc: Use dylib with absolute install name on Darwin
+Date: Wed, 24 Jul 2024 11:33:06 +0000
+Message-ID: <328420.c2247677824@nixpkgs.nixlore.dev>
+In-Reply-To: <328420@nixpkgs.nixlore.dev>
+References: <328420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328381
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328420#issuecomment-2247677824
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 473e469d5a921a57b484a09d446cee6c231cd592.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/updated-flake-then-tried-to-switch-but-doesnt-work-anymore/49536/2

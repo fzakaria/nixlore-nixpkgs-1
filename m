@@ -1,49 +1,47 @@
-From: "redyf" <mateusalvespereira7@gmail.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_tmuxPlugins.tmux-floax:_init_at_unstable-2024-07-24?= =?utf-8?q?_Co-authored-by:_=C3=A9clairevoyant_<848000+eclairevoyant@users?= =?utf-8?q?.noreply.github.com>?=
-Date: Wed, 24 Jul 2024 15:24:45 +0000
-Message-ID: <329683.patch.7c57f195d451@nixpkgs.nixlore.dev>
-In-Reply-To: <329683@nixpkgs.nixlore.dev>
-References: <329683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] python312Packages.python-apt: 2.7.6 -> 2.8.0
+Date: Wed, 24 Jul 2024 15:25:16 +0000
+Message-ID: <329667.c2248299684@nixpkgs.nixlore.dev>
+In-Reply-To: <329667@nixpkgs.nixlore.dev>
+References: <329667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329683/commits/7c57f195d45154f96a76a2afe2edf8f24e86dc96
-X-GitHub-Login: redyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329667#issuecomment-2248299684
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/tmux-plugins/default.nix | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+Result of `nixpkgs-review pr 329667` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-index e049f92c3041..926d2d08a3cb 100644
---- a/pkgs/misc/tmux-plugins/default.nix
-+++ b/pkgs/misc/tmux-plugins/default.nix
-@@ -707,6 +707,26 @@ in rec {
-     };
-   };
- 
-+  tmux-floax = mkTmuxPlugin {
-+    pluginName = "tmux-floax";
-+    rtpFilePath = "floax.tmux";
-+    version = "0-unstable-2024-07-24";
-+    src = fetchFromGitHub {
-+      owner = "omerxx";
-+      repo = "tmux-floax";
-+      rev = "46c0a6a8c3cf79b83d1b338f547acbbd1d306301";
-+      hash = "sha256-bALZfVWcoAzcTeWwkBHhi7TzUQJicOBTNdeJh3O/Bj8=";
-+    };
-+    meta = {
-+      description = "Floating pane for Tmux";
-+      homepage = "https://github.com/omerxx/tmux-floax";
-+      license = lib.licenses.gpl3Only;
-+      maintainers = with lib.maintainers; [ redyf ];
-+      mainProgram = "tmux-floax";
-+      platforms = lib.platforms.all;
-+    };
-+  };
-+
-   tmux-fzf = mkTmuxPlugin {
-     pluginName = "tmux-fzf";
-     rtpFilePath = "main.tmux";
+  8 packages marked as broken and skipped:
+
+- python311Packages.craft-application
+- python311Packages.craft-application.dist
+- python311Packages.craft-parts
+- python311Packages.craft-parts.dist
+- python312Packages.craft-application
+- python312Packages.craft-application.dist
+- python312Packages.craft-parts
+- python312Packages.craft-parts.dist
+
+  18 packages built:
+
+- charmcraft
+- charmcraft.dist
+- python311Packages.craft-cli
+- python311Packages.craft-cli.dist
+- python311Packages.pydantic-yaml
+- python311Packages.pydantic-yaml.dist
+- python311Packages.python-apt
+- python311Packages.python-apt.dist
+- python312Packages.craft-cli
+- python312Packages.craft-cli.dist
+- python312Packages.pydantic-yaml
+- python312Packages.pydantic-yaml.dist
+- python312Packages.python-apt
+- python312Packages.python-apt.dist
+- rockcraft
+- rockcraft.dist
+- snapcraft
+- snapcraft.dist

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libhwy: 1.0.7 -> 1.3.0, gcc15: backport aarch64 ICE on vreg split
-Date: Mon, 22 Jul 2024 21:23:27 +0000
-Message-ID: <320616.c2243838665@nixpkgs.nixlore.dev>
-In-Reply-To: <320616@nixpkgs.nixlore.dev>
-References: <320616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sql-proxy: add passthru.updateScript
+Date: Wed, 24 Jul 2024 23:46:38 +0000
+Message-ID: <320826.merged.1721864798@nixpkgs.nixlore.dev>
+In-Reply-To: <320826@nixpkgs.nixlore.dev>
+References: <320826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320616#issuecomment-2243838665
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320826
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4305
+Merged into master as 5d28e331495d871a250900ea8c11bf4a5dc521f3.

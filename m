@@ -1,27 +1,19 @@
-From: "cfhammill" <cfhammill@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.vllm: 0.3.3->0.5.2
-Date: Wed, 24 Jul 2024 20:36:36 +0000
-Message-ID: <328258.rc1690393956@nixpkgs.nixlore.dev>
-In-Reply-To: <328258.rc1690257914@nixpkgs.nixlore.dev>
-References: <328258@nixpkgs.nixlore.dev> <328258.rc1690257914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msolve: 0.6.6 -> 0.6.7
+Date: Wed, 24 Jul 2024 21:35:19 +0000
+Message-ID: <328449.c2248940522@nixpkgs.nixlore.dev>
+In-Reply-To: <328449@nixpkgs.nixlore.dev>
+References: <328449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328258#discussion_r1690393956
-X-GitHub-Login: cfhammill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328449#issuecomment-2248940522
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
-> @@ -34,65 +44,61 @@
-> [...]
-> +      export CUDA_HOME=${cudaPackages.cuda_nvcc}
->      '';
->  
->    nativeBuildInputs = [
-> +    cmake
->      ninja
->      packaging
-> +    pythonRelaxDepsHook # `pythonRelaxDeps = true` doesn't work otherwise
+Result of `nixpkgs-review pr 328449` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-ok - I was tricked by a treewide removal of pythonRelaxDepsHook `treewide: clean up pythonRelaxDepsHook references`, but those packages didn't use relaxDeps. Will remove the comment.
+  1 package built:
+
+- msolve

@@ -1,49 +1,27 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pnpm_9: 9.4.0 -> 9.6.0, pnpm_8: 8.15.8 -> 8.15.9
-Date: Wed, 24 Jul 2024 09:36:37 +0000
-Message-ID: <325837.c2247379268@nixpkgs.nixlore.dev>
-In-Reply-To: <325837@nixpkgs.nixlore.dev>
-References: <325837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rana: init at 0.5.4
+Date: Wed, 24 Jul 2024 12:42:50 +0000
+Message-ID: <325911.rc1689725950@nixpkgs.nixlore.dev>
+In-Reply-To: <325911.patch.0d6250a604ec@nixpkgs.nixlore.dev>
+References: <325911@nixpkgs.nixlore.dev> <325911.patch.0d6250a604ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325837#issuecomment-2247379268
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325911#discussion_r1689725950
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325837` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/ra/rana/package.nix b/pkgs/by-name/ra/rana/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    repo = "rana";
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-NgbWRuwD+nfNbB6WRbDjUPJneysb85z5eqXmU31U6Mo=";
+> +  };
+> +
+> +  cargoHash = "sha256-FMJisCR1bomswFHjIIu/24ywvQn1pv/7QHiEmaBV4a8=";
+> +
+> +  meta = with lib; {
 
-  1 package failed to build:
-
-- gitbutler
-
-  25 packages built:
-
-- authelia
-- autoprefixer
-- bash-language-server
-- geph.gui
-- kiwitalk
-- lemmy-ui
-- modrinth-app
-- modrinth-app-unwrapped
-- n8n
-- pgrok
-- pgrok.server
-- pnpm (pnpm_9)
-- pnpm_8
-- postcss-cli
-- pot
-- renovate
-- rsshub
-- siyuan
-- sketchybar-app-font
-- stylelint-lsp
-- surrealist
-- vesktop
-- vikunja
-- wrangler
-- youtube-music
-
-Gitbutler failure is unrelated.
+Better to avoid `with lib`.

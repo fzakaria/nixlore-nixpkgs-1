@@ -1,47 +1,49 @@
-From: "redyf" <redyf@users.noreply.github.com>
+From: "redyf" <mateusalvespereira7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tmuxPlugins.tmux-floax: init at unstable-2024-07-24
-Date: Wed, 24 Jul 2024 15:24:44 +0000
-Message-ID: <329683@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_tmuxPlugins.tmux-floax:_init_at_unstable-2024-07-24?= =?utf-8?q?_Co-authored-by:_=C3=A9clairevoyant_<848000+eclairevoyant@users?= =?utf-8?q?.noreply.github.com>?=
+Date: Wed, 24 Jul 2024 15:24:45 +0000
+Message-ID: <329683.patch.7c57f195d451@nixpkgs.nixlore.dev>
+In-Reply-To: <329683@nixpkgs.nixlore.dev>
+References: <329683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329683/commits/7c57f195d45154f96a76a2afe2edf8f24e86dc96
 X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/tmux-plugins/default.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329683
-base-commit: 7c6692836e2e29299d4fc5811b5a27246776f8ce
+diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+index e049f92c3041..926d2d08a3cb 100644
+--- a/pkgs/misc/tmux-plugins/default.nix
++++ b/pkgs/misc/tmux-plugins/default.nix
+@@ -707,6 +707,26 @@ in rec {
+     };
+   };
+ 
++  tmux-floax = mkTmuxPlugin {
++    pluginName = "tmux-floax";
++    rtpFilePath = "floax.tmux";
++    version = "0-unstable-2024-07-24";
++    src = fetchFromGitHub {
++      owner = "omerxx";
++      repo = "tmux-floax";
++      rev = "46c0a6a8c3cf79b83d1b338f547acbbd1d306301";
++      hash = "sha256-bALZfVWcoAzcTeWwkBHhi7TzUQJicOBTNdeJh3O/Bj8=";
++    };
++    meta = {
++      description = "Floating pane for Tmux";
++      homepage = "https://github.com/omerxx/tmux-floax";
++      license = lib.licenses.gpl3Only;
++      maintainers = with lib.maintainers; [ redyf ];
++      mainProgram = "tmux-floax";
++      platforms = lib.platforms.all;
++    };
++  };
++
+   tmux-fzf = mkTmuxPlugin {
+     pluginName = "tmux-fzf";
+     rtpFilePath = "main.tmux";

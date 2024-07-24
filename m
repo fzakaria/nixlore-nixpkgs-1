@@ -1,41 +1,31 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.vllm: 0.3.3->0.5.2
-Date: Wed, 24 Jul 2024 14:47:27 +0000
-Message-ID: <328258.c2248210167@nixpkgs.nixlore.dev>
-In-Reply-To: <328258@nixpkgs.nixlore.dev>
-References: <328258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.triton*: 2.1.0 -> 3.0.0
+Date: Wed, 24 Jul 2024 14:50:25 +0000
+Message-ID: <328247.rc1689962285@nixpkgs.nixlore.dev>
+In-Reply-To: <328247.rc1685464137@nixpkgs.nixlore.dev>
+References: <328247@nixpkgs.nixlore.dev> <328247.rc1685464137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328258#issuecomment-2248210167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328247#discussion_r1689962285
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 328258 --extra-nixpkgs-config '{ cudaSupport = true; cudaCapabilities = [ "7.0" "8.0" "8.6" ]; cudaEnableForwardCompat = false; allowUnfreePredicate = p: builtins.all ( license: license.free || builtins.elem license.shortName [ "CUDA EULA" "cuDNN EULA" "cuTENSOR EULA" "NVidia OptiX EULA" ] ) (if builtins.isList p.meta.license then p.meta.license else [ p.meta.license ]); permittedInsecurePackages = [ "electron-24.8.6" "zotero-6.0.27" ]; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/triton/binary-hashes.nix b/pkgs/development/python-modules/triton/binary-hashes.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +# To add a new version, run "prefetch.sh 'new-version'" to paste the generated file as follows.
+> +
+> +version:
+> +builtins.getAttr version {
+> +  "3.0.0" = {
+> +    x86_64-linux-38 = {
+> +      name = "triton-3.0.0-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl";
+> +      url = "https://files.pythonhosted.org/packages/ae/b2/048c9ecfdba0e6b0ae3c02eed2d9dd3e9e990a6d46da98555cf0c2232168/triton-3.0.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl";
 
-  8 packages marked as broken and skipped:
+Sorry I'm being annoying, but can we do the bin hashes in a separate PR? It's such an obvious place to sneak in malware I wish we'd just ditched the whole thing...
 
-- python311Packages.outlines
-- python311Packages.outlines.dist
-- python311Packages.vllm
-- python311Packages.vllm.dist
-- python312Packages.outlines
-- python312Packages.outlines.dist
-- python312Packages.vllm
-- python312Packages.vllm.dist
+TODO for myself:
 
-  12 packages built:
-
-- python311Packages.lm-format-enforcer
-- python311Packages.lm-format-enforcer.dist
-- python311Packages.prometheus-fastapi-instrumentator
-- python311Packages.prometheus-fastapi-instrumentator.dist
-- python311Packages.pyairports
-- python311Packages.pyairports.dist
-- python312Packages.lm-format-enforcer
-- python312Packages.lm-format-enforcer.dist
-- python312Packages.prometheus-fastapi-instrumentator
-- python312Packages.prometheus-fastapi-instrumentator.dist
-- python312Packages.pyairports
-- python312Packages.pyairports.dist
+- [ ] Confirm that installing from pytorch channels resolves into the pypi triton nowadayas

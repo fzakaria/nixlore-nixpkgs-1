@@ -1,15 +1,15 @@
-From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: galaxy-buds-client runtime error
-Date: Tue, 23 Jul 2024 22:26:53 +0000
-Message-ID: <306671.c2246414162@nixpkgs.nixlore.dev>
-In-Reply-To: <306671@nixpkgs.nixlore.dev>
-References: <306671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hunspellDicts.el_GR: init at 6.3.0.4
+Date: Wed, 24 Jul 2024 12:09:06 +0000
+Message-ID: <306576.c2247748127@nixpkgs.nixlore.dev>
+In-Reply-To: <306576@nixpkgs.nixlore.dev>
+References: <306576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306671#issuecomment-2246414162
-X-GitHub-Login: Icy-Thought
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306576#issuecomment-2247748127
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Haven't fidgeted with dotnet yet because of IRL renovations and work. Apologies everyone, I guess I need to remove myself from the maintainers because of the situation.
+@ofborg build hunspellDicts.el_GR

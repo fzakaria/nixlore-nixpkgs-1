@@ -1,19 +1,24 @@
-From: "ndonfris" <ndonfris@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fish-lsp: init at 1.0.7
-Date: Wed, 24 Jul 2024 09:35:04 +0000
-Message-ID: <320463.c2247373101@nixpkgs.nixlore.dev>
-In-Reply-To: <320463@nixpkgs.nixlore.dev>
-References: <320463@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: zed-editor
+Date: Wed, 24 Jul 2024 13:44:28 +0000
+Message-ID: <320084.c2247980156@nixpkgs.nixlore.dev>
+In-Reply-To: <320084@nixpkgs.nixlore.dev>
+References: <320084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320463#issuecomment-2247373101
-X-GitHub-Login: ndonfris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320084#issuecomment-2247980156
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the explanation and quick feedback.  That cleared up some of my confusion on the ecosystem differences. 
+> Looks like #326406 merged early support for apple_sdks 12.3 -- would that resolve the blocker you mentioned @niklaskorz?
 
-Will write some tests and make sure to fix that when I get a chance tomorrow. 
+Draft PR is available at #329653 but is blocked until https://github.com/zed-industries/zed/pull/13343 is merged and released. As the draft is based on that PR branch, it however already builds and runs:
+```
+$ nix build "github:nixos/nixpkgs?ref=pull/329653/head#zed-editor"
+$ result/bin/zed
+```
+https://github.com/user-attachments/assets/11a3ecf0-4a03-4307-aa17-ecf769a40f44
 
-Symlinking the node_modules might also be something that could work
+Edit: now correctly produces an app bundle, and the CLI also works now

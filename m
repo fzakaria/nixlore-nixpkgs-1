@@ -1,21 +1,27 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.momepy: 0.7.0 -> 0.8.0
-Date: Wed, 24 Jul 2024 10:26:58 +0000
-Message-ID: <329442.c2247534301@nixpkgs.nixlore.dev>
-In-Reply-To: <329442@nixpkgs.nixlore.dev>
-References: <329442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinit: init at 2.1.1
+Date: Wed, 24 Jul 2024 10:26:59 +0000
+Message-ID: <329113.rc1689534561@nixpkgs.nixlore.dev>
+In-Reply-To: <329113.rc1689340727@nixpkgs.nixlore.dev>
+References: <329113@nixpkgs.nixlore.dev> <329113.rc1689340727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329442#issuecomment-2247534301
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329113#discussion_r1689534561
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > The change is technically breaking, but does this warrant an entry into the release note?
-> 
-> I think no.
+> diff --git a/pkgs/by-name/pi/pinit/package.nix b/pkgs/by-name/pi/pinit/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    libgee
+> +  ];
+> +
+> +  meta = {
+> +    description = "Pin portable apps to the launcher";
+> +    homepage = "https://github.com/ryonakano/pinit";
+> +    license = with lib.licenses; [ gpl3Plus cc0 ];
+> +    mainProgram = "com.github.ryonakano.pinit";
 
-yep, after looking at the changelog, this is way too small :-)
-
-Anyway, this is ready!
+Renaming can have side-effects in some cases (e.g. `WmClass` and finding resources). We could add a symlink but it is probably pointless. People will likely launch it using desktop file anyway.

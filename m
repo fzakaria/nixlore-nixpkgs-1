@@ -1,30 +1,22 @@
-From: "renesat" <renesat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] datalad-gooey: init at unstable-2024-02-20
-Date: Wed, 24 Jul 2024 19:29:55 +0000
-Message-ID: <329403.rc1690324569@nixpkgs.nixlore.dev>
-In-Reply-To: <329403.patch.e89304a6e803@nixpkgs.nixlore.dev>
-References: <329403@nixpkgs.nixlore.dev> <329403.patch.e89304a6e803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pysolcast: 2.0.3 -> 2.0.5
+Date: Wed, 24 Jul 2024 19:33:33 +0000
+Message-ID: <329506.c2248757904@nixpkgs.nixlore.dev>
+In-Reply-To: <329506@nixpkgs.nixlore.dev>
+References: <329506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329403#discussion_r1690324569
-X-GitHub-Login: renesat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329506#issuecomment-2248757904
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/datalad-next/default.nix b/pkgs/development/python-modules/datalad-next/default.nix
-> @@ -0,0 +1,106 @@
-> [...]
-> +    more-itertools
-> +  ];
-> +
-> +  preCheck = ''
-> +    export HOME=$TMPDIR
-> +  '';
-> +
-> +  nativeCheckInputs = [
+Result of `nixpkgs-review pr 329506` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yes, but the dosen't work this way. You need to add `pytestCheckHook`. I've run your code locally and it doesn't run tests. You can run it with and without it and see the difference.
+  4 packages built:
 
-https://nixos.org/manual/nixpkgs/unstable/#contributing-guidelines
-> Make sure the tests are enabled using for example [pytestCheckHook](https://nixos.org/manual/nixpkgs/unstable/#using-pytestcheckhook) and, in the case of libraries, are passing for all interpreters. If certain tests fail they can be disabled individually. Try to avoid disabling the tests altogether. In any case, when you disable tests, leave a comment explaining why.
+- python311Packages.pysolcast
+- python311Packages.pysolcast.dist
+- python312Packages.pysolcast
+- python312Packages.pysolcast.dist

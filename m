@@ -1,27 +1,25 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] qmplay2: 24.04.07 -> 24.06.16
-Date: Tue, 23 Jul 2024 15:10:27 +0000
-Message-ID: <321056.rc1688242384@nixpkgs.nixlore.dev>
-In-Reply-To: <321056.rc1687715424@nixpkgs.nixlore.dev>
-References: <321056@nixpkgs.nixlore.dev> <321056.rc1687715424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] krun: init at 0-unstable-2024-06-18
+Date: Wed, 24 Jul 2024 02:47:23 +0000
+Message-ID: <321359.c2246758421@nixpkgs.nixlore.dev>
+In-Reply-To: <321359@nixpkgs.nixlore.dev>
+References: <321359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321056#discussion_r1688242384
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321359#issuecomment-2246758421
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qm/qmplay2/package.nix b/pkgs/by-name/qm/qmplay2/package.nix
-> @@ -0,0 +1,113 @@
-> [...]
-> +    description = "Qt-based Multimedia player";
-> +    longDescription = ''
-> +      QMPlay2 is a video and audio player. It can play all formats supported by
-> +      FFmpeg, libmodplug (including J2B and SFX). It also supports Audio CD, raw
-> +      files, Rayman 2 music and chiptunes. It contains YouTube and MyFreeMP3
-> +      browser.
-> +    '';
-> +    changelog = "https://github.com/zaps166/QMPlay2/releases/tag/${finalAttrs.version}";
+Result of `nixpkgs-review pr 321359` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Why not?
+  7 packages built:
+
+- krun
+- krunvm
+- libkrun
+- libkrun-sev
+- libkrun-sev.dev
+- libkrun.dev
+- libkrunfw

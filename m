@@ -1,17 +1,24 @@
-From: "Lukas-Heiligenbrunner" <Lukas-Heiligenbrunner@users.noreply.github.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] resources: 1.5.0 -> 1.5.1
-Date: Wed, 24 Jul 2024 18:34:40 +0000
-Message-ID: <329594.r2197495986@nixpkgs.nixlore.dev>
-In-Reply-To: <329594@nixpkgs.nixlore.dev>
-References: <329594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.etebase: 0.31.6 -> 0.31.7, fix build with Python 3.12
+Date: Wed, 24 Jul 2024 18:40:46 +0000
+Message-ID: <329671.c2248676138@nixpkgs.nixlore.dev>
+In-Reply-To: <329671@nixpkgs.nixlore.dev>
+References: <329671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329594#pullrequestreview-2197495986
-X-GitHub-Login: Lukas-Heiligenbrunner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329671#issuecomment-2248676138
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 329671` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: Lukas-Heiligenbrunner <Lukas-Heiligenbrunner@users.noreply.github.com>
+  6 packages built:
+
+- etesync-dav
+- etesync-dav.dist
+- python311Packages.etebase
+- python311Packages.etebase.dist
+- python312Packages.etebase
+- python312Packages.etebase.dist

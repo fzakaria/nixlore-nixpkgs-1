@@ -1,15 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clash Verge: Clash verge doesn't display correctly.
-Date: Wed, 24 Jul 2024 11:10:06 +0000
-Message-ID: <309839.c2247631331@nixpkgs.nixlore.dev>
-In-Reply-To: <309839@nixpkgs.nixlore.dev>
-References: <309839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/clash-verge: add cfg.serviceMode
+Date: Wed, 24 Jul 2024 11:10:45 +0000
+Message-ID: <309868.c2247632612@nixpkgs.nixlore.dev>
+In-Reply-To: <309868@nixpkgs.nixlore.dev>
+References: <309868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309839#issuecomment-2247631331
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309868#issuecomment-2247632612
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't use prime mode now. This issue is meaningless.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1852

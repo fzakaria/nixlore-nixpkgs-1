@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacsPackages.color-theme-solarized: 0-unstable-2017-10-24 -> 0-unstable-2023-02-09
-Date: Wed, 24 Jul 2024 12:58:37 +0000
-Message-ID: <329648.patch.3d9a6577bf80@nixpkgs.nixlore.dev>
-In-Reply-To: <329648@nixpkgs.nixlore.dev>
-References: <329648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] etcd_3_5: 3.5.14 -> 3.5.15
+Date: Wed, 24 Jul 2024 13:09:19 +0000
+Message-ID: <329649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329648/commits/3d9a6577bf80f809c8c243b9f722de111b26e3a9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329649
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual-packages/color-theme-solarized/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+etcd_3_5: 3.5.14 -> 3.5.15
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/color-theme-solarized/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/color-theme-solarized/default.nix
-index 0ed96a1cda68..f8ff5ef966d0 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/color-theme-solarized/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/color-theme-solarized/default.nix
-@@ -8,13 +8,13 @@
- 
- melpaBuild {
-   pname = "color-theme-solarized";
--  version = "0-unstable-2017-10-24";
-+  version = "0-unstable-2023-02-09";
- 
-   src = fetchFromGitHub {
-     owner = "sellout";
-     repo = "emacs-color-theme-solarized";
--    rev = "f3ca8902ea056fb8e46cb09f09c96294e31cd4ee";
--    hash = "sha256-oxX0lo6sxotEiR3nPrKPE9H01HKB3ohB/p8eEHFTp5k=";
-+    rev = "b186e5d62d0b83cbf5cf38f7eb7a199dea9a3ee3";
-+    hash = "sha256-7E8r56dzfD06tsQEnqU5mWSbwz9x9QPbzken2J/fhlg=";
-   };
- 
-   packageRequires = [ color-theme ];
+Release: https://github.com/etcd-io/etcd/releases/tag/v3.5.15
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/329649
+base-commit: 46937e515abdd8df2c1d75953960b3d8bee7cc89

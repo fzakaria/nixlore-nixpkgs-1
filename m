@@ -1,36 +1,34 @@
-From: "dpc" <dpc@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/radicle: init services
-Date: Wed, 24 Jul 2024 18:40:32 +0000
-Message-ID: <314440.c2248675753@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jul 2024 20:20:24 +0000
+Message-ID: <314440.c2248830517@nixpkgs.nixlore.dev>
 In-Reply-To: <314440@nixpkgs.nixlore.dev>
 References: <314440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314440#issuecomment-2248675753
-X-GitHub-Login: dpc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314440#issuecomment-2248830517
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just spent a lot of time debugging what came down to:
-
+@dpc, I'm sorry this bug made you loose your time.
+Both `path` and `str` types should have worked because `services.radicle` currently uses:
 ```
-   services.radicle = {
-     enable = true;
-     privateKeyFile = "/run/secrets/radicle/seednode";
--    publicKeyFile = "/run/secrets/radicle/seednode-pub";
-+    publicKeyFile = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINIxyouLgGi/RGEeBycs47NuntkAWn6ZAynImFVYsGN6 dpc@ren";
-     httpd.enable = true;
-     httpd.nginx.serverName = "radicle.dpc.pw";
-   };
+"${if isPath cfg.publicKeyFile then cfg.publicKeyFile else pkgs.writeText "radicle.pub" cfg.publicKeyFile}:${env.RAD_HOME}/keys/radicle.pub"
 ```
-
-Without this fix, the service would fail with:
-
-```
-Jul 24 18:16:55 hetz radicle-httpd[600666]: 2024-07-24T18:16:55.284465Z ERROR Fatal: ssh keygen: length invalid: length invalid: length invalid
+But using `isPath` is wrong here, because it does not consider `"/run/secrets/radicle/seednode-pub"` as a path:
+```console
+$ nix repl
+nix-repl> builtins.isPath "/run/secrets/radicle/seednode-pub"
+false
+nix-repl> builtins.isPath /run/secrets/radicle/seednode-pub  
+true
 ```
 
-apparently because it was trying to parse the path to the pubkey file, instead of its content.
+Instead, `types.path.check` should have been used to also consider as a path any string prefixed by "/":
+```
+check = x: isStringLike x && builtins.substring 0 1 (toString x) == "/";
+```
 
-It seems like a gotcha or a bug that `privateKeyFile` and `publicKeyFile` are named the same way, but have different semantics. No idea if it's some NixOS convention or not, just reporting for reference, search engines, etc. @ju1m @SuperSandro2000
+See https://github.com/NixOS/nixpkgs/pull/329731 for a fix.

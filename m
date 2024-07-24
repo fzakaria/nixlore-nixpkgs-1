@@ -1,49 +1,110 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] multipass: 1.13.1 -> 1.14.0
-Date: Wed, 24 Jul 2024 15:54:32 +0000
-Message-ID: <329691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] multipass: reformat with nixfmt-rfc-style
+Date: Wed, 24 Jul 2024 15:54:33 +0000
+Message-ID: <329691.patch.9e5e340fb8e4@nixpkgs.nixlore.dev>
+In-Reply-To: <329691@nixpkgs.nixlore.dev>
+References: <329691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329691/commits/9e5e340fb8e44cb1aa409c7f3e44c4b6077747cc
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update to latest, with some changes to patches as the upstream has adopted `vcpkg`, which makes things more complicated for us to build here.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../virtualization/multipass/default.nix      | 70 ++++++++++---------
+ 1 file changed, 36 insertions(+), 34 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329691
-base-commit: 0a63465eafb24a1928b47faf055571978ea9c97c
+diff --git a/pkgs/tools/virtualization/multipass/default.nix b/pkgs/tools/virtualization/multipass/default.nix
+index e7875f00bb6a..e2fea0689c8f 100644
+--- a/pkgs/tools/virtualization/multipass/default.nix
++++ b/pkgs/tools/virtualization/multipass/default.nix
+@@ -1,26 +1,27 @@
+-{ cmake
+-, dnsmasq
+-, fetchFromGitHub
+-, git
+-, gtest
+-, iproute2
+-, iptables
+-, lib
+-, libapparmor
+-, libvirt
+-, libxml2
+-, nixosTests
+-, openssl
+-, OVMF
+-, pkg-config
+-, qemu
+-, qemu-utils
+-, qtbase
+-, qtwayland
+-, wrapQtAppsHook
+-, slang
+-, stdenv
+-, xterm
++{
++  cmake,
++  dnsmasq,
++  fetchFromGitHub,
++  git,
++  gtest,
++  iproute2,
++  iptables,
++  lib,
++  libapparmor,
++  libvirt,
++  libxml2,
++  nixosTests,
++  openssl,
++  OVMF,
++  pkg-config,
++  qemu,
++  qemu-utils,
++  qtbase,
++  qtwayland,
++  wrapQtAppsHook,
++  slang,
++  stdenv,
++  xterm,
+ }:
+ 
+ let
+@@ -38,8 +39,7 @@ let
+     fetchSubmodules = true;
+   };
+ in
+-stdenv.mkDerivation
+-{
++stdenv.mkDerivation {
+   inherit pname version;
+ 
+   src = fetchFromGitHub {
+@@ -118,15 +118,17 @@ stdenv.mkDerivation
+   nativeCheckInputs = [ gtest ];
+ 
+   postInstall = ''
+-    wrapProgram $out/bin/multipassd --prefix PATH : ${lib.makeBinPath [
+-      dnsmasq
+-      iproute2
+-      iptables
+-      OVMF.fd
+-      qemu
+-      qemu-utils
+-      xterm
+-    ]}
++    wrapProgram $out/bin/multipassd --prefix PATH : ${
++      lib.makeBinPath [
++        dnsmasq
++        iproute2
++        iptables
++        OVMF.fd
++        qemu
++        qemu-utils
++        xterm
++      ]
++    }
+   '';
+ 
+   passthru.tests = {

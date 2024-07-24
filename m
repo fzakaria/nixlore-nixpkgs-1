@@ -1,70 +1,119 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/18] python312Packages.craft-application: 2.8.0 -> 3.2.0
-Date: Wed, 24 Jul 2024 14:33:47 +0000
-Message-ID: <329667.patch.8985b03f5c19@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/18] snapcraft: 8.2.12 -> 8.3.1
+Date: Wed, 24 Jul 2024 14:33:48 +0000
+Message-ID: <329667.patch.451746aa1200@nixpkgs.nixlore.dev>
 In-Reply-To: <329667@nixpkgs.nixlore.dev>
 References: <329667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329667/commits/8985b03f5c19564ad9dd42504f854f959e8820e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329667/commits/451746aa1200979aefe1c21245d00ded0a23fe9e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/canonical/craft-application/compare/refs/tags/2.8.0...3.2.0
+Diff: https://github.com/canonical/snapcraft/compare/refs/tags/8.2.12...8.3.1
 
-Changelog: https://github.com/canonical/craft-application/blob/3.2.0/docs/reference/changelog.rst
+Changelog: https://github.com/canonical/snapcraft/releases/tag/8.3.0
+           https://github.com/canonical/snapcraft/releases/tag/8.3.1
 ---
- .../craft-application/default.nix              | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+ pkgs/by-name/sn/snapcraft/package.nix | 28 +++++++++++++++++++--------
+ 1 file changed, 20 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/craft-application/default.nix b/pkgs/development/python-modules/craft-application/default.nix
-index 1d8f388f7881..add5e543937f 100644
---- a/pkgs/development/python-modules/craft-application/default.nix
-+++ b/pkgs/development/python-modules/craft-application/default.nix
-@@ -27,7 +27,7 @@
+diff --git a/pkgs/by-name/sn/snapcraft/package.nix b/pkgs/by-name/sn/snapcraft/package.nix
+index a79e272ecd64..fd7dd824713c 100644
+--- a/pkgs/by-name/sn/snapcraft/package.nix
++++ b/pkgs/by-name/sn/snapcraft/package.nix
+@@ -11,7 +11,7 @@
+ }:
+ python3Packages.buildPythonApplication rec {
+   pname = "snapcraft";
+-  version = "8.2.12";
++  version = "8.3.1";
  
- buildPythonPackage rec {
-   pname = "craft-application";
--  version = "2.8.0";
-+  version = "3.2.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -36,21 +36,17 @@ buildPythonPackage rec {
+@@ -24,7 +24,7 @@ python3Packages.buildPythonApplication rec {
      owner = "canonical";
-     repo = "craft-application";
+     repo = "snapcraft";
      rev = "refs/tags/${version}";
--    hash = "sha256-COcZgl2XzPWknSKMUZgZBEMzkDdwK2PouIEuWKOP8dc=";
-+    hash = "sha256-2JfCe7FJtuObC/4miA+OC/ctGy1fhdgI7DsowNYjQk8=";
+-    hash = "sha256-1PwIbMweeYGi+jLfhFB3LYThqaN2VW7zdyzjD1m57ow=";
++    hash = "sha256-cdRlUY9hAJ8US93aiJymzsV27JVPY7lWCK7IUdjDmYE=";
    };
  
-   postPatch = ''
--    substituteInPlace craft_application/__init__.py \
--      --replace-fail "dev" "${version}"
--
-     substituteInPlace pyproject.toml \
--      --replace-fail "setuptools==" "setuptools>="
-+      --replace-fail "setuptools==70.1.0" "setuptools"
+   patches = [
+@@ -68,13 +68,14 @@ python3Packages.buildPythonApplication rec {
+       --replace-fail 'arch_linker_path = Path(arch_config.dynamic_linker)' \
+       'return str(Path("${glibc}/lib/ld-linux-x86-64.so.2"))'
+ 
+-    substituteInPlace snapcraft_legacy/internal/xattrs.py \
+-      --replace-fail 'distutils.util' 'setuptools.dist'
++    substituteInPlace pyproject.toml \
++      --replace-fail '"pytest-cov>=4.0",' "" \
++      --replace-fail "--cov=snapcraft" ""
    '';
  
--  build-system = [
--    setuptools
--    setuptools-scm
--  ];
-+  build-system = [ setuptools-scm ];
-+
-+  pythonRelaxDeps = [ "requests" ];
+-  buildInputs = [ makeWrapper ];
++  nativeBuildInputs = [ makeWrapper ];
  
-   dependencies = [
-     craft-archives
-@@ -110,7 +106,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Basis for Canonical craft applications";
-     homepage = "https://github.com/canonical/craft-application";
--    changelog = "https://github.com/canonical/craft-application/releases/tag/${version}";
-+    changelog = "https://github.com/canonical/craft-application/blob/${src.rev}/docs/reference/changelog.rst";
-     license = lib.licenses.lgpl3Only;
-     maintainers = with lib.maintainers; [ jnsgruk ];
-     platforms = lib.platforms.linux;
+-  propagatedBuildInputs = with python3Packages; [
++  dependencies = with python3Packages; [
+     attrs
+     catkin-pkg
+     click
+@@ -93,27 +94,38 @@ python3Packages.buildPythonApplication rec {
+     lxml
+     macaroonbakery
+     mypy-extensions
++    overrides
++    packaging
+     progressbar
+     pyelftools
+     pygit2
+     pylxd
++    pymacaroons
+     python-apt
+     python-gnupg
++    pyxdg
++    pyyaml
+     raven
+     requests-toolbelt
++    requests-unixsocket
+     simplejson
+     snap-helpers
+     tabulate
++    toml
+     tinydb
++    typing-extensions
++    urllib3
++    validators
+   ];
+ 
+-  nativeBuildInputs = with python3Packages; [ setuptools ];
++  build-system = with python3Packages; [ setuptools ];
+ 
+   pythonRelaxDeps = [
+     "docutils"
+     "jsonschema"
+     "pygit2"
+     "urllib3"
++    "validators"
+   ];
+ 
+   postInstall = ''
+@@ -124,7 +136,6 @@ python3Packages.buildPythonApplication rec {
+     with python3Packages;
+     [
+       pytest-check
+-      pytest-cov
+       pytest-mock
+       pytest-subprocess
+       pytestCheckHook
+@@ -148,6 +159,7 @@ python3Packages.buildPythonApplication rec {
+     "test_classic_linter_filter"
+     "test_classic_linter"
+     "test_complex_snap_yaml"
++    "test_core24_try_command"
+     "test_get_base_configuration_snap_channel"
+     "test_get_base_configuration_snap_instance_name_default"
+     "test_get_base_configuration_snap_instance_name_not_running_as_snap"

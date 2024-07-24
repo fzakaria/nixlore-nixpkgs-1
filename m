@@ -1,21 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] neocmakelsp: add darwin support
-Date: Wed, 24 Jul 2024 03:57:35 +0000
-Message-ID: <313409.rc1689071336@nixpkgs.nixlore.dev>
-In-Reply-To: <313409.patch.c84934f2cf3f@nixpkgs.nixlore.dev>
-References: <313409@nixpkgs.nixlore.dev> <313409.patch.c84934f2cf3f@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jul 2024 06:01:44 +0000
+Message-ID: <313409.r2195711541@nixpkgs.nixlore.dev>
+In-Reply-To: <313409@nixpkgs.nixlore.dev>
+References: <313409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313409#discussion_r1689071336
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313409#pullrequestreview-2195711541
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/language-servers/neocmakelsp/default.nix b/pkgs/development/tools/language-servers/neocmakelsp/default.nix
-> @@ -20,8 +20,8 @@ rustPlatform.buildRustPackage rec {
->      description = "A cmake lsp based on tower-lsp and treesitter";
+Approved.
 
-```suggestion
-    description = "CMake lsp based on tower-lsp and treesitter";
-```
+LGTM, built on darwin
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

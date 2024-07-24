@@ -1,30 +1,15 @@
-From: "Lenivaya" <danylo.osipchuk@proton.me>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] add link to the project homepage
-Date: Wed, 24 Jul 2024 17:22:07 +0000
-Message-ID: <329703.patch.1813159b69ea@nixpkgs.nixlore.dev>
-In-Reply-To: <329703@nixpkgs.nixlore.dev>
-References: <329703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: use .finalPackage for ease of overriding
+Date: Wed, 24 Jul 2024 17:24:42 +0000
+Message-ID: <329662.r2197350268@nixpkgs.nixlore.dev>
+In-Reply-To: <329662@nixpkgs.nixlore.dev>
+References: <329662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329703/commits/1813159b69ea4b232402b5d8a62b18f5bab856be
-X-GitHub-Login: cureforpain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329662#pullrequestreview-2197350268
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/X11/skippy-xd/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/tools/X11/skippy-xd/default.nix b/pkgs/tools/X11/skippy-xd/default.nix
-index 38a4457b38e1..782dbd1ec0e6 100644
---- a/pkgs/tools/X11/skippy-xd/default.nix
-+++ b/pkgs/tools/X11/skippy-xd/default.nix
-@@ -40,6 +40,7 @@ stdenv.mkDerivation rec {
-   '';
-   meta = with lib; {
-     description = "Expose-style compositing-based standalone window switcher";
-+    homepage = "https://github.com/felixfung/skippy-xd";
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ raskin ];
-     platforms = platforms.linux;
+Looks good and well done for making the diff so small. However, I personally think the final result will look better if you'd replace the `self` usages with `finalAttrs.finalPackage`. I understand that this will enlarge the diff, so probably it will be better to do it after https://github.com/NixOS/nixpkgs/pull/327653 is merged, or perhaps ask the author of https://github.com/NixOS/nixpkgs/pull/327653 to add such a change to their PR.

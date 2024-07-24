@@ -1,39 +1,30 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] emacsPackages.youtube-dl: implement passthru.updateScript
-Date: Wed, 24 Jul 2024 14:57:39 +0000
-Message-ID: <329670.patch.31aa0736861e@nixpkgs.nixlore.dev>
-In-Reply-To: <329670@nixpkgs.nixlore.dev>
-References: <329670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] python312Packages.python-apt: 2.7.6 -> 2.8.0
+Date: Wed, 24 Jul 2024 14:58:44 +0000
+Message-ID: <329667.c2248238274@nixpkgs.nixlore.dev>
+In-Reply-To: <329667@nixpkgs.nixlore.dev>
+References: <329667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329670/commits/31aa0736861eb1db54c7f82a0b0c76d37ef4da3c
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329667#issuecomment-2248238274
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../elisp-packages/manual-packages/youtube-dl/default.nix      | 3 +++
- 1 file changed, 3 insertions(+)
+FWIW I can make `charmcraft` work properly with the following diff, which could be included here too?
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/youtube-dl/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/youtube-dl/default.nix
-index 68ffac3697b6..d3e5a5cfbbb3 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/youtube-dl/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/youtube-dl/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   fetchFromGitHub,
-   melpaBuild,
-+  unstableGitUpdater,
- }:
- 
- melpaBuild {
-@@ -15,6 +16,8 @@ melpaBuild {
-     hash = "sha256-Etl95rcoRACDPjcTPQqYK2L+w8OZbOrTrRT0JadMdH4=";
-   };
- 
-+  passthru.updateScript = unstableGitUpdater { };
-+
-   meta = {
-     description = "Emacs youtube-dl download manager";
-     homepage = "https://github.com/skeeto/youtube-dl-emacs";
+```diff
+diff --git a/pkgs/by-name/ch/charmcraft/package.nix b/pkgs/by-name/ch/charmcraft/package.nix
+index a2ea187240c8..c2211f5a7e5e 100644
+--- a/pkgs/by-name/ch/charmcraft/package.nix
++++ b/pkgs/by-name/ch/charmcraft/package.nix
+@@ -42,6 +42,7 @@ python3Packages.buildPythonApplication rec {
+     requests
+     requests-toolbelt
+     requests-unixsocket
++    setuptools
+     snap-helpers
+     tabulate
+     urllib3
+```

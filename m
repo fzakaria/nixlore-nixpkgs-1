@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_texinfo:_set_texinfo=5Fcv=5Fsys=5Ficonv=5Fconve?= =?utf-8?q?rts=5Feuc=5Fcn=3Dyes_when_cross_comp=E2=80=A6?=
-Date: Wed, 24 Jul 2024 23:13:53 +0000
-Message-ID: <328919.merged.1721862833@nixpkgs.nixlore.dev>
-In-Reply-To: <328919@nixpkgs.nixlore.dev>
-References: <328919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pcsx2-bin: 1.7.5919 -> 2.1.17, derivation improvements
+Date: Wed, 24 Jul 2024 23:23:03 +0000
+Message-ID: <328620.c2249052594@nixpkgs.nixlore.dev>
+In-Reply-To: <328620@nixpkgs.nixlore.dev>
+References: <328620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328919
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328620#issuecomment-2249052594
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 59e26162dfd54e0887372a7609519a20d0fc00a2.
+* https://github.com/NixOS/nixpkgs/pull/329752

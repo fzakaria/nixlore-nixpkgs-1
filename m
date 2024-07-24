@@ -1,29 +1,29 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rofi-emoji: 3.4.0 -> 3.4.1 + 4.0.0; rofi-emoji-wayland: init
-Date: Wed, 24 Jul 2024 06:06:49 +0000
-Message-ID: <329531.rc1689187685@nixpkgs.nixlore.dev>
-In-Reply-To: <329531.patch.9d67a1f61e06@nixpkgs.nixlore.dev>
-References: <329531@nixpkgs.nixlore.dev> <329531.patch.9d67a1f61e06@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] datalad-gooey: init at unstable-2024-02-20
+Date: Wed, 24 Jul 2024 06:09:11 +0000
+Message-ID: <329403.rc1689189615@nixpkgs.nixlore.dev>
+In-Reply-To: <329403.rc1688760653@nixpkgs.nixlore.dev>
+References: <329403@nixpkgs.nixlore.dev> <329403.rc1688760653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329531#discussion_r1689187685
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329403#discussion_r1689189615
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/rofi-emoji/default.nix b/pkgs/applications/misc/rofi-emoji/default.nix
-> @@ -15,61 +15,58 @@
+> diff --git a/pkgs/development/python-modules/datalad-next/default.nix b/pkgs/development/python-modules/datalad-next/default.nix
+> @@ -0,0 +1,106 @@
 > [...]
-> -    owner = "Mange";
-> -    repo = pname;
-> -    rev = "v${version}";
-> -    hash = "sha256-tF3yAKRUix+if+45rxg5vq83Pu33TQ6oUKWPIs/l4X0=";
-> -  };
-> +    src = fetchFromGitHub {
-> +      owner = "Mange";
-> +      repo = pname;
+> +    more-itertools
+> +  ];
+> +
+> +  preCheck = ''
+> +    export HOME=$TMPDIR
+> +  '';
+> +
+> +  nativeCheckInputs = [
 
-```suggestion
-      repo = "rofi-emoji";
-```
+No. That changed when the new PEP builder came. Please see https://nixos.org/manual/nixpkgs/unstable/#buildpythonpackage-function :
+> In the [installCheck](https://nixos.org/manual/nixpkgs/unstable/#ssec-installCheck-phase) phase, ${python.interpreter} -m pytest is run.
+>By default tests are run because [doCheck = true](https://nixos.org/manual/nixpkgs/unstable/#var-stdenv-doCheck).

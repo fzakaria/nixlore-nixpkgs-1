@@ -1,22 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.git: pre20240717_464e5925 -> pre20240723_fb450de2
-Date: Wed, 24 Jul 2024 10:29:11 +0000
-Message-ID: <329598.c2247542644@nixpkgs.nixlore.dev>
-In-Reply-To: <329598@nixpkgs.nixlore.dev>
-References: <329598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] gajim: 1.9.1 - > 1.9.2
+Date: Wed, 24 Jul 2024 10:29:36 +0000
+Message-ID: <329573.merged.1721816976@nixpkgs.nixlore.dev>
+In-Reply-To: <329573@nixpkgs.nixlore.dev>
+References: <329573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329598#issuecomment-2247542644
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329573
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 329598` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- nixVersions.git
-- nixVersions.git.dev
-- nixVersions.git.doc
-- nixVersions.git.man
+Merged into release-24.05 as 7746d329179b8b82db33bed786741d06398cded7.

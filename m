@@ -1,24 +1,15 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.etebase: 0.31.6 -> 0.31.7, fix build with Python 3.12
-Date: Wed, 24 Jul 2024 18:40:46 +0000
-Message-ID: <329671.c2248676138@nixpkgs.nixlore.dev>
-In-Reply-To: <329671@nixpkgs.nixlore.dev>
-References: <329671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libks: 2.0.5 -> 2.0.6
+Date: Wed, 24 Jul 2024 18:47:31 +0000
+Message-ID: <329587.c2248686785@nixpkgs.nixlore.dev>
+In-Reply-To: <329587@nixpkgs.nixlore.dev>
+References: <329587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329671#issuecomment-2248676138
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329587#issuecomment-2248686785
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 329671` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- etesync-dav
-- etesync-dav.dist
-- python311Packages.etebase
-- python311Packages.etebase.dist
-- python312Packages.etebase
-- python312Packages.etebase.dist
+@ofborg test freeswitch

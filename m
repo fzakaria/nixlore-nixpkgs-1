@@ -1,96 +1,82 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.apptools: 5.2.1 -> 5.3.0
-Date: Wed, 24 Jul 2024 10:46:51 +0000
-Message-ID: <329628.patch.fc23e7ef6c2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.envisage: update dependencies
+Date: Wed, 24 Jul 2024 10:46:52 +0000
+Message-ID: <329628.patch.3c4ea54b4ecb@nixpkgs.nixlore.dev>
 In-Reply-To: <329628@nixpkgs.nixlore.dev>
 References: <329628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329628/commits/fc23e7ef6c2b50119af97a38b9cc6b08c66c276b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329628/commits/3c4ea54b4ecb30ac05b4717b61b262b0ba766c71
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/enthought/apptools/compare/refs/tags/5.2.1...5.3.0
-
-Changelog: https://github.com/enthought/apptools/releases/tag/5.3.0
 ---
- .../python-modules/apptools/default.nix       | 50 ++++++++++++-------
- 1 file changed, 31 insertions(+), 19 deletions(-)
+ .../python-modules/envisage/default.nix       | 29 ++++++++-----------
+ 1 file changed, 12 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/apptools/default.nix b/pkgs/development/python-modules/apptools/default.nix
-index 60360301a09b..8540a8f39c4b 100644
---- a/pkgs/development/python-modules/apptools/default.nix
-+++ b/pkgs/development/python-modules/apptools/default.nix
-@@ -2,11 +2,13 @@
-   lib,
+diff --git a/pkgs/development/python-modules/envisage/default.nix b/pkgs/development/python-modules/envisage/default.nix
+index 94964c9a581a..30b450719b5f 100644
+--- a/pkgs/development/python-modules/envisage/default.nix
++++ b/pkgs/development/python-modules/envisage/default.nix
+@@ -4,47 +4,42 @@
    buildPythonPackage,
-   configobj,
--  fetchPypi,
--  importlib-resources,
-+  fetchFromGitHub,
-+  numpy,
-   pandas,
+   fetchPypi,
+   ipython,
 +  pyface,
    pytestCheckHook,
+   pythonAtLeast,
    pythonOlder,
-+  setuptools,
-   tables,
+   setuptools,
    traits,
-   traitsui,
-@@ -14,27 +16,37 @@
++  traitsui,
+ }:
  
  buildPythonPackage rec {
-   pname = "apptools";
--  version = "5.2.1";
--  format = "setuptools";
-+  version = "5.3.0";
+   pname = "envisage";
+   version = "7.0.3";
+-  format = "pyproject";
 +  pyproject = true;
  
--  disabled = pythonOlder "3.7";
+-  disabled = pythonOlder "3.6";
 +  disabled = pythonOlder "3.8";
  
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-xiaPXfzzCIvK92oAA+ULd3TQG1JY1xmbQQtIUv8iRuM=";
-+  src = fetchFromGitHub {
-+    owner = "enthought";
-+    repo = "apptools";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-qNtDHmvl5HbtdbjnugVM7CKVCW+ysAwRB9e2Ounh808=";
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-97GviL86j/8qmsbja7SN6pkp4/YSIEz+lK7WKwMWyeM=";
    };
  
+-  # for the optional dependency ipykernel, only versions < 6 are
+-  # supported, so it's not included in the tests, and not propagated
 -  propagatedBuildInputs = [
--    configobj
 -    traits
--    traitsui
--  ] ++ lib.optionals (pythonOlder "3.9") [ importlib-resources ];
--
--  nativeCheckInputs = [
--    tables
--    pandas
--    pytestCheckHook
--  ];
 +  build-system = [ setuptools ];
 +
-+  dependencies = [ traits ];
-+
-+  optional-dependencies = {
-+    gui = [
-+      pyface
-+      traitsui
-+    ];
-+    h5 = [
-+      numpy
-+      pandas
-+      tables
-+    ];
-+    persistence = [ numpy ];
-+    preferences = [ configobj ];
-+  };
-+
-+  nativeCheckInputs = [ pytestCheckHook ] ++ lib.flatten (lib.attrValues optional-dependencies);
++  dependencies = [
+     apptools
++    pyface
+     setuptools
+-  ];
++    traits
++    traitsui
++  ] ++ apptools.optional-dependencies.preferences;
  
    preCheck = ''
-     export HOME=$TMP
+     export HOME=$PWD/HOME
+   '';
+ 
+-  nativeCheckInputs = [
+-    ipython
+-    pytestCheckHook
+-  ];
+-
+-  disabledTestPaths = lib.optionals (pythonAtLeast "3.10") [
+-    # https://github.com/enthought/envisage/issues/455
+-    "envisage/tests/test_egg_basket_plugin_manager.py"
+-    "envisage/tests/test_egg_plugin_manager.py"
+-  ];
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
+   pythonImportsCheck = [ "envisage" ];
+ 

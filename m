@@ -1,71 +1,132 @@
-From: "K900" <me@0upti.me>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos/speechd: init
-Date: Wed, 24 Jul 2024 14:01:30 +0000
-Message-ID: <329658.patch.04d010a9af29@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] mbrola-voices: extract from mbrola, allow language selection
+Date: Wed, 24 Jul 2024 14:01:31 +0000
+Message-ID: <329658.patch.0a44760155bd@nixpkgs.nixlore.dev>
 In-Reply-To: <329658@nixpkgs.nixlore.dev>
 References: <329658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329658/commits/04d010a9af295302194c4e26b6612a78e8a5dd6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329658/commits/0a44760155bd2920f9cb3fafbd9869d69918d250
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Allow filtering voices based on any number of extglob patterns.
 ---
- nixos/modules/module-list.nix                 |  1 +
- .../services/accessibility/speechd.nix        | 33 +++++++++++++++++++
- 2 files changed, 34 insertions(+)
- create mode 100644 nixos/modules/services/accessibility/speechd.nix
+ pkgs/applications/audio/mbrola/default.nix | 18 +-------
+ pkgs/applications/audio/mbrola/voices.nix  | 51 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 +
+ 3 files changed, 55 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/applications/audio/mbrola/voices.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 090236780abf..f288075c1f21 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -356,6 +356,7 @@
-   ./security/systemd-confinement.nix
-   ./security/tpm2.nix
-   ./security/wrappers/default.nix
-+  ./services/accessibility/speechd.nix
-   ./services/admin/docuum.nix
-   ./services/admin/meshcentral.nix
-   ./services/admin/oxidized.nix
-diff --git a/nixos/modules/services/accessibility/speechd.nix b/nixos/modules/services/accessibility/speechd.nix
+diff --git a/pkgs/applications/audio/mbrola/default.nix b/pkgs/applications/audio/mbrola/default.nix
+index 6cc20269dcf3..888ae82cdbab 100644
+--- a/pkgs/applications/audio/mbrola/default.nix
++++ b/pkgs/applications/audio/mbrola/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub, runCommandLocal }:
++{ stdenv, lib, fetchFromGitHub, runCommandLocal, mbrola-voices }:
+ 
+ let
+   pname = "mbrola";
+@@ -12,20 +12,6 @@ let
+     homepage = "https://github.com/numediart/MBROLA";
+   };
+ 
+-  # Very big (0.65 G) so kept as a fixed-output derivation to limit "duplicates".
+-  voices = fetchFromGitHub {
+-    owner = "numediart";
+-    repo = "MBROLA-voices";
+-    rev = "fe05a0ccef6a941207fd6aaad0b31294a1f93a51";  # using latest commit
+-    sha256 = "1w0y2xjp9rndwdjagp2wxh656mdm3d6w9cs411g27rjyfy1205a0";
+-
+-    name = "${pname}-voices-${version}";
+-    meta = meta // {
+-      description = "Speech synthesizer based on the concatenation of diphones (voice files)";
+-      homepage = "https://github.com/numediart/MBROLA-voices";
+-    };
+-  };
+-
+   bin = stdenv.mkDerivation {
+     pname = "${pname}-bin";
+     inherit version;
+@@ -60,7 +46,7 @@ in
+     }
+     ''
+       mkdir -p "$out/share/mbrola"
+-      ln -s '${voices}/data' "$out/share/mbrola/voices"
++      ln -s '${mbrola-voices}/data' "$out/share/mbrola/voices"
+       ln -s '${bin}/bin' "$out/"
+     ''
+ 
+diff --git a/pkgs/applications/audio/mbrola/voices.nix b/pkgs/applications/audio/mbrola/voices.nix
 new file mode 100644
-index 000000000000..811535e8baf1
+index 000000000000..4244a9b62ae9
 --- /dev/null
-+++ b/nixos/modules/services/accessibility/speechd.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/applications/audio/mbrola/voices.nix
+@@ -0,0 +1,51 @@
 +{
-+  config,
 +  lib,
-+  pkgs,
-+  ...
++  stdenv,
++  fetchFromGitHub,
++  unstableGitUpdater,
++  mbrola,
++  languages ? [ ],
 +}:
++
 +let
-+  cfg = config.services.speechd;
-+  inherit (lib)
-+    getExe
-+    mkEnableOption
-+    mkIf
-+    mkPackageOption
-+    ;
-+in
-+{
-+  options.services.speechd = {
-+    # FIXME: figure out how to deprecate this EXTREMELY CAREFULLY
-+    enable = mkEnableOption "speech-dispatcher speech synthesizer daemon" // {
-+      default = true;
-+    };
-+    package = mkPackageOption pkgs "speechd" { };
++  src = fetchFromGitHub {
++    owner = "numediart";
++    repo = "MBROLA-voices";
++    rev = "fe05a0ccef6a941207fd6aaad0b31294a1f93a51";
++    hash = "sha256-QBUggnde5iNeCESzxE0btVVTDOxc3Kdk483mdGUXHvA=";
 +  };
 +
-+  # FIXME: speechd 0.12 (or whatever the next version is)
-+  # will support socket activation, so switch to that once it's out.
-+  config = mkIf cfg.enable {
-+    environment = {
-+      systemPackages = [ cfg.package ];
-+      sessionVariables.SPEECHD_CMD = getExe cfg.package;
-+    };
++  meta = {
++    description = "Speech synthesizer based on the concatenation of diphones (voice files)";
++    homepage = "https://github.com/numediart/MBROLA-voices";
++    license = mbrola.meta.license;
 +  };
-+}
++in
++
++if (languages == [ ]) then
++  src // { inherit meta; }
++else
++  stdenv.mkDerivation {
++    pname = "mbrola-voices";
++    version = "0-unstable-2020-03-30";
++
++    inherit src;
++
++    postPatch = ''
++      shopt -s extglob
++      pushd data
++      rm -rfv !(${lib.concatStringsSep "|" languages})
++      popd
++    '';
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir $out
++      cp -R data $out/
++
++      runHook postInstall
++    '';
++
++    inherit meta;
++  }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2e898248d088..0c206ef93060 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32153,6 +32153,8 @@ with pkgs;
+ 
+   mbrola = callPackage ../applications/audio/mbrola { };
+ 
++  mbrola-voices = callPackage ../applications/audio/mbrola/voices.nix { };
++
+   mcpp = callPackage ../development/compilers/mcpp { };
+ 
+   mda_lv2 = callPackage ../applications/audio/mda-lv2 { };

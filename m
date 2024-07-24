@@ -1,29 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "the-sun-will-rise-tomorrow" <the-sun-will-rise-tomorrow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] changeme: init at 1.2.3
-Date: Wed, 24 Jul 2024 15:38:39 +0000
-Message-ID: <325188.rc1690037388@nixpkgs.nixlore.dev>
-In-Reply-To: <325188.patch.e04f1a7f3d60@nixpkgs.nixlore.dev>
-References: <325188@nixpkgs.nixlore.dev> <325188.patch.e04f1a7f3d60@nixpkgs.nixlore.dev>
+Subject: Re: Failing to create a docker image with runAsRoot
+Date: Wed, 24 Jul 2024 16:33:02 +0000
+Message-ID: <325308.c2248451151@nixpkgs.nixlore.dev>
+In-Reply-To: <325308@nixpkgs.nixlore.dev>
+References: <325308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325188#discussion_r1690037388
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325308#issuecomment-2248451151
+X-GitHub-Login: the-sun-will-rise-tomorrow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/changeme/package.nix b/pkgs/by-name/ch/changeme/package.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "ztgrace";
-> +    repo = "changeme";
-> +    rev = version;
-> +    hash = "sha256-nVHod8xEW05r3ZKfB3OkN2EMGWjfCSA9vOgx+J2OrFI=";
-> +  };
-> +
-> +  propagatedBuildInputs = [
+One way to completely avoid this problem is to use another implementation of OverlayFS.
 
-```suggestion
-  nativeBuildInputs = [
-```
+I opened https://github.com/NixOS/nixpkgs/pull/329696 which adds a new option, `useFUSEOverlayFS`, that switches the implementation of OverlayFS over to the older FUSE version, which does not have this problem.

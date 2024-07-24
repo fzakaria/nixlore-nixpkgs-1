@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "detroyejr" <detroyejr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] karla: init at 2.004
-Date: Wed, 24 Jul 2024 15:57:59 +0000
-Message-ID: <328766.merged.1721836679@nixpkgs.nixlore.dev>
-In-Reply-To: <328766@nixpkgs.nixlore.dev>
-References: <328766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plex-desktop: enable updateScript & inherit meta
+Date: Wed, 24 Jul 2024 16:01:37 +0000
+Message-ID: <328708.c2248382670@nixpkgs.nixlore.dev>
+In-Reply-To: <328708@nixpkgs.nixlore.dev>
+References: <328708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328766
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328708#issuecomment-2248382670
+X-GitHub-Login: detroyejr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7545a6c6a390329a80f0e7d5c5d951a0c7e36ea9.
+Looking at how other packages do this, my understanding is no this should be fine.
+
+One example is  [git](https://github.com/NixOS/nixpkgs/blob/997332b0816e693d7985138f78757280245f7933/pkgs/applications/version-management/git/update.sh) itself which uses the same `git add` and `git commit` convention in the same script it passes to `passthru.updateScript`. If there is firm documentation that says this isn't correct, send it my way!

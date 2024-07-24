@@ -1,17 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: 0.10.0 -> 0.10.1
-Date: Wed, 24 Jul 2024 12:28:24 +0000
-Message-ID: <329637.r2196601382@nixpkgs.nixlore.dev>
-In-Reply-To: <329637@nixpkgs.nixlore.dev>
-References: <329637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove maintainer goibhniu
+Date: Wed, 24 Jul 2024 12:28:59 +0000
+Message-ID: <329612.merged.1721824139@nixpkgs.nixlore.dev>
+In-Reply-To: <329612@nixpkgs.nixlore.dev>
+References: <329612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329637#pullrequestreview-2196601382
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329612
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: teto <teto@users.noreply.github.com>
+Merged into master as 8f56c28e114ccf0d61c72ceaf2a9e073a084ae35.

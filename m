@@ -1,17 +1,19 @@
-From: "leungbk" <leungbk@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.isearch-prop: 0-unstable-2019-05-01 -> 0-unstable-2022-12-30
-Date: Wed, 24 Jul 2024 16:03:21 +0000
-Message-ID: <329668.r2197175039@nixpkgs.nixlore.dev>
-In-Reply-To: <329668@nixpkgs.nixlore.dev>
-References: <329668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] multipass: 1.13.1 -> 1.14.0
+Date: Wed, 24 Jul 2024 16:05:08 +0000
+Message-ID: <329691.c2248392252@nixpkgs.nixlore.dev>
+In-Reply-To: <329691@nixpkgs.nixlore.dev>
+References: <329691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329668#pullrequestreview-2197175039
-X-GitHub-Login: leungbk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329691#issuecomment-2248392252
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 329691` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: leungbk <leungbk@users.noreply.github.com>
+  1 package built:
+
+- multipass

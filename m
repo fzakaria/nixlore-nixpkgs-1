@@ -1,17 +1,24 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "VeilSilence" <VeilSilence@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: geoclue2 failing to find /etc/geoclue/conf.d
-Date: Wed, 24 Jul 2024 16:58:03 +0000
-Message-ID: <327464.c2248494455@nixpkgs.nixlore.dev>
-In-Reply-To: <327464@nixpkgs.nixlore.dev>
-References: <327464@nixpkgs.nixlore.dev>
+Subject: Re: ananicy-cpp service failure on hardened kernel
+Date: Wed, 24 Jul 2024 17:19:44 +0000
+Message-ID: <327382.c2248532529@nixpkgs.nixlore.dev>
+In-Reply-To: <327382@nixpkgs.nixlore.dev>
+References: <327382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327464#issuecomment-2248494455
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327382#issuecomment-2248532529
+X-GitHub-Login: VeilSilence
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the fix is one line, I added it to https://github.com/NixOS/nixpkgs/pull/329654 although the PR is unrelated.
+> Seems like debugfs is not required, only tracefs, which can be enabled with
+> 
+> ```nix
+> fileSystems."/sys/kernel/tracing" = {
+>   device = "tracefs";
+>   fsType = "tracefs";
+> };
+> ```
 
-I've decided to use the [home-manager convention](https://github.com/search?q=repo%3Anix-community%2Fhome-manager+.keep&type=code) of an empty `.keep` file placed in the directory.
+Good to know. Maybe i'll disable once again debugfs.

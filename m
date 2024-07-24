@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "renesat" <renesat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkbashisms: 2.22.1 -> 2.23.7
-Date: Wed, 24 Jul 2024 19:20:25 +0000
-Message-ID: <329374.merged.1721848825@nixpkgs.nixlore.dev>
-In-Reply-To: <329374@nixpkgs.nixlore.dev>
-References: <329374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] datalad-gooey: init at unstable-2024-02-20
+Date: Wed, 24 Jul 2024 19:21:27 +0000
+Message-ID: <329403.r2197586287@nixpkgs.nixlore.dev>
+In-Reply-To: <329403@nixpkgs.nixlore.dev>
+References: <329403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329374
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329403#pullrequestreview-2197586287
+X-GitHub-Login: renesat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20639319f7b0a3123451d5bb0fb14c4ffad84acc.
+Please don't mark comments as resolved. It's so hard for me to respond to them.

@@ -1,74 +1,81 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/18] python312Packages.craft-cli: 2.5.1 -> 2.6.0
-Date: Wed, 24 Jul 2024 14:33:45 +0000
-Message-ID: <329667.patch.bebf8e7e8cb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/18] python312Packages.craft-parts: 1.31.0 -> 1.33.0
+Date: Wed, 24 Jul 2024 14:33:46 +0000
+Message-ID: <329667.patch.a8e6c0053768@nixpkgs.nixlore.dev>
 In-Reply-To: <329667@nixpkgs.nixlore.dev>
 References: <329667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329667/commits/bebf8e7e8cb7f480f8fa756f0ec4423dabb4a98c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329667/commits/a8e6c00537681a8ba8f0959717a1482ee0c1da44
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/canonical/craft-cli/compare/refs/tags/2.5.1...2.6.0
+Diff: https://github.com/canonical/craft-parts/compare/refs/tags/1.31.0...1.33.0
 
-Changelog: https://github.com/canonical/craft-cli/releases/tag/2.6.0
+Changelog: https://github.com/canonical/craft-parts/releases/tag/1.32.0
+           https://github.com/canonical/craft-parts/releases/tag/1.33.0
 ---
- .../python-modules/craft-cli/default.nix      | 19 +++++--------------
- 1 file changed, 5 insertions(+), 14 deletions(-)
+ .../python-modules/craft-parts/default.nix    | 20 +++++++------------
+ 1 file changed, 7 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/craft-cli/default.nix b/pkgs/development/python-modules/craft-cli/default.nix
-index d6900511af7a..193616f1583e 100644
---- a/pkgs/development/python-modules/craft-cli/default.nix
-+++ b/pkgs/development/python-modules/craft-cli/default.nix
-@@ -4,9 +4,7 @@
-   fetchFromGitHub,
-   nix-update-script,
-   platformdirs,
--  pydantic_1,
+diff --git a/pkgs/development/python-modules/craft-parts/default.nix b/pkgs/development/python-modules/craft-parts/default.nix
+index 3a137744d68f..19cd678be4c6 100644
+--- a/pkgs/development/python-modules/craft-parts/default.nix
++++ b/pkgs/development/python-modules/craft-parts/default.nix
+@@ -10,7 +10,6 @@
    pyyaml,
--  setuptools,
-   setuptools-scm,
+   requests,
+   requests-unixsocket,
+-  types-pyyaml,
+   urllib3,
+   pytestCheckHook,
    pytest-check,
-   pytest-mock,
-@@ -15,7 +13,7 @@
+@@ -27,7 +26,7 @@
  
  buildPythonPackage rec {
-   pname = "craft-cli";
--  version = "2.5.1";
-+  version = "2.6.0";
+   pname = "craft-parts";
+-  version = "1.31.0";
++  version = "1.33.0";
  
    pyproject = true;
  
-@@ -23,25 +21,18 @@ buildPythonPackage rec {
+@@ -35,23 +34,19 @@ buildPythonPackage rec {
      owner = "canonical";
-     repo = "craft-cli";
+     repo = "craft-parts";
      rev = "refs/tags/${version}";
--    hash = "sha256-yEKF04OPu4paRrghAP78r9hu6cqkUy6z/V7cHNys82I=";
-+    hash = "sha256-8+dyFOEW0F4t2issRlOqdbzf0Avg0NsADgk96mZFpEQ=";
+-    hash = "sha256-DohH81xhUfZI3NfmX6aDaOC/QLiddsxPzrc1vgFECTg=";
++    hash = "sha256-SP2mkaXsU0btnA3aanSA18GkdW6ReLgImOWdpnwZiyU=";
    };
  
-   postPatch = ''
--    substituteInPlace craft_cli/__init__.py \
--      --replace-fail "dev" "${version}"
--
-     substituteInPlace pyproject.toml \
--      --replace-fail "setuptools==67.7.2" "setuptools"
-+      --replace-fail "setuptools==70.1.0" "setuptools"
-   '';
+   patches = [ ./bash-path.patch ];
+ 
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace-fail "pydantic-yaml[pyyaml]>=0.11.0,<1.0.0" "pydantic-yaml[pyyaml]" \
+-      --replace-fail "urllib3<2" "urllib3"
+-  '';
++  build-system = [ setuptools-scm ];
  
 -  nativeBuildInputs = [
 -    setuptools
 -    setuptools-scm
--  ];
-+  build-system = [ setuptools-scm ];
++  pythonRelaxDeps = [
++    "requests"
++    "urllib3"
+   ];
  
 -  propagatedBuildInputs = [
 +  dependencies = [
-     platformdirs
--    pydantic_1
+     overrides
+     pydantic_1
+     pydantic-yaml-0
+@@ -59,7 +54,6 @@ buildPythonPackage rec {
      pyyaml
+     requests
+     requests-unixsocket
+-    types-pyyaml
+     urllib3
    ];
  

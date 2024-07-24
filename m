@@ -1,19 +1,15 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] python312Packages.python-apt: 2.7.6 -> 2.8.0
-Date: Wed, 24 Jul 2024 16:16:53 +0000
-Message-ID: <329667.rc1690099664@nixpkgs.nixlore.dev>
-In-Reply-To: <329667.rc1690097893@nixpkgs.nixlore.dev>
-References: <329667@nixpkgs.nixlore.dev> <329667.rc1690097893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.isearch-prop: 0-unstable-2019-05-01 -> 0-unstable-2022-12-30
+Date: Wed, 24 Jul 2024 16:19:38 +0000
+Message-ID: <329668.merged.1721837978@nixpkgs.nixlore.dev>
+In-Reply-To: <329668@nixpkgs.nixlore.dev>
+References: <329668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329667#discussion_r1690099664
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329668
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/rockcraft/package.nix b/pkgs/by-name/ro/rockcraft/package.nix
-> @@ -26,20 +63,21 @@ python3Packages.buildPythonApplication rec {
->        --replace-fail "distutils.util" "setuptools.dist"
-
-Seems like it's still used in `rockcraft` - at least for now: https://github.com/canonical/rockcraft/blob/8042e14b27120278cdf4ffd1d66447b439588857/rockcraft/utils.py#L25
+Merged into master as 9936c3abbdc9e2d4380202f5cba01f4228c4adf7.

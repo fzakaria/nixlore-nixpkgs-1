@@ -1,21 +1,30 @@
-From: "MrQubo" <MrQubo@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ananicy-cpp service failure on hardened kernel
-Date: Wed, 24 Jul 2024 00:49:27 +0000
-Message-ID: <327382.c2246649079@nixpkgs.nixlore.dev>
-In-Reply-To: <327382@nixpkgs.nixlore.dev>
-References: <327382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-gtk-theme: init at 0-unstable-2024-07-22
+Date: Wed, 24 Jul 2024 02:41:49 +0000
+Message-ID: <327431.rc1689034498@nixpkgs.nixlore.dev>
+In-Reply-To: <327431.patch.0d1c5ff307c2@nixpkgs.nixlore.dev>
+References: <327431@nixpkgs.nixlore.dev> <327431.patch.0d1c5ff307c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327382#issuecomment-2246649079
-X-GitHub-Login: MrQubo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327431#discussion_r1689034498
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like debugfs is not required, only tracefs, which can be enabled with
-```nix
-fileSystems."/sys/kernel/tracing" = {
-  device = "tracefs";
-  fsType = "tracefs";
-};
+> diff --git a/pkgs/by-name/ma/matrix-gtk-theme/package.nix b/pkgs/by-name/ma/matrix-gtk-theme/package.nix
+> @@ -0,0 +1,120 @@
+> [...]
+> +      cd ../icons
+> +      ${lib.optionalString (iconVariants != [ ]) ''
+> +        mkdir -p $out/share/icons
+> +        cp -a ${toString (map (v: "Matrix-${v}") iconVariants)} $out/share/icons/
+> +      ''}
+> +      runHook postInstall
+> +    '';
+> +
+
+```suggestion
+  passthru.updateScript = unstableGitUpdater { };
+
 ```

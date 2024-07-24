@@ -1,26 +1,32 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "RMTT" <RMTT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pythonPackages: Add OpenStack Octavia client and Neutron bindings
-Date: Tue, 23 Jul 2024 19:36:28 +0000
-Message-ID: <322593.rc1688616717@nixpkgs.nixlore.dev>
-In-Reply-To: <322593.patch.03b19fdb87ea@nixpkgs.nixlore.dev>
-References: <322593@nixpkgs.nixlore.dev> <322593.patch.03b19fdb87ea@nixpkgs.nixlore.dev>
+Subject: Re: zoom-us support notice for wayland screensharing - no longer can screenshare.
+Date: Wed, 24 Jul 2024 01:17:59 +0000
+Message-ID: <322970.c2246673220@nixpkgs.nixlore.dev>
+In-Reply-To: <322970@nixpkgs.nixlore.dev>
+References: <322970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322593#discussion_r1688616717
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322970#issuecomment-2246673220
+X-GitHub-Login: RMTT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-neutronclient/default.nix b/pkgs/development/python-modules/python-neutronclient/default.nix
-> @@ -0,0 +1,97 @@
-> +{ lib
+> > Which xdk-desktop-portal backend you use?
+> 
+> As described in the comment, just the `xdg-desktop-portal` binary. I also tried to symlink it to `xdg-desktop-portal-hyprland`, but I got the pop-up message once again. I also tried adding both:
+> 
+> ```nix
+> systemd.tmpfiles.rules = [
+>   "L+ /usr/libexec/xdg-desktop-portal - - - - ${pkgs.xdg-desktop-portal}/libexec/xdg-desktop-portal"
+>   "L+ /usr/libexec/xdg-desktop-portal-hyprland - - - - ${pkgs.xdg-desktop-portal-hyprland}/libexec/xdg-desktop-portal-hyprland"
+> ];
+> ```
+> 
+> Sill out of luck.
 
-By the way, do we really need the python-neutronclient package in NixOS (and the dependencies on os-client-config and osprofiler packages)?
+Linking `pkgs.xdg-desktop-portal-hyprland` is unnecessary, you can think of `pkgs.xdg-desktop-portal` is the frontend of `pkgs.xdg-desktop-portal-hyprland`, so just linking `pkgs.xdg-desktop-portal` is  enough.
 
-Because since the OpenStack Zed release, python-neutronclient has been deprecated and the code has been migrated to [OpenStack Client](https://opendev.org/openstack/python-openstackclient) (it should be in `openstackclient` package in NixOS).
+> The web app is a no-op for me, I need to be able to look at the attendants while I present. Also, it doesn't work for me on Firefox (clicking on share screen results in nothing, but that's a problem for another day).
 
-See
-
-* https://lists.openstack.org/archives/list/openstack-discuss@lists.openstack.org/message/KTTBW2DNGELWHKOXMMBAQYTKKQDX2VNF/
-* https://docs.openstack.org/python-neutronclient/latest/contributor/transition_to_osc.html
+I also use firefox, but it works well in screensharing, i guess it's related to DE(cause xdg-desktop-portal implementation).

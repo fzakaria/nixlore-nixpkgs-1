@@ -1,58 +1,30 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dependency-track: init at 4.11.6
-Date: Wed, 24 Jul 2024 21:13:29 +0000
-Message-ID: <328669.r2197796517@nixpkgs.nixlore.dev>
-In-Reply-To: <328669@nixpkgs.nixlore.dev>
-References: <328669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcpkg: fix binaries not being able to find libstdc++
+Date: Wed, 24 Jul 2024 21:19:49 +0000
+Message-ID: <329033.rc1690465334@nixpkgs.nixlore.dev>
+In-Reply-To: <329033.rc1689904234@nixpkgs.nixlore.dev>
+References: <329033@nixpkgs.nixlore.dev> <329033.rc1689904234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328669#pullrequestreview-2197796517
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329033#discussion_r1690465334
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 328669` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/vc/vcpkg/package.nix b/pkgs/by-name/vc/vcpkg/package.nix
+> @@ -32,6 +32,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>    installPhase = ''
+>        runHook preInstall
+>  
+> +      # If we don’t turn this off, then you won’t be able to run binaries that
+> +      # are installed by vcpkg.
+> +      find triplets -name '*linux*.cmake' -exec bash -c 'echo "set(X_VCPKG_RPATH_KEEP_SYSTEM_PATHS ON)" >> "$1"' -- {} \;
 
-  2 packages blacklisted:
+> Sorry for asking for a change again.
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+That’s fine. I do the same thing when I’m reviewing pull requests.
 
-  33 packages built:
+> Is it possible to move it to the `postPatch` phase since we already patch toolchain/triplets file there?
 
-- apgdiff
-- bytecode-viewer
-- certificate-ripper
-- commafeed
-- cryptomator
-- dependency-track
-- digital
-- forge-mtg
-- gephi
-- global-platform-pro
-- gol
-- h2
-- h2.doc
-- java-language-server
-- jd-cli
-- joularjx
-- jugglinglab
-- kotlin-interactive-shell
-- ktfmt
-- lemminx
-- mariadb-connector-java
-- ns-usbloader
-- openrefine
-- protege
-- quark-goldleaf
-- runelite
-- s3proxy
-- scenebuilder
-- schemaspy
-- slipstream
-- sonarlint-ls
-- tabula-java
-- tika
-
-Why so many packages are being built?
+Done.

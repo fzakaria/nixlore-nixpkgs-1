@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway-scratch: init at 0.2.1
-Date: Wed, 24 Jul 2024 15:35:07 +0000
-Message-ID: <328416.c2248321143@nixpkgs.nixlore.dev>
-In-Reply-To: <328416@nixpkgs.nixlore.dev>
-References: <328416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.launchpadlib: 1.11.0 -> 2.0.0
+Date: Wed, 24 Jul 2024 15:48:26 +0000
+Message-ID: <328555.r2197133018@nixpkgs.nixlore.dev>
+In-Reply-To: <328555@nixpkgs.nixlore.dev>
+References: <328555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328416#issuecomment-2248321143
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328555#pullrequestreview-2197133018
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please mark broken on darwin or set `meta.platforms` to `linux`
+Approved.
+
+Reviewed-by: jnsgruk <jnsgruk@users.noreply.github.com>

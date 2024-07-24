@@ -1,15 +1,15 @@
-From: "abysssol" <abysssol@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ollama: 0.2.7 -> 0.2.8
-Date: Wed, 24 Jul 2024 03:13:09 +0000
-Message-ID: <329353.r2195512716@nixpkgs.nixlore.dev>
-In-Reply-To: <329353@nixpkgs.nixlore.dev>
-References: <329353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpodder: fix build
+Date: Wed, 24 Jul 2024 03:35:49 +0000
+Message-ID: <329230.merged.1721792149@nixpkgs.nixlore.dev>
+In-Reply-To: <329230@nixpkgs.nixlore.dev>
+References: <329230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329353#pullrequestreview-2195512716
-X-GitHub-Login: abysssol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329230
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 863b974599fcd4facfbd2734dec5c74363c40cc1.

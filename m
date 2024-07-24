@@ -1,51 +1,71 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/radicle: fix support of absolute file paths for SSH keys
-Date: Wed, 24 Jul 2024 20:18:04 +0000
-Message-ID: <329731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/radicle: fix support of absolute file paths for SSH keys
+Date: Wed, 24 Jul 2024 20:18:05 +0000
+Message-ID: <329731.patch.43c36273b258@nixpkgs.nixlore.dev>
+In-Reply-To: <329731@nixpkgs.nixlore.dev>
+References: <329731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329731/commits/43c36273b258aab84dc3e3bd26b42b997e38ae46
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Following up on https://github.com/NixOS/nixpkgs/pull/314440#issuecomment-2248830517
-
-## Things done
-- [X] Only support absolute paths for `privateKeyFile` by dropping `str` type.
-- [X] Fix support of absolute path for `publicKeyFile` by using `lib.types.path.check` instead of `builtins.isPath`.
-- [X] Rename `publicKeyFile` to `publicKey` since it supports both `path` and `str` types. I've not cluttered the file with a backward compatibility because `services.radicle` has never been in a stable release yet.
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/radicle.nix | 12 +++++++-----
+ nixos/tests/radicle.nix                 |  2 +-
+ 2 files changed, 8 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329731
-base-commit: 1dde72d508f6d84681d154f200acacd8462b20a8
+diff --git a/nixos/modules/services/misc/radicle.nix b/nixos/modules/services/misc/radicle.nix
+index 69cac81ee65f..05bbac4cecf4 100644
+--- a/nixos/modules/services/misc/radicle.nix
++++ b/nixos/modules/services/misc/radicle.nix
+@@ -45,7 +45,7 @@ let
+       {
+         BindReadOnlyPaths = [
+           "${cfg.configFile}:${env.RAD_HOME}/config.json"
+-          "${if isPath cfg.publicKeyFile then cfg.publicKeyFile else pkgs.writeText "radicle.pub" cfg.publicKeyFile}:${env.RAD_HOME}/keys/radicle.pub"
++          "${if types.path.check cfg.publicKey then cfg.publicKey else pkgs.writeText "radicle.pub" cfg.publicKey}:${env.RAD_HOME}/keys/radicle.pub"
+         ];
+         KillMode = "process";
+         StateDirectory = [ "radicle" ];
+@@ -119,19 +119,21 @@ in
+       enable = mkEnableOption "Radicle Seed Node";
+       package = mkPackageOption pkgs "radicle-node" { };
+       privateKeyFile = mkOption {
+-        type = with types; either path str;
++        type = types.path;
+         description = ''
+-          SSH private key generated by `rad auth`.
++          Absolute file path to an SSH private key,
++          usually generated by `rad auth`.
+ 
+           If it contains a colon (`:`) the string before the colon
+           is taken as the credential name
+           and the string after as a path encrypted with `systemd-creds`.
+         '';
+       };
+-      publicKeyFile = mkOption {
++      publicKey = mkOption {
+         type = with types; either path str;
+         description = ''
+-          SSH public key generated by `rad auth`.
++          An SSH public key (as an absolute file path or directly as a string),
++          usually generated by `rad auth`.
+         '';
+       };
+       node = {
+diff --git a/nixos/tests/radicle.nix b/nixos/tests/radicle.nix
+index 2deff7487d80..b68cb7d716c2 100644
+--- a/nixos/tests/radicle.nix
++++ b/nixos/tests/radicle.nix
+@@ -66,7 +66,7 @@ in
+       services.radicle = {
+         enable = true;
+         privateKeyFile = seed-ssh-keys.snakeOilEd25519PrivateKey;
+-        publicKeyFile = seed-ssh-keys.snakeOilEd25519PublicKey;
++        publicKey = seed-ssh-keys.snakeOilEd25519PublicKey;
+         node = {
+           openFirewall = true;
+         };

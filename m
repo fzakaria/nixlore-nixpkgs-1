@@ -1,15 +1,15 @@
-From: "0x61nas" <0x61nas@users.noreply.github.com>
+From: "cfhammill" <cfhammill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] markuplinkchecker: init at 0.18.0
-Date: Wed, 24 Jul 2024 16:29:29 +0000
-Message-ID: <328530.r2197244568@nixpkgs.nixlore.dev>
-In-Reply-To: <328530@nixpkgs.nixlore.dev>
-References: <328530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.vllm: 0.3.3->0.5.2
+Date: Wed, 24 Jul 2024 17:29:08 +0000
+Message-ID: <328258.c2248548624@nixpkgs.nixlore.dev>
+In-Reply-To: <328258@nixpkgs.nixlore.dev>
+References: <328258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328530#pullrequestreview-2197244568
-X-GitHub-Login: 0x61nas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328258#issuecomment-2248548624
+X-GitHub-Login: cfhammill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just check if it builds on Linux, cause in  https://github.com/NixOS/nixpkgs/pull/315928 I had to add `perl` to my `nativeBuildInputs`  in order to build v0.17 on my nixos
+Thanks @SomeoneSerge. Turns out this was not the issue I thought, this PR does have the broken annotation removed, not sure how it got reintroduced, checking now.

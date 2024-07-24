@@ -1,47 +1,84 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "Elliot Cameron" <nixpkgs-commits@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] noseyparker: 0.12.0 -> 0.18.1
-Date: Wed, 24 Jul 2024 19:01:44 +0000
-Message-ID: <329719@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] noseyparker: 0.12.0 -> 0.18.1
+Date: Wed, 24 Jul 2024 19:01:45 +0000
+Message-ID: <329719.patch.a0e4fc38b60a@nixpkgs.nixlore.dev>
+In-Reply-To: <329719@nixpkgs.nixlore.dev>
+References: <329719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329719/commits/a0e4fc38b60a7b41045a4e6eb42920d7e23caaf5
 X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/noseyparker/default.nix | 34 ++++++++++++++-------
+ 1 file changed, 23 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329719
-base-commit: 59abe595edec4699b3155b2a591434d1101e4d80
+diff --git a/pkgs/tools/security/noseyparker/default.nix b/pkgs/tools/security/noseyparker/default.nix
+index 72a1d87f1112..b39666071fb6 100644
+--- a/pkgs/tools/security/noseyparker/default.nix
++++ b/pkgs/tools/security/noseyparker/default.nix
+@@ -1,38 +1,50 @@
+ { lib
+ , rustPlatform
+ , fetchFromGitHub
++, boost
+ , cmake
+-, pkg-config
+-, openssl
++, git
+ , hyperscan
++, openssl
++, pkg-config
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "noseyparker";
+-  version = "0.12.0";
++  version = "0.18.1";
+ 
+   src = fetchFromGitHub {
+     owner = "praetorian-inc";
+     repo = "noseyparker";
+     rev = "v${version}";
+-    hash = "sha256-qop6KjTFPQ5o1kPEVPP0AfDfr8w/JP3YmC+sb5OUbDY=";
++    hash = "sha256-IorJWXhS1ZUye1wKPnGb+zx/YgfXhwi3cb/V3zpYaKY=";
+   };
+ 
+-  cargoHash = "sha256-ZtoJO/R11qTFYAE6G7AVCpnYZ3JGrxtVSXvCm0W8DAA=";
++  cargoHash = "sha256-xf70RKPZY96oUuifBC0mg5lV0MjGpzR2qDQbNJMSYtM=";
+ 
+-  postPatch = ''
+-    # disabledTests (network, failing)
+-    rm tests/test_noseyparker_github.rs
+-    rm tests/test_noseyparker_scan.rs
+-  '';
++  nativeCheckInputs = [
++    git
++  ];
++
++  checkFlags = [
++    # These tests expect access to network to clone and use GitHub API
++    "--skip=github::github_repos_list_multiple_user_dedupe_jsonl_format"
++    "--skip=github::github_repos_list_org_badtoken"
++    "--skip=github::github_repos_list_user_badtoken"
++    "--skip=github::github_repos_list_user_human_format"
++    "--skip=github::github_repos_list_user_json_format"
++    "--skip=github::github_repos_list_user_jsonl_format"
++    "--skip=scan::appmaker::scan_workflow_from_git_url"
++  ];
+ 
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+   ];
+   buildInputs = [
+-    openssl
++    boost
+     hyperscan
++    openssl
+   ];
+ 
+   OPENSSL_NO_VENDOR = 1;

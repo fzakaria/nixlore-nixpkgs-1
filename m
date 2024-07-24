@@ -1,17 +1,15 @@
-From: "Pizmovc" <Pizmovc@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argc: 1.14.0 -> 1.19.0
-Date: Wed, 24 Jul 2024 06:14:11 +0000
-Message-ID: <329189.c2246986455@nixpkgs.nixlore.dev>
-In-Reply-To: <329189@nixpkgs.nixlore.dev>
-References: <329189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: 2.18.1 -> 2.19.1
+Date: Wed, 24 Jul 2024 06:14:32 +0000
+Message-ID: <329282.merged.1721801672@nixpkgs.nixlore.dev>
+In-Reply-To: <329282@nixpkgs.nixlore.dev>
+References: <329282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329189#issuecomment-2246986455
-X-GitHub-Login: Pizmovc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329282
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Over at #324665 we're working on fixing the builds so that they pass the tests instead of skipping them.
-
-I think fixing the tests is preferred when compared to skipping them.
+Merged into master as 08f5d63906f609492b3aa7271ca842c349b02732.

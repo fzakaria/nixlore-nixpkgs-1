@@ -1,70 +1,74 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/18] python312Packages.python-apt: 2.7.6 -> 2.8.0
-Date: Wed, 24 Jul 2024 14:33:44 +0000
-Message-ID: <329667.patch.1c9b7f71b80d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/18] python312Packages.craft-cli: 2.5.1 -> 2.6.0
+Date: Wed, 24 Jul 2024 14:33:45 +0000
+Message-ID: <329667.patch.bebf8e7e8cb7@nixpkgs.nixlore.dev>
 In-Reply-To: <329667@nixpkgs.nixlore.dev>
 References: <329667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329667/commits/1c9b7f71b80da2bb657643c7faeb4a559ca69139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329667/commits/bebf8e7e8cb7f480f8fa756f0ec4423dabb4a98c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://salsa.debian.org/apt-team/python-apt/-/compare/refs/tags/2.7.6...2.8.0
+Diff: https://github.com/canonical/craft-cli/compare/refs/tags/2.5.1...2.6.0
 
-Changelog: https://salsa.debian.org/apt-team/python-apt/-/blob/2.8.0/debian/changelog
+Changelog: https://github.com/canonical/craft-cli/releases/tag/2.6.0
 ---
- .../python-modules/python-apt/default.nix      | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ .../python-modules/craft-cli/default.nix      | 19 +++++--------------
+ 1 file changed, 5 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-apt/default.nix b/pkgs/development/python-modules/python-apt/default.nix
-index 5d5a703a1afc..2bf53c80cfc2 100644
---- a/pkgs/development/python-modules/python-apt/default.nix
-+++ b/pkgs/development/python-modules/python-apt/default.nix
-@@ -2,33 +2,37 @@
-   lib,
-   apt,
-   buildPythonPackage,
--  fetchgit,
-+  fetchFromGitLab,
-+  python,
-   setuptools,
- }:
+diff --git a/pkgs/development/python-modules/craft-cli/default.nix b/pkgs/development/python-modules/craft-cli/default.nix
+index d6900511af7a..193616f1583e 100644
+--- a/pkgs/development/python-modules/craft-cli/default.nix
++++ b/pkgs/development/python-modules/craft-cli/default.nix
+@@ -4,9 +4,7 @@
+   fetchFromGitHub,
+   nix-update-script,
+   platformdirs,
+-  pydantic_1,
+   pyyaml,
+-  setuptools,
+   setuptools-scm,
+   pytest-check,
+   pytest-mock,
+@@ -15,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "apt";
--  version = "2.7.6";
-+  version = "2.8.0";
+   pname = "craft-cli";
+-  version = "2.5.1";
++  version = "2.6.0";
  
    pyproject = true;
  
--  src = fetchgit {
--    url = "https://git.launchpad.net/python-apt";
-+  src = fetchFromGitLab {
-+    domain = "salsa.debian.org";
-+    owner = "apt-team";
-+    repo = "python-apt";
+@@ -23,25 +21,18 @@ buildPythonPackage rec {
+     owner = "canonical";
+     repo = "craft-cli";
      rev = "refs/tags/${version}";
--    hash = "sha256-1jTe8ncMKV78+cfSZ6p6qdjxs0plZLB4VwVtPLtDlAc=";
-+    hash = "sha256-7l7rgyJ28iQuL6ShF/KYwL/kAXpLPTqnUIavVxNF+wU=";
+-    hash = "sha256-yEKF04OPu4paRrghAP78r9hu6cqkUy6z/V7cHNys82I=";
++    hash = "sha256-8+dyFOEW0F4t2issRlOqdbzf0Avg0NsADgk96mZFpEQ=";
    };
  
-   buildInputs = [ apt.dev ];
+   postPatch = ''
+-    substituteInPlace craft_cli/__init__.py \
+-      --replace-fail "dev" "${version}"
+-
+     substituteInPlace pyproject.toml \
+-      --replace-fail "setuptools==67.7.2" "setuptools"
++      --replace-fail "setuptools==70.1.0" "setuptools"
+   '';
  
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
+-  nativeBuildInputs = [
+-    setuptools
+-    setuptools-scm
+-  ];
++  build-system = [ setuptools-scm ];
  
-   # Ensure the version is set properly without trying to invoke
-   # dpkg-parsechangelog
--  env.DEBVER = "${version}";
-+  env.DEBVER = version;
+-  propagatedBuildInputs = [
++  dependencies = [
+     platformdirs
+-    pydantic_1
+     pyyaml
+   ];
  
-   pythonImportsCheck = [ "apt_pkg" ];
- 
-   meta = {
-+    changelog = "https://salsa.debian.org/apt-team/python-apt/-/blob/${version}/debian/changelog";
-     description = "Python bindings for APT";
-     homepage = "https://launchpad.net/python-apt";
-     license = lib.licenses.gpl2;

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qdl: unstable-2023-04-11 -> unstable-2024-06-10
-Date: Wed, 24 Jul 2024 10:04:29 +0000
-Message-ID: <328535.c2247460913@nixpkgs.nixlore.dev>
-In-Reply-To: <328535@nixpkgs.nixlore.dev>
-References: <328535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib/deprecated: alias mapAttrsFlatten to mapAttrsToList
+Date: Wed, 24 Jul 2024 10:10:29 +0000
+Message-ID: <328381.c2247488340@nixpkgs.nixlore.dev>
+In-Reply-To: <328381@nixpkgs.nixlore.dev>
+References: <328381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328535#issuecomment-2247460913
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328381#issuecomment-2247488340
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4316
+Ah no we really just need an unconditional `lib.warn` here. The `isInOldestRelease` thing is a bit confusing, but it's not needed here, see also https://github.com/NixOS/nixpkgs/issues/291939

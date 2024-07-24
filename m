@@ -1,27 +1,28 @@
 From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] previewqt: init at 3.0
-Date: Wed, 24 Jul 2024 05:02:13 +0000
-Message-ID: <329066.rc1689130172@nixpkgs.nixlore.dev>
-In-Reply-To: <329066.patch.d1877bdca487@nixpkgs.nixlore.dev>
-References: <329066@nixpkgs.nixlore.dev> <329066.patch.d1877bdca487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpsoffice-365: init at 12.8.2.17001
+Date: Wed, 24 Jul 2024 05:03:53 +0000
+Message-ID: <329296.rc1689131144@nixpkgs.nixlore.dev>
+In-Reply-To: <329296.patch.715e558c85fd@nixpkgs.nixlore.dev>
+References: <329296@nixpkgs.nixlore.dev> <329296.patch.715e558c85fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329066#discussion_r1689130172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329296#discussion_r1689131144
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/previewqt/package.nix b/pkgs/by-name/pr/previewqt/package.nix
-> @@ -0,0 +1,66 @@
+> diff --git a/pkgs/by-name/wp/wpsoffice-365/package.nix b/pkgs/by-name/wp/wpsoffice-365/package.nix
+> @@ -0,0 +1,181 @@
 > [...]
-> +    kdePackages.wrapQtAppsHook
-> +  ];
+> +    udev
+> +    gtk3
+> +    libsForQt5.qt5.qtbase
+> +    xorg.libXdamage
+> +    xorg.libXtst
+> +    xorg.libXv
 > +
-> +  buildInputs = [
-> +    exiv2
-> +    imagemagick
-> +    kdePackages.poppler
-> +    kdePackages.qmake
+> +    # dependencies for 365 version
 
-This project uses cmake to build, does it still need qmake?
+```suggestion
+```

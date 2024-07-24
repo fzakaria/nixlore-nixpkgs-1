@@ -1,49 +1,51 @@
-From: "olmokramer" <olmokramer@users.noreply.github.com>
+From: "Olmo Kramer" <olmo@olmail.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.templ-vim: init at 2023-10-30
-Date: Wed, 24 Jul 2024 01:34:02 +0000
-Message-ID: <329550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.templ-vim: init at 2023-10-30
+Date: Wed, 24 Jul 2024 01:34:03 +0000
+Message-ID: <329550.patch.fd5f8a846e75@nixpkgs.nixlore.dev>
+In-Reply-To: <329550@nixpkgs.nixlore.dev>
+References: <329550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329550/commits/fd5f8a846e753a6be2759166c25e732490bce5ba
 X-GitHub-Login: olmokramer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This adds the [templ.vim](https://github.com/joerdav/templ.vim) Vim plugin for [templ](https://templ.guide/) syntax highlighting.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329550
-base-commit: 03b1a46b7de666f3c63c99edd601aff33f0181de
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index aceef615fe90..9cc94c663adc 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -11100,6 +11100,18 @@ final: prev:
+     meta.homepage = "https://github.com/luc-tielen/telescope_hoogle/";
+   };
+ 
++  templ-vim = buildVimPlugin {
++    pname = "templ.vim";
++    version = "2023-10-30";
++    src = fetchFromGitHub {
++      owner = "joerdav";
++      repo = "templ.vim";
++      rev = "5cc48b93a4538adca0003c4bc27af844bb16ba24";
++      sha256 = "12w1cplgz5f02c61v42acgsf11078xcwp46j2b3lzmq9hj57rmb1";
++    };
++    meta.homepage = "https://github.com/joerdav/templ.vim/";
++  };
++
+   template-string-nvim = buildVimPlugin {
+     pname = "template-string.nvim";
+     version = "2023-12-26";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 2554d25ac74c..5aba6d5270f1 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -1466,3 +1466,4 @@ https://github.com/ziglang/zig.vim/,,
+ https://github.com/mickael-menu/zk-nvim/,HEAD,
+ https://github.com/troydm/zoomwintab.vim/,,
+ https://github.com/nanotee/zoxide.vim/,,
++https://github.com/joerdav/templ.vim,HEAD,

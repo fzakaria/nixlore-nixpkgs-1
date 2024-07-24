@@ -1,51 +1,31 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] winbox: 3.40 -> 3.41
-Date: Wed, 24 Jul 2024 10:00:40 +0000
-Message-ID: <329618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] winbox: update changelog URL
+Date: Wed, 24 Jul 2024 10:00:41 +0000
+Message-ID: <329618.patch.519a73b44049@nixpkgs.nixlore.dev>
+In-Reply-To: <329618@nixpkgs.nixlore.dev>
+References: <329618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329618/commits/519a73b44049695421e0475f87512f5e0f640fd9
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-*) added support for new internal WinBox protocol fields;
-
-CHANGELOG: https://upgrade.mikrotik.com/routeros/winbox/3.41/CHANGELOG (Content-Type: application/octet-stream)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/admin/winbox/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329618
-base-commit: e0c444a0b8413a31df199052f5714d409dc4c1d0
+diff --git a/pkgs/tools/admin/winbox/default.nix b/pkgs/tools/admin/winbox/default.nix
+index 874e9b40d6b7..863ca44a6706 100644
+--- a/pkgs/tools/admin/winbox/default.nix
++++ b/pkgs/tools/admin/winbox/default.nix
+@@ -65,7 +65,7 @@ symlinkJoin {
+     description = "Graphical configuration utility for RouterOS-based devices";
+     homepage = "https://mikrotik.com";
+     downloadPage = "https://mikrotik.com/download";
+-    changelog = "https://wiki.mikrotik.com/wiki/Winbox_changelog";
++    changelog = "https://upgrade.mikrotik.com/routeros/winbox/${version}/CHANGELOG";
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.unfree;
+     maintainers = with maintainers; [ yrd ];

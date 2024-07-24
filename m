@@ -1,13 +1,13 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] FreeBSD stdenv: re-init
-Date: Wed, 24 Jul 2024 16:17:36 +0000
-Message-ID: <328582.rc1690100609@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jul 2024 16:25:23 +0000
+Message-ID: <328582.rc1690110446@nixpkgs.nixlore.dev>
 In-Reply-To: <328582.rc1685357516@nixpkgs.nixlore.dev>
 References: <328582@nixpkgs.nixlore.dev> <328582.rc1685357516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328582#discussion_r1690100609
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328582#discussion_r1690110446
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      (runCommand name {
 > +        requiredSystemFeatures = [ "recursive-nix" ];
 
-2 is assuredly not going to work since recursive-nix is required for not just `unpack.nar.xz` but also `bootstrap-tools.tar.xz`. I'd be interesting in doing some hacking on 1 if I could be given some pointers of where to start, but my favorite solution is still just enable recursive-nix in hydra.
+I gotta download that NixBSD VM and get hacking :)

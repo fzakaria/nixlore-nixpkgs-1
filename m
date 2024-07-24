@@ -1,68 +1,19 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.plotly: refactor
-Date: Wed, 24 Jul 2024 21:09:46 +0000
-Message-ID: <329735.patch.718bd3d7ce5f@nixpkgs.nixlore.dev>
-In-Reply-To: <329735@nixpkgs.nixlore.dev>
-References: <329735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: 0.10.0 -> 0.10.1
+Date: Wed, 24 Jul 2024 21:16:24 +0000
+Message-ID: <329637.c2248913270@nixpkgs.nixlore.dev>
+In-Reply-To: <329637@nixpkgs.nixlore.dev>
+References: <329637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329735/commits/718bd3d7ce5fc13633992ddccb80f9fd897c308d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329637#issuecomment-2248913270
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/plotly/default.nix         | 24 ++++++++++++-------
- 1 file changed, 16 insertions(+), 8 deletions(-)
+> @GaetanLepage I'm surprised to see a difference in package build failures on the same platform between your review and mine.
+> What could be a plausible explanation for that?
 
-diff --git a/pkgs/development/python-modules/plotly/default.nix b/pkgs/development/python-modules/plotly/default.nix
-index 7a29c75b5f10..8c7751b766b5 100644
---- a/pkgs/development/python-modules/plotly/default.nix
-+++ b/pkgs/development/python-modules/plotly/default.nix
-@@ -2,29 +2,37 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  pytz,
--  requests,
--  six,
-+  setuptools,
-+  packaging,
-   tenacity,
- }:
- 
- buildPythonPackage rec {
-   pname = "plotly";
-   version = "5.23.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-ieV9ADoRYwOjTeZwCGI5E2fdVkIiq3H4Ux33Ann8AZM=";
-   };
- 
--  propagatedBuildInputs = [
--    pytz
--    requests
--    six
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "\"jupyterlab~=3.0;python_version>='3.6'\"," ""
-+  '';
-+
-+  env.SKIP_NPM = true;
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    packaging
-     tenacity
-   ];
- 
-+  pythonImportsCheck = [ "plotly" ];
-+
-   # No tests in archive
-   doCheck = false;
- 
+The sqlite package is very flaky on darwin. Especially if you tried building them all at once.
+If you build them one after the other, it works fine.

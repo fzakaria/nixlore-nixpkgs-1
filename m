@@ -1,15 +1,15 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos: alsa-store.service crashes because `/var/lib/alsa/asound.state` does not exist
-Date: Tue, 23 Jul 2024 04:43:08 +0000
-Message-ID: <319809.c2244240769@nixpkgs.nixlore.dev>
-In-Reply-To: <319809@nixpkgs.nixlore.dev>
-References: <319809@nixpkgs.nixlore.dev>
+Subject: Re: tracker-miners: not indexing music files
+Date: Wed, 24 Jul 2024 19:54:40 +0000
+Message-ID: <319587.closed.1721850880@nixpkgs.nixlore.dev>
+In-Reply-To: <319587@nixpkgs.nixlore.dev>
+References: <319587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319809#issuecomment-2244240769
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319587
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW after updating to current master, the problem has gone away for me
+Closed.

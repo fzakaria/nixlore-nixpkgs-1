@@ -1,50 +1,70 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/18] python312Packages.python-apt: 2.7.6 -> 2.8.0
-Date: Wed, 24 Jul 2024 14:33:43 +0000
-Message-ID: <329667@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/18] python312Packages.python-apt: 2.7.6 -> 2.8.0
+Date: Wed, 24 Jul 2024 14:33:44 +0000
+Message-ID: <329667.patch.1c9b7f71b80d@nixpkgs.nixlore.dev>
+In-Reply-To: <329667@nixpkgs.nixlore.dev>
+References: <329667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329667/commits/1c9b7f71b80da2bb657643c7faeb4a559ca69139
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Diff: https://salsa.debian.org/apt-team/python-apt/-/compare/refs/tags/2.7.6...2.8.0
 
 Changelog: https://salsa.debian.org/apt-team/python-apt/-/blob/2.8.0/debian/changelog
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/python-apt/default.nix      | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329667
-base-commit: 1855c9961e0bfa2e776fa4b58b7d43149eeed431
+diff --git a/pkgs/development/python-modules/python-apt/default.nix b/pkgs/development/python-modules/python-apt/default.nix
+index 5d5a703a1afc..2bf53c80cfc2 100644
+--- a/pkgs/development/python-modules/python-apt/default.nix
++++ b/pkgs/development/python-modules/python-apt/default.nix
+@@ -2,33 +2,37 @@
+   lib,
+   apt,
+   buildPythonPackage,
+-  fetchgit,
++  fetchFromGitLab,
++  python,
+   setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "apt";
+-  version = "2.7.6";
++  version = "2.8.0";
+ 
+   pyproject = true;
+ 
+-  src = fetchgit {
+-    url = "https://git.launchpad.net/python-apt";
++  src = fetchFromGitLab {
++    domain = "salsa.debian.org";
++    owner = "apt-team";
++    repo = "python-apt";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-1jTe8ncMKV78+cfSZ6p6qdjxs0plZLB4VwVtPLtDlAc=";
++    hash = "sha256-7l7rgyJ28iQuL6ShF/KYwL/kAXpLPTqnUIavVxNF+wU=";
+   };
+ 
+   buildInputs = [ apt.dev ];
+ 
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+   # Ensure the version is set properly without trying to invoke
+   # dpkg-parsechangelog
+-  env.DEBVER = "${version}";
++  env.DEBVER = version;
+ 
+   pythonImportsCheck = [ "apt_pkg" ];
+ 
+   meta = {
++    changelog = "https://salsa.debian.org/apt-team/python-apt/-/blob/${version}/debian/changelog";
+     description = "Python bindings for APT";
+     homepage = "https://launchpad.net/python-apt";
+     license = lib.licenses.gpl2;

@@ -1,27 +1,19 @@
-From: "theshatterstone" <theshatterstone@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Nitroshare
-Date: Wed, 24 Jul 2024 18:51:08 +0000
-Message-ID: <329717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.azure-mgmt-redis: 14.3.0 -> 14.4.0
+Date: Wed, 24 Jul 2024 18:51:25 +0000
+Message-ID: <329665.r2197525943@nixpkgs.nixlore.dev>
+In-Reply-To: <329665@nixpkgs.nixlore.dev>
+References: <329665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329717
-X-GitHub-Login: theshatterstone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329665#pullrequestreview-2197525943
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-A cross-platform network file transfer application.
-It's a simple file transfer app with Linux support.
-And the only app I'm missing on NixOS.
+Change looks good to me.
 
-**Metadata**
-
-* homepage URL: https://nitroshare.net
-* source URL: https://github.com/nitroshare/nitroshare-desktop
-* license: MIT
-* platforms: Linux, Darwin & Windows
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/329717
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

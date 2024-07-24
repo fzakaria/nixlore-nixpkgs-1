@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] rockcraft: init at 1.2.2
-Date: Wed, 24 Jul 2024 14:34:00 +0000
-Message-ID: <295646.rc1689935817@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jul 2024 14:39:32 +0000
+Message-ID: <295646.rc1689944497@nixpkgs.nixlore.dev>
 In-Reply-To: <295646.rc1689863232@nixpkgs.nixlore.dev>
 References: <295646@nixpkgs.nixlore.dev> <295646.rc1689863232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295646#discussion_r1689935817
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295646#discussion_r1689944497
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  pydantic-yaml-0 = callPackage ../development/python-modules/pydantic-yaml-0 { };
 
-I'm rectifying this in https://github.com/NixOS/nixpkgs/pull/329667.
+Hey! Nice, thank you. I'll take a look!

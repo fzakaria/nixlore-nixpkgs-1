@@ -1,50 +1,46 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/18] python312Packages.spdx-lookup: use pyproject=true
-Date: Wed, 24 Jul 2024 14:33:59 +0000
-Message-ID: <329667.patch.c6aca4138323@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/18] python312Packages.spdx: use pyproject=true
+Date: Wed, 24 Jul 2024 14:34:00 +0000
+Message-ID: <329667.patch.7106b2bf4a0c@nixpkgs.nixlore.dev>
 In-Reply-To: <329667@nixpkgs.nixlore.dev>
 References: <329667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329667/commits/c6aca4138323618e85f79de75fc3d53240a1a676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329667/commits/7106b2bf4a0ccd11cfbe3dec3b2a065d527125e1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/spdx-lookup/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/spdx/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/python-modules/spdx-lookup/default.nix b/pkgs/development/python-modules/spdx-lookup/default.nix
-index 5da39999ace3..420ce4c68976 100644
---- a/pkgs/development/python-modules/spdx-lookup/default.nix
-+++ b/pkgs/development/python-modules/spdx-lookup/default.nix
-@@ -3,12 +3,14 @@
+diff --git a/pkgs/development/python-modules/spdx/default.nix b/pkgs/development/python-modules/spdx/default.nix
+index 0f8b434c2b74..a99ee507936b 100644
+--- a/pkgs/development/python-modules/spdx/default.nix
++++ b/pkgs/development/python-modules/spdx/default.nix
+@@ -3,11 +3,13 @@
    fetchFromGitHub,
    buildPythonPackage,
    nix-update-script,
 +  setuptools,
-   spdx,
  }:
  
  buildPythonPackage rec {
-   pname = "spdx-lookup";
-   version = "0.3.2";
+   pname = "spdx";
+   version = "2.5";
 +  pyproject = true;
  
    src = fetchFromGitHub {
      owner = "bbqsrc";
-@@ -17,10 +19,15 @@ buildPythonPackage rec {
-     hash = "sha256-jtzhqRAj1BWdU8AuR7Gr343mL5alLXhi+SyCkCI5AAU=";
+@@ -16,8 +18,13 @@ buildPythonPackage rec {
+     hash = "sha256-lfTgAX4Wl01xrvLA12ZUqjah7ZiLafMAU+yNNdVkRk0=";
    };
  
--  propagatedBuildInputs = [ spdx ];
 +  build-system = [ setuptools ];
 +
-+  dependencies = [ spdx ];
- 
-   pythonImportsCheck = [ "spdx_lookup" ];
+   pythonImportsCheck = [ "spdx" ];
  
 +  # upstream has no tests
 +  doCheck = false;

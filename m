@@ -1,51 +1,49 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [Backport 24.05] llvmPackages_{13,14,15,16,17,18,git}: commonify the default.nix
-Date: Wed, 24 Jul 2024 17:46:48 +0000
-Message-ID: <329706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] clang-tools: format with nixfmt (Nix RFC 166)
+Date: Wed, 24 Jul 2024 17:46:49 +0000
+Message-ID: <329706.patch.ffeb5e9cf294@nixpkgs.nixlore.dev>
+In-Reply-To: <329706@nixpkgs.nixlore.dev>
+References: <329706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329706/commits/ffeb5e9cf29466a65093916c31e08ea2f626d2c5
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Format default.nix with nixfmt in accordance with Nix RFC 166.
 
-Backport of the fantastic #325175, thanks @RossComputerGuy! No hashes should be changed.
+Manually Place the comments above the corresponding argument.
 
-Also backports #191698 because that's basically no rebuilds, and removed some conflicts.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit ff60b6d3a53ce89bfb9c77fbd8ac977801f9b594)
 ---
+ pkgs/development/tools/clang-tools/default.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329706
-base-commit: e43257d301324c88ed46739a5f3fa7264df3bbac
+diff --git a/pkgs/development/tools/clang-tools/default.nix b/pkgs/development/tools/clang-tools/default.nix
+index ece8f93b57a1..53147e975280 100644
+--- a/pkgs/development/tools/clang-tools/default.nix
++++ b/pkgs/development/tools/clang-tools/default.nix
+@@ -1,11 +1,16 @@
+-{ lib, stdenv, llvmPackages, enableLibcxx ? false }:
+-# enableLibcxx will use the c++ headers from clang instead of gcc.
+-# This shouldn't have any effect on platforms that use clang as the default compiler already.
++{
++  lib,
++  stdenv,
++  llvmPackages,
++  # enableLibcxx will use the c++ headers from clang instead of gcc.
++  # This shouldn't have any effect on platforms that use clang as the default compiler already.
++  enableLibcxx ? false,
++}:
+ 
+ let
+   unwrapped = llvmPackages.clang-unwrapped;
+-
+-in stdenv.mkDerivation {
++in
++stdenv.mkDerivation {
+   inherit unwrapped;
+ 
+   pname = "clang-tools";

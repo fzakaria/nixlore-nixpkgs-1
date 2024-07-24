@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/proxmox-lxc: allow importing module without activation
-Date: Sun, 21 Jul 2024 06:25:07 +0000
-Message-ID: <267764.c2241494673@nixpkgs.nixlore.dev>
-In-Reply-To: <267764@nixpkgs.nixlore.dev>
-References: <267764@nixpkgs.nixlore.dev>
+Subject: Re: Package request: immich
+Date: Wed, 24 Jul 2024 05:15:25 +0000
+Message-ID: <267869.c2246916478@nixpkgs.nixlore.dev>
+In-Reply-To: <267869@nixpkgs.nixlore.dev>
+References: <267869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267764#issuecomment-2241494673
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267869#issuecomment-2246916478
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #328837
+#324127

@@ -1,19 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pylibjpeg-openjpeg: init at 2.3.0
-Date: Wed, 24 Jul 2024 16:51:24 +0000
-Message-ID: <320172.c2248483167@nixpkgs.nixlore.dev>
-In-Reply-To: <320172@nixpkgs.nixlore.dev>
-References: <320172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl: add cc in addition to makeBinaryWrapper
+Date: Wed, 24 Jul 2024 19:21:09 +0000
+Message-ID: <320466.c2248740153@nixpkgs.nixlore.dev>
+In-Reply-To: <320466@nixpkgs.nixlore.dev>
+References: <320466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320172#issuecomment-2248483167
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320466#issuecomment-2248740153
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> https://logs.ofborg.org/?key=nixos/nixpkgs.320172&attempt_id=6a897816-9ba2-4817-97a5-6ab5de1d7d0c
-> 
-> please consider marking pylibjpeg-openjpeg broken on darwin
-
-@pbsds done.
+Can you add some sort of "TODO: remove..." in the code? In https://github.com/NixOS/nixpkgs/pull/311794 I left a comment saying I think I know how to fix hardening issue on the "proper" fix.

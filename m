@@ -1,27 +1,17 @@
-From: "fredr" <fredr@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] encore: init at version 1.39.0
-Date: Wed, 24 Jul 2024 07:55:22 +0000
-Message-ID: <328519.rc1689317376@nixpkgs.nixlore.dev>
-In-Reply-To: <328519.rc1689279964@nixpkgs.nixlore.dev>
-References: <328519@nixpkgs.nixlore.dev> <328519.rc1689279964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.triton*: 2.1.0 -> 3.0.0
+Date: Wed, 24 Jul 2024 08:09:58 +0000
+Message-ID: <328247.rc1689337225@nixpkgs.nixlore.dev>
+In-Reply-To: <328247@nixpkgs.nixlore.dev>
+References: <328247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328519#discussion_r1689317376
-X-GitHub-Login: fredr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328247#discussion_r1689337225
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/en/encore/tsparser.nix b/pkgs/by-name/en/encore/tsparser.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +      cp ${cargoLockFile} Cargo.lock
-> +
-> +      # to avoid to compile "broken" members
-> +      rm -rf runtimes
-> +      substituteInPlace Cargo.toml \
-> +        --replace 'members = ["runtimes/core", "runtimes/js", "tsparser"]' 'members = ["tsparser"]' \
-> +
-> +      substituteInPlace tsparser/src/bin/tsparser-encore.rs \
+> diff --git a/pkgs/development/python-modules/openai-triton/0001-ptxas-disable-version-key-for-non-cuda-targets.patch b/pkgs/development/python-modules/openai-triton/0001-ptxas-disable-version-key-for-non-cuda-targets.patch
 
-(we always build with latest stable, so currently 1.79.0)
+@DerDennisOP I forgot to ping you, could you rebase on master? I snuck the `git mv`s in so that the diffview on github wouldn't break

@@ -1,29 +1,20 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] tests.overriding: simplify implementation with lib.concatMapStringAttrsSep
-Date: Thu, 25 Jul 2024 21:25:11 +0000
-Message-ID: <330010.patch.226b3704236a@nixpkgs.nixlore.dev>
-In-Reply-To: <330010@nixpkgs.nixlore.dev>
-References: <330010@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.05] electron_29: 29.4.4 -> 29.4.5
+Date: Thu, 25 Jul 2024 21:25:35 +0000
+Message-ID: <330011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330010/commits/226b3704236a049fc0aef7f123ac40a8275ea6f9
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330011
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/test/overriding.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-24.05`, triggered by a label in #328398.
 
-diff --git a/pkgs/test/overriding.nix b/pkgs/test/overriding.nix
-index a9fa482e4e58..8fc7274c27c2 100644
---- a/pkgs/test/overriding.nix
-+++ b/pkgs/test/overriding.nix
-@@ -158,5 +158,5 @@ stdenvNoCC.mkDerivation {
-   passthru = { inherit tests; };
-   buildCommand = ''
-     touch $out
--  '' + lib.concatStringsSep "\n" (lib.attrValues (lib.mapAttrs (name: t: "([[ ${lib.boolToString t.expr} == ${lib.boolToString t.expected} ]] && echo '${name} success') || (echo '${name} fail' && exit 1)") tests));
-+  '' + lib.concatMapAttrsStringSep "\n" (name: t: "([[ ${lib.boolToString t.expr} == ${lib.boolToString t.expected} ]] && echo '${name} success') || (echo '${name} fail' && exit 1)") tests;
- }
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/330011
+base-commit: 290dd599d988aeada0eb6db8e75d91b431210bd1

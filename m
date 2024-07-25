@@ -1,19 +1,15 @@
-From: "lpchaim" <lpchaim@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smartcat: 1.3.0 -> 1.4.1
-Date: Thu, 25 Jul 2024 13:26:46 +0000
-Message-ID: <328475.r2199305640@nixpkgs.nixlore.dev>
-In-Reply-To: <328475@nixpkgs.nixlore.dev>
-References: <328475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] ansible-lint: 24.2.2 -> 24.7.0
+Date: Thu, 25 Jul 2024 15:55:13 +0000
+Message-ID: <328209.c2250775612@nixpkgs.nixlore.dev>
+In-Reply-To: <328209@nixpkgs.nixlore.dev>
+References: <328209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328475#pullrequestreview-2199305640
-X-GitHub-Login: lpchaim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328209#issuecomment-2250775612
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, still working as intended on local tests
-
-Reviewed-by: lpchaim <lpchaim@users.noreply.github.com>
+I guess this won't happen because of `ansible-compat` version mismatch.

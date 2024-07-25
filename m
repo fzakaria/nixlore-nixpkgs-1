@@ -1,17 +1,15 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eza: 0.18.22 -> 0.18.23
-Date: Thu, 25 Jul 2024 20:55:37 +0000
-Message-ID: <329861.r2200452734@nixpkgs.nixlore.dev>
-In-Reply-To: <329861@nixpkgs.nixlore.dev>
-References: <329861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker_27: 27.0.3 -> 27.1.1
+Date: Thu, 25 Jul 2024 20:56:56 +0000
+Message-ID: <329708.c2251382253@nixpkgs.nixlore.dev>
+In-Reply-To: <329708@nixpkgs.nixlore.dev>
+References: <329708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329861#pullrequestreview-2200452734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329708#issuecomment-2251382253
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+We might need a manual backport here for 24.05

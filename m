@@ -1,27 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.topojson: init at 1.9; rdp,python312Package.simplification: init
-Date: Thu, 25 Jul 2024 17:03:38 +0000
-Message-ID: <329928.rc1691835172@nixpkgs.nixlore.dev>
-In-Reply-To: <329928.patch.a9ac3a0eb5d3@nixpkgs.nixlore.dev>
-References: <329928@nixpkgs.nixlore.dev> <329928.patch.a9ac3a0eb5d3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrapFish: use `symlinkJoin` to make wrapper, able to change original derivation of wrapper
+Date: Thu, 25 Jul 2024 17:04:27 +0000
+Message-ID: <329591.rc1691836100@nixpkgs.nixlore.dev>
+In-Reply-To: <329591@nixpkgs.nixlore.dev>
+References: <329591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329928#discussion_r1691835172
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329591#discussion_r1691836100
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/topojson/default.nix b/pkgs/development/python-modules/topojson/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +    altair
-> +    simplification
-> +    ipywidgets
-> +    pyshp
-> +  ];
-> +
-> +  nativeCheckInputs = [ pytestCheckHook ];
-> +  pythonImportsCheck = "topojson";
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -14817,7 +14817,7 @@ with pkgs;
+>  
+>    fish = callPackage ../shells/fish { };
+>  
+> -  wrapFish = callPackage ../shells/fish/wrapper.nix { };
 
-list
+A remove notice should be added in `top-level/aliases.nix`

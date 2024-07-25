@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zarf: add shell completion
-Date: Thu, 25 Jul 2024 00:39:22 +0000
-Message-ID: <328975.c2249121071@nixpkgs.nixlore.dev>
-In-Reply-To: <328975@nixpkgs.nixlore.dev>
-References: <328975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] FreeBSD stdenv: re-init
+Date: Thu, 25 Jul 2024 00:49:48 +0000
+Message-ID: <328582.c2249129227@nixpkgs.nixlore.dev>
+In-Reply-To: <328582@nixpkgs.nixlore.dev>
+References: <328582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328975#issuecomment-2249121071
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328582#issuecomment-2249129227
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also please reword commit message to `zarf: add shell completion`
+Please remember the commit message conventions.

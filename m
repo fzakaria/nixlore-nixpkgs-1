@@ -1,50 +1,85 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.aresponses: 2.1.6 -> 3.0.0
-Date: Thu, 25 Jul 2024 17:49:33 +0000
-Message-ID: <329958@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.aresponses: 2.1.6 -> 3.0.0
+Date: Thu, 25 Jul 2024 17:49:34 +0000
+Message-ID: <329958.patch.1538319d171c@nixpkgs.nixlore.dev>
+In-Reply-To: <329958@nixpkgs.nixlore.dev>
+References: <329958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329958/commits/1538319d171ca0c0c19207315a94b6ceb65b79a3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Diff: https://github.com/CircleUp/aresponses/compare/2.1.6...3.0.0
 
 Changelog: https://github.com/aresponses/aresponses/blob/3.0.0/README.md#changelog
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/aresponses/default.nix     | 27 +++++++++----------
+ 1 file changed, 12 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329958
-base-commit: 11054378584b9ff970b521c05cb432705c1eb0ec
+diff --git a/pkgs/development/python-modules/aresponses/default.nix b/pkgs/development/python-modules/aresponses/default.nix
+index f5d268fcf2bf..5c8c98177b69 100644
+--- a/pkgs/development/python-modules/aresponses/default.nix
++++ b/pkgs/development/python-modules/aresponses/default.nix
+@@ -4,38 +4,34 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   pythonOlder,
+-  pytest,
+   pytest-asyncio,
+   pytestCheckHook,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "aresponses";
+-  version = "2.1.6";
+-  format = "setuptools";
++  version = "3.0.0";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+-    owner = "CircleUp";
+-    repo = pname;
++    owner = "aresponses";
++    repo = "aresponses";
+     rev = version;
+-    hash = "sha256-Ui9ZpWaVBfCbDlZH3EgHX32FIZtyTHnc/UXqtoEyFcw=";
++    hash = "sha256-RklXlIsbdq46/7D6Hv4mdskunqw1a7SFF09OjhrvMRY=";
+   };
+ 
+-  propagatedBuildInputs = [ aiohttp ];
++  build-system = [ setuptools ];
+ 
+-  buildInputs = [
+-    pytest
+-    pytest-asyncio
+-  ];
+-
+-  nativeCheckInputs = [
++  dependencies = [
+     aiohttp
+     pytest-asyncio
+-    pytestCheckHook
+   ];
+ 
++  nativeCheckInputs = [ pytestCheckHook ];
++
+   disabledTests = [
+     # Disable tests which requires network access
+     "test_foo"
+@@ -47,8 +43,9 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "aresponses" ];
+ 
+   meta = with lib; {
++    changelog = "https://github.com/aresponses/aresponses/blob/${src.rev}/README.md#changelog";
+     description = "Asyncio testing server";
+-    homepage = "https://github.com/circleup/aresponses";
++    homepage = "https://github.com/aresponses/aresponses";
+     license = licenses.mit;
+     maintainers = with maintainers; [ makefu ];
+   };

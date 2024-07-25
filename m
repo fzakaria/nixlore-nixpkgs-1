@@ -1,49 +1,45 @@
-From: "xzfc" <xzfc@users.noreply.github.com>
+From: "Albert Safin" <xzfcpw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libreoffice-collabora: remove passthru.srcs.{translations,help}
-Date: Thu, 25 Jul 2024 11:28:51 +0000
-Message-ID: <329877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libreoffice-collabora: remove passthru.srcs.{translations,help}
+Date: Thu, 25 Jul 2024 11:28:52 +0000
+Message-ID: <329877.patch.052fb5c48d1e@nixpkgs.nixlore.dev>
+In-Reply-To: <329877@nixpkgs.nixlore.dev>
+References: <329877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329877/commits/052fb5c48d1ef166f9f37017ca12bad263c8c175
 X-GitHub-Login: xzfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This fixes the evaluation error of libreoffice-collabora.passthru.srcs,
+introduced in ab5bdfd3c67f ("libreoffice-collabora: init at 24.04.5-4").
 
-This PR is a fixup for https://github.com/NixOS/nixpkgs/pull/329525#issuecomment-2249505863.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It was an overlook to keep these attributes. Unlike the still/fresh
+variants, the collabora variant fetches translations and help files from
+git submodules of the main repository rather than from these tarballs.
 ---
+ pkgs/applications/office/libreoffice/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329877
-base-commit: 62a20c2a9c543c076df06c482efc37ff91b2aff2
+diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+index 383485d14d7a..8a3bde81ac98 100644
+--- a/pkgs/applications/office/libreoffice/default.nix
++++ b/pkgs/applications/office/libreoffice/default.nix
+@@ -152,7 +152,7 @@ let
+     flatten flip
+     concatMapStrings concatStringsSep
+     getDev getLib
+-    optionals optionalString;
++    optionals optionalAttrs optionalString;
+ 
+   fontsConf = makeFontsConf {
+     fontDirectories = [
+@@ -200,6 +200,7 @@ let
+       }) // {
+         inherit (x) md5name md5;
+       }) srcsAttributes.deps;
++  } // optionalAttrs (variant != "collabora") {
+     translations = fetchurl srcsAttributes.translations;
+     help = fetchurl srcsAttributes.help;
+   };

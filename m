@@ -1,27 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.vllm: 0.3.3->0.5.2
-Date: Thu, 25 Jul 2024 19:34:28 +0000
-Message-ID: <328258.rc1692023441@nixpkgs.nixlore.dev>
-In-Reply-To: <328258.patch.f2416db518c8@nixpkgs.nixlore.dev>
-References: <328258@nixpkgs.nixlore.dev> <328258.patch.f2416db518c8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rs-tftpd: 0.3.0 -> 0.3.1
+Date: Thu, 25 Jul 2024 19:34:57 +0000
+Message-ID: <328435.merged.1721936097@nixpkgs.nixlore.dev>
+In-Reply-To: <328435@nixpkgs.nixlore.dev>
+References: <328435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328258#discussion_r1692023441
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328435
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/lm-format-enforcer/default.nix b/pkgs/development/python-modules/lm-format-enforcer/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +
-> +  build-system = [ poetry-core ];
-> +
-> +  propagatedBuildInputs = [
-> +    interegular
-> +    pydantic
-> +    pyyaml
-> +  ];
-
-`dependencies = ...`
+Merged into master as 9fc10c32be3bca334d18bec9d1a2597c80e83ebc.

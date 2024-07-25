@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.git: pre20240717_464e5925 -> pre20240723_fb450de2
-Date: Thu, 25 Jul 2024 17:57:10 +0000
-Message-ID: <329598.merged.1721930230@nixpkgs.nixlore.dev>
-In-Reply-To: <329598@nixpkgs.nixlore.dev>
-References: <329598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.inflect: 7.2.1 -> 7.3.1
+Date: Thu, 25 Jul 2024 17:59:59 +0000
+Message-ID: <329679.rc1691906575@nixpkgs.nixlore.dev>
+In-Reply-To: <329679.rc1691859062@nixpkgs.nixlore.dev>
+References: <329679@nixpkgs.nixlore.dev> <329679.rc1691859062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329598
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329679#discussion_r1691906575
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1256e74a0f8efbdae86b77d829b7eebc7c6242ba.
+> diff --git a/pkgs/development/python-modules/inflect/default.nix b/pkgs/development/python-modules/inflect/default.nix
+> @@ -1,31 +1,32 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "jaraco";
+> +    repo = "inflect";
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-J0XgSKPzZIt/7WnMGARXpyYzagBGiqRiuNmNnGKDBrs=";
+>    };
+>  
+> -  nativeBuildInputs = [ setuptools-scm ];
+
+@dotlambda @natsukium Please advise ^^

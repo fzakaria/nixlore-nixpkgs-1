@@ -1,27 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.inflect: 7.2.1 -> 7.3.1
-Date: Thu, 25 Jul 2024 17:32:32 +0000
-Message-ID: <329679.rc1691871697@nixpkgs.nixlore.dev>
-In-Reply-To: <329679.rc1691859062@nixpkgs.nixlore.dev>
-References: <329679@nixpkgs.nixlore.dev> <329679.rc1691859062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.topojson: init at 1.9; rdp,python312Package.simplification: init
+Date: Thu, 25 Jul 2024 17:34:27 +0000
+Message-ID: <329928.rc1691873784@nixpkgs.nixlore.dev>
+In-Reply-To: <329928.rc1691834787@nixpkgs.nixlore.dev>
+References: <329928@nixpkgs.nixlore.dev> <329928.rc1691834787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329679#discussion_r1691871697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329928#discussion_r1691873784
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/inflect/default.nix b/pkgs/development/python-modules/inflect/default.nix
-> @@ -1,31 +1,32 @@
+> diff --git a/pkgs/development/python-modules/simplification/default.nix b/pkgs/development/python-modules/simplification/default.nix
+> @@ -0,0 +1,44 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "jaraco";
-> +    repo = "inflect";
-> +    rev = "refs/tags/v${version}";
-> +    hash = "sha256-J0XgSKPzZIt/7WnMGARXpyYzagBGiqRiuNmNnGKDBrs=";
->    };
->  
-> -  nativeBuildInputs = [ setuptools-scm ];
+> +    cython
+> +  ];
+> +
+> +  nativeCheckInputs = [ pytestCheckHook ];
+> +  pythonImportCheck = "simplification";
+> +
+> +  meta = {
+> +    description = "Very fast Python line simplification using either the RDP or Visvalingam-Whyatt algorithm implemented in Rust";
 
-No, setuptools-scm propagates setuptools.
+It says "Attestation fixes".

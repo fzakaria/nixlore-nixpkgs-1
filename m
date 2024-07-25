@@ -1,15 +1,28 @@
-From: "SebRut" <SebRut@users.noreply.github.com>
+From: "dimitrijer" <dimitrijer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: tuxedo-keyboard
-Date: Thu, 25 Jul 2024 18:48:13 +0000
-Message-ID: <329383.c2251183089@nixpkgs.nixlore.dev>
-In-Reply-To: <329383@nixpkgs.nixlore.dev>
-References: <329383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.janestreet: 0.16 -> 0.17
+Date: Thu, 25 Jul 2024 19:03:12 +0000
+Message-ID: <329201.rc1691993208@nixpkgs.nixlore.dev>
+In-Reply-To: <329201.rc1690014325@nixpkgs.nixlore.dev>
+References: <329201@nixpkgs.nixlore.dev> <329201.rc1690014325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329383#issuecomment-2251183089
-X-GitHub-Login: SebRut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329201#discussion_r1691993208
+X-GitHub-Login: dimitrijer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Downgrading the kernel to 6.9 fixes the build. As `tuxedo-keyboard` is deprecated long fix could be something like `tuxedo-drivers` from https://github.com/NixOS/nixpkgs/pull/293017.
+> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+> @@ -751,7 +751,9 @@ let
+>  
+>      # Jane Street
+>      janePackage =
+> -      if lib.versionOlder "4.13.1" ocaml.version
+> +      if lib.versionOlder "5.0" ocaml.version
+
+Will this work for `ocaml.version` that is exactly `5.1`?
+
+```
+nix-repl> nixpkgs.lib.versionOlder "5.1" "5.1"
+false
+```

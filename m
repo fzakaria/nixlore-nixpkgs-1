@@ -1,24 +1,29 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] heptabase: init at 1.35.3
-Date: Wed, 24 Jul 2024 18:13:55 +0000
-Message-ID: <313918.c2248632639@nixpkgs.nixlore.dev>
-In-Reply-To: <313918@nixpkgs.nixlore.dev>
-References: <313918@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jul 2024 00:17:32 +0000
+Message-ID: <313918.rc1690613478@nixpkgs.nixlore.dev>
+In-Reply-To: <313918.patch.35342f72d701@nixpkgs.nixlore.dev>
+References: <313918@nixpkgs.nixlore.dev> <313918.patch.35342f72d701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313918#issuecomment-2248632639
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313918#discussion_r1690613478
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> ┃        > trying https://github.com/heptameta/project-meta/releases/download/v1.32.16/Heptabase-1.32.16.AppImage
-> ┃        >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-> ┃        >                                  Dload  Upload   Total   Spent    Left  Speed
-> ┃        >   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-> ┃        > curl: (22) The requested URL returned error: 404
-> ┃        > error: cannot download Heptabase-1.32.16.AppImage from any mirror
-> ```
+> diff --git a/pkgs/by-name/he/heptabase/package.nix b/pkgs/by-name/he/heptabase/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +  appimageContents = appimageTools.extractType2 { inherit pname version src; };
+> +in
+> +appimageTools.wrapType2 {
+> +  inherit pname version src;
+> +
+> +  extraInstallCommands = ''
+> +    install -Dm444 ${appimageContents}/project-meta.desktop -t $out/share/applications
 
-Apparently the changed something in the meantime. I've bumped the derivation to use the latest version available
+```suggestion
+    install -Dm444 ${appimageContents}/project-meta.desktop -t $out/share/applications/heptabase.desktop
+```

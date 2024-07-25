@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvc: 1.13.0 -> 1.13.1
-Date: Thu, 25 Jul 2024 13:36:50 +0000
-Message-ID: <329906.patch.022d18a4e968@nixpkgs.nixlore.dev>
-In-Reply-To: <329906@nixpkgs.nixlore.dev>
-References: <329906@nixpkgs.nixlore.dev>
+Subject: Re: Seclists: not able to extract archived resources as rockyou.txt
+Date: Thu, 25 Jul 2024 13:39:27 +0000
+Message-ID: <329862.c2250349084@nixpkgs.nixlore.dev>
+In-Reply-To: <329862@nixpkgs.nixlore.dev>
+References: <329862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329906/commits/022d18a4e968098aab0fda2ed3c08c42f3c5f4e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329862#issuecomment-2250349084
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/electronics/nvc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> for the same source repository
 
-diff --git a/pkgs/applications/science/electronics/nvc/default.nix b/pkgs/applications/science/electronics/nvc/default.nix
-index 6f8fbc6d6db3..0cfaa3161347 100644
---- a/pkgs/applications/science/electronics/nvc/default.nix
-+++ b/pkgs/applications/science/electronics/nvc/default.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nvc";
--  version = "1.13.0";
-+  version = "1.13.1";
- 
-   src = fetchFromGitHub {
-     owner = "nickg";
-     repo = "nvc";
-     rev = "r${version}";
--    hash = "sha256-mM2TkNXZSTr6fo8FxqDYbRlKw4dsADddS+VUEeeH3h8=";
-+    hash = "sha256-mi/ruW+KLOeT6QpyRr+ZRtyOAyXsoKiO5WKAuXz5Wc4=";
-   };
- 
-   nativeBuildInputs = [
+Not sure what you mean by this.
+
+SecLists is a "list aggregator", and we don't have control over what it adds or not: We don't know if it will keep the `rockyou` list, and the package doesn't allow any granular picking of the lists.
+
+I don't see the harm of having `rockyou` being standalone. Even more: I would rather have the ability to get `rockyou`  (134MB) without all the other lists that `seclists` are providing (2GB).
+
+FYI, we added security lists to be used with the `wordlist` package. See #104712 for historical reference, and #260240.
+
+
+Concerning the topic of the issue, you are welcome to add the archive extraction steps to the `seclists` package: https://github.com/nixos/nixpkgs/blob/master/pkgs/by-name/se/seclists/package.nix#L17-L25 .
+However, be mindful: the package already takes 2GB of space on disk. Extracting everything will probably make the whole package balloon.
+Probably you can rework the package to make extraction optional, and maybe even granular (allow user to only extract lists of their choice, instead of everything).
+If we had this, I guess we could get rid of the `rockyou` package.

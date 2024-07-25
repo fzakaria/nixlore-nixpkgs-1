@@ -1,21 +1,17 @@
-From: "theoparis" <theoparis@users.noreply.github.com>
+From: "leungbk" <leungbk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsLLVM.llvmPackages_19.compiler-rt
-Date: Thu, 25 Jul 2024 06:48:25 +0000
-Message-ID: <329838.c2249582225@nixpkgs.nixlore.dev>
-In-Reply-To: <329838@nixpkgs.nixlore.dev>
-References: <329838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.git-undo: 0-unstable-2019-12-21 -> 0-unstable-2022-08-07
+Date: Thu, 25 Jul 2024 06:51:46 +0000
+Message-ID: <329769.r2198452271@nixpkgs.nixlore.dev>
+In-Reply-To: <329769@nixpkgs.nixlore.dev>
+References: <329769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329838#issuecomment-2249582225
-X-GitHub-Login: theoparis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329769#pullrequestreview-2198452271
+X-GitHub-Login: leungbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, removing those useLLVM checks resulted in this:
-```
-compiler-rt> /build/compiler-rt-src-19.0.0-unstable-2024-07-21/compiler-rt/lib/sanitizer_common/sanitizer_errno.cpp:19:10: fatal error: 'errno.h' file not found
-compiler-rt>    19 | #include <errno.h>
-compiler-rt>       |          ^~~~~~~~~
+Approved.
 
-```
+Reviewed-by: leungbk <leungbk@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "schnow265" <schnow265@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotree: 0.2.0 -> 0.3.1
-Date: Thu, 25 Jul 2024 06:07:41 +0000
-Message-ID: <329772.r2198385983@nixpkgs.nixlore.dev>
-In-Reply-To: <329772@nixpkgs.nixlore.dev>
-References: <329772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: use .finalPackage for ease of overriding
+Date: Thu, 25 Jul 2024 06:08:16 +0000
+Message-ID: <329662.c2249532708@nixpkgs.nixlore.dev>
+In-Reply-To: <329662@nixpkgs.nixlore.dev>
+References: <329662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329772#pullrequestreview-2198385983
-X-GitHub-Login: schnow265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329662#issuecomment-2249532708
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems good to me.
+Thank you! If the related changes can be directly incorporated into #327653, that would be great! This PR simply serves as a proof that such change would lead to no rebuild, as confirmed by ofborg.

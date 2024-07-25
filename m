@@ -1,35 +1,36 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/28] python312Packages.pytest-mypy: remove overuse of `with lib;`
-Date: Thu, 25 Jul 2024 23:24:23 +0000
-Message-ID: <330035.patch.19f8e177e977@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/28] python312Packages.sigparse: remove overuse of `with lib;`
+Date: Thu, 25 Jul 2024 23:24:24 +0000
+Message-ID: <330035.patch.06f8fa838e54@nixpkgs.nixlore.dev>
 In-Reply-To: <330035@nixpkgs.nixlore.dev>
 References: <330035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330035/commits/19f8e177e9776e36d6b6e2010b4bacf8f4b31a16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330035/commits/06f8fa838e54890bb570756a639dd720f1d3906e
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest-mypy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/sigparse/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-mypy/default.nix b/pkgs/development/python-modules/pytest-mypy/default.nix
-index 554034ad08b0..6b83a3854c74 100644
---- a/pkgs/development/python-modules/pytest-mypy/default.nix
-+++ b/pkgs/development/python-modules/pytest-mypy/default.nix
-@@ -37,10 +37,10 @@ buildPythonPackage rec {
-   doCheck = false;
-   pythonImportsCheck = [ "pytest_mypy" ];
+diff --git a/pkgs/development/python-modules/sigparse/default.nix b/pkgs/development/python-modules/sigparse/default.nix
+index 1c3fd7330f80..d06a2a91e49d 100644
+--- a/pkgs/development/python-modules/sigparse/default.nix
++++ b/pkgs/development/python-modules/sigparse/default.nix
+@@ -32,10 +32,10 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
  
 -  meta = with lib; {
 +  meta = {
-     description = "Mypy static type checker plugin for Pytest";
-     homepage = "https://github.com/dbader/pytest-mypy";
+     description = "Backports python 3.10 typing features into 3.7, 3.8, and 3.9";
 -    license = licenses.mit;
 +    license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ sigmanificient ];
+     homepage = "https://github.com/Lunarmagpie/sigparse";
+-    maintainers = with maintainers; [ sigmanificient ];
++    maintainers = with lib.maintainers; [ sigmanificient ];
    };
  }

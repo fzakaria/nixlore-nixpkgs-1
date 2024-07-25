@@ -1,52 +1,31 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/radicle: fix node.listenAddress to support both IPv4 and IPv6
-Date: Thu, 25 Jul 2024 21:48:16 +0000
-Message-ID: <330021@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/radicle: fix node.listenAddress to support both IPv4 and IPv6
+Date: Thu, 25 Jul 2024 21:48:17 +0000
+Message-ID: <330021.patch.5f335cfb8f9d@nixpkgs.nixlore.dev>
+In-Reply-To: <330021@nixpkgs.nixlore.dev>
+References: <330021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330021/commits/5f335cfb8f9d6fb894392029f68b579f13902887
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-`nix -L build -f . nixosTests.radicle` was failing lately because `seed`'s `radicle-node.service` was not listening on the IPv6 address tried by `alice`. It was working before, ~so presumably a previous version of `radicle-node` was making `alice` also try the IPv4, IOW this may also be a regression in `radicle-node`.~ Previously IPv6 was not enabled in `nixosTests`, https://github.com/NixOS/nixpkgs/pull/319308 recently changed that.
-
-Thanks to @martinetd for helping me to track down that one.
-
-## Things done
-- [X] Make `radicle-node` listen on `[::]` instead of `0.0.0.0`.
-- [X] Add an example for `settings` following up on https://github.com/NixOS/nixpkgs/pull/314440#issuecomment-2251527880
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/radicle.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330021
-base-commit: d78e151901e7a0b68a47720fe52da459f4ecf7f8
+diff --git a/nixos/modules/services/misc/radicle.nix b/nixos/modules/services/misc/radicle.nix
+index 69cac81ee65f..d6b74f4edb67 100644
+--- a/nixos/modules/services/misc/radicle.nix
++++ b/nixos/modules/services/misc/radicle.nix
+@@ -137,7 +137,7 @@ in
+       node = {
+         listenAddress = mkOption {
+           type = types.str;
+-          default = "0.0.0.0";
++          default = "[::]";
+           example = "127.0.0.1";
+           description = "The IP address on which `radicle-node` listens.";
+         };

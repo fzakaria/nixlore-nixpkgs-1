@@ -1,37 +1,35 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/28] python312Packages.autotrash: remove overuse of `with lib;`
-Date: Thu, 25 Jul 2024 23:24:08 +0000
-Message-ID: <330035.patch.28d962be01b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/28] python312Packages.cgen: remove overuse of `with lib;`
+Date: Thu, 25 Jul 2024 23:24:09 +0000
+Message-ID: <330035.patch.7f36ec34eb29@nixpkgs.nixlore.dev>
 In-Reply-To: <330035@nixpkgs.nixlore.dev>
 References: <330035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330035/commits/28d962be01b18c43529097884ea35e123f2ca0ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330035/commits/7f36ec34eb29be13fb7b13245491568b6b0c5bd8
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/autotrash/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/cgen/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/autotrash/default.nix b/pkgs/development/python-modules/autotrash/default.nix
-index 1d0e28405c93..6c628b392535 100644
---- a/pkgs/development/python-modules/autotrash/default.nix
-+++ b/pkgs/development/python-modules/autotrash/default.nix
-@@ -23,11 +23,11 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "autotrash" ];
-   nativeCheckInputs = [ pytestCheckHook ];
+diff --git a/pkgs/development/python-modules/cgen/default.nix b/pkgs/development/python-modules/cgen/default.nix
+index b0e85335e0b8..186422a49c34 100644
+--- a/pkgs/development/python-modules/cgen/default.nix
++++ b/pkgs/development/python-modules/cgen/default.nix
+@@ -27,10 +27,10 @@ buildPythonPackage rec {
+     pytest
+   '';
  
 -  meta = with lib; {
 +  meta = {
-     description = "Tool to automatically purge old trashed files";
--    license = licenses.gpl3Plus;
-+    license = lib.licenses.gpl3Plus;
-     homepage = "https://bneijt.nl/pr/autotrash";
--    maintainers = with maintainers; [ sigmanificient ];
-+    maintainers = with lib.maintainers; [ sigmanificient ];
-     mainProgram = "autotrash";
+     description = "C/C++ source generation from an AST";
+     homepage = "https://github.com/inducer/cgen";
+-    license = licenses.mit;
++    license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ sigmanificient ];
    };
  }

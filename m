@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sploitscan: 0.10.3 -> 0.10.4
-Date: Thu, 25 Jul 2024 14:48:05 +0000
-Message-ID: <329832.merged.1721918885@nixpkgs.nixlore.dev>
-In-Reply-To: <329832@nixpkgs.nixlore.dev>
-References: <329832@nixpkgs.nixlore.dev>
+Subject: Re: Seclists: not able to extract archived resources as rockyou.txt
+Date: Thu, 25 Jul 2024 14:48:50 +0000
+Message-ID: <329862.c2250538040@nixpkgs.nixlore.dev>
+In-Reply-To: <329862@nixpkgs.nixlore.dev>
+References: <329862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329832
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329862#issuecomment-2250538040
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e5e2d31c53bdbdcd19b1ce02101355d452620f0.
+https://github.com/NixOS/nixpkgs/pull/329917

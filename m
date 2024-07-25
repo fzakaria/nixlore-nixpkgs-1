@@ -1,17 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "Turmaxx" <Turmaxx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] electron_30: 30.2.0 -> 30.3.1
-Date: Thu, 25 Jul 2024 12:20:40 +0000
-Message-ID: <329880.r2199139406@nixpkgs.nixlore.dev>
-In-Reply-To: <329880@nixpkgs.nixlore.dev>
-References: <329880@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: quirc
+Date: Thu, 25 Jul 2024 12:22:36 +0000
+Message-ID: <329642.c2250194502@nixpkgs.nixlore.dev>
+In-Reply-To: <329642@nixpkgs.nixlore.dev>
+References: <329642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329880#pullrequestreview-2199139406
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329642#issuecomment-2250194502
+X-GitHub-Login: Turmaxx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Apparently we are facing the same issue, my issue #329871. I'm also on the unstable channel.
 
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+**Edit**: just updated my flake.lock, it works.

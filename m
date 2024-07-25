@@ -1,35 +1,17 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fix nixpkgs's release.nix
-Date: Thu, 25 Jul 2024 18:51:43 +0000
-Message-ID: <329973.patch.29045617a59c@nixpkgs.nixlore.dev>
-In-Reply-To: <329973@nixpkgs.nixlore.dev>
-References: <329973@nixpkgs.nixlore.dev>
+Subject: Re: gptscript: can't run github.com/gptscript-ai/cli-demo: exit status 127: Could not start dynamically linked executable: /home/bbigras/.cache/gptscript/repos/runtimes/python/e70912682cd3fb7144fa24b326ab2a02c02e9dcd407baecb24d7608303a14e92.download/python/bin/python3
+Date: Thu, 25 Jul 2024 18:53:14 +0000
+Message-ID: <329824.c2251192938@nixpkgs.nixlore.dev>
+In-Reply-To: <329824@nixpkgs.nixlore.dev>
+References: <329824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329973/commits/29045617a59c2ea8ecb8d219ee25db148a37e337
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329824#issuecomment-2251192938
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In https://github.com/NixOS/nixpkgs/pull/328582 we broke the nixpkgs
-release.nix by committing an unsound tarball. We comment out freebsd for
-now until this has been replaced with a proper public one.
----
- pkgs/top-level/release.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Why was this closed? Do you know if we can't patch the software to use our own binaries?
 
-diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-index 3102c902c34f..f79352bf3ffe 100644
---- a/pkgs/top-level/release.nix
-+++ b/pkgs/top-level/release.nix
-@@ -22,7 +22,8 @@
-     "x86_64-apple-darwin"
-     "x86_64-unknown-linux-gnu"
-     "x86_64-unknown-linux-musl"
--    "x86_64-unknown-freebsd"
-+    # we can uncomment that once our bootstrap tarballs are fixed
-+    #"x86_64-unknown-freebsd"
-   ]
-   # Strip most of attributes when evaluating to spare memory usage
- , scrubJobs ? true
+Are you the maintainer?

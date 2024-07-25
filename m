@@ -1,38 +1,38 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/28] python312Packages.dahlia: remove overuse of `with lib;`
-Date: Thu, 25 Jul 2024 23:24:11 +0000
-Message-ID: <330035.patch.123086fd08c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/28] python312Packages.gcovr: remove overuse of `with lib;`
+Date: Thu, 25 Jul 2024 23:24:12 +0000
+Message-ID: <330035.patch.a2c54bcfdaf1@nixpkgs.nixlore.dev>
 In-Reply-To: <330035@nixpkgs.nixlore.dev>
 References: <330035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330035/commits/123086fd08c7418ce5740d1523c9192306eac430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330035/commits/a2c54bcfdaf1f458ca095125816edca9330ff903
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dahlia/default.nix | 6 +++---
+ pkgs/development/python-modules/gcovr/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dahlia/default.nix b/pkgs/development/python-modules/dahlia/default.nix
-index 3cb8900d3acb..6762d6e666ab 100644
---- a/pkgs/development/python-modules/dahlia/default.nix
-+++ b/pkgs/development/python-modules/dahlia/default.nix
-@@ -20,12 +20,12 @@ buildPythonPackage rec {
-   build-system = [ poetry-core ];
-   pythonImportsCheck = [ "dahlia" ];
+diff --git a/pkgs/development/python-modules/gcovr/default.nix b/pkgs/development/python-modules/gcovr/default.nix
+index 5bf66cdb2419..c6ec91b5946b 100644
+--- a/pkgs/development/python-modules/gcovr/default.nix
++++ b/pkgs/development/python-modules/gcovr/default.nix
+@@ -39,12 +39,12 @@ buildPythonPackage rec {
+     "gcovr.configuration"
+   ];
  
 -  meta = with lib; {
 +  meta = {
-     changelog = "https://github.com/dahlia-lib/dahlia/blob/${src.rev}/CHANGELOG.md";
-     description = "Simple text formatting package, inspired by the game Minecraft";
--    license = licenses.mit;
-+    license = lib.licenses.mit;
-     homepage = "https://github.com/dahlia-lib/dahlia";
+     description = "Python script for summarizing gcov data";
+     mainProgram = "gcovr";
+     homepage = "https://www.gcovr.com/";
+     changelog = "https://github.com/gcovr/gcovr/blob/${version}/CHANGELOG.rst";
+-    license = licenses.bsd0;
 -    maintainers = with maintainers; [ sigmanificient ];
++    license = lib.licenses.bsd0;
 +    maintainers = with lib.maintainers; [ sigmanificient ];
-     mainProgram = "dahlia";
    };
  }

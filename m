@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.apptools: 5.2.1 -> 5.3.0
-Date: Wed, 24 Jul 2024 19:23:54 +0000
-Message-ID: <327811.closed.1721849034@nixpkgs.nixlore.dev>
-In-Reply-To: <327811@nixpkgs.nixlore.dev>
-References: <327811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodejs_22: 22.4.1 -> 22.5.1
+Date: Thu, 25 Jul 2024 06:50:05 +0000
+Message-ID: <327967.r2198449519@nixpkgs.nixlore.dev>
+In-Reply-To: <327967@nixpkgs.nixlore.dev>
+References: <327967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327811
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327967#pullrequestreview-2198449519
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+👍
+
+Reviewed-by: tie <tie@users.noreply.github.com>

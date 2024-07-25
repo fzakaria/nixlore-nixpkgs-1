@@ -1,19 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyls-isort: add missing setuptools build dependency
-Date: Thu, 25 Jul 2024 20:54:01 +0000
-Message-ID: <329890.r2200450443@nixpkgs.nixlore.dev>
-In-Reply-To: <329890@nixpkgs.nixlore.dev>
-References: <329890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eza: 0.18.22 -> 0.18.23
+Date: Thu, 25 Jul 2024 20:55:37 +0000
+Message-ID: <329861.r2200452734@nixpkgs.nixlore.dev>
+In-Reply-To: <329861@nixpkgs.nixlore.dev>
+References: <329861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329890#pullrequestreview-2200450443
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329861#pullrequestreview-2200452734
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM !
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

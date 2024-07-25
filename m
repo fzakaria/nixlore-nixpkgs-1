@@ -1,35 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "virtu" <virtu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pythonPackages: Add OpenStack Octavia client and Neutron bindings
-Date: Thu, 25 Jul 2024 08:26:36 +0000
-Message-ID: <322593.rc1691050426@nixpkgs.nixlore.dev>
-In-Reply-To: <322593.patch.3730b2575bc3@nixpkgs.nixlore.dev>
-References: <322593@nixpkgs.nixlore.dev> <322593.patch.3730b2575bc3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cjdns: update version (fixes pkg on aarch64)
+Date: Thu, 25 Jul 2024 08:39:00 +0000
+Message-ID: <322643.c2249784292@nixpkgs.nixlore.dev>
+In-Reply-To: <322643@nixpkgs.nixlore.dev>
+References: <322643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322593#discussion_r1691050426
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322643#issuecomment-2249784292
+X-GitHub-Login: virtu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-octaviaclient/default.nix b/pkgs/development/python-modules/python-octaviaclient/default.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +    oslotest
-> +    stestr
-> +    testscenarios
-> +  ];
-> +
-> +  checkPhase = ''
-> +    stestr run
-> +  '';
+> Please update to version 22 and make sure your commit message follows the guidelines in https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions.
 
-```suggestion
-  checkPhase = ''
-    runHook preCheck
-
-    stestr run
-
-    runHook postCheck
-  '';
-```
+Will adjust the commit message. Can you explain what you mean by "update to version 22"? Should I use the 22 release instead of git master?

@@ -1,17 +1,28 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotree: 0.2.0 -> 0.3.1
+Subject: Re: [PATCH 0/2] Document editorconfig and nixfmt, remove manual rules
 Date: Thu, 25 Jul 2024 22:45:35 +0000
-Message-ID: <329772.r2200578013@nixpkgs.nixlore.dev>
-In-Reply-To: <329772@nixpkgs.nixlore.dev>
-References: <329772@nixpkgs.nixlore.dev>
+Message-ID: <330030.rc1692234138@nixpkgs.nixlore.dev>
+In-Reply-To: <330030.rc1692230374@nixpkgs.nixlore.dev>
+References: <330030@nixpkgs.nixlore.dev> <330030.rc1692230374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329772#pullrequestreview-2200578013
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330030#discussion_r1692234138
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -557,138 +557,11 @@ Names of files and directories should be in lowercase, with dashes between words
+> [...]
+> -  ```nix
+> -  { arg1, arg2, arg3
+> -  , arg4
+> -  # Some comment...
+> -  ,  argN
+> -  }: { }
+> -  ```
+> +- New files must be formatted by entering the `nix-shell` from the repository root and running `nixfmt`.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+yeah, `"Loop through all Nix files touched by the PR"`,
+maybe `New and Edited` files?

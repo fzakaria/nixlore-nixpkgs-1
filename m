@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.dep-logic: 0.4.2 -> 0.4.4
-Date: Thu, 25 Jul 2024 23:15:14 +0000
-Message-ID: <329986.merged.1721949314@nixpkgs.nixlore.dev>
-In-Reply-To: <329986@nixpkgs.nixlore.dev>
-References: <329986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitmagnet: 0.9.4 -> 0.9.5
+Date: Thu, 25 Jul 2024 23:15:54 +0000
+Message-ID: <330016.r2200601331@nixpkgs.nixlore.dev>
+In-Reply-To: <330016@nixpkgs.nixlore.dev>
+References: <330016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330016#pullrequestreview-2200601331
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d78e151901e7a0b68a47720fe52da459f4ecf7f8.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

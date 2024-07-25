@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gcc{6,7,8,9}: fix Darwin build failures on staging-next
-Date: Thu, 25 Jul 2024 06:56:01 +0000
-Message-ID: <329065.merged.1721890561@nixpkgs.nixlore.dev>
-In-Reply-To: <329065@nixpkgs.nixlore.dev>
-References: <329065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "wayland: don't propagate bin output"
+Date: Thu, 25 Jul 2024 07:04:13 +0000
+Message-ID: <329523.merged.1721891053@nixpkgs.nixlore.dev>
+In-Reply-To: <329523@nixpkgs.nixlore.dev>
+References: <329523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329065
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329523
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 66fa4186f2e34c3cd025ee3a4fb232d6dbbfd3f2.
+Merged into staging as 3d86ffb3b3e1b3ca2c14ef9920a3f64f6b887001.

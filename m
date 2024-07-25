@@ -1,27 +1,17 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cmake: fix strictDeps
-Date: Thu, 25 Jul 2024 20:36:48 +0000
-Message-ID: <318226.rc1692086074@nixpkgs.nixlore.dev>
-In-Reply-To: <318226@nixpkgs.nixlore.dev>
-References: <318226@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jul 2024 20:39:29 +0000
+Message-ID: <318226.rc1692089627@nixpkgs.nixlore.dev>
+In-Reply-To: <318226.rc1689000052@nixpkgs.nixlore.dev>
+References: <318226@nixpkgs.nixlore.dev> <318226.rc1689000052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318226#discussion_r1692086074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318226#discussion_r1692089627
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cm/cmake/000-nixpkgs-disable-bin-prefix.diff b/pkgs/by-name/cm/cmake/000-nixpkgs-disable-bin-prefix.diff
-> @@ -0,0 +1,36 @@
-> [...]
-> ++static bool IsBinPrefixDisabled(void)
-> ++{
-> ++  enum States { UNDEFINED, DISABLED, ENABLED };
-> ++  static States state = UNDEFINED;
-> ++  if (state == UNDEFINED) {
-> ++    state = cmSystemTools::GetEnvVar("NIXPKGS_CMAKE_IGNORE_PREFIX_PATH_FOR_BIN_SEARCH") != std::nullopt ? DISABLED : ENABLED;
-> ++  }
-> ++  return state == DISABLED;
+> diff --git a/pkgs/by-name/cm/cmake/setup-hook.sh b/pkgs/by-name/cm/cmake/setup-hook.sh
 
-I read `bool enabled = ...; return !enabled`. Any particular motivation to write this the way it is?
+Side note: we can't say "unset NIXPKGS_... to use fhs libraries" in the docs either, because this would break nixpkgs libraries back again

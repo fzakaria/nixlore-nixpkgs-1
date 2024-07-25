@@ -1,20 +1,21 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "seanrmurphy" <seanrmurphy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/keymapper: init module
-Date: Thu, 25 Jul 2024 06:55:44 +0000
-Message-ID: <328921.c2249593136@nixpkgs.nixlore.dev>
-In-Reply-To: <328921@nixpkgs.nixlore.dev>
-References: <328921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wrangler: 3.62.0 -> 3.66.0
+Date: Thu, 25 Jul 2024 07:52:00 +0000
+Message-ID: <328855.c2249686877@nixpkgs.nixlore.dev>
+In-Reply-To: <328855@nixpkgs.nixlore.dev>
+References: <328855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328921#issuecomment-2249593136
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328855#issuecomment-2249686877
+X-GitHub-Login: seanrmurphy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A github workflow has been adjusted (https://github.com/NixOS/nixpkgs/pull/326407), could you trigger the ci again by pushing a new commit?
-You should be required to reformat the files:
-```
-nix-shell
-nixfmt 'nixos/tests/keymapper.nix' 'nixos/modules/services/hardware/keymapper.nix'
-```
+> > @ryand56 - I guess it's not realistic to always keep nixpkgs up to date with wrangler - I think wrangler just moves a bit faster; I mentioned to @dezren39 that a reasonable solution might be to aim for say monthly updates on nixpkgs and, say, have a flake, perhaps on flakehub, which could be updated more frequently. Wdyt?
+> 
+> Yeah, I agree, that would be way easier to maintain. I published a flake to flakehub already: https://flakehub.com/flake/ryand56/wrangler
+> 
+> Let me know if it looks good! I can also invite you both to contribute to it
+
+Looks great! I'd be happy to contribute to this.

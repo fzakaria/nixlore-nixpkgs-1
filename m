@@ -1,22 +1,69 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jmol: 16.2.17 -> 16.2.19
-Date: Thu, 25 Jul 2024 14:59:44 +0000
-Message-ID: <329186.c2250592726@nixpkgs.nixlore.dev>
-In-Reply-To: <329186@nixpkgs.nixlore.dev>
-References: <329186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.types-requests: 2.32.0.20240622 -> 2.32.0.20240712
+Date: Thu, 25 Jul 2024 15:02:48 +0000
+Message-ID: <329504.c2250604924@nixpkgs.nixlore.dev>
+In-Reply-To: <329504@nixpkgs.nixlore.dev>
+References: <329504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329186#issuecomment-2250592726
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329504#issuecomment-2250604924
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream is being sloppy again. Last time they just deleted a release, and now this:
+Result of `nixpkgs-review pr 329504` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-error: hash mismatch in fixed-output derivation '/nix/store/3h7dxhp7zbgcw5pqx1w1x61mr5nhgpa6-Jmol-16.2.19-binary.tar.gz.drv':
-         specified: sha256-Lpy5A7TWxSrBeGSsp+HlEXDrbkB840QZlvIeop6YUTw=
-            got:    sha256-uOPRdTmEbU376G7a7om5UpBjemkN170PwGCskJY41HE=
-error: 1 dependencies of derivation '/nix/store/gby7w7sf0l8dgb3cnwnrn2ybajg8pvl8-jmol-16.2.19.drv' failed to build
-```
+  4 packages marked as broken and skipped:
+
+- python311Packages.tabcmd
+- python311Packages.tabcmd.dist
+- python312Packages.tabcmd
+- python312Packages.tabcmd.dist
+
+  44 packages built:
+
+- cwltool
+- cwltool.dist
+- gphotos-sync
+- gphotos-sync.dist
+- python311Packages.cohere
+- python311Packages.cohere.dist
+- python311Packages.cwl-upgrader
+- python311Packages.cwl-upgrader.dist
+- python311Packages.cwl-utils
+- python311Packages.cwl-utils.dist
+- python311Packages.djangorestframework-stubs
+- python311Packages.djangorestframework-stubs.dist
+- python311Packages.jsonargparse
+- python311Packages.jsonargparse.dist
+- python311Packages.llmx
+- python311Packages.llmx.dist
+- python311Packages.pyarr
+- python311Packages.pyarr.dist
+- python311Packages.schema-salad
+- python311Packages.schema-salad.dist
+- python311Packages.types-requests
+- python311Packages.types-requests.dist
+- python311Packages.unstructured-api-tools
+- python311Packages.unstructured-api-tools.dist
+- python312Packages.cohere
+- python312Packages.cohere.dist
+- python312Packages.cwl-upgrader
+- python312Packages.cwl-upgrader.dist
+- python312Packages.cwl-utils
+- python312Packages.cwl-utils.dist
+- python312Packages.djangorestframework-stubs
+- python312Packages.djangorestframework-stubs.dist
+- python312Packages.jsonargparse
+- python312Packages.jsonargparse.dist
+- python312Packages.llmx
+- python312Packages.llmx.dist
+- python312Packages.pyarr
+- python312Packages.pyarr.dist
+- python312Packages.schema-salad
+- python312Packages.schema-salad.dist
+- python312Packages.types-requests
+- python312Packages.types-requests.dist
+- python312Packages.unstructured-api-tools
+- python312Packages.unstructured-api-tools.dist

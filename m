@@ -1,31 +1,15 @@
-From: "Ivan Trubach" <mr.trubach@icloud.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lutok: update meta.description
-Date: Thu, 25 Jul 2024 08:38:35 +0000
-Message-ID: <329854.patch.4a79f0bce26d@nixpkgs.nixlore.dev>
-In-Reply-To: <329854@nixpkgs.nixlore.dev>
-References: <329854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-cyclonedx: 0.5.3 -> 0.5.4
+Date: Thu, 25 Jul 2024 08:42:32 +0000
+Message-ID: <329734.merged.1721896952@nixpkgs.nixlore.dev>
+In-Reply-To: <329734@nixpkgs.nixlore.dev>
+References: <329734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329854/commits/4a79f0bce26d4f978ff45b1992aeff59aa37bd4a
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329734
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lutok/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/lu/lutok/package.nix b/pkgs/by-name/lu/lutok/package.nix
-index a09724b5348f..144854abb9e4 100644
---- a/pkgs/by-name/lu/lutok/package.nix
-+++ b/pkgs/by-name/lu/lutok/package.nix
-@@ -77,7 +77,7 @@ lib.fix (
-     __structuredAttrs = true;
- 
-     meta = {
--      description = "Libraries to write tests in C, C++, and shell";
-+      description = "Lightweight C++ API for Lua";
-       homepage = "https://github.com/freebsd/lutok/";
-       license = lib.licenses.bsd3;
-       maintainers = with lib.maintainers; [ reckenrode ];
+Merged into master as a9d164fed4d92ccacfdd55c383bcca3cc4a69619.

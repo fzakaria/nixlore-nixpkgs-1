@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kn: 1.14.0 -> 1.15.0
-Date: Thu, 25 Jul 2024 01:14:58 +0000
-Message-ID: <329773.patch.416dd8955696@nixpkgs.nixlore.dev>
-In-Reply-To: <329773@nixpkgs.nixlore.dev>
-References: <329773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonar-scanner-cli: 4.7.0.2747 -> 6.2.1.4610
+Date: Thu, 25 Jul 2024 01:16:09 +0000
+Message-ID: <329764.rc1690664341@nixpkgs.nixlore.dev>
+In-Reply-To: <329764.patch.15274d3efe10@nixpkgs.nixlore.dev>
+References: <329764@nixpkgs.nixlore.dev> <329764.patch.15274d3efe10@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329773/commits/416dd8955696e2a0464ff5d7e8a93a3a4c991977
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329764#discussion_r1690664341
+X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/security/sonar-scanner-cli/default.nix b/pkgs/tools/security/sonar-scanner-cli/default.nix
+> @@ -1,47 +1,41 @@
+> -{ stdenv, lib, fetchurl, unzip, jre }:
+> +{ lib, fetchFromGitHub, jre, maven, unzip }:
 
-diff --git a/pkgs/applications/networking/cluster/kn/default.nix b/pkgs/applications/networking/cluster/kn/default.nix
-index 5f7f7ad160b9..8fbf21bb2d94 100644
---- a/pkgs/applications/networking/cluster/kn/default.nix
-+++ b/pkgs/applications/networking/cluster/kn/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "kn";
--  version = "1.14.0";
-+  version = "1.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "knative";
-     repo = "client";
-     rev = "knative-v${version}";
--    sha256 = "sha256-sUMQrBAOhpMxMawOdvLFSUrcU9od6pmT7NabSywoQn8=";
-+    sha256 = "sha256-bXICU1UBNPVIumzRPSOWa1I5hUYWEvo6orBpUvbPEvg=";
-   };
- 
-   vendorHash = null;
+Typically I see `jre` imported to make a wrapper script but it's not necessary here.
+
+Is there something I need to do explicitly to make a Java runtime appear on `PATH` and `JAVA_HOME` when someone uses this package in a Nix environment (i.e. add a dependency on a Java runtime)?
+
+The Maven-generated script depends on `JAVA_HOME` and `which` to find the Java runtime.

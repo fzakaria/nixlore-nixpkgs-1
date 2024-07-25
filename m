@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cotp: 1.7.2 -> 1.7.3
-Date: Thu, 25 Jul 2024 03:39:01 +0000
-Message-ID: <329807.patch.498473ec53fb@nixpkgs.nixlore.dev>
-In-Reply-To: <329807@nixpkgs.nixlore.dev>
-References: <329807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.color-theme-solarized: remove color-theme dependency
+Date: Thu, 25 Jul 2024 03:39:41 +0000
+Message-ID: <329806.c2249300461@nixpkgs.nixlore.dev>
+In-Reply-To: <329806@nixpkgs.nixlore.dev>
+References: <329806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329807/commits/498473ec53fb3df946051951021cfc5f2c7d1ea9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329806#issuecomment-2249300461
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/cotp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/misc/cotp/default.nix b/pkgs/applications/misc/cotp/default.nix
-index 53d19c173190..f35c19f1d5c2 100644
---- a/pkgs/applications/misc/cotp/default.nix
-+++ b/pkgs/applications/misc/cotp/default.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cotp";
--  version = "1.7.2";
-+  version = "1.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "replydev";
-     repo = "cotp";
-     rev = "v${version}";
--    hash = "sha256-U+rOwBxT3on1hUlkb93sgdYIpPTOHb42x1cibueGDn0=";
-+    hash = "sha256-CBe/K06z4oqpiwHKwAkWdp+zwAV6Qzne6T/xSSIRz7Y=";
-   };
- 
--  cargoHash = "sha256-mdcQSmTLU2bj+wEyzgqFJpjBEesD7zPDVHziNkTIR+s=";
-+  cargoHash = "sha256-OMQnmZacHNTGAyBoTLulvwXb6DELFag70m5C75FQ648=";
- 
-   buildInputs = lib.optionals stdenv.isLinux [ libxcb ]
-     ++ lib.optionals stdenv.isDarwin [ AppKit ];
+Fails to do native compilation for `solarized-definitions.el`, seems like an upstream issue:
+```
+Error: error ("/nix/store/gg7dc894x09g0l84mayafpacb2fn2nj4-emacs-color-theme-solarized-0-unstable-2023-02-09/share/emacs/site-lisp/elpa/color-theme-solarized-20230209.0/solarized-definitions.el" "Optimizer error: too much on the stack")
+  mapbacktrace(#f(compiled-function (evald func args flags) #<bytecode -0xe46db5d2510e41>))
+  debug-early-backtrace()
+  debug-early(error (error "/nix/store/gg7dc894x09g0l84mayafpacb2fn2nj4-emacs-color-theme-solarized-0-unstable-2023-02-09/share/emacs/site-lisp/elpa/color-theme-solarized-20230209.0/solarized-definitions.el" "Optimizer error: too much on the stack"))
+  signal(error ("/nix/store/gg7dc894x09g0l84mayafpacb2fn2nj4-emacs-color-theme-solarized-0-unstable-2023-02-09/share/emacs/site-lisp/elpa/color-theme-solarized-20230209.0/solarized-definitions.el" "Optimizer error: too much on the stack"))
+  comp--native-compile("/nix/store/gg7dc894x09g0l84mayafpacb2fn2nj4-emacs-color-theme-solarized-0-unstable-2023-02-09/share/emacs/site-lisp/elpa/color-theme-solarized-20230209.0/solarized-definitions.el")
+  batch-native-compile()
+  command-line-1(("--eval" "(setq large-file-warning-threshold nil)" "-f" "batch-native-compile" "/nix/store/gg7dc894x09g0l84mayafpacb2fn2nj4-emacs-color-theme-solarized-0-unstable-2023-02-09/share/emacs/site-lisp/elpa/color-theme-solarized-20230209.0/solarized-definitions.el"))
+  command-line()
+  normal-top-level()
+/nix/store/gg7dc894x09g0l84mayafpacb2fn2nj4-emacs-color-theme-solarized-0-unstable-2023-02-09/share/emacs/site-lisp/elpa/color-theme-solarized-20230209.0/solarized-definitions.el: "Optimizer error: too much on the stack"
+```
+EDIT: this is an regression from https://github.com/NixOS/nixpkgs/pull/329648 and is not in the scope of this PR

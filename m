@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] g4music: 3.7.2 -> 3.8
-Date: Thu, 25 Jul 2024 21:07:47 +0000
-Message-ID: <329899.c2251398477@nixpkgs.nixlore.dev>
-In-Reply-To: <329899@nixpkgs.nixlore.dev>
-References: <329899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eza: 0.18.22 -> 0.18.23
+Date: Thu, 25 Jul 2024 21:13:12 +0000
+Message-ID: <329861.r2200477246@nixpkgs.nixlore.dev>
+In-Reply-To: <329861@nixpkgs.nixlore.dev>
+References: <329861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329899#issuecomment-2251398477
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329861#pullrequestreview-2200477246
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that could be a way to go. Alternatively, you could just take over this PR by creating your own based on this branch and adding your rename commit on top. We can then close this PR and merge yours.
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

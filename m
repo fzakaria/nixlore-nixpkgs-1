@@ -1,40 +1,55 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Pantheon updates 2024-07-25 (elementary-bluetooth-daemon 1.0.0)
-Date: Thu, 25 Jul 2024 12:47:17 +0000
-Message-ID: <329895@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pantheon.xdg-desktop-portal-pantheon: 7.1.1 -> 7.2.0
+Date: Thu, 25 Jul 2024 12:47:18 +0000
+Message-ID: <329895.patch.a7a3e07bee70@nixpkgs.nixlore.dev>
+In-Reply-To: <329895@nixpkgs.nixlore.dev>
+References: <329895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329895/commits/a7a3e07bee70e5cd2a534c9d13bcd863119371cc
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc https://github.com/NixOS/nixpkgs/pull/312449
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/elementary/portals/compare/7.1.1...7.2.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/329895
-base-commit: 2c36071c2dc55111f73ace70dbf5cb2a814c6f0d
+ .../services/xdg-desktop-portal-pantheon/default.nix        | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix b/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix
+index b01db234fdd6..f863d509204d 100644
+--- a/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix
++++ b/pkgs/desktops/pantheon/services/xdg-desktop-portal-pantheon/default.nix
+@@ -9,6 +9,7 @@
+ , wrapGAppsHook4
+ , glib
+ , granite7
++, gsettings-desktop-schemas
+ , gtk4
+ , systemd
+ , xorg
+@@ -16,13 +17,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "xdg-desktop-portal-pantheon";
+-  version = "7.1.1";
++  version = "7.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = "portals";
+     rev = version;
+-    sha256 = "sha256-JZ2VYsNAjNGCzKOEhHCZx2uNLHFs+ktjFmROLHdFjX4=";
++    sha256 = "sha256-0pXb4GPUThHfe0mCqoYuQzMgRCeejsEI3fK7PxjrtJM=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -36,6 +37,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     glib
+     granite7
++    gsettings-desktop-schemas
+     gtk4
+     systemd
+     xorg.libX11

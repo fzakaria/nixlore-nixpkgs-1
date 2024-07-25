@@ -1,15 +1,15 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Seclists: not able to extract archived resources as rockyou.txt
-Date: Thu, 25 Jul 2024 12:12:47 +0000
-Message-ID: <329862.c2250177348@nixpkgs.nixlore.dev>
-In-Reply-To: <329862@nixpkgs.nixlore.dev>
-References: <329862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_git.compiler-rt: fix darwin patch
+Date: Thu, 25 Jul 2024 12:13:21 +0000
+Message-ID: <329796.c2250178418@nixpkgs.nixlore.dev>
+In-Reply-To: <329796@nixpkgs.nixlore.dev>
+References: <329796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329862#issuecomment-2250177348
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329796#issuecomment-2250178418
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure what is the sense to have two separated packages for the same source repository, mostly when rockyou package provide one single file. What do you think to merge it to seclists and keep only this last one?
+This is lovely. Thank you all.

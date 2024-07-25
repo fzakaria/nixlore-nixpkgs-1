@@ -1,17 +1,19 @@
-From: "liam-murphy14" <liam-murphy14@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add electron-chromedriver
-Date: Thu, 25 Jul 2024 15:59:22 +0000
-Message-ID: <309387.c2250794311@nixpkgs.nixlore.dev>
-In-Reply-To: <309387@nixpkgs.nixlore.dev>
-References: <309387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] olympus{,-unwrapped}: init at 25.04.20.01
+Date: Thu, 25 Jul 2024 19:08:11 +0000
+Message-ID: <309327.c2251219214@nixpkgs.nixlore.dev>
+In-Reply-To: <309327@nixpkgs.nixlore.dev>
+References: <309327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309387#issuecomment-2250794311
-X-GitHub-Login: liam-murphy14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309327#issuecomment-2251219214
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @teutat3s, sure would be happy to backport this to 24.05 ! Just approved [your PR](https://github.com/NixOS/nixpkgs/pull/329892). Let me know if there is anything else I need to do to backport, I will have free time this weekend to work on it if needed.
+> been using this for a couple days and it works great
 
-Thanks !
+Same, Celeste with mods and Loenn are working very well. No complaints here.
+
+I really appreciate your work here Petingoso

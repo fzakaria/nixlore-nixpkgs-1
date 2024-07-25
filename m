@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yt-dlp: 2024.7.16 -> 2024.7.25
-Date: Thu, 25 Jul 2024 08:12:38 +0000
-Message-ID: <329814.merged.1721895158@nixpkgs.nixlore.dev>
-In-Reply-To: <329814@nixpkgs.nixlore.dev>
-References: <329814@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] yt-dlp: 2024.7.16 -> 2024.7.25
+Date: Thu, 25 Jul 2024 08:13:25 +0000
+Message-ID: <329850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329814
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329850
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1eb1da9d451b58d7c42119300187928d9528a7c.
+Bot-based backport to `release-24.05`, triggered by a label in #329814.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/329850
+base-commit: 36097d5a3f3ce6334a35717edeb90dba184d7081

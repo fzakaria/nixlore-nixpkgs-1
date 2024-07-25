@@ -1,31 +1,17 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/README: Add function Inputs guidelines
-Date: Thu, 25 Jul 2024 15:29:07 +0000
-Message-ID: <329400.rc1691668771@nixpkgs.nixlore.dev>
-In-Reply-To: <329400.patch.667f3a73f7ed@nixpkgs.nixlore.dev>
-References: <329400@nixpkgs.nixlore.dev> <329400.patch.667f3a73f7ed@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jmol: 16.2.17 -> 16.2.19
+Date: Thu, 25 Jul 2024 15:30:07 +0000
+Message-ID: <329186.c2250689164@nixpkgs.nixlore.dev>
+In-Reply-To: <329186@nixpkgs.nixlore.dev>
+References: <329186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329400#discussion_r1691668771
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329186#issuecomment-2250689164
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/README.md b/doc/README.md
-> @@ -251,25 +251,42 @@ You, as the writer of documentation, are still in charge of its content.
-> [...]
-> +  Otherwise, just describe the single argument or start the arguments' definition list without introduction.
-> +
-> +  *`name`* (String)
->  
->    : The name of the resulting image.
->  
-> -  `tag` (String; _optional_)
-> +  *`config`* (Attribute set)
+Looks like upstream forgot to update jsmol in the first 16.2.19 tarball and then decided to re-generate the release. Full diff of the installed files here (thanks, Cachix!): https://gist.github.com/collares/1c3736e85c7c69b9fb7bb2118bf065d4. The JavaScript changes look benign from a quick inspection. I will open a PR to update the hashes soon.
 
-I also find the current convention `structured function argument` a bit weird. Maybe it is not documented here But its used relatively consistently everywhere. 
-Example: 
-https://github.com/NixOS/nixpkgs/blob/12cf457ec1bf74dbab75cbeef1f28865d69f6fe4/lib/generators.nix#L131
-
-Do you want to change the convention to `config` (or whatever the actual name is) with `(Attribute Set)`-appendix ?
+Related: We use the .tar.gz, but the .zip was also regenerated ([Arch's PKGBUILD](https://gitlab.archlinux.org/archlinux/packaging/packages/jmol/-/commit/6c747f32f0583a557a7fa45d213b849d67a9f1ab) contains an invalid sha256 for the .zip now, the most recent one being `e6930e9b9a90b9b686b4a7a2221a862180c5e71ec8e2de2fee6ce7eaf9107eb7`).

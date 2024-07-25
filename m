@@ -1,35 +1,15 @@
-From: "cheriimoya" <cheriimoya@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/restic: add option to inhibit going to sleep
-Date: Sat, 20 Jul 2024 07:51:07 +0000
-Message-ID: <296691.c2241014504@nixpkgs.nixlore.dev>
-In-Reply-To: <296691@nixpkgs.nixlore.dev>
-References: <296691@nixpkgs.nixlore.dev>
+Subject: Re: Electron apps to be built from source
+Date: Thu, 25 Jul 2024 04:07:09 +0000
+Message-ID: <296939.c2249329856@nixpkgs.nixlore.dev>
+In-Reply-To: <296939@nixpkgs.nixlore.dev>
+References: <296939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296691#issuecomment-2241014504
-X-GitHub-Login: cheriimoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296939#issuecomment-2249329856
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, after some debugging I found the cause of the exit 1 output...
-It's the output of `systemd-inhibit`.
-The `initialize` option does a `resticCmd snapshot || resticCmd init` and as the first command fails if the repo is not initialized, the systemd-inhibit version fails verbosely than the version without.
-I could leave it as is or alter `resticCmd snapshot || resticCmd init` to `resticCmd snapshot ${lib.optionalString backup.inhibit "2> /dev/null"} || resticCmd init`.
-What do you think?
-
-```
-$ RESTIC_REPOSITORY=/none/restic-backup-inhibit-test systemd-inhibit /nix/store/0lvsqlp1n5c0mckcglfbxih43x0amysi-restic-0.16.4/bin/restic snapshots                                                       [9:43:52]
-Fatal: unable to open config file: stat /none/restic-backup-inhibit-test/config: no such file or directory
-Is there a repository at the following location?
-/none/restic-backup-inhibit-test
-/nix/store/0lvsqlp1n5c0mckcglfbxih43x0amysi-restic-0.16.4/bin/restic failed with exit status 1.
-[1]    2674739 exit 1     RESTIC_REPOSITORY=/none/restic-backup-inhibit-test systemd-inhibit  snapshots
-$ RESTIC_REPOSITORY=/none/restic-backup-inhibit-test /nix/store/0lvsqlp1n5c0mckcglfbxih43x0amysi-restic-0.16.4/bin/restic snapshots                                                                       [9:43:54]
-Fatal: unable to open config file: stat /none/restic-backup-inhibit-test/config: no such file or directory
-Is there a repository at the following location?
-/none/restic-backup-inhibit-test
-[1]    2674760 exit 1     RESTIC_REPOSITORY=/none/restic-backup-inhibit-test  snapshots
-```
-
-![image](https://github.com/user-attachments/assets/4a54ebfb-045e-480c-8df8-65212b46f7f9)
+I am attempting to build **Logseq** from source, which requires converting ClojureScript to JavaScript first. However, I encountered issues with [clj2nix](https://github.com/hlolli/clj2nix/) due to [hlolli/clj2nix#12](https://github.com/hlolli/clj2nix/issues/12). Additionally, [clj-nix](https://github.com/jlesquembre/clj-nix) is not currently upstreamed (jlesquembre/clj-nix#72). I'm not sure if this is the right place to seek help, but I would greatly appreciate it if anyone could provide a solution or example for creating Clojure applications.

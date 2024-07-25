@@ -1,101 +1,443 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/35] hclfmt: move to by-name
-Date: Thu, 25 Jul 2024 20:40:03 +0000
-Message-ID: <329997.patch.15c4b52a8e55@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/35] gitlab-runner: move to by-name
+Date: Thu, 25 Jul 2024 20:40:04 +0000
+Message-ID: <329997.patch.009f33ce925c@nixpkgs.nixlore.dev>
 In-Reply-To: <329997@nixpkgs.nixlore.dev>
 References: <329997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329997/commits/15c4b52a8e5582b9fe8f9ab10808838c1e412ecf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329997/commits/009f33ce925c530ae0d42a9d4dc57cc4e0b0f954
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hc/hclfmt/package.nix        | 27 +++++++++++++++++++++++
- pkgs/development/tools/hclfmt/default.nix | 27 -----------------------
- pkgs/top-level/all-packages.nix           |  2 --
- 3 files changed, 27 insertions(+), 29 deletions(-)
- create mode 100644 pkgs/by-name/hc/hclfmt/package.nix
- delete mode 100644 pkgs/development/tools/hclfmt/default.nix
+ .../gi/gitlab-runner/fix-shell-path.patch     | 25 ++++++
+ pkgs/by-name/gi/gitlab-runner/package.nix     | 75 +++++++++++++++++
+ .../gi/gitlab-runner/remove-bash-test.patch   | 82 +++++++++++++++++++
+ .../gitlab-runner/default.nix                 | 75 -----------------
+ .../gitlab-runner/fix-shell-path.patch        | 25 ------
+ .../gitlab-runner/remove-bash-test.patch      | 82 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 7 files changed, 182 insertions(+), 184 deletions(-)
+ create mode 100644 pkgs/by-name/gi/gitlab-runner/fix-shell-path.patch
+ create mode 100644 pkgs/by-name/gi/gitlab-runner/package.nix
+ create mode 100644 pkgs/by-name/gi/gitlab-runner/remove-bash-test.patch
+ delete mode 100644 pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
+ delete mode 100644 pkgs/development/tools/continuous-integration/gitlab-runner/fix-shell-path.patch
+ delete mode 100644 pkgs/development/tools/continuous-integration/gitlab-runner/remove-bash-test.patch
 
-diff --git a/pkgs/by-name/hc/hclfmt/package.nix b/pkgs/by-name/hc/hclfmt/package.nix
+diff --git a/pkgs/by-name/gi/gitlab-runner/fix-shell-path.patch b/pkgs/by-name/gi/gitlab-runner/fix-shell-path.patch
 new file mode 100644
-index 000000000000..730d44272b32
+index 000000000000..b70b95e7be0b
 --- /dev/null
-+++ b/pkgs/by-name/hc/hclfmt/package.nix
-@@ -0,0 +1,27 @@
-+{ lib, buildGoModule, fetchFromGitHub }:
++++ b/pkgs/by-name/gi/gitlab-runner/fix-shell-path.patch
+@@ -0,0 +1,25 @@
++diff --git a/shells/bash.go b/shells/bash.go
++index 18d608445..f158ffc0b 100644
++--- a/shells/bash.go
+++++ b/shells/bash.go
++@@ -3,6 +3,7 @@ package shells
++ import (
++ 	"bytes"
++ 	"fmt"
+++	"os/exec"
++ 	"path"
++ 	"runtime"
++ 	"strconv"
++@@ -307,7 +308,11 @@ func (b *BashShell) GetConfiguration(info common.ShellScriptInfo) (*common.Shell
 +
++ 	script.Command = "su"
++ 	if runtime.GOOS == OSLinux {
++-		script.Arguments = []string{"-s", "/bin/" + b.Shell, info.User, "-c", script.CmdLine}
+++		shellPath, err := exec.LookPath(b.Shell)
+++		if err != nil {
+++			shellPath = "/bin/" + b.Shell
+++		}
+++		script.Arguments = []string{"-s", shellPath, info.User, "-c", script.CmdLine}
++ 	} else {
++ 		script.Arguments = []string{info.User, "-c", script.CmdLine}
++ 	}
+diff --git a/pkgs/by-name/gi/gitlab-runner/package.nix b/pkgs/by-name/gi/gitlab-runner/package.nix
+new file mode 100644
+index 000000000000..a4806b80c244
+--- /dev/null
++++ b/pkgs/by-name/gi/gitlab-runner/package.nix
+@@ -0,0 +1,75 @@
++{ lib, buildGoModule, fetchFromGitLab, bash }:
++
++let
++  version = "17.2.0";
++in
 +buildGoModule rec {
-+  pname = "hclfmt";
-+  version = "2.21.0";
++  inherit version;
++  pname = "gitlab-runner";
 +
-+  src = fetchFromGitHub {
-+    owner = "hashicorp";
-+    repo = "hcl";
++  commonPackagePath = "gitlab.com/gitlab-org/gitlab-runner/common";
++  ldflags = [
++    "-X ${commonPackagePath}.NAME=gitlab-runner"
++    "-X ${commonPackagePath}.VERSION=${version}"
++    "-X ${commonPackagePath}.REVISION=v${version}"
++  ];
++
++  # For patchShebangs
++  buildInputs = [ bash ];
++
++  vendorHash = "sha256-1MwHss76apA9KoFhEU6lYiUACrPMGYzjhds6nTyNuJI=";
++
++  src = fetchFromGitLab {
++    owner = "gitlab-org";
++    repo = "gitlab-runner";
 +    rev = "v${version}";
-+    hash = "sha256-izbctn5OqaDunQLovgCGTgqMzC9i227zXlXUNCEExvA=";
++    hash = "sha256-a2Igy4DS3fYTvPW1vvDrH/DjMQ4lG9cm/P3mFr+y9s4=";
 +  };
 +
-+  vendorHash = "sha256-F2i7ph9GL9Xo43da6jHPn9P9FdWC6eSgqCyHPBxdFJY=";
++  patches = [
++    ./fix-shell-path.patch
++    ./remove-bash-test.patch
++  ];
 +
-+  # The code repository includes other tools which are not useful. Only build
-+  # hclfmt.
-+  subPackages = [ "cmd/hclfmt" ];
++  prePatch = ''
++    # Remove some tests that can't work during a nix build
++
++    # Requires to run in a git repo
++    sed -i "s/func TestCacheArchiverAddingUntrackedFiles/func OFF_TestCacheArchiverAddingUntrackedFiles/" commands/helpers/file_archiver_test.go
++    sed -i "s/func TestCacheArchiverAddingUntrackedUnicodeFiles/func OFF_TestCacheArchiverAddingUntrackedUnicodeFiles/" commands/helpers/file_archiver_test.go
++
++    # No writable developer environment
++    rm common/build_test.go
++    rm common/build_settings_test.go
++    rm executors/custom/custom_test.go
++
++    # No docker during build
++    rm executors/docker/terminal_test.go
++    rm executors/docker/docker_test.go
++    rm helpers/docker/auth/auth_test.go
++    rm executors/docker/services_test.go
++  '';
++
++  excludedPackages = [
++    # CI helper script for pushing images to Docker and ECR registries
++    # https://gitlab.com/gitlab-org/gitlab-runner/-/merge_requests/4139
++    "./scripts/sync-docker-images"
++  ];
++
++  postInstall = ''
++    install packaging/root/usr/share/gitlab-runner/clear-docker-cache $out/bin
++  '';
++
++  preCheck = ''
++    # Make the tests pass outside of GitLab CI
++    export CI=0
++  '';
 +
 +  meta = with lib; {
-+    description = "Code formatter for the Hashicorp Configuration Language (HCL) format";
-+    homepage = "https://github.com/hashicorp/hcl/tree/main/cmd/hclfmt";
-+    license = licenses.mpl20;
-+    mainProgram = "hclfmt";
-+    maintainers = with maintainers; [ zimbatm ];
++    description = "GitLab Runner the continuous integration executor of GitLab";
++    license = licenses.mit;
++    homepage = "https://docs.gitlab.com/runner/";
++    platforms = platforms.unix ++ platforms.darwin;
++    maintainers = with maintainers; [ bachp zimbatm ] ++ teams.gitlab.members;
 +  };
 +}
-diff --git a/pkgs/development/tools/hclfmt/default.nix b/pkgs/development/tools/hclfmt/default.nix
+diff --git a/pkgs/by-name/gi/gitlab-runner/remove-bash-test.patch b/pkgs/by-name/gi/gitlab-runner/remove-bash-test.patch
+new file mode 100644
+index 000000000000..6f27ef71c957
+--- /dev/null
++++ b/pkgs/by-name/gi/gitlab-runner/remove-bash-test.patch
+@@ -0,0 +1,82 @@
++diff --git a/shells/bash_test.go b/shells/bash_test.go
++index 9ed9e65ff..02b6e6d5f 100644
++--- a/shells/bash_test.go
+++++ b/shells/bash_test.go
++@@ -4,11 +4,9 @@ package shells
++ 
++ import (
++ 	"path"
++-	"runtime"
++ 	"testing"
++ 
++ 	"github.com/stretchr/testify/assert"
++-	"github.com/stretchr/testify/require"
++ 	"gitlab.com/gitlab-org/gitlab-runner/common"
++ )
++ 
++@@ -90,65 +88,6 @@ func TestBash_CheckForErrors(t *testing.T) {
++ 	}
++ }
++ 
++-func TestBash_GetConfiguration(t *testing.T) {
++-	tests := map[string]struct {
++-		info common.ShellScriptInfo
++-		cmd  string
++-		args []string
++-		os   string
++-	}{
++-		`bash`: {
++-			info: common.ShellScriptInfo{Shell: "bash", Type: common.NormalShell},
++-			cmd:  "bash",
++-		},
++-		`bash -l`: {
++-			info: common.ShellScriptInfo{Shell: "bash", Type: common.LoginShell},
++-			cmd:  "bash",
++-			args: []string{"-l"},
++-		},
++-		`su -s /bin/bash foobar -c bash`: {
++-			info: common.ShellScriptInfo{Shell: "bash", User: "foobar", Type: common.NormalShell},
++-			cmd:  "su",
++-			args: []string{"-s", "/bin/bash", "foobar", "-c", "bash"},
++-			os:   OSLinux,
++-		},
++-		`su -s /bin/bash foobar -c $'bash -l'`: {
++-			info: common.ShellScriptInfo{Shell: "bash", User: "foobar", Type: common.LoginShell},
++-			cmd:  "su",
++-			args: []string{"-s", "/bin/bash", "foobar", "-c", "bash -l"},
++-			os:   OSLinux,
++-		},
++-		`su -s /bin/sh foobar -c $'sh -l'`: {
++-			info: common.ShellScriptInfo{Shell: "sh", User: "foobar", Type: common.LoginShell},
++-			cmd:  "su",
++-			args: []string{"-s", "/bin/sh", "foobar", "-c", "sh -l"},
++-			os:   OSLinux,
++-		},
++-		`su foobar -c $'bash -l'`: {
++-			info: common.ShellScriptInfo{Shell: "bash", User: "foobar", Type: common.LoginShell},
++-			cmd:  "su",
++-			args: []string{"foobar", "-c", "bash -l"},
++-			os:   "darwin",
++-		},
++-	}
++-
++-	for tn, tc := range tests {
++-		t.Run(tn, func(t *testing.T) {
++-			if tc.os != "" && tc.os != runtime.GOOS {
++-				t.Skipf("test only runs on %s", tc.os)
++-			}
++-
++-			sh := BashShell{Shell: tc.info.Shell}
++-			config, err := sh.GetConfiguration(tc.info)
++-			require.NoError(t, err)
++-
++-			assert.Equal(t, tc.cmd, config.Command)
++-			assert.Equal(t, tc.args, config.Arguments)
++-			assert.Equal(t, tn, config.CmdLine)
++-		})
++-	}
++-}
++-
++ func Test_BashWriter_isTmpFile(t *testing.T) {
++ 	tmpDir := "/foo/bar"
++ 	bw := BashWriter{TemporaryPath: tmpDir}
+diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
 deleted file mode 100644
-index 730d44272b32..000000000000
---- a/pkgs/development/tools/hclfmt/default.nix
+index a4806b80c244..000000000000
+--- a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
 +++ /dev/null
-@@ -1,27 +0,0 @@
--{ lib, buildGoModule, fetchFromGitHub }:
+@@ -1,75 +0,0 @@
+-{ lib, buildGoModule, fetchFromGitLab, bash }:
 -
+-let
+-  version = "17.2.0";
+-in
 -buildGoModule rec {
--  pname = "hclfmt";
--  version = "2.21.0";
+-  inherit version;
+-  pname = "gitlab-runner";
 -
--  src = fetchFromGitHub {
--    owner = "hashicorp";
--    repo = "hcl";
+-  commonPackagePath = "gitlab.com/gitlab-org/gitlab-runner/common";
+-  ldflags = [
+-    "-X ${commonPackagePath}.NAME=gitlab-runner"
+-    "-X ${commonPackagePath}.VERSION=${version}"
+-    "-X ${commonPackagePath}.REVISION=v${version}"
+-  ];
+-
+-  # For patchShebangs
+-  buildInputs = [ bash ];
+-
+-  vendorHash = "sha256-1MwHss76apA9KoFhEU6lYiUACrPMGYzjhds6nTyNuJI=";
+-
+-  src = fetchFromGitLab {
+-    owner = "gitlab-org";
+-    repo = "gitlab-runner";
 -    rev = "v${version}";
--    hash = "sha256-izbctn5OqaDunQLovgCGTgqMzC9i227zXlXUNCEExvA=";
+-    hash = "sha256-a2Igy4DS3fYTvPW1vvDrH/DjMQ4lG9cm/P3mFr+y9s4=";
 -  };
 -
--  vendorHash = "sha256-F2i7ph9GL9Xo43da6jHPn9P9FdWC6eSgqCyHPBxdFJY=";
+-  patches = [
+-    ./fix-shell-path.patch
+-    ./remove-bash-test.patch
+-  ];
 -
--  # The code repository includes other tools which are not useful. Only build
--  # hclfmt.
--  subPackages = [ "cmd/hclfmt" ];
+-  prePatch = ''
+-    # Remove some tests that can't work during a nix build
+-
+-    # Requires to run in a git repo
+-    sed -i "s/func TestCacheArchiverAddingUntrackedFiles/func OFF_TestCacheArchiverAddingUntrackedFiles/" commands/helpers/file_archiver_test.go
+-    sed -i "s/func TestCacheArchiverAddingUntrackedUnicodeFiles/func OFF_TestCacheArchiverAddingUntrackedUnicodeFiles/" commands/helpers/file_archiver_test.go
+-
+-    # No writable developer environment
+-    rm common/build_test.go
+-    rm common/build_settings_test.go
+-    rm executors/custom/custom_test.go
+-
+-    # No docker during build
+-    rm executors/docker/terminal_test.go
+-    rm executors/docker/docker_test.go
+-    rm helpers/docker/auth/auth_test.go
+-    rm executors/docker/services_test.go
+-  '';
+-
+-  excludedPackages = [
+-    # CI helper script for pushing images to Docker and ECR registries
+-    # https://gitlab.com/gitlab-org/gitlab-runner/-/merge_requests/4139
+-    "./scripts/sync-docker-images"
+-  ];
+-
+-  postInstall = ''
+-    install packaging/root/usr/share/gitlab-runner/clear-docker-cache $out/bin
+-  '';
+-
+-  preCheck = ''
+-    # Make the tests pass outside of GitLab CI
+-    export CI=0
+-  '';
 -
 -  meta = with lib; {
--    description = "Code formatter for the Hashicorp Configuration Language (HCL) format";
--    homepage = "https://github.com/hashicorp/hcl/tree/main/cmd/hclfmt";
--    license = licenses.mpl20;
--    mainProgram = "hclfmt";
--    maintainers = with maintainers; [ zimbatm ];
+-    description = "GitLab Runner the continuous integration executor of GitLab";
+-    license = licenses.mit;
+-    homepage = "https://docs.gitlab.com/runner/";
+-    platforms = platforms.unix ++ platforms.darwin;
+-    maintainers = with maintainers; [ bachp zimbatm ] ++ teams.gitlab.members;
 -  };
 -}
+diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/fix-shell-path.patch b/pkgs/development/tools/continuous-integration/gitlab-runner/fix-shell-path.patch
+deleted file mode 100644
+index b70b95e7be0b..000000000000
+--- a/pkgs/development/tools/continuous-integration/gitlab-runner/fix-shell-path.patch
++++ /dev/null
+@@ -1,25 +0,0 @@
+-diff --git a/shells/bash.go b/shells/bash.go
+-index 18d608445..f158ffc0b 100644
+---- a/shells/bash.go
+-+++ b/shells/bash.go
+-@@ -3,6 +3,7 @@ package shells
+- import (
+- 	"bytes"
+- 	"fmt"
+-+	"os/exec"
+- 	"path"
+- 	"runtime"
+- 	"strconv"
+-@@ -307,7 +308,11 @@ func (b *BashShell) GetConfiguration(info common.ShellScriptInfo) (*common.Shell
+-
+- 	script.Command = "su"
+- 	if runtime.GOOS == OSLinux {
+--		script.Arguments = []string{"-s", "/bin/" + b.Shell, info.User, "-c", script.CmdLine}
+-+		shellPath, err := exec.LookPath(b.Shell)
+-+		if err != nil {
+-+			shellPath = "/bin/" + b.Shell
+-+		}
+-+		script.Arguments = []string{"-s", shellPath, info.User, "-c", script.CmdLine}
+- 	} else {
+- 		script.Arguments = []string{info.User, "-c", script.CmdLine}
+- 	}
+diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/remove-bash-test.patch b/pkgs/development/tools/continuous-integration/gitlab-runner/remove-bash-test.patch
+deleted file mode 100644
+index 6f27ef71c957..000000000000
+--- a/pkgs/development/tools/continuous-integration/gitlab-runner/remove-bash-test.patch
++++ /dev/null
+@@ -1,82 +0,0 @@
+-diff --git a/shells/bash_test.go b/shells/bash_test.go
+-index 9ed9e65ff..02b6e6d5f 100644
+---- a/shells/bash_test.go
+-+++ b/shells/bash_test.go
+-@@ -4,11 +4,9 @@ package shells
+- 
+- import (
+- 	"path"
+--	"runtime"
+- 	"testing"
+- 
+- 	"github.com/stretchr/testify/assert"
+--	"github.com/stretchr/testify/require"
+- 	"gitlab.com/gitlab-org/gitlab-runner/common"
+- )
+- 
+-@@ -90,65 +88,6 @@ func TestBash_CheckForErrors(t *testing.T) {
+- 	}
+- }
+- 
+--func TestBash_GetConfiguration(t *testing.T) {
+--	tests := map[string]struct {
+--		info common.ShellScriptInfo
+--		cmd  string
+--		args []string
+--		os   string
+--	}{
+--		`bash`: {
+--			info: common.ShellScriptInfo{Shell: "bash", Type: common.NormalShell},
+--			cmd:  "bash",
+--		},
+--		`bash -l`: {
+--			info: common.ShellScriptInfo{Shell: "bash", Type: common.LoginShell},
+--			cmd:  "bash",
+--			args: []string{"-l"},
+--		},
+--		`su -s /bin/bash foobar -c bash`: {
+--			info: common.ShellScriptInfo{Shell: "bash", User: "foobar", Type: common.NormalShell},
+--			cmd:  "su",
+--			args: []string{"-s", "/bin/bash", "foobar", "-c", "bash"},
+--			os:   OSLinux,
+--		},
+--		`su -s /bin/bash foobar -c $'bash -l'`: {
+--			info: common.ShellScriptInfo{Shell: "bash", User: "foobar", Type: common.LoginShell},
+--			cmd:  "su",
+--			args: []string{"-s", "/bin/bash", "foobar", "-c", "bash -l"},
+--			os:   OSLinux,
+--		},
+--		`su -s /bin/sh foobar -c $'sh -l'`: {
+--			info: common.ShellScriptInfo{Shell: "sh", User: "foobar", Type: common.LoginShell},
+--			cmd:  "su",
+--			args: []string{"-s", "/bin/sh", "foobar", "-c", "sh -l"},
+--			os:   OSLinux,
+--		},
+--		`su foobar -c $'bash -l'`: {
+--			info: common.ShellScriptInfo{Shell: "bash", User: "foobar", Type: common.LoginShell},
+--			cmd:  "su",
+--			args: []string{"foobar", "-c", "bash -l"},
+--			os:   "darwin",
+--		},
+--	}
+--
+--	for tn, tc := range tests {
+--		t.Run(tn, func(t *testing.T) {
+--			if tc.os != "" && tc.os != runtime.GOOS {
+--				t.Skipf("test only runs on %s", tc.os)
+--			}
+--
+--			sh := BashShell{Shell: tc.info.Shell}
+--			config, err := sh.GetConfiguration(tc.info)
+--			require.NoError(t, err)
+--
+--			assert.Equal(t, tc.cmd, config.Command)
+--			assert.Equal(t, tc.args, config.Arguments)
+--			assert.Equal(t, tn, config.CmdLine)
+--		})
+--	}
+--}
+--
+- func Test_BashWriter_isTmpFile(t *testing.T) {
+- 	tmpDir := "/foo/bar"
+- 	bw := BashWriter{TemporaryPath: tmpDir}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ae048313aa50..99d8d8250a7b 100644
+index 99d8d8250a7b..a7212c7bbb7e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -18495,8 +18495,6 @@ with pkgs;
+@@ -8200,8 +8200,6 @@ with pkgs;
  
-   hcloud = callPackage ../development/tools/hcloud { };
+   gitlab-pages = callPackage ../applications/version-management/gitlab/gitlab-pages { };
  
--  hclfmt = callPackage ../development/tools/hclfmt { };
+-  gitlab-runner = callPackage ../development/tools/continuous-integration/gitlab-runner { };
 -
-   help2man = callPackage ../development/tools/misc/help2man { };
+   gitlab-shell = callPackage ../applications/version-management/gitlab/gitlab-shell { };
  
-   heroku = callPackage ../development/tools/heroku { };
+   gitlab-triage = callPackage ../applications/version-management/gitlab-triage { };

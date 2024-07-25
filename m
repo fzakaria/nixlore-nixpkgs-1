@@ -1,48 +1,60 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "squalus" <squalus@squalus.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [24.05] electron: fix update script, Add electron-chromedriver
-Date: Thu, 25 Jul 2024 12:40:01 +0000
-Message-ID: <329892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] electron: fix update script
+Date: Thu, 25 Jul 2024 12:40:02 +0000
+Message-ID: <329892.patch.25ce0fcafac1@nixpkgs.nixlore.dev>
+In-Reply-To: <329892@nixpkgs.nixlore.dev>
+References: <329892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329892/commits/25ce0fcafac14d3bc69770d24ecc89ae9100512c
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Manual backport of #326364 and #309387 to support future backports by label for electron.
+The nix-universal-prefetch package was deleted in 578d7e717. Switch to
+nurl.
 
-## Things done
+Fixes #321490
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 3ff51e1bb2c86cf7c48b724c6e715097366eabd4)
 ---
+ pkgs/development/tools/electron/update.py | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329892
-base-commit: 6879fbb5dfbb26b6b3b467c6264295d71ddb80c5
+diff --git a/pkgs/development/tools/electron/update.py b/pkgs/development/tools/electron/update.py
+index bf0f7a3a4758..d547bcdc5f6c 100755
+--- a/pkgs/development/tools/electron/update.py
++++ b/pkgs/development/tools/electron/update.py
+@@ -1,5 +1,5 @@
+ #! /usr/bin/env nix-shell
+-#! nix-shell -i python -p python3.pkgs.joblib python3.pkgs.click python3.pkgs.click-log nix nix-prefetch-git nix-universal-prefetch prefetch-yarn-deps prefetch-npm-deps
++#! nix-shell -i python -p python3.pkgs.joblib python3.pkgs.click python3.pkgs.click-log nix nix-prefetch-git nurl prefetch-yarn-deps prefetch-npm-deps
+ """
+ electron updater
+ 
+@@ -83,6 +83,7 @@ memory: Memory = Memory("cache", verbose=0)
+ logger = logging.getLogger(__name__)
+ click_log.basic_config(logger)
+ 
++nixpkgs_path = os.path.dirname(os.path.realpath(__file__)) + "/../../../.."
+ 
+ class Repo:
+     fetcher: str
+@@ -304,11 +305,11 @@ def supported_version_range() -> range:
+ 
+ @memory.cache
+ def get_repo_hash(fetcher: str, args: dict) -> str:
+-    cmd = ["nix-universal-prefetch", fetcher]
+-    for arg_name, arg in args.items():
+-        cmd.append(f"--{arg_name}")
+-        cmd.append(arg)
+-
++    expr = f'with import {nixpkgs_path} {{}};{fetcher}{{'
++    for key, val in args.items():
++        expr += f'{key}="{val}";'
++    expr += '}'
++    cmd = ["nurl", "-H", "--expr", expr]
+     print(" ".join(cmd), file=sys.stderr)
+     out = subprocess.check_output(cmd)
+     return out.decode("utf-8").strip()

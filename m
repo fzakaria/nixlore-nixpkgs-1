@@ -1,17 +1,15 @@
-From: "selfuryon" <selfuryon@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] update kcl to version 0.9.3
-Date: Thu, 25 Jul 2024 16:55:15 +0000
-Message-ID: <327390.r2199885859@nixpkgs.nixlore.dev>
-In-Reply-To: <327390@nixpkgs.nixlore.dev>
-References: <327390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.with-utf8: fix build on x86 darwin.
+Date: Thu, 25 Jul 2024 20:01:45 +0000
+Message-ID: <327322.merged.1721937705@nixpkgs.nixlore.dev>
+In-Reply-To: <327322@nixpkgs.nixlore.dev>
+References: <327322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327390#pullrequestreview-2199885859
-X-GitHub-Login: selfuryon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327322
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: selfuryon <selfuryon@users.noreply.github.com>
+Merged into haskell-updates as cd3e2a2b69610405c22b42a878a99fa9d01ef5a9.

@@ -1,49 +1,87 @@
-From: "mattkang" <mattkang@users.noreply.github.com>
+From: "MattKang" <2027430+MattKang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.mdformat-myst: init at 0.2.1
-Date: Thu, 25 Jul 2024 14:59:17 +0000
-Message-ID: <329919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.mdformat-myst: init at 0.2.1
+Date: Thu, 25 Jul 2024 14:59:18 +0000
+Message-ID: <329919.patch.cfecd1554d10@nixpkgs.nixlore.dev>
+In-Reply-To: <329919@nixpkgs.nixlore.dev>
+References: <329919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329919/commits/cfecd1554d100dce54fff09ad71e26692c482ea0
 X-GitHub-Login: mattkang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add `mdformat_myst` Python package.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/mdformat-myst/default.nix  | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  1 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mdformat-myst/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329919
-base-commit: 3ac3a47fd4705dde1e2138cb184800dff7b3505b
+diff --git a/pkgs/development/python-modules/mdformat-myst/default.nix b/pkgs/development/python-modules/mdformat-myst/default.nix
+new file mode 100644
+index 000000000000..01a5a327accb
+--- /dev/null
++++ b/pkgs/development/python-modules/mdformat-myst/default.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  flit-core,
++  mdformat,
++  mdformat-footnote,
++  mdformat-frontmatter,
++  mdformat-tables,
++  mdit-py-plugins,
++  ruamel-yaml,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "mdformat-myst";
++  version = "0.2.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "executablebooks";
++    repo = "mdformat-myst";
++    tag = "v${version}";
++    hash = "sha256-Ty9QOsOTCNfhdLVuLfD0x63OFfHhODr14i/dhN+Sqnc=";
++  };
++
++  build-system = [ flit-core ];
++
++  dependencies = [
++    mdformat
++    mdformat-footnote
++    mdformat-frontmatter
++    mdformat-tables
++    mdit-py-plugins
++    ruamel-yaml
++  ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "mdformat_myst" ];
++
++  meta = {
++    description = "Mdformat plugin for MyST compatibility";
++    homepage = "https://github.com/executablebooks/mdformat-myst";
++    changelog = "https://github.com/executablebooks/mdformat-myst/releases/tag/v${version}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ mattkang ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7c4cc55a5389..e65338ef1001 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7513,6 +7513,7 @@ self: super: with self; {
+   mdformat-frontmatter = callPackage ../development/python-modules/mdformat-frontmatter { };
+   mdformat-gfm = callPackage ../development/python-modules/mdformat-gfm { };
+   mdformat-mkdocs = callPackage ../development/python-modules/mdformat-mkdocs { };
++  mdformat-myst = callPackage ../development/python-modules/mdformat-myst{ };
+   mdformat-nix-alejandra = callPackage ../development/python-modules/mdformat-nix-alejandra { };
+   mdformat-simple-breaks = callPackage ../development/python-modules/mdformat-simple-breaks { };
+   mdformat-tables = callPackage ../development/python-modules/mdformat-tables { };

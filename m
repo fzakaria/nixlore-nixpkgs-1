@@ -1,17 +1,15 @@
-From: "DataHearth" <DataHearth@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacedrive: 0.3.1 -> 0.4.2
-Date: Thu, 25 Jul 2024 08:57:56 +0000
-Message-ID: <329251.r2198727765@nixpkgs.nixlore.dev>
-In-Reply-To: <329251@nixpkgs.nixlore.dev>
-References: <329251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sysdig: patch 'main.c' to fix build for 6.10-kernel, 0.38.0 -> 0.38.1
+Date: Thu, 25 Jul 2024 10:04:12 +0000
+Message-ID: <329418.merged.1721901852@nixpkgs.nixlore.dev>
+In-Reply-To: <329418@nixpkgs.nixlore.dev>
+References: <329418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329251#pullrequestreview-2198727765
-X-GitHub-Login: DataHearth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329418
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-LGTM outside the fact darwin hashes are not updated
+Merged into master as 094d29e4b79f084579dde8c2def308ca817a7d32.

@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onlyoffice: drop 7.2.0 version
-Date: Wed, 24 Jul 2024 21:30:50 +0000
-Message-ID: <324301.c2248934714@nixpkgs.nixlore.dev>
-In-Reply-To: <324301@nixpkgs.nixlore.dev>
-References: <324301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] emulationstation: refactor
+Date: Thu, 25 Jul 2024 06:45:36 +0000
+Message-ID: <324444.rc1690900399@nixpkgs.nixlore.dev>
+In-Reply-To: <324444.rc1675861035@nixpkgs.nixlore.dev>
+References: <324444@nixpkgs.nixlore.dev> <324444.rc1675861035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324301#issuecomment-2248934714
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324444#discussion_r1690900399
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/em/emulationstation/package.nix b/pkgs/by-name/em/emulationstation/package.nix
+> @@ -1,31 +1,32 @@
+> [...]
+> +  libGL,
+> +  libGLU,
+> +  libvlc,
+> +  pkg-config,
+> +  rapidjson,
+> +  stdenv,
+> +  # Configurable options
+> +  sources ? callPackage ./sources.nix { },
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1853
+This accidentally got dropped?

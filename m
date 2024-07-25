@@ -1,21 +1,32 @@
-From: "the-sun-will-rise-tomorrow" <the-sun-will-rise-tomorrow@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failing to create a docker image with runAsRoot
-Date: Thu, 25 Jul 2024 05:57:22 +0000
-Message-ID: <325308.c2249520440@nixpkgs.nixlore.dev>
-In-Reply-To: <325308@nixpkgs.nixlore.dev>
-References: <325308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.py-serializable: 1.0.3 -> 1.1.0
+Date: Thu, 25 Jul 2024 17:22:40 +0000
+Message-ID: <325554.c2251027127@nixpkgs.nixlore.dev>
+In-Reply-To: <325554@nixpkgs.nixlore.dev>
+References: <325554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325308#issuecomment-2249520440
-X-GitHub-Login: the-sun-will-rise-tomorrow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325554#issuecomment-2251027127
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I see some workarounds there
+Result of `nixpkgs-review pr 325554` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Note that those workarounds need to be applied to the VM that dockerTools creates and runs, not the host machine running `nix-build`.
+  14 packages built:
 
-> and then switch to the new option once this is merged
-
-It would help if you could test that the patch fixes the problem you were seeing in the first place, and make a note on the pull request to that effect.
+- checkov
+- checkov.dist
+- cyclonedx-python
+- cyclonedx-python.dist
+- pip-audit
+- pip-audit.dist
+- python311Packages.cyclonedx-python-lib
+- python311Packages.cyclonedx-python-lib.dist
+- python311Packages.py-serializable
+- python311Packages.py-serializable.dist
+- python312Packages.cyclonedx-python-lib
+- python312Packages.cyclonedx-python-lib.dist
+- python312Packages.py-serializable
+- python312Packages.py-serializable.dist

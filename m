@@ -1,34 +1,67 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "pallix" <pallix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fetch-yarn-deps: improve diagnostic messages
-Date: Thu, 25 Jul 2024 09:40:01 +0000
-Message-ID: <329863.patch.9cac7a747520@nixpkgs.nixlore.dev>
-In-Reply-To: <329863@nixpkgs.nixlore.dev>
-References: <329863@nixpkgs.nixlore.dev>
+Subject: cassandra cqlsh is not working
+Date: Thu, 25 Jul 2024 09:46:47 +0000
+Message-ID: <329864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329863/commits/9cac7a7475204ad62ce9a863f5e972224f8ddfc6
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329864
+X-GitHub-Login: pallix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When the hash of an url being fetched does not match the expected value, this
-commit will cause fetch-yarn-deps to include the url in the error message to
-assist debugging.
----
- pkgs/build-support/node/fetch-yarn-deps/index.js | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Describe the bug
 
-diff --git a/pkgs/build-support/node/fetch-yarn-deps/index.js b/pkgs/build-support/node/fetch-yarn-deps/index.js
-index 44af9c821f80..400b64d2e920 100755
---- a/pkgs/build-support/node/fetch-yarn-deps/index.js
-+++ b/pkgs/build-support/node/fetch-yarn-deps/index.js
-@@ -39,7 +39,7 @@ const downloadFileHttps = (fileName, url, expectedHash, hashType = 'sha1') => {
- 				const h = hash.read()
- 				if (expectedHash === undefined){
- 					console.log(`Warning: lockfile url ${url} doesn't end in "#<hash>" to validate against. Downloaded file had hash ${h}.`);
--				} else if (h != expectedHash) return reject(new Error(`hash mismatch, expected ${expectedHash}, got ${h}`))
-+				} else if (h != expectedHash) return reject(new Error(`hash mismatch, expected ${expectedHash}, got ${h} for ${url}`))
- 				resolve()
- 			})
-                         res.on('error', e => reject(e))
+The `cqlsh` CLI tool provided by the `cassandra` package throws a Python related error when executed.
+```
+> nix shell nixpkgs#cassandra
+> cqlsh
+
+Python Cassandra driver not installed, or not on PYTHONPATH.
+You might try "pip install cassandra-driver".
+
+Python: /nix/store/6b1fqdwb3g56j5pazv8zkx9qd0mv3wiz-python3-3.11.9/bin/python3
+Module load path: ['/nix/store/0lvxvbpdnz78gm1ph8n7ymh3jv3zfvis-cassandra-4.1.2/bin', '/nix/store/6b1fqdwb3g56j5pazv8zkx9qd0mv3wiz-python3-3.11.9/lib/python311.zip', '/nix/store/6b1fqdwb3g56j5pazv8zkx9qd0mv3wiz-python3-3.11.9/lib/python3.11', '/nix/store/6b1fqdwb3g56j5pazv8zkx9qd0mv3wiz-python3-3.11.9/lib/python3.11/lib-dynload', '/nix/store/6b1fqdwb3g56j5pazv8zkx9qd0mv3wiz-python3-3.11.9/lib/python3.11/site-packages']
+
+Error: No module named 'cassandra'
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+
+1. > nix shell nixpkgs#cassandra
+2. > cqlsh
+
+### Expected behavior
+
+I expect the CLI tool to run without throwing a Python error
+
+### Additional context
+
+I'm testing with nixpkgs unstable.
+
+### Notify maintainers
+
+@roberth @turion @neosimsim
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.36, NixOS, 24.11 (Vicuna), 24.11.20240701.00d80d1`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.4`
+ - nixpkgs: `/nix/store/j4jzjbr302cw5bl0n3pch5j9bh5qwmaj-source`
+
+
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/329864

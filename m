@@ -1,100 +1,175 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "commiterate" <111539270+commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sonar-scanner-cli: 4.7.0.2747 -> 6.2.1.4610
-Date: Thu, 25 Jul 2024 00:47:50 +0000
-Message-ID: <329764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sonar-scanner-cli: 4.7.0.2747 -> 6.2.1.4610
+Date: Thu, 25 Jul 2024 00:47:51 +0000
+Message-ID: <329764.patch.15274d3efe10@nixpkgs.nixlore.dev>
+In-Reply-To: <329764@nixpkgs.nixlore.dev>
+References: <329764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329764/commits/15274d3efe10be219fe7f4bcbeae18555ee7a02a
 X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-* Update `sonar-scanner-cli` from 4.7.0.2747 ([release](https://github.com/SonarSource/sonar-scanner-cli/releases/tag/4.7.0.2747)) → 6.2.1.4610 ([release](https://github.com/SonarSource/sonar-scanner-cli/releases/tag/6.2.1.4610)).
-* Change from pre-built binaries to source build using `maven.buildMavenPackage` ([docs](https://nixos.org/manual/nixpkgs/unstable/#maven-buildmavenpackage)).
-   * Options for `maven.buildMavenPackage` are based on the [`ktfmt` Nix package](https://github.com/NixOS/nixpkgs/tree/18c8da898c60e1e4a3612cd22137f255b1d87cca/pkgs/by-name/kt/ktfmt) and [`h2` Nix package](https://github.com/NixOS/nixpkgs/tree/18c8da898c60e1e4a3612cd22137f255b1d87cca/pkgs/by-name/h2/h2).
-* Add support for aarch64 Linux + macOS (Darwin).
-   * Closes https://github.com/NixOS/nixpkgs/issues/328044.
-* Fix license from GPL-3.0 to LGPL-3.0.
-* Make auto-upgradable by `nix-update`.
-   * ~~The `pom.xml` patch throws in some potential wrenches. Currently asking upstream to lock these instead of us patching it in as it's mutually beneficial (https://github.com/SonarSource/sonar-scanner-cli/pull/185).~~
-      * Plugin versions are locked by the parent POM.
-* Migrate from category hierarchy to name-based package directories (`pkgs/by-name`).
-
-`sonar-scanner-cli` uses `maven-assembly-plugin` which produces a `{repository}/target/sonar-scanner-${project.version}.zip` that has the following contents:
-```text
-{repository}/target/sonar-scanner-6.2.1-SNAPSHOT.zip/
-└── sonar-scanner-6.2.1-SNAPSHOT/
-    ├── bin/
-    │   ├── sonar-scanner
-    │   ├── sonar-scanner-debug
-    │   ├── sonar-scanner-debug.bat
-    │   └── sonar-scanner.bat
-    ├── conf/
-    │   └── sonar-scanner.properties
-    └── lib/
-        └── sonar-scanner-cli-6.2.1-SNAPSHOT.jar
-```
-The new build-from-source strategy just does a Maven build then unzips this directory into `$out`.
-
-Basic build + functionality testing:
-```shell
-% nix-build -A sonar-scanner-cli
-# ...
-/nix/store/fv0c2bvaf28xzi17zz8hvpsn519jcwx4-sonar-scanner-cli-6.2.1.4610
-
-% /nix/store/fv0c2bvaf28xzi17zz8hvpsn519jcwx4-sonar-scanner-cli-6.2.1.4610/bin/sonar-scanner --help
-
-usage: sonar-scanner [options]
-
-Options:
- -D,--define <arg>     Define property
- -h,--help             Display help information
- -v,--version          Display version information
- -X,--debug            Produce execution debug output
-
-% /nix/store/fv0c2bvaf28xzi17zz8hvpsn519jcwx4-sonar-scanner-cli-6.2.1.4610/bin/sonar-scanner-debug --help
-Executing SonarScanner CLI in Debug Mode
-SONAR_SCANNER_DEBUG_OPTS="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=8000"
-SONAR_SCANNER_JAVA_OPTS=" -Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=8001"
-Listening for transport dt_socket at address: 8000
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/so/sonar-scanner-cli/package.nix | 81 +++++++++++++++++++
+ .../security/sonar-scanner-cli/default.nix    | 47 -----------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 81 insertions(+), 49 deletions(-)
+ create mode 100644 pkgs/by-name/so/sonar-scanner-cli/package.nix
+ delete mode 100644 pkgs/tools/security/sonar-scanner-cli/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-###### Maintainer pings
-
-@peterromfeldhk
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329764
-base-commit: 60900303b5ebdbf43ede288b704b655b33d5e4a5
+diff --git a/pkgs/by-name/so/sonar-scanner-cli/package.nix b/pkgs/by-name/so/sonar-scanner-cli/package.nix
+new file mode 100644
+index 000000000000..94c03ac15530
+--- /dev/null
++++ b/pkgs/by-name/so/sonar-scanner-cli/package.nix
+@@ -0,0 +1,81 @@
++{
++  lib,
++  coreutils,
++  fetchFromGitHub,
++  jre,
++  libarchive,
++  makeWrapper,
++  maven,
++  nix-update-script,
++}:
++
++maven.buildMavenPackage rec {
++  pname = "sonar-scanner-cli";
++  version = "6.2.1.4610";
++
++  src = fetchFromGitHub {
++    owner = "SonarSource";
++    repo = "sonar-scanner-cli";
++    rev = "refs/tags/${version}";
++    hash = "sha256-k1gZO3h6ZGwxJNQ5QwUH96aDPGpJuEn6HYUsYOpqo+g=";
++  };
++
++  mvnHash = "sha256-RNWE9wjX2CP6G/Hoh/vJExUkTEsSh5D+1PAMZ9TuIh0=";
++
++  mvnParameters = "-Dproject.build.outputTimestamp=1980-01-01T00:00:02Z";
++
++  nativeBuildInputs = [
++    # For bsdtar (name is a misnomer since it handles multiple archive formats) to extract nested directories from .zip files.
++    libarchive
++    makeWrapper
++  ];
++
++  doCheck = false;
++
++  # The .zip file with the programs is placed at "target/sonar-scanner-{project.version}.zip".
++  #
++  # To compute this .zip file path directly, we need to get the project version from the project's pom.xml.
++  #
++  # Parsing pom.xml is unsafe because project versions can be set dynamically. We need to use maven-help-plugin to get the evaluated value instead.
++  #
++  # Network isolation, however, prevents Maven from downloading packages in our shell script so we can't do this:
++  #
++  #   MAVEN_PROJECT_VERSION=$(mvn org.apache.maven.plugins:maven-help-plugin:3.4.1:evaluate \
++  #     -Dmaven.repo.local=.m2 \
++  #     -Dexpression=project.version \
++  #     -DforceStdout \
++  #     --quiet)
++  #
++  # We'll use wildcard expansion instead to find (what should be) the only .zip file in the "target" directory.
++  installPhase = ''
++    mkdir $out
++
++    FILES=(target/sonar-scanner-*.zip)
++    bsdtar --extract --file ''${FILES[0]} --strip-components 1 --directory $out
++
++    wrapProgram $out/bin/sonar-scanner \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          coreutils
++          jre
++        ]
++      } \
++      --set JAVA_HOME ${jre}
++
++    wrapProgram $out/bin/sonar-scanner-debug \
++      --prefix PATH : ${lib.makeBinPath [ coreutils ]}
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Scanner CLI for SonarQube and SonarCloud";
++    homepage = "https://github.com/SonarSource/sonar-scanner-cli";
++    license = lib.licenses.lgpl3Only;
++    mainProgram = "sonar-scanner";
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ peterromfeldhk ];
++  };
++}
+diff --git a/pkgs/tools/security/sonar-scanner-cli/default.nix b/pkgs/tools/security/sonar-scanner-cli/default.nix
+deleted file mode 100644
+index b97a2bc3a105..000000000000
+--- a/pkgs/tools/security/sonar-scanner-cli/default.nix
++++ /dev/null
+@@ -1,47 +0,0 @@
+-{ stdenv, lib, fetchurl, unzip, jre }:
+-
+-let
+-
+-  version = "4.7.0.2747";
+-
+-  sonarScannerArchPackage = {
+-    "x86_64-linux" = {
+-      url = "https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-${version}-linux.zip";
+-      sha256 = "0qy97lcn9nfwg0x32v9x5kh5jswnjyw3wpvxj45z7cddlj2is4iy";
+-    };
+-    "x86_64-darwin" = {
+-      url = "https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-${version}-macosx.zip";
+-      sha256 = "0f8km7wqkw09g01l03kcrjgvq7b6xclzpvb5r64ymsmrc39p0ylp";
+-    };
+-  };
+-
+-in stdenv.mkDerivation rec {
+-  inherit version;
+-  pname = "sonar-scanner-cli";
+-
+-  src = fetchurl sonarScannerArchPackage.${stdenv.hostPlatform.system} or (throw "unsupported system ${stdenv.hostPlatform.system}");
+-
+-  nativeBuildInputs = [ unzip ];
+-
+-  installPhase = ''
+-    mkdir -p $out/lib
+-    cp -r lib/* $out/lib/
+-    mkdir -p $out/bin
+-    cp bin/* $out/bin/
+-    mkdir -p $out/conf
+-    cp conf/* $out/conf/
+-  '';
+-
+-  fixupPhase = ''
+-    substituteInPlace $out/bin/sonar-scanner \
+-      --replace "\$sonar_scanner_home/jre" "${lib.getBin jre}"
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/SonarSource/sonar-scanner-cli";
+-    description = "SonarQube Scanner used to start code analysis";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ peterromfeldhk ];
+-    platforms = builtins.attrNames sonarScannerArchPackage;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 153f1675d545..65f180b036d5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12657,8 +12657,6 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+ 
+-  sonar-scanner-cli = callPackage ../tools/security/sonar-scanner-cli { };
+-
+   snapshot = callPackage ../applications/graphics/snapshot { };
+ 
+   solvespace = callPackage ../applications/graphics/solvespace { };

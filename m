@@ -1,15 +1,23 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] beamPackages.mixRelease: support named releases
-Date: Thu, 25 Jul 2024 22:43:51 +0000
-Message-ID: <329828.c2251521372@nixpkgs.nixlore.dev>
-In-Reply-To: <329828@nixpkgs.nixlore.dev>
-References: <329828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xorg.libX11: fix compiling with llvm
+Date: Thu, 25 Jul 2024 22:43:53 +0000
+Message-ID: <329584.rc1692232536@nixpkgs.nixlore.dev>
+In-Reply-To: <329584.patch.3c6127cf0129@nixpkgs.nixlore.dev>
+References: <329584@nixpkgs.nixlore.dev> <329584.patch.3c6127cf0129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329828#issuecomment-2251521372
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329584#discussion_r1692232536
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you !
+> diff --git a/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh b/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh
+> @@ -6,6 +6,6 @@ for p in "${params[@]}"; do
+>      esac
+>  done
+>  
+> -if $needsTarget; then
+> +if $needsTarget && [[ $0 != *cpp ]]; then
+
+This is pretty opaque. Under what conditions would `$0` not match the result of shell expanding `*cpp` in the current directory? Why is that the correct test?

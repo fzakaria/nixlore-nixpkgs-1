@@ -1,19 +1,32 @@
 From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] pythonPackages: Add OpenStack Octavia client and Neutron bindings
-Date: Thu, 25 Jul 2024 18:26:05 +0000
-Message-ID: <322593.rc1691950766@nixpkgs.nixlore.dev>
-In-Reply-To: <322593.rc1688616717@nixpkgs.nixlore.dev>
-References: <322593@nixpkgs.nixlore.dev> <322593.rc1688616717@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jul 2024 18:42:14 +0000
+Message-ID: <322593.c2251173559@nixpkgs.nixlore.dev>
+In-Reply-To: <322593@nixpkgs.nixlore.dev>
+References: <322593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322593#discussion_r1691950766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322593#issuecomment-2251173559
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-neutronclient/default.nix b/pkgs/development/python-modules/python-neutronclient/default.nix
-> @@ -0,0 +1,97 @@
-> +{ lib
+Result of `nixpkgs-review pr 322593` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Oops sorry, indeed octaviaclient depends on neutronclient package.
+  14 packages built:
+
+- python311Packages.doc8
+- python311Packages.doc8.dist
+- python311Packages.os-client-config
+- python311Packages.os-client-config.dist
+- python311Packages.osprofiler
+- python311Packages.osprofiler.dist
+- python311Packages.python-neutronclient
+- python311Packages.python-neutronclient.dist
+- python311Packages.python-octaviaclient
+- python311Packages.python-octaviaclient.dist
+- python311Packages.tempest
+- python311Packages.tempest.dist
+- python312Packages.doc8
+- python312Packages.doc8.dist

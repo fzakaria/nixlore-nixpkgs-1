@@ -1,64 +1,33 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.univers: refactor
-Date: Thu, 25 Jul 2024 15:12:10 +0000
-Message-ID: <329923.patch.505d414ff9cb@nixpkgs.nixlore.dev>
-In-Reply-To: <329923@nixpkgs.nixlore.dev>
-References: <329923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pandas-stubs: 2.2.0.240218 -> 2.2.2.240603, update/fix deps and tests
+Date: Thu, 25 Jul 2024 15:13:12 +0000
+Message-ID: <329901.c2250636923@nixpkgs.nixlore.dev>
+In-Reply-To: <329901@nixpkgs.nixlore.dev>
+References: <329901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329923/commits/505d414ff9cbe35d3c710d5eb8860b55c68a7ae2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329901#issuecomment-2250636923
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/univers/default.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+Result of `nixpkgs-review pr 329901` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/univers/default.nix b/pkgs/development/python-modules/univers/default.nix
-index 03dec7774ac3..7caf42337978 100644
---- a/pkgs/development/python-modules/univers/default.nix
-+++ b/pkgs/development/python-modules/univers/default.nix
-@@ -5,33 +5,35 @@
-   commoncode,
-   fetchPypi,
-   packaging,
--  pyparsing,
-   pytestCheckHook,
-   pythonOlder,
-   saneyaml,
-   semantic-version,
-   semver,
-+  setuptools,
-   setuptools-scm,
- }:
- 
- buildPythonPackage rec {
-   pname = "univers";
-   version = "30.12.0";
--  format = "setuptools";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-NbsoYfTk5SWyUQZnOdm+ZCXK7wD+DV/updRHqHoU49c=";
-   };
- 
--  nativeBuildInputs = [ setuptools-scm ];
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     attrs
-     packaging
--    pyparsing
-     semantic-version
-     semver
-   ];
+  8 packages failed to build:
+
+- python311Packages.layoutparser
+- python311Packages.layoutparser.dist
+- python311Packages.pdfplumber
+- python311Packages.pdfplumber.dist
+- python312Packages.layoutparser
+- python312Packages.layoutparser.dist
+- python312Packages.pdfplumber
+- python312Packages.pdfplumber.dist
+
+  4 packages built:
+
+- python311Packages.pandas-stubs
+- python311Packages.pandas-stubs.dist
+- python312Packages.pandas-stubs
+- python312Packages.pandas-stubs.dist

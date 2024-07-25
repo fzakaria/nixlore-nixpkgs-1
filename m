@@ -1,25 +1,36 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eza: 0.18.22 -> 0.18.23
-Date: Thu, 25 Jul 2024 11:36:13 +0000
-Message-ID: <329861.c2250115963@nixpkgs.nixlore.dev>
-In-Reply-To: <329861@nixpkgs.nixlore.dev>
-References: <329861@nixpkgs.nixlore.dev>
+Subject: Re: livebook: doesn't work as a service
+Date: Thu, 25 Jul 2024 11:40:51 +0000
+Message-ID: <329869.c2250123293@nixpkgs.nixlore.dev>
+In-Reply-To: <329869@nixpkgs.nixlore.dev>
+References: <329869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329861#issuecomment-2250115963
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329869#issuecomment-2250123293
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cafkafk for a project as big as nixpkgs it's hard to maintain consistent quality of contributions, so yes sometimes commits that don't fit guidelines slip through.
+I've seen this before and I think it was because livebook was trying to generate a `LIVEBOOK_COOKIE` in some weird way.
 
-I do appreciate your contribution, and don't mean to discourage you from doing so.
+This is my current configuration which works:
 
-Indeed ryan doesn't add diff to commit, even though it should, thanks for pointing this out.
+```
+      services.livebook = {
+        enableUserService = true;
+        package = pkgs.livebook;
+        environmentFile = "/home/scvalex/repo/infra/secrets/passwords/livebook";
+        extraPackages = with pkgs; [ gnumake gcc git ];
+      };
+```
 
-I would also like to point that many people do follow this guideline
+```
+LIVEBOOK_PASSWORD = "a long string which is my password"
+LIVEBOOK_NODE = "livebook"
+LIVEBOOK_PORT = 30123
+LIVEBOOK_IFRAME_PORT = 30124
+LIVEBOOK_COOKIE = "livebook"
+```
 
-`git log |  grep -i changelog`
-
-there is also https://github.com/NixOS/nixpkgs/pull/277450#issuecomment-1874218676
+@q60 Could you try manually setting a `LIVEBOOK_COOKIE` in your service setup, please?

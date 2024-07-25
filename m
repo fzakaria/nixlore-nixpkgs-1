@@ -1,50 +1,77 @@
-From: "21CSM" <21CSM@users.noreply.github.com>
+From: "21CSM" <81891917+21CSM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tesseract: 5.3.4 -> 5.4.1
-Date: Thu, 25 Jul 2024 07:29:41 +0000
-Message-ID: <329842@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tesseract: 5.3.4 -> 5.4.1
+Date: Thu, 25 Jul 2024 07:29:42 +0000
+Message-ID: <329842.patch.4baaec994f63@nixpkgs.nixlore.dev>
+In-Reply-To: <329842@nixpkgs.nixlore.dev>
+References: <329842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329842/commits/4baaec994f63fc29b7c18543bb39b09bdd241cd4
 X-GitHub-Login: 21CSM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Bumps tesseract to 5.4.1.
+Diff: https://github.com/tesseract-ocr/tesseract/compare/5.3.4...5.4.1
 
-I am also personally invested in this package, so adding myself as a maintainer.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/tesseract-ocr/tesseract/blob/5.4.1/ChangeLog
 ---
+ .../graphics/tesseract/tesseract5.nix         | 25 +++++++++++++------
+ 1 file changed, 18 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329842
-base-commit: 7c6692836e2e29299d4fc5811b5a27246776f8ce
+diff --git a/pkgs/applications/graphics/tesseract/tesseract5.nix b/pkgs/applications/graphics/tesseract/tesseract5.nix
+index be81a3dd21c9..c691dc614801 100644
+--- a/pkgs/applications/graphics/tesseract/tesseract5.nix
++++ b/pkgs/applications/graphics/tesseract/tesseract5.nix
+@@ -1,17 +1,29 @@
+-{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config
+-, curl, leptonica, libarchive, libpng, libtiff, icu, pango, opencl-headers
+-, Accelerate, CoreGraphics, CoreVideo
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoreconfHook
++, pkg-config
++, curl
++, leptonica
++, libarchive
++, libpng
++, libtiff
++, icu
++, pango
++, Accelerate
++, CoreGraphics
++, CoreVideo
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "tesseract";
+-  version = "5.3.4";
++  version = "5.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "tesseract-ocr";
+     repo = "tesseract";
+     rev = version;
+-    sha256 = "sha256-IKxzDhSM+BPsKyQP3mADAkpRSGHs4OmdFIA+Txt084M=";
++    hash = "sha256-Yce9DVt1RJZkwN7ZlUE57eHm+cB9z7MbdFv8uCiGapo=";
+   };
+ 
+   enableParallelBuilding = true;
+@@ -29,7 +41,6 @@ stdenv.mkDerivation rec {
+     libtiff
+     icu
+     pango
+-    opencl-headers
+   ] ++ lib.optionals stdenv.isDarwin [
+     Accelerate
+     CoreGraphics
+@@ -40,7 +51,7 @@ stdenv.mkDerivation rec {
+     description = "OCR engine";
+     homepage = "https://github.com/tesseract-ocr/tesseract";
+     license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ anselmschueler ];
++    maintainers = with lib.maintainers; [ anselmschueler _21CSM ];
+     platforms = lib.platforms.unix;
+     mainProgram = "tesseract";
+   };

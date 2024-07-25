@@ -1,51 +1,180 @@
-From: "magnouvean" <magnouvean@users.noreply.github.com>
+From: "magnouvean" <c6af1d08-d039-472f-b890-6eaf2e96e961@anonaddy.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] g4music: 3.7.2 -> 3.8 and rename package to gapless
-Date: Thu, 25 Jul 2024 21:44:21 +0000
-Message-ID: <330019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] g4music: rename to gapless and move to pkgs/by-name
+Date: Thu, 25 Jul 2024 21:44:22 +0000
+Message-ID: <330019.patch.dd4feba20555@nixpkgs.nixlore.dev>
+In-Reply-To: <330019@nixpkgs.nixlore.dev>
+References: <330019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330019/commits/dd4feba205556412799f6328fb55ec88ec5d03ea
 X-GitHub-Login: magnouvean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Simple update, but also rename the package to gapless which seems to be the new name, see: [the flathub](https://flathub.org/apps/com.github.neithern.g4music) or [the repo](https://gitlab.gnome.org/neithern/g4music) for proof of this.
-Also removed myself as a maintainer, mainly because I don't really use the app much anymore due to having mostly `qt` apps these days, so it doesn't make much sense for me to maintain it anymore (I was going to do this anyway so might as well do it in this pr).
-
-I don't know if there is some specific things needed when renaming packages, so this might not be perfect. I also kept the `mainProgram` to `g4music` since the binary is still called this.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/g4music/default.nix | 60 ---------------------
+ pkgs/by-name/ga/gapless/package.nix         | 60 +++++++++++++++++++++
+ pkgs/top-level/aliases.nix                  |  1 +
+ pkgs/top-level/all-packages.nix             |  2 -
+ 4 files changed, 61 insertions(+), 62 deletions(-)
+ delete mode 100644 pkgs/applications/audio/g4music/default.nix
+ create mode 100644 pkgs/by-name/ga/gapless/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330019
-base-commit: f6458bf397f20f2d02b4e3eeb8de3828253ff756
+diff --git a/pkgs/applications/audio/g4music/default.nix b/pkgs/applications/audio/g4music/default.nix
+deleted file mode 100644
+index cbf5aef45c27..000000000000
+--- a/pkgs/applications/audio/g4music/default.nix
++++ /dev/null
+@@ -1,60 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitLab
+-, desktop-file-utils
+-, gitUpdater
+-, gobject-introspection
+-, gst_all_1
+-, gtk4
+-, libadwaita
+-, meson
+-, ninja
+-, pkg-config
+-, vala
+-, wrapGAppsHook4
+-}:
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "g4music";
+-  version = "3.7.2";
+-
+-  src = fetchFromGitLab {
+-    domain = "gitlab.gnome.org";
+-    owner = "neithern";
+-    repo = "g4music";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-fG8OBAzdCdr3Yo8Vei93HlNa2TIL5gxWG+0jFYjSDZ8=";
+-  };
+-
+-  nativeBuildInputs = [
+-    desktop-file-utils
+-    gobject-introspection
+-    meson
+-    ninja
+-    pkg-config
+-    vala
+-    wrapGAppsHook4
+-  ];
+-
+-  buildInputs = [
+-    gtk4
+-    libadwaita
+-  ] ++ (with gst_all_1; [
+-    gst-plugins-bad
+-    gst-plugins-base
+-    gst-plugins-good
+-    gstreamer
+-  ]);
+-
+-  passthru.updateScript = gitUpdater {
+-    rev-prefix = "v";
+-  };
+-
+-  meta = with lib; {
+-    description = "Beautiful, fast, fluent, light weight music player written in GTK4";
+-    mainProgram = "g4music";
+-    homepage = "https://gitlab.gnome.org/neithern/g4music";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ magnouvean ];
+-    platforms = platforms.linux;
+-  };
+-})
+diff --git a/pkgs/by-name/ga/gapless/package.nix b/pkgs/by-name/ga/gapless/package.nix
+new file mode 100644
+index 000000000000..4df77bb601a3
+--- /dev/null
++++ b/pkgs/by-name/ga/gapless/package.nix
+@@ -0,0 +1,60 @@
++{ lib
++, stdenv
++, fetchFromGitLab
++, desktop-file-utils
++, gitUpdater
++, gobject-introspection
++, gst_all_1
++, gtk4
++, libadwaita
++, meson
++, ninja
++, pkg-config
++, vala
++, wrapGAppsHook4
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gapless";
++  version = "3.7.2";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "neithern";
++    repo = "g4music";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-fG8OBAzdCdr3Yo8Vei93HlNa2TIL5gxWG+0jFYjSDZ8=";
++  };
++
++  nativeBuildInputs = [
++    desktop-file-utils
++    gobject-introspection
++    meson
++    ninja
++    pkg-config
++    vala
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    gtk4
++    libadwaita
++  ] ++ (with gst_all_1; [
++    gst-plugins-bad
++    gst-plugins-base
++    gst-plugins-good
++    gstreamer
++  ]);
++
++  passthru.updateScript = gitUpdater {
++    rev-prefix = "v";
++  };
++
++  meta = with lib; {
++    description = "Beautiful, fast, fluent, light weight music player written in GTK4";
++    mainProgram = "g4music";
++    homepage = "https://gitlab.gnome.org/neithern/g4music";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ ];
++    platforms = platforms.linux;
++  };
++})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 99116ed6f119..81004e5303b3 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -460,6 +460,7 @@ mapAliases ({
+ 
+   ### G ###
+ 
++  g4music = gapless; # Added 2024-07-26
+   g4py = python3Packages.geant4; # Added 2020-06-06
+   garage_0_7 = throw "garage 0.7.x has been removed as it is EOL. Please upgrade to 0.8 series."; # Added 2023-10-10
+   garage_0_7_3 = throw "garage 0.7.x has been removed as it is EOL. Please upgrade to 0.8 series."; # Added 2023-10-10
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 965fa97f3885..fbf2eb057ace 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30910,8 +30910,6 @@ with pkgs;
+ 
+   svox = callPackage ../applications/audio/svox { };
+ 
+-  g4music = callPackage ../applications/audio/g4music { };
+-
+   genesys = callPackage ../applications/misc/genesys { };
+ 
+   giada = callPackage ../applications/audio/giada { };

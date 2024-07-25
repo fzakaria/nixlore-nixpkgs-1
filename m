@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: 0.10.0 -> 0.10.1
-Date: Thu, 25 Jul 2024 05:48:57 +0000
-Message-ID: <329637.c2249512066@nixpkgs.nixlore.dev>
-In-Reply-To: <329637@nixpkgs.nixlore.dev>
-References: <329637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bdf2psf: 1.229 -> 1.230
+Date: Thu, 25 Jul 2024 05:49:34 +0000
+Message-ID: <329605.merged.1721886574@nixpkgs.nixlore.dev>
+In-Reply-To: <329605@nixpkgs.nixlore.dev>
+References: <329605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329637#issuecomment-2249512066
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329605
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How would I be able to build them one after the other using nixpkgs-review?
-
-I don't think that this is possible.
+Merged into master as 2646babf7fad2a3b1b631ca744b1dc669f5b727d.

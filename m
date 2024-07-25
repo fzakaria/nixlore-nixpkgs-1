@@ -1,19 +1,28 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodejs_22: 22.4.1 -> 22.5.1
-Date: Thu, 25 Jul 2024 06:50:05 +0000
-Message-ID: <327967.r2198449519@nixpkgs.nixlore.dev>
-In-Reply-To: <327967@nixpkgs.nixlore.dev>
-References: <327967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.whool: init at 1.0.1
+Date: Thu, 25 Jul 2024 08:10:38 +0000
+Message-ID: <327887.rc1691028383@nixpkgs.nixlore.dev>
+In-Reply-To: <327887.rc1689407943@nixpkgs.nixlore.dev>
+References: <327887@nixpkgs.nixlore.dev> <327887.rc1689407943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327967#pullrequestreview-2198449519
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327887#discussion_r1691028383
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/whool/default.nix b/pkgs/development/python-modules/whool/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  dependencies = [
+> +    manifestoo-core
+> +    wheel
+> +  ] ++ lib.optionals (pythonOlder "3.11") [
+> +    tomli
+> +  ] ++ lib.optionals (pythonOlder "3.8") [
+> +    importlib-metadata
+> +  ];
 
-👍
-
-Reviewed-by: tie <tie@users.noreply.github.com>
+You should support it downstream if necessary.
+Python 3.7 is already EOL.

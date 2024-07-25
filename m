@@ -1,29 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bdsim: init at 1.1.1
-Date: Thu, 25 Jul 2024 09:45:22 +0000
-Message-ID: <321910.rc1691160194@nixpkgs.nixlore.dev>
-In-Reply-To: <321910.patch.5645ed1b6b20@nixpkgs.nixlore.dev>
-References: <321910@nixpkgs.nixlore.dev> <321910.patch.5645ed1b6b20@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsLLVM.linux
+Date: Thu, 25 Jul 2024 23:10:40 +0000
+Message-ID: <321667.c2251548601@nixpkgs.nixlore.dev>
+In-Reply-To: <321667@nixpkgs.nixlore.dev>
+References: <321667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321910#discussion_r1691160194
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321667#issuecomment-2251548601
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bdsim/default.nix b/pkgs/development/python-modules/bdsim/default.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +    dev = [
-> +      coverage
-> +      flake8
-> +      pytest
-> +      pytest-timeout
-> +      pytest-xvfb
-> +      sympy
-> +    ];
+Found this thread which seems to be related: https://www.linuxquestions.org/questions/slackware-14/error-building-kernel-6-1-44-on-current-with-clang-4175727865/
 
-```suggestion
-```
-Since `dev` is a package set for the developer, we don't need to add it.
+Looks like we'll have to get this patch in: https://lore.kernel.org/lkml/20230809-gds-v1-1-eaac90b0cbcc@google.com/

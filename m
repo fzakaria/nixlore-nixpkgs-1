@@ -1,26 +1,49 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.*: disable strictDeps
-Date: Thu, 25 Jul 2024 05:30:10 +0000
-Message-ID: <329822.c2249494436@nixpkgs.nixlore.dev>
-In-Reply-To: <329822@nixpkgs.nixlore.dev>
-References: <329822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libseccomp: disable broken tests on llvm
+Date: Thu, 25 Jul 2024 05:31:13 +0000
+Message-ID: <329827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329822#issuecomment-2249494436
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329827
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah, i hacked one kde package to get access to `mkKdeDerivation` with cmake overriden. there is probably a better way to do it but looped over all attribs with cmake in nativeBuildInputs and strictDeps set and then just tried to build with the fixed cmake.
-eg:
-```
-    if [[ ${attr} == kdePackages.* ]]; then
-        # hack for kdePackages becase mkKdeDerivation is not an accessible
-        # attribute and provides cmake added a passthru for access.
-        cmd=(nix-build --no-out-link -E "with import ./.{}; ${attr}.override { mkKdeDerivation = kdePackages.yakuake.passthru.dev.override { cmake = cmake2;}; }")
-        # nix-build -E 'with import ./.{}; kdePackages.kdebugsettings.overrideAttrs { strictDeps = false; }'
-    else
-        cmd=(nix-build --no-out-link -E "with import ./. {}; ${attr}.override { cmake = cmake2; }")
-    fi
-```
+## Description of changes
+
+Discovered in https://github.com/RossComputerGuy/nixpkgs-llvm-ws/runs/27894511542, many tests fails under `pkgsLLVM.libseccomp` so we disable it until they are fixed.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/329827
+base-commit: f5fd8730397b9951d24de58f51a5e9cb327e2a85

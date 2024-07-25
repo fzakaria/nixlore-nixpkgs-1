@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.litellm: 1.41.21 -> 1.41.28
-Date: Thu, 25 Jul 2024 00:51:59 +0000
-Message-ID: <329644.merged.1721868719@nixpkgs.nixlore.dev>
-In-Reply-To: <329644@nixpkgs.nixlore.dev>
-References: <329644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] arc-browser: 1.51.0-51691 -> 1.52.0-51895
+Date: Thu, 25 Jul 2024 00:54:29 +0000
+Message-ID: <329750.r2198036020@nixpkgs.nixlore.dev>
+In-Reply-To: <329750@nixpkgs.nixlore.dev>
+References: <329750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329644
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329750#pullrequestreview-2198036020
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dae7b0dc63f9cb2e6155d1f042a240610c6bc84e.
+Approved.
+
+Reviewed-by: 4evy <4evy@users.noreply.github.com>

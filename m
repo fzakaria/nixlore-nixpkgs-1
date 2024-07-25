@@ -1,27 +1,28 @@
 From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] datalad: 1.0.2 -> 1.1.1, add tests
-Date: Thu, 25 Jul 2024 05:46:39 +0000
-Message-ID: <329398.rc1690849027@nixpkgs.nixlore.dev>
-In-Reply-To: <329398.rc1690303335@nixpkgs.nixlore.dev>
-References: <329398@nixpkgs.nixlore.dev> <329398.rc1690303335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] datalad-gooey: init at unstable-2024-02-20
+Date: Thu, 25 Jul 2024 05:57:16 +0000
+Message-ID: <329403.rc1690857137@nixpkgs.nixlore.dev>
+In-Reply-To: <329403.rc1690324569@nixpkgs.nixlore.dev>
+References: <329403@nixpkgs.nixlore.dev> <329403.rc1690324569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329398#discussion_r1690849027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329403#discussion_r1690857137
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/datalad/default.nix b/pkgs/applications/version-management/datalad/default.nix
-> @@ -1,69 +1,91 @@
+> diff --git a/pkgs/development/python-modules/datalad-next/default.nix b/pkgs/development/python-modules/datalad-next/default.nix
+> @@ -0,0 +1,106 @@
 > [...]
-> +      python-dateutil
+> +    more-itertools
+> +  ];
 > +
-> +      # metadata-extra
-> +      pyyaml
-> +      mutagen
-> +      exifread
-> +      python-xmp-toolkit
-> +      pillow
+> +  preCheck = ''
+> +    export HOME=$TMPDIR
+> +  '';
+> +
+> +  nativeCheckInputs = [
 
-Oh yes, I must've overlooked them. Resolved.
+It seems you are right. I'm a bit confused, because I disabled some tests because of the executed pytest phase. When I now run it again, it actually does not run the tests..Who knows. 
+I'll just add the `pytestCheckHook`

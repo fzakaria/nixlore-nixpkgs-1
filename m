@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ray: 2.32.0 -> 2.33.0
-Date: Thu, 25 Jul 2024 21:22:58 +0000
-Message-ID: <330006.c2251419250@nixpkgs.nixlore.dev>
-In-Reply-To: <330006@nixpkgs.nixlore.dev>
-References: <330006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.05] nixos/gitlab: replace git package with bundled git
+Date: Thu, 25 Jul 2024 21:23:26 +0000
+Message-ID: <329631.r2200490562@nixpkgs.nixlore.dev>
+In-Reply-To: <329631@nixpkgs.nixlore.dev>
+References: <329631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330006#issuecomment-2251419250
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329631#pullrequestreview-2200490562
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330006` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
+
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>

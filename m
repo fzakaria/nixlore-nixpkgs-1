@@ -1,39 +1,42 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/28] rasm: remove overuse of `with lib;`
-Date: Thu, 25 Jul 2024 23:24:00 +0000
-Message-ID: <330035.patch.f0bca4ba720a@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/28] tuifimanager: remove overuse of `with lib;`
+Date: Thu, 25 Jul 2024 23:24:01 +0000
+Message-ID: <330035.patch.c010421875a8@nixpkgs.nixlore.dev>
 In-Reply-To: <330035@nixpkgs.nixlore.dev>
 References: <330035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330035/commits/f0bca4ba720abc9b4feb500db37bdd909da94c5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330035/commits/c010421875a8e9a8c99e54f616ba4912143e0ba2
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ra/rasm/package.nix | 6 +++---
+ pkgs/by-name/tu/tuifimanager/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ra/rasm/package.nix b/pkgs/by-name/ra/rasm/package.nix
-index a1708485e871..5e79bb7ae9b8 100644
---- a/pkgs/by-name/ra/rasm/package.nix
-+++ b/pkgs/by-name/ra/rasm/package.nix
-@@ -18,13 +18,13 @@ stdenv.mkDerivation rec {
-     install -Dt $out/bin rasm
-   '';
+diff --git a/pkgs/by-name/tu/tuifimanager/package.nix b/pkgs/by-name/tu/tuifimanager/package.nix
+index 8b214453a788..15706439a30a 100644
+--- a/pkgs/by-name/tu/tuifimanager/package.nix
++++ b/pkgs/by-name/tu/tuifimanager/package.nix
+@@ -62,7 +62,7 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   pythonImportsCheck = [ "TUIFIManager" ];
  
 -  meta = with lib; {
 +  meta = {
-     homepage = "http://rasm.wikidot.com/english-index:home";
-     description = "Z80 assembler";
-     mainProgram = "rasm";
-     # use -n option to display all licenses
--    license = licenses.mit; # expat version
-+    license = lib.licenses.mit; # expat version
-     maintainers = with lib.maintainers; [ sigmanificient ];
--    platforms = platforms.all;
-+    platforms = lib.platforms.all;
+     description = "Cross-platform terminal-based termux-oriented file manager";
+     longDescription = ''
+       A cross-platform terminal-based termux-oriented file manager (and component),
+@@ -70,8 +70,8 @@ python3.pkgs.buildPythonApplication rec {
+       attempt to get more attention to the Uni-Curses project.
+     '';
+     homepage = "https://github.com/GiorgosXou/TUIFIManager";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ michaelBelsanti sigmanificient ];
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ michaelBelsanti sigmanificient ];
+     mainProgram = "tuifi";
    };
  }

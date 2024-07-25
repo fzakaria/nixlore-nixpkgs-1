@@ -1,32 +1,16 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mrmaxmeier" <Mrmaxmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/xkb: extract from xserver
-Date: Sun, 21 Jul 2024 17:44:26 +0000
-Message-ID: <308475.rc1685784533@nixpkgs.nixlore.dev>
-In-Reply-To: <308475@nixpkgs.nixlore.dev>
-References: <308475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appstream: 1.0.2 -> 1.0.3
+Date: Thu, 25 Jul 2024 08:45:09 +0000
+Message-ID: <308180.c2249797267@nixpkgs.nixlore.dev>
+In-Reply-To: <308180@nixpkgs.nixlore.dev>
+References: <308180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308475#discussion_r1685784533
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308180#issuecomment-2249797267
+X-GitHub-Login: Mrmaxmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/xkb.nix b/nixos/modules/services/desktops/xkb.nix
-> @@ -41,19 +148,17 @@ in
-> [...]
->  
->    config = lib.mkIf cfg.enable {
-> -    environment.etc."X11/xkb".source = config.services.xkb.dir;
-> +    environment = {
-> +      etc."X11/xkb".source = config.services.xkb.dir;
-> +      # runtime override supported by multiple libraries e. g. libxkbcommon
-> +      # https://xkbcommon.org/doc/current/group__include-path.html
-> +      sessionVariables.XKB_CONFIG_ROOT = config.services.xkb.dir;
-
-Regarding the commit message
-
-> environment.sessionVariables.XKB_CONFIG_ROOT is not always set to make
-> things more consistent.
-
-Did you mean “_now_ always set” as it was not always set before either?
+This version bump changes some detail in the build system (https://github.com/ximion/appstream/pull/620) and breaks downstream users of `appstream-qt` on `staging-next` (#328673): https://hydra.nixos.org/build/267318864/nixlog/1/tail
+I'm not familiar enough with nix and meson to propose a fix though.

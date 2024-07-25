@@ -1,19 +1,22 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 11.13.0 -> 11.14.0
-Date: Thu, 25 Jul 2024 16:32:35 +0000
-Message-ID: <329932.c2250902665@nixpkgs.nixlore.dev>
-In-Reply-To: <329932@nixpkgs.nixlore.dev>
-References: <329932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1196 -> 3.0.1197
+Date: Thu, 25 Jul 2024 16:34:25 +0000
+Message-ID: <329927.c2250908499@nixpkgs.nixlore.dev>
+In-Reply-To: <329927@nixpkgs.nixlore.dev>
+References: <329927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329932#issuecomment-2250902665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329927#issuecomment-2250908499
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 329932` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 329927` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  4 packages built:
 
-- cnspec
+- python311Packages.tencentcloud-sdk-python
+- python311Packages.tencentcloud-sdk-python.dist
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist

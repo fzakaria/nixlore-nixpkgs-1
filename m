@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshesame: 0.0.35 -> 0.0.38
-Date: Thu, 25 Jul 2024 22:57:13 +0000
-Message-ID: <329851.merged.1721948233@nixpkgs.nixlore.dev>
-In-Reply-To: <329851@nixpkgs.nixlore.dev>
-References: <329851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-deb: 2.5.0 -> 2.5.1
+Date: Thu, 25 Jul 2024 22:57:47 +0000
+Message-ID: <329847.r2200587725@nixpkgs.nixlore.dev>
+In-Reply-To: <329847@nixpkgs.nixlore.dev>
+References: <329847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329847#pullrequestreview-2200587725
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 080d97a6400dc34875a37e568e74759ede2bda3c.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

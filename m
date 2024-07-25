@@ -1,35 +1,39 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ruff: 0.5.4 -> 0.5.5
-Date: Thu, 25 Jul 2024 16:11:43 +0000
-Message-ID: <329933.c2250843264@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jul 2024 16:17:03 +0000
+Message-ID: <329933.c2250864320@nixpkgs.nixlore.dev>
 In-Reply-To: <329933@nixpkgs.nixlore.dev>
 References: <329933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329933#issuecomment-2250843264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329933#issuecomment-2250864320
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 329933` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 329933` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
+  8 packages marked as broken and skipped:
 
 - khoj
 - khoj.dist
+- open-webui
+- open-webui.dist
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
 
   2 packages failed to build:
 
 - nbqa
 - nbqa.dist
 
-  77 packages built:
+  71 packages built:
 
 - dmarc-metrics-exporter
 - dmarc-metrics-exporter.dist
-- open-webui
-- open-webui.dist
 - pentestgpt
 - pentestgpt.dist
 - python311Packages.instructor
@@ -37,8 +41,6 @@ Result of `nixpkgs-review pr 329933` run on x86_64-linux [1](https://github.com/
 - python311Packages.langchain
 - python311Packages.langchain-azure-dynamic-sessions
 - python311Packages.langchain-azure-dynamic-sessions.dist
-- python311Packages.langchain-chroma
-- python311Packages.langchain-chroma.dist
 - python311Packages.langchain-community
 - python311Packages.langchain-community.dist
 - python311Packages.langchain-core
@@ -71,8 +73,6 @@ Result of `nixpkgs-review pr 329933` run on x86_64-linux [1](https://github.com/
 - python312Packages.langchain
 - python312Packages.langchain-azure-dynamic-sessions
 - python312Packages.langchain-azure-dynamic-sessions.dist
-- python312Packages.langchain-chroma
-- python312Packages.langchain-chroma.dist
 - python312Packages.langchain-community
 - python312Packages.langchain-community.dist
 - python312Packages.langchain-core

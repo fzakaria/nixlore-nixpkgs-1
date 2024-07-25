@@ -1,67 +1,21 @@
 From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnulib: Fix path to perl in prefix-gnulib-mk
-Date: Thu, 25 Jul 2024 18:47:21 +0000
-Message-ID: <274161.c2251181787@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jul 2024 18:58:10 +0000
+Message-ID: <274161.c2251201559@nixpkgs.nixlore.dev>
 In-Reply-To: <274161@nixpkgs.nixlore.dev>
 References: <274161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274161#issuecomment-2251181787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274161#issuecomment-2251201559
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 274161` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I decided to take another approach with this PR, @pbsds: Instead of replacing the hash-bang just the `exec perl` is replaced.
 
-  22 packages marked as broken and skipped:
+I've built a recent master commit (1afb04e9977371c5a6f043a039ad829ed5e5c33d) on x86_64-linux and this PR branch, both show the same packages that failed to build (see previous `nixpkgs-review` comment).
 
-- python311Packages.torchWithRocm
-- python311Packages.torchWithRocm.cxxdev
-- python311Packages.torchWithRocm.dev
-- python311Packages.torchWithRocm.dist
-- python311Packages.torchWithRocm.lib
-- python312Packages.torchWithRocm
-- python312Packages.torchWithRocm.cxxdev
-- python312Packages.torchWithRocm.dev
-- python312Packages.torchWithRocm.dist
-- python312Packages.torchWithRocm.lib
-- rocmPackages.migraphx
-- rocmPackages.mivisionx
-- rocmPackages.mivisionx-cpu
-- rocmPackages.mivisionx-hip
-- rocmPackages_5.mivisionx
-- rocmPackages_5.mivisionx-cpu
-- rocmPackages_5.mivisionx-hip
-- rocmPackages_5.mivisionx-opencl
-- rocmPackages_6.migraphx
-- rocmPackages_6.mivisionx
-- rocmPackages_6.mivisionx-cpu
-- rocmPackages_6.mivisionx-hip
+At this point I'd like to believe that these failures are unrelated to this PR.
 
-  5 packages failed to build:
-
-- rocmPackages.miopen (rocmPackages.miopen-hip ,rocmPackages_6.miopen ,rocmPackages_6.miopen-hip)
-- rocmPackages_5.migraphx
-- rocmPackages_5.miopen (rocmPackages_5.miopen-hip)
-- rocmPackages_5.miopen-opencl
-- zluda
-
-  16 packages built:
-
-- gnu-pw-mgr
-- gnulib
-- idutils
-- lbzip2
-- lua51Packages.lrexlib-gnu
-- luaPackages.lrexlib-gnu (lua52Packages.lrexlib-gnu)
-- lua53Packages.lrexlib-gnu
-- lua54Packages.lrexlib-gnu
-- luajitPackages.lrexlib-gnu
-- python311Packages.condaInstallHook
-- python312Packages.condaInstallHook
-- surf-display
-- wget2
-- wget2.dev
-- wget2.lib
-- xprintidle-ng
+Can you verify/double-check this and give this PR another review, please?

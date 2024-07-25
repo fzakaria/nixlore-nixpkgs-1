@@ -1,49 +1,85 @@
-From: "carbolymer" <carbolymer@users.noreply.github.com>
+From: "Mateusz Galazyn" <carbolymer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/jackett: add configurable port
-Date: Thu, 25 Jul 2024 18:30:59 +0000
-Message-ID: <329968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/jackett: add configurable port
+Date: Thu, 25 Jul 2024 18:31:00 +0000
+Message-ID: <329968.patch.a0906cbd16be@nixpkgs.nixlore.dev>
+In-Reply-To: <329968@nixpkgs.nixlore.dev>
+References: <329968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329968/commits/a0906cbd16bef20334fc363a60deeaec960987fb
 X-GitHub-Login: carbolymer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds configuration options `services.jackett.port`. By default it's set to the default jackett port 9117.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/jackett.nix | 12 ++++++++++--
+ nixos/tests/jackett.nix                 | 14 +++++++++-----
+ 2 files changed, 19 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329968
-base-commit: a75ae8c786097924c2dd0dadb36cbd45b317d162
+diff --git a/nixos/modules/services/misc/jackett.nix b/nixos/modules/services/misc/jackett.nix
+index 8b5011ce0d81..a843f400b031 100644
+--- a/nixos/modules/services/misc/jackett.nix
++++ b/nixos/modules/services/misc/jackett.nix
+@@ -11,6 +11,14 @@ in
+     services.jackett = {
+       enable = mkEnableOption "Jackett, API support for your favorite torrent trackers";
+ 
++      port = mkOption {
++        default = 9117;
++        type = types.port;
++        description = ''
++          Port serving the web interface
++        '';
++      };
++
+       dataDir = mkOption {
+         type = types.str;
+         default = "/var/lib/jackett/.config/Jackett";
+@@ -53,13 +61,13 @@ in
+         Type = "simple";
+         User = cfg.user;
+         Group = cfg.group;
+-        ExecStart = "${cfg.package}/bin/Jackett --NoUpdates --DataFolder '${cfg.dataDir}'";
++        ExecStart = "${cfg.package}/bin/Jackett --NoUpdates --Port ${toString cfg.port} --DataFolder '${cfg.dataDir}'";
+         Restart = "on-failure";
+       };
+     };
+ 
+     networking.firewall = mkIf cfg.openFirewall {
+-      allowedTCPPorts = [ 9117 ];
++      allowedTCPPorts = [ cfg.port ];
+     };
+ 
+     users.users = mkIf (cfg.user == "jackett") {
+diff --git a/nixos/tests/jackett.nix b/nixos/tests/jackett.nix
+index bc8b724e8b4b..4e65cb61d17a 100644
+--- a/nixos/tests/jackett.nix
++++ b/nixos/tests/jackett.nix
+@@ -1,17 +1,21 @@
+ import ./make-test-python.nix ({ lib, ... }:
+ 
+-{
++let
++  jackettPort = 9117;
++in {
+   name = "jackett";
+   meta.maintainers = with lib.maintainers; [ etu ];
+ 
+   nodes.machine =
+-    { pkgs, ... }:
+-    { services.jackett.enable = true; };
++    { pkgs, ... }: {
++      services.jackett.enable = true;
++      services.jackett.port = jackettPort;
++    };
+ 
+   testScript = ''
+     machine.start()
+     machine.wait_for_unit("jackett.service")
+-    machine.wait_for_open_port(9117)
+-    machine.succeed("curl --fail http://localhost:9117/")
++    machine.wait_for_open_port(${toString jackettPort})
++    machine.succeed("curl --fail http://localhost:${toString jackettPort}/")
+   '';
+ })

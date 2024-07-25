@@ -1,31 +1,25 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Document editorconfig and nixfmt, remove manual rules
-Date: Thu, 25 Jul 2024 22:49:39 +0000
-Message-ID: <330030.rc1692237891@nixpkgs.nixlore.dev>
-In-Reply-To: <330030.rc1692230374@nixpkgs.nixlore.dev>
-References: <330030@nixpkgs.nixlore.dev> <330030.rc1692230374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xorg.libX11: fix compiling with llvm
+Date: Thu, 25 Jul 2024 22:50:46 +0000
+Message-ID: <329584.rc1692238850@nixpkgs.nixlore.dev>
+In-Reply-To: <329584.rc1692232536@nixpkgs.nixlore.dev>
+References: <329584@nixpkgs.nixlore.dev> <329584.rc1692232536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330030#discussion_r1692237891
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329584#discussion_r1692238850
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -557,138 +557,11 @@ Names of files and directories should be in lowercase, with dashes between words
-> [...]
-> -  ```nix
-> -  { arg1, arg2, arg3
-> -  , arg4
-> -  # Some comment...
-> -  ,  argN
-> -  }: { }
-> -  ```
-> +- New files must be formatted by entering the `nix-shell` from the repository root and running `nixfmt`.
+> diff --git a/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh b/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh
+> @@ -6,6 +6,6 @@ for p in "${params[@]}"; do
+>      esac
+>  done
+>  
+> -if $needsTarget; then
+> +if $needsTarget && [[ $0 != *cpp ]]; then
 
-As @eclairevoyant also said, it's not all edited ones, see https://github.com/NixOS/nixpkgs/pull/326407 for more context :)
+> Under what conditions would `$0` not match the result of shell expanding `*cpp` in the current directory?
 
-I'd say it's okay to just say "New files" here, for now leaving it undefined how existing files should be formatted. Once we enforce it for all files (probably in like 2 months or so), we can change this to "All files".
-
-Edit: Oh we're fast with replies, didn't see your replies in advance!
+the shell is not expanding `*cpp` in the current directory. this is just a pattern match that `$0` doesn't end with cpp. `[[...]]` has different semantics than `[...]`

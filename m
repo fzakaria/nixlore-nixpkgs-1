@@ -1,47 +1,122 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "Alexander Sieg" <alex@xanderio.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cyclonedx-python: 3.11.7 -> 4.5.0
-Date: Thu, 25 Jul 2024 10:58:08 +0000
-Message-ID: <329874@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cyclonedx-python: 3.11.7 -> 4.5.0
+Date: Thu, 25 Jul 2024 10:58:09 +0000
+Message-ID: <329874.patch.d37488d44953@nixpkgs.nixlore.dev>
+In-Reply-To: <329874@nixpkgs.nixlore.dev>
+References: <329874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329874/commits/d37488d449533e62830f7e9d9f647e38811fbfe7
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../cyclonedx-python-lib/default.nix          |  6 ++
+ pkgs/tools/misc/cyclonedx-python/default.nix  | 57 ++++++-------------
+ 2 files changed, 22 insertions(+), 41 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329874
-base-commit: b250bc0454a64962c6b34d152961d1546ac4218d
+diff --git a/pkgs/development/python-modules/cyclonedx-python-lib/default.nix b/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
+index 1dec71571003..2b60de8fd4e5 100644
+--- a/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
++++ b/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
+@@ -82,6 +82,12 @@ buildPythonPackage rec {
+     "tests/test_output_xml.py"
+   ];
+ 
++  passthru.optional-dependencies = {
++    validation = [
++      jsonschema
++    ];
++  };
++
+   meta = with lib; {
+     description = "Python library for generating CycloneDX SBOMs";
+     homepage = "https://github.com/CycloneDX/cyclonedx-python-lib";
+diff --git a/pkgs/tools/misc/cyclonedx-python/default.nix b/pkgs/tools/misc/cyclonedx-python/default.nix
+index ba6d137fa5b7..b3439723aaff 100644
+--- a/pkgs/tools/misc/cyclonedx-python/default.nix
++++ b/pkgs/tools/misc/cyclonedx-python/default.nix
+@@ -1,65 +1,40 @@
+-{ lib
+-, fetchFromGitHub
+-, python3
++{
++  lib,
++  fetchFromGitHub,
++  python3Packages,
+ }:
+ 
+-let
+-  py = python3.override {
+-    packageOverrides = self: super: {
+-
+-      # Requires 'cyclonedx-python-lib = ">= 2.0.0, < 4.0.0"'
+-      cyclonedx-python-lib = super.cyclonedx-python-lib.overridePythonAttrs (oldAttrs: rec {
+-        version = "3.1.5";
+-        src = fetchFromGitHub {
+-          owner = "CycloneDX";
+-          repo = "cyclonedx-python-lib";
+-          rev = "refs/tags/v${version}";
+-          hash = "sha256-4lA8OdmvQD94jTeDf+Iz7ZyEQ9fZzCxnXQG9Ir8FKhk=";
+-        };
+-      });
+-    };
+-  };
+-in
+-with py.pkgs;
+-
+-python3.pkgs.buildPythonApplication rec {
++python3Packages.buildPythonApplication rec {
+   pname = "cyclonedx-python";
+-  version = "3.11.7";
++  version = "4.5.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "CycloneDX";
+     repo = "cyclonedx-python";
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-jU/0FkQCyph59TnEE+lckJXsU9whfvWp7dkdfzprYw8=";
++    hash = "sha256-+XeMRREDX1+v+qOeYiHh7uhadfueYYOxspLY3q1NL6s=";
+   };
+ 
+-  nativeBuildInputs = with py.pkgs; [
+-    poetry-core
+-  ];
++  build-system = with python3Packages; [ poetry-core ];
+ 
+-  propagatedBuildInputs = with py.pkgs; [
++  dependencies = with python3Packages; [
+     chardet
+     cyclonedx-python-lib
+     packageurl-python
+     pip-requirements-parser
+-    setuptools
+-    toml
+-  ];
+-
+-  # The tests want access to the cyclonedx binary
+-  doCheck = false;
++    packaging
++    tomli
++  ] ++ cyclonedx-python-lib.optional-dependencies.validation;
+ 
+-  pythonImportsCheck = [
+-    "cyclonedx"
+-  ];
++  pythonImportsCheck = [ "cyclonedx" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Creates CycloneDX Software Bill of Materials (SBOM) from Python projects";
+     homepage = "https://github.com/CycloneDX/cyclonedx-python";
+     changelog = "https://github.com/CycloneDX/cyclonedx-python/releases/tag/v${version}";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ xanderio ];
+     mainProgram = "cyclonedx-py";
+   };
+ }

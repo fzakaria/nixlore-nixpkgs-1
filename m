@@ -1,15 +1,15 @@
-From: "peterbecich" <peterbecich@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `haskellPackages.cabal-install` on `haskell-updates`
-Date: Thu, 25 Jul 2024 01:40:01 +0000
-Message-ID: <328765.c2249197080@nixpkgs.nixlore.dev>
-In-Reply-To: <328765@nixpkgs.nixlore.dev>
-References: <328765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] android-studio-tools: init at 11076708
+Date: Thu, 25 Jul 2024 01:40:21 +0000
+Message-ID: <328904.merged.1721871621@nixpkgs.nixlore.dev>
+In-Reply-To: <328904@nixpkgs.nixlore.dev>
+References: <328904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328765#issuecomment-2249197080
-X-GitHub-Login: peterbecich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328904
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/327333
+Merged into release-24.05 as 96e1bf4dc561620d313a22b6413f30f60889d394.

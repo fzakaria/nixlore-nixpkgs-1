@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.plugins: add scala
-Date: Thu, 25 Jul 2024 14:54:24 +0000
-Message-ID: <323553.merged.1721919264@nixpkgs.nixlore.dev>
-In-Reply-To: <323553@nixpkgs.nixlore.dev>
-References: <323553@nixpkgs.nixlore.dev>
+Subject: Re: Another call for Darwin maintainers
+Date: Thu, 25 Jul 2024 16:45:54 +0000
+Message-ID: <323144.c2250958147@nixpkgs.nixlore.dev>
+In-Reply-To: <323144@nixpkgs.nixlore.dev>
+References: <323144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323553
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323144#issuecomment-2250958147
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3dc704ed6ee806c24dc80e098d03a8a57acea83c.
+@21CSM, invited. Welcome to the team!

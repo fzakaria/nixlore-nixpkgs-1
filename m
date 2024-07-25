@@ -1,23 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "dowdt" <dowdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xorg.libX11: fix compiling with llvm
-Date: Thu, 25 Jul 2024 22:43:53 +0000
-Message-ID: <329584.rc1692232536@nixpkgs.nixlore.dev>
-In-Reply-To: <329584.patch.3c6127cf0129@nixpkgs.nixlore.dev>
-References: <329584@nixpkgs.nixlore.dev> <329584.patch.3c6127cf0129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Feature/admin update testing
+Date: Thu, 25 Jul 2024 22:44:12 +0000
+Message-ID: <329780.c2251521783@nixpkgs.nixlore.dev>
+In-Reply-To: <329780@nixpkgs.nixlore.dev>
+References: <329780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329584#discussion_r1692232536
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329780#issuecomment-2251521783
+X-GitHub-Login: dowdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh b/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh
-> @@ -6,6 +6,6 @@ for p in "${params[@]}"; do
->      esac
->  done
->  
-> -if $needsTarget; then
-> +if $needsTarget && [[ $0 != *cpp ]]; then
-
-This is pretty opaque. Under what conditions would `$0` not match the result of shell expanding `*cpp` in the current directory? Why is that the correct test?
+Sorry mate, this is a mistake! Meant to make a pull request on our own repo.

@@ -1,17 +1,27 @@
-From: "dukc" <dukc@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dmd: bootstrap from source
-Date: Thu, 25 Jul 2024 13:07:42 +0000
-Message-ID: <324982.c2250279489@nixpkgs.nixlore.dev>
-In-Reply-To: <324982@nixpkgs.nixlore.dev>
-References: <324982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] algia: init at 0.0.74
+Date: Thu, 25 Jul 2024 15:42:21 +0000
+Message-ID: <324971.rc1691690650@nixpkgs.nixlore.dev>
+In-Reply-To: <324971.rc1667700622@nixpkgs.nixlore.dev>
+References: <324971@nixpkgs.nixlore.dev> <324971.rc1667700622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324982#issuecomment-2250279489
-X-GitHub-Login: dukc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324971#discussion_r1691690650
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might be easier to go with LDC since it's already used at [dlang.nix](https://github.com/PetarKirov/dlang.nix) and is better up to date. It currently isn't bootstrapping either in Nixpkgs, but the compiler does support that.
+> diff --git a/pkgs/by-name/al/algia/package.nix b/pkgs/by-name/al/algia/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    rev = "v${version}";
+> +    sha256 = "sha256-t6XDw40FTa7QkZmOkgAufWV1aFjQrLWmycp+zcVYQWs=";
+> +  };
+> +
+> +  vendorHash = "sha256-fko9WC/Rh5fmoypqBuFKiuIuIJYMbKV+1uQKf5tFil0=";
+> +
+> +  meta = with lib; {
+> +    description = "A cli application for nostr";
 
-And we'll get another perk switching compilers even before bootstrapping is supported: DMD gets optimised better and thus is faster for the user.
+see https://github.com/NixOS/nixpkgs/tree/master/pkgs#meta-attributes

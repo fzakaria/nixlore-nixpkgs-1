@@ -1,50 +1,131 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.trfl: remove
-Date: Thu, 25 Jul 2024 19:16:07 +0000
-Message-ID: <329976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.trfl: drop
+Date: Thu, 25 Jul 2024 19:16:08 +0000
+Message-ID: <329976.patch.e290252db8a7@nixpkgs.nixlore.dev>
+In-Reply-To: <329976@nixpkgs.nixlore.dev>
+References: <329976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329976/commits/e290252db8a78f2cd608955429094d65ebb6f168
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Part of:
-- #326513
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+trfl
 ---
+ .../python-modules/trfl/default.nix           | 78 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 80 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/trfl/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329976
-base-commit: 54f073276119c7f8523b94905f54da1e430df30b
+diff --git a/pkgs/development/python-modules/trfl/default.nix b/pkgs/development/python-modules/trfl/default.nix
+deleted file mode 100644
+index 1e8120bdec68..000000000000
+--- a/pkgs/development/python-modules/trfl/default.nix
++++ /dev/null
+@@ -1,78 +0,0 @@
+-{
+-  lib,
+-  fetchFromGitHub,
+-  buildPythonPackage,
+-  numpy,
+-  absl-py,
+-  dm-tree,
+-  wrapt,
+-  tensorflow,
+-  tensorflow-probability,
+-  pytestCheckHook,
+-  nose,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "trfl";
+-  version = "1.2.0";
+-  format = "setuptools";
+-
+-  src = fetchFromGitHub {
+-    owner = "deepmind";
+-    repo = pname;
+-    rev = "ed6eff5b79ed56923bcb102e152c01ea52451d4c";
+-    hash = "sha256-UsDUKJCHSJ4gP+P95Pm7RsPpqTJqJhrsW47C7fTZ77I=";
+-  };
+-
+-  buildInputs = [
+-    absl-py
+-    dm-tree
+-    numpy
+-    wrapt
+-  ];
+-
+-  propagatedBuildInputs = [
+-    tensorflow
+-    tensorflow-probability
+-  ];
+-
+-  nativeCheckInputs = [
+-    nose
+-    pytestCheckHook
+-  ];
+-
+-  pythonImportsCheck = [ "trfl" ];
+-
+-  # Tests currently fail with assertion errors
+-  doCheck = false;
+-
+-  disabledTestPaths = [
+-    # AssertionErrors
+-    "trfl/indexing_ops_test.py"
+-    "trfl/vtrace_ops_test.py"
+-    "trfl/value_ops_test.py"
+-    "trfl/target_update_ops_test.py"
+-    "trfl/sequence_ops_test.py"
+-    "trfl/retrace_ops_test.py"
+-    "trfl/policy_ops_test.py"
+-    "trfl/policy_gradient_ops_test.py"
+-    "trfl/pixel_control_ops_test.py"
+-    "trfl/periodic_ops_test.py"
+-    "trfl/dpg_ops_test.py"
+-    "trfl/distribution_ops_test.py"
+-    "trfl/dist_value_ops_test.py"
+-    "trfl/discrete_policy_gradient_ops_test.py"
+-    "trfl/continuous_retrace_ops_test.py"
+-    "trfl/clipping_ops_test.py"
+-    "trfl/action_value_ops_test.py"
+-  ];
+-
+-  meta = with lib; {
+-    description = "TensorFlow Reinforcement Learning";
+-    homepage = "https://github.com/deepmind/trfl";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ onny ];
+-    # ModuleNotFoundError: No module named 'keras.api._v2' as tensorflow is too outdated
+-    broken = true;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 99116ed6f119..4a5ad1d4f4b9 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1398,6 +1398,7 @@ mapAliases ({
+   libtransmission = lib.warn (transmission3Warning {prefix = "lib";}) libtransmission_3; # Added 2024-06-10
+   transfig = fig2dev; # Added 2022-02-15
+   transifex-client = transifex-cli; # Added 2023-12-29
++  trfl = throw "trfl has been removed, because it has not received an update for 3 years and was broken"; # Added 2024-07-25
+   trezor_agent = trezor-agent; # Added 2024-01-07
+   openai-triton-llvm = triton-llvm; # added 2024-07-18
+   trustedGrub = throw "trustedGrub has been removed, because it is not maintained upstream anymore"; # Added 2023-05-10
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7c5ac7cbb3fc..e7ee20752d86 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15761,8 +15761,6 @@ self: super: with self; {
+ 
+   trezor = callPackage ../development/python-modules/trezor { };
+ 
+-  trfl = callPackage ../development/python-modules/trfl { };
+-
+   trimesh = callPackage ../development/python-modules/trimesh { };
+ 
+   trino-python-client = callPackage ../development/python-modules/trino-python-client { };

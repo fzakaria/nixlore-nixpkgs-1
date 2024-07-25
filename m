@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages: get rid of uses of nose
-Date: Thu, 25 Jul 2024 21:30:23 +0000
-Message-ID: <326513.c2251429324@nixpkgs.nixlore.dev>
-In-Reply-To: <326513@nixpkgs.nixlore.dev>
-References: <326513@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3.12-dasbus-unstable
+Date: Thu, 25 Jul 2024 23:18:34 +0000
+Message-ID: <326465.c2251556470@nixpkgs.nixlore.dev>
+In-Reply-To: <326465@nixpkgs.nixlore.dev>
+References: <326465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326513#issuecomment-2251429324
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326465#issuecomment-2251556470
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`styra` was marked as broken 8 months ago: https://github.com/NixOS/nixpkgs/commits/master/pkgs/development/python-modules/stytra/default.nix
+failure matches https://hydra.nixos.org/build/265219417, working version now builds on hydra https://hydra.nixos.org/build/267295013

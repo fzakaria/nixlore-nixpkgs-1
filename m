@@ -1,15 +1,17 @@
-From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Another call for Darwin maintainers
-Date: Thu, 25 Jul 2024 20:07:58 +0000
-Message-ID: <323144.c2251309385@nixpkgs.nixlore.dev>
-In-Reply-To: <323144@nixpkgs.nixlore.dev>
-References: <323144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glfw: add missing substitutions in glfw3
+Date: Thu, 25 Jul 2024 20:31:57 +0000
+Message-ID: <323510.c2251345075@nixpkgs.nixlore.dev>
+In-Reply-To: <323510@nixpkgs.nixlore.dev>
+References: <323510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323144#issuecomment-2251309385
-X-GitHub-Login: shivaraj-bh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323510#issuecomment-2251345075
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to help as well. I daily drive a M1 MBP and I also own a M2 mac mini.
+icesl is unfree, and shimmy won't build due to youtube-dl dependency
+
+will take a look at orca-slicer and blender

@@ -1,27 +1,17 @@
-From: "LilleAila" <LilleAila@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway-scratch: init at 0.2.1
-Date: Thu, 25 Jul 2024 16:44:05 +0000
-Message-ID: <328416.rc1691812343@nixpkgs.nixlore.dev>
-In-Reply-To: <328416.rc1690567606@nixpkgs.nixlore.dev>
-References: <328416@nixpkgs.nixlore.dev> <328416.rc1690567606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xev{d,e}: Fix darwin build
+Date: Thu, 25 Jul 2024 17:09:06 +0000
+Message-ID: <328422.c2251003009@nixpkgs.nixlore.dev>
+In-Reply-To: <328422@nixpkgs.nixlore.dev>
+References: <328422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328416#discussion_r1691812343
-X-GitHub-Login: LilleAila
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328422#issuecomment-2251003009
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sw/sway-scratch/package.nix b/pkgs/by-name/sw/sway-scratch/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +
-> +rustPlatform.buildRustPackage {
-> +  pname = "sway-scratch";
-> +  version = "0.2.1";
-> +  src = fetchFromGitHub {
-> +    owner = "aokellermann";
-> +    repo = "sway-scratch";
-> +    rev = "87df238d13dc15ba5733962c55e363766888724e";
+Ok, dropping the dropping of `-lm` for now, I'm getting to the bottom of it but it should probably be a separate PR anyway. I originally dropped it because Clang complains about it but since we're disabling warnings already anyway...
 
-fixed
+I'll squash everything if this is finally ready for merge. I'm not sure fixup commits are actually at all helpful for GitHub's review UI compared to force pushes?

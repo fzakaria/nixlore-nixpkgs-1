@@ -1,15 +1,19 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: PACKAGENAME
-Date: Thu, 25 Jul 2024 20:26:12 +0000
-Message-ID: <329987.closed.1721939172@nixpkgs.nixlore.dev>
-In-Reply-To: <329987@nixpkgs.nixlore.dev>
-References: <329987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timer: 1.4.4 -> 1.4.5
+Date: Thu, 25 Jul 2024 20:26:53 +0000
+Message-ID: <329945.c2251337671@nixpkgs.nixlore.dev>
+In-Reply-To: <329945@nixpkgs.nixlore.dev>
+References: <329945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329987
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329945#issuecomment-2251337671
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Result of `nixpkgs-review pr 329945` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- timer

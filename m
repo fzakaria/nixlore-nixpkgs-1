@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.duckdb-engine: disable tests that require snapshottest
-Date: Thu, 25 Jul 2024 18:18:19 +0000
-Message-ID: <329016.merged.1721931499@nixpkgs.nixlore.dev>
-In-Reply-To: <329016@nixpkgs.nixlore.dev>
-References: <329016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rPackages.torch: use binary package for installation
+Date: Thu, 25 Jul 2024 18:39:26 +0000
+Message-ID: <328980.c2251168629@nixpkgs.nixlore.dev>
+In-Reply-To: <328980@nixpkgs.nixlore.dev>
+References: <328980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329016
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328980#issuecomment-2251168629
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 379371f88b084566849ca8642c0fc768d59d11a3.
+I will close this PR so that we can keep the discussion in https://github.com/NixOS/nixpkgs/pull/273536 for now. Should we decide to use binaries, I can re-open it. But this PR here would only be useful for the CPU version, because in my testing I could not get the "torch-gpu" binary package to work.

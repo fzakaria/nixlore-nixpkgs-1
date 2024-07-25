@@ -1,27 +1,27 @@
-From: "cfhammill" <cfhammill@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] python3Packages.vllm: 0.3.3->0.5.2
-Date: Thu, 25 Jul 2024 19:58:42 +0000
-Message-ID: <328258.rc1692046803@nixpkgs.nixlore.dev>
-In-Reply-To: <328258.rc1692023441@nixpkgs.nixlore.dev>
-References: <328258@nixpkgs.nixlore.dev> <328258.rc1692023441@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jul 2024 19:59:51 +0000
+Message-ID: <328258.rc1692047942@nixpkgs.nixlore.dev>
+In-Reply-To: <328258.rc1692029645@nixpkgs.nixlore.dev>
+References: <328258@nixpkgs.nixlore.dev> <328258.rc1692029645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328258#discussion_r1692046803
-X-GitHub-Login: cfhammill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328258#discussion_r1692047942
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/lm-format-enforcer/default.nix b/pkgs/development/python-modules/lm-format-enforcer/default.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
+> @@ -34,65 +44,61 @@
 > [...]
-> +
-> +  build-system = [ poetry-core ];
-> +
-> +  propagatedBuildInputs = [
-> +    interegular
-> +    pydantic
-> +    pyyaml
-> +  ];
+>  
+>    nativeBuildInputs = [
+> +    cmake
+>      ninja
+>      packaging
+> +    pythonRelaxDepsHook
+>      setuptools
+>      torch
 
-why is this preferred? I copied the style from outlines.
+Maybe one of those 'let the user bring their own `torch`' ideas a la the current `torchmetrics`?

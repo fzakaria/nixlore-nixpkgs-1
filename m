@@ -1,15 +1,15 @@
-From: "dmadisetti" <dmadisetti@users.noreply.github.com>
+From: "magnouvean" <magnouvean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] jupyter updates 2024-07-25
-Date: Thu, 25 Jul 2024 21:24:31 +0000
-Message-ID: <329887.c2251421379@nixpkgs.nixlore.dev>
-In-Reply-To: <329887@nixpkgs.nixlore.dev>
-References: <329887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] g4music: 3.7.2 -> 3.8
+Date: Thu, 25 Jul 2024 21:25:05 +0000
+Message-ID: <329899.c2251422097@nixpkgs.nixlore.dev>
+In-Reply-To: <329899@nixpkgs.nixlore.dev>
+References: <329899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329887#issuecomment-2251421379
-X-GitHub-Login: dmadisetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329899#issuecomment-2251422097
+X-GitHub-Login: magnouvean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I had started to wonder why auto update wasn't kicking in.
+Yeah that sounds better. I'll close this now then and I'll open a new pr swiftly

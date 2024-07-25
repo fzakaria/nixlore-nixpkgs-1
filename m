@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib.strings: add `trim`
-Date: Thu, 25 Jul 2024 22:46:41 +0000
-Message-ID: <315411.rc1692235234@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jul 2024 22:52:00 +0000
+Message-ID: <315411.rc1692239896@nixpkgs.nixlore.dev>
 In-Reply-To: <315411.rc1692202381@nixpkgs.nixlore.dev>
 References: <315411@nixpkgs.nixlore.dev> <315411.rc1692202381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315411#discussion_r1692235234
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315411#discussion_r1692239896
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +      # Forward compatibility
 > +      ...
 
-Perhaps this one: https://github.com/NixOS/nixpkgs/blob/7af9a82b766258e9cd53e7d1097fe5c748f78672/lib/fileset/default.nix#L799-L804
+Interesting example!
 
-In that case at least, the difference is that the attributes are provided by the library (and new ones may be added over time), while the user provides the function to handle them. There's something super naughty there to guarantee that the user doesn't forget the `...` in their function: https://github.com/NixOS/nixpkgs/blob/88733d6c42306ab5d094cccdaa8d7f9c90ea63b5/lib/fileset/internal.nix#L835-L837
+The only concrete example _I_ can think of is outside of `lib` anyway, so probably not relevant: https://github.com/NixOS/nixpkgs/blob/72b5f58e5bba538ca62c10cd1ab5a4baef03402a/pkgs/applications/editors/neovim/utils.nix#L41-L42
 
-:laughing:
+and
+
+https://github.com/NixOS/nixpkgs/blob/b7aed13df5ea800264d72cb76b9db5031afc322f/pkgs/applications/editors/neovim/wrapper.nix#L46
+
+Either way, I've removed the ellipses, thanks for the feedback!

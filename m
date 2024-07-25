@@ -1,27 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] errands: add update script
-Date: Wed, 24 Jul 2024 23:38:44 +0000
-Message-ID: <328490.rc1690590622@nixpkgs.nixlore.dev>
-In-Reply-To: <328490.patch.1c69d6e60d26@nixpkgs.nixlore.dev>
-References: <328490@nixpkgs.nixlore.dev> <328490.patch.1c69d6e60d26@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] murex: 6.1.8300 -> 6.2.3000
+Date: Thu, 25 Jul 2024 00:15:42 +0000
+Message-ID: <328446.r2198009266@nixpkgs.nixlore.dev>
+In-Reply-To: <328446@nixpkgs.nixlore.dev>
+References: <328446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328490#discussion_r1690590622
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328446#pullrequestreview-2198009266
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/er/errands/package.nix b/pkgs/by-name/er/errands/package.nix
-> @@ -59,6 +60,10 @@ python3Packages.buildPythonApplication rec {
->      makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
->    '';
->  
-> +  passthru = {
-> +    updateScript = gitUpdater { rev-prefix = "v"; };
+Approved.
 
-Have you tested this? this does not match the fetchFromGitHub rev
-
-```suggestion
-    updateScript = gitUpdater { rev-prefix = ""; };
-```
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

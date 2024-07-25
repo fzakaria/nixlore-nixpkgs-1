@@ -1,26 +1,33 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Document editorconfig and nixfmt, remove manual rules
-Date: Thu, 25 Jul 2024 22:39:40 +0000
-Message-ID: <330030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] CONTRIBUTING.md: Editorconfig instead of manual description
+Date: Thu, 25 Jul 2024 22:39:41 +0000
+Message-ID: <330030.patch.ca4a5e1f2055@nixpkgs.nixlore.dev>
+In-Reply-To: <330030@nixpkgs.nixlore.dev>
+References: <330030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330030/commits/ca4a5e1f20551bf8069095410ea2c9db1aab5a1e
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This documents editorconfig and nixfmt in CONTRIBUTING.md. Ping @NixOS/nix-formatting @eclairevoyant 
-
 ---
+ CONTRIBUTING.md | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330030
-base-commit: 732fa46293a889a66b420f969cb50b774373bc54
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+index 44d88a165305..67972d21fd12 100644
+--- a/CONTRIBUTING.md
++++ b/CONTRIBUTING.md
+@@ -557,9 +557,7 @@ Names of files and directories should be in lowercase, with dashes between words
+ 
+ ### Syntax
+ 
+-- Use 2 spaces of indentation per indentation level in Nix expressions, 4 spaces in shell scripts.
+-
+-- Do not use tab characters, i.e. configure your editor to use soft tabs. For instance, use `(setq-default indent-tabs-mode nil)` in Emacs. Everybody has different tab settings so it’s asking for trouble.
++- Set up [editorconfig](https://editorconfig.org/) for your editor, such that [the settings](./.editorconfig) are automatically applied.
+ 
+ - Use `lowerCamelCase` for variable names, not `UpperCamelCase`. Note, this rule does not apply to package attribute names, which instead follow the rules in [package naming](./pkgs/README.md#package-naming).
+ 

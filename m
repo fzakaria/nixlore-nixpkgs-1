@@ -1,35 +1,46 @@
 From: "Alexandru Scvortov" <code@scvalex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add scvalex
-Date: Thu, 25 Jul 2024 13:36:06 +0000
-Message-ID: <329905.patch.cef5106e1c19@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] livebook: add munksgaard and scvalex as maintainers
+Date: Thu, 25 Jul 2024 13:36:07 +0000
+Message-ID: <329905.patch.f147a306d524@nixpkgs.nixlore.dev>
 In-Reply-To: <329905@nixpkgs.nixlore.dev>
 References: <329905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329905/commits/cef5106e1c19b42ab68c72f67ae0a4cfedb6d25d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329905/commits/f147a306d52417ea577d9b61405af1de3f39e150
 X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ nixos/modules/services/development/livebook.nix | 5 ++++-
+ pkgs/servers/web-apps/livebook/default.nix      | 2 +-
+ 2 files changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index cba9fce1d529..5c0de4aae087 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -18222,6 +18222,12 @@
-     githubId = 11587657;
-     keys = [ { fingerprint = "E173 237A C782 296D 98F5  ADAC E13D FD4B 4712 7951"; } ];
+diff --git a/nixos/modules/services/development/livebook.nix b/nixos/modules/services/development/livebook.nix
+index c7a6e3537579..937d854d4dc5 100644
+--- a/nixos/modules/services/development/livebook.nix
++++ b/nixos/modules/services/development/livebook.nix
+@@ -98,5 +98,8 @@ in
+     };
    };
-+  scvalex = {
-+    name = "Alexandru Scvorțov";
-+    email = "github@abstractbinary.org";
-+    github = "scvalex";
-+    githubId = 2588;
+ 
+-  meta.doc = ./livebook.md;
++  meta = {
++    doc = ./livebook.md;
++    maintainers = with lib.maintainers; [ munksgaard scvalex ];
 +  };
-   sdaqo = {
-     name = "sdaqo";
-     email = "sdaqo.dev@protonmail.com";
+ }
+diff --git a/pkgs/servers/web-apps/livebook/default.nix b/pkgs/servers/web-apps/livebook/default.nix
+index 990f658ce9f7..8e8e0b997464 100644
+--- a/pkgs/servers/web-apps/livebook/default.nix
++++ b/pkgs/servers/web-apps/livebook/default.nix
+@@ -36,7 +36,7 @@ beamPackages.mixRelease rec {
+     license = licenses.asl20;
+     homepage = "https://livebook.dev/";
+     description = "Automate code & data workflows with interactive Elixir notebooks";
+-    maintainers = with maintainers; [ munksgaard ];
++    maintainers = with maintainers; [ munksgaard scvalex ];
+     platforms = platforms.unix;
+   };
+ }

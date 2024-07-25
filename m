@@ -1,22 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "trishtzy" <trishtzy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.trfl: remove
-Date: Thu, 25 Jul 2024 19:38:05 +0000
-Message-ID: <329976.rc1692026799@nixpkgs.nixlore.dev>
-In-Reply-To: <329976.patch.e290252db8a7@nixpkgs.nixlore.dev>
-References: <329976@nixpkgs.nixlore.dev> <329976.patch.e290252db8a7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.binance-connector: 3.8.0 -> 3.8.1
+Date: Thu, 25 Jul 2024 19:38:09 +0000
+Message-ID: <329915.r2200244051@nixpkgs.nixlore.dev>
+In-Reply-To: <329915@nixpkgs.nixlore.dev>
+References: <329915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329976#discussion_r1692026799
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329915#pullrequestreview-2200244051
+X-GitHub-Login: trishtzy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -15761,8 +15761,6 @@ self: super: with self; {
->  
->    trezor = callPackage ../development/python-modules/trezor { };
->  
-> -  trfl = callPackage ../development/python-modules/trfl { };
+Approved.
 
-we need an entry in `python-aliases.nix` and ensure to check for any other packages that depend on it
+Reviewed-by: trishtzy <trishtzy@users.noreply.github.com>

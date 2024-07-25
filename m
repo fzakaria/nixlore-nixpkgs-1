@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jemand771" <jemand771@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/clash-verge: add cfg.serviceMode
-Date: Thu, 25 Jul 2024 00:29:30 +0000
-Message-ID: <309868.c2249113247@nixpkgs.nixlore.dev>
-In-Reply-To: <309868@nixpkgs.nixlore.dev>
-References: <309868@nixpkgs.nixlore.dev>
+Subject: Re: vesktop: "your c++ library is too old to run venmic"
+Date: Thu, 25 Jul 2024 21:54:53 +0000
+Message-ID: <309897.c2251462203@nixpkgs.nixlore.dev>
+In-Reply-To: <309897@nixpkgs.nixlore.dev>
+References: <309897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309868#issuecomment-2249113247
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309897#issuecomment-2251462203
+X-GitHub-Login: jemand771
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1854
+oop, almost forgot to check back here - all good on 24.05, thanks!

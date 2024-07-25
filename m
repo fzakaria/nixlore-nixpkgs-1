@@ -1,27 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] emulationstation: refactor
-Date: Thu, 25 Jul 2024 10:48:00 +0000
-Message-ID: <324444.rc1691243296@nixpkgs.nixlore.dev>
-In-Reply-To: <324444.rc1675861035@nixpkgs.nixlore.dev>
-References: <324444@nixpkgs.nixlore.dev> <324444.rc1675861035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcodeenv: accept version & perform runtime checks
+Date: Thu, 25 Jul 2024 13:35:20 +0000
+Message-ID: <324248.rc1691456474@nixpkgs.nixlore.dev>
+In-Reply-To: <324248.rc1676783897@nixpkgs.nixlore.dev>
+References: <324248@nixpkgs.nixlore.dev> <324248.rc1676783897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324444#discussion_r1691243296
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324248#discussion_r1691456474
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/em/emulationstation/package.nix b/pkgs/by-name/em/emulationstation/package.nix
-> @@ -1,31 +1,32 @@
+> diff --git a/pkgs/development/mobile/xcodeenv/compose-xcodewrapper.nix b/pkgs/development/mobile/xcodeenv/compose-xcodewrapper.nix
+> @@ -1,19 +1,39 @@
 > [...]
-> +  libGL,
-> +  libGLU,
-> +  libvlc,
-> +  pkg-config,
-> +  rapidjson,
-> +  stdenv,
-> +  # Configurable options
-> +  sources ? callPackage ./sources.nix { },
+> +  version = lib.concatStringsSep "," versions;
+>    # Fails in sandbox. Use `--option sandbox relaxed` or `--option sandbox false`.
+>    __noChroot = true;
+>    buildCommand = ''
+>      mkdir -p $out/bin
+>      cd $out/bin
+> -    ln -s /usr/bin/xcode-select
+> +    ln -s "${xcodebuildWrapper}/bin/xcode-select"
 
-No, it was on purpose.
+`xcodeBaseDir` is used in the wrapper.

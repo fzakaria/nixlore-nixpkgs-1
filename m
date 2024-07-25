@@ -1,49 +1,68 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport 24.05] llvm_18, lld_18: Patch to support more OpenBSD sections
-Date: Thu, 25 Jul 2024 04:34:49 +0000
-Message-ID: <329815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvm_18, lld_18: Patch to support more OpenBSD sections
+Date: Thu, 25 Jul 2024 04:34:50 +0000
+Message-ID: <329815.patch.5eefee11a3ff@nixpkgs.nixlore.dev>
+In-Reply-To: <329815@nixpkgs.nixlore.dev>
+References: <329815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329815/commits/5eefee11a3ffcc42a33963a5c88a24aab38bdf47
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Without these backports (I've ensured everything has landed upstream)
+the OpenBSD binaries we build will not run.
 
-Backport of #326644. Without the newer Rust, I don't think this is not a mass rebuild.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 62a46e824bb9d1059223d2918fb7e4f6acad31b2)
 ---
+ .../compilers/llvm/common/default.nix         | 28 ++++++++++++++++++-
+ 1 file changed, 27 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329815
-base-commit: 6a68f91003dcda90ffecb1adbaf94bf012912c29
+diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
+index ff92adb981fe..9fd79b81a6e5 100644
+--- a/pkgs/development/compilers/llvm/common/default.nix
++++ b/pkgs/development/compilers/llvm/common/default.nix
+@@ -214,6 +214,23 @@ let
+               relative = "llvm";
+               hash = "sha256-Ot45P/iwaR4hkcM3xtLwfryQNgHI6pv6ADjv98tgdZA=";
+             })
++          ]
++          ++ lib.optionals (lib.versions.major metadata.release_version == "18") [
++            # Reorgs one test so the next patch applies
++            (fetchpatch {
++              name = "osabi-test-reorg.patch";
++              url = "https://github.com/llvm/llvm-project/commit/06cecdc60ec9ebfdd4d8cdb2586d201272bdf6bd.patch";
++              stripLen = 1;
++              hash = "sha256-s9GZTNgzLS511Pzh6Wb1hEV68lxhmLWXjlybHBDMhvM=";
++            })
++            # Sets the OSABI for OpenBSD, needed for an LLD patch for OpenBSD.
++            # https://github.com/llvm/llvm-project/pull/98553
++            (fetchpatch {
++              name = "mc-set-openbsd-osabi.patch";
++              url = "https://github.com/llvm/llvm-project/commit/b64c1de714c50bec7493530446ebf5e540d5f96a.patch";
++              stripLen = 1;
++              hash = "sha256-fqw5gTSEOGs3kAguR4tINFG7Xja1RAje+q67HJt2nGg=";
++            })
+           ];
+         pollyPatches =
+           [ (metadata.getVersionFile "llvm/gnu-install-dirs-polly.patch") ]
+@@ -305,7 +322,16 @@ let
+           )
+           ++ lib.optional (
+             lib.versionAtLeast metadata.release_version "16" && lib.versionOlder metadata.release_version "18"
+-          ) (metadata.getVersionFile "lld/add-table-base.patch");
++          ) (metadata.getVersionFile "lld/add-table-base.patch")
++          ++ lib.optional (lib.versions.major metadata.release_version == "18") (
++            # https://github.com/llvm/llvm-project/pull/97122
++            fetchpatch {
++              name = "more-openbsd-program-headers.patch";
++              url = "https://github.com/llvm/llvm-project/commit/d7fd8b19e560fbb613159625acd8046d0df75115.patch";
++              stripLen = 1;
++              hash = "sha256-7wTy7XDTx0+fhWQpW1KEuz7xJvpl42qMTUfd20KGOfA=";
++            }
++          );
+       };
+ 
+       lldb = callPackage ./lldb.nix (

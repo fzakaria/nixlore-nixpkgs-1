@@ -1,51 +1,139 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.pandas-stubs: 2.2.0.240218 -> 2.2.2.240603, update/fix deps and tests
-Date: Thu, 25 Jul 2024 13:15:21 +0000
-Message-ID: <329901@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.pandas-stubs: 2.2.0.240218 -> 2.2.2.240603, update/fix deps and tests
+Date: Thu, 25 Jul 2024 13:15:22 +0000
+Message-ID: <329901.patch.070be3aa078f@nixpkgs.nixlore.dev>
+In-Reply-To: <329901@nixpkgs.nixlore.dev>
+References: <329901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329901/commits/070be3aa078fd666e05f39bc6f30e30b2d17018a
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update to latest version, and fix/update dependencies and tests.
-
-Fixes: #329739
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pandas-stubs/default.nix   | 51 ++++++++++++-------
+ 1 file changed, 34 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329901
-base-commit: 5f2a6de6f9523b69954ce66a28e98760f6cd3439
+diff --git a/pkgs/development/python-modules/pandas-stubs/default.nix b/pkgs/development/python-modules/pandas-stubs/default.nix
+index 322c3a39744a..843ae520be02 100644
+--- a/pkgs/development/python-modules/pandas-stubs/default.nix
++++ b/pkgs/development/python-modules/pandas-stubs/default.nix
+@@ -1,9 +1,20 @@
+ {
+   lib,
+   stdenv,
+-  beautifulsoup4,
+   buildPythonPackage,
++  pythonOlder,
+   fetchFromGitHub,
++
++  # build-system
++  poetry-core,
++
++  # dependencies
++  numpy,
++  types-pytz,
++
++  # tests
++  pytestCheckHook,
++  beautifulsoup4,
+   html5lib,
+   jinja2,
+   lxml,
+@@ -11,16 +22,12 @@
+   odfpy,
+   openpyxl,
+   pandas,
+-  poetry-core,
+   pyarrow,
+   pyreadstat,
+-  pytestCheckHook,
+-  pythonOlder,
+   scipy,
+   sqlalchemy,
+   tables,
+   tabulate,
+-  types-pytz,
+   typing-extensions,
+   xarray,
+   xlsxwriter,
+@@ -28,7 +35,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pandas-stubs";
+-  version = "2.2.0.240218";
++  version = "2.2.2.240603";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+@@ -37,17 +44,18 @@ buildPythonPackage rec {
+     owner = "pandas-dev";
+     repo = "pandas-stubs";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-416vyaHcSfTfkSNKZ05edozfsMmNKcpOZAoPenCLFzQ=";
++    hash = "sha256-wJ7lN1+BGNqhwgPLmmpb3foX6rIEy3R62rOvu0mr8xs=";
+   };
+ 
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
+ 
+-  propagatedBuildInputs = [
+-    pandas
++  dependencies = [
++    numpy
+     types-pytz
+   ];
+ 
+   nativeCheckInputs = [
++    pytestCheckHook
+     beautifulsoup4
+     html5lib
+     jinja2
+@@ -55,9 +63,9 @@ buildPythonPackage rec {
+     matplotlib
+     odfpy
+     openpyxl
++    pandas
+     pyarrow
+     pyreadstat
+-    pytestCheckHook
+     scipy
+     sqlalchemy
+     tables
+@@ -65,19 +73,28 @@ buildPythonPackage rec {
+     typing-extensions
+     xarray
+     xlsxwriter
++
++    # missing dependencies in nixpkgs
++    # python-calamine
+   ];
+ 
+   disabledTests =
+     [
+-      # AttributeErrors, missing dependencies, error and warning checks
+-      "test_types_groupby"
+-      "test_frame_groupby_resample"
+-      "test_orc"
+-      "test_all_read_without_lxml_dtype_backend"
++      # Missing dependencies, error and warning checks
++      "test_all_read_without_lxml_dtype_backend" # pyarrow.orc
++      "test_orc" # pyarrow.orc
++      "test_read_excel" # python-calamine
++      "test_plotting" # UserWarning: No artists with labels found to put in legend.
++      "test_spss" # FutureWarning: ChainedAssignmentError: behaviour will change in pandas 3.0!
+       "test_show_version"
+     ]
+     ++ lib.optionals stdenv.isDarwin [
+-      "test_plotting" # Fatal Python error: Illegal instruction
++      "test_clipboard" # FileNotFoundError: [Errno 2] No such file or directory: 'pbcopy'
++    ]
++    ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
++      # Disable tests for types that are not supported on aarch64 in `numpy` < 2.0
++      "test_astype_float" # `f16` and `float128`
++      "test_astype_complex" # `c32` and `complex256`
+     ];
+ 
+   pythonImportsCheck = [ "pandas" ];

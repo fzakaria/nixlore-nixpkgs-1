@@ -1,27 +1,24 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.vllm: 0.3.3->0.5.2
-Date: Thu, 25 Jul 2024 19:59:51 +0000
-Message-ID: <328258.rc1692047942@nixpkgs.nixlore.dev>
-In-Reply-To: <328258.rc1692029645@nixpkgs.nixlore.dev>
-References: <328258@nixpkgs.nixlore.dev> <328258.rc1692029645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pynitrokey: 0.4.47 -> 0.4.49
+Date: Thu, 25 Jul 2024 20:01:51 +0000
+Message-ID: <328197.c2251299973@nixpkgs.nixlore.dev>
+In-Reply-To: <328197@nixpkgs.nixlore.dev>
+References: <328197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328258#discussion_r1692047942
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328197#issuecomment-2251299973
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
-> @@ -34,65 +44,61 @@
-> [...]
->  
->    nativeBuildInputs = [
-> +    cmake
->      ninja
->      packaging
-> +    pythonRelaxDepsHook
->      setuptools
->      torch
+Result of `nixpkgs-review pr 328197` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Maybe one of those 'let the user bring their own `torch`' ideas a la the current `torchmetrics`?
+  6 packages built:
+
+- nitrokey-app2
+- nitrokey-app2.dist
+- pynitrokey (python312Packages.pynitrokey)
+- pynitrokey.dist (python312Packages.pynitrokey.dist)
+- python311Packages.pynitrokey
+- python311Packages.pynitrokey.dist

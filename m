@@ -1,97 +1,52 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "Nanotwerp" <Nanotwerp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] SDL_image: fix build with clang 16
-Date: Thu, 25 Jul 2024 03:52:28 +0000
-Message-ID: <329809.patch.97d56a33653a@nixpkgs.nixlore.dev>
-In-Reply-To: <329809@nixpkgs.nixlore.dev>
-References: <329809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages_git.compiler-rt: add stripLen with depth of 1 for the codesign-disabling patch
+Date: Thu, 25 Jul 2024 04:08:00 +0000
+Message-ID: <329810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329809/commits/97d56a33653ad1ed78a36c92f9509756f8940ea1
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329810
+X-GitHub-Login: Nanotwerp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use the correct function pointer types to avoid incompatible function pointer type assignment errors with clang 16. Also disable `webp-shared` like the other image formats already do and add it as an explicit dependency.
----
- .../sd/SDL_image/clang16-webp-errors.patch       | 16 ++++++++++++++++
- pkgs/by-name/sd/SDL_image/package.nix            | 13 ++++++++++---
- 2 files changed, 26 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/by-name/sd/SDL_image/clang16-webp-errors.patch
+This fixes a patching issue introduced by 2deb3dd45f1f7238053ae043f11caeb1223a4902 and allows `llvmPackages_git.compiler-rt` to go past the patching stage and successfully compile.
 
-diff --git a/pkgs/by-name/sd/SDL_image/clang16-webp-errors.patch b/pkgs/by-name/sd/SDL_image/clang16-webp-errors.patch
-new file mode 100644
-index 000000000000..b696dcc9904c
---- /dev/null
-+++ b/pkgs/by-name/sd/SDL_image/clang16-webp-errors.patch
-@@ -0,0 +1,16 @@
-+diff -ur a/IMG_webp.c b/IMG_webp.c
-+--- a/IMG_webp.c	2012-01-20 20:51:33.000000000 -0500
-++++ b/IMG_webp.c	2024-07-24 20:48:58.697398200 -0400
-+@@ -47,9 +47,9 @@
-+ static struct {
-+ 	int loaded;
-+ 	void *handle;
-+-	int/*VP8StatuCode*/ (*webp_get_features_internal) (const uint8_t *data, uint32_t data_size, WebPBitstreamFeatures* const features, int decoder_abi_version);
-+-	uint8_t*	(*webp_decode_rgb_into) (const uint8_t* data, uint32_t data_size, uint8_t* output_buffer, int output_buffer_size, int output_stride);
-+-	uint8_t*	(*webp_decode_rgba_into) (const uint8_t* data, uint32_t data_size, uint8_t* output_buffer, int output_buffer_size, int output_stride);
-++	VP8StatusCode	(*webp_get_features_internal) (const uint8_t *data, size_t data_size, WebPBitstreamFeatures* const features, int decoder_abi_version);
-++	uint8_t*	(*webp_decode_rgb_into) (const uint8_t* data, size_t data_size, uint8_t* output_buffer, size_t output_buffer_size, int output_stride);
-++	uint8_t*	(*webp_decode_rgba_into) (const uint8_t* data, size_t data_size, uint8_t* output_buffer, size_t output_buffer_size, int output_stride);
-+ } lib;
-+ 
-+ #ifdef LOAD_WEBP_DYNAMIC
-diff --git a/pkgs/by-name/sd/SDL_image/package.nix b/pkgs/by-name/sd/SDL_image/package.nix
-index c49e195f970f..ce6824b09d0b 100644
---- a/pkgs/by-name/sd/SDL_image/package.nix
-+++ b/pkgs/by-name/sd/SDL_image/package.nix
-@@ -8,6 +8,7 @@
-   libjpeg,
-   libpng,
-   libtiff,
-+  libwebp,
-   pkg-config,
-   stdenv,
- }:
-@@ -29,6 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
-       includes = [ "IMG_xcf.c" ];
-       hash = "sha256-Z0nyEtE1LNGsGsN9SFG8ZyPDdunmvg81tUnEkrJQk5w=";
-     })
-+    # Fixes incompatible function pointer type errors with clang 16
-+    ./clang16-webp-errors.patch
-   ];
- 
-   configureFlags = [
-@@ -37,6 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.enableFeature false "jpg-shared")
-     (lib.enableFeature false "png-shared")
-     (lib.enableFeature false "tif-shared")
-+    (lib.enableFeature false "webp-shared")
-     (lib.enableFeature (!stdenv.isDarwin) "sdltest")
-   ];
- 
-@@ -52,9 +56,13 @@ stdenv.mkDerivation (finalAttrs: {
-     libjpeg
-     libpng
-     libtiff
-+    libwebp
-   ];
- 
--  outputs = [ "out" "dev" ];
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
- 
-   strictDeps = true;
- 
-@@ -62,8 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "http://www.libsdl.org/projects/SDL_image/";
-     description = "SDL image library";
-     license = lib.licenses.zlib;
--    maintainers = lib.teams.sdl.members
--                  ++ (with lib.maintainers; [ ]);
-+    maintainers = lib.teams.sdl.members ++ (with lib.maintainers; [ ]);
-     inherit (SDL.meta) platforms;
-   };
- })
+cc @RossComputerGuy
+
+## Description of changes
+Adds `stripLen = 1` to the patch that disables `codesign`. This change is necessary, as `compiler-rt` patches from the working directory of the `compiler-rt` folder of `llvm`, not the root directory of `llvm`.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/329810
+base-commit: d72845c2ca00e8838144cc483f90c0d347a13fff

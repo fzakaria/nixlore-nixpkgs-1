@@ -1,17 +1,27 @@
-From: "dowdt" <dowdt@users.noreply.github.com>
+From: "Harry" <69025681+harrys522@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Feature/admin update testing
-Date: Thu, 25 Jul 2024 01:42:54 +0000
-Message-ID: <329780@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] Initial commit
+Date: Thu, 25 Jul 2024 01:42:55 +0000
+Message-ID: <329780.patch.041e43c68723@nixpkgs.nixlore.dev>
+In-Reply-To: <329780@nixpkgs.nixlore.dev>
+References: <329780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329780/commits/041e43c68723a0be28bb30c83f594ce16fe37546
 X-GitHub-Login: dowdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testing branch, don't merge to dev!
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/329780
-base-commit: 2c6a8fa0756ec7735ed2dc6d136955a459a2a33e
+ README.md | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 README.md
+
+diff --git a/README.md b/README.md
+new file mode 100644
+index 000000000000..59d05e29e58f
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,2 @@
++# xnode-os
++XnodeOS is a modularised configurable operating-system for servers built on NixOS, you can find all of our nix flakes and modules here.

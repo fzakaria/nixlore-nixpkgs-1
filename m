@@ -1,121 +1,161 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/35] packer: move to by-name
-Date: Thu, 25 Jul 2024 20:40:06 +0000
-Message-ID: <329997.patch.5d61acb71b48@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/35] coz: move to by-name
+Date: Thu, 25 Jul 2024 20:40:07 +0000
+Message-ID: <329997.patch.af16288ebb02@nixpkgs.nixlore.dev>
 In-Reply-To: <329997@nixpkgs.nixlore.dev>
 References: <329997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329997/commits/5d61acb71b48a794caa327c82f4f781352d1134c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329997/commits/af16288ebb02b9053d9e083343129bd9f61c8006
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pa/packer/package.nix        | 37 +++++++++++++++++++++++
- pkgs/development/tools/packer/default.nix | 37 -----------------------
- pkgs/top-level/all-packages.nix           |  2 --
- 3 files changed, 37 insertions(+), 39 deletions(-)
- create mode 100644 pkgs/by-name/pa/packer/package.nix
- delete mode 100644 pkgs/development/tools/packer/default.nix
+ pkgs/by-name/co/coz/package.nix               | 57 +++++++++++++++++++
+ .../tools/analysis/coz/default.nix            | 57 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 57 insertions(+), 59 deletions(-)
+ create mode 100644 pkgs/by-name/co/coz/package.nix
+ delete mode 100644 pkgs/development/tools/analysis/coz/default.nix
 
-diff --git a/pkgs/by-name/pa/packer/package.nix b/pkgs/by-name/pa/packer/package.nix
+diff --git a/pkgs/by-name/co/coz/package.nix b/pkgs/by-name/co/coz/package.nix
 new file mode 100644
-index 000000000000..50d56bf9ec9c
+index 000000000000..2938a60b46de
 --- /dev/null
-+++ b/pkgs/by-name/pa/packer/package.nix
-@@ -0,0 +1,37 @@
-+{ lib
-+, buildGoModule
++++ b/pkgs/by-name/co/coz/package.nix
+@@ -0,0 +1,57 @@
++{ lib, stdenv
 +, fetchFromGitHub
-+, installShellFiles
++, libelfin
++, ncurses
++, python3
++, python3Packages
++, makeWrapper
 +}:
-+
-+buildGoModule rec {
-+  pname = "packer";
-+  version = "1.11.1";
++stdenv.mkDerivation rec {
++  pname = "coz";
++  version = "0.2.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "hashicorp";
-+    repo = "packer";
-+    rev = "v${version}";
-+    hash = "sha256-GjC8nc8gpYQ3v0IYJc6vz0809PD6kTWx/HE1UOhTYc0=";
++    owner = "plasma-umass";
++    repo = "coz";
++    rev = version;
++    sha256 = "0val36yw987b1558iiyk3nqg0yy5k9y5wh49v91zj3cs58mmfyhc";
 +  };
 +
-+  vendorHash = "sha256-Xmmc30W1ZfMc7YSQswyCjw1KyDA5qi8W+kZ1L7cM3cQ=";
-+
-+  subPackages = [ "." ];
-+
-+  ldflags = [ "-s" "-w" ];
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = ''
-+    installShellCompletion --zsh contrib/zsh-completion/_packer
++  postPatch = ''
++    sed -i -e '/pid_t gettid/,+2d' libcoz/ccutil/thread.h
 +  '';
 +
-+  meta = with lib; {
-+    description = "Tool for creating identical machine images for multiple platforms from a single source configuration";
-+    homepage    = "https://www.packer.io";
-+    license     = licenses.bsl11;
-+    maintainers = with maintainers; [ zimbatm ma27 techknowlogick qjoly ];
-+    changelog   = "https://github.com/hashicorp/packer/blob/v${version}/CHANGELOG.md";
++  postConfigure = ''
++    # This is currently hard-coded. Will be fixed in the next release.
++    sed -e "s|/usr/lib/|$out/lib/|" -i ./coz
++  '';
++
++  nativeBuildInputs = [
++    ncurses
++    makeWrapper
++    python3Packages.wrapPython
++  ];
++
++  buildInputs = [
++    libelfin
++    (python3.withPackages (p: [ p.docutils ]))
++  ];
++
++  installPhase = ''
++    mkdir -p $out/share/man/man1
++    make install prefix=$out
++
++    # fix executable includes
++    chmod -x $out/include/coz.h
++
++    wrapPythonPrograms
++  '';
++
++  meta = {
++    homepage = "https://github.com/plasma-umass/coz";
++    description = "Profiler based on casual profiling";
++    mainProgram = "coz";
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [ zimbatm ];
 +  };
 +}
-diff --git a/pkgs/development/tools/packer/default.nix b/pkgs/development/tools/packer/default.nix
+diff --git a/pkgs/development/tools/analysis/coz/default.nix b/pkgs/development/tools/analysis/coz/default.nix
 deleted file mode 100644
-index 50d56bf9ec9c..000000000000
---- a/pkgs/development/tools/packer/default.nix
+index 2938a60b46de..000000000000
+--- a/pkgs/development/tools/analysis/coz/default.nix
 +++ /dev/null
-@@ -1,37 +0,0 @@
--{ lib
--, buildGoModule
+@@ -1,57 +0,0 @@
+-{ lib, stdenv
 -, fetchFromGitHub
--, installShellFiles
+-, libelfin
+-, ncurses
+-, python3
+-, python3Packages
+-, makeWrapper
 -}:
--
--buildGoModule rec {
--  pname = "packer";
--  version = "1.11.1";
+-stdenv.mkDerivation rec {
+-  pname = "coz";
+-  version = "0.2.1";
 -
 -  src = fetchFromGitHub {
--    owner = "hashicorp";
--    repo = "packer";
--    rev = "v${version}";
--    hash = "sha256-GjC8nc8gpYQ3v0IYJc6vz0809PD6kTWx/HE1UOhTYc0=";
+-    owner = "plasma-umass";
+-    repo = "coz";
+-    rev = version;
+-    sha256 = "0val36yw987b1558iiyk3nqg0yy5k9y5wh49v91zj3cs58mmfyhc";
 -  };
 -
--  vendorHash = "sha256-Xmmc30W1ZfMc7YSQswyCjw1KyDA5qi8W+kZ1L7cM3cQ=";
--
--  subPackages = [ "." ];
--
--  ldflags = [ "-s" "-w" ];
--
--  nativeBuildInputs = [ installShellFiles ];
--
--  postInstall = ''
--    installShellCompletion --zsh contrib/zsh-completion/_packer
+-  postPatch = ''
+-    sed -i -e '/pid_t gettid/,+2d' libcoz/ccutil/thread.h
 -  '';
 -
--  meta = with lib; {
--    description = "Tool for creating identical machine images for multiple platforms from a single source configuration";
--    homepage    = "https://www.packer.io";
--    license     = licenses.bsl11;
--    maintainers = with maintainers; [ zimbatm ma27 techknowlogick qjoly ];
--    changelog   = "https://github.com/hashicorp/packer/blob/v${version}/CHANGELOG.md";
+-  postConfigure = ''
+-    # This is currently hard-coded. Will be fixed in the next release.
+-    sed -e "s|/usr/lib/|$out/lib/|" -i ./coz
+-  '';
+-
+-  nativeBuildInputs = [
+-    ncurses
+-    makeWrapper
+-    python3Packages.wrapPython
+-  ];
+-
+-  buildInputs = [
+-    libelfin
+-    (python3.withPackages (p: [ p.docutils ]))
+-  ];
+-
+-  installPhase = ''
+-    mkdir -p $out/share/man/man1
+-    make install prefix=$out
+-
+-    # fix executable includes
+-    chmod -x $out/include/coz.h
+-
+-    wrapPythonPrograms
+-  '';
+-
+-  meta = {
+-    homepage = "https://github.com/plasma-umass/coz";
+-    description = "Profiler based on casual profiling";
+-    mainProgram = "coz";
+-    license = lib.licenses.bsd2;
+-    maintainers = with lib.maintainers; [ zimbatm ];
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f4f4d7e61394..7de06696d9a7 100644
+index 7de06696d9a7..000a2fd498da 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1015,8 +1015,6 @@ with pkgs;
+@@ -40107,8 +40107,6 @@ with pkgs;
  
-   packcc = callPackage ../development/tools/packcc { };
+   qubes-core-vchan-xen = callPackage ../applications/qubes/qubes-core-vchan-xen { };
  
--  packer = callPackage ../development/tools/packer { };
+-  coz = callPackage ../development/tools/analysis/coz { };
 -
-   packr = callPackage ../development/libraries/packr { };
+   sieveshell = with python3.pkgs; toPythonApplication managesieve;
  
-   pacup = callPackage ../tools/package-management/pacup { };
+   gortr = callPackage ../servers/gortr { };

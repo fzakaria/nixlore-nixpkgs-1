@@ -1,27 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.topojson: init at 1.9; rdp,python312Package.simplification: init
-Date: Thu, 25 Jul 2024 18:14:07 +0000
-Message-ID: <329928.rc1691937972@nixpkgs.nixlore.dev>
-In-Reply-To: <329928.rc1691836501@nixpkgs.nixlore.dev>
-References: <329928@nixpkgs.nixlore.dev> <329928.rc1691836501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level/darwin-packages.nix: fix eval for android cross
+Date: Thu, 25 Jul 2024 18:15:13 +0000
+Message-ID: <329776.c2251126261@nixpkgs.nixlore.dev>
+In-Reply-To: <329776@nixpkgs.nixlore.dev>
+References: <329776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329928#discussion_r1691937972
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329776#issuecomment-2251126261
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/simplification/default.nix b/pkgs/development/python-modules/simplification/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    owner = "urschrei";
-> +    repo = "simplification";
-> +    rev = "refs/tags/v${version}";
-> +    hash = "sha256-DgPzcpg6x7kkNfOGypbdVys5iYMyLlf+SjOE1Mr7A+A=";
-> +  };
-> +
-> +  prePatch = ''
-> +    cp ${rdp}/{include/header.h,lib/librdp.so} src/simplification
-
-this don't change anything really...
+https://github.com/NixOS/nixpkgs/pull/329964

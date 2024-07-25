@@ -1,17 +1,27 @@
-From: "knightpp" <knightpp@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] espup: 0.12.1 -> 0.12.2
-Date: Thu, 25 Jul 2024 17:09:37 +0000
-Message-ID: <329839.r2199914642@nixpkgs.nixlore.dev>
-In-Reply-To: <329839@nixpkgs.nixlore.dev>
-References: <329839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.topojson: init at 1.9; rdp,python312Package.simplification: init
+Date: Thu, 25 Jul 2024 17:10:39 +0000
+Message-ID: <329928.rc1691844625@nixpkgs.nixlore.dev>
+In-Reply-To: <329928.rc1691836501@nixpkgs.nixlore.dev>
+References: <329928@nixpkgs.nixlore.dev> <329928.rc1691836501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329839#pullrequestreview-2199914642
-X-GitHub-Login: knightpp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329928#discussion_r1691844625
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/simplification/default.nix b/pkgs/development/python-modules/simplification/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    owner = "urschrei";
+> +    repo = "simplification";
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-DgPzcpg6x7kkNfOGypbdVys5iYMyLlf+SjOE1Mr7A+A=";
+> +  };
+> +
+> +  prePatch = ''
+> +    cp ${rdp}/{include/header.h,lib/librdp.so} src/simplification
 
-Reviewed-by: knightpp <knightpp@users.noreply.github.com>
+Why `ln -s` would be better?

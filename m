@@ -1,27 +1,27 @@
 From: "cfhammill" <cfhammill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] python3Packages.vllm: 0.3.3->0.5.2
-Date: Thu, 25 Jul 2024 19:50:07 +0000
-Message-ID: <328258.rc1692038522@nixpkgs.nixlore.dev>
-In-Reply-To: <328258.rc1692024171@nixpkgs.nixlore.dev>
-References: <328258@nixpkgs.nixlore.dev> <328258.rc1692024171@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jul 2024 19:51:36 +0000
+Message-ID: <328258.rc1692039903@nixpkgs.nixlore.dev>
+In-Reply-To: <328258.rc1692024980@nixpkgs.nixlore.dev>
+References: <328258@nixpkgs.nixlore.dev> <328258.rc1692024980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328258#discussion_r1692038522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328258#discussion_r1692039903
 X-GitHub-Login: cfhammill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/outlines/default.nix b/pkgs/development/python-modules/outlines/default.nix
-> @@ -48,16 +52,19 @@ buildPythonPackage rec {
+> diff --git a/pkgs/development/python-modules/lm-format-enforcer/default.nix b/pkgs/development/python-modules/lm-format-enforcer/default.nix
+> @@ -0,0 +1,42 @@
 > [...]
-> +    pycountry
-> +    pyairports
->    ];
->  
-> -  pythonImportsCheck = [ "outlines" ];
-> +  checkPhase = ''
-> +    export HOME=$(mktemp -d)
-> +    python3 -c 'import outlines'
+> +    interegular
+> +    pydantic
+> +    pyyaml
+> +  ];
+> +
+> +  doCheck = false; # most tests require internet access
+> +
+> +  pythonImportChecks = [ "lmformatenforcer" ];
 
-I tried that first and it did not work, I don't think `preCheck` applies to the import check.
+oops, fixing.

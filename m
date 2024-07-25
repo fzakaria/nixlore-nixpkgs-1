@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pcsx2-bin: 1.7.5919 -> 2.1.17, derivation improvements
-Date: Wed, 24 Jul 2024 23:23:20 +0000
-Message-ID: <328620.merged.1721863400@nixpkgs.nixlore.dev>
-In-Reply-To: <328620@nixpkgs.nixlore.dev>
-References: <328620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zarf: add shell completion
+Date: Thu, 25 Jul 2024 00:39:22 +0000
+Message-ID: <328975.c2249121071@nixpkgs.nixlore.dev>
+In-Reply-To: <328975@nixpkgs.nixlore.dev>
+References: <328975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328620
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328975#issuecomment-2249121071
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50773c2ed163efdb46ecb7ac75d1c64d30351f5d.
+Also please reword commit message to `zarf: add shell completion`

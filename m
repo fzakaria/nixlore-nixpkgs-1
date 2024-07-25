@@ -1,15 +1,17 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eza: 0.18.22 -> 0.18.23
-Date: Thu, 25 Jul 2024 12:52:30 +0000
-Message-ID: <329861.c2250249340@nixpkgs.nixlore.dev>
-In-Reply-To: <329861@nixpkgs.nixlore.dev>
-References: <329861@nixpkgs.nixlore.dev>
+Subject: Re: livebook: doesn't work as a service
+Date: Thu, 25 Jul 2024 12:58:06 +0000
+Message-ID: <329869.c2250260192@nixpkgs.nixlore.dev>
+In-Reply-To: <329869@nixpkgs.nixlore.dev>
+References: <329869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329861#issuecomment-2250249340
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329869#issuecomment-2250260192
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyways, the review has been addressed and commit message has been added, this is ready to be merged
+The issue seems to have been described and debugged here: https://github.com/livebook-dev/livebook/issues/2691
+
+The solution is to set `IgnoreSIGPIPE=false` in the systemd service configuration.  I'll mint a PR.

@@ -1,22 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Masrkai" <Masrkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1196 -> 3.0.1197
-Date: Thu, 25 Jul 2024 16:34:25 +0000
-Message-ID: <329927.c2250908499@nixpkgs.nixlore.dev>
-In-Reply-To: <329927@nixpkgs.nixlore.dev>
-References: <329927@nixpkgs.nixlore.dev>
+Subject: Package request: Lukin Theme for Vs code / Vs codium
+Date: Thu, 25 Jul 2024 16:36:11 +0000
+Message-ID: <329943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329927#issuecomment-2250908499
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329943
+X-GitHub-Login: Masrkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 329927` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**A minimal, ultra-dark and vibrant theme for VS Code**
 
-  4 packages built:
+**Metadata**
 
-- python311Packages.tencentcloud-sdk-python
-- python311Packages.tencentcloud-sdk-python.dist
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
+* homepage URL: https://open-vsx.org/extension/lukinco/lukin-vscode-theme
+* source URL: https://github.com/lukinco/lukin-vscode-theme
+* license: mit
+* platforms: unix, linux, darwin, ...
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/329943

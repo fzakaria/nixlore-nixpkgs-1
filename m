@@ -1,17 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxml2: 2.13.2 -> 2.13.3
-Date: Thu, 25 Jul 2024 04:43:13 +0000
-Message-ID: <329736.c2249378263@nixpkgs.nixlore.dev>
-In-Reply-To: <329736@nixpkgs.nixlore.dev>
-References: <329736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-alerts: init at 0.6.0
+Date: Thu, 25 Jul 2024 04:44:15 +0000
+Message-ID: <329812.rc1690795947@nixpkgs.nixlore.dev>
+In-Reply-To: <329812.rc1690782525@nixpkgs.nixlore.dev>
+References: <329812@nixpkgs.nixlore.dev> <329812.rc1690782525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329736#issuecomment-2249378263
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329812#discussion_r1690795947
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ANN: https://discourse.gnome.org/t/libxml2-2-13-3-released/22332/1
+> diff --git a/pkgs/tools/text/mdbook-alerts/default.nix b/pkgs/tools/text/mdbook-alerts/default.nix
+> @@ -0,0 +1,29 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +, rustPlatform
+> +, CoreServices
 
-Changes look okay. Fixes security issue.
+yeah I believe `inherit`-ing in the top-level causes issues with cross-comp as well, per #204303

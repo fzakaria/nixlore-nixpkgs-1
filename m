@@ -1,15 +1,20 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_texinfo:_set_texinfo=5Fcv=5Fsys=5Ficonv=5Fconve?= =?utf-8?q?rts=5Feuc=5Fcn=3Dyes_when_cross_comp=E2=80=A6?=
-Date: Thu, 25 Jul 2024 05:48:18 +0000
-Message-ID: <328919.c2249511470@nixpkgs.nixlore.dev>
-In-Reply-To: <328919@nixpkgs.nixlore.dev>
-References: <328919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/keymapper: init module
+Date: Thu, 25 Jul 2024 06:55:44 +0000
+Message-ID: <328921.c2249593136@nixpkgs.nixlore.dev>
+In-Reply-To: <328921@nixpkgs.nixlore.dev>
+References: <328921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328919#issuecomment-2249511470
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328921#issuecomment-2249593136
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for merging this, @NickCao, very much appreciated! 💯
+A github workflow has been adjusted (https://github.com/NixOS/nixpkgs/pull/326407), could you trigger the ci again by pushing a new commit?
+You should be required to reformat the files:
+```
+nix-shell
+nixfmt 'nixos/tests/keymapper.nix' 'nixos/modules/services/hardware/keymapper.nix'
+```

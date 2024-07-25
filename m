@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "YvanDaSilva" <YvanDaSilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] update kcl to version 0.9.3
-Date: Thu, 25 Jul 2024 15:04:26 +0000
-Message-ID: <327390.rc1691622511@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jul 2024 15:40:44 +0000
+Message-ID: <327390.rc1691687887@nixpkgs.nixlore.dev>
 In-Reply-To: <327390.rc1691617311@nixpkgs.nixlore.dev>
 References: <327390@nixpkgs.nixlore.dev> <327390.rc1691617311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327390#discussion_r1691622511
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327390#discussion_r1691687887
+X-GitHub-Login: YvanDaSilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  cargoLock = {
 
-Also delete `Cargo.lock`
+@Aleksanaa Done :)

@@ -1,20 +1,19 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sqlite3-to-mysql: 2.2.0 -> 2.2.1
-Date: Thu, 25 Jul 2024 13:10:58 +0000
-Message-ID: <329341.c2250289738@nixpkgs.nixlore.dev>
-In-Reply-To: <329341@nixpkgs.nixlore.dev>
-References: <329341@nixpkgs.nixlore.dev>
+Subject: Re: Package request: LemonLime
+Date: Thu, 25 Jul 2024 13:31:23 +0000
+Message-ID: <329546.c2250331495@nixpkgs.nixlore.dev>
+In-Reply-To: <329546@nixpkgs.nixlore.dev>
+References: <329546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329341#issuecomment-2250289738
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329546#issuecomment-2250331495
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 329341` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- It seems to find the compiler within the path, when you have them available
 
-  2 packages built:
+> Running within `nix-shell -p gcc`:
 
-- sqlite3-to-mysql
-- sqlite3-to-mysql.dist
+![image](https://github.com/user-attachments/assets/fac25625-8bc7-45bf-81f6-73f63b4b7b0a)

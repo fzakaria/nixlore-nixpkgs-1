@@ -1,40 +1,17 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.moviepy: replace youtube-dl with yt-dlp
-Date: Thu, 25 Jul 2024 00:34:07 +0000
-Message-ID: <329762.patch.1aef8c4fb8de@nixpkgs.nixlore.dev>
-In-Reply-To: <329762@nixpkgs.nixlore.dev>
-References: <329762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxkit: 1.3.0 -> 1.4.0
+Date: Thu, 25 Jul 2024 00:36:26 +0000
+Message-ID: <329758.r2198024089@nixpkgs.nixlore.dev>
+In-Reply-To: <329758@nixpkgs.nixlore.dev>
+References: <329758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329762/commits/1aef8c4fb8de45f913f437caac7c37938aa4917b
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329758#pullrequestreview-2198024089
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/moviepy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/moviepy/default.nix b/pkgs/development/python-modules/moviepy/default.nix
-index 7f1196b461a9..23cc5ba5e485 100644
---- a/pkgs/development/python-modules/moviepy/default.nix
-+++ b/pkgs/development/python-modules/moviepy/default.nix
-@@ -16,7 +16,7 @@
-   scipy,
-   setuptools,
-   tqdm,
--  youtube-dl,
-+  yt-dlp,
- }:
- 
- buildPythonPackage rec {
-@@ -56,7 +56,7 @@ buildPythonPackage rec {
-       scikit-image
-       scikit-learn
-       scipy
--      youtube-dl
-+      yt-dlp
-     ];
-   };
- 
+Reviewed-by: nicknovitski <nicknovitski@users.noreply.github.com>

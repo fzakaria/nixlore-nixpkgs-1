@@ -1,40 +1,37 @@
-From: "Mrmaxmeier" <Mrmaxmeier@gmail.com>
+From: "ProxyVT" <ProxyVT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libetonyek: fix build after libxml2 update
-Date: Thu, 25 Jul 2024 09:00:27 +0000
-Message-ID: <329856.patch.2fe2c2824571@nixpkgs.nixlore.dev>
-In-Reply-To: <329856@nixpkgs.nixlore.dev>
-References: <329856@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_libplacebo_6.338.2_=E2=86=92_7.349.0?=
+Date: Thu, 25 Jul 2024 09:08:17 +0000
+Message-ID: <329857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329856/commits/2fe2c2824571b47e3c51072761576465007c1e21
-X-GitHub-Login: Mrmaxmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329857
+X-GitHub-Login: ProxyVT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libetonyek requires zlib, which was previously but is no longer
-propagated by libxml2
----
- pkgs/by-name/li/libetonyek/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+- Package name: [libplacebo](https://code.videolan.org/videolan/libplacebo)
+- Latest released version: [7.349.0](https://code.videolan.org/videolan/libplacebo/-/tags/v7.349.0)
 
-diff --git a/pkgs/by-name/li/libetonyek/package.nix b/pkgs/by-name/li/libetonyek/package.nix
-index 8ff8349b9d40..393f542a9ea9 100644
---- a/pkgs/by-name/li/libetonyek/package.nix
-+++ b/pkgs/by-name/li/libetonyek/package.nix
-@@ -12,6 +12,7 @@
- , librevenge
- , libxml2
- , mdds
-+, zlib
- }:
- 
- stdenv.mkDerivation rec {
-@@ -39,6 +40,7 @@ stdenv.mkDerivation rec {
-     librevenge
-     libxml2
-     mdds
-+    zlib
-   ];
- 
-   configureFlags = ["--with-mdds=2.1"];
+- Current version on the unstable channel: [6.338.2](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/libraries/libplacebo/default.nix#L72)
+- Current version on the stable/release channel: [6.338.2](https://github.com/NixOS/nixpkgs/blob/nixos-24.05/pkgs/development/libraries/libplacebo/default.nix#L72)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@primeos
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/329857

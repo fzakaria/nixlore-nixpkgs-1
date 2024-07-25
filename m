@@ -1,15 +1,30 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport 24.05] llvmPackages_{13,14,15,16,17,18,git}: commonify the default.nix
-Date: Thu, 25 Jul 2024 04:30:17 +0000
-Message-ID: <329706.merged.1721881817@nixpkgs.nixlore.dev>
-In-Reply-To: <329706@nixpkgs.nixlore.dev>
-References: <329706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-alerts: init at 0.6.0
+Date: Thu, 25 Jul 2024 04:30:34 +0000
+Message-ID: <329812.rc1690781627@nixpkgs.nixlore.dev>
+In-Reply-To: <329812@nixpkgs.nixlore.dev>
+References: <329812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329706
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329812#discussion_r1690781627
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 6a68f91003dcda90ffecb1adbaf94bf012912c29.
+> diff --git a/pkgs/tools/text/mdbook-alerts/default.nix b/pkgs/tools/text/mdbook-alerts/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    hash = "sha256-LKNEI4dPXQwa+7JqLXpFZeKaQSSS5DFdeGuxEGNgPCU=";
+> +  };
+> +
+> +  cargoSha256 = "sha256-oycBTCjC58cO9q+eeO1nFGZGKdp6Bilgs8aFHW/4gXs=";
+> +
+> +  buildInputs = lib.optionals stdenv.isDarwin [CoreServices];
+> +
+> +  meta = with lib; {
+
+```suggestion
+  meta = {
+```
+trcaking issue: #292468

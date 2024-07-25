@@ -1,53 +1,174 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cameractrls: init at 0.6.6
-Date: Thu, 25 Jul 2024 14:03:55 +0000
-Message-ID: <329911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cameractrls: init at 0.6.6
+Date: Thu, 25 Jul 2024 14:03:56 +0000
+Message-ID: <329911.patch.2350d64715b8@nixpkgs.nixlore.dev>
+In-Reply-To: <329911@nixpkgs.nixlore.dev>
+References: <329911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329911/commits/2350d64715b80d02657f5d5e318a7c401ce669b6
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Works fine, according to https://github.com/NixOS/nixpkgs/issues/230167#issuecomment-2254522933
-
-(I'd admit this looks dirty but since upstream has no installation scripts and using `find_library` everywhere, I don't think there's much I can do)
-
-Closes https://github.com/NixOS/nixpkgs/issues/230167
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ca/cameractrls/package.nix | 133 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |   4 +
+ 2 files changed, 137 insertions(+)
+ create mode 100644 pkgs/by-name/ca/cameractrls/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329911
-base-commit: dd081b2473a80a92c8c3cd362c8ba480770c0564
+diff --git a/pkgs/by-name/ca/cameractrls/package.nix b/pkgs/by-name/ca/cameractrls/package.nix
+new file mode 100644
+index 000000000000..2b715397150c
+--- /dev/null
++++ b/pkgs/by-name/ca/cameractrls/package.nix
+@@ -0,0 +1,133 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  glibc,
++  SDL2,
++  libjpeg_turbo,
++  alsa-lib,
++  libspnav,
++  desktop-file-utils,
++  gobject-introspection,
++  wrapGAppsHook3,
++  wrapGAppsHook4,
++  cameractrls-gtk3,
++  cameractrls-gtk4,
++  withGtk ? null,
++}:
++
++assert lib.assertOneOf "'withGtk' in cameractrls" withGtk [
++  3
++  4
++  null
++];
++
++let
++  mainExecutable =
++    "cameractrls" + lib.optionalString (withGtk != null) "gtk" + lib.optionalString (withGtk == 4) "4";
++
++  modulePath = "${placeholder "out"}/${python3Packages.python.sitePackages}/CameraCtrls";
++
++  installExecutables = [
++    "cameractrls"
++    "cameractrlsd"
++    "cameraptzgame"
++    "cameraptzmidi"
++    "cameraptzspnav"
++    "cameraview"
++  ] ++ lib.optionals (withGtk != null) [ mainExecutable ];
++in
++python3Packages.buildPythonApplication rec {
++  pname = "cameractrls";
++  version = "0.6.6";
++  pyproject = false;
++
++  src = fetchFromGitHub {
++    owner = "soyersoyer";
++    repo = "cameractrls";
++    rev = "v${version}";
++    hash = "sha256-QjjLd5L+8Slxc3ywurhsWp1pZ2E1Y7NOdnCV2ZYBlqU=";
++  };
++
++  postPatch = ''
++    substituteInPlace cameractrlsd.py \
++      --replace-fail "ctypes.util.find_library('c')" '"${lib.getLib glibc}/lib/libc.so.6"'
++    substituteInPlace cameraptzgame.py cameraview.py \
++      --replace-fail "ctypes.util.find_library('SDL2-2.0')" '"${lib.getLib SDL2}/lib/libSDL2-2.0.so.0"'
++    substituteInPlace cameraview.py \
++      --replace-fail "ctypes.util.find_library('turbojpeg')" '"${lib.getLib libjpeg_turbo}/lib/libturbojpeg.so"'
++    substituteInPlace cameraptzmidi.py \
++      --replace-fail "ctypes.util.find_library('asound')" '"${lib.getLib alsa-lib}/lib/libasound.so"'
++    substituteInPlace cameraptzspnav.py \
++      --replace-fail "ctypes.util.find_library('spnav')" '"${lib.getLib libspnav}/lib/libspnav.so"'
++  '';
++
++  nativeBuildInputs =
++    lib.optionals (withGtk != null) [
++      desktop-file-utils
++      gobject-introspection
++    ]
++    ++ lib.optionals (withGtk == 3) [ wrapGAppsHook3 ]
++    ++ lib.optionals (withGtk == 4) [ wrapGAppsHook4 ];
++
++  # Only used when withGtk != null
++  dependencies = with python3Packages; [ pygobject3 ];
++
++  installPhase =
++    ''
++      runHook preInstall
++
++      mkdir -p $out/bin
++
++      for file in ${lib.concatStringsSep " " installExecutables}; do
++        install -Dm755 $file.py -t ${modulePath}
++        ln -s ${modulePath}/$file.py $out/bin/$file
++      done
++    ''
++    + lib.optionalString (withGtk != null) ''
++      install -Dm644 pkg/hu.irl.cameractrls.svg -t $out/share/icons/hicolor/scalable/apps
++      install -Dm644 pkg/hu.irl.cameractrls.metainfo.xml -t $out/share/metainfo
++      mkdir -p $out/share/applications
++      desktop-file-install \
++        --dir="$out/share/applications" \
++        --set-key=Exec --set-value="${mainExecutable}" \
++        pkg/hu.irl.cameractrls.desktop
++    ''
++    + ''
++      runHook postInstall
++    '';
++
++  dontWrapGApps = true;
++  dontWrapPythonPrograms = true;
++
++  postFixup = lib.optionalString (withGtk != null) ''
++    wrapPythonPrograms
++    patchPythonScript ${modulePath}/${mainExecutable}.py
++    wrapProgram $out/bin/${mainExecutable} ''${makeWrapperArgs[@]} ''${gappsWrapperArgs[@]}
++  '';
++
++  passthru.tests = {
++    # Also build these packages in ofBorg (defined in top-level/all-packages.nix)
++    inherit cameractrls-gtk3 cameractrls-gtk4;
++  };
++
++  meta = {
++    description = "Camera controls for Linux";
++    longDescription = ''
++      It's a standalone Python CLI and GUI (GTK3, GTK4) and
++      camera Viewer (SDL) to set the camera controls in Linux.
++      It can set the V4L2 controls and it is extendable with
++      the non standard controls. Currently it has a Logitech
++      extension (LED mode, LED frequency, BRIO FoV, Relative
++      Pan/Tilt, PTZ presets), Kiyo Pro extension (HDR, HDR
++      mode, FoV, AF mode, Save), Preset extension (Save and
++      restore controls), Control Restore Daemon (to restore
++      presets at device connection).
++    '';
++    homepage = "https://github.com/soyersoyer/cameractrls";
++    license = lib.licenses.gpl3Plus;
++    mainProgram = mainExecutable;
++    maintainers = with lib.maintainers; [ aleksana ];
++    platforms = lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 413d54d74751..648daf2a6a11 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -407,6 +407,10 @@ with pkgs;
+ 
+   c64-debugger = callPackage ../applications/emulators/c64-debugger { };
+ 
++  cameractrls-gtk4 = cameractrls.override { withGtk = 4; };
++
++  cameractrls-gtk3 = cameractrls.override { withGtk = 3; };
++
+   camunda-modeler = callPackage ../applications/misc/camunda-modeler { };
+ 
+   checkpointBuildTools = callPackage ../build-support/checkpoint-build.nix {};

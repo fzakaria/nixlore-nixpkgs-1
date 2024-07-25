@@ -1,22 +1,15 @@
-From: "ThePuzzlemaker" <ThePuzzlemaker@users.noreply.github.com>
+From: "magnouvean" <magnouvean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vatprism: init at 0.3.5
-Date: Thu, 25 Jul 2024 20:40:49 +0000
-Message-ID: <329794.rc1692091474@nixpkgs.nixlore.dev>
-In-Reply-To: <329794.rc1690790174@nixpkgs.nixlore.dev>
-References: <329794@nixpkgs.nixlore.dev> <329794.rc1690790174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] g4music: 3.7.2 -> 3.8
+Date: Thu, 25 Jul 2024 20:41:04 +0000
+Message-ID: <329899.c2251358397@nixpkgs.nixlore.dev>
+In-Reply-To: <329899@nixpkgs.nixlore.dev>
+References: <329899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329794#discussion_r1692091474
-X-GitHub-Login: ThePuzzlemaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329899#issuecomment-2251358397
+X-GitHub-Login: magnouvean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -20222,6 +20222,13 @@
->      githubId = 71843723;
->      keys = [ { fingerprint = "EEFB CC3A C529 CFD1 943D  A75C BDD5 7BE9 9D55 5965"; } ];
->    };
-> +  thepuzlemaker = {
-
-Good catch! I completely missed that :sweat_smile:
+The [flatpak](https://flathub.org/apps/com.github.neithern.g4music) seems to be using the new name now as well so I think we should change the name. I'll see if I can rename it here (or else we can do it in a newer pr).

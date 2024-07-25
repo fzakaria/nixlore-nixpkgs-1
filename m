@@ -1,17 +1,24 @@
-From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] graalvm-oracle: init at 22
-Date: Thu, 25 Jul 2024 15:55:11 +0000
-Message-ID: <321026.c2250775466@nixpkgs.nixlore.dev>
-In-Reply-To: <321026@nixpkgs.nixlore.dev>
-References: <321026@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jul 2024 18:33:01 +0000
+Message-ID: <321026.rc1691959030@nixpkgs.nixlore.dev>
+In-Reply-To: <321026.patch.02959c41b1c1@nixpkgs.nixlore.dev>
+References: <321026@nixpkgs.nixlore.dev> <321026.patch.02959c41b1c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321026#issuecomment-2250775466
-X-GitHub-Login: rafaelrc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321026#discussion_r1691959030
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @rafaelrc7 I don't have any use for them but I'll take a look
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -15880,6 +15880,7 @@ with pkgs;
+>    openjdk_headless = jdk_headless;
+>  
+>    graalvmCEPackages = callPackage ../development/compilers/graalvm/community-edition { };
+> +  graalvmPackages = recurseIntoAttrs (callPackage ../development/compilers/graalvm { });
 
-Thanks! I am currently working on packaging pkl in #286658 and the native build depends on graalvm 17, so it would be a lot of help.
+I don't like that we have 2 different `graalvmPackages`.
+
+I think since we are introducing Oracle GraamVM again, it is a good time to move everything to `graalvmPackages` and make `graalvmCEPackages` an alias to `graalvmPackages`, and deprecate and eventually remove `graalvmCEPackages`.

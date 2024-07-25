@@ -1,68 +1,51 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GDM crash
-Date: Thu, 25 Jul 2024 22:26:54 +0000
-Message-ID: <330027@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.pylibjpeg-libjpeg: enable tests
+Date: Thu, 25 Jul 2024 22:28:26 +0000
+Message-ID: <330028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330027
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330028
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-- Ran a nix flake update on my configs, and updated my laptop (Razer Laptop / NVIDIA)
-- GDM is not starting anymore - I get a white screen saying that an error has occurred
+~Routine update with~ Minor refactor and enabling tests.
 
-### Expected behavior
+~Note that the pydicom-related tests are skipped even though pydicom is present seemingly because the test for pydicom checks for the presence of as-yet-unreleased pydicom 3.x APIs. Still better than the current situation, though.~ [master has updated to pydicom 3.x]
 
-GDM should start
+## Things done
 
-### Screenshots
-
-Got this bit from the logs:
-
-```
-Jul 25 23:05:08 CauldronLake org.gnome.Shell.desktop[1613]: /nix/store/d5r60vc12j7y0la5qlcjk7mln9ddyj8m-mutter-46.2/libexec/mutter-x11-frames: error while loading shared libraries: /nix/store/7z8rhb5irj1fzymp4xz5062ydpqhynim-vulkan-loader-1.3.283.0/lib/libvulkan.so.1: file too short
-Jul 25 23:05:08 CauldronLake .gnome-shell-wr[1586]: Failed to load shared library '/nix/store/1m8xb8g1qkrz9nigy2qb3jm0fjadb9xy-gtk4-4.14.4/lib/libgtk-4.so.1' referenced by the typelib: /nix/store/7z8rhb5irj1fzymp4xz5062ydpqhynim-vulkan-loader-1.3.283.0/lib/libvulkan.so.1: file too short
-Jul 25 23:05:08 CauldronLake .gnome-shell-wr[1586]: JS ERROR: GLib.Error g-invoke-error-quark: Could not locate gdk_set_allowed_backends: /nix/store/7z8rhb5irj1fzymp4xz5062ydpqhynim-vulkan-loader-1.3.283.0/lib/libvulkan.so.1: file too short
-                                                    @resource:///org/gnome/shell/ui/environment.js:379:1
-Jul 25 23:05:08 CauldronLake .gnome-shell-wr[1586]: Execution of main.js threw exception: Module resource:///org/gnome/shell/ui/init.js threw an exception
-Jul 25 23:05:08 CauldronLake gnome-session[1558]: gnome-session-binary[1558]: WARNING: App 'org.gnome.Shell.desktop' exited with code 1
-Jul 25 23:05:08 CauldronLake gnome-session-binary[1558]: WARNING: App 'org.gnome.Shell.desktop' exited with code 1
-```
-
-### Additional context
-
-Configs: https://github.com/matteo-pacini/nixos-configs/tree/master/hosts/CauldronLake
-Hardware bit: https://github.com/matteo-pacini/nixos-configs/blob/master/hosts/CauldronLake/hardware.nix
-
-NVIDIA version seems to be the same between the healthy and failing generation - `v550.78`.
-Rolling back kernel to 6.8 didn't fix the issue.
-
-### Notify maintainers
-
-@NixOS/gnome 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.9.10, NixOS, 24.05 (Uakari), 24.05.20240722.575f302`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - nixpkgs: `/nix/store/114462g9fhfa5ck1ssribfdh7wlk9m1s-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/330027
+GitHub: https://github.com/NixOS/nixpkgs/pull/330028
+base-commit: 0581f46777fdb5a367fd4073e3c23163e6b785b7

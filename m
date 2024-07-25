@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio: 30.2.0 -> 30.2.2
-Date: Thu, 25 Jul 2024 08:34:06 +0000
-Message-ID: <329853.patch.d44698604d4c@nixpkgs.nixlore.dev>
-In-Reply-To: <329853@nixpkgs.nixlore.dev>
-References: <329853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] charmcraft: 2.7.0 -> 3.1.1
+Date: Thu, 25 Jul 2024 08:34:20 +0000
+Message-ID: <329849.rc1691061260@nixpkgs.nixlore.dev>
+In-Reply-To: <329849.patch.0905b34da67c@nixpkgs.nixlore.dev>
+References: <329849@nixpkgs.nixlore.dev> <329849.patch.0905b34da67c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329853/commits/d44698604d4cb07f7c8ddb8fbd5bd6c3a2a4359b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329849#discussion_r1691061260
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/obs-studio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/craft-platforms/default.nix b/pkgs/development/python-modules/craft-platforms/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    repo = "craft-platforms";
+> +    rev = "refs/tags/${version}";
+> +    hash = "sha256-KzskmSw7NsH1CAYjPf2281Ob71Jd6AhWxtp5tR3IqyU=";
+> +  };
+> +
+> +  postPatch = ''
+> +    substituteInPlace pyproject.toml \
+> +      --replace-fail "setuptools>=69.0" "setuptools"
 
-diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
-index 5a95f746ee2e..7de06b33e405 100644
---- a/pkgs/applications/video/obs-studio/default.nix
-+++ b/pkgs/applications/video/obs-studio/default.nix
-@@ -63,13 +63,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "obs-studio";
--  version = "30.2.0";
-+  version = "30.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "obsproject";
-     repo = "obs-studio";
-     rev = finalAttrs.version;
--    hash = "sha256-mwh2KLSz+I/8f3i/wST/2vKL/hWTCTaq53sinIEX75M=";
-+    hash = "sha256-yMtLN/86+3wuNR+gGhsaxN4oGIC21bAcjbQfyTuXIYc=";
-     fetchSubmodules = true;
-   };
- 
+What is this patch for?

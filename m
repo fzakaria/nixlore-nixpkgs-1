@@ -1,17 +1,17 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "judgeNotFound" <judgeNotFound@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] markuplinkchecker: init at 0.18.0
-Date: Thu, 25 Jul 2024 08:17:40 +0000
-Message-ID: <328530.r2198638931@nixpkgs.nixlore.dev>
-In-Reply-To: <328530@nixpkgs.nixlore.dev>
-References: <328530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dita-ot: init at 4.2.3
+Date: Thu, 25 Jul 2024 08:42:33 +0000
+Message-ID: <328403.c2249791750@nixpkgs.nixlore.dev>
+In-Reply-To: <328403@nixpkgs.nixlore.dev>
+References: <328403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328530#pullrequestreview-2198638931
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328403#issuecomment-2249791750
+X-GitHub-Login: judgeNotFound
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+~~@SuperSandro2000 As you already review my previous PR for dita-ot, could you take a look on the reopened one? :)~~
 
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+Formatting left over

@@ -1,18 +1,19 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Why is the default docker version still at 24?
-Date: Thu, 25 Jul 2024 16:06:16 +0000
-Message-ID: <328275.c2250822618@nixpkgs.nixlore.dev>
-In-Reply-To: <328275@nixpkgs.nixlore.dev>
-References: <328275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.vllm: 0.3.3->0.5.2
+Date: Thu, 25 Jul 2024 16:27:42 +0000
+Message-ID: <328258.r2199815118@nixpkgs.nixlore.dev>
+In-Reply-To: <328258@nixpkgs.nixlore.dev>
+References: <328258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328275#issuecomment-2250822618
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328258#pullrequestreview-2199815118
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The reason is basically this: https://github.com/moby/moby/pull/46772
+Approved.
 
-Quoting a recent comment in that PR:
-> Right now we're in the fun state where I, a Moby maintainer and Docker employee, don't even know which versions are actively "supported" which isn't a great state to be in.
+Looking good to me.
+
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>

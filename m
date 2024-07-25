@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xemu: 0.7.128 -> 0.7.131
-Date: Thu, 25 Jul 2024 12:19:46 +0000
-Message-ID: <329841.c2250189643@nixpkgs.nixlore.dev>
-In-Reply-To: <329841@nixpkgs.nixlore.dev>
-References: <329841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] electron_30: 30.2.0 -> 30.3.1
+Date: Thu, 25 Jul 2024 12:20:40 +0000
+Message-ID: <329880.r2199139406@nixpkgs.nixlore.dev>
+In-Reply-To: <329880@nixpkgs.nixlore.dev>
+References: <329880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329841#issuecomment-2250189643
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329880#pullrequestreview-2199139406
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

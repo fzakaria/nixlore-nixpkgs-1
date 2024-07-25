@@ -1,33 +1,47 @@
 From: "Donovan Glover" <donovan@dglover.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] feedbackd-device-themes: 0.1.0 -> 0.4.0
-Date: Thu, 25 Jul 2024 16:02:12 +0000
-Message-ID: <329938.patch.2158e6a1b997@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] squeekboard: 1.38.0 -> 1.41.0
+Date: Thu, 25 Jul 2024 16:02:13 +0000
+Message-ID: <329938.patch.437f6e33c9a6@nixpkgs.nixlore.dev>
 In-Reply-To: <329938@nixpkgs.nixlore.dev>
 References: <329938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329938/commits/2158e6a1b9971530af759ecbe918aa4bdc6105cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329938/commits/437f6e33c9a6c206ed2d187f052609931fb829d3
 X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/feedbackd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/accessibility/squeekboard/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/feedbackd/default.nix b/pkgs/applications/misc/feedbackd/default.nix
-index 8cee3208171e..256892aa0c99 100644
---- a/pkgs/applications/misc/feedbackd/default.nix
-+++ b/pkgs/applications/misc/feedbackd/default.nix
-@@ -26,8 +26,8 @@ let
-     domain = "source.puri.sm";
-     owner = "Librem5";
-     repo = "feedbackd-device-themes";
--    rev = "v0.1.0";
--    sha256 = "sha256-YK9fJ3awmhf1FAhdz95T/POivSO93jsNApm+u4OOZ80=";
-+    rev = "v0.4.0";
-+    hash = "sha256-kY/+DyRxKEUzq7ctl6Va14AKUCpWU7NRQhJOwhtkJp8=";
+diff --git a/pkgs/applications/accessibility/squeekboard/default.nix b/pkgs/applications/accessibility/squeekboard/default.nix
+index 05d8af554a05..6f04afebaca7 100644
+--- a/pkgs/applications/accessibility/squeekboard/default.nix
++++ b/pkgs/applications/accessibility/squeekboard/default.nix
+@@ -22,7 +22,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "squeekboard";
+-  version = "1.38.0";
++  version = "1.41.0";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+@@ -30,13 +30,13 @@ stdenv.mkDerivation rec {
+     owner = "Phosh";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-ZVSnLH2wLPcOHkU2pO0BgIdGmULMNiacIYMRmhN+bZ8=";
++    hash = "sha256-WHGdA0cEB1nu7vJ+pwjdl8aZzccJ232vsbSGmZohFVo=";
    };
- in
- stdenv.mkDerivation (finalAttrs: {
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-tcn1tRuRlHVTYvc8T/ePfCEPNjih6B9lo/hdX+WwitQ=";
++    hash = "sha256-CRKaH8cA/EhXQna3zCU0Z06zkB9qu6QxPJ4No3NFcs0=";
+   };
+ 
+   nativeBuildInputs = [

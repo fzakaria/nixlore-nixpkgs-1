@@ -1,49 +1,78 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-lovelace-modules.apexcharts-card: init at 2.1.2
-Date: Thu, 25 Jul 2024 18:20:24 +0000
-Message-ID: <329967@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.apexcharts-card: init at 2.1.2
+Date: Thu, 25 Jul 2024 18:20:25 +0000
+Message-ID: <329967.patch.f88eb8899464@nixpkgs.nixlore.dev>
+In-Reply-To: <329967@nixpkgs.nixlore.dev>
+References: <329967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329967/commits/f88eb8899464609fb8abcd93bebff5947207d012
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-📈 A Lovelace card to display advanced graphs and charts based on ApexChartsJS for Home Assistant
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+📈 A Lovelace card to display advanced graphs and charts based on
+ApexChartsJS for Home Assistant
 ---
+ .../apexcharts-card/default.nix               | 37 +++++++++++++++++++
+ .../custom-lovelace-modules/default.nix       |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-lovelace-modules/apexcharts-card/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329967
-base-commit: 2122a9b35b35719ad9a395fe783eabb092df01b1
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/apexcharts-card/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/apexcharts-card/default.nix
+new file mode 100644
+index 000000000000..739491acb180
+--- /dev/null
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/apexcharts-card/default.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++}:
++
++buildNpmPackage rec {
++  pname = "apexcharts-card";
++  version = "2.1.2";
++
++  src = fetchFromGitHub {
++    owner = "RomRider";
++    repo = "apexcharts-card";
++    rev = "v${version}";
++    hash = "sha256-bB/FCNVBK8vOfT3q9+qNssNJCtiN7ReqrsJoobf5dpU=";
++  };
++
++  npmDepsHash = "sha256-vT5/9/cHkUidqxQdoJK4U7mzuk8w/ryEaqKPxy5MNcY=";
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir $out
++    cp -R dist/* $out/
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "A Lovelace card to display advanced graphs and charts based on ApexChartsJS for Home Assistant";
++    homepage = "https://github.com/RomRider/apexcharts-card";
++    changelog = "https://github.com/RomRider/apexcharts-card/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ hexa ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix
+index d2b16943a59a..ad49333bbcc8 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/default.nix
+@@ -4,6 +4,8 @@
+ {
+   android-tv-card = callPackage ./android-tv-card { };
+ 
++  apexcharts-card = callPackage ./apexcharts-card { };
++
+   button-card = callPackage ./button-card { };
+ 
+   card-mod = callPackage ./card-mod { };

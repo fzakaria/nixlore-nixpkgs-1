@@ -1,41 +1,40 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] python312Packages.jupyter-collaboration: 2.1.1 -> 2.1.2
-Date: Thu, 25 Jul 2024 12:33:26 +0000
-Message-ID: <329887.patch.0cbac60537d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] python312Packages.jupyter-server: 2.14.1 -> 2.14.2
+Date: Thu, 25 Jul 2024 12:33:27 +0000
+Message-ID: <329887.patch.c9a1da6c728f@nixpkgs.nixlore.dev>
 In-Reply-To: <329887@nixpkgs.nixlore.dev>
 References: <329887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329887/commits/0cbac60537d64c20ede1c533d20ad17a884beb3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329887/commits/c9a1da6c728fd8ed68f94c0bc9833b04844f066c
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jupyterlab/jupyter_collaboration/blob/v2.1.2/CHANGELOG.md
+Changelog: https://github.com/jupyter-server/jupyter_server/blob/v2.14.2/CHANGELOG.md
 ---
- .../python-modules/jupyter-collaboration/default.nix          | 4 ++--
+ pkgs/development/python-modules/jupyter-server/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyter-collaboration/default.nix b/pkgs/development/python-modules/jupyter-collaboration/default.nix
-index 3c54a2140cab..4e4bfd7b456c 100644
---- a/pkgs/development/python-modules/jupyter-collaboration/default.nix
-+++ b/pkgs/development/python-modules/jupyter-collaboration/default.nix
-@@ -20,7 +20,7 @@
+diff --git a/pkgs/development/python-modules/jupyter-server/default.nix b/pkgs/development/python-modules/jupyter-server/default.nix
+index 7560b4a3c0ae..a367bc3c0f35 100644
+--- a/pkgs/development/python-modules/jupyter-server/default.nix
++++ b/pkgs/development/python-modules/jupyter-server/default.nix
+@@ -35,14 +35,14 @@
  
  buildPythonPackage rec {
-   pname = "jupyter-collaboration";
--  version = "2.1.1";
-+  version = "2.1.2";
+   pname = "jupyter-server";
+-  version = "2.14.1";
++  version = "2.14.2";
    pyproject = true;
- 
    disabled = pythonOlder "3.8";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
+ 
    src = fetchPypi {
-     pname = "jupyter_collaboration";
+     pname = "jupyter_server";
      inherit version;
--    hash = "sha256-T1DCXG2BEmwW3q+S0r14o5svy4ZpDc5pa0AGt0DXHB8=";
-+    hash = "sha256-uLbNYzszaSLnU4VcaDr5KBcRN+Xm/B471s+W9qJibsk=";
+-    hash = "sha256-ElWNFY7HoGU7+WzCcrx6154BJ9UDuYLtFEOZNGaU9yY=";
++    hash = "sha256-ZglQIaqWOM7SdsJIsdgYYuTFDyktV1kgu+lg3hxWsSs=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [

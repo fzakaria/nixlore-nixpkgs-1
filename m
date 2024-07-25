@@ -1,19 +1,27 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "LilleAila" <LilleAila@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.vllm: 0.3.3->0.5.2
-Date: Thu, 25 Jul 2024 16:27:42 +0000
-Message-ID: <328258.r2199815118@nixpkgs.nixlore.dev>
-In-Reply-To: <328258@nixpkgs.nixlore.dev>
-References: <328258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway-scratch: init at 0.2.1
+Date: Thu, 25 Jul 2024 16:44:05 +0000
+Message-ID: <328416.rc1691812343@nixpkgs.nixlore.dev>
+In-Reply-To: <328416.rc1690567606@nixpkgs.nixlore.dev>
+References: <328416@nixpkgs.nixlore.dev> <328416.rc1690567606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328258#pullrequestreview-2199815118
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328416#discussion_r1691812343
+X-GitHub-Login: LilleAila
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sw/sway-scratch/package.nix b/pkgs/by-name/sw/sway-scratch/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +
+> +rustPlatform.buildRustPackage {
+> +  pname = "sway-scratch";
+> +  version = "0.2.1";
+> +  src = fetchFromGitHub {
+> +    owner = "aokellermann";
+> +    repo = "sway-scratch";
+> +    rev = "87df238d13dc15ba5733962c55e363766888724e";
 
-Looking good to me.
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+fixed

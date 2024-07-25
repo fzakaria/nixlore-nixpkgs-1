@@ -1,51 +1,40 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Reno Dakota" <170618376+paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] top-level/darwin-packages.nix: fix eval for android cross
-Date: Thu, 25 Jul 2024 01:30:07 +0000
-Message-ID: <329776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] top-level/darwin-packages.nix: fix eval for android cross
+Date: Thu, 25 Jul 2024 01:30:08 +0000
+Message-ID: <329776.patch.eafb422a4730@nixpkgs.nixlore.dev>
+In-Reply-To: <329776@nixpkgs.nixlore.dev>
+References: <329776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329776/commits/eafb422a4730554b5c56915830b58b2a37f09a9f
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-darwinSdkVersion can be set to sdkVer, if set, in lib/system/default.nix to support legacy systems. This will trigger eval errors on systems that set sdkVer to a version that isn't supported by darwin. This change updates a check that darwinSdkVersion is valid only when stdenv.hostPlatform.isDarwin is set.
-
-testing: `nix-build -A pkgsCross.aarch64-android.hello` succeeds
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+darwinSdkVersion can be set to sdkVer, if set, in lib/system/default.nix
+to support legacy systems. This will trigger eval errors on systems that
+set sdkVer to a version that isn't supported by darwin. This change
+updates a check that darwinSdkVersion is valid only when
+stdenv.hostPlatform.isDarwin is set.
 ---
+ pkgs/top-level/darwin-packages.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329776
-base-commit: 5ba9f8ec73a40530997621cb732cf6b536d801a5
+diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
+index 486d3964fdd5..6d0ef0051276 100644
+--- a/pkgs/top-level/darwin-packages.nix
++++ b/pkgs/top-level/darwin-packages.nix
+@@ -55,7 +55,11 @@ makeScopeWithSplicing' {
+     "10.12" = apple_sdk_10_12;
+     "11.0" = apple_sdk_11_0;
+   }.${stdenv.hostPlatform.darwinSdkVersion}
+-  or (throw "Unsupported sdk: ${stdenv.hostPlatform.darwinSdkVersion}");
++  or ((if stdenv.hostPlatform.isDarwin then throw else lib.flip lib.trace apple_sdk_11_0)
++    # darwinSdkVersion gets set to sdkVer as a fallback and some non-darwin
++    # platforms, android, use sdkVer causing this check to fail
++    "Unsupported darwinSdkVersion: ${stdenv.hostPlatform.darwinSdkVersion}"
++  );
+ 
+   # Pick the source of libraries: either Apple's open source releases, or the
+   # SDK.

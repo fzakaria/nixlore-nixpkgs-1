@@ -1,47 +1,72 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sqlpkg-cli: init at 0.2.3
-Date: Thu, 25 Jul 2024 15:43:05 +0000
-Message-ID: <329931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqlpkg-cli: init at 0.2.3
+Date: Thu, 25 Jul 2024 15:43:06 +0000
+Message-ID: <329931.patch.69f52ac1e1b2@nixpkgs.nixlore.dev>
+In-Reply-To: <329931@nixpkgs.nixlore.dev>
+References: <329931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329931/commits/69f52ac1e1b257ee1f2efdabab8d87a36560c07d
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sq/sqlpkg-cli/package.nix | 47 ++++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/sq/sqlpkg-cli/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329931
-base-commit: a2aca6ac954d8331226d6626266cf1d659abe15b
+diff --git a/pkgs/by-name/sq/sqlpkg-cli/package.nix b/pkgs/by-name/sq/sqlpkg-cli/package.nix
+new file mode 100644
+index 000000000000..0f58e490c45a
+--- /dev/null
++++ b/pkgs/by-name/sq/sqlpkg-cli/package.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++
++buildGoModule rec {
++  pname = "sqlpkg-cli";
++  version = "0.2.3";
++
++  src = fetchFromGitHub {
++    owner = "nalgeon";
++    repo = "sqlpkg-cli";
++    rev = "refs/tags/${version}";
++    hash = "sha256-qytqTaoslBcoIn84tSiLABwRcnY/FsyWYD3sugGEYB0=";
++  };
++
++  vendorHash = null;
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  postInstall = ''
++    mv -v $out/bin/cli $out/bin/sqlpkg
++  '';
++
++  preCheck = ''
++    export HOME="$TMP"
++  '';
++
++  meta = {
++    description = "SQLite package manager";
++    homepage = "https://github.com/nalgeon/sqlpkg-cli";
++    changelog = "https://github.com/nalgeon/sqlpkg-cli/releases/tag/${version}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.pbsds ];
++    mainProgram = "sqlpkg";
++    platforms = lib.platforms.unix;
++    badPlatforms = [
++      "aarch64-linux" # assets_test.go:44: BuildAssetPath: unexpected error unsupported platform: linux-arm64
++      "x86_64-darwin" # assets_test.go:44: BuildAssetPath: unexpected error unsupported platform: darwin-amd64
++      "aach64-darwin" # install_test.go:22: installation error: failed to dequarantine files: exec: "xattr": executable file not found in $PATH
++    ];
++  };
++}

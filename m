@@ -1,50 +1,92 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lanraragi: 0.9.10 -> 0.9.21
-Date: Thu, 25 Jul 2024 20:38:52 +0000
-Message-ID: <329996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lanraragi: 0.9.10 -> 0.9.21
+Date: Thu, 25 Jul 2024 20:38:53 +0000
+Message-ID: <329996.patch.f7dccea6d9e4@nixpkgs.nixlore.dev>
+In-Reply-To: <329996@nixpkgs.nixlore.dev>
+References: <329996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329996/commits/f7dccea6d9e4844fac7fa4aef7b5ed706c04e362
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/Difegue/LANraragi/releases/tag/v.0.9.20
-https://github.com/Difegue/LANraragi/releases/tag/v.0.9.21
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/la/lanraragi/install.patch | 16 +++++++---------
+ pkgs/by-name/la/lanraragi/package.nix   |  4 ++--
+ 2 files changed, 9 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/329996
-base-commit: a663f5a0c93f35651edc6924ad3d47a4864ba576
+diff --git a/pkgs/by-name/la/lanraragi/install.patch b/pkgs/by-name/la/lanraragi/install.patch
+index 1f99a38892b5..42138483389a 100644
+--- a/pkgs/by-name/la/lanraragi/install.patch
++++ b/pkgs/by-name/la/lanraragi/install.patch
+@@ -1,5 +1,5 @@
+ diff --git a/tools/install.pl b/tools/install.pl
+-index b7c7adb..a63de58 100644
++index f09218f..a63de58 100644
+ --- a/tools/install.pl
+ +++ b/tools/install.pl
+ @@ -9,6 +9,7 @@ use Config;
+@@ -10,7 +10,7 @@ index b7c7adb..a63de58 100644
+  
+  #Vendor dependencies
+  my @vendor_css = (
+-@@ -90,34 +91,6 @@ if ( $ENV{HOMEBREW_FORMULA_PREFIX} ) {
++@@ -90,32 +91,6 @@ if ( $ENV{HOMEBREW_FORMULA_PREFIX} ) {
+      $cpanopt = " -l " . $ENV{HOMEBREW_FORMULA_PREFIX} . "/libexec";
+  }
+  
+@@ -30,11 +30,9 @@ index b7c7adb..a63de58 100644
+ -
+ -#Check for GhostScript
+ -say("Checking for GhostScript...");
+--if ( can_run('gs') ) {
+--    say("OK!");
+--} else {
+--    warn 'NOT FOUND! PDF support will not work properly. Please install the "gs" tool.';
+--}
++-can_run('gs')
++-  or warn 'NOT FOUND! PDF support will not work properly. Please install the "gs" tool.';
++-say("OK!");
+ -
+ -#Check for libarchive
+ -say("Checking for libarchive...");
+@@ -45,7 +43,7 @@ index b7c7adb..a63de58 100644
+  #Check for PerlMagick
+  say("Checking for ImageMagick/PerlMagick...");
+  my $imgk;
+-@@ -137,37 +110,11 @@ if ($@) {
++@@ -135,37 +110,11 @@ if ($@) {
+      say("OK!");
+  }
+  
+@@ -83,7 +81,7 @@ index b7c7adb..a63de58 100644
+      make_path getcwd . "/public/css/vendor";
+      make_path getcwd . "/public/css/webfonts";
+      make_path getcwd . "/public/js/vendor";
+-@@ -214,19 +161,3 @@ sub cp_node_module {
++@@ -212,19 +161,3 @@ sub cp_node_module {
+  
+  }
+  
+diff --git a/pkgs/by-name/la/lanraragi/package.nix b/pkgs/by-name/la/lanraragi/package.nix
+index 91289c816b46..ff32a96d78fd 100644
+--- a/pkgs/by-name/la/lanraragi/package.nix
++++ b/pkgs/by-name/la/lanraragi/package.nix
+@@ -10,13 +10,13 @@
+ 
+ buildNpmPackage rec {
+   pname = "lanraragi";
+-  version = "0.9.10";
++  version = "0.9.21";
+ 
+   src = fetchFromGitHub {
+     owner = "Difegue";
+     repo = "LANraragi";
+     rev = "v.${version}";
+-    hash = "sha256-mW2cVd+SPbjc/+b0KY3je1eqw5ZT/GKFruE4Y/eFdD4=";
++    hash = "sha256-2YdQeBW1MQiUs5nliloISaxG0yhFJ6ulkU/Urx8PN3Y=";
+   };
+ 
+   patches = [

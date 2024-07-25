@@ -1,15 +1,15 @@
-From: "lavenderdotpet" <lavenderdotpet@users.noreply.github.com>
+From: "kothavade" <kothavade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_ericw-tools_0.18.1_=E2=86=92_2.0.0-alpha8?=
-Date: Wed, 24 Jul 2024 20:39:46 +0000
-Message-ID: <304995.c2248860064@nixpkgs.nixlore.dev>
-In-Reply-To: <304995@nixpkgs.nixlore.dev>
-References: <304995@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: texpresso
+Date: Thu, 25 Jul 2024 03:44:21 +0000
+Message-ID: <304909.c2249303857@nixpkgs.nixlore.dev>
+In-Reply-To: <304909@nixpkgs.nixlore.dev>
+References: <304909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304995#issuecomment-2248860064
-X-GitHub-Login: lavenderdotpet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304909#issuecomment-2249303857
+X-GitHub-Login: kothavade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![image](https://github.com/user-attachments/assets/b4becf3a-1dba-4167-95d8-5d2c3ed15fe7)
+Apologies, somehow missed this notification, and only just found it when looking through nixpkgs--it is working now though, thanks @kashw2!

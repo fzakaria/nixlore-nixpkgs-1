@@ -1,121 +1,105 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/35] kubectl-doctor: move to by-name
-Date: Thu, 25 Jul 2024 20:39:53 +0000
-Message-ID: <329997.patch.7724b648cf2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/35] keycard-cli: move to by-name
+Date: Thu, 25 Jul 2024 20:39:54 +0000
+Message-ID: <329997.patch.caa12efaf425@nixpkgs.nixlore.dev>
 In-Reply-To: <329997@nixpkgs.nixlore.dev>
 References: <329997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329997/commits/7724b648cf2c6b4cf379dcaab1fe63f190d9c813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329997/commits/caa12efaf425a4b5fd083daf96401e002e10869a
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cluster/kubectl-doctor/default.nix        | 37 -------------------
- pkgs/by-name/ku/kubectl-doctor/package.nix    | 37 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 37 insertions(+), 39 deletions(-)
- delete mode 100644 pkgs/applications/networking/cluster/kubectl-doctor/default.nix
- create mode 100644 pkgs/by-name/ku/kubectl-doctor/package.nix
+ pkgs/by-name/ke/keycard-cli/package.nix     | 29 +++++++++++++++++++++
+ pkgs/tools/security/keycard-cli/default.nix | 29 ---------------------
+ pkgs/top-level/all-packages.nix             |  2 --
+ 3 files changed, 29 insertions(+), 31 deletions(-)
+ create mode 100644 pkgs/by-name/ke/keycard-cli/package.nix
+ delete mode 100644 pkgs/tools/security/keycard-cli/default.nix
 
-diff --git a/pkgs/applications/networking/cluster/kubectl-doctor/default.nix b/pkgs/applications/networking/cluster/kubectl-doctor/default.nix
-deleted file mode 100644
-index 050192b86c9f..000000000000
---- a/pkgs/applications/networking/cluster/kubectl-doctor/default.nix
-+++ /dev/null
-@@ -1,37 +0,0 @@
--{ lib, buildGoModule, fetchFromGitHub, fetchpatch }:
--
--buildGoModule rec {
--  pname = "kubectl-doctor";
--  version = "0.3.1";
--
--  src = fetchFromGitHub {
--    owner = "emirozer";
--    repo = pname;
--    rev = version;
--    sha256 = "sha256-yp5OfSDxIASiCgISUVNxfe3dsLukgIoHARVPALIaQfY=";
--  };
--
--  patches = [
--    (fetchpatch {
--      # https://github.com/emirozer/kubectl-doctor/pull/21
--      name = "go-1.19-client-go-0.25.patch";
--      url = "https://github.com/emirozer/kubectl-doctor/commit/a987ef58063e305409034af280d688a11682dbb9.patch";
--      sha256 = "sha256-NQd/WxUfYwBDowhnoUWaOV8k7msiOhff3Bjux+a9R9E=";
--    })
--  ];
--
--  vendorHash = "sha256-qhffg/s1RZFNW0nHLbJ89yqLzdC72ARXdbSfMLJK2pQ=";
--
--  postInstall = ''
--    mv $out/bin/{cmd,kubectl-doctor}
--  '';
--
--  meta = with lib; {
--    description = "kubectl cluster triage plugin for k8s";
--    mainProgram = "kubectl-doctor";
--    homepage = "https://github.com/emirozer/kubectl-doctor";
--    changelog = "https://github.com/emirozer/kubectl-doctor/releases/tag/v${version}";
--    license = licenses.asl20;
--    maintainers = [ maintainers.zimbatm ];
--  };
--}
-diff --git a/pkgs/by-name/ku/kubectl-doctor/package.nix b/pkgs/by-name/ku/kubectl-doctor/package.nix
+diff --git a/pkgs/by-name/ke/keycard-cli/package.nix b/pkgs/by-name/ke/keycard-cli/package.nix
 new file mode 100644
-index 000000000000..050192b86c9f
+index 000000000000..017990084c56
 --- /dev/null
-+++ b/pkgs/by-name/ku/kubectl-doctor/package.nix
-@@ -0,0 +1,37 @@
-+{ lib, buildGoModule, fetchFromGitHub, fetchpatch }:
++++ b/pkgs/by-name/ke/keycard-cli/package.nix
+@@ -0,0 +1,29 @@
++{ lib, stdenv, buildGoModule, fetchFromGitHub, pkg-config, pcsclite }:
 +
 +buildGoModule rec {
-+  pname = "kubectl-doctor";
-+  version = "0.3.1";
++  pname = "keycard-cli";
++  version = "0.7.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "emirozer";
++    owner = "status-im";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "sha256-yp5OfSDxIASiCgISUVNxfe3dsLukgIoHARVPALIaQfY=";
++    hash = "sha256-K2XxajprpPjfIs8rrnf2coIEQjPnir9/U0fTvqV2++g=";
 +  };
 +
-+  patches = [
-+    (fetchpatch {
-+      # https://github.com/emirozer/kubectl-doctor/pull/21
-+      name = "go-1.19-client-go-0.25.patch";
-+      url = "https://github.com/emirozer/kubectl-doctor/commit/a987ef58063e305409034af280d688a11682dbb9.patch";
-+      sha256 = "sha256-NQd/WxUfYwBDowhnoUWaOV8k7msiOhff3Bjux+a9R9E=";
-+    })
-+  ];
++  vendorHash = "sha256-3XzWOiZF2WNs2pdumYN9bphvBKY+rrjuT+wWhB2pwT0=";
 +
-+  vendorHash = "sha256-qhffg/s1RZFNW0nHLbJ89yqLzdC72ARXdbSfMLJK2pQ=";
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ pcsclite ];
 +
-+  postInstall = ''
-+    mv $out/bin/{cmd,kubectl-doctor}
-+  '';
++  ldflags = [ "-s" "-w" "-X main.version=${version}" ];
 +
 +  meta = with lib; {
-+    description = "kubectl cluster triage plugin for k8s";
-+    mainProgram = "kubectl-doctor";
-+    homepage = "https://github.com/emirozer/kubectl-doctor";
-+    changelog = "https://github.com/emirozer/kubectl-doctor/releases/tag/v${version}";
-+    license = licenses.asl20;
++    description = "Command line tool and shell to manage keycards";
++    mainProgram = "keycard-cli";
++    homepage = "https://keycard.status.im";
++    license = licenses.mpl20;
 +    maintainers = [ maintainers.zimbatm ];
++    broken = stdenv.isDarwin; # never built on Hydra https://hydra.nixos.org/job/nixpkgs/trunk/keycard-cli.x86_64-darwin
 +  };
 +}
+diff --git a/pkgs/tools/security/keycard-cli/default.nix b/pkgs/tools/security/keycard-cli/default.nix
+deleted file mode 100644
+index 017990084c56..000000000000
+--- a/pkgs/tools/security/keycard-cli/default.nix
++++ /dev/null
+@@ -1,29 +0,0 @@
+-{ lib, stdenv, buildGoModule, fetchFromGitHub, pkg-config, pcsclite }:
+-
+-buildGoModule rec {
+-  pname = "keycard-cli";
+-  version = "0.7.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "status-im";
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-K2XxajprpPjfIs8rrnf2coIEQjPnir9/U0fTvqV2++g=";
+-  };
+-
+-  vendorHash = "sha256-3XzWOiZF2WNs2pdumYN9bphvBKY+rrjuT+wWhB2pwT0=";
+-
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ pcsclite ];
+-
+-  ldflags = [ "-s" "-w" "-X main.version=${version}" ];
+-
+-  meta = with lib; {
+-    description = "Command line tool and shell to manage keycards";
+-    mainProgram = "keycard-cli";
+-    homepage = "https://keycard.status.im";
+-    license = licenses.mpl20;
+-    maintainers = [ maintainers.zimbatm ];
+-    broken = stdenv.isDarwin; # never built on Hydra https://hydra.nixos.org/job/nixpkgs/trunk/keycard-cli.x86_64-darwin
+-  };
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index afe943669609..63a6b335b0a6 100644
+index 63a6b335b0a6..21d42b0dff17 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -31727,8 +31727,6 @@ with pkgs;
+@@ -40132,8 +40132,6 @@ with pkgs;
  
-   kubectl-cnpg = callPackage ../applications/networking/cluster/kubectl-cnpg { };
+   coz = callPackage ../development/tools/analysis/coz { };
  
--  kubectl-doctor = callPackage ../applications/networking/cluster/kubectl-doctor { };
+-  keycard-cli = callPackage ../tools/security/keycard-cli { };
 -
-   kubectl-example = callPackage ../applications/networking/cluster/kubectl-example { };
+   sieveshell = with python3.pkgs; toPythonApplication managesieve;
  
-   kubectl-explore = callPackage ../applications/networking/cluster/kubectl-explore { };
+   gortr = callPackage ../servers/gortr { };

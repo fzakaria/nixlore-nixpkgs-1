@@ -1,133 +1,119 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/35] gerrit: move to by-name
-Date: Thu, 25 Jul 2024 20:39:48 +0000
-Message-ID: <329997.patch.dd69ea8ebd58@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/35] verifpal: move to by-name
+Date: Thu, 25 Jul 2024 20:39:49 +0000
+Message-ID: <329997.patch.159042ff69e6@nixpkgs.nixlore.dev>
 In-Reply-To: <329997@nixpkgs.nixlore.dev>
 References: <329997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329997/commits/dd69ea8ebd5866a71beed304aa34283d4e88c49c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329997/commits/159042ff69e64df4c0e99581e2ff82332d469537
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/gerrit/default.nix     | 43 -------------------
- pkgs/by-name/ge/gerrit/package.nix            | 43 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 43 insertions(+), 45 deletions(-)
- delete mode 100644 pkgs/applications/version-management/gerrit/default.nix
- create mode 100644 pkgs/by-name/ge/gerrit/package.nix
+ pkgs/by-name/ve/verifpal/package.nix     | 36 ++++++++++++++++++++++++
+ pkgs/tools/security/verifpal/default.nix | 36 ------------------------
+ pkgs/top-level/all-packages.nix          |  2 --
+ 3 files changed, 36 insertions(+), 38 deletions(-)
+ create mode 100644 pkgs/by-name/ve/verifpal/package.nix
+ delete mode 100644 pkgs/tools/security/verifpal/default.nix
 
-diff --git a/pkgs/applications/version-management/gerrit/default.nix b/pkgs/applications/version-management/gerrit/default.nix
-deleted file mode 100644
-index eed79f28b39f..000000000000
---- a/pkgs/applications/version-management/gerrit/default.nix
-+++ /dev/null
-@@ -1,43 +0,0 @@
--{ lib, stdenv, fetchurl }:
--
--stdenv.mkDerivation rec {
--  pname = "gerrit";
--  version = "3.10.0";
--
--  src = fetchurl {
--    url = "https://gerrit-releases.storage.googleapis.com/gerrit-${version}.war";
--    hash = "sha256-mlaXCRQlqg2uwzm2/Vi15K5D6lmUUscfZQk/lW1YR+s=";
--  };
--
--  buildCommand = ''
--    mkdir -p "$out"/webapps/
--    ln -s ${src} "$out"/webapps/gerrit-${version}.war
--  '';
--
--  passthru = {
--    # A list of plugins that are part of the gerrit.war file.
--    # Use `java -jar gerrit.war ls | grep plugins/` to generate that list.
--    plugins = [
--      "codemirror-editor"
--      "commit-message-length-validator"
--      "delete-project"
--      "download-commands"
--      "gitiles"
--      "hooks"
--      "plugin-manager"
--      "replication"
--      "reviewnotes"
--      "singleusergroup"
--      "webhooks"
--    ];
--  };
--
--  meta = with lib; {
--    homepage = "https://www.gerritcodereview.com/index.md";
--    license = licenses.asl20;
--    description = "Web based code review and repository management for the git version control system";
--    sourceProvenance = with sourceTypes; [ binaryBytecode ];
--    maintainers = with maintainers; [ flokli zimbatm ];
--    platforms = platforms.unix;
--  };
--}
-diff --git a/pkgs/by-name/ge/gerrit/package.nix b/pkgs/by-name/ge/gerrit/package.nix
+diff --git a/pkgs/by-name/ve/verifpal/package.nix b/pkgs/by-name/ve/verifpal/package.nix
 new file mode 100644
-index 000000000000..eed79f28b39f
+index 000000000000..378bd4731a41
 --- /dev/null
-+++ b/pkgs/by-name/ge/gerrit/package.nix
-@@ -0,0 +1,43 @@
-+{ lib, stdenv, fetchurl }:
++++ b/pkgs/by-name/ve/verifpal/package.nix
+@@ -0,0 +1,36 @@
++{ lib
++, fetchgit
++, buildGoModule
++, pigeon
++}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "gerrit";
-+  version = "3.10.0";
++buildGoModule rec {
++  pname = "verifpal";
++  version = "0.27.0";
 +
-+  src = fetchurl {
-+    url = "https://gerrit-releases.storage.googleapis.com/gerrit-${version}.war";
-+    hash = "sha256-mlaXCRQlqg2uwzm2/Vi15K5D6lmUUscfZQk/lW1YR+s=";
++  src = fetchgit {
++    url = "https://source.symbolic.software/verifpal/verifpal.git";
++    rev = "v${version}";
++    hash = "sha256-rihY5p6nJ1PKjI+gn3NNXy+uzeBG2UNyRYy3UjScf2Q=";
 +  };
 +
-+  buildCommand = ''
-+    mkdir -p "$out"/webapps/
-+    ln -s ${src} "$out"/webapps/gerrit-${version}.war
++  vendorHash = "sha256-XOCRwh2nEIC+GjGwqd7nhGWQD7vBMLEZZ2FNxs0NX+E=";
++
++  nativeBuildInputs = [ pigeon ];
++
++  subPackages = [ "cmd/verifpal" ];
++
++  # goversioninfo is for Windows only and can be skipped during go generate
++  preBuild = ''
++    substituteInPlace cmd/verifpal/main.go --replace "go:generate goversioninfo" "(disabled goversioninfo)"
++    go generate verifpal.com/cmd/verifpal
 +  '';
 +
-+  passthru = {
-+    # A list of plugins that are part of the gerrit.war file.
-+    # Use `java -jar gerrit.war ls | grep plugins/` to generate that list.
-+    plugins = [
-+      "codemirror-editor"
-+      "commit-message-length-validator"
-+      "delete-project"
-+      "download-commands"
-+      "gitiles"
-+      "hooks"
-+      "plugin-manager"
-+      "replication"
-+      "reviewnotes"
-+      "singleusergroup"
-+      "webhooks"
-+    ];
-+  };
-+
-+  meta = with lib; {
-+    homepage = "https://www.gerritcodereview.com/index.md";
-+    license = licenses.asl20;
-+    description = "Web based code review and repository management for the git version control system";
-+    sourceProvenance = with sourceTypes; [ binaryBytecode ];
-+    maintainers = with maintainers; [ flokli zimbatm ];
-+    platforms = platforms.unix;
++  meta = {
++    homepage = "https://verifpal.com/";
++    description = "Cryptographic protocol analysis for students and engineers";
++    mainProgram = "verifpal";
++    maintainers = with lib.maintainers; [ zimbatm ];
++    license = with lib.licenses; [ gpl3 ];
 +  };
 +}
+diff --git a/pkgs/tools/security/verifpal/default.nix b/pkgs/tools/security/verifpal/default.nix
+deleted file mode 100644
+index 378bd4731a41..000000000000
+--- a/pkgs/tools/security/verifpal/default.nix
++++ /dev/null
+@@ -1,36 +0,0 @@
+-{ lib
+-, fetchgit
+-, buildGoModule
+-, pigeon
+-}:
+-
+-buildGoModule rec {
+-  pname = "verifpal";
+-  version = "0.27.0";
+-
+-  src = fetchgit {
+-    url = "https://source.symbolic.software/verifpal/verifpal.git";
+-    rev = "v${version}";
+-    hash = "sha256-rihY5p6nJ1PKjI+gn3NNXy+uzeBG2UNyRYy3UjScf2Q=";
+-  };
+-
+-  vendorHash = "sha256-XOCRwh2nEIC+GjGwqd7nhGWQD7vBMLEZZ2FNxs0NX+E=";
+-
+-  nativeBuildInputs = [ pigeon ];
+-
+-  subPackages = [ "cmd/verifpal" ];
+-
+-  # goversioninfo is for Windows only and can be skipped during go generate
+-  preBuild = ''
+-    substituteInPlace cmd/verifpal/main.go --replace "go:generate goversioninfo" "(disabled goversioninfo)"
+-    go generate verifpal.com/cmd/verifpal
+-  '';
+-
+-  meta = {
+-    homepage = "https://verifpal.com/";
+-    description = "Cryptographic protocol analysis for students and engineers";
+-    mainProgram = "verifpal";
+-    maintainers = with lib.maintainers; [ zimbatm ];
+-    license = with lib.licenses; [ gpl3 ];
+-  };
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9701cc5e7951..c14f6c1d706f 100644
+index c14f6c1d706f..a668a42d1277 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8151,8 +8151,6 @@ with pkgs;
+@@ -40126,8 +40126,6 @@ with pkgs;
  
-   geonkick = callPackage ../applications/audio/geonkick { };
+   pigeon = callPackage ../development/tools/pigeon { };
  
--  gerrit = callPackage ../applications/version-management/gerrit { };
+-  verifpal = callPackage ../tools/security/verifpal { };
 -
-   geteltorito = callPackage ../tools/misc/geteltorito { };
- 
-   getopt = callPackage ../tools/misc/getopt { };
+   weasis = callPackage ../by-name/we/weasis/package.nix {
+     jre = jdk21;
+   };

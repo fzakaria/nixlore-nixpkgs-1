@@ -1,15 +1,22 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfsprogs: 6.8.0 -> 6.9.0
-Date: Thu, 25 Jul 2024 17:38:26 +0000
-Message-ID: <329196.merged.1721929106@nixpkgs.nixlore.dev>
-In-Reply-To: <329196@nixpkgs.nixlore.dev>
-References: <329196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-media-driver: 24.2.1 -> 24.2.5
+Date: Thu, 25 Jul 2024 17:48:52 +0000
+Message-ID: <329143.c2251074571@nixpkgs.nixlore.dev>
+In-Reply-To: <329143@nixpkgs.nixlore.dev>
+References: <329143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329196
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329143#issuecomment-2251074571
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 300a8ae0c5816f16f09c35fd593bf51015498b87.
+Result of `nixpkgs-review pr 329143` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- driversi686Linux.intel-media-driver
+- driversi686Linux.intel-media-driver.dev
+- intel-media-driver
+- intel-media-driver.dev

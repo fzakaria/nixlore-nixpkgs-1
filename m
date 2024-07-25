@@ -1,19 +1,19 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timer: 1.4.4 -> 1.4.5
-Date: Thu, 25 Jul 2024 20:27:19 +0000
-Message-ID: <329945.r2200406849@nixpkgs.nixlore.dev>
-In-Reply-To: <329945@nixpkgs.nixlore.dev>
-References: <329945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] g4music: 3.7.2 -> 3.8
+Date: Thu, 25 Jul 2024 20:29:07 +0000
+Message-ID: <329899.c2251341038@nixpkgs.nixlore.dev>
+In-Reply-To: <329899@nixpkgs.nixlore.dev>
+References: <329899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329945#pullrequestreview-2200406849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329899#issuecomment-2251341038
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 329899` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Upstream changes look good, package builds and main binary works
+  1 package built:
 
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+- g4music

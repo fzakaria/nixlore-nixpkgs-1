@@ -1,60 +1,36 @@
-From: "squalus" <squalus@squalus.net>
+From: "liam-murphy14" <liam.murphy137@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] electron: fix update script
-Date: Thu, 25 Jul 2024 12:40:02 +0000
-Message-ID: <329892.patch.25ce0fcafac1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] maintainers: add liammurphy14
+Date: Thu, 25 Jul 2024 12:40:03 +0000
+Message-ID: <329892.patch.d33ed94acef3@nixpkgs.nixlore.dev>
 In-Reply-To: <329892@nixpkgs.nixlore.dev>
 References: <329892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329892/commits/25ce0fcafac14d3bc69770d24ecc89ae9100512c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329892/commits/d33ed94acef30cd5ed121a44b2167c9c9a534849
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The nix-universal-prefetch package was deleted in 578d7e717. Switch to
-nurl.
-
-Fixes #321490
-
-(cherry picked from commit 3ff51e1bb2c86cf7c48b724c6e715097366eabd4)
+(cherry picked from commit 9fdd1c1e586c337abdf881f51b0088f234a55b34)
 ---
- pkgs/development/tools/electron/update.py | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/tools/electron/update.py b/pkgs/development/tools/electron/update.py
-index bf0f7a3a4758..d547bcdc5f6c 100755
---- a/pkgs/development/tools/electron/update.py
-+++ b/pkgs/development/tools/electron/update.py
-@@ -1,5 +1,5 @@
- #! /usr/bin/env nix-shell
--#! nix-shell -i python -p python3.pkgs.joblib python3.pkgs.click python3.pkgs.click-log nix nix-prefetch-git nix-universal-prefetch prefetch-yarn-deps prefetch-npm-deps
-+#! nix-shell -i python -p python3.pkgs.joblib python3.pkgs.click python3.pkgs.click-log nix nix-prefetch-git nurl prefetch-yarn-deps prefetch-npm-deps
- """
- electron updater
- 
-@@ -83,6 +83,7 @@ memory: Memory = Memory("cache", verbose=0)
- logger = logging.getLogger(__name__)
- click_log.basic_config(logger)
- 
-+nixpkgs_path = os.path.dirname(os.path.realpath(__file__)) + "/../../../.."
- 
- class Repo:
-     fetcher: str
-@@ -304,11 +305,11 @@ def supported_version_range() -> range:
- 
- @memory.cache
- def get_repo_hash(fetcher: str, args: dict) -> str:
--    cmd = ["nix-universal-prefetch", fetcher]
--    for arg_name, arg in args.items():
--        cmd.append(f"--{arg_name}")
--        cmd.append(arg)
--
-+    expr = f'with import {nixpkgs_path} {{}};{fetcher}{{'
-+    for key, val in args.items():
-+        expr += f'{key}="{val}";'
-+    expr += '}'
-+    cmd = ["nurl", "-H", "--expr", expr]
-     print(" ".join(cmd), file=sys.stderr)
-     out = subprocess.check_output(cmd)
-     return out.decode("utf-8").strip()
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a2e27f44f70e..c84cbde5a0ea 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11188,6 +11188,12 @@
+     githubId = 1769386;
+     name = "Liam Diprose";
+   };
++  liammurphy14 = {
++    email = "liam.murphy137@gmail.com";
++    github = "liam-murphy14";
++    githubId = 54590679;
++    name = "Liam Murphy";
++  };
+   liarokapisv = {
+     email = "liarokapis.v@gmail.com";
+     github = "liarokapisv";

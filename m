@@ -1,12 +1,12 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] linux_6_6: 6.6.41 -> 6.6.42
-Date: Thu, 25 Jul 2024 15:59:56 +0000
-Message-ID: <329936.patch.c82d23ea4a56@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] linux_6_1: 6.1.100 -> 6.1.101
+Date: Thu, 25 Jul 2024 15:59:57 +0000
+Message-ID: <329936.patch.537a204729d3@nixpkgs.nixlore.dev>
 In-Reply-To: <329936@nixpkgs.nixlore.dev>
 References: <329936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329936/commits/c82d23ea4a56c0400ae0e58a53cac1c596c3c8b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329936/commits/537a204729d3dcce3ca17ae686c6bf39b47fc1d5
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index f44d14c7b684..67d87946a495 100644
+index 67d87946a495..bc585f07c021 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -24,8 +24,8 @@
-         "hash": "sha256:14vl0288apl76rvxa9yxfggrc4600bjsn4gw097m4gy5ldiaapqd"
+@@ -4,8 +4,8 @@
+         "hash": "sha256:0i29ga9lzqd4zcsbr4bbb122i8nyfhcalihnq3bgsg04dwb36s19"
      },
-     "6.6": {
--        "version": "6.6.41",
--        "hash": "sha256:1vrjw0yhzmmnbrxyzjrfyz1s8bixciv1ly9pkgcqbasqh5brrjcy"
-+        "version": "6.6.42",
-+        "hash": "sha256:10z6fjvpiv3l11rpsd6fgi7dr6a3d38c6zlp8ihffx6pjz1ch0c8"
+     "6.1": {
+-        "version": "6.1.100",
+-        "hash": "sha256:1fd8cmdni1lgjzgn74i5dih5kx3b1axqyhiddxn4s8qgl30nxamr"
++        "version": "6.1.101",
++        "hash": "sha256:0k5kjb2n78dcfpqqj8n76fxqbmifs2gqd2z1g9had7s2d2m9yigi"
      },
-     "6.8": {
-         "version": "6.8.12",
+     "5.15": {
+         "version": "5.15.163",

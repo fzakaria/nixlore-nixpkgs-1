@@ -1,27 +1,20 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "pcasaretto" <pcasaretto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixpkgs CI is failling with "429 (Too Many Requests)."
-Date: Thu, 25 Jul 2024 19:21:22 +0000
-Message-ID: <329980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vlc-bin: 3.0.20 -> 3.0.21
+Date: Thu, 25 Jul 2024 19:21:47 +0000
+Message-ID: <329837.c2251240734@nixpkgs.nixlore.dev>
+In-Reply-To: <329837@nixpkgs.nixlore.dev>
+References: <329837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329980
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329837#issuecomment-2251240734
+X-GitHub-Login: pcasaretto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Result of `nixpkgs-review pr 329837` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-CI is failing with "Response status code does not indicate success: 429 (Too Many Requests)" error.
+  2 packages built:
 
-### Steps to reproduce
-
-Look at GitHub action log
-https://github.com/NixOS/nixpkgs/actions/runs/10100161460/job/27930878536?pr=329978
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/329980
+- vlc-bin
+- vlc-bin-universal

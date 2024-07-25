@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onionshare: use real meek
-Date: Thu, 25 Jul 2024 21:51:50 +0000
-Message-ID: <327355.merged.1721944310@nixpkgs.nixlore.dev>
-In-Reply-To: <327355@nixpkgs.nixlore.dev>
-References: <327355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .envrc: add dotenv_if_exists
+Date: Thu, 25 Jul 2024 22:29:08 +0000
+Message-ID: <327493.c2251506504@nixpkgs.nixlore.dev>
+In-Reply-To: <327493@nixpkgs.nixlore.dev>
+References: <327493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327355
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327493#issuecomment-2251506504
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e508656ee2934995d972e31e7474dea6c6eee82.
+There's a longer discussion on this in https://github.com/NixOS/nixpkgs/pull/325793

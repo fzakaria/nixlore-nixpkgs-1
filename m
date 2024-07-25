@@ -1,12 +1,12 @@
 From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc/README: Add function Inputs guidelines
-Date: Thu, 25 Jul 2024 15:11:15 +0000
-Message-ID: <329400.rc1691635531@nixpkgs.nixlore.dev>
-In-Reply-To: <329400.patch.667f3a73f7ed@nixpkgs.nixlore.dev>
-References: <329400@nixpkgs.nixlore.dev> <329400.patch.667f3a73f7ed@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jul 2024 15:14:16 +0000
+Message-ID: <329400.rc1691640190@nixpkgs.nixlore.dev>
+In-Reply-To: <329400.rc1691635531@nixpkgs.nixlore.dev>
+References: <329400@nixpkgs.nixlore.dev> <329400.rc1691635531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329400#discussion_r1691635531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329400#discussion_r1691640190
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  *`name`* (String)
 
-```suggestion
-  `name` (String)
-```
-
-I've mostly not seen the *bold* style
+https://nixos.org/manual/nixpkgs/stable/#function-library-lib.fileset.traceVal

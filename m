@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-manager: 0-unstable-2024-07-11 -> 0-unstable-2024-07-24
-Date: Thu, 25 Jul 2024 17:42:19 +0000
-Message-ID: <329821.c2251061434@nixpkgs.nixlore.dev>
-In-Reply-To: <329821@nixpkgs.nixlore.dev>
-References: <329821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.inflect: 7.2.1 -> 7.3.1
+Date: Thu, 25 Jul 2024 17:46:51 +0000
+Message-ID: <329679.rc1691888329@nixpkgs.nixlore.dev>
+In-Reply-To: <329679.rc1691859062@nixpkgs.nixlore.dev>
+References: <329679@nixpkgs.nixlore.dev> <329679.rc1691859062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329821#issuecomment-2251061434
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329679#discussion_r1691888329
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+> diff --git a/pkgs/development/python-modules/inflect/default.nix b/pkgs/development/python-modules/inflect/default.nix
+> @@ -1,31 +1,32 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "jaraco";
+> +    repo = "inflect";
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-J0XgSKPzZIt/7WnMGARXpyYzagBGiqRiuNmNnGKDBrs=";
+>    };
+>  
+> -  nativeBuildInputs = [ setuptools-scm ];
+
+=> https://github.com/NixOS/nixpkgs/pull/329849#discussion_r1691063277

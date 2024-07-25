@@ -1,105 +1,95 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/35] ovh-ttyrec: move to by-name
-Date: Thu, 25 Jul 2024 20:39:59 +0000
-Message-ID: <329997.patch.43ab2b48b3d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/35] dispad: move to by-name
+Date: Thu, 25 Jul 2024 20:40:00 +0000
+Message-ID: <329997.patch.1ccc99fe9e1b@nixpkgs.nixlore.dev>
 In-Reply-To: <329997@nixpkgs.nixlore.dev>
 References: <329997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329997/commits/43ab2b48b3d1268e049d61d676a16afd8a9ebd17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329997/commits/1ccc99fe9e1b5b916c2f98600098cb16169730ad
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ov/ovh-ttyrec/package.nix | 29 ++++++++++++++++++++++++++
- pkgs/tools/misc/ovh-ttyrec/default.nix | 29 --------------------------
- pkgs/top-level/all-packages.nix        |  2 --
- 3 files changed, 29 insertions(+), 31 deletions(-)
- create mode 100644 pkgs/by-name/ov/ovh-ttyrec/package.nix
- delete mode 100644 pkgs/tools/misc/ovh-ttyrec/default.nix
+ pkgs/by-name/di/dispad/package.nix | 24 ++++++++++++++++++++++++
+ pkgs/tools/X11/dispad/default.nix  | 24 ------------------------
+ pkgs/top-level/all-packages.nix    |  2 --
+ 3 files changed, 24 insertions(+), 26 deletions(-)
+ create mode 100644 pkgs/by-name/di/dispad/package.nix
+ delete mode 100644 pkgs/tools/X11/dispad/default.nix
 
-diff --git a/pkgs/by-name/ov/ovh-ttyrec/package.nix b/pkgs/by-name/ov/ovh-ttyrec/package.nix
+diff --git a/pkgs/by-name/di/dispad/package.nix b/pkgs/by-name/di/dispad/package.nix
 new file mode 100644
-index 000000000000..550df6531ced
+index 000000000000..bf7007e1eda2
 --- /dev/null
-+++ b/pkgs/by-name/ov/ovh-ttyrec/package.nix
-@@ -0,0 +1,29 @@
-+{ lib, stdenv, fetchFromGitHub, zstd }:
++++ b/pkgs/by-name/di/dispad/package.nix
+@@ -0,0 +1,24 @@
++{ lib, stdenv, fetchFromGitHub, libX11, libXi, libconfuse }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "ovh-ttyrec";
-+  version = "1.1.7.1";
++  pname = "dispad";
++  version = "0.3.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "ovh";
-+    repo = "ovh-ttyrec";
++    owner = "BlueDragonX";
++    repo = "dispad";
 +    rev = "v${version}";
-+    sha256 = "sha256-VTF9WLwAIWWn+W0sLQaoFBFro+pSXKwcTO6q6MW6JD8=";
++    sha256 = "0y0n9mf1hs3s706gkpmg1lh74m6vvkqc9rdbzgc6s2k7vdl2zp1y";
 +  };
 +
-+  nativeBuildInputs = [ zstd ];
-+
-+  installPhase = ''
-+    mkdir -p $out/{bin,man}
-+    cp ttytime ttyplay ttyrec $out/bin
-+    cp docs/*.1 $out/man
-+  '';
++  buildInputs = [ libX11 libXi libconfuse ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/ovh/ovh-ttyrec/";
-+    description = "Terminal interaction recorder and player";
-+    license = licenses.bsd3;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ chaduffy zimbatm ];
++    description = "Small daemon for disabling trackpads while typing";
++    homepage = "https://github.com/BlueDragonX/dispad";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ zimbatm ];
++    platforms = platforms.linux;
++    mainProgram = "dispad";
 +  };
 +}
-diff --git a/pkgs/tools/misc/ovh-ttyrec/default.nix b/pkgs/tools/misc/ovh-ttyrec/default.nix
+diff --git a/pkgs/tools/X11/dispad/default.nix b/pkgs/tools/X11/dispad/default.nix
 deleted file mode 100644
-index 550df6531ced..000000000000
---- a/pkgs/tools/misc/ovh-ttyrec/default.nix
+index bf7007e1eda2..000000000000
+--- a/pkgs/tools/X11/dispad/default.nix
 +++ /dev/null
-@@ -1,29 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, zstd }:
+@@ -1,24 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, libX11, libXi, libconfuse }:
 -
 -stdenv.mkDerivation rec {
--  pname = "ovh-ttyrec";
--  version = "1.1.7.1";
+-  pname = "dispad";
+-  version = "0.3.1";
 -
 -  src = fetchFromGitHub {
--    owner = "ovh";
--    repo = "ovh-ttyrec";
+-    owner = "BlueDragonX";
+-    repo = "dispad";
 -    rev = "v${version}";
--    sha256 = "sha256-VTF9WLwAIWWn+W0sLQaoFBFro+pSXKwcTO6q6MW6JD8=";
+-    sha256 = "0y0n9mf1hs3s706gkpmg1lh74m6vvkqc9rdbzgc6s2k7vdl2zp1y";
 -  };
 -
--  nativeBuildInputs = [ zstd ];
--
--  installPhase = ''
--    mkdir -p $out/{bin,man}
--    cp ttytime ttyplay ttyrec $out/bin
--    cp docs/*.1 $out/man
--  '';
+-  buildInputs = [ libX11 libXi libconfuse ];
 -
 -  meta = with lib; {
--    homepage = "https://github.com/ovh/ovh-ttyrec/";
--    description = "Terminal interaction recorder and player";
--    license = licenses.bsd3;
--    platforms = platforms.all;
--    maintainers = with maintainers; [ chaduffy zimbatm ];
+-    description = "Small daemon for disabling trackpads while typing";
+-    homepage = "https://github.com/BlueDragonX/dispad";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ zimbatm ];
+-    platforms = platforms.linux;
+-    mainProgram = "dispad";
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5b806424ec9c..ac1db94acc31 100644
+index ac1db94acc31..bc868ba3f413 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11306,8 +11306,6 @@ with pkgs;
+@@ -915,8 +915,6 @@ with pkgs;
  
-   oxlint = callPackage ../development/tools/oxlint { };
+   dippi = callPackage ../tools/graphics/dippi { };
  
--  ovh-ttyrec = callPackage ../tools/misc/ovh-ttyrec { };
+-  dispad = callPackage ../tools/X11/dispad { };
 -
-   ovito = libsForQt5.callPackage ../applications/graphics/ovito {
-     inherit (darwin.apple_sdk.frameworks) VideoDecodeAcceleration;
-   };
+   diswall = callPackage ../applications/networking/diswall { };
+ 
+   dupeguru = callPackage ../applications/misc/dupeguru {

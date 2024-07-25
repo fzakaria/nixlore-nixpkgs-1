@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacsPackages.git-undo: 0-unstable-2019-12-21 -> 0-unstable-2022-08-07
-Date: Thu, 25 Jul 2024 00:58:44 +0000
-Message-ID: <329769.patch.ed8cd7826d49@nixpkgs.nixlore.dev>
-In-Reply-To: <329769@nixpkgs.nixlore.dev>
-References: <329769@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] esphome: 2024.7.1 -> 2024.7.2
+Date: Thu, 25 Jul 2024 00:58:53 +0000
+Message-ID: <329770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329769/commits/ed8cd7826d49632075751dfd59e66504135e436a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329770
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../elisp-packages/manual-packages/git-undo/default.nix     | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/esphome/esphome/releases/tag/2024.7.2
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/git-undo/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/git-undo/default.nix
-index 74574c98cb43..b1a490fb2c9b 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/git-undo/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/git-undo/default.nix
-@@ -7,13 +7,13 @@
- 
- melpaBuild {
-   pname = "git-undo";
--  version = "0-unstable-2019-12-21";
-+  version = "0-unstable-2022-08-07";
- 
-   src = fetchFromGitHub {
-     owner = "jwiegley";
-     repo = "git-undo-el";
--    rev = "cf31e38e7889e6ade7d2d2b9f8719fd44f52feb5";
--    hash = "sha256-cVkK9EF6qQyVV3uVqnBEjF8e9nEx/8ixnM8PvxqCyYE=";
-+    rev = "3d9c95fc40a362eae4b88e20ee21212d234a9ee6";
-+    hash = "sha256-xwVCAdxnIRHrFNWvtlM3u6CShsUiGgl1CiBTsp2x7IM=";
-   };
- 
-   passthru.updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/329770
+base-commit: d895d812778b43991a814dee29f51ba5d80dbe94

@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heptabase: init at 1.35.3
-Date: Thu, 25 Jul 2024 00:21:12 +0000
-Message-ID: <313918.r2198010549@nixpkgs.nixlore.dev>
-In-Reply-To: <313918@nixpkgs.nixlore.dev>
-References: <313918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/suricata: init module
+Date: Thu, 25 Jul 2024 06:33:54 +0000
+Message-ID: <313671.c2249563532@nixpkgs.nixlore.dev>
+In-Reply-To: <313671@nixpkgs.nixlore.dev>
+References: <313671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313918#pullrequestreview-2198010549
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313671#issuecomment-2249563532
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please squash the commits and reword it to reflect the current version
+For whatever reason, the formatting check fails, even though the files are formated as required by the rfc. If I run `nixfmt 'nixos/modules/services/networking/suricata/default.nix' 'nixos/modules/services/networking/suricata/settings.nix' 'nixos/tests/suricata.nix'` nothing happens...

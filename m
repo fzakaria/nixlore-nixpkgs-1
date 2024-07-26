@@ -1,20 +1,27 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastfetch: 2.19.1 -> 2.20.0
-Date: Fri, 26 Jul 2024 04:53:30 +0000
-Message-ID: <330062.c2251972298@nixpkgs.nixlore.dev>
-In-Reply-To: <330062@nixpkgs.nixlore.dev>
-References: <330062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-pr: init at 0.0.2
+Date: Fri, 26 Jul 2024 04:54:53 +0000
+Message-ID: <330063.rc1692511317@nixpkgs.nixlore.dev>
+In-Reply-To: <330063.patch.3e3b44bb91c7@nixpkgs.nixlore.dev>
+References: <330063@nixpkgs.nixlore.dev> <330063.patch.3e3b44bb91c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330062#issuecomment-2251972298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330063#discussion_r1692511317
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330062` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/gi/git-pr/package.nix b/pkgs/by-name/gi/git-pr/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  vendorHash = "sha256-tu5C7hz6UTgn/jCCotXzZHlUmGVNERhA7Osxi31Domk=";
+> +
+> +  meta = {
+> +    homepage = "https://pr.pico.sh";
+> +    description = "Simple git collaboration tool";
+> +    license = lib.licenses.bsd3;
+> +    maintainers = with lib.maintainers; [ sigmanificient ];
+> +    mainProgram = "ssh";
 
-  2 packages built:
-
-- fastfetch
-- fastfetch.man
+This could conflict with the actual ssh?

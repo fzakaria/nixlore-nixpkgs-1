@@ -1,85 +1,88 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] freesasa: init at 2.1.2
-Date: Fri, 26 Jul 2024 14:24:11 +0000
-Message-ID: <330184.patch.2a7fc4b6ef7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.freesasa: init at 2.2.1
+Date: Fri, 26 Jul 2024 14:24:12 +0000
+Message-ID: <330184.patch.21872e303b09@nixpkgs.nixlore.dev>
 In-Reply-To: <330184@nixpkgs.nixlore.dev>
 References: <330184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330184/commits/2a7fc4b6ef7a47d906659f5dda252bd2abf42b33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330184/commits/21872e303b091b6a3c8d1faa1bca63613de44e5f
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fr/freesasa/package.nix | 60 ++++++++++++++++++++++++++++
- 1 file changed, 60 insertions(+)
- create mode 100644 pkgs/by-name/fr/freesasa/package.nix
+ .../python-modules/freesasa/default.nix       | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/freesasa/default.nix
 
-diff --git a/pkgs/by-name/fr/freesasa/package.nix b/pkgs/by-name/fr/freesasa/package.nix
+diff --git a/pkgs/development/python-modules/freesasa/default.nix b/pkgs/development/python-modules/freesasa/default.nix
 new file mode 100644
-index 000000000000..a20ace885373
+index 000000000000..92b2359862f0
 --- /dev/null
-+++ b/pkgs/by-name/fr/freesasa/package.nix
-@@ -0,0 +1,60 @@
++++ b/pkgs/development/python-modules/freesasa/default.nix
+@@ -0,0 +1,47 @@
 +{
 +  lib,
-+  stdenv,
++  buildPythonPackage,
 +  fetchFromGitHub,
-+  fetchpatch,
-+  autoreconfHook,
-+  libtool,
-+  pkg-config,
-+  libxml2,
-+  json_c,
-+  testers,
++  setuptools,
++  cython,
++  freesasa,
++  pytestCheckHook,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
++buildPythonPackage rec {
 +  pname = "freesasa";
-+  version = "2.1.2";
++  version = "2.2.1";
++  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "mittinatten";
-+    repo = "freesasa";
-+    rev = "refs/tags/${finalAttrs.version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-OH1/GGFtMBnHuoOu3pdR+ohVO1m0I/jmCZbxPQ0C0jo=";
++    owner = "freesasa";
++    repo = "freesasa-python";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-/7ymItwXOemY0+IL0k6rWnJI8fAwTFjNXzTV+uf9x9A=";
 +  };
 +
-+  patches = [
-+    (fetchpatch {
-+      # https://github.com/mittinatten/freesasa/issues/85
-+      name = "fix-linker-error.patch";
-+      url = "https://github.com/mittinatten/freesasa/commit/d5898c13af0f272697726c567a22f1c48af53d62.patch";
-+      includes = [ "src/Makefile.am" ];
-+      hash = "sha256-NA4jMue9ATxP+A0tYIptwz0qCXTmAqoMRBsi5d5uv3E=";
-+    })
++  postPatch = ''
++    ln -s ${freesasa.src}/* lib/
++  '';
++
++  build-system = [
++    cython
++    setuptools
 +  ];
 +
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    libtool
-+    pkg-config
-+  ];
++  env.USE_CYTHON = true;
 +
-+  buildInputs = [
-+    json_c
-+    libxml2
-+  ];
++  pythonImportsCheck = [ "freesasa" ];
 +
-+  passthru.tests = {
-+    version = testers.testVersion { package = finalAttrs.finalPackage; };
-+  };
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pytestFlagsArray = [ "test.py" ];
 +
 +  meta = {
-+    description = "C-library for calculating Solvent Accessible Surface Areas";
-+    homepage = "https://github.com/mittinatten/freesasa";
-+    changelog = "https://github.com/mittinatten/freesasa/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    description = "FreeSASA Python Module";
++    homepage = "https://github.com/freesasa/freesasa-python";
++    changelog = "https://github.com/freesasa/freesasa-python/blob/${src.rev}/CHANGELOG.md";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ natsukium ];
-+    mainProgram = "freesasa";
-+    platforms = lib.platforms.unix;
 +  };
-+})
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 884a52331711..d7c8625ecd4e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4590,6 +4590,10 @@ self: super: with self; {
+ 
+   freertos-gdb = callPackage ../development/python-modules/freertos-gdb { };
+ 
++  freesasa = callPackage ../development/python-modules/freesasa {
++    inherit (pkgs) freesasa;
++  };
++
+   freetype-py = callPackage ../development/python-modules/freetype-py { };
+ 
+   freezegun = callPackage ../development/python-modules/freezegun { };

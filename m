@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nvidia-container-toolkit: do not shadow docker executable
-Date: Fri, 26 Jul 2024 16:10:08 +0000
-Message-ID: <330197.rc1693305795@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jul 2024 16:14:45 +0000
+Message-ID: <330197.rc1693310618@nixpkgs.nixlore.dev>
 In-Reply-To: <330197.rc1693267122@nixpkgs.nixlore.dev>
 References: <330197@nixpkgs.nixlore.dev> <330197.rc1693267122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330197#discussion_r1693305795
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330197#discussion_r1693310618
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  ];
 > +
 
-So instead of moving runtime wrappers to a separate output or prefix, this removes the wrappers entirely. I've no idea if the wrappers still have any users, I think we should go with the moving instead
+Please, note that the wrapper is `nvidia-docker`. The rest (`containerd`, `crio`, `docker`) are just helper binaries that configure the runtime after they are named: tools that perform imperative changes on the host to set up the runtime wrapper, but not the wrappers themselves.

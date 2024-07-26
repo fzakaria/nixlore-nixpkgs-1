@@ -1,17 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove trailing space in description
-Date: Fri, 26 Jul 2024 01:29:04 +0000
-Message-ID: <330042.r2200722503@nixpkgs.nixlore.dev>
-In-Reply-To: <330042@nixpkgs.nixlore.dev>
-References: <330042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fava: 1.27.3 -> 1.28
+Date: Fri, 26 Jul 2024 01:32:03 +0000
+Message-ID: <330043.c2251787366@nixpkgs.nixlore.dev>
+In-Reply-To: <330043@nixpkgs.nixlore.dev>
+References: <330043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330042#pullrequestreview-2200722503
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330043#issuecomment-2251787366
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Could you post the code that you used to generate this, and amend your commit description to include the code?
+Done! I also took the time to refactor the package to use `pyproject = true`, fix the CLI test and adopt it

@@ -1,28 +1,29 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rubyPackages.{curses,gtk3,hpricot,iconv,libxml-ruby}: fix package build failures
-Date: Fri, 26 Jul 2024 04:38:18 +0000
-Message-ID: <330053.rc1692502556@nixpkgs.nixlore.dev>
-In-Reply-To: <330053.rc1692493573@nixpkgs.nixlore.dev>
-References: <330053@nixpkgs.nixlore.dev> <330053.rc1692493573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vatprism: init at 0.3.5
+Date: Fri, 26 Jul 2024 04:39:46 +0000
+Message-ID: <329794.rc1692503206@nixpkgs.nixlore.dev>
+In-Reply-To: <329794.patch.532a0e5a1b65@nixpkgs.nixlore.dev>
+References: <329794@nixpkgs.nixlore.dev> <329794.patch.532a0e5a1b65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330053#discussion_r1692502556
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329794#discussion_r1692503206
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-> @@ -447,9 +457,20 @@ in
->      buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
->    };
->  
-> +  hpricot = attrs: {
-> +    dontBuild = false;
-> +    patches = [
-> +      # Fix incompatible function pointer conversion errors with clang 16
-> +      ./hpricot-fix-incompatible-function-pointer-conversion.patch
+> diff --git a/pkgs/by-name/va/vatprism/package.nix b/pkgs/by-name/va/vatprism/package.nix
+> @@ -0,0 +1,98 @@
+> [...]
+> +in
+> +maven.buildMavenPackage rec {
+> +  pname = "vatprism";
+> +  version = "0.3.5";
+> +  src = fetchFromGitHub {
+> +    owner = "marvk";
+> +    repo = pname;
+> +    rev = "v${version}";
 
-It’s a dependency of ejson, so that would probably need to be updated.
-
-(Does ejson even use Ruby anymore? It appears to be written in Go now.)
+```suggestion
+    rev = "refs/tags/v${version}";
+```

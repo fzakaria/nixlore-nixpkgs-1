@@ -1,12 +1,12 @@
 From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] update kcl to version 0.9.3
-Date: Fri, 26 Jul 2024 08:25:54 +0000
-Message-ID: <327390.rc1692696486@nixpkgs.nixlore.dev>
-In-Reply-To: <327390.patch.cab3d18c1782@nixpkgs.nixlore.dev>
-References: <327390@nixpkgs.nixlore.dev> <327390.patch.cab3d18c1782@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jul 2024 08:31:31 +0000
+Message-ID: <327390.rc1692703407@nixpkgs.nixlore.dev>
+In-Reply-To: <327390.rc1692696486@nixpkgs.nixlore.dev>
+References: <327390@nixpkgs.nixlore.dev> <327390.rc1692696486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327390#discussion_r1692696486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327390#discussion_r1692703407
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,5 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [ makeWrapper installShellFiles ] ++ (
 > +    lib.optionals stdenv.isDarwin [ darwin.cctools ]
 
-`darwin.cctools` moved to `pkgs/by-name/cctools` in staging and staging-next so this is created eval errors.
-https://gist.github.com/GrahamcOfBorg/cc66a857ef768344f881acbbaacc32bf  however, isn't cctools already part of the stdenv? Perhaps i'm missing something but it seems like all of the `darwin.cctools` can just be removed and not effect the build.
+builds fine on x64 darwin removing the cctools from inputs
+
+https://github.com/NixOS/nixpkgs/pull/330118

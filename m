@@ -1,15 +1,15 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] duckdb: add maintainer; fix: cross, cmake install dirs; remove update script
-Date: Fri, 26 Jul 2024 20:58:40 +0000
-Message-ID: <319030.closed.1722027520@nixpkgs.nixlore.dev>
-In-Reply-To: <319030@nixpkgs.nixlore.dev>
-References: <319030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnustep.gui, gnustep.back: 0.30.0 -> 0.31.1
+Date: Fri, 26 Jul 2024 22:02:09 +0000
+Message-ID: <318884.merged.1722031329@nixpkgs.nixlore.dev>
+In-Reply-To: <318884@nixpkgs.nixlore.dev>
+References: <318884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319030
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318884
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as d49d2af3bb31cec69a5cf46caf32831e140630b9.

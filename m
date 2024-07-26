@@ -1,27 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.inflect: 7.2.1 -> 7.3.1
-Date: Fri, 26 Jul 2024 01:39:24 +0000
-Message-ID: <329679.rc1692368292@nixpkgs.nixlore.dev>
-In-Reply-To: <329679.rc1691859062@nixpkgs.nixlore.dev>
-References: <329679@nixpkgs.nixlore.dev> <329679.rc1691859062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitmagnet: 0.9.4 -> 0.9.5
+Date: Fri, 26 Jul 2024 01:41:05 +0000
+Message-ID: <330016.merged.1721958065@nixpkgs.nixlore.dev>
+In-Reply-To: <330016@nixpkgs.nixlore.dev>
+References: <330016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329679#discussion_r1692368292
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330016
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/inflect/default.nix b/pkgs/development/python-modules/inflect/default.nix
-> @@ -1,31 +1,32 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "jaraco";
-> +    repo = "inflect";
-> +    rev = "refs/tags/v${version}";
-> +    hash = "sha256-J0XgSKPzZIt/7WnMGARXpyYzagBGiqRiuNmNnGKDBrs=";
->    };
->  
-> -  nativeBuildInputs = [ setuptools-scm ];
-
-We should not depend on implicit propagation.
+Merged into master as d70ed668002cc49e96057afe36c1cb503cf40271.

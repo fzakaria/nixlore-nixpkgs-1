@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmer: 4.3.4 -> 4.3.5
-Date: Fri, 26 Jul 2024 18:13:53 +0000
-Message-ID: <329614.r2202456557@nixpkgs.nixlore.dev>
-In-Reply-To: <329614@nixpkgs.nixlore.dev>
-References: <329614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/radicle: fix support of absolute file paths for SSH keys
+Date: Fri, 26 Jul 2024 18:25:23 +0000
+Message-ID: <329731.merged.1722018323@nixpkgs.nixlore.dev>
+In-Reply-To: <329731@nixpkgs.nixlore.dev>
+References: <329731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329614#pullrequestreview-2202456557
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329731
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Merged into master as cd8166ed1c54151c2d722570b9c327644351ddcd.

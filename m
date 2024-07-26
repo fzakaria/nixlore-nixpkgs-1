@@ -1,52 +1,49 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] docker: move default from 24.x to 27.x, docker_24 mark as vulnerable, docker_{25,26}: bump
-Date: Fri, 26 Jul 2024 07:47:16 +0000
-Message-ID: <330109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] docker: move default from 24.x to 27.x
+Date: Fri, 26 Jul 2024 07:47:17 +0000
+Message-ID: <330109.patch.b381163c0b6e@nixpkgs.nixlore.dev>
+In-Reply-To: <330109@nixpkgs.nixlore.dev>
+References: <330109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330109/commits/b381163c0b6e97395d9750d7abc591d9f745112f
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+24.x is no longer maintained as of February 1, 2024[1].
+It did not (yet?) receive a fix for CVE-2024-41110.
 
-`24.x` is [no longer maintained](https://github.com/moby/moby/pull/46772#discussion_r1686464084) as of February 1, 2024.
-It did not (yet?) receive a fix for [CVE-2024-41110](https://github.com/moby/moby/security/advisories/GHSA-v23v-6jw2-98fq) .
-
-Fixes #328275.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+[1] https://github.com/moby/moby/pull/46772#discussion_r1686464084
 ---
+ nixos/doc/manual/release-notes/rl-2411.section.md | 2 ++
+ pkgs/top-level/all-packages.nix                   | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330109
-base-commit: 50f152c3753f1414abda7b8e704ab5b9cb3f8330
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 6dd1fb04d3a7..17f17f500f2c 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -227,6 +227,8 @@
+   Explicitly set `kubelet.hostname` to `networking.fqdnOrHostName` to get back
+   the old default behavior.
+ 
++- Docker now defaults to 27.x, because version 24.x stopped receiving security updates and bug fixes after [February 1, 2024](https://github.com/moby/moby/pull/46772#discussion_r1686464084).
++
+ - `keycloak` was updated to version 25, which introduces new hostname related options.
+   See [Upgrading Guide](https://www.keycloak.org/docs/25.0.1/upgrading/#migrating-to-25-0-0) for instructions.
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2d419ef217aa..70d65a0d84ba 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29895,7 +29895,7 @@ with pkgs;
+   inherit (callPackage ../applications/virtualization/docker {})
+     docker_24 docker_25 docker_26 docker_27;
+ 
+-  docker = docker_24;
++  docker = docker_27;
+   docker-client = docker.override { clientOnly = true; };
+ 
+   docker-gc = callPackage ../applications/virtualization/docker/gc.nix { };

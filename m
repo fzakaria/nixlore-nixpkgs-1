@@ -1,54 +1,51 @@
-From: "rewine" <luhongxu@deepin.org>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/30] deepin.deepin-system-monitor: 6.0.13 -> 6.0.23
-Date: Fri, 26 Jul 2024 14:23:51 +0000
-Message-ID: <330182.patch.2bbba938cdec@nixpkgs.nixlore.dev>
-In-Reply-To: <330182@nixpkgs.nixlore.dev>
-References: <330182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] freesasa: init at 2.1.2; python312Packages.freesasa: init at 2.2.1
+Date: Fri, 26 Jul 2024 14:24:10 +0000
+Message-ID: <330184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330182/commits/2bbba938cdec672e8523fd9335347975b6607eb4
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330184
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/deepin/apps/deepin-system-monitor/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/desktops/deepin/apps/deepin-system-monitor/default.nix b/pkgs/desktops/deepin/apps/deepin-system-monitor/default.nix
-index d4aebc807fb4..5653aa9e147e 100644
---- a/pkgs/desktops/deepin/apps/deepin-system-monitor/default.nix
-+++ b/pkgs/desktops/deepin/apps/deepin-system-monitor/default.nix
-@@ -15,6 +15,7 @@
- , dde-qt-dbus-factory
- , dde-dock
- , gsettings-qt
-+, polkit-qt
- , procps
- , libpcap
- , libnl
-@@ -27,13 +28,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "deepin-system-monitor";
--  version = "6.0.13";
-+  version = "6.0.23";
- 
-   src = fetchFromGitHub {
-     owner = "linuxdeepin";
-     repo = pname;
-     rev = version;
--    hash = "sha256-QwZPvEOYypSmbe3deqLRsI3VL/CgVc+Ql3JlsMZ9MqY=";
-+    hash = "sha256-LcXc8yI81YslVjof74TvOm6eWiN4UaHgUFU+HSCNZxQ=";
-   };
- 
-   postPatch = ''
-@@ -73,6 +74,7 @@ stdenv.mkDerivation rec {
-     dde-qt-dbus-factory
-     dde-dock
-     gsettings-qt
-+    polkit-qt
-     procps
-     libpcap
-     libnl
+FreeSASA is a C library and C++ command line tool for calculating Solvent Accessible Surface Area (SASA) of biomolecules. It is designed to be simple to use with defaults, but allows customization of all parameters of the calculation and provides a few different tools to analyze the results. Python bindings are provided separately (see below).
+
+https://github.com/mittinatten/freesasa
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/330184
+base-commit: ce15b0c196ba564a454dc99ab5f37f768820fde3
